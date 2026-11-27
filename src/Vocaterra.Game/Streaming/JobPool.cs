@@ -16,6 +16,9 @@ public enum JobLane
 
     /// <summary>B21: the voxel chunks' meshes (and grass layers), built from a snapshot of the blocks the game loop took: before the residency's jobs, but after every <see cref="JobPool.MeshRun"/> of them one residency job goes first, so the columns the meshes wait for are made too.</summary>
     Mesh = 3,
+
+    /// <summary>B50: background work that nothing waits for (the drainage warm-up): taken only when the tile lane and the ring's lane are both empty, so it never goes before a coarse tile, a stand-in, a footprint or a chunk job.</summary>
+    Warm = 4,
 }
 
 /// <summary>
@@ -38,7 +41,7 @@ public sealed class JobPool : IDisposable
     public const int MeshRun = 4;
 
     private readonly object _gate = new();
-    private readonly PriorityQueue<Job, long>[] _queues = [new(), new(), new(), new()];
+    private readonly PriorityQueue<Job, long>[] _queues = [new(), new(), new(), new(), new()];
     private readonly List<Thread> _threads = [];
     private readonly List<bool> _live = [];
     private readonly List<Thread> _retired = [];
@@ -122,8 +125,19 @@ public sealed class JobPool : IDisposable
         {
             lock (_gate)
             {
-                return _queues[0].Count + _queues[1].Count + _queues[2].Count + _queues[3].Count + _running;
+                return _queues[0].Count + _queues[1].Count + _queues[2].Count + _queues[3].Count + _queues[4].Count + _running;
             }
+        }
+    }
+
+    /// <summary>How many jobs wait in a lane (B50: the tests read where a producer put its jobs).</summary>
+    /// <param name="lane">The lane.</param>
+    /// <returns>The number of jobs queued there, not counting those running.</returns>
+    public int Waiting(JobLane lane)
+    {
+        lock (_gate)
+        {
+            return _queues[(int)lane].Count;
         }
     }
 
@@ -218,6 +232,7 @@ public sealed class JobPool : IDisposable
             _queues[1].Clear();
             _queues[2].Clear();
             _queues[3].Clear();
+            _queues[4].Clear();
             Monitor.PulseAll(_gate);
         }
 
@@ -304,6 +319,13 @@ public sealed class JobPool : IDisposable
                 _running++;
                 return job;
             }
+        }
+
+        // B50: the warm lane last: only when no tile, ring, residency or mesh job waits.
+        if (_queues[(int)JobLane.Warm].TryDequeue(out var warm, out _))
+        {
+            _running++;
+            return warm;
         }
 
         return null;

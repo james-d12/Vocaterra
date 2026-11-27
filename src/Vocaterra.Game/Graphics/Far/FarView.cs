@@ -603,7 +603,7 @@ public sealed class FarView
     }
 
     // B40: the drainage network's landmasses within the far range are read on the workers ahead of the tiles (a first read is 0.12 to 0.53 s, and a tile that needs an unread landmass would read it itself): at the first update and when the eye
-    // has moved a quarter of the range from where it was last done (a teleport; a walk is covered by the overlap). One job a row, nearest the eye first, behind every tile and chunk job; never with no worker (a run on one thread keeps its order).
+    // has moved a quarter of the range from where it was last done (a teleport; a walk is covered by the overlap). One job a row, nearest the eye first, in the pool's last lane (B50: behind every tile, stand-in, ring and chunk job; before it was on the ring's lane at a bare distance and jumped ahead of them); never with no worker (a run on one thread keeps its order).
     private void WarmDrainage(double eyeX, double eyeZ)
     {
         var range = Settings.Range;
@@ -626,7 +626,7 @@ public sealed class FarView
         for (var z = first; z <= eyeZ + range; z += step)
         {
             var row = z;
-            _pool.Submit(JobLane.Ring, (long)Math.Abs(row - eyeZ), () => _warmedFor != stamp, () => sampler.WarmDrainageRow(row, x0, x1));
+            _pool.Submit(JobLane.Warm, (long)Math.Abs(row - eyeZ), () => _warmedFor != stamp, () => sampler.WarmDrainageRow(row, x0, x1));
         }
     }
 

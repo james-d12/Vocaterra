@@ -198,6 +198,25 @@ public sealed class FarViewLifecycleTests(ITestOutputHelper output) : FarViewTes
         Assert.All(stand, tile => Assert.Contains(tile, _released));
     }
 
+    [Fact]
+    public void Given_AFarViewWithWorkers_When_ItWarmsTheDrainage_Then_TheRowsWaitInTheWarmLaneBehindEveryTileAndRingJob()
+    {
+        // B50 (finding 3): the rows were submitted on the ring's lane, ahead of the coarse tiles whenever a row was nearer the eye than the tile job.
+        using var pool = new JobPool(1);
+        using var gate = new ManualResetEventSlim();
+        pool.Submit(JobLane.Mesh, long.MinValue, static () => false, () => gate.Wait(HangGuard.Scale(TimeSpan.FromSeconds(60)))); // holds the only worker
+        var view = Make(pool, Game);
+
+        view.Update(192, 192, Vox, Release, 0);
+
+        var (warm, ring, tiles) = (pool.Waiting(JobLane.Warm), pool.Waiting(JobLane.Ring), pool.Waiting(JobLane.Tiles));
+        Output.WriteLine($"waiting: warm {warm}, ring {ring}, tiles {tiles}");
+        gate.Set();
+        Assert.True(warm > 0, "the warm-up rows were not queued");
+        Assert.Equal(0, ring);
+        Assert.True(tiles > 0);
+    }
+
     private static readonly FarViewSettings Small192 = new(2048, MaxTiles: 400, TreeLevels: 1, RealRadius: 192);
 
     [Fact]
