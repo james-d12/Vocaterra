@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Streaming;
 
@@ -73,6 +74,30 @@ public sealed class NearFirstGate
 
     /// <summary>How long the gate held the last time it opened, in milliseconds, or <see langword="null"/> before it first opened after being closed.</summary>
     public double? LastHeldMilliseconds => double.IsNaN(_lastHeld) ? null : _lastHeld;
+
+    /// <summary>
+    /// B50 (finding 10): whether the near view is meshed, for the gate: every chunk of the view set within <paramref name="chunks"/> of the centre (across, not up) has its mesh, and a view set that has been made with no chunk there at all (the eye spawns or flies high over
+    /// ground the view does not reach, or over a column the view skips) counts as done, where it used to count as never done and held every far job for the whole timeout. An empty view set is not done: the view has not been chosen yet.
+    /// </summary>
+    /// <param name="view">The chunks in view.</param>
+    /// <param name="centre">The chunk the eye is in.</param>
+    /// <param name="chunks">The radius in chunks.</param>
+    /// <param name="hasMesh">Whether a chunk has its mesh.</param>
+    /// <returns>Whether the near view is done.</returns>
+    public static bool IsNearViewMeshed(IReadOnlyList<VoxelChunkCoord> view, VoxelChunkCoord centre, int chunks, Func<VoxelChunkCoord, bool> hasMesh)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        ArgumentNullException.ThrowIfNull(hasMesh);
+        foreach (var coord in view)
+        {
+            if (Math.Abs(coord.X - centre.X) <= chunks && Math.Abs(coord.Z - centre.Z) <= chunks && !hasMesh(coord))
+            {
+                return false;
+            }
+        }
+
+        return view.Count > 0;
+    }
 
     /// <summary>Closes the gate: a start or a jump has begun at <paramref name="now"/>. A gate already closed stays closed and its clock starts again.</summary>
     /// <param name="now">The clock in milliseconds.</param>
