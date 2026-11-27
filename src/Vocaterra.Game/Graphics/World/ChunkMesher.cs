@@ -14,6 +14,12 @@ public interface IBlockSource
     /// <summary>The block at the position.</summary>
     BlockId Get(int x, int y, int z);
 
+    /// <summary>The state byte of the cell (K01, K04): what the oak blocks' shapes and the log's axis are read from; 0 unless the source holds states (<see cref="HasStates"/>).</summary>
+    byte GetState(int x, int y, int z) => 0;
+
+    /// <summary>Whether any cell the mesher reads may hold a state other than 0; while false the mesher does not read states at all, so a world with none (the scene) pays nothing for them.</summary>
+    bool HasStates => false;
+
     /// <summary>The level of the water at the position (read only where <see cref="Get"/> says water); a source unless the source holds levels.</summary>
     WaterLevel GetWater(int x, int y, int z) => WaterLevel.Source;
 
@@ -34,6 +40,12 @@ public sealed record GridBlockSource(VoxelGrid Grid, RiverCurrents? Currents = n
 
     /// <inheritdoc />
     public BlockId Get(int x, int y, int z) => y < Grid.Limits.MinY ? BlockId.Stone : Grid.PeekBlock(x, y, z);
+
+    /// <inheritdoc />
+    public byte GetState(int x, int y, int z) => _peek.GetState(x, y, z);
+
+    /// <inheritdoc />
+    public bool HasStates => true;
 
     /// <inheritdoc />
     public WaterLevel GetWater(int x, int y, int z) => _peek.GetWater(x, y, z);
@@ -108,6 +120,9 @@ public enum BlockShape
 
     /// <summary>A lantern (S15): a small glass box that glows (drawn without shading), and lights the faces near it.</summary>
     Lantern,
+
+    /// <summary>A block drawn as the boxes of its <see cref="BlockShapes"/> shape (K04): the oak stairs, slab, fence, fence gate, door and trapdoor. Each box face is cropped from the block's picture, the faces two boxes share are left out, and a face on the cell's boundary is hidden by what covers it.</summary>
+    Shaped,
 
     /// <summary>A pile of goods (S15): a low box on the floor of the cell, the stall's bread, apples or bottles. The bed and the bedroll (Y03) are piles of their own heights (<see cref="PileHeight"/>).</summary>
     Pile,
@@ -194,6 +209,8 @@ public static class ChunkMesher
     private const byte IsCube = 1;
     private const byte IsOpaque = 2;
     private const byte IsLeafKind = 4;
+    private const byte IsShaped = 8; // K04: drawn as the boxes of its shape: a neighbour's cover decides whether a cube's face against it is hidden
+    private const byte HasState = 16; // K04: the block reads a state byte, so the neighbourhood copies it
     private static readonly byte[] KindFlags = BuildKindFlags();
 
     private static byte[] BuildKindFlags()
@@ -202,6 +219,16 @@ public static class ChunkMesher
         foreach (var id in Enum.GetValues<BlockId>())
         {
             byte f = 0;
+            if (BlockState.BitsOf(id) > 0)
+            {
+                f |= HasState;
+            }
+
+            if (ShapeOf(id) == BlockShape.Shaped)
+            {
+                f |= IsShaped;
+            }
+
             if (ShapeOf(id) == BlockShape.Cube)
             {
                 f |= IsCube;
@@ -235,7 +262,7 @@ public static class ChunkMesher
         BlockId.Wheat => BlockShape.Cross,
         BlockId.Door => BlockShape.Door,
         BlockId.Fence => BlockShape.Fence,
-        BlockId.OakLog or BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate or BlockId.OakDoor or BlockId.OakTrapdoor => BlockShape.Cube, // K02: temporary, K04 draws their boxes
+        BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate or BlockId.OakDoor or BlockId.OakTrapdoor => BlockShape.Shaped, // K04: the boxes of BlockShapes (the log is a cube with an axis)
         _ => BlockShape.Cube,
     };
 
@@ -341,6 +368,19 @@ public static class ChunkMesher
         return !(BlockDefinition.IsLeaves(self) && BlockDefinition.IsLeaves(neighbour));
     }
 
+    /// <summary>
+    /// Whether a cube of kind <paramref name="self"/> shows its <paramref name="face"/> towards a neighbour of kind <paramref name="neighbour"/> in a state (K04): as <see cref="FaceVisible(BlockId, BlockId)"/>, and a face against a shaped block is hidden only
+    /// when that block's cover toward it is <see cref="FaceCover.Full"/> (a double slab, the face of a bottom slab that lies on the floor, a closed trapdoor's flat side), never behind a half block's open side.
+    /// </summary>
+    /// <param name="self">The cube's kind.</param>
+    /// <param name="neighbour">The neighbour's kind.</param>
+    /// <param name="neighbourState">The neighbour's state byte.</param>
+    /// <param name="face">The cube's face that looks at the neighbour.</param>
+    public static bool FaceVisible(BlockId self, BlockId neighbour, byte neighbourState, BlockFace face) =>
+        FaceVisible(self, neighbour) && !((KindFlags[(int)neighbour] & IsShaped) != 0 && BlockShapes.CoverOf(neighbour, neighbourState, Opposite(face)) == FaceCover.Full);
+
+    private static BlockFace Opposite(BlockFace face) => (BlockFace)((int)face ^ 1); // the faces are numbered in pairs: east and west, up and down, south and north
+
     // The kinds that are not an opaque cube: a chunk holding one of them is never buried.
     private static readonly UInt128 NotOpaqueCubes = NonOpaqueKindMask();
 
@@ -413,9 +453,16 @@ public static class ChunkMesher
     {
         private readonly BlockId[] _blocks = new BlockId[Edge * Edge * Edge];
         private readonly byte[] _levels = new byte[Edge * Edge * Edge]; // the encoded water level of the water cells (0, a source, elsewhere)
+        private readonly byte[]? _states; // K04: the state of the cells whose block reads one (log, stairs, slab, gate, door, trapdoor), null while the source holds none
 
         public Neighbourhood(IBlockSource source, int x0, int y0, int z0)
         {
+            var hasStates = source.HasStates;
+            if (hasStates)
+            {
+                _states = new byte[Edge * Edge * Edge];
+            }
+
             var i = 0;
             for (var y = -1; y <= Size; y++)
             {
@@ -429,6 +476,10 @@ public static class ChunkMesher
                         {
                             _levels[i] = source.GetWater(x0 + x, y0 + y, z0 + z).Encoded;
                         }
+                        else if (hasStates && (KindFlags[(int)id] & HasState) != 0)
+                        {
+                            _states![i] = source.GetState(x0 + x, y0 + y, z0 + z);
+                        }
 
                         i++;
                     }
@@ -438,6 +489,9 @@ public static class ChunkMesher
 
         // The block at a position relative to the chunk's corner, from -1 to 16 on every axis.
         public BlockId Get(int x, int y, int z) => _blocks[((((y + 1) * Edge) + (z + 1)) * Edge) + x + 1];
+
+        // The state byte of the cell at a position relative to the chunk's corner (0 while the source holds none and for a block that reads none).
+        public byte State(int x, int y, int z) => _states is null ? (byte)0 : _states[((((y + 1) * Edge) + (z + 1)) * Edge) + x + 1];
 
         // The level of the water cell at a position relative to the chunk's corner.
         public WaterLevel Level(int x, int y, int z) => WaterLevel.FromEncoded(_levels[((((y + 1) * Edge) + (z + 1)) * Edge) + x + 1]);
@@ -462,6 +516,7 @@ public static class ChunkMesher
         var y0 = chunkY * Size;
         var z0 = chunkZ * Size;
         var near = new Neighbourhood(blocks, x0, y0, z0);
+        NearReader? shapeReader = null; // made when the first shaped block is met: the fence's arms read their neighbours through it
         var land = new ColumnTints(LandColours.Default, settings.Ground, x0, z0);
         var glow = Glow.For(settings, blocks, x0, y0, z0);
         var sky = settings.Sky is { } surface && surface.Highest >= y0 - 1 ? surface : null; // a chunk wholly above the ground's surface (one block of margin for the faces on its floor) has nothing to darken
@@ -522,6 +577,9 @@ public static class ChunkMesher
                             break;
                         case BlockShape.Fence:
                             AddFence(opaque, near, lx, ly, lz, x, y, z, grey, sunTint, settings.Band, data);
+                            break;
+                        case BlockShape.Shaped:
+                            AddShaped(opaque, glowMesh, near, shapeReader ??= new NearReader(near, x0, y0, z0), id, lx, ly, lz, x, y, z, grey, glow, bakedSun, sky, settings.Band, data);
                             break;
                         default:
                             break;
@@ -597,6 +655,14 @@ public static class ChunkMesher
             }
         }
 
+        QuadOf(face, box, origin, u0, v0, u1, v1, colour, turn, out var qa, out var qb, out var qc, out var qd);
+        Quad(qa, qb, qc, qd);
+    }
+
+    // The four corners of one face of a box, bottom left, bottom right, top right, top left seen from outside, with the picture (u0, v0 to u1, v1 of the atlas) cropped to the face's extent in the block at `origin`: a face
+    // that covers half of the block's width shows half of the picture, not the whole picture squeezed (K04). Swapped u (or v) values mirror the picture.
+    private static void QuadOf(BlockFace face, in Box box, (float X, float Y, float Z) origin, float u0, float v0, float u1, float v1, uint colour, Turn turn, out MeshVertex a, out MeshVertex b, out MeshVertex c, out MeshVertex d)
+    {
         var (ox, oy, oz) = origin;
         MeshVertex V(float x, float y, float z, float fr, float fu)
         {
@@ -608,22 +674,22 @@ public static class ChunkMesher
         switch (face)
         {
             case BlockFace.South:
-                Quad(V(box.X0, box.Y0, box.Z1, fx0, fy0), V(box.X1, box.Y0, box.Z1, fx1, fy0), V(box.X1, box.Y1, box.Z1, fx1, fy1), V(box.X0, box.Y1, box.Z1, fx0, fy1));
+                (a, b, c, d) = (V(box.X0, box.Y0, box.Z1, fx0, fy0), V(box.X1, box.Y0, box.Z1, fx1, fy0), V(box.X1, box.Y1, box.Z1, fx1, fy1), V(box.X0, box.Y1, box.Z1, fx0, fy1));
                 break;
             case BlockFace.North:
-                Quad(V(box.X1, box.Y0, box.Z0, 1 - fx1, fy0), V(box.X0, box.Y0, box.Z0, 1 - fx0, fy0), V(box.X0, box.Y1, box.Z0, 1 - fx0, fy1), V(box.X1, box.Y1, box.Z0, 1 - fx1, fy1));
+                (a, b, c, d) = (V(box.X1, box.Y0, box.Z0, 1 - fx1, fy0), V(box.X0, box.Y0, box.Z0, 1 - fx0, fy0), V(box.X0, box.Y1, box.Z0, 1 - fx0, fy1), V(box.X1, box.Y1, box.Z0, 1 - fx1, fy1));
                 break;
             case BlockFace.East:
-                Quad(V(box.X1, box.Y0, box.Z1, 1 - fz1, fy0), V(box.X1, box.Y0, box.Z0, 1 - fz0, fy0), V(box.X1, box.Y1, box.Z0, 1 - fz0, fy1), V(box.X1, box.Y1, box.Z1, 1 - fz1, fy1));
+                (a, b, c, d) = (V(box.X1, box.Y0, box.Z1, 1 - fz1, fy0), V(box.X1, box.Y0, box.Z0, 1 - fz0, fy0), V(box.X1, box.Y1, box.Z0, 1 - fz0, fy1), V(box.X1, box.Y1, box.Z1, 1 - fz1, fy1));
                 break;
             case BlockFace.West:
-                Quad(V(box.X0, box.Y0, box.Z0, fz0, fy0), V(box.X0, box.Y0, box.Z1, fz1, fy0), V(box.X0, box.Y1, box.Z1, fz1, fy1), V(box.X0, box.Y1, box.Z0, fz0, fy1));
+                (a, b, c, d) = (V(box.X0, box.Y0, box.Z0, fz0, fy0), V(box.X0, box.Y0, box.Z1, fz1, fy0), V(box.X0, box.Y1, box.Z1, fz1, fy1), V(box.X0, box.Y1, box.Z0, fz0, fy1));
                 break;
             case BlockFace.Up:
-                Quad(V(box.X0, box.Y1, box.Z1, fx0, 1 - fz1), V(box.X1, box.Y1, box.Z1, fx1, 1 - fz1), V(box.X1, box.Y1, box.Z0, fx1, 1 - fz0), V(box.X0, box.Y1, box.Z0, fx0, 1 - fz0));
+                (a, b, c, d) = (V(box.X0, box.Y1, box.Z1, fx0, 1 - fz1), V(box.X1, box.Y1, box.Z1, fx1, 1 - fz1), V(box.X1, box.Y1, box.Z0, fx1, 1 - fz0), V(box.X0, box.Y1, box.Z0, fx0, 1 - fz0));
                 break;
             default:
-                Quad(V(box.X0, box.Y0, box.Z0, fx0, fz0), V(box.X1, box.Y0, box.Z0, fx1, fz0), V(box.X1, box.Y0, box.Z1, fx1, fz1), V(box.X0, box.Y0, box.Z1, fx0, fz1));
+                (a, b, c, d) = (V(box.X0, box.Y0, box.Z0, fx0, fz0), V(box.X1, box.Y0, box.Z0, fx1, fz0), V(box.X1, box.Y0, box.Z1, fx1, fz1), V(box.X0, box.Y0, box.Z1, fx0, fz1));
                 break;
         }
     }
@@ -789,6 +855,30 @@ public static class ChunkMesher
     private static uint Material((float R, float G, float B) tint) =>
         MeshVertex.Pack((byte)Math.Clamp((int)MathF.Round(255f * tint.R), 0, 255), (byte)Math.Clamp((int)MathF.Round(255f * tint.G), 0, 255), (byte)Math.Clamp((int)MathF.Round(255f * tint.B), 0, 255));
 
+    // The picture of one face of an oak log lying along an axis (K04): the cut end on the two faces the axis runs through, the bark on the other four, turned a quarter when the log is not upright so the grain follows the axis.
+    private static (BlockCell Cell, bool Turn) LogCell(BlockFace face, LogAxis axis)
+    {
+        var onAxis = axis switch
+        {
+            LogAxis.X => face is BlockFace.East or BlockFace.West,
+            LogAxis.Y => face is BlockFace.Up or BlockFace.Down,
+            _ => face is BlockFace.South or BlockFace.North,
+        };
+        if (onAxis)
+        {
+            return (BlockCell.TrunkEnd, false);
+        }
+
+        // The bark's grain runs up the picture. On the four faces round an upright log that is up the block; round an X or Z log it must run along the axis: the up and down faces of a Z log already do (their picture's up is north), the others turn.
+        var turn = axis switch
+        {
+            LogAxis.X => true,
+            LogAxis.Z => face is BlockFace.East or BlockFace.West,
+            _ => false,
+        };
+        return (BlockCell.TrunkSide, turn);
+    }
+
     private static void AddCube(MeshBuffer buffer, MeshBuffer glowBuffer, Neighbourhood near, BlockId id, int lx, int ly, int lz, int x, int y, int z, bool grey, bool occlusion, Glow glow, (float R, float G, float B) sun, SkySurface? sky, LightBand band, ColumnTints land, bool data)
     {
         Span<int> ao = stackalloc int[4];
@@ -805,12 +895,20 @@ public static class ChunkMesher
                 : face == BlockFace.Down ? NoTint
                 : LandColours.Partly(plantTint, LandColours.SideShare);
             var (dx, dy, dz) = face.Normal();
-            if (!FaceVisible(id, near.Get(lx + dx, ly + dy, lz + dz)))
+            var beside = near.Get(lx + dx, ly + dy, lz + dz);
+            if (!FaceVisible(id, beside)
+                || ((KindFlags[(int)beside] & IsShaped) != 0 && BlockShapes.CoverOf(beside, near.State(lx + dx, ly + dy, lz + dz), Opposite(face)) == FaceCover.Full))
             {
-                continue;
+                continue; // hidden by an opaque cube, or by a shaped block whose cover toward this face is full (K04)
             }
 
             var cell = BlockAtlasLayout.CellFor(id, face);
+            var turnTexture = false;
+            if (id == BlockId.OakLog)
+            {
+                (cell, turnTexture) = LogCell(face, BlockState.Log.Axis(near.State(lx, ly, lz)));
+            }
+
             var (u0, v0, u1, v1) = BlockAtlasLayout.Uv(cell, grey);
             var corners = FaceCorners[FaceOrder[f]];
             for (var k = 0; k < 4; k++)
@@ -853,6 +951,12 @@ public static class ChunkMesher
             var br = new MeshVertex(x + corners[3], y + corners[4], z + corners[5], data ? material : Light(face, ao[1], baseTint, sun, share[1], band), u1, v1);
             var tr = new MeshVertex(x + corners[6], y + corners[7], z + corners[8], data ? material : Light(face, ao[2], baseTint, sun, share[2], band), u1, v0);
             var tl = new MeshVertex(x + corners[9], y + corners[10], z + corners[11], data ? material : Light(face, ao[3], baseTint, sun, share[3], band), u0, v0);
+            if (turnTexture)
+            {
+                // A quarter turn of the picture (a log lying on its side): each corner takes the next one's texture coordinates, so the bark's grain runs along the log.
+                (bl, br, tr, tl) = (bl with { U = u0, V = v0 }, br with { U = u0, V = v1 }, tr with { U = u1, V = v1 }, tl with { U = u1, V = v0 });
+            }
+
             var flip = ao[0] + ao[2] > ao[1] + ao[3];
             if (data)
             {
@@ -1388,6 +1492,218 @@ public static class ChunkMesher
                 AddAllFaces(buffer, x, y, z, box, BlockId.Fence, null, grey, tint, false, band, data);
             }
         }
+    }
+
+    // ---------------------------------------------------------------- shaped blocks (K04)
+
+    // A rectangle on the plane of a box face, in sixteenths: A and B are the face's two axes (east and west faces: y, z; up and down: x, z; south and north: x, y), the same pair VoxelShape.CoverOf marks.
+    private readonly record struct Rect(int A0, int A1, int B0, int B1);
+
+    private static (int P, Rect Rect) FaceRect(in ShapeBox box, BlockFace face) => face switch
+    {
+        BlockFace.East => (box.MaxX, new Rect(box.MinY, box.MaxY, box.MinZ, box.MaxZ)),
+        BlockFace.West => (box.MinX, new Rect(box.MinY, box.MaxY, box.MinZ, box.MaxZ)),
+        BlockFace.Up => (box.MaxY, new Rect(box.MinX, box.MaxX, box.MinZ, box.MaxZ)),
+        BlockFace.Down => (box.MinY, new Rect(box.MinX, box.MaxX, box.MinZ, box.MaxZ)),
+        BlockFace.South => (box.MaxZ, new Rect(box.MinX, box.MaxX, box.MinY, box.MaxY)),
+        _ => (box.MinZ, new Rect(box.MinX, box.MaxX, box.MinY, box.MaxY)),
+    };
+
+    private static bool IsEmpty(Rect r) => r.A1 <= r.A0 || r.B1 <= r.B0;
+
+    // Takes the rectangle `cut` out of every rectangle of `rects[..count]`, leaving at most four pieces for each, and returns the new count. A rectangle is left whole when the list has no room for its pieces (it is then drawn, never lost).
+    private static int Subtract(Span<Rect> rects, int count, Rect cut)
+    {
+        if (IsEmpty(cut))
+        {
+            return count;
+        }
+
+        var n = count;
+        for (var i = 0; i < n; i++)
+        {
+            var r = rects[i];
+            if (cut.A0 >= r.A1 || cut.A1 <= r.A0 || cut.B0 >= r.B1 || cut.B1 <= r.B0 || n + 3 > rects.Length)
+            {
+                continue;
+            }
+
+            rects[i] = rects[--n];
+            i--;
+            var (a0, a1) = (Math.Max(r.A0, cut.A0), Math.Min(r.A1, cut.A1));
+            if (r.A0 < cut.A0)
+            {
+                rects[n++] = new Rect(r.A0, cut.A0, r.B0, r.B1);
+            }
+
+            if (r.A1 > cut.A1)
+            {
+                rects[n++] = new Rect(cut.A1, r.A1, r.B0, r.B1);
+            }
+
+            if (r.B0 < cut.B0)
+            {
+                rects[n++] = new Rect(a0, a1, r.B0, cut.B0);
+            }
+
+            if (r.B1 > cut.B1)
+            {
+                rects[n++] = new Rect(a0, a1, cut.B1, r.B1);
+            }
+        }
+
+        return n;
+    }
+
+    private static Box FaceBox(BlockFace face, int p, Rect r, int x, int y, int z)
+    {
+        const float K = 1f / 16f;
+        var plane = p * K;
+        return face switch
+        {
+            BlockFace.East or BlockFace.West => new Box(x + plane, y + (r.A0 * K), z + (r.B0 * K), x + plane, y + (r.A1 * K), z + (r.B1 * K)),
+            BlockFace.Up or BlockFace.Down => new Box(x + (r.A0 * K), y + plane, z + (r.B0 * K), x + (r.A1 * K), y + plane, z + (r.B1 * K)),
+            _ => new Box(x + (r.A0 * K), y + (r.B0 * K), z + plane, x + (r.A1 * K), y + (r.B1 * K), z + plane),
+        };
+    }
+
+    // Whether the door's picture is mirrored on this face (K04): the handle sits at the picture's right edge, and must lie at the end of the panel away from the hinge, seen from both sides of the door.
+    private static bool DoorMirrored(byte state, BlockFace face)
+    {
+        var facing = (int)BlockState.Door.FacingOf(state);
+        var (hx, hz) = BlockState.Door.Open(state)
+            ? ((Facing)((facing + 2) & 3)).Step() // an open door's hinge end is the end nearer the player
+            : ((Facing)((facing + (BlockState.Door.HingeRight(state) ? 1 : 3)) & 3)).Step(); // a closed one's is the side the hinge is on
+        var (ux, uz) = face switch
+        {
+            BlockFace.South => (1, 0),
+            BlockFace.North => (-1, 0),
+            BlockFace.East => (0, -1),
+            BlockFace.West => (0, 1),
+            _ => (0, 0),
+        };
+        return (hx * ux) + (hz * uz) > 0; // the handle is at the picture's high-u end: mirror when the hinge lies that way
+    }
+
+    // Draws the boxes of a shaped block (K04): each face of each box, its picture cropped to the face's extent in the cell, minus what another box of the same shape covers on the same plane and, on the cell's boundary, what the
+    // neighbour's boxes (or an opaque cube) cover. A face partly covered is drawn as the rectangles that remain. The light is the cell's own (its sky share, no corner occlusion, the lanterns' glow at each corner).
+    private static void AddShaped(MeshBuffer buffer, MeshBuffer glowBuffer, Neighbourhood near, NearReader reader, BlockId id, int lx, int ly, int lz, int x, int y, int z, bool grey, Glow glow, (float R, float G, float B) sun, SkySurface? sky, LightBand band, bool data)
+    {
+        var state = near.State(lx, ly, lz);
+        var shape = BlockShapes.Of(id, state, reader, x, y, z);
+        var boxes = shape.Drawn;
+        var cell = id switch
+        {
+            BlockId.OakDoor => BlockState.Door.Upper(state) ? BlockCell.OakDoorUpper : BlockCell.OakDoorLower,
+            BlockId.OakTrapdoor => BlockCell.OakTrapdoor,
+            _ => BlockCell.Planks,
+        };
+        var (u0, v0, u1, v1) = BlockAtlasLayout.Uv(cell, grey);
+        var share = sky is null ? 1f : sky.FactorAt(x, y, z);
+        var material = data ? Material(NoTint) : 0u;
+        Span<Rect> pieces = stackalloc Rect[48];
+        for (var i = 0; i < boxes.Length; i++)
+        {
+            var box = boxes[i];
+            if (box.Volume <= 0)
+            {
+                continue;
+            }
+
+            foreach (var face in Faces)
+            {
+                var (plane, whole) = FaceRect(box, face);
+                if (IsEmpty(whole))
+                {
+                    continue;
+                }
+
+                pieces[0] = whole;
+                var count = 1;
+                var opposite = Opposite(face);
+                for (var j = 0; j < boxes.Length && count > 0; j++)
+                {
+                    if (j != i)
+                    {
+                        var (other, cover) = FaceRect(boxes[j], opposite);
+                        if (other == plane)
+                        {
+                            count = Subtract(pieces, count, cover);
+                        }
+                    }
+                }
+
+                var positive = face is BlockFace.East or BlockFace.Up or BlockFace.South;
+                if (count > 0 && plane == (positive ? 16 : 0))
+                {
+                    var (dx, dy, dz) = face.Normal();
+                    var beside = near.Get(lx + dx, ly + dy, lz + dz);
+                    if (IsOpaqueCube(beside))
+                    {
+                        count = 0;
+                    }
+                    else if ((KindFlags[(int)beside] & IsShaped) != 0)
+                    {
+                        var next = BlockShapes.Of(beside, near.State(lx + dx, ly + dy, lz + dz), reader, x + dx, y + dy, z + dz).Drawn;
+                        for (var j = 0; j < next.Length && count > 0; j++)
+                        {
+                            var (other, cover) = FaceRect(next[j], opposite);
+                            if (other == (positive ? 0 : 16))
+                            {
+                                count = Subtract(pieces, count, cover);
+                            }
+                        }
+                    }
+                }
+
+                if (count == 0)
+                {
+                    continue;
+                }
+
+                var mirror = id == BlockId.OakDoor && DoorMirrored(state, face);
+                var colour = data ? material : Light(face, 3, NoTint, sun, share, band);
+                for (var k = 0; k < count; k++)
+                {
+                    QuadOf(face, FaceBox(face, plane, pieces[k], x, y, z), (x, y, z), mirror ? u1 : u0, v0, mirror ? u0 : u1, v1, colour, Turn.None, out var bl, out var br, out var tr, out var tl);
+                    if (data)
+                    {
+                        buffer.AddQuad(bl, br, tr, tl, CornerWord(glow, bl, face, share, 3), CornerWord(glow, br, face, share, 3), CornerWord(glow, tr, face, share, 3), CornerWord(glow, tl, face, share, 3));
+                        continue;
+                    }
+
+                    buffer.AddQuad(bl, br, tr, tl);
+                    if (!glow.IsEmpty)
+                    {
+                        AddGlowQuad(glowBuffer, glow, face, false, bl, br, tr, tl);
+                    }
+                }
+            }
+        }
+    }
+
+    // The neighbourhood as a voxel reader, for the shapes that read their neighbours (the fence's arms): the blocks and states of the chunk and the layer round it, air beyond.
+    private sealed class NearReader(Neighbourhood near, int x0, int y0, int z0) : IVoxelReader
+    {
+        public WorldLimits Limits => throw new NotSupportedException("The mesher's neighbourhood has no limits to read.");
+
+        public bool InBounds(int x, int y, int z) => throw new NotSupportedException("A shape does not ask where the world ends.");
+
+        public BlockId GetBlock(int x, int y, int z) => Inside(x - x0, y - y0, z - z0) ? near.Get(x - x0, y - y0, z - z0) : BlockId.Air;
+
+        public byte GetState(int x, int y, int z) => Inside(x - x0, y - y0, z - z0) ? near.State(x - x0, y - y0, z - z0) : (byte)0;
+
+        public WaterLevel GetWater(int x, int y, int z) => throw new NotSupportedException("A shape does not ask for water.");
+
+        public bool IsSolid(int x, int y, int z) => throw new NotSupportedException("A shape does not ask whether a cell is solid.");
+
+        public bool BlocksBody(int x, int y, int z) => throw new NotSupportedException("A shape does not ask whether a cell blocks a body.");
+
+        public bool CanStandOn(int x, int y, int z) => throw new NotSupportedException("A shape does not ask where a body can stand.");
+
+        public int HighestBlock(int x, int z) => throw new NotSupportedException("A shape does not ask for the highest block of a column.");
+
+        private static bool Inside(int lx, int ly, int lz) => (uint)(lx + 1) < Edge && (uint)(ly + 1) < Edge && (uint)(lz + 1) < Edge;
     }
 
     private static readonly (byte R, byte G, byte B, byte A) White = (255, 255, 255, 255);

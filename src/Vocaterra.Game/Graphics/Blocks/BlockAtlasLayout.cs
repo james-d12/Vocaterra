@@ -322,6 +322,15 @@ public enum BlockCell
     /// <summary>Basalt: dark charcoal rock in narrow columns (B11b).</summary>
     Basalt,
 
+    /// <summary>The lower half of an oak door (K04): planks in a frame, a panel and the handle. A world cell, so it stands before the interface-only icons.</summary>
+    OakDoorLower,
+
+    /// <summary>The upper half of an oak door (K04): planks in a frame, a small window and a panel.</summary>
+    OakDoorUpper,
+
+    /// <summary>An oak trapdoor (K04): planks in a frame with a ring handle.</summary>
+    OakTrapdoor,
+
     /// <summary>The icon of the bowl (a station fixture, W07): a round earthenware bowl with a pale rim.</summary>
     IconBowl,
 
@@ -430,7 +439,7 @@ public static class BlockAtlasLayout
     public const int Columns = 8;
 
     /// <summary>The rows of colour cells, at the top of the atlas.</summary>
-    public const int ColourRows = 17; // I08a: 17 rows (136 cells), for the ten gear icons and the thirteen of I08b (which fit); B11b: 15 rows, so basalt fits (113 cells); B10 had 14 rows for the nine underground blocks; Y03 had 13 rows for the bed and the bedroll (97 cells)
+    public const int ColourRows = 18; // K04: 18 rows (144 cells), for the oak door's two halves and the trapdoor; I08a: 17 rows (136 cells), for the ten gear icons and the thirteen of I08b (which fit); B11b: 15 rows, so basalt fits (113 cells); B10 had 14 rows for the nine underground blocks; Y03 had 13 rows for the bed and the bedroll (97 cells)
 
     /// <summary>The rows of the atlas: the colour cells, then their grey copies.</summary>
     public const int Rows = 2 * ColourRows;
@@ -494,8 +503,10 @@ public static class BlockAtlasLayout
             BlockId.Lantern => BlockCell.Lantern,
             BlockId.Crate => up || down ? BlockCell.CrateTop : BlockCell.CrateSide,
             BlockId.Counter => up ? BlockCell.Planks : BlockCell.CrateSide,
-            BlockId.OakLog => up || down ? BlockCell.TrunkEnd : BlockCell.TrunkSide, // K02: temporary, K04 turns it to its axis
-            BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate or BlockId.OakDoor or BlockId.OakTrapdoor => BlockCell.Planks, // K02: temporary, K04 draws the real art
+            BlockId.OakLog => up || down ? BlockCell.TrunkEnd : BlockCell.TrunkSide, // the upright log; the mesher turns it to its axis (K04, ChunkMesher.LogCell)
+            BlockId.OakDoor => BlockCell.OakDoorLower, // the mesher picks the upper half by the state (K04)
+            BlockId.OakTrapdoor => BlockCell.OakTrapdoor,
+            BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate => BlockCell.Planks,
             BlockId.Slate => BlockCell.Slate,
             BlockId.Granite => BlockCell.Granite,
             BlockId.Limestone => BlockCell.Limestone,

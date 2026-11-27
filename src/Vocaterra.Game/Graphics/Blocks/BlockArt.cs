@@ -193,6 +193,60 @@ public static class BlockArt
 
             case BlockCell.TorchStick:
                 return x % 3 == 1 ? Shade(104, 66, 32, speckle) : Shade(136, 90, 44, speckle);
+            case BlockCell.OakDoorLower:
+            case BlockCell.OakDoorUpper:
+                {
+                    // K04: the oak door, in the planks' brown. The two halves meet with no seam: the frame runs down the sides and closes at the foot of the lower half and the head of the upper one.
+                    var upper = cell == BlockCell.OakDoorUpper;
+                    if (x is 0 or 15 || (upper ? y == 0 : y == 15))
+                    {
+                        return Shade(112, 70, 34, speckle);
+                    }
+
+                    if (upper)
+                    {
+                        if (x is >= 4 and <= 11 && y is >= 3 and <= 7)
+                        {
+                            return x is 7 or 8 || y == 5 ? Shade(112, 70, 34, 0) : Shade(150, 192, 214, speckle / 2);
+                        }
+
+                        if (x is >= 3 and <= 12 && y is >= 2 and <= 8)
+                        {
+                            return Shade(122, 78, 38, 0);
+                        }
+
+                        return PanelEdge(x, y, 10, 13) ? Shade(128, 82, 40, 0) : Plank(x, speckle);
+                    }
+
+                    if (x is 12 or 13 && y is 1 or 2)
+                    {
+                        return Shade(232, 186, 72, 0);
+                    }
+
+                    return PanelEdge(x, y, 5, 12) ? Shade(128, 82, 40, 0) : Plank(x, speckle);
+                }
+
+            case BlockCell.OakTrapdoor:
+                {
+                    // K04: a trapdoor: a two-pixel frame round horizontal boards, two iron hinges on one edge and a ring to pull it by.
+                    if ((x is 3 or 4 || x is 11 or 12) && y is 0 or 1)
+                    {
+                        return Shade(66, 62, 62, 0);
+                    }
+
+                    if (x is 0 or 1 or 14 or 15 || y is 0 or 1 or 14 or 15)
+                    {
+                        return Shade(112, 70, 34, speckle);
+                    }
+
+                    if (x is >= 6 and <= 9 && y is >= 7 and <= 10 && (x is 6 or 9 || y is 7 or 10))
+                    {
+                        return Shade(66, 62, 62, 0);
+                    }
+
+                    return y % 4 == 3 ? Shade(126, 80, 40, 0) : Shade(194, 138, 76, speckle);
+                }
+
             case BlockCell.TorchFlame:
                 return x is >= 6 and <= 9 && y is >= 6 and <= 9 ? Shade(255, 244, 150, 0) : Shade(255, 168, 40, speckle);
             case BlockCell.StallTop:
@@ -679,6 +733,12 @@ public static class BlockArt
 
         return Clear;
     }
+
+    // The outline of a door's panel (K04): columns 3 and 12 and the rows `top` and `bottom` between them.
+    private static bool PanelEdge(int x, int y, int top, int bottom) => x is >= 3 and <= 12 && y >= top && y <= bottom && (x is 3 or 12 || y == top || y == bottom);
+
+    // A board of a door (K04): upright boards four pixels wide with a dark seam between them.
+    private static (byte R, byte G, byte B, byte A) Plank(int x, uint speckle) => x % 4 == 3 ? Shade(130, 84, 42, 0) : Shade(190, 134, 72, speckle);
 
     private static (byte R, byte G, byte B, byte A) Shade(int r, int g, int b, uint noise)
     {

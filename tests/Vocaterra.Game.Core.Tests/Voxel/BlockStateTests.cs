@@ -21,7 +21,7 @@ public sealed class BlockStateTests
             Assert.False(definition.Tall);
             Assert.False(definition.Gatherable);
             Assert.Equal(Material.Wood, definition.Material);
-            Assert.Equal(id != BlockId.OakLog, definition.Transparent);
+            Assert.False(definition.Transparent); // K04: the mesher culls by cover, so no oak block is "transparent"
         }
     }
 
