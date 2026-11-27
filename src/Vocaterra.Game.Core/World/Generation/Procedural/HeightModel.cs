@@ -297,6 +297,12 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
     /// <param name="x1">The last x.</param>
     public void WarmRow(int z, int x0, int x1) => _network?.WarmRow(z, x0, x1);
 
+    /// <summary>How many landmass reads the drainage network ran to the end (the flood included) (B50: the tests count them with several threads; 0 without a network).</summary>
+    public long LandmassReads => _network?.LandmassReads ?? 0;
+
+    /// <summary>How many land nodes the network's reads hold (B50: 0 when none runs).</summary>
+    public int ClaimedNodes => _network?.ClaimedNodes ?? 0;
+
     /// <summary>The distance between rows for <see cref="WarmRow"/> (0 without a network).</summary>
     public int WarmStep => _network?.WarmStep ?? 0;
 

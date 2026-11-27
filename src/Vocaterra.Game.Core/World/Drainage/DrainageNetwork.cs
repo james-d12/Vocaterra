@@ -83,7 +83,9 @@ internal sealed class DrainageNetwork
     private readonly int _spacing;
     private readonly ConcurrentDictionary<long, DrainageCell> _tiles = new();
     private readonly object _build = new(); // B40: only the publishing of a read landmass's nodes
-    private readonly ConcurrentDictionary<long, object> _reading = new(); // B40: one lock for each node a landmass is read from, so two landmasses are read at once
+    private readonly ConcurrentDictionary<long, Reader> _claims = new(); // B50: the land nodes of the landmasses being read, each held by the reader that found it first (a landmass is read once at a time; the entries go when the read ends)
+    private long _readsFlooded;
+    private long _readsGivenUp;
     private readonly int _jitter16;
     private readonly int _look;
     private readonly int _minRamp16;
@@ -496,23 +498,73 @@ internal sealed class DrainageNetwork
             return;
         }
 
-        // B40: a landmass is read on the lock of the node it is read from, not on one lock for the whole network, so landmasses far apart are read at once by different threads. Two threads that start from different nodes of one landmass
-        // both read it (the reading is a pure function of the land); the first to publish wins and the other finds its own node built and drops its result.
-        lock (_reading.GetOrAdd(NodeKey(i, j), static _ => new object()))
+        // B40: landmasses far apart are read at once by different threads. B50 (the LOD review's finding 6): two threads that start from different nodes of one landmass no longer both read it whole (B40's lock was per start node: up to eight full
+        // reads of one continent with eight workers). A reader claims each land node it finds; one that meets a node another reader holds, and started from the greater node key, stops and waits for that reader to end (waits only go to a smaller
+        // key, so none is circular), then looks again: its node is built by then, or the landmass is read from it (a landmass the node cap cut differently).
+        while ((Volatile.Read(ref cell.Flags[k]) & BuiltFlag) == 0)
         {
-            if ((Volatile.Read(ref cell.Flags[k]) & BuiltFlag) == 0)
+            if (ReadLandmass(i, j, node, cell, k) is not { } blocker)
             {
-                ReadLandmass(i, j, node, cell, k);
+                return;
             }
+
+            blocker.Done.Wait();
         }
+    }
+
+    /// <summary>How many landmass reads ran to the end, the flood included (B50: with several threads it is the number of landmasses, not more; before, each thread that started from another node of one landmass read it whole).</summary>
+    public long LandmassReads => Interlocked.Read(ref _readsFlooded);
+
+    /// <summary>How many landmass reads were given up for another thread's read of the same landmass (B50).</summary>
+    public long LandmassReadsGivenUp => Interlocked.Read(ref _readsGivenUp);
+
+    /// <summary>How many land nodes are claimed by reads that have not ended (B50: zero when no read runs, so the table does not grow).</summary>
+    public int ClaimedNodes => _claims.Count;
+
+    private sealed class Reader(long start)
+    {
+        public long Start { get; } = start;
+
+        public List<long> Claims { get; } = [];
+
+        public ManualResetEventSlim Done { get; } = new();
+
+        // null while the reader looks for the landmass's nodes; itself once it has them all and floods; another reader that took the landmass over from it (a field: it is changed with CompareExchange).
+        public Reader? Winner;
     }
 
     private static long NodeKey(int i, int j) => ((long)j << 32) ^ (uint)i;
 
     // The landmass that holds a node, read whole: the land nodes connected to it (eight neighbours, the excluded places are walls) and the sea nodes and excluded places beside them, flooded from the sea, with the ground that drains through
     // every node counted. The order the nodes are found in does not reach the result: the flood takes its nodes by (level, place).
-    private void ReadLandmass(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex)
+    private Reader? ReadLandmass(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex)
     {
+        var me = new Reader(NodeKey(startI, startJ));
+        try
+        {
+            var blocker = ReadLandmassClaiming(startI, startJ, start, startCell, startIndex, me);
+            if (blocker is not null)
+            {
+                _ = Interlocked.Increment(ref _readsGivenUp);
+            }
+
+            return blocker;
+        }
+        finally
+        {
+            foreach (var claim in me.Claims)
+            {
+                _ = _claims.TryRemove(claim, out _);
+            }
+
+            me.Done.Set();
+        }
+    }
+
+    // The reader that holds a node this one needs and wins it, or null when the landmass was read (or found built).
+    private Reader? ReadLandmassClaiming(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex, Reader me)
+    {
+        Reader? blocker = null;
         var index = new Dictionary<long, int>();
         var ni = new List<int>();
         var nj = new List<int>();
@@ -524,6 +576,29 @@ internal sealed class DrainageNetwork
         int Add(int i, int j, DrainageNode node, byte k)
         {
             var at = ni.Count;
+            if (k == 0 && blocker is null)
+            {
+                var key = NodeKey(i, j);
+                while (!_claims.TryAdd(key, me))
+                {
+                    if (_claims.TryGetValue(key, out var holder))
+                    {
+                        // The holder is still looking for its landmass's nodes and this reader started from a smaller key: this one takes over (the holder stops at its next look); in any other case this one stops and waits for the holder.
+                        if (Volatile.Read(ref holder.Winner) is not null || me.Start >= holder.Start || Interlocked.CompareExchange(ref holder.Winner, me, null) is not null)
+                        {
+                            blocker = holder;
+                        }
+
+                        break;
+                    }
+                }
+
+                if (_claims.TryGetValue(key, out var mine) && ReferenceEquals(mine, me))
+                {
+                    me.Claims.Add(key);
+                }
+            }
+
             index[NodeKey(i, j)] = at;
             ni.Add(i);
             nj.Add(j);
@@ -541,8 +616,14 @@ internal sealed class DrainageNetwork
         const byte Cut = 32;
         var queue = new Queue<int>();
         queue.Enqueue(Add(startI, startJ, start, 0));
-        while (queue.Count > 0)
+        while (queue.Count > 0 && blocker is null)
         {
+            if (Volatile.Read(ref me.Winner) is { } overtaken)
+            {
+                blocker = overtaken; // a reader with a smaller key met this one's claims while this one was still looking
+                break;
+            }
+
             var n = queue.Dequeue();
             for (var d = 0; d < 8; d++)
             {
@@ -574,6 +655,18 @@ internal sealed class DrainageNetwork
             }
         }
 
+        // The point of no return: from here no other reader takes this landmass over, they wait for this one.
+        if (blocker is null && Interlocked.CompareExchange(ref me.Winner, me, null) is { } over && !ReferenceEquals(over, me))
+        {
+            blocker = over;
+        }
+
+        if (blocker is not null)
+        {
+            return blocker;
+        }
+
+        _ = Interlocked.Increment(ref _readsFlooded); // discovered and flooded in full: the cost B50 saves a second reader of the same landmass
         var count = ni.Count;
         var filled = new int[count];
         var parent = new sbyte[count];
@@ -764,11 +857,13 @@ internal sealed class DrainageNetwork
         {
             if ((Volatile.Read(ref startCell.Flags[startIndex]) & BuiltFlag) != 0)
             {
-                return; // another thread published this landmass from another of its nodes while this one was read
+                return null; // another thread published this landmass from another of its nodes while this one was read
             }
 
             Publish(count, ni, nj, kind, seen, area, lake, final, parent, Depth);
         }
+
+        return null;
     }
 
     private void Publish(int count, List<int> ni, List<int> nj, List<byte> kind, bool[] seen, int[] area, bool[] lake, int[] final, sbyte[] parent, Func<int, short> depth)
