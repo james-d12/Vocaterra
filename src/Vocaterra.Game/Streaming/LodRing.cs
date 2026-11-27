@@ -24,6 +24,12 @@ public sealed class LodRing
     // The layers under the lowest layer that meets the ground in the window that are still made: the far view draws a cave only this far under the ground over it, and a cliff face next to a lower column from its foot (that column's own band).
     private const int Margin = 2;
 
+    /// <summary>B50: how many times a footprint is tried before the ring gives it up (the fine tiles over it then stop waiting for it); the pool keeps the first failure.</summary>
+    public const int MaxAttempts = 3;
+
+    /// <summary>B50: the updates (frames) before a failed footprint is planned again; doubled by each further failure, so a footprint that keeps failing is not a busy loop.</summary>
+    public const int RetryAfterUpdates = 30;
+
     private readonly LodWorld _world;
     private readonly ColumnScratchPool _scratch; // B40: the window arrays of the columns the workers make, reused
     private readonly StreamedWorld _streamed;
@@ -36,6 +42,10 @@ public sealed class LodRing
     private readonly ConcurrentQueue<List<(int Sx, int Sz, long Distance)>> _planned = new();
     private readonly Queue<(int Sx, int Sz, long Distance)> _plan = [];
     private (double X, double Z, int Radius) _plannedFor = (double.NaN, 0, 0);
+    private readonly ConcurrentDictionary<long, int> _failures = new(); // B50: how many times a footprint failed
+    private readonly ConcurrentDictionary<long, byte> _givenUp = new(); // B50: footprints that failed MaxAttempts times: not planned again, not awaited
+    private long _updates;
+    private long _retryAt; // B50: the update at which a plan is made again for a footprint that failed (0: none due)
     private int _inFlight;
     private int _planning;
     private long _done;
@@ -85,18 +95,20 @@ public sealed class LodRing
     /// <param name="sz">The footprint's z.</param>
     public bool Awaits(int sx, int sz)
     {
-        var radius = _radius;
-        if (radius <= 0 || double.IsNaN(_eye.X))
+        if (_radius <= 0 || double.IsNaN(_eye.X))
         {
             return false;
         }
 
-        var (ex, ez) = (((sx + 0.5) * LodSection.Size) - _eye.X, ((sz + 0.5) * LodSection.Size) - _eye.Z);
-        return Math.Sqrt((ex * ex) + (ez * ez)) <= radius && !_finished.ContainsKey(KeyOf(sx, sz));
+        // B50 (finding 11): from the place the plan was made for and with its radius, as the plan measures; the eye only before the first plan (every footprint within the radius counts then).
+        var (originX, originZ, radius) = double.IsNaN(_plannedFor.X) ? (_eye.X, _eye.Z, _radius) : _plannedFor;
+        var (ex, ez) = (((sx + 0.5) * LodSection.Size) - originX, ((sz + 0.5) * LodSection.Size) - originZ);
+        var key = KeyOf(sx, sz);
+        return Math.Sqrt((ex * ex) + (ez * ez)) <= radius && !_finished.ContainsKey(key) && !_givenUp.ContainsKey(key);
     }
 
     /// <summary>How many footprints are planned or being made, and a plan that is being made counts as one more (so the ring is not idle before it knows its work).</summary>
-    public int Pending => _plan.Count + Volatile.Read(ref _inFlight) + Volatile.Read(ref _planning) + _planned.Count;
+    public int Pending => _plan.Count + Volatile.Read(ref _inFlight) + Volatile.Read(ref _planning) + _planned.Count + (Volatile.Read(ref _retryAt) != 0 ? 1 : 0);
 
     /// <summary>Whether a plan for the last place asked about has come in (a plan made on a worker comes a frame or more after the ask).</summary>
     public bool HasPlan => !double.IsNaN(_plannedFor.X) && Volatile.Read(ref _planning) == 0 && _planned.IsEmpty;
@@ -126,12 +138,26 @@ public sealed class LodRing
     {
         _eye = (eyeX, eyeZ);
         _radius = radius;
+        _updates++;
         while (_results.TryDequeue(out var result))
         {
             _ = _flying.TryRemove(result.Key, out _);
             if (result.Ok)
             {
                 _finished[result.Key] = 0;
+            }
+            else
+            {
+                // B50 (finding 4): a failed footprint is planned again after a backoff, up to MaxAttempts times, not when the eye next moves 32 blocks (the fine tiles over it waited the whole ring wait for that).
+                var failed = _failures.AddOrUpdate(result.Key, 1, static (_, n) => n + 1);
+                if (failed >= MaxAttempts)
+                {
+                    _givenUp[result.Key] = 0;
+                }
+                else if (Volatile.Read(ref _retryAt) == 0)
+                {
+                    Volatile.Write(ref _retryAt, _updates + ((long)RetryAfterUpdates << (failed - 1)));
+                }
             }
         }
 
@@ -155,9 +181,11 @@ public sealed class LodRing
             return; // B45: the near view is not made yet: no plan, no footprint goes to a worker (the results above are still taken, and the plan of the last place stays as it was)
         }
 
-        if (Volatile.Read(ref _planning) == 0 && (double.IsNaN(_plannedFor.X) || Math.Abs(eyeX - _plannedFor.X) >= LodSection.Size || Math.Abs(eyeZ - _plannedFor.Z) >= LodSection.Size || radius != _plannedFor.Radius))
+        var retryDue = Volatile.Read(ref _retryAt) is var retryAt && retryAt != 0 && _updates >= retryAt;
+        if (Volatile.Read(ref _planning) == 0 && (retryDue || double.IsNaN(_plannedFor.X) || Math.Abs(eyeX - _plannedFor.X) >= LodSection.Size || Math.Abs(eyeZ - _plannedFor.Z) >= LodSection.Size || radius != _plannedFor.Radius))
         {
             _plannedFor = (eyeX, eyeZ, radius);
+            Volatile.Write(ref _retryAt, 0);
             if (_pool.Workers == 0 || !PlanOnWorker)
             {
                 var plan = Plan(eyeX, eyeZ, radius);
@@ -228,7 +256,7 @@ public sealed class LodRing
                 var (ex, ez) = (((sx + 0.5) * LodSection.Size) - eyeX, ((sz + 0.5) * LodSection.Size) - eyeZ);
                 var distance = (long)Math.Sqrt((ex * ex) + (ez * ez));
                 var key = KeyOf(sx, sz);
-                if (distance > radius || _finished.ContainsKey(key) || _flying.ContainsKey(key))
+                if (distance > radius || _finished.ContainsKey(key) || _flying.ContainsKey(key) || _givenUp.ContainsKey(key))
                 {
                     continue;
                 }
