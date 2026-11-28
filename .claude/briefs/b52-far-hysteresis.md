@@ -8,6 +8,7 @@ feature branch `feature/lod-lifecycle` after B49, B50 and B51 merged. Do not cre
 builds and passes its tests, with the prefix `B52: `. Do not push your branch: it stays local and the gate merges it from there. Never push
 or merge feature/lod-lifecycle or main. When you finish, leave the worktree on your branch, clean. Another agent works beside you on B53 (test and allocation clean-up) in another worktree; you should not need to touch the same files. If you must edit `FarView.cs`, keep it small and say what.
 Tests must not read the wall clock or `Stopwatch` (`WallClockRulesTests` fails the suite).
+A test that uses threads waits with a bound (a step count, or a bounded `Wait`), so a hang fails instead of spinning: B50's first gate hung 16 hours on a livelock.
 The machine is shared (the owner may be playing a game, and another session builds): if a heavy command is killed for memory, wait and run
 it again once `free -g` shows 8 GB or more available; do not report with the full run missing unless it fails twice.
 
@@ -57,7 +58,7 @@ Deliverables:
    change; if a scripted-run test's output moves because selection now depends on history, explain why and how you handled it.
 
 Gate (from the worktree root): scripts/limited.sh dotnet build Vocaterra.sln -c Release -warnaserror -m:4 (0 warnings); scripts/test.sh
-full (report the count; B50's gate: @@COUNT@@ passed, 0 failed); scripts/test.sh timing; scripts/limited.sh dotnet format Vocaterra.sln
+full (report the count; B50's gate: 14,027 passed, 0 failed); scripts/test.sh timing; scripts/limited.sh dotnet format Vocaterra.sln
 --verify-no-changes clean; scripts/limited.sh scripts/content.sh validate passes. Do not commit bin/, obj/ or artifacts/. If you change
 anything after the full run, rerun at least the classes you touched and say so.
 
