@@ -20,7 +20,7 @@ public sealed class FarSectionDigestTests
     // The recorded digests: "<world> <place> <part>" to the digest of the part: "near" (the stacks of levels 0 to 2 and the sample grids), "l3" (level 3's stacks) and "far" (levels 4 to 7).
     private static readonly Dictionary<string, string> Expected = new(StringComparer.Ordinal)
     {
-        ["free2026 coast far"] = "86AB852E28279163FF155E5B",
+        ["free2026 coast far"] = "255A096A13DA0F0203518E7D",
         ["free2026 coast l3"] = "D029976930905EBC57A1BE87",
         ["free2026 coast near"] = "2A1621FA08153AC9444418FE",
         ["free2026 forest far"] = "B82FCD96B04584D858FF0E88",
@@ -35,7 +35,7 @@ public sealed class FarSectionDigestTests
         ["free2026 sea far"] = "86AB852E28279163FF155E5B",
         ["free2026 sea l3"] = "319AC7233E75E3B8C6EA8A29",
         ["free2026 sea near"] = "92277DD3163CC5ECD71AF59F",
-        ["free42 coast far"] = "F3CF20092425E27DB7CFA416",
+        ["free42 coast far"] = "7FEA046078718F503720ED10",
         ["free42 coast l3"] = "6A95FB788EFA9F1CD75794FB",
         ["free42 coast near"] = "41D91AB7793BFB93F7B65D40",
         ["free42 forest far"] = "F595996A6A7C72FFE79B34B5",
@@ -81,7 +81,9 @@ public sealed class FarSectionDigestTests
         var failures = new List<string>();
         foreach (var part in new[] { "near", "l3", "far" })
         {
-            var digest = Digest(sampler, cx, cz, part);
+            // The coast's far stacks are made at a shore (B53): its own chunk lies in open sea at the far scale, so its far stacks were the open sea's. Its near and level-3 parts keep the chunk.
+            var (px, pz) = part == "far" && place == "coast" ? FarShore(sampler, cx, cz) : (cx, cz);
+            var digest = Digest(sampler, px, pz, part);
             if (!Expected.TryGetValue($"{name} {part}", out var expected) || expected != digest)
             {
                 failures.Add($"[\"{name} {part}\"] = \"{digest}\",");
@@ -111,6 +113,47 @@ public sealed class FarSectionDigestTests
             _ => OpenSea(sampler),
         };
         return (sampler, cx, cz);
+    }
+
+    // The centre of the nearest level-7 section (4,096 blocks a side, 256 chunk columns) whose area holds land and water, eight by eight samples each: the far stacks made there show a coast.
+    private static (int Cx, int Cz) FarShore(FarTerrainSampler sampler, int cx, int cz)
+    {
+        const int sectionChunks = (1 << (LodSection.Shift + 7)) >> VoxelChunk.Shift;
+        var (sx0, sz0) = (cx >> 8, cz >> 8);
+        for (var ring = 0; ring < 24; ring++)
+        {
+            for (var gz = -ring; gz <= ring; gz++)
+            {
+                for (var gx = -ring; gx <= ring; gx++)
+                {
+                    if (Math.Max(Math.Abs(gx), Math.Abs(gz)) != ring)
+                    {
+                        continue;
+                    }
+
+                    var (sx, sz) = (sx0 + gx, sz0 + gz);
+                    var (x0, z0) = (sx * sectionChunks * VoxelChunk.Size, sz * sectionChunks * VoxelChunk.Size);
+                    var water = 0;
+                    var land = 0;
+                    for (var j = 0; j < 8; j++)
+                    {
+                        for (var i = 0; i < 8; i++)
+                        {
+                            var sample = sampler.At(x0 + 256 + (i * 512), z0 + 256 + (j * 512));
+                            water += sample.IsWater ? 1 : 0;
+                            land += sample.IsWater ? 0 : 1;
+                        }
+                    }
+
+                    if (water >= 8 && land >= 8)
+                    {
+                        return ((sx * sectionChunks) + (sectionChunks / 2), (sz * sectionChunks) + (sectionChunks / 2));
+                    }
+                }
+            }
+        }
+
+        throw new InvalidOperationException("no shore in the far view");
     }
 
     // The nearest chunk column to the origin, in rings of 7, whose centre is open sea.
