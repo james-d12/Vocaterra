@@ -31,6 +31,7 @@ public sealed class TitleScreen
     private bool _pointerMoved;
     private readonly HashSet<string> _reported = [];
     private bool _freshName;
+    private (string? Seed, WorldKind? World, WorldOptions? Terrain)? _newDefaults;
     private WorldEntry? _pendingDelete;
 
     /// <summary>Creates the title screen.</summary>
@@ -362,6 +363,15 @@ public sealed class TitleScreen
         }
     }
 
+    /// <summary>
+    /// Sets what the next New game page opens with, in place of its blank seed, its default type and its default sliders (Q05: <c>--seed</c>, <c>--world</c> and <c>--terrain</c> of a run that opens on the title). The first New page takes them, and pressing Create then
+    /// makes the world they name; later pages open as ever.
+    /// </summary>
+    /// <param name="seed">The seed's text, or <see langword="null"/> to leave it blank.</param>
+    /// <param name="world">The world type, or <see langword="null"/> for the default.</param>
+    /// <param name="terrain">The sliders, or <see langword="null"/> for their defaults.</param>
+    public void SetNewGameDefaults(string? seed, WorldKind? world, WorldOptions? terrain) => _newDefaults = (seed, world, terrain);
+
     private void OpenNew()
     {
         Refresh();
@@ -370,6 +380,25 @@ public sealed class TitleScreen
         _freshName = true;
         Seed.Set(string.Empty);
         ResetTerrain();
+        if (_newDefaults is { } given)
+        {
+            _newDefaults = null;
+            if (given.Seed is not null)
+            {
+                Seed.Set(given.Seed);
+            }
+
+            if (given.World is { } kind)
+            {
+                WorldType = kind;
+            }
+
+            if (given.Terrain is not null)
+            {
+                SetTerrain(given.Terrain);
+            }
+        }
+
         TerrainScroll = 0;
         _dragging = null;
     }

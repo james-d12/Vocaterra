@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Title;
 using Vocaterra.Game.Core.Worlds;
@@ -26,7 +27,7 @@ public sealed class TitleLaunchOptionsTests
         var options = Parse();
 
         Assert.True(options.ShowsTitle);
-        Assert.False(options.HasStartFlag);
+        Assert.False(options.HasAutomationFlag);
         Assert.False(options.Title);
     }
 
@@ -37,26 +38,49 @@ public sealed class TitleLaunchOptionsTests
     [InlineData("--terrain", "mountains=100")]
     [InlineData("--load", "a.save")]
     [InlineData("--save", "a.save")]
-    [InlineData("--session", "2")]
-    [InlineData("--skip-to-session", "2")]
-    [InlineData("--check", "pre")]
     [InlineData("--playtest")]
-    [InlineData("--pregen", "100")]
-    [InlineData("--session-dir", "dir")]
+    [InlineData("--playtest", "--seed", "42", "--no-autosave")]
+    [InlineData("--strict-save")]
     [InlineData("--set-need", "hunger", "50")]
     [InlineData("--needs", "off")]
     [InlineData("--assume-known", "agua")]
-    [InlineData("--strict-save")]
-    [InlineData("--debug-crash-after", "10")]
     [InlineData("--dev", "--lodging")]
     [InlineData("--dev", "--own-plot", "10,20")]
     [InlineData("--dev", "--mark-plot", "10,20")]
-    public void Given_AStartFlag_When_Parsed_Then_NoTitleOpensAndTheRunStartsAsItDid(params string[] args)
+    [InlineData("--seed", "7", "--world", "valley", "--terrain", "mountains=100", "--playtest", "--dev", "--no-autosave", "--quality", "low")]
+    public void Given_APersonFacingFlag_When_Parsed_Then_TheTitleOpens(params string[] args)
     {
         var options = Parse(args);
 
-        Assert.True(options.HasStartFlag, string.Join(' ', args));
+        Assert.True(options.ShowsTitle, string.Join(' ', args));
+        Assert.False(options.HasAutomationFlag, string.Join(' ', args));
+    }
+
+    [Theory]
+    [InlineData("--no-title")]
+    [InlineData("--no-title", "--seed", "42")]
+    [InlineData("--no-title", "--playtest", "--seed", "42")]
+    [InlineData("--session", "2")]
+    [InlineData("--skip-to-session", "2")]
+    [InlineData("--check", "pre")]
+    [InlineData("--pregen", "100")]
+    [InlineData("--session-dir", "dir")]
+    [InlineData("--debug-crash-after", "10")]
+    [InlineData("--playtest", "--check", "recall")]
+    public void Given_AnAutomationFlagOrNoTitle_When_Parsed_Then_NoTitleOpensAndTheRunBuildsItsWorld(params string[] args)
+    {
+        var options = Parse(args);
+
+        Assert.True(options.HasAutomationFlag, string.Join(' ', args));
         Assert.False(options.ShowsTitle, string.Join(' ', args));
+    }
+
+    [Fact]
+    public void Given_NoTitle_When_Parsed_Then_ItIsTheFlagAndTheUsageNamesIt()
+    {
+        Assert.True(Parse("--no-title").NoTitle);
+        Assert.False(Parse().NoTitle);
+        Assert.Contains("--no-title ", LaunchOptions.Usage, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -97,15 +121,15 @@ public sealed class TitleLaunchOptionsTests
     }
 
     [Fact]
-    public void Given_TitleFlags_When_Parsed_Then_TheTitleOpensEvenInAScriptedRunOrWithAStartFlag()
+    public void Given_TitleFlags_When_Parsed_Then_TheTitleOpensEvenInAScriptedRunOrWithAnAutomationFlag()
     {
         var scripted = Parse("--screenshot", "x.png", "--title");
-        var withSeed = Parse("--seed", "5", "--title");
+        var withCheck = Parse("--check", "pre", "--title");
 
         Assert.True(scripted.ShowsTitle);
         Assert.True(scripted.IsScreenshotRun);
-        Assert.True(withSeed.ShowsTitle);
-        Assert.True(withSeed.HasStartFlag);
+        Assert.True(withCheck.ShowsTitle);
+        Assert.True(withCheck.HasAutomationFlag);
         Assert.Null(scripted.TitlePage);
     }
 
@@ -192,7 +216,7 @@ public sealed class TitleLaunchOptionsTests
 
         var stripped = options.WithoutStartFlags();
 
-        Assert.False(stripped.HasStartFlag);
+        Assert.False(stripped.HasAutomationFlag);
         Assert.False(stripped.Title);
         Assert.True(stripped.ShowsTitle);
         Assert.Equal(QualityLevel.Low, stripped.Quality);
@@ -202,6 +226,21 @@ public sealed class TitleLaunchOptionsTests
         Assert.Equal(WorldChoice.Streamed, stripped.World);
         Assert.Null(stripped.LoadPath);
         Assert.Null(stripped.SavePath);
+    }
+
+    [Fact]
+    public void Given_APlaytestThatOpensOnTheTitle_When_TheStartFlagsAreDropped_Then_ThePlaytestStaysForTheWorldThatStarts()
+    {
+        var stripped = Parse("--playtest", "--seed", "42", "--dev").WithoutStartFlags();
+
+        Assert.True(stripped.Playtest);
+        Assert.True(stripped.Dev);
+        Assert.True(stripped.StrictSave);
+        Assert.False(stripped.SeedGiven);
+        Assert.Null(stripped.Check);
+        Assert.Equal(CheckKind.Pre, stripped.WithPlaytestCheck(loadsASave: false).Check);
+        Assert.Equal(CheckKind.Recall, stripped.WithPlaytestCheck(loadsASave: true).Check);
+        Assert.Null(Parse("--seed", "4").WithoutStartFlags().WithPlaytestCheck(loadsASave: false).Check);
     }
 
     [Fact]
