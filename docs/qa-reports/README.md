@@ -60,9 +60,9 @@ triage table below. Confirmed bugs also go into the findings logs ([game plan se
 | QA-2026-11-12-progression-5 | [2026-11-12-progression](2026-11-12-progression.md) | minor, scripts and docs | `r30-no-classes` never takes Luz's oven order (a task since #54); its row is stale | fixed (Y14) |
 | QA-2026-11-16-world-1 | [2026-11-16-world](2026-11-16-world.md) | minor, game | A `--shot` right after `--teleport` shows the view from before the teleport (the orchestrator's reading of `w13/still-a.png`: the camera is still at the start, so the scripted steps go on while B07's hold keeps the body); on the live path a far teleport shows only sky for 3.5 s and the whole world after about 20 s (a respawn far from the camp would do the same) | fixed (B07b) |
 | QA-2026-11-16-world-2 | [2026-11-16-world](2026-11-16-world.md) | minor, game | `--teleport` onto a pool stands the body on its bed, under water | fixed (B07b) |
-| QA-2026-11-28-ui-1 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | The title's first highlighted row differs between identical runs (likely the start pointer's hover) | open (Q04) |
-| QA-2026-11-28-ui-2 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | The Load row's terrain summary is cut at 800 x 600 and 150 percent, and the rest cannot be read | open (Q04) |
-| QA-2026-11-28-ui-3 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | A broken save's message shows the JSON parser's text to the player | open (Q04) |
+| QA-2026-11-28-ui-1 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | The title's first highlighted row differs between identical runs (likely the start pointer's hover) | fixed (Q04) |
+| QA-2026-11-28-ui-2 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | The Load row's terrain summary is cut at 800 x 600 and 150 percent, and the rest cannot be read | fixed (Q04) |
+| QA-2026-11-28-ui-3 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | A broken save's message shows the JSON parser's text to the player | fixed (Q04) |
 
 ## Layout of a QA pass report
 

@@ -356,6 +356,13 @@ works out how many rows fit (`TerrainCapacity`; the rest scroll) and a hint of t
 in the Esc menu's slider look. `Program.StartFromTitle` gives a new world's terrain to `WorldStart` as `--terrain` text
 (`TerrainChoices.Format`).
 
+**The title's fixes and scripted steps (Q04).** `TitleScreen` takes the pointer only after it moves (reset on each page), exposes
+`TerrainEnabled` (false for Valley), `Press(TitleAction)` and `SelectWorld(index)`. `LoadDetail` picks the cut text of the chosen row for
+the Load page's detail box (`TitleLayout.DetailLines` = 4). `SaveException.Detail` and `WorldEntry.ProblemDetail` keep the parser's text
+apart from the plain message. `NoPointerInput` hides the mouse from a scripted title. Scripted title steps are `ScriptStepKind.Title` and
+`MainMenu`; `LaunchOptions.SegmentEnd` and `ForWorldAt` split the script, `AppGame` runs the title's steps one a frame and gives each world
+its own segment (`Program.StartFromTitle` takes it).
+
 ## Terrain options per world (Q02)
 
 `game/world-options.json` holds the New game page's sliders as rows (id, label, min, max, step, default, optional hint, unit and labels,

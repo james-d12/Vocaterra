@@ -3338,3 +3338,9 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   the settings file and start flags behave as documented. Not covered, because a scripted run cannot press the title's buttons: Create,
   Load, Delete, and the Esc menu's Main menu round trip in a real run (only unit tests cover the in-process teardown). Q04 adds scripted
   title actions for that.
+- **Q04, the title's fixes (2026-11-28, on `feature/main-menu`).** With scripted title steps the round trip ran for real for the first
+  time: a world created from the title with changed terrain, a block placed, Main menu, Load (the world digest equal to the save's, the
+  terrain reapplied, the block there), a second world, Delete; no crash, stale state or leaked threads, peak 1.5 GB. Q04's gate had one
+  FLAKY test outside the series, `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread`
+  (an allocation count on the game thread; it passed alone, `.claude/gate-logs/flaky-*` of 2026-11-28). Left: at 800 x 600 and 150
+  percent the New page's hint's second line sits partly under the buttons; the greyed Valley sliders are only a little dimmer.

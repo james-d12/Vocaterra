@@ -19,6 +19,16 @@ edited from the title's and the Esc menu's settings pages; launch flags still ov
 writes no settings file unless `--settings-file` is given. The Esc menu's "Main menu" saves, closes the world and returns to the title.
 Session logs stay under `sessions/`. Saves are version 12 (no `settings`, optional `terrain`); older saves are refused.
 
+**The title's fixes and scripted steps (Q04).** The title opens on Load game when worlds exist, else on New game; hover counts only after
+the mouse moves, and a scripted run ignores the pointer, so identical runs give identical pictures. The Load page has a box under the
+list: a refusal, wrapped, or the whole text of the chosen world's cut row. A save that cannot be parsed reads "This save cannot be read:
+the file is damaged or is not a Vocaterra save."; the parser's text goes to the console (and a `detail:` line after the message for
+`--load`). For a Valley world the terrain sliders are greyed and skipped, with a one-line note; their values are kept for Streamed.
+Scripted title steps in a `--screenshot` run: `--title-do new|load-game|create|type|defaults|load|delete|confirm|keep|back`,
+`--title-select <n>` (a world on the Load page, 0 the newest, or a slider on the New page) and `--main-menu` (the Esc menu's Main menu).
+`create` and `load` start a world, whose steps follow up to its `--main-menu`, then title steps again; a script that begins with
+`--title-do` opens on the title; the order is checked when the options are read.
+
 **Terrain sliders on the New game page (Q03).** Under the world type the page shows one slider per row of
 `content/game-v1/game/world-options.json`, in the file's order: the label, the value (with its unit, or the stop's label, for example
 "Wide seas"), the focused slider's hint with its default, and a tick on the track where the default is. Mouse: click or drag on a track.
