@@ -3333,3 +3333,16 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   buckets drawn only beside a different level would close it (proposed, not planned). A wider `InnerRadius` for small zones broke B42's rule
   and was reverted. The agent's "floating pale slabs" in its pictures are the cloud layer seen from a mountain top (PR #79), not a bug.
   `FarViewFlightTests` took 160 s in this gate against 95 s in B49's (B50's agent was building at the same time).
+- **B50, far scheduling (2026-11-28, on `feature/lod-lifecycle`).** Report `.claude/briefs/b50-report.md`. The first gate (2026-11-27
+  21:23) hung about 16 hours in `Vocaterra.Game.Core.Tests`: `DrainageNetwork`'s new lock-free landmass claims livelocked (a reader yielded
+  to a holder it had itself taken over, and the holder yielded back; the agent's simulation found a second livelock and a
+  `CompareExchange` slip). Fixed by `LandmassClaims` under one lock, tested by a bounded single-thread simulation (3,000 seeds for 2, 3 and
+  5 readers). Lessons: a test of a thread protocol needs a bounded wait or step count so a hang fails instead of spinning; the merge gate
+  has no hang timeout (the orchestrator wrapped this gate in `timeout 3h`; `--blame-hang-timeout` in `merge-gate.sh` is proposed). Gated
+  at `a2656de9`: 14,027 passed, 0 failed, 9 skipped; timing 23. Test time warning 824 s to 1,197 s (`FarViewLifecycleTests` 160 to 278 s,
+  `ProceduralChunkSourceOrderTests` 128 to 227 s; another session's tests shared the machine). Spot-check A/B against the pre-B50 build on
+  a quiet machine (seed 7917, High, far detail 200, view distance 576, 8 workers, `--no-settle`, cold store, two rounds): far coverage
+  27 / 26 s against 35 / 21 s, tile build time 531 / 432 s against 548 / 457 s, frame p99 equal; the longest tile build doubled (1.6 s
+  against 0.7 to 0.8 s), probably a tile reading its landmass itself now the warm-up runs last. A scripted `--teleport x,z` in the streamed
+  world prints "no ground to stand on there" after a `--wait` (B49's and B50's spot-checks, seeds 7917 at 1500,1500 and 3000,3000): not
+  investigated.
