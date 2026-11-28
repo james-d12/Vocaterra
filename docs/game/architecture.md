@@ -513,6 +513,16 @@ inside the cell (the top of a bottom slab) and the neighbour when it is on the c
 **Items (K05).** The seven oak pieces are data-only rows of `items.json` (ids 123 to 129, no `ItemId` members), crafted at the `mesa`
 from `madera`; their icons are UI-only atlas cells drawn by `BlockArtBuilding`.
 
+**Drawing (K04).** `ChunkMesher` gives the stairs, slab, fence, gate, door and trapdoor the kind `Shaped`: each is drawn as the boxes of
+its `BlockShapes` shape, every box face cropped from the block's picture to the face's extent (half a face shows half the picture), the
+faces two boxes share left out, and a face on the cell's boundary hidden only by a neighbour whose cover toward it is `Full`. A cube's face
+against a shaped block is hidden on the same rule, never behind a half block's open side. The log is a cube with an axis: cut ends on the
+two faces the axis runs through, the bark turned a quarter on its side faces. The mesher copies the state bytes into its neighbourhood only
+when the source holds any (`HasStates`), so a world without them pays nothing; its body rules call `BodyCollision`. `SkyExposure` lets a
+closed trapdoor shut out the sky and an open one or a door not. The far view (`FarTileMesher`) draws slabs and stairs as planks, the log as
+a trunk, and leaves out the thin pieces. The oak art cells come after every existing atlas cell (none moved; 19 colour rows).
+`DeveloperEdits` writes a block and state for developer options only (no land, reach or bag checks); `--showcase building[@x,z]` uses it.
+
 ## Needs (N01)
 
 The player's hunger, thirst, sleep, health and stamina (adaptation design section 9, D-game-24). Engine-free, in `Vocaterra.Game.Core`:

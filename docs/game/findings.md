@@ -3325,3 +3325,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
 - **New nouns joined the A1 list (2026-11-28, K05).** `tronco`, `losa`, `valla`, `portón` and `trampilla` are in neither of the core's
   lists, so K05 appended them to `cefr/a1.txt` with a "provisional until the language review (D-game-12)" note, as the stake's `estaca` was
   (Y10); `escalera` was already in `a2.txt`. The scene's fence block is now named `valla`.
+- **A screenshot run that never exits (2026-11-28, K04).** Two of K04's far-view shots (`--far-view 2048` and `1024` with `--showcase`,
+  `--frames 240`, `--screenshot`) kept their game window open for 11 and 14 hours, holding two of limited.sh's three slots, so every other
+  heavy command on the machine queued behind them until the owner killed them. Not reproduced or fixed: a scripted run should end once its
+  shot is saved, and limited.sh has no time limit. A later milestone should find why the far view kept the run open and give
+  scripted runs a deadline.
+- **The suite's time grew 33 percent at K04's gate (2026-11-28).** 836 s to 1,112 s, mostly `ProceduralChunkSourceOrderTests` (120 s to
+  249 s) and `FarViewFlightTests` (127 s to 249 s), neither of which K04 changed. Another session's gate ran beside it; watch the next
+  gate's numbers before acting.
