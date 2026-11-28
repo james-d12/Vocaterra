@@ -54,14 +54,14 @@ public sealed class BakedLightGoldenTests
         Assert.Equal(Expected, actual);
     }
 
-    // Re-recorded by I08a: the hash covers each vertex's V, which is the atlas row over the atlas height, and the gear icons grew the colour rows from 15 to 17 (the atlas from 480 to 544 texels high); K05 grew them to 18 (576 texels) for the oak icons. V is the one input of the hash that depends on the atlas size; the positions, the colours and U do not.
+    // Re-recorded by I08a: the hash covers each vertex's V, which is the atlas row over the atlas height, and the gear icons grew the colour rows from 15 to 17 (the atlas from 480 to 544 texels high); K05 grew them to 18 (576 texels) for the oak icons and K04 to 19 (608 texels) for the oak door and trapdoor cells. V is the one input of the hash that depends on the atlas size; the positions, the colours and U do not.
     private static readonly string[] Expected =
     [
-        "Day: 6628441AE3E708C7",
-        "Dusk: 93A48CB9F2F2437E",
-        "Night: 4CF015984CA387A3",
-        "Dawn: 187E00FF9BF2B2A7",
-        "Cave: C75C59FD75B17EF9",
-        "NoAo: 93A48CB9F2F2437E",
+        "Day: DABA7F89DC43116B",
+        "Dusk: 20BB7759C30797DF",
+        "Night: 4B99A20CB49FC815",
+        "Dawn: 139BCB0E9927B251",
+        "Cave: 80B92AD1F4D389D5",
+        "NoAo: 20BB7759C30797DF",
     ];
 }

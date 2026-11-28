@@ -309,6 +309,31 @@ public static class FarTileMesher
     public static Color TopColour(BlockId block, (float R, float G, float B) light, int sky = 15, UInt128 greyKinds = default) =>
         Pack(Rgb(block, false, greyKinds), light, SkyShade(sky) * NoiseGain);
 
+    // K04: what the far view draws of the oak blocks. Slabs and stairs are full blocks in the planks colour, the log is a trunk, and the fence, the gate, the door and the trapdoor are too thin to see from afar and are left out (air).
+    private static readonly BlockId[] FarKinds = BuildFarKinds();
+
+    private static BlockId[] BuildFarKinds()
+    {
+        var kinds = new BlockId[BlockKinds.Capacity];
+        for (var i = 0; i < kinds.Length; i++)
+        {
+            kinds[i] = (BlockId)i;
+        }
+
+        kinds[(int)BlockId.OakLog] = BlockId.Trunk;
+        kinds[(int)BlockId.OakSlab] = BlockId.Planks;
+        kinds[(int)BlockId.OakStairs] = BlockId.Planks;
+        kinds[(int)BlockId.OakFence] = BlockId.Air;
+        kinds[(int)BlockId.OakFenceGate] = BlockId.Air;
+        kinds[(int)BlockId.OakDoor] = BlockId.Air;
+        kinds[(int)BlockId.OakTrapdoor] = BlockId.Air;
+        return kinds;
+    }
+
+    /// <summary>The kind the far view draws in place of a block (K04): the oak blocks' stand-ins, every other kind as it is.</summary>
+    /// <param name="block">The block.</param>
+    public static BlockId FarKind(BlockId block) => (uint)(int)block < (uint)FarKinds.Length ? FarKinds[(int)block] : block;
+
     // ---- the volume: a stack of sections as one array of voxels
 
     private sealed class Volume
@@ -341,8 +366,9 @@ public static class FarTileMesher
                 var offset = s * LodSection.Volume;
                 if (section.IsUniform)
                 {
-                    Array.Fill(Blocks, section.FillBlock, offset, LodSection.Volume);
-                    if (section.FillBlock != BlockId.Air)
+                    var fill = FarKind(section.FillBlock);
+                    Array.Fill(Blocks, fill, offset, LodSection.Volume);
+                    if (fill != BlockId.Air)
                     {
                         Top = Math.Max(Top, ((s + 1) * LodSection.Size) - 1);
                         Bottom = Math.Min(Bottom, s * LodSection.Size);
@@ -354,7 +380,7 @@ public static class FarTileMesher
 
                 for (var i = 0; i < LodSection.Volume; i++)
                 {
-                    var block = section.BlockAt(i);
+                    var block = FarKind(section.BlockAt(i));
                     Blocks[offset + i] = block;
                     Light[offset + i] = section.LightAt(i);
                     if (block != BlockId.Air)
@@ -406,7 +432,7 @@ public static class FarTileMesher
                         for (var k = 0; k < LodSection.Size; k++)
                         {
                             var (x, z) = side switch { 0 => (0, k), 1 => (LodSection.Size - 1, k), 2 => (k, 0), _ => (k, LodSection.Size - 1) };
-                            var block = section.BlockAt(LodSection.Index(x, y, z));
+                            var block = FarKind(section.BlockAt(LodSection.Index(x, y, z)));
                             blocks[(row * LodSection.Size) + k] = block;
                             if (block != BlockId.Air && block != BlockId.Water && !BlockDefinition.IsLeaves(block) && !BlockDefinition.IsTrunk(block))
                             {

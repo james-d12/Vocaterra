@@ -219,6 +219,7 @@ public sealed class VoxelGame : Microsoft.Xna.Framework.Game
         ApplyFly(); // the fly cheat and its speed (the settings' Cheats group)
         _sim.BreakAll = _settings.BreakAll; // the break-all cheat: the gather button breaks any block but bedrock and the liquids
         HoldTheClock(options);
+        PlaceShowcase(options, scene);
         (_sound, _soundOutput, _soundLog) = SoundBootstrap.Create(options, session, _settings.Volumes, layout, scene.Places);
         _isSolid = (x, y, z) => _sim.Grid.IsSolid(x, y, z);
         // The book's speaker buttons (S20b): a row plays the recording the speech folder has for it (the files are read once, here).
@@ -553,6 +554,19 @@ public sealed class VoxelGame : Microsoft.Xna.Framework.Game
     }
 
     // Closes the dialogue, the book, the inventory and the crafting panel, whichever is open (the playtest's post-check takes the screen, S12).
+    // The developer's showcase (K04, --showcase building): the oak pieces written through the grid before the first frame, from the given column or a few blocks east of the spawn.
+    private void PlaceShowcase(LaunchOptions options, Scene scene)
+    {
+        if (options.Showcase != BuildingShowcase.Name)
+        {
+            return;
+        }
+
+        var (x, z) = options.ShowcaseAt ?? (scene.Spawn.Feet.X + 6, scene.Spawn.Feet.Z - 12);
+        var floor = BuildingShowcase.Place(_sim.Grid, _sim.Grid.HighestBlock, x, z);
+        Console.WriteLine($"showcase: {BuildingShowcase.Name}, the row starts at {x},{floor + 1},{z} and runs {BuildingShowcase.Width} blocks east");
+    }
+
     // The held clock of the launch options (E02): --time holds the day clock at an hour, and --dusk, with no --time, at the dusk hour, so a screenshot run shows the hour it names. The clock's
     // held hour is part of the simulation's state (E01): a save written during such a run keeps it.
     private void HoldTheClock(LaunchOptions options)
