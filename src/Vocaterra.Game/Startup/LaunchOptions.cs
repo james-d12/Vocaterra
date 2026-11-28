@@ -151,6 +151,7 @@ public sealed record LaunchOptions
         + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply (Q01)\n"
         + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
         + "  --title-name <text>     with --title: type this world name on the New game page, and --title-seed <text> this seed (scripted pictures of a refusal or a typed seed; Q01)\n"
+        + "  --title-terrain <id>=<n>,...  with --title: set the terrain sliders of the New game page (the ids and grids are the bundle's game/world-options.json, as --terrain's; a scripted picture of the page with the sliders moved; it is not a start flag, Q03)\n"
         + "  --saves-dir <dir>       the folder of the worlds, one folder each with its save and world.json (default: ~/.local/share/vocaterra/saves, or VOCATERRA_SAVES_DIR; Q01)\n"
         + "  --settings-file <file>  the one settings file the title's and the menu's settings pages keep the player's settings in (default: ~/.local/share/vocaterra/settings.json, or VOCATERRA_SETTINGS_FILE; a scripted run\n"
         + "                          reads and writes none unless it is given one, so its pictures are the same on every machine; Q01)\n"
@@ -235,6 +236,9 @@ public sealed record LaunchOptions
     /// <summary>The text <c>--title-seed</c> types in the New game page's seed field, or <see langword="null"/> (Q01).</summary>
     public string? TitleSeed { get; init; }
 
+    /// <summary>The text of <c>--title-terrain</c> (Q03): the terrain sliders the New game page is opened with, <c>id=value,id=value</c>, or <see langword="null"/> for the defaults. <see cref="CheckTitleTerrain"/> reads it against the bundle's options.</summary>
+    public string? TitleTerrain { get; init; }
+
     /// <summary>The folder of the worlds from <c>--saves-dir</c>, or <see langword="null"/> for the default (<see cref="UserFolders.Saves"/>; Q01).</summary>
     public string? SavesDir { get; init; }
 
@@ -281,17 +285,30 @@ public sealed record LaunchOptions
     /// <returns>Whether <c>--terrain</c> is absent or names options of the bundle on their grids.</returns>
     public bool CheckTerrain(Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error)
     {
+        return CheckTerrainText("--terrain", Terrain, table, out options, out error);
+    }
+
+    /// <summary>Reads <c>--title-terrain</c> against the bundle's terrain options as <see cref="CheckTerrain"/> reads <c>--terrain</c> (Q03).</summary>
+    /// <param name="table">The bundle's terrain options (<c>game/world-options.json</c>).</param>
+    /// <param name="options">The options <c>--title-terrain</c> asked for, or <see langword="null"/> when it was not given.</param>
+    /// <param name="error">The message for the first id or value that is refused, or empty.</param>
+    /// <returns>Whether <c>--title-terrain</c> is absent or names options of the bundle on their grids.</returns>
+    public bool CheckTitleTerrain(Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error) =>
+        CheckTerrainText("--title-terrain", TitleTerrain, table, out options, out error);
+
+    private static bool CheckTerrainText(string flag, string? text, Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error)
+    {
         ArgumentNullException.ThrowIfNull(table);
         options = null;
         error = string.Empty;
-        if (Terrain is null)
+        if (text is null)
         {
             return true;
         }
 
-        if (!table.TryParse(Terrain, out var parsed, out var problem))
+        if (!table.TryParse(text, out var parsed, out var problem))
         {
-            error = $"--terrain: {problem}";
+            error = $"{flag}: {problem}";
             return false;
         }
 
@@ -648,6 +665,7 @@ public sealed record LaunchOptions
         TitlePage = null,
         TitleName = null,
         TitleSeed = null,
+        TitleTerrain = null,
         WorldFolder = null,
     };
 
@@ -927,7 +945,7 @@ public sealed record LaunchOptions
                 or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-name" or "--title-seed" or "--saves-dir" or "--settings-file"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1182,6 +1200,15 @@ public sealed record LaunchOptions
                     break;
                 case "--title-seed":
                     result = result with { Title = true, TitleSeed = value };
+                    break;
+                case "--title-terrain":
+                    if (TerrainChoices.SyntaxProblem(value) is { } titleTerrainProblem)
+                    {
+                        error = $"--title-terrain needs <id>=<value>,<id>=<value> with whole-number values (the ids are the bundle's game/world-options.json): {titleTerrainProblem}";
+                        return false;
+                    }
+
+                    result = result with { Title = true, TitleTerrain = value };
                     break;
                 case "--saves-dir":
                     if (value.Length == 0)

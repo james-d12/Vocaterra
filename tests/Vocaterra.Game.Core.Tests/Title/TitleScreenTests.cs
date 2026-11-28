@@ -28,6 +28,18 @@ public sealed class TitleScreenTests : IDisposable
 
         public int? SlotAt(TitlePage page, int loadScroll, int worldCount, int x, int y) => Slot(page, loadScroll, worldCount, x, y);
 
+        public int TerrainCapacity(int rowCount) => TerrainShown ?? rowCount;
+
+        public int? TerrainShown { get; set; }
+
+        public Func<int, int, int?> TerrainRow { get; set; } = static (_, _) => null;
+
+        public int? TerrainRowAt(int rowCount, int terrainScroll, int x, int y) => TerrainRow(x, y) is { } row && row < rowCount ? row : null;
+
+        public bool OnTerrainTrack(int rowCount, int terrainScroll, int row, int x) => x >= 100 && x <= 200;
+
+        public double TerrainFraction(int rowCount, int terrainScroll, int row, int x) => Math.Clamp((x - 100) / 100.0, 0, 1);
+
         public int SettingsCapacity => 8;
 
         public int ControlsMaxScroll => 0;
@@ -210,7 +222,7 @@ public sealed class TitleScreenTests : IDisposable
 
     private static void Walk(TitleScreen title, int slot)
     {
-        for (var i = 0; i < TitleSlot.NewCount && title.Selected != slot; i++)
+        for (var i = 0; i < title.NewOrder.Count && title.Selected != slot; i++)
         {
             Keys(title, GameKey.Down);
         }
@@ -315,7 +327,7 @@ public sealed class TitleScreenTests : IDisposable
         title.Start(TitlePage.New);
         var seen = new List<int> { title.Selected };
 
-        for (var i = 0; i < TitleSlot.NewCount; i++)
+        for (var i = 0; i < title.NewOrder.Count; i++)
         {
             Keys(title, GameKey.Tab);
             seen.Add(title.Selected);

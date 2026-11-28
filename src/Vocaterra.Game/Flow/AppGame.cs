@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Title;
+using Vocaterra.Game.Core.World.Options;
 using Vocaterra.Game.Core.Worlds;
 using Vocaterra.Game.Diagnostics;
 using Vocaterra.Game.Graphics;
@@ -40,6 +41,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private readonly string? _settingsPath;
     private readonly Func<SaveSettings?> _readSettings;
     private readonly Func<ulong> _randomSeed;
+    private readonly TerrainOptionData _terrainOptions;
     private readonly Func<TitleChoice, WorldAttempt>? _startWorld;
     private readonly Action<VoxelGame> _worldStarted;
     private readonly Action<VoxelGame> _worldEnded;
@@ -77,7 +79,8 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     /// <param name="worldStarted">Told when a world has started (the crash handler is given it).</param>
     /// <param name="worldEnded">Told when a world has ended, after it was closed (the program touches the world's last-played time).</param>
     /// <param name="notice">A line the title shows on its first page, or <see langword="null"/>.</param>
-    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice)
+    /// <param name="terrainOptions">The bundle's terrain options, one slider each on the New game page (Q03).</param>
+    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(ui);
@@ -90,6 +93,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         _settingsPath = settingsPath;
         _readSettings = readSettings;
         _randomSeed = randomSeed;
+        _terrainOptions = terrainOptions;
         _initial = initial;
         _startWorld = startWorld;
         _worldStarted = worldStarted;
@@ -161,6 +165,11 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
             if (_options.TitleName is not null || _options.TitleSeed is not null)
             {
                 _title.Prefill(_options.TitleName, _options.TitleSeed);
+            }
+
+            if (_options.CheckTitleTerrain(_terrainOptions, out var titleTerrain, out _) && titleTerrain is not null)
+            {
+                _title.SetTerrain(titleTerrain); // a scripted picture of the New game page with its sliders moved (Q03)
             }
         }
 
@@ -271,10 +280,10 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         _persistence?.Close();
         var canvas = new UiCanvas(settings.TextPercent, () => (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         var devices = new InputDevices(canvas);
-        var metrics = new TitleMetrics(() => (canvas.Width, canvas.Height));
+        var metrics = new TitleMetrics(() => (canvas.Width, canvas.Height), () => _terrainOptions.Options.Count);
         var rows = MenuRows.Settings(settings, null); // the testing section needs a world
         var menu = new MenuScreen(rows, new MenuMetrics(() => (canvas.Width, canvas.Height), () => rows, static _ => []), static () => { });
-        var title = new TitleScreen(_store, metrics, menu, _randomSeed, number => _ui.Ui("titleDefaultName", ("n", number.ToString(CultureInfo.InvariantCulture))));
+        var title = new TitleScreen(_store, metrics, menu, _randomSeed, number => _ui.Ui("titleDefaultName", ("n", number.ToString(CultureInfo.InvariantCulture))), _terrainOptions);
         settings.Changed += id => ApplyTitleSetting(settings, canvas, id);
         _persistence = _settingsPath is null ? null : new SettingsPersistence(_settingsPath, settings, static () => (long)MonotonicClock.Milliseconds(), Console.WriteLine);
         return (title, canvas, devices);

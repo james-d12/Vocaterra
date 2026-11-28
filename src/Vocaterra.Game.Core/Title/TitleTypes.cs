@@ -23,7 +23,7 @@ public enum TitlePage
 
 /// <summary>
 /// What a point of the title screen's pages is, in numbers the page and its layout agree on. Slots are per page; the negative ones are the same on every page that has them. The New page's slots
-/// are in the order the keyboard walks them: Q03 adds the terrain options' rows between <see cref="WorldType"/> and <see cref="Create"/>.
+/// are in the order the keyboard walks them (<see cref="TitleScreen.NewOrder"/>): the terrain options' sliders (Q03, <see cref="Terrain"/>) come between <see cref="WorldType"/> and the Defaults, Create and Back buttons.
 /// </summary>
 public static class TitleSlot
 {
@@ -69,8 +69,19 @@ public static class TitleSlot
     /// <summary>The New page's Back button as the keyboard reaches it.</summary>
     public const int NewBack = 5;
 
-    /// <summary>How many things the keyboard walks on the New page.</summary>
-    public const int NewCount = 6;
+    /// <summary>The New page's Defaults button (Q03: it puts every terrain slider back to its default).</summary>
+    public const int Defaults = 6;
+
+    /// <summary>The slot of the first terrain slider (Q03); the slider of row N is <c>TerrainFirst + N</c>.</summary>
+    public const int TerrainFirst = 100;
+
+    /// <summary>The slot of the terrain slider of a row of <c>game/world-options.json</c> (Q03).</summary>
+    /// <param name="row">The row's place from 0.</param>
+    public static int Terrain(int row) => TerrainFirst + row;
+
+    /// <summary>Whether a slot is a terrain slider (Q03).</summary>
+    /// <param name="slot">The slot.</param>
+    public static bool IsTerrain(int slot) => slot >= TerrainFirst;
 
     /// <summary>The confirmation's Delete button.</summary>
     public const int ConfirmDelete = 0;
@@ -92,6 +103,31 @@ public interface ITitleMetrics
     /// <param name="x">The canvas x.</param>
     /// <param name="y">The canvas y.</param>
     int? SlotAt(TitlePage page, int loadScroll, int worldCount, int x, int y);
+
+    /// <summary>How many terrain sliders the New page shows at once when it has <paramref name="rowCount"/> (the rest scroll, Q03).</summary>
+    /// <param name="rowCount">How many terrain options there are.</param>
+    int TerrainCapacity(int rowCount);
+
+    /// <summary>Which terrain option's row is under a point of the New page, or <see langword="null"/> (Q03).</summary>
+    /// <param name="rowCount">How many terrain options there are.</param>
+    /// <param name="terrainScroll">The first option shown.</param>
+    /// <param name="x">The canvas x.</param>
+    /// <param name="y">The canvas y.</param>
+    int? TerrainRowAt(int rowCount, int terrainScroll, int x, int y);
+
+    /// <summary>Whether a point's x is on the track of a terrain option's slider (Q03).</summary>
+    /// <param name="rowCount">How many terrain options there are.</param>
+    /// <param name="terrainScroll">The first option shown.</param>
+    /// <param name="row">The option's place from 0.</param>
+    /// <param name="x">The canvas x.</param>
+    bool OnTerrainTrack(int rowCount, int terrainScroll, int row, int x);
+
+    /// <summary>How far along a terrain slider's track a point's x is, 0 to 1 (Q03).</summary>
+    /// <param name="rowCount">How many terrain options there are.</param>
+    /// <param name="terrainScroll">The first option shown.</param>
+    /// <param name="row">The option's place from 0.</param>
+    /// <param name="x">The canvas x.</param>
+    double TerrainFraction(int rowCount, int terrainScroll, int row, int x);
 }
 
 /// <summary>What the player chose on the title screen.</summary>
@@ -136,7 +172,7 @@ public static class TitleText
     [
         "titleName", "titleMaking", "titleDefaultName", "titleNew", "titleLoad", "titleSettings", "titleQuit", "titleHint", "titleNewHint", "titleLoadHint", "titleConfirmHint",
         "titleNewHeading", "titleLoadHeading", "titleDeleteHeading", "titleNameLabel", "titleSeedLabel", "titleSeedRandom", "titleSeedBlank", "titleTypeLabel",
-        "titleTypeStreamed", "titleTypeValley", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
+        "titleTypeStreamed", "titleTypeValley", "titleTerrainHeading", "titleTerrainIntro", "titleTerrainDefaults", "titleTerrainDefaultIs", "titleTerrainDefaultTerrain", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
         "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
     ];
 }
