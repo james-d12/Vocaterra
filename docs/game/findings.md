@@ -3385,3 +3385,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   silently from the next row on a bad origin (now throws); coast far equalled sea far (now made at a shore; two digests re-recorded, one per
   world). Left: the scope's column tables (six slots a sample), finding 12's draw calls, `Assemble` allocations and `ColumnBandCache`, the
   coarse levels' assumption `latticeBlocks` = 4.
+- **B52, hysteresis for far LOD (2026-11-28, on `feature/lod-lifecycle`).** Report `.claude/briefs/b52-report.md`. Gated at `9ed4eec5`:
+  14,426 passed, 0 failed, 9 skipped; timing 23; test time warning 1,015 s to 1,189 s (a building agent shared the machine). A swing of
+  2 blocks inside the band over 919 centres: 68,992 splits and merges on the old rule, 0 now; tile builds on the flight out and back
+  114 to 91. `FarViewFlightTests`' fast-eye oracle recomputed leaves without history and had to chain the previous choice as the view does
+  (it still asserts no sky under every chosen leaf). Spot-check (seed 7917, High, far detail 200, view distance 576, 8 workers, cold store,
+  load 13 from B56's tests): 0 failed tiles, 0 uncovered at the end, no errors, a clean picture; timings not comparable under that load.
+  The agent's first full run had a `HeightModelTests` coast-fade failure that passed alone (59 s at load 16; Game.Core untouched): a
+  slow-machine sensitivity to watch.
