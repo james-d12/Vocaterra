@@ -59,7 +59,9 @@ public enum TitleAction
 public static class TitleActions
 {
     /// <summary>The names, as <c>--title-do</c> writes them.</summary>
-    public const string Names = "new, load-game, create, type, defaults, load, delete, confirm, keep or back";
+    public static string Names => string.Join(", ", Words[..^1]) + " or " + Words[^1];
+
+    private static readonly string[] Words = ["new", "load-game", "create", "type", "defaults", "load", "delete", "confirm", "keep", "back"];
 
     /// <summary>The prefix of a <see cref="Scripted.ScriptStepKind.Title"/> step's value that chooses a world of the Load list (<c>select:2</c>).</summary>
     public const string SelectPrefix = "select:";
