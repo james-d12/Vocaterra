@@ -28,6 +28,8 @@ public sealed class TitleScreen
     private IReadOnlyList<WorldEntry> _worlds = [];
     private IReadOnlyList<string> _names = [];
     private (int X, int Y)? _lastPointer;
+    private bool _pointerMoved;
+    private readonly HashSet<string> _reported = [];
     private bool _freshName;
     private WorldEntry? _pendingDelete;
 
@@ -54,6 +56,9 @@ public sealed class TitleScreen
         _terrainValues = [.. _terrain.Options.Select(static o => o.Default)];
         Refresh();
     }
+
+    /// <summary>Where the screen writes what is for the console and not for the page (a save's parser message), or <see langword="null"/> for nowhere.</summary>
+    public Action<string>? Diagnostics { get; set; }
 
     /// <summary>The page shown.</summary>
     public TitlePage Page { get; private set; }
@@ -96,6 +101,12 @@ public sealed class TitleScreen
     /// <param name="row">The row's place from 0.</param>
     public bool IsTerrainChanged(int row) => _terrainValues[row] != _terrain.Options[row].Default;
 
+    /// <summary>
+    /// Whether the terrain sliders do anything for the world type chosen: they shape the Streamed (tall) world only, so a Valley world greys the group, the keyboard skips it, a click on it does nothing and Create writes no terrain for it.
+    /// The values the player set are kept, and come back when the type is Streamed again.
+    /// </summary>
+    public bool TerrainEnabled => WorldType == WorldKind.Streamed;
+
     /// <summary>Whether any terrain slider is off its default.</summary>
     public bool AnyTerrainChanged => Enumerable.Range(0, _terrainValues.Length).Any(IsTerrainChanged);
 
@@ -110,16 +121,19 @@ public sealed class TitleScreen
         return TerrainSummary.Of(_terrain, world.Meta?.Terrain);
     }
 
-    /// <summary>The slots the keyboard walks on the New page, in order: the fields, the world type, the terrain sliders (when there are any), then Defaults, Create and Back.</summary>
+    /// <summary>The slots the keyboard walks on the New page, in order: the fields, the world type, the terrain sliders (when there are any and the world type uses them, <see cref="TerrainEnabled"/>), then Defaults, Create and Back.</summary>
     public List<int> NewOrder
     {
         get
         {
             var order = new List<int> { TitleSlot.NameField, TitleSlot.SeedField, TitleSlot.RandomSeed, TitleSlot.WorldType };
-            order.AddRange(Enumerable.Range(0, _terrainValues.Length).Select(TitleSlot.Terrain));
-            if (_terrainValues.Length > 0)
+            if (TerrainEnabled)
             {
-                order.Add(TitleSlot.Defaults);
+                order.AddRange(Enumerable.Range(0, _terrainValues.Length).Select(TitleSlot.Terrain));
+                if (_terrainValues.Length > 0)
+                {
+                    order.Add(TitleSlot.Defaults);
+                }
             }
 
             order.Add(TitleSlot.Create);
@@ -213,7 +227,7 @@ public sealed class TitleScreen
                 AskDelete();
                 break;
             default:
-                GoTo(TitlePage.Main, HasWorlds && page == TitlePage.Load ? TitleSlot.LoadGame : TitleSlot.NewGame);
+                GoTo(TitlePage.Main, HasWorlds ? TitleSlot.LoadGame : TitleSlot.NewGame); // the first row is the same in identical runs: Load game when there are worlds to load, else New game
                 break;
         }
 
@@ -320,6 +334,14 @@ public sealed class TitleScreen
     {
         _worlds = _store.List(probeSaves: true);
         _names = [.. _worlds.Select(static w => w.Name)];
+        foreach (var world in _worlds.Where(static w => w.ProblemDetail is not null))
+        {
+            if (_reported.Add(world.Folder + "|" + world.ProblemDetail))
+            {
+                Diagnostics?.Invoke($"world {world.Name} ({world.Folder}): {world.Problem} [{world.ProblemDetail}]"); // the parser's words go to the console, not to the page
+            }
+        }
+
         if (Page == TitlePage.Load)
         {
             LoadScroll = Math.Clamp(LoadScroll, 0, MaxLoadScroll()); // the metrics are asked only on the page that has a list
@@ -331,7 +353,8 @@ public sealed class TitleScreen
         Page = page;
         Selected = selected;
         Hover = null;
-        _lastPointer = null;
+        _lastPointer = null; // the pointer is not known on a page that has just opened: where it stands then is not a choice
+        _pointerMoved = false;
         Notice = null;
         if (page != TitlePage.ConfirmDelete)
         {
@@ -389,8 +412,9 @@ public sealed class TitleScreen
     private void HandleMouse(IInputFrame input)
     {
         var pointer = (input.PointerX, input.PointerY);
-        var moved = _lastPointer != pointer;
+        var moved = _lastPointer is { } before && before != pointer; // the first frame of a page only notes where the pointer is
         _lastPointer = pointer;
+        _pointerMoved |= moved || input.Wheel != 0;
         if (_dragging is { } dragged)
         {
             // A terrain slider is being dragged: it follows the pointer along its track until the button comes up.
@@ -416,15 +440,15 @@ public sealed class TitleScreen
         }
 
         var slot = _metrics.SlotAt(Page, LoadScroll, _worlds.Count, input.PointerX, input.PointerY);
-        if (slot is null && Page == TitlePage.New && _metrics.TerrainRowAt(_terrainValues.Length, TerrainScroll, input.PointerX, input.PointerY) is { } terrainRow)
+        if (slot is null && Page == TitlePage.New && TerrainEnabled && _metrics.TerrainRowAt(_terrainValues.Length, TerrainScroll, input.PointerX, input.PointerY) is { } terrainRow)
         {
             slot = TitleSlot.Terrain(terrainRow);
         }
 
-        Hover = slot;
+        Hover = _pointerMoved ? slot : null; // a pointer that has not moved since the page opened highlights nothing
         if (slot is { } over && moved && over >= 0 && Page != TitlePage.New && !(Page == TitlePage.Main && over == TitleSlot.LoadGame && !HasWorlds))
         {
-            Selected = over; // moving the pointer over a button or a world chooses it (not on the New page: a field keeps the focus while the pointer wanders)
+            Choose(over); // moving the pointer over a button or a world chooses it (not on the New page: a field keeps the focus while the pointer wanders)
         }
 
         if (!input.LeftClicked || slot is not { } clicked)
@@ -434,6 +458,11 @@ public sealed class TitleScreen
 
         if (Page == TitlePage.New && TitleSlot.IsTerrain(clicked))
         {
+            if (!TerrainEnabled)
+            {
+                return; // a Valley world has no terrain options: the greyed sliders take no click
+            }
+
             // A click on a terrain slider's row focuses it; on its track it also sets the value there and starts a drag.
             var row = clicked - TitleSlot.TerrainFirst;
             Focus(clicked);
@@ -572,7 +601,7 @@ public sealed class TitleScreen
 
         if (step != 0)
         {
-            Selected = Math.Clamp(Selected + step, 0, _worlds.Count - 1);
+            Choose(Math.Clamp(Selected + step, 0, _worlds.Count - 1));
             KeepVisible();
         }
 
@@ -682,8 +711,12 @@ public sealed class TitleScreen
                 CycleType();
                 break;
             case TitleSlot.Defaults:
-                Focus(TitleSlot.Defaults);
-                ResetTerrain();
+                if (TerrainEnabled)
+                {
+                    Focus(TitleSlot.Defaults);
+                    ResetTerrain();
+                }
+
                 break;
             case TitleSlot.Create:
                 Create();
@@ -692,7 +725,7 @@ public sealed class TitleScreen
                 Back();
                 break;
             default:
-                if (TitleSlot.IsTerrain(slot) && byKey)
+                if (TitleSlot.IsTerrain(slot) && byKey && TerrainEnabled)
                 {
                     var order = NewOrder; // Enter on a slider goes on to the next control (Left and Right change it)
                     Focus(order[(Math.Max(0, order.IndexOf(slot)) + 1) % order.Count]);
@@ -708,7 +741,7 @@ public sealed class TitleScreen
         {
             if (slot < _worlds.Count)
             {
-                Selected = slot; // a click on a world chooses it
+                Choose(slot); // a click on a world chooses it
             }
 
             return;
@@ -802,13 +835,94 @@ public sealed class TitleScreen
         var seed = SeedText.Parse(Seed.Text, _randomSeed);
         try
         {
-            var terrain = TerrainOptions; // the sliders off their defaults go to world.json (none for the defaults, so a default world's file is as it was)
+            var terrain = TerrainEnabled ? TerrainOptions : WorldOptions.Default; // the sliders off their defaults go to world.json (none for the defaults, so a default world's file is as it was, and none for a Valley world, which they do not shape)
             var entry = _store.Create(name, seed.Seed, WorldType, terrain.IsDefault ? null : terrain.Values);
             Choice = new TitleChoice(TitleChoiceKind.NewWorld, entry);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Notice = new TitleNotice("titleCreateFailed", name, ex.Message);
+        }
+    }
+
+    // A new choice on a page: the line under the page (a refusal, a world deleted) belonged to the last one, so it goes.
+    private void Choose(int slot)
+    {
+        if (slot != Selected)
+        {
+            Notice = null;
+        }
+
+        Selected = slot;
+    }
+
+    /// <summary>
+    /// Chooses by place (a scripted run's <c>--title-select</c>): on the Load page the world at that place of the list (the first is the newest played); on the New page the terrain slider of that row, which takes the focus (and shows its hint).
+    /// </summary>
+    /// <param name="index">The place from 0.</param>
+    /// <returns>Whether the page shown has something there.</returns>
+    public bool SelectWorld(int index)
+    {
+        if (Page == TitlePage.New && index >= 0 && index < _terrainValues.Length && TerrainEnabled)
+        {
+            Focus(TitleSlot.Terrain(index));
+            return true;
+        }
+
+        if (Page != TitlePage.Load || index < 0 || index >= _worlds.Count)
+        {
+            return false;
+        }
+
+        Choose(index);
+        KeepVisible();
+        return true;
+    }
+
+    /// <summary>Presses a button of the page shown, as a click or the Enter key on it would (a scripted run's <c>--title-do</c>).</summary>
+    /// <param name="action">The button.</param>
+    /// <returns>Whether the page shown has that button (and it is not greyed); nothing happens otherwise.</returns>
+    public bool Press(TitleAction action)
+    {
+        if (Choice is not null)
+        {
+            return false;
+        }
+
+        switch (action, Page)
+        {
+            case (TitleAction.NewGame, TitlePage.Main):
+                Activate(TitleSlot.NewGame, byKey: true);
+                return true;
+            case (TitleAction.LoadGame, TitlePage.Main) when HasWorlds:
+                Activate(TitleSlot.LoadGame, byKey: true);
+                return true;
+            case (TitleAction.Create, TitlePage.New):
+                Activate(TitleSlot.Create, byKey: true);
+                return true;
+            case (TitleAction.WorldType, TitlePage.New):
+                Activate(TitleSlot.WorldType, byKey: true);
+                return true;
+            case (TitleAction.Defaults, TitlePage.New) when TerrainEnabled && _terrainValues.Length > 0:
+                Activate(TitleSlot.Defaults, byKey: true);
+                return true;
+            case (TitleAction.Load, TitlePage.Load) when HasWorlds:
+                Activate(TitleSlot.LoadAction, byKey: true);
+                return true;
+            case (TitleAction.Delete, TitlePage.Load) when HasWorlds:
+                Activate(TitleSlot.DeleteAction, byKey: true);
+                return true;
+            case (TitleAction.Confirm, TitlePage.ConfirmDelete):
+                Activate(TitleSlot.ConfirmDelete, byKey: true);
+                return true;
+            case (TitleAction.Keep, TitlePage.ConfirmDelete):
+                Activate(TitleSlot.ConfirmKeep, byKey: true);
+                return true;
+            case (TitleAction.Back, TitlePage.New or TitlePage.Load or TitlePage.ConfirmDelete):
+                Back();
+                return true;
+            default:
+                return false;
         }
     }
 

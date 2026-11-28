@@ -148,8 +148,12 @@ public sealed record LaunchOptions
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
         + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. An interactive run with no start flag opens it by itself: a start flag is --seed, --world, --terrain, --load, --save, --session, --skip-to-session,\n"
         + "                          --check, --playtest, --pregen, --session-dir, --own-plot, --mark-plot, --lodging, --set-need, --needs off, --assume-known or --strict-save; a scripted run (--screenshot) never does. With --screenshot the title is drawn\n"
-        + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply (Q01)\n"
+        + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply unless --title-do starts a world (Q01, Q04)\n"
         + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
+        + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, type (the world type row steps), defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
+        + "                          (--wait, --look, --interact, --shot and the rest) follow; --main-menu ends that world and the next --title-do acts on the title again, so one run can make, leave, load and delete worlds\n"
+        + "  --title-select <n>      a step (Q04): choose the world at place n of the Load page (0 is the newest played; load or delete then acts on it), or on the New page focus the terrain slider n\n"
+        + "  --main-menu             a step (Q04): press the Esc menu's Main menu row: the world is saved and closed and the title opens again (the run goes on with the title's steps)\n"
         + "  --title-name <text>     with --title: type this world name on the New game page, and --title-seed <text> this seed (scripted pictures of a refusal or a typed seed; Q01)\n"
         + "  --title-terrain <id>=<n>,...  with --title: set the terrain sliders of the New game page (the ids and grids are the bundle's game/world-options.json, as --terrain's; a scripted picture of the page with the sliders moved; it is not a start flag, Q03)\n"
         + "  --saves-dir <dir>       the folder of the worlds, one folder each with its save and world.json (default: ~/.local/share/vocaterra/saves, or VOCATERRA_SAVES_DIR; Q01)\n"
@@ -678,6 +682,28 @@ public sealed record LaunchOptions
     /// <summary>Whether the run is the scripted screenshot run.</summary>
     public bool IsScreenshotRun => ScreenshotPath is not null;
 
+    /// <summary>Whether the script has steps of the title (<c>--title-do</c>, <c>--title-select</c>) or a <c>--main-menu</c>, so the run goes between the title and its worlds and each world takes only its own steps (Q04).</summary>
+    public bool HasTitleSteps => Script.Any(static step => step.Kind is ScriptStepKind.Title or ScriptStepKind.MainMenu);
+
+    /// <summary>The place after the steps of the world that starts at <paramref name="from"/>: after the next <c>--main-menu</c>, or the script's end (Q04).</summary>
+    /// <param name="from">The place of the world's first step.</param>
+    public int SegmentEnd(int from)
+    {
+        for (var i = Math.Max(0, from); i < Script.Count; i++)
+        {
+            if (Script[i].Kind == ScriptStepKind.MainMenu)
+            {
+                return i + 1;
+            }
+        }
+
+        return Script.Count;
+    }
+
+    /// <summary>The options of the world whose steps start at <paramref name="from"/>: the script is its own steps only, up to and with the <c>--main-menu</c> that ends it (Q04).</summary>
+    /// <param name="from">The place of the world's first step.</param>
+    public LaunchOptions ForWorldAt(int from) => this with { Script = [.. Script.Skip(from).Take(SegmentEnd(from) - from)] };
+
     /// <summary>
     /// Whether the game starts in borderless full screen at the display's size: an interactive run does, unless <c>--size</c> asks for a window; a scripted run
     /// keeps its window so its pictures have a fixed size. F11 switches between the two while the game runs.
@@ -758,10 +784,13 @@ public sealed record LaunchOptions
             }
 
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
-                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title")
+                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--main-menu")
             {
                 switch (arg)
                 {
+                    case "--main-menu":
+                        script.Add(new ScriptStep(ScriptStepKind.MainMenu)); // Q04: the Esc menu's Main menu row
+                        break;
                     case "--title":
                         result = result with { Title = true };
                         break;
@@ -945,7 +974,7 @@ public sealed record LaunchOptions
                 or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1194,6 +1223,24 @@ public sealed record LaunchOptions
                     }
 
                     result = result with { Title = true, TitlePage = titlePage };
+                    break;
+                case "--title-do":
+                    if (!TitleActions.TryParse(value, out _))
+                    {
+                        error = $"--title-do needs {TitleActions.Names}, got '{value}'.";
+                        return false;
+                    }
+
+                    script.Add(new ScriptStep(ScriptStepKind.Title, Value: value.Trim().ToLowerInvariant()));
+                    break;
+                case "--title-select":
+                    if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var titleWorld) || titleWorld > 9999)
+                    {
+                        error = $"--title-select needs the place of a world in the Load list, or of a terrain slider, from 0 (0 is the newest played world), got '{value}'.";
+                        return false;
+                    }
+
+                    script.Add(new ScriptStep(ScriptStepKind.Title, Value: TitleActions.SelectPrefix + titleWorld.ToString(CultureInfo.InvariantCulture)));
                     break;
                 case "--title-name":
                     result = result with { Title = true, TitleName = value };
@@ -1918,7 +1965,7 @@ public sealed record LaunchOptions
 
         if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting))
         {
-            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
+            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
             return false;
         }
 
@@ -1963,6 +2010,17 @@ public sealed record LaunchOptions
             return false;
         }
 
+        if (script.FirstOrDefault(static step => step.Kind != ScriptStepKind.Shot)?.Kind == ScriptStepKind.Title)
+        {
+            result = result with { Title = true }; // a script that begins with the title's own steps opens on the title; one that begins with a world's steps opens in its world, and the title comes after its --main-menu
+        }
+
+        if (TitleScriptProblem(script, result.Title) is { } titleProblem)
+        {
+            error = titleProblem;
+            return false;
+        }
+
         if (script.Any(static step => step.Kind == ScriptStepKind.Pick) && check is null)
         {
             error = "--pick answers a check item: it needs --check.";
@@ -1999,5 +2057,60 @@ public sealed record LaunchOptions
         };
         error = string.Empty;
         return true;
+    }
+
+    /// <summary>
+    /// Checks a script that has the title's steps (Q04: <c>--title-do</c>, <c>--title-select</c>, <c>--main-menu</c>) against where each step runs: the title's steps and the world's alternate, a world starting at the title's
+    /// <c>create</c> or <c>load</c> and ending at <c>--main-menu</c>, so a world's step needs a world and a title step needs the title. A script with none of them is as it was.
+    /// </summary>
+    /// <param name="script">The steps in the order given.</param>
+    /// <param name="opensOnTitle">Whether the run opens on the title.</param>
+    /// <returns>What is wrong with the order, or <see langword="null"/>.</returns>
+    public static string? TitleScriptProblem(IReadOnlyList<ScriptStep> script, bool opensOnTitle)
+    {
+        ArgumentNullException.ThrowIfNull(script);
+        if (!script.Any(static step => step.Kind is ScriptStepKind.Title or ScriptStepKind.MainMenu))
+        {
+            return null;
+        }
+
+        var onTitle = opensOnTitle;
+        foreach (var step in script)
+        {
+            switch (step.Kind)
+            {
+                case ScriptStepKind.Title:
+                    if (!onTitle)
+                    {
+                        return "--title-do and --title-select act on the title: they come before the first world's steps or after a --main-menu.";
+                    }
+
+                    if (TitleActions.TryParse(step.Value, out var action) && TitleActions.StartsWorld(action))
+                    {
+                        onTitle = false; // the world the button starts takes the steps that follow
+                    }
+
+                    break;
+                case ScriptStepKind.MainMenu:
+                    if (onTitle)
+                    {
+                        return "--main-menu is the Esc menu's Main menu row: it needs a world, so --title-do create or load comes first.";
+                    }
+
+                    onTitle = true;
+                    break;
+                case ScriptStepKind.Shot:
+                    break;
+                default:
+                    if (onTitle)
+                    {
+                        return "A world's step (--look, --wait, --interact and the rest) needs a world: put --title-do create or --title-do load before it.";
+                    }
+
+                    break;
+            }
+        }
+
+        return null;
     }
 }

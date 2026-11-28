@@ -25,6 +25,18 @@ public sealed class SaveException : Exception
         : base(message)
     {
     }
+
+    /// <summary>Creates the exception with a message for the player and the technical detail behind it, which is for the console and the session log only (Q04).</summary>
+    /// <param name="message">What is wrong with the save, in plain words.</param>
+    /// <param name="detail">The parser's own words, or <see langword="null"/> when there are none.</param>
+    public SaveException(string message, string? detail)
+        : base(message)
+    {
+        Detail = detail;
+    }
+
+    /// <summary>The technical detail behind <see cref="Exception.Message"/> (the JSON parser's text), or <see langword="null"/>. The page and the player never see it.</summary>
+    public string? Detail { get; }
 }
 
 /// <summary>
@@ -41,6 +53,9 @@ public static class SaveGame
 {
     /// <summary>The format name every save carries.</summary>
     public const string FormatName = "vocaterra-save";
+
+    /// <summary>What the player is told of a save that cannot be parsed (Q04); the parser's own words are <see cref="SaveException.Detail"/>, for the console and the session log.</summary>
+    public const string UnreadableMessage = "This save cannot be read: the file is damaged or is not a Vocaterra save.";
 
     /// <summary>
     /// The format version this code writes. Version 12 (Q01 and Q02) drops the player's <c>settings</c> from the save (they live in the one global settings file, <see cref="SettingsFile"/>) and adds the optional <c>terrain</c>, the world's terrain options by id and value (left out at the defaults); a save of version 11 is refused like any older one. Version 11 (I07) adds the optional <c>wear</c> of an inventory slot and of a worn item (left out at 0). Version 10 (I03b) stores the inventory's active slots only (the base and the worn bag's capacity; 30 with no bag) and adds the optional <c>worn</c> entry, the worn items by group id, slot
@@ -84,7 +99,7 @@ public static class SaveGame
         }
         catch (JsonException ex)
         {
-            throw new SaveException($"The file is not a readable save: {ex.Message}");
+            throw new SaveException(UnreadableMessage, ex.Message);
         }
 
         if (!string.Equals(document.Format, FormatName, StringComparison.Ordinal))

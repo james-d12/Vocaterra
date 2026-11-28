@@ -434,6 +434,7 @@ public sealed class VoxelGame : IDisposable
                             : $"equip: {name} refused ({result})");
                     },
                     BodyWorldReady,
+                    MainMenu: SaveAndMainMenu,
                     Wear: (item, amount) =>
                     {
                         // A test aid (I07): --wear item=n sets the item's wear (given first if none is carried or worn), clamped to its durability

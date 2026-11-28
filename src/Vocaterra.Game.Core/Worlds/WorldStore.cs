@@ -7,8 +7,9 @@ namespace Vocaterra.Game.Core.Worlds;
 /// <param name="Directory">The folder's full path.</param>
 /// <param name="Meta">The metadata, or <see langword="null"/> when <c>world.json</c> could not be read.</param>
 /// <param name="HasSave">Whether the folder holds a save (a world that was made and not yet saved has none: loading it starts it afresh).</param>
-/// <param name="Problem">Why the world cannot be loaded (its metadata or its save is unreadable or of another version), or <see langword="null"/>.</param>
-public sealed record WorldEntry(string Folder, string Directory, WorldMeta? Meta, bool HasSave, string? Problem)
+/// <param name="Problem">Why the world cannot be loaded (its metadata or its save is unreadable or of another version), in plain words for the player, or <see langword="null"/>.</param>
+/// <param name="ProblemDetail">The technical detail behind <paramref name="Problem"/> (a parser's message), for the console and the log only, or <see langword="null"/>.</param>
+public sealed record WorldEntry(string Folder, string Directory, WorldMeta? Meta, bool HasSave, string? Problem, string? ProblemDetail = null)
 {
     /// <summary>The name to show: the world's own, else its folder's.</summary>
     public string Name => Meta?.Name ?? Folder;
@@ -160,14 +161,16 @@ public sealed class WorldStore
         var savePath = Path.Combine(directory, WorldFiles.SaveFileName);
         var hasSave = File.Exists(savePath);
         string? problem;
+        string? detail = null;
         WorldMeta? meta = null;
         try
         {
-            meta = WorldMeta.TryParse(SaveFile.Read(Path.Combine(directory, WorldFiles.MetaFileName)), out problem);
+            meta = WorldMeta.TryParse(SaveFile.Read(Path.Combine(directory, WorldFiles.MetaFileName)), out problem, out detail);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            problem = $"{WorldFiles.MetaFileName} cannot be read: {ex.Message}";
+            problem = $"{WorldFiles.MetaFileName} cannot be read.";
+            detail = ex.Message;
         }
 
         if (meta is not null && hasSave && probeSave)
@@ -179,9 +182,10 @@ public sealed class WorldStore
             catch (Exception ex) when (ex is SaveException or IOException or UnauthorizedAccessException)
             {
                 problem = ex.Message;
+                detail = (ex as SaveException)?.Detail;
             }
         }
 
-        return new WorldEntry(folder, directory, meta, hasSave, problem);
+        return new WorldEntry(folder, directory, meta, hasSave, problem, detail);
     }
 }

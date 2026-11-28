@@ -47,12 +47,19 @@ public readonly record struct TitleLayout
     /// <summary>The width of the New page's Defaults button.</summary>
     public const int DefaultsWidth = 110;
 
+    /// <summary>How many lines the box under the Load page's list has (Q04): a refusal, or the whole text of the chosen world's row where its row cut it.</summary>
+    public const int DetailLines = 4;
+
+    /// <summary>The height of one line of the Load page's detail box.</summary>
+    public const int DetailLineHeight = 20;
+
     private const int ActionHeight = 36;
     private const int NoticeHeight = 22;
     private const int HintHeight = 34;
+    private const int DetailHeight = DetailLines * DetailLineHeight;
 
-    // What the Load page has besides its rows: the heading, the notice line, the buttons and the hint, with their gaps.
-    private const int ListOverhead = HeaderHeight + NoticeHeight + 4 + ActionHeight + 8 + HintHeight;
+    // What the Load page has besides its rows: the heading, the detail box (where its notice is), the buttons and the hint, with their gaps.
+    private const int ListOverhead = HeaderHeight + DetailHeight + 4 + ActionHeight + 8 + HintHeight;
 
     /// <summary>Computes the layout of a page on a canvas.</summary>
     /// <param name="viewportWidth">The canvas's width.</param>
@@ -109,7 +116,9 @@ public readonly record struct TitleLayout
         var buttonsY = Panel.Bottom - HintHeight - 8 - ActionHeight;
         Notice = page == TitlePage.Main
             ? new PixelBox(left, Panel.Bottom - HintHeight - NoticeHeight - 2, inner, NoticeHeight)
-            : new PixelBox(left, buttonsY - 4 - NoticeHeight, inner, NoticeHeight);
+            : page == TitlePage.Load
+                ? new PixelBox(left, buttonsY - 4 - DetailHeight, inner, DetailHeight) // the Load page's notice wraps over the detail box's lines
+                : new PixelBox(left, buttonsY - 4 - NoticeHeight, inner, NoticeHeight);
         Capacity = Math.Max(1, (height - ListOverhead) / WorldRowHeight);
         NameField = new PixelBox(left, ListTop + 20, inner, FieldHeight);
         SeedField = new PixelBox(left, ListTop + 80, inner - 8 - 110, FieldHeight);
@@ -147,7 +156,7 @@ public readonly record struct TitleLayout
     /// <summary>The top of the hint line at the panel's foot.</summary>
     public int HintY { get; }
 
-    /// <summary>The line above the buttons where a refusal or a failure is said.</summary>
+    /// <summary>The line above the buttons where a refusal or a failure is said; on the Load page it is the detail box of <see cref="DetailLines"/> lines, where the refusal wraps or the chosen world's whole text is shown (Q04).</summary>
     public PixelBox Notice { get; }
 
     /// <summary>How many worlds the Load page shows at once.</summary>
