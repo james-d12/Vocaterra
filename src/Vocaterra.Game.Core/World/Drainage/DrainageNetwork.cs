@@ -659,7 +659,7 @@ internal sealed class DrainageNetwork
         {
             _readsFlooded++;
         }
- // discovered and flooded in full: the cost B50 saves a second reader of the same landmass
+        // discovered and flooded in full: the cost B50 saves a second reader of the same landmass
         var count = ni.Count;
         var filled = new int[count];
         var parent = new sbyte[count];
