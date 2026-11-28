@@ -58,12 +58,21 @@ public sealed class ColumnGroup
     public bool Contains(int chunkX, int chunkZ) => (uint)(chunkX - MinChunkX) < (uint)Span && (uint)(chunkZ - MinChunkZ) < (uint)Span;
 
     /// <summary>Copies the part of the group's window that a smaller window covers, row by row.</summary>
+    /// <remarks>
+    /// The window must lie inside the group's (B53, review finding 13): a row is read by offset, so an origin past the group's edge would copy the neighbouring row's columns without any exception (<see cref="Array.Copy(Array, int, Array, int, int)"/>
+    /// only catches a copy past the whole array). This runs once for each chunk column, not for each block, so the check is a throw and not a <c>Debug.Assert</c>, which a Release build would not make.
+    /// </remarks>
     internal void CopyWindowTo(int originX, int originZ, int size, ClimateSample[] climate, ColumnShape[] shapes, int[] heights, int[] wet)
     {
         var dx = originX - _originX;
+        var dz = originZ - _originZ;
+        ArgumentOutOfRangeException.ThrowIfNegative(dx);
+        ArgumentOutOfRangeException.ThrowIfNegative(dz);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(dx + size, _size);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(dz + size, _size);
         for (var j = 0; j < size; j++)
         {
-            var from = ((originZ - _originZ + j) * _size) + dx;
+            var from = ((dz + j) * _size) + dx;
             var to = j * size;
             Array.Copy(_climate, from, climate, to, size);
             Array.Copy(_shapes, from, shapes, to, size);
