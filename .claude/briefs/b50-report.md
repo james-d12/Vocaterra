@@ -43,3 +43,30 @@ drainage warm-up rows go there. LodRing re-plans a failed footprint after 30 upd
 measures from the plan's origin and radius. The near-first gate counts a view set with no chunk within 8 chunks of the eye as done.
 DrainageNetwork reads each landmass once at a time: readers claim land nodes, a reader that meets another's claim yields or takes over by
 start-node key, and the claim table empties when reads end."
+
+## The gate's hang and its fix (2026-11-28)
+
+The first gate (2026-11-27 21:23) hung about 16 hours in `Vocaterra.Game.Core.Tests` (two threads spinning); the merge was undone. The agent,
+resumed, confirmed the orchestrator's hypothesis: after reader A took B over (`B.Winner = A`), A met a second node B still held and yielded
+to B ("holder has a winner" was true: A itself); B saw `Winner = A` and yielded to A, whose `Done` was already set; both restarted forever.
+A second livelock (a reader yielding to a holder taken over by a third reader) and a `CompareExchange` return-value slip were found by its
+own test. Commits `47d5fcbf` (protocol), `6cba321c` (the claim table under one lock: `ProceduralWorldPurityTests` bans `Interlocked` in the
+world code; `LandmassClaims.cs` added to its `LockAllowedFiles`), `af6b7e7a` (format). Head `af6b7e7a`.
+
+The protocol is now `src/Vocaterra.Game.Core/World/Drainage/LandmassClaims.cs` (internal, `LandmassReader`), tested on one thread in
+`LandmassClaimsTests`: two deterministic interleavings and a simulation of 2, 3 and 5 readers over 3,000 seeds each (random and strict
+alternation), each bounded by 5,000 steps (a livelock fails the bound instead of hanging; no clock). Failing first: the original rule
+livelocked at seeds 511 and 1543, the first fix at 1239. Rules: a free node is claimed; a committed holder is yielded to; a discovering
+holder with a smaller or equal key is yielded to; one with a greater key is taken over and its claim taken; a holder already taken over (by
+anyone) is not yielded to and its claim is taken; `End` removes only claims still the reader's own. Progress: a reader waits only after its
+read ended (holding nothing); the discovering reader with the smallest key never yields to a discovering reader, so it commits, floods and
+ends. At worst two readers both commit (a duplicate read, not a hang).
+
+Agent's checks: warm and claims tests 20 of 20; Game.Core with `--blame-hang-timeout 10m` green; `scripts/test.sh full` 14,025 passed,
+0 failed, 9 skipped; timing 23; build 0 warnings; validate; format clean after `af6b7e7a` (touched classes rerun, 46 passed). Not done: the
+`--stream-stats` measurement.
+
+Architecture text (replaces the claims sentence above): "DrainageNetwork reads each landmass once at a time through `LandmassClaims`. A
+reader claims the land nodes it finds. On meeting a claimed node it yields to a committed holder or to a discovering holder with a smaller
+key. It takes over a discovering holder with a greater key, and takes the claim of any holder already taken over. A reader waits only
+after its read has ended. Keep `ProceduralWorldPurityTests`' lock allowance for `LandmassClaims.cs`."
