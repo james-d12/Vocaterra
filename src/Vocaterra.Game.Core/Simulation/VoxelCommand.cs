@@ -37,6 +37,9 @@ public readonly record struct VoxelCommand(VoxelCommandKind Kind, int A = 0, int
     /// <summary>Place <paramref name="item"/> at (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>).</summary>
     public static VoxelCommand Place(ItemId item, int x, int y, int z) => new(VoxelCommandKind.Place, (int)item, x, y, z);
 
+    /// <summary>Open or close the oak door, fence gate or trapdoor at (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>) (K07).</summary>
+    public static VoxelCommand Toggle(int x, int y, int z) => new(VoxelCommandKind.Toggle, x, y, z);
+
     /// <summary>Select the hotbar slot <paramref name="slot"/> (0 to 9).</summary>
     public static VoxelCommand SelectSlot(int slot) => new(VoxelCommandKind.SelectSlot, slot);
 

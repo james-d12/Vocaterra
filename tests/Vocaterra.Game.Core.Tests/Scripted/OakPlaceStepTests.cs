@@ -67,4 +67,31 @@ public sealed class OakPlaceStepTests
         Assert.Equal(BlockState.Door.Pack(Facing.West, false, false, true), session.Scene.Grid.GetState(cell.X, cell.Y + 1, cell.Z));
         Assert.Contains("placed oak-door (state 3)", Assert.Single(log), StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void Given_AToggleStepOnAPlacedDoor_When_TheScriptRuns_Then_TheLogSaysOpenedThenClosed()
+    {
+        var (session, cell) = Meadow();
+        _ = Go(session, VoxelStep.Place("oak-door", cell.X, cell.Y, cell.Z));
+
+        var log = Go(session, VoxelStep.Toggle(cell.X, cell.Y, cell.Z), VoxelStep.Toggle(cell.X, cell.Y + 1, cell.Z));
+
+        Assert.Equal([$"toggle {cell.X},{cell.Y},{cell.Z}: opened oak-door", $"toggle {cell.X},{cell.Y + 1},{cell.Z}: closed oak-door"], log);
+        Assert.False(BlockState.Door.Open(session.Scene.Grid.GetState(cell.X, cell.Y, cell.Z)));
+    }
+
+    [Fact]
+    public void Given_AToggleStepOnAnotherBlockAndOnAPieceOutOfReach_When_TheScriptRuns_Then_TheLogSaysRefused()
+    {
+        var (session, cell) = Meadow();
+        var grid = session.Scene.Grid;
+        var far = new BlockPos(cell.X, cell.Y, cell.Z - 12);
+        grid.SetBlock(far.X, far.Y, far.Z, BlockId.OakTrapdoor, BlockState.Trapdoor.Pack(Facing.North, false, false));
+
+        var log = Go(session, VoxelStep.Toggle(cell.X, cell.Y - 1, cell.Z), VoxelStep.Toggle(far.X, far.Y, far.Z));
+
+        Assert.Equal($"toggle {cell.X},{cell.Y - 1},{cell.Z}: refused: {BlockDefinition.Get(grid.GetBlock(cell.X, cell.Y - 1, cell.Z)).Name} does not open", log[0]);
+        Assert.StartsWith($"toggle {far.X},{far.Y},{far.Z}: refused: out of reach", log[1], StringComparison.Ordinal);
+        Assert.False(BlockState.Trapdoor.Open(grid.GetState(far.X, far.Y, far.Z)));
+    }
 }

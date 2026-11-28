@@ -237,6 +237,9 @@ public sealed partial class VoxelSimulation
                 case VoxelCommandKind.Place:
                     TryPlace((ItemId)commands[i].A, new BlockPos(commands[i].B, commands[i].C, commands[i].D));
                     break;
+                case VoxelCommandKind.Toggle:
+                    TryToggle(new BlockPos(commands[i].A, commands[i].B, commands[i].C));
+                    break;
                 case VoxelCommandKind.Craft:
                     Craft(commands[i].A);
                     break;

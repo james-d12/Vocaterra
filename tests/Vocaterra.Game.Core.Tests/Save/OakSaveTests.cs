@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Save;
@@ -73,6 +74,31 @@ public sealed class OakSaveTests
         }
 
         Assert.Equal(session.Scene.Grid.ComputeDigestHex(), loaded.Scene.Grid.ComputeDigestHex());
+    }
+
+    [Fact]
+    public void Given_AnOpenDoorGateAndTrapdoor_When_TheGameIsSavedAndLoaded_Then_TheirOpenBitsAreBack()
+    {
+        var (session, built) = BuildHouse();
+        var openers = built.Where(static b => b.Block is BlockId.OakDoor or BlockId.OakFenceGate or BlockId.OakTrapdoor && !(b.Block == BlockId.OakDoor && BlockState.Door.Upper(b.State))).ToList();
+        Assert.Equal(3, openers.Count);
+        foreach (var (cell, _, _) in openers)
+        {
+            session.Step([VoxelCommand.Toggle(cell.X, cell.Y, cell.Z)]);
+            Assert.Contains(session.Simulation.Events, static e => e.Kind == SimulationEventKind.PieceToggled);
+        }
+
+        var opened = built.Select(b => (b.Cell, session.Scene.Grid.GetBlock(b.Cell.X, b.Cell.Y, b.Cell.Z), session.Scene.Grid.GetState(b.Cell.X, b.Cell.Y, b.Cell.Z))).ToList();
+        Assert.Contains(opened, static o => o.Item2 == BlockId.OakDoor && BlockState.Door.Open(o.Item3));
+        Assert.Contains(opened, static o => o.Item2 == BlockId.OakFenceGate && BlockState.Gate.Open(o.Item3));
+        Assert.Contains(opened, static o => o.Item2 == BlockId.OakTrapdoor && BlockState.Trapdoor.Open(o.Item3));
+
+        var loaded = SaveGame.Load(SaveGame.Save(session), TestGame.Data, Pristine, credit: CreditRules.FullTyped, bumpSession: false);
+
+        foreach (var (cell, block, state) in opened)
+        {
+            Assert.Equal((block, state), (loaded.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z), loaded.Scene.Grid.GetState(cell.X, cell.Y, cell.Z)));
+        }
     }
 
     [Fact]

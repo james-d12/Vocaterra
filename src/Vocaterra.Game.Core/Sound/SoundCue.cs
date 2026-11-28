@@ -66,6 +66,12 @@ public enum SoundCue
     /// <summary>The fire was lit (a whoosh; S25 adds the crackle).</summary>
     FireLight,
 
+    /// <summary>An oak door, fence gate or trapdoor was opened (K07).</summary>
+    DoorOpen,
+
+    /// <summary>An oak door, fence gate or trapdoor was closed (K07).</summary>
+    DoorClose,
+
     // ---- interaction (ui) ----
 
     /// <summary>The inventory opened.</summary>
@@ -211,7 +217,7 @@ public static class SoundCues
     {
         SoundCue.GatherWood or SoundCue.GatherStone or SoundCue.GatherLeaf or SoundCue.GatherSoft
             or SoundCue.BreakWood or SoundCue.BreakStone or SoundCue.BreakLeaf or SoundCue.BreakSoft
-            or SoundCue.PlaceBlock or SoundCue.PickUp or SoundCue.CraftDone or SoundCue.BottleFill or SoundCue.FireLight or SoundCue.NeedStage => SoundCategory.Sfx,
+            or SoundCue.PlaceBlock or SoundCue.PickUp or SoundCue.CraftDone or SoundCue.BottleFill or SoundCue.FireLight or SoundCue.NeedStage or SoundCue.DoorOpen or SoundCue.DoorClose => SoundCategory.Sfx,
         SoundCue.FootGrass or SoundCue.FootDirt or SoundCue.FootGravel or SoundCue.FootStone or SoundCue.FootWood or SoundCue.FootSand or SoundCue.FootSnow
             or SoundCue.FootWater or SoundCue.Jump or SoundCue.Land => SoundCategory.Sfx,
         SoundCue.WaterSplash or SoundCue.UnderwaterBubbles => SoundCategory.Sfx,
