@@ -150,7 +150,7 @@ public sealed class SleepEntrySaveTests
     [Fact]
     public void GivenTheFixtureWithThePlayerAtTheLitFire_When_ItLoadsAndTheyAreWokenBySleeping_Then_TheLastPlaceIsTheFire()
     {
-        var text = SaveFixture.Read("save-v12.json");
+        var text = SaveFixture.Read("save-v13.json");
         Assert.Null(SaveGame.Parse(text).Systems!.Sleep); // recorded before any sleep, with no lodging
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped, bumpSession: false);
         Assert.True(loaded.AtSleepPlace);
@@ -272,8 +272,8 @@ public sealed class SleepEntrySaveTests
 
         Assert.Contains("version 7", error.Message, StringComparison.Ordinal);
         Assert.Contains("loads is 12", error.Message, StringComparison.Ordinal);
-        Assert.Equal(12, SaveGame.OldestReadableVersion);
-        Assert.Equal(12, SaveGame.CurrentVersion);
+        Assert.Equal(13, SaveGame.OldestReadableVersion);
+        Assert.Equal(13, SaveGame.CurrentVersion);
     }
 
     [Fact]

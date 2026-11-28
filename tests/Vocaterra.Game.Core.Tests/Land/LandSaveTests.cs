@@ -101,6 +101,6 @@ public sealed class LandSaveTests
         _ = session.SetPendingPlot(Plot.X, Plot.Z);
 
         Assert.Equal(12, SaveGame.Parse(SaveOf(session)).Version);
-        Assert.Equal(12, SaveGame.CurrentVersion);
+        Assert.Equal(13, SaveGame.CurrentVersion);
     }
 }

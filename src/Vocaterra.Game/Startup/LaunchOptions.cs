@@ -10,6 +10,7 @@ using Vocaterra.Game.Core.Scripted;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.Sound;
 using Vocaterra.Game.Core.Temperature;
+using Vocaterra.Game.Core.Title;
 using Vocaterra.Game.Core.Water;
 using Vocaterra.Game.Diagnostics;
 using Vocaterra.Game.Graphics;
@@ -40,6 +41,10 @@ public sealed record LaunchOptions
     public const string Usage =
         "usage: Vocaterra.Game [--seed <ulong>] [--content <dir>] [--locale <code>] [--scene <file>] [--screenshot <path.png> [--frames <n>] [--say <line>]...]\n"
         + "  --seed <ulong>          the world seed (default 42)\n"
+        + "  --terrain <id>=<n>,...  the world's terrain options (Q02), each a whole number on its slider's grid; the rest stay at their defaults, which are today's world to the block. The options are the bundle's\n"
+        + "                          game/world-options.json (mountains, hills, ocean, continents, rivers; each row has its min, max, step and default); an unknown id or a value off the grid is refused, and the\n"
+        + "                          message lists the ids or the grid. The same seed with other options is another world (its own far-view cache); a save keeps its options and --load restores them\n"
+        + "                          (--terrain with --load must name the save's own)\n"
         + "  --content <dir>         the content bundle folder (default: content/game-v1 found above the executable or the current directory)\n"
         + "  --locale <code>         the learner's support language, a locale of content/locale (default: the bundle's supportLanguage, en)\n"
         + "  --scene <file>          the scene layout (default: game/scene.json in the bundle; a file of its own skips the bundle's hash check)\n"
@@ -86,7 +91,7 @@ public sealed record LaunchOptions
         + "  --needs on|off          the player's needs (hunger, thirst, sleep, health, stamina) run in active play (the default, on); off freezes them full, so the language\n"
         + "                          runs keep their baselines (a test aid, N01)\n"
         + "  --relaxed-needs         the relaxed-needs setting (N05): every drive falls at half its rate, and at zero health the player faints and wakes at the camp, the bag kept and no chest.\n"
-        + "                          Off by default, kept in a save's settings\n"
+        + "                          Off by default, kept in the settings file\n"
         + "  --world <name>          the world: streamed (the default: the tall procedural world round the valley, streamed in as you walk, with the far view beyond the chunks; B07) or valley (the bounded valley alone, as before)\n"
         + "  --stream-stats          a scripted run prints the streamed world's residency, mesh and far-view counts and timings on a line of its own (left out otherwise: they depend on how the world was loaded, not on what the run did)\n"
         + "  --gl-shaders [on|off]   draw every chunk pass (the faces, the cut-outs, the grass, the glow, the water) through the game's own GLSL program on MonoGame's OpenGL context (B17b; on by default, the settings page's Shaders row; off draws with MonoGame's effects, as does a context below OpenGL 3.3 or a program that does not compile: the log's gl: lines say which). A bare --gl-shaders is on\n"
@@ -107,7 +112,7 @@ public sealed record LaunchOptions
         + "  --pregen-at <x,z>       the point --pregen works round (default: where the run starts)\n"
         + "  --far-view <off|blocks> how far the far view's level-of-detail land is drawn in the streamed world, in blocks (default: the quality preset's, 4096 low, 8192 medium, 16384 high; off draws only the chunks)\n"
         + "  --pass open             the pass cheat (B08b): the pass through the east ring is open from the start, the rockfall gone (the settings menu has the same switch, \"Open the pass (cheat)\"; a test aid)\n"
-        + "  --view-effects on|off   the needs' effects on the view (dim edges, a blink, red edges; N05); the icons and the lines stay. F7 switches them in the game; kept in a save's settings\n"
+        + "  --view-effects on|off   the needs' effects on the view (dim edges, a blink, red edges; N05); the icons and the lines stay. F7 switches them in the game; kept in the settings file\n"
         + "  --eat <item>            eat or drink the item as a right click with it selected does (one is given if the bag has none; a test aid, N02): pan, fruta, manzana, agua\n"
         + "  --need <need> <n>       a script step: set a need where the script stands (a test aid, N04; --set-need sets at launch)\n"
         + "  --take-belongings       take back what a death left in the chest the crosshair is on, within reach, as E does (N04)\n"
@@ -133,7 +138,7 @@ public sealed record LaunchOptions
         + "  --book-page <page>      open the book on nouns, verbs, phrases, lessons or said (What I said) once the steps are done\n"
         + "  --size <W>x<H>          start in a window of this size (default: borderless full screen, 1280x720 in a scripted run or after F11;\n"
         + "                          800x600 is the smallest the book is made for)\n"
-        + "  --text-scale <n>        the size of the interface text in percent: 100, 125 or 150 (default: the save's, else 150, the largest; 100 in a scripted run; F9 steps through them; X08)\n"
+        + "  --text-scale <n>        the size of the interface text in percent: 100, 125 or 150 (default: the settings file's, else 150, the largest; 100 in a scripted run; F9 steps through them; X08)\n"
         + "  --book-verb <verb>     open the book on the verbs page with this verb's conjugation table on the right page (S28)\n"
         + "  --book-detail <lines>  scroll the book's right page down by this many lines when it opens (a scripted run, X03)\n"
         + "  --inventory             open the inventory screen once the steps are done\n"
@@ -142,7 +147,22 @@ public sealed record LaunchOptions
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
-        + "  --needs-rate <x>        the drive rate, 0.5 to 4 in steps of 0.25 (default 1, or the save's)\n"
+        + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. A run a person starts opens it by itself, whatever else it is given: --seed, --world and --terrain fill in the New game page,\n"
+        + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"
+        + "                          and --no-title. With --screenshot the title is drawn\n"
+        + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply unless --title-do starts a world (Q01, Q04)\n"
+        + "  --no-title              skip the title screen: build the world from the other flags (--seed, --world, --terrain, --load, --save, --playtest and the rest) and open in it, for scripts and checks (Q05)\n"
+        + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
+        + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, type (the world type row steps), defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
+        + "                          (--wait, --look, --interact, --shot and the rest) follow; --main-menu ends that world and the next --title-do acts on the title again, so one run can make, leave, load and delete worlds\n"
+        + "  --title-select <n>      a step (Q04): choose the world at place n of the Load page (0 is the newest played; load or delete then acts on it), or on the New page focus the terrain slider n\n"
+        + "  --main-menu             a step (Q04): press the Esc menu's Main menu row: the world is saved and closed and the title opens again (the run goes on with the title's steps)\n"
+        + "  --title-name <text>     with --title: type this world name on the New game page, and --title-seed <text> this seed (scripted pictures of a refusal or a typed seed; Q01)\n"
+        + "  --title-terrain <id>=<n>,...  with --title: set the terrain sliders of the New game page (the ids and grids are the bundle's game/world-options.json, as --terrain's; a scripted picture of the page with the sliders moved; it is not a start flag, Q03)\n"
+        + "  --saves-dir <dir>       the folder of the worlds, one folder each with its save and world.json (default: ~/.local/share/vocaterra/saves, or VOCATERRA_SAVES_DIR; Q01)\n"
+        + "  --settings-file <file>  the one settings file the title's and the menu's settings pages keep the player's settings in (default: ~/.local/share/vocaterra/settings.json, or VOCATERRA_SETTINGS_FILE; a scripted run\n"
+        + "                          reads and writes none unless it is given one, so its pictures are the same on every machine; Q01)\n"
+        + "  --needs-rate <x>        the drive rate, 0.5 to 4 in steps of 0.25 (default 1, or the settings file's)\n"
         + "  --mic-check             show the mic check at the start (an interactive run shows it by default; a scripted run with --screenshot never does unless asked,\n"
         + "                          and then hears a synthesized \"hola\" when the machine has no microphone)\n"
         + "  --no-mic-check          never show the mic check\n"
@@ -161,20 +181,20 @@ public sealed record LaunchOptions
         + "  --typed-credit <full|half> the credit a correct typed use earns (default half; spoken input always earns full)\n"
         + "  --no-speech             do not load the speech models (typing only)\n"
         + "  --mute                  the NPCs' pre-rendered voices are off (the panel still shows every line)\n"
-        + "  --sfx-volume <0..1>     the volume of the effects (gathering, placing, picking up, crafting, the fire); default 0.8, or the save's (S24)\n"
-        + "  --ambient-volume <0..1> the volume of the ambient beds; default 0.6, or the save's (S24)\n"
-        + "  --weather-volume <0..1> the volume of the weather's own sounds (the rain); default 0.6, or the save's (E09)\n"
-        + "  --voice-volume <0..1>   the volume of the NPCs' voices; default 1, or the save's (the menu)\n"
-        + "  --ui-volume <0..1>      the volume of the interface and progress sounds; default 0.8, or the save's (the menu)\n"
+        + "  --sfx-volume <0..1>     the volume of the effects (gathering, placing, picking up, crafting, the fire); default 0.8, or the settings file's (S24)\n"
+        + "  --ambient-volume <0..1> the volume of the ambient beds; default 0.6, or the settings file's (S24)\n"
+        + "  --weather-volume <0..1> the volume of the weather's own sounds (the rain); default 0.6, or the settings file's (E09)\n"
+        + "  --voice-volume <0..1>   the volume of the NPCs' voices; default 1, or the settings file's (the menu)\n"
+        + "  --ui-volume <0..1>      the volume of the interface and progress sounds; default 0.8, or the settings file's (the menu)\n"
         + "  --no-sounds             every sound but the NPCs' voices is off: effects, interface and progress sounds, beeps and ambient (S24)\n"
         + "  --sound-log <file>      write every cue played, with its tick and category, to this file; a scripted run plays nothing aloud (S24)\n"
-        + "  --quality <low|medium|high>  the graphics quality (S13): how far the world is drawn (low 224 blocks, medium 304, high 400, the default or the save's); the fog closes in at that distance\n"
+        + "  --quality <low|medium|high>  the graphics quality (S13): how far the world is drawn (low 224 blocks, medium 304, high 400, the default or the settings file's); the fog closes in at that distance\n"
         + "  --underwater-blur <off|low|medium|high>  how much the view softens under water (H05; default low)\n"
-        + "  --view-distance <blocks>     draw this far instead of the quality's distance (48 to 576 in steps of 16, the menu's Draw distance; or the save's; default Auto)\n"
+        + "  --view-distance <blocks>     draw this far instead of the quality's distance (48 to 576 in steps of 16, the menu's Draw distance; or the settings file's; default Auto)\n"
         + "  --msaa <0|2|4|8>        the samples per pixel of the window's antialiasing, 0 for none (B22; default the quality's: 4 at medium and high; changing the quality in the menu takes effect for it at the next start)\n"
-        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 70, or the save's; the menu's Field of view)\n"
-        + "  --mouse-sensitivity <percent>  the mouse sensitivity, 25 to 300 in steps of 5 (default 100, or the save's; the menu's Mouse sensitivity)\n"
-        + "  --invert-y on|off       moving the mouse up looks down (default off, or the save's; the menu's Invert mouse Y)\n"
+        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 70, or the settings file's; the menu's Field of view)\n"
+        + "  --mouse-sensitivity <percent>  the mouse sensitivity, 25 to 300 in steps of 5 (default 100, or the settings file's; the menu's Mouse sensitivity)\n"
+        + "  --invert-y on|off       moving the mouse up looks down (default off, or the settings file's; the menu's Invert mouse Y)\n"
         + "  --pour <x,y,z>          put a water source in this cell, which then flows (a debug step for screenshots, H06); a step\n"
         + "  --set-time <hour|run>   a step: hold the clock at an hour from 0 to 24 from this step on, or 'run' to let it run on (E03)\n"
         + "  --set-weather <id|run>  a step: hold a weather kind by its id (the ids of game/weather.json) from this step on, or 'run' to let it run on (E03)\n"
@@ -208,6 +228,42 @@ public sealed record LaunchOptions
     /// <summary>Whether <c>--seed</c> was given: a load then refuses a save of another seed, and without it the save's seed is taken.</summary>
     public bool SeedGiven { get; init; }
 
+    /// <summary>Whether <c>--world</c> was given (it is a start flag: the run has a world of its own and opens no title screen, Q01).</summary>
+    public bool WorldGiven { get; init; }
+
+    /// <summary>Whether <c>--title</c> or <c>--title-page</c> was given: the run opens on the title screen, in a scripted run too (Q01).</summary>
+    public bool Title { get; init; }
+
+    /// <summary>Whether <c>--no-title</c> was given (Q05): the run builds its world from the other flags and opens in it, with no title screen, as the start flags did before Q05.</summary>
+    public bool NoTitle { get; init; }
+
+    /// <summary>Whether <c>--check</c> was given (Q05): a check battery is automation. The check a playtest implies is not (it is <see cref="Check"/> without this).</summary>
+    public bool CheckGiven { get; init; }
+
+    /// <summary>The page <c>--title-page</c> opens the title on, or <see langword="null"/> for the main page (Q01).</summary>
+    public TitlePage? TitlePage { get; init; }
+
+    /// <summary>The text <c>--title-name</c> types in the New game page's name field, or <see langword="null"/> (Q01).</summary>
+    public string? TitleName { get; init; }
+
+    /// <summary>The text <c>--title-seed</c> types in the New game page's seed field, or <see langword="null"/> (Q01).</summary>
+    public string? TitleSeed { get; init; }
+
+    /// <summary>The text of <c>--title-terrain</c> (Q03): the terrain sliders the New game page is opened with, <c>id=value,id=value</c>, or <see langword="null"/> for the defaults. <see cref="CheckTitleTerrain"/> reads it against the bundle's options.</summary>
+    public string? TitleTerrain { get; init; }
+
+    /// <summary>The folder of the worlds from <c>--saves-dir</c>, or <see langword="null"/> for the default (<see cref="UserFolders.Saves"/>; Q01).</summary>
+    public string? SavesDir { get; init; }
+
+    /// <summary>The settings file from <c>--settings-file</c>, or <see langword="null"/> for the default (<see cref="UserFolders.SettingsPath"/>; Q01).</summary>
+    public string? SettingsFile { get; init; }
+
+    /// <summary>
+    /// The folder of the world this run plays, when it was started from the title screen (Q01): not a flag, set by the program. The world's save is <c>world.save</c> in it, which the autosave, the Exit save and
+    /// F6 write; the run's session log stays under <c>sessions/</c> as for any run.
+    /// </summary>
+    public string? WorldFolder { get; init; }
+
     /// <summary>The save file to write (on quit, on F6 and at the end of a scripted run), or <see langword="null"/>.</summary>
     public string? SavePath { get; init; }
 
@@ -228,6 +284,50 @@ public sealed record LaunchOptions
 
     /// <summary>Which world the run plays in (<c>--world</c>, B07): the streamed tall world by default, or the bounded valley alone.</summary>
     public WorldChoice World { get; init; } = WorldChoice.Streamed;
+
+    /// <summary>The text of <c>--terrain</c> (Q02): the terrain options, <c>id=value,id=value</c>, or <see langword="null"/> for the defaults (or, under <c>--load</c>, the save's). <see cref="CheckTerrain"/> reads it against the bundle's options.</summary>
+    public string? Terrain { get; init; }
+
+    /// <summary>
+    /// Reads <c>--terrain</c> against the bundle's terrain options, once the data has loaded, as <see cref="CheckWeather"/> does for the weather kinds: an id the bundle lacks and a value off an option's grid are refused with
+    /// a message that names the ids or the grid.
+    /// </summary>
+    /// <param name="table">The bundle's terrain options (<c>game/world-options.json</c>).</param>
+    /// <param name="options">The options <c>--terrain</c> asked for (the defaults for none moved), or <see langword="null"/> when <c>--terrain</c> was not given.</param>
+    /// <param name="error">The message for the first id or value that is refused, or empty.</param>
+    /// <returns>Whether <c>--terrain</c> is absent or names options of the bundle on their grids.</returns>
+    public bool CheckTerrain(Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error)
+    {
+        return CheckTerrainText("--terrain", Terrain, table, out options, out error);
+    }
+
+    /// <summary>Reads <c>--title-terrain</c> against the bundle's terrain options as <see cref="CheckTerrain"/> reads <c>--terrain</c> (Q03).</summary>
+    /// <param name="table">The bundle's terrain options (<c>game/world-options.json</c>).</param>
+    /// <param name="options">The options <c>--title-terrain</c> asked for, or <see langword="null"/> when it was not given.</param>
+    /// <param name="error">The message for the first id or value that is refused, or empty.</param>
+    /// <returns>Whether <c>--title-terrain</c> is absent or names options of the bundle on their grids.</returns>
+    public bool CheckTitleTerrain(Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error) =>
+        CheckTerrainText("--title-terrain", TitleTerrain, table, out options, out error);
+
+    private static bool CheckTerrainText(string flag, string? text, Vocaterra.Game.Core.World.Options.TerrainOptionData table, out Vocaterra.Game.Core.World.Options.WorldOptions? options, out string error)
+    {
+        ArgumentNullException.ThrowIfNull(table);
+        options = null;
+        error = string.Empty;
+        if (text is null)
+        {
+            return true;
+        }
+
+        if (!table.TryParse(text, out var parsed, out var problem))
+        {
+            error = $"{flag}: {problem}";
+            return false;
+        }
+
+        options = parsed;
+        return true;
+    }
 
     /// <summary>The worker threads of <c>--prefetch</c> (0 to 2), or <see langword="null"/> for the default of two.</summary>
     public int? Prefetch { get; init; }
@@ -539,8 +639,88 @@ public sealed record LaunchOptions
     /// <summary>Whether the run is the next-day recall of a playtest (<c>--playtest --load</c>): it runs the recall check and saves nothing.</summary>
     public bool IsPlaytestRecall => Playtest && Check == CheckKind.Recall;
 
+    /// <summary>The save file of the world this run plays when it was started from the title screen (<c>world.save</c> in <see cref="WorldFolder"/>), or <see langword="null"/>.</summary>
+    public string? WorldSavePath => WorldFolder is null ? null : Path.Combine(WorldFolder, Core.Worlds.WorldFiles.SaveFileName);
+
+    /// <summary>The settings the command line fixed for this run, each over the settings file's value (a flag wins for the run).</summary>
+    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa);
+
+    /// <summary>The options of a playtest's world chosen on the title (Q05), with the check the playtest implies: the pre-check for a new world, the recall check for a saved one. Any other run is unchanged.</summary>
+    /// <param name="loadsASave">Whether the world has a save to load.</param>
+    public LaunchOptions WithPlaytestCheck(bool loadsASave) => Playtest ? this with { Check = loadsASave ? CheckKind.Recall : CheckKind.Pre } : this;
+
+    /// <summary>
+    /// Whether the run has an automation flag (Q05): one that starts the run as a script or a battery and so has no use for the title screen: <c>--no-title</c>, a session (<c>--session</c>, <c>--skip-to-session</c>), a check battery (<c>--check</c>),
+    /// the pregeneration (<c>--pregen</c>), a session folder (<c>--session-dir</c>) and <c>--debug-crash-after</c>. A run with none of them, and not scripted (<c>--screenshot</c>), is a person starting the game and gets the title.
+    /// </summary>
+    public bool HasAutomationFlag =>
+        NoTitle || Session is not null || SkipToSession is not null || CheckGiven || Pregen is not null || SessionDir is not null || DebugCrashAfter is not null;
+
+    /// <summary>
+    /// The options without the ones that start a world in a way of its own (the seed, the world, the terrain, a save, a session and the like), for a world chosen on the title screen after Main menu (Q01): the world comes from the title, so a save to load, a seed, a session, a
+    /// check battery and the like of the run's first world must not start it again. The settings flags (volume, quality, text size and the rest) stay: they are for the whole run.
+    /// </summary>
+    public LaunchOptions WithoutStartFlags() => this with
+    {
+        Seed = DefaultSeed,
+        SeedGiven = false,
+        World = WorldChoice.Streamed,
+        WorldGiven = false,
+        Terrain = null,
+        LoadPath = null,
+        SavePath = null,
+        Session = null,
+        SkipToSession = null,
+        Check = null,
+        CheckGiven = false,
+        StrictSave = Playtest, // a playtest keeps its frozen bundle; its pre-check or recall check comes back with WithPlaytestCheck
+        Pregen = null,
+        SessionDir = null,
+        OwnPlot = null,
+        MarkPlot = null,
+        Lodging = false,
+        SetNeeds = [],
+        NeedsOff = false,
+        AssumeKnown = [],
+        DebugCrashAfter = null,
+        Title = false,
+        TitlePage = null,
+        TitleName = null,
+        TitleSeed = null,
+        TitleTerrain = null,
+        WorldFolder = null,
+    };
+
+    /// <summary>
+    /// Whether the run opens on the title screen before any world is built (Q01, Q05): <c>--title</c> (or <c>--title-page</c>) asks for it, and every run a person starts opens it, with or without a seed, a world, a terrain, a save, <c>--playtest</c>, <c>--dev</c> or a
+    /// settings flag. Only automation skips it: a scripted run (<c>--screenshot</c>), a run with an automation flag (<see cref="HasAutomationFlag"/>) and <c>--no-title</c>.
+    /// </summary>
+    public bool ShowsTitle => Title || (!IsScreenshotRun && !HasAutomationFlag);
+
     /// <summary>Whether the run is the scripted screenshot run.</summary>
     public bool IsScreenshotRun => ScreenshotPath is not null;
+
+    /// <summary>Whether the script has steps of the title (<c>--title-do</c>, <c>--title-select</c>) or a <c>--main-menu</c>, so the run goes between the title and its worlds and each world takes only its own steps (Q04).</summary>
+    public bool HasTitleSteps => Script.Any(static step => step.Kind is ScriptStepKind.Title or ScriptStepKind.MainMenu);
+
+    /// <summary>The place after the steps of the world that starts at <paramref name="from"/>: after the next <c>--main-menu</c>, or the script's end (Q04).</summary>
+    /// <param name="from">The place of the world's first step.</param>
+    public int SegmentEnd(int from)
+    {
+        for (var i = Math.Max(0, from); i < Script.Count; i++)
+        {
+            if (Script[i].Kind == ScriptStepKind.MainMenu)
+            {
+                return i + 1;
+            }
+        }
+
+        return Script.Count;
+    }
+
+    /// <summary>The options of the world whose steps start at <paramref name="from"/>: the script is its own steps only, up to and with the <c>--main-menu</c> that ends it (Q04).</summary>
+    /// <param name="from">The place of the world's first step.</param>
+    public LaunchOptions ForWorldAt(int from) => this with { Script = [.. Script.Skip(from).Take(SegmentEnd(from) - from)] };
 
     /// <summary>
     /// Whether the game starts in borderless full screen at the display's size: an interactive run does, unless <c>--size</c> asks for a window; a scripted run
@@ -622,10 +802,19 @@ public sealed record LaunchOptions
             }
 
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
-                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light")
+                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
             {
                 switch (arg)
                 {
+                    case "--main-menu":
+                        script.Add(new ScriptStep(ScriptStepKind.MainMenu)); // Q04: the Esc menu's Main menu row
+                        break;
+                    case "--title":
+                        result = result with { Title = true };
+                        break;
+                    case "--no-title":
+                        result = result with { NoTitle = true };
+                        break;
                     case "--leave":
                         script.Add(new ScriptStep(ScriptStepKind.Leave));
                         break;
@@ -802,11 +991,11 @@ public sealed record LaunchOptions
                 continue;
             }
 
-            if (arg is not ("--seed" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
+            if (arg is not ("--seed" or "--terrain" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
                 or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -829,6 +1018,15 @@ public sealed record LaunchOptions
                     }
 
                     result = result with { Seed = seed, SeedGiven = true };
+                    break;
+                case "--terrain":
+                    if (TerrainChoices.SyntaxProblem(value) is { } terrainProblem)
+                    {
+                        error = $"--terrain needs <id>=<value>,<id>=<value> with whole-number values (the ids are the bundle's game/world-options.json): {terrainProblem}";
+                        return false;
+                    }
+
+                    result = result with { Terrain = value };
                     break;
                 case "--time":
                     if (!double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var hour) || !double.IsFinite(hour) || hour < 0 || hour > 24)
@@ -1053,7 +1251,76 @@ public sealed record LaunchOptions
                         return false;
                     }
 
-                    result = result with { World = world };
+                    result = result with { World = world, WorldGiven = true };
+                    break;
+                case "--title-page":
+                    TitlePage? titlePage = value switch
+                    {
+                        "main" => Core.Title.TitlePage.Main,
+                        "new" => Core.Title.TitlePage.New,
+                        "load" => Core.Title.TitlePage.Load,
+                        "settings" => Core.Title.TitlePage.Settings,
+                        "delete" => Core.Title.TitlePage.ConfirmDelete,
+                        _ => null,
+                    };
+                    if (titlePage is null)
+                    {
+                        error = $"--title-page needs main, new, load, settings or delete, got '{value}'.";
+                        return false;
+                    }
+
+                    result = result with { Title = true, TitlePage = titlePage };
+                    break;
+                case "--title-do":
+                    if (!TitleActions.TryParse(value, out _))
+                    {
+                        error = $"--title-do needs {TitleActions.Names}, got '{value}'.";
+                        return false;
+                    }
+
+                    script.Add(new ScriptStep(ScriptStepKind.Title, Value: value.Trim().ToLowerInvariant()));
+                    break;
+                case "--title-select":
+                    if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var titleWorld) || titleWorld > 9999)
+                    {
+                        error = $"--title-select needs the place of a world in the Load list, or of a terrain slider, from 0 (0 is the newest played world), got '{value}'.";
+                        return false;
+                    }
+
+                    script.Add(new ScriptStep(ScriptStepKind.Title, Value: TitleActions.SelectPrefix + titleWorld.ToString(CultureInfo.InvariantCulture)));
+                    break;
+                case "--title-name":
+                    result = result with { Title = true, TitleName = value };
+                    break;
+                case "--title-seed":
+                    result = result with { Title = true, TitleSeed = value };
+                    break;
+                case "--title-terrain":
+                    if (TerrainChoices.SyntaxProblem(value) is { } titleTerrainProblem)
+                    {
+                        error = $"--title-terrain needs <id>=<value>,<id>=<value> with whole-number values (the ids are the bundle's game/world-options.json): {titleTerrainProblem}";
+                        return false;
+                    }
+
+                    result = result with { Title = true, TitleTerrain = value };
+                    break;
+                case "--saves-dir":
+                    if (value.Length == 0)
+                    {
+                        error = "--saves-dir needs a folder.";
+                        return false;
+                    }
+
+                    result = result with { SavesDir = value };
+                    break;
+                case "--settings-file":
+                    if (value.Length == 0)
+                    {
+                        error = "--settings-file needs a file path.";
+                        return false;
+                    }
+
+                    result = result with { SettingsFile = value };
                     break;
                 case "--prefetch":
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var prefetch) || prefetch > 2)
@@ -1756,7 +2023,7 @@ public sealed record LaunchOptions
 
         if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting))
         {
-            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
+            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
             return false;
         }
 
@@ -1785,6 +2052,7 @@ public sealed record LaunchOptions
             return false;
         }
 
+        var checkGiven = check is not null;
         if (playtest)
         {
             // The playtest profile (S12): the mic check is on unless --no-mic-check; a fresh start has its pre-check, a load its recall check
@@ -1798,6 +2066,17 @@ public sealed record LaunchOptions
         if (openAt >= 0 && openAt != script.Count - 1)
         {
             error = "--report-open leaves the report panel open, so it must be the last step of the script (use --report to save a report in the middle).";
+            return false;
+        }
+
+        if (script.FirstOrDefault(static step => step.Kind != ScriptStepKind.Shot)?.Kind == ScriptStepKind.Title)
+        {
+            result = result with { Title = true }; // a script that begins with the title's own steps opens on the title; one that begins with a world's steps opens in its world, and the title comes after its --main-menu
+        }
+
+        if (TitleScriptProblem(script, result.Title) is { } titleProblem)
+        {
+            error = titleProblem;
             return false;
         }
 
@@ -1834,8 +2113,64 @@ public sealed record LaunchOptions
             Greyscale = greyscale,
             MicCheck = micCheck,
             Check = check,
+            CheckGiven = checkGiven,
         };
         error = string.Empty;
         return true;
+    }
+
+    /// <summary>
+    /// Checks a script that has the title's steps (Q04: <c>--title-do</c>, <c>--title-select</c>, <c>--main-menu</c>) against where each step runs: the title's steps and the world's alternate, a world starting at the title's
+    /// <c>create</c> or <c>load</c> and ending at <c>--main-menu</c>, so a world's step needs a world and a title step needs the title. A script with none of them is as it was.
+    /// </summary>
+    /// <param name="script">The steps in the order given.</param>
+    /// <param name="opensOnTitle">Whether the run opens on the title.</param>
+    /// <returns>What is wrong with the order, or <see langword="null"/>.</returns>
+    public static string? TitleScriptProblem(IReadOnlyList<ScriptStep> script, bool opensOnTitle)
+    {
+        ArgumentNullException.ThrowIfNull(script);
+        if (!script.Any(static step => step.Kind is ScriptStepKind.Title or ScriptStepKind.MainMenu))
+        {
+            return null;
+        }
+
+        var onTitle = opensOnTitle;
+        foreach (var step in script)
+        {
+            switch (step.Kind)
+            {
+                case ScriptStepKind.Title:
+                    if (!onTitle)
+                    {
+                        return "--title-do and --title-select act on the title: they come before the first world's steps or after a --main-menu.";
+                    }
+
+                    if (TitleActions.TryParse(step.Value, out var action) && TitleActions.StartsWorld(action))
+                    {
+                        onTitle = false; // the world the button starts takes the steps that follow
+                    }
+
+                    break;
+                case ScriptStepKind.MainMenu:
+                    if (onTitle)
+                    {
+                        return "--main-menu is the Esc menu's Main menu row: it needs a world, so --title-do create or load comes first.";
+                    }
+
+                    onTitle = true;
+                    break;
+                case ScriptStepKind.Shot:
+                    break;
+                default:
+                    if (onTitle)
+                    {
+                        return "A world's step (--look, --wait, --interact and the rest) needs a world: put --title-do create or --title-do load before it.";
+                    }
+
+                    break;
+            }
+        }
+
+        return null;
     }
 }

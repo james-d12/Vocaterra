@@ -6,7 +6,7 @@ using Vocaterra.Nlp.Core.Determinism;
 
 namespace Vocaterra.Game.Core.Tests.Save;
 
-/// <summary>The per-cell state byte in a save (K01, version 12): the diff lists a chunk whose only change is a state, writes it as runs and rebuilds it exactly; a world with no state saves none; older saves are refused.</summary>
+/// <summary>The per-cell state byte in a save (K01, version 13): the diff lists a chunk whose only change is a state, writes it as runs and rebuilds it exactly; a world with no state saves none; older saves are refused.</summary>
 public sealed class StateSaveTests
 {
     private const int Ground = VoxelTestSupport.GroundTop + 1;
@@ -155,14 +155,14 @@ public sealed class StateSaveTests
     }
 
     [Fact]
-    public void Given_ASaveOfVersion11_When_ItIsRead_Then_ItIsRefused()
+    public void Given_ASaveOfVersion12_When_ItIsRead_Then_ItIsRefused()
     {
-        var text = SaveFixture.Read("save-v12.json").Replace("\"version\":12,", "\"version\":11,", StringComparison.Ordinal);
+        var text = SaveFixture.Read("save-v13.json").Replace("\"version\":13,", "\"version\":12,", StringComparison.Ordinal);
 
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse(text));
 
-        Assert.Equal("The save is format version 11; the oldest this game loads is 12 (it writes 12), and older saves are not migrated.", error.Message);
-        Assert.Equal(12, SaveGame.CurrentVersion);
-        Assert.Equal(12, SaveGame.OldestReadableVersion);
+        Assert.Equal("The save is format version 12; the oldest this game loads is 13 (it writes 13), and older saves are not migrated.", error.Message);
+        Assert.Equal(13, SaveGame.CurrentVersion);
+        Assert.Equal(13, SaveGame.OldestReadableVersion);
     }
 }
