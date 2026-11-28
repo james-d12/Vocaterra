@@ -361,12 +361,9 @@ public sealed class PlayerSettingsTests
     }
 
     [Fact]
-    public void Given_TheSettingsPage_When_TheRowsAreBuilt_Then_TheWorkerAndFarViewRowsAreInTheGraphicsGroup()
+    public void Given_TheSettingsPage_When_TheRowsAreBuilt_Then_TheWorkerAndFarViewRowsAreOnTheDistanceTab()
     {
-        var rows = MenuRows.Settings(new PlayerSettings(), null);
-        var graphics = rows.ToList().FindIndex(static row => row.LabelKey == "headingGraphics");
-        var next = rows.ToList().FindIndex(graphics + 1, static row => row.Kind == MenuRowKind.Heading);
-        var inGroup = rows.Skip(graphics + 1).Take(next - graphics - 1).Select(static row => row.Id).ToList();
+        var inGroup = MenuRows.Tabs(new PlayerSettings(), null).Single(static tab => tab.Tab == SettingsTab.Distance).Rows.Select(static row => row.Id).ToList();
         foreach (var id in new[] { SettingId.Workers, SettingId.FarDistance, SettingId.FarDetail, SettingId.FarTrees, SettingId.FarTextures, SettingId.FarExact })
         {
             Assert.Contains(id.ToString(), inGroup);
@@ -430,11 +427,10 @@ public sealed class PlayerSettingsTests
         var settings = new PlayerSettings();
         Assert.True(settings.Shaders);
         Assert.Equal(SettingKind.Toggle, PlayerSettings.Spec(SettingId.Shaders).Kind);
-        var rows = MenuRows.Settings(settings, null);
-        var graphics = rows.ToList().FindIndex(static row => row.Id == "heading.headingGraphics");
-        var interfaceGroup = rows.ToList().FindIndex(static row => row.Id == "heading.headingInterface");
-        var shaders = rows.ToList().FindIndex(static row => row.Id == nameof(SettingId.Shaders));
-        Assert.True(graphics >= 0 && shaders > graphics && shaders < interfaceGroup, "the Shaders row stands in the Graphics group");
+        var rows = MenuRows.Tabs(settings, null).Single(static tab => tab.Tab == SettingsTab.Graphics).Rows.ToList();
+        var effects = rows.FindIndex(static row => row.LabelKey == "subEffects");
+        var shaders = rows.FindIndex(static row => row.Id == nameof(SettingId.Shaders));
+        Assert.True(effects >= 0 && shaders > effects, "the Shaders row stands under the effects' subheading on the Graphics tab");
         Assert.Equal("Shaders", TestGame.Locale.Ui(PlayerSettings.Spec(SettingId.Shaders).LabelKey));
         Assert.Equal("Shaders and effects", TestGame.Locale.Ui("subEffects"));
         var changed = new List<SettingId>();
@@ -485,24 +481,28 @@ public sealed class PlayerSettingsTests
     public void Given_TheGraphicsEffects_When_ANewGameStarts_Then_EachIsOnAndInTheGraphicsGroupWithTheShaders()
     {
         var settings = new PlayerSettings();
-        var rows = MenuRows.Settings(settings, null).ToList();
-        var graphics = rows.FindIndex(static row => row.Id == "heading.headingGraphics");
-        var interfaceGroup = rows.FindIndex(static row => row.Id == "heading.headingInterface");
+        var rows = MenuRows.Tabs(settings, null).Single(static tab => tab.Tab == SettingsTab.Graphics).Rows.ToList();
         var effects = rows.FindIndex(static row => row.LabelKey == "subEffects");
         foreach (var (id, _, label, read, _, _) in Effects)
         {
             Assert.True(read(settings), $"{id} is on in a new game");
             Assert.Equal(SettingKind.Toggle, PlayerSettings.Spec(id).Kind);
             Assert.Equal(label, TestGame.Locale.Ui(PlayerSettings.Spec(id).LabelKey));
+            if (id == SettingId.FarLight)
+            {
+                Assert.Contains(MenuRows.Tabs(settings, null).Single(static tab => tab.Tab == SettingsTab.Distance).Rows, r => r.Id == id.ToString()); // the far view's light is with the far view (Q06)
+                continue;
+            }
+
             var row = rows.FindIndex(r => r.Id == id.ToString());
-            Assert.True(row > effects && effects > graphics && row < interfaceGroup, $"{id}'s row is under the effects' heading in the Graphics group");
+            Assert.True(effects >= 0 && row > effects, $"{id}'s row is under the effects' heading on the Graphics tab");
         }
 
         // B18's grass slider and the window's antialiasing moved into the group, beside the shaders (B17c).
         foreach (var moved in new[] { SettingId.Shaders, SettingId.Grass, SettingId.Msaa })
         {
             var row = rows.FindIndex(r => r.Id == moved.ToString());
-            Assert.True(row > effects && row < interfaceGroup, $"{moved} is in the effects' group");
+            Assert.True(row > effects, $"{moved} is in the effects' group");
         }
 
         Assert.Equal(4, settings.Msaa);
