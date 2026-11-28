@@ -83,9 +83,9 @@ public sealed record GridBlockSource(VoxelGrid Grid, RiverCurrents? Currents = n
 
         public bool IsSolid(int x, int y, int z) => !InBounds(x, y, z) || BlockDefinition.IsSolid(GetBlock(x, y, z));
 
-        public bool BlocksBody(int x, int y, int z) => IsSolid(x, y, z) || BlockDefinition.IsTall(GetBlock(x, y - 1, z)) || BlockDefinition.StopsBodyOf(GetBlock(x, y, z));
+        public bool BlocksBody(int x, int y, int z) => BodyCollision.BlocksBody(this, x, y, z); // K03's shared rule, shapes included
 
-        public bool CanStandOn(int x, int y, int z) => IsSolid(x, y, z) && !BlockDefinition.IsTall(GetBlock(x, y, z));
+        public bool CanStandOn(int x, int y, int z) => BodyCollision.CanStandOn(this, x, y, z);
 
         public int HighestBlock(int x, int z) => throw new NotSupportedException("The mesher does not ask for the highest block of a column.");
     }

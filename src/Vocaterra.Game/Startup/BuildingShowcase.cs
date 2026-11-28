@@ -32,6 +32,15 @@ public static class BuildingShowcase
     /// <summary>The floor's margin round the row, in blocks.</summary>
     public const int Margin = 4;
 
+    /// <summary>The group name of the pillars to stand on for a view from above.</summary>
+    public const string ViewpointGroup = "viewpoints";
+
+    /// <summary>How many blocks high each viewpoint pillar is.</summary>
+    public const int PillarHeight = 5;
+
+    /// <summary>How far south of the row the pillars stand.</summary>
+    public const int ViewpointDz = 7;
+
     /// <summary>The groups in the order they stand, west to east, with the x each starts at (relative to the row's start) and the width it takes.</summary>
     public static IReadOnlyList<(string Name, int Dx, int Width)> Groups { get; } = BuildGroups();
 
@@ -150,6 +159,16 @@ public static class BuildingShowcase
         Put("trapdoors", 2, 0, 0, BlockId.OakTrapdoor, BlockState.Trapdoor.Pack(Facing.North, true, false));
         Put("trapdoors", 4, 0, 0, BlockId.OakTrapdoor, BlockState.Trapdoor.Pack(Facing.North, false, true));
         Put("trapdoors", 6, 0, 0, BlockId.OakTrapdoor, BlockState.Trapdoor.Pack(Facing.North, true, true));
+
+        // A stone pillar south of the middle of each group (the viewpoints): a screenshot run teleports onto its top and looks down at the group from about forty degrees above.
+        foreach (var (name, dx, width) in Groups)
+        {
+            for (var y = 0; y < PillarHeight; y++)
+            {
+                pieces.Add(new ShowcasePiece(ViewpointGroup, dx + (width / 2), y, ViewpointDz, BlockId.Stone, 0));
+            }
+        }
+
         return pieces;
     }
 }
