@@ -213,4 +213,27 @@ public sealed class JobPoolTests
 
         Assert.Equal(["ring50", "tile1", "tile2", "ring250", "tile3", "tile4"], order);
     }
+
+    [Fact]
+    public void Given_WarmJobsNearerThanEveryTileAndRingJob_When_TheyRun_Then_TheWarmJobsGoLast()
+    {
+        // B50 (the LOD review's finding 3): the drainage warm-up was on the ring's lane at a bare distance, so B38's "a nearer ring job goes first" put it ahead of the coarse tiles and the stand-ins.
+        using var pool = new JobPool(0);
+        var order = new List<string>();
+        pool.Submit(JobLane.Warm, 0, static () => false, () => order.Add("warm0"));
+        pool.Submit(JobLane.Warm, 1, static () => false, () => order.Add("warm1"));
+        for (var i = 1; i <= 8; i++)
+        {
+            var n = i;
+            pool.Submit(JobLane.Tiles, 1_000_000 + n, static () => false, () => order.Add("tile" + n));
+        }
+
+        pool.Submit(JobLane.Ring, 5_000_000, static () => false, () => order.Add("ring"));
+
+        _ = pool.RunInline(null);
+
+        Assert.Equal(11, order.Count);
+        Assert.Equal(["warm0", "warm1"], order.Skip(9));
+        Assert.InRange(order.IndexOf("ring"), 0, 8);
+    }
 }

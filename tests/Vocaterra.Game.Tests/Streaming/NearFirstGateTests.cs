@@ -341,4 +341,27 @@ public sealed class NearFirstGateTests(ITestOutputHelper output)
 
         output.WriteLine($"{copies.Count} copies taken while editing, {kept} chunk copies kept, all unedited");
     }
+
+    [Fact]
+    public void Given_AViewWithNoChunkNearTheEye_When_TheGateAsksIfTheNearViewIsMeshed_Then_ItIsDoneInsteadOfHoldingFarWorkForTheTimeout()
+    {
+        // B50 (finding 10): the eye spawns or flies high, the view set holds chunks only far from its column: the old rule ("at least one chunk near, all meshed") never held, and the gate waited its whole 20 s.
+        var centre = new VoxelChunkCoord(0, 4, 0);
+        VoxelChunkCoord[] far = [new(30, 0, 0), new(0, 0, -25), new(40, 1, 40)];
+
+        Assert.True(NearFirstGate.IsNearViewMeshed(far, centre, NearFirstGate.NearViewChunks, static _ => false));
+    }
+
+    [Fact]
+    public void Given_ChunksNearTheEyeInTheView_When_OneHasNoMesh_Then_TheNearViewIsNotDoneAndAnEmptyViewIsNotDoneEither()
+    {
+        var centre = new VoxelChunkCoord(0, 0, 0);
+        VoxelChunkCoord[] view = [new(1, 0, 0), new(-3, 0, 2), new(20, 0, 0)];
+        var meshed = new HashSet<VoxelChunkCoord> { view[0] };
+
+        Assert.False(NearFirstGate.IsNearViewMeshed(view, centre, NearFirstGate.NearViewChunks, meshed.Contains));
+        _ = meshed.Add(view[1]); // the one at 20 chunks is outside the near view and need not have a mesh
+        Assert.True(NearFirstGate.IsNearViewMeshed(view, centre, NearFirstGate.NearViewChunks, meshed.Contains));
+        Assert.False(NearFirstGate.IsNearViewMeshed([], centre, NearFirstGate.NearViewChunks, static _ => true));
+    }
 }

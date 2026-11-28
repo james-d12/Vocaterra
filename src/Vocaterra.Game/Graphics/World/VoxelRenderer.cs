@@ -997,6 +997,11 @@ public sealed class VoxelRenderer : IDisposable, IChunkResidencyListener, IChunk
         return any;
     }
 
+    /// <summary>B50: the near-first gate's question (<see cref="NearFirstGate.IsNearViewMeshed"/>): <see cref="IsMeshedAround"/>, but true when the view has no chunk near the eye at all.</summary>
+    /// <param name="eye">The eye in blocks.</param>
+    /// <param name="chunks">The radius in chunks.</param>
+    public bool IsNearViewMeshed(Vector3 eye, int chunks) => NearFirstGate.IsNearViewMeshed(_wanted, VoxelChunkCoord.FromBlock((int)MathF.Floor(eye.X), (int)MathF.Floor(eye.Y), (int)MathF.Floor(eye.Z)), chunks, _tracker.HasMesh);
+
     /// <summary>
     /// Sets the block kinds drawn grey (the greyscale A/B, <see cref="GreyscaleWorld"/>): the chunks that hold a kind whose grey state changed are
     /// meshed again by the next <see cref="Remesh"/>; the other chunks keep their meshes.

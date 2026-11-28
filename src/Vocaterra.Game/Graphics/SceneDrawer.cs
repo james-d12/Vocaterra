@@ -360,7 +360,7 @@ public sealed class SceneDrawer : IDisposable
         if (_streaming is { } gated && gated.NearGate.IsClosed)
         {
             var eyeNow = streamEye ?? camera.Eye;
-            _ = gated.NearGate.Observe(remeshEnd, () => gated.Residency.IsResidentAround(eyeNow.X, eyeNow.Y, eyeNow.Z, NearFirstGate.NearViewChunks) && renderer.IsMeshedAround(eyeNow, NearFirstGate.NearViewChunks), (eyeNow.X, eyeNow.Z)); // B47: an eye that has left the place opens it too. B45: the near view, resident and meshed, opens the gate for the next frame
+            _ = gated.NearGate.Observe(remeshEnd, () => gated.Residency.IsResidentAround(eyeNow.X, eyeNow.Y, eyeNow.Z, NearFirstGate.NearViewChunks) && renderer.IsNearViewMeshed(eyeNow, NearFirstGate.NearViewChunks), (eyeNow.X, eyeNow.Z)); // B47: an eye that has left the place opens it too. B45: the near view, resident and meshed, opens the gate for the next frame
         }
 
         _phaseAllocated += GC.GetAllocatedBytesForCurrentThread() - allocatedBefore;

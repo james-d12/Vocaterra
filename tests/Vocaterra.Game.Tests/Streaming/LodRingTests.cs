@@ -350,4 +350,97 @@ public sealed class LodRingTests : IDisposable
         Assert.Contains("250 of 1000 footprints (25.0 %)", progress.Line, StringComparison.Ordinal);
         Assert.Null(new PregenProgress(0, 0, 0, 0, 0).EtaSeconds);
     }
+
+    private sealed class FlakyDisk(int failures) : ILodPersistence
+    {
+        private int _left;
+
+        public byte[]? Load(LodSectionKey key) => null;
+
+        public void Save(LodSectionKey key, byte[] blob)
+        {
+            if (failures < 0 || Interlocked.Increment(ref _left) <= failures)
+            {
+                throw new IOException("a disk that fails");
+            }
+        }
+    }
+
+    private static List<(int Sx, int Sz)> Awaited(LodRing ring, double x, double z, int radius)
+    {
+        var (cx, cz) = ((int)Math.Floor(x / LodSection.Size), (int)Math.Floor(z / LodSection.Size));
+        var span = (radius / LodSection.Size) + 2;
+        var awaited = new List<(int, int)>();
+        for (var dz = -span; dz <= span; dz++)
+        {
+            for (var dx = -span; dx <= span; dx++)
+            {
+                if (ring.Awaits(cx + dx, cz + dz))
+                {
+                    awaited.Add((cx + dx, cz + dz));
+                }
+            }
+        }
+
+        return awaited;
+    }
+
+    [Fact]
+    public void Given_AFootprintThatFailsOnceAndTheEyeStandsStill_When_TheRingRuns_Then_ItIsPlannedAgainAndMadeAndNothingStaysAwaited()
+    {
+        // B50 (finding 4): a failed footprint was planned again only once the eye moved 32 blocks, and Awaits kept saying true, so the fine tiles over it waited out the whole ring wait.
+        var world = StreamedWorlds.Composition.World;
+        var scene = StreamedWorlds.Scene();
+        var (x, z) = (scene.Spawn.Feet.X + 0.5, scene.Spawn.Feet.Z + 0.5);
+        using var pool = new JobPool(0);
+        var ring = new LodRing(world.Far.FarWorld(new LodStore(new FlakyDisk(1)), 2), world, pool, new ColumnBandCache(world.Bands));
+
+        RunUntilIdle(ring, pool, x, z, 64);
+
+        Assert.NotNull(pool.Failure);
+        Assert.Empty(Awaited(ring, x, z, 64));
+        Assert.True(ring.Done >= 5, $"{ring.Done} footprints made");
+    }
+
+    [Fact]
+    public void Given_AFootprintThatAlwaysFails_When_TheRingRuns_Then_ItTriesAFewTimesWithABackoffThenGivesUpAndTheFineTilesStopWaiting()
+    {
+        var world = StreamedWorlds.Composition.World;
+        var scene = StreamedWorlds.Scene();
+        var (x, z) = (scene.Spawn.Feet.X + 0.5, scene.Spawn.Feet.Z + 0.5);
+        using var pool = new JobPool(0);
+        var ring = new LodRing(world.Far.FarWorld(new LodStore(new FlakyDisk(-1)), 2), world, pool, new ColumnBandCache(world.Bands));
+        var updates = 0;
+        var until = HangGuard.DeadlineAfter(HangGuardMilliseconds);
+        do
+        {
+            ring.Update(x, z, 64);
+            _ = pool.RunInline(null);
+            updates++;
+        }
+        while ((!ring.HasPlan || !ring.IsIdle) && !HangGuard.Passed(until));
+
+        Assert.True(ring.IsIdle, "the ring gave up instead of retrying for ever");
+        Assert.Equal(0, ring.Done);
+        Assert.Empty(Awaited(ring, x, z, 64));
+        Assert.InRange(updates, LodRing.RetryAfterUpdates, 20 * LodRing.RetryAfterUpdates); // a backoff in updates, not a busy loop
+    }
+
+    [Fact]
+    public void Given_AnEyeThatMovedLessThanAFootprintSincePlanning_When_AwaitsIsAsked_Then_ItMeasuresFromThePlannedPlaceNotTheEye()
+    {
+        // B50 (finding 11): a footprint outside the planned radius but inside the radius round the moved eye counted as awaited, though no plan held it.
+        var world = StreamedWorlds.Composition.World;
+        using var pool = new JobPool(0);
+        var ring = new LodRing(world.Far.FarWorld(new LodStore(), 2), world, pool, new ColumnBandCache(world.Bands));
+        const int Radius = 110;
+        ring.Update(16, 16, Radius); // planned for the centre of footprint (0, 0)
+        Assert.True(ring.HasPlan);
+
+        ring.Update(40, 16, Radius); // 24 blocks on: no new plan
+
+        Assert.True(ring.Awaits(0, 0));
+        Assert.True(ring.Awaits(3, 0)); // 96 blocks from the planned place
+        Assert.False(ring.Awaits(4, 0)); // 128 from the planned place, 104 from the eye
+    }
 }
