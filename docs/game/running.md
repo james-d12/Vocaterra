@@ -39,6 +39,9 @@ the Load list shows "default terrain" or a summary such as "Mountain height 150%
 restores the save's own options. `--title-terrain <id>=<n>,...` fills the sliders for a scripted `--title-page new` picture (validated
 like `--terrain`; not a start flag).
 
+**The title on every launch (Q05).** The game opens on the title screen on every normal launch, including `scripts/playtest/playtest.sh` and any run with `--seed`, `--world`, `--terrain`, `--load`, `--save`, `--playtest`, `--dev`, `--no-autosave` or a settings flag.
+`--seed`, `--world` and `--terrain` fill in the first New game page, so Create makes the world they name. `--load <path>` opens the Load page. `--playtest` keeps its effects once a world starts: the mic check, the strict save, and the pre-check or recall check. Only automation skips the title: a scripted run (`--screenshot`, with its title script flags), `--session`, `--skip-to-session`, `--check`, `--pregen`, `--session-dir`, `--debug-crash-after`, and `--no-title`, which builds the world from the other flags and opens in it.
+
 ## The 3D world (S2 to S4)
 
 The prototype's world is the first-person voxel scene: it loads the world from the bundle (`content/game-v1/game/scene.json`, S13: generator

@@ -363,6 +363,8 @@ apart from the plain message. `NoPointerInput` hides the mouse from a scripted t
 `MainMenu`; `LaunchOptions.SegmentEnd` and `ForWorldAt` split the script, `AppGame` runs the title's steps one a frame and gives each world
 its own segment (`Program.StartFromTitle` takes it).
 
+**The title on every launch (Q05).** `LaunchOptions.ShowsTitle` is `Title || (!IsScreenshotRun && !HasAutomationFlag)`. `HasAutomationFlag` is `NoTitle`, a session, `--skip-to-session`, an explicit `--check` (`CheckGiven`), `--pregen`, `--session-dir` or `--debug-crash-after`. `AppGame.LoadContent` hands `--seed`, `--world` and `--terrain` to `TitleScreen.SetNewGameDefaults`, which the first New page takes once; `--load` opens the Load page. `WithoutStartFlags` keeps `Playtest` and the strict save, and `Program.StartFromTitle` calls `WithPlaytestCheck(chosen.HasSave)` to restore the check a playtest implies.
+
 ## Terrain options per world (Q02)
 
 `game/world-options.json` holds the New game page's sliders as rows (id, label, min, max, step, default, optional hint, unit and labels,
