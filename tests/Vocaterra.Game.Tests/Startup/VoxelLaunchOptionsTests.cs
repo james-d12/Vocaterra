@@ -224,6 +224,30 @@ public sealed class VoxelLaunchOptionsTests
         Assert.Contains("--menu-scroll needs a number", Refuse("--menu-scroll", "many"), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("sound", SettingsTab.Sound)]
+    [InlineData("graphics", SettingsTab.Graphics)]
+    [InlineData("distance", SettingsTab.Distance)]
+    [InlineData("interface", SettingsTab.Interface)]
+    [InlineData("gameplay", SettingsTab.Gameplay)]
+    [InlineData("testing", SettingsTab.Testing)]
+    public void TheSettingsTabFlagNamesTheTabTheSettingsPageOpensOn(string id, SettingsTab expected)
+    {
+        Assert.Null(Parse("--settings").SettingsTab);
+        var options = Parse("--settings", "--settings-tab", id);
+        Assert.Equal(expected, options.SettingsTab);
+        Assert.Equal(MenuPage.Settings, options.ShowMenu);
+    }
+
+    [Fact]
+    public void ABadSettingsTabIsRefusedWithTheIdsListed()
+    {
+        var message = Refuse("--settings-tab", "audio");
+        Assert.Contains("--settings-tab needs one of sound, graphics, distance, interface, gameplay, testing", message, StringComparison.Ordinal);
+        Assert.Contains("'audio'", message, StringComparison.Ordinal);
+        Assert.Contains("--settings-tab", Refuse("--settings-tab", "Sound"), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void TheQualityAndTheViewDistanceAreRead()
     {

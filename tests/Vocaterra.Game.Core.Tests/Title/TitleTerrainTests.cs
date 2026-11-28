@@ -70,7 +70,7 @@ public sealed class TitleTerrainTests : IDisposable
     {
         var metrics = new Metrics();
         var store = new WorldStore(_folder, static () => 1_000);
-        var menu = new MenuScreen(MenuRows.Settings(new PlayerSettings(), null), metrics, static () => { });
+        var menu = new MenuScreen(MenuRows.Tabs(new PlayerSettings(), null), metrics, static () => { });
         var title = new TitleScreen(store, metrics, menu, static () => 5UL, static n => "World " + n, table ?? Table);
         title.Start(TitlePage.New);
         return (title, metrics, store);

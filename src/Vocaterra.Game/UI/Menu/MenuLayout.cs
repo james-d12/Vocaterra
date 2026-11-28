@@ -22,6 +22,18 @@ public readonly record struct MenuLayout
     /// <summary>The space under the list (the hint and the Back button).</summary>
     public const int FooterHeight = 40;
 
+    /// <summary>The height of a tab of the settings page's tab bar.</summary>
+    public const int TabHeight = 28;
+
+    /// <summary>The space between tabs, across and down.</summary>
+    public const int TabGap = 4;
+
+    /// <summary>The most a tab's label is padded on each side; the padding shrinks (to <see cref="MinTabPadding"/>) before the bar wraps onto a second line.</summary>
+    public const int MaxTabPadding = 16;
+
+    /// <summary>The least a tab's label is padded on each side.</summary>
+    public const int MinTabPadding = 6;
+
     /// <summary>The distance kept from the canvas's edge.</summary>
     public const int Margin = 8;
 
@@ -44,7 +56,8 @@ public readonly record struct MenuLayout
     /// <param name="viewportWidth">The canvas's width.</param>
     /// <param name="viewportHeight">The canvas's height.</param>
     /// <param name="page">The page shown.</param>
-    public MenuLayout(int viewportWidth, int viewportHeight, MenuPage page)
+    /// <param name="tabLabelWidths">The widths of the settings page's tab labels in order (none for a page without tabs, or a menu that has none).</param>
+    public MenuLayout(int viewportWidth, int viewportHeight, MenuPage page, IReadOnlyList<int>? tabLabelWidths = null)
     {
         Page = page;
         var limit = viewportHeight - (2 * Margin);
@@ -59,13 +72,18 @@ public readonly record struct MenuLayout
             : 640;
         var height = Math.Min(wanted, limit);
         Panel = new PixelBox((viewportWidth - width) / 2, Math.Max(Margin, (viewportHeight - height) / 2), width, height);
-        var room = Math.Max(RowHeight, height - HeaderHeight - FooterHeight);
-        ListTop = Panel.Y + HeaderHeight;
+        Tabs = page == MenuPage.Settings && tabLabelWidths is { Count: > 0 } ? PlaceTabs(Panel, tabLabelWidths) : [];
+        var barHeight = Tabs.Count == 0 ? 0 : Tabs.Max(static tab => tab.Bottom) - (Panel.Y + HeaderHeight) + 6;
+        var room = Math.Max(RowHeight, height - HeaderHeight - barHeight - FooterHeight);
+        ListTop = Panel.Y + HeaderHeight + barHeight;
         ListHeight = room;
         Capacity = Math.Max(1, room / RowHeight);
         LineCapacity = Math.Max(1, room / LineHeight);
         Back = new PixelBox(Panel.Right - 16 - 100, Panel.Bottom - FooterHeight + 4, 100, 28);
     }
+
+    /// <summary>The boxes of the settings page's tabs, in order (empty without tabs). They sit in one line when the labels fit with at least <see cref="MinTabPadding"/> each side, else they wrap onto more.</summary>
+    public IReadOnlyList<PixelBox> Tabs { get; }
 
     /// <summary>The page.</summary>
     public MenuPage Page { get; }
@@ -87,6 +105,54 @@ public readonly record struct MenuLayout
 
     /// <summary>The Back button.</summary>
     public PixelBox Back { get; }
+
+    /// <summary>The tab under a point, or -1.</summary>
+    /// <param name="x">The canvas x.</param>
+    /// <param name="y">The canvas y.</param>
+    public int TabAt(int x, int y)
+    {
+        for (var i = 0; i < Tabs.Count; i++)
+        {
+            if (Tabs[i].Contains(x, y))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private static PixelBox[] PlaceTabs(PixelBox panel, IReadOnlyList<int> labels)
+    {
+        var left = panel.X + 12;
+        var inner = panel.Width - 24;
+        var top = panel.Y + HeaderHeight;
+        var padding = MaxTabPadding;
+        while (padding > MinTabPadding && OneLine(labels, padding) > inner)
+        {
+            padding--;
+        }
+
+        var boxes = new PixelBox[labels.Count];
+        var x = 0;
+        var line = 0;
+        for (var i = 0; i < labels.Count; i++)
+        {
+            var width = Math.Min(inner, labels[i] + (2 * padding));
+            if (x > 0 && x + width > inner)
+            {
+                x = 0;
+                line++;
+            }
+
+            boxes[i] = new PixelBox(left + x, top + (line * (TabHeight + TabGap)), width, TabHeight);
+            x += width + TabGap;
+        }
+
+        return boxes;
+    }
+
+    private static int OneLine(IReadOnlyList<int> labels, int padding) => labels.Sum(width => width + (2 * padding)) + (TabGap * (labels.Count - 1));
 
     /// <summary>A button of the main page.</summary>
     /// <param name="index">The button's place from 0.</param>

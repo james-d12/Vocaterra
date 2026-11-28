@@ -50,7 +50,7 @@ public static class MenuPainter
             spriteBatch.Draw(pixel, new Rectangle(0, 0, width, height), new Color(0, 0, 0, 110));
         }
 
-        var layout = new MenuLayout(width, height, menu.Page);
+        var layout = new MenuLayout(width, height, menu.Page, menu.Page == MenuPage.Settings ? MenuTabBar.Widths(font, ui, menu.Tabs) : null);
         var box = Rect(layout.Panel);
         spriteBatch.Draw(pixel, box, Back);
         DrawHelpers.Border(spriteBatch, pixel, box, 2, DialoguePanel.EnglishColor);
@@ -113,6 +113,7 @@ public static class MenuPainter
     private static void DrawSettings(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, MenuScreen menu, MenuLayout layout)
     {
         var rows = menu.Rows;
+        DrawTabs(spriteBatch, pixel, font, ui, menu, layout);
         for (var shown = 0; shown < layout.Capacity && menu.SettingsScroll + shown < rows.Count; shown++)
         {
             var index = menu.SettingsScroll + shown;
@@ -174,6 +175,27 @@ public static class MenuPainter
 
         ScrollMarks(spriteBatch, pixel, layout, menu.SettingsScroll, rows.Count - layout.Capacity);
         Hint(spriteBatch, pixel, font, ui, layout, ui.Ui("settingsHint"), withBack: true);
+    }
+
+    // The tab bar under the title: the shown tab gold (with a gold border while the cursor is on the bar), the one under the pointer lit like a row.
+    private static void DrawTabs(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, MenuScreen menu, MenuLayout layout)
+    {
+        for (var i = 0; i < layout.Tabs.Count && i < menu.Tabs.Count; i++)
+        {
+            var box = Rect(layout.Tabs[i]);
+            var shown = i == menu.Tab;
+            var hovered = menu.HoverTab == i;
+            spriteBatch.Draw(pixel, box, shown || hovered ? Hover : Button);
+            DrawHelpers.Border(spriteBatch, pixel, box, shown && menu.TabFocused ? 2 : 1, shown ? Gold : hovered ? DialoguePanel.EnglishColor : Track);
+            if (shown)
+            {
+                spriteBatch.Draw(pixel, new Rectangle(box.X, box.Bottom - 3, box.Width, 3), Gold);
+            }
+
+            var label = DrawHelpers.Fit(font, ui.Ui(menu.Tabs[i].LabelKey), box.Width - 4);
+            var width = (int)DrawHelpers.Width(font, label);
+            DrawHelpers.Text(spriteBatch, font, label, new Vector2(box.X + ((box.Width - width) / 2), box.Y + ((box.Height - 18) / 2)), shown ? Gold : hovered ? Color.White : DialoguePanel.EnglishColor);
+        }
     }
 
     private static void DrawControls(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, MenuScreen menu, MenuLayout layout, ControlsPageCache? controlLines)
