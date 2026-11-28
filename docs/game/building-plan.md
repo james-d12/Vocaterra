@@ -188,6 +188,7 @@ code-synthesised wood sound, D-game-18), and no other block changes. The scene's
 | K05 | Items, nouns and recipes: the `ItemId` members, `items.json` rows and icons, the nouns and lexicon entries, the recipes, the content gate and the re-hash | K02 | M | Sonnet 5.5, medium |
 | K06 | Placing and breaking: the placement table, state from yaw and hit point, double slabs, the two-cell door, refusals on the true shape, the land rules (valley only, tested outside it), breaking returns the item, `SaveMigration` | K03, K05 | M/L | Sonnet 5.5, high |
 | K07 | Opening doors, gates and trapdoors with the use key: the open bit, collision and drawing follow, the sound | K04, K06 | M | Sonnet 5.5, medium |
+| K09 | A table the player can make (D-game-36 item 6): a `mesa` item crafted by hand from four `madera`, placing a `Table`; any placed table is a workbench; placed and taken back under the oak pieces' land rules, the scene's tables never | K06 | S/M | Sonnet 5.5, medium |
 | K08 | Close-out: a scripted run that builds a small hut with every piece, the screenshot tour, the shared documents (`running.md`, `architecture.md`, `saves.md`), QA (world, ui), the pull request | all | S | Haiku 5.5 |
 
 K03, K04 and K05 run side by side after K02 (Core physics, Game drawing, content; no shared files expected beyond the block tables K02

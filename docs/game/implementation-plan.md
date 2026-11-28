@@ -683,6 +683,7 @@ review stops are in [the building plan](building-plan.md).
 | K05 | Items, nouns and recipes: `ItemId` members, `items.json` rows and icons, nouns and lexicon entries, the `mesa` recipes, the re-hash | K02 | M | Sonnet 5.5, medium | done (2026-11-28, `3b834f31`, 14,206 passed, 9 skipped; timing 24); items 123 to 129, data-only |
 | K06 | Placing and breaking: state from the yaw and the hit point, double slabs, the two-cell door, the true-shape overlap, the land rules (valley only), the item back on breaking, `SaveMigration` carrying the state (K01 left it ids only) | K03, K05 | M/L | Sonnet 5.5, high | done (2026-11-28, `749128db`, 14,407 passed, 9 skipped; timing 24; one flaky streaming test, a finding; no report: the owner stopped the agent, the gate checked the work) |
 | K07 | Opening doors, gates and trapdoors with the use key | K04, K06 | M | Sonnet 5.5, medium | done (2026-11-28, `78dc02e2`, 14,439 passed, 9 skipped; timing 24; no flaky); right click toggles, `--toggle x,y,z` |
+| K09 | A table the player can make: a `mesa` item crafted by hand from four `madera`, placing a `Table` that works as a workbench (owner, 2026-11-28, D-game-36 item 6) | K06 | S/M | Sonnet 5.5, medium | todo |
 | K08 | Close-out: a scripted hut, the screenshot tour, the shared documents, the world preview's colours for the oak ids (K02 left the default), QA, the pull request | all | S | Haiku 5.5 | todo |
 
 ## 5. Findings log

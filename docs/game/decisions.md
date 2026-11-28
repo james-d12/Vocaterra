@@ -1107,6 +1107,11 @@ series, on `feature/building`). The owner's answers, the same day:
 5. **Following from 1 to 3 (the orchestrator's design, the plan's section 3):** a cell gains an optional state byte (facing, half, axis,
    open), stored like water; shapes are lists of boxes shared by collision, the ray and the mesher; the save takes its next version at
    K01's merge and refuses older saves (the standing rule).
+6. **A table the player can make (owner, 2026-11-28: "we need a table for a lot of recipes but we currently cant make one? ... we should
+   add that in pls"):** 49 of the 50 recipes need the `mesa`, and the only one is the scene's workbench at Luna's camp, so building in the
+   procedural area meant walking back. A `mesa` item, crafted by hand from `madera`, places a `Table` block; any table in reach is a
+   workbench (crafting already reads the block). The orchestrator's terms (K09): four `madera` by hand, as Minecraft's crafting table;
+   placed and taken back under the oak pieces' land rules; the scene's own tables never come back.
 
 ## Already decided
 
