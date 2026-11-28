@@ -6,7 +6,7 @@ namespace Vocaterra.Game.Tests.Graphics.Blocks;
 /// <summary>The icons of the seven oak pieces (K05): each item names its own key, the atlas draws it in a UI-only cell, and no two pictures are alike.</summary>
 public sealed class OakItemIconTests
 {
-    private static readonly string[] Keys = ["oak-log", "oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor"];
+    private static readonly string[] Keys = ["oak-log", "oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor", "table"];
 
     private static int Painted(BlockCell cell)
     {
@@ -28,6 +28,7 @@ public sealed class OakItemIconTests
     [InlineData("oak-fence-gate", BlockCell.IconOakFenceGate)]
     [InlineData("oak-door", BlockCell.IconOakDoor)]
     [InlineData("oak-trapdoor", BlockCell.IconOakTrapdoor)]
+    [InlineData("table", BlockCell.IconTable)]
     public void Given_AnOakItemsIconKey_When_ItIsLooked_Then_TheAtlasHasItsOwnPaintedCell(string key, BlockCell expected)
     {
         Assert.Equal(expected, BlockAtlasLayout.IconForKey(key));

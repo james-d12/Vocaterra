@@ -444,6 +444,9 @@ public enum BlockCell
 
     /// <summary>An oak trapdoor (K04): planks in a frame with a ring handle.</summary>
     OakTrapdoor,
+
+    /// <summary>The icon of a table (the item, K09). Placed last, so no other cell moves; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconTable,
 }
 
 /// <summary>
@@ -576,7 +579,7 @@ public static class BlockAtlasLayout
     public static bool IsUiOnly(int column, int row)
     {
         var index = (row * Columns) + column;
-        return index >= (int)BlockCell.IconBowl && index is < (int)BlockCell.OakDoorLower or > (int)BlockCell.OakTrapdoor; // K04: the oak door and trapdoor cells come last but are world cells
+        return index >= (int)BlockCell.IconBowl && index is < (int)BlockCell.OakDoorLower or > (int)BlockCell.OakTrapdoor; // K04: the oak door and trapdoor cells come last but are world cells (K09: the table icon comes after them and is interface-only)
     }
 
     // The art by icon key (I01): the keys of game/items.json and of the station fixtures (W07). An item's `icon` names one; a key with no art draws the fallback tile.
@@ -626,6 +629,7 @@ public static class BlockAtlasLayout
         ["oak-fence-gate"] = BlockCell.IconOakFenceGate,
         ["oak-door"] = BlockCell.IconOakDoor,
         ["oak-trapdoor"] = BlockCell.IconOakTrapdoor,
+        ["table"] = BlockCell.IconTable,
         ["bowl"] = BlockCell.IconBowl,
         ["spoon"] = BlockCell.IconSpoon,
         ["oven"] = BlockCell.IconOven,
