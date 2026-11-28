@@ -513,10 +513,28 @@ internal sealed class DrainageNetwork
     }
 
     /// <summary>How many landmass reads ran to the end, the flood included (B50: with several threads it is the number of landmasses, not more; before, each thread that started from another node of one landmass read it whole).</summary>
-    public long LandmassReads => Interlocked.Read(ref _readsFlooded);
+    public long LandmassReads
+    {
+        get
+        {
+            lock (_build)
+            {
+                return _readsFlooded;
+            }
+        }
+    }
 
     /// <summary>How many landmass reads were given up for another thread's read of the same landmass (B50).</summary>
-    public long LandmassReadsGivenUp => Interlocked.Read(ref _readsGivenUp);
+    public long LandmassReadsGivenUp
+    {
+        get
+        {
+            lock (_build)
+            {
+                return _readsGivenUp;
+            }
+        }
+    }
 
     /// <summary>How many land nodes are claimed by reads that have not ended (B50: zero when no read runs, so the table does not grow).</summary>
     public int ClaimedNodes => _claims.Count;
@@ -533,7 +551,10 @@ internal sealed class DrainageNetwork
             var blocker = ReadLandmassClaiming(startI, startJ, start, startCell, startIndex, me);
             if (blocker is not null)
             {
-                _ = Interlocked.Increment(ref _readsGivenUp);
+                lock (_build)
+                {
+                    _readsGivenUp++;
+                }
             }
 
             return blocker;
@@ -634,7 +655,11 @@ internal sealed class DrainageNetwork
             return blocker;
         }
 
-        _ = Interlocked.Increment(ref _readsFlooded); // discovered and flooded in full: the cost B50 saves a second reader of the same landmass
+        lock (_build)
+        {
+            _readsFlooded++;
+        }
+ // discovered and flooded in full: the cost B50 saves a second reader of the same landmass
         var count = ni.Count;
         var filled = new int[count];
         var parent = new sbyte[count];

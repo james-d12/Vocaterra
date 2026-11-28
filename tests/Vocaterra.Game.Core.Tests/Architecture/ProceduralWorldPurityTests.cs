@@ -35,10 +35,10 @@ public sealed partial class ProceduralWorldPurityTests
     ];
 
     /// <summary>
-    /// Files allowed <c>lock</c> and nothing else banned: the drainage network reads a landmass on first touch and the workers share the result, so its build is guarded (B02c); since B40 a landmass is read under a lock of its own start node (so landmasses are read at once) and its nodes are published under one short lock. Floating point, clocks, random
+    /// Files allowed <c>lock</c> and nothing else banned: the drainage network reads a landmass on first touch and the workers share the result, so its build is guarded (B02c); B50: LandmassClaims is the table that lets one thread read a landmass at a time (one lock, no interlocked); since B40 a landmass was read under a lock of its own start node (so landmasses are read at once) and its nodes are published under one short lock. Floating point, clocks, random
     /// classes, threads and tasks stay banned in these files, so the arithmetic check still covers them.
     /// </summary>
-    private static readonly string[] LockAllowedFiles = ["World/Drainage/DrainageNetwork.cs"];
+    private static readonly string[] LockAllowedFiles = ["World/Drainage/DrainageNetwork.cs", "World/Drainage/LandmassClaims.cs"];
 
     /// <summary>The folders of <c>World/</c> that are not pure on purpose, each with its reason; every other folder must be in <see cref="PureFolders"/>.</summary>
     private static readonly Dictionary<string, string> NotPureWorldFolders = new()

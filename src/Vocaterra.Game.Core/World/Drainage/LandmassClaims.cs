@@ -1,5 +1,3 @@
-using System.Collections.Concurrent;
-
 namespace Vocaterra.Game.Core.World.Drainage;
 
 /// <summary>
@@ -16,8 +14,8 @@ internal sealed class LandmassReader(long start)
     /// <summary>Set when the read has ended (finished, or given up) and its claims are released.</summary>
     public ManualResetEventSlim Done { get; } = new();
 
-    /// <summary>null while the reader looks for the landmass's nodes; itself once it has committed to flood; another reader that took the landmass over from it. A field: it is changed with CompareExchange.</summary>
-    public LandmassReader? Winner;
+    /// <summary>null while the reader looks for the landmass's nodes; itself once it has committed to flood; another reader that took the landmass over from it. Read and written under the table's lock.</summary>
+    public LandmassReader? Winner { get; set; }
 }
 
 /// <summary>What <see cref="LandmassClaims.Claim"/> decided for one node.</summary>
@@ -42,10 +40,20 @@ internal enum ClaimResult
 /// </summary>
 internal sealed class LandmassClaims
 {
-    private readonly ConcurrentDictionary<long, LandmassReader> _held = new();
+    private readonly object _gate = new(); // one lock for the table and every reader's Winner: each call is a few dictionary operations
+    private readonly Dictionary<long, LandmassReader> _held = [];
 
     /// <summary>How many nodes are held by reads that have not ended.</summary>
-    public int Count => _held.Count;
+    public int Count
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _held.Count;
+            }
+        }
+    }
 
     /// <summary>A reader meets a land node.</summary>
     /// <param name="me">The reader.</param>
@@ -55,17 +63,13 @@ internal sealed class LandmassClaims
     public ClaimResult Claim(LandmassReader me, long key, out LandmassReader? holder)
     {
         holder = null;
-        while (true)
+        lock (_gate)
         {
-            if (_held.TryAdd(key, me))
-            {
-                me.Claims.Add(key);
-                return ClaimResult.Held;
-            }
-
             if (!_held.TryGetValue(key, out var other))
             {
-                continue; // released between the two calls
+                _held[key] = me;
+                me.Claims.Add(key);
+                return ClaimResult.Held;
             }
 
             if (ReferenceEquals(other, me))
@@ -74,22 +78,17 @@ internal sealed class LandmassClaims
             }
 
             // A holder that was taken over (by this reader or another) stops at its next look and never floods, so its claim means nothing: it is taken over by this reader. A holder still looking is taken over when this reader has the smaller key.
-            // Only a holder that has committed, or that is looking with a smaller key, is yielded to.
-            var winner = Volatile.Read(ref other.Winner);
-            if (winner is null && me.Start < other.Start)
+            // Only a holder that has committed, or that is looking with a smaller (or the same) key, is yielded to.
+            if (other.Winner is null && me.Start < other.Start)
             {
-                winner = Interlocked.CompareExchange(ref other.Winner, me, null) ?? me; // the value it had: null when this reader took it over
+                other.Winner = me;
             }
 
-            if (winner is not null && !ReferenceEquals(winner, other) && _held.TryUpdate(key, me, other))
+            if (other.Winner is not null && !ReferenceEquals(other.Winner, other))
             {
+                _held[key] = me;
                 me.Claims.Add(key);
                 return ClaimResult.Held;
-            }
-
-            if (winner is not null && !ReferenceEquals(winner, other))
-            {
-                continue; // the claim changed hands meanwhile: look again
             }
 
             holder = other;
@@ -100,20 +99,39 @@ internal sealed class LandmassClaims
     /// <summary>Whether another reader took this one over, and which.</summary>
     /// <param name="me">The reader.</param>
     /// <returns>The reader to wait for, or <see langword="null"/>.</returns>
-    public LandmassReader? TakenOverBy(LandmassReader me) => Volatile.Read(ref me.Winner) is { } by && !ReferenceEquals(by, me) ? by : null;
+    public LandmassReader? TakenOverBy(LandmassReader me)
+    {
+        lock (_gate)
+        {
+            return me.Winner is { } by && !ReferenceEquals(by, me) ? by : null;
+        }
+    }
 
     /// <summary>The reader has all the landmass's nodes: from now no other reader takes it over.</summary>
     /// <param name="me">The reader.</param>
     /// <returns>The reader that took this one over first, or <see langword="null"/> when it is committed.</returns>
-    public LandmassReader? Commit(LandmassReader me) => Interlocked.CompareExchange(ref me.Winner, me, null) is { } by && !ReferenceEquals(by, me) ? by : null;
+    public LandmassReader? Commit(LandmassReader me)
+    {
+        lock (_gate)
+        {
+            me.Winner ??= me;
+            return ReferenceEquals(me.Winner, me) ? null : me.Winner;
+        }
+    }
 
     /// <summary>The reader's read has ended: its claims go, then waiters are woken.</summary>
     /// <param name="me">The reader.</param>
     public void End(LandmassReader me)
     {
-        foreach (var key in me.Claims)
+        lock (_gate)
         {
-            _ = _held.TryRemove(new KeyValuePair<long, LandmassReader>(key, me)); // only if still this reader's: a claim taken over by another reader stays with it
+            foreach (var key in me.Claims)
+            {
+                if (_held.TryGetValue(key, out var holder) && ReferenceEquals(holder, me))
+                {
+                    _ = _held.Remove(key); // only if still this reader's: a claim taken over by another reader stays with it
+                }
+            }
         }
 
         me.Done.Set();
