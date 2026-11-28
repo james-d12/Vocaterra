@@ -145,6 +145,41 @@ public sealed class FarViewLifecycleTests(ITestOutputHelper output) : FarViewTes
         Assert.Empty(uncovered);
     }
 
+    // B52: an eye that flies out and then swings back and forth a few blocks (a hover, a strafe) over the bands: the hysteresis keeps the splits, so the swing builds few tiles; no leaf is uncovered (builds are reported, not asserted: the eye drifts).
+    [Fact]
+    public void Given_AnEyeSwingingBackAndForthAfterAFlightOut_When_EveryFrameIsAssembled_Then_NoLeafIsUncovered()
+    {
+        using var rig = new Rig(_released, ring: true);
+        rig.JobsPerFrame = 4;
+        ColdStart(rig, 6_000);
+        var uncovered = 0;
+        for (var i = 0; i < 300; i++)
+        {
+            rig.EyeX += 3.0;
+            rig.Step();
+            uncovered += rig.View.Uncovered != 0 ? 1 : 0;
+        }
+
+        const int Swing = 6;
+        for (var i = 0; i < 4 * Swing * 2; i++)
+        {
+            rig.EyeX += (i / Swing) % 2 == 0 ? 3.0 : -3.0; // the first swings
+            rig.Step();
+            uncovered += rig.View.Uncovered != 0 ? 1 : 0;
+        }
+
+        var builtAfterFirstSwings = rig.View.Stats.Built;
+        for (var i = 0; i < 4 * Swing * 4; i++)
+        {
+            rig.EyeX += (i / Swing) % 2 == 0 ? 3.0 : -3.0;
+            rig.Step();
+            uncovered += rig.View.Uncovered != 0 ? 1 : 0;
+        }
+
+        Output.WriteLine($"frames with an uncovered leaf {uncovered}; tiles built after the first swings {builtAfterFirstSwings}, after the later ones {rig.View.Stats.Built}");
+        Assert.Equal(0, uncovered);
+    }
+
     // B51: the stand-ins drawn inside windows in this frame: along every edge of every window the stand-in's wall must reach below the ground beside it (the neighbouring drawn tile's, or, where nothing far is drawn there because the chunks show it, the real
     // blocks' at level 0), or the sky shows through the slot between them. Returns the blocks of window edge looked at and the ones left open.
     private static (int Samples, int Open, string First, float Worst) OpenWindowEdges(Rig rig, Dictionary<FarTileKey, SeamProbe.GroundMap> grounds)

@@ -135,6 +135,7 @@ public sealed class FarView
 
     // B47: how far ahead of a moving eye, in blocks at most, the leaves are asked for (half the voxel zone at the most).
     private const double AheadBlocks = 160;
+    private bool _selectedInner;
 
     // From this level up (cells of 16 blocks and more) tiles are made before the finer ones that are as near.
     private const int CoarseFirstFrom = 4;
@@ -515,7 +516,12 @@ public sealed class FarView
     public void Reselect(double eyeX, double eyeZ, int voxelViewDistance)
     {
         var (fromX, fromZ) = (_selectedFor.X, _selectedFor.Z);
-        _leaves = FarTileSelector.Select(Settings, eyeX, eyeZ, voxelViewDistance, _nearReady is not null, _reach);
+        // B52: the hysteresis keeps the previous leaves' splits; a first selection, a jump of the eye or a change of what the selection depends on (the voxel radius, the reach, whether the inner tiles count) starts from the eye alone.
+        var inner = _nearReady is not null;
+        var moved = Math.Sqrt(((eyeX - fromX) * (eyeX - fromX)) + ((eyeZ - fromZ) * (eyeZ - fromZ)));
+        var keep = !double.IsNaN(fromX) && moved <= AheadBlocks && _selectedFor.Voxel == voxelViewDistance && Math.Abs(_reach - _selectedReach) <= 0.05 && inner == _selectedInner;
+        _leaves = FarTileSelector.Select(Settings, eyeX, eyeZ, voxelViewDistance, inner, _reach, keep ? _leaves : null);
+        _selectedInner = inner;
         _selectedFor = (eyeX, eyeZ, voxelViewDistance);
         _selectedReach = _reach;
         SelectAhead(fromX, fromZ, eyeX, eyeZ, voxelViewDistance);

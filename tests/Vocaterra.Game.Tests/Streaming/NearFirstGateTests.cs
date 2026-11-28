@@ -364,4 +364,27 @@ public sealed class NearFirstGateTests(ITestOutputHelper output)
         Assert.True(NearFirstGate.IsNearViewMeshed(view, centre, NearFirstGate.NearViewChunks, meshed.Contains));
         Assert.False(NearFirstGate.IsNearViewMeshed([], centre, NearFirstGate.NearViewChunks, static _ => true));
     }
+
+    [Fact]
+    public void Given_AGateThatOpenedBecauseTheEyeLeft_When_AnEpisodeStartsBackNearThatPlace_Then_ItStaysOpenAndAFarEpisodeClosesItAgain()
+    {
+        // B52: the reopen's hysteresis: the rule is that an episode within RearmBlocks of the place the gate opened at by leaving does not close it; any other does (and a gate that opened for another reason always closes).
+        var gate = new NearFirstGate(NearHold.All);
+        gate.Arm(0, 0, 0);
+        Assert.True(gate.Observe(100, static () => false, (NearFirstGate.LeaveBlocks, 0)));
+
+        gate.Arm(200, NearFirstGate.LeaveBlocks - NearFirstGate.RearmBlocks + 1, 0); // 63 blocks back toward where it closed
+        Assert.False(gate.IsClosed);
+        Assert.Equal(1, gate.Kept);
+        Assert.Equal(1, gate.Armed);
+
+        gate.Arm(300, NearFirstGate.LeaveBlocks + NearFirstGate.RearmBlocks, 0); // a real jump
+        Assert.True(gate.IsClosed);
+        Assert.Equal(2, gate.Armed);
+
+        Assert.True(gate.Observe(400, static () => true, (NearFirstGate.LeaveBlocks + NearFirstGate.RearmBlocks, 0)));
+        gate.Arm(500, NearFirstGate.LeaveBlocks + NearFirstGate.RearmBlocks, 0); // opened by the near view being done: always closes
+        Assert.True(gate.IsClosed);
+        Assert.Equal(3, gate.Armed);
+    }
 }
