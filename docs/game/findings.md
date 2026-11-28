@@ -3373,3 +3373,8 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (an allocation count on the game thread; it passed alone, `.claude/gate-logs/flaky-*` of 2026-11-28). Left: at 800 x 600 and 150
   percent the New page's hint's second line sits partly under the buttons; the greyed Valley sliders are only a little dimmer.
 - **Q05, the title on every launch (2026-11-28, on `feature/main-menu`).** The owner found no menu when he started the game: Q01's rule let any start flag skip the title, and `playtest.sh` always passes `--playtest`, so his launcher never showed it (the brief's choice, not the agent's). Now only automation and `--no-title` skip it. Gate (merge `5185770d`): 14,392 passed, one FLAKY test outside the series, `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone). Spot-check: `--playtest`, `--seed 42` and a plain launch each waited on the title with no world built. Lesson for briefs: a menu that should greet the player is checked from the owner's real launcher, not only from a plain run.
+- **Main merged into `feature/lod-lifecycle` (2026-11-28, `bfa3ea4f`).** PR #81 had stopped running CI while it conflicted with `main`
+  (the Q series, PR #83); conflicts in `docs/game/findings.md` and the handover index only. Gated: 14,412 passed, 1 FLAKY, 9 skipped;
+  timing 23. The FLAKY test is `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread`
+  again (Q02's gate logged it; it passed alone, three agents were building at the time): an allocation count on the game thread that a
+  loaded machine can disturb; twice now, worth a look.
