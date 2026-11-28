@@ -3318,3 +3318,30 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   and a second copy without it gives `textureGrad` its derivatives, since a centroid value's derivatives are unreliable on the edge. Seed 42's
   cavern (504,-30,176, `--msaa 4 --far-view off`) before and after: 781 pixels differ, all on block edges, 565 of them seams gone. The
   effects fallback (below OpenGL 3.3) keeps the seams under multisampling; a wider inset or an atlas gutter would cover it too.
+- **Q02, terrain options per world (2026-11-28, on `feature/main-menu`).** Five options (mountains, hills, ocean, continents, rivers)
+  over `world.json`, bounded by `WorldGenValidator` (peaks under 384 blocks cap mountains at 150 percent; the smallest valid continent cell
+  caps continents at 50). Temperature and the snow line were left out: they feed the cold needs through `TemperatureContext.Snows`, so
+  they would change play in the valley. The far-view pictures at the extremes were not taken: a cold 16 km far view took over 900 s per
+  run, so whether the far view follows the options is untested in pictures (it reads the same composed generator). `--teleport` outside
+  the valley finds no ground unless `--pass open` (the wall holds the body; existing behaviour).
+- **Q01, the main menu (2026-11-28, on `feature/main-menu`).** A second MonoGame `Game` window never starts its loop, so the title and
+  every world share one window (`AppGame`). The first agent waited about 11 hours for a `limited.sh` slot: all three were held by other
+  sessions' processes (a merge gate hung in `dotnet test` for 15 hours and two forgotten game windows); `limited.sh` has no limit on how
+  long a command may hold a slot, so a hung command blocks every session. The Load page cuts a long refusal line with an ellipsis (the
+  version-3 fixture's message), to be looked at in Q04's QA.
+- **Q03, the terrain sliders (2026-11-28, on `feature/main-menu`).** The sliders stay live when the world type is Valley, though the
+  options change nothing there (Q02 holds the valley's chunks identical at every value), and the Load list then shows a Valley world with
+  "changed" terrain. At 150 percent on 1280 x 720 two sliders show at once and the group scrolls; the ocean hint is cut at 125 and 150.
+  Both go to Q04.
+- **Q04's QA pass (2026-11-28, `docs/qa-reports/2026-11-28-ui.md`).** Three minor bugs (QA-2026-11-28-ui-1 to 3: the title's first
+  highlight differs between identical runs, the Load summary cut at 800 x 600, the JSON parser's text in a broken save's message). Saves,
+  the settings file and start flags behave as documented. Not covered, because a scripted run cannot press the title's buttons: Create,
+  Load, Delete, and the Esc menu's Main menu round trip in a real run (only unit tests cover the in-process teardown). Q04 adds scripted
+  title actions for that.
+- **Q04, the title's fixes (2026-11-28, on `feature/main-menu`).** With scripted title steps the round trip ran for real for the first
+  time: a world created from the title with changed terrain, a block placed, Main menu, Load (the world digest equal to the save's, the
+  terrain reapplied, the block there), a second world, Delete; no crash, stale state or leaked threads, peak 1.5 GB. Q04's gate had one
+  FLAKY test outside the series, `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread`
+  (an allocation count on the game thread; it passed alone, `.claude/gate-logs/flaky-*` of 2026-11-28). Left: at 800 x 600 and 150
+  percent the New page's hint's second line sits partly under the buttons; the greyed Valley sliders are only a little dimmer.
+- **Q05, the title on every launch (2026-11-28, on `feature/main-menu`).** The owner found no menu when he started the game: Q01's rule let any start flag skip the title, and `playtest.sh` always passes `--playtest`, so his launcher never showed it (the brief's choice, not the agent's). Now only automation and `--no-title` skip it. Gate (merge `5185770d`): 14,392 passed, one FLAKY test outside the series, `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone). Spot-check: `--playtest`, `--seed 42` and a plain launch each waited on the title with no world built. Lesson for briefs: a menu that should greet the player is checked from the owner's real launcher, not only from a plain run.
