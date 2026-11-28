@@ -89,6 +89,9 @@ public enum SimulationEventKind
 
     /// <summary>(Building, K07) A toggle was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the block id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>ToggleRefusal</c>).</summary>
     ToggleRefused = 26,
+
+    /// <summary>(Building, K08) A placement was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the item id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>PlaceRefusal</c>). A land refusal is <see cref="PlaceRefused"/>, not this.</summary>
+    BuildRefused = 27,
 }
 
 /// <summary>An event a tick produced, for sounds, particles and the guide. </summary>

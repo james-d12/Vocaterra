@@ -498,11 +498,30 @@ public sealed class VoxelScript
             return true;
         }
 
+        if (_sim.Events.Where(static e => e.Kind == SimulationEventKind.BuildRefused).Select(static e => (PlaceRefusal?)e.Amount).FirstOrDefault() is { } reason)
+        {
+            _log($"place {step.Item}@{step.X},{step.Y},{step.Z}: refused: {DescribeRefusal(reason, step.Item, block)}"); // K08
+            return true;
+        }
+
         _log(block == BlockId.Air
-            ? $"place {step.Item}@{step.X},{step.Y},{step.Z}: refused (out of reach, no {step.Item}, or not placeable there)"
+            ? $"place {step.Item}@{step.X},{step.Y},{step.Z}: refused: nothing was placed and no reason was recorded"
             : $"place {step.Item}@{step.X},{step.Y},{step.Z}: placed {BlockDefinition.Get(block).Name}{(_sim.Grid.GetState(step.X, step.Y, step.Z) is var state and not 0 ? $" (state {state})" : string.Empty)}");
         return true;
     }
+
+    // The words of a refused placement (K08): the reason the simulation recorded, the block in the cell for an occupied one.
+    private static string DescribeRefusal(PlaceRefusal reason, string item, BlockId occupant) => reason switch
+    {
+        PlaceRefusal.OutOfReach => "out of reach",
+        PlaceRefusal.NoItem => $"no {item} in the bag",
+        PlaceRefusal.NoBlock => $"{item} makes no block",
+        PlaceRefusal.Occupied => $"cell occupied by {BlockDefinition.Get(occupant).Name}",
+        PlaceRefusal.NoNeighbour => "no block next to it",
+        PlaceRefusal.NoRoom => "a door needs air above it and a block below",
+        PlaceRefusal.Overlaps => "overlaps the player",
+        _ => reason.ToString(),
+    };
 
     // How many of the block's drop the inventory holds now.
     private int DropCount(BlockId block) => BlockDefinition.Get(block).Drop is { } drop ? _sim.Inventory.Count(drop) : 0;

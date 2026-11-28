@@ -298,6 +298,21 @@ public sealed class WorldPreviewTests : IClassFixture<BundleFixture>, IDisposabl
     }
 
     [Fact]
+    public void The_oak_pieces_have_their_own_colours_the_log_bark_brown_and_the_rest_the_planks_colour()
+    {
+        // K08: ids 67 to 73 were drawn in the hue fallback; the log is bark brown, the other six the planks colour.
+        var log = BlockColours.Of(Vocaterra.Game.Core.Voxel.BlockId.OakLog);
+        Assert.Equal(new Rgb(102, 68, 38), log);
+        Assert.True(log.R > log.G && log.G > log.B);
+        var planks = BlockColours.Of(Vocaterra.Game.Core.Voxel.BlockId.Planks);
+        Assert.Equal(new Rgb(196, 150, 90), planks);
+        for (var id = (int)Vocaterra.Game.Core.Voxel.BlockId.OakStairs; id <= (int)Vocaterra.Game.Core.Voxel.BlockId.OakTrapdoor; id++)
+        {
+            Assert.Equal(planks, BlockColours.Of((Vocaterra.Game.Core.Voxel.BlockId)id));
+        }
+    }
+
+    [Fact]
     public void A_block_slice_and_the_entrance_map_are_written_by_the_command_line_and_are_the_same_every_time()
     {
         var (a, b) = (Path.Combine(_folder, "a"), Path.Combine(_folder, "b"));
