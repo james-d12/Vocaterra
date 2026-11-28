@@ -31,7 +31,8 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-11-27-1705-lod-lifecycle](2026-11-27-1705-lod-lifecycle.md) | The far view's LOD lifecycle, B49 to B53, on `feature/lod-lifecycle` | B49 (running), then B50 to B53; the owner's flight check and his go on B54 and B55 |
+| [2026-11-27-2221-main-menu](2026-11-27-2221-main-menu.md) | The main menu and new worlds (the Q series, D-game-37) on `feature/main-menu` | The owner's review and merge of PR #83 |
+| [2026-11-27-1705-lod-lifecycle](2026-11-27-1705-lod-lifecycle.md) | The far view's LOD lifecycle, B49 to B53, on `feature/lod-lifecycle` | B52, B53 and B56 (running); B49 to B51 done; the owner's flight check and his go on B54 and B55 |
 
 The open pull request #51 (`feature/german`) carries its own state on its branch.
 

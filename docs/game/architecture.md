@@ -341,6 +341,45 @@ The game starts in the streamed tall world (`--world valley` keeps the bounded v
 - **Walls under cut edges** (B51; `Graphics/Far/FarTileMesher.cs`, `FarGranules.cs`): a stand-in drawn inside windows has no wall along a window's edge in its ground data, so the mesher of a tile built cut (`cut: true`) hangs a wall of ground voxels under every granule edge inside the tile, a skirt's depth under the lower of the two columns' ground (it also covers crowns, deep water, air and hollows under overhangs there). Those faces go into their own bucket, `FarBucket.Skirt`, after the water; `FarTile.RunsOf(Opaque)` draws them only for a tile with windows, never for a tile drawn whole, so they cost memory and upload, not draw time. A stand-in's wall closes steps down to the finer ground beside it; a finer leaf's own skirt still has to cover a step up to a stand-in 3 or more levels coarser, which it does not always (`FarSeamTests` prints the open fractions). Tests: `FarSeamTests` (a mesh probe over seeds and levels), `FarViewLifecycleTests` (a flight checking window edges).
 - **Far scheduling** (B50; `Graphics/Far/FarView.cs`, `JobPool.cs`, `LodRing.cs`, `NearFirstGate.cs`, `World/Drainage/LandmassClaims.cs`): the job pool has a fifth lane, Warm, taken only when no residency, mesh, tile or ring job waits; the drainage warm-up rows go there. `LodRing` re-plans a failed footprint after 30 updates (doubling), gives it up after 3 failures, and `Awaits` measures from the plan's origin and radius. The near-first gate counts a view set with no chunk within 8 chunks of the eye as done. `DrainageNetwork` reads each landmass once at a time through `LandmassClaims`: a reader claims the land nodes it finds; on meeting a claimed node it yields to a committed holder or to a discovering holder with a smaller key, takes over a discovering holder with a greater key, and takes the claim of any holder already taken over; a reader waits only after its read has ended. Keep `ProceduralWorldPurityTests`' lock allowance for `LandmassClaims.cs`. Tests: `JobPoolTests`, `LodRingTests`, `NearFirstGateTests`, `DrainageNetworkWarmTests` (8 threads), `LandmassClaimsTests` (a bounded simulation of 2, 3 and 5 readers: a livelock fails the step bound instead of hanging).
 
+## The title screen and worlds (Q01)
+
+One MonoGame window, `AppGame` (behind `IGameHost`), hosts the title (`TitleScreen`, its logic in `Vocaterra.Game.Core/Title/`) and then
+each world (`VoxelGame`), one after the other, because a second MonoGame window never starts its loop. "Main menu" ends the world, which
+saves and disposes everything it held (streaming threads, the far store, audio, the autosave, the session log), and returns to the title.
+`GameSetup` loads the bundle, the locale and the layout once; `WorldStart.Build` makes a world (seed, type, terrain options, or a save).
+`Vocaterra.Game.Core/Worlds/` (`WorldStore`, `WorldMeta`, `WorldNames`, `SeedText`) holds the worlds on disk; `Save/SettingsFile` the
+player's settings, which left the save (version 12).
+
+**Terrain sliders (Q03).** `TitleScreen` takes the bundle's `TerrainOptionData` and holds one value per row (`TerrainValue`,
+`IsTerrainChanged`, `StepTerrain`, `SetTerrainFraction`, `ResetTerrain`, `SetTerrain`, `TerrainOptions` through
+`TerrainOptionData.Create`, `TerrainScroll`). `TitleScreen.NewOrder` is the keyboard order (fields, world type, sliders, Defaults,
+Create, Back); slots: `TitleSlot.Defaults` = 6, slider N = 100+N. `TitleScreen.Create` passes the non-default values to
+`WorldStore.Create` (`WorldMeta.Terrain`); `TerrainSummary.Of` makes the Load list's line. `TitleLayout` takes the terrain row count and
+works out how many rows fit (`TerrainCapacity`; the rest scroll) and a hint of two or three lines; `TitleDrawer.DrawTerrain` draws them
+in the Esc menu's slider look. `Program.StartFromTitle` gives a new world's terrain to `WorldStart` as `--terrain` text
+(`TerrainChoices.Format`).
+
+**The title's fixes and scripted steps (Q04).** `TitleScreen` takes the pointer only after it moves (reset on each page), exposes
+`TerrainEnabled` (false for Valley), `Press(TitleAction)` and `SelectWorld(index)`. `LoadDetail` picks the cut text of the chosen row for
+the Load page's detail box (`TitleLayout.DetailLines` = 4). `SaveException.Detail` and `WorldEntry.ProblemDetail` keep the parser's text
+apart from the plain message. `NoPointerInput` hides the mouse from a scripted title. Scripted title steps are `ScriptStepKind.Title` and
+`MainMenu`; `LaunchOptions.SegmentEnd` and `ForWorldAt` split the script, `AppGame` runs the title's steps one a frame and gives each world
+its own segment (`Program.StartFromTitle` takes it).
+
+**The title on every launch (Q05).** `LaunchOptions.ShowsTitle` is `Title || (!IsScreenshotRun && !HasAutomationFlag)`. `HasAutomationFlag` is `NoTitle`, a session, `--skip-to-session`, an explicit `--check` (`CheckGiven`), `--pregen`, `--session-dir` or `--debug-crash-after`. `AppGame.LoadContent` hands `--seed`, `--world` and `--terrain` to `TitleScreen.SetNewGameDefaults`, which the first New page takes once; `--load` opens the Load page. `WithoutStartFlags` keeps `Playtest` and the strict save, and `Program.StartFromTitle` calls `WithPlaytestCheck(chosen.HasSave)` to restore the check a playtest implies.
+
+## Terrain options per world (Q02)
+
+`game/world-options.json` holds the New game page's sliders as rows (id, label, min, max, step, default, optional hint, unit and labels,
+and effects). An effect names a target (a path in `game/world.json`, one of `TerrainTarget`'s six) and a mode: scale, scaleInverse,
+offset or set. `TerrainOptionData.Create` turns chosen values into a `WorldOptions`, which holds only the values off their defaults, with
+a canonical text, a SHA-256 digest and a key. `TerrainOptionData.Apply` lays the options over `WorldGenData` once, in
+`WorldFactory.Create`; the generator stays a pure function of the seed and `WorldGenData`, and the valley region, the vertical range, the
+sea level and `regionBlend` are never targets. `Scene.TerrainOptions` carries them. `WorldStateHeader` folds them into the generation
+hash only when off their defaults, and `StreamedWorldHost.LodWorldName` adds `-t<key>` to the far store's folder only then.
+`SaveDocument.Terrain` stores them (save version 12). `TerrainOptionValidator` checks the rows at load and refuses any row whose values,
+at any stop or all together, `WorldGenValidator` or `BiomeValidator` would refuse. The code is in `Vocaterra.Game.Core/World/Options/`.
+
 ## Sound by place and the sky's height (B14)
 
 - **Ambient beds from the place.** `IPlaceInfo` (the world's pure model: the seed, the data, the regions and the place; never the edited blocks) is the one query the sound asks. `Sound/PlaceAmbience.At` reads, for the listener's feet, the biome of five columns round them (distinct x and z, about six blocks out, so a border is a slope of twelve blocks) and sums the `ambient` shares of those rows (`BiomeRow.Ambient`: bed ids and weights in thousandths, `game/biomes.json`), and the depth of the head under the natural surface (`CaveFrom` 3 to `CaveFull` 14 blocks). `AmbientBeds.At(..., place)` turns that into the beds' weights: in the procedural land the wind, birds, river, insects and the new `surf` follow the biome's shares (the birds still scale with the daylight and fall in rain, the insects with its rest, the wind adds the weather's channel), under the ground every bed of the surface fades out and the new `cave` bed (a hollow draught and a slow drip, the quietest of the beds) rises, and inside a hand-crafted region (`RegionAt`) the scene's places and the height give the beds exactly as before. `AmbientSound` holds the reading and asks again only when the feet's block changes; the mixer cross-fades (1.5 s). No biome id is named in the source (`NoBiomeIdsInSourceTests`); the beds a row may name are `AmbientBeds.ByPlace`, which the schema repeats. The two new loops are made in code like the others (`AmbientLoops`): no file, no licence.
