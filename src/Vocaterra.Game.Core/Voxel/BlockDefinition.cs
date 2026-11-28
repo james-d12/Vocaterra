@@ -230,14 +230,47 @@ public sealed record BlockDefinition(
         return null;
     }
 
+    // The oak items of K05: data rows 123 to 129 of items.json with no member in the code enum, so the block each makes is named here by its id (the data ids are appended only and never reused).
+    private const ItemId OakLogItem = (ItemId)123;
+    private const ItemId OakStairsItem = (ItemId)124;
+    private const ItemId OakSlabItem = (ItemId)125;
+    private const ItemId OakFenceItem = (ItemId)126;
+    private const ItemId OakFenceGateItem = (ItemId)127;
+    private const ItemId OakDoorItem = (ItemId)128;
+    private const ItemId OakTrapdoorItem = (ItemId)129;
+
     /// <summary>
-    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes planks and a
-    /// torch makes a torch; a berry is eaten, not placed.
+    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes planks, a
+    /// torch a torch and each oak item its oak block (K06: a table here and not a field of the item's data, because the item catalogue has no block field and the
+    /// placing rule is the simulation's; the table is the one place that says which item is which block, and a test pins it against <see cref="ItemFor"/>); a berry is eaten, not placed.
     /// </summary>
     public static BlockId? PlacedBy(ItemId item) => item switch
     {
         ItemId.Wood => BlockId.Planks,
         ItemId.Torch => BlockId.Torch,
+        OakLogItem => BlockId.OakLog,
+        OakStairsItem => BlockId.OakStairs,
+        OakSlabItem => BlockId.OakSlab,
+        OakFenceItem => BlockId.OakFence,
+        OakFenceGateItem => BlockId.OakFenceGate,
+        OakDoorItem => BlockId.OakDoor,
+        OakTrapdoorItem => BlockId.OakTrapdoor,
+        _ => null,
+    };
+
+    /// <summary>Whether the block is one of the seven oak pieces (K06: the blocks a player places and takes back, <see cref="PlacedBy"/>).</summary>
+    public static bool IsOakPiece(BlockId id) => id is >= BlockId.OakLog and <= BlockId.OakTrapdoor;
+
+    /// <summary>The item that taking back the oak piece returns (one of it; a double slab two), or <see langword="null"/> for any other block.</summary>
+    public static ItemId? ItemFor(BlockId id) => id switch
+    {
+        BlockId.OakLog => OakLogItem,
+        BlockId.OakStairs => OakStairsItem,
+        BlockId.OakSlab => OakSlabItem,
+        BlockId.OakFence => OakFenceItem,
+        BlockId.OakFenceGate => OakFenceGateItem,
+        BlockId.OakDoor => OakDoorItem,
+        BlockId.OakTrapdoor => OakTrapdoorItem,
         _ => null,
     };
 }

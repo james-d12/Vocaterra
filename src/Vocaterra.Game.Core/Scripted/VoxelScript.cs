@@ -469,7 +469,7 @@ public sealed class VoxelScript
 
         _log(block == BlockId.Air
             ? $"place {step.Item}@{step.X},{step.Y},{step.Z}: refused (out of reach, no {step.Item}, or not placeable there)"
-            : $"place {step.Item}@{step.X},{step.Y},{step.Z}: placed {BlockDefinition.Get(block).Name}");
+            : $"place {step.Item}@{step.X},{step.Y},{step.Z}: placed {BlockDefinition.Get(block).Name}{(_sim.Grid.GetState(step.X, step.Y, step.Z) is var state and not 0 ? $" (state {state})" : string.Empty)}");
         return true;
     }
 

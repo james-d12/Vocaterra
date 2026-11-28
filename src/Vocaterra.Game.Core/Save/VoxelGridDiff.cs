@@ -81,10 +81,20 @@ public static class VoxelGridDiff
     /// <param name="z">The z of the cell.</param>
     /// <param name="block">The block to write.</param>
     /// <exception cref="ArgumentOutOfRangeException">The cell lies outside the grid.</exception>
-    public static void SetCell(VoxelGrid target, int x, int y, int z, BlockId block)
+    public static void SetCell(VoxelGrid target, int x, int y, int z, BlockId block) => SetCell(target, x, y, z, block, 0);
+
+    /// <summary>The same with the cell's state byte (K06: a placed oak piece keeps its state when a save is applied to another bundle's scene). A state the block may not hold is written as 0.</summary>
+    /// <param name="target">The grid.</param>
+    /// <param name="x">The x of the cell.</param>
+    /// <param name="y">The y of the cell.</param>
+    /// <param name="z">The z of the cell.</param>
+    /// <param name="block">The block to write.</param>
+    /// <param name="state">Its state byte.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The cell lies outside the grid.</exception>
+    public static void SetCell(VoxelGrid target, int x, int y, int z, BlockId block, byte state)
     {
         ArgumentNullException.ThrowIfNull(target);
-        _ = target.SetBlock(x, y, z, block);
+        _ = target.SetBlock(x, y, z, block, BlockState.IsValid(block, state) ? state : (byte)0);
     }
 
     // Sets the levels of a chunk's water runs once its blocks are in place.
