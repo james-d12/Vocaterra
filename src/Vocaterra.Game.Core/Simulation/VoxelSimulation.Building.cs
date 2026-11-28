@@ -178,6 +178,89 @@ public sealed partial class VoxelSimulation
         _events.Add(new SimulationEvent(SimulationEventKind.BlockPlaced, Tick, cell.X, cell.Y, cell.Z, (int)placed, (int)item));
     }
 
+    /// <summary>Whether the block is an oak piece that opens and closes (K07): the door, the fence gate and the trapdoor. The scene's own <c>Door</c> and <c>Fence</c> are other blocks and never open.</summary>
+    public static bool IsOpenable(BlockId id) => id is BlockId.OakDoor or BlockId.OakFenceGate or BlockId.OakTrapdoor;
+
+    /// <summary>The state with its open bit flipped (a door's, a gate's and a trapdoor's bit differ); a block that does not open keeps its state.</summary>
+    private static byte FlippedOpen(BlockId id, byte state) => id switch
+    {
+        BlockId.OakDoor or BlockId.OakFenceGate => (byte)(state ^ 4),
+        BlockId.OakTrapdoor => (byte)(state ^ 8),
+        _ => state,
+    };
+
+    private static bool IsOpen(BlockId id, byte state) => id switch
+    {
+        BlockId.OakDoor => BlockState.Door.Open(state),
+        BlockId.OakFenceGate => BlockState.Gate.Open(state),
+        BlockId.OakTrapdoor => BlockState.Trapdoor.Open(state),
+        _ => false,
+    };
+
+    // A gate opens away from the player: when the player stands on the side its facing points to (the block column of the player's middle, one or more cells along the facing), the facing turns round as it opens.
+    private byte SwungGate(BlockPos cell, byte state)
+    {
+        var facing = BlockState.Gate.FacingOf(state);
+        var (dx, dz) = facing.Step();
+        var feet = Player.FeetBlock;
+        var along = ((feet.X - cell.X) * dx) + ((feet.Z - cell.Z) * dz);
+        return along > 0 ? BlockState.Gate.Pack(facing.Opposite(), true) : (byte)(state | 4);
+    }
+
+    /// <summary>
+    /// Opens or closes the oak door, fence gate or trapdoor at the cell (K07, building plan 3.6): flips the open bit and nothing else; a door flips both its cells, whichever half is meant; a gate that opens swings away from the
+    /// player. It is not building, so the land rules do not apply. Refused, and changing nothing, when the cell is out of reach or the new shape would overlap the player's box (nobody is shut in); both raise
+    /// <see cref="SimulationEventKind.ToggleRefused"/>. Raises <see cref="SimulationEventKind.PieceToggled"/> otherwise. A cell that holds anything else is ignored.
+    /// </summary>
+    private void TryToggle(BlockPos cell)
+    {
+        if (!Grid.InBounds(cell.X, cell.Y, cell.Z))
+        {
+            return;
+        }
+
+        var id = Grid.GetBlock(cell.X, cell.Y, cell.Z);
+        if (!IsOpenable(id))
+        {
+            return;
+        }
+
+        if (!InReach(cell))
+        {
+            _events.Add(new SimulationEvent(SimulationEventKind.ToggleRefused, Tick, cell.X, cell.Y, cell.Z, (int)id, (int)ToggleRefusal.OutOfReach));
+            return;
+        }
+
+        var state = Grid.GetState(cell.X, cell.Y, cell.Z);
+        var opening = !IsOpen(id, state);
+        var next = id == BlockId.OakFenceGate && opening ? SwungGate(cell, state) : FlippedOpen(id, state);
+        var changes = new List<(BlockPos At, byte State)> { (cell, next) };
+        if (id == BlockId.OakDoor)
+        {
+            var partner = new BlockPos(cell.X, cell.Y + (BlockState.Door.Upper(state) ? -1 : 1), cell.Z);
+            if (Grid.InBounds(partner.X, partner.Y, partner.Z) && Grid.GetBlock(partner.X, partner.Y, partner.Z) == BlockId.OakDoor)
+            {
+                changes.Add((partner, FlippedOpen(id, Grid.GetState(partner.X, partner.Y, partner.Z))));
+            }
+        }
+
+        foreach (var (at, newState) in changes)
+        {
+            if (OverlapsPlayer(at, id, newState))
+            {
+                _events.Add(new SimulationEvent(SimulationEventKind.ToggleRefused, Tick, cell.X, cell.Y, cell.Z, (int)id, (int)ToggleRefusal.WouldTrapPlayer));
+                return;
+            }
+        }
+
+        foreach (var (at, newState) in changes)
+        {
+            Grid.SetBlock(at.X, at.Y, at.Z, id, newState);
+        }
+
+        _events.Add(new SimulationEvent(SimulationEventKind.PieceToggled, Tick, cell.X, cell.Y, cell.Z, (int)id, opening ? 1 : 0));
+    }
+
     // A door that is taken back loses its other cell as well (either half is the door).
     private void RemoveDoorPartner(BlockPos cell, BlockId id, byte state)
     {

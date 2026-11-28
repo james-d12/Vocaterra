@@ -529,7 +529,7 @@
     "ui.control.flyDown": "Hold to fly down while flying (Space flies up).",
     "ui.control.look": "Look around.",
     "ui.control.gather": "Hold to collect wood or fruit at the dot.",
-    "ui.control.place": "Place the item you hold, or eat the food you hold.",
+    "ui.control.place": "Place the item you hold, eat the food you hold, or open and close a door, gate or trapdoor.",
     "ui.control.hotbar": "Choose an item in the bar.",
     "ui.control.talk": "Talk to the person you aim at; open the workbench; drink at water; take back your belongings; sleep in a bed or at a lit fire.",
     "ui.control.type": "Type to the person you aim at.",

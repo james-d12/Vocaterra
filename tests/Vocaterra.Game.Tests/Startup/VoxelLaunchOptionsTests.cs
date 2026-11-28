@@ -87,6 +87,17 @@ public sealed class VoxelLaunchOptionsTests
     }
 
     [Fact]
+    public void AToggleStepTakesABlockAndKeepsItsPlaceInTheOrder()
+    {
+        var options = Parse("--screenshot", "a.png", "--place", "oak-door@266,37,165", "--toggle", "266,37,165", "--toggle", "-3,4,-5");
+
+        Assert.Equal([VoxelStepKind.Place, VoxelStepKind.Toggle, VoxelStepKind.Toggle], options.VoxelSteps.Select(static s => s.Kind));
+        Assert.Equal((266, 37, 165), (options.VoxelSteps[1].X, options.VoxelSteps[1].Y, options.VoxelSteps[1].Z));
+        Assert.Equal((-3, 4, -5), (options.VoxelSteps[2].X, options.VoxelSteps[2].Y, options.VoxelSteps[2].Z));
+        Assert.Contains("--toggle needs a block", Refuse("--screenshot", "a.png", "--toggle", "9,11"), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void TheStepsKeepTheOrderTheyWereGiven()
     {
         var options = Parse("--screenshot", "a.png", "--look", "120,-5", "--walk-to", "11,17", "--interact", "9,11,17", "--craft", "antorcha", "--place", "antorcha@21,12,21", "--select", "2");

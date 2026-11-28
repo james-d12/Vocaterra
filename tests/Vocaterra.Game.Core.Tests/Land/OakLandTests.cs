@@ -204,4 +204,34 @@ public sealed class OakLandTests
             Assert.Equal(new BlockPos(5, 11, 5), LiveVoxelInput.GatherFor(hit));
         }
     }
+
+    [Theory]
+    [InlineData(127, BlockId.OakFenceGate)]
+    [InlineData(128, BlockId.OakDoor)]
+    [InlineData(129, BlockId.OakTrapdoor)]
+    public void Given_AnOakPieceOnAProtectedColumnOfTheVillage_When_ItIsOpenedAndClosed_Then_NoLandRuleStopsIt(int id, BlockId block)
+    {
+        _ = id;
+        var session = ValleySession();
+        var cell = BesideVillage(session);
+        var grid = session.Scene.Grid;
+        Assert.NotEqual(Protection.None, LandTestScene.RulesOf(session).ProtectionAt(cell.X, cell.Z));
+        grid.SetBlock(cell.X, cell.Y, cell.Z, block, block == BlockId.OakDoor ? BlockState.Door.Pack(Facing.North, false, false, false) : (byte)0);
+        if (block == BlockId.OakDoor)
+        {
+            grid.SetBlock(cell.X, cell.Y + 1, cell.Z, block, BlockState.Door.Pack(Facing.North, false, false, true));
+        }
+
+        session.Step([VoxelCommand.Toggle(cell.X, cell.Y, cell.Z)]);
+
+        var toggled = Assert.Single(session.Simulation.Events, static e => e.Kind == SimulationEventKind.PieceToggled);
+        Assert.Equal(1, toggled.Amount);
+        Assert.DoesNotContain(session.Simulation.Events, static e => e.Kind is SimulationEventKind.PlaceRefused or SimulationEventKind.ToggleRefused);
+        Assert.NotEqual(0, grid.GetState(cell.X, cell.Y, cell.Z) & (block == BlockId.OakTrapdoor ? 8 : 4));
+
+        session.Step([VoxelCommand.Toggle(cell.X, cell.Y, cell.Z)]);
+
+        Assert.Equal(0, Assert.Single(session.Simulation.Events, static e => e.Kind == SimulationEventKind.PieceToggled).Amount);
+        Assert.Empty(session.TakeHints());
+    }
 }

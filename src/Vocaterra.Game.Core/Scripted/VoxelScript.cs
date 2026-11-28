@@ -175,6 +175,8 @@ public sealed class VoxelScript
                 return TeleportToNow(step);
             case VoxelStepKind.Interact:
                 return InteractTick(step, commands);
+            case VoxelStepKind.Toggle:
+                return ToggleTick(step, commands);
             case VoxelStepKind.Craft:
                 return CraftTick(step, commands, repair: false);
             case VoxelStepKind.Repair:
@@ -443,6 +445,35 @@ public sealed class VoxelScript
 
         commands.Add(VoxelCommand.Interact(step.X, step.Y, step.Z));
         return false;
+    }
+
+    // K07: the right click on an oak piece, as one Toggle command in the first tick; the next tick names what the simulation did.
+    private bool ToggleTick(VoxelStep step, List<VoxelCommand> commands)
+    {
+        var where = $"{step.X},{step.Y},{step.Z}";
+        var block = _sim.Grid.GetBlock(step.X, step.Y, step.Z);
+        if (_stepTicks == 0)
+        {
+            if (!VoxelSimulation.IsOpenable(block))
+            {
+                _log($"toggle {where}: refused: {BlockDefinition.Get(block).Name} does not open");
+                return true;
+            }
+
+            AimAt(step.X, step.Y, step.Z);
+            commands.Add(VoxelCommand.Toggle(step.X, step.Y, step.Z));
+            return false;
+        }
+
+        var name = BlockDefinition.Get(block).Name;
+        foreach (var result in _sim.Events.Where(static e => e.Kind is SimulationEventKind.PieceToggled or SimulationEventKind.ToggleRefused))
+        {
+            _log(result.Kind == SimulationEventKind.PieceToggled
+                ? $"toggle {where}: {(result.Amount == 1 ? "opened" : "closed")} {name}"
+                : $"toggle {where}: refused: {((ToggleRefusal)result.Amount == ToggleRefusal.OutOfReach ? "out of reach" : "it would shut you in")} ({name})");
+        }
+
+        return true;
     }
 
     private bool PlaceTick(VoxelStep step, List<VoxelCommand> commands)

@@ -90,6 +90,8 @@ public sealed partial class SoundEventMapper
                 return [BreakOf(MaterialOf((BlockId)e.Detail))];
             case SimulationEventKind.BlockPlaced:
                 return [SoundCue.PlaceBlock];
+            case SimulationEventKind.PieceToggled:
+                return [e.Amount == 1 ? SoundCue.DoorOpen : SoundCue.DoorClose]; // K07 (a refused toggle, ToggleRefused, is silent)
             case SimulationEventKind.ItemPickedUp:
                 return [SoundCue.PickUp];
             case SimulationEventKind.ItemCrafted:

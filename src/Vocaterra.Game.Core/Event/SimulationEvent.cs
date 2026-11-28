@@ -83,6 +83,12 @@ public enum SimulationEventKind
 
     /// <summary>(Durability, I07) An item was repaired at the workbench and has no wear again: <see cref="SimulationEvent.Detail"/> is the item id.</summary>
     ItemRepaired = 24,
+
+    /// <summary>(Building, K07) An oak door, fence gate or trapdoor was opened or closed: the cell clicked is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the block id and <see cref="SimulationEvent.Amount"/> is 1 when it opened, 0 when it closed.</summary>
+    PieceToggled = 25,
+
+    /// <summary>(Building, K07) A toggle was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the block id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>ToggleRefusal</c>).</summary>
+    ToggleRefused = 26,
 }
 
 /// <summary>An event a tick produced, for sounds, particles and the guide. </summary>

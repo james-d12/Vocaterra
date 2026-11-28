@@ -58,4 +58,10 @@ public enum VoxelCommandKind
     /// <c>game/equipment.json</c> order). B and C are ignored by sort and return. A press; a refused move changes nothing and raises <see cref="Event.SimulationEventKind.MoveRefused"/>.
     /// </summary>
     SlotMove = 11,
+
+    /// <summary>
+    /// Open or close the oak door, fence gate or trapdoor at (<see cref="VoxelCommand.A"/>, <see cref="VoxelCommand.B"/>, <see cref="VoxelCommand.C"/>) (K07): the right click on one. A press. A refusal (out of reach, the player would be
+    /// shut in) changes nothing and raises <see cref="Event.SimulationEventKind.ToggleRefused"/>. A separate kind, not an extension of <see cref="Place"/>: it takes no item, uses none up and is not building, so no land rule applies.
+    /// </summary>
+    Toggle = 12,
 }

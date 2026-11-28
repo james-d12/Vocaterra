@@ -17,6 +17,7 @@ public sealed class LiveVoxelInput
     private bool _descend;
     private BlockPos? _gather;
     private (ItemId Item, BlockPos At)? _place;
+    private BlockPos? _toggle;
     private int? _slot;
 
     /// <summary>Sets the frame's device state.</summary>
@@ -27,7 +28,8 @@ public sealed class LiveVoxelInput
     /// <param name="placement">The item and the empty cell it goes in, when the place button was pressed this frame; or <see langword="null"/>.</param>
     /// <param name="selectSlot">The hotbar slot (0 to 9) a number key or the wheel picked this frame, or <see langword="null"/>.</param>
     /// <param name="descend">Whether the descend key is down (a flying body sinks).</param>
-    public void SetFrame(int strafe, int forward, bool jump, BlockPos? gatherBlock, (ItemId Item, BlockPos At)? placement, int? selectSlot, bool descend = false)
+    /// <param name="toggle">The oak door, gate or trapdoor the place button was pressed on this frame (<see cref="ToggleFor"/>), or <see langword="null"/>.</param>
+    public void SetFrame(int strafe, int forward, bool jump, BlockPos? gatherBlock, (ItemId Item, BlockPos At)? placement, int? selectSlot, bool descend = false, BlockPos? toggle = null)
     {
         _descend = descend;
         _strafe = Math.Clamp(strafe, -1, 1);
@@ -37,6 +39,11 @@ public sealed class LiveVoxelInput
         if (placement is { } place)
         {
             _place = place;
+        }
+
+        if (toggle is { } open)
+        {
+            _toggle = open;
         }
 
         if (selectSlot is { } slot)
@@ -75,12 +82,24 @@ public sealed class LiveVoxelInput
             commands.Add(VoxelCommand.Interact(block.X, block.Y, block.Z));
         }
 
+        if (_toggle is { } open)
+        {
+            commands.Add(VoxelCommand.Toggle(open.X, open.Y, open.Z));
+            _toggle = null;
+        }
+
         if (_place is { } place)
         {
             commands.Add(VoxelCommand.Place(place.Item, place.At.X, place.At.Y, place.At.Z));
             _place = null;
         }
     }
+
+    /// <summary>
+    /// The oak door, fence gate or trapdoor a press of the place button works on (K07): the block under the crosshair when it opens, whatever the player holds. Then nothing is placed
+    /// (<see cref="PlacementFor"/> is not asked); otherwise <see langword="null"/>.
+    /// </summary>
+    public static BlockPos? ToggleFor(BlockRayHit? target) => target is { } hit && VoxelSimulation.IsOpenable(hit.Id) ? hit.Block : null;
 
     /// <summary>
     /// The placement a press of the place button makes, or <see langword="null"/> when nothing happens: the selected item must be placeable

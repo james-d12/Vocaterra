@@ -132,25 +132,26 @@ public sealed class WorldInput
         SprintHeld = captured && (strafe != 0 || forward != 0) && input.Down(InputKeys.Of("sprint"));
         var slot = uiOpen ? null : Slot(input, _sim.SelectedSlot);
         var target = _sim.Target;
+        var toggle = captured && input.RightClicked ? LiveVoxelInput.ToggleFor(target) : null; // K07: the right click on an oak door, gate or trapdoor opens it, whatever is held
         if (active && BookItemUse.Applies(input, captured, bookOpen, _sim.SelectedStack))
         {
             _openBook.Execute(); // the book item opens the book, as J does (S20)
         }
 
         // A berry on grass or dirt is planted at the camp (N08); the click in the air still eats it (N02).
-        var planted = active && _plant is not null && _needs is not null && target is { } ground
+        var planted = active && toggle is null && _plant is not null && _needs is not null && target is { } ground
             && PlantingUse.Applies(input, captured, _sim.SelectedStack, target, _needs, _sim.Inventory.Items) && _plant(ground.Block) != VoxelSession.PlantResult.NotApplied;
-        if (active && _stake is not null && target is { } aimed && HeldItemUse.Applies(input, captured, _sim.SelectedStack, target, ItemId.Stake))
+        if (active && toggle is null && _stake is not null && target is { } aimed && HeldItemUse.Applies(input, captured, _sim.SelectedStack, target, ItemId.Stake))
         {
             _ = _stake(aimed.Block); // the stake marks the pending plot round the aimed column (Y10); the session says the answer on the hint line
         }
 
-        if (active && _camp is not null && target is { } campAim && HeldItemUse.Applies(input, captured, _sim.SelectedStack, target, ItemId.CampKit))
+        if (active && toggle is null && _camp is not null && target is { } campAim && HeldItemUse.Applies(input, captured, _sim.SelectedStack, target, ItemId.CampKit))
         {
             _ = _camp(campAim.Block); // the kit sets the camp up on the aimed ground (Y12); the session says the answer on the hint line
         }
 
-        if (!planted && active && _eat is not null && _needs is not null && FoodItemUse.Applies(input, captured, _sim.SelectedStack, _needs, _sim.Inventory.Items))
+        if (!planted && active && toggle is null && _eat is not null && _needs is not null && FoodItemUse.Applies(input, captured, _sim.SelectedStack, _needs, _sim.Inventory.Items))
         {
             _eat.Execute(); // a food item is eaten, the water bottle drunk (N02)
         }
@@ -160,9 +161,10 @@ public sealed class WorldInput
             forward,
             jump,
             captured && input.LeftDown && !swallowClick ? LiveVoxelInput.GatherFor(_sim.InteractTarget, _sim.BuildRules, _sim.BreakAll) : null,
-            captured && input.RightClicked ? LiveVoxelInput.PlacementFor(_sim.SelectedStack, target) : null,
+            captured && input.RightClicked && toggle is null ? LiveVoxelInput.PlacementFor(_sim.SelectedStack, target) : null,
             slot,
-            captured && input.Down(InputKeys.Of("flyDown")));
+            captured && input.Down(InputKeys.Of("flyDown")),
+            toggle);
         return captured;
     }
 }
