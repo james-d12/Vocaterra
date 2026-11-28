@@ -89,7 +89,7 @@ if (SdlDisplays.IgnoreRandRChangesIfNeeded(options.IsScreenshotRun) && !options.
 
 // The one window of the run: the title screen, and the world of the run or of a choice made there, one after the other (a Main menu returns to the title; another world starts in the same window).
 // The turn worker is started by the game itself (it warms the guide up and loads Vosk behind the loading screen).
-using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null);
+using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null, setup.Data.TerrainOptions);
 try
 {
     app.Run();
@@ -125,6 +125,7 @@ WorldAttempt StartFromTitle(TitleChoice choice)
         WorldFolder = chosen.Directory,
         SavePath = chosen.SavePath,
         LoadPath = chosen.HasSave ? chosen.SavePath : null,
+        Terrain = chosen.HasSave ? null : TerrainChoices.Format(chosen.Meta.Terrain), // a new world starts with the options world.json holds (Q03); a saved one restores the save's own
     };
     try
     {

@@ -1,12 +1,13 @@
 using Vocaterra.Game.Core.Title;
 using Vocaterra.Game.UI.Common;
+using Vocaterra.Game.UI.Menu;
 
 namespace Vocaterra.Game.UI.Title;
 
 /// <summary>
 /// The title screen's pages on a canvas, in plain numbers (Q01; <see cref="TitleLayer"/> draws them, <see cref="TitleMetrics"/> answers the pointer from them). Every page is a panel in the Esc menu's look, centred;
-/// the main page has the game's name above it. The New game page's rows run from the name to the Create button, with a place reserved under the world type for the terrain options (<see cref="TerrainTop"/>,
-/// <see cref="TerrainHeight"/>, 0 until Q03 adds them: the rows below it move down by its height).
+/// the main page has the game's name above it. The New game page's rows run from the name to the Create button, with the terrain options' sliders under the world type (Q03: <see cref="TerrainTop"/>, one row each of
+/// <see cref="TerrainRowHeight"/>; when the canvas is too short for them all the group shows as many as fit and scrolls, and the notice, the buttons and the hint keep their places at the panel's foot).
 /// </summary>
 public readonly record struct TitleLayout
 {
@@ -25,14 +26,26 @@ public readonly record struct TitleLayout
     /// <summary>The height of a text field and of a button inside a page.</summary>
     public const int FieldHeight = 30;
 
-    /// <summary>The height of a world's row on the Load page: its name, and under it its seed, type and time.</summary>
-    public const int WorldRowHeight = 48;
+    /// <summary>The height of a world's row on the Load page: its name, and under it its seed, type and time, and its terrain (Q03).</summary>
+    public const int WorldRowHeight = 66;
 
     /// <summary>The height of the game's name above the main page (a 64 pixel font).</summary>
     public const int NameHeight = 64;
 
-    /// <summary>The height the terrain options take on the New page: none yet (Q03 gives it a value and the rows under it move down).</summary>
-    public const int TerrainHeight = 0;
+    /// <summary>The height of a terrain slider's row (the Esc menu's row height).</summary>
+    public const int TerrainRowHeight = 30;
+
+    /// <summary>The height of the terrain group's label line above its rows.</summary>
+    public const int TerrainLabelHeight = 20;
+
+    /// <summary>The height of one line of the hint under the terrain rows (the focused slider's text: three lines when the canvas has room, else two).</summary>
+    public const int TerrainHintLine = 20;
+
+    /// <summary>The width of the value text (a number and its unit, or a stop's name) to the right of a terrain slider's track.</summary>
+    public const int TerrainValueWidth = 120;
+
+    /// <summary>The width of the New page's Defaults button.</summary>
+    public const int DefaultsWidth = 110;
 
     private const int ActionHeight = 36;
     private const int NoticeHeight = 22;
@@ -45,7 +58,8 @@ public readonly record struct TitleLayout
     /// <param name="viewportWidth">The canvas's width.</param>
     /// <param name="viewportHeight">The canvas's height.</param>
     /// <param name="page">The page.</param>
-    public TitleLayout(int viewportWidth, int viewportHeight, TitlePage page)
+    /// <param name="terrainRows">How many terrain options the New page has (Q03), 0 for none.</param>
+    public TitleLayout(int viewportWidth, int viewportHeight, TitlePage page, int terrainRows = 0)
     {
         Page = page;
         var limit = viewportHeight - (2 * Margin);
@@ -57,7 +71,16 @@ public readonly record struct TitleLayout
             TitlePage.ConfirmDelete => Math.Min(520, viewportWidth - 32),
             _ => Math.Min(680, viewportWidth - 32),
         };
-        var newBottom = HeaderHeight + 176 + TerrainHeight + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
+        var newFixed = HeaderHeight + 176 + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
+        var rows = page == TitlePage.New ? Math.Max(0, terrainRows) : 0;
+        var roomy = limit - newFixed - (TerrainLabelHeight + 4 + (3 * TerrainHintLine)) >= rows * TerrainRowHeight;
+        var hintLines = roomy ? 3 : 2; // a long hint gets a third line when every slider still fits
+        var chrome = TerrainLabelHeight + 4 + (hintLines * TerrainHintLine);
+        var visible = rows == 0 ? 0 : Math.Clamp((limit - newFixed - chrome) / TerrainRowHeight, 1, rows);
+        TerrainRowCount = rows;
+        TerrainCapacity = visible;
+        TerrainHintLines = hintLines;
+        var newBottom = newFixed + (rows == 0 ? 0 : chrome + (visible * TerrainRowHeight));
         var wanted = page switch
         {
             TitlePage.Main => 16 + (TitleSlot.MainCount * ButtonHeight) + ((TitleSlot.MainCount - 1) * ButtonGap) + 8 + NoticeHeight + HintHeight,
@@ -93,9 +116,13 @@ public readonly record struct TitleLayout
         RandomButton = new PixelBox(left + inner - 110, ListTop + 80, 110, FieldHeight);
         TypeRow = new PixelBox(left, ListTop + 140, inner, FieldHeight);
         TerrainTop = ListTop + 176;
-        var half = (inner - 8) / 2;
-        Create = new PixelBox(left, buttonsY, half, ActionHeight);
-        NewBack = new PixelBox(left + half + 8, buttonsY, half, ActionHeight);
+        TerrainRowsTop = TerrainTop + TerrainLabelHeight;
+        TerrainHint = new PixelBox(left, TerrainRowsTop + (visible * TerrainRowHeight) + 4, inner, hintLines * TerrainHintLine);
+        var taken = rows == 0 ? 0 : DefaultsWidth + 8; // the Defaults button stands first when there are sliders to reset
+        var half = (inner - taken - 8) / 2;
+        DefaultsButton = rows == 0 ? default : new PixelBox(left, buttonsY, DefaultsWidth, ActionHeight);
+        Create = new PixelBox(left + taken, buttonsY, half, ActionHeight);
+        NewBack = new PixelBox(left + taken + half + 8, buttonsY, half, ActionHeight);
         LoadButton = new PixelBox(left, buttonsY, 120, ActionHeight);
         DeleteButton = new PixelBox(left + 128, buttonsY, 120, ActionHeight);
         LoadBack = new PixelBox(left + inner - 120, buttonsY, 120, ActionHeight);
@@ -138,8 +165,38 @@ public readonly record struct TitleLayout
     /// <summary>The New page's world type row.</summary>
     public PixelBox TypeRow { get; }
 
-    /// <summary>Where the terrain options' rows start on the New page (Q03; <see cref="TerrainHeight"/> tall: the panel is that much taller and the rows under it, the notice and the buttons, keep their places at its foot).</summary>
+    /// <summary>Where the terrain group's label line is on the New page (Q03).</summary>
     public int TerrainTop { get; }
+
+    /// <summary>Where the first terrain slider's row is.</summary>
+    public int TerrainRowsTop { get; }
+
+    /// <summary>How many terrain options there are.</summary>
+    public int TerrainRowCount { get; }
+
+    /// <summary>How many terrain sliders are shown at once (all of them when the canvas has room; fewer, scrolling, when it has not).</summary>
+    public int TerrainCapacity { get; }
+
+    /// <summary>How many lines the hint under the sliders has (3 when the canvas has room, else 2).</summary>
+    public int TerrainHintLines { get; }
+
+    /// <summary>The place under the sliders where the focused slider's hint is written (<see cref="TerrainHintLines"/> lines of <see cref="TerrainHintLine"/>).</summary>
+    public PixelBox TerrainHint { get; }
+
+    /// <summary>The New page's Defaults button (an empty box when there are no terrain options).</summary>
+    public PixelBox DefaultsButton { get; }
+
+    /// <summary>The box of the terrain slider shown <paramref name="shown"/> rows from the top of the group.</summary>
+    /// <param name="shown">How far down the group, from 0.</param>
+    public PixelBox TerrainRow(int shown) => new(Panel.X + 12, TerrainRowsTop + (shown * TerrainRowHeight), Panel.Width - 24, TerrainRowHeight);
+
+    /// <summary>The track of a terrain slider (the Esc menu's slider look: the label column, then the track, then the value).</summary>
+    /// <param name="row">The row's box.</param>
+    public static PixelBox Track(PixelBox row)
+    {
+        var x = MenuLayout.ControlX(row);
+        return new PixelBox(x, row.Y + 11, Math.Max(40, row.Right - 8 - x - TerrainValueWidth), 8);
+    }
 
     /// <summary>The New page's Create button.</summary>
     public PixelBox Create { get; }

@@ -55,6 +55,12 @@ internal sealed record GameSetup(string Directory, ContentBundle Bundle, GameDat
             return null;
         }
 
+        if (!options.CheckTitleTerrain(data.TerrainOptions, out _, out var titleTerrainError))
+        {
+            usageError = titleTerrainError; // the sliders --title-terrain fills are the bundle's too (Q03)
+            return null;
+        }
+
         Console.WriteLine($"locale: {data.Locale.Code}, bundle {locales.BundleHash[..12]} ({string.Join(", ", locales.Locales.Select(static l => l.Code))} shipped)");
         var layoutFile = SceneLocator.Resolve(options.SceneFile, directory);
         var layout = options.SceneFile is null ? data.Scene : SceneLayout.Load(layoutFile);

@@ -157,7 +157,7 @@ public sealed class TitleLaunchOptionsTests
     [Fact]
     public void TheUsageDocumentsTheTitleAndFolderFlags()
     {
-        foreach (var flag in new[] { "--title ", "--title-page <page>", "--title-name <text>", "--title-seed <text>", "--saves-dir <dir>", "--settings-file <file>" })
+        foreach (var flag in new[] { "--title ", "--title-page <page>", "--title-name <text>", "--title-seed <text>", "--title-terrain <id>=<n>,...", "--saves-dir <dir>", "--settings-file <file>" })
         {
             Assert.Contains(flag, LaunchOptions.Usage, StringComparison.Ordinal);
         }

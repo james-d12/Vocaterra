@@ -1,6 +1,7 @@
 using System.Globalization;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Menu;
+using Vocaterra.Game.Core.World.Options;
 using Vocaterra.Game.Core.Worlds;
 
 namespace Vocaterra.Game.Core.Title;
@@ -10,7 +11,8 @@ namespace Vocaterra.Game.Core.Title;
 /// page (the worlds, newest played first, with Load and Delete), the confirmation before a delete, and the settings page, which is the Esc menu's own (<see cref="MenuScreen"/>, opened directly) so a
 /// change there is made and kept the same way. The pages are chosen by keys and by the mouse; the front-end draws them (<see cref="ITitleMetrics"/> tells where things are) and reads
 /// <see cref="Choice"/> to know that the player quit or chose a world. A world is made on disk when Create is chosen (<see cref="WorldStore.Create"/>) and deleted when the confirmation is.
-/// The random seed is the front-end's: it gives the function. Terrain options (Q03) go between <see cref="TitleSlot.WorldType"/> and <see cref="TitleSlot.Create"/> on the New page.
+/// The random seed is the front-end's: it gives the function. The New page also has one slider per terrain option (Q03, the rows of <c>game/world-options.json</c>) under the world type, and a Defaults button that
+/// puts them back; Create makes the world with them (<see cref="TerrainOptions"/>) and writes them to its <c>world.json</c>.
 /// </summary>
 public sealed class TitleScreen
 {
@@ -19,6 +21,9 @@ public sealed class TitleScreen
     private readonly MenuScreen _settings;
     private readonly Func<ulong> _randomSeed;
     private readonly Func<int, string> _defaultName;
+    private readonly TerrainOptionData _terrain;
+    private readonly int[] _terrainValues;
+    private int? _dragging;
     private readonly TextEditKeys _edits = new();
     private IReadOnlyList<WorldEntry> _worlds = [];
     private IReadOnlyList<string> _names = [];
@@ -32,7 +37,8 @@ public sealed class TitleScreen
     /// <param name="settings">The settings page's menu (its rows over the player's settings).</param>
     /// <param name="randomSeed">Draws a random seed (the Random button, and a blank seed field).</param>
     /// <param name="defaultName">The default name of the world number N ("World N", the locale's words).</param>
-    public TitleScreen(WorldStore store, ITitleMetrics metrics, MenuScreen settings, Func<ulong> randomSeed, Func<int, string> defaultName)
+    /// <param name="terrain">The bundle's terrain options (Q03: one slider each on the New page), or <see langword="null"/> for a page without any.</param>
+    public TitleScreen(WorldStore store, ITitleMetrics metrics, MenuScreen settings, Func<ulong> randomSeed, Func<int, string> defaultName, TerrainOptionData? terrain = null)
     {
         ArgumentNullException.ThrowIfNull(store);
         ArgumentNullException.ThrowIfNull(metrics);
@@ -44,6 +50,8 @@ public sealed class TitleScreen
         _settings = settings;
         _randomSeed = randomSeed;
         _defaultName = defaultName;
+        _terrain = terrain ?? new TerrainOptionData([]);
+        _terrainValues = [.. _terrain.Options.Select(static o => o.Default)];
         Refresh();
     }
 
@@ -73,6 +81,97 @@ public sealed class TitleScreen
 
     /// <summary>The New page's world type.</summary>
     public WorldKind WorldType { get; private set; }
+
+    /// <summary>The terrain options' rows, one slider each, in the order the New page shows them (Q03).</summary>
+    public IReadOnlyList<TerrainOption> TerrainRows => _terrain.Options;
+
+    /// <summary>The first terrain slider shown (the rest scroll when the page is too short for them all).</summary>
+    public int TerrainScroll { get; private set; }
+
+    /// <summary>The value a terrain slider is at.</summary>
+    /// <param name="row">The row's place from 0.</param>
+    public int TerrainValue(int row) => _terrainValues[row];
+
+    /// <summary>Whether a terrain slider is off its default (the page marks it).</summary>
+    /// <param name="row">The row's place from 0.</param>
+    public bool IsTerrainChanged(int row) => _terrainValues[row] != _terrain.Options[row].Default;
+
+    /// <summary>Whether any terrain slider is off its default.</summary>
+    public bool AnyTerrainChanged => Enumerable.Range(0, _terrainValues.Length).Any(IsTerrainChanged);
+
+    /// <summary>The terrain options the sliders are at now: only the ones off their defaults, so every slider at its default is <see cref="WorldOptions.Default"/>.</summary>
+    public WorldOptions TerrainOptions => _terrain.Create(_terrain.Options.Select((o, i) => new KeyValuePair<string, int>(o.Id, _terrainValues[i])));
+
+    /// <summary>The short line of a world's terrain options for the Load page (<see cref="TerrainSummary"/>), or <see langword="null"/> for the defaults.</summary>
+    /// <param name="world">The world.</param>
+    public string? SummaryOf(WorldEntry world)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        return TerrainSummary.Of(_terrain, world.Meta?.Terrain);
+    }
+
+    /// <summary>The slots the keyboard walks on the New page, in order: the fields, the world type, the terrain sliders (when there are any), then Defaults, Create and Back.</summary>
+    public List<int> NewOrder
+    {
+        get
+        {
+            var order = new List<int> { TitleSlot.NameField, TitleSlot.SeedField, TitleSlot.RandomSeed, TitleSlot.WorldType };
+            order.AddRange(Enumerable.Range(0, _terrainValues.Length).Select(TitleSlot.Terrain));
+            if (_terrainValues.Length > 0)
+            {
+                order.Add(TitleSlot.Defaults);
+            }
+
+            order.Add(TitleSlot.Create);
+            order.Add(TitleSlot.NewBack);
+            return order;
+        }
+    }
+
+    /// <summary>Moves a terrain slider by steps of its row (negative is left) and stops at its ends.</summary>
+    /// <param name="row">The row's place from 0.</param>
+    /// <param name="steps">How many steps.</param>
+    public void StepTerrain(int row, int steps) => SetTerrainValue(row, _terrainValues[row] + (steps * _terrain.Options[row].Step));
+
+    /// <summary>Puts a terrain slider at a place along its track: 0 is the lowest stop, 1 the highest.</summary>
+    /// <param name="row">The row's place from 0.</param>
+    /// <param name="fraction">How far along the track.</param>
+    public void SetTerrainFraction(int row, double fraction)
+    {
+        var option = _terrain.Options[row];
+        var clamped = double.IsNaN(fraction) ? 0 : Math.Clamp(fraction, 0, 1);
+        SetTerrainValue(row, option.Min + ((int)Math.Round(clamped * (option.Stops - 1)) * option.Step));
+    }
+
+    /// <summary>Puts every terrain slider back to its default.</summary>
+    public void ResetTerrain()
+    {
+        for (var i = 0; i < _terrainValues.Length; i++)
+        {
+            _terrainValues[i] = _terrain.Options[i].Default;
+        }
+    }
+
+    /// <summary>Sets the sliders to some options (a scripted run's picture): the ones the options name move, the rest go to their defaults.</summary>
+    /// <param name="options">The options (made by <see cref="TerrainOptionData.Create"/>).</param>
+    public void SetTerrain(WorldOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        ResetTerrain();
+        for (var i = 0; i < _terrainValues.Length; i++)
+        {
+            if (options.Get(_terrain.Options[i].Id) is { } value)
+            {
+                _terrainValues[i] = value;
+            }
+        }
+    }
+
+    private void SetTerrainValue(int row, int value)
+    {
+        var option = _terrain.Options[row];
+        _terrainValues[row] = Math.Clamp(value, option.Min, option.Max);
+    }
 
     /// <summary>Why the name typed is refused, or <see cref="NameProblem.None"/>.</summary>
     public NameProblem NameIssue => WorldNames.Check(Name.Text, _names);
@@ -247,6 +346,9 @@ public sealed class TitleScreen
         Name.Set(WorldNames.Next(_names, _defaultName));
         _freshName = true;
         Seed.Set(string.Empty);
+        ResetTerrain();
+        TerrainScroll = 0;
+        _dragging = null;
     }
 
     private void OpenLoad()
@@ -289,12 +391,36 @@ public sealed class TitleScreen
         var pointer = (input.PointerX, input.PointerY);
         var moved = _lastPointer != pointer;
         _lastPointer = pointer;
+        if (_dragging is { } dragged)
+        {
+            // A terrain slider is being dragged: it follows the pointer along its track until the button comes up.
+            if (input.LeftDown)
+            {
+                SetTerrainFraction(dragged, _metrics.TerrainFraction(_terrainValues.Length, TerrainScroll, dragged, input.PointerX));
+            }
+            else
+            {
+                _dragging = null;
+            }
+
+            return;
+        }
+
         if (Page == TitlePage.Load && input.Wheel != 0)
         {
             LoadScroll = Math.Clamp(LoadScroll - Math.Sign(input.Wheel), 0, MaxLoadScroll());
         }
+        else if (Page == TitlePage.New && input.Wheel != 0)
+        {
+            TerrainScroll = Math.Clamp(TerrainScroll - Math.Sign(input.Wheel), 0, MaxTerrainScroll());
+        }
 
         var slot = _metrics.SlotAt(Page, LoadScroll, _worlds.Count, input.PointerX, input.PointerY);
+        if (slot is null && Page == TitlePage.New && _metrics.TerrainRowAt(_terrainValues.Length, TerrainScroll, input.PointerX, input.PointerY) is { } terrainRow)
+        {
+            slot = TitleSlot.Terrain(terrainRow);
+        }
+
         Hover = slot;
         if (slot is { } over && moved && over >= 0 && Page != TitlePage.New && !(Page == TitlePage.Main && over == TitleSlot.LoadGame && !HasWorlds))
         {
@@ -303,6 +429,20 @@ public sealed class TitleScreen
 
         if (!input.LeftClicked || slot is not { } clicked)
         {
+            return;
+        }
+
+        if (Page == TitlePage.New && TitleSlot.IsTerrain(clicked))
+        {
+            // A click on a terrain slider's row focuses it; on its track it also sets the value there and starts a drag.
+            var row = clicked - TitleSlot.TerrainFirst;
+            Focus(clicked);
+            if (_metrics.OnTerrainTrack(_terrainValues.Length, TerrainScroll, row, input.PointerX))
+            {
+                SetTerrainFraction(row, _metrics.TerrainFraction(_terrainValues.Length, TerrainScroll, row, input.PointerX));
+                _dragging = row;
+            }
+
             return;
         }
 
@@ -345,20 +485,26 @@ public sealed class TitleScreen
 
         if (step != 0)
         {
-            Focus((Selected + step + TitleSlot.NewCount) % TitleSlot.NewCount);
+            var order = NewOrder;
+            var at = Math.Max(0, order.IndexOf(Selected));
+            Focus(order[(at + step + order.Count) % order.Count]);
         }
 
+        var change = (input.Pressed(GameKey.Right) ? 1 : 0) - (input.Pressed(GameKey.Left) ? 1 : 0);
         if (Selected is TitleSlot.NameField or TitleSlot.SeedField)
         {
             EditField(Selected == TitleSlot.NameField ? Name : Seed, input, edits);
         }
         else if (Selected == TitleSlot.WorldType)
         {
-            var change = (input.Pressed(GameKey.Right) ? 1 : 0) - (input.Pressed(GameKey.Left) ? 1 : 0);
             if (change != 0)
             {
                 CycleType();
             }
+        }
+        else if (TitleSlot.IsTerrain(Selected) && change != 0)
+        {
+            StepTerrain(Selected - TitleSlot.TerrainFirst, change);
         }
 
         if (input.Pressed(GameKey.Enter) || (input.Pressed(GameKey.Space) && Selected is not (TitleSlot.NameField or TitleSlot.SeedField)))
@@ -535,6 +681,10 @@ public sealed class TitleScreen
                 Focus(TitleSlot.WorldType);
                 CycleType();
                 break;
+            case TitleSlot.Defaults:
+                Focus(TitleSlot.Defaults);
+                ResetTerrain();
+                break;
             case TitleSlot.Create:
                 Create();
                 break;
@@ -542,6 +692,12 @@ public sealed class TitleScreen
                 Back();
                 break;
             default:
+                if (TitleSlot.IsTerrain(slot) && byKey)
+                {
+                    var order = NewOrder; // Enter on a slider goes on to the next control (Left and Right change it)
+                    Focus(order[(Math.Max(0, order.IndexOf(slot)) + 1) % order.Count]);
+                }
+
                 break;
         }
     }
@@ -646,8 +802,8 @@ public sealed class TitleScreen
         var seed = SeedText.Parse(Seed.Text, _randomSeed);
         try
         {
-            // Q03: the terrain options chosen on this page go in here as the world's terrain values.
-            var entry = _store.Create(name, seed.Seed, WorldType);
+            var terrain = TerrainOptions; // the sliders off their defaults go to world.json (none for the defaults, so a default world's file is as it was)
+            var entry = _store.Create(name, seed.Seed, WorldType, terrain.IsDefault ? null : terrain.Values);
             Choice = new TitleChoice(TitleChoiceKind.NewWorld, entry);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -666,6 +822,27 @@ public sealed class TitleScreen
         }
 
         Selected = slot;
+        if (TitleSlot.IsTerrain(slot))
+        {
+            KeepTerrainVisible(slot - TitleSlot.TerrainFirst);
+        }
+    }
+
+    private int MaxTerrainScroll() => Math.Max(0, _terrainValues.Length - Math.Max(1, _metrics.TerrainCapacity(_terrainValues.Length)));
+
+    private void KeepTerrainVisible(int row)
+    {
+        var capacity = Math.Max(1, _metrics.TerrainCapacity(_terrainValues.Length));
+        if (row < TerrainScroll)
+        {
+            TerrainScroll = row;
+        }
+        else if (row >= TerrainScroll + capacity)
+        {
+            TerrainScroll = row - capacity + 1;
+        }
+
+        TerrainScroll = Math.Clamp(TerrainScroll, 0, MaxTerrainScroll());
     }
 
     private int MaxLoadScroll() => Math.Max(0, _worlds.Count - Math.Max(1, _metrics.LoadCapacity));

@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Title;
+using Vocaterra.Game.Core.World.Options;
 using Vocaterra.Game.Core.Worlds;
 using Vocaterra.Game.Graphics;
 using Vocaterra.Game.UI.Common;
@@ -42,7 +43,7 @@ public static class TitleDrawer
             return;
         }
 
-        var layout = new TitleLayout(width, height, title.Page);
+        var layout = new TitleLayout(width, height, title.Page, title.Page == TitlePage.New ? title.TerrainRows.Count : 0);
         switch (title.Page)
         {
             case TitlePage.Main:
@@ -169,12 +170,97 @@ public static class TitleDrawer
         var controlX = row.X + 8 + 150;
         DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, "< " + type + " >", row.Right - 8 - controlX), new Vector2(controlX, textY), colour);
 
-        // Q03: the terrain options' rows go here, from layout.TerrainTop down (layout.TerrainHeight tall, 0 until then).
+        DrawTerrain(spriteBatch, pixel, font, ui, title, layout);
         var notice = title.Notice ?? (issue == NameProblem.None ? null : new TitleNotice(TitleText.KeyOf(issue), WorldNames.Clean(title.Name.Text)));
         Notice(spriteBatch, font, ui, notice, layout);
+        if (title.TerrainRows.Count > 0)
+        {
+            MenuPainter.DrawButton(spriteBatch, pixel, font, layout.DefaultsButton, ui.Ui("titleTerrainDefaults"), title.Selected == TitleSlot.Defaults || title.Hover == TitleSlot.Defaults, enabled: title.AnyTerrainChanged);
+        }
+
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.Create, ui.Ui("titleCreate"), title.Selected == TitleSlot.Create || title.Hover == TitleSlot.Create);
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.NewBack, ui.Ui("menuBack"), title.Selected == TitleSlot.NewBack || title.Hover == TitleSlot.Back);
         Hint(spriteBatch, font, layout, ui.Ui("titleNewHint"));
+    }
+
+    // The terrain options (Q03): one slider per row of game/world-options.json in the Esc menu's slider look (the label, the track, the value), a mark on a slider that is off its default, and under them the focused slider's hint.
+    private static void DrawTerrain(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)
+    {
+        var rows = title.TerrainRows;
+        if (rows.Count == 0)
+        {
+            return;
+        }
+
+        DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.NameField.X, layout.TerrainTop), MenuPainter.Dim);
+        for (var shown = 0; shown < layout.TerrainCapacity && title.TerrainScroll + shown < rows.Count; shown++)
+        {
+            var index = title.TerrainScroll + shown;
+            var option = rows[index];
+            var slot = TitleSlot.Terrain(index);
+            var box = layout.TerrainRow(shown);
+            var area = Rect(box);
+            var selected = title.Selected == slot;
+            if (selected || title.Hover == slot)
+            {
+                spriteBatch.Draw(pixel, area, MenuPainter.Hover);
+            }
+
+            if (selected)
+            {
+                DrawHelpers.Border(spriteBatch, pixel, area, 1, MenuPainter.Gold);
+            }
+
+            var changed = title.IsTerrainChanged(index);
+            if (changed)
+            {
+                spriteBatch.Draw(pixel, new Rectangle(area.X + 2, area.Y + 4, 3, area.Height - 8), MenuPainter.Gold); // the mark of a slider off its default
+            }
+
+            var colour = selected ? MenuPainter.Gold : DialoguePanel.EnglishColor;
+            var textY = area.Y + ((area.Height - 18) / 2);
+            DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, option.Label, MenuLayout.LabelWidth(box)), new Vector2(area.X + 10, textY), colour);
+            var track = Rect(TitleLayout.Track(box));
+            spriteBatch.Draw(pixel, track, MenuPainter.Track);
+            var span = Math.Max(1, option.Max - option.Min);
+            var tick = track.X + (int)Math.Round((option.Default - option.Min) / (double)span * track.Width);
+            spriteBatch.Draw(pixel, new Rectangle(Math.Clamp(tick, track.X, track.Right - 1), track.Bottom + 1, 1, 4), MenuPainter.Dim); // where the default is
+            var filled = (int)Math.Round((title.TerrainValue(index) - option.Min) / (double)span * track.Width);
+            spriteBatch.Draw(pixel, new Rectangle(track.X, track.Y, filled, track.Height), selected ? MenuPainter.Gold : new Color(200, 160, 220));
+            spriteBatch.Draw(pixel, new Rectangle(track.X + Math.Clamp(filled - 3, 0, track.Width - 6), track.Y - 5, 6, track.Height + 10), selected ? MenuPainter.Gold : Color.White);
+            DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, option.Show(title.TerrainValue(index)), TitleLayout.TerrainValueWidth - 12), new Vector2(track.Right + 12, textY), changed ? MenuPainter.Gold : colour);
+        }
+
+        if (rows.Count > layout.TerrainCapacity)
+        {
+            var maxScroll = rows.Count - layout.TerrainCapacity;
+            var bar = new Rectangle(layout.Panel.Right - 8, layout.TerrainRowsTop, 3, layout.TerrainCapacity * TitleLayout.TerrainRowHeight);
+            spriteBatch.Draw(pixel, bar, MenuPainter.Track);
+            var knobHeight = Math.Max(12, bar.Height / 3);
+            var knobY = bar.Y + (int)Math.Round((bar.Height - knobHeight) * (Math.Clamp(title.TerrainScroll, 0, maxScroll) / (double)maxScroll));
+            spriteBatch.Draw(pixel, new Rectangle(bar.X, knobY, bar.Width, knobHeight), MenuPainter.Gold);
+        }
+
+        var focus = title.Hover is { } over && TitleSlot.IsTerrain(over) ? over : title.Selected;
+        var hint = TitleSlot.IsTerrain(focus) && focus - TitleSlot.TerrainFirst < rows.Count
+            ? HintOf(ui, rows[focus - TitleSlot.TerrainFirst])
+            : ui.Ui("titleTerrainIntro");
+        var y = layout.TerrainHint.Y;
+        var lines = TextWrap.Wrap(hint, layout.TerrainHint.Width, text => DrawHelpers.Width(font, text));
+        var most = layout.TerrainHintLines;
+        for (var i = 0; i < lines.Count && i < most; i++)
+        {
+            var line = i == most - 1 && lines.Count > most ? lines[i] + " ..." : lines[i];
+            DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, line, layout.TerrainHint.Width), new Vector2(layout.TerrainHint.X, y), MenuPainter.Dim);
+            y += TitleLayout.TerrainHintLine;
+        }
+    }
+
+    // A slider's hint from the file and what its default is.
+    private static string HintOf(LocaleText ui, TerrainOption option)
+    {
+        var fallback = ui.Ui("titleTerrainDefaultIs", ("value", option.Show(option.Default)));
+        return option.Hint.Length == 0 ? fallback : fallback + ".  " + option.Hint; // the default first: a long hint is cut at its end
     }
 
     private static void DrawLoad(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)
@@ -206,6 +292,11 @@ public static class TitleDrawer
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, world.Name, area.Width - 16), new Vector2(area.X + 8, area.Y + 4), selected ? MenuPainter.Gold : Color.White);
             var second = world.Problem is { } problem ? problem : Describe(ui, world);
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, second, area.Width - 16), new Vector2(area.X + 8, area.Y + 25), world.Problem is null ? MenuPainter.Dim : Error);
+            if (world.Meta is not null)
+            {
+                var terrain = title.SummaryOf(world) ?? ui.Ui("titleTerrainDefaultTerrain"); // what the world was made with: the options off their defaults, in the file's words
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, terrain, area.Width - 16), new Vector2(area.X + 8, area.Y + 45), title.SummaryOf(world) is null ? MenuPainter.Dim : DialoguePanel.EnglishColor);
+            }
         }
 
         if (worlds.Count > layout.Capacity)

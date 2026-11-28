@@ -99,7 +99,7 @@ public sealed class TitleLayoutTests
         Assert.True(layout.NameField.Y - 20 >= layout.ListTop, "the name's label is above the page's rows");
         Assert.True(layout.SeedField.Bottom + 4 + 18 <= layout.TypeRow.Y, "the seed's hint meets the world type");
         Assert.True(layout.TerrainTop >= layout.TypeRow.Bottom, "the terrain options' place starts above the world type's end");
-        Assert.True(layout.TerrainTop + TitleLayout.TerrainHeight <= layout.Notice.Y, "the terrain options' place runs into the notice");
+        Assert.True(layout.TerrainTop <= layout.Notice.Y, "the terrain options' place runs into the notice");
         Assert.True(layout.Notice.Bottom <= layout.Create.Y, "the notice runs into the buttons");
         Assert.True(layout.Create.Bottom <= layout.HintY, "the buttons run into the hint");
         Assert.True(Small(English.Value.Ui("titleNewHint")) <= layout.Panel.Width - 32, "the New game hint is wider than the panel");
