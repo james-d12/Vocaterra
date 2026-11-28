@@ -150,9 +150,9 @@ public sealed record LaunchOptions
         + "                          --check, --playtest, --pregen, --session-dir, --own-plot, --mark-plot, --lodging, --set-need, --needs off, --assume-known or --strict-save; a scripted run (--screenshot) never does. With --screenshot the title is drawn\n"
         + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply unless --title-do starts a world (Q01, Q04)\n"
         + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
-        + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
+        + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, type (the world type row steps), defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
         + "                          (--wait, --look, --interact, --shot and the rest) follow; --main-menu ends that world and the next --title-do acts on the title again, so one run can make, leave, load and delete worlds\n"
-        + "  --title-select <n>      a step (Q04): choose the world at place n of the Load page (0 is the newest played); load or delete then acts on it\n"
+        + "  --title-select <n>      a step (Q04): choose the world at place n of the Load page (0 is the newest played; load or delete then acts on it), or on the New page focus the terrain slider n\n"
         + "  --main-menu             a step (Q04): press the Esc menu's Main menu row: the world is saved and closed and the title opens again (the run goes on with the title's steps)\n"
         + "  --title-name <text>     with --title: type this world name on the New game page, and --title-seed <text> this seed (scripted pictures of a refusal or a typed seed; Q01)\n"
         + "  --title-terrain <id>=<n>,...  with --title: set the terrain sliders of the New game page (the ids and grids are the bundle's game/world-options.json, as --terrain's; a scripted picture of the page with the sliders moved; it is not a start flag, Q03)\n"
@@ -1236,7 +1236,7 @@ public sealed record LaunchOptions
                 case "--title-select":
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var titleWorld) || titleWorld > 9999)
                     {
-                        error = $"--title-select needs the place of a world in the Load list from 0 (0 is the newest played), got '{value}'.";
+                        error = $"--title-select needs the place of a world in the Load list, or of a terrain slider, from 0 (0 is the newest played world), got '{value}'.";
                         return false;
                     }
 

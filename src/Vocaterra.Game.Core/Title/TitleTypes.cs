@@ -36,6 +36,9 @@ public enum TitleAction
     /// <summary>The New page's Defaults.</summary>
     Defaults,
 
+    /// <summary>The New page's world type row (it steps Streamed, Valley, Streamed).</summary>
+    WorldType,
+
     /// <summary>The Load page's Load (the world chosen, <see cref="TitleScreen.SelectWorld"/>).</summary>
     Load,
 
@@ -56,7 +59,7 @@ public enum TitleAction
 public static class TitleActions
 {
     /// <summary>The names, as <c>--title-do</c> writes them.</summary>
-    public const string Names = "new, load-game, create, defaults, load, delete, confirm, keep or back";
+    public const string Names = "new, load-game, create, type, defaults, load, delete, confirm, keep or back";
 
     /// <summary>The prefix of a <see cref="Scripted.ScriptStepKind.Title"/> step's value that chooses a world of the Load list (<c>select:2</c>).</summary>
     public const string SelectPrefix = "select:";
@@ -71,6 +74,7 @@ public static class TitleActions
             "new" => TitleAction.NewGame,
             "load-game" => TitleAction.LoadGame,
             "create" => TitleAction.Create,
+            "type" => TitleAction.WorldType,
             "defaults" => TitleAction.Defaults,
             "load" => TitleAction.Load,
             "delete" => TitleAction.Delete,

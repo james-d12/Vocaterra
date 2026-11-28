@@ -856,11 +856,19 @@ public sealed class TitleScreen
         Selected = slot;
     }
 
-    /// <summary>Chooses the world at a place of the Load list (a scripted run's <c>--title-select</c>): the list's first is the newest played.</summary>
-    /// <param name="index">The world's place from 0.</param>
-    /// <returns>Whether the Load page is shown and has a world there.</returns>
+    /// <summary>
+    /// Chooses by place (a scripted run's <c>--title-select</c>): on the Load page the world at that place of the list (the first is the newest played); on the New page the terrain slider of that row, which takes the focus (and shows its hint).
+    /// </summary>
+    /// <param name="index">The place from 0.</param>
+    /// <returns>Whether the page shown has something there.</returns>
     public bool SelectWorld(int index)
     {
+        if (Page == TitlePage.New && index >= 0 && index < _terrainValues.Length && TerrainEnabled)
+        {
+            Focus(TitleSlot.Terrain(index));
+            return true;
+        }
+
         if (Page != TitlePage.Load || index < 0 || index >= _worlds.Count)
         {
             return false;
@@ -891,6 +899,9 @@ public sealed class TitleScreen
                 return true;
             case (TitleAction.Create, TitlePage.New):
                 Activate(TitleSlot.Create, byKey: true);
+                return true;
+            case (TitleAction.WorldType, TitlePage.New):
+                Activate(TitleSlot.WorldType, byKey: true);
                 return true;
             case (TitleAction.Defaults, TitlePage.New) when TerrainEnabled && _terrainValues.Length > 0:
                 Activate(TitleSlot.Defaults, byKey: true);

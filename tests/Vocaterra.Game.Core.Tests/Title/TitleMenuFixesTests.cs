@@ -399,11 +399,26 @@ public sealed class TitleMenuFixesTests : IDisposable
         Assert.Equal("Middle", title.Choice!.World!.Name);
     }
 
+    [Fact]
+    public void Given_TheNewPage_When_TheScriptSelectsASliderAndStepsTheType_Then_TheSliderHasTheFocusAndValleyTakesItAway()
+    {
+        var (title, _, _, _) = Make();
+        title.Start(TitlePage.New);
+
+        Assert.True(title.SelectWorld(2));
+        Assert.Equal(TitleSlot.Terrain(2), title.Selected);
+        Assert.False(title.SelectWorld(title.TerrainRows.Count)); // no such slider
+        Assert.True(title.Press(TitleAction.WorldType));
+        Assert.Equal(WorldKind.Valley, title.WorldType);
+        Assert.False(title.SelectWorld(2)); // a Valley world's sliders take no focus
+    }
+
     [Theory]
     [InlineData("new", true)]
     [InlineData("load-game", true)]
     [InlineData("create", true)]
     [InlineData("defaults", true)]
+    [InlineData("type", true)]
     [InlineData("load", true)]
     [InlineData("delete", true)]
     [InlineData("confirm", true)]
