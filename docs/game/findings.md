@@ -3336,6 +3336,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
 - **A flaky allocation test (2026-11-28, K06's gate).** `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread(workers: 2)`
   counted 2,152 bytes allocated on the game thread where it expects 0, then passed alone. K06 does not touch streaming. Not fixed; if it
   recurs, a streaming milestone should find the allocation.
+- **A zero-allocation test failed once in CI (2026-11-28, run 46093898665).** K02's
+  `BlockShapesTests.Given_ManyCalls_When_ShapesAreRead_Then_NothingIsAllocated` counted 6,400 bytes on the runner; the next run passed.
+  With the streaming test above, two zero-allocation assertions flaked on one day: both likely count a first-call cost (tiered JIT or a
+  lazy cache). K08 should warm each up before counting.
 - **Scripted placements name no reason in the forest (2026-11-28, K06 spot-check).** At `--teleport 196,206`, `--place` of stairs, a
   slab and a door at ground level beside the player answered only the generic "refused (out of reach, no item, or not placeable there)"
   (the cells hold grass and plants, or the column is protected; the log does not say which). On an owned plot the same pieces placed. Worth
