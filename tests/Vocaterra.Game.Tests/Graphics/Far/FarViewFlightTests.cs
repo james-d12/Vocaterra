@@ -86,6 +86,7 @@ public sealed class FarViewFlightTests(ITestOutputHelper output) : FarViewTestsB
         var skyFrames = 0;
         var skyAt = new List<int>();
         var selectedAt = (X: eyeX, Z: eyeZ);
+        var chosen = FarTileSelector.Select(Wide, eyeX, eyeZ, Vox, true, 1.0); // the view's first choice, made at the start
         var firstSky = -1;
         const int FlightFrom = 300;
         var gateOpenedAt = -1;
@@ -147,9 +148,10 @@ public sealed class FarViewFlightTests(ITestOutputHelper output) : FarViewTestsB
             if (Math.Abs(eyeX - selectedAt.X) >= 8 || Math.Abs(eyeZ - selectedAt.Z) >= 8)
             {
                 selectedAt = (eyeX, eyeZ); // the view chooses its leaves when the eye has moved a cell: what it draws is for those
+                chosen = FarTileSelector.Select(Wide, selectedAt.X, selectedAt.Z, Vox, true, 1.0, chosen); // B52: from the last choice, as the view does (the splits are kept inside the merge band)
             }
 
-            foreach (var leaf in FarTileSelector.Select(Wide, selectedAt.X, selectedAt.Z, Vox, true, 1.0))
+            foreach (var leaf in chosen)
             {
                 var (x0, z0, size) = (leaf.MinX(Wide), leaf.MinZ(Wide), Wide.SizeOf(leaf.Level));
                 if (ChunksShow(x0, z0, x0 + size, z0 + size, eyeX, eyeZ, Ready))
