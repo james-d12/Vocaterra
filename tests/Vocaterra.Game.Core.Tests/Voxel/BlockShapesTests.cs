@@ -320,8 +320,12 @@ public sealed class BlockShapesTests
         grid.SetBlock(9, 4, 8, BlockId.OakFence);
         var total = 0;
 
-        // Warm up: the first call may JIT.
-        total += Walk(grid);
+        // Warm up: the first passes JIT and tier up the code (K08: a probe found ~37 KB allocated by the first pass over every state, none after it), so run many passes before counting.
+        for (var warm = 0; warm < 50; warm++)
+        {
+            total += Walk(grid);
+        }
+
         var before = GC.GetAllocatedBytesForCurrentThread();
         for (var i = 0; i < 2000; i++)
         {
