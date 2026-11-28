@@ -34,6 +34,12 @@ public sealed class NearFirstGate
     /// <summary>B47: how far the eye may go from where the gate was closed, in blocks, before the gate opens: the near view it waits for is the view of a place the eye has left (flying at 190 blocks a second the near view is never done, and every far tile, the stand-ins too, was held for the whole timeout: sky through the far land). Walking never reaches it within the timeout.</summary>
     public const double LeaveBlocks = NearViewBlocks;
 
+    /// <summary>
+    /// B52 (the reopen's hysteresis): after the gate opened because the eye left, it closes again only for an episode that starts farther than this from the place it opened at, in blocks (half of <see cref="LeaveBlocks"/>): a small
+    /// movement back over the line (a hop, a respawn beside the place, a jump probe that flips) does not make the far work wait for a near view the eye is about to leave again, which held every far job a frame or a timeout at a time.
+    /// </summary>
+    public const double RearmBlocks = LeaveBlocks / 2;
+
     /// <summary>The longest the gate holds, in milliseconds from <see cref="Arm"/>: a near view that takes longer than this (a machine with one worker, a chunk that fails) lets the far work go on beside it.</summary>
     public const double TimeoutMilliseconds = 20_000;
 
@@ -42,6 +48,10 @@ public sealed class NearFirstGate
     private double _armedX;
     private double _armedZ;
     private int _left;
+    private int _kept;
+    private bool _openedByLeaving;
+    private double _openedX;
+    private double _openedZ;
     private int _armed;
     private int _timeouts;
     private double _lastHeld = double.NaN;
@@ -68,6 +78,9 @@ public sealed class NearFirstGate
 
     /// <summary>How many times the eye leaving the place the gate was closed at opened it (B47).</summary>
     public int Left => Volatile.Read(ref _left);
+
+    /// <summary>How many times <see cref="Arm"/> left the gate open because the eye was within <see cref="RearmBlocks"/> of where it opened by leaving (B52).</summary>
+    public int Kept => Volatile.Read(ref _kept);
 
     /// <summary>How many times the timeout opened it.</summary>
     public int Timeouts => Volatile.Read(ref _timeouts);
@@ -99,12 +112,19 @@ public sealed class NearFirstGate
         return view.Count > 0;
     }
 
-    /// <summary>Closes the gate: a start or a jump has begun at <paramref name="now"/>. A gate already closed stays closed and its clock starts again.</summary>
+    /// <summary>Closes the gate: a start or a jump has begun at <paramref name="now"/>. A gate already closed stays closed and its clock starts again. B52: a gate that opened because the eye left stays open for an episode that starts within <see cref="RearmBlocks"/> of where it opened.</summary>
     /// <param name="now">The clock in milliseconds.</param>
     /// <param name="eyeX">The eye's x in blocks (B47: where the gate is closed; with <see cref="Observe"/>'s eye it opens the gate when the eye leaves by <see cref="LeaveBlocks"/>).</param>
     /// <param name="eyeZ">The eye's z in blocks.</param>
     public void Arm(double now, double eyeX = 0, double eyeZ = 0)
     {
+        if (!_closed && _openedByLeaving && Math.Sqrt(((eyeX - _openedX) * (eyeX - _openedX)) + ((eyeZ - _openedZ) * (eyeZ - _openedZ))) < RearmBlocks)
+        {
+            _ = Interlocked.Increment(ref _kept); // B52: opened by the eye leaving, and the episode starts back near that place: stays open
+            return;
+        }
+
+        _openedByLeaving = false;
         _armedAt = now;
         _armedX = eyeX;
         _armedZ = eyeZ;
@@ -138,6 +158,8 @@ public sealed class NearFirstGate
         }
 
         _closed = false;
+        _openedByLeaving = left && !timedOut;
+        (_openedX, _openedZ) = eye is { } place ? place : (_armedX, _armedZ);
         _lastHeld = now - _armedAt;
         _held.Add(_lastHeld);
         if (timedOut)

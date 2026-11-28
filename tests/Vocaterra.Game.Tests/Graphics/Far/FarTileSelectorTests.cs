@@ -192,4 +192,153 @@ public sealed class FarTileSelectorTests(ITestOutputHelper output)
         Assert.InRange(rings[2].Trees, 1400, 2400); // about 2 km at High
         Assert.InRange(rings[0].Trees, 300, 800);
     }
+
+    // B52: leaves that changed level: a new leaf with an old leaf as its ancestor (a split) or its descendant (a merge). Tiles entering or leaving at the range's or the inner radius's edge are not counted.
+    private static int SplitsAndMerges(IReadOnlyList<FarTileKey> before, IReadOnlyList<FarTileKey> after)
+    {
+        var old = before.ToHashSet();
+        var changed = 0;
+        foreach (var key in after)
+        {
+            if (old.Contains(key))
+            {
+                continue;
+            }
+
+            var up = key;
+            for (var i = 0; i < 12; i++)
+            {
+                up = up.GetParent();
+                if (old.Contains(up))
+                {
+                    changed++;
+                    break;
+                }
+            }
+        }
+
+        foreach (var key in before)
+        {
+            if (after.Contains(key))
+            {
+                continue;
+            }
+
+            var up = key;
+            for (var i = 0; i < 12; i++)
+            {
+                up = up.GetParent();
+                if (after.Contains(up))
+                {
+                    changed++;
+                    break;
+                }
+            }
+        }
+
+        return changed;
+    }
+
+    // B52: the leaves of a sequence of eyes, each chosen from the last one's (what FarView does), and how many leaf sets changed.
+    private static int CountChanges(double[] xs, double z, int voxel, bool useHistory, ref IReadOnlyList<FarTileKey> last)
+    {
+        var changes = 0;
+        foreach (var x in xs)
+        {
+            var now = FarTileSelector.Select(Settings, x, z, voxel, false, 1.0, useHistory ? last : null);
+            changes += SplitsAndMerges(last, now);
+
+            last = now;
+        }
+
+        return changes;
+    }
+
+    [Fact]
+    public void Given_AnEyeMovingBackAndForthInsideTheMergeBand_When_TheLeavesAreChosenFromTheLastOnes_Then_NoTileSplitsOrMergesAfterTheFirstCycle()
+    {
+        const int Voxel = 304;
+        const double Amplitude = 2.0; // the band is 15 per cent of the nearest split distance, 30 blocks or more: a swing of 4 blocks stays well inside it
+        Assert.True((Settings.SplitDistance(1, Voxel) * (FarTileSelector.MergeFactor - 1)) > 4 * Amplitude);
+        var (withHistory, without, centres) = (0, 0, 0);
+        for (var c = 100.0; c < 3500; c += 3.7)
+        {
+            double[] cycle = [c - Amplitude, c + Amplitude, c - Amplitude, c + Amplitude];
+            IReadOnlyList<FarTileKey> a = [];
+            IReadOnlyList<FarTileKey> b = [];
+            _ = CountChanges([c], 55.5, Voxel, true, ref a);
+            _ = CountChanges(cycle, 55.5, Voxel, true, ref a); // the first cycle may split what the eye reaches into
+            withHistory += CountChanges(cycle, 55.5, Voxel, true, ref a);
+            withHistory += CountChanges(cycle, 55.5, Voxel, true, ref a);
+            _ = CountChanges([c], 55.5, Voxel, false, ref b);
+            _ = CountChanges(cycle, 55.5, Voxel, false, ref b);
+            without += CountChanges(cycle, 55.5, Voxel, false, ref b);
+            without += CountChanges(cycle, 55.5, Voxel, false, ref b);
+            centres++;
+        }
+
+        output.WriteLine($"{centres} centres, two more cycles each: leaf changes with the hysteresis {withHistory}, without {without}");
+        Assert.Equal(0, withHistory);
+        Assert.True(without > 20, $"the old rule must switch on crossings: {without}");
+    }
+
+    [Fact]
+    public void Given_ASweepOutAndBackAcrossSeveralBands_When_TheLeavesAreChosenFromTheLastOnes_Then_TheyPartitionTheGroundExactlyAndTheMergesComeLaterOnTheWayBack()
+    {
+        const int Voxel = 304;
+        var inner = Settings.InnerFraction * Voxel;
+        IReadOnlyList<FarTileKey> last = [];
+        var splitsOut = 0;
+        var later = 0;
+        var checkedEyes = 0;
+        for (var i = 0; i <= 1000; i++)
+        {
+            var x = i <= 500 ? -1500 + (i * 6.0) : 1500 - ((i - 500) * 6.0);
+            var z = 20 + (i % 7);
+            last = FarTileSelector.Select(Settings, x, z, Voxel, false, 1.0, last);
+            if (i > 500 && !last.ToHashSet().SetEquals(FarTileSelector.Select(Settings, x, z, Voxel)))
+            {
+                later++;
+            }
+
+            if (i % 9 != 0)
+            {
+                continue;
+            }
+
+            checkedEyes++;
+            for (var dz = -4100; dz <= 4100; dz += 211)
+            {
+                for (var dx = -4100; dx <= 4100; dx += 197)
+                {
+                    var distance = Math.Sqrt((dx * (double)dx) + (dz * (double)dz));
+                    var count = last.Count(key => Inside(Settings, key, x + dx, z + dz));
+                    if (distance >= inner && distance <= Settings.Range)
+                    {
+                        Assert.True(count == 1, $"step {i}, eye ({x}, {z}), offset ({dx}, {dz}): {count} leaves hold it");
+                    }
+                    else
+                    {
+                        Assert.True(count <= 1, $"step {i}: {count} leaves overlap");
+                    }
+                }
+            }
+
+            splitsOut++;
+        }
+
+        Assert.True(checkedEyes > 100 && splitsOut == checkedEyes);
+        Assert.True(later > 0, "on the way back the kept splits must differ from the eye-alone choice");
+    }
+
+    [Fact]
+    public void Given_AJumpOfTheEye_When_TheLeavesAreChosenWithoutHistory_Then_TheyAreTheOnesTheEyeAloneChooses()
+    {
+        const int Voxel = 304;
+        var near = FarTileSelector.Select(Settings, 0, 0, Voxel);
+        var kept = FarTileSelector.Select(Settings, 5000, 5000, Voxel, false, 1.0, near);
+        var fresh = FarTileSelector.Select(Settings, 5000, 5000, Voxel);
+        Assert.Equal(fresh, kept); // nothing near the old eye is near the new one: the history holds no split there
+        Assert.Equal(fresh, FarTileSelector.Select(Settings, 5000, 5000, Voxel, false, 1.0, null));
+    }
 }
