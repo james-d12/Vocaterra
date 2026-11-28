@@ -3333,3 +3333,8 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   options change nothing there (Q02 holds the valley's chunks identical at every value), and the Load list then shows a Valley world with
   "changed" terrain. At 150 percent on 1280 x 720 two sliders show at once and the group scrolls; the ocean hint is cut at 125 and 150.
   Both go to Q04.
+- **Q04's QA pass (2026-11-28, `docs/qa-reports/2026-11-28-ui.md`).** Three minor bugs (QA-2026-11-28-ui-1 to 3: the title's first
+  highlight differs between identical runs, the Load summary cut at 800 x 600, the JSON parser's text in a broken save's message). Saves,
+  the settings file and start flags behave as documented. Not covered, because a scripted run cannot press the title's buttons: Create,
+  Load, Delete, and the Esc menu's Main menu round trip in a real run (only unit tests cover the in-process teardown). Q04 adds scripted
+  title actions for that.
