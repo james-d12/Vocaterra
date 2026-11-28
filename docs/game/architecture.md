@@ -534,6 +534,14 @@ takes it back on unprotected ground, wider than the planks' owned-land rule, and
 `VoxelGridDiff` carry each cell's state, so a built house comes back with its facings when a save is applied to another bundle's scene;
 a state the block may not hold is written as 0.
 
+**Opening (K07).** `VoxelCommandKind.Toggle` (A, B, C = the cell) opens or closes an oak door, fence gate or trapdoor: it flips only the
+open bit, a door both its cells from either half. A gate that opens turns its facing round when the player stands on the side the facing
+points to, so it swings away. Refused, with `ToggleRefused` (`ToggleRefusal.OutOfReach`, `WouldTrapPlayer`), when the piece is out of
+reach or its new shape would overlap the player's box; no land rule applies (opening is not building). `PieceToggled` drives the
+`DoorOpen` and `DoorClose` cues (Kenney wood impacts, CC0; not positional, as no world cue is yet); a refusal is silent. The right click
+(`place`) sends it through `LiveVoxelInput.ToggleFor` whatever is held, and places nothing. `BlocksBody` reads the open shape, so walking
+and NPC planning follow it; NPCs never toggle.
+
 ## Needs (N01)
 
 The player's hunger, thirst, sleep, health and stamina (adaptation design section 9, D-game-24). Engine-free, in `Vocaterra.Game.Core`:
