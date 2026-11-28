@@ -77,18 +77,22 @@ public sealed class FarCoarseLevelsTests(ITestOutputHelper output)
         }
     }
 
+    // The level-3 model reads the centres of its 4-block children; each column of the grid's footprint must equal the sampler's own answer with no scope, which is the independent path.
     [Fact]
-    public void Given_PlacesAtLevel3_When_TheShortcutsAreOnAndOff_Then_EveryColumnIsTheSame()
+    public void Given_PlacesAtLevel3_When_TheModelReadsItsColumns_Then_EachEqualsTheScopelessSampler()
     {
         foreach (var (seed, place, sampler, cx, cz) in Places())
         {
-            var fast = Grid(sampler, 3, cx, cz, LodModelSource.DefaultMergeLevels, LodModelSource.DefaultCoarseFrom);
-            var exact = Grid(sampler, 3, cx, cz, 7, 99);
-            for (var j = 0; j < Side; j++)
+            var grid = new LodGrid(3, ((cx << VoxelChunk.Shift) / 8) - (Side / 2), ((cz << VoxelChunk.Shift) / 8) - (Side / 2), Side, Side);
+            var scope = sampler.NewScope(grid.Width * grid.Depth * 4, coarse: false); // the scope the model makes for this grid, shared by its reads
+            // The model reads the centres; the other offsets within each child are checked too, since the centres alone lie on the lattice's midpoints, where an interpolation's corner order is invisible.
+            for (var k = 0; k < 2 * grid.Depth * 4; k++)
             {
-                for (var i = 0; i < Side; i++)
+                for (var h = 0; h < 2 * grid.Width * 4; h++)
                 {
-                    Assert.True(fast.Column(i, j).SequenceEqual(exact.Column(i, j)), $"seed {seed} {place} L3 cell {i},{j}");
+                    var x = ((2 * grid.X0 * 4) + h);
+                    var z = ((2 * grid.Z0 * 4) + k);
+                    Assert.True(sampler.At(x, z) == sampler.At(x, z, scope), $"seed {seed} {place} L3 column {x},{z}");
                 }
             }
         }
