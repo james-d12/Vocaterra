@@ -83,7 +83,7 @@ internal sealed class DrainageNetwork
     private readonly int _spacing;
     private readonly ConcurrentDictionary<long, DrainageCell> _tiles = new();
     private readonly object _build = new(); // B40: only the publishing of a read landmass's nodes
-    private readonly ConcurrentDictionary<long, Reader> _claims = new(); // B50: the land nodes of the landmasses being read, each held by the reader that found it first (a landmass is read once at a time; the entries go when the read ends)
+    private readonly LandmassClaims _claims = new(); // B50: the land nodes of the landmasses being read, each held by the reader that found it first (a landmass is read once at a time; the entries go when the read ends)
     private long _readsFlooded;
     private long _readsGivenUp;
     private readonly int _jitter16;
@@ -521,25 +521,13 @@ internal sealed class DrainageNetwork
     /// <summary>How many land nodes are claimed by reads that have not ended (B50: zero when no read runs, so the table does not grow).</summary>
     public int ClaimedNodes => _claims.Count;
 
-    private sealed class Reader(long start)
-    {
-        public long Start { get; } = start;
-
-        public List<long> Claims { get; } = [];
-
-        public ManualResetEventSlim Done { get; } = new();
-
-        // null while the reader looks for the landmass's nodes; itself once it has them all and floods; another reader that took the landmass over from it (a field: it is changed with CompareExchange).
-        public Reader? Winner;
-    }
-
     private static long NodeKey(int i, int j) => ((long)j << 32) ^ (uint)i;
 
     // The landmass that holds a node, read whole: the land nodes connected to it (eight neighbours, the excluded places are walls) and the sea nodes and excluded places beside them, flooded from the sea, with the ground that drains through
     // every node counted. The order the nodes are found in does not reach the result: the flood takes its nodes by (level, place).
-    private Reader? ReadLandmass(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex)
+    private LandmassReader? ReadLandmass(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex)
     {
-        var me = new Reader(NodeKey(startI, startJ));
+        var me = new LandmassReader(NodeKey(startI, startJ));
         try
         {
             var blocker = ReadLandmassClaiming(startI, startJ, start, startCell, startIndex, me);
@@ -552,19 +540,14 @@ internal sealed class DrainageNetwork
         }
         finally
         {
-            foreach (var claim in me.Claims)
-            {
-                _ = _claims.TryRemove(claim, out _);
-            }
-
-            me.Done.Set();
+            _claims.End(me);
         }
     }
 
     // The reader that holds a node this one needs and wins it, or null when the landmass was read (or found built).
-    private Reader? ReadLandmassClaiming(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex, Reader me)
+    private LandmassReader? ReadLandmassClaiming(int startI, int startJ, DrainageNode start, DrainageCell startCell, int startIndex, LandmassReader me)
     {
-        Reader? blocker = null;
+        LandmassReader? blocker = null;
         var index = new Dictionary<long, int>();
         var ni = new List<int>();
         var nj = new List<int>();
@@ -578,24 +561,9 @@ internal sealed class DrainageNetwork
             var at = ni.Count;
             if (k == 0 && blocker is null)
             {
-                var key = NodeKey(i, j);
-                while (!_claims.TryAdd(key, me))
+                if (_claims.Claim(me, NodeKey(i, j), out var holder) == ClaimResult.Yield)
                 {
-                    if (_claims.TryGetValue(key, out var holder))
-                    {
-                        // The holder is still looking for its landmass's nodes and this reader started from a smaller key: this one takes over (the holder stops at its next look); in any other case this one stops and waits for the holder.
-                        if (Volatile.Read(ref holder.Winner) is not null || me.Start >= holder.Start || Interlocked.CompareExchange(ref holder.Winner, me, null) is not null)
-                        {
-                            blocker = holder;
-                        }
-
-                        break;
-                    }
-                }
-
-                if (_claims.TryGetValue(key, out var mine) && ReferenceEquals(mine, me))
-                {
-                    me.Claims.Add(key);
+                    blocker = holder;
                 }
             }
 
@@ -618,7 +586,7 @@ internal sealed class DrainageNetwork
         queue.Enqueue(Add(startI, startJ, start, 0));
         while (queue.Count > 0 && blocker is null)
         {
-            if (Volatile.Read(ref me.Winner) is { } overtaken)
+            if (_claims.TakenOverBy(me) is { } overtaken)
             {
                 blocker = overtaken; // a reader with a smaller key met this one's claims while this one was still looking
                 break;
@@ -656,9 +624,9 @@ internal sealed class DrainageNetwork
         }
 
         // The point of no return: from here no other reader takes this landmass over, they wait for this one.
-        if (blocker is null && Interlocked.CompareExchange(ref me.Winner, me, null) is { } over && !ReferenceEquals(over, me))
+        if (blocker is null)
         {
-            blocker = over;
+            blocker = _claims.Commit(me);
         }
 
         if (blocker is not null)
