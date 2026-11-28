@@ -523,6 +523,17 @@ closed trapdoor shut out the sky and an open one or a door not. The far view (`F
 a trunk, and leaves out the thin pieces. The oak art cells come after every existing atlas cell (none moved; 19 colour rows).
 `DeveloperEdits` writes a block and state for developer options only (no land, reach or bag checks); `--showcase building[@x,z]` uses it.
 
+**Placing and taking back (K06).** `VoxelSimulation.Building` places an oak piece as its block with a state worked out from the player's
+yaw and the target ray's hit, never from the command (it stays `Place(item, x, y, z)`), so a scripted run is deterministic: a scripted
+placement, or a cell not aimed at, takes the click a player would make on the first block next to the cell, the one below first. The yaw's
+four exact diagonals belong to the facing clockwise of them. A slab on a slab of its kind becomes a double slab when the click goes to the
+open half; a door needs a block a body stands on, or a shaped block whose top is covered in full, and fills two cells; a piece is refused
+when its true shape overlaps the player's box. The land rules treat the oak pieces as planks in the valley (refused on protected columns,
+the village, the roads and Luna's camp) and allow them anywhere outside the valley in a streamed world; holding the use key on a piece
+takes it back on unprotected ground, wider than the planks' owned-land rule, and the bag gets the item. `SaveMigration` and
+`VoxelGridDiff` carry each cell's state, so a built house comes back with its facings when a save is applied to another bundle's scene;
+a state the block may not hold is written as 0.
+
 ## Needs (N01)
 
 The player's hunger, thirst, sleep, health and stamina (adaptation design section 9, D-game-24). Engine-free, in `Vocaterra.Game.Core`:

@@ -3332,4 +3332,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   scripted runs a deadline.
 - **The suite's time grew 33 percent at K04's gate (2026-11-28).** 836 s to 1,112 s, mostly `ProceduralChunkSourceOrderTests` (120 s to
   249 s) and `FarViewFlightTests` (127 s to 249 s), neither of which K04 changed. Another session's gate ran beside it; watch the next
-  gate's numbers before acting.
+  gate's numbers before acting. At K06's gate the next day it was back to 806 s.
+- **A flaky allocation test (2026-11-28, K06's gate).** `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread(workers: 2)`
+  counted 2,152 bytes allocated on the game thread where it expects 0, then passed alone. K06 does not touch streaming. Not fixed; if it
+  recurs, a streaming milestone should find the allocation.
+- **Scripted placements name no reason in the forest (2026-11-28, K06 spot-check).** At `--teleport 196,206`, `--place` of stairs, a
+  slab and a door at ground level beside the player answered only the generic "refused (out of reach, no item, or not placeable there)"
+  (the cells hold grass and plants, or the column is protected; the log does not say which). On an owned plot the same pieces placed. Worth
+  a precise refusal reason in the step's log when K08 builds its scripted hut.
