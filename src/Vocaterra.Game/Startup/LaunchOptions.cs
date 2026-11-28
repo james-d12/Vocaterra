@@ -146,9 +146,11 @@ public sealed record LaunchOptions
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
-        + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. An interactive run with no start flag opens it by itself: a start flag is --seed, --world, --terrain, --load, --save, --session, --skip-to-session,\n"
-        + "                          --check, --playtest, --pregen, --session-dir, --own-plot, --mark-plot, --lodging, --set-need, --needs off, --assume-known or --strict-save; a scripted run (--screenshot) never does. With --screenshot the title is drawn\n"
+        + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. A run a person starts opens it by itself, whatever else it is given: --seed, --world and --terrain fill in the New game page,\n"
+        + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"
+        + "                          and --no-title. With --screenshot the title is drawn\n"
         + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply unless --title-do starts a world (Q01, Q04)\n"
+        + "  --no-title              skip the title screen: build the world from the other flags (--seed, --world, --terrain, --load, --save, --playtest and the rest) and open in it, for scripts and checks (Q05)\n"
         + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
         + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, type (the world type row steps), defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
         + "                          (--wait, --look, --interact, --shot and the rest) follow; --main-menu ends that world and the next --title-do acts on the title again, so one run can make, leave, load and delete worlds\n"
@@ -230,6 +232,12 @@ public sealed record LaunchOptions
 
     /// <summary>Whether <c>--title</c> or <c>--title-page</c> was given: the run opens on the title screen, in a scripted run too (Q01).</summary>
     public bool Title { get; init; }
+
+    /// <summary>Whether <c>--no-title</c> was given (Q05): the run builds its world from the other flags and opens in it, with no title screen, as the start flags did before Q05.</summary>
+    public bool NoTitle { get; init; }
+
+    /// <summary>Whether <c>--check</c> was given (Q05): a check battery is automation. The check a playtest implies is not (it is <see cref="Check"/> without this).</summary>
+    public bool CheckGiven { get; init; }
 
     /// <summary>The page <c>--title-page</c> opens the title on, or <see langword="null"/> for the main page (Q01).</summary>
     public TitlePage? TitlePage { get; init; }
@@ -630,16 +638,19 @@ public sealed record LaunchOptions
     /// <summary>The settings the command line fixed for this run, each over the settings file's value (a flag wins for the run).</summary>
     public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa);
 
-    /// <summary>
-    /// Whether the run has a start flag, one that gives it a world or a way of starting of its own (Q01): the seed, the world, the terrain options (Q02), a save to load or write, a session, a check battery, the playtest, the pregeneration, a session folder, the
-    /// dev aids that act on the new game (a plot, lodging, needs, known nouns) and the strict save. Such a run starts as it always did, with no title screen.
-    /// </summary>
-    public bool HasStartFlag =>
-        SeedGiven || WorldGiven || Terrain is not null || LoadPath is not null || SavePath is not null || Session is not null || SkipToSession is not null || Check is not null || Playtest || Pregen is not null
-        || SessionDir is not null || OwnPlot is not null || MarkPlot is not null || Lodging || SetNeeds.Count > 0 || NeedsOff || AssumeKnown.Count > 0 || StrictSave || DebugCrashAfter is not null;
+    /// <summary>The options of a playtest's world chosen on the title (Q05), with the check the playtest implies: the pre-check for a new world, the recall check for a saved one. Any other run is unchanged.</summary>
+    /// <param name="loadsASave">Whether the world has a save to load.</param>
+    public LaunchOptions WithPlaytestCheck(bool loadsASave) => Playtest ? this with { Check = loadsASave ? CheckKind.Recall : CheckKind.Pre } : this;
 
     /// <summary>
-    /// The options without the ones that start a world in a way of its own (<see cref="HasStartFlag"/>), for a world chosen on the title screen after Main menu (Q01): the world comes from the title, so a save to load, a seed, a session, a
+    /// Whether the run has an automation flag (Q05): one that starts the run as a script or a battery and so has no use for the title screen: <c>--no-title</c>, a session (<c>--session</c>, <c>--skip-to-session</c>), a check battery (<c>--check</c>),
+    /// the pregeneration (<c>--pregen</c>), a session folder (<c>--session-dir</c>) and <c>--debug-crash-after</c>. A run with none of them, and not scripted (<c>--screenshot</c>), is a person starting the game and gets the title.
+    /// </summary>
+    public bool HasAutomationFlag =>
+        NoTitle || Session is not null || SkipToSession is not null || CheckGiven || Pregen is not null || SessionDir is not null || DebugCrashAfter is not null;
+
+    /// <summary>
+    /// The options without the ones that start a world in a way of its own (the seed, the world, the terrain, a save, a session and the like), for a world chosen on the title screen after Main menu (Q01): the world comes from the title, so a save to load, a seed, a session, a
     /// check battery and the like of the run's first world must not start it again. The settings flags (volume, quality, text size and the rest) stay: they are for the whole run.
     /// </summary>
     public LaunchOptions WithoutStartFlags() => this with
@@ -654,7 +665,8 @@ public sealed record LaunchOptions
         Session = null,
         SkipToSession = null,
         Check = null,
-        Playtest = false,
+        CheckGiven = false,
+        StrictSave = Playtest, // a playtest keeps its frozen bundle; its pre-check or recall check comes back with WithPlaytestCheck
         Pregen = null,
         SessionDir = null,
         OwnPlot = null,
@@ -663,7 +675,6 @@ public sealed record LaunchOptions
         SetNeeds = [],
         NeedsOff = false,
         AssumeKnown = [],
-        StrictSave = false,
         DebugCrashAfter = null,
         Title = false,
         TitlePage = null,
@@ -674,10 +685,10 @@ public sealed record LaunchOptions
     };
 
     /// <summary>
-    /// Whether the run opens on the title screen before any world is built (Q01): <c>--title</c> (or <c>--title-page</c>) asks for it, and an interactive run without a start flag (<see cref="HasStartFlag"/>) opens it by itself.
-    /// A scripted run (<c>--screenshot</c>) and every run with a start flag start as they did.
+    /// Whether the run opens on the title screen before any world is built (Q01, Q05): <c>--title</c> (or <c>--title-page</c>) asks for it, and every run a person starts opens it, with or without a seed, a world, a terrain, a save, <c>--playtest</c>, <c>--dev</c> or a
+    /// settings flag. Only automation skips it: a scripted run (<c>--screenshot</c>), a run with an automation flag (<see cref="HasAutomationFlag"/>) and <c>--no-title</c>.
     /// </summary>
-    public bool ShowsTitle => Title || (!IsScreenshotRun && !HasStartFlag);
+    public bool ShowsTitle => Title || (!IsScreenshotRun && !HasAutomationFlag);
 
     /// <summary>Whether the run is the scripted screenshot run.</summary>
     public bool IsScreenshotRun => ScreenshotPath is not null;
@@ -784,7 +795,7 @@ public sealed record LaunchOptions
             }
 
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
-                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--main-menu")
+                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
             {
                 switch (arg)
                 {
@@ -793,6 +804,9 @@ public sealed record LaunchOptions
                         break;
                     case "--title":
                         result = result with { Title = true };
+                        break;
+                    case "--no-title":
+                        result = result with { NoTitle = true };
                         break;
                     case "--leave":
                         script.Add(new ScriptStep(ScriptStepKind.Leave));
@@ -1994,6 +2008,7 @@ public sealed record LaunchOptions
             return false;
         }
 
+        var checkGiven = check is not null;
         if (playtest)
         {
             // The playtest profile (S12): the mic check is on unless --no-mic-check; a fresh start has its pre-check, a load its recall check
@@ -2054,6 +2069,7 @@ public sealed record LaunchOptions
             Greyscale = greyscale,
             MicCheck = micCheck,
             Check = check,
+            CheckGiven = checkGiven,
         };
         error = string.Empty;
         return true;

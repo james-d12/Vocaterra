@@ -171,7 +171,8 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         }
         else
         {
-            ShowTitle(_options.TitlePage ?? TitlePage.Main, _pendingNotice);
+            SetNewGameDefaults(); // Q05: --seed, --world and --terrain of a run that opens on the title fill in its first New game page
+            ShowTitle(_options.TitlePage ?? (!_options.IsScreenshotRun && _options.LoadPath is not null ? TitlePage.Load : TitlePage.Main), _pendingNotice);
             if (_options.TitleName is not null || _options.TitleSeed is not null)
             {
                 _title.Prefill(_options.TitleName, _options.TitleSeed);
@@ -425,6 +426,17 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
             default:
                 FailTitleScript($"the next step ({step.Kind}) needs a world and none has started");
                 break;
+        }
+    }
+
+    private void SetNewGameDefaults()
+    {
+        string? seed = _options.SeedGiven ? _options.Seed.ToString(CultureInfo.InvariantCulture) : null;
+        WorldKind? world = _options.WorldGiven ? WorldChoices.KindOf(_options.World) : null;
+        _options.CheckTerrain(_terrainOptions, out var terrain, out _); // GameSetup has refused a bad one already
+        if (seed is not null || world is not null || terrain is not null)
+        {
+            _title.SetNewGameDefaults(seed, world, terrain);
         }
     }
 

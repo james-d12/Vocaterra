@@ -313,6 +313,46 @@ public sealed class TitleTerrainTests : IDisposable
     }
 
     [Fact]
+    public void Given_NewGameDefaultsFromTheCommandLine_When_TheNewPageOpensAndCreateIsChosen_Then_TheFieldsHoldThemAndTheWorldIsTheOneTheyName()
+    {
+        var (title, _, _) = Make();
+        title.SetNewGameDefaults("42", WorldKind.Streamed, Table.Create([new("mountains", 150)]));
+        title.Start(TitlePage.Main);
+        title.Start(TitlePage.New);
+
+        Assert.Equal("42", title.Seed.Text);
+        Assert.Equal(WorldKind.Streamed, title.WorldType);
+        var row = Enumerable.Range(0, title.TerrainRows.Count).First(i => title.TerrainRows[i].Id == "mountains");
+        Assert.Equal(150, title.TerrainValue(row));
+
+        while (title.Selected != TitleSlot.Create)
+        {
+            Keys(title, GameKey.Tab);
+        }
+
+        Keys(title, GameKey.Enter);
+
+        var made = title.Choice!.World!;
+        Assert.Equal(42UL, made.Meta!.Seed);
+        Assert.Equal(WorldKind.Streamed, made.Meta.World);
+        Assert.Equal(new Dictionary<string, int> { ["mountains"] = 150 }, made.Meta.Terrain);
+    }
+
+    [Fact]
+    public void Given_NewGameDefaults_When_TheNewPageOpensASecondTime_Then_ItIsBlankAgain()
+    {
+        var (title, _, _) = Make();
+        title.SetNewGameDefaults("42", WorldKind.Valley, null);
+        title.Start(TitlePage.New);
+        Assert.Equal(WorldKind.Valley, title.WorldType);
+
+        title.Start(TitlePage.Main);
+        title.Start(TitlePage.New);
+
+        Assert.Equal(string.Empty, title.Seed.Text);
+    }
+
+    [Fact]
     public void Given_TheDefaults_When_CreateIsChosen_Then_WorldJsonLeavesTerrainOutAndTheLoadListSaysDefaultTerrain()
     {
         var (title, _, store) = Make();

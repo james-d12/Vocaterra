@@ -10,13 +10,13 @@ public sealed class TitleTerrainLaunchOptionsTests
     private static TerrainOptionData Table => TestGame.Data.TerrainOptions;
 
     [Fact]
-    public void Given_TheFlag_When_ParsedAndChecked_Then_ItImpliesTheTitleIsNotAStartFlagAndNamesTheBundlesOptions()
+    public void Given_TheFlag_When_ParsedAndChecked_Then_ItImpliesTheTitleIsNotAnAutomationFlagAndNamesTheBundlesOptions()
     {
         Assert.True(LaunchOptions.TryParse(["--screenshot", "x.png", "--title-page", "new", "--title-terrain", "mountains=150,ocean=3"], out var options, out var error), error);
 
         Assert.Equal("mountains=150,ocean=3", options.TitleTerrain);
         Assert.True(options.Title);
-        Assert.False(options.HasStartFlag);
+        Assert.False(options.HasAutomationFlag);
         Assert.Null(options.Terrain);
         Assert.True(options.CheckTitleTerrain(Table, out var asked, out _));
         Assert.Equal("mountains=150;ocean=3", asked!.Canonical);

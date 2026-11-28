@@ -118,7 +118,7 @@ SaveSettings? ReadSettings() => settingsPath is null ? null : SettingsFile.Read(
 WorldAttempt StartFromTitle(TitleChoice choice, IReadOnlyList<Vocaterra.Game.Core.Scripted.ScriptStep> script)
 {
     var chosen = choice.World!;
-    var worldOptions = options.WithoutStartFlags() with
+    var worldOptions = (options.WithoutStartFlags() with
     {
         Seed = chosen.Meta!.Seed,
         World = WorldChoices.Of(chosen.Meta.World),
@@ -127,7 +127,7 @@ WorldAttempt StartFromTitle(TitleChoice choice, IReadOnlyList<Vocaterra.Game.Cor
         LoadPath = chosen.HasSave ? chosen.SavePath : null,
         Terrain = chosen.HasSave ? null : TerrainChoices.Format(chosen.Meta.Terrain), // a new world starts with the options world.json holds (Q03); a saved one restores the save's own
         Script = script, // a scripted run's steps of this world only (Q04)
-    };
+    }).WithPlaytestCheck(chosen.HasSave); // Q05: a playtest keeps its check for the world the title starts
     try
     {
         var started = WorldStart.Build(worldOptions, setup, ReadSettings(), MonotonicClock.Milliseconds(), out var exitCode);
