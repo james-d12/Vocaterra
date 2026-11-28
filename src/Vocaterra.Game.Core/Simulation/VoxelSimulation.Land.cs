@@ -23,9 +23,16 @@ public sealed partial class VoxelSimulation
     public IBuildRules? BuildRules { get; set; }
 
     // The definition a gather works with: a plank block is gatherable only where the rules exist (the take-back), giving a plank's worth of wood.
-    private BlockDefinition GatherDefinition(BlockId id)
+    // An oak piece (K06) is always taken back, as its item (a double slab gives both slabs): where it may not be is the land rules' to refuse (TakeBackRefused), and a simulation with no rules is free.
+    private BlockDefinition GatherDefinition(BlockId id, BlockPos? cell = null)
     {
         var definition = BlockDefinition.Get(id);
+        if (BlockDefinition.ItemFor(id) is { } oak)
+        {
+            var count = id == BlockId.OakSlab && cell is { } at && BlockState.Slab.Kind(Grid.GetState(at.X, at.Y, at.Z)) == SlabKind.Double ? 2 : 1;
+            return definition with { GatherTicks = PlankTakeBackTicks, Drop = oak, DropCount = count };
+        }
+
         return id == BlockId.Planks && BuildRules is not null
             ? definition with { GatherTicks = PlankTakeBackTicks, Drop = ItemId.Wood, DropCount = 1 }
             : definition;
@@ -56,10 +63,12 @@ public sealed partial class VoxelSimulation
         _events.Add(new SimulationEvent(SimulationEventKind.CampPackRequested, Tick, cell.X, cell.Y, cell.Z));
     }
 
-    // Whether the rules refuse the player this plank block; says so once per hold.
+    // Whether the rules refuse the player this plank or oak block; says so once per hold. Planks come back on owned land only (Y09); an oak piece (K06) on owned land or on any column that is
+    // not protected, so outside the valley, where there are no land rules, every piece comes back.
     private bool TakeBackRefused(BlockId id, BlockPos cell)
     {
-        if (id != BlockId.Planks || BuildRules is not { } rules || rules.MayTakeBack(cell))
+        var oak = BlockDefinition.IsOakPiece(id);
+        if ((id != BlockId.Planks && !oak) || BuildRules is not { } rules || rules.MayTakeBack(cell) || (oak && rules.ProtectionAt(cell.X, cell.Z) == Protection.None))
         {
             return false;
         }

@@ -613,7 +613,7 @@ public sealed partial class VoxelSimulation
             return;
         }
 
-        var definition = GatherDefinition(id);
+        var definition = GatherDefinition(id, cell);
         var gathers = definition.Gatherable && Inventory.CanAdd(definition.Drop!.Value, definition.DropCount);
         var breaks = !gathers && BreakAll && BreaksUnderCheat(id); // the break-all cheat: what does not gather breaks, and gives nothing
         if ((!BreakAll && TakeBackRefused(id, cell)) || (!gathers && !breaks))
@@ -641,9 +641,12 @@ public sealed partial class VoxelSimulation
             return;
         }
 
+        var state = Grid.GetState(cell.X, cell.Y, cell.Z);
         if (breaks)
         {
             Grid.SetBlock(cell.X, cell.Y, cell.Z, BlockId.Air);
+            RemoveDoorPartner(cell, id, state);
+            ReleaseDoorAbove(cell);
             ResetGather();
             _events.Add(new SimulationEvent(SimulationEventKind.BlockRemoved, Tick, cell.X, cell.Y, cell.Z, (int)id));
             return;
@@ -652,7 +655,9 @@ public sealed partial class VoxelSimulation
         var drop = definition.Drop!.Value; // gathers: the block is gatherable
         var usedTool = ToolOn(definition) is not null;
         Grid.SetBlock(cell.X, cell.Y, cell.Z, definition.BecomesWhenGathered);
+        RemoveDoorPartner(cell, id, state);
         Inventory.Add(drop, definition.DropCount);
+        ReleaseDoorAbove(cell);
         ResetGather();
         if (usedTool)
         {
@@ -702,37 +707,6 @@ public sealed partial class VoxelSimulation
         Inventory.Add(ItemId.WaterBottle, 1);
         _events.Add(new SimulationEvent(SimulationEventKind.BottleFilled, Tick, cell.X, cell.Y, cell.Z, (int)ItemId.WaterBottle));
         _events.Add(new SimulationEvent(SimulationEventKind.ItemPickedUp, Tick, cell.X, cell.Y, cell.Z, (int)ItemId.WaterBottle, 1));
-    }
-
-    /// <summary>
-    /// Places one <paramref name="item"/> as a block in the cell when the item makes a block, the player has one, the cell is empty air in
-    /// reach with a block (of any kind) next to it, and a solid block does not overlap the player's box. One item is used up.
-    /// </summary>
-    private void TryPlace(ItemId item, BlockPos cell)
-    {
-        if (!Grid.InBounds(cell.X, cell.Y, cell.Z)
-            || !IsEmptyOrDecor(Grid.GetBlock(cell.X, cell.Y, cell.Z))
-            || !InReach(cell)
-            || BlockDefinition.PlacedBy(item) is not { } placed
-            || Inventory.Count(item) < 1
-            || !HasNeighbour(cell))
-        {
-            return;
-        }
-
-        if (BlockDefinition.IsSolid(placed) && OverlapsPlayer(cell, placed))
-        {
-            return;
-        }
-
-        if (PlaceRefusedByLand(placed, cell))
-        {
-            return; // Y09: not on the village, the roads or Luna's camp (a torch is always allowed)
-        }
-
-        Grid.SetBlock(cell.X, cell.Y, cell.Z, placed);
-        Inventory.Remove(item, 1);
-        _events.Add(new SimulationEvent(SimulationEventKind.BlockPlaced, Tick, cell.X, cell.Y, cell.Z, (int)placed, (int)item));
     }
 
     // Air, undergrowth (a placed block takes the place of the grass) or water (a placed block displaces it, H06: planks dam a stream).
