@@ -52,7 +52,7 @@ try
 }
 catch (Exception ex) when (ex is DirectoryNotFoundException or FileNotFoundException or IOException or UnauthorizedAccessException or ContentValidationException or System.Text.Json.JsonException or InvalidDataException or SceneLayoutException or SaveException or ArgumentException)
 {
-    Console.Error.WriteLine(ex.Message);
+    ReportFailure(ex);
     return 1;
 }
 
@@ -67,7 +67,7 @@ if (!options.ShowsTitle)
 {
     try
     {
-        initial = WorldStart.Build(options, setup, ReadSettings(), setup.StartedMilliseconds, out var exitCode);
+        initial = WorldStart.Build(options.HasTitleSteps ? options.ForWorldAt(0) : options, setup, ReadSettings(), setup.StartedMilliseconds, out var exitCode); // a script with title steps gives the first world its own steps only (Q04)
         if (initial is null)
         {
             return exitCode;
@@ -75,7 +75,7 @@ if (!options.ShowsTitle)
     }
     catch (Exception ex) when (ex is DirectoryNotFoundException or FileNotFoundException or IOException or UnauthorizedAccessException or ContentValidationException or System.Text.Json.JsonException or InvalidDataException or SceneLayoutException or SaveException or ArgumentException)
     {
-        Console.Error.WriteLine(ex.Message);
+        ReportFailure(ex);
         return 1;
     }
 }
@@ -115,7 +115,7 @@ return app.ExitCode;
 SaveSettings? ReadSettings() => settingsPath is null ? null : SettingsFile.Read(settingsPath);
 
 // A world chosen on the title screen: its seed and type, its folder (its save, which the autosave, the Exit save and F6 all write), and, for a world that has a save, loading it as --load does.
-WorldAttempt StartFromTitle(TitleChoice choice)
+WorldAttempt StartFromTitle(TitleChoice choice, IReadOnlyList<Vocaterra.Game.Core.Scripted.ScriptStep> script)
 {
     var chosen = choice.World!;
     var worldOptions = options.WithoutStartFlags() with
@@ -126,6 +126,7 @@ WorldAttempt StartFromTitle(TitleChoice choice)
         SavePath = chosen.SavePath,
         LoadPath = chosen.HasSave ? chosen.SavePath : null,
         Terrain = chosen.HasSave ? null : TerrainChoices.Format(chosen.Meta.Terrain), // a new world starts with the options world.json holds (Q03); a saved one restores the save's own
+        Script = script, // a scripted run's steps of this world only (Q04)
     };
     try
     {
@@ -141,9 +142,19 @@ WorldAttempt StartFromTitle(TitleChoice choice)
     }
     catch (Exception ex) when (ex is SaveException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidDataException or ArgumentException)
     {
-        // A world that cannot be started (its save is of another seed or an older version, or unreadable): the title opens again on the Load page, and says why.
-        Console.Error.WriteLine(ex.Message);
+        // A world that cannot be started (its save is of another seed or an older version, or unreadable): the title opens again on the Load page, and says why in plain words; the parser's own are on the console.
+        ReportFailure(ex);
         return new WorldAttempt(null, ex.Message);
+    }
+}
+
+// What went wrong, for the console: the plain message (the player's), then the technical detail behind it when there is one (Q04).
+static void ReportFailure(Exception ex)
+{
+    Console.Error.WriteLine(ex.Message);
+    if (ex is SaveException { Detail: { Length: > 0 } detail })
+    {
+        Console.Error.WriteLine($"detail: {detail}");
     }
 }
 

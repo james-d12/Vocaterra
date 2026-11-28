@@ -175,7 +175,7 @@ public static class TitleDrawer
         Notice(spriteBatch, font, ui, notice, layout);
         if (title.TerrainRows.Count > 0)
         {
-            MenuPainter.DrawButton(spriteBatch, pixel, font, layout.DefaultsButton, ui.Ui("titleTerrainDefaults"), title.Selected == TitleSlot.Defaults || title.Hover == TitleSlot.Defaults, enabled: title.AnyTerrainChanged);
+            MenuPainter.DrawButton(spriteBatch, pixel, font, layout.DefaultsButton, ui.Ui("titleTerrainDefaults"), title.Selected == TitleSlot.Defaults || title.Hover == TitleSlot.Defaults, enabled: title.AnyTerrainChanged && title.TerrainEnabled);
         }
 
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.Create, ui.Ui("titleCreate"), title.Selected == TitleSlot.Create || title.Hover == TitleSlot.Create);
@@ -192,6 +192,7 @@ public static class TitleDrawer
             return;
         }
 
+        var enabled = title.TerrainEnabled; // a Valley world is not shaped by the options: the group is greyed
         DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.NameField.X, layout.TerrainTop), MenuPainter.Dim);
         for (var shown = 0; shown < layout.TerrainCapacity && title.TerrainScroll + shown < rows.Count; shown++)
         {
@@ -200,8 +201,8 @@ public static class TitleDrawer
             var slot = TitleSlot.Terrain(index);
             var box = layout.TerrainRow(shown);
             var area = Rect(box);
-            var selected = title.Selected == slot;
-            if (selected || title.Hover == slot)
+            var selected = enabled && title.Selected == slot;
+            if (selected || (enabled && title.Hover == slot))
             {
                 spriteBatch.Draw(pixel, area, MenuPainter.Hover);
             }
@@ -211,13 +212,13 @@ public static class TitleDrawer
                 DrawHelpers.Border(spriteBatch, pixel, area, 1, MenuPainter.Gold);
             }
 
-            var changed = title.IsTerrainChanged(index);
+            var changed = enabled && title.IsTerrainChanged(index);
             if (changed)
             {
                 spriteBatch.Draw(pixel, new Rectangle(area.X + 2, area.Y + 4, 3, area.Height - 8), MenuPainter.Gold); // the mark of a slider off its default
             }
 
-            var colour = selected ? MenuPainter.Gold : DialoguePanel.EnglishColor;
+            var colour = !enabled ? MenuPainter.Dim : selected ? MenuPainter.Gold : DialoguePanel.EnglishColor;
             var textY = area.Y + ((area.Height - 18) / 2);
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, option.Label, MenuLayout.LabelWidth(box)), new Vector2(area.X + 10, textY), colour);
             var track = Rect(TitleLayout.Track(box));
@@ -226,8 +227,8 @@ public static class TitleDrawer
             var tick = track.X + (int)Math.Round((option.Default - option.Min) / (double)span * track.Width);
             spriteBatch.Draw(pixel, new Rectangle(Math.Clamp(tick, track.X, track.Right - 1), track.Bottom + 1, 1, 4), MenuPainter.Dim); // where the default is
             var filled = (int)Math.Round((title.TerrainValue(index) - option.Min) / (double)span * track.Width);
-            spriteBatch.Draw(pixel, new Rectangle(track.X, track.Y, filled, track.Height), selected ? MenuPainter.Gold : new Color(200, 160, 220));
-            spriteBatch.Draw(pixel, new Rectangle(track.X + Math.Clamp(filled - 3, 0, track.Width - 6), track.Y - 5, 6, track.Height + 10), selected ? MenuPainter.Gold : Color.White);
+            spriteBatch.Draw(pixel, new Rectangle(track.X, track.Y, filled, track.Height), !enabled ? MenuPainter.Dim : selected ? MenuPainter.Gold : new Color(200, 160, 220));
+            spriteBatch.Draw(pixel, new Rectangle(track.X + Math.Clamp(filled - 3, 0, track.Width - 6), track.Y - 5, 6, track.Height + 10), !enabled ? MenuPainter.Dim : selected ? MenuPainter.Gold : Color.White);
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, option.Show(title.TerrainValue(index)), TitleLayout.TerrainValueWidth - 12), new Vector2(track.Right + 12, textY), changed ? MenuPainter.Gold : colour);
         }
 
@@ -242,9 +243,11 @@ public static class TitleDrawer
         }
 
         var focus = title.Hover is { } over && TitleSlot.IsTerrain(over) ? over : title.Selected;
-        var hint = TitleSlot.IsTerrain(focus) && focus - TitleSlot.TerrainFirst < rows.Count
-            ? HintOf(ui, rows[focus - TitleSlot.TerrainFirst])
-            : ui.Ui("titleTerrainIntro");
+        var hint = !enabled
+            ? ui.Ui("titleTerrainValleyNote") // one line: the options shape the tall world only
+            : TitleSlot.IsTerrain(focus) && focus - TitleSlot.TerrainFirst < rows.Count
+                ? HintOf(ui, rows[focus - TitleSlot.TerrainFirst])
+                : ui.Ui("titleTerrainIntro");
         var y = layout.TerrainHint.Y;
         var lines = TextWrap.Wrap(hint, layout.TerrainHint.Width, text => DrawHelpers.Width(font, text));
         var most = layout.TerrainHintLines;
@@ -256,8 +259,10 @@ public static class TitleDrawer
         }
     }
 
-    // A slider's hint from the file and what its default is.
-    private static string HintOf(LocaleText ui, TerrainOption option)
+    /// <summary>A slider's hint as the page writes it: what its default is, then the file's hint (a long hint is cut at its end).</summary>
+    /// <param name="ui">The locale.</param>
+    /// <param name="option">The option.</param>
+    public static string HintOf(LocaleText ui, TerrainOption option)
     {
         var fallback = ui.Ui("titleTerrainDefaultIs", ("value", option.Show(option.Default)));
         return option.Hint.Length == 0 ? fallback : fallback + ".  " + option.Hint; // the default first: a long hint is cut at its end
@@ -290,11 +295,10 @@ public static class TitleDrawer
             }
 
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, world.Name, area.Width - 16), new Vector2(area.X + 8, area.Y + 4), selected ? MenuPainter.Gold : Color.White);
-            var second = world.Problem is { } problem ? problem : Describe(ui, world);
+            var (second, terrain) = RowTexts(ui, title, world);
             DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, second, area.Width - 16), new Vector2(area.X + 8, area.Y + 25), world.Problem is null ? MenuPainter.Dim : Error);
-            if (world.Meta is not null)
+            if (terrain is not null)
             {
-                var terrain = title.SummaryOf(world) ?? ui.Ui("titleTerrainDefaultTerrain"); // what the world was made with: the options off their defaults, in the file's words
                 DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, terrain, area.Width - 16), new Vector2(area.X + 8, area.Y + 45), title.SummaryOf(world) is null ? MenuPainter.Dim : DialoguePanel.EnglishColor);
             }
         }
@@ -313,8 +317,42 @@ public static class TitleDrawer
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.LoadButton, ui.Ui("titleLoadButton"), title.Hover == TitleSlot.LoadAction, enabled: loadable);
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.DeleteButton, ui.Ui("titleDeleteButton"), title.Hover == TitleSlot.DeleteAction, enabled: worlds.Count > 0);
         MenuPainter.DrawButton(spriteBatch, pixel, font, layout.LoadBack, ui.Ui("menuBack"), title.Hover == TitleSlot.Back);
-        Notice(spriteBatch, font, ui, title.Notice, layout);
+        LoadMessage(spriteBatch, font, ui, title, layout);
         Hint(spriteBatch, font, layout, ui.Ui("titleLoadHint"));
+    }
+
+    // The two long lines of a world's row: the refusal or the seed, type and time, and the terrain summary (none for a world whose file could not be read).
+    private static (string Second, string? Terrain) RowTexts(LocaleText ui, TitleScreen title, WorldEntry world) =>
+        (world.Problem ?? Describe(ui, world), world.Meta is null ? null : title.SummaryOf(world) ?? ui.Ui("titleTerrainDefaultTerrain"));
+
+    // The box under the Load list (Q04): a refusal or a failure wrapped over its lines, else whatever of the chosen world's row was cut, in full, so no text of a row is lost.
+    private static void LoadMessage(SpriteBatch spriteBatch, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)
+    {
+        float Measure(string text) => DrawHelpers.Width(font, text);
+        IReadOnlyList<string> lines;
+        Color colour;
+        if (title.Notice is { } notice)
+        {
+            var text = ui.Ui(notice.Key, ("name", notice.Name), ("why", notice.Detail));
+            lines = LoadDetail.Lines([text], 0, layout.Notice.Width, TitleLayout.DetailLines, Measure);
+            colour = notice.Key == "titleDeleted" ? Good : Error;
+        }
+        else if (title.Worlds.Count > 0)
+        {
+            var world = title.Worlds[Math.Clamp(title.Selected, 0, title.Worlds.Count - 1)];
+            var (second, terrain) = RowTexts(ui, title, world);
+            lines = LoadDetail.Lines([second, terrain ?? string.Empty], layout.WorldRow(0).Width - 16, layout.Notice.Width, TitleLayout.DetailLines, Measure);
+            colour = world.Problem is null ? MenuPainter.Dim : Error;
+        }
+        else
+        {
+            return;
+        }
+
+        for (var i = 0; i < lines.Count; i++)
+        {
+            DrawHelpers.Text(spriteBatch, font, lines[i], new Vector2(layout.Notice.X, layout.Notice.Y + 2 + (i * TitleLayout.DetailLineHeight)), colour);
+        }
     }
 
     private static void DrawConfirm(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)

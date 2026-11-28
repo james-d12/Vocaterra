@@ -2,7 +2,9 @@ using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Menu;
+using Vocaterra.Game.Core.Scripted;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Title;
 using Vocaterra.Game.Core.World.Options;
@@ -42,7 +44,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private readonly Func<SaveSettings?> _readSettings;
     private readonly Func<ulong> _randomSeed;
     private readonly TerrainOptionData _terrainOptions;
-    private readonly Func<TitleChoice, WorldAttempt>? _startWorld;
+    private readonly Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? _startWorld;
     private readonly Action<VoxelGame> _worldStarted;
     private readonly Action<VoxelGame> _worldEnded;
     private readonly GraphicsDeviceManager _graphics;
@@ -58,6 +60,12 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private TitleChoice? _pending;
     private Phase _phase;
     private int _frames;
+    private readonly bool _scripted;
+    private int _scriptIndex;
+    private int _titleFrames;
+    private int _titleWait = ScriptedFrames;
+    private string? _titleShot;
+    private bool _prefilled;
 
     private enum Phase
     {
@@ -80,7 +88,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     /// <param name="worldEnded">Told when a world has ended, after it was closed (the program touches the world's last-played time).</param>
     /// <param name="notice">A line the title shows on its first page, or <see langword="null"/>.</param>
     /// <param name="terrainOptions">The bundle's terrain options, one slider each on the New game page (Q03).</param>
-    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions)
+    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(ui);
@@ -118,6 +126,8 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         Window.Title = "Vocaterra";
         Window.TextInput += OnTextInput;
         _phase = initial is null ? Phase.Title : Phase.World;
+        _scripted = options.IsScreenshotRun && options.HasTitleSteps; // Q04: the script goes between the title and its worlds
+        _scriptIndex = initial is not null && _scripted ? options.SegmentEnd(0) : 0; // the world the run opens in has taken its own steps
         _pendingNotice = notice;
         (_title, _canvas, _devices) = MakeTitle(settings);
     }
@@ -235,9 +245,14 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
 
         _spriteBatch.End();
         base.Draw(gameTime);
-        if (_options.IsScreenshotRun && _phase == Phase.Title && _frames >= ScriptedFrames)
+        if (_phase == Phase.Title && _titleShot is { } shot)
         {
-            ExitCode = ScreenshotWriter.TrySave(GraphicsDevice, _options.ScreenshotPath!) ? 0 : 1;
+            _titleShot = null; // a --shot step at the title: the picture of the page as it is now, and the script goes on
+            ExitCode = Math.Max(ExitCode, ScreenshotWriter.TrySave(GraphicsDevice, shot) ? 0 : 1);
+        }
+        else if (_options.IsScreenshotRun && _phase == Phase.Title && _titleFrames >= ScriptedFrames && (!_scripted || _scriptIndex >= _options.Script.Count))
+        {
+            ExitCode = Math.Max(ExitCode, ScreenshotWriter.TrySave(GraphicsDevice, _options.ScreenshotPath!) ? 0 : 1);
             _phase = Phase.Done;
             Exit();
         }
@@ -284,6 +299,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         var rows = MenuRows.Settings(settings, null); // the testing section needs a world
         var menu = new MenuScreen(rows, new MenuMetrics(() => (canvas.Width, canvas.Height), () => rows, static _ => []), static () => { });
         var title = new TitleScreen(_store, metrics, menu, _randomSeed, number => _ui.Ui("titleDefaultName", ("n", number.ToString(CultureInfo.InvariantCulture))), _terrainOptions);
+        title.Diagnostics = Console.Error.WriteLine; // the parser's words behind a refused save: the console, not the page (Q04)
         settings.Changed += id => ApplyTitleSetting(settings, canvas, id);
         _persistence = _settingsPath is null ? null : new SettingsPersistence(_settingsPath, settings, static () => (long)MonotonicClock.Milliseconds(), Console.WriteLine);
         return (title, canvas, devices);
@@ -310,14 +326,22 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         Window.Title = "Vocaterra";
         IsMouseVisible = true;
         _title.Start(page, notice);
+        _titleFrames = 0;
+        _titleWait = ScriptedFrames; // a page is drawn for a few frames before the script's first step at it
     }
 
     private void UpdateTitle()
     {
         var input = _devices.Read();
-        _title.HandleInput(input);
+        _title.HandleInput(_options.IsScreenshotRun ? new NoPointerInput(input) : input); // a scripted run ignores the pointer: where it stands is not a choice (Q04)
         _devices.Commit(input);
         _persistence?.Pump();
+        _titleFrames++;
+        if (_scripted && _title.Choice is null)
+        {
+            RunTitleStep();
+        }
+
         if (_title.Choice is not { } choice)
         {
             return;
@@ -338,10 +362,19 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     {
         var choice = _pending!;
         _pending = null;
-        var attempt = _startWorld!(choice);
+        var from = _scriptIndex;
+        _scriptIndex = _scripted ? _options.SegmentEnd(from) : 0; // the world takes its steps up to its --main-menu; the title takes the ones after
+        var attempt = _startWorld!(choice, _scripted ? _options.ForWorldAt(from).Script : _options.Script);
         if (attempt.World is { } started)
         {
             StartWorld(started);
+        }
+        else if (attempt.Failure is not null && _scripted)
+        {
+            Console.Error.WriteLine($"title script: the world could not be started: {attempt.Failure}");
+            ExitCode = 1;
+            _phase = Phase.Done;
+            Exit();
         }
         else if (attempt.Failure is not null)
         {
@@ -356,6 +389,82 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
             _phase = Phase.Done;
             Exit();
         }
+    }
+
+    // One step of the scripted run at the title (Q04): a button pressed, a world chosen, or a picture; a step of a world while no world has started ends the run with its reason.
+    private void RunTitleStep()
+    {
+        if (_scriptIndex >= _options.Script.Count || _titleFrames < _titleWait)
+        {
+            return;
+        }
+
+        var step = _options.Script[_scriptIndex];
+        switch (step.Kind)
+        {
+            case ScriptStepKind.Shot:
+                _titleShot = step.Value;
+                _scriptIndex++;
+                _titleWait = 1;
+                _titleFrames = 0;
+                break;
+            case ScriptStepKind.Title:
+                var page = _title.Page;
+                var done = RunTitleAction(step.Value);
+                Console.WriteLine($"title: {step.Value}{(done ? string.Empty : " (not available on this page)")}, page {page} to {_title.Page}");
+                if (!done)
+                {
+                    FailTitleScript($"--title-do {step.Value} is not available on the {page} page");
+                    return;
+                }
+
+                _scriptIndex++;
+                _titleWait = 2;
+                _titleFrames = 0;
+                break;
+            default:
+                FailTitleScript($"the next step ({step.Kind}) needs a world and none has started");
+                break;
+        }
+    }
+
+    private bool RunTitleAction(string value)
+    {
+        if (value.StartsWith(TitleActions.SelectPrefix, StringComparison.Ordinal))
+        {
+            return int.TryParse(value[TitleActions.SelectPrefix.Length..], NumberStyles.None, CultureInfo.InvariantCulture, out var index) && _title.SelectWorld(index);
+        }
+
+        if (!TitleActions.TryParse(value, out var action))
+        {
+            return false;
+        }
+
+        if (!_prefilled && action == TitleAction.NewGame && _title.Press(action))
+        {
+            _prefilled = true; // the scripted name, seed and terrain go into the first New game page that opens (their flags are for the first world made)
+            if (_options.TitleName is not null || _options.TitleSeed is not null)
+            {
+                _title.Prefill(_options.TitleName, _options.TitleSeed);
+            }
+
+            if (_options.CheckTitleTerrain(_terrainOptions, out var titleTerrain, out _) && titleTerrain is not null)
+            {
+                _title.SetTerrain(titleTerrain);
+            }
+
+            return true;
+        }
+
+        return _title.Press(action);
+    }
+
+    private void FailTitleScript(string why)
+    {
+        Console.Error.WriteLine($"title script: {why}");
+        ExitCode = 1;
+        _phase = Phase.Done;
+        Exit();
     }
 
     private void StartWorld(StartedWorld started)

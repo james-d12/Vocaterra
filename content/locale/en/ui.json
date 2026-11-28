@@ -426,6 +426,7 @@
     "ui.titleTerrainDefaults": "Defaults",
     "ui.titleTerrainDefaultIs": "default: {value}",
     "ui.titleTerrainDefaultTerrain": "default terrain",
+    "ui.titleTerrainValleyNote": "The options shape the tall world only; Valley ignores them.",
     "ui.titleCreate": "Create",
     "ui.titleLoadButton": "Load",
     "ui.titleDeleteButton": "Delete",

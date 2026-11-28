@@ -157,7 +157,9 @@ public sealed class TitleScreenTests : IDisposable
         _ = rig.Store.Create("World 1", 5UL, WorldKind.Streamed);
         var title = rig.Make();
         title.Start(TitlePage.Main);
+        Assert.Equal(TitleSlot.LoadGame, title.Selected); // a world exists: the main page opens on Load game
 
+        Keys(title, GameKey.Up);
         Keys(title, GameKey.Enter);
 
         Assert.Equal(TitlePage.New, title.Page);
@@ -346,6 +348,7 @@ public sealed class TitleScreenTests : IDisposable
         var title = rig.Make();
         title.Start(TitlePage.New);
 
+        title.HandleInput(new TestInputFrame { PointerX = 900 }); // the first frame of the page only notes where the pointer stands
         title.HandleInput(new TestInputFrame { PointerX = TitleSlot.Create }); // the pointer moves over Create
         Assert.Equal(TitleSlot.NameField, title.Selected); // the focus stays
         Assert.Equal(TitleSlot.Create, title.Hover);
@@ -390,7 +393,6 @@ public sealed class TitleScreenTests : IDisposable
     {
         var (_, title) = WithWorlds();
         title.Start(TitlePage.Main);
-        Keys(title, GameKey.Down);
         Assert.Equal(TitleSlot.LoadGame, title.Selected);
 
         Keys(title, GameKey.Enter);

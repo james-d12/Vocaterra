@@ -7,7 +7,7 @@
     {
       "id": "mountains",
       "label": "Mountain height",
-      "hint": "How high the ranges rise above the hills. The valley and the land round it are unchanged.",
+      "hint": "How high the ranges rise above the hills. The valley is unchanged.",
       "unit": "%",
       "min": 25,
       "max": 150,
@@ -18,7 +18,7 @@
     {
       "id": "hills",
       "label": "Hill roughness",
-      "hint": "How much the ground rolls: none is smooth plains, the most is steep, rolling country.",
+      "hint": "How much the ground rolls: none is smooth plains, most is steep country.",
       "unit": "%",
       "min": 0,
       "max": 200,
@@ -32,7 +32,7 @@
     {
       "id": "ocean",
       "label": "Ocean",
-      "hint": "How much of the world is sea: of every four continent cells, none to three are open ocean (the channels between the lands stay).",
+      "hint": "How much of the world is sea: none to three of every four continent cells.",
       "min": 0,
       "max": 3,
       "step": 1,
@@ -43,7 +43,7 @@
     {
       "id": "continents",
       "label": "Continent size",
-      "hint": "How wide the lands are: small continents are many islands of lowland, large ones have a great inland.",
+      "hint": "How wide the lands are: small ones are many islands, large ones a great inland.",
       "unit": "%",
       "min": 50,
       "max": 150,
@@ -54,7 +54,7 @@
     {
       "id": "rivers",
       "label": "Rivers",
-      "hint": "How many rivers run to the sea: a low value is a few great rivers, a high one is many streams.",
+      "hint": "How many rivers run to the sea: a few great ones, or many streams.",
       "unit": "%",
       "min": 25,
       "max": 200,

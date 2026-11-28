@@ -167,7 +167,9 @@ public sealed class WorldStoreTests : IDisposable
         Assert.Contains("version 7", probed["Old"].Problem, StringComparison.Ordinal);
         Assert.Contains("older saves are not migrated", probed["Old"].Problem, StringComparison.Ordinal);
         Assert.False(probed["Broken"].Loadable);
-        Assert.Contains("not a readable save", probed["Broken"].Problem, StringComparison.Ordinal);
+        Assert.Equal(SaveGame.UnreadableMessage, probed["Broken"].Problem); // plain words for the player
+        Assert.DoesNotContain("JSON", probed["Broken"].Problem, StringComparison.OrdinalIgnoreCase);
+        Assert.False(string.IsNullOrEmpty(probed["Broken"].ProblemDetail)); // the parser's words are kept apart, for the console
         Assert.True(probed["Fine"].Loadable);
     }
 
@@ -187,7 +189,8 @@ public sealed class WorldStoreTests : IDisposable
         Assert.Equal(["Good", "aaa-broken", "zzz-future"], worlds.Select(static w => w.Name));
         Assert.True(worlds[0].Loadable);
         Assert.Null(worlds[1].Meta);
-        Assert.Contains("not readable", worlds[1].Problem, StringComparison.Ordinal);
+        Assert.Contains("cannot be read", worlds[1].Problem, StringComparison.Ordinal);
+        Assert.False(string.IsNullOrEmpty(worlds[1].ProblemDetail)); // the parser's words are not in the problem
         Assert.Contains("schema 9", worlds[2].Problem, StringComparison.Ordinal);
         Assert.False(worlds[1].Loadable);
         Assert.False(worlds[2].Loadable);

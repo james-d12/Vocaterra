@@ -44,8 +44,15 @@ public sealed record WorldMeta(
     /// <param name="json">The text.</param>
     /// <param name="problem">Why the text is no metadata of this schema, or <see langword="null"/>.</param>
     /// <returns>The metadata, or <see langword="null"/> when <paramref name="json"/> is not readable.</returns>
-    public static WorldMeta? TryParse(string json, out string? problem)
+    public static WorldMeta? TryParse(string json, out string? problem) => TryParse(json, out problem, out _);
+
+    /// <summary>Reads the metadata's text as above, and gives the parser's own words apart (for the console, not the page).</summary>
+    /// <param name="json">The file's text.</param>
+    /// <param name="problem">Why it cannot be read, in plain words, or <see langword="null"/>.</param>
+    /// <param name="detail">The parser's message when the text is not JSON of this shape, or <see langword="null"/>.</param>
+    public static WorldMeta? TryParse(string json, out string? problem, out string? detail)
     {
+        detail = null;
         ArgumentNullException.ThrowIfNull(json);
         WorldMeta meta;
         try
@@ -54,7 +61,8 @@ public sealed record WorldMeta(
         }
         catch (JsonException ex)
         {
-            problem = $"{WorldFiles.MetaFileName} is not readable: {ex.Message}";
+            problem = $"{WorldFiles.MetaFileName} cannot be read: the file is damaged.";
+            detail = ex.Message;
             return null;
         }
 

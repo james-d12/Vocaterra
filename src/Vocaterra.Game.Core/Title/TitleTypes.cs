@@ -21,6 +21,73 @@ public enum TitlePage
     ConfirmDelete,
 }
 
+/// <summary>A button of the title screen a scripted run presses (<see cref="TitleScreen.Press"/>, <c>--title-do</c>, Q04).</summary>
+public enum TitleAction
+{
+    /// <summary>The main page's New game.</summary>
+    NewGame,
+
+    /// <summary>The main page's Load game.</summary>
+    LoadGame,
+
+    /// <summary>The New page's Create.</summary>
+    Create,
+
+    /// <summary>The New page's Defaults.</summary>
+    Defaults,
+
+    /// <summary>The Load page's Load (the world chosen, <see cref="TitleScreen.SelectWorld"/>).</summary>
+    Load,
+
+    /// <summary>The Load page's Delete (it asks first).</summary>
+    Delete,
+
+    /// <summary>The confirmation's Delete.</summary>
+    Confirm,
+
+    /// <summary>The confirmation's Keep.</summary>
+    Keep,
+
+    /// <summary>The Back button of the New, Load and confirmation pages.</summary>
+    Back,
+}
+
+/// <summary>The names of the title's buttons a scripted run presses (<c>--title-do</c>, Q04).</summary>
+public static class TitleActions
+{
+    /// <summary>The names, as <c>--title-do</c> writes them.</summary>
+    public const string Names = "new, load-game, create, defaults, load, delete, confirm, keep or back";
+
+    /// <summary>The prefix of a <see cref="Scripted.ScriptStepKind.Title"/> step's value that chooses a world of the Load list (<c>select:2</c>).</summary>
+    public const string SelectPrefix = "select:";
+
+    /// <summary>Reads a button's name.</summary>
+    /// <param name="name">The name.</param>
+    /// <param name="action">The button, when it is read.</param>
+    public static bool TryParse(string name, out TitleAction action)
+    {
+        var found = (name ?? string.Empty).Trim().ToLowerInvariant() switch
+        {
+            "new" => TitleAction.NewGame,
+            "load-game" => TitleAction.LoadGame,
+            "create" => TitleAction.Create,
+            "defaults" => TitleAction.Defaults,
+            "load" => TitleAction.Load,
+            "delete" => TitleAction.Delete,
+            "confirm" => TitleAction.Confirm,
+            "keep" => TitleAction.Keep,
+            "back" => TitleAction.Back,
+            _ => (TitleAction?)null,
+        };
+        action = found.GetValueOrDefault();
+        return found is not null;
+    }
+
+    /// <summary>Whether pressing the button makes the title choose a world (the world starts when it is pressed on the page that has one).</summary>
+    /// <param name="action">The button.</param>
+    public static bool StartsWorld(TitleAction action) => action is TitleAction.Create or TitleAction.Load;
+}
+
 /// <summary>
 /// What a point of the title screen's pages is, in numbers the page and its layout agree on. Slots are per page; the negative ones are the same on every page that has them. The New page's slots
 /// are in the order the keyboard walks them (<see cref="TitleScreen.NewOrder"/>): the terrain options' sliders (Q03, <see cref="Terrain"/>) come between <see cref="WorldType"/> and the Defaults, Create and Back buttons.
@@ -172,7 +239,7 @@ public static class TitleText
     [
         "titleName", "titleMaking", "titleDefaultName", "titleNew", "titleLoad", "titleSettings", "titleQuit", "titleHint", "titleNewHint", "titleLoadHint", "titleConfirmHint",
         "titleNewHeading", "titleLoadHeading", "titleDeleteHeading", "titleNameLabel", "titleSeedLabel", "titleSeedRandom", "titleSeedBlank", "titleTypeLabel",
-        "titleTypeStreamed", "titleTypeValley", "titleTerrainHeading", "titleTerrainIntro", "titleTerrainDefaults", "titleTerrainDefaultIs", "titleTerrainDefaultTerrain", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
+        "titleTypeStreamed", "titleTypeValley", "titleTerrainHeading", "titleTerrainIntro", "titleTerrainDefaults", "titleTerrainDefaultIs", "titleTerrainDefaultTerrain", "titleTerrainValleyNote", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
         "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
     ];
 }
