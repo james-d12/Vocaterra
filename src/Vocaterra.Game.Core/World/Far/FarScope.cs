@@ -39,9 +39,13 @@ internal sealed class FarScope
         _level = new byte[capacity];
         _climate = new ClimateSample[capacity];
         _shape = new ColumnShape[capacity];
-        _cornerKeys = new Keys(capacity);
-        _cornerDone = new bool[capacity];
-        _corner = new ClimateSample[capacity];
+        // The corners a call reads (B53, review finding 12): a column off the lattice reads four, and the columns of a fine merge share them, so its children read about a quarter of their own count; a coarse call reads
+        // one nearest corner a column. The table is sized on that count, half full at most; a call that reads more than it holds computes the surplus unshared, with the same numbers (the digests pin them).
+        var corners = coarse ? samples : samples / 4;
+        var cornerCapacity = Keys.CapacityFor(corners, 2);
+        _cornerKeys = new Keys(cornerCapacity);
+        _cornerDone = new bool[cornerCapacity];
+        _corner = new ClimateSample[cornerCapacity];
         _cell = world.Data.Climate.LatticeBlocks;
         switch (world.Climate)
         {
@@ -167,7 +171,7 @@ internal sealed class FarScope
             _used = new bool[capacity];
         }
 
-        public static int CapacityFor(int samples) => (int)Math.Clamp(System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(1, samples) * 6u), 1024u, 1u << 17);
+        public static int CapacityFor(int samples, uint perSample = 6) => (int)Math.Clamp(System.Numerics.BitOperations.RoundUpToPowerOf2((uint)Math.Max(1, samples) * perSample), 1024u, 1u << 17);
 
         public int Find(int x, int z)
         {
