@@ -3329,3 +3329,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   sessions' processes (a merge gate hung in `dotnet test` for 15 hours and two forgotten game windows); `limited.sh` has no limit on how
   long a command may hold a slot, so a hung command blocks every session. The Load page cuts a long refusal line with an ellipsis (the
   version-3 fixture's message), to be looked at in Q04's QA.
+- **Q03, the terrain sliders (2026-11-28, on `feature/main-menu`).** The sliders stay live when the world type is Valley, though the
+  options change nothing there (Q02 holds the valley's chunks identical at every value), and the Load list then shows a Valley world with
+  "changed" terrain. At 150 percent on 1280 x 720 two sliders show at once and the group scrolls; the ocean hint is cut at 125 and 150.
+  Both go to Q04.

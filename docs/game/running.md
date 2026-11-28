@@ -19,6 +19,16 @@ edited from the title's and the Esc menu's settings pages; launch flags still ov
 writes no settings file unless `--settings-file` is given. The Esc menu's "Main menu" saves, closes the world and returns to the title.
 Session logs stay under `sessions/`. Saves are version 12 (no `settings`, optional `terrain`); older saves are refused.
 
+**Terrain sliders on the New game page (Q03).** Under the world type the page shows one slider per row of
+`content/game-v1/game/world-options.json`, in the file's order: the label, the value (with its unit, or the stop's label, for example
+"Wide seas"), the focused slider's hint with its default, and a tick on the track where the default is. Mouse: click or drag on a track.
+Keys: Left/Right, Tab, Up/Down; the wheel scrolls the group when the window is too short for all rows (at 1280 x 720: all five at 100
+and 125 percent, two at 150). A slider off its default has a gold bar and a gold value; Defaults puts them all back. Create writes the
+options that differ from the defaults to the world's `world.json` (`terrain`, left out at the defaults) and starts the world with them;
+the Load list shows "default terrain" or a summary such as "Mountain height 150%, Wide seas" under each world; a world with a save
+restores the save's own options. `--title-terrain <id>=<n>,...` fills the sliders for a scripted `--title-page new` picture (validated
+like `--terrain`; not a start flag).
+
 ## The 3D world (S2 to S4)
 
 The prototype's world is the first-person voxel scene: it loads the world from the bundle (`content/game-v1/game/scene.json`, S13: generator

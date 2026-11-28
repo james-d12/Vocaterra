@@ -347,6 +347,15 @@ saves and disposes everything it held (streaming threads, the far store, audio, 
 `Vocaterra.Game.Core/Worlds/` (`WorldStore`, `WorldMeta`, `WorldNames`, `SeedText`) holds the worlds on disk; `Save/SettingsFile` the
 player's settings, which left the save (version 12).
 
+**Terrain sliders (Q03).** `TitleScreen` takes the bundle's `TerrainOptionData` and holds one value per row (`TerrainValue`,
+`IsTerrainChanged`, `StepTerrain`, `SetTerrainFraction`, `ResetTerrain`, `SetTerrain`, `TerrainOptions` through
+`TerrainOptionData.Create`, `TerrainScroll`). `TitleScreen.NewOrder` is the keyboard order (fields, world type, sliders, Defaults,
+Create, Back); slots: `TitleSlot.Defaults` = 6, slider N = 100+N. `TitleScreen.Create` passes the non-default values to
+`WorldStore.Create` (`WorldMeta.Terrain`); `TerrainSummary.Of` makes the Load list's line. `TitleLayout` takes the terrain row count and
+works out how many rows fit (`TerrainCapacity`; the rest scroll) and a hint of two or three lines; `TitleDrawer.DrawTerrain` draws them
+in the Esc menu's slider look. `Program.StartFromTitle` gives a new world's terrain to `WorldStart` as `--terrain` text
+(`TerrainChoices.Format`).
+
 ## Terrain options per world (Q02)
 
 `game/world-options.json` holds the New game page's sliders as rows (id, label, min, max, step, default, optional hint, unit and labels,
