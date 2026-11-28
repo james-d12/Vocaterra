@@ -3378,3 +3378,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   timing 23. The FLAKY test is `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread`
   again (Q02's gate logged it; it passed alone, three agents were building at the time): an allocation count on the game thread that a
   loaded machine can disturb; twice now, worth a look.
+- **B53, far test and allocation clean-up (2026-11-28, on `feature/lod-lifecycle`).** Report `.claude/briefs/b53-report.md`. Gated at
+  `61eee332`: 14,421 passed, 0 failed, 9 skipped; timing 23; no flaky. Review findings 5, 12 (the scope's corner table) and 13 fixed:
+  `FarCoarseLevelsTests`' level-3 case had compared the code with itself (now against `FarTerrainSampler.At` without a scope; halving fx in
+  the blend fails it); the corner table was 8 to 16 times its need (a 1,024-sample L2/L3 scope 787 KB to 543 KB); `CopyWindowTo` copied
+  silently from the next row on a bad origin (now throws); coast far equalled sea far (now made at a shore; two digests re-recorded, one per
+  world). Left: the scope's column tables (six slots a sample), finding 12's draw calls, `Assemble` allocations and `ColumnBandCache`, the
+  coarse levels' assumption `latticeBlocks` = 4.
