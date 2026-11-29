@@ -239,6 +239,9 @@ public sealed record BlockDefinition(
     private const ItemId OakDoorItem = (ItemId)128;
     private const ItemId OakTrapdoorItem = (ItemId)129;
 
+    // K09: the table item, data row 130 of items.json (named "table"), made by hand from four madera.
+    private const ItemId TableItem = (ItemId)130;
+
     /// <summary>
     /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes planks, a
     /// torch a torch and each oak item its oak block (K06: a table here and not a field of the item's data, because the item catalogue has no block field and the
@@ -255,13 +258,17 @@ public sealed record BlockDefinition(
         OakFenceGateItem => BlockId.OakFenceGate,
         OakDoorItem => BlockId.OakDoor,
         OakTrapdoorItem => BlockId.OakTrapdoor,
+        TableItem => BlockId.Table,
         _ => null,
     };
 
     /// <summary>Whether the block is one of the seven oak pieces (K06: the blocks a player places and takes back, <see cref="PlacedBy"/>).</summary>
     public static bool IsOakPiece(BlockId id) => id is >= BlockId.OakLog and <= BlockId.OakTrapdoor;
 
-    /// <summary>The item that taking back the oak piece returns (one of it; a double slab two), or <see langword="null"/> for any other block.</summary>
+    /// <summary>
+    /// The item that taking back the block returns (one of it; a double slab two), or <see langword="null"/> for any other block: the seven oak pieces and the table (K09). A table the scene
+    /// built is never taken back; <c>VoxelSimulation</c> tells it from a placed one.
+    /// </summary>
     public static ItemId? ItemFor(BlockId id) => id switch
     {
         BlockId.OakLog => OakLogItem,
@@ -271,6 +278,7 @@ public sealed record BlockDefinition(
         BlockId.OakFenceGate => OakFenceGateItem,
         BlockId.OakDoor => OakDoorItem,
         BlockId.OakTrapdoor => OakTrapdoorItem,
+        BlockId.Table => TableItem,
         _ => null,
     };
 }

@@ -121,6 +121,6 @@ public sealed class LiveVoxelInput
     /// or, under the break-all cheat, when it is any block the cheat breaks (<see cref="VoxelSimulation.BreaksUnderCheat"/>), otherwise <see langword="null"/>.
     /// </summary>
     public static BlockPos? GatherFor(BlockRayHit? target, Land.IBuildRules? rules = null, bool breakAll = false) =>
-        target is { } hit && (BlockDefinition.Get(hit.Id).Gatherable || hit.Id is BlockId.Water or BlockId.Planks || BlockDefinition.IsOakPiece(hit.Id) || rules?.IsCampBlock(hit.Block) == true
+        target is { } hit && (BlockDefinition.Get(hit.Id).Gatherable || hit.Id is BlockId.Water or BlockId.Planks or BlockId.Table || BlockDefinition.IsOakPiece(hit.Id) || rules?.IsCampBlock(hit.Block) == true
             || (breakAll && VoxelSimulation.BreaksUnderCheat(hit.Id))) ? hit.Block : null;
 }

@@ -111,7 +111,7 @@ public sealed class OakPlacingTests
         Assert.Equal(BlockId.Planks, BlockAt(sim, Ahead));
         Assert.Equal(BlockId.Torch, BlockAt(sim, Ahead with { X = 31 }));
         Assert.Equal((byte)0, StateAt(sim, Ahead));
-        Assert.All(Enum.GetValues<BlockId>().Where(static b => b != BlockId.Air), static b => Assert.Equal(BlockDefinition.IsOakPiece(b), BlockDefinition.ItemFor(b) is not null));
+        Assert.All(Enum.GetValues<BlockId>().Where(static b => b != BlockId.Air), static b => Assert.Equal(BlockDefinition.IsOakPiece(b) || b == BlockId.Table, BlockDefinition.ItemFor(b) is not null));
     }
 
     [Theory]

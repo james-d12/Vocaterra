@@ -171,7 +171,7 @@ public static class SaveMigration
     }
 
     // The blocks a player places (K06 adds the oak pieces), so a built house of a save made from another bundle comes back with its states.
-    private static bool IsPlaceable(BlockId block) => block is BlockId.Planks or BlockId.Torch || BlockDefinition.IsOakPiece(block);
+    private static bool IsPlaceable(BlockId block) => block is BlockId.Planks or BlockId.Torch or BlockId.Table || BlockDefinition.IsOakPiece(block);
 
     // The state of each cell of a chunk edit (null when it has none); a state the block may not hold reads as 0, as the shapes read it.
     private static byte[]? StatesOf(ChunkEdit edit)

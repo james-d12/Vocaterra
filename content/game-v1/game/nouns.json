@@ -10,7 +10,7 @@
     { "lemma": "arena", "items": [], "blocks": ["sand"], "mass": true, "sources": ["arena"] },
     { "lemma": "madera", "items": ["wood"], "blocks": ["planks"], "mass": true, "sources": ["árbol"] },
     { "lemma": "puerta", "items": ["oak-door"], "blocks": ["door", "oak-door"] },
-    { "lemma": "mesa", "items": [], "blocks": ["table"] },
+    { "lemma": "mesa", "items": ["table"], "blocks": ["table"] },
     { "lemma": "antorcha", "items": ["torch"], "blocks": ["torch"] },
     { "lemma": "agua", "items": ["water-bottle"], "blocks": ["water"] },
     { "lemma": "río", "items": [], "blocks": ["water"] },

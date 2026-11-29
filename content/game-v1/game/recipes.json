@@ -32,6 +32,7 @@
     { "output": "puerta", "count": 3, "ingredients": [{ "item": "madera", "count": 6 }], "station": "mesa" },
     { "output": "trampilla", "count": 2, "ingredients": [{ "item": "madera", "count": 6 }], "station": "mesa" },
     { "output": "tronco", "count": 1, "ingredients": [{ "item": "madera", "count": 4 }], "station": "mesa" },
+    { "output": "mesa", "count": 1, "ingredients": [{ "item": "madera", "count": 4 }] },
     { "output": "hacha", "repairs": true, "count": 1, "ingredients": [{ "item": "madera", "count": 1 }], "station": "mesa" },
     { "output": "sombrero", "repairs": true, "count": 1, "ingredients": [{ "item": "tela", "count": 1 }], "station": "mesa" },
     { "output": "gorro", "repairs": true, "count": 1, "ingredients": [{ "item": "tela", "count": 1 }], "station": "mesa" },

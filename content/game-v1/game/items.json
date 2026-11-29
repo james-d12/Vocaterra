@@ -46,6 +46,7 @@
     { "name": "oak-fence", "id": 126, "stack": 99, "icon": "oak-fence", "tags": ["placeable"] },
     { "name": "oak-fence-gate", "id": 127, "stack": 99, "icon": "oak-fence-gate", "tags": ["placeable"] },
     { "name": "oak-door", "id": 128, "stack": 99, "icon": "oak-door", "tags": ["placeable"] },
-    { "name": "oak-trapdoor", "id": 129, "stack": 99, "icon": "oak-trapdoor", "tags": ["placeable"] }
+    { "name": "oak-trapdoor", "id": 129, "stack": 99, "icon": "oak-trapdoor", "tags": ["placeable"] },
+    { "name": "table", "id": 130, "stack": 99, "icon": "table", "tags": ["placeable"] }
   ]
 }

@@ -169,6 +169,26 @@ public static class BlockArtBuilding
                 "................",
                 "................",
             ]),
+        // K09: a table, a plank top over an apron with four legs
+        [BlockCell.IconTable] = (Planks,
+            [
+                "................",
+                "................",
+                "................",
+                "...oooooooooooo.",
+                "..ohhhhhhhhhhmo.",
+                ".ohhhhhhhhhhhmso",
+                ".ooooooooooooooo",
+                ".ommmmmmmmmmmmso",
+                ".ossssssssssssso",
+                ".oooooooooooooo.",
+                ".omso......omso.",
+                ".omso......omso.",
+                ".omso......omso.",
+                ".omso......omso.",
+                ".oooo......oooo.",
+                "................",
+            ]),
     };
 
     /// <summary>Whether this class draws the cell.</summary>
