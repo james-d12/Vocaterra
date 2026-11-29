@@ -792,16 +792,34 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             SetAutosaveOn = static _ => { },
             SaveNow = static () => { },
         };
-        var rows = MenuRows.Settings(new PlayerSettings(), hooks);
-        var layout = new MenuLayout(canvas.Width, canvas.Height, MenuPage.Settings);
-        var row = layout.Row(0);
-        Assert.True(rows.Count > layout.Capacity, "the page is meant to scroll");
-        var maxScroll = rows.Count - layout.Capacity;
-        Assert.True(maxScroll >= 1 && (maxScroll + layout.Capacity) == rows.Count, "the last row can be scrolled to");
+        var tabs = MenuRows.Tabs(new PlayerSettings(), hooks);
 
         // The menu's font runs to about 7.3 px a character on the canvas (measured on an 800 x 600 window at 150 percent); a label or note that fits at 7.4 is not cut with an ellipsis.
         static double Width(string text) => text.Length * 7.4;
-        foreach (var item in rows)
+        var layout = new MenuLayout(canvas.Width, canvas.Height, MenuPage.Settings, [.. tabs.Select(tab => (int)Math.Ceiling(Width(ui.Ui(tab.LabelKey))))]);
+        var row = layout.Row(0);
+        var rows = tabs.Single(static tab => tab.Tab == SettingsTab.Testing).Rows; // the longest tab: it is the one meant to scroll (Q06)
+        Assert.True(rows.Count > layout.Capacity, "the Testing tab is meant to scroll");
+        var maxScroll = rows.Count - layout.Capacity;
+        Assert.True(maxScroll >= 1 && (maxScroll + layout.Capacity) == rows.Count, "the last row can be scrolled to");
+
+        // The tab bar (Q06): every tab inside the panel, none over another, all above the rows, and the rows keep the room they are drawn in.
+        Assert.Equal(tabs.Count, layout.Tabs.Count);
+        var panel = layout.Panel;
+        for (var i = 0; i < layout.Tabs.Count; i++)
+        {
+            Assert.True(Inside(layout.Tabs[i], panel), $"tab {i} {layout.Tabs[i]} leaves the panel at {canvas.Width}x{canvas.Height}");
+            Assert.True(layout.Tabs[i].Bottom <= layout.ListTop, $"tab {i} runs into the rows at {canvas.Width}x{canvas.Height}");
+            Assert.True(layout.Tabs[i].Width >= Width(ui.Ui(tabs[i].LabelKey)), $"tab {i}'s label is cut at {canvas.Width}x{canvas.Height}");
+            for (var j = 0; j < i; j++)
+            {
+                Assert.True(Apart(layout.Tabs[i], layout.Tabs[j]), $"tab {i} is over tab {j} at {canvas.Width}x{canvas.Height}");
+            }
+        }
+
+        Assert.True(layout.Row(layout.Capacity - 1).Bottom <= layout.Back.Y + 4, "the rows run into the footer under the tab bar");
+        Assert.True(layout.Tabs[0].Y >= panel.Y + 28, "the tab bar is over the title");
+        foreach (var item in tabs.SelectMany(static tab => tab.Rows))
         {
             switch (item.Kind)
             {

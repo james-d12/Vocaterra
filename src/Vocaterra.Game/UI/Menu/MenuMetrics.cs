@@ -11,13 +11,16 @@ public sealed class MenuMetrics : IMenuMetrics
     private readonly Func<(int Width, int Height)> _canvas;
     private readonly Func<IReadOnlyList<MenuRow>> _rows;
     private readonly Func<MenuLayout, IReadOnlyList<ControlsPageLine>> _lines;
+    private readonly Func<IReadOnlyList<int>>? _tabWidths;
 
     /// <summary>Creates the metrics.</summary>
     /// <param name="canvas">The canvas's size now.</param>
-    /// <param name="rows">The settings page's rows.</param>
+    /// <param name="rows">The settings page's rows now (the shown tab's).</param>
     /// <param name="lines">The controls page's lines for a layout.</param>
-    public MenuMetrics(Func<(int Width, int Height)> canvas, Func<IReadOnlyList<MenuRow>> rows, Func<MenuLayout, IReadOnlyList<ControlsPageLine>> lines)
+    /// <param name="tabWidths">The widths of the tab labels as the page draws them, or <see langword="null"/> for a page without a tab bar.</param>
+    public MenuMetrics(Func<(int Width, int Height)> canvas, Func<IReadOnlyList<MenuRow>> rows, Func<MenuLayout, IReadOnlyList<ControlsPageLine>> lines, Func<IReadOnlyList<int>>? tabWidths = null)
     {
+        _tabWidths = tabWidths;
         _canvas = canvas;
         _rows = rows;
         _lines = lines;
@@ -63,6 +66,11 @@ public sealed class MenuMetrics : IMenuMetrics
             return null;
         }
 
+        if (layout.TabAt(x, y) is >= 0 and var tab)
+        {
+            return MenuHit.Tab(tab);
+        }
+
         var rows = _rows();
         for (var shown = 0; shown < layout.Capacity && settingsScroll + shown < rows.Count; shown++)
         {
@@ -91,6 +99,6 @@ public sealed class MenuMetrics : IMenuMetrics
     private MenuLayout LayoutOf(MenuPage page)
     {
         var (width, height) = _canvas();
-        return new MenuLayout(width, height, page);
+        return new MenuLayout(width, height, page, page == MenuPage.Settings ? _tabWidths?.Invoke() : null);
     }
 }

@@ -3,74 +3,99 @@ using Vocaterra.Game.Core.Needs;
 namespace Vocaterra.Game.Core.Menu;
 
 /// <summary>
-/// The rows of the settings page, in order: what a player changes at runtime (sound, graphics, the interface, the mouse, the needs), a note on what needs a restart, and, apart under its
-/// own heading, the testing section. The testing section is left out of a playtest (its tools would change what the playtest measures); in every other run it is shown, labelled, and
-/// nothing in it is kept in the save.
+/// The settings page (Q06): a row of tabs, each its own short list of <see cref="MenuRow"/>s. Sound, Graphics, Distance, Interface and Gameplay hold what a player changes at runtime; Graphics ends with
+/// a note on what needs a restart. The Testing tab holds the testing section: it is left out of a playtest (its tools would change what the playtest measures) and of the title (it needs a world); in
+/// every other run it is shown, labelled, and nothing in it is kept in the save.
 /// </summary>
 public static class MenuRows
 {
-    /// <summary>Builds the rows.</summary>
+    /// <summary>Builds the tabs, in the order the tab bar shows them.</summary>
     /// <param name="settings">The settings the rows change.</param>
-    /// <param name="testing">The testing section's controls, or <see langword="null"/> for a run that has none (a playtest).</param>
-    public static IReadOnlyList<MenuRow> Settings(PlayerSettings settings, TestingHooks? testing)
+    /// <param name="testing">The testing section's controls, or <see langword="null"/> for a run that has none (a playtest, the title): the Testing tab is then absent.</param>
+    public static IReadOnlyList<SettingsTabPage> Tabs(PlayerSettings settings, TestingHooks? testing)
     {
         ArgumentNullException.ThrowIfNull(settings);
-        var rows = new List<MenuRow>
+        var tabs = new List<SettingsTabPage>
         {
-            MenuRow.Heading("headingSound"),
-            MenuRow.Of(settings, SettingId.AmbientVolume),
-            MenuRow.Of(settings, SettingId.WeatherVolume),
-            MenuRow.Of(settings, SettingId.VoiceVolume),
-            MenuRow.Of(settings, SettingId.SfxVolume),
-            MenuRow.Of(settings, SettingId.UiVolume),
-            MenuRow.Heading("headingGraphics"),
-            MenuRow.Of(settings, SettingId.Quality),
-            MenuRow.Of(settings, SettingId.ViewDistance),
-            MenuRow.Of(settings, SettingId.FieldOfView),
-            MenuRow.Of(settings, SettingId.Blur),
-            MenuRow.Of(settings, SettingId.ViewEffects),
-            MenuRow.Subheading("subEffects"), // the graphics effects of B17b and B17c: each its own toggle, on by default; B18's grass, B22's antialiasing and B07d's far view settings and worker threads joined them
-            MenuRow.Of(settings, SettingId.Shaders),
-            MenuRow.Of(settings, SettingId.Grass),
-            MenuRow.Of(settings, SettingId.Msaa),
-            MenuRow.Of(settings, SettingId.SunFollowsHour),
-            MenuRow.Of(settings, SettingId.ClimateColours),
-            MenuRow.Of(settings, SettingId.WaterShader),
-            MenuRow.Of(settings, SettingId.HeightFog),
-            MenuRow.Of(settings, SettingId.FarLight),
-            MenuRow.Of(settings, SettingId.FarDistance), // B07d: the far view's detail settings and the worker threads, in the Graphics group (D-game-34 item 43)
-            MenuRow.Of(settings, SettingId.FarDetail),
-            MenuRow.Of(settings, SettingId.FarTrees),
-            MenuRow.Of(settings, SettingId.FarTextures),
-            MenuRow.Of(settings, SettingId.FarExact),
-            MenuRow.Of(settings, SettingId.Workers),
-            MenuRow.Heading("headingInterface"),
-            MenuRow.Of(settings, SettingId.TextSize),
-            MenuRow.Heading("headingMouse"),
-            MenuRow.Of(settings, SettingId.MouseSensitivity),
-            MenuRow.Of(settings, SettingId.InvertY),
-            MenuRow.Heading("headingNeeds"),
-            MenuRow.Of(settings, SettingId.NeedsRate),
-            MenuRow.Of(settings, SettingId.RelaxedNeeds),
-            MenuRow.Heading("headingCheats"),
-            MenuRow.Of(settings, SettingId.PassCheat),
-            MenuRow.Of(settings, SettingId.Fly),
-            MenuRow.Of(settings, SettingId.FlySpeed),
-            MenuRow.Of(settings, SettingId.BreakAll),
+            new(
+                SettingsTab.Sound,
+                [
+                    MenuRow.Of(settings, SettingId.AmbientVolume),
+                    MenuRow.Of(settings, SettingId.WeatherVolume),
+                    MenuRow.Of(settings, SettingId.VoiceVolume),
+                    MenuRow.Of(settings, SettingId.SfxVolume),
+                    MenuRow.Of(settings, SettingId.UiVolume),
+                ]),
+            new(
+                SettingsTab.Graphics,
+                [
+                    MenuRow.Of(settings, SettingId.Quality),
+                    MenuRow.Of(settings, SettingId.FieldOfView),
+                    MenuRow.Of(settings, SettingId.Blur),
+                    MenuRow.Of(settings, SettingId.ViewEffects),
+                    MenuRow.Subheading("subEffects"), // the graphics effects of B17b and B17c: each its own toggle, on by default; B18's grass and B22's antialiasing joined them
+                    MenuRow.Of(settings, SettingId.Shaders),
+                    MenuRow.Of(settings, SettingId.Msaa),
+                    MenuRow.Of(settings, SettingId.Grass),
+                    MenuRow.Of(settings, SettingId.SunFollowsHour),
+                    MenuRow.Of(settings, SettingId.ClimateColours),
+                    MenuRow.Of(settings, SettingId.WaterShader),
+                    MenuRow.Of(settings, SettingId.HeightFog),
+                    MenuRow.Heading("headingRestart"),
+                    MenuRow.Note("restartNote"),
+                    MenuRow.Note("restartNote2"),
+                    MenuRow.Note("restartNote3"),
+                ]),
+            new(
+                SettingsTab.Distance,
+                [
+                    MenuRow.Of(settings, SettingId.ViewDistance),
+                    MenuRow.Subheading("subFarView"), // B07d: the far view's detail settings (D-game-34 item 43)
+                    MenuRow.Of(settings, SettingId.FarDistance),
+                    MenuRow.Of(settings, SettingId.FarDetail),
+                    MenuRow.Of(settings, SettingId.FarTrees),
+                    MenuRow.Of(settings, SettingId.FarTextures),
+                    MenuRow.Of(settings, SettingId.FarExact),
+                    MenuRow.Of(settings, SettingId.FarLight),
+                    MenuRow.Subheading("subPerformance"),
+                    MenuRow.Of(settings, SettingId.Workers),
+                ]),
+            new(
+                SettingsTab.Interface,
+                [
+                    MenuRow.Subheading("subText"),
+                    MenuRow.Of(settings, SettingId.TextSize),
+                    MenuRow.Subheading("headingMouse"),
+                    MenuRow.Of(settings, SettingId.MouseSensitivity),
+                    MenuRow.Of(settings, SettingId.InvertY),
+                ]),
+            new(
+                SettingsTab.Gameplay,
+                [
+                    MenuRow.Subheading("headingNeeds"),
+                    MenuRow.Of(settings, SettingId.NeedsRate),
+                    MenuRow.Of(settings, SettingId.RelaxedNeeds),
+                    MenuRow.Subheading("headingCheats"),
+                    MenuRow.Of(settings, SettingId.PassCheat),
+                    MenuRow.Of(settings, SettingId.Fly),
+                    MenuRow.Of(settings, SettingId.FlySpeed),
+                    MenuRow.Of(settings, SettingId.BreakAll),
+                ]),
         };
         if (testing is not null)
         {
-            rows.Add(MenuRow.Heading("headingTesting"));
-            rows.Add(MenuRow.Note("testingNote"));
+            var rows = new List<MenuRow> { MenuRow.Note("testingNote") };
             AddTesting(rows, testing);
+            tabs.Add(new SettingsTabPage(SettingsTab.Testing, rows));
         }
 
-        rows.Add(MenuRow.Heading("headingRestart"));
-        rows.Add(MenuRow.Note("restartNote"));
-        rows.Add(MenuRow.Note("restartNote2"));
-        rows.Add(MenuRow.Note("restartNote3"));
-        return rows;
+        return tabs;
     }
+
+    /// <summary>Every row of every tab, in tab order (the tabs flattened: for what looks at the rows, not at how they are paged).</summary>
+    /// <param name="settings">The settings the rows change.</param>
+    /// <param name="testing">The testing section's controls, or <see langword="null"/> for a run that has none.</param>
+    public static IReadOnlyList<MenuRow> Settings(PlayerSettings settings, TestingHooks? testing) => [.. Tabs(settings, testing).SelectMany(static tab => tab.Rows)];
 
     private static void AddTesting(List<MenuRow> rows, TestingHooks testing)
     {

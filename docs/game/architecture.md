@@ -146,7 +146,7 @@ Reporting/        the F8 report (ReportPanel, ReportEntry, ReportWrap, ReportSta
                   report and its source (ICrashSource, CrashGameState, CrashSource)
 Save/             the save document, its migrations, SaveService and AutosaveController (its clock injected)
 Screens/          IScreen, ScreenStack (the top open screen takes the keys)
-Menu/             the menu (the menu issue): MenuScreen (pages, keys and mouse), MenuRow and MenuRows (the settings page, with its testing section), PlayerSettings (the one table of the
+Menu/             the menu (the menu issue): MenuScreen (pages, keys and mouse), MenuRow and MenuRows (the settings page's rows, grouped into tabs by `MenuRows.Tabs` as `SettingsTabPage`s, Q06; `MenuRows.Settings` returns them flattened), SettingsTabMemory (the last tab, owned by AppGame), PlayerSettings (the one table of the
                   settings, their ranges and defaults, Resolve over a save and the command line, ToSave), SettingSpec, LaunchSettings, TestingHooks, ControlsListing (the controls
                   page, made from Input/ControlTable), MenuText and the IMenuMetrics the front-end answers
 Scripted/         the scripts' steps (ScriptStep, VoxelStep and their kinds), VoxelScript, ScenarioScript, CheckScript, ScreenshotGate, ShotRequest
@@ -191,7 +191,7 @@ UI/
   Common/         UiCanvas, UiTransform, UiPalette, UiScale, FontProvider, FrameView, LayerStack, CountBadge, NounIcons, PixelBox
   Hud/            HudLayers (ObjectiveLayer: the tracker, U01), HudLayout (TrackerRows, TipBlock, ObjectiveBox: the top of the HUD kept apart), HotbarLayer, ToastLayer, TipLayer, BeaconLabel, NeedsHudLayout, NeedsHudLayer, NeedIcons, ViewEffectsLayer, DeathScreenLayer (N05), VoxelLayers, VoxelDebugText
   Overlays/       OverlayLayouts, LoadingLayer, EndingLayer
-  Menu/           MenuLayer (the menu's three pages), MenuLayout (their numbers), MenuMetrics (the pointer's answers, Core's IMenuMetrics), ControlsPageLines and ControlsPageCache (the controls table wrapped)
+  Menu/           MenuLayer (the menu's three pages), MenuLayout (their numbers; the settings tab bar from measured label widths, `MenuTabBar`: padding shrinks first, then the bar wraps, and its height comes out of the rows' room, Q06), MenuMetrics (the pointer's answers, Core's IMenuMetrics), ControlsPageLines and ControlsPageCache (the controls table wrapped)
   Dialogue/       DialoguePanel, DialogueLayout, DialogueBubble, DialogueBubbleLayer, ConversationFrame, ConversationLayout, ConversationCards,
                   VoxelTalkLayers, SupportLayer, SupportLayout
   Book/           BookLayer (the page by line kind, the right page by detail role, U07), ConjugationLayout

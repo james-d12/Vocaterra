@@ -52,7 +52,7 @@ public sealed class MenuScreenTests
             }
             : null;
         var metrics = new Metrics();
-        return new Rig(new MenuScreen(MenuRows.Settings(settings, hooks), metrics, () => exits++), settings, metrics, testing, () => exits);
+        return new Rig(new MenuScreen(MenuRows.Tabs(settings, hooks), metrics, () => exits++), settings, metrics, testing, () => exits);
     }
 
     private static TestInputFrame Press(params GameKey[] keys) => TestInputFrame.Pressing(keys);
@@ -169,12 +169,13 @@ public sealed class MenuScreenTests
     {
         var rig = Build();
         rig.Menu.OpenSettings();
-        for (var i = 0; i < 5; i++)
+        rig.Menu.SelectTab(SettingsTab.Graphics);
+        for (var i = 0; i < 4; i++)
         {
             rig.Menu.HandleInput(Press(GameKey.Down));
         }
 
-        Assert.Equal(SettingId.Quality.ToString(), rig.Menu.Rows[rig.Menu.SettingsSelected].Id); // the Graphics heading is passed over
+        Assert.Equal(SettingId.Shaders.ToString(), rig.Menu.Rows[rig.Menu.SettingsSelected].Id); // the "Shaders and effects" subheading is passed over
         for (var i = 0; i < 200; i++)
         {
             rig.Menu.HandleInput(Press(GameKey.Down));
@@ -187,10 +188,7 @@ public sealed class MenuScreenTests
     {
         var rig = Build();
         rig.Menu.OpenSettings();
-        for (var i = 0; i < 5; i++)
-        {
-            rig.Menu.HandleInput(Press(GameKey.Down));
-        }
+        rig.Menu.SelectTab(SettingsTab.Graphics); // Quality is its first row
 
         rig.Menu.HandleInput(Press(GameKey.Enter)); // High + 1 wraps to Low
         Assert.Equal(QualityLevel.Low, rig.Settings.Quality);
@@ -203,7 +201,7 @@ public sealed class MenuScreenTests
     {
         var rig = Build();
         rig.Menu.OpenSettings();
-        rig.Metrics.Hit = (_, _, _, _) => new MenuHit(1, OnTrack: true);
+        rig.Metrics.Hit = (_, _, _, _) => new MenuHit(0, OnTrack: true); // the first row of the Sound tab: Ambient volume
         rig.Menu.HandleInput(new TestInputFrame { LeftDown = true, PointerX = 40 });
         Assert.Equal(40, rig.Settings.Get(SettingId.AmbientVolume));
         rig.Menu.HandleInput(new TestInputFrame { LeftDown = true, PreviousLeftDown = true, PointerX = 80 });
@@ -241,6 +239,8 @@ public sealed class MenuScreenTests
     public void Given_TheTestingSection_When_ItsRowsAreUsed_Then_TheHooksRunAndNothingIsSavedForThem()
     {
         var rig = Build();
+        rig.Menu.OpenSettings();
+        rig.Menu.SelectTab(SettingsTab.Testing);
         var ids = rig.Menu.Rows.Select(static r => r.Id).ToList();
         Assert.Contains("needsRunning", ids);
         var refill = rig.Menu.Rows.First(static r => r.Id == "refillNeeds");
@@ -256,9 +256,9 @@ public sealed class MenuScreenTests
     public void Given_APlaytest_When_TheRowsAreBuilt_Then_NoTestingSectionIsOffered()
     {
         var rig = Build(withTesting: false);
-        Assert.DoesNotContain(rig.Menu.Rows, static r => r.LabelKey == "headingTesting");
-        Assert.DoesNotContain(rig.Menu.Rows, static r => r.Id == "refillNeeds");
-        Assert.Contains(rig.Menu.Rows, static r => r.LabelKey == "headingSound");
+        Assert.DoesNotContain(rig.Menu.Tabs, static tab => tab.Tab == SettingsTab.Testing);
+        Assert.DoesNotContain(rig.Menu.Tabs.SelectMany(static tab => tab.Rows), static r => r.Id == "refillNeeds");
+        Assert.Contains(rig.Menu.Tabs, static tab => tab.Tab == SettingsTab.Sound);
     }
 
     [Fact]
@@ -267,7 +267,7 @@ public sealed class MenuScreenTests
         var rig = Build();
         foreach (var id in Enum.GetValues<SettingId>())
         {
-            Assert.Contains(rig.Menu.Rows, r => r.Id == id.ToString());
+            Assert.Contains(rig.Menu.Tabs.SelectMany(static tab => tab.Rows), r => r.Id == id.ToString());
         }
     }
 
@@ -287,7 +287,7 @@ public sealed class MenuScreenTests
         var mainMenus = 0;
         var exits = 0;
         var rig = Build();
-        var menu = new MenuScreen(rig.Menu.Rows, rig.Metrics, () => exits++, () => mainMenus++);
+        var menu = new MenuScreen(rig.Menu.Tabs, rig.Metrics, () => exits++, () => mainMenus++);
         menu.Open();
 
         menu.HandleInput(Press(GameKey.Up)); // wraps to Exit

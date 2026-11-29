@@ -63,7 +63,7 @@ public sealed class TitleScreenTests : IDisposable
 
         public TitleScreen Make()
         {
-            var menu = new MenuScreen(MenuRows.Settings(Settings, null), Metrics, static () => { });
+            var menu = new MenuScreen(MenuRows.Tabs(Settings, null), Metrics, static () => { });
             return new TitleScreen(Store, Metrics, menu, () => { Draws++; return Draw; }, static n => "World " + n);
         }
     }
@@ -599,7 +599,7 @@ public sealed class TitleScreenTests : IDisposable
         Assert.Equal(TitlePage.Settings, title.Page);
         Assert.True(title.SettingsMenu.IsOpen);
         Assert.Equal(MenuPage.Settings, title.SettingsMenu.Page);
-        Assert.DoesNotContain(title.SettingsMenu.Rows, static row => row.Id == "heading.headingTesting"); // the testing section needs a world
+        Assert.DoesNotContain(title.SettingsMenu.Tabs, static tab => tab.Tab == SettingsTab.Testing); // the testing section needs a world
 
         var before = rig.Settings.Get(SettingId.AmbientVolume);
         Keys(title, GameKey.Right); // the cursor starts on the first row that can change: Ambient volume
