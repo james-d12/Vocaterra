@@ -146,6 +146,7 @@ public sealed record LaunchOptions
         + "  --menu                  open the menu (Esc) once the steps are done\n"
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
+        + "  --settings-tab <id>     open the settings page on this tab: sound, graphics, distance, interface, gameplay or testing (with --settings, or --title-page settings; Q06)\n"
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
         + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. A run a person starts opens it by itself, whatever else it is given: --seed, --world and --terrain fill in the New game page,\n"
         + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"
@@ -496,6 +497,9 @@ public sealed record LaunchOptions
 
     /// <summary>The rows the menu's settings or controls page is scrolled down when it opens (<c>--menu-scroll</c>).</summary>
     public int MenuScroll { get; init; }
+
+    /// <summary>The tab the settings page opens on (<c>--settings-tab</c>, Q06), or <see langword="null"/> for the last one shown (the first, Sound, before any).</summary>
+    public Core.Menu.SettingsTab? SettingsTab { get; init; }
 
     /// <summary>Whether the crafting panel is opened once the script is done (<c>--crafting</c>).</summary>
     public bool ShowCrafting { get; init; }
@@ -993,7 +997,7 @@ public sealed record LaunchOptions
 
             if (arg is not ("--seed" or "--terrain" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
                 or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
-                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll"
+                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
                 or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
@@ -1726,6 +1730,15 @@ public sealed record LaunchOptions
                     }
 
                     textScale = scalePercent;
+                    break;
+                case "--settings-tab":
+                    if (!Core.Menu.SettingsTabs.TryParse(value, out var settingsTab))
+                    {
+                        error = $"--settings-tab needs one of {string.Join(", ", Core.Menu.SettingsTabs.Ids)}, got '{value}'.";
+                        return false;
+                    }
+
+                    result = result with { SettingsTab = settingsTab };
                     break;
                 case "--menu-scroll":
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var menuScroll))

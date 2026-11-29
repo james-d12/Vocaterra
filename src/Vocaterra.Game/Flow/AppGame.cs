@@ -39,6 +39,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
 
     private readonly LaunchOptions _options;
     private readonly LocaleText _ui;
+    private readonly SettingsTabMemory _tabMemory = new(); // the settings page's last tab, kept across the title and the worlds while the game runs (Q06)
     private readonly WorldStore _store;
     private readonly string? _settingsPath;
     private readonly Func<SaveSettings?> _readSettings;
@@ -297,8 +298,18 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         var canvas = new UiCanvas(settings.TextPercent, () => (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         var devices = new InputDevices(canvas);
         var metrics = new TitleMetrics(() => (canvas.Width, canvas.Height), () => _terrainOptions.Options.Count);
-        var rows = MenuRows.Settings(settings, null); // the testing section needs a world
-        var menu = new MenuScreen(rows, new MenuMetrics(() => (canvas.Width, canvas.Height), () => rows, static _ => []), static () => { });
+        var tabs = MenuRows.Tabs(settings, null); // the testing section needs a world
+        MenuScreen? menu = null;
+        menu = new MenuScreen(
+            tabs,
+            new MenuMetrics(() => (canvas.Width, canvas.Height), () => menu!.Rows, static _ => [], () => MenuTabBar.Widths(_fonts!.Get(FontProvider.NativeSize), _ui, tabs)),
+            static () => { },
+            memory: _tabMemory);
+        if (_options.SettingsTab is { } settingsTab && _tabMemory.Last is null)
+        {
+            menu.SelectTab(settingsTab); // --settings-tab with --title-page settings (Q06)
+        }
+
         var title = new TitleScreen(_store, metrics, menu, _randomSeed, number => _ui.Ui("titleDefaultName", ("n", number.ToString(CultureInfo.InvariantCulture))), _terrainOptions);
         title.Diagnostics = Console.Error.WriteLine; // the parser's words behind a refused save: the console, not the page (Q04)
         settings.Changed += id => ApplyTitleSetting(settings, canvas, id);
@@ -483,7 +494,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     {
         _persistence?.Close(); // the world keeps the settings file from here on
         _persistence = null;
-        _world = new VoxelGame(this, started.Options, started.Session, started.Scene, started.Voice, savedSettings: _readSettings(), savedDialogue: started.SavedDialogue, settingsPath: _settingsPath);
+        _world = new VoxelGame(this, started.Options, started.Session, started.Scene, started.Voice, savedSettings: _readSettings(), savedDialogue: started.SavedDialogue, settingsPath: _settingsPath, tabMemory: _tabMemory);
         _world.Load();
         _phase = Phase.World;
         _worldStarted(_world);

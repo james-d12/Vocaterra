@@ -211,7 +211,8 @@ public sealed class VoxelGame : IDisposable
     /// <param name="savedSettings">The settings the global settings file holds (the volumes, the text size, the graphics and the mouse: the menu's settings), or <see langword="null"/> for the defaults; the command line's options override them for the run.</param>
     /// <param name="savedDialogue">The NPCs' conversation pages a loaded save holds (U08), or <see langword="null"/> for a new game.</param>
     /// <param name="settingsPath">The settings file the menu's settings page keeps its changes in (Q01), or <see langword="null"/> for none (a scripted run).</param>
-    public VoxelGame(IGameHost host, LaunchOptions options, VoxelSession session, Scene scene, NpcVoice voice, SceneLayout? layout = null, SaveSettings? savedSettings = null, IReadOnlyList<DialoguePageSave>? savedDialogue = null, string? settingsPath = null)
+    /// <param name="tabMemory">Where the settings page's last tab is kept while the game runs (Q06), or <see langword="null"/> for a menu that remembers it only for itself.</param>
+    public VoxelGame(IGameHost host, LaunchOptions options, VoxelSession session, Scene scene, NpcVoice voice, SceneLayout? layout = null, SaveSettings? savedSettings = null, IReadOnlyList<DialoguePageSave>? savedDialogue = null, string? settingsPath = null, SettingsTabMemory? tabMemory = null)
     {
         _host = host;
         _options = options;
@@ -330,8 +331,18 @@ public sealed class VoxelGame : IDisposable
             Console.WriteLine);
         _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
-        var menuRows = MenuRows.Settings(_settings, _playtest ? null : TestingHooksNow());
-        _menu = new MenuScreen(menuRows, new MenuMetrics(() => (_canvas.Width, _canvas.Height), () => menuRows, layout => _controlLines.For(layout)), SaveAndExit, SaveAndMainMenu);
+        var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow());
+        _menu = new MenuScreen(
+            menuTabs,
+            new MenuMetrics(() => (_canvas.Width, _canvas.Height), () => _menu!.Rows, layout => _controlLines.For(layout), () => MenuTabBar.Widths(_drawer.View.Fonts.Get(FontProvider.NativeSize), session.Locale, menuTabs)),
+            SaveAndExit,
+            SaveAndMainMenu,
+            tabMemory);
+        if (options.SettingsTab is { } settingsTab)
+        {
+            _menu.SelectTab(settingsTab); // --settings-tab: the tab the page opens on (Q06)
+        }
+
         _settings.Changed += ApplySetting;
         if (settingsPath is not null)
         {
