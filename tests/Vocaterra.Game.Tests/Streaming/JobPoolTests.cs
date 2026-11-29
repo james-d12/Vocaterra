@@ -55,8 +55,9 @@ public sealed class JobPoolTests
         gate.Set();
         Assert.Equal(1, pool.Resize(1)); // down again, mid-queue
         Assert.Equal(1, pool.Workers);
+        // Wait for the pool's own end state, not only the test's counter: a job's Work() returns before the worker counts it completed and drops it from Pending.
         var until = HangGuard.DeadlineAfter(30_000);
-        while (Volatile.Read(ref ran) < Jobs && !HangGuard.Passed(until))
+        while ((Volatile.Read(ref ran) < Jobs || pool.Pending != 0 || pool.Completed != Jobs) && !HangGuard.Passed(until))
         {
             Thread.Sleep(5);
         }
