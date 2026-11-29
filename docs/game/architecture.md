@@ -581,6 +581,14 @@ reach or its new shape would overlap the player's box; no land rule applies (ope
 (`place`) sends it through `LiveVoxelInput.ToggleFor` whatever is held, and places nothing. `BlocksBody` reads the open shape, so walking
 and NPC planning follow it; NPCs never toggle.
 
+**Place refusals (K08).** A refused placement says why: `PlaceRefusal` (out of reach, no item in the bag, the item makes no block, cell
+occupied, no block next to it, a door needs air above and a block below, overlaps the player) travels on `SimulationEventKind.BuildRefused`;
+the land rules' refusal stays `PlaceRefused` with its protection.
+
+**The table (K09).** The `table` item (id 130, data-only, the noun `mesa`) places `BlockId.Table` through `BlockDefinition`'s `PlacedBy` and
+`ItemFor`. Its recipe has no station, so the C panel offers it anywhere; any placed table is a workbench. The land rules tell the scene's
+tables (`Scene.Template.Of`, the builder's template index) from the player's: the player's come back under the oak rule, the scene's never.
+
 ## Needs (N01)
 
 The player's hunger, thirst, sleep, health and stamina (adaptation design section 9, D-game-24). Engine-free, in `Vocaterra.Game.Core`:

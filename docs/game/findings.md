@@ -3379,3 +3379,8 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   its first pass over every state); the 2,152-byte streaming allocation was not found, so `ResidencyInFlightTests` may still flake. The far
   view of the hut from 100 blocks was not taken (terrain hides it). Spot-check: on the owned plot stairs and a door placed, two refusals
   named "out of reach", the door opened.
+- **K09, a table the player can make (2026-11-29, on `feature/building`).** Gated at merge `594c69d0` (14,845 passed, 9 skipped; timing
+  24; no flaky). The branch was cut before the main merge; a sync merged `feature/building` into it (only `manifest.json` conflicted,
+  re-hashed). Spot-check: `--craft table` from four `madera`, `--place table@265,37,164` placed it, and `--craft oak-stairs` changed from
+  "MissingStation" to "MissingIngredients" once the table stood. Not fixed: a scene table cell broken by a cheat and refilled by the player
+  counts as the scene's (cheat only).
