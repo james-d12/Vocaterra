@@ -55,7 +55,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var metrics = new Metrics();
         var store = new WorldStore(_folder, () => _now);
-        var menu = new MenuScreen(MenuRows.Settings(new PlayerSettings(), null), metrics, static () => { });
+        var menu = new MenuScreen(MenuRows.Tabs(new PlayerSettings(), null), metrics, static () => { });
         var title = new TitleScreen(store, metrics, menu, static () => 5UL, static n => "World " + n, TestGame.Data.TerrainOptions);
         var lines = new List<string>();
         title.Diagnostics = lines.Add;

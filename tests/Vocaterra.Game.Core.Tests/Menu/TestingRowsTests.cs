@@ -79,14 +79,17 @@ public sealed class TestingRowsTests
     [Fact]
     public void Given_EveryHook_When_TheRowsAreBuilt_Then_TheTestingSectionIsGroupedUnderSubheadingsInOrder()
     {
-        var rows = Rows(new State());
-        var headings = rows.SkipWhile(static r => r.LabelKey != "headingTesting").Where(static r => r.Kind == MenuRowKind.Subheading).Select(static r => r.LabelKey).ToList(); // the testing section's own (the Graphics group has its "Shaders and effects", B17b)
+        var tabs = MenuRows.Tabs(new PlayerSettings(), Hooks(new State()));
+        var testing = tabs.Single(static tab => tab.Tab == SettingsTab.Testing).Rows; // the testing section is its own tab (Q06)
+        var headings = testing.Where(static r => r.Kind == MenuRowKind.Subheading).Select(static r => r.LabelKey).ToList();
         Assert.Equal(["subNeeds", "subView", "subTeleport", "subSound", "subScoring", "subFiles"], headings);
-        Assert.Equal(["subEffects"], rows.TakeWhile(static r => r.LabelKey != "headingTesting").Where(static r => r.Kind == MenuRowKind.Subheading).Select(static r => r.LabelKey));
-        Assert.True(rows.ToList().FindIndex(static r => r.LabelKey == "headingTesting") > rows.ToList().FindIndex(static r => r.LabelKey == "headingInterface"));
+        Assert.Equal("testingNote", testing[0].LabelKey); // it begins with its note, not a heading that repeats the tab's name
+        Assert.Equal(SettingsTab.Testing, tabs[^1].Tab); // the last tab
+        var rows = Rows(new State());
+        Assert.Equal(["subEffects", "subFarView", "subPerformance", "subText", "headingMouse", "headingNeeds", "headingCheats"], tabs.Where(static tab => tab.Tab != SettingsTab.Testing).SelectMany(static tab => tab.Rows).Where(static r => r.Kind == MenuRowKind.Subheading).Select(static r => r.LabelKey));
         Assert.All(rows.Where(static r => r.Kind == MenuRowKind.Subheading), static r => Assert.False(r.Selectable));
         Assert.Equal(rows.Count, rows.Select(static r => r.Id).Distinct().Count()); // every row has a name of its own
-        Assert.Equal("restartNote3", rows[^1].LabelKey); // the restart note stays last
+        Assert.Equal("restartNote3", tabs.Single(static tab => tab.Tab == SettingsTab.Graphics).Rows[^1].LabelKey); // the restart notes stay at the foot of Graphics
     }
 
     [Fact]
@@ -294,9 +297,12 @@ public sealed class TestingRowsTests
     [Fact]
     public void Given_TheLongSettingsPage_When_TheCursorWalksIt_Then_ItNeverStopsOnAHeadingAndAlwaysKeepsTheRowOnTheScreen()
     {
-        var rows = Rows(new State());
-        var menu = new MenuScreen(rows, new FixedMetrics(9), () => { });
+        var tabs = MenuRows.Tabs(new PlayerSettings(), Hooks(new State()));
+        var menu = new MenuScreen(tabs, new FixedMetrics(9), () => { });
         menu.OpenSettings();
+        menu.SelectTab(SettingsTab.Testing); // the longest tab
+        var rows = menu.Rows;
+        Assert.True(rows.Count > 9);
         for (var step = 0; step < rows.Count * 2; step++)
         {
             menu.HandleInput(TestInputFrame.Pressing(GameKey.Down));
