@@ -109,11 +109,21 @@ public sealed partial class VoxelSimulation
     /// </summary>
     private void TryPlace(ItemId item, BlockPos cell)
     {
-        if (!Grid.InBounds(cell.X, cell.Y, cell.Z)
-            || !InReach(cell)
-            || BlockDefinition.PlacedBy(item) is not { } placed
-            || Inventory.Count(item) < 1)
+        if (!Grid.InBounds(cell.X, cell.Y, cell.Z) || !InReach(cell))
         {
+            RefuseBuild(PlaceRefusal.OutOfReach, cell, item);
+            return;
+        }
+
+        if (BlockDefinition.PlacedBy(item) is not { } placed)
+        {
+            RefuseBuild(PlaceRefusal.NoBlock, cell, item);
+            return;
+        }
+
+        if (Inventory.Count(item) < 1)
+        {
+            RefuseBuild(PlaceRefusal.NoItem, cell, item);
             return;
         }
 
@@ -127,13 +137,20 @@ public sealed partial class VoxelSimulation
         {
             if (!MergesSlab(click, BlockState.Slab.Kind(Grid.GetState(cell.X, cell.Y, cell.Z))))
             {
+                RefuseBuild(PlaceRefusal.Occupied, cell, item);
                 return;
             }
 
             state = BlockState.Slab.Pack(SlabKind.Double);
         }
-        else if (!IsEmptyOrDecor(here) || !HasNeighbour(cell))
+        else if (!IsEmptyOrDecor(here))
         {
+            RefuseBuild(PlaceRefusal.Occupied, cell, item);
+            return;
+        }
+        else if (!HasNeighbour(cell))
+        {
+            RefuseBuild(PlaceRefusal.NoNeighbour, cell, item);
             return;
         }
         else if (placed == BlockId.OakDoor)
@@ -141,6 +158,7 @@ public sealed partial class VoxelSimulation
             var above = new BlockPos(cell.X, cell.Y + 1, cell.Z);
             if (!Grid.InBounds(above.X, above.Y, above.Z) || !IsAirOrDecor(Grid.GetBlock(above.X, above.Y, above.Z)) || !SupportsDoor(cell.X, cell.Y - 1, cell.Z))
             {
+                RefuseBuild(PlaceRefusal.NoRoom, cell, item);
                 return;
             }
 
@@ -160,6 +178,7 @@ public sealed partial class VoxelSimulation
 
         if (OverlapsPlayer(cell, placed, state) || (upper is { } top && OverlapsPlayer(top, placed, upperState)))
         {
+            RefuseBuild(PlaceRefusal.Overlaps, cell, item);
             return;
         }
 
@@ -177,6 +196,10 @@ public sealed partial class VoxelSimulation
         Inventory.Remove(item, 1);
         _events.Add(new SimulationEvent(SimulationEventKind.BlockPlaced, Tick, cell.X, cell.Y, cell.Z, (int)placed, (int)item));
     }
+
+    /// <summary>Raises <see cref="SimulationEventKind.BuildRefused"/> for a placement that changed nothing (K08): the cell, the item and the reason.</summary>
+    private void RefuseBuild(PlaceRefusal reason, BlockPos cell, ItemId item) =>
+        _events.Add(new SimulationEvent(SimulationEventKind.BuildRefused, Tick, cell.X, cell.Y, cell.Z, (int)item, (int)reason));
 
     /// <summary>Whether the block is an oak piece that opens and closes (K07): the door, the fence gate and the trapdoor. The scene's own <c>Door</c> and <c>Fence</c> are other blocks and never open.</summary>
     public static bool IsOpenable(BlockId id) => id is BlockId.OakDoor or BlockId.OakFenceGate or BlockId.OakTrapdoor;

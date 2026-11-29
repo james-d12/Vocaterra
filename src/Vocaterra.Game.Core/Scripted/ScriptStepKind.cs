@@ -122,4 +122,10 @@ public enum ScriptStepKind
     Equip,
     /// <summary>Sets the wear of an item (<c>--wear hacha=400</c>, I07, a test aid): <see cref="ScriptStep.Value"/> is <c>item=amount</c>. The item is given first when the player neither carries nor wears one; the wear is clamped to its durability (an item with none refuses). The console says the result.</summary>
     Wear,
+
+    /// <summary>A button of the title screen pressed by the scripted run (<c>--title-do create</c>, <c>--title-select 2</c>, Q04): <see cref="ScriptStep.Value"/> is the action (<see cref="Title.TitleActions"/>) or <c>select:&lt;n&gt;</c>. The app runs it, not a world.</summary>
+    Title,
+
+    /// <summary>The Esc menu's Main menu row pressed by the scripted run (<c>--main-menu</c>, Q04): the world is saved and closed and the title opens again, whose steps follow.</summary>
+    MainMenu,
 }
