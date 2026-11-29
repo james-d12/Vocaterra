@@ -190,6 +190,7 @@ code-synthesised wood sound, D-game-18), and no other block changes. The scene's
 | K07 | Opening doors, gates and trapdoors with the use key: the open bit, collision and drawing follow, the sound | K04, K06 | M | Sonnet 5.5, medium |
 | K09 | A table the player can make (D-game-36 item 6): a `mesa` item crafted by hand from four `madera`, placing a `Table`; any placed table is a workbench; placed and taken back under the oak pieces' land rules, the scene's tables never | K06 | S/M | Sonnet 5.5, medium |
 | K08 | Close-out: a scripted run that builds a small hut with every piece, the screenshot tour, the shared documents (`running.md`, `architecture.md`, `saves.md`), QA (world, ui), the pull request | all | S | Haiku 5.5 |
+| K10 | CI fix: the zero-allocation tests (`BlockShapesTests`, `ResidencyInFlightTests`) count without being failed by a first-call or tiering cost on a slow runner | K08 | S/M | Sonnet 5.5, medium |
 
 K03, K04 and K05 run side by side after K02 (Core physics, Game drawing, content; no shared files expected beyond the block tables K02
 settles). **Owner review stops:** after K04 (the look of each piece, from screenshots) and at K08 (play it).

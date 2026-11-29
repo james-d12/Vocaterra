@@ -3391,3 +3391,6 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `content/locale/manifest.json`: re-hashed; `findings.md` and the handovers README: both sides, a duplicate main-menu row dropped). Gated:
   14,883 passed, 9 skipped; timing 24; no flaky. Spot-check: an oak door placed and opened; `--settings --settings-tab graphics` opened the
   Graphics tab.
+- **CI failed on PR #82 (2026-11-30, run 46323099889).** `BlockShapesTests.Given_ManyCalls_When_ShapesAreRead_Then_NothingIsAllocated`
+  counted 3,096 bytes on the runner although K08 warms it with 50 passes; the gate on this machine passed it. The warm-up is not enough on
+  a runner four times slower (tiering, OSR or call-counting work during the counted loop is the likely cost). K10 fixes the counting.
