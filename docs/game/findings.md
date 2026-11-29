@@ -3371,3 +3371,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (an allocation count on the game thread; it passed alone, `.claude/gate-logs/flaky-*` of 2026-11-28). Left: at 800 x 600 and 150
   percent the New page's hint's second line sits partly under the buttons; the greyed Valley sliders are only a little dimmer.
 - **Q05, the title on every launch (2026-11-28, on `feature/main-menu`).** The owner found no menu when he started the game: Q01's rule let any start flag skip the title, and `playtest.sh` always passes `--playtest`, so his launcher never showed it (the brief's choice, not the agent's). Now only automation and `--no-title` skip it. Gate (merge `5185770d`): 14,392 passed, one FLAKY test outside the series, `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone). Spot-check: `--playtest`, `--seed 42` and a plain launch each waited on the title with no world built. Lesson for briefs: a menu that should greet the player is checked from the owner's real launcher, not only from a plain run.
+- **K08, the building close-out (2026-11-29, on `feature/building`).** Gated at merge `7395608d` (14,833 passed, 9 skipped; timing 24; no
+  flaky); the 2026-11-28 gate was cut off mid-suite when that session ended and was re-run whole. The K06 finding above is fixed: a
+  `--place` step names its refusal (out of reach; no item in the bag; the item makes no block; cell occupied; no block next to it; a door
+  needs air above and a block below; overlaps the player; the land rules). Reach is checked before the bag, so an unreachable cell says
+  "out of reach" even with nothing to place. The two zero-allocation tests above now warm up first (`BlockShapes` allocated about 37 KB on
+  its first pass over every state); the 2,152-byte streaming allocation was not found, so `ResidencyInFlightTests` may still flake. The far
+  view of the hut from 100 blocks was not taken (terrain hides it). Spot-check: on the owned plot stairs and a door placed, two refusals
+  named "out of reach", the door opened.
