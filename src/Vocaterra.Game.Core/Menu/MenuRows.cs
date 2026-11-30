@@ -65,6 +65,7 @@ public static class MenuRows
                 [
                     MenuRow.Subheading("subText"),
                     MenuRow.Of(settings, SettingId.TextSize),
+                    MenuRow.Of(settings, SettingId.Font),
                     MenuRow.Subheading("headingMouse"),
                     MenuRow.Of(settings, SettingId.MouseSensitivity),
                     MenuRow.Of(settings, SettingId.InvertY),

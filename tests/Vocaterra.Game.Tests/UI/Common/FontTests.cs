@@ -9,35 +9,48 @@ using Vocaterra.Game.UI.Overlays;
 
 namespace Vocaterra.Game.Tests.UI.Common;
 
-/// <summary>The committed font must be able to draw Spanish, and must be recorded as CC0 (D-game-5).</summary>
+/// <summary>Every committed typeface (the Font setting's three) must be able to draw Spanish and every shipped string, and must be recorded with its licence (D-game-5: CC0, or SIL OFL for a font).</summary>
 public sealed class FontTests
 {
     private const string SpanishLetters = "áéíóúüñÁÉÍÓÚÜÑ¿¡";
 
-    private static string CommittedFont => Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf");
+    /// <summary>The committed font files, by the Font setting's index (Lexend, Atkinson Hyperlegible, Pixel Operator).</summary>
+    public static TheoryData<int> Faces => [0, 1, 2];
 
-    [Fact]
-    public void TheCommittedFontCoversEverySpanishLetter()
+    private static readonly string[] CommittedFonts =
+    [
+        Repo.Path("assets", "fonts", "lexend", "Lexend-Regular.ttf"),
+        Repo.Path("assets", "fonts", "atkinson-hyperlegible", "AtkinsonHyperlegible-Regular.ttf"),
+        Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf"),
+    ];
+
+    private static string PixelFont => CommittedFonts[2];
+
+    [Theory]
+    [MemberData(nameof(Faces))]
+    public void TheCommittedFontCoversEverySpanishLetter(int face)
     {
-        var cmap = TrueTypeCmap.Load(CommittedFont);
+        var cmap = TrueTypeCmap.Load(CommittedFonts[face]);
         var missing = SpanishLetters.Where(c => !cmap.Covers(c)).Select(c => $"U+{(int)c:X4} {c}").ToList();
         Assert.True(missing.Count == 0, "The font has no glyph for: " + string.Join(", ", missing));
     }
 
-    [Fact]
-    public void TheFontCoversPlainLettersDigitsAndPunctuation()
+    [Theory]
+    [MemberData(nameof(Faces))]
+    public void TheFontCoversPlainLettersDigitsAndPunctuation(int face)
     {
-        var cmap = TrueTypeCmap.Load(CommittedFont);
+        var cmap = TrueTypeCmap.Load(CommittedFonts[face]);
         foreach (var c in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:;?!()-'\"/")
         {
             Assert.True(cmap.Covers(c), $"The font has no glyph for '{c}'.");
         }
     }
 
-    [Fact]
-    public void TheFontCoversEveryCharacterOfThePanelAndTheGuidesTexts()
+    [Theory]
+    [MemberData(nameof(Faces))]
+    public void TheFontCoversEveryCharacterOfThePanelAndTheGuidesTexts(int face)
     {
-        var cmap = TrueTypeCmap.Load(CommittedFont);
+        var cmap = TrueTypeCmap.Load(CommittedFonts[face]);
         var strings = new List<string>
         {
             DialoguePanel.KeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), RouteScene.Shipped.Objectives.Find("camp")!.Title!, "New word", "audio", "Done: madera 5/5", "Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 0/1", RouteScene.Shipped.Locale.Ui("craftingTitle"), RouteScene.Shipped.Locale.Ui("craftingHints"), "Make", "Needs mesa", "Inventory full", "Missing material", "A mano", "Usa", "You: ", "Guía: ", "Esc: quitar la flecha", "understood, not understood", "Tendero: ", "Aldeano: ",
@@ -82,12 +95,13 @@ public sealed class FontTests
         Assert.True(missing.Count == 0, "The font has no glyph for: " + string.Join(", ", missing));
     }
 
-    [Fact]
-    public void EveryCharacterOfEveryShippedLocaleIsInTheFontAndInTheLocalesGlyphList()
+    [Theory]
+    [MemberData(nameof(Faces))]
+    public void EveryCharacterOfEveryShippedLocaleIsInTheFontAndInTheLocalesGlyphList(int face)
     {
         // content-plan 3.2 (C04): the support language's strings are data, so the font check reads them all, as they are drawn ({npc:…} and {key:…} filled).
         // locales.json lists each locale's characters beyond printable ASCII, the set a font for it must draw.
-        var cmap = TrueTypeCmap.Load(CommittedFont);
+        var cmap = TrueTypeCmap.Load(CommittedFonts[face]);
         var bundle = LocaleBundle.Load(Repo.Path("content", "locale"));
         foreach (var info in bundle.Locales)
         {
@@ -106,26 +120,46 @@ public sealed class FontTests
     [Fact]
     public void TheCmapReaderReportsAMissingGlyph()
     {
-        var cmap = TrueTypeCmap.Load(CommittedFont);
+        var cmap = TrueTypeCmap.Load(PixelFont);
         Assert.False(cmap.Covers(0x4E2D), "A CJK ideograph should not be in a 16 px Latin pixel font.");
     }
 
-    [Fact]
-    public void TheFontIsCopiedNextToTheExecutable()
+    [Theory]
+    [MemberData(nameof(Faces))]
+    public void TheFontIsCopiedNextToTheExecutable(int face)
     {
-        Assert.True(File.Exists(AssetPaths.Font), $"The project file should copy the font to {AssetPaths.Font}.");
-        Assert.Equal(File.ReadAllBytes(CommittedFont), File.ReadAllBytes(AssetPaths.Font));
+        var copied = AssetPaths.Fonts[face];
+        Assert.True(File.Exists(copied), $"The project file should copy the font to {copied}.");
+        Assert.Equal(File.ReadAllBytes(CommittedFonts[face]), File.ReadAllBytes(copied));
     }
 
     [Fact]
-    public void TheFontAndItsLicenceAreRecordedAsCc0()
+    public void TheDefaultFontIsLexendAndEveryChoiceHasAFile()
     {
-        var licence = File.ReadAllText(Repo.Path("assets", "fonts", "pixel-operator", "LICENSE.txt"));
-        Assert.Contains("CC0 1.0 Universal", licence, StringComparison.Ordinal);
+        Assert.Equal(AssetPaths.Fonts[Core.Menu.PlayerSettings.Spec(Core.Menu.SettingId.Font).Default], AssetPaths.Font);
+        Assert.EndsWith("Lexend-Regular.ttf", AssetPaths.Font, StringComparison.Ordinal);
+        Assert.Equal(Core.Menu.PlayerSettings.FontIds.Count, AssetPaths.Fonts.Count);
+        Assert.Equal(Core.Menu.PlayerSettings.Spec(Core.Menu.SettingId.Font).ChoiceKeys!.Count, AssetPaths.Fonts.Count);
+        Assert.EndsWith("PixelOperator.ttf", AssetPaths.Fonts[AssetPaths.PixelFontIndex], StringComparison.Ordinal);
+    }
 
+    [Fact]
+    public void EachFontAndItsLicenceAreRecorded()
+    {
         var attribution = File.ReadAllText(Repo.Path("assets", "ATTRIBUTION.md"));
-        Assert.Contains("PixelOperator.ttf", attribution, StringComparison.Ordinal);
-        Assert.Contains("CC0", attribution, StringComparison.Ordinal);
         Assert.Contains("https://", attribution, StringComparison.Ordinal);
+
+        // Pixel Operator is CC0 (D-game-5).
+        Assert.Contains("CC0 1.0 Universal", File.ReadAllText(Repo.Path("assets", "fonts", "pixel-operator", "LICENSE.txt")), StringComparison.Ordinal);
+        Assert.Contains("PixelOperator.ttf", attribution, StringComparison.Ordinal);
+
+        // Lexend and Atkinson Hyperlegible are SIL OFL 1.1, allowed for fonts since 2026-11-30 (D-game-5): the licence travels with the font.
+        foreach (var (folder, file) in new[] { ("lexend", "Lexend-Regular.ttf"), ("atkinson-hyperlegible", "AtkinsonHyperlegible-Regular.ttf") })
+        {
+            Assert.Contains("SIL Open Font License, Version 1.1", File.ReadAllText(Repo.Path("assets", "fonts", folder, "OFL.txt")), StringComparison.Ordinal);
+            Assert.Contains(file, attribution, StringComparison.Ordinal);
+        }
+
+        Assert.Contains("OFL", attribution, StringComparison.Ordinal);
     }
 }
