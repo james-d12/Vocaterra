@@ -407,6 +407,27 @@ remain are lines no intent takes (the free reading is not taken) or heard under 
 shopkeeper, `me gusta el río` at the shopkeeper). The extra free decode took a median 199 ms (95th percentile 365 ms) on the 680 taken readings that fired (45% of the
 taken readings of this corpus, which is mostly off-prompt lines; an answer row fires in 4%), against 24 ms for a constrained decode.
 
+### Host phrases for a constrained recognition (Z01, M102)
+
+A constrained prompt's grammar is its answer set's phrase list (`GrammarBuilder.BuildList(answerSet.GrammarPhrases(language))`, then `[unk]`). A phrase the answer
+set cannot hold, because it is only known at run time, is added by the host with the optional `hostPhrases` argument of `Analyze`, `Trace` and `Evaluate`; the game
+passes the player's chosen name this way, `me llamo Sam` and `soy Sam`, so the recognizer can hear a name that the model knows:
+
+```csharp
+IReadOnlyList<string> hostPhrases = ["me llamo Sam", "soy Sam"];
+UtteranceAnalysis analysis = pipeline.Analyze(clip, prompt, hostPhrases);               // phase 1: the recognizer's grammar holds them
+PipelineResult result = pipeline.Evaluate(clip, prompt, context, hostPhrases);          // the same for the one-call form
+PipelineTrace trace = pipeline.Trace(clip, prompt, context, hostPhrases);
+```
+
+The phrases are merged with the answer set's before `GrammarBuilder.BuildList`, so they are normalized (lower case, NFC, letters, digits and apostrophes only,
+white space collapsed), de-duplicated and ordinal-sorted with the rest, and the same request gives the same grammar whatever the order of the phrases. A phrase empty after
+normalization, or `[unk]`, is dropped; a null phrase throws `ArgumentNullException`. An open recognition has no grammar and ignores them (a prompt in `Open` mode, and the
+free second pass of M80). They only widen what the recognizer may hear: the answer match, the stages and the verdict read the recognized line exactly as for a line without
+host phrases, and a replay re-reads the recorded recognition, so the phrases are not part of the replay record. The retry grammar of a repair step (`PipelineResult.Repair`)
+is the answer set's alone; a host that runs the retry passes its host phrases again. The command line takes them as `--host-phrase <text>`, repeatable; the scripted
+recognizer (`--transcript`) does not use a grammar, so the option matters with `--models` and `--wav`.
+
 ## 4. Build a conversation context (D0)
 
 ```csharp
