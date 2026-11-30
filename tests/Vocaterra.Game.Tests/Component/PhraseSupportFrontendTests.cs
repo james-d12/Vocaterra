@@ -401,7 +401,7 @@ public sealed class PhraseSupportFrontendTests
     [Fact]
     public void TheFontCoversEveryNewSpanishStringOfThePhraseSupport()
     {
-        var cmap = TrueTypeCmap.Load(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf"));
+        var cmaps = TestFonts.Files.Select(TrueTypeCmap.Load).ToList(); // every typeface the Font setting offers
         var strings = new List<string>
         {
             RouteScene.Shipped.Words.Support.CardTag, SupportLayer.ChipText(RouteScene.Shipped.Words), RouteScene.Shipped.Words.Support.KeyWordsHeading, BookTabs.Title(RouteScene.Shipped.Locale), BookTabs.KeyHints(RouteScene.Shipped.Locale), BookTabs.LabelOf(RouteScene.Shipped.Locale, BookPage.Phrases),
@@ -411,7 +411,7 @@ public sealed class PhraseSupportFrontendTests
         var sheet = TestGame.Data.Phrases;
         strings.AddRange(sheet.Rows.SelectMany(static r => new[] { r.Spanish, r.English, r.Card }));
 
-        var missing = strings.SelectMany(static s => s).Where(c => !cmap.Covers(c)).Distinct().Select(static c => $"U+{(int)c:X4} {c}").ToList();
+        var missing = strings.SelectMany(static s => s).Where(c => cmaps.Any(cmap => !cmap.Covers(c))).Distinct().Select(static c => $"U+{(int)c:X4} {c}").ToList();
 
         Assert.True(missing.Count == 0, "The font has no glyph for: " + string.Join(", ", missing));
     }

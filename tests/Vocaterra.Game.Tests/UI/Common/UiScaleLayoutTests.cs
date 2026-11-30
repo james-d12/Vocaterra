@@ -9,6 +9,7 @@ using Vocaterra.Game.Core.Reporting;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Startup;
+using Vocaterra.Game.Tests.TestSupport;
 using Vocaterra.Game.UI.Book;
 using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Common;
@@ -945,9 +946,8 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
     public void TheLessonsPagesRowsKeepTheirTitleWholeAndTheWaitFitsAsMuchAsTheRowAllowsAtEveryScale(int windowWidth, int windowHeight, int scale)
     {
         // U07: a lesson's state is the aside of its own row (V12c's line under the title became one row). A row of the list is cut with "...", never wrapped, so it is measured with the
-        // book's own font (PixelOperator at its native size) against the row's room: the page less the mark and the gutter. The short title must always fit the row; a row with a button
+        // book's fonts (the widest of the three typefaces at the native size) against the row's room: the page less the mark and the gutter. The short title must always fit the row; a row with a button
         // keeps what the button leaves of it for its text and is cut with an ellipsis there, as a heading was before.
-        var font = new FontProvider(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf")).Get(FontProvider.NativeSize);
         var canvas = Canvas(windowWidth, windowHeight, scale);
         var g = new BookGeometry(canvas.Width, canvas.Height);
         var room = g.ContentRight - g.ContentLeft - 11 - BookLayer.Gutter;
@@ -966,11 +966,11 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             {
                 var lines = BookPages.Lessons(English.Value, record, session.Phrases, null, new Dictionary<string, LessonWait> { [lesson.Id] = wait });
                 var row = lines.First(l => l.Kind == BookLineKind.Entry && l.Text == LessonDefinition.ShortOf(lesson.Title));
-                var title = Vocaterra.Game.Graphics.DrawHelpers.Width(font, row.Text);
+                var title = TestFonts.Widest(FontProvider.NativeSize, row.Text);
                 var button = row.Practise is null ? 0 : BookPractise.ButtonWidth + BookSpeakers.Gap;
                 Assert.True(title <= room, $"the title “{row.Text}” ({title} px) is wider than the row's {room} px at {canvas.Width}x{canvas.Height}");
                 Assert.True(room - button >= 40, $"a row with a button keeps {room - button} px for its text at {canvas.Width}x{canvas.Height}: the layer keeps at least 40 px, cut with an ellipsis (as the heading was before U07)");
-                var whole = title + BookLayer.Gutter + Vocaterra.Game.Graphics.DrawHelpers.Width(font, row.Aside!) + button;
+                var whole = title + BookLayer.Gutter + TestFonts.Widest(FontProvider.NativeSize, row.Aside!) + button;
                 widest = whole > widest.Width ? ($"{row.Text}  {row.Aside}", whole) : widest;
             }
         }
@@ -983,15 +983,14 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
     public void TheThirtyTwoPixelTitlesFitTheirPagesAtEveryScaleAndTheLeftOneIsOneLine(int windowWidth, int windowHeight, int scale)
     {
         // U07: the page's name at 32 px on the left page and the numbers of the right page. The longest name ("What I said") is one line of the left page, and a big number
-        // ("12", "100") sits in its column; the font at twice its native size is measured with the book's own font.
-        var big = new FontProvider(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf")).Get(FontProvider.NativeSize * 2);
+        // ("12", "100") sits in its column; the font at twice its native size is measured in the widest of the three typefaces.
         var canvas = Canvas(windowWidth, windowHeight, scale);
         var g = new BookGeometry(canvas.Width, canvas.Height);
         var room = g.ContentRight - g.ContentLeft;
         foreach (var page in Enum.GetValues<BookPage>())
         {
             var label = BookTabs.LabelOf(RouteScene.Shipped.Locale, page);
-            var width = Vocaterra.Game.Graphics.DrawHelpers.Width(big, label);
+            var width = TestFonts.Widest(FontProvider.NativeSize * 2, label);
             Assert.True(width <= room, $"“{label}” at 32 px is {width} px, the page's room {room} px, at {canvas.Width}x{canvas.Height}");
         }
 

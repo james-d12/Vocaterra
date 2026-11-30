@@ -193,7 +193,8 @@ public sealed record LaunchOptions
         + "  --underwater-blur <off|low|medium|high>  how much the view softens under water (H05; default low)\n"
         + "  --view-distance <blocks>     draw this far instead of the quality's distance (48 to 576 in steps of 16, the menu's Draw distance; or the settings file's; default Auto)\n"
         + "  --msaa <0|2|4|8>        the samples per pixel of the window's antialiasing, 0 for none (B22; default the quality's: 4 at medium and high; changing the quality in the menu takes effect for it at the next start)\n"
-        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 70, or the settings file's; the menu's Field of view)\n"
+        + "  --font <lexend|atkinson|pixel>  the interface's typeface: Lexend (the default or the settings file's), Atkinson Hyperlegible or Pixel Operator, the earlier pixel font (the Interface tab's Font row; saved)\n"
+        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 85, or the settings file's; the menu's Field of view)\n"
         + "  --mouse-sensitivity <percent>  the mouse sensitivity, 25 to 300 in steps of 5 (default 100, or the settings file's; the menu's Mouse sensitivity)\n"
         + "  --invert-y on|off       moving the mouse up looks down (default off, or the settings file's; the menu's Invert mouse Y)\n"
         + "  --pour <x,y,z>          put a water source in this cell, which then flows (a debug step for screenshots, H06); a step\n"
@@ -528,6 +529,9 @@ public sealed record LaunchOptions
     /// <summary>The samples per pixel given by <c>--msaa</c> (0, 2, 4 or 8), or <see langword="null"/> for the quality's own (B22).</summary>
     public int? Msaa { get; init; }
 
+    /// <summary>The typeface given by <c>--font</c>, as <see cref="SettingId.Font"/> counts it, or <see langword="null"/> for the save's (Lexend for a new game).</summary>
+    public int? Font { get; init; }
+
     /// <summary>Whether <c>--greyscale</c> was given: blocks whose noun is not known are drawn grey (the playtest A/B, D-game-6).</summary>
     public bool Greyscale { get; init; }
 
@@ -647,7 +651,7 @@ public sealed record LaunchOptions
     public string? WorldSavePath => WorldFolder is null ? null : Path.Combine(WorldFolder, Core.Worlds.WorldFiles.SaveFileName);
 
     /// <summary>The settings the command line fixed for this run, each over the settings file's value (a flag wins for the run).</summary>
-    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa);
+    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa, Font);
 
     /// <summary>The options of a playtest's world chosen on the title (Q05), with the check the playtest implies: the pre-check for a new world, the recall check for a saved one. Any other run is unchanged.</summary>
     /// <param name="loadsASave">Whether the world has a save to load.</param>
@@ -997,7 +1001,7 @@ public sealed record LaunchOptions
 
             if (arg is not ("--seed" or "--terrain" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
                 or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
-                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
+                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
                 or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
@@ -1687,6 +1691,16 @@ public sealed record LaunchOptions
                     }
 
                     result = result with { Msaa = msaa };
+                    break;
+                case "--font":
+                    var font = PlayerSettings.FontIds.ToList().IndexOf(value);
+                    if (font < 0)
+                    {
+                        error = $"--font needs {string.Join(", ", PlayerSettings.FontIds)}; got '{value}'.";
+                        return false;
+                    }
+
+                    result = result with { Font = font };
                     break;
                 case "--teleport":
                     if (!VoxelStep.TryParseSignedColumn(value, out var teleportX, out var teleportZ))

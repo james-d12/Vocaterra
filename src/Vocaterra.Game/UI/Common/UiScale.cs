@@ -18,7 +18,7 @@ public static class UiScale
     /// <summary>The shortest canvas the layouts are made for (800 x 600 at 150 percent).</summary>
     public const int MinHeight = 400;
 
-    /// <summary>The smallest font height in pixels any text is drawn at: the font is a 16 px bitmap font, and no secondary text goes below its native size.</summary>
+    /// <summary>The smallest font height in pixels any text is drawn at: no secondary text goes below the native size (<c>FontProvider.NativeSize</c>; Pixel Operator, one of the faces, is a 16 px bitmap font).</summary>
     public const int MinFontSize = 16;
 
     /// <summary>The scale actually used (1 for 100 percent): the chosen step, lowered when the window is too small for it, never below 1.</summary>
