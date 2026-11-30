@@ -35,7 +35,7 @@ public readonly record struct CreativeLayout
     public const int MaxWidth = 1100;
 
     /// <summary>The tallest panel, in pixels.</summary>
-    public const int MaxHeight = 820;
+    public const int MaxHeight = 600;
 
     /// <summary>The narrowest pane, in pixels.</summary>
     public const int MinPaneWidth = 210;
