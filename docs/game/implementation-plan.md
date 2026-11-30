@@ -689,6 +689,8 @@ review stops are in [the building plan](building-plan.md).
 | K10 | CI fix: the zero-allocation tests flake on the CI runner (`BlockShapesTests...NothingIsAllocated` counted 3,096 bytes in run 46323099889 after K08's warm-up, 6,400 in run 46093898665; `ResidencyInFlightTests` 2,152 locally); count so that a JIT or tiering cost on a slow machine cannot fail them, without letting a real per-call allocation pass | K08 | S/M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `29cdecd4`) |
 | K11 | Fix QA-2026-11-30-world-1: a save with any player-placed block hangs on load; the oak states checked across a load | K10 | M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `6cb25286`) |
 | K12 | Fix QA-2026-11-30-world-2: the walk planner passes open doors, gates and trapdoors as the body collision does | K07 | S/M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `a6689301`) |
+| K13 | Fix QA-2026-11-30-ui-1: every refused placement (out of reach, occupied, no neighbour, no room for a door, overlap with the player) and refused toggle (out of reach, would shut the player in) shows a learner-readable hint as the land refusal does, mapped from `BuildRefused` and `ToggleRefused` in `Vocaterra.Game.Core`, text in `content/locale/en/ui.json` | K08 | S/M | Sonnet 5.5, medium | planned (2026-11-30) |
+| K14 | Fix QA-2026-11-30-ui-2 and ui-3: the bag's item names tell the oak words apart at 800 x 600 and 150 percent (as I10b did for `madera` and `manzana`), and the doll's row labels, headers and footer keys are kept or shortened rather than dropped at that size | K05 | S/M | Sonnet 5.5, medium | planned (2026-11-30) |
 
 ### 4.17 The main menu and new worlds (the Q series; owner, 2026-11-27, D-game-37)
 

@@ -3427,3 +3427,14 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   door loaded in 17 s, digest equal, the door drawn open. The agent checked the K08 hut with a double slab, an open trapdoor and an open
   gate across two loads (chunk sections byte-identical). `main` keeps the hang until PR #82 merges; the fix touches `FarView.cs`, which
   `feature/lod-lifecycle` also edits.
+- **QA, ui, on the building work (2026-11-30, [report](../qa-reports/2026-11-30-ui.md)).** One major bug and two minor ones, confirmed
+  by the orchestrator. Major (K13): a placement refused for any reason but the land rule, and every refused toggle, says nothing on
+  screen; `BuildRefused` and `ToggleRefused` are raised by the simulation and read only by `VoxelScript`'s console log, and
+  `VoxelSession` maps only `PlaceRefused` and `TakeBackRefused` to the hint line (K08 made the reasons precise for the log only). Minor
+  (K14): at 800 x 600 and 150 percent the bag cuts the oak names to three letters (`tro...`, `tra...`, `por...`), the class of
+  QA-2026-11-19-ui-4 back for the new words, and the inventory drops the doll's row labels, shortens two headers to `arm` and `apa` and
+  leaves the sort and trash buttons without key text. Observations not filed: there is no placement ghost or allowed/refused colour (out
+  of scope in the building plan section 5); opening a piece gives no on-screen text; the book shows the oak words as `¿?` while the bag
+  names them, since no lesson or NPC line uses them yet; the crafting panel has no scripted scroll, so its oak rows below the fold were
+  checked only at 1920 x 1080. Not covered: the K08 hut tour (the machine was at load 16 to 30 from other sessions and two runs queued
+  past their timeouts).
