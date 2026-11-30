@@ -224,6 +224,7 @@ prompt's own grammar, then the first found.
 | `[ART]`, `[PRON]`, `[NUM]`, `[NOUN]`, `[ADJ]`, `[ADV]`, `[PREP]`, `[CONJ]`, `[INTERJ]`, `[DET]` | one token with a reading of that part of speech (`[DET]` is an article or a determiner adjective); an optional `:slot` names it | the lemma of that reading (the digits of a numeral) |
 | `[VERB]`, `[VERB:lemma]`, `[VERB:lemma:slot]` | one verb form of the lemma, in any person, number or tense | the lemma |
 | `[WORD]`, `[WORD:slot]` (M17b) | one token made only of letters (never a number, never punctuation); its lexicon readings do not matter, so a name the lexicon lacks matches | the token as written in the normalized text (lower case, accents kept) |
+| `[NAME]`, `[NAME:slot]` (Z01) | the stricter `[WORD]`: one token made only of letters that has no reading at all, or only noun readings (`james`, `siobhan`, `maría`, `luz`); a word with an adjective, verb or closed-class reading (`alto`, `cansado`) is not a name, so `soy [NAME:name]` takes `soy james` and leaves `soy alto` to `describe` | the token as written in the normalized text; bound like a `[WORD]` (a name, no reading, no `vocab.unknown`) |
 | `X?` | the element may be absent | none |
 | `(a b\|c)` | one of the alternatives, each a sequence; an empty alternative makes the group optional | none |
 

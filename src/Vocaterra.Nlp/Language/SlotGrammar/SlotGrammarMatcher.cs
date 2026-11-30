@@ -222,7 +222,7 @@ public static class SlotGrammarMatcher
 
                     break;
                 case WordNode word:
-                    if (position < _tokens.Count && _typed.CanBeName(_tokens[position]))
+                    if (position < _tokens.Count && (word.NamesOnly ? _typed.CanBeProperName(_tokens[position]) : _typed.CanBeName(_tokens[position])))
                     {
                         // A name binds the token as written in the normalized text, not a lemma: there is no lexicon reading to take one from.
                         var slot = word.Slot is null ? null : new SlotValue(word.Slot, _tokens[position].Token.Text, _tokens[position].Token.Span);
@@ -379,6 +379,7 @@ internal sealed class TokenFacts
     private readonly HashSet<(string Pos, string Lemma)> _readings = [];
     private readonly HashSet<string> _positions = new(StringComparer.Ordinal);
     private readonly bool _name;
+    private readonly bool _properName;
 
     private TokenFacts(IReadOnlyList<AnalyzedToken> tokens, ILanguagePack language, IAnalysisRules rules, TypedMatching typed)
     {
@@ -404,6 +405,7 @@ internal sealed class TokenFacts
             }
 
             _name |= typed.CanBeName(token);
+            _properName |= typed.CanBeProperName(token);
         }
     }
 
@@ -468,6 +470,7 @@ internal sealed class TokenFacts
                 TypedNode { Lemma: not null, Pos: TypedMatching.DeterminerPos } typed => _snapshot.Any(token => token.Readings.Any(r => Typed.MatchesTyped(r, typed))),
                 TypedNode { Lemma: not null } typed => _readings.Contains((typed.Pos, keys[e]!)),
                 TypedNode typed => _positions.Contains(typed.Pos),
+                WordNode { NamesOnly: true } => _properName,
                 WordNode => _name,
                 _ => true,
             };
@@ -551,6 +554,15 @@ internal sealed class TypedMatching
     public bool CanBeName(AnalyzedToken token)
     {
         return IsWord(token) && (token.Readings.Count == 0 || token.Readings.Any(r => !ReadingClasses.IsClosedClassReading(r, _rules)));
+    }
+
+    /// <summary>
+    /// True when the token can be a <c>[NAME]</c> (Z01): a word of letters that has no reading at all, or only noun readings (a given name the lexicon holds as a noun:
+    /// <c>maría</c>, <c>luz</c>). A word with an adjective, verb or closed-class reading (<c>alto</c>, <c>cansado</c>) is not one.
+    /// </summary>
+    public bool CanBeProperName(AnalyzedToken token)
+    {
+        return IsWord(token) && token.Readings.All(static r => r.Pos == LexiconSchema.Noun);
     }
 
     public bool TryMatch(AnalyzedToken token, TypedNode node, out string value)

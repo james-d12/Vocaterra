@@ -111,4 +111,70 @@ public class WordTokenTests
         Assert.Equal("name=espada", Slots(match));
         Assert.Contains(1, match!.WordTokens);
     }
+    // ---- [NAME] (Z01): the stricter name, no adjective or verb ---------------------------------------------------------------------------
+
+    [Theory]
+    [InlineData("[NAME:name]", "[NAME:name]")]
+    [InlineData("[name:name]", "[NAME:name]")]
+    [InlineData("[NAME]", "[NAME]")]
+    [InlineData("soy [NAME:name]", "soy [NAME:name]")]
+    [InlineData("(me llamo|soy) [NAME:name]?", "(me llamo|soy) [NAME:name]?")]
+    public void ParseRoundTripsTheNameToken(string pattern, string canonical)
+    {
+        Assert.Equal(canonical, SlotGrammar.Parse(pattern).Pattern);
+    }
+
+    [Theory]
+    [InlineData("[NAME:a:b]")]
+    [InlineData("[NAME:1bad]")]
+    [InlineData("[NAME:name")]
+    public void ParseRejectsMalformedNameTokens(string pattern)
+    {
+        Assert.Throws<FormatException>(() => SlotGrammar.Parse(pattern));
+    }
+
+    [Fact]
+    public void NameBindsAWordThatHasNoReadingAsWritten()
+    {
+        Assert.Equal("name=james", Slots(Match("soy james", "soy [NAME:name]")));
+        Assert.Equal("name=siobhan", Slots(Match("soy siobhan", "soy [NAME:name]")));
+        Assert.Equal("name=ñoño", Slots(Match("soy ñoño", "soy [NAME:name]")));
+    }
+
+    [Fact]
+    public void NameBindsAWordThatIsOnlyANoun()
+    {
+        // "espada" and "luz" are nouns of the seed lexicon and nothing else: a given name may be one (María, Luz).
+        var match = Match("soy luz", "soy [NAME:name]");
+
+        Assert.Equal("name=luz", Slots(match));
+        Assert.Contains(1, match!.WordTokens);
+        Assert.Equal("name=espada", Slots(Match("soy espada", "soy [NAME:name]")));
+    }
+
+    [Theory]
+    [InlineData("soy alto")]
+    [InlineData("soy cansado")]
+    [InlineData("soy yo")]
+    [InlineData("soy tengo")]
+    [InlineData("soy ayer")]
+    [InlineData("soy dos")]
+    [InlineData("soy ana luis")]
+    [InlineData("soy")]
+    public void NameTakesNoAdjectiveVerbNumeralOrClosedClassWord(string line)
+    {
+        Assert.Null(Match(line, "soy [NAME:name]"));
+    }
+
+    [Fact]
+    public void NameIsAWordTokenToTheAnalyzer()
+    {
+        // As a [WORD] is: no vocab.unknown, no reading, confidence 1, and the slot is the name as written.
+        var analysis = Fixtures.Analyze("soy siobhan", "soy [NAME:name]");
+
+        Assert.Empty(analysis.Errors);
+        Assert.Empty(analysis.Tokens[1].Readings);
+        Assert.Equal("name=siobhan", string.Join(",", analysis.Slots.Select(s => $"{s.Name}={s.Value}")));
+        Assert.Equal(1.0, analysis.Confidence);
+    }
 }

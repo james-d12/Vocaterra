@@ -19,7 +19,8 @@ public sealed record TypedPattern(string Tag, string? Lemma, string? Slot) : Pat
 
 /// <summary>A name: <c>[WORD]</c> or <c>[WORD:slot]</c>, one token of letters whatever its lexicon readings (M17b).</summary>
 /// <param name="Slot">The slot the name fills, or null.</param>
-public sealed record WordPattern(string? Slot) : PatternNode;
+/// <param name="NamesOnly">True for <c>[NAME]</c> (Z01): a name that is no adjective or verb; the generators draw invented names, which it accepts.</param>
+public sealed record WordPattern(string? Slot, bool NamesOnly = false) : PatternNode;
 
 /// <summary>A node followed by <c>?</c>.</summary>
 /// <param name="Inner">The optional node.</param>
@@ -198,7 +199,7 @@ public sealed record GrammarPattern(IReadOnlyList<PatternNode> Nodes)
                 builder.Append(']');
                 break;
             case WordPattern word:
-                builder.Append("[WORD");
+                builder.Append(word.NamesOnly ? "[NAME" : "[WORD");
                 if (word.Slot is not null)
                 {
                     builder.Append(':').Append(word.Slot);
@@ -307,7 +308,7 @@ public sealed record GrammarPattern(IReadOnlyList<PatternNode> Nodes)
                 var tag = parts[0];
                 node = tag switch
                 {
-                    "WORD" => new WordPattern(parts.Length > 1 ? parts[1] : null),
+                    "WORD" or "NAME" => new WordPattern(parts.Length > 1 ? parts[1] : null, tag == "NAME"),
                     "VERB" => new TypedPattern(tag, parts.Length > 1 ? parts[1] : null, parts.Length > 2 ? parts[2] : null),
                     _ => new TypedPattern(tag, null, parts.Length > 1 ? parts[1] : null),
                 };
