@@ -64,7 +64,7 @@ triage table below. Confirmed bugs also go into the findings logs ([game plan se
 | QA-2026-11-28-ui-2 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | The Load row's terrain summary is cut at 800 x 600 and 150 percent, and the rest cannot be read | fixed (Q04) |
 | QA-2026-11-28-ui-3 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | A broken save's message shows the JSON parser's text to the player | fixed (Q04) |
 | QA-2026-11-30-world-1 | [2026-11-30-world](2026-11-30-world.md) | blocker, game | A save with any block the player placed hangs on load before the first frame | planned (K11) |
-| QA-2026-11-30-world-2 | [2026-11-30-world](2026-11-30-world.md) | minor, game | The walk planner treats an open door or gate as a solid cell and routes round it | planned (K12) |
+| QA-2026-11-30-world-2 | [2026-11-30-world](2026-11-30-world.md) | minor, game | The walk planner treats an open door or gate as a solid cell and routes round it | fixed (K12) |
 
 ## Layout of a QA pass report
 

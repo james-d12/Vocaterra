@@ -3407,3 +3407,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `ResidencyInFlightTests`; 20 of 20 repeats each, also pinned to two cores. The source of the stray bytes was not isolated. Stopped by the
   owner before its gate on 2026-11-30 and gated on resuming (merge `29cdecd4`): 14,886 passed, 9 skipped; timing 24; no flaky; suite time
   822 s against 961 s. CI on PR #82 is to confirm it.
+- **K12, the walk planner and open doors (2026-11-30, QA-2026-11-30-world-2).** `WalkPlanner` asked `BlocksBody`, true for a whole cell
+  whenever its shape has a box, so an open door's thin panel blocked the cell and the planner routed round it. The fix is one rule shared
+  with the body collision: `IVoxelReader.BlocksBodyAlong(x, y, z, dx, dz)` (`BodyCollision.BlocksBodyAlong`), which lets a body entering
+  the cell along a thin panel pass and answers `BlocksBody` otherwise; the planner passes the step that enters each cell.
+  `WalkPlannerPanelTests` covers open and closed doors, gates and trapdoors and a fence. The agent was stopped by the owner after its
+  targeted checks; the gate ran its suite (merge `a6689301`): 14,892 passed, 9 skipped; timing 24; no flaky; format clean. Spot-check
+  (the QA command, `--own-plot 262,162`, a door at 263,37,164): opened, `walk-to 263,166` arrived straight in 56 ticks; closed, "a route
+  of 3 turns" as before. No report (the record comes from the diff).

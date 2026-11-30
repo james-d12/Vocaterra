@@ -688,7 +688,7 @@ review stops are in [the building plan](building-plan.md).
 | K08 | Close-out: a scripted hut, the screenshot tour, the shared documents, the world preview's colours for the oak ids (K02 left the default), QA, the pull request | all | S | Haiku 5.5 | done (2026-11-29, gated at merge `7395608d`: 14,833 passed, 9 skipped; timing 24; no flaky); the scripted oak hut and its tour (`docs/game/screenshots/k08/`), `--place` refusals with their reason, the preview's oak colours, warm-ups before the allocation counts; QA and the pull request left to the orchestrator |
 | K10 | CI fix: the zero-allocation tests flake on the CI runner (`BlockShapesTests...NothingIsAllocated` counted 3,096 bytes in run 46323099889 after K08's warm-up, 6,400 in run 46093898665; `ResidencyInFlightTests` 2,152 locally); count so that a JIT or tiering cost on a slow machine cannot fail them, without letting a real per-call allocation pass | K08 | S/M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `29cdecd4`) |
 | K11 | Fix QA-2026-11-30-world-1: a save with any player-placed block hangs on load; the oak states checked across a load | K10 | M | Sonnet 5.5, medium | in progress (relaunched 2026-11-30) |
-| K12 | Fix QA-2026-11-30-world-2: the walk planner passes open doors, gates and trapdoors as the body collision does | K07 | S/M | Sonnet 5.5, medium | stopped (2026-11-30, the owner) |
+| K12 | Fix QA-2026-11-30-world-2: the walk planner passes open doors, gates and trapdoors as the body collision does | K07 | S/M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `a6689301`) |
 
 ### 4.17 The main menu and new worlds (the Q series; owner, 2026-11-27, D-game-37)
 
