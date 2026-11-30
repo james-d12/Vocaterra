@@ -3394,3 +3394,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
 - **CI failed on PR #82 (2026-11-30, run 46323099889).** `BlockShapesTests.Given_ManyCalls_When_ShapesAreRead_Then_NothingIsAllocated`
   counted 3,096 bytes on the runner although K08 warms it with 50 passes; the gate on this machine passed it. The warm-up is not enough on
   a runner four times slower (tiering, OSR or call-counting work during the counted loop is the likely cost). K10 fixes the counting.
+- **QA, world, on the building work (2026-11-30, [report](../qa-reports/2026-11-30-world.md)).** A blocker: a save holding any block
+  the player placed (a plank, an oak piece, the K08 hut) hangs on load after the scene line, before the first frame (reproduced by the
+  orchestrator; an unedited save loads). The state byte is not the trigger, as a plain plank hangs too; K11 finds out whether `main` has
+  it. A minor bug: the walk planner reads the whole cell of an open door as solid (K12). Verified: the hut, slab steps at feet y 37.5, the
+  village land rule, building in the procedural area, the double slab taken back as two slabs, the table as a station. QA also noted that
+  its brief's wording "building only on owned land in the valley" is wrong: the Y09 rule refuses only protected columns, and unowned
+  meadow stays open, as D-game-36 says.
