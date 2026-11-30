@@ -20,7 +20,7 @@ namespace Vocaterra.Game.Core.Language.Lessons;
 /// <param name="SpineTokens">The tokens of the spine verbs' forms (<see cref="LessonMetrics.SpineForms"/>).</param>
 /// <param name="SpineVerbs">How many different spine verbs those tokens belong to.</param>
 /// <param name="LongestText">The longest English <c>text</c> of a step, in words.</param>
-/// <param name="BuildSteps">The steps with <c>build: true</c>, or <see langword="null"/> while the flag does not exist in the lesson model (Z02).</param>
+/// <param name="BuildSteps">The steps with <c>build: true</c> (Z02); null only for a measure made without the flag.</param>
 public sealed record LessonMeasure(
     string Id,
     int Position,
@@ -71,8 +71,8 @@ public static class LessonMetrics
         ["ir"] = ["voy", "vas", "va", "vamos", "van"],
     };
 
-    /// <summary>Whether the lesson model carries the build flag (Z02). Until it does, <see cref="LessonMeasure.BuildSteps"/> is <see langword="null"/>.</summary>
-    public const bool BuildFlagAvailable = false;
+    /// <summary>Whether the lesson model carries the build flag (Z02): <see cref="LessonMeasure.BuildSteps"/> counts the steps with <c>build: true</c>.</summary>
+    public const bool BuildFlagAvailable = true;
 
     /// <summary>Measures every lesson of a book, in its order.</summary>
     /// <param name="book">The lesson book.</param>
@@ -140,7 +140,7 @@ public static class LessonMetrics
                 spine.Count,
                 spine.Select(Lemma).Distinct(StringComparer.Ordinal).Count(),
                 lesson.Steps.Select(static s => WordCount(s.English)).DefaultIfEmpty(0).Max(),
-                null));
+                lesson.Steps.Count(static s => s.Build)));
             wordsBefore.UnionWith(tokens);
             itemsBefore.UnionWith(items);
         }
