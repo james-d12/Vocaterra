@@ -100,4 +100,7 @@ public enum SettingId
 
     /// <summary>The break-all cheat: 0 off, 1 on. On, the gather button breaks any block in reach (but bedrock and the liquids): a block that gives nothing, or whose drop does not fit, goes in a short hold and gives nothing.</summary>
     BreakAll,
+
+    /// <summary>The interface's typeface: 0 Lexend (the default), 1 Atkinson Hyperlegible, 2 Pixel Operator (the earlier pixel font). The game maps each to its font file; a change takes effect at once.</summary>
+    Font,
 }

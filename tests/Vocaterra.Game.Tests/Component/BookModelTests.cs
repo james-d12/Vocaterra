@@ -180,7 +180,7 @@ public sealed class BookModelTests
     [Fact]
     public void TheFontCoversEveryCharacterTheBookDraws()
     {
-        var cmap = TrueTypeCmap.Load(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf"));
+        var cmaps = TestFonts.Files.Select(TrueTypeCmap.Load).ToList(); // every typeface the Font setting offers
         var strings = new List<string>
         {
             BookTabs.Title(RouteScene.Shipped.Locale), BookTabs.KeyHints(RouteScene.Shipped.Locale), "lines 1 to 29 of 80   wheel, Page Up, Page Down", "Known: 3 of 18   ·   Session 1", "Without help: 0   ·   Session 1",
@@ -198,7 +198,7 @@ public sealed class BookModelTests
         strings.AddRange(Enum.GetValues<BookPage>().Select(static page => $"{BookTabs.Title(RouteScene.Shipped.Locale)}  -  {BookTabs.LabelOf(RouteScene.Shipped.Locale, page)}"));
         strings.AddRange(BookTabs.Labels(RouteScene.Shipped.Locale));
         strings.AddRange(Enum.GetValues<BookPage>().Select(static page => BookTabs.LabelOf(RouteScene.Shipped.Locale, page)));
-        var missing = strings.SelectMany(static s => s).Where(c => !cmap.Covers(c)).Distinct().Select(static c => $"U+{(int)c:X4} {c}").ToList();
+        var missing = strings.SelectMany(static s => s).Where(c => cmaps.Any(cmap => !cmap.Covers(c))).Distinct().Select(static c => $"U+{(int)c:X4} {c}").ToList();
         Assert.True(missing.Count == 0, "The font has no glyph for: " + string.Join(", ", missing));
     }
 

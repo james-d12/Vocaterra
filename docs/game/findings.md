@@ -3438,3 +3438,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   names them, since no lesson or NPC line uses them yet; the crafting panel has no scripted scroll, so its oak rows below the fold were
   checked only at 1920 x 1080. Not covered: the K08 hut tour (the machine was at load 16 to 30 from other sessions and two runs queued
   past their timeouts).
+- **The third main merge into `feature/building` (2026-11-30).** The owner: "pull from main and fix any conflicts". Merged `main`
+  (`7c5edf69`, PR #85, D-game-39: the readable interface font, settings sections, new defaults) at `5899aab8`; three conflicts
+  (`LaunchOptions.cs`: both sides' flags, building's `--toggle` and `--showcase` with main's `--font`; `decisions.md`: D-game-36 and
+  D-game-39 both kept in id order, D-game-38 being on `feature/lessons`; `content/locale/manifest.json`: re-hashed). Save version stays 13
+  (main is at 12). Gated (merge `1e9197fb`): 14,929 passed, 9 skipped; timing 24; no flaky; suite 957 s against 836 s, on a machine at
+  load 20 to 25 from other sessions. Spot-check: an oak door placed and opened, the inventory drawn in the new font. K13 and K14, cut
+  before the merge, take it in before their gates (K14 retunes its fit for the new font).
