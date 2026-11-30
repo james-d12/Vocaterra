@@ -287,3 +287,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | Date | What |
 | --- | --- |
 | 2026-11-30 | Review of the twelve lessons; plan written; D-game-38 recorded. |
+| 2026-11-30 | Z01, Z02 and Z05 launched, each in its own worktree cut from `feature/lessons` at `7fb92037`. |
