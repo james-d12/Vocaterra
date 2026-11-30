@@ -208,4 +208,48 @@ public class TextNormalizerTests
     {
         Assert.Equal("dos espadas", SpanishTextNormalizer.DigitsToWords("2 espadas"));
     }
+
+    // Z01b: the tokens that follow a clause mark of the source, only when asked for; without the option the result is what it was before.
+    [Theory]
+    [InlineData("No, tengo madera.", "1")]
+    [InlineData("no tengo madera", "")]
+    [InlineData("¿No? Tengo madera; pero no agua", "1,3")]
+    [InlineData("sí, dos espadas, por favor", "1,3")]
+    [InlineData("¡Hola!", "")]
+    [InlineData("¿Cómo te llamas?", "")]
+    [InlineData("¿Quieres... agua?", "1")]
+    [InlineData("tres-cuatro, cinco", "1")]
+    public void BreaksAreTheTokensAfterAClauseMark(string input, string expected)
+    {
+        var result = SpanishTextNormalizer.Normalize(input, new NormalizationOptions(CaptureBreaks: true));
+
+        Assert.Equal(expected, string.Join(',', result.Breaks ?? []));
+        Assert.Equal(expected.Length == 0, result.Breaks is null);
+    }
+
+    [Fact]
+    public void BreaksAreNotCapturedByDefaultAndChangeNothingElse()
+    {
+        const string input = "No, tengo madera. Pero no agua, por favor";
+
+        var plain = SpanishTextNormalizer.Normalize(input);
+        var captured = SpanishTextNormalizer.Normalize(input, new NormalizationOptions(CaptureBreaks: true));
+
+        Assert.Null(plain.Breaks);
+        Assert.Equal(plain.Text, captured.Text);
+        Assert.Equal(plain.Tokens, captured.Tokens);
+        Assert.NotEqual(plain, captured);
+    }
+
+    [Fact]
+    public void ABreakSurvivesANumberWordAndAContraction()
+    {
+        var number = SpanishTextNormalizer.Normalize("quiero pan, dos espadas, treinta y dos manzanas", new NormalizationOptions(CaptureBreaks: true));
+        var contraction = SpanishTextNormalizer.Normalize("voy, al río", new NormalizationOptions(ExpandContractions: true, CaptureBreaks: true));
+
+        Assert.Equal("quiero pan 2 espadas 32 manzanas", number.Text);
+        Assert.Equal([2, 4], number.Breaks);
+        Assert.Equal("voy a el río", contraction.Text);
+        Assert.Equal([1], contraction.Breaks);
+    }
 }

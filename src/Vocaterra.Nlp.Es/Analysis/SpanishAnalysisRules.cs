@@ -65,6 +65,9 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
     public bool CallsForSlip(IReadOnlyList<AnalyzedToken> tokens, int index, IReadOnlyList<LexicalFeatures> slip) =>
         SpanishSlipContext.CallsForSlip(tokens, index, slip);
 
+    public IReadOnlyList<bool> NegatedClauses(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks) =>
+        SpanishNegation.NegatedClauses(resolved, breaks, this);
+
     public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) =>
         new SpanishAgreementChecker(resolved, _morphology, errors, this);
 }
