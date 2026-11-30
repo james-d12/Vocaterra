@@ -1,0 +1,289 @@
+# Lessons that build on each other: the Z series
+
+Status: **planned** (2026-11-30). Phase 1 (Z01 to Z05) is specified here in full; phase 2 (the village lessons) is outlined in section
+3.7 and is specified by Z06 before it is built. The owner's decision is D-game-38 (`decisions.md`). Branch `feature/lessons`, worktree
+`.claude/worktrees/lessons`, cut from `main` on 2026-11-30.
+
+## 1. The request
+
+The owner, 2026-11-30, after reading the twelve lessons of `content/game-v1/game/lessons/`:
+
+1. "I think the first lesson is a bit too much, and doesnt teach core spanish. For example it doesnt teach how to say me llamo. The
+   words we are showing to the player are not really logical considering they are jsut starting out."
+2. "We need to be inspired by someone like Paul Nobel's series. Where repition of useful verbs / phrases, nouns, etc, that build up and
+   are repeated throughout. This is what we are missing currently."
+3. "For the me llamo, lets allow the player to pick a name at the beginning."
+
+Paul Noble's courses (Collins), like Michel Thomas's before them, keep the vocabulary very small, repeat a few key structures all the way
+through, and have the learner put sentences together themselves rather than recite stock ones; they tell the learner not to try to
+remember, because the course brings everything back. This plan takes those ideas into the game's lessons.
+
+## 2. What the review found (2026-11-30, `main` at `37bfe84d`)
+
+### 2.1 The first lesson
+
+`first-words` (25 steps, about eight minutes) is built around the camp task (wood, fruit, a torch), not around what someone starting
+Spanish needs:
+
+- **`Me llamo` is listen-only.** Step `u1-name` says "You only need to understand this one, not say it." In fact no lesson has the player
+  say their own name. `¿Cómo te llamas?` is first spoken in session 6, and only to ask other people.
+- **The words are the quest's:** madera, agua, fruta, botella, piedra, antorcha. Botella and piedra appear once and never again;
+  `u5-fast` plays «La madera es para la antorcha» on purpose, so that the player will not understand it.
+- **Hard phrases early, easy ones missing.** By minute five the player says «¿Qué es esto?» and «Más despacio, por favor», but never
+  «¿Qué tal?» and «Bien, gracias», «Mucho gusto» or «Adiós» (first said in session 4).
+- **Grammar a beginner does not need yet:** count and mass nouns (`u3-is-2`: why madera and agua take no una), and that si without its
+  accent means "if" (`u2-yes`).
+- **The player listens more than they speak:** they speak in 9 of the 25 steps.
+
+### 2.2 The series
+
+Measured over the twelve lessons' `repeat` and `answer` steps (review steps aside):
+
+| Lesson | Lines said | New word types | Words said in an earlier lesson |
+| --- | --- | --- | --- |
+| first-words | 9 | 13 | 0% |
+| first-class | 5 | 8 | 27% |
+| personas | 6 | 6 | 50% |
+| ayer-y-manana | 6 | 12 | 16% |
+| el-pueblo | 8 | 14 | 26% |
+| numeros-y-pan | 6 | 8 | 47% |
+| gente-del-pueblo | 8 | 13 | 37% |
+| como-es | 8 | 13 | 54% |
+| ayer-en-el-pueblo | 6 | 8 | 63% |
+| manana-en-el-pueblo | 4 | 5 | 61% |
+| el-mercado | 9 | 12 | 62% |
+| en-la-panaderia | 4 | 2 | 80% |
+
+- **Nothing is built on.** The player says 79 lines in the whole series. Only one line is said again in a later lesson outside the one
+  review step a lesson has. `quiero` is said 6 times in twelve lessons, `tengo` 4, `necesito` 2 (both in sessions 1 and 2, never
+  again), `puedo` once.
+- **The order follows the world's errands.** Each village lesson tells its errand in three times (village-plan 3.5), so the preterite
+  arrives in session 3. That comes before numbers (session 5), asking a name (session 6) or saying what something is like (session 7).
+- **Some lessons carry too much.** `personas` teaches he, she, we, they, usted and ustedes, ser against estar and `vamos`: 12 verb forms
+  in one sitting. `ayer-y-manana` teaches ir in five persons, `ir a` with an infinitive and six past forms.
+- **Basics never taught:** buenos días, ¿qué tal? and bien (the phrase row `que-tal` exists, and the NPCs answer «Bien, gracias» in eight
+  lines, but no lesson teaches it), mucho gusto, no entiendo, ¿cómo se dice…?, perdón, ¿de dónde eres?, soy and estoy about yourself.
+- **Long English grammar blocks:** `ayer-y-manana` `f2-intro` is 92 words and `manana-en-el-pueblo` `m0-intro` 82; the welcome promises
+  "one phrase at a time".
+- **An unlock gap:** `personas` has no `after`, so the villager offers it as soon as he is met, even before `first-class`, whose forms
+  it calls "a reminder from last time".
+
+### 2.3 What the language core reads today (the CLI on `content/game-v1`, 2026-11-30)
+
+| Read correctly | Not read, or misread |
+| --- | --- |
+| `me llamo james`, `me llamo siobhan`, a bare `me llamo` (`ask_name`, M70); `hola me llamo james` (`greet`) | `es madera`, `es agua` (unknown; `es la madera` and `es una fruta` work); `esto es madera` (read as the question `ask_what`); `no es agua` |
+| `qué tal`, `cómo estás`; `bien gracias`, `estoy bien`, `muy bien`; `bien gracias y tú` | `y tú` alone (unknown) |
+| `otra vez por favor`, `más despacio por favor`, `no entiendo` and `no sé` (`dont_know`), `adiós`, `hasta luego`, `buenos días` | `mucho gusto` (read as `state_like`); `encantado`; `soy james` |
+| negation: `no tengo pan`, `no quiero agua`, `no no tengo agua` | `lo quiero`, `no lo quiero`, `lo tengo`, `quiero comprarlo` (object pronouns) |
+| the infinitive chunks: `quiero comprar pan`, `necesito comprar pan`, `puedo comprar pan`, `tengo que comprar pan`, `voy a comprar pan` | `puedes ayudarme`; `¿cómo se dice…?`; `no es posible`; `hablo un poco de español` |
+| joining: `tengo madera pero no tengo agua`, `quiero madera para el fuego`, `quiero pan y agua`, `también quiero agua`, `quiero agua porque tengo sed` | |
+| the learner asking: `tienes pan`, `quieres fruta`; `es posible` (`describe`) | |
+
+**The recognizer and names.** Speech goes through Vosk with a constrained grammar: each prompt's answer set gives a phrase list, and
+speech outside it comes back as `[unk]` (`GrammarBuilder`, `UtterancePipeline` line 307). The model knows most common names, English
+ones included (james, john, sarah, chloe, liam, mohammed, maría, josé), but not rarer ones (siobhan, aoife, priya, wojciech, zoë).
+A player will also often say their name with English sounds. So «me llamo …» must work when the name comes back as `[unk]`: the core
+reads the remaining `me llamo` as `ask_name`, communicated. To show the name in the heard line when the model can hear it, the game must
+be able to add phrases to a turn's grammar; the core has no call for that today.
+
+## 3. Design
+
+### 3.1 Principles
+
+1. **A small spine, used everywhere.** A handful of chunks is taught early and used in every lesson after it: `me llamo`, `quiero`,
+   `tengo`, `necesito`, `puedo`, `voy a`, `tengo que`, with `no`, `y`, `pero`, `por favor`, `gracias`. A new verb arrives as an
+   infinitive that slots into the spine: one new verb gives six sentences (`quiero comprar`, `necesito comprar`, `puedo comprar`, `voy a
+   comprar`, `tengo que comprar`, `no quiero comprar`). The present of the spine with an infinitive says wants, needs, ability, obligation
+   and plans before any new tense.
+2. **Build up, don't swap.** Inside a lesson each new item is attached to something known, and sentences grow: `pan`, `quiero pan`,
+   `quiero pan, por favor`, `no quiero pan`, `quiero comprar pan`, `quiero comprar pan, pero no tengo monedas`.
+3. **The player puts the Spanish together.** The main step is "How would you say…?": the strip gives the English and the player builds
+   the Spanish from parts they know; the Spanish shows only on help or after the turn. Repeat-after-me is kept for a sound or chunk the
+   first time it is met.
+4. **Don't try to remember: the game remembers.** No grammar block before a form is used; a note is one or two sentences, after the
+   player has said it. Every lesson opens with a warm-up of earlier sentences, recombined rather than copied, and older items keep
+   coming back inside the new material. The review steps and their spacing (D-game-6) stay for the gaps between lessons.
+5. **Few words, used often.** A core set of nouns comes back in every lesson: agua, pan, fruta, madera, moneda, and the places (tienda,
+   panadería, río, casa, campamento, pueblo). A lesson adds few new words, and each new word is a thing in the world the player handles.
+6. **The order serves the learner; the world adapts.** What a beginner needs comes first (greetings, a name, wants and needs, numbers,
+   places, people); the errands are chosen to need those words, not the other way round. Persons beyond yo and tú, gender agreement,
+   ser against estar and the tenses come late and light.
+7. **One meaning per transcript.** The recognizer gives no punctuation, so no expected line may hang on a comma («No, es una fruta» and
+   «No es una fruta» are one transcript). Split such a turn into two steps.
+
+### 3.2 The budget of a lesson
+
+Checked by Z05 for every lesson this series rewrites:
+
+| Measure | Lesson 1 | Lessons 2 and 3 | From lesson 4 |
+| --- | --- | --- | --- |
+| Steps | 12 to 16 | 12 to 18 | 12 to 20 |
+| New items for the player to say (a word, or a fixed chunk such as «otra vez, por favor») | at most 6 | at most 6 | at most 5 |
+| Share of steps where the player speaks (`repeat`, `answer`, `review`) | at least 40% | at least 55% | at least 60% |
+| Share of the player's words already said in earlier lessons | none | at least 40% | at least 60% |
+| Spine verbs said by the player | | at least 3 | at least 5, three different verbs |
+| Words in one English text | at most 45 | at most 45 | at most 45 |
+| Build steps (Spanish hidden until help) | at least 1 | at least 3 | at least 4 |
+
+### 3.3 The player's name
+
+- **Chosen at the start.** The New game page (D-game-37) gains a **Your name** field above the world name: 1 to 20 letters, spaces,
+  apostrophes or hyphens, trimmed; required (Start is refused while it is empty, with a short message). It is stored per world in the
+  save (`SaveGame` version 13; no migration, the game is unreleased). Load shows it in the world's detail line.
+- **Automation.** `--name <text>` sets it for a run that skips the title (`--no-title`, `--seed`, `--load`, `--world`, `--playtest`, a
+  scripted run); without the flag a skipped title uses a fixed default name (Z02 picks one the model knows, for example `Sam` or
+  `Ana`), so scripted runs and tests stay deterministic.
+- **In text.** The locale gains a `{player}` placeholder, filled wherever lesson text, a translation, a help line or the book shows
+  it. Luna's recorded audio never says the name (her lines are pre-rendered).
+- **In the lesson.** The phrase row `me-llamo-player` («Me llamo {player}.») is taken by an `answer` step at a prompt that allows
+  `ask_name` (a new constrained prompt `lesson-my-name`). The step credits `ask_name` said about yourself with any name, the chosen
+  one or another (a name is never wrong), and a bare `me llamo` (the name lost to `[unk]`). Its person check takes 1sg (`me llamo`), so
+  `te llamas` is a miss with the retry.
+- **To the recognizer.** With Z01's host phrases the game adds «me llamo {player}» and «soy {player}» to the grammar of the turns that
+  allow `ask_name`, so the heard line shows the name when the model knows it, and «me llamo «…»» when it does not.
+
+### 3.4 Lesson 1: «Hola» (`first-words`, the required introduction)
+
+The id stays `first-words` (code, tests and QA runs name it); the title becomes "Hola: your first words with Luna". It keeps
+`autoStart` and ends with the camp task. Fifteen steps; the player speaks in seven; six new chunks: «Hola», «Me llamo …», «Bien,
+gracias», «¿Qué tal?» (heard, then said), «Otra vez, por favor», «Adiós». Heard only: «¿Cómo te llamas?», «¡Mucho gusto!», «Necesitas
+madera y fruta».
+
+| # | Type | Luna says | The player says | The strip (English) |
+| --- | --- | --- | --- | --- |
+| 1 | explain | | | This is Luna, the guide. You learn by talking with her. Don't try to remember: she brings every phrase back. Enter goes on, H helps, K skips. |
+| 2 | model | ¡Hola! | | Luna waves: hello. |
+| 3 | repeat | | Hola. | Say hello back: Hola (OH-lah). The h is silent. |
+| 4 | model | Me llamo Luna. | | She tells you her name. Me llamo means "my name is". |
+| 5 | answer | ¿Cómo te llamas? | Me llamo {player}. | She asks your name. Tell her: "My name is {player}." (help shows the Spanish) |
+| 6 | model | ¡Mucho gusto! | | "Nice to meet you!" |
+| 7 | answer | ¿Qué tal? | Bien, gracias. | She asks how you are. Say: "Bien, gracias" (fine, thanks). |
+| 8 | repeat (build) | | ¿Qué tal? | Now ask her how she is, with her own words. |
+| 9 | model | Muy bien, gracias. | | She is fine too. |
+| 10 | model | (a natural longer line, said at normal speed) | | Luna says something longer. Did you catch it? |
+| 11 | repeat | | Otra vez, por favor. | Ask her to say it again: "Otra vez, por favor" (again, please). She repeats it. |
+| 12 | listen | Necesitas madera y fruta. | | What does the camp need? (three English options) |
+| 13 | explain | | | The camp, as now: the list top right, collect wood and fruit, make a torch at the workbench, set it on the fire ring. |
+| 14 | repeat (build) | | Hola, me llamo {player}. | In the village people will want to meet you. Say hello and your name in one go. |
+| 15 | answer | ¡Hasta luego! | Adiós. | She says see you later. Say goodbye: "Adiós" («Hasta luego» counts too). |
+
+Then the recap ("You can greet, say your name, say how you are and ask someone, ask for something again and say goodbye. Every one of
+them comes back."), the sixteenth step. Step 10's line is written by Z03 with the LLM pass; every Spanish line is A1 and passes the
+content gate. Step 14 joins a greeting and a name: the core reads «hola me llamo james» as `greet`, so the step credits it only when
+the name part is said too (the game already reads a greeting and its rest as two lines, `Greeting.cs`); a bare «Hola» gets the retry.
+
+### 3.5 Lesson 2: «¿Qué es esto?» (`first-class`, Luna's first class)
+
+The id stays `first-class` (`after: first-words`), offered when the player next talks to Luna. About 16 steps. New: «¿Qué es esto?»,
+«Es …» with madera, fruta and agua, «No sé», «sí» and «no», «quiero» with a noun, «y».
+
+1. Warm-up (review): «¿Qué tal?» → «Bien, gracias»; «¿Cómo te llamas?» → «Me llamo {player}».
+2. «¿Qué es esto?» (repeat), Luna holding a log → she answers «Es madera».
+3. She holds up fruit: «Mira.» → the player asks again → «Es una fruta.» (una: a).
+4. **The player names things** (build): she holds the log, «¿Qué es esto?» → «Es madera»; the fruit → «Es una fruta».
+5. Something the player has not met: «¿Qué es esto?» → «No sé» → «Es agua.»
+6. Yes and no: «¿Es agua?» (the water) → «Sí»; «¿Es madera?» (the fruit) → «No»; «¿Qué es?» → «Es una fruta» (two steps, principle 7).
+7. «Quiero»: «¿Quieres fruta?» → «Sí, quiero fruta» (the Spanish shown, the first time); «¿Quieres agua?» → «Sí, quiero agua, por
+   favor» (build); «¿Quieres madera?» → «No, gracias» (build).
+8. A thing given: «Toma.» → «Gracias» → «De nada» (heard).
+9. Build: «¿Qué quieres?» → «Quiero agua y fruta».
+10. Recap.
+
+### 3.6 Lesson 3: «Tengo y necesito» (new, `tengo-y-necesito`)
+
+Luna's second class (`after: first-class`); `personas` gains `after: tengo-y-necesito`. About 15 steps. New: «tengo», «necesito», «no»
+before a verb, «pero», asking «¿Tienes…?», «Más despacio, por favor».
+
+1. Warm-up (review): «¿Qué es esto?» → «Es madera»; «¿Quieres fruta?» → «Sí, quiero fruta, por favor».
+2. «Tengo agua.» (Luna shows her bottle) → «¿Tienes madera?» → «Sí, tengo madera» (build).
+3. «¿Tienes agua?» → «No, no tengo agua» (no before the verb).
+4. A build chain, one step each: «Tengo madera.» → «Tengo madera y fruta.» → «Tengo madera y fruta, pero no tengo agua.»
+5. «¿Qué necesitas?» → «Necesito agua»; «¿Necesitas madera?» → «No, tengo madera» (build).
+6. The player asks Luna: «¿Tienes agua?» → her longer answer («No, no tengo agua. Hay agua en el pueblo.») → «Más despacio, por favor» →
+   she says it slowly → a listen step on it (where the water is).
+7. Build: «Necesito agua, pero no tengo agua.» → recap: quiero, tengo, necesito, with no, y and pero.
+
+The verbs lists of lessons 2 and 3 name the forms the player says (querer 1sg; tener and necesitar 1sg and 2sg, the 2sg asked by the
+player), so the book shows them.
+
+### 3.7 Phase 2: the village (outline; Z06 specifies it)
+
+The village lessons keep their NPCs, places and orders; their content and order change to follow the spine. Proposed:
+
+| # | Lesson (id kept where it fits) | Teacher | New (at most 5) | The spine in use |
+| --- | --- | --- | --- | --- |
+| 4 | `en-la-tienda` (new) | the shopkeeper | an infinitive after quiero and necesito (comprar, comer, beber); ¿hay…?; ¿cuánto cuesta?; uno to cinco; «Mucho gusto» said | every first meeting asks the name (below); quiero, tengo, necesito, no, pero |
+| 5 | `el-pueblo` (re-cut) | the fisher | ¿dónde está…?; cerca and lejos; a la izquierda, a la derecha; voy a and a place; tengo que ir | quiero comprar, hay, the numbers |
+| 6 | `numeros-y-pan` (re-cut) | the baker | puedo and an infinitive; voy a and an infinitive (a plan); seis to diez | the oven order told with the whole spine |
+| 7 | `gente-del-pueblo` (re-cut) | the smith, the farmer | soy and es with a job; ¿qué haces?; the él and ella forms of the spine (quiere, tiene, necesita, puede, va a, tiene que) | names at each meeting |
+| 8 | `personas` (re-cut) | the villager, the shopkeeper | the nosotros forms of the spine; usted said | all |
+| 9 | `como-es` | the farmer | me gusta and me gustan, with a noun or an infinitive; adjectives | all |
+| 10 | `ayer` (from `ayer-y-manana` and `ayer-en-el-pueblo`) | the villager | the past, first on verbs the player already uses (fui, comí, compré, hice, tuve que) | every spine sentence moved to yesterday |
+| 11 | `ayer-en-el-pueblo` | the villager, the smith, the fisher | the past for él, ella, nosotros, ellos | all |
+| 12 | `manana-en-el-pueblo` | the baker | the one-word future (A2), against voy a | all |
+| 13 | `el-mercado` | the baker, the farmer, the shopkeeper | 11 to 20; más … que | all |
+| opt. | `en-la-panaderia` | the baker | the commands at the oven | all |
+
+`ayer-y-manana` is folded into lessons 5, 6 and 10. **Every first meeting asks your name:** each NPC's first conversation opens with
+«¡Hola! ¿Cómo te llamas?» and «¿Qué tal?», so «Me llamo {player}» and «Bien, gracias» come back with every new person (NPC data:
+the opening event and two lines a person). The later core gaps (object pronouns `lo quiero`, `¿cómo se dice…?`, `no es posible`) are
+core milestones that Z06 schedules if its lessons use them. Cognates (es posible, es normal, es importante), a quick win in these audio
+courses, are an option for Z06.
+
+### 3.8 The build step (game)
+
+A `repeat` step today shows its phrase's Spanish on the strip. A build step needs the English only. The lesson schema gains a step flag
+`build: true` on `repeat` and `answer` steps: the strip shows the step's English text and no Spanish until the player presses H (help)
+or has spoken (after the turn the strip shows the right Spanish, as today after a miss). The flag changes nothing else: grading,
+retries, fail-forward and the review spacing are as today. An `answer` step already shows only the NPC's line, so for it the flag
+matters only where the text would quote the answer.
+
+### 3.9 What a content milestone of this series does
+
+New phrase rows go to `content/PHRASES.md` (the source of truth) and `game/phrases.json` with the LLM pass (`llm-opus (provisional)`,
+D-game-12 step 3); new lines to `dialogue/dialogue.json` and pre-rendered speech in Luna's voice (`tools/Vocaterra.SpeechRender`,
+`scripts/prerender-speech.sh`); the English to `content/locale/en/lessons.json` and `phrases.json`; then the lint at the A1 ceiling,
+`scripts/rehash-bundle.sh`, the whole suite, and the end-to-end goldens re-recorded if they moved. Tests that pin a lesson's steps
+(`--lesson-run first-words`, the lesson book's tests) are updated, not deleted. Retired phrase rows stay in the sheet if another lesson
+or NPC still uses them; rows nothing uses are removed with their speech.
+
+## 4. Milestones
+
+| Id | Milestone | Needs | Size | Model | Status |
+| --- | --- | --- | --- | --- | --- |
+| Z01 | **Core (M102): the opening's Spanish.** (a) Naming without an article and in the negative: `es madera`, `es agua`, `esto es madera` read as `name_object` (not `ask_what`), `no es agua` read as a negated `name_object`; (b) `mucho gusto`, `encantado`, `encantada` read as a greeting, not `state_like`; (c) `soy <name>` read like `me llamo <name>`; (d) `¿y tú?` alone read as `ask_wellbeing`; (e) host phrases: a turn may add phrases to its answer set's constrained grammar (the player's name), documented in `docs/nlp/api.md`. Regression tests in the owning modules; goldens unchanged unless a reading improves | | M | Sonnet 5.5 high | planned |
+| Z02 | **Game: the player's name and the build step.** The name field on the New game page, `SaveGame` version 13, `--name`, the default for skipped titles, `{player}` in the locale text and the book, the prompt `lesson-my-name` and the step's crediting (3.3), a joined greeting step credited only with its rest (3.4, step 14); the `build` flag (3.8); schema, validator and tests | | M | Sonnet 5.5 medium | planned |
+| Z02b | **Game: the name to the recognizer.** Pass «me llamo {player}» and «soy {player}» as host phrases on turns that allow `ask_name` | Z01, Z02 | S | Haiku 5.5 | planned |
+| Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | planned |
+| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03 | L | Sonnet 5.5 high | planned |
+| Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | planned |
+| Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | | orchestrator | planned |
+| Z07+ | **Content: one village lesson per milestone**, as Z06 specifies, and the core milestones it schedules | Z06 | | | planned |
+
+Z01, Z02 and Z05 can run at once; Z02b after Z01 and Z02; Z03 after Z02b; Z04 after Z03 (content milestones touch the same bundle files,
+so they run one after another).
+
+## 5. Risks and open points
+
+- **Saves break** at version 13 (no migration, the game is unreleased).
+- **Names the model cannot hear** come back as `[unk]`; the step credits a bare `me llamo`. Check it with a recorded WAV of an English
+  name (the speech checklist) before Z03 is gated.
+- **Speech.** Every new Luna line is pre-rendered in her voice; a line the voice says badly is rewritten, not kept.
+- **Native review.** The new rows are `llm-opus (provisional)` until a Spanish speaker checks them, like every row before them.
+- **Phase 2 moves teaching, not the world.** The orders (fruit for Mar, the oven wood, the axe, the water for the plants) stay; which
+  lesson teaches their Spanish changes, and village-plan 3.5's "three times in every lesson" and its ladder are superseded for the
+  rewritten lessons.
+- **The old content.** Until a lesson is rewritten it stays as it is and passes its old gate; Z05 reports it but does not fail on it.
+
+## 6. The owner's decision
+
+D-game-38 (2026-11-30): the three statements of section 1. The orchestrator's choices within it, open to the owner's change: the spine
+of 3.1, the budgets of 3.2, the name rules of 3.3 (required, per world, any name credited), the lesson ids kept, «Mucho gusto» heard in
+lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to lesson 10).
+
+## 7. Progress
+
+| Date | What |
+| --- | --- |
+| 2026-11-30 | Review of the twelve lessons; plan written; D-game-38 recorded. |

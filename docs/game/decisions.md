@@ -38,6 +38,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-34 | A tall procedural world round hand-crafted regions (the B series, `docs/game/biomes-plan.md`) | decided (owner, 2026-11-15): an endless, streamed world, y −64 to 320, generated outside authored regions (biomes, great ranges, rivers, lakes and sea above; rock layers, caves, lava and iron, tin and copper ores below); the valley the first region, opened by a pass to the east; amends the prototype brief's LEAVE FOR LATER line, D-game-22's inward growth and the adaptation design's decision 15; takes over the settlement plan's phase 7; saves break (version 9); the pass opens once every lesson listed in `world.json` (all of today's) is complete, or at once with a cheat setting, and until then a rockfall closes it and the valley's edge stays a wall; no lesson uses the new land; nothing new can be gathered (no digging, no ore items or nouns); lava blocks the body and does no harm | nothing |
 | D-game-35 | Inventory and equipment (the I series, `docs/game/inventory-plan.md`) | decided (owner, 2026-11-15; building started the same day with I00; I01 waits for the owner's word): items move to data first (W12 taken over); a bag of the hotbar and 20 slots, a backpack slot whose bag (`el saco` 10, `la mochila` 20) adds slots; clothing, armour and cosmetic layers on head, body, legs and feet, three accessories and an off-hand; armour gives a rating for combat to come and reduces nothing yet; clothing's warmth against a temperature from the day, the weather and shelter, cold slows and never harms; every gear item craftable and buyable; gear drawn on the avatar; durability for gear and tools (W13 taken over); sort and trash; gear nouns above A2 join the world words; saves break; amends D-game-23 (c) | I00 to I10 |
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
+| D-game-38 | Lessons that build on each other, and the player's name (the Z series, `docs/game/curriculum-plan.md`) | decided (owner, 2026-11-30): the lessons are rebuilt round a small spine of useful phrases, verbs and nouns that build up and come back throughout, after Paul Noble's courses; the first lesson teaches core Spanish, «me llamo» among it; the player picks a name at the start; amends D-game-15, D-game-25 item 1 (the introduction's content), D-game-37 item 1 (the New game page gains the name) and village-plan 3.5 for the lessons it rewrites | Z01 to Z07 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1118,3 +1119,27 @@ graphics, controls) move out of the save into one global settings file, since th
 before any world exists (saves break, no migration: the game is unreleased); the Esc menu gains "Main menu"; a typed seed that is not a
 number is hashed to one, stably.
 
+## D-game-38: lessons that build on each other, and the player's name (decided, 2026-11-30)
+
+The owner read the twelve lessons on 2026-11-30 and said: "I think the first lesson is a bit too much, and doesnt teach core spanish. For
+example it doesnt teach how to say me llamo. The words we are showing to the player are not really logical considering they are jsut
+starting out." Shown the review (`docs/game/curriculum-plan.md` section 2: the first lesson built round the camp task, `me llamo`
+listen-only in every lesson, 79 lines said in the whole series and almost none said again), the owner answered: "We need to be inspired by
+someone like Paul Nobel's series. Where repition of useful verbs / phrases, nouns, etc, that build up and are repeated throughout. This
+is what we are missing currently." And: "For the me llamo, lets allow the player to pick a name at the beginning."
+
+1. **The lessons are rebuilt round a spine** of a few useful chunks (`me llamo`, `quiero`, `tengo`, `necesito`, `puedo`, `voy a`,
+   `tengo que`, with `no`, `y`, `pero`, `por favor`, `gracias`) and a small set of nouns, which every later lesson reuses and extends;
+   new verbs arrive as infinitives that slot into the spine; the player builds sentences from English rather than repeating them.
+2. **The first lesson teaches core Spanish:** hello, the player's own name, how are you and fine thanks, again please, goodbye, then
+   the camp task. The yes and no, ¿qué es esto?, no sé and más despacio of the old introduction move to Luna's two classes.
+3. **The player picks a name at the start,** on the New game page, and says it in the first lesson.
+
+**What it changes:** D-game-25 item 1 listed the introduction's phrases; they are now those of item 2 above. D-game-15's lesson content
+goes with it. D-game-37 item 1: the New game page gains the name. Village-plan 3.5 (each lesson in three times, the ladder) no longer
+holds for a lesson this series rewrites.
+
+The orchestrator's choices within it (the owner may overrule them): the spine and the per-lesson budgets of the plan's 3.1 and 3.2; the
+name required, kept per world in the save (version 13, no migration) and any name credited in the lesson; the lesson ids `first-words`
+and `first-class` kept; «Mucho gusto» heard in lesson 1 and said from lesson 4; the phase 2 order of the plan's 3.7, which moves the
+past to lesson 10 and folds `ayer-y-manana` into other lessons. Plan: `docs/game/curriculum-plan.md`, milestones Z01 to Z07.

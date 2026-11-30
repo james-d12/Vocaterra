@@ -684,6 +684,24 @@ generation options, terrain sliders included; saves are kept one folder per worl
 | Q05 | The title screen opens on every normal launch (the owner, 2026-11-28: the menu must appear when the game loads). Before this, any world flag, including the `--playtest` that `playtest.sh` passes, skipped the title. Now `--seed`, `--world` and `--terrain` fill in the New page, and only automation or `--no-title` skips the title | Q04 | S/M | Sonnet 5.5, medium | done 2026-11-28 (merge `5185770d`, gated: 14,392 passed, one unrelated FLAKY guide test; `--playtest`, `--seed 42` and a plain launch open the title); report `.claude/briefs/q05-report.md` |
 | Q06 | Settings tabs (the owner, 2026-11-28: "reorganise the settings into clear sections and put them under new tabs, so its easier to navigate"): the one long settings page (Esc menu and title) becomes a row of tabs, each a short page: Sound (the five volumes); Graphics (quality, field of view, blur, view effects; "Shaders and effects"; the restart notes at its foot); Distance (view distance, the far view's rows, worker threads); Interface (text size; mouse sensitivity, invert Y); Gameplay (needs; cheats); Testing (only where the testing section is shown today). Tab and Shift+Tab, a click, or Up from the first row then Left and Right switch tabs; `--settings-tab <id>`; no setting added, removed or renamed; the grouping approved by the owner on 2026-11-28 ("this is fine") | Q05 | M | Sonnet 5.5, medium | done 2026-11-28 (merge `5f99e384`, gated: 14,430 passed plus 23 timing tests, 0 failed, no flaky test): the six tabs as planned, Tab/Shift+Tab, click and tab-bar keys, the last tab remembered (`SettingsTabMemory`), `--settings-tab`; report `.claude/briefs/q06-report.md` |
 
+### 4.18 Lessons that build on each other (the Z series; owner, 2026-11-30, D-game-38)
+
+Branch `feature/lessons`, worktree `.claude/worktrees/lessons`, cut from `main` on 2026-11-30, commit prefix `Z<nn>:`. The owner found
+the first lesson too much and missing core Spanish (no «me llamo»), asked for lessons in the spirit of Paul Noble's courses, where useful
+verbs, phrases and nouns build up and come back throughout, and for the player to pick a name at the start. The review, the design, the
+budgets and each milestone's scope are in [the curriculum plan](curriculum-plan.md); the statuses below follow its section 7.
+
+| ID | What | Depends on | Size | Model | Status |
+| --- | --- | --- | --- | --- | --- |
+| Z01 | Core (M102): the opening's Spanish: `es madera`, `esto es madera`, `no es agua` as naming; `mucho gusto`, `encantado` as a greeting; `soy <name>`; `¿y tú?`; host phrases for the constrained grammar | | M | Sonnet 5.5, high | planned |
+| Z02 | The player's name (New game page, save version 13, `--name`, `{player}`, the prompt `lesson-my-name`) and the build step flag | | M | Sonnet 5.5, medium | planned |
+| Z02b | The name to the recognizer through Z01's host phrases | Z01, Z02 | S | Haiku 5.5 | planned |
+| Z03 | Content: lesson 1, «Hola» (the new `first-words`) | Z02b | L | Sonnet 5.5, high | planned |
+| Z04 | Content: Luna's two classes (`first-class` rewritten, `tengo-y-necesito` new, `personas` after it) | Z03 | L | Sonnet 5.5, high | planned |
+| Z05 | The recycling check: each lesson measured against the plan's budgets (section 3.2) | | S | Sonnet 5.5, medium | planned |
+| Z06 | Phase 2 specified, the village lessons re-cut round the spine, with the owner | Z04 | | orchestrator | planned |
+| Z07+ | Content: one village lesson per milestone, as Z06 specifies | Z06 | | | planned |
+
 ## 5. Findings log
 
 The findings log is in [findings.md](findings.md) (moved out on 2026-11-09; "section 5" in other documents means that file). Record a
