@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Voxel;
@@ -326,16 +327,17 @@ public sealed class BlockShapesTests
             total += Walk(grid);
         }
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var i = 0; i < 2000; i++)
+        // K10: a one-off runtime cost (tier-up, OSR) can still land in a window on a slow machine, so the smallest of up to six rounds is asserted to be 0.
+        var allocated = AllocationProbe.SmallestRound(() =>
         {
-            total += Walk(grid);
-        }
-
-        var after = GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < 2000; i++)
+            {
+                total += Walk(grid);
+            }
+        });
 
         Assert.True(total > 0);
-        Assert.Equal(0, after - before);
+        Assert.Equal(0, allocated);
     }
 
     private static int Walk(VoxelGrid grid)
