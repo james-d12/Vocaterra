@@ -1,0 +1,108 @@
+using Vocaterra.Game.Core.Language.Lessons;
+using Vocaterra.Game.Core.Language.Speech;
+using Vocaterra.Game.Core.Tests.TestSupport;
+using Xunit.Abstractions;
+
+namespace Vocaterra.Game.Core.Tests.Language.Lessons;
+
+/// <summary>The recycling check (Z05, curriculum-plan 2.2 and 3.2): each lesson the series has rewritten is held to the budget of its place.</summary>
+public sealed class LessonBudgetTests(ITestOutputHelper output)
+{
+    /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
+    private static readonly string[] RewrittenLessons = [];
+
+    [Fact]
+    public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()
+    {
+        var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases);
+        output.WriteLine(LessonMetrics.Table(rows));
+        var problems = rows
+            .Where(row => RewrittenLessons.Contains(row.Id, StringComparer.Ordinal))
+            .SelectMany(row => LessonBudget.For(row.Position).Violations(row).Select(v => row.Id + ": " + v))
+            .ToList();
+
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+        Assert.All(RewrittenLessons, id => Assert.Contains(rows, row => row.Id == id)); // a name that is no lesson is a typo
+    }
+
+    [Fact]
+    public void TheBuildColumnIsNotAvailableUntilTheLessonModelHasTheFlag()
+    {
+        // Z02 adds the build flag; when it does, BuildFlagAvailable turns true and this test is replaced by one that counts the flagged steps.
+        Assert.False(LessonMetrics.BuildFlagAvailable);
+        Assert.All(LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases), row => Assert.Null(row.BuildSteps));
+    }
+
+    [Fact]
+    public void TheMeasureIsExactOnASmallLessonBook()
+    {
+        var spanish = new Dictionary<string, string>
+        {
+            ["a"] = "Hola, me llamo {player}",
+            ["b"] = "¿Qué tal?",
+            ["c"] = "Quiero pan, por favor",
+            ["d"] = "Voy a comprar, tengo que ir",
+        };
+        var rows = LessonMetrics.Measure(
+            [
+                Lesson("one", Step("e", LessonStepType.Explain, "one two three four"), Step("r", LessonStepType.Repeat, "x", "a"), Step("s", LessonStepType.Answer, "x", "b"), Step("m", LessonStepType.Model, "one two")),
+                Lesson("two", Step("r", LessonStepType.Repeat, "x", "c"), Step("v", LessonStepType.Review, "x", "a", "b"), Step("e", LessonStepType.Explain, "")),
+                Lesson("three", Step("r", LessonStepType.Repeat, "x", "c"), Step("s", LessonStepType.Repeat, "x", "d")),
+            ],
+            id => spanish.GetValueOrDefault(id));
+
+        var one = rows[0];
+        Assert.Equal((4, 2, 2, 5, 3, 5, 0, 0, 4), (one.Steps, one.SpeakingSteps, one.PlayerLines, one.NewWordTypes, one.NewItems, one.WordTokens, one.ReusedTokens, one.SpineTokens, one.LongestText));
+        Assert.Equal(["Hola, me llamo {player}", "¿Qué tal?"], one.Lines);
+
+        var two = rows[1];
+        Assert.Equal((3, 2, 1, 4, 3, 9, 5, 1, 1), (two.Steps, two.SpeakingSteps, two.PlayerLines, two.NewWordTypes, two.NewItems, two.WordTokens, two.ReusedTokens, two.SpineTokens, two.SpineVerbs));
+        Assert.Equal(5.0 / 9, two.ReuseShare, 6);
+        Assert.Equal(2.0 / 3, two.SpeakingShare, 6);
+
+        var three = rows[2];
+        Assert.Equal((6, 4, 10, 4, 3, 3), (three.NewWordTypes, three.NewItems, three.WordTokens, three.ReusedTokens, three.SpineTokens, three.SpineVerbs));
+        Assert.Equal(Enumerable.Range(1, 3), rows.Select(r => r.Position));
+    }
+
+    [Fact]
+    public void ThePlansCountForFirstWordsIsReproducedFromTheBundle()
+    {
+        // Curriculum-plan 2.2: first-words says 9 lines with 13 new word types (before chunking) and reuses nothing.
+        var first = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases).Single(row => row.Id == "first-words");
+
+        Assert.Equal(9, first.PlayerLines);
+        Assert.Equal(13, first.NewWordTypes);
+        Assert.Equal(0, first.ReusedTokens);
+    }
+
+    [Fact]
+    public void TheBudgetsFollowTheTableOfThePlan()
+    {
+        Assert.Equal(new LessonBudget(12, 16, 6, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
+        Assert.Equal(LessonBudget.For(2), LessonBudget.For(3));
+        Assert.Equal(new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4), LessonBudget.For(4));
+        var bad = new LessonMeasure("x", 4, 10, 2, [], 2, 9, 9, 10, 1, 1, 1, 50, null);
+        Assert.Equal(7, LessonBudget.For(bad.Position).Violations(bad).Count);
+    }
+
+    private static LessonDefinition Lesson(string id, params LessonStep[] steps) => new(id, "guide", id, "", false, null, steps);
+
+    private static LessonStep Step(string id, LessonStepType type, string english, params string[] phrases) =>
+        new(
+            id,
+            type,
+            english,
+            null,
+            null,
+            null,
+            null,
+            type is LessonStepType.Repeat or LessonStepType.Answer ? phrases[0] : null,
+            null,
+            [],
+            0,
+            null,
+            [],
+            LessonStep.DefaultAttempts,
+            Candidates: type == LessonStepType.Review ? phrases.Select(p => new ReviewCandidate(p, "p", new SpeechLine("l", "guide", "t", default), "t")).ToList() : null);
+}
