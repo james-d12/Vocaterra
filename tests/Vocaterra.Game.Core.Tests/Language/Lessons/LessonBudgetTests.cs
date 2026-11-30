@@ -26,11 +26,18 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheBuildColumnIsNotAvailableUntilTheLessonModelHasTheFlag()
+    public void TheBuildColumnCountsTheBuildStepsOfALesson()
     {
-        // Z02 adds the build flag; when it does, BuildFlagAvailable turns true and this test is replaced by one that counts the flagged steps.
-        Assert.False(LessonMetrics.BuildFlagAvailable);
-        Assert.All(LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases), row => Assert.Null(row.BuildSteps));
+        // Z02b: the build flag is in the lesson model, so the column counts the steps with build: true (and the budget's minimum applies to them).
+        Assert.True(LessonMetrics.BuildFlagAvailable);
+        var spanish = new Dictionary<string, string> { ["a"] = "Hola, me llamo {player}", ["b"] = "¿Qué tal?" };
+        var built = Step("b1", LessonStepType.Repeat, "x", "a") with { Build = true };
+        var answered = Step("b2", LessonStepType.Answer, "x", "b") with { Build = true };
+        var plain = Step("p", LessonStepType.Repeat, "x", "a");
+        var rows = LessonMetrics.Measure([Lesson("built", built, answered, plain), Lesson("none", plain)], id => spanish.GetValueOrDefault(id));
+
+        Assert.Equal((2, 0), (rows[0].BuildSteps, rows[1].BuildSteps));
+        Assert.Equal(0, LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases).Count(row => row.BuildSteps is null));
     }
 
     [Fact]
