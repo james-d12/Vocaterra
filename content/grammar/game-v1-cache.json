@@ -223,6 +223,12 @@
       "matches": []
     },
     {
+      "key": "058f7cfc0d7315040e5c33ad1db70c745cc1274a32cd78190da8a0dfcb4f0d68",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto",
+      "matches": []
+    },
+    {
       "key": "05a7dfeb101c9f001ea34804385bbf01c89e2496bcfdf016dd771a03dbe84387",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella tiene madera",
@@ -1180,6 +1186,12 @@
       "matches": []
     },
     {
+      "key": "1995cfe7c0e5213484a7e1cd08f19e008bc725577cce0234ea5a2da27eec6783",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto, Luna",
+      "matches": []
+    },
+    {
       "key": "199a85e5bd8772a32f06492f38b19ea7d7f71a84df4de6c2b8aee412080fc97c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien, gracias. ¿Y tú?",
@@ -1451,6 +1463,12 @@
       "key": "1e06b0d595f9c66ce5802a7a24109e765c8f46a949219d89d1700e7155430caf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo nos vemos",
+      "matches": []
+    },
+    {
+      "key": "1e651633a380c260af5e23b0f9ccad1c2945331c0de6cba130847b0d4f85f84d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantada",
       "matches": []
     },
     {
@@ -2003,6 +2021,12 @@
       "key": "2ae4a282ec0ac97b333139aa89feada319c9f664f5ff66c5cb60b1d53c5ac46a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El campo es grande",
+      "matches": []
+    },
+    {
+      "key": "2b1b41f31d7a7cff172b7e7df76652f982312a0d03d3f7754cb2eb117ae2beb9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y usted",
       "matches": []
     },
     {
@@ -3080,6 +3104,12 @@
       "key": "41d333883b2291fdb6d3479ae71f27204ca710eeded0eb1d2e6950d36b8d5508",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da dos panes",
+      "matches": []
+    },
+    {
+      "key": "41eee42f118edb98d12e229b3edf7f08eb600cc4f35eeb6834958aa381d75242",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y tú",
       "matches": []
     },
     {
@@ -4427,6 +4457,12 @@
       "matches": []
     },
     {
+      "key": "5d2d22e6bba37ff26bdfcfc13eb7eb480e78616781e0a9fb187399adac2a42a8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy luz",
+      "matches": []
+    },
+    {
       "key": "5d3ede35bd262f7bdee41cb26bad5274041fd179aae5a57d7977aa5f9c4637db",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da fruta por favor",
@@ -5337,6 +5373,12 @@
       "matches": []
     },
     {
+      "key": "6e93fe9ca96a8d0d523b483fdf49df25c2fc927b38c2876d9cb235489c98ea85",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y tú?",
+      "matches": []
+    },
+    {
       "key": "6f24023986e675e034f585c2a83d608f6fdf09a2c7bb26011638c5410d7df37f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Va a hacer un hacha hoy",
@@ -6133,6 +6175,12 @@
       "key": "7c99a22b980e812c81e232201f5006cb03fff27cafd2fd11e4dd72742d762598",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Está lejos?",
+      "matches": []
+    },
+    {
+      "key": "7cc41ae0b88432459da31ee082dcfc0087aabb5718b8fdaa27f53b160a62ce1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es madera",
       "matches": []
     },
     {
@@ -7478,6 +7526,12 @@
       "matches": []
     },
     {
+      "key": "9adf760c0487f97d8820f8f92c55f6b4f12c82882ddd49bb28567cc16ce7659f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No es una fruta",
+      "matches": []
+    },
+    {
       "key": "9b35beb3f8389f739b72334064c4dc7a3def91ffdfaf991e7cfb36ac1333dd00",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola!",
@@ -8656,6 +8710,12 @@
       "matches": []
     },
     {
+      "key": "b0e5bb8d2253c4c5a9bf69e8428c79e6326c4b408b0f09df037ad35fa7364874",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es agua",
+      "matches": []
+    },
+    {
       "key": "b141e8069240ad8419b8750e3ac083ab3eb374183cddfdaebac116360fe73fa9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo bebiste agua",
@@ -9154,6 +9214,12 @@
       "matches": []
     },
     {
+      "key": "bc84845e4008831d99c0407dfd6ec2e520802efc54bee90caa790504ada983f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantado",
+      "matches": []
+    },
+    {
       "key": "bc9341541188a6e34881fdc40a5505e9c4ee241fe274db6415efac96218d48ed",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comer pan",
@@ -9569,6 +9635,12 @@
       "matches": []
     },
     {
+      "key": "c53f815ea2a0e998edc9af181ac4d2a47cfcbd641a43943303d3f6a9e4351544",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Eso es agua",
+      "matches": []
+    },
+    {
       "key": "c56b184c15d647c3161a85275140cce7366ce49d25ab648324dc29dde2653aa5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Piensa otra vez: ¿el o la?",
@@ -9685,6 +9757,12 @@
       "key": "c8163b5359acb00f6496353986d5942be17b86be59af9c541ccda0e34197001d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quero madera",
+      "matches": []
+    },
+    {
+      "key": "c843464246c5052d378e15d1ac1608db6d452ecce613ec8691f73be3704f5070",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Esto es madera",
       "matches": []
     },
     {
@@ -10718,6 +10796,12 @@
       "matches": []
     },
     {
+      "key": "dd3d258d646633c0b21ca634595be6fc5b6c777a46aa6b5b78275a2a77a90b01",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantado, Luna",
+      "matches": []
+    },
+    {
       "key": "dd4b044f5eb271cec817030522a18fda3c503d022e8e01ba6680f641271d14d6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Miro bien.",
@@ -11560,6 +11644,12 @@
       "key": "ec0cea4b27b50811f90c75af6ddbd304925d8a486583a7e6cafc49e0c432a038",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde hay un árbol",
+      "matches": []
+    },
+    {
+      "key": "ec1fc0fc28872cac53c08a4247ba81db31a7c2c5582d95b7debc3ba61c2417a0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo soy domingo",
       "matches": []
     },
     {

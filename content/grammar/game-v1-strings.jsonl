@@ -2487,7 +2487,9 @@
 {"id":"intents:ask_name.ex5","text":"cómo se llama él","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex6","text":"me llamo domingo","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex7","text":"me llamo luz","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex8","text":"cómo se llama ella","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex8","text":"soy luz","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex9","text":"yo soy domingo","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex10","text":"cómo se llama ella","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex0","text":"puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex1","text":"yo puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex2","text":"se puede pagar con fruta","kind":"learner","errors":[]}
@@ -2542,6 +2544,9 @@
 {"id":"intents:ask_wellbeing.ex9","text":"bien, ¿y tú?","kind":"learner","errors":[]}
 {"id":"intents:ask_wellbeing.ex10","text":"muy bien, gracias, ¿y usted?","kind":"learner","errors":[]}
 {"id":"intents:ask_wellbeing.ex11","text":"cómo estás usted","kind":"learner","errors":["conj.person"]}
+{"id":"intents:ask_wellbeing.ex12","text":"y tú","kind":"learner","errors":[]}
+{"id":"intents:ask_wellbeing.ex13","text":"¿y tú?","kind":"learner","errors":[]}
+{"id":"intents:ask_wellbeing.ex14","text":"y usted","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex0","text":"qué es esto","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex1","text":"qué es eso","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex2","text":"cómo se llama esto","kind":"learner","errors":[]}
@@ -2614,6 +2619,11 @@
 {"id":"intents:greet.ex5","text":"hola, Luna","kind":"learner","errors":[]}
 {"id":"intents:greet.ex6","text":"buenos día","kind":"learner","errors":["noun.number"]}
 {"id":"intents:greet.ex7","text":"hola amigo","kind":"learner","errors":[]}
+{"id":"intents:greet.ex8","text":"mucho gusto","kind":"learner","errors":[]}
+{"id":"intents:greet.ex9","text":"encantado","kind":"learner","errors":[]}
+{"id":"intents:greet.ex10","text":"encantada","kind":"learner","errors":[]}
+{"id":"intents:greet.ex11","text":"mucho gusto, Luna","kind":"learner","errors":[]}
+{"id":"intents:greet.ex12","text":"encantado, Luna","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex0","text":"aquí tienes la madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex1","text":"aquí tienes cinco bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex2","text":"sí, aquí tienes la madera","kind":"learner","errors":[]}
@@ -2645,11 +2655,17 @@
 {"id":"intents:name_object.ex3","text":"esto es una piedra","kind":"learner","errors":[]}
 {"id":"intents:name_object.ex4","text":"es una hierba","kind":"learner","errors":[]}
 {"id":"intents:name_object.ex5","text":"es la tierra","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex6","text":"es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex7","text":"domingo es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex8","text":"él es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex9","text":"es un herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex10","text":"es la herrero","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:name_object.ex6","text":"es madera","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex7","text":"es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex8","text":"esto es madera","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex9","text":"eso es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex10","text":"no es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex11","text":"no es una fruta","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex12","text":"es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex13","text":"domingo es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex14","text":"él es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex15","text":"es un herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex16","text":"es la herrero","kind":"learner","errors":["gender.agree"]}
 {"id":"intents:offer_item.ex0","text":"vendo tres bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex1","text":"te vendo tres bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex2","text":"vendo un bloque de madera","kind":"learner","errors":[]}
