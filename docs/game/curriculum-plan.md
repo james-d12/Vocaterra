@@ -80,6 +80,9 @@ Measured over the twelve lessons' `repeat` and `answer` steps (review steps asid
 | joining: `tengo madera pero no tengo agua`, `quiero madera para el fuego`, `quiero pan y agua`, `también quiero agua`, `quiero agua porque tengo sed` | |
 | the learner asking: `tienes pan`, `quieres fruta`; `es posible` (`describe`) | |
 
+**Since Z01 (core M102, 2026-11-30)** `es madera`, `es agua`, `esto es madera`, `mucho gusto`, `encantado`, `soy <name>` and a lone `¿y tú?` are read, and the game can add
+phrases to a turn's grammar (`hostPhrases`). `no es agua` reads as `es agua`: the core has no negation, so «No tengo agua» and «Tengo agua» are one reading until Z01b (M103).
+
 **The recognizer and names.** Speech goes through Vosk with a constrained grammar: each prompt's answer set gives a phrase list, and
 speech outside it comes back as `[unk]` (`GrammarBuilder`, `UtterancePipeline` line 307). The model knows most common names, English
 ones included (james, john, sarah, chloe, liam, mohammed, maría, josé), but not rarer ones (siobhan, aoife, priya, wojciech, zoë).
@@ -119,7 +122,7 @@ Checked by Z05 for every lesson this series rewrites:
 | Measure | Lesson 1 | Lessons 2 and 3 | From lesson 4 |
 | --- | --- | --- | --- |
 | Steps | 12 to 16 | 12 to 18 | 12 to 20 |
-| New items for the player to say (a word, or a fixed chunk such as «otra vez, por favor») | at most 6 | at most 6 | at most 5 |
+| New items for the player to say (a word, or a fixed chunk such as «otra vez» or «por favor», as Z05 counts them) | at most 8 | at most 6 | at most 5 |
 | Share of steps where the player speaks (`repeat`, `answer`, `review`) | at least 40% | at least 55% | at least 60% |
 | Share of the player's words already said in earlier lessons | none | at least 40% | at least 60% |
 | Spine verbs said by the player | | at least 3 | at least 5, three different verbs |
@@ -199,7 +202,8 @@ before a verb, «pero», asking «¿Tienes…?», «Más despacio, por favor».
 2. «Tengo agua.» (Luna shows her bottle) → «¿Tienes madera?» → «Sí, tengo madera» (build).
 3. «¿Tienes agua?» → «No, no tengo agua» (no before the verb).
 4. A build chain, one step each: «Tengo madera.» → «Tengo madera y fruta.» → «Tengo madera y fruta, pero no tengo agua.»
-5. «¿Qué necesitas?» → «Necesito agua»; «¿Necesitas madera?» → «No, tengo madera» (build).
+5. «¿Qué necesitas?» → «Necesito agua»; «¿Necesitas madera?» → «No, gracias. Tengo madera» (build; never «No, tengo madera», which is
+   one transcript with «No tengo madera», principle 7).
 6. The player asks Luna: «¿Tienes agua?» → her longer answer («No, no tengo agua. Hay agua en el pueblo.») → «Más despacio, por favor» →
    she says it slowly → a listen step on it (where the water is).
 7. Build: «Necesito agua, pero no tengo agua.» → recap: quiero, tengo, necesito, with no, y and pero.
@@ -252,16 +256,18 @@ or NPC still uses them; rows nothing uses are removed with their speech.
 
 | Id | Milestone | Needs | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| Z01 | **Core (M102): the opening's Spanish.** (a) Naming without an article and in the negative: `es madera`, `es agua`, `esto es madera` read as `name_object` (not `ask_what`), `no es agua` read as a negated `name_object`; (b) `mucho gusto`, `encantado`, `encantada` read as a greeting, not `state_like`; (c) `soy <name>` read like `me llamo <name>`; (d) `¿y tú?` alone read as `ask_wellbeing`; (e) host phrases: a turn may add phrases to its answer set's constrained grammar (the player's name), documented in `docs/nlp/api.md`. Regression tests in the owning modules; goldens unchanged unless a reading improves | | M | Sonnet 5.5 high | planned |
-| Z02 | **Game: the player's name and the build step.** The name field on the New game page, `SaveGame` version 13, `--name`, the default for skipped titles, `{player}` in the locale text and the book, the prompt `lesson-my-name` and the step's crediting (3.3), a joined greeting step credited only with its rest (3.4, step 14); the `build` flag (3.8); schema, validator and tests | | M | Sonnet 5.5 medium | planned |
-| Z02b | **Game: the name to the recognizer.** Pass «me llamo {player}» and «soy {player}» as host phrases on turns that allow `ask_name` | Z01, Z02 | S | Haiku 5.5 | planned |
+| Z01 | **Core (M102): the opening's Spanish.** (a) Naming without an article and in the negative: `es madera`, `es agua`, `esto es madera` read as `name_object` (not `ask_what`), `no es agua` read as a negated `name_object`; (b) `mucho gusto`, `encantado`, `encantada` read as a greeting, not `state_like`; (c) `soy <name>` read like `me llamo <name>`; (d) `¿y tú?` alone read as `ask_wellbeing`; (e) host phrases: a turn may add phrases to its answer set's constrained grammar (the player's name), documented in `docs/nlp/api.md`. Regression tests in the owning modules; goldens unchanged unless a reading improves | | M | Sonnet 5.5 high | done 2026-11-30 (`bdc034dd`) |
+| Z02 | **Game: the player's name and the build step.** The name field on the New game page, `SaveGame` version 13, `--name`, the default for skipped titles, `{player}` in the locale text and the book, the prompt `lesson-my-name` and the step's crediting (3.3), a joined greeting step credited only with its rest (3.4, step 14); the `build` flag (3.8); schema, validator and tests | | M | Sonnet 5.5 medium | done 2026-11-30 (`6d697b46`) |
+| Z02b | **Game: the name to the recognizer.** Pass «me llamo {player}» and «soy {player}» as host phrases on turns that allow `ask_name`; switch on Z05's build column | Z01, Z02 | S | Haiku 5.5 | planned |
+| Z01b | **Core (M103): negation in the verdict.** Found by Z01: the core ignores `no`, so a lesson cannot tell «Tengo agua» from «No tengo agua». The verdict says whether the main clause is negated; the spoken ambiguity («No, tengo madera») is read as negated and documented | Z01 | M | Sonnet 5.5 high | planned |
+| Z02c | **Game: negation in a lesson step.** A step credits a line only when its negation matches the phrase's (read by the core from the phrase's own Spanish) | Z01b | S | Haiku 5.5 | planned |
 | Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | planned |
-| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03 | L | Sonnet 5.5 high | planned |
-| Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | planned |
+| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | planned |
+| Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | done 2026-11-30 (`c3266015`) |
 | Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | | orchestrator | planned |
 | Z07+ | **Content: one village lesson per milestone**, as Z06 specifies, and the core milestones it schedules | Z06 | | | planned |
 
-Z01, Z02 and Z05 can run at once; Z02b after Z01 and Z02; Z03 after Z02b; Z04 after Z03 (content milestones touch the same bundle files,
+Z01, Z02 and Z05 can run at once; Z02b after Z01 and Z02; Z03 after Z01 and Z02 (beside Z02b and Z01b); Z02c after Z01b; Z04 after Z03 (content milestones touch the same bundle files,
 so they run one after another).
 
 ## 5. Risks and open points
@@ -289,3 +295,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | 2026-11-30 | Review of the twelve lessons; plan written; D-game-38 recorded. |
 | 2026-11-30 | Z01, Z02 and Z05 launched, each in its own worktree cut from `feature/lessons` at `7fb92037`. |
 | 2026-11-30 | Z05 gated and merged (`c3266015`, 14,435 passed): the metrics table in `--validate-content`, the budgets in `LessonBudgetTests` (no lesson held yet). Its build-step column reads n/a until Z02 lands; then `LessonMetrics.BuildFlagAvailable` becomes true and `Measure` counts `step.Build` (a follow-up for whoever merges Z02). |
+| 2026-11-30 | Z02 gated and merged (`6d697b46`, 14,545 passed): the name on the New game page, save version 13, `{player}`, the build flag. Z01 gated and merged (`bdc034dd`, 14,663 passed): the opening's readings and host phrases; it found that the core ignores negation, so Z01b (core M103) and Z02c join the plan before Z04, and lesson 1's new-item limit is 8 (Z05 counts «bien», «gracias», «otra vez» and «por favor» apart). |

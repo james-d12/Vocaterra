@@ -402,6 +402,18 @@ From play session 2 the tracker shows a second checklist, **Mi terreno** (`objec
 
 There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/villager.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
 
+## The player's name and build steps (Z02, D-game-38)
+
+A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the
+strip shows its English text and none of the phrase's Spanish, and the support card stays down; H shows the Spanish, and so does a turn
+that did not work. Grading, retries, fail-forward and review spacing are unchanged; an answer step still shows its NPC line. Because the
+card stays down, a build step's phrase use counts as unaided unless help is pressed. `{player}` in a locale string (lesson text,
+translation, help, retry, recap, objective) is the player's name. A phrase's Spanish in `phrases.json` may carry it too (`Me llamo
+{player}.`): the sheet holds it filled for the world's player (`GameData.ForPlayer`), the strip, book and summary show it filled, such a
+phrase is never recorded (`NamesPlayer`), and the core never sees the placeholder, since grading uses what the player said. The validator
+accepts `{player}` in any locale string. Lesson turns go through `Greeting.Rest` as NPC turns do, so a step whose phrase joins a greeting
+and a name («Hola, me llamo {player}.», intent `ask_name`) credits `hola me llamo ana` and gives a bare `hola` the retry.
+
 ## The recycling check (Z05, D-game-38)
 
 `LessonMetrics` (Vocaterra.Game.Core, beside the lesson book) measures each lesson in `game/lessons.json` order: steps; speaking steps

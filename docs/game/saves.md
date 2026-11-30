@@ -36,7 +36,14 @@ dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --lo
 dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --load /tmp/x01.save --screenshot /tmp/x01-migrated.png --frames 30
 ```
 
-## Format version 11 (the current one)
+## Format version 13 (the current one; Z02)
+
+Save version 13 adds `playerName`, the player's name (`PlayerNames`: 1 to 20 letters, spaces, apostrophes, hyphens). A save without a
+valid name is refused; the oldest readable version is now 13, and a version 12 save is refused like any older one, with no migration (the
+game is unreleased). `world.json` is schema 2 and adds `player`, so the Load list can show the name in each world's detail line; a world
+file of schema 1 is listed with its problem. A loaded world takes the name from the save.
+
+## Format version 11
 
 The current version is 11, and it is the only one read: a save of version 10 or older is refused with "The save is format version N; the oldest this game loads is 11 (it writes 11), and older saves are not migrated" (`SaveGame.Parse`; the
 game is unreleased, so there is no migration code, and the code that read versions 1 to 10 is gone). The fixture the tests read is `tests/Vocaterra.Game.Core.Tests/Fixtures/save-v11.json`: a scripted game's own output at Luna's lit fire (tick 4258), its items by name, its 30 slots, nothing worn and no wear, the biomes

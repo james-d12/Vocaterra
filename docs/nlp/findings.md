@@ -1533,3 +1533,14 @@ this file. What is still open is collected in [open-items](../open-items.md).
   a lexicon noun (accents ignored) right before an adjective that belongs to no noun is re-rolled (the same skip reason); the oracle is unchanged. Regression: `NameReadAsNounTests` (the analyser's
   reading of «laná doloroso les», the failing recipe, 3 000 draws of the pattern analysed clean). Plan row text proposed: "M101 done: seed `3gcdMpDLcrQ4` fixed in the realiser (a name that is a noun
   once its accents are ignored is re-rolled before a loose adjective)."
+- **M102, the opening's Spanish for the game's Z series (2026-11-30; game Z01, D-game-38).** Readings in `content/game-v1/intents/intents.json` and one engine element.
+  *Article-less naming:* an optional article before any noun made `ella es alta`, `él es médico` and `luz es alta` read as `name_object` (many adjectives also have a noun reading; 12 line
+  tests broke), so the article-less alternatives take a literal list of mass nouns (agua, madera, fruta, pan, piedra, tierra, hierba, arena, hielo, carbón, cobre, cuero, harina, tela,
+  hierro, sal, carne, leche, comida); the articled grammars still take any noun, and a mass noun missing from the list stays unknown until a lesson adds it. `esto es madera` no longer
+  reads as `ask_what`; `eso es grande` and `esto es bueno` still do (the keyword rule on `esto`/`eso`, which `y esto` needs; not changed). *Negation:* the core has no polarity: `no es agua`
+  reads as `name_object` with the `no` ignored, as `no tengo pan` reads as `state_have`; M103 adds it. *Names:* `[NAME:slot]` takes only a word with no reading or noun-only readings, so `soy
+  james` and `soy siobhan` read as `ask_name` while `soy alto` stays `describe`; `soy el herrero` is unchanged; `soy maría` reads as `ask_name` (a noun-only reading counts as a name). The fuzz
+  suite's pattern parser reads `[NAME]`; no oracle changed. *Greetings:* `mucho gusto`, `encantado`, `encantada` (and with a name) read as `greet`, so an NPC answers «Hola» to «mucho gusto»;
+  a `nice_to_meet` intent is a one-intent change if the game wants another answer. `encantada de conocerte` stays unknown (`conocerte` is not in the lexicon). `y tú` and `y usted` read as
+  `ask_wellbeing`, with the harmless side effect that `yo y tú` does too. *Host phrases:* the pipeline's entry points take extra phrases for a constrained recognition's grammar (normalised and
+  merged with the answer set's, ignored in Open mode, not in the replay record; the repair step's retry grammar is the answer set's only, so the host passes them again on a retry).

@@ -42,6 +42,13 @@ like `--terrain`; not a start flag).
 **The title on every launch (Q05).** The game opens on the title screen on every normal launch, including `scripts/playtest/playtest.sh` and any run with `--seed`, `--world`, `--terrain`, `--load`, `--save`, `--playtest`, `--dev`, `--no-autosave` or a settings flag.
 `--seed`, `--world` and `--terrain` fill in the first New game page, so Create makes the world they name. `--load <path>` opens the Load page. `--playtest` keeps its effects once a world starts: the mic check, the strict save, and the pre-check or recall check. Only automation skips the title: a scripted run (`--screenshot`, with its title script flags), `--session`, `--skip-to-session`, `--check`, `--pregen`, `--session-dir`, `--debug-crash-after`, and `--no-title`, which builds the world from the other flags and opens in it.
 
+**The player's name (Z02, D-game-38).** New game asks the name first: Start is refused while it is empty or invalid (1 to 20 letters
+of any script, spaces, apostrophes and hyphens; trimmed, inner spaces collapsed). `--name <text>` sets it for a run; a bad name is refused
+with a message. It fills `{player}` in the lessons' text and is kept in the world's `world.json` and save. A run that skips the title
+(`--no-title`, `--seed`, `--world`, `--playtest`, a scripted run) uses `Sam` without it. On the title it fills the New game page's Your
+name field. `--load` refuses it, since the save holds the name. `--title-player <text>` types a name in that field (an empty one pictures
+the refusal); a scripted title run starts with `Sam` there unless `--name` or `--title-player` says otherwise.
+
 ## The 3D world (S2 to S4)
 
 The prototype's world is the first-person voxel scene: it loads the world from the bundle (`content/game-v1/game/scene.json`, S13: generator
