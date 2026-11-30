@@ -32,7 +32,7 @@ public class LineGenderAndNumberTests
         { "villager-open", "la tienda es grande", "unknown", false, [] },
         { "villager-open", "estoy cansado", "unknown", false, [] },
         { "villager-open", "yo estoy bien", "state_wellbeing", true, [] }, // #35: the answer to ¿cómo estás?
-        { "villager-open", "esto es pan", "unknown", false, [] },
+        { "villager-open", "esto es pan", "name_object", true, [] }, // Z01: a mass noun needs no article
         { "villager-open", "esto de aquí es pan", "unknown", false, [] },
         { "villager-open", "él es alta", "unknown", false, ["gender.agree=alto"] },
         { "villager-open", "ella es bonito", "unknown", false, ["gender.agree=bonita"] },
@@ -73,7 +73,7 @@ public class LineGenderAndNumberTests
         { "farmer-open", "el león es grande", "describe", true, [] },
         { "villager-open", "estoy contento", "unknown", false, [] },
         { "villager-open", "mi casa es pequeña", "unknown", false, [] },
-        { "villager-open", "esto es agua", "unknown", false, [] },
+        { "villager-open", "esto es agua", "name_object", true, [] }, // Z01
         { "villager-open", "el resto de las manzanas son rojas", "unknown", false, [] },
         { "villager-open", "el pan de las niñas es bueno", "unknown", false, [] },
         { "villager-open", "las manzanas de luz son rojas", "unknown", false, [] },

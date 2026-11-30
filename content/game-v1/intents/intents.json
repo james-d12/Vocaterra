@@ -8,7 +8,8 @@
         "hola [NOUN]?",
         "(buenos|buenas) (día|días|tardes|noches)",
         "buen día",
-        "buenas"
+        "buenas",
+        "(mucho gusto|encantado|encantada) [WORD]?"
       ],
       "keywordRules": [
         { "lemmas": ["hola"], "requiresSlots": [] }
@@ -21,7 +22,12 @@
         {"text": "buen día", "errors": [], "prompt": "villager-open"},
         {"text": "hola, Luna", "errors": [], "prompt": "villager-open"},
         {"text": "buenos día", "errors": ["noun.number"], "prompt": "villager-open"},
-        "hola amigo"
+        "hola amigo",
+        {"text": "mucho gusto", "errors": [], "prompt": "villager-open"},
+        {"text": "encantado", "errors": [], "prompt": "villager-open"},
+        {"text": "encantada", "errors": [], "prompt": "villager-open"},
+        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"},
+        {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"}
       ]
     },
     {
@@ -30,7 +36,8 @@
       "slotGrammars": [
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? (cómo|como) (estás|está|están|estáis) (tú|usted|ustedes|vosotros|vosotras)?",
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? qué tal",
-        "(muy)? bien (gracias)? y (tú|usted)"
+        "(muy)? bien (gracias)? y (tú|usted)",
+        "y (tú|usted)"
       ],
       "keywordRules": [],
       "examples": [
@@ -45,7 +52,10 @@
         {"text": "buenas tardes, ¿qué tal?", "errors": [], "prompt": "stall-need"},
         {"text": "bien, ¿y tú?", "errors": [], "prompt": "stall-need"},
         {"text": "muy bien, gracias, ¿y usted?", "errors": [], "prompt": "baker-open"},
-        {"text": "cómo estás usted", "errors": ["conj.person"], "prompt": "villager-open"}
+        {"text": "cómo estás usted", "errors": ["conj.person"], "prompt": "villager-open"},
+        {"text": "y tú", "errors": [], "prompt": "villager-open"},
+        {"text": "¿y tú?", "errors": [], "prompt": "baker-open"},
+        {"text": "y usted", "errors": [], "prompt": "smith-open"}
       ]
     },
     {
@@ -350,9 +360,11 @@
       "intentId": "name_object",
       "requiredSlots": ["object"],
       "slotGrammars": [
-        "[VERB:ser] [ART] [NOUN:object]",
-        "(eso|esto) [VERB:ser] [ART] [NOUN:object]",
-        "(domingo|luz|mar|león) [VERB:ser] [ART] [NOUN:object]"
+        "(no)? [VERB:ser] [ART] [NOUN:object]",
+        "(no)? [VERB:ser] (agua|madera|fruta|pan|piedra|tierra|hierba|arena|hielo|carbón|cobre|cuero|harina|tela|hierro|sal|carne|leche|comida):object",
+        "(no)? (eso|esto) [VERB:ser] [ART] [NOUN:object]",
+        "(no)? (eso|esto) [VERB:ser] (agua|madera|fruta|pan|piedra|tierra|hierba|arena|hielo|carbón|cobre|cuero|harina|tela|hierro|sal|carne|leche|comida):object",
+        "(no)? (domingo|luz|mar|león) [VERB:ser] [ART] [NOUN:object]"
       ],
       "examples": [
         "es un árbol",
@@ -361,6 +373,12 @@
         "esto es una piedra",
         "es una hierba",
         "es la tierra",
+        "es madera",
+        "es agua",
+        "esto es madera",
+        "eso es agua",
+        "no es agua",
+        "no es una fruta",
         {"text": "es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "domingo es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "él es el herrero", "errors": [], "prompt": "lesson-who"},
@@ -958,7 +976,8 @@
       "slotGrammars": [
         "cómo te [VERB:llamar] (tú)?",
         "cómo se [VERB:llamar] (usted|él|ella)",
-        "me [VERB:llamar] [WORD:name]"
+        "me [VERB:llamar] [WORD:name]",
+        "soy [NAME:name]"
       ],
       "keywordRules": [
         { "lemmas": ["llamar"], "requiresSlots": [] }
@@ -975,6 +994,8 @@
         "cómo se llama él",
         {"text": "me llamo domingo", "errors": [], "prompt": "farmer-open"},
         {"text": "me llamo luz", "errors": [], "prompt": "smith-open"},
+        {"text": "soy luz", "errors": [], "prompt": "smith-open"},
+        {"text": "yo soy domingo", "errors": [], "prompt": "farmer-open"},
         "cómo se llama ella"
       ]
     },
