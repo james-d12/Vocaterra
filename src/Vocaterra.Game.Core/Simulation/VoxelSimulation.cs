@@ -94,6 +94,12 @@ public sealed partial class VoxelSimulation
     /// </summary>
     public bool BreakAll { get; set; }
 
+    /// <summary>
+    /// Whether the craft-anything cheat is on (J01, D-game-40): a <see cref="VoxelCommandKind.Give"/> puts an item in the bag free; while it is off the command is refused and nothing changes.
+    /// A host setting like <see cref="BreakAll"/>: not state, not in the digest; a simulation nobody sets refuses every give.
+    /// </summary>
+    public bool CraftAnything { get; set; }
+
     /// <summary>Whether the break-all cheat breaks blocks of kind <paramref name="id"/>: every block but air, the liquids (water, lava), undergrowth and bedrock (<see cref="BlockDefinition.Indestructible"/>: the floor of the world stays).</summary>
     /// <param name="id">The block kind.</param>
     public static bool BreaksUnderCheat(BlockId id)
@@ -249,6 +255,9 @@ public sealed partial class VoxelSimulation
                 case VoxelCommandKind.SlotMove:
                     ApplySlotMove(commands[i]);
                     break;
+                case VoxelCommandKind.Give:
+                    _ = Give((ItemId)commands[i].A, commands[i].B);
+                    break;
                 default:
                     break;
             }
@@ -280,6 +289,30 @@ public sealed partial class VoxelSimulation
     /// </summary>
     /// <returns>How many did not fit.</returns>
     public int GrantItems(ItemId item, int count) => Inventory.Add(item, count);
+
+    /// <summary>
+    /// The craft-anything give (J01; the same as a <see cref="VoxelCommandKind.Give"/> in a tick): puts up to <paramref name="count"/> of <paramref name="item"/> in the bag free, no ingredients and no station, and
+    /// drops what does not fit. Refused, with nothing changed, while <see cref="CraftAnything"/> is off, for an item the catalogue does not have and for a count that is not positive. What goes in raises
+    /// <see cref="SimulationEventKind.ItemPickedUp"/> (the item and how many), as a gathered drop does, so the session log, the sound and the HUD see it; nothing raises when nothing fits.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <param name="count">How many are asked for.</param>
+    /// <returns>How many went in.</returns>
+    public int Give(ItemId item, int count)
+    {
+        if (!CraftAnything || count <= 0 || Inventory.Items.Find(item) is null)
+        {
+            return 0;
+        }
+
+        var given = count - Inventory.Add(item, count);
+        if (given > 0)
+        {
+            _events.Add(new SimulationEvent(SimulationEventKind.ItemPickedUp, Tick, Detail: (int)item, Amount: given));
+        }
+
+        return given;
+    }
 
     /// <summary>
     /// Takes items from the player outside the command stream, all of them or none: an NPC's purchase or order (village-plan V03). A host action like

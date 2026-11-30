@@ -8,6 +8,7 @@ using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Crafting;
+using Vocaterra.Game.Core.Items.Creative;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
@@ -47,6 +48,7 @@ using Vocaterra.Game.Startup;
 using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Common;
 using Vocaterra.Game.UI.Crafting;
+using Vocaterra.Game.UI.Creative;
 using Vocaterra.Game.UI.Dialogue;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
@@ -168,6 +170,8 @@ public sealed class VoxelGame : IDisposable
     private readonly CraftingScreen _crafting = new();
     private readonly InventoryPanel _inventoryPanel;
     private readonly CraftingPanel _craftingPanel;
+    private readonly CreativeScreen _creative;
+    private readonly CreativePanel _creativePanel;
     private readonly StationScreen _station = new();
     private readonly StationPanel _stationPanel;
     private int _loadingFrames;
@@ -238,6 +242,7 @@ public sealed class VoxelGame : IDisposable
         _sim = session.Simulation;
         ApplyFly(); // the fly cheat and its speed (the settings' Cheats group)
         _sim.BreakAll = _settings.BreakAll; // the break-all cheat: the gather button breaks any block but bedrock and the liquids
+        _sim.CraftAnything = _settings.CraftAnything; // the craft-anything cheat (J01): the simulation refuses a give while it is off
         HoldTheClock(options);
         (_sound, _soundOutput, _soundLog) = SoundBootstrap.Create(options, session, _settings.Volumes, layout, scene.Places);
         _isSolid = (x, y, z) => _sim.Grid.IsSolid(x, y, z);
@@ -359,6 +364,20 @@ public sealed class VoxelGame : IDisposable
                 var layout = CraftingLayoutNow(session);
                 return (layout.MaxScroll, layout.VisibleRows);
             });
+        _creative = new CreativeScreen(new CreativeCatalogue(session.Data.Items, session.Nouns, session.Locale.NounSupport));
+        _creativePanel = new CreativePanel(
+            _creative,
+            _sound,
+            () => _sim.CraftAnything,
+            OtherScreenOpenForCreative,
+            item => _sim.Inventory.CanAdd(item, 1),
+            (x, y) => CreativeLayoutNow().CellAt(x, y),
+            () =>
+            {
+                var layout = CreativeLayoutNow();
+                return (layout.MaxScroll, layout.VisibleRows);
+            },
+            _swallow);
         _stationPanel = new StationPanel(
             _station,
             session,
@@ -485,7 +504,8 @@ public sealed class VoxelGame : IDisposable
                     }
                 }),
             ],
-            _inventoryPanel);
+            _inventoryPanel,
+            _creativePanel);
         _turns = new TurnPresenter(_pump, _sound, voice, _dialogue, _micCheck, Console.WriteLine);
 
         _host.Window.Title = _playtest ? $"Vocaterra playtest (seed {options.Seed})" : $"Vocaterra 3D (seed {options.Seed})";
@@ -515,10 +535,10 @@ public sealed class VoxelGame : IDisposable
             _saves,
             new PlaytestHooks(() => _scenario?.Index ?? 0, index => _scenario?.SkipTo(index), ClosePanels, DrainForSave),
             Console.WriteLine);
-        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript);
+        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript);
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _stationPanel],
-            [_menu, _checks, _micScreen, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _stationPanel]);
+            [_menu, _micScreen, _checks, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
         var openBook = new DelegateCommand(_bookScreen.Open); // J and the book item (S20)
         _worldInput = new WorldInput(_sim, _look, _live, openBook, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
@@ -539,6 +559,7 @@ public sealed class VoxelGame : IDisposable
             NextTip: new DelegateCommand(() => _session.Tips.Dismiss()),
             OpenBook: openBook,
             OpenCrafting: new DelegateCommand(_craftingPanel.Open),
+            OpenCraftAnything: new DelegateCommand(() => _creativePanel.Open()),
             OpenStation: new DelegateCommand(OpenStationAimed),
             OpenInventory: new DelegateCommand(_inventoryPanel.Open),
             OpenMenu: new DelegateCommand(() =>
@@ -556,7 +577,7 @@ public sealed class VoxelGame : IDisposable
             DrinkByHand: new DelegateCommand(() => _session.DrinkByHand()),
             TakeBelongings: new DelegateCommand(() => _session.TakeBelongings()));
         _globalKeys = KeyBindings.Global(commands, options.Playtest);
-        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, AimedAtWorkbench, () => CardOffersSleep, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation);
+        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, AimedAtWorkbench, () => CardOffersSleep, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation, () => _sim.CraftAnything);
         // The session log (S11) is opened first, so the battery's start is in it; the battery's plan is the bundle's items in the seeded order of its kind.
         (_sessionDirectory, _log, _autosave) = SessionStart.Open(options, session, _micCheck is not null, _toasts, _playtestFlow, _saves, OnAppliedTurn, Console.WriteLine);
         if (options.Check is { } battery)
@@ -600,6 +621,35 @@ public sealed class VoxelGame : IDisposable
     private CraftingLayout CraftingLayoutNow(VoxelSession session) =>
         new(_canvas.Width, _canvas.Height, CraftingScreen.Rows(session.Simulation, session.Recipes).Count, _crafting.Scroll);
 
+    // The craft-anything screen's layout for the canvas and the matches as they are now, at the screen's scroll (the click and the keys use it, the layer draws the same).
+    private CreativeLayout CreativeLayoutNow() => new(_canvas.Width, _canvas.Height, _creative.Matches.Count, _creative.Scroll);
+
+    // The craft-anything screen does not open over the book, the inventory, the crafting or station panel, the dialogue, the menu, a check or the report (J01).
+    private bool OtherScreenOpenForCreative() => (_screens.Top is { } top && !ReferenceEquals(top, _creativePanel)) || _dialogue.IsOpen || _report.IsOpen;
+
+    // --craft-anything-open [query] (J01): opens the screen for a picture, or says why it did not.
+    private void OpenCreativeFromScript()
+    {
+        if (!_sim.CraftAnything)
+        {
+            Console.WriteLine("craft-anything-open: the Craft anything cheat is off. Turn it on in the Gameplay tab, or set craftAnythingCheat to true in the settings file (--settings-file), and run again.");
+            return;
+        }
+
+        if (!_creativePanel.Open(_options.CraftAnythingQuery))
+        {
+            Console.WriteLine("craft-anything-open: another panel is open, so the screen did not open.");
+            return;
+        }
+
+        if (_options.CraftAnythingHover is { } hover)
+        {
+            _creative.Pinned = ScriptItemNames.Resolve(_session.Nouns, _session.Data.Items, hover);
+        }
+
+        Console.WriteLine($"craft-anything: open, query '{_creative.Query.Text}', {_creative.Matches.Count} of {_creative.Catalogue.All.Count} items");
+    }
+
     private void ClosePanels()
     {
         if (_dialogue.IsOpen)
@@ -620,6 +670,11 @@ public sealed class VoxelGame : IDisposable
         if (_crafting.IsOpen)
         {
             _craftingPanel.Close();
+        }
+
+        if (_creative.IsOpen)
+        {
+            _creativePanel.Close();
         }
 
         if (_station.IsOpen)
@@ -647,6 +702,7 @@ public sealed class VoxelGame : IDisposable
         pauses |= _bookScreen.IsOpen ? PlayPause.Book : PlayPause.None;
         pauses |= _inventoryPanel.IsOpen ? PlayPause.Inventory : PlayPause.None;
         pauses |= _craftingPanel.IsOpen ? PlayPause.Crafting : PlayPause.None;
+        pauses |= _creative.IsOpen ? PlayPause.CraftAnything : PlayPause.None;
         pauses |= _stationPanel.IsOpen ? PlayPause.Station : PlayPause.None;
         pauses |= _report.Paused ? PlayPause.Report : PlayPause.None;
         pauses |= _menu.IsOpen || _micScreen.IsOpen ? PlayPause.Menu : PlayPause.None;
@@ -711,6 +767,7 @@ public sealed class VoxelGame : IDisposable
         Toasts = _toasts,
         Inventory = _inventory,
         Crafting = _crafting,
+        Creative = _creative,
         Station = _stationPanel,
         Voxel = _sim,
         Camera3D = _camera.Camera,
@@ -1078,6 +1135,11 @@ public sealed class VoxelGame : IDisposable
             _craftingPanel.Click(input); // a row asks for one craft in the next tick
         }
 
+        if (IsActive && _creative.IsOpen && input.LeftClicked)
+        {
+            _creativePanel.Click(input); // a cell gives one of its item (Shift: a full stack) in the next tick (J01)
+        }
+
         if (IsActive && _inventory.IsOpen && (input.LeftClicked || input.RightClicked))
         {
             _inventoryPanel.Click(input); // a bag cell, the sort button or the trash cell: left, right or shift-click (I02)
@@ -1242,6 +1304,15 @@ public sealed class VoxelGame : IDisposable
             case SettingId.BreakAll:
                 _sim.BreakAll = _settings.BreakAll;
                 Console.WriteLine($"break all: {(_settings.BreakAll ? "on" : "off")}");
+                break;
+            case SettingId.CraftAnything:
+                _sim.CraftAnything = _settings.CraftAnything;
+                if (!_settings.CraftAnything && _creative.IsOpen)
+                {
+                    _creativePanel.Close();
+                }
+
+                Console.WriteLine($"craft anything: {(_settings.CraftAnything ? "on" : "off")}");
                 break;
             default:
                 Console.WriteLine($"setting {id}: {_settings.Get(id)}"); // the mouse and the field of view are read each frame
@@ -1507,6 +1578,12 @@ public sealed class VoxelGame : IDisposable
         if (_station.IsOpen && _stationPanel.Talk is { IsTyping: true } talk)
         {
             talk.Type(args.Character, InputDevices.AltHeld()); // the station's text box (W08)
+            return;
+        }
+
+        if (_creative.IsOpen)
+        {
+            _creativePanel.Type(args.Character); // the craft-anything screen's search box (J01)
             return;
         }
 

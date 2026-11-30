@@ -37,7 +37,8 @@ public sealed class KeyBindings
     /// <param name="aimedAtWater">Whether the crosshair is on water within reach (N02): E drinks by hand, before the inventory; none when <see langword="null"/>.</param>
     /// <param name="aimedAtChest">Whether the crosshair is on the belongings chest within reach (N04): E takes back what the bag can hold, before the inventory; none when <see langword="null"/>.</param>
     /// <param name="atStation">Whether the crosshair is on a cell of a station's prop within reach (W07, the oven): E opens the station, after an NPC and before the workbench; none when <see langword="null"/>.</param>
-    public static KeyBindings World(GameCommands commands, Func<bool> aimedAtNpc, Func<bool> tipShown, Func<bool> atWorkbench, Func<bool>? cardOffersSleep = null, Func<bool>? placeOffersSleep = null, Func<bool>? aimedAtWater = null, Func<bool>? aimedAtChest = null, Func<bool>? atStation = null)
+    /// <param name="craftAnythingOn">Whether the craft-anything cheat is on (J01): G opens the item browser only then, so with the cheat off G does nothing; none when <see langword="null"/>.</param>
+    public static KeyBindings World(GameCommands commands, Func<bool> aimedAtNpc, Func<bool> tipShown, Func<bool> atWorkbench, Func<bool>? cardOffersSleep = null, Func<bool>? placeOffersSleep = null, Func<bool>? aimedAtWater = null, Func<bool>? aimedAtChest = null, Func<bool>? atStation = null, Func<bool>? craftAnythingOn = null)
     {
         ArgumentNullException.ThrowIfNull(commands);
         var bindings = new List<KeyBinding>
@@ -57,6 +58,11 @@ public sealed class KeyBindings
             new(InputKeys.Of("book"), commands.OpenBook),
             new(InputKeys.Of("crafting"), commands.OpenCrafting),
         ]);
+        if (commands.OpenCraftAnything is { } craftAnything && craftAnythingOn is not null)
+        {
+            bindings.Add(new(InputKeys.Of("craftAnything"), craftAnything, craftAnythingOn)); // J01: G, only while the cheat is on
+        }
+
         if (commands.OpenStation is { } station && atStation is not null)
         {
             bindings.Add(new(InputKeys.Of("talk"), station, atStation)); // W07: at a station's prop it opens the station, after an NPC and before the workbench

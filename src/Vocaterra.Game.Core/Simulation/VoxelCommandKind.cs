@@ -58,4 +58,10 @@ public enum VoxelCommandKind
     /// <c>game/equipment.json</c> order). B and C are ignored by sort and return. A press; a refused move changes nothing and raises <see cref="Event.SimulationEventKind.MoveRefused"/>.
     /// </summary>
     SlotMove = 11,
+
+    /// <summary>
+    /// The craft-anything give (J01): <see cref="VoxelCommand.A"/> is the item's <see cref="Items.ItemId"/> and <see cref="VoxelCommand.B"/> how many. A press, applied with the placing and the crafting; refused with no change while
+    /// <see cref="VoxelSimulation.CraftAnything"/> is off, otherwise what fits goes in the bag free and raises <see cref="Event.SimulationEventKind.ItemPickedUp"/>.
+    /// </summary>
+    Give = 12,
 }

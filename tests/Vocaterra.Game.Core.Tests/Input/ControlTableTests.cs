@@ -38,6 +38,35 @@ public sealed class ControlTableTests
     }
 
     [Fact]
+    public void Given_TheTable_When_CraftAnythingIsRead_Then_ItIsOnGAndNoOtherControlOfItsGroupIs()
+    {
+        var entry = ControlTable.Entry("craftAnything");
+
+        Assert.Equal([GameKey.G], entry.Keys);
+        Assert.Equal(GameKey.G, InputKeys.Of("craftAnything"));
+        Assert.DoesNotContain(ControlTable.All.Where(e => e.Group == entry.Group && e.Id != entry.Id), static e => e.Keys.Contains(GameKey.G));
+        Assert.DoesNotContain(ControlTable.All.Where(e => e.Id != entry.Id), static e => e.Keys.Contains(GameKey.G)); // G is free in every group
+    }
+
+    [Fact]
+    public void Given_TheWorldsBindings_When_GIsPressed_Then_TheBrowserOpensOnlyWhileTheCheatIsOn()
+    {
+        var ran = new List<string>();
+        IGameCommand Named(string name) => new DelegateCommand(() => ran.Add(name));
+        var commands = new GameCommands(Named("ToggleView"), Named("Save"), Named("CycleTextSize"), Named("EndPlaytest"), Named("ToggleDebug"), Named("Listen"), Named("TypeTo"), Named("TalkTo"),
+            Named("NextTip"), Named("OpenBook"), Named("OpenCrafting"), Named("OpenInventory"), Named("OpenMenu"), OpenCraftAnything: Named("OpenCraftAnything"));
+        var cheat = false;
+
+        var off = KeyBindings.World(commands, static () => false, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
+        cheat = true;
+        var on = KeyBindings.World(commands, static () => false, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
+
+        Assert.False(off);
+        Assert.True(on);
+        Assert.Equal(["OpenCraftAnything"], ran);
+    }
+
+    [Fact]
     public void Given_TheKeypad_When_ADigitIsMapped_Then_ItGivesTheKeypadDigit()
     {
         Assert.Equal(GameKey.NumPad2, ControlTable.PadOf(GameKey.D2));

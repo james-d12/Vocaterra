@@ -5,7 +5,7 @@ namespace Vocaterra.Game.Core.Menu;
 
 /// <summary>
 /// The player's settings as the game holds them while it runs (the menu issue): the four volumes, the graphics quality, the text size, the underwater blur, the needs' view effects,
-/// the mouse sensitivity and Invert Y, the field of view, the draw distance, the drive rate, the relaxed needs and the cheats (the pass, flying and its speed, breaking every block). The menu changes them through <see cref="Set"/>, which limits a value to its range and
+/// the mouse sensitivity and Invert Y, the field of view, the draw distance, the drive rate, the relaxed needs and the cheats (the pass, flying and its speed, breaking every block, craft anything). The menu changes them through <see cref="Set"/>, which limits a value to its range and
 /// its steps (<see cref="Spec"/>), and <see cref="Changed"/> tells the front-end to apply the one that moved (the mixer, the canvas, the camera). They are kept in the save's settings
 /// (<see cref="ToSave"/>, <see cref="FromSave"/>); a launch option wins over the save for the run (<see cref="LaunchSettings"/>). Nothing here reaches the simulation but the drive rate
 /// and the relaxed needs, which the session already has as its settings (N05, N09).
@@ -53,6 +53,7 @@ public sealed class PlayerSettings
         new(SettingId.FarLight, SettingKind.Toggle, 0, 1, 1, 1, "settingsFarLight", ChoiceKeys: OnOff),
         new(SettingId.Msaa, SettingKind.Choice, 0, 3, 1, 2, "settingsMsaa", ChoiceKeys: ["settingsOff", "msaa2", "msaa4", "msaa8"]),
         new(SettingId.Font, SettingKind.Choice, 0, 2, 1, 0, "settingsFont", ChoiceKeys: ["fontLexend", "fontAtkinson", "fontPixel"]),
+        new(SettingId.CraftAnything, SettingKind.Toggle, 0, 1, 1, 0, "settingsCraftAnything", ChoiceKeys: OnOff),
     ];
 
     private readonly int[] _values;
@@ -134,6 +135,9 @@ public sealed class PlayerSettings
 
     /// <summary>Whether the break-all cheat is on: the gather button breaks any block but bedrock and the liquids.</summary>
     public bool BreakAll => Get(SettingId.BreakAll) == 1;
+
+    /// <summary>Whether the craft-anything cheat is on: G opens the item browser and a click gives the item free (J01).</summary>
+    public bool CraftAnything => Get(SettingId.CraftAnything) == 1;
 
     /// <summary>The decorative grass's density, 0 (none) to 1 (every grass column in the lushest biome).</summary>
     public double Grass => Get(SettingId.Grass) / 100.0;
@@ -232,6 +236,7 @@ public sealed class PlayerSettings
             settings._values[(int)SettingId.FlySpeed] = clean.EffectiveOf(SettingId.FlySpeed);
             settings._values[(int)SettingId.BreakAll] = clean.BreakAllCheat ? 1 : 0;
             settings._values[(int)SettingId.Font] = clean.EffectiveOf(SettingId.Font);
+            settings._values[(int)SettingId.CraftAnything] = clean.CraftAnythingCheat ? 1 : 0;
         }
 
         if (launch.SfxVolume is { } sfx)
@@ -405,7 +410,8 @@ public sealed class PlayerSettings
         FlyCheat: Fly,
         FlySpeed: SaveSettings.OmitDefault(SettingId.FlySpeed, FlySpeed),
         BreakAllCheat: BreakAll,
-        Font: SaveSettings.OmitDefault(SettingId.Font, Font)).Clamped();
+        Font: SaveSettings.OmitDefault(SettingId.Font, Font),
+        CraftAnythingCheat: CraftAnything).Clamped();
 
     /// <summary>The drive rate as the menu and the console write it (<c>×1.25</c>).</summary>
     /// <param name="rate">The rate.</param>

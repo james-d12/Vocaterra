@@ -13,6 +13,7 @@ namespace Vocaterra.Game.Core.Input;
 /// <param name="OpenBook">J, or the book item: the book (S20).</param>
 /// <param name="OpenCrafting">C, or E at the workbench: the crafting panel.</param>
 /// <param name="OpenInventory">I, or E: the inventory.</param>
+/// <param name="OpenCraftAnything">G while the craft-anything cheat is on: the item browser (J01), or <see langword="null"/> for none.</param>
 /// <param name="OpenMenu">Esc in the world: the menu opens (it frees the mouse); while the session's closing card is up, Esc takes the card down first (S17).</param>
 /// <param name="Sleep">Enter on the closing card, or E at the player's own lit fire: sleep until the next play session (V12c), or <see langword="null"/> for none.</param>
 /// <param name="DrinkByHand">E while aiming at water within reach: a drink by hand, with nothing held and without Spanish (N02), or <see langword="null"/> for none.</param>
@@ -38,4 +39,5 @@ public sealed record GameCommands(
     IGameCommand? TakeBelongings = null,
     IGameCommand? ToggleViewEffects = null,
     IGameCommand? OpenStation = null,
-    IGameCommand? ToggleFullScreen = null);
+    IGameCommand? ToggleFullScreen = null,
+    IGameCommand? OpenCraftAnything = null);
