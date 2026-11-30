@@ -308,10 +308,8 @@ public sealed class ChunkResidency
     // Makes the plan. The bands nearest the player are asked for first; once the near ones are known a plan is made at once, from the bands known so far (a column whose band is not known yet is not
     // wanted yet), and made again every few frames while the rest arrive, so the world round the player starts to fill in a moment after a start or a jump and not after every band in the disc
     // is made. Only a plan made with every band known lets chunks go.
-    private double _dbgAt;
     private void TryPlan()
     {
-        if (Environment.GetEnvironmentVariable("K11DBG") is not null && MonotonicClock.Milliseconds() - _dbgAt > 2000) { _dbgAt = MonotonicClock.Milliseconds(); Console.Error.WriteLine($"DBG t={_dbgAt:0} tryplan bands={_bands.Count} bandJobs={_bandJobs.Count} plans={_plans} workers={_pool.Workers}"); }
         var pending = false;
         var nearPending = false;
         var limits = _grid.Limits;
@@ -338,12 +336,6 @@ public sealed class ChunkResidency
             }
 
             pending = true;
-            if (Environment.GetEnvironmentVariable("K11DBG") is not null && MonotonicClock.Milliseconds() - _dbgAt > 2000)
-            {
-                _dbgAt = MonotonicClock.Milliseconds();
-                Console.Error.WriteLine($"DBG t={_dbgAt:0} pending band {cx},{cz} d={dx},{dz} bandJobs={_bandJobs.Count} key={ColumnGroupCache.KeyOf(cx, cz)} has={_bandJobs.ContainsKey(ColumnGroupCache.KeyOf(cx, cz))} epoch={_epoch} planNow={_planNow is null} bandsCount={_bands.Count}");
-            }
-
             nearPending |= (dx * dx) + (dz * dz) <= NearPlanRadiusSquared;
             // B39: one job a group of 4 x 4 columns, at the distance of its nearest column that is wanted (the loop goes nearest first): it shapes the group's window once and makes every band of the group from it, and keeps the window for
             // the columns' layers. Each column's layers are still a job of their own, so the nearest column never waits for the others'.
