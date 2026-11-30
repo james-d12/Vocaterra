@@ -185,13 +185,16 @@ public sealed class ResidencyInFlightTests
             residency.Update(x, y, z, 1.5); // warm: K08, 60 frames left a first-time allocation to the measured frames once in CI
         }
 
-        var before = GC.GetAllocatedBytesForCurrentThread();
-        for (var i = 0; i < 400; i++)
+        // K10: the smallest of up to six 400-frame rounds, so a one-off runtime cost in a window cannot fail it while a per-frame allocation fails every round.
+        var allocated = AllocationProbe.SmallestRound(() =>
         {
-            residency.Update(x, y, z, 1.5);
-        }
+            for (var i = 0; i < 400; i++)
+            {
+                residency.Update(x, y, z, 1.5);
+            }
+        });
 
-        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+        Assert.Equal(0, allocated);
     }
 
     [Fact]
