@@ -36,11 +36,12 @@ public static class HeadingText
     /// <param name="width">The room in pixels.</param>
     /// <param name="steps">How many font steps below the normal one may be used.</param>
     /// <param name="measure">The width of a text at a font step (0 normal).</param>
-    public static (string Text, int Step) Fit(string noun, int width, int steps, Func<string, int, float> measure)
+    /// <param name="minStep">The smallest step to try, so a row of nouns can share one font (the largest step any of them needed).</param>
+    public static (string Text, int Step) Fit(string noun, int width, int steps, Func<string, int, float> measure, int minStep = 0)
     {
         ArgumentNullException.ThrowIfNull(noun);
         ArgumentNullException.ThrowIfNull(measure);
-        for (var step = 0; step <= steps; step++)
+        for (var step = Math.Min(minStep, steps); step <= steps; step++)
         {
             if (measure(noun, step) <= width)
             {
