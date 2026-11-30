@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
-using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
