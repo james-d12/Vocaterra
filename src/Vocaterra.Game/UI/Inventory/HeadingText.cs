@@ -27,4 +27,33 @@ public static class HeadingText
         ArgumentNullException.ThrowIfNull(noun);
         return noun.Length <= MarkLetters ? noun : noun[..MarkLetters];
     }
+
+    /// <summary>
+    /// The noun in the largest font step that holds it whole (K14, QA-2026-11-30-ui-3), else its longest prefix that fits the smallest step (never fewer than <see cref="MarkLetters"/>), so a narrow column reads
+    /// <c>arma</c> and <c>apar</c> rather than <c>arm</c> and <c>apa</c>.
+    /// </summary>
+    /// <param name="noun">The noun alone, without its article.</param>
+    /// <param name="width">The room in pixels.</param>
+    /// <param name="steps">How many font steps below the normal one may be used.</param>
+    /// <param name="measure">The width of a text at a font step (0 normal).</param>
+    public static (string Text, int Step) Fit(string noun, int width, int steps, Func<string, int, float> measure)
+    {
+        ArgumentNullException.ThrowIfNull(noun);
+        ArgumentNullException.ThrowIfNull(measure);
+        for (var step = 0; step <= steps; step++)
+        {
+            if (measure(noun, step) <= width)
+            {
+                return (noun, step);
+            }
+        }
+
+        var cut = noun.Length;
+        while (cut > MarkLetters && measure(noun[..cut], steps) > width)
+        {
+            cut--;
+        }
+
+        return (noun[..cut], steps);
+    }
 }
