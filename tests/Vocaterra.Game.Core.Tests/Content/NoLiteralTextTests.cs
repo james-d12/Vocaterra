@@ -14,7 +14,7 @@ public sealed partial class NoLiteralTextTests
     private static readonly Dictionary<string, string> AllowedFiles = new(StringComparer.Ordinal)
     {
         ["src/Vocaterra.Game.Core/Language/Speech/SpokenUtteranceEvaluator.cs"] = "the host phrases of the player's name for the recognizer's grammar, «me llamo {player}» (Spanish, not English; Z02b)",
-        ["src/Vocaterra.Game.Core/Worlds/PlayerNames.cs"] =  "the default player name, a proper name for a run that skips the title, not a string of the locale (Z02)",
+        ["src/Vocaterra.Game.Core/Worlds/PlayerNames.cs"] = "the default player name, a proper name for a run that skips the title, not a string of the locale (Z02)",
         ["src/Vocaterra.Game.Core/Language/Lessons/LessonMetrics.cs"] = "the recycling check's table and budget findings, printed by --validate-content and the tests (developer text; Z05)",
         ["src/Vocaterra.Game/Startup/LaunchOptions.cs"] = "the command line's usage and errors",
         ["src/Vocaterra.Game/Program.cs"] = "the console at launch",
