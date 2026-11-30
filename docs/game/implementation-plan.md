@@ -698,7 +698,7 @@ budgets and each milestone's scope are in [the curriculum plan](curriculum-plan.
 | Z02b | The name to the recognizer through Z01's host phrases | Z01, Z02 | S | Haiku 5.5 | planned |
 | Z03 | Content: lesson 1, «Hola» (the new `first-words`) | Z02b | L | Sonnet 5.5, high | planned |
 | Z04 | Content: Luna's two classes (`first-class` rewritten, `tengo-y-necesito` new, `personas` after it) | Z03 | L | Sonnet 5.5, high | planned |
-| Z05 | The recycling check: each lesson measured against the plan's budgets (section 3.2) | | S | Sonnet 5.5, medium | running: launched 2026-11-30 in `.claude/worktrees/z05` |
+| Z05 | The recycling check: each lesson measured against the plan's budgets (section 3.2) | | S | Sonnet 5.5, medium | done: gated at `c3266015` on `feature/lessons` (2026-11-30), 14,435 passed, none flaky; the build column waits for Z02's flag |
 | Z06 | Phase 2 specified, the village lessons re-cut round the spine, with the owner | Z04 | | orchestrator | planned |
 | Z07+ | Content: one village lesson per milestone, as Z06 specifies | Z06 | | | planned |
 
