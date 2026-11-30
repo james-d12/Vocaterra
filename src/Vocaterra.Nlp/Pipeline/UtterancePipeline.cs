@@ -33,7 +33,7 @@ namespace Vocaterra.Nlp.Pipeline;
 /// </remarks>
 public sealed partial class UtterancePipeline
 {
-    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
 
     // What the intent stage reports for a prompt that does not ask for an intent.
     private static readonly IntentResolution NoIntent = new(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0);
@@ -169,7 +169,8 @@ public sealed partial class UtterancePipeline
             _services.Versions,
             CanonicalAnswersOf(answerSet),
             content.Language.ErrorTags,
-            NearMissOf(normalized, match, answerSet, prompt)));
+            NearMissOf(normalized, match, answerSet, prompt),
+            content.Intents.CarriesNegation(intent)));
         var notes = AccentNotes.Merge(analysis.Notes, AccentNotes.FromAnswer(normalized, analysis, match, answerSet, content.Lexicon, language, Normalization));
         return new UtteranceAnalysis(clip.ClipHash, prompt, asr, posteriors, normalized, analysis, match, answerSet, verdict, notes, otherPass);
     }

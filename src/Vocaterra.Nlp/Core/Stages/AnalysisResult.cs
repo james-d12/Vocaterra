@@ -73,6 +73,14 @@ public sealed record SlotValue(string Name, string Value, TextSpan Span);
 /// The verbs written without the accent that marks their tense or person and read as the accented form, in token order (M70, <see cref="AccentNote"/>); null when
 /// there is none. Omitted from JSON while null, so an analysis without a note serializes as before.
 /// </param>
+/// <param name="Negated">
+/// Z01b: true when at least one clause of the line is negated (<see cref="Language.Analysis.IAnalysisRules.NegatedClauses"/>: a negation word before the clause's finite
+/// verb); false for a line with no negated clause, for a bare answer particle and for a language whose pack reads no negation. Omitted from JSON while false.
+/// </param>
+/// <param name="ClauseNegation">
+/// Z01b: for a line of two or more clauses (finite verbs), whether each is negated, in line order (<c>tengo madera pero no tengo agua</c>: false, true); null for a line
+/// of one clause or none. Omitted from JSON while null.
+/// </param>
 public sealed record AnalysisResult(
     IReadOnlyList<AnalyzedToken> Tokens,
     IReadOnlyList<SlotValue> Slots,
@@ -80,7 +88,9 @@ public sealed record AnalysisResult(
     string? MatchedGrammarId,
     double Confidence,
     IReadOnlyList<ResolvedWord>? Words = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<AccentNote>? Notes = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<AccentNote>? Notes = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Negated = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<bool>? ClauseNegation = null)
 {
     /// <summary>Structural equality including list contents.</summary>
     public bool Equals(AnalysisResult? other)
@@ -92,7 +102,9 @@ public sealed record AnalysisResult(
             && string.Equals(MatchedGrammarId, other.MatchedGrammarId, StringComparison.Ordinal)
             && Confidence.Equals(other.Confidence)
             && ValueEquality.ListEquals(Words ?? Array.Empty<ResolvedWord>(), other.Words ?? Array.Empty<ResolvedWord>())
-            && ValueEquality.ListEquals(Notes ?? Array.Empty<AccentNote>(), other.Notes ?? Array.Empty<AccentNote>());
+            && ValueEquality.ListEquals(Notes ?? Array.Empty<AccentNote>(), other.Notes ?? Array.Empty<AccentNote>())
+            && Negated == other.Negated
+            && ValueEquality.ListEquals(ClauseNegation ?? Array.Empty<bool>(), other.ClauseNegation ?? Array.Empty<bool>());
     }
 
     /// <summary>Hash consistent with <see cref="Equals(AnalysisResult)"/>.</summary>
@@ -106,6 +118,8 @@ public sealed record AnalysisResult(
         hash.Add(Confidence);
         ValueEquality.AddList(ref hash, Words ?? Array.Empty<ResolvedWord>());
         ValueEquality.AddList(ref hash, Notes ?? Array.Empty<AccentNote>());
+        hash.Add(Negated);
+        ValueEquality.AddList(ref hash, ClauseNegation ?? Array.Empty<bool>());
         return hash.ToHashCode();
     }
 }

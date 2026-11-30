@@ -11,11 +11,16 @@ namespace Vocaterra.Nlp.Language.Normalization;
 /// Record the final <c>?</c> or <c>!</c> of the text in <c>NormalizedText.FinalMark</c> (M34, additive). Off by default: with it off the result is exactly
 /// what it was before M34.
 /// </param>
+/// <param name="CaptureBreaks">
+/// Record in <c>NormalizedText.Breaks</c> the tokens that follow a clause mark of the source text, a comma or full stop (Z01b, additive), so that a typed
+/// «No, tengo madera» can be told from the spoken <c>no tengo madera</c>. Off by default: with it off the result is exactly what it was before Z01b.
+/// </param>
 public sealed record NormalizationOptions(
     bool ExpandContractions = false,
     bool NumbersToDigits = true,
     bool ConvertIndefiniteArticles = true,
-    bool CaptureFinalMark = false)
+    bool CaptureFinalMark = false,
+    bool CaptureBreaks = false)
 {
     /// <summary>The default options.</summary>
     public static NormalizationOptions Default { get; } = new();

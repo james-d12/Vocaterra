@@ -258,6 +258,8 @@ public sealed class LinguisticAnalyzer
             }
         }
 
+        // Z01b (M103): which clauses are negated, read on the resolved readings (names carry none) and the typed breaks.
+        var negation = _rules.NegatedClauses(resolved, text.Breaks ?? []);
         return new AnalysisResult(
             analyzed,
             match?.Slots ?? [],
@@ -265,7 +267,9 @@ public sealed class LinguisticAnalyzer
             match?.Grammar.Id,
             allKnown ? 1.0 : 0.5,
             ResolvedWords(text, analyzed, resolved, names),
-            notes.Count == 0 ? null : notes);
+            notes.Count == 0 ? null : notes,
+            negation.Contains(true),
+            negation.Count > 1 ? negation : null);
     }
 
     private static bool IsNameShaped(string text) => text.Length > 0 && text.All(static c => char.IsLetter(c));
