@@ -291,12 +291,13 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var (title, _, _, _) = Make();
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         Assert.Contains(TitleSlot.Terrain(0), title.NewOrder);
 
         ChooseValley(title);
 
         Assert.False(title.TerrainEnabled);
-        Assert.Equal([0, 1, 2, 3, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
+        Assert.Equal([TitleSlot.PlayerField, 0, 1, 2, 3, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
         Keys(title, GameKey.Tab);
         Assert.Equal(TitleSlot.Create, title.Selected);
         Keys(title, GameKey.Tab, GameKey.Tab, GameKey.Tab, GameKey.Tab, GameKey.Tab);
@@ -308,6 +309,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var (title, metrics, _, _) = Make();
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         ChooseValley(title);
         metrics.RowUnderPointer = 0;
         var before = title.TerrainValue(0);
@@ -327,6 +329,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var (title, _, _, _) = Make();
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         title.StepTerrain(0, 1);
         Assert.True(title.AnyTerrainChanged);
         ChooseValley(title);
@@ -344,6 +347,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var (title, _, _, _) = Make();
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         title.StepTerrain(0, 1);
         var moved = title.TerrainValue(0);
         ChooseValley(title);
@@ -371,6 +375,9 @@ public sealed class TitleMenuFixesTests : IDisposable
         Assert.True(title.Press(TitleAction.Back));
         Assert.Equal(TitlePage.Main, title.Page);
         Assert.True(title.Press(TitleAction.NewGame));
+        Assert.True(title.Press(TitleAction.Create)); // refused: Your name is empty (Z02), and the page stays
+        Assert.Null(title.Choice);
+        title.Prefill(null, null, "Sam");
         Assert.True(title.Press(TitleAction.Create));
 
         Assert.Equal(TitleChoiceKind.NewWorld, title.Choice!.Kind);
@@ -404,6 +411,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     {
         var (title, _, _, _) = Make();
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
 
         Assert.True(title.SelectWorld(2));
         Assert.Equal(TitleSlot.Terrain(2), title.Selected);

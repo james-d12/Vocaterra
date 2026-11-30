@@ -159,6 +159,12 @@ public abstract partial class GuideSession : IDisposable
     /// <summary>The game's content: the bundle and every game file read from it (the session's own lessons when a test gave some).</summary>
     public GameData Data { get; }
 
+    /// <summary>
+    /// The player's name (Z02): the one place the lesson and locale code read it from. It is the name <see cref="Data"/> was made for (<see cref="Content.GameData.ForPlayer"/>), set when the world starts and never changed after, so it is
+    /// read-only; the save holds it.
+    /// </summary>
+    public string PlayerName => Data.Locale.Player;
+
     /// <summary>The content bundle.</summary>
     public ContentBundle Bundle { get; }
 

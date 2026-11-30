@@ -144,6 +144,10 @@ public static class TitleDrawer
         MenuPainter.Panel(spriteBatch, pixel, layout.Panel);
         Heading(spriteBatch, font, layout, ui.Ui("titleNewHeading"));
         var issue = title.NameIssue;
+        var playerIssue = title.PlayerIssue;
+        var playerProblem = playerIssue == PlayerNameProblem.Invalid || title.Notice?.Key.StartsWith("titlePlayer", StringComparison.Ordinal) == true;
+        Label(spriteBatch, font, layout.PlayerField, ui.Ui("titlePlayerLabel"));
+        Field(spriteBatch, pixel, font, layout.PlayerField, title.Player, title.Selected == TitleSlot.PlayerField, title.Hover == TitleSlot.PlayerField, playerProblem, caretOn);
         Label(spriteBatch, font, layout.NameField, ui.Ui("titleNameLabel"));
         Field(spriteBatch, pixel, font, layout.NameField, title.Name, title.Selected == TitleSlot.NameField, title.Hover == TitleSlot.NameField, issue != NameProblem.None, caretOn);
         Label(spriteBatch, font, layout.SeedField, ui.Ui("titleSeedLabel"));
@@ -171,7 +175,9 @@ public static class TitleDrawer
         DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, "< " + type + " >", row.Right - 8 - controlX), new Vector2(controlX, textY), colour);
 
         DrawTerrain(spriteBatch, pixel, font, ui, title, layout);
-        var notice = title.Notice ?? (issue == NameProblem.None ? null : new TitleNotice(TitleText.KeyOf(issue), WorldNames.Clean(title.Name.Text)));
+        var notice = title.Notice
+            ?? (playerIssue == PlayerNameProblem.Invalid ? new TitleNotice(PlayerNames.KeyOf(playerIssue)) : null)
+            ?? (issue == NameProblem.None ? null : new TitleNotice(TitleText.KeyOf(issue), WorldNames.Clean(title.Name.Text)));
         Notice(spriteBatch, font, ui, notice, layout);
         if (title.TerrainRows.Count > 0)
         {
@@ -187,13 +193,13 @@ public static class TitleDrawer
     private static void DrawTerrain(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)
     {
         var rows = title.TerrainRows;
-        if (rows.Count == 0)
+        if (rows.Count == 0 || layout.TerrainCapacity == 0)
         {
             return;
         }
 
         var enabled = title.TerrainEnabled; // a Valley world is not shaped by the options: the group is greyed
-        DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.NameField.X, layout.TerrainTop), MenuPainter.Dim);
+        DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.TypeRow.X, layout.TerrainTop), MenuPainter.Dim);
         for (var shown = 0; shown < layout.TerrainCapacity && title.TerrainScroll + shown < rows.Count; shown++)
         {
             var index = title.TerrainScroll + shown;
@@ -380,6 +386,7 @@ public static class TitleDrawer
             "titleWorldLine",
             ("seed", meta.Seed.ToString(CultureInfo.InvariantCulture)),
             ("type", ui.Ui(meta.World == WorldKind.Valley ? "titleTypeValley" : "titleTypeStreamed")),
+            ("who", meta.Player),
             ("played", PlayedAt(meta.LastPlayed)));
         return world.HasSave ? text : text + "   " + ui.Ui("titleNoSave");
     }
@@ -391,7 +398,7 @@ public static class TitleDrawer
         DrawHelpers.Text(spriteBatch, font, text, new Vector2(layout.Panel.X + 16, layout.Panel.Y + 12), MenuPainter.Gold);
 
     private static void Label(SpriteBatch spriteBatch, SpriteFontBase font, PixelBox field, string text) =>
-        DrawHelpers.Text(spriteBatch, font, text, new Vector2(field.X, field.Y - 20), MenuPainter.Dim);
+        DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, text, TitleLayout.LabelWidth - 8), new Vector2(field.X - TitleLayout.LabelWidth, field.Y + ((field.Height - 18) / 2)), MenuPainter.Dim);
 
     private static void Field(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, PixelBox box, TextField field, bool focused, bool hover, bool problem, bool caretOn)
     {

@@ -7,6 +7,7 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tip;
+using Vocaterra.Game.Core.Worlds;
 using Vocaterra.Nlp.Core.Taxonomy;
 
 namespace Vocaterra.Game.Core.Content;
@@ -27,7 +28,7 @@ public sealed record VerbForms(string Gloss, string Base, string Third, string P
 /// <para>
 /// <b>Lookup.</b> A string is looked for in this locale, then in the fallback locale (<c>en</c>), and a string neither has is the visible marker
 /// <c>⟦id⟧</c>, so a missing string shows on screen and is never empty (<see cref="Content.GameDataValidator"/> refuses a shipped locale that lacks one).
-/// Placeholders are <c>{name}</c>, filled by the caller; <c>{npc:&lt;id&gt;}</c> is what the NPC is called (<c>{npc:guide}</c> is <c>Luna</c>, from the NPC data) and
+/// Placeholders are <c>{name}</c>, filled by the caller; <c>{player}</c> is the player's name (Z02, <see cref="Player"/>); <c>{npc:&lt;id&gt;}</c> is what the NPC is called (<c>{npc:guide}</c> is <c>Luna</c>, from the NPC data) and
 /// <c>{key:&lt;command&gt;}</c> the key bound to a command (<see cref="InputKeys"/>), spelled as the locale's <c>key.&lt;GameKey&gt;</c> (C04). A string with a count
 /// has two ids, <c>&lt;id&gt;.one</c> and <c>&lt;id&gt;.other</c> (<see cref="Plural"/>).
 /// </para>
@@ -95,7 +96,10 @@ public sealed class LocaleText
     private readonly Dictionary<string, VerbForms> _verbs;
     private readonly LocaleText? _fallback;
 
-    private static readonly Regex NamePlaceholder = new(@"\{(npc|key):([^{}]+)\}", RegexOptions.CultureInvariant);
+    private static readonly Regex NamePlaceholder = new(@"\{(?:(npc|key):([^{}]+)|(player))\}", RegexOptions.CultureInvariant);
+
+    /// <summary>The placeholder the player's name fills (Z02): in a lesson's text, a translation, a help or retry line, a recap or a phrase's Spanish (<c>Me llamo {player}.</c>).</summary>
+    public const string PlayerPlaceholder = "{player}";
 
     private readonly IReadOnlyDictionary<string, string> _npcs;
     private readonly IReadOnlyDictionary<string, GameKey> _keys;
@@ -107,7 +111,8 @@ public sealed class LocaleText
         Dictionary<string, VerbForms> verbs,
         LocaleText? fallback,
         IReadOnlyDictionary<string, string>? npcs = null,
-        IReadOnlyDictionary<string, GameKey>? keys = null)
+        IReadOnlyDictionary<string, GameKey>? keys = null,
+        string? player = null)
     {
         Code = code;
         BundleHash = bundleHash;
@@ -116,10 +121,14 @@ public sealed class LocaleText
         _fallback = fallback;
         _npcs = npcs ?? new Dictionary<string, string>(StringComparer.Ordinal);
         _keys = keys ?? new Dictionary<string, GameKey>();
+        Player = player ?? PlayerNames.Default;
     }
 
     /// <summary>The locale's code (BCP-47: <c>en</c>).</summary>
     public string Code { get; }
+
+    /// <summary>The player's name that <c>{player}</c> becomes (Z02): the name the world was made for, <see cref="PlayerNames.Default"/> until <see cref="WithPlayer"/> sets it.</summary>
+    public string Player { get; }
 
     /// <summary>The hash of the locale bundle the strings were read from (the session log and the report record it beside game-v1's).</summary>
     public string BundleHash { get; }
@@ -196,7 +205,7 @@ public sealed class LocaleText
             merged[id] = text;
         }
 
-        return new LocaleText(Code, BundleHash, merged, _verbs, _fallback, _npcs, _keys);
+        return new LocaleText(Code, BundleHash, merged, _verbs, _fallback, _npcs, _keys, Player);
     }
 
     /// <summary>
@@ -209,7 +218,30 @@ public sealed class LocaleText
     {
         ArgumentNullException.ThrowIfNull(npcs);
         ArgumentNullException.ThrowIfNull(keys);
-        return new LocaleText(Code, BundleHash, _strings, _verbs, _fallback, npcs, keys);
+        return new LocaleText(Code, BundleHash, _strings, _verbs, _fallback, npcs, keys, Player);
+    }
+
+    /// <summary>
+    /// This locale with the player's name set (Z02): <c>{player}</c> in any string, and in a phrase's Spanish through <see cref="FillPlayer"/>, becomes it. The name is the world's, set once when the world starts
+    /// (<see cref="Content.GameData.ForPlayer"/>); the core is never given the placeholder.
+    /// </summary>
+    /// <param name="player">The player's name, which <see cref="PlayerNames.Check"/> must accept.</param>
+    /// <exception cref="ArgumentException">The name is refused.</exception>
+    public LocaleText WithPlayer(string player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        var clean = PlayerNames.Clean(player);
+        return PlayerNames.Check(clean) == PlayerNameProblem.None
+            ? new LocaleText(Code, BundleHash, _strings, _verbs, _fallback, _npcs, _keys, clean)
+            : throw new ArgumentException($"The player name '{player}' is refused: {PlayerNames.Check(clean)}.", nameof(player));
+    }
+
+    /// <summary>A text with <c>{player}</c> filled by the player's name (a phrase's Spanish, which is not a locale string).</summary>
+    /// <param name="text">The text.</param>
+    public string FillPlayer(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return text.Replace(PlayerPlaceholder, Player, StringComparison.Ordinal);
     }
 
     /// <summary>The name of a key in this locale (<c>key.Space</c>: <c>Space</c>), or the key's own name when the locale has none.</summary>
@@ -219,7 +251,7 @@ public sealed class LocaleText
     /// <summary>The placeholders <c>{npc:…}</c> and <c>{key:…}</c> of a string (the validator checks that each names an NPC or a command).</summary>
     /// <param name="text">A string as the locale writes it.</param>
     public static IReadOnlyList<(string Kind, string Name)> NamePlaceholders(string text) =>
-        NamePlaceholder.Matches(text ?? string.Empty).Select(static m => (m.Groups[1].Value, m.Groups[2].Value)).ToList();
+        NamePlaceholder.Matches(text ?? string.Empty).Select(static m => m.Groups[3].Success ? ("player", string.Empty) : (m.Groups[1].Value, m.Groups[2].Value)).ToList();
 
     /// <summary>A string as the locale writes it, placeholders and all, or <see langword="null"/> (the checks between files read it).</summary>
     /// <param name="id">The id.</param>
@@ -242,9 +274,11 @@ public sealed class LocaleText
     // The names a string's {npc:…} and {key:…} placeholders take; one that names nothing known is left as written (the validator refuses it in a shipped locale).
     private string Resolve(string text) =>
         text.Contains('{', StringComparison.Ordinal)
-            ? NamePlaceholder.Replace(text, m => m.Groups[1].Value == "npc"
-                ? _npcs.TryGetValue(m.Groups[2].Value, out var name) ? name : m.Value
-                : _keys.TryGetValue(m.Groups[2].Value, out var key) ? KeyName(key) : m.Value)
+            ? NamePlaceholder.Replace(text, m => m.Groups[3].Success
+                ? Player
+                : m.Groups[1].Value == "npc"
+                    ? _npcs.TryGetValue(m.Groups[2].Value, out var name) ? name : m.Value
+                    : _keys.TryGetValue(m.Groups[2].Value, out var key) ? KeyName(key) : m.Value)
             : text;
 
     // ---- Lookup.

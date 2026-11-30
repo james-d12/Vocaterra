@@ -24,6 +24,7 @@ namespace Vocaterra.Game.Core.Language.Phrases;
 /// <param name="AudioLineIds">The bundle dialogue line ids whose NPC audio speaks the phrase (S9).</param>
 /// <param name="ReviewLine">The dialogue line the guide's review of the phrase asks with when the bundle has no review pool for it (S8; C08: it was a table in the
 /// code), or <see langword="null"/> for none.</param>
+/// <param name="NamesPlayer">Whether the phrase's Spanish in the file carries <c>{player}</c> (Z02: <c>Me llamo {player}.</c>); <see cref="Spanish"/> and the variants then hold the player's name, and no recording of it is made (a recording never says the name).</param>
 public sealed record PhraseRow(
     string Id,
     string Says,
@@ -34,7 +35,8 @@ public sealed record PhraseRow(
     IReadOnlyList<string> Variants,
     string Card,
     IReadOnlyList<string> AudioLineIds,
-    string? ReviewLine = null)
+    string? ReviewLine = null,
+    bool NamesPlayer = false)
 {
     /// <summary>Whether the learner says the phrase (<c>says</c> or <c>both</c>).</summary>
     public bool IsLearnerPhrase => string.Equals(Says, "says", StringComparison.Ordinal) || string.Equals(Says, "both", StringComparison.Ordinal);
@@ -130,17 +132,19 @@ public sealed class PhraseSheet
             foreach (var element in root.GetProperty("phrases").EnumerateArray())
             {
                 var id = element.GetProperty("id").GetString()!;
+                var spanish = element.GetProperty("spanish").GetString()!;
                 var row = new PhraseRow(
                     id,
                     element.GetProperty("says").GetString()!,
-                    element.GetProperty("spanish").GetString()!,
+                    locale.FillPlayer(spanish),
                     Required(locale, id, "meaning"),
                     Optional(element, "intent"),
                     Optional(element, "prompt"),
-                    Strings(element, "variants"),
+                    [.. Strings(element, "variants").Select(locale.FillPlayer)],
                     Required(locale, id, "card"),
                     Strings(element, "audioLineIds"),
-                    Optional(element, "reviewLine"));
+                    Optional(element, "reviewLine"),
+                    spanish.Contains(LocaleText.PlayerPlaceholder, StringComparison.Ordinal));
                 if (!ids.Add(row.Id))
                 {
                     throw new InvalidDataException($"{RelativePath}: the phrase id '{row.Id}' appears twice.");

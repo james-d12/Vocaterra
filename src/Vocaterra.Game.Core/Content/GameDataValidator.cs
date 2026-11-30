@@ -251,6 +251,11 @@ public static class GameDataValidator
         {
             foreach (var (kind, name) in LocaleText.NamePlaceholders(locale.Raw(id) ?? string.Empty))
             {
+                if (kind == "player")
+                {
+                    continue; // Z02: {player} is the player's name, known to every string
+                }
+
                 if (kind == "npc" ? data.Npcs.Find(name) is null : !InputKeys.Defaults.ContainsKey(name))
                 {
                     problems.Add($"{file}: the string '{id}' names {{{kind}:{name}}}, which is not {(kind == "npc" ? "one of the NPCs" : "a command with a key")}.");

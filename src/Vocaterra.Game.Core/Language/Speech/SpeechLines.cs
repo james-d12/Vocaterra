@@ -170,7 +170,7 @@ public static class SpeechLines
 
         foreach (var row in phrases.Rows)
         {
-            if (row.IsLearnerPhrase)
+            if (row.IsLearnerPhrase && !row.NamesPlayer) // a phrase that carries the player's name is never recorded (Z02)
             {
                 lines.Add(new SpeechLine("phrase." + row.Id, SpeechSpeakers.Guide, row.Spanish, SpeechKind.Phrase));
             }

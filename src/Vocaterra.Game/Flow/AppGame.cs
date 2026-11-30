@@ -68,6 +68,9 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private string? _titleShot;
     private bool _prefilled;
 
+    // Z02: what the New game page's Your name field starts with in a run that scripts it: --title-player's text (empty pictures the refusal), else --name's, else, in a scripted run, the default name, so a script that presses create still makes its world.
+    private string? TitlePlayerPrefill => _options.TitlePlayer ?? _options.PlayerName ?? (_options.IsScreenshotRun ? PlayerNames.Default : null);
+
     private enum Phase
     {
         Title,
@@ -174,9 +177,9 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         {
             SetNewGameDefaults(); // Q05: --seed, --world and --terrain of a run that opens on the title fill in its first New game page
             ShowTitle(_options.TitlePage ?? (!_options.IsScreenshotRun && _options.LoadPath is not null ? TitlePage.Load : TitlePage.Main), _pendingNotice);
-            if (_options.TitleName is not null || _options.TitleSeed is not null)
+            if (_options.TitleName is not null || _options.TitleSeed is not null || TitlePlayerPrefill is not null)
             {
-                _title.Prefill(_options.TitleName, _options.TitleSeed);
+                _title.Prefill(_options.TitleName, _options.TitleSeed, TitlePlayerPrefill);
             }
 
             if (_options.CheckTitleTerrain(_terrainOptions, out var titleTerrain, out _) && titleTerrain is not null)
@@ -466,9 +469,9 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         if (!_prefilled && action == TitleAction.NewGame && _title.Press(action))
         {
             _prefilled = true; // the scripted name, seed and terrain go into the first New game page that opens (their flags are for the first world made)
-            if (_options.TitleName is not null || _options.TitleSeed is not null)
+            if (_options.TitleName is not null || _options.TitleSeed is not null || TitlePlayerPrefill is not null)
             {
-                _title.Prefill(_options.TitleName, _options.TitleSeed);
+                _title.Prefill(_options.TitleName, _options.TitleSeed, TitlePlayerPrefill);
             }
 
             if (_options.CheckTitleTerrain(_terrainOptions, out var titleTerrain, out _) && titleTerrain is not null)

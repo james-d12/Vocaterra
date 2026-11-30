@@ -464,7 +464,7 @@ public sealed partial class LessonRunner
 
             var state = _states[lesson.Id];
             var step = StepOf(lesson, state);
-            var spanish = step.Line?.Text ?? (step.Phrase is { } phrase ? _session.Phrases.Find(phrase)?.Spanish : null);
+            var spanish = step.Line?.Text ?? (step.Phrase is { } phrase && !HidesPhrase(step, state) ? _session.Phrases.Find(phrase)?.Spanish : null);
             var heading = _locale.Ui(step.Type switch
             {
                 LessonStepType.Explain => "stepExplain",
@@ -508,8 +508,11 @@ public sealed partial class LessonRunner
     /// </summary>
     public string? ActivePrompt => TurnStep()?.Prompt;
 
-    /// <summary>The phrase the step in progress has in play, for the support state: the card is up for a <c>repeat</c> step and down for an <c>answer</c> step, and a <c>review</c> step follows the phrase's rung.</summary>
-    public LessonFocus? Focus => TurnStep() is { Phrase: { } phrase } step ? new LessonFocus(phrase, step.Type == LessonStepType.Repeat, step.Type == LessonStepType.Review) : null;
+    /// <summary>The phrase the step in progress has in play, for the support state: the card is up for a <c>repeat</c> step (a build step, Z02, keeps it down until help) and down for an <c>answer</c> step, and a <c>review</c> step follows the phrase's rung.</summary>
+    public LessonFocus? Focus => TurnStep() is { Phrase: { } phrase } step ? new LessonFocus(phrase, step.Type == LessonStepType.Repeat && !step.Build, step.Type == LessonStepType.Review) : null;
+
+    // A build step (Z02) keeps the phrase's Spanish off the strip while it waits: until the help key, or a turn that did not work, shows it (an answer step shows its NPC's line, never the phrase).
+    private static bool HidesPhrase(LessonStep step, State state) => step.Build && !state.Helped && state.Attempts == 0;
 
     /// <summary>Whether the help and "no sé" buttons belong to the lesson now (a lesson is engaged and the panel is open on its NPC).</summary>
     public bool HandlesHelp => Engaged && CurrentNpc is { } npc && _session.TalkOpenOn(npc) && !_session.HandOverOpen; // a hand-over waiting (issue #42) takes them
