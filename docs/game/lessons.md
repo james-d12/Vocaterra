@@ -419,6 +419,14 @@ and a name («Hola, me llamo {player}.», intent `ask_name`) credits `hola me ll
 so a name the model knows is heard; a name it does not know comes back as `[unk]`, which leaves `me llamo`, still `ask_name`. Typed turns and
 prompts that do not allow `ask_name` pass none. The name is the one the session was made under (`Locale.Player`).
 
+**Negation (Z02c).** A repeat or answer step credits a line only when the core reads its negation as the phrase's own reading does, at the
+step's prompt: the same negated clause (`Verdict.Negated`), and, when the phrase has a clause list (`Verdict.ClauseNegation`), the same
+list. So «Tengo agua» does not answer «No tengo agua», and «tengo madera y tengo agua» does not answer «Tengo madera, pero no tengo agua».
+The phrase's reading is made once by the typed evaluator and kept per phrase and prompt (`LessonRunner.NegationOf`). Not compared: phrases
+whose intent is `confirm`, `deny` or `dont_know` (answer particles), and phrases with no intent. A mismatch is a miss with the step's
+`negationRetry` line (`lesson.<id>.<step>.negationRetry` in `content/locale`), else its retry line. Free talk credits the same match, so a
+line with the other negation is not a use of the phrase.
+
 ## The recycling check (Z05, D-game-38)
 
 `LessonMetrics` (Vocaterra.Game.Core, beside the lesson book) measures each lesson in `game/lessons.json` order: steps; speaking steps
