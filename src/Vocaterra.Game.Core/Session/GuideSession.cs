@@ -145,7 +145,7 @@ public abstract partial class GuideSession : IDisposable
         var book = Data.Lessons;
         PhraseProgress = new PhraseProgress(Phrases, playSession, data.Npcs.ScaffoldPhrases.Concat(book.TaughtPhrases).Concat(data.Procedures.Procedures.SelectMany(static p => p.Rows))); // W06: every instruction row of a procedure is a scaffold
         Procedures = new ProcedureRunner(data.Procedures, data.Stations, Nouns, PhraseProgress, Credit, worldSeed);
-        Lessons = new LessonRunner(this, book, Locale);
+        Lessons = new LessonRunner(this, book, Locale, new TypedUtteranceEvaluator(data.Bundle)); // Z02c: the phrases' own negation is read at the step's prompt
         Support = new PhraseSupport(Phrases, PhraseProgress, Bundle, data.Npcs, Locale, null); // every scaffold phrase has its card from rung 1, whether or not a class taught it (L01)
         Deck = new ReviewDeck(this);
         Tips = new TipFeed(this, Data.Tips);
@@ -1413,7 +1413,8 @@ public abstract partial class GuideSession : IDisposable
         var formMiss = !handOverTurn && Lessons.IsFormMiss(turn);
         var retryAnswer = phraseReview is not null && ReferenceEquals(phraseReview, _retry) && turn.Communicated && !IsHelpRequest(turn);
         var recovered = false;
-        if (turn.Taken && !formMiss && PhraseOf(turn, support) is { } phrase)
+        // Z02c: a line with the other negation than the phrase it would credit («tengo agua» for «No tengo agua») is not a use of it, in free talk as in a step.
+        if (turn.Taken && !formMiss && PhraseOf(turn, support) is { } phrase && Lessons.NegationAgrees(turn, phrase, turn.Prompt))
         {
             var kind = Classify(turn, phrase, previousRepair, phraseReview, support);
             var detail = PhraseSheet.DetailOf(turn.Slots);
