@@ -3415,3 +3415,15 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   targeted checks; the gate ran its suite (merge `a6689301`): 14,892 passed, 9 skipped; timing 24; no flaky; format clean. Spot-check
   (the QA command, `--own-plot 262,162`, a door at 263,37,164): opened, `walk-to 263,166` arrived straight in 56 ticks; closed, "a route
   of 3 turns" as before. No report (the record comes from the diff).
+- **K11, the load hang with a placed block (2026-11-30, QA-2026-11-30-world-1; agent report `.claude/briefs/k11-report.md`, not tracked).** Not the
+  restore and not the K series: a far-view bug on `main` too (origin/main `37bfe84d` times out on the same save). Restoring any chunk edit
+  makes `LodEdits` mark the far tile over it dirty; when that tile was a stand-in (level 4, not a leaf) being built at the time, `Collect`
+  dropped it from `_wanted` on completion, `Request` re-asks only leaves and `Invalidate` runs only on new store events, so the dirty mark
+  was never served and the scripted load settle in `StreamedWorldHost` spun on `Far.Stale == 1` to its 300 s bound (workers idle). Live
+  runs left that stand-in unrebuilt after an edit. Fix: `FarView.ForgetUnwantedDirty` at the start of `Invalidate` drops a dirty tile
+  that is neither wanted nor in build and disposes its cached tile; a leaf that needs it rebuilds it. Regression test
+  `FarViewChangedSectionTests` (fails without the fix, bounded). The stopped agent's WIP edit of `ChunkResidency` was debug output and
+  was reverted. Gate (merge `6cb25286`): 14,893 passed, 9 skipped; timing 24; no flaky. Spot-check: a save holding a placed, opened oak
+  door loaded in 17 s, digest equal, the door drawn open. The agent checked the K08 hut with a double slab, an open trapdoor and an open
+  gate across two loads (chunk sections byte-identical). `main` keeps the hang until PR #82 merges; the fix touches `FarView.cs`, which
+  `feature/lod-lifecycle` also edits.
