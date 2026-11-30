@@ -1102,9 +1102,8 @@
 {"id":"answer-sets/lesson-must-go:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-must-go:dont-know.alias3","text":"no entiendo","kind":"learner"}
 {"id":"answer-sets/lesson-my-name:my-name","text":"me llamo","kind":"learner"}
-{"id":"answer-sets/lesson-my-name:my-name.alias1","text":"hola me llamo","kind":"learner"}
-{"id":"answer-sets/lesson-my-name:my-name.alias2","text":"yo me llamo","kind":"learner"}
-{"id":"answer-sets/lesson-my-name:my-name.alias3","text":"soy","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias1","text":"yo me llamo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias2","text":"soy","kind":"learner"}
 {"id":"answer-sets/lesson-my-name:hello","text":"hola","kind":"learner"}
 {"id":"answer-sets/lesson-my-name:hello.alias1","text":"hola luna","kind":"learner"}
 {"id":"answer-sets/lesson-my-name:hello.alias2","text":"buenos días","kind":"learner"}
@@ -2588,11 +2587,9 @@
 {"id":"intents:ask_name.ex7","text":"me llamo luz","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex8","text":"soy luz","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex9","text":"yo soy domingo","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex10","text":"me llamo sam","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex11","text":"soy sam","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex12","text":"yo me llamo sam","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex13","text":"yo me llama sam","kind":"learner","errors":["conj.person"]}
-{"id":"intents:ask_name.ex14","text":"cómo se llama ella","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex10","text":"yo me llamo luz","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex11","text":"yo me llama luz","kind":"learner","errors":["conj.person"]}
+{"id":"intents:ask_name.ex12","text":"cómo se llama ella","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex0","text":"puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex1","text":"yo puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex2","text":"se puede pagar con fruta","kind":"learner","errors":[]}

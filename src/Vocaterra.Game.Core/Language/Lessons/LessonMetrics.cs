@@ -77,11 +77,12 @@ public static class LessonMetrics
     /// <summary>Measures every lesson of a book, in its order.</summary>
     /// <param name="book">The lesson book.</param>
     /// <param name="sheet">The phrase sheet, which holds the Spanish of each phrase.</param>
-    public static IReadOnlyList<LessonMeasure> Measure(LessonBook book, PhraseSheet sheet)
+    /// <param name="player">The player's name the sheet is filled with (Z03): a phrase that carries it is measured with <c>{player}</c> in its place, so the name the player chose is no word of the lesson.</param>
+    public static IReadOnlyList<LessonMeasure> Measure(LessonBook book, PhraseSheet sheet, string? player = null)
     {
         ArgumentNullException.ThrowIfNull(book);
         ArgumentNullException.ThrowIfNull(sheet);
-        return Measure(book.Lessons, id => sheet.Find(id)?.Spanish);
+        return Measure(book.Lessons, id => sheet.Find(id) is { } row ? (row.NamesPlayer && !string.IsNullOrEmpty(player) ? row.Spanish.Replace(player, "{player}", StringComparison.Ordinal) : row.Spanish) : null);
     }
 
     /// <summary>Measures lessons given in the order the player meets them.</summary>

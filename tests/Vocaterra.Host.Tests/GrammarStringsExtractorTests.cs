@@ -249,7 +249,7 @@ public sealed class GrammarStringsExtractorTests
         foreach (var (id, tags) in ExpectedLearnerErrors)
         {
             var line = errors.Single(e => e.Id == "PHRASES.md:" + id + ".error");
-            Assert.Equal("learner", line.Kind);
+            Assert.Equal(id.EndsWith("-player", StringComparison.Ordinal) ? "template" : "learner", line.Kind); // a row that carries the player's name is a template (Z02)
             Assert.Equal(tags, line.Errors!.ToArray());
         }
     }

@@ -149,7 +149,7 @@
 {"path":"lexicon/wiktionary-es.json","sha256":"83da218f083f8b8f73262dc4c275e6418a1a8e7aa53c1de72dcb62bf16372f2f","bytes":4718227},
 {"path":"lexicon/wiktionary-es.source.json","sha256":"9cecd4bd49f21bfb153b69aeaaa1118740e8649ba5dce61a9dc925e557134b70","bytes":3640},
 {"path":"lexicon/world.json","sha256":"9316fc729d30bd9e12bc1e0504622d77baaf32289715249328f23c43308362f7","bytes":4406},
-{"path":"prompts/prompts.json","sha256":"e34236c581f1e3c8923d1bb10e54b862fa7bce01c1a6db2cae1d223cb81ad636","bytes":30373},
+{"path":"prompts/prompts.json","sha256":"1ebb4cc93a23bbf0255972a4774129f07c7da065c0b634845093b653ea010f1c","bytes":30385},
 {"path":"provenance.json","sha256":"9ac0c20007a15d15a116683f729b733dc6c58b09dcda6911a0e1c0ec01a13400","bytes":457005},
 {"path":"speech/baker/answer_accepted.1.baker.slow.wav","sha256":"ea4af283a300bf19b7b7acc8512f32fe1bb73268c908a1aef0be504427af4faf","bytes":63180},
 {"path":"speech/baker/answer_accepted.1.baker.wav","sha256":"8a1e80ac640c161ac21805c915d8ffadcd40396583b053d8729f647df4f22adc","bytes":48972},
@@ -1907,4 +1907,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"c6c2fa170f497565dfc8f1e62a854643726a98405aa08f30ca650b0a037efe1e"}
+],"bundleHash":"a5b78cb9efa242f297597c776f461a0b88d90f09b7bbbf9644d6e568e409afbe"}

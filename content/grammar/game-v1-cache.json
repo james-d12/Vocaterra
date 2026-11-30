@@ -567,6 +567,12 @@
       "matches": []
     },
     {
+      "key": "0cf0fb447d3e8f743c334c235ec0ae849bcf90554c54578af981dd30c90a25f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llama luz",
+      "matches": []
+    },
+    {
       "key": "0d3289a1605b8d89dec0c72b8103ee41fb6fcb434cd7fcd15da169e8b8570a49",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?",
@@ -975,25 +981,6 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! Soy la guía.",
       "matches": []
-    },
-    {
-      "key": "15da57713f8d88f7666423c300bbcadbf9f9320b0f2e3c6eacdc01f6e000f1db",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo me llamo sam",
-      "matches": [
-        {
-          "rule": "MORFOLOGIK_RULE_ES",
-          "issueType": "misspelling",
-          "message": "Se ha encontrado un posible error ortográfico.",
-          "offset": 12,
-          "length": 3,
-          "replacements": [
-            "Sam",
-            "sal",
-            "san"
-          ]
-        }
-      ]
     },
     {
       "key": "160221cd4350ba6f4d2e7804c162315baf9292999edfa1b491ad83c88431384d",
@@ -1732,25 +1719,6 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan",
       "matches": []
-    },
-    {
-      "key": "24f1ec03a9d0823e8e3d9382d9c4d10450e1db4733c1e3b4f6d362c8d4c8caf9",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Me llamo sam",
-      "matches": [
-        {
-          "rule": "MORFOLOGIK_RULE_ES",
-          "issueType": "misspelling",
-          "message": "Se ha encontrado un posible error ortográfico.",
-          "offset": 9,
-          "length": 3,
-          "replacements": [
-            "Sam",
-            "sal",
-            "san"
-          ]
-        }
-      ]
     },
     {
       "key": "2536608235658d8b6c5048853449fbe98ca13612678165e8e34d7879f9604c35",
@@ -2939,12 +2907,6 @@
       "key": "3c32bd70c59c5d160806598013ed19ea688db495ecda8ff1c3ec88b1d1d685e7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está cerca",
-      "matches": []
-    },
-    {
-      "key": "3c5ec86e29fff2608d96f18524a783729e0d07174956a59a435a5d8e0979a297",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hola me llamo",
       "matches": []
     },
     {
@@ -6944,25 +6906,6 @@
       "matches": []
     },
     {
-      "key": "891a64a174cab9f79ddb3ff2417071992195998e24c9dd79cc1daf09ff14928a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo me llama sam",
-      "matches": [
-        {
-          "rule": "MORFOLOGIK_RULE_ES",
-          "issueType": "misspelling",
-          "message": "Se ha encontrado un posible error ortográfico.",
-          "offset": 12,
-          "length": 3,
-          "replacements": [
-            "Sam",
-            "sal",
-            "san"
-          ]
-        }
-      ]
-    },
-    {
       "key": "8959bbb1dcf4214ff22ec84138faf20443f8c1d02947e004f77bc64ac3928a39",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Muchas gracias",
@@ -9683,6 +9626,12 @@
       "matches": []
     },
     {
+      "key": "beb92910c54919efccd34b994d3c0d0dca5f77055794aa6dfac11ea5feaa2226",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo luz",
+      "matches": []
+    },
+    {
       "key": "bec9c7ba63b4e94e0771568d98c6f73e4b4d699ebd0e1fea0307a5d5713fe3a3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto es todo esto",
@@ -10830,25 +10779,6 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Por la tarde, Luz y Mar comieron pan en la plaza.",
       "matches": []
-    },
-    {
-      "key": "d6aaf9c216c3720e355bafa3e824af19893a875df53e24fae88dafe4feeaeeb8",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Soy sam",
-      "matches": [
-        {
-          "rule": "MORFOLOGIK_RULE_ES",
-          "issueType": "misspelling",
-          "message": "Se ha encontrado un posible error ortográfico.",
-          "offset": 4,
-          "length": 3,
-          "replacements": [
-            "Sam",
-            "sal",
-            "san"
-          ]
-        }
-      ]
     },
     {
       "key": "d6d5e1de43b93b2d6b126893741d0508dda618df68d69dae538808fd59a90c35",

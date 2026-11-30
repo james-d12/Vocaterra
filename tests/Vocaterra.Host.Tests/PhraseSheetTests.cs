@@ -196,12 +196,14 @@ public sealed class PhraseSheetTests
         {
             var copy = runtime.Find(row.Id)!;
             Assert.True(copy.Says == row.Says, $"{row.Id}: says '{copy.Says}' in phrases.json, '{row.Says}' in PHRASES.md.");
-            Assert.True(copy.Spanish == row.Spanish, $"{row.Id}: Spanish '{copy.Spanish}' in phrases.json, '{row.Spanish}' in PHRASES.md.");
-            Assert.True(copy.English == row.English, $"{row.Id}: English '{copy.English}' in phrases.json, '{row.English}' in PHRASES.md.");
+            // A row that carries the player's name (Z02) is filled for the default player at run time; the sheet keeps {player}.
+            string Raw(string value) => copy.NamesPlayer ? value.Replace(GameContent.Data.Locale.Player, "{player}", StringComparison.Ordinal) : value;
+            Assert.True(Raw(copy.Spanish) == row.Spanish, $"{row.Id}: Spanish '{copy.Spanish}' in phrases.json, '{row.Spanish}' in PHRASES.md.");
+            Assert.True(Raw(copy.English) == row.English, $"{row.Id}: English '{copy.English}' in phrases.json, '{row.English}' in PHRASES.md.");
             Assert.True(copy.Intent == (row.Intent == "-" ? null : row.Intent), $"{row.Id}: intent '{copy.Intent}' in phrases.json, '{row.Intent}' in PHRASES.md.");
             Assert.True(copy.Prompt == (row.Prompt == "-" ? null : row.Prompt), $"{row.Id}: prompt '{copy.Prompt}' in phrases.json, '{row.Prompt}' in PHRASES.md.");
-            Assert.True(copy.Variants.SequenceEqual(row.Variants), $"{row.Id}: variants differ: [{string.Join(" ; ", copy.Variants)}] against [{string.Join(" ; ", row.Variants)}].");
-            Assert.True(copy.Card == row.Card, $"{row.Id}: card '{copy.Card}' in phrases.json, '{row.Card}' in PHRASES.md.");
+            Assert.True(copy.Variants.Select(Raw).SequenceEqual(row.Variants), $"{row.Id}: variants differ: [{string.Join(" ; ", copy.Variants)}] against [{string.Join(" ; ", row.Variants)}].");
+            Assert.True(Raw(copy.Card) == row.Card, $"{row.Id}: card '{copy.Card}' in phrases.json, '{row.Card}' in PHRASES.md.");
             Assert.True(copy.AudioLineIds.SequenceEqual(row.AudioLineIds), $"{row.Id}: audio line ids differ: [{string.Join(" ; ", copy.AudioLineIds)}] against [{string.Join(" ; ", row.AudioLineIds)}].");
         }
     }
@@ -244,7 +246,7 @@ public sealed class PhraseSheetTests
         return string.Join(' ', builder.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
     }
 
-    // A row's text for the core: {player} is the name of the default player (Z02).
+    // A row's text for the core: {player} is a name the lexicon knows (Luz), since the intents' examples are held to the lexicon (Z03).
     private static string Fill(string text) => text.Replace("{player}", "Luz", StringComparison.Ordinal);
 
     // The words after a greeting a line opens with, for a row whose intent is not the greeting itself (the game reads the rest as a second line, Greeting.Rest).
