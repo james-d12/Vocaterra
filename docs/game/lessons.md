@@ -402,6 +402,23 @@ From play session 2 the tracker shows a second checklist, **Mi terreno** (`objec
 
 There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/villager.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
 
+## The recycling check (Z05, D-game-38)
+
+`LessonMetrics` (Vocaterra.Game.Core, beside the lesson book) measures each lesson in `game/lessons.json` order: steps; speaking steps
+(`repeat`, `answer`, `review`) and their share; the player's lines (the Spanish of `repeat` and `answer` phrases and of `review`
+candidates); new items (word types of those lines not said in an earlier lesson, lower-cased, punctuation and `{player}` dropped, with
+twelve fixed chunks counted as one item each: `me llamo`, `qué tal`, `por favor`, `otra vez`, `más despacio`, `no sé`, `de nada`, `mucho
+gusto`, `hasta luego`, `buenos días`, `voy a`, `tengo que`); the reuse share (the player's word tokens said in an earlier lesson); spine
+verb tokens (forms of querer, tener, necesitar, poder, ir) and the number of different verbs; the longest English text in words; and
+build steps (a column that reads n/a until the build flag exists). The host's `--validate-content` prints the table, one row a lesson.
+`LessonBudgetTests` holds every lesson named in its `RewrittenLessons` list to the curriculum plan's 3.2 budget for its place: lesson 1
+(12 to 16 steps, at most 6 new items, at least 40% speaking, at least 1 build step); lessons 2 and 3 (12 to 18 steps, at most 6 new
+items, at least 55% speaking, at least 40% reuse, at least 3 spine verbs, at least 3 build steps); lesson 4 on (12 to 20 steps, at most 5
+new items, at least 60% speaking, at least 60% reuse, at least 5 spine verbs of 3 different verbs, at least 4 build steps); every English
+text at most 45 words. Each content milestone of the Z series adds its lesson's id to that list. The list is empty until Z03, so today's
+twelve lessons are reported, not held: all of them would break several budgets (25 steps in `first-words`, a 92-word text in
+`ayer-y-manana`).
+
 ## The session summary and the second try (X04, R01 and R02)
 
 **The summary card.** When the session is complete (S17's closing card), the card shows **This session** under the closing line, in English: the lessons

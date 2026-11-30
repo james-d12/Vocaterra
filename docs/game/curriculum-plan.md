@@ -287,3 +287,5 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | Date | What |
 | --- | --- |
 | 2026-11-30 | Review of the twelve lessons; plan written; D-game-38 recorded. |
+| 2026-11-30 | Z01, Z02 and Z05 launched, each in its own worktree cut from `feature/lessons` at `7fb92037`. |
+| 2026-11-30 | Z05 gated and merged (`c3266015`, 14,435 passed): the metrics table in `--validate-content`, the budgets in `LessonBudgetTests` (no lesson held yet). Its build-step column reads n/a until Z02 lands; then `LessonMetrics.BuildFlagAvailable` becomes true and `Measure` counts `step.Build` (a follow-up for whoever merges Z02). |
