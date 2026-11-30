@@ -2848,7 +2848,7 @@
 {"id":"fuzz-correct-1499","stages":{"normalize":"1fbfa86a205cf47b","analyze":"abbea676c57b16a6","match":"b10a067211224e0c","grade":"440f6a1e597fe08e","pipeline":"39c503b8f1f571b5","recast":"31ecd2bb356349cc","g2p":"79e0696bec6a0646"}}
 {"id":"fuzz-correct-1500","stages":{"normalize":"66ef6afd65a27cc0","analyze":"1a3ef3055036abdc","match":"c52886aaf82cf450","grade":"440f6a1e597fe08e","pipeline":"d5ff48870090067a","recast":"c340067cf6847e21","g2p":"b51b6957db59195b"}}
 {"id":"fuzz-correct-1501","stages":{"normalize":"ce8df39b379e2d90","analyze":"d5164babc2941a5b","match":"2c01817ab5afc264","grade":"a625d45084493a6f","pipeline":"f677c574978dc757","recast":"62fb1066adec1202","g2p":"d3fa5862631bfa7b"}}
-{"id":"fuzz-correct-1502","stages":{"normalize":"e39852050c9d533e","analyze":"846b8d08f9e7e989","match":"8aa2275b6eb86ece","grade":"939d4e4754781cfc","pipeline":"70f31b31c286a1eb","recast":"db94c56cc8210b2f","g2p":"3a6f29426153af9f"}}
+{"id":"fuzz-correct-1502","stages":{"normalize":"e39852050c9d533e","analyze":"846b8d08f9e7e989","match":"8aa2275b6eb86ece","grade":"a1cb5d178f54dc00","pipeline":"853d512c589e317e","recast":"db94c56cc8210b2f","g2p":"3a6f29426153af9f"}}
 {"id":"fuzz-correct-1503","stages":{"normalize":"f14842e43ba0a609","analyze":"19a057898215c3cf","match":"4fa750f0bc0a6454","grade":"440f6a1e597fe08e","pipeline":"b293caf7c000682b","recast":"222807b9890c7e09","g2p":"15a6599092775151"}}
 {"id":"fuzz-correct-1504","stages":{"normalize":"dcee8dc5d15bbdac","analyze":"8f15deb021df94ec","match":"35784e57cf5da2ab","grade":"440f6a1e597fe08e","pipeline":"17c533fc5b1ace00","recast":"54dd0caf5d5021ae","g2p":"31a7162fdceb440b"}}
 {"id":"fuzz-correct-1505","stages":{"normalize":"e429d489ef080268","analyze":"45fd8d7243d2eaff","match":"0c9cf08a862b0bdf","grade":"440f6a1e597fe08e","pipeline":"6feff5457c25ab48","recast":"d98f758139504184","g2p":"7d9cb06a0606802a"}}
@@ -6531,6 +6531,8 @@
 {"id":"dialogue:guide.lesson.baker.tomorrow.1","stages":{"render":"3778e3c5a77d8dd0"}}
 {"id":"dialogue:guide.lesson.baker.twenty.1","stages":{"render":"5decf5263df6838d"}}
 {"id":"dialogue:guide.lesson.baker.you.1","stages":{"render":"d51898672526b67e"}}
+{"id":"dialogue:guide.lesson.bye.1","stages":{"render":"b1f22ca7156e7092"}}
+{"id":"dialogue:guide.lesson.everyone.1","stages":{"render":"5e551ef7e68452fc"}}
 {"id":"dialogue:guide.lesson.farmer.apple.1","stages":{"render":"3598ed9898358ea1"}}
 {"id":"dialogue:guide.lesson.farmer.apples.1","stages":{"render":"f1b268e0bad68cfc"}}
 {"id":"dialogue:guide.lesson.farmer.ate.1","stages":{"render":"b3256570ed363393"}}
@@ -6548,6 +6550,7 @@
 {"id":"dialogue:guide.lesson.farmer.went.1","stages":{"render":"cfb79613beae1ce1"}}
 {"id":"dialogue:guide.lesson.farmer.will_sell.1","stages":{"render":"e146b4557f58323e"}}
 {"id":"dialogue:guide.lesson.fast.1","stages":{"render":"9d4a857979b54b1e"}}
+{"id":"dialogue:guide.lesson.fine.1","stages":{"render":"6beb90b5c2722844"}}
 {"id":"dialogue:guide.lesson.fisher.bought.1","stages":{"render":"6293e88b5368f0d7"}}
 {"id":"dialogue:guide.lesson.fisher.day.1","stages":{"render":"ca859f8ad124e015"}}
 {"id":"dialogue:guide.lesson.fisher.end.1","stages":{"render":"3844929c80f22ecd"}}
@@ -6581,6 +6584,7 @@
 {"id":"dialogue:guide.lesson.look.1","stages":{"render":"119007ec4c744b73"}}
 {"id":"dialogue:guide.lesson.name.1","stages":{"render":"8ad3b4a550d34b5c"}}
 {"id":"dialogue:guide.lesson.need.1","stages":{"render":"6ff24d0780505b4c"}}
+{"id":"dialogue:guide.lesson.nice.1","stages":{"render":"cdad59b2495f9a51"}}
 {"id":"dialogue:guide.lesson.offer.1","stages":{"render":"535d682a4793c7b9"}}
 {"id":"dialogue:guide.lesson.shop.all.1","stages":{"render":"a1e8a6b2acfb3f73"}}
 {"id":"dialogue:guide.lesson.shop.ate.1","stages":{"render":"ff7d0450b39a99b6"}}
@@ -6637,6 +6641,7 @@
 {"id":"dialogue:guide.lesson.villager.works.1","stages":{"render":"5c3da46770e72b9b"}}
 {"id":"dialogue:guide.lesson.want.1","stages":{"render":"14fe4ea784d9be11"}}
 {"id":"dialogue:guide.lesson.welcome.1","stages":{"render":"267bead7d57632ce"}}
+{"id":"dialogue:guide.lesson.your_name.1","stages":{"render":"8da98da9a0774e3a"}}
 {"id":"dialogue:guide.name.correct.1","stages":{"render":"a97b96ad0cbd775c"}}
 {"id":"dialogue:guide.name.correct.2","stages":{"render":"d310cc1fa53ff248"}}
 {"id":"dialogue:guide.name.none.1","stages":{"render":"5d69e71d5715065f"}}
