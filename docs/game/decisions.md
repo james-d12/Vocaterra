@@ -10,7 +10,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-2 | Licence of this repository | superseded by D-game-20 (was MIT, owner, 2026-10-21) | nothing |
 | D-game-3 | Continuous integration | active since 2026-10-31 (`.github/workflows/ci.yml`: build, test, offline grammar replay and the live LanguageTool job, on pushes to `main`, pull requests and manual runs); reopened by the owner on 2026-10-23; SonarCloud and models in CI are not built | nothing |
 | D-game-4 | Whether `content/game-v1` tracks the core's sample bundle or diverges from it | superseded (owner, 2026-10-23, R02): there is one bundle; the core's sample is deleted and the core runs on `content/game-v1` | nothing |
-| D-game-5 | Art, font and sound sources while D-game-2 is open | decided: CC0 only (owner, 2026-10-21) | nothing |
+| D-game-5 | Art, font and sound sources while D-game-2 is open | decided: CC0 only (owner, 2026-10-21); amended by D-game-39 (owner, 2026-11-30): a font may also be SIL OFL 1.1 | nothing |
 | D-game-7 | One repository for the game and the core | done (owner, 2026-10-21): `nlp/` and `game/` as sibling folders of `james-d12/Vocaterra`, project references, one orchestrator and one gate | nothing |
 | D-game-6 | When a noun counts as known (drawn in colour), and what typed input earns | decided (owner, 2026-10-21); amended the same day: spaced uses with growing gaps, the guide prompts due words; amended again for the prototype brief: the world in full colour, the grey atlas behind `--greyscale` | nothing |
 | D-game-8 | The prototype brief adopted | decided (owner, 2026-10-21): 3D voxel, first person, MonoGame; the 2D slice parked (tag `2d-slice-p7`, removed at S4); Latin American neutral Spanish; nothing gated behind language or voice | nothing |
@@ -37,6 +37,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-32 | The inn, bought land and the campsite (the Y series, `docs/game/settlement-plan.md` section 8) | decided (owner, 2026-11-10): the first slice built now on `feature/settlement`, in a new worktree from `main`; the inn's bed free once the innkeeper has given the room; placing refused in the village and on the roads, the camp kit and taking planks back only on owned land; saves break (version 8); amends D-game-15, D-game-24, D-game-25 and the village plan's principle 1, and takes W22's first lot and W23's stake out of the hold | nothing |
 | D-game-34 | A tall procedural world round hand-crafted regions (the B series, `docs/game/biomes-plan.md`) | decided (owner, 2026-11-15): an endless, streamed world, y −64 to 320, generated outside authored regions (biomes, great ranges, rivers, lakes and sea above; rock layers, caves, lava and iron, tin and copper ores below); the valley the first region, opened by a pass to the east; amends the prototype brief's LEAVE FOR LATER line, D-game-22's inward growth and the adaptation design's decision 15; takes over the settlement plan's phase 7; saves break (version 9); the pass opens once every lesson listed in `world.json` (all of today's) is complete, or at once with a cheat setting, and until then a rockfall closes it and the valley's edge stays a wall; no lesson uses the new land; nothing new can be gathered (no digging, no ore items or nouns); lava blocks the body and does no harm | nothing |
 | D-game-35 | Inventory and equipment (the I series, `docs/game/inventory-plan.md`) | decided (owner, 2026-11-15; building started the same day with I00; I01 waits for the owner's word): items move to data first (W12 taken over); a bag of the hotbar and 20 slots, a backpack slot whose bag (`el saco` 10, `la mochila` 20) adds slots; clothing, armour and cosmetic layers on head, body, legs and feet, three accessories and an off-hand; armour gives a rating for combat to come and reduces nothing yet; clothing's warmth against a temperature from the day, the weather and shelter, cold slows and never harms; every gear item craftable and buyable; gear drawn on the avatar; durability for gear and tools (W13 taken over); sort and trash; gear nouns above A2 join the world words; saves break; amends D-game-23 (c) | I00 to I10 |
+| D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
@@ -91,6 +92,9 @@ What G2 measured: copying was conflict-free, but each re-sync needed rewording (
 **Owner, 2026-10-21.** While D-game-2 is open, every art, font and sound file committed to this repository is CC0 (for example the Kenney
 packs and CC0 OpenGameArt sets); placeholders drawn in code come first. Each file is recorded in `assets/ATTRIBUTION.md` with its source URL
 and licence. Research section 8 lists the candidates.
+
+**Amended (owner, 2026-11-30; D-game-39).** A font may also be under the SIL Open Font License 1.1, committed unmodified with its `OFL.txt`
+beside it. Art and sound stay CC0 only.
 
 ## D-game-6: when a noun is known (decided)
 
@@ -1118,3 +1122,34 @@ graphics, controls) move out of the save into one global settings file, since th
 before any world exists (saves break, no migration: the game is unreleased); the Esc menu gains "Main menu"; a typed seed that is not a
 number is hashed to one, stably.
 
+## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
+
+*Numbered D-game-39 because `feature/lessons` holds D-game-38.*
+
+**The ask.** "Can we use a different font entirely that is much more readable. The current font is too angled and blurry, it does match the
+theme of the game. However it sacrifices readability." Pixel Operator (D-game-5's CC0 pick, 2026-10-21) is a 16 px bitmap-style face. Most
+of the blur came from how it was drawn: the 2D layers are laid out on a canvas and magnified to the window by the text scale (X08; 150 percent
+by default), and a glyph rasterised at 16 px and then magnified by 1.25 or 1.5 under point sampling comes out uneven.
+
+**What was offered.** Five faces drawn in the game (the settings page at 2000 x 1125 and 125 percent, the first lesson's dialogue, and a Spanish
+sample): Aileron (CC0), Atkinson Hyperlegible, Nunito, Lexend and Comic Neue (all SIL OFL 1.1). Comic Sans was asked about and cannot ship
+(Microsoft's licence does not allow bundling it); Comic Neue is its OFL look-alike.
+
+**Owner, 2026-11-30.** "I like lexend. But lets allow an option to change the font from pixel operator, lexend and atkinson. By default use
+lexend". Then: "can you also change default settings? grass is 100, fov is 85."
+
+1. **The Font row** (`SettingId.Font`) on the Interface tab, under Font size: Lexend (the default), Atkinson Hyperlegible or Pixel Operator.
+   It takes effect at once, is kept in the settings file (`font`, left out at the default) and has a launch option (`--font lexend|atkinson|pixel`).
+2. **Sharp text at every text size.** A smooth face is rasterised at the window's density (FontStashSharp's `FontResolutionFactor` set to the
+   text scale, snapped to quarter steps), so each texel of a glyph lands on one window pixel; sizes and measurements stay in canvas pixels, so
+   no layout moves. Pixel Operator keeps its one 16 px raster, magnified with the canvas as before.
+3. **D-game-5 amended:** a font may be SIL OFL 1.1 (Lexend and Atkinson Hyperlegible are), committed unmodified with its `OFL.txt` beside it
+   and listed in `assets/ATTRIBUTION.md`. Art and sound stay CC0 only.
+4. **The settings page's sections** (asked the same day: "shaders and effects is a sub section, but its not obvious and is weirdly indented"):
+   a section's heading inside a tab is drawn in gold at the labels' left edge, set low in its row, with a faint rule to the row's right edge;
+   the headings and subheadings of a tab share that one look ("Needs a restart" included).
+5. **New defaults:** the grass at 100 percent (60 before) and the field of view at 85 degrees (70 before). A settings file that left either
+   at its old default carries no field for it, so it now reads the new default.
+
+The layout tests measure their text in the widest of the three faces (`TestFonts`), and the font tests hold each face to every character
+the shipped strings use.

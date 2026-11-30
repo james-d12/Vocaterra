@@ -121,7 +121,7 @@ public sealed record SaveDocument(
 /// <param name="Quality">The graphics quality (the menu): a <see cref="Menu.QualityLevel"/> as its number; no field is the default (high). Written only when the player chose another level.</param>
 /// <param name="MouseSensitivity">The mouse sensitivity in percent of the normal turn (the menu), 25 to 300; 0 (and so no field) is the default 100. Written only when not 100.</param>
 /// <param name="InvertY">True when moving the mouse up looks down (the menu). Written only when true.</param>
-/// <param name="FieldOfView">The vertical field of view in degrees (the menu), 60 to 110; 0 (and so no field) is the default 70. Written only when not 70.</param>
+/// <param name="FieldOfView">The vertical field of view in degrees (the menu), 60 to 110; 0 (and so no field) is the default 85. Written only when not 85.</param>
 /// <param name="ViewDistance">How far the world is drawn in blocks (the menu), 48 to 576 in steps of 16; 0 (and so no field) is Auto, the distance of the graphics quality. Written only when not Auto.</param>
 /// <param name="PassCheat">True when the player turned the pass cheat on (B08b: the pass through the east ring opens at once). Written only when true.</param>
 /// <param name="Grass">The decorative grass's density in percent (B18, the menu), 0 to 100 in steps of 10; no field is the default (<see cref="Menu.PlayerSettings.DefaultGrass"/>), so 0 (none) is written. Written only when not the default.</param>
@@ -141,6 +141,7 @@ public sealed record SaveDocument(
 /// <param name="FlyCheat">True when the player turned the fly cheat on (no gravity; jump rises, the descend key sinks). Written only when true.</param>
 /// <param name="FlySpeed">The flying speed in blocks per second (the fly cheat's slider); no field is the default (<see cref="Physics.VoxelPhysics.DefaultFlyBlocksPerSecond"/>). Written only when not the default.</param>
 /// <param name="BreakAllCheat">True when the player turned the break-all cheat on (the gather button breaks any block but bedrock and the liquids). Written only when true.</param>
+/// <param name="Font">The interface's typeface, as <see cref="Menu.SettingId.Font"/> counts it (1 Atkinson Hyperlegible, 2 Pixel Operator); no field is the default (0, Lexend). Written only when not the default.</param>
 public sealed record SaveSettings(
     SoundVolumes Sound,
     int TextScale = 100,
@@ -170,7 +171,8 @@ public sealed record SaveSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Msaa = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool FlyCheat = false,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FlySpeed = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool BreakAllCheat = false)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool BreakAllCheat = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Font = null)
 {
     /// <summary>The window's samples a pixel in the save's settings of a new game (B22).</summary>
     public const int DefaultMsaa = 4;
@@ -223,7 +225,7 @@ public sealed record SaveSettings(
     [JsonIgnore]
     public int EffectiveMouseSensitivity => MouseSensitivity == 0 ? Menu.PlayerSettings.Spec(Menu.SettingId.MouseSensitivity).Default : Menu.PlayerSettings.Spec(Menu.SettingId.MouseSensitivity).Snap(MouseSensitivity);
 
-    /// <summary>The field of view in degrees this setting stands for (the default 70 when the field is absent).</summary>
+    /// <summary>The field of view in degrees this setting stands for (the default 85 when the field is absent).</summary>
     [JsonIgnore]
     public int EffectiveFieldOfView => FieldOfView == 0 ? Menu.PlayerSettings.Spec(Menu.SettingId.FieldOfView).Default : Menu.PlayerSettings.Spec(Menu.SettingId.FieldOfView).Snap(FieldOfView);
 
@@ -257,6 +259,7 @@ public sealed record SaveSettings(
             Menu.SettingId.FarTextures => FarTextures,
             Menu.SettingId.FarExact => FarExact,
             Menu.SettingId.FlySpeed => FlySpeed,
+            Menu.SettingId.Font => Font,
             _ => null,
         };
         return saved is { } value ? spec.Snap(value) : spec.Default;
@@ -309,7 +312,8 @@ public sealed record SaveSettings(
         EffectiveMsaa == DefaultMsaa ? null : EffectiveMsaa,
         FlyCheat,
         OmitDefault(Menu.SettingId.FlySpeed, EffectiveOf(Menu.SettingId.FlySpeed)),
-        BreakAllCheat);
+        BreakAllCheat,
+        OmitDefault(Menu.SettingId.Font, EffectiveOf(Menu.SettingId.Font)));
 }
 
 /// <summary>

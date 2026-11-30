@@ -702,7 +702,7 @@ public sealed class VoxelGame : IDisposable
     {
         Session = _session,
         Dialogue = _dialogue,
-        Fonts = new FontProvider(AssetPaths.Font),
+        Fonts = FontProvider.ForGame(_settings.Font),
         Pixel = pixel,
         Seed = _options.Seed,
         ControlLines = _controlLines,
@@ -1206,6 +1206,10 @@ public sealed class VoxelGame : IDisposable
             case SettingId.Grass:
                 _drawer.ApplyGrass(_settings.Get(SettingId.Grass));
                 Console.WriteLine($"grass: {_settings.Get(SettingId.Grass)} percent");
+                break;
+            case SettingId.Font:
+                _drawer.View.Fonts.Face = _settings.Font;
+                Console.WriteLine($"font: {PlayerSettings.FontIds[_settings.Font]}");
                 break;
             case SettingId.TextSize:
                 _canvas.Set(_settings.TextPercent);

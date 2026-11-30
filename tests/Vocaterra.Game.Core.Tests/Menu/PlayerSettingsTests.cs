@@ -17,7 +17,7 @@ public sealed class PlayerSettingsTests
         Assert.Equal(SoundVolumes.Default, settings.Volumes);
         Assert.Equal(1.0, settings.MouseSensitivity);
         Assert.False(settings.InvertY);
-        Assert.Equal(70, settings.FieldOfView);
+        Assert.Equal(85, settings.FieldOfView);
         Assert.Equal(1.0, settings.NeedsRate);
         Assert.Equal(UnderwaterBlurSettings.Default, settings.Blur);
         Assert.True(settings.ViewEffects);
@@ -182,7 +182,7 @@ public sealed class PlayerSettingsTests
         var settings = PlayerSettings.Resolve(new SaveSettings(new SoundVolumes(0.5, 0.5, 0.5, 0.5), 100));
         Assert.Equal(QualityLevel.High, settings.Quality);
         Assert.Equal(100, settings.MouseSensitivity * 100);
-        Assert.Equal(70, settings.FieldOfView);
+        Assert.Equal(85, settings.FieldOfView);
         Assert.Equal(100, settings.TextPercent);
         Assert.Equal(50, settings.Get(SettingId.VoiceVolume));
     }
@@ -285,8 +285,8 @@ public sealed class PlayerSettingsTests
         Assert.Equal(SettingKind.Slider, PlayerSettings.Spec(SettingId.Grass).Kind);
         var changed = new List<SettingId>();
         settings.Changed += changed.Add;
-        settings.Set(SettingId.Grass, 100);
-        settings.Set(SettingId.Grass, 100);
+        settings.Set(SettingId.Grass, 50);
+        settings.Set(SettingId.Grass, 50);
         Assert.Equal([SettingId.Grass], changed);
         Assert.Contains(MenuRows.Settings(settings, null), static row => row.Id == nameof(SettingId.Grass));
         Assert.Equal("Grass", TestGame.Locale.Ui(PlayerSettings.Spec(SettingId.Grass).LabelKey));
@@ -295,7 +295,7 @@ public sealed class PlayerSettingsTests
     [Theory]
     [InlineData(0)]
     [InlineData(PlayerSettings.DefaultGrass)]
-    [InlineData(100)]
+    [InlineData(60)]
     [InlineData(10)]
     public void Given_AGrassSetting_When_SavedAndLoaded_Then_ItComesBack(int percent)
     {
@@ -314,6 +314,7 @@ public sealed class PlayerSettingsTests
     {
         Assert.Equal(PlayerSettings.DefaultGrass, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default)).Get(SettingId.Grass));
         Assert.Equal(100, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Grass: 4000)).Get(SettingId.Grass));
+        Assert.Equal(0, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Grass: -5)).Get(SettingId.Grass));
     }
 
     [Fact]
@@ -573,5 +574,62 @@ public sealed class PlayerSettingsTests
         Assert.Equal(expected, PlayerSettings.Resolve(System.Text.Json.JsonSerializer.Deserialize<SaveSettings>(System.Text.Json.JsonSerializer.Serialize(save))!).Msaa);
         Assert.Equal(4, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Msaa: 3)).Msaa); // not a count the window offers: the default
         Assert.Equal(4, PlayerSettings.Resolve(null, new LaunchSettings(Msaa: 3)).Msaa);
+    }
+
+    [Fact]
+    public void Given_ANewGame_When_TheDefaultsAreRead_Then_TheGrassIsFullAndTheFieldOfViewIs85()
+    {
+        // The owner, 2026-11-30: "grass is 100, fov is 85".
+        var settings = new PlayerSettings();
+        Assert.Equal(100, settings.Get(SettingId.Grass));
+        Assert.Equal(1.0, settings.Grass);
+        Assert.Equal(85, settings.FieldOfView);
+        var save = settings.ToSave();
+        Assert.Null(save.Grass); // a default is left out of the file
+        Assert.Equal(0, save.FieldOfView);
+        Assert.Equal(85, PlayerSettings.Resolve(save).FieldOfView);
+    }
+
+    [Fact]
+    public void Given_ANewGame_When_TheFontIsRead_Then_ItIsLexendAndTheRowIsOnTheInterfaceTab()
+    {
+        var settings = new PlayerSettings();
+        Assert.Equal(0, settings.Font);
+        Assert.Equal("lexend", PlayerSettings.FontIds[settings.Font]);
+        var spec = PlayerSettings.Spec(SettingId.Font);
+        Assert.Equal(SettingKind.Choice, spec.Kind);
+        Assert.Equal(PlayerSettings.FontIds.Count, spec.ChoiceKeys!.Count);
+        Assert.Equal(["Lexend", "Atkinson Hyperlegible", "Pixel Operator"], spec.ChoiceKeys.Select(TestGame.Locale.Ui));
+        Assert.Equal("Font", TestGame.Locale.Ui(spec.LabelKey));
+        var interfaceRows = MenuRows.Tabs(settings, null).Single(static t => t.Tab == SettingsTab.Interface).Rows.Select(static r => r.Id).ToList();
+        Assert.Equal(interfaceRows.IndexOf(nameof(SettingId.TextSize)) + 1, interfaceRows.IndexOf(nameof(SettingId.Font)));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void Given_AFont_When_SavedAndLoaded_Then_ItComesBackAndTheDefaultIsLeftOut(int font)
+    {
+        var settings = new PlayerSettings();
+        var changed = new List<SettingId>();
+        settings.Changed += changed.Add;
+        settings.Set(SettingId.Font, font);
+        Assert.Equal(font == 0 ? [] : [SettingId.Font], changed);
+        var save = settings.ToSave();
+        Assert.Equal(font == 0 ? null : font, save.Font);
+        var json = System.Text.Json.JsonSerializer.Serialize(save);
+        Assert.Equal(font != 0, json.Contains("\"Font\"", StringComparison.Ordinal));
+        Assert.Equal(font, PlayerSettings.Resolve(System.Text.Json.JsonSerializer.Deserialize<SaveSettings>(json)!).Font);
+    }
+
+    [Fact]
+    public void Given_AFontLaunchOptionOrAnOddSavedFont_When_Resolved_Then_TheOptionWinsAndTheSaveIsClamped()
+    {
+        Assert.Equal(2, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Font: 1), new LaunchSettings(Font: 2)).Font);
+        Assert.Equal(1, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Font: 1)).Font);
+        Assert.Equal(2, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Font: 9)).Font);
+        Assert.Equal(0, PlayerSettings.Resolve(new SaveSettings(SoundVolumes.Default, Font: -3)).Font);
+        Assert.Equal(0, PlayerSettings.Resolve(null, new LaunchSettings(Scripted: true)).Font); // a scripted run draws in the default face unless told otherwise
     }
 }
