@@ -624,7 +624,7 @@ Spanish itself, so the verdict says whether the line is negated. Before M103 `no
 | Member | Type | Meaning |
 |---|---|---|
 | `Verdict.Negated` | `bool` | At least one clause of the line is negated. False for an affirmative line, for a bare answer particle and for an intent that carries its own negation. |
-| `Verdict.ClauseNegation` | `IReadOnlyList<bool>?` | For a line of two or more clauses, whether each is negated, in line order. Null for a line of one clause or none. |
+| `Verdict.ClauseNegation` | `IReadOnlyList<bool>?` | For a line of two or more clauses of which at least one is negated, whether each is negated, in line order. Null for a line of one clause or none, and for a line with no negated clause. |
 
 Both are the last members of `Verdict` (and of `AnalysisResult`, which the verdict copies them from), default to false and null, are left out of the canonical JSON
 while false or null (a verdict of an affirmative line serializes as before M103: `"negated":true` appears only on a negated line, `"clauseNegation":[false,true]` only
@@ -642,14 +642,14 @@ a pack with no negation reads none), so the engine names no word.
 | `no, no tengo agua`, `no no tengo agua`, `No, no tengo agua.` | true | null | the first `no` is the answer, the second negates `tengo` |
 | `tengo madera pero no tengo agua` | true | `[false, true]` | the first clause is affirmative, the second negated |
 | `no tengo madera pero tengo agua` | true | `[true, false]` | |
-| `tengo madera y tengo agua` | false | `[false, false]` | two clauses, none negated |
+| `tengo madera y tengo agua` | false | null | two clauses, none negated: no list |
 | `tengo pan`, `quiero agua`, `es agua`, `me gusta el pan`, `voy a comprar pan` | false | null | |
 | `no`, `no gracias`, `no, gracias`, `gracias, no` (`deny`) | false | null | answer particles: no finite verb, so no clause |
 | `no sé`, `no lo sé`, `no entiendo`, `yo no sé` (`dont_know`) | false | null | a fixed phrase; see below |
 
 **Two clauses.** `Negated` is "a clause of the line is negated", and `ClauseNegation` says which, so a lesson that expects the second clause negated and the first not
 compares the list (`[false, true]`), and one that only needs to know that the line denies something reads `Negated`. A subordinate clause counts like any other
-(`creo que no tengo pan`: `[false, true]`). A line with one clause carries no list: `Negated` is that clause's reading.
+(`creo que no tengo pan`: `[false, true]`). A line with one clause, and a line none of whose clauses is negated, carries no list (a verb the lexicon also reads as a word of another class, `como`, would otherwise give most affirmative lines two clauses): `Negated` is the reading.
 
 **An intent that carries its own negation.** `no sé` is the intent `dont_know`, not a negated `saber`: the catalog marks the intent `"inherentNegation": true` in
 `intents.json` (`IntentDefinition.InherentNegation`, `IntentCatalog.CarriesNegation`; the member is optional and a catalog that does not use it serializes as before),

@@ -71,7 +71,7 @@ public class NegationTests
     [InlineData("no tengo madera pero tengo agua", "negated neg,pos")]
     [InlineData("no tengo madera ni agua", "negated")]
     [InlineData("no tengo madera pero no tengo agua", "negated neg,neg")]
-    [InlineData("tengo madera y tengo agua", "plain pos,pos")]
+    [InlineData("tengo madera y tengo agua", "plain")]
     [InlineData("tengo madera, pero no tengo agua", "negated pos,neg")]
     [InlineData("quiero pan pero no puedo comprar pan", "negated pos,neg")]
     public void ALineOfTwoClausesReportsEachClause(string line, string expected)

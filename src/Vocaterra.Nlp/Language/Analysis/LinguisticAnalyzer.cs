@@ -269,7 +269,7 @@ public sealed class LinguisticAnalyzer
             ResolvedWords(text, analyzed, resolved, names),
             notes.Count == 0 ? null : notes,
             negation.Contains(true),
-            negation.Count > 1 ? negation : null);
+            negation.Count > 1 && negation.Contains(true) ? negation : null);
     }
 
     private static bool IsNameShaped(string text) => text.Length > 0 && text.All(static c => char.IsLetter(c));

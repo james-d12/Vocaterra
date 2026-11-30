@@ -27,7 +27,7 @@ namespace Vocaterra.Nlp.Core.Verdicts;
 /// </param>
 /// <param name="ClauseNegation">
 /// Z01b (M103): for a line of two or more clauses (one per finite verb), whether each clause is negated, in line order (<c>tengo madera pero no tengo agua</c>: false, true);
-/// null for a line of one clause or none, and for an intent that carries its own negation. Omitted from the canonical JSON while null.
+/// null for a line of one clause or none, for a line none of whose clauses is negated, and for an intent that carries its own negation. Omitted from the canonical JSON while null.
 /// </param>
 public sealed record Verdict(
     IntentId Intent,

@@ -79,7 +79,7 @@ public sealed record SlotValue(string Name, string Value, TextSpan Span);
 /// </param>
 /// <param name="ClauseNegation">
 /// Z01b: for a line of two or more clauses (finite verbs), whether each is negated, in line order (<c>tengo madera pero no tengo agua</c>: false, true); null for a line
-/// of one clause or none. Omitted from JSON while null.
+/// of one clause or none, and for a line none of whose clauses is negated (the list tells which clause denies, so it is there only when one does). Omitted from JSON while null.
 /// </param>
 public sealed record AnalysisResult(
     IReadOnlyList<AnalyzedToken> Tokens,

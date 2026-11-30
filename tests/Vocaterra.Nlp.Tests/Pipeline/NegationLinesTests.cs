@@ -54,7 +54,7 @@ public class NegationLinesTests
         { "guide-open", "es agua", "name_object -" },
         { "lesson-like-bread", "me gusta el pan", "state_like -" },
         { "lesson-going", "voy a comprar pan", "state_action -" },
-        { "guide-open", "tengo madera y tengo agua", "state_have - pos,pos" },
+        { "guide-open", "tengo madera y tengo agua", "state_have -" },
     };
 
     [Theory]
