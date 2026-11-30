@@ -145,12 +145,12 @@
       "correct": 1
     },
     {
-      "id": "hear.es-madera",
+      "id": "hear.mucho-gusto",
       "kind": "comprehension",
-      "phrase": "es-madera",
+      "phrase": "mucho-gusto",
       "lesson": "first-words",
-      "line": "guide.lesson.is_wood.1",
-      "spanish": "¿Es madera?",
+      "line": "guide.lesson.nice.1",
+      "spanish": "¡Mucho gusto!",
       "options": [
         {},
         {},
@@ -247,28 +247,36 @@
       "intent": "ask_directions"
     },
     {
-      "id": "say.si",
+      "id": "say.hola",
       "kind": "production",
-      "phrase": "si",
+      "phrase": "hola",
       "lesson": "first-words",
-      "prompt": "lesson-yesno",
-      "intent": "confirm"
+      "prompt": "villager-open",
+      "intent": "greet"
     },
     {
-      "id": "say.no",
+      "id": "say.me-llamo-player",
       "kind": "production",
-      "phrase": "no",
+      "phrase": "me-llamo-player",
       "lesson": "first-words",
-      "prompt": "lesson-yesno",
-      "intent": "deny"
+      "prompt": "lesson-my-name",
+      "intent": "ask_name"
     },
     {
-      "id": "say.que-es-esto",
+      "id": "say.bien-gracias",
       "kind": "production",
-      "phrase": "que-es-esto",
+      "phrase": "bien-gracias",
       "lesson": "first-words",
-      "prompt": "lesson-what",
-      "intent": "ask_what"
+      "prompt": "lesson-wellbeing",
+      "intent": "state_wellbeing"
+    },
+    {
+      "id": "say.que-tal",
+      "kind": "production",
+      "phrase": "que-tal",
+      "lesson": "first-words",
+      "prompt": "villager-open",
+      "intent": "ask_wellbeing"
     },
     {
       "id": "say.otra-vez",
@@ -279,12 +287,12 @@
       "intent": "ask_repeat"
     },
     {
-      "id": "say.mas-despacio",
+      "id": "say.adios",
       "kind": "production",
-      "phrase": "mas-despacio",
+      "phrase": "adios",
       "lesson": "first-words",
-      "prompt": "lesson-unstuck",
-      "intent": "ask_slower"
+      "prompt": "villager-open",
+      "intent": "farewell"
     },
     {
       "id": "say.quiero-madera",

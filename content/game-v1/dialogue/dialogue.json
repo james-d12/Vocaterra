@@ -570,6 +570,36 @@
         { "lineId": "guide.lesson.name.1", "text": "Me llamo Luna." }
       ]
     },
+    "guide.lesson.your_name": {
+      "poolId": "guide.lesson.your_name",
+      "variants": [
+        { "lineId": "guide.lesson.your_name.1", "text": "¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.nice": {
+      "poolId": "guide.lesson.nice",
+      "variants": [
+        { "lineId": "guide.lesson.nice.1", "text": "¡Mucho gusto!" }
+      ]
+    },
+    "guide.lesson.fine": {
+      "poolId": "guide.lesson.fine",
+      "variants": [
+        { "lineId": "guide.lesson.fine.1", "text": "Muy bien, gracias." }
+      ]
+    },
+    "guide.lesson.everyone": {
+      "poolId": "guide.lesson.everyone",
+      "variants": [
+        { "lineId": "guide.lesson.everyone.1", "text": "Aquí todos hablamos español, y tú también vas a hablar español." }
+      ]
+    },
+    "guide.lesson.bye": {
+      "poolId": "guide.lesson.bye",
+      "variants": [
+        { "lineId": "guide.lesson.bye.1", "text": "¡Hasta luego!" }
+      ]
+    },
     "guide.lesson.is_wood": {
       "poolId": "guide.lesson.is_wood",
       "variants": [

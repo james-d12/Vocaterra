@@ -10,12 +10,6 @@
   "verbs": [
     {
       "lemma": "llamar",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "llamar",
       "person": "2",
       "number": "sg",
       "tense": "pres"

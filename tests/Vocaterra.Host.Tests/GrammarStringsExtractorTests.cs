@@ -36,6 +36,9 @@ public sealed class GrammarStringsExtractorTests
         ["que-es-esto"] = ["vocab.wrong"],
         ["otra-vez"] = ["gender.agree"],
         ["mas-despacio"] = ["vocab.unknown"],
+        ["me-llamo-player"] = ["conj.person"], // Z03: yo me llama {player}
+        ["bien-gracias"] = ["conj.person"],
+        ["hola-me-llamo-player"] = ["conj.person"],
         ["quiero-madera"] = ["conj.person"],
         ["tengo-fruta"] = ["conj.irregular"],
         ["necesito-agua"] = ["conj.person"],
@@ -274,10 +277,12 @@ public sealed class GrammarStringsExtractorTests
         foreach (var row in runtime.Rows)
         {
             var text = byId["PHRASES.md:" + row.Id + ".text"];
-            Assert.Equal(row.Spanish.Normalize(NormalizationForm.FormC), text.Text);
+            // A row that carries the player's name (Z02) is a template in the strings, whose names the extractor tries one by one.
+            string Raw(string value) => row.NamesPlayer ? value.Replace(GameContent.Data.Locale.Player, "{player}", StringComparison.Ordinal) : value;
+            Assert.Equal(Raw(row.Spanish).Normalize(NormalizationForm.FormC), text.Text);
             for (var i = 0; i < row.Variants.Count; i++)
             {
-                Assert.Equal(row.Variants[i].Normalize(NormalizationForm.FormC), byId[$"PHRASES.md:{row.Id}.variant{i + 1}"].Text);
+                Assert.Equal(Raw(row.Variants[i]).Normalize(NormalizationForm.FormC), byId[$"PHRASES.md:{row.Id}.variant{i + 1}"].Text);
             }
         }
     }

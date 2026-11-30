@@ -52,8 +52,8 @@ public sealed class BookDataTests
         using var session = TestGame.NewSessionWithShippedLessons();
         var row = session.Lessons.Record.Single(static r => r.LessonId == "first-words");
 
-        Assert.StartsWith("You can greet, say yes and no, ask what something is", row.Summary!, StringComparison.Ordinal);
-        Assert.Equal("u1-welcome", row.StepIds![0]);
+        Assert.StartsWith("You can greet, say your name, say how you are", row.Summary!, StringComparison.Ordinal);
+        Assert.Equal("h1-welcome", row.StepIds![0]);
         Assert.Equal(row.StepCount, row.StepIds!.Count);
     }
 

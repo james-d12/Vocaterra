@@ -67,15 +67,14 @@ public sealed class PlayerPlaceholderTests
     [Fact]
     public void APhrasesSpanishAndItsVariantsCarryTheName()
     {
-        var locale = TestGame.Locale.With(new Dictionary<string, string>(StringComparer.Ordinal) { ["phrase.me-llamo-player.meaning"] = "I am {player}.", ["phrase.me-llamo-player.card"] = "card" }).WithPlayer("Ana");
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
-        root["phrases"]!.AsArray().Add(JsonNode.Parse("""{ "id": "me-llamo-player", "says": "says", "spanish": "Me llamo {player}.", "intent": "ask_name", "prompt": "smith-open", "variants": ["soy {player}"], "audioLineIds": [] }"""));
+        var locale = TestGame.Locale.WithPlayer("Ana");
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!; // «Me llamo {player}.» is a row of the shipped sheet since Z03
 
         var row = PhraseSheet.Parse(root.ToJsonString(), locale).Find("me-llamo-player")!;
 
         Assert.Equal("Me llamo Ana.", row.Spanish);
-        Assert.Equal(["soy Ana"], row.Variants);
-        Assert.Equal("I am Ana.", row.English);
+        Assert.Equal(["soy Ana", "yo me llamo Ana"], row.Variants);
+        Assert.Equal("My name is Ana.", row.English);
         Assert.True(row.NamesPlayer);
         Assert.False(TestGame.Phrases.Find("hola")!.NamesPlayer);
     }

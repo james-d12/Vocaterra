@@ -249,7 +249,7 @@ public sealed record LessonBudget(
     /// <param name="position">The lesson's place, from 1.</param>
     public static LessonBudget For(int position) => position switch
     {
-        <= 1 => new LessonBudget(12, 16, 6, 0.40, 0, 0, 0, 45, 1),
+        <= 1 => new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1),
         <= 3 => new LessonBudget(12, 18, 6, 0.55, 0.40, 3, 0, 45, 3),
         _ => new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4),
     };

@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Nlp.Core.Determinism;
+using Vocaterra.Nlp.Pipeline;
 
 namespace Vocaterra.Host.Tests;
 
@@ -37,6 +39,7 @@ public sealed class PhraseSheetTests
         "que-tienes-para-mi", "aqui-tienes-tres-frutas", "aqui-tienes-cinco-bloques", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-el-agua", // D-game-27: the hand-over (issue #42)
         "quiero-una-habitacion", "hay-una-habitacion", // Y06: the innkeeper's offer
         "quiero-un-terreno", "cuanto-cuesta-el-terreno", // Y11: the mayor's sale
+        "me-llamo-player", "bien-gracias", "hola-me-llamo-player", "mucho-gusto", "muy-bien-gracias", "todos-hablamos-espanol", "hasta-luego", // Z03: lesson 1, «Hola»
     ];
 
     private static readonly Lazy<IReadOnlyList<PhraseRow>> LoadedRows = new(ReadRows);
@@ -89,7 +92,9 @@ public sealed class PhraseSheetTests
             var examples = intent.Examples.Select(Plain).ToHashSet(StringComparer.Ordinal);
             foreach (var text in row.Texts)
             {
-                Assert.True(examples.Contains(Plain(text)), $"{row.Id}: '{text}' is not an example of intent {row.Intent} in intents.json.");
+                // A line that opens with a greeting and says more is read as its rest (Greeting.Rest, Z03), so the rest is the example.
+                var rest = RestAfterGreeting(row, text);
+                Assert.True(examples.Contains(Plain(text)) || rest is not null && examples.Contains(Plain(rest)), $"{row.Id}: '{text}' is not an example of intent {row.Intent} in intents.json.");
             }
         }
     }
@@ -103,7 +108,7 @@ public sealed class PhraseSheetTests
             Assert.Contains(row.Intent, prompt.AllowedIntentIds);
             foreach (var text in row.Texts)
             {
-                var result = new ConversationSession(GameContent.Bundle).Evaluate(text, row.Prompt, Now);
+                var result = ReadAsTheGameDoes(row, text);
 
                 Assert.True(result.Verdict.Intent.Value == row.Intent, $"{row.Id}: '{text}' resolved to {result.Verdict.Intent.Value}, not {row.Intent}.");
                 Assert.True(result.Verdict.Communicated, $"{row.Id}: '{text}' was not communicated.");
@@ -119,7 +124,7 @@ public sealed class PhraseSheetTests
         foreach (var row in LearnerRows)
         {
             Assert.True(row.ErrorText is not null && row.ErrorCodes.Count > 0, $"{row.Id} has no learner error example.");
-            var result = new ConversationSession(GameContent.Bundle).Evaluate(row.ErrorText!, row.Prompt, Now);
+            var result = ReadAsTheGameDoes(row, row.ErrorText!);
 
             var given = result.Verdict.Errors.Select(static e => e.Tag).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
             Assert.True(row.ErrorCodes.Order(StringComparer.Ordinal).SequenceEqual(given), $"{row.Id}: '{row.ErrorText}' at {row.Prompt} gives [{string.Join(", ", given)}], the sheet names [{string.Join(", ", row.ErrorCodes)}].");
@@ -239,6 +244,25 @@ public sealed class PhraseSheetTests
         return string.Join(' ', builder.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
     }
 
+    // A row's text for the core: {player} is the name of the default player (Z02).
+    private static string Fill(string text) => text.Replace("{player}", "Luz", StringComparison.Ordinal);
+
+    // The words after a greeting a line opens with, for a row whose intent is not the greeting itself (the game reads the rest as a second line, Greeting.Rest).
+    private static string? RestAfterGreeting(PhraseRow row, string text) =>
+        row.Intent == "greet" ? null : Greeting.Rest(text, GameContent.Data.Words);
+
+    // What the game reads: the line, or, when the line is not the row's intent and opens with a greeting, its rest.
+    private static PipelineResult ReadAsTheGameDoes(PhraseRow row, string text)
+    {
+        var whole = new ConversationSession(GameContent.Bundle).Evaluate(text, row.Prompt, Now);
+        if (whole.Verdict.Intent.Value != row.Intent && RestAfterGreeting(row, text) is { Length: > 0 } rest)
+        {
+            return new ConversationSession(GameContent.Bundle).Evaluate(rest, row.Prompt, Now);
+        }
+
+        return whole;
+    }
+
     private static string SheetPath()
     {
         var content = Directory.GetParent(GameContent.BundleDirectory())!.FullName;
@@ -303,10 +327,10 @@ public sealed class PhraseSheetTests
         string Date)
     {
         /// <summary>The phrase and its accepted variants.</summary>
-        public IEnumerable<string> Texts => Variants.Prepend(Spanish);
+        public IEnumerable<string> Texts => Variants.Prepend(Spanish).Select(Fill);
 
         /// <summary>The text of the learner error example: <c>text (code, code)</c>.</summary>
-        public string? ErrorText => LearnerError == "-" ? null : LearnerError[..LearnerError.LastIndexOf('(')].Trim();
+        public string? ErrorText => LearnerError == "-" ? null : Fill(LearnerError[..LearnerError.LastIndexOf('(')].Trim());
 
         /// <summary>The error codes of the learner error example.</summary>
         public IReadOnlyList<string> ErrorCodes => LearnerError == "-"

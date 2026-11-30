@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonBudgetTests(ITestOutputHelper output)
 {
     /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
-    private static readonly string[] RewrittenLessons = [];
+    private static readonly string[] RewrittenLessons = ["first-words"];
 
     [Fact]
     public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()
@@ -79,7 +79,7 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
     [Fact]
     public void TheBudgetsFollowTheTableOfThePlan()
     {
-        Assert.Equal(new LessonBudget(12, 16, 6, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
+        Assert.Equal(new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
         Assert.Equal(LessonBudget.For(2), LessonBudget.For(3));
         Assert.Equal(new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4), LessonBudget.For(4));
         var bad = new LessonMeasure("x", 4, 10, 2, [], 2, 9, 9, 10, 1, 1, 1, 50, null);

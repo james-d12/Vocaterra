@@ -71,20 +71,23 @@ public sealed class SoundEventMapperTests
     [Fact]
     public void LessonStepsChimeSoftlyAUnitsLastStepChimesBrighterAndTheLessonEndsWithAFlourish()
     {
-        var lesson = Book.Value.Find("first-words")!;
+        // A unit is the "u<n>-" prefix of the step ids; «Hola» (h1 to h16, Z03) has none, so its steps all chime softly.
+        var lesson = Book.Value.Find("first-class")!;
         LessonEvent Done(int step, StepOutcome outcome = StepOutcome.Done) => new(0, 0, LessonEventKind.StepDone, lesson.Id, step, lesson.Steps[step - 1].Id, "model", outcome);
+        static string Unit(string id) => System.Text.RegularExpressions.Regex.Match(id, "^u(\\d+)-").Groups[1].Value;
+        var last = Enumerable.Range(1, lesson.Steps.Count - 1).First(i => Unit(lesson.Steps[i - 1].Id) != Unit(lesson.Steps[i].Id)); // the last step of the first unit
 
-        // u1-welcome, u1-hello, u1-say-hola, u1-name | u2-intro ...
         Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(1)));
-        Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(3)));
-        Assert.Equal([SoundCue.UnitDone], Mapper.ForGameEvent(Done(4)));
-        Assert.Equal([SoundCue.UnitDone], Mapper.ForGameEvent(Done(8))); // u2-no, the last of unit 2
+        Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(last - 1)));
+        Assert.Equal([SoundCue.UnitDone], Mapper.ForGameEvent(Done(last)));
+        var hola = Book.Value.Find("first-words")!;
+        Assert.All(Enumerable.Range(1, hola.Steps.Count - 1), i => Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepDone, hola.Id, i, hola.Steps[i - 1].Id, "model", StepOutcome.Done))));
         Assert.Empty(Mapper.ForGameEvent(Done(lesson.Steps.Count))); // the last step: the lesson's own cue follows
         Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(1, StepOutcome.MovedOn))); // moving on is progress, not failure
         Assert.Empty(Mapper.ForGameEvent(Done(1, StepOutcome.Skipped))); // a skip is the learner's choice: silence
         Assert.Equal([SoundCue.LessonDone], Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.LessonCompleted, lesson.Id, 0, string.Empty, string.Empty)));
-        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepStarted, lesson.Id, 1, "u1-welcome", "explain")));
-        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.Retry, lesson.Id, 1, "u1-welcome", "explain")));
+        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepStarted, lesson.Id, 1, "u4-intro", "explain")));
+        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.Retry, lesson.Id, 1, "u4-intro", "explain")));
     }
 
     [Fact]

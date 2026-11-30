@@ -12,7 +12,7 @@
     {"id": "hola", "says": "both", "spanish": "Hola.", "intent": "greet", "prompt": "villager-open", "variants": ["buen día", "buenos días", "buenas tardes", "buenas noches", "hola, Luna"], "audioLineIds": ["villager_hello.1", "guide.lesson.hello.1"], "reviewLine": "guide.lesson.hello.1"},
     {"id": "gracias", "says": "says", "spanish": "Gracias.", "intent": "thank", "prompt": "villager-open", "variants": ["muchas gracias"], "audioLineIds": [], "reviewLine": "guide.lesson.have.1"},
     {"id": "adios", "says": "says", "spanish": "Adiós.", "intent": "farewell", "prompt": "villager-open", "variants": ["hasta luego", "nos vemos", "hasta mañana"], "audioLineIds": ["shop_bye.1", "villager_bye.1"]},
-    {"id": "que-tal", "says": "says", "spanish": "¿Qué tal?", "intent": "ask_wellbeing", "prompt": "villager-open", "variants": ["¿cómo estás?", "¿cómo está usted?", "hola, ¿qué tal?", "hola, ¿cómo estás?"], "audioLineIds": [], "reviewLine": "guide.lesson.hello.1"},
+    {"id": "que-tal", "says": "says", "spanish": "¿Qué tal?", "intent": "ask_wellbeing", "prompt": "villager-open", "variants": ["¿cómo estás?", "¿cómo está usted?", "hola, ¿qué tal?", "hola, ¿cómo estás?"], "audioLineIds": ["guide.review.phrase.muy_bien.1"], "reviewLine": "guide.lesson.hello.1"},
     {"id": "muy-bien", "says": "says", "spanish": "Muy bien.", "intent": "state_wellbeing", "prompt": "villager-open", "variants": ["bien, gracias", "muy bien, gracias", "estoy bien", "estoy muy bien, gracias"], "audioLineIds": []},
     {"id": "no-se", "says": "says", "spanish": "No sé.", "intent": "dont_know", "prompt": "villager-open", "variants": ["no lo sé", "yo no sé"], "audioLineIds": []},
     {"id": "ayuda", "says": "says", "spanish": "Ayuda.", "intent": "ask_help", "prompt": "villager-open", "variants": ["¿me ayudas?", "ayuda, por favor", "¿me puedes ayudar?", "necesito ayuda"], "audioLineIds": []},
@@ -82,7 +82,7 @@
     {"id": "compre-dos-panes", "says": "says", "spanish": "Compré dos panes.", "intent": "state_action", "prompt": "lesson-bought", "variants": ["yo compré dos panes", "hoy compré dos panes", "compré pan"], "audioLineIds": []},
     {"id": "compraste-dos-panes", "says": "hears", "spanish": "Compraste dos panes. ¡Muy bien!", "intent": null, "prompt": "lesson-bought", "variants": [], "audioLineIds": ["guide.lesson.baker.you.1"]},
     {"id": "hay-pan", "says": "says", "spanish": "¿Hay pan?", "intent": "ask_availability", "prompt": "baker-open", "variants": ["¿hay pan aquí?", "¿hay panes?"], "audioLineIds": []},
-    {"id": "como-te-llamas", "says": "says", "spanish": "¿Cómo te llamas?", "intent": "ask_name", "prompt": "smith-open", "variants": ["¿cómo te llamas tú?"], "audioLineIds": ["smith_help.1"]},
+    {"id": "como-te-llamas", "says": "says", "spanish": "¿Cómo te llamas?", "intent": "ask_name", "prompt": "smith-open", "variants": ["¿cómo te llamas tú?"], "audioLineIds": ["smith_help.1", "guide.lesson.your_name.1"]},
     {"id": "me-llamo-domingo", "says": "hears", "spanish": "Me llamo Domingo.", "intent": null, "prompt": "smith-open", "variants": [], "audioLineIds": ["smith_name.1"]},
     {"id": "que-haces", "says": "says", "spanish": "¿Qué haces?", "intent": "ask_activity", "prompt": "smith-open", "variants": ["¿qué haces tú?", "¿en qué trabajas?", "¿dónde trabajas?"], "audioLineIds": ["farmer_help.1"]},
     {"id": "soy-el-herrero", "says": "hears", "spanish": "Soy el herrero. Trabajo con fuego y madera.", "intent": null, "prompt": "smith-open", "variants": [], "audioLineIds": ["smith_job.1"]},
@@ -186,6 +186,13 @@
     {"id": "quiero-una-habitacion", "says": "says", "spanish": "Quiero una habitación, por favor.", "intent": "request_item", "prompt": "inn-offer", "variants": ["una habitación, por favor", "quiero una habitación", "quiero una cama, por favor", "quiero una cama"], "audioLineIds": ["innkeeper_help.1"]},
     {"id": "hay-una-habitacion", "says": "says", "spanish": "¿Hay una habitación?", "intent": "ask_availability", "prompt": "inn-offer", "variants": ["¿hay una habitación aquí?", "¿hay una cama?", "¿hay habitaciones?"], "audioLineIds": []},
     {"id": "quiero-un-terreno", "says": "says", "spanish": "Quiero un terreno, por favor.", "intent": "request_item", "prompt": "mayor-sell", "variants": ["un terreno, por favor", "quiero un terreno", "quiero el terreno", "quiero la tierra"], "audioLineIds": ["villager_land_help_sell.1"]},
-    {"id": "cuanto-cuesta-el-terreno", "says": "says", "spanish": "¿Cuánto cuesta el terreno?", "intent": "ask_price", "prompt": "mayor-sell", "variants": ["¿cuánto cuesta un terreno?", "¿cuánto es el terreno?"], "audioLineIds": []}
+    {"id": "cuanto-cuesta-el-terreno", "says": "says", "spanish": "¿Cuánto cuesta el terreno?", "intent": "ask_price", "prompt": "mayor-sell", "variants": ["¿cuánto cuesta un terreno?", "¿cuánto es el terreno?"], "audioLineIds": []},
+    {"id": "me-llamo-player", "says": "says", "spanish": "Me llamo {player}.", "intent": "ask_name", "prompt": "lesson-my-name", "variants": ["soy {player}", "yo me llamo {player}"], "audioLineIds": []},
+    {"id": "bien-gracias", "says": "says", "spanish": "Bien, gracias.", "intent": "state_wellbeing", "prompt": "lesson-wellbeing", "variants": ["muy bien, gracias", "bien", "estoy bien"], "audioLineIds": []},
+    {"id": "hola-me-llamo-player", "says": "says", "spanish": "Hola, me llamo {player}.", "intent": "ask_name", "prompt": "lesson-my-name", "variants": ["hola, soy {player}"], "audioLineIds": []},
+    {"id": "mucho-gusto", "says": "hears", "spanish": "¡Mucho gusto!", "intent": null, "prompt": "lesson-my-name", "variants": [], "audioLineIds": ["guide.lesson.nice.1"]},
+    {"id": "muy-bien-gracias", "says": "hears", "spanish": "Muy bien, gracias.", "intent": null, "prompt": "lesson-wellbeing", "variants": [], "audioLineIds": ["guide.lesson.fine.1"]},
+    {"id": "todos-hablamos-espanol", "says": "hears", "spanish": "Aquí todos hablamos español, y tú también vas a hablar español.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.everyone.1"]},
+    {"id": "hasta-luego", "says": "hears", "spanish": "¡Hasta luego!", "intent": null, "prompt": "lesson-bye", "variants": [], "audioLineIds": ["guide.lesson.bye.1"]}
   ]
 }

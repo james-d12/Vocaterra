@@ -21,6 +21,7 @@
     { "id": "guide_help", "count": 3 },
     { "id": "guide_look", "count": 3 },
     { "id": "guide_name", "count": 3 },
+    { "id": "guide.lesson.name", "count": 1 },
     { "id": "guide_offer", "count": 1 },
     { "id": "guide_offer_help", "count": 1 },
     { "id": "guide_offer_no", "count": 2 },
@@ -35,6 +36,7 @@
       "id": "idle",
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide_well", "hostEvent": "agent.greet", "variantPoolId": "guide_well" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide.lesson.name", "variantPoolId": "guide.lesson.name" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "guide_sun", "variantPoolId": "guide_sun" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "guide_yes", "variantPoolId": "guide_yes" }] },
         { "onHostEvent": "guide.weather", "to": "idle", "actions": [{ "dialogueIntent": "guide_weather", "variantPoolId": "guide_weather" }] },
@@ -73,6 +75,7 @@
       "id": "talking",
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide_well", "hostEvent": "agent.greet", "variantPoolId": "guide_well" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide.lesson.name", "variantPoolId": "guide.lesson.name" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide_sun", "variantPoolId": "guide_sun" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide_yes", "variantPoolId": "guide_yes" }] },
         { "onHostEvent": "guide.understood", "to": "talking", "actions": [{ "dialogueIntent": "guide_understood", "variantPoolId": "guide_understood" }] },
@@ -106,6 +109,7 @@
       "id": "pointing",
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide_well", "hostEvent": "agent.greet", "variantPoolId": "guide_well" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "talking", "actions": [{ "dialogueIntent": "guide.lesson.name", "variantPoolId": "guide.lesson.name" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "guide_sun", "variantPoolId": "guide_sun" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "guide_yes", "variantPoolId": "guide_yes" }] },
         { "onHostEvent": "guide.understood", "to": "pointing", "actions": [{ "dialogueIntent": "guide_understood", "variantPoolId": "guide_understood" }] },
