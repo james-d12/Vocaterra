@@ -24,6 +24,24 @@ public static class BodyCollision
     /// <param name="y">The cell's y.</param>
     /// <param name="z">The cell's z.</param>
     public static bool BlocksBody<T>(T grid, int x, int y, int z)
+        where T : IVoxelReader => Blocks(grid, x, y, z, 0, 0);
+
+    /// <summary>
+    /// Whether the cell blocks a walking body that enters it moving one cell along (<paramref name="dx"/>, <paramref name="dz"/>), one of the four straight
+    /// directions (K12). It is <see cref="BlocksBody{T}"/> except that a block with collision boxes lets the body through when the boxes leave a free lane across the
+    /// cell in that direction as wide as the body (an open door's panel lies along one side: a body walks past it along the panel, not across it). A diagonal step or no step reads the plain rule.
+    /// </summary>
+    /// <typeparam name="T">The world reader.</typeparam>
+    /// <param name="grid">The world.</param>
+    /// <param name="x">The cell's x.</param>
+    /// <param name="y">The cell's y.</param>
+    /// <param name="z">The cell's z.</param>
+    /// <param name="dx">The step's x, -1, 0 or 1.</param>
+    /// <param name="dz">The step's z, -1, 0 or 1.</param>
+    public static bool BlocksBodyAlong<T>(T grid, int x, int y, int z, int dx, int dz)
+        where T : IVoxelReader => Blocks(grid, x, y, z, dx, dz);
+
+    private static bool Blocks<T>(T grid, int x, int y, int z, int dx, int dz)
         where T : IVoxelReader
     {
         var id = grid.GetBlock(x, y, z);
@@ -35,7 +53,8 @@ public static class BodyCollision
 
         if (BlockShapes.HasShape(id))
         {
-            if (BlockShapes.Of(id, grid.GetState(x, y, z)).Collides.Length > 0)
+            var collides = BlockShapes.Of(id, grid.GetState(x, y, z)).Collides;
+            if (collides.Length > 0 && !LeavesLane(collides, dx, dz))
             {
                 return true;
             }
@@ -46,6 +65,36 @@ public static class BodyCollision
         }
 
         return BlockShapes.HasShape(below) && BlockShapes.Of(below, grid.GetState(x, y - 1, z)).ReachesAboveCell;
+    }
+
+    // Whether the boxes leave, across the cell along the step, a free lane as wide as the body: a step along z needs a gap in the boxes' x extents, a step along x one in their z extents.
+    private static bool LeavesLane(ReadOnlySpan<ShapeBox> boxes, int dx, int dz)
+    {
+        if ((dx == 0) == (dz == 0))
+        {
+            return false;
+        }
+
+        var alongZ = dz != 0;
+        Span<bool> covered = stackalloc bool[16];
+        foreach (var box in boxes)
+        {
+            var (min, max) = alongZ ? (box.MinX, box.MaxX) : (box.MinZ, box.MaxZ);
+            for (var i = Math.Max(min, 0); i < Math.Min(max, 16); i++)
+            {
+                covered[i] = true;
+            }
+        }
+
+        var run = 0;
+        var widest = 0;
+        foreach (var cover in covered)
+        {
+            run = cover ? 0 : run + 1;
+            widest = Math.Max(widest, run);
+        }
+
+        return widest * Sixteenth >= VoxelPhysics.PlayerWidth;
     }
 
     /// <summary>Whether a walking body can stand on the cell (the standing rule above).</summary>

@@ -28,6 +28,14 @@ public interface IVoxelReader
     /// <summary>Whether a body's box collides with the cell: a solid block, or the space just above a tall block.</summary>
     bool BlocksBody(int x, int y, int z);
 
+    /// <summary>Whether a body entering the cell with one step along (<paramref name="dx"/>, <paramref name="dz"/>) is blocked (K12, <see cref="BodyCollision.BlocksBodyAlong{T}"/>): <see cref="BlocksBody"/>, except that a thin panel (an open door) lets a body walk past along it. A reader with no such rule answers <see cref="BlocksBody"/>.</summary>
+    /// <param name="x">The cell's x.</param>
+    /// <param name="y">The cell's y.</param>
+    /// <param name="z">The cell's z.</param>
+    /// <param name="dx">The step's x.</param>
+    /// <param name="dz">The step's z.</param>
+    bool BlocksBodyAlong(int x, int y, int z, int dx, int dz) => BlocksBody(x, y, z);
+
     /// <summary>Whether the invisible wall for the body (<see cref="BodyBarrier"/>) stands in the column now: a cell there blocks a body whatever it holds, lava included. A reader with no wall answers no.</summary>
     /// <param name="x">The block's x.</param>
     /// <param name="z">The block's z.</param>

@@ -222,6 +222,9 @@ public sealed class VoxelGrid : IVoxelWriter
     public bool BlocksBody(int x, int y, int z) => IsWalled(x, z) || BodyCollision.BlocksBody(this, x, y, z);
 
     /// <inheritdoc />
+    public bool BlocksBodyAlong(int x, int y, int z, int dx, int dz) => IsWalled(x, z) || BodyCollision.BlocksBodyAlong(this, x, y, z, dx, dz);
+
+    /// <inheritdoc />
     public bool IsWalled(int x, int z) => Barrier is { } barrier && barrier.Blocks(x, z);
 
     /// <summary>The invisible wall a body cannot cross while it is locked (<see cref="BodyBarrier"/>), or <see langword="null"/> for none (a bounded grid has its limits). Only <see cref="BlocksBody"/> reads it.</summary>
