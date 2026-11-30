@@ -415,7 +415,6 @@
     "ui.titleLoadHeading": "Load game",
     "ui.titleDeleteHeading": "Delete world",
     "ui.titlePlayerLabel": "Your name",
-    "ui.titlePlayerHint": "how the game calls you: letters, spaces, ' and -",
     "ui.titlePlayerEmpty": "Type your name first.",
     "ui.titlePlayerLong": "That name is too long (20 characters at most).",
     "ui.titlePlayerInvalid": "Your name takes letters, spaces, ' and - only.",

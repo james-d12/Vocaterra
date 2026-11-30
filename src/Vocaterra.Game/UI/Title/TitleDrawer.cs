@@ -148,7 +148,6 @@ public static class TitleDrawer
         var playerProblem = playerIssue == PlayerNameProblem.Invalid || title.Notice?.Key.StartsWith("titlePlayer", StringComparison.Ordinal) == true;
         Label(spriteBatch, font, layout.PlayerField, ui.Ui("titlePlayerLabel"));
         Field(spriteBatch, pixel, font, layout.PlayerField, title.Player, title.Selected == TitleSlot.PlayerField, title.Hover == TitleSlot.PlayerField, playerProblem, caretOn);
-        DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, ui.Ui("titlePlayerHint"), layout.PlayerField.Width), new Vector2(layout.PlayerField.X, layout.PlayerField.Bottom + 4), MenuPainter.Dim);
         Label(spriteBatch, font, layout.NameField, ui.Ui("titleNameLabel"));
         Field(spriteBatch, pixel, font, layout.NameField, title.Name, title.Selected == TitleSlot.NameField, title.Hover == TitleSlot.NameField, issue != NameProblem.None, caretOn);
         Label(spriteBatch, font, layout.SeedField, ui.Ui("titleSeedLabel"));
@@ -194,13 +193,13 @@ public static class TitleDrawer
     private static void DrawTerrain(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, LocaleText ui, TitleScreen title, TitleLayout layout)
     {
         var rows = title.TerrainRows;
-        if (rows.Count == 0)
+        if (rows.Count == 0 || layout.TerrainCapacity == 0)
         {
             return;
         }
 
         var enabled = title.TerrainEnabled; // a Valley world is not shaped by the options: the group is greyed
-        DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.NameField.X, layout.TerrainTop), MenuPainter.Dim);
+        DrawHelpers.Text(spriteBatch, font, ui.Ui("titleTerrainHeading"), new Vector2(layout.TypeRow.X, layout.TerrainTop), MenuPainter.Dim);
         for (var shown = 0; shown < layout.TerrainCapacity && title.TerrainScroll + shown < rows.Count; shown++)
         {
             var index = title.TerrainScroll + shown;
@@ -399,7 +398,7 @@ public static class TitleDrawer
         DrawHelpers.Text(spriteBatch, font, text, new Vector2(layout.Panel.X + 16, layout.Panel.Y + 12), MenuPainter.Gold);
 
     private static void Label(SpriteBatch spriteBatch, SpriteFontBase font, PixelBox field, string text) =>
-        DrawHelpers.Text(spriteBatch, font, text, new Vector2(field.X, field.Y - 20), MenuPainter.Dim);
+        DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, text, TitleLayout.LabelWidth - 8), new Vector2(field.X - TitleLayout.LabelWidth, field.Y + ((field.Height - 18) / 2)), MenuPainter.Dim);
 
     private static void Field(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, PixelBox box, TextField field, bool focused, bool hover, bool problem, bool caretOn)
     {

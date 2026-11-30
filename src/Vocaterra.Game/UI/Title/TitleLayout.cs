@@ -11,6 +11,9 @@ namespace Vocaterra.Game.UI.Title;
 /// </summary>
 public readonly record struct TitleLayout
 {
+    /// <summary>The width of the label column to the left of the New page's three text fields (Z02).</summary>
+    public const int LabelWidth = 110;
+
     /// <summary>The distance kept from the canvas's edge.</summary>
     public const int Margin = 8;
 
@@ -78,16 +81,21 @@ public readonly record struct TitleLayout
             TitlePage.ConfirmDelete => Math.Min(520, viewportWidth - 32),
             _ => Math.Min(680, viewportWidth - 32),
         };
-        var newFixed = HeaderHeight + 236 + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
+        var newFixed = HeaderHeight + 176 + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
         var rows = page == TitlePage.New ? Math.Max(0, terrainRows) : 0;
         var roomy = limit - newFixed - (TerrainLabelHeight + 4 + (3 * TerrainHintLine)) >= rows * TerrainRowHeight;
         var hintLines = roomy ? 3 : 2; // a long hint gets a third line when every slider still fits
         var chrome = TerrainLabelHeight + 4 + (hintLines * TerrainHintLine);
-        var visible = rows == 0 ? 0 : Math.Clamp((limit - newFixed - chrome) / TerrainRowHeight, 1, rows);
+        var visible = rows == 0 ? 0 : Math.Clamp((limit - newFixed - chrome) / TerrainRowHeight, 0, rows);
+        if (visible == 0)
+        {
+            chrome = 0; // a canvas too short for the label, one slider and the hint (under 1280 x 720 at 150 percent): the group is left off rather than drawn over the notice and the buttons
+            hintLines = 0;
+        }
         TerrainRowCount = rows;
         TerrainCapacity = visible;
         TerrainHintLines = hintLines;
-        var newBottom = newFixed + (rows == 0 ? 0 : chrome + (visible * TerrainRowHeight));
+        var newBottom = newFixed + (visible == 0 ? 0 : chrome + (visible * TerrainRowHeight));
         var wanted = page switch
         {
             TitlePage.Main => 16 + (TitleSlot.MainCount * ButtonHeight) + ((TitleSlot.MainCount - 1) * ButtonGap) + 8 + NoticeHeight + HintHeight,
@@ -120,12 +128,14 @@ public readonly record struct TitleLayout
                 ? new PixelBox(left, buttonsY - 4 - DetailHeight, inner, DetailHeight) // the Load page's notice wraps over the detail box's lines
                 : new PixelBox(left, buttonsY - 4 - NoticeHeight, inner, NoticeHeight);
         Capacity = Math.Max(1, (height - ListOverhead) / WorldRowHeight);
-        PlayerField = new PixelBox(left, ListTop + 20, inner, FieldHeight);
-        NameField = new PixelBox(left, ListTop + 80, inner, FieldHeight);
-        SeedField = new PixelBox(left, ListTop + 140, inner - 8 - 110, FieldHeight);
-        RandomButton = new PixelBox(left + inner - 110, ListTop + 140, 110, FieldHeight);
-        TypeRow = new PixelBox(left, ListTop + 200, inner, FieldHeight);
-        TerrainTop = ListTop + 236;
+        var fieldX = left + LabelWidth; // the labels stand to the left of their fields, so the three text rows take no more height than the two with labels above them did (Z02)
+        var fieldWidth = inner - LabelWidth;
+        PlayerField = new PixelBox(fieldX, ListTop + 4, fieldWidth, FieldHeight);
+        NameField = new PixelBox(fieldX, ListTop + 42, fieldWidth, FieldHeight);
+        SeedField = new PixelBox(fieldX, ListTop + 80, fieldWidth - 8 - 110, FieldHeight);
+        RandomButton = new PixelBox(left + inner - 110, ListTop + 80, 110, FieldHeight);
+        TypeRow = new PixelBox(left, ListTop + 138, inner, FieldHeight);
+        TerrainTop = ListTop + 176;
         TerrainRowsTop = TerrainTop + TerrainLabelHeight;
         TerrainHint = new PixelBox(left, TerrainRowsTop + (visible * TerrainRowHeight) + 4, inner, hintLines * TerrainHintLine);
         var taken = rows == 0 ? 0 : DefaultsWidth + 8; // the Defaults button stands first when there are sliders to reset

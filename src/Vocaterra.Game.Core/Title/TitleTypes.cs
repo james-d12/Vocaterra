@@ -249,6 +249,6 @@ public static class TitleText
         "titleName", "titleMaking", "titleDefaultName", "titleNew", "titleLoad", "titleSettings", "titleQuit", "titleHint", "titleNewHint", "titleLoadHint", "titleConfirmHint",
         "titleNewHeading", "titleLoadHeading", "titleDeleteHeading", "titleNameLabel", "titleSeedLabel", "titleSeedRandom", "titleSeedBlank", "titleTypeLabel",
         "titleTypeStreamed", "titleTypeValley", "titleTerrainHeading", "titleTerrainIntro", "titleTerrainDefaults", "titleTerrainDefaultIs", "titleTerrainDefaultTerrain", "titleTerrainValleyNote", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
-        "titlePlayerLabel", "titlePlayerEmpty", "titlePlayerLong", "titlePlayerInvalid", "titlePlayerHint", "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
+        "titlePlayerLabel", "titlePlayerEmpty", "titlePlayerLong", "titlePlayerInvalid", "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
     ];
 }
