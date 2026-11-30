@@ -31,7 +31,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-11-30-1957-lessons](2026-11-30-1957-lessons.md) | Lessons that build on each other and the player's name (the Z series, D-game-38) on `feature/lessons` | Z03, Z01b and Z02b running (Z05, Z02, Z01 merged), then Z02c and Z04 |
+| [2026-11-30-1957-lessons](2026-11-30-1957-lessons.md) | Lessons that build on each other and the player's name (the Z series, D-game-38) on `feature/lessons` | Z03 and Z02c running (Z05, Z02, Z01, Z02b, Z01b merged), then Z04 |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |
 | [2026-11-19-2035-lod-lifecycle](2026-11-19-2035-lod-lifecycle.md) | The far view's LOD lifecycle after PR #72 (B49 to B55, from two reviews) on `feature/lod-lifecycle` (to cut from main) | The owner's merge of PR #72 and his flight and display checks |
 | [2026-11-09-2332-npc-lines](2026-11-09-2332-npc-lines.md) | Issue #53 (NPC lines not spoken) on `fix/issue-53-npc-lines` | The owner's check in the game and the merge of PR #59 |
