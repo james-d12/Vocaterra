@@ -3401,3 +3401,9 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   village land rule, building in the procedural area, the double slab taken back as two slabs, the table as a station. QA also noted that
   its brief's wording "building only on owned land in the valley" is wrong: the Y09 rule refuses only protected columns, and unowned
   meadow stays open, as D-game-36 says.
+- **K10, the zero-allocation tests on the CI runner (2026-11-30).** `AllocationProbe.SmallestRound` (Game.Core.Tests `TestSupport`,
+  linked into Game.Tests) measures up to six rounds and the tests assert that the smallest is 0, so a one-off JIT or tiering cost on a slow
+  runner no longer fails them while a per-call allocation still does (`AllocationProbeTests` shows both). Used by `BlockShapesTests` and
+  `ResidencyInFlightTests`; 20 of 20 repeats each, also pinned to two cores. The source of the stray bytes was not isolated. Stopped by the
+  owner before its gate on 2026-11-30 and gated on resuming (merge `29cdecd4`): 14,886 passed, 9 skipped; timing 24; no flaky; suite time
+  822 s against 961 s. CI on PR #82 is to confirm it.
