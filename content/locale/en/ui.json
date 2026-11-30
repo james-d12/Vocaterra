@@ -285,7 +285,7 @@
     "ui.buildNoRoom": "A door needs a block under it and room above.",
     "ui.buildOverlaps": "You are standing in the way.",
     "ui.toggleFar": "Too far away. Move closer.",
-    "ui.toggleTrap": "Opening it would shut you in.",
+    "ui.toggleTrap": "That would shut you in.",
     "ui.endedAtInn": "at the inn",
     "ui.endedAtFire": "at the fire",
     "ui.endedAtCamp": "at your camp",

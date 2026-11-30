@@ -120,7 +120,7 @@ public sealed class BuildRefusalHintTests
 
         Toggle(session, feet);
 
-        Assert.Equal(["Opening it would shut you in."], session.TakeHints());
+        Assert.Equal(["That would shut you in."], session.TakeHints());
     }
 
     [Fact]
