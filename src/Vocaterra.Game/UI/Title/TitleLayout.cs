@@ -78,7 +78,7 @@ public readonly record struct TitleLayout
             TitlePage.ConfirmDelete => Math.Min(520, viewportWidth - 32),
             _ => Math.Min(680, viewportWidth - 32),
         };
-        var newFixed = HeaderHeight + 176 + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
+        var newFixed = HeaderHeight + 236 + 4 + NoticeHeight + 8 + ActionHeight + 8 + HintHeight;
         var rows = page == TitlePage.New ? Math.Max(0, terrainRows) : 0;
         var roomy = limit - newFixed - (TerrainLabelHeight + 4 + (3 * TerrainHintLine)) >= rows * TerrainRowHeight;
         var hintLines = roomy ? 3 : 2; // a long hint gets a third line when every slider still fits
@@ -120,11 +120,12 @@ public readonly record struct TitleLayout
                 ? new PixelBox(left, buttonsY - 4 - DetailHeight, inner, DetailHeight) // the Load page's notice wraps over the detail box's lines
                 : new PixelBox(left, buttonsY - 4 - NoticeHeight, inner, NoticeHeight);
         Capacity = Math.Max(1, (height - ListOverhead) / WorldRowHeight);
-        NameField = new PixelBox(left, ListTop + 20, inner, FieldHeight);
-        SeedField = new PixelBox(left, ListTop + 80, inner - 8 - 110, FieldHeight);
-        RandomButton = new PixelBox(left + inner - 110, ListTop + 80, 110, FieldHeight);
-        TypeRow = new PixelBox(left, ListTop + 140, inner, FieldHeight);
-        TerrainTop = ListTop + 176;
+        PlayerField = new PixelBox(left, ListTop + 20, inner, FieldHeight);
+        NameField = new PixelBox(left, ListTop + 80, inner, FieldHeight);
+        SeedField = new PixelBox(left, ListTop + 140, inner - 8 - 110, FieldHeight);
+        RandomButton = new PixelBox(left + inner - 110, ListTop + 140, 110, FieldHeight);
+        TypeRow = new PixelBox(left, ListTop + 200, inner, FieldHeight);
+        TerrainTop = ListTop + 236;
         TerrainRowsTop = TerrainTop + TerrainLabelHeight;
         TerrainHint = new PixelBox(left, TerrainRowsTop + (visible * TerrainRowHeight) + 4, inner, hintLines * TerrainHintLine);
         var taken = rows == 0 ? 0 : DefaultsWidth + 8; // the Defaults button stands first when there are sliders to reset
@@ -162,7 +163,10 @@ public readonly record struct TitleLayout
     /// <summary>How many worlds the Load page shows at once.</summary>
     public int Capacity { get; }
 
-    /// <summary>The New page's name field.</summary>
+    /// <summary>The New page's Your name field (Z02), the first row.</summary>
+    public PixelBox PlayerField { get; }
+
+    /// <summary>The New page's world name field.</summary>
     public PixelBox NameField { get; }
 
     /// <summary>The New page's seed field.</summary>

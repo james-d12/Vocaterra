@@ -122,6 +122,7 @@ WorldAttempt StartFromTitle(TitleChoice choice, IReadOnlyList<Vocaterra.Game.Cor
     {
         Seed = chosen.Meta!.Seed,
         World = WorldChoices.Of(chosen.Meta.World),
+        PlayerName = chosen.Meta.Player, // Z02: a new world is played under the name its world.json holds; a loaded one takes the save's (the same name)
         WorldFolder = chosen.Directory,
         SavePath = chosen.SavePath,
         LoadPath = chosen.HasSave ? chosen.SavePath : null,

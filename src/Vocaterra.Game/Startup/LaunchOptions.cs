@@ -151,12 +151,15 @@ public sealed record LaunchOptions
         + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"
         + "                          and --no-title. With --screenshot the title is drawn\n"
         + "                          on the fixed clock, saved as a PNG and the run ends; its steps (--look, --say and the rest) do not apply unless --title-do starts a world (Q01, Q04)\n"
+        + "  --name <text>           the player's name (Z02; 1 to 20 letters, spaces, apostrophes and hyphens): it fills {player} in the lessons' text and is kept in the world's save. A run that skips the title (--no-title, --seed, --world, --playtest, a\n"
+        + "                          scripted run) uses Sam without it; on the title it fills the New game page's Your name field. Refused with --load, whose save holds the name\n"
         + "  --no-title              skip the title screen: build the world from the other flags (--seed, --world, --terrain, --load, --save, --playtest and the rest) and open in it, for scripts and checks (Q05)\n"
         + "  --title-page <page>     with --title: the page to open, new, load, settings or delete (the confirmation, on the newest world), else the main page; it implies --title (Q01)\n"
         + "  --title-do <button>     a step (Q04): press a button of the title in a --screenshot run (it opens on the title when it comes first): new, load-game, create, type (the world type row steps), defaults, load, delete, confirm, keep or back, by the page shown. create and load start a world, whose steps\n"
         + "                          (--wait, --look, --interact, --shot and the rest) follow; --main-menu ends that world and the next --title-do acts on the title again, so one run can make, leave, load and delete worlds\n"
         + "  --title-select <n>      a step (Q04): choose the world at place n of the Load page (0 is the newest played; load or delete then acts on it), or on the New page focus the terrain slider n\n"
         + "  --main-menu             a step (Q04): press the Esc menu's Main menu row: the world is saved and closed and the title opens again (the run goes on with the title's steps)\n"
+        + "  --title-player <text>   with --title: type this name in the New game page's Your name field (empty to picture the refusal); a scripted title run starts with Sam there unless --name or this says otherwise (Z02)\n"
         + "  --title-name <text>     with --title: type this world name on the New game page, and --title-seed <text> this seed (scripted pictures of a refusal or a typed seed; Q01)\n"
         + "  --title-terrain <id>=<n>,...  with --title: set the terrain sliders of the New game page (the ids and grids are the bundle's game/world-options.json, as --terrain's; a scripted picture of the page with the sliders moved; it is not a start flag, Q03)\n"
         + "  --saves-dir <dir>       the folder of the worlds, one folder each with its save and world.json (default: ~/.local/share/vocaterra/saves, or VOCATERRA_SAVES_DIR; Q01)\n"
@@ -242,6 +245,15 @@ public sealed record LaunchOptions
 
     /// <summary>The page <c>--title-page</c> opens the title on, or <see langword="null"/> for the main page (Q01).</summary>
     public TitlePage? TitlePage { get; init; }
+
+    /// <summary>The player's name from <c>--name</c> (Z02, cleaned and valid), or <see langword="null"/>: a run that skips the title then uses <see cref="Core.Worlds.PlayerNames.Default"/>, and a world started from the title takes the name of its own world.</summary>
+    public string? PlayerName { get; init; }
+
+    /// <summary>The text <c>--title-player</c> types in the New game page's Your name field (Z02; may be empty), or <see langword="null"/>.</summary>
+    public string? TitlePlayer { get; init; }
+
+    /// <summary>The name a world started now is played under (Z02): <c>--name</c>'s, else <see cref="Core.Worlds.PlayerNames.Default"/>. A loaded save and a world chosen on the title bring their own.</summary>
+    public string PlayerNameOrDefault => PlayerName ?? Core.Worlds.PlayerNames.Default;
 
     /// <summary>The text <c>--title-name</c> types in the New game page's name field, or <see langword="null"/> (Q01).</summary>
     public string? TitleName { get; init; }
@@ -684,6 +696,8 @@ public sealed record LaunchOptions
         TitlePage = null,
         TitleName = null,
         TitleSeed = null,
+        TitlePlayer = null,
+        PlayerName = null,
         TitleTerrain = null,
         WorldFolder = null,
     };
@@ -992,7 +1006,7 @@ public sealed record LaunchOptions
                 or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-player" or "--name" or "--title-terrain" or "--saves-dir" or "--settings-file"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1262,6 +1276,18 @@ public sealed record LaunchOptions
                     break;
                 case "--title-name":
                     result = result with { Title = true, TitleName = value };
+                    break;
+                case "--title-player":
+                    result = result with { Title = true, TitlePlayer = value };
+                    break;
+                case "--name":
+                    if (Core.Worlds.PlayerNames.Check(value) is var nameProblem && nameProblem != Core.Worlds.PlayerNameProblem.None)
+                    {
+                        error = $"--name needs the player's name: 1 to {Core.Worlds.PlayerNames.MaxLength} letters, spaces, apostrophes and hyphens ({NameProblemWords(nameProblem)}), got '{value}'.";
+                        return false;
+                    }
+
+                    result = result with { PlayerName = Core.Worlds.PlayerNames.Clean(value) };
                     break;
                 case "--title-seed":
                     result = result with { Title = true, TitleSeed = value };
@@ -2021,6 +2047,12 @@ public sealed record LaunchOptions
             return false;
         }
 
+        if (result.PlayerName is not null && result.LoadPath is not null)
+        {
+            error = "--name cannot be combined with --load: the save holds the player's name (Z02). Load the save as it is, or start a new game with --name.";
+            return false;
+        }
+
         var checkGiven = check is not null;
         if (playtest)
         {
@@ -2087,6 +2119,13 @@ public sealed record LaunchOptions
         error = string.Empty;
         return true;
     }
+
+    private static string NameProblemWords(Core.Worlds.PlayerNameProblem problem) => problem switch
+    {
+        Core.Worlds.PlayerNameProblem.Empty => "it is empty",
+        Core.Worlds.PlayerNameProblem.TooLong => "it is too long",
+        _ => "it has a character that is not a letter, a space, an apostrophe or a hyphen",
+    };
 
     /// <summary>
     /// Checks a script that has the title's steps (Q04: <c>--title-do</c>, <c>--title-select</c>, <c>--main-menu</c>) against where each step runs: the title's steps and the world's alternate, a world starting at the title's

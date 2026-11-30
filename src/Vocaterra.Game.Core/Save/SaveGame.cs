@@ -11,6 +11,7 @@ using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.World;
 using Vocaterra.Game.Core.World.Options;
+using Vocaterra.Game.Core.Worlds;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Determinism;
 
@@ -58,15 +59,15 @@ public static class SaveGame
     public const string UnreadableMessage = "This save cannot be read: the file is damaged or is not a Vocaterra save.";
 
     /// <summary>
-    /// The format version this code writes. Version 12 (Q01 and Q02) drops the player's <c>settings</c> from the save (they live in the one global settings file, <see cref="SettingsFile"/>) and adds the optional <c>terrain</c>, the world's terrain options by id and value (left out at the defaults); a save of version 11 is refused like any older one. Version 11 (I07) adds the optional <c>wear</c> of an inventory slot and of a worn item (left out at 0). Version 10 (I03b) stores the inventory's active slots only (the base and the worn bag's capacity; 30 with no bag) and adds the optional <c>worn</c> entry, the worn items by group id, slot
-    /// name and item name, and, with 12, is the oldest this code reads: the game is unreleased, so a save of an older version is refused and none is migrated. (Version 9, B05, keyed the world edits by chunk coordinates
+    /// The format version this code writes. Version 13 (Z02) adds the player's <c>playerName</c> (<see cref="Worlds.PlayerNames"/>), which fills <c>{player}</c> in the lessons' text; a save of version 12 is refused like any older one. Version 12 (Q01 and Q02) drops the player's <c>settings</c> from the save (they live in the one global settings file, <see cref="SettingsFile"/>) and adds the optional <c>terrain</c>, the world's terrain options by id and value (left out at the defaults); a save of version 11 is refused like any older one. Version 11 (I07) adds the optional <c>wear</c> of an inventory slot and of a worn item (left out at 0). Version 10 (I03b) stores the inventory's active slots only (the base and the worn bag's capacity; 30 with no bag) and adds the optional <c>worn</c> entry, the worn items by group id, slot
+    /// name and item name, and, with 13, is the oldest this code reads: the game is unreleased, so a save of an older version is refused and none is migrated. (Version 9, B05, keyed the world edits by chunk coordinates
     /// (<see cref="ChunkEdit"/>: X, Y, Z, Y may be negative) instead of the dense chunk index, dropped <c>world</c> (the chunk counts) and checks the world's state digest (<see cref="WorldStateDigest"/>, the changed chunks only);
     /// I01 stored an inventory slot's item by its name in place of the code's enum name; version 8, Y02, added the optional <c>sleep</c> entry of <c>systems</c>.)
     /// </summary>
-    public const int CurrentVersion = 12;
+    public const int CurrentVersion = 13;
 
-    /// <summary>The oldest format version this code reads: 12. The game is unreleased, so a save of an older version is refused and none is migrated (Q01, Q02, Y02, B05, I01, I03b).</summary>
-    public const int OldestReadableVersion = 12;
+    /// <summary>The oldest format version this code reads: 13. The game is unreleased, so a save of an older version is refused and none is migrated (Q01, Q02, Y02, B05, I01, I03b).</summary>
+    public const int OldestReadableVersion = 13;
 
     /// <summary>The terrain options of the world a save was made on (Q02), in this game's option table: the options to build the scene with before <see cref="Restore"/>.</summary>
     /// <param name="document">The save.</param>
@@ -110,6 +111,11 @@ public static class SaveGame
         if (document.Version < OldestReadableVersion || document.Version > CurrentVersion)
         {
             throw new SaveException($"The save is format version {document.Version}; the oldest this game loads is {OldestReadableVersion} (it writes {CurrentVersion}), and older saves are not migrated.");
+        }
+
+        if (PlayerNames.Check(document.PlayerName) != PlayerNameProblem.None)
+        {
+            throw new SaveException("The save has no valid player name (1 to 20 letters, spaces, apostrophes and hyphens).");
         }
 
         return document;
@@ -206,7 +212,8 @@ public static class SaveGame
             GivenOrders: session.GivenOrders is { Count: > 0 } given ? given : null,
             Worn: WornSave.Of(session.Simulation.Equipment),
             PassOpen: session.Pass.IsOpen && session.Pass.Locked,
-            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions));
+            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions),
+            PlayerName: session.PlayerName);
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -297,6 +304,7 @@ public static class SaveGame
                 SaveMigration.ApplyWorld(scene.Grid, document.Chunks, collector);
             }
 
+            data = data.ForPlayer(document.PlayerName); // the lessons' text names the player the world was made for (Z02)
             session = new VoxelSession(data, document.WorldSeed, document.StartedAt, scene, credit);
             var spawn = session.Simulation.CaptureState();
             if (collector is not null)

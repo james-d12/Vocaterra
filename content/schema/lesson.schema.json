@@ -166,6 +166,10 @@
           "minLength": 1,
           "description": "repeat, answer: the bundle prompt the answer is evaluated at (default: the row's)."
         },
+        "build": {
+          "type": "boolean",
+          "description": "repeat, answer (Z02, the build step): while the step waits the strip shows the step's English and none of the phrase's Spanish; H shows it, and so does a turn that did not work. Grading, retries, fail-forward and the review spacing are unchanged."
+        },
         "person": {
           "type": "string",
           "pattern": "^[123](sg|pl)$",

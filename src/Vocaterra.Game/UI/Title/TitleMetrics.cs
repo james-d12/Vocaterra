@@ -86,6 +86,11 @@ public sealed class TitleMetrics : ITitleMetrics
                     return TitleSlot.Create;
                 }
 
+                if (layout.PlayerField.Contains(x, y))
+                {
+                    return TitleSlot.PlayerField;
+                }
+
                 if (layout.NameField.Contains(x, y))
                 {
                     return TitleSlot.NameField;

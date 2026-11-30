@@ -73,6 +73,7 @@ public sealed class TitleTerrainTests : IDisposable
         var menu = new MenuScreen(MenuRows.Tabs(new PlayerSettings(), null), metrics, static () => { });
         var title = new TitleScreen(store, metrics, menu, static () => 5UL, static n => "World " + n, table ?? Table);
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         return (title, metrics, store);
     }
 
@@ -110,7 +111,7 @@ public sealed class TitleTerrainTests : IDisposable
 
         Assert.False(title.AnyTerrainChanged);
         Assert.True(title.TerrainOptions.IsDefault);
-        Assert.Equal([0, 1, 2, 3, .. Enumerable.Range(0, title.TerrainRows.Count).Select(TitleSlot.Terrain), TitleSlot.Defaults, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
+        Assert.Equal([TitleSlot.PlayerField, 0, 1, 2, 3, .. Enumerable.Range(0, title.TerrainRows.Count).Select(TitleSlot.Terrain), TitleSlot.Defaults, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
     }
 
     [Fact]
@@ -119,7 +120,7 @@ public sealed class TitleTerrainTests : IDisposable
         var (title, _, _) = Make(TerrainOptionData.Parse(TwoRows));
 
         Assert.Equal(["alpha", "beta"], title.TerrainRows.Select(static o => o.Id));
-        Assert.Equal([0, 1, 2, 3, TitleSlot.Terrain(0), TitleSlot.Terrain(1), TitleSlot.Defaults, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
+        Assert.Equal([TitleSlot.PlayerField, 0, 1, 2, 3, TitleSlot.Terrain(0), TitleSlot.Terrain(1), TitleSlot.Defaults, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
         Assert.Equal(2, title.TerrainValue(0));
         Assert.Equal(0, title.TerrainValue(1));
     }
@@ -129,7 +130,7 @@ public sealed class TitleTerrainTests : IDisposable
     {
         var (title, _, _) = Make(new TerrainOptionData([]));
 
-        Assert.Equal([0, 1, 2, 3, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
+        Assert.Equal([TitleSlot.PlayerField, 0, 1, 2, 3, TitleSlot.Create, TitleSlot.NewBack], title.NewOrder);
     }
 
     [Fact]
@@ -181,7 +182,7 @@ public sealed class TitleTerrainTests : IDisposable
             seen.Add(title.Selected);
         }
 
-        Assert.Equal([.. title.NewOrder, 0], seen);
+        Assert.Equal([.. title.NewOrder, TitleSlot.PlayerField], seen);
         title.HandleInput(new TestInputFrame { Keys = new HashSet<GameKey> { GameKey.Tab, GameKey.LeftShift } });
         Assert.Equal(TitleSlot.NewBack, title.Selected);
     }
@@ -319,6 +320,7 @@ public sealed class TitleTerrainTests : IDisposable
         title.SetNewGameDefaults("42", WorldKind.Streamed, Table.Create([new("mountains", 150)]));
         title.Start(TitlePage.Main);
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
 
         Assert.Equal("42", title.Seed.Text);
         Assert.Equal(WorldKind.Streamed, title.WorldType);
@@ -344,10 +346,12 @@ public sealed class TitleTerrainTests : IDisposable
         var (title, _, _) = Make();
         title.SetNewGameDefaults("42", WorldKind.Valley, null);
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
         Assert.Equal(WorldKind.Valley, title.WorldType);
 
         title.Start(TitlePage.Main);
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
 
         Assert.Equal(string.Empty, title.Seed.Text);
     }
@@ -380,6 +384,7 @@ public sealed class TitleTerrainTests : IDisposable
 
         title.Start(TitlePage.Main);
         title.Start(TitlePage.New);
+        title.Prefill(null, null, "Sam");
 
         Assert.False(title.AnyTerrainChanged);
     }
