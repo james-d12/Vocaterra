@@ -34,6 +34,7 @@ namespace Vocaterra.Game.Core.Menu;
 /// <param name="FarLight"><c>--far-light on|off</c> (B17c), or <see langword="null"/> for the save's.</param>
 /// <param name="Msaa"><c>--msaa 0|2|4|8</c> (B22), or <see langword="null"/> for the save's (4 for a new game).</param>
 /// <param name="PassOpen">Whether <c>--pass open</c> was given (it only switches the pass cheat on).</param>
+/// <param name="Font"><c>--font lexend|atkinson|pixel</c>, as <see cref="SettingId.Font"/> counts it, or <see langword="null"/> for the save's (Lexend for a new game).</param>
 public sealed record LaunchSettings(
     bool Scripted = false,
     double? SfxVolume = null,
@@ -65,4 +66,5 @@ public sealed record LaunchSettings(
     bool? WaterShader = null,
     bool? HeightFog = null,
     bool? FarLight = null,
-    int? Msaa = null);
+    int? Msaa = null,
+    int? Font = null);

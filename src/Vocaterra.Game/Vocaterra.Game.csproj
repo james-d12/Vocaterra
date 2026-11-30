@@ -62,6 +62,9 @@
   <!-- Assets live at the repository root (assets/ATTRIBUTION.md records each file) and are copied next to the executable. -->
   <ItemGroup>
     <None Include="../../assets/fonts/pixel-operator/PixelOperator.ttf" Link="assets/fonts/PixelOperator.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The default face (Lexend) and the other choice of the Interface tab's Font row (Atkinson Hyperlegible): SIL OFL 1.1, allowed for fonts by D-game-5. -->
+    <None Include="../../assets/fonts/lexend/Lexend-Regular.ttf" Link="assets/fonts/Lexend-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../assets/fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.ttf" Link="assets/fonts/AtkinsonHyperlegible-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
     <!-- The sounds (S24): 16-bit PCM WAV files, all CC0, each listed in assets/audio/SOURCES.md. -->
     <None Include="../../assets/audio/*.wav" Link="assets/audio/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
