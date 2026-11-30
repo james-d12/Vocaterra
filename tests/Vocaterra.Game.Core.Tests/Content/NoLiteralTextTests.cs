@@ -13,6 +13,7 @@ public sealed partial class NoLiteralTextTests
     // The files whose literals are developer text, and the few whose player-facing text C04 leaves in the code (the open points of the plan's section 4).
     private static readonly Dictionary<string, string> AllowedFiles = new(StringComparer.Ordinal)
     {
+        ["src/Vocaterra.Game.Core/Language/Lessons/LessonMetrics.cs"] = "the recycling check's table and budget findings, printed by --validate-content and the tests (developer text; Z05)",
         ["src/Vocaterra.Game/Startup/LaunchOptions.cs"] = "the command line's usage and errors",
         ["src/Vocaterra.Game/Program.cs"] = "the console at launch",
         ["src/Vocaterra.Game/Flow/AppGame.cs"] = "the window's title on the title screen (the game's name; Q01)",
