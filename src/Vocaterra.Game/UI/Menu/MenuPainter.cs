@@ -33,6 +33,12 @@ public static class MenuPainter
     /// <summary>The fill of a button that is not chosen.</summary>
     public static readonly Color Button = new(24, 30, 52);
 
+    /// <summary>The rule that runs on from a section's heading to the row's right edge.</summary>
+    public static readonly Color SectionRule = new(255, 214, 64, 90);
+
+    // How far below a row's centred text a section heading is set: it sits low in its row, nearer the rows it heads than the rows above it.
+    private const int SectionDrop = 5;
+
     /// <summary>Draws the open page of <paramref name="menu"/>.</summary>
     /// <param name="spriteBatch">The batch the canvas is drawn with (begun under the interface scale).</param>
     /// <param name="pixel">The one-pixel white texture.</param>
@@ -120,16 +126,9 @@ public static class MenuPainter
             var row = rows[index];
             var area = Rect(layout.Row(shown));
             var textY = area.Y + ((area.Height - 18) / 2);
-            if (row.Kind == MenuRowKind.Heading)
+            if (row.Kind is MenuRowKind.Heading or MenuRowKind.Subheading)
             {
-                DrawHelpers.Text(spriteBatch, font, ui.Ui(row.LabelKey), new Vector2(area.X + 8, textY), Gold);
-                spriteBatch.Draw(pixel, new Rectangle(area.X + 8, area.Bottom - 3, area.Width - 16, 1), new Color(255, 214, 64, 90));
-                continue;
-            }
-
-            if (row.Kind == MenuRowKind.Subheading)
-            {
-                DrawHelpers.Text(spriteBatch, font, ui.Ui(row.LabelKey), new Vector2(area.X + 16, textY), Color.White);
+                DrawSection(spriteBatch, pixel, font, ui.Ui(row.LabelKey), area, textY);
                 continue;
             }
 
@@ -175,6 +174,20 @@ public static class MenuPainter
 
         ScrollMarks(spriteBatch, pixel, layout, menu.SettingsScroll, rows.Count - layout.Capacity);
         Hint(spriteBatch, pixel, font, ui, layout, ui.Ui("settingsHint"), withBack: true);
+    }
+
+    // A section's heading inside a tab (a heading or a subheading: within a tab they are one level, so they share one look): gold, at the labels' left edge so
+    // it reads as the title of the rows under it, set low in its row so it sits with them, and followed by a faint rule to the row's right edge.
+    private static void DrawSection(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, string text, Rectangle area, int textY)
+    {
+        var y = textY + SectionDrop;
+        DrawHelpers.Text(spriteBatch, font, text, new Vector2(area.X + 8, y), Gold);
+        var ruleLeft = area.X + 8 + (int)Math.Ceiling(DrawHelpers.Width(font, text)) + 10;
+        var ruleRight = area.Right - 8;
+        if (ruleRight > ruleLeft)
+        {
+            spriteBatch.Draw(pixel, new Rectangle(ruleLeft, y + 10, ruleRight - ruleLeft, 1), SectionRule);
+        }
     }
 
     // The tab bar under the title: the shown tab gold (with a gold border while the cursor is on the bar), the one under the pointer lit like a row.
