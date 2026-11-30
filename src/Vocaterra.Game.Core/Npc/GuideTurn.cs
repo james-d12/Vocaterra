@@ -214,6 +214,18 @@ public sealed record GuideTurn(
     public IReadOnlyList<string> AccentNotes { get; init; } = [];
 
     /// <summary>
+    /// Whether the core read the line as negated (<c>Verdict.Negated</c>, Z01b): at least one of its clauses is negated (<c>no tengo agua</c>). A lesson step
+    /// compares it with the phrase's own negation (Z02c), so <c>tengo agua</c> does not answer the step that expects <c>no tengo agua</c>.
+    /// </summary>
+    public bool Negated { get; init; }
+
+    /// <summary>
+    /// For a line of several clauses with a negated one, whether each clause is negated, in line order (<c>Verdict.ClauseNegation</c>, Z02c); <see langword="null"/>
+    /// for a line of one clause, a line with no negated clause, and a turn built by hand.
+    /// </summary>
+    public IReadOnlyList<bool>? ClauseNegation { get; init; }
+
+    /// <summary>
     /// The intent the core found for a line the prompt does not take (<c>Verdict.OffPromptIntent</c>, M72), set when the NPC answered it with its off-prompt line in free
     /// talk (V27); <see langword="null"/> otherwise. The line is not <see cref="Communicated"/>, and no repair step follows it.
     /// </summary>
