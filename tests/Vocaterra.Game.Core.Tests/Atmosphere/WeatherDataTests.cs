@@ -57,11 +57,11 @@ public sealed class WeatherDataTests
     }
 
     [Fact]
-    public void TheCloudAltitudeIsReadFromTheFileAndDefaultsTo290()
+    public void TheCloudAltitudeIsReadFromTheFileAndDefaultsTo320()
     {
-        Assert.Equal(290, WeatherData.Parse(Json).CloudAltitude);
-        Assert.Equal(290, WeatherData.Default.CloudAltitude);
-        Assert.Equal(290, Shipped.CloudAltitude);
+        Assert.Equal(320, WeatherData.Parse(Json).CloudAltitude);
+        Assert.Equal(320, WeatherData.Default.CloudAltitude);
+        Assert.Equal(320, Shipped.CloudAltitude);
         Assert.Equal(250, WeatherData.Parse(Json.Replace("\"transitionSeconds\": 5,", "\"transitionSeconds\": 5, \"cloudAltitude\": 250,", StringComparison.Ordinal)).CloudAltitude);
     }
 

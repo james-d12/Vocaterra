@@ -96,13 +96,13 @@ public readonly record struct CloudBox(float X, float Y, float Z, float Width, f
 public static class CloudField
 {
     /// <summary>The side of a cell of the grid in blocks.</summary>
-    public const float CellSize = 240f;
+    public const float CellSize = 400f;
 
     /// <summary>How many cells away from the camera's cell the field reaches in each direction.</summary>
     public const int Reach = 6;
 
     /// <summary>The height of the clouds' undersides in blocks when the data names none (<c>cloudAltitude</c> of <c>game/weather.json</c>, B14: the value the game draws is the data's).</summary>
-    public const float Altitude = 290f;
+    public const float Altitude = 320f;
 
     /// <summary>How far a cloud drifts east in a tick, in blocks (about 0.7 blocks a second).</summary>
     public const float DriftPerTick = 0.012f;
@@ -175,18 +175,18 @@ public static class CloudField
                     continue;
                 }
 
-                var originX = (cx * CellSize) + drift + (((h & 0xFF) / 255f) * 100f);
-                var originZ = (cz * CellSize) + ((((h >> 8) & 0xFF) / 255f) * 100f);
+                var originX = (cx * CellSize) + drift + (((h & 0xFF) / 255f) * 40f);
+                var originZ = (cz * CellSize) + ((((h >> 8) & 0xFF) / 255f) * 40f);
                 var y = altitude + ((((h >> 16) & 0xF) / 15f) * 14f);
-                var width = 80f + ((((h >> 24) & 0xF) / 15f) * 50f); // the owner, 2026-12-01: much larger clouds (a cloud of three boxes spans about 80 to 170 by 50 to 110), on cells grown to match
-                var depth = 48f + ((((h >> 4) & 0xF) / 15f) * 32f);
-                var thick = 8f + (((h >> 12) & 3) * 1f);
+                var width = 180f + ((((h >> 24) & 0xF) / 15f) * 204f); // the owner, 2026-12-01: clouds six times the size of the first slabs (180 to 384 by 108 to 240, three times as thick), on cells
+                var depth = 108f + ((((h >> 4) & 0xF) / 15f) * 132f); // only a little wider than the largest cloud, so the gaps between them are narrow
+                var thick = 15f + (((h >> 12) & 3) * 3f);
                 boxes.Add(new CloudBox(originX, y, originZ, width, depth, thick, alpha));
                 var extra = BlockArtNature.Mix((uint)cx, (uint)cz, 0xC10E);
                 boxes.Add(new CloudBox(originX + (width * 0.45f), y + 1f, originZ + (depth * 0.35f), width * 0.7f, depth * 0.8f, thick + 1f, alpha));
                 if ((extra & 3) != 0)
                 {
-                    boxes.Add(new CloudBox(originX - (width * 0.2f), y - 0.5f, originZ + (depth * 0.5f), width * 0.5f, depth * 0.7f, thick - 1f, alpha));
+                    boxes.Add(new CloudBox(originX - (width * 0.2f), y - 0.5f, originZ + (depth * 0.5f), width * 0.5f, depth * 0.7f, thick - 3f, alpha));
                 }
             }
         }

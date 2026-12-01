@@ -49,7 +49,7 @@ public sealed class ProceduralChunkSourceTests : ProceduralChunkSourceTestsBase
         Assert.True(source.Generate(new VoxelChunkCoord(0, source.MaxChunkY, 0)).IsEmpty);
         Assert.True(source.Generate(new VoxelChunkCoord(0, source.MinChunkY - 1, 0)).IsEmpty);
         Assert.Equal(-4, source.MinChunkY);
-        Assert.Equal(20, source.MaxChunkY);
+        Assert.Equal(64, source.MaxChunkY);
     }
 
     [Fact]

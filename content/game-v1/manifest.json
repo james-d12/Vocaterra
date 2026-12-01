@@ -135,10 +135,10 @@
 {"path":"game/temperature.json","sha256":"ba3d883e56953284cedb01367b602740cc3aa654db525e6f01e0bb136fb14496","bytes":6096},
 {"path":"game/tips.json","sha256":"4af271e0f305d3fb3e4277b4245ebd643be985ebd5d2997ef33e1222225d7f69","bytes":1413},
 {"path":"game/underground.json","sha256":"701862d2f52c6bec7e73d979bb405a102ce628665e81e4f8e396214f702f0054","bytes":8487},
-{"path":"game/weather.json","sha256":"7fc7116be57f021fca21226aac2c11f16f003fc715fcfd8c2c7a67e1bf637219","bytes":1886},
+{"path":"game/weather.json","sha256":"b95cba61f5a94a54c698501946a65bbfd910d27206db3baec95cab78f248cc73","bytes":1886},
 {"path":"game/words.json","sha256":"55b3e0e75cc1537b7a1336ea5a7418e129c1a92fef0d5606248149f40a5e4f30","bytes":5777},
 {"path":"game/world-options.json","sha256":"3282e00837aaaa73c427f0fc6c5a4b20913a65044b2edd10490139b32606efbc","bytes":3000},
-{"path":"game/world.json","sha256":"9169948e2f175fd46d0241ad3e06fb1199985f5cad50745faa59f5b05eed93cb","bytes":10518},
+{"path":"game/world.json","sha256":"91ea7df22411276c47b66a7afd8db563bbb1ad893eaebf5d21bf4f2b4ab49bd8","bytes":10542},
 {"path":"intents/intents.json","sha256":"9b8c2807dffd75d1fdba3e8d8a9dd21eab0be554196d9d848b703a3ed7893b21","bytes":81396},
 {"path":"lexicon/game.json","sha256":"e61ebe871e4c48b33b6e862289e8131bbed6aa382abcb70dd69acdaa50bbd5a1","bytes":7115},
 {"path":"lexicon/seed.json","sha256":"c6d3c0348339015ab9693cfcb9089935fddd997f5cf2d1d64237e4ae8ed11eb0","bytes":119541},
@@ -1900,4 +1900,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"27371294002f9945320e06b87fb8a256cc34c147919573e8daff51a4c7b96f58"}
+],"bundleHash":"5781f017b131edeffd623ba3c1d77b1ca9742f1bf8814a6a6d8392d98e5e6db0"}

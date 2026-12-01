@@ -2,7 +2,7 @@ namespace Vocaterra.Game.Core.Voxel;
 
 /// <summary>
 /// The box a <see cref="VoxelGrid"/> holds: its minimum corner and its extent in blocks, both aligned to whole chunks. A bounded grid's box starts at
-/// (0, 0, 0); a streamed grid's box is the world's limits (x and z plus and minus 30 000, y -64 to 320 by default), given by the caller (B06 reads them from
+/// (0, 0, 0); a streamed grid's box is the world's limits (x and z plus and minus 30 000, y -64 to 1024 by default), given by the caller (B06 reads them from
 /// <c>world.json</c>). Everything outside the box reads as solid for collision (<see cref="VoxelGrid.IsSolid"/>), as today's edge wall.
 /// </summary>
 /// <param name="MinX">The smallest x inside, a multiple of 16.</param>
@@ -20,9 +20,9 @@ public readonly record struct WorldLimits(int MinX, int MinY, int MinZ, int Size
     public const int DefaultMinY = -64;
 
     /// <summary>The default end (exclusive) of a streamed world's y range.</summary>
-    public const int DefaultEndY = 320;
+    public const int DefaultEndY = 1024;
 
-    /// <summary>The limits of a streamed world with the defaults: x and z from -30 000 to 30 000, y from -64 to 320.</summary>
+    /// <summary>The limits of a streamed world with the defaults: x and z from -30 000 to 30 000, y from -64 to 1024.</summary>
     public static WorldLimits Default { get; } = Symmetric(DefaultHalfExtent, DefaultMinY, DefaultEndY);
 
     /// <summary>The limits of a bounded grid: from the origin, <paramref name="sizeX"/> by <paramref name="sizeY"/> by <paramref name="sizeZ"/> blocks.</summary>

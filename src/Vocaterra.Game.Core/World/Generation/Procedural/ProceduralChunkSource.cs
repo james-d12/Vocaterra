@@ -51,7 +51,7 @@ public sealed class ProceduralChunkSource : IChunkSource
     /// <summary>The lowest chunk layer of the world (y -64 is layer -4).</summary>
     public int MinChunkY => _world.MinY >> VoxelChunk.Shift;
 
-    /// <summary>One above the highest chunk layer (y 320 is the top of layer 19).</summary>
+    /// <summary>One above the highest chunk layer (y 1024 is the top of layer 63).</summary>
     public int MaxChunkY => _world.MaxY >> VoxelChunk.Shift;
 
     /// <summary>The passes, in the order they run (for the tests).</summary>

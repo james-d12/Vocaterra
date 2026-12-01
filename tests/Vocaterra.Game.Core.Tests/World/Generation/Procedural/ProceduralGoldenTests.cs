@@ -8,7 +8,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.World.Generation.Procedural;
 
 /// <summary>
-/// The procedural goldens (B03): the digest of a block of 3 x 3 chunk columns (the 24 chunk digests of each column's layers, from y -64 to 320, hashed in order, the columns row by row) round a fixed
+/// The procedural goldens (B03): the digest of a block of 3 x 3 chunk columns (the 68 chunk digests of each column's layers, from y -64 to 1024, hashed in order (24 layers, to 320, until 2026-12-01, when the taller world added only empty layers on top), the columns row by row) round a fixed
 /// column of each of three seeds, which hold a mountain, a coast, a river, a lake, a forest and open plains (B02b moved the columns to where the tuned world has each, found by a search from the old ones; B02c moved the river and lake columns to where the drainage network has them, `ProceduralTestWorld.Find`'s first), so the borders between chunks, the crowns that cross them and the shores are in it. A change to any pass, strategy, species, data row or noise moves some of them, which is what they are for: when a change is meant, read the
 /// new digests from the failure and put them here. Like <see cref="SceneTests.GoldenDigest"/> they are digests of blocks, so they hold across machines.
 /// </summary>
@@ -17,24 +17,24 @@ public sealed class ProceduralGoldenTests(ITestOutputHelper output)
     /// <summary>The golden columns: the seed, what is in the column, its chunk coordinates and its digest.</summary>
     public static TheoryData<ulong, string, int, int, string> Columns => new()
     {
-        { 42, "river", 39, -15, "717e9bfd759fa71a686e301ee962851816171cf7b58bb7e4709c28c17a514b79" },
-        { 42, "lake", 9, -60, "e676b6330eab5d27071b2a375733c0ff439ac2f739d8faeb767ba026befb3604" },
-        { 42, "coast", -20, 28, "0d33efacbeed8865993292d0d8baec1389ddea34d82883f8b81db89737f19df8" },
-        { 42, "forest", -40, 4, "fa0905c17e1a118c2e4de367b6777148e0e8de7a676e594f3cdeb4e6d758eebc" },
-        { 42, "mountain", -4, -4, "4e29b0894e58b2dbe565bcbe1a43cdf3843951cfa50114e7f56ebc5b76e1dcf6" },
-        { 42, "plain", 12, 20, "a11d8ba92df48eb99756a4dc6aae90befb698cdfd997535d40ffb2d70143799e" },
-        { 7, "river", -20, -28, "9e371ea880d2914ad74a66688db36294aee0637cbdd32e955badce5147d542d3" },
-        { 7, "lake", 12, 75, "68b5b1411a6686a79e4e348d6e26126783645ee99171d71497aff850b52b6377" },
-        { 7, "coast", 28, 20, "ef943851d5e122a317065cbb279751fe6bfc78a932858b0a3574a0ff14b19164" },
-        { 7, "forest", -24, 8, "d60a456f7dff6f2c80dd6e9e77e651858f533d691fa956af3ce5af201396a8b9" },
-        { 7, "mountain", 132, 156, "2fbc577c23ec7f71f5375e89007aa888b27ecca52e0b9a1078f7dd418a17e9c1" },
-        { 7, "plain", 12, -20, "d306b12f7e60db4563ec0daa48fedc1c7881b32708c5187b93a5c3dc720180d1" },
-        { 2026, "river", -41, 45, "261387adf0c2c638d9a1bd9b80241b362053eeea3d15686a1d61eb65e81db2a5" },
-        { 2026, "lake", -38, 67, "e2c358cc00089f7301ea711efb724795b024cae8b0c770b376d786134b796107" },
-        { 2026, "coast", -16, 20, "be56492b2b8961e3b56faab56d7db27fc056d79afaf7496408125c0c21f0fbde" },
-        { 2026, "forest", -140, -188, "3839391fa6fe36b65ebdc16594420db3d79cf904d5472d70a1ab0110d3ad0c42" },
-        { 2026, "mountain", -20, -20, "d6cfc3b2b19861c918bd388fbb3c0ddb244b817ed1d9f2139ae8daddf8574968" },
-        { 2026, "plain", 4, 16, "4e1b9d2cd7f919ec7d2fe572ee9d446e4f06c68dc7aaf2adc844b0f3808466ee" },
+        { 42, "river", 39, -15, "ebbc16fa4f6b6fc2fc11b2bc116f09688741af4a37e246be9d6c84524125eedf" },
+        { 42, "lake", 9, -60, "860fcfd0372e1854450e90abaf4df843795afb65db8956dbd9618beed95ef346" },
+        { 42, "coast", -20, 28, "16b227d2e4a6a049f0ef28df85747c5cb8614a7b573f561bcaa162a3d0d46467" },
+        { 42, "forest", -40, 4, "c84485199e40c80c08f922e73baece2d43656d35086a2ed7b1580b881ec28c80" },
+        { 42, "mountain", -4, -4, "db3fb5e5713c3009d0c02aa75835a9d93c401bfc8216ac020f2292c69941db64" },
+        { 42, "plain", 12, 20, "99452aa222f4d729c3fe14ecc7ad9d75ef258332f680f495d8879b4104888e6a" },
+        { 7, "river", -20, -28, "506a99b8ff74e1a6509adb03cca8d93b795d16a40925dbc23c2b01911e0b7105" },
+        { 7, "lake", 12, 75, "795fb507f9f9a9d44dac38c6f579ce8397fb4e46bf82fdf7fedc32004e0a9be3" },
+        { 7, "coast", 28, 20, "718aab9c559a4a27d85d284520535ce3e3262d046cd5c5a3688298f2a5cabbd9" },
+        { 7, "forest", -24, 8, "d6c8845a5043241ffe21f3e49c8c490fc115c6d1cc71d1d43b83cd9dfbedf723" },
+        { 7, "mountain", 132, 156, "5fdb5fea7c803e33a5d7e0b16dbad0de6052da89618a768b6d18dfbb94d6e49e" },
+        { 7, "plain", 12, -20, "ae3fa34152494e1bba8dd1e447f162fdd5e20ceeaa319f15090f7bb7a43c5f28" },
+        { 2026, "river", -41, 45, "ec027d2f30b36574cb52490bb1bb9ebc90a54c410b9296411cf88b61cf6b3911" },
+        { 2026, "lake", -38, 67, "54633daec81db89b23826c06d0d9c223cf9704f27bd3835ee046322176a9e5d2" },
+        { 2026, "coast", -16, 20, "8643e7d81b68cf7f810699780c58590957fc86a794f823be8542d38f314848d8" },
+        { 2026, "forest", -140, -188, "0ea78a7bb40d0854c19693ad7e44aa7689582a489357c7035f7428bf42706a7e" },
+        { 2026, "mountain", -20, -20, "7ffe1be93e42001c394d0aa3aa85581b78526661d08813b4565997b816a2d328" },
+        { 2026, "plain", 4, 16, "7590d78595bd582e123c22fa3245397b797fe934a20587d99929a63f4071f749" },
     };
 
     /// <summary>The digest of the 3 x 3 columns round a column: the chunk digests of their layers, bottom to top, row by row, hashed together.</summary>
