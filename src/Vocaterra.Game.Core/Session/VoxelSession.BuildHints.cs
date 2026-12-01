@@ -18,6 +18,7 @@ public sealed partial class VoxelSession
         PlaceRefusal.NoNeighbour => "buildNoNeighbour",
         PlaceRefusal.NoRoom => "buildNoRoom",
         PlaceRefusal.Overlaps => "buildOverlaps",
+        PlaceRefusal.WrongGround => "buildWrongGround",
         _ => null,
     };
 

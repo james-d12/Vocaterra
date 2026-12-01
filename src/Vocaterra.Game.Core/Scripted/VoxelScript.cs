@@ -520,6 +520,7 @@ public sealed class VoxelScript
         PlaceRefusal.NoNeighbour => "no block next to it",
         PlaceRefusal.NoRoom => BlockDefinition.FromName(item) is { Decor: true } ? "a plant needs a block below" : "a door needs air above it and a block below", // G01: the plant items are named like their blocks
         PlaceRefusal.Overlaps => "overlaps the player",
+        PlaceRefusal.WrongGround => "the ground below is the wrong kind for it", // G02
         _ => reason.ToString(),
     };
 

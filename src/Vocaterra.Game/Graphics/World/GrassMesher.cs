@@ -38,7 +38,7 @@ public sealed record GrassMesh(MeshBuffer Mesh, int[] QuadrantStart, int[] Cumul
 /// <summary>
 /// Builds the decorative grass layer (B18, D-game-34 item 34): on the top face of a grass block (the tops named in <see cref="GrassBiomes"/>) whose cell above is air, a tuft of two crossed cut-out quads of the tall grass's
 /// picture, three heights and three tints, jittered inside its own cell, placed where a hash of the cell says (a function of the position alone: it stands still as the eye moves and is the same in every run), with the
-/// probability of the biome's weight. It is render only: no block, no collision, never edited or saved; a cell with a plant, a path, a farm, a crop, snow, a door or any block above holds none, because only a grass block's top
+/// probability of the biome's weight. It is render only: no block, no collision, never edited or saved, except that a top whose tuft the player cleared carries the cut mark in its state byte (<see cref="BlockState.Grass"/>) and holds none; a cell with a plant, a path, a farm, a crop, snow, a door or any block above holds none, because only a grass block's top
 /// with open air over it carries one.
 /// </summary>
 public static class GrassMesher
@@ -66,6 +66,47 @@ public static class GrassMesher
     public static float RankOf(uint hash) => ((hash >> 8) & 0xFFFF) / 65536f;
 
     /// <summary>
+    /// The weight of the biome a block column takes its tufts from: the biome at the middle of the 4 x 4 block of columns the column lies in (so a tuft's presence changes in steps of four, as the biome's
+    /// edge is not asked for every column). The mesher and the hand-clearing rule (<see cref="IsDrawn"/>) both read it here, so they cannot disagree.
+    /// </summary>
+    /// <param name="data">The tops and the weights by biome.</param>
+    /// <param name="biomeAt">How to find the biome of a block column, or <see langword="null"/> for a world with no place query.</param>
+    /// <param name="x">The column's x.</param>
+    /// <param name="z">The column's z.</param>
+    public static float WeightAt(GrassBiomes data, Func<int, int, string?>? biomeAt, int x, int z)
+    {
+        var biome = biomeAt?.Invoke(((x >> 2) << 2) + 2, ((z >> 2) << 2) + 2);
+        return data.WeightOf(biomeAt is null ? null : biome ?? string.Empty);
+    }
+
+    /// <summary>The density tier of a tuft whose rank is under <paramref name="reach"/>: 0 to <see cref="Tiers"/> - 1, the first tiers holding the tufts a low slider shows.</summary>
+    /// <param name="rank">The cell's rank (<see cref="RankOf"/>).</param>
+    /// <param name="reach">The most density the mesh holds: the biome's weight times the quality's cap.</param>
+    public static int TierOf(float rank, float reach) => Math.Min(Tiers - 1, (int)(rank / reach * Tiers));
+
+    /// <summary>How many tiers a slider share draws (the renderer draws the first this many of each quadrant).</summary>
+    /// <param name="share">The slider's share, 0 to 1 (close to the eye the distance does not thin it).</param>
+    public static int TiersShown(float share) => (int)((share * Tiers) + 0.5f);
+
+    /// <summary>
+    /// Whether the layer draws a tuft on the top of the grass block at (x, y, z) at this quality cap and slider (G02): the cell's rank is under the biome's weight times the cap, and its tier is among the
+    /// tiers the slider draws. The rule the mesher builds by and the renderer draws by, in one place, so that holding interact on a grass block clears a tuft only where one is drawn. Whether the cell is a grass
+    /// top with air over it is the caller's to ask (<c>VoxelSimulation.TuftCovers</c>).
+    /// </summary>
+    /// <param name="x">The block's x.</param>
+    /// <param name="y">The block's y.</param>
+    /// <param name="z">The block's z.</param>
+    /// <param name="weight">The biome's weight at the column (<see cref="WeightAt"/>).</param>
+    /// <param name="cap">The quality's cap, 0 to 1.</param>
+    /// <param name="slider">The density slider's share, 0 to 1.</param>
+    public static bool IsDrawn(int x, int y, int z, float weight, float cap, float slider)
+    {
+        var reach = weight * cap;
+        var rank = RankOf(CellHash(x, y, z));
+        return reach > 0f && rank < reach && TierOf(rank, reach) < TiersShown(slider);
+    }
+
+    /// <summary>
     /// Builds the layer of the chunk at chunk coordinates (<paramref name="chunkX"/>, <paramref name="chunkY"/>, <paramref name="chunkZ"/>), or <see langword="null"/> when it holds no tuft.
     /// </summary>
     /// <param name="blocks">The blocks.</param>
@@ -88,6 +129,7 @@ public static class GrassMesher
         var weights = new float[16]; // the biome's weight at the middle of each 4 x 4 block of the chunk, read when first needed
         Array.Fill(weights, -1f);
         var tufts = new List<Tuft>();
+        var hasStates = blocks.HasStates; // the cut marks of cleared tufts are read only where the source holds states, as the chunk mesher reads them
         var land = new ColumnTints(LandColours.Default, options.Ground, x0, z0);
         for (var lz = 0; lz < VoxelChunk.Size; lz++)
         {
@@ -103,12 +145,16 @@ public static class GrassMesher
                         continue;
                     }
 
+                    if (hasStates && BlockState.Grass.IsCut(blocks.GetState(x, y, z)))
+                    {
+                        continue; // G02: the tuft on this top was cleared by hand
+                    }
+
                     var rank = RankOf(CellHash(x, y, z));
                     var cell = ((lz >> 2) * 4) + (lx >> 2);
                     if (weights[cell] < 0f)
                     {
-                        var biome = options.BiomeAt?.Invoke(x0 + ((lx >> 2) << 2) + 2, z0 + ((lz >> 2) << 2) + 2);
-                        weights[cell] = options.Data.WeightOf(options.BiomeAt is null ? null : biome ?? string.Empty);
+                        weights[cell] = WeightAt(options.Data, options.BiomeAt, x, z);
                     }
 
                     var reach = weights[cell] * options.Cap; // the densest the mesh holds: a tuft is in when its rank is below it
@@ -117,7 +163,7 @@ public static class GrassMesher
                         continue;
                     }
 
-                    var tier = Math.Min(Tiers - 1, (int)(rank / reach * Tiers));
+                    var tier = TierOf(rank, reach);
                     tufts.Add(new Tuft((lz >= Half ? 2 : 0) + (lx >= Half ? 1 : 0), tier, x, y, z));
                 }
             }

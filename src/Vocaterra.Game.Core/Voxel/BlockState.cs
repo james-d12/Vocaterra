@@ -28,7 +28,7 @@ public enum SlabKind
 
 /// <summary>
 /// How a block's state byte (K01) is read, one static helper per layout of the building plan (3.1). The state means nothing without the block's id: the helpers
-/// pack and unpack the bits, and <see cref="IsValid"/> says which states a block may hold (every unused bit is 0). The fence keeps no state.
+/// pack and unpack the bits, and <see cref="IsValid"/> says which states a block may hold (every unused bit is 0). The fence keeps no state; grass keeps one bit (<see cref="Grass"/>).
 /// </summary>
 public static class BlockState
 {
@@ -116,9 +116,26 @@ public static class BlockState
         public static bool Open(byte state) => (state & 8) != 0;
     }
 
+    /// <summary>
+    /// The state of a grass block (G02): bit 0 is the cut mark. The decorative tuft drawn on the block's top (a render-only layer, not a block) is cleared by hand, and the mark says it was: the layer
+    /// skips a marked top. The mark goes with the block (a block written over the grass has state 0) and is saved with the chunk like any state.
+    /// </summary>
+    public static class Grass
+    {
+        /// <summary>The cut mark: the tuft on the top of this grass block has been cleared.</summary>
+        public const byte CutMark = 1;
+
+        /// <summary>Whether the state carries the cut mark.</summary>
+        public static bool IsCut(byte state) => (state & CutMark) != 0;
+
+        /// <summary>The state with the cut mark set.</summary>
+        public static byte WithCut(byte state) => (byte)(state | CutMark);
+    }
+
     /// <summary>How many low bits of the state a block reads (0 for a block with no state).</summary>
     public static int BitsOf(BlockId id) => id switch
     {
+        BlockId.Grass => 1,
         BlockId.OakLog or BlockId.OakSlab => 2,
         BlockId.OakStairs or BlockId.OakFenceGate => 3,
         BlockId.OakTrapdoor => 4,

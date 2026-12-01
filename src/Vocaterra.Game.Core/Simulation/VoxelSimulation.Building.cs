@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Building;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
@@ -101,9 +102,6 @@ public sealed partial class VoxelSimulation
         return BlockShapes.HasShape(id) && BlockShapes.CoverOf(id, Grid.GetState(x, y, z), BlockFace.Up) == FaceCover.Full;
     }
 
-    // Whether a plant can stand on the cell (G01): the block under it is solid, as the support rule (PlantSupport) asks of the ground a plant already stands on.
-    private bool HasGround(BlockPos cell) => Grid.InBounds(cell.X, cell.Y - 1, cell.Z) && BlockDefinition.IsSolid(Grid.GetBlock(cell.X, cell.Y - 1, cell.Z));
-
     private static bool IsAirOrDecor(BlockId id) => id == BlockId.Air || BlockDefinition.IsDecor(id);
 
     /// <summary>
@@ -152,9 +150,9 @@ public sealed partial class VoxelSimulation
             RefuseBuild(PlaceRefusal.Occupied, cell, item);
             return;
         }
-        else if (BlockDefinition.IsRooted(placed) && !HasGround(cell))
+        else if (BlockRequirements.For(placed).Check(Grid, cell) is { } unmet)
         {
-            RefuseBuild(PlaceRefusal.NoRoom, cell, item); // G01: a plant needs a block under it
+            RefuseBuild(unmet, cell, item); // G01, G02: what the block needs where it stands (a plant: ground under it, and the right ground)
             return;
         }
         else if (!HasNeighbour(cell))

@@ -295,6 +295,7 @@
     "ui.buildOccupied": "Something is already there.",
     "ui.buildNoNeighbour": "Place it next to another block.",
     "ui.buildNoRoom": "That needs a block under it (and, for a door, room above).",
+    "ui.buildWrongGround": "That plant will not grow there. Try a block of grass.",
     "ui.buildOverlaps": "You are standing in the way.",
     "ui.toggleFar": "Too far away. Move closer.",
     "ui.toggleTrap": "That would shut you in.",

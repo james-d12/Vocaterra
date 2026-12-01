@@ -198,7 +198,7 @@ public sealed class PlantTests
     [MemberData(nameof(Items))]
     public void Given_APlantItem_When_ItIsPlacedOnTheGround_Then_ThePlantStandsAndOneItemIsUsed(int item, BlockId plant)
     {
-        var sim = FlatSim();
+        var sim = FlatSim(g => g.SetBlock(Tuft.X, Tuft.Y - 1, Tuft.Z, BlockId.Grass)); // G02: every plant stands on grass (the reeds on sand too)
         _ = sim.GrantItems((ItemId)item, 3);
 
         sim.Step([VoxelCommand.Place((ItemId)item, Tuft.X, Tuft.Y, Tuft.Z)]);
@@ -229,7 +229,11 @@ public sealed class PlantTests
     [Fact]
     public void Given_APlantOnAPlant_When_AFlowerIsPlacedIntoItsCell_Then_TheFlowerTakesItsPlace()
     {
-        var sim = WithPlant(BlockId.TallGrass);
+        var sim = FlatSim(g =>
+        {
+            g.SetBlock(Tuft.X, Tuft.Y - 1, Tuft.Z, BlockId.Grass);
+            g.SetBlock(Tuft.X, Tuft.Y, Tuft.Z, BlockId.TallGrass);
+        });
         _ = sim.GrantItems(WhiteFlowerItem, 1);
 
         sim.Step([VoxelCommand.Place(WhiteFlowerItem, Tuft.X, Tuft.Y, Tuft.Z)]);
