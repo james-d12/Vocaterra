@@ -501,7 +501,16 @@ public sealed partial class VoxelSimulation
     /// A SHA-256 of the whole simulation state (the world's state digest, see <see cref="WorldStateDigest"/>: the header and the changed chunks; the tick, the body, the hotbar selection, the gathering progress, the
     /// inventory's active slots and the worn items) as 64 lowercase hex characters. Two runs that diverge anywhere differ here.
     /// </summary>
-    public string ComputeStateDigest()
+    public string ComputeStateDigest() => ComputeDigest(withUnsaved: true);
+
+    /// <summary>
+    /// The digest of what a save keeps: <see cref="ComputeStateDigest"/> without the held stack and the trash, which a save never holds (I02: it is written with nothing held, and the trash is
+    /// forgotten). A save writes this and a load checks it, so a save taken with an item in the trash loads (the owner, 2026-12-01: a book left in the trash made a world refuse to load).
+    /// With nothing held and an empty trash it is <see cref="ComputeStateDigest"/>.
+    /// </summary>
+    public string ComputeSaveDigest() => ComputeDigest(withUnsaved: false);
+
+    private string ComputeDigest(bool withUnsaved)
     {
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         hash.AppendData(WorldStateDigest.Compute(Grid, StateHeader));
@@ -552,7 +561,10 @@ public sealed partial class VoxelSimulation
         AppendAtmosphereDigest(hash); // a clock never moved by a sleep or held, and a weather in its first spell, add nothing
         AppendWearDigest(hash); // nothing worn out or scuffed adds nothing (I07)
         AppendEquipmentDigest(hash); // nothing worn adds nothing (the active count is in the inventory's slots above: its length follows the worn bag)
-        AppendInteractionDigest(hash); // nothing held and an empty trash add nothing (I02)
+        if (withUnsaved)
+        {
+            AppendInteractionDigest(hash); // nothing held and an empty trash add nothing (I02)
+        }
 
         return Convert.ToHexString(hash.GetHashAndReset()).ToLowerInvariant();
     }
