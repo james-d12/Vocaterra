@@ -376,7 +376,7 @@
           "required": ["minWeight", "rules"],
           "additionalProperties": false,
           "properties": {
-            "minWeight": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "How much a river must have carved a column, in thousandths of its full carve." },
+            "minWeight": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "How much a river must have carved a column, in thousandths of its full carve, for the gravel patches of its bed to reach it (G04: a column of the water has at least 880; the bank, less, so a value just under that is the water and a thin margin of its edge)." },
             "rules": {
               "type": "array",
               "items": {

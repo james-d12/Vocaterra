@@ -14,7 +14,7 @@ namespace Vocaterra.Game.Core.Water.Currents;
 /// when both ends are level, in path order (the layout lists the river from upstream to downstream, <c>content/README.md</c>).
 /// </para>
 /// </summary>
-public sealed class RiverCurrents
+public sealed class RiverCurrents : IRiverCurrents
 {
     private readonly int _sizeX;
     private readonly sbyte[]? _x;
@@ -93,6 +93,7 @@ public sealed class RiverCurrents
     /// <summary>The downstream direction of the river's water in the column (a horizontal unit vector, or zero away from the river).</summary>
     /// <param name="x">The column.</param>
     /// <param name="z">The row.</param>
+    /// <inheritdoc />
     public FlowVector At(int x, int z)
     {
         if (_x is null || _z is null || x < 0 || z < 0 || x >= _sizeX)

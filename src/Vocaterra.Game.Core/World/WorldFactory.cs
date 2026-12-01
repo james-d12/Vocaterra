@@ -67,7 +67,7 @@ public static class WorldFactory
 
         var grid = StreamedGrid(data, composition.Source);
         grid.Barrier = new BodyBarrier(region.Bounds.MinX, region.Bounds.MinZ, region.Bounds.MaxX, region.Bounds.MaxZ); // B07: the valley's edge is a wall for the body while the pass is closed
-        return built.WithWorld(grid, composition.Places, TemplateDigestOf(region, towns), composition.Source, composition.World, chosen);
+        return built.WithWorld(grid, composition.Places, TemplateDigestOf(region, towns), composition.Source, composition.World, chosen, new ProceduralCurrents(composition.Procedural.World)); // G04: the valley river's current first, the procedural rivers' beyond it
     }
 
     // The valley's digest alone while the world has no town (so a world without one keeps its digest); with towns, the SHA-256 of the valley's and then each town's, in the order given.

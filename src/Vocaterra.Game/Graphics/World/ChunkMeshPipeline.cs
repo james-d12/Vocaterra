@@ -148,7 +148,7 @@ public sealed class ChunkMeshPipeline : IBlockChangeListener, IChunkResidencyLis
     private readonly VoxelGrid _grid;
     private readonly ChunkVersionTracker _tracker;
     private readonly Func<VoxelChunkCoord, MeshOptions> _optionsFor;
-    private readonly RiverCurrents? _currents;
+    private readonly IRiverCurrents? _currents;
     private readonly Dictionary<VoxelChunkCoord, Slot> _slots = [];
     private readonly HashSet<VoxelChunkCoord> _wantedSet = [];
     private readonly List<VoxelChunkCoord> _todo = [];
@@ -186,7 +186,7 @@ public sealed class ChunkMeshPipeline : IBlockChangeListener, IChunkResidencyLis
     /// <param name="optionsFor">The mesh options of a chunk as they are now (the quality's, the band's, the lights near it, the sky over it): asked on the game thread when a snapshot is taken.</param>
     /// <param name="currents">The river's currents, or <see langword="null"/>.</param>
     /// <param name="pool">The workers, or <see langword="null"/> to build on the game thread within the frame's budget.</param>
-    public ChunkMeshPipeline(VoxelGrid grid, ChunkVersionTracker tracker, Func<VoxelChunkCoord, MeshOptions> optionsFor, RiverCurrents? currents = null, JobPool? pool = null)
+    public ChunkMeshPipeline(VoxelGrid grid, ChunkVersionTracker tracker, Func<VoxelChunkCoord, MeshOptions> optionsFor, IRiverCurrents? currents = null, JobPool? pool = null)
     {
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(tracker);

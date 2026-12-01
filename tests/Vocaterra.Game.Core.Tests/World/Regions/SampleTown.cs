@@ -57,7 +57,7 @@ internal static class SampleTown
         var world = Data.WorldGen;
         var blend = new RegionBlend(new RegionCatalog([new BoxRegion(footprint)]), world.Blend, world.Vertical.SeaLevel);
         var climate = new BlendedClimateSampler(new ClimateSampler(world, seed), blend);
-        var height = new HeightModel(world, seed);
+        var height = new HeightModel(world, seed, climate, blend.Excluder(world.Height.DrainageData?.RegionClearance ?? 0)); // as the region's own ground sees the world: no river or lake within its margin (G04: there are more creeks, and one may cross a footprint)
         return (x, z) => height.Shape(x, z, climate.At(x, z)).Height;
     }
 
