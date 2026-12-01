@@ -447,6 +447,9 @@ public enum BlockCell
 
     /// <summary>The icon of a table (the item, K09). Placed last, so no other cell moves; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
     IconTable,
+
+    /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconPlanks,
 }
 
 /// <summary>
@@ -622,7 +625,7 @@ public static class BlockAtlasLayout
         ["lantern"] = BlockCell.IconLantern,
         ["backpack"] = BlockCell.IconBackpack,
         ["sack"] = BlockCell.IconSack,
-        ["planks"] = BlockCell.Planks, // K15: the planks item draws the planks texture
+        ["planks"] = BlockCell.IconPlanks,
         ["oak-stairs"] = BlockCell.IconOakStairs,
         ["oak-slab"] = BlockCell.IconOakSlab,
         ["oak-fence"] = BlockCell.IconOakFence,

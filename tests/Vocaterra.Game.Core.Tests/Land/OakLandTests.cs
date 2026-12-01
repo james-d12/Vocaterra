@@ -15,7 +15,7 @@ namespace Vocaterra.Game.Core.Tests.Land;
 /// </summary>
 public sealed class OakLandTests
 {
-    private static readonly ItemId[] Items = [(ItemId)123, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
+    private static readonly ItemId[] Items = [ItemId.Wood, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
 
     public static TheoryData<int, BlockId> Pieces => new()
     {

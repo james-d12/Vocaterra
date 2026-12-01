@@ -16,7 +16,7 @@ public sealed class OakSaveTests
 {
     private const string OtherBundle = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
-    private static readonly ItemId[] Items = [(ItemId)123, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
+    private static readonly ItemId[] Items = [ItemId.Wood, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
 
     private static Scene Pristine(ulong seed = TestGame.Seed) => TestGame.Route(seed);
 

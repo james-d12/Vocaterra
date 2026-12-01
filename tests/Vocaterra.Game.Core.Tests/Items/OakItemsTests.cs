@@ -7,13 +7,12 @@ using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Items;
 
-/// <summary>The seven oak pieces as items (K05, building plan 3.7): their rows, their nouns and gender, their recipes at the table and the colour rule. Nothing places them yet (K06).</summary>
+/// <summary>The six oak pieces (K15: the log is the madera item now) as items (K05, building plan 3.7): their rows, their nouns and gender, their recipes at the table and the colour rule. Nothing places them yet (K06).</summary>
 public sealed class OakItemsTests
 {
     // item name, id, noun lemma, gender, the block names the noun lists, the recipe (output count, planks)
     public static TheoryData<string, int, string, string, string[], int, int> Pieces => new()
     {
-        { "oak-log", 123, "tronco", "m", ["oak-log"], 1, 4 },
         { "oak-stairs", 124, "escalera", "f", ["oak-stairs"], 4, 6 },
         { "oak-slab", 125, "losa", "f", ["oak-slab"], 6, 3 },
         { "oak-fence", 126, "valla", "f", ["fence", "oak-fence"], 3, 4 },
@@ -22,7 +21,7 @@ public sealed class OakItemsTests
         { "oak-trapdoor", 129, "trampilla", "f", ["oak-trapdoor"], 2, 6 },
     };
 
-    private static ItemId Wood => TestItems.Catalogue.Find("wood")!.Id;
+    private static ItemId Wood => TestItems.Catalogue.Find("planks")!.Id; // K15: the recipes cost tabla, the planks item
 
     [Theory]
     [MemberData(nameof(Pieces))]
@@ -60,14 +59,14 @@ public sealed class OakItemsTests
     [Fact]
     public void Given_TheTreeTrunksAndTheSceneFence_When_TheirNounsAreRead_Then_TheLogNamesOnlyTheOakLogAndTheFenceNounAlsoNamesTheScenesFence()
     {
-        Assert.Equal([BlockId.OakLog], TestGame.Nouns.ForLemma("tronco")!.Blocks);
+        Assert.Equal([BlockId.OakLog], TestGame.Nouns.ForLemma("tronco")!.Blocks); // K15: tronco names the log block only
         Assert.DoesNotContain(BlockId.Trunk, TestGame.Nouns.ForLemma("tronco")!.Blocks);
         Assert.Contains(BlockId.Trunk, TestGame.Nouns.ForLemma("árbol")!.Blocks);
         Assert.Equal([BlockId.Fence, BlockId.OakFence], TestGame.Nouns.ForLemma("valla")!.Blocks);
         Assert.Equal("valla", TestGame.Nouns.ForBlock(BlockId.Fence)!.Lemma);
         Assert.Equal("puerta", TestGame.Nouns.ForBlock(BlockId.OakDoor)!.Lemma);
         Assert.Equal("puerta", TestGame.Nouns.ForBlock(BlockId.Door)!.Lemma);
-        Assert.Equal([ItemId.Wood], TestGame.Nouns.ForLemma("madera")!.Items); // planks stay the wood item
+        Assert.Equal([ItemId.Wood], TestGame.Nouns.ForLemma("madera")!.Items); // K15: madera is the log item
     }
 
     [Theory]
@@ -81,7 +80,7 @@ public sealed class OakItemsTests
         Assert.Equal(BlockId.Table, entry.Rule.Station);
         Assert.Equal((ItemId)id, entry.Rule.Output);
         Assert.Equal(count, entry.OutputCount);
-        Assert.Equal([("madera", planks)], entry.Ingredients.Select(static i => (i.Noun.Lemma, i.Count)).ToArray());
+        Assert.Equal([("tabla", planks)], entry.Ingredients.Select(static i => (i.Noun.Lemma, i.Count)).ToArray());
     }
 
     [Theory]
@@ -122,7 +121,7 @@ public sealed class OakItemsTests
     {
         var words = new WordProgress(TestGame.Nouns);
         var slab = TestItems.Catalogue.Find("oak-slab")!.Id;
-        var log = TestItems.Catalogue.Find("oak-log")!.Id;
+        var log = ItemId.Wood; // K15: madera is the log now
 
         Assert.Equal(0.0, words.SaturationOf(slab));
         Assert.Equal(0.0, words.SaturationOf(log));
@@ -131,5 +130,37 @@ public sealed class OakItemsTests
 
         Assert.Equal(1.0, words.SaturationOf(slab));
         Assert.Equal(0.0, words.SaturationOf(log)); // one word, one colour: the log's word is still unknown
+    }
+
+    [Fact]
+    public void Given_TheBundle_When_ItsItemsAreRead_Then_TheOakLogItemIsGoneAndThePlanksItemIs131()
+    {
+        Assert.Null(TestItems.Catalogue.Find("oak-log"));
+        var planks = TestItems.Catalogue.Find("planks")!;
+        Assert.Equal((ItemId)131, planks.Id);
+        Assert.Equal(BlockDefinition.PlanksItem, planks.Id);
+        Assert.Equal(planks.Id, TestGame.Nouns.ForLemma("tabla")!.Items.Single());
+        Assert.Equal(BlockId.OakLog, BlockDefinition.PlacedBy(ItemId.Wood));
+        Assert.Equal(BlockId.Planks, BlockDefinition.PlacedBy(planks.Id));
+    }
+
+    [Fact]
+    public void Given_OneMadera_When_TheTablaRecipeIsCraftedByHand_Then_FourPlanksComeAndTheMaderaIsUsed()
+    {
+        var session = TestGame.NewSession();
+        var index = session.Recipes.IndexOf("tabla");
+        var planks = TestItems.Catalogue.Find("planks")!.Id;
+        var entry = session.Recipes.Entries[index];
+
+        Assert.Null(entry.Station);
+        Assert.Equal(4, entry.OutputCount);
+        Assert.Equal([("madera", 1)], entry.Ingredients.Select(static i => (i.Noun.Lemma, i.Count)).ToArray());
+        var before = session.Simulation.Inventory.Count(ItemId.Wood);
+        _ = session.Simulation.GrantItems(ItemId.Wood, 1);
+        Assert.Equal(CraftResult.Done, session.Simulation.CanCraft(index));
+        session.Step([VoxelCommand.Craft(index)]);
+
+        Assert.Equal(4, session.Simulation.Inventory.Count(planks));
+        Assert.Equal(before, session.Simulation.Inventory.Count(ItemId.Wood));
     }
 }

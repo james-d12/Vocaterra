@@ -13,7 +13,7 @@ namespace Vocaterra.Game.Core.Tests.Simulation;
 /// </summary>
 public sealed class OakPlacingTests
 {
-    private const ItemId Log = (ItemId)123;
+    private const ItemId Log = ItemId.Wood; // K15: madera places the log
     private const ItemId Stairs = (ItemId)124;
     private const ItemId Slab = (ItemId)125;
     private const ItemId Fence = (ItemId)126;

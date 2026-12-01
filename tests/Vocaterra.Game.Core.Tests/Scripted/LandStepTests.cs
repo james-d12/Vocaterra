@@ -16,7 +16,7 @@ public sealed class LandStepTests
     {
         var log = new List<string>();
         var look = new LookControl();
-        var script = new VoxelScript(session.Simulation, look, steps, static name => name is "madera" ? ItemId.Wood : null, log.Add);
+        var script = new VoxelScript(session.Simulation, look, steps, static name => name is "tabla" ? BlockDefinition.PlanksItem : null, log.Add);
         var commands = new List<VoxelCommand>();
         for (var tick = 0; tick < 600 && !script.IsDone; tick++)
         {
@@ -33,24 +33,24 @@ public sealed class LandStepTests
     public void Given_APlaceStepInTheVillage_When_TheScriptRuns_Then_ItIsRefusedAndTheLogNamesTheLandRules()
     {
         var session = TestGame.NewSession(LandTestScene.Seed);
-        _ = session.Simulation.GrantItems(ItemId.Wood, 2);
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 2);
         var (x, z) = LandTestScene.OpenColumn(session.Scene.Grid, 292, 218, 12, (cx, cz) => session.Land.Rules.ProtectionAt(cx, cz) == Protection.Village);
         var cell = LandTestScene.StandBeside(session, x, z);
 
-        var log = Go(session, VoxelStep.Place("madera", cell.X, cell.Y, cell.Z));
+        var log = Go(session, VoxelStep.Place("tabla", cell.X, cell.Y, cell.Z));
 
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal($"place madera@{cell.X},{cell.Y},{cell.Z}: refused by the land rules (village: no building there)", Assert.Single(log));
+        Assert.Equal($"place tabla@{cell.X},{cell.Y},{cell.Z}: refused by the land rules (village: no building there)", Assert.Single(log));
     }
 
     [Fact]
     public void Given_APlaceStepInTheMeadow_When_TheScriptRuns_Then_ThePlankIsPlacedAsBefore()
     {
         var session = TestGame.NewSession(LandTestScene.Seed);
-        _ = session.Simulation.GrantItems(ItemId.Wood, 2);
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 2);
         var cell = LandTestScene.StandBeside(session, LandTestScene.NorthPlot.X + 5, LandTestScene.NorthPlot.Z + 5);
 
-        var log = Go(session, VoxelStep.Place("madera", cell.X, cell.Y, cell.Z));
+        var log = Go(session, VoxelStep.Place("tabla", cell.X, cell.Y, cell.Z));
 
         Assert.Equal(BlockId.Planks, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
         Assert.Contains("placed planks", Assert.Single(log), StringComparison.Ordinal);
@@ -60,9 +60,9 @@ public sealed class LandStepTests
     public void Given_AnInteractStepOnAPlankOutsideTheOwnedPlot_When_TheScriptRuns_Then_ItIsRefusedAndTheLogSaysWhy()
     {
         var session = TestGame.NewSession(LandTestScene.Seed);
-        _ = session.Simulation.GrantItems(ItemId.Wood, 2);
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 2);
         var cell = LandTestScene.StandBeside(session, LandTestScene.NorthPlot.X + 5, LandTestScene.NorthPlot.Z + 5);
-        _ = Go(session, VoxelStep.Place("madera", cell.X, cell.Y, cell.Z));
+        _ = Go(session, VoxelStep.Place("tabla", cell.X, cell.Y, cell.Z));
 
         var log = Go(session, VoxelStep.Interact(cell.X, cell.Y, cell.Z));
 

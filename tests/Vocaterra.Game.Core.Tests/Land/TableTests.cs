@@ -21,7 +21,7 @@ public sealed class TableTests
 {
     private const ItemId Table = (ItemId)130;
 
-    private static ItemId Wood => TestItems.Catalogue.Find("wood")!.Id;
+    private static ItemId Wood => TestItems.Catalogue.Find("planks")!.Id; // K15: the table and the oak recipes cost tabla (the planks item)
 
     private static VoxelSession Meadow(out BlockPos cell)
     {
