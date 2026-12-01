@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1750 of the 1750 files have no mark (guide 576, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1752 of the 1752 files have no mark (guide 578, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -309,6 +309,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | card.saco | speech/cards/card.saco.wav | guide | 1.0 | el saco |  |
 | card.sombrero | speech/cards/card.sombrero.slow.wav | guide | 0.8 | el sombrero |  |
 | card.sombrero | speech/cards/card.sombrero.wav | guide | 1.0 | el sombrero |  |
+| card.tabla | speech/cards/card.tabla.slow.wav | guide | 0.8 | la tabla |  |
+| card.tabla | speech/cards/card.tabla.wav | guide | 1.0 | la tabla |  |
 | card.tela | speech/cards/card.tela.slow.wav | guide | 0.8 | la tela |  |
 | card.tela | speech/cards/card.tela.wav | guide | 1.0 | la tela |  |
 | card.terreno | speech/cards/card.terreno.slow.wav | guide | 0.8 | el terreno |  |
