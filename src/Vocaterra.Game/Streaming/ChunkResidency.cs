@@ -357,7 +357,8 @@ public sealed class ChunkResidency
             return;
         }
 
-        var plan = _streamer.Plan(_planFor, _planUnderground, (x, z) => _bands.TryGet(x, z, out var band) ? band : ColumnBand.Empty);
+        var edited = EditedTops();
+        var plan = _streamer.Plan(_planFor, _planUnderground, (x, z) => WithEdits(_bands.TryGet(x, z, out var band) ? band : ColumnBand.Empty, edited, x, z));
         _planNow = plan;
         _cursor = 0;
         _plans++;
@@ -373,6 +374,23 @@ public sealed class ChunkResidency
         _evictions = [.. BandStreamer.Evictable(plan, GridResidency.Resident(_grid))];
         _evictCursor = 0;
     }
+
+    // The highest changed chunk of each column that has one: the player's edits, which may stand above the column's band (a tower), and whose chunks the plan must hold with their neighbours,
+    // or the renderer never meshes them. Asked once a plan; changed chunks are never evicted, so every one is resident.
+    private Dictionary<(int X, int Z), int> EditedTops()
+    {
+        var tops = new Dictionary<(int X, int Z), int>();
+        foreach (var coord in _grid.ChangedChunkCoords())
+        {
+            tops[(coord.X, coord.Z)] = tops.TryGetValue((coord.X, coord.Z), out var top) ? Math.Max(top, coord.Y) : coord.Y;
+        }
+
+        return tops;
+    }
+
+    // A column's band raised to its highest changed chunk.
+    private static ColumnBand WithEdits(ColumnBand band, Dictionary<(int X, int Z), int> edited, int x, int z) =>
+        !band.IsEmpty && edited.TryGetValue((x, z), out var top) && top > band.MaxLayer ? new ColumnBand(band.MinLayer, top) : band;
 
     // Installs the columns the workers finished that the plan still wants. A package of an older epoch (a column asked for at the place before a jump) is used for what the plan wants of it (a chunk is a function of its
     // coordinates, so what an old job made is right for the new place too) but never frees a request slot: the jump cleared them and the key may now stand for a request of the new place.

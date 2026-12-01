@@ -39,7 +39,7 @@ public enum Material : byte
 /// <param name="Drop">The item gathering gives, or <see langword="null"/> when gathering gives nothing (then the block is not gatherable).</param>
 /// <param name="DropCount">How many of <paramref name="Drop"/> one gather gives.</param>
 /// <param name="BecomesWhenGathered">The block that is left in the cell after a gather: <see cref="BlockId.Air"/> for a trunk, a plain bush for a berry bush.</param>
-/// <param name="Decor">Whether the block is undergrowth (S14): not solid, never gathered, and invisible to the block ray, so the crosshair looks through it at whatever stands behind it; a block may be placed into its cell.</param>
+/// <param name="Decor">Whether the block is undergrowth (S14): not solid, and a block may be placed into its cell. A decor block with no gather ticks (wheat, the stall's goods) is invisible to the block ray, so the crosshair looks through it at whatever stands behind it; one with gather ticks (the five undergrowth plants, G01) is <see cref="Pickable"/>: the ray picks it through a small box, and holding interact clears it (nothing dropped) or picks it up (a flower).</param>
 /// <param name="Material">What the block is made of (W02): the tools whose <see cref="ItemDefinition.Tool"/> names it gather it faster.</param>
 /// <param name="StopsBody">Whether a body collides with the block although it is not <see cref="Solid"/> (lava, B10): it cannot be walked into or fallen into, and sight and the block ray still see through it as through a fluid.</param>
 /// <param name="Glows">Whether the block is a light kind (lantern, torch, post torch, lava): the renderer lights the faces around it.</param>
@@ -67,6 +67,12 @@ public sealed record BlockDefinition(
 
     /// <summary>The ticks a berry bush takes to gather by hand (three quarters of a second).</summary>
     public const int BerryBushGatherTicks = 45;
+
+    /// <summary>G01: the ticks it takes to clear a tuft of tall grass, a fern or reeds by hand (a fifteenth of a second at 60 ticks a second); nothing is dropped.</summary>
+    public const int PlantClearTicks = 4;
+
+    /// <summary>G01: the ticks it takes to pick a flower by hand (a tenth of a second).</summary>
+    public const int FlowerPickTicks = 6;
 
     private static readonly BlockDefinition[] Table =
     [
@@ -97,11 +103,11 @@ public sealed record BlockDefinition(
         new(BlockId.BirchTrunk, "birch-trunk", true, false, false, TrunkGatherTicks, ItemId.Wood, 1, BlockId.Air, Material: Material.Wood),
         new(BlockId.SpruceLeaves, "spruce-leaves", true, true, false, 0, null, 0, BlockId.Air, Material: Material.Plant),
         new(BlockId.BirchLeaves, "birch-leaves", true, true, false, 0, null, 0, BlockId.Air, Material: Material.Plant),
-        new(BlockId.TallGrass, "tall-grass", false, true, false, 0, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
-        new(BlockId.Fern, "fern", false, true, false, 0, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
-        new(BlockId.Reeds, "reeds", false, true, false, 0, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
-        new(BlockId.YellowFlower, "yellow-flower", false, true, false, 0, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
-        new(BlockId.WhiteFlower, "white-flower", false, true, false, 0, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
+        new(BlockId.TallGrass, "tall-grass", false, true, false, PlantClearTicks, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
+        new(BlockId.Fern, "fern", false, true, false, PlantClearTicks, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
+        new(BlockId.Reeds, "reeds", false, true, false, PlantClearTicks, null, 0, BlockId.Air, Decor: true, Material: Material.Plant),
+        new(BlockId.YellowFlower, "yellow-flower", false, true, false, FlowerPickTicks, YellowFlowerItem, 1, BlockId.Air, Decor: true, Material: Material.Plant),
+        new(BlockId.WhiteFlower, "white-flower", false, true, false, FlowerPickTicks, WhiteFlowerItem, 1, BlockId.Air, Decor: true, Material: Material.Plant),
         new(BlockId.MossyStone, "mossy-stone", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Stone),
         new(BlockId.Cobble, "cobble", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Stone),
         new(BlockId.Timber, "timber", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
@@ -151,6 +157,15 @@ public sealed record BlockDefinition(
 
     /// <summary>Whether the block can be gathered by hand (it has gather ticks and a drop).</summary>
     public bool Gatherable => GatherTicks > 0 && Drop is not null && DropCount > 0;
+
+    /// <summary>
+    /// Whether the block is undergrowth the player can work on (G01): <see cref="Decor"/> with gather ticks. The block ray picks it through a small box, so the crosshair and the outline show it (it stays
+    /// walk-through, and a placed block still takes its cell); every other decor block is looked through.
+    /// </summary>
+    public bool Pickable => Decor && GatherTicks > 0;
+
+    /// <summary>Whether holding interact on the block only clears it (G01: tall grass, fern and reeds): <see cref="Pickable"/> with no drop, so nothing goes in the bag. A flower has a drop and is gathered.</summary>
+    public bool Clearable => Pickable && Drop is null;
 
     /// <summary>The definition of <paramref name="id"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The id has no definition.</exception>
@@ -206,11 +221,32 @@ public sealed record BlockDefinition(
     /// <summary>Whether the block is the leaves of a tree of any species.</summary>
     public static bool IsLeaves(BlockId id) => id is BlockId.Leaves or BlockId.SpruceLeaves or BlockId.BirchLeaves;
 
-    /// <summary>Whether the block is undergrowth (<see cref="Decor"/>): the block ray passes through it and a placed block replaces it. An id without a definition is not.</summary>
+    /// <summary>Whether the block is undergrowth (<see cref="Decor"/>): not solid, and a placed block replaces it (the block ray passes through it unless it is <see cref="Pickable"/>). An id without a definition is not.</summary>
     public static bool IsDecor(BlockId id)
     {
         var index = (int)id;
         return (uint)index < (uint)Table.Length && Table[index].Decor;
+    }
+
+    /// <summary>Whether blocks of kind <paramref name="id"/> are <see cref="Pickable"/> undergrowth (G01). An id without a definition is not.</summary>
+    public static bool IsPickable(BlockId id)
+    {
+        var index = (int)id;
+        return (uint)index < (uint)Table.Length && Table[index].Pickable;
+    }
+
+    /// <summary>Whether blocks of kind <paramref name="id"/> grow from the ground (G01): undergrowth made of <see cref="Material.Plant"/> (the five plants and wheat). They need a solid block under them. An id without a definition does not.</summary>
+    public static bool IsRooted(BlockId id)
+    {
+        var index = (int)id;
+        return (uint)index < (uint)Table.Length && Table[index].Decor && Table[index].Material == Material.Plant;
+    }
+
+    /// <summary>Whether the block ray looks through blocks of kind <paramref name="id"/> as through air: <see cref="Decor"/> that is not <see cref="Pickable"/> (wheat, the stall's goods). An id without a definition is not.</summary>
+    public static bool IsLookedThrough(BlockId id)
+    {
+        var index = (int)id;
+        return (uint)index < (uint)Table.Length && Table[index].Decor && !Table[index].Pickable;
     }
 
     /// <summary>Whether the block is one of the five undergrowth plants the scene's undergrowth pass sows (tall grass, fern, reeds, the two flowers); wheat and the stall's goods are decor too but are built with their props (S15).</summary>
@@ -245,10 +281,17 @@ public sealed record BlockDefinition(
     /// <summary>K15: the planks item, data row 131 of items.json (named "planks", the noun tabla), made by hand, four from one madera; it places <see cref="BlockId.Planks"/>.</summary>
     public const ItemId PlanksItem = (ItemId)131;
 
+    // G01: the five undergrowth plants as items, data rows 132 to 136 of items.json: what creative mode places, and what a flower gathers into the bag.
+    private const ItemId TallGrassItem = (ItemId)132;
+    private const ItemId FernItem = (ItemId)133;
+    private const ItemId ReedsItem = (ItemId)134;
+    private const ItemId YellowFlowerItem = (ItemId)135;
+    private const ItemId WhiteFlowerItem = (ItemId)136;
+
     /// <summary>
     /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes a log (K15), planks their own block, a
     /// torch a torch and each oak item its oak block (K06: a table here and not a field of the item's data, because the item catalogue has no block field and the
-    /// placing rule is the simulation's; the table is the one place that says which item is which block, and a test pins it against <see cref="ItemFor"/>); a berry is eaten, not placed.
+    /// placing rule is the simulation's; the table is the one place that says which item is which block, and a test pins it against <see cref="ItemFor"/>); the five undergrowth plants their own block (G01); a berry is eaten, not placed.
     /// </summary>
     public static BlockId? PlacedBy(ItemId item) => item switch
     {
@@ -262,6 +305,11 @@ public sealed record BlockDefinition(
         OakDoorItem => BlockId.OakDoor,
         OakTrapdoorItem => BlockId.OakTrapdoor,
         TableItem => BlockId.Table,
+        TallGrassItem => BlockId.TallGrass, // G01: the plants, placed from creative mode (a flower picked in play is placed again too)
+        FernItem => BlockId.Fern,
+        ReedsItem => BlockId.Reeds,
+        YellowFlowerItem => BlockId.YellowFlower,
+        WhiteFlowerItem => BlockId.WhiteFlower,
         _ => null,
     };
 

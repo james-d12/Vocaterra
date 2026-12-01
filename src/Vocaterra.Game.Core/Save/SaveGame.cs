@@ -173,7 +173,7 @@ public static class SaveGame
             session.StoredTime.UnixSeconds,
             session.Day,
             state.Tick,
-            session.Simulation.ComputeStateDigest(),
+            session.Simulation.ComputeSaveDigest(), // what the save keeps: not the trash (I02)
             state.SelectedSlot,
             new GatherSave(state.GatherTarget, state.GatherBlock, state.GatherProgress),
             state.NoBottleHint,
@@ -206,7 +206,8 @@ public static class SaveGame
             GivenOrders: session.GivenOrders is { Count: > 0 } given ? given : null,
             Worn: WornSave.Of(session.Simulation.Equipment),
             PassOpen: session.Pass.IsOpen && session.Pass.Locked,
-            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions));
+            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions),
+            LeafDecay: state.LeafDecay is { Count: > 0 } ? state.LeafDecay : null);
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -320,7 +321,7 @@ public static class SaveGame
             throw new SaveException($"The stored time is {session.StoredTime.UnixSeconds}, the save says {document.StoredTime}.");
         }
 
-        var digest = session.Simulation.ComputeStateDigest();
+        var digest = session.Simulation.ComputeSaveDigest();
         var digestMatched = string.Equals(digest, document.StateDigest, StringComparison.Ordinal);
         if (!digestMatched && collector is null && repairs.Count == 0)
         {
@@ -384,7 +385,7 @@ public static class SaveGame
         }
 
         if (document.WorldSeed != session.WorldSeed || !string.Equals(document.BundleHash, session.Bundle.ContentHash, StringComparison.Ordinal) || document.Session != session.Day || (document.Sitting ?? document.Session) != session.Sitting
-            || document.Tick != session.Simulation.Tick || !string.Equals(document.StateDigest, session.Simulation.ComputeStateDigest(), StringComparison.Ordinal))
+            || document.Tick != session.Simulation.Tick || !string.Equals(document.StateDigest, session.Simulation.ComputeSaveDigest(), StringComparison.Ordinal))
         {
             throw new ArgumentException("The save is not this session's own, taken now.", nameof(document));
         }
@@ -449,7 +450,8 @@ public static class SaveGame
             document.Air ?? Vocaterra.Game.Core.Water.Breath.MaxAir,
             document.Flow,
             document.Systems?.Atmosphere, // E01: a save without an entry starts the clock as a new game has it
-            worn));
+            worn,
+            document.LeafDecay));
         session.Temperature.Restore(document.Systems?.Temperature); // I06c: the felt temperature (the band it falls in slows the walk and quickens the thirst)
         session.RestoreLand(document.Systems?.Land); // Y09: the pending plot and the owned one (the rules come from the scene)
         session.RestoreSleep(document.Systems?.Sleep); // Y02: the places made in play go back before anything that asks SleepPlaces (the objective's sleep line, the arrow)

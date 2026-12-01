@@ -76,7 +76,7 @@ internal static class WorldStart
             Console.WriteLine($"load: {loadPath}: saved in session {document.Session}, now session {session.Day}, sitting {session.Sitting}; tick {document.Tick}, stored time {document.StoredTime}");
             if (session.Migration is { } migration)
             {
-                Console.WriteLine($"load: world digest {session.Simulation.ComputeStateDigest()[..16]}, the save's {document.StateDigest[..16]} ({(migration.WorldDigestMatched ? "equal" : "differs: the content changed")}); bundle {bundle.ContentHash[..12]}, the save's {document.BundleHash[..12]}");
+                Console.WriteLine($"load: world digest {session.Simulation.ComputeSaveDigest()[..16]}, the save's {document.StateDigest[..16]} ({(migration.WorldDigestMatched ? "equal" : "differs: the content changed")}); bundle {bundle.ContentHash[..12]}, the save's {document.BundleHash[..12]}");
                 foreach (var line in migration.Lines())
                 {
                     Console.WriteLine(line);
@@ -84,7 +84,7 @@ internal static class WorldStart
             }
             else
             {
-                Console.WriteLine($"load: world digest {session.Simulation.ComputeStateDigest()[..16]} = the save's {document.StateDigest[..16]} (restored equal); bundle {bundle.ContentHash[..12]}");
+                Console.WriteLine($"load: world digest {session.Simulation.ComputeSaveDigest()[..16]} = the save's {document.StateDigest[..16]} (restored equal); bundle {bundle.ContentHash[..12]}");
             }
         }
         else

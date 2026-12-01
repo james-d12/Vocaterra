@@ -66,6 +66,10 @@
     {"form":"portón","lemma":"portón","pos":"noun","features":{"number":"sg","gender":"m"}},
     {"form":"portones","lemma":"portón","pos":"noun","features":{"number":"pl","gender":"m"}},
     {"form":"trampilla","lemma":"trampilla","pos":"noun","features":{"number":"sg","gender":"f"}},
-    {"form":"trampillas","lemma":"trampilla","pos":"noun","features":{"number":"pl","gender":"f"}}
+    {"form":"trampillas","lemma":"trampilla","pos":"noun","features":{"number":"pl","gender":"f"}},
+    {"form":"helecho","lemma":"helecho","pos":"noun","features":{"number":"sg","gender":"m"}},
+    {"form":"helechos","lemma":"helecho","pos":"noun","features":{"number":"pl","gender":"m"}},
+    {"form":"junco","lemma":"junco","pos":"noun","features":{"number":"sg","gender":"m"}},
+    {"form":"juncos","lemma":"junco","pos":"noun","features":{"number":"pl","gender":"m"}}
   ]
 }

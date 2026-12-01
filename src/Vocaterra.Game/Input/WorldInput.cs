@@ -160,7 +160,7 @@ public sealed class WorldInput
             strafe,
             forward,
             jump,
-            captured && input.LeftDown && !swallowClick ? LiveVoxelInput.GatherFor(_sim.InteractTarget, _sim.BuildRules, _sim.BreakAll) : null,
+            captured && input.LeftDown && !swallowClick ? LiveVoxelInput.GatherFor(_sim.InteractTarget, _sim.BuildRules, _sim.BreakAll, _sim.TuftCovers) : null,
             captured && input.RightClicked && toggle is null ? LiveVoxelInput.PlacementFor(_sim.SelectedStack, target) : null,
             slot,
             captured && input.Down(InputKeys.Of("flyDown")),

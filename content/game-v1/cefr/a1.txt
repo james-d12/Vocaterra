@@ -472,3 +472,7 @@ portón
 trampilla
 # tabla: the plank, crafted four from one madera (K15), provisional until the language review (D-game-12); in neither of the core's lists.
 tabla
+# helecho: the fern, an undergrowth plant a player clears or places (G01), provisional until the language review (D-game-12); in neither of the core's lists.
+helecho
+# junco: the reeds, an undergrowth plant at the water's edge (G01), provisional until the language review (D-game-12); in neither of the core's lists.
+junco

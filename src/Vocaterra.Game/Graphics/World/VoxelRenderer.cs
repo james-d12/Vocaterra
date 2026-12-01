@@ -602,6 +602,17 @@ public sealed class VoxelRenderer : IDisposable, IChunkResidencyListener, IChunk
     /// <summary>The decorative grass's density in percent (0 draws nothing extra).</summary>
     public int GrassPercent => _grassPercent;
 
+    /// <summary>
+    /// Whether the grass layer draws a tuft on the top of the grass block at (x, y, z) now (G02): the rule the layer is built and drawn by (<see cref="GrassMesher.IsDrawn"/>) at the quality's cap and the slider's
+    /// share, with the biome read as the layer reads it. Close to the eye the distance does not thin the layer, so this is what the player sees. The game installs it as the simulation's
+    /// <c>VoxelSimulation.TuftAt</c>, which asks it only for a grass block with open air over it. Always false while the slider is 0.
+    /// </summary>
+    /// <param name="x">The block's x.</param>
+    /// <param name="y">The block's y.</param>
+    /// <param name="z">The block's z.</param>
+    public bool TuftDrawnAt(int x, int y, int z) =>
+        _grassPercent > 0 && GrassMesher.IsDrawn(x, y, z, GrassMesher.WeightAt(_grassBiomes, _grassBiomeAt, x, z), Preset.GrassCapPercent / 100f, _grassPercent / 100f);
+
     /// <summary>How many quads of decorative grass the last <see cref="DrawWorld"/> drew.</summary>
     public int DrawnGrassQuads => _drawnGrassQuads;
 

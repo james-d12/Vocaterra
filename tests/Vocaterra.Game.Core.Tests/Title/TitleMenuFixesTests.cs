@@ -152,7 +152,7 @@ public sealed class TitleMenuFixesTests : IDisposable
     }
 
     [Fact]
-    public void Given_TheLoadPage_When_ThePointerStandsOverAnotherWorld_Then_TheNewestStaysChosenUntilItMoves()
+    public void Given_TheLoadPage_When_ThePointerMovesOverAnotherWorld_Then_ItIsHoveredButTheChosenWorldStaysUntilAClick()
     {
         var (title, metrics, store, _) = Make();
         ThreeWorlds(store);
@@ -163,8 +163,30 @@ public sealed class TitleMenuFixesTests : IDisposable
         title.HandleInput(new TestInputFrame { PointerX = 10, PointerY = 10 });
         Assert.Equal(0, title.Selected);
 
-        title.HandleInput(new TestInputFrame { PointerX = 12, PointerY = 10 });
+        title.HandleInput(new TestInputFrame { PointerX = 12, PointerY = 10 }); // moved over the third world
+        Assert.Equal(2, title.Hover);
+        Assert.Equal(0, title.Selected);
+
+        title.HandleInput(new TestInputFrame { LeftDown = true, PointerX = 12, PointerY = 10 }); // clicked
         Assert.Equal(2, title.Selected);
+    }
+
+    [Fact]
+    public void Given_AWorldClickedOnTheLoadPage_When_ThePointerCrossesOtherWorldsToTheLoadButton_Then_TheClickedWorldIsLoaded()
+    {
+        var (title, metrics, store, _) = Make();
+        ThreeWorlds(store);
+        metrics.Slot = static (page, x, _) => page == TitlePage.Load ? x : null; // the x of the pointer names the slot
+        title.Start(TitlePage.Load);
+
+        title.HandleInput(new TestInputFrame { PointerX = 1 });
+        title.HandleInput(new TestInputFrame { LeftDown = true, PointerX = 1 }); // the second world is clicked
+        title.HandleInput(new TestInputFrame { PointerX = 2 }); // the pointer crosses the third world
+        title.HandleInput(new TestInputFrame { PointerX = TitleSlot.LoadAction });
+        Assert.Equal(1, title.Selected);
+        title.HandleInput(new TestInputFrame { LeftDown = true, PointerX = TitleSlot.LoadAction });
+
+        Assert.Equal("Middle", title.Choice!.World!.Name);
     }
 
     [Fact]

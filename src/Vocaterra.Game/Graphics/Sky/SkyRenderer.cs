@@ -17,7 +17,7 @@ public sealed class SkyRenderer : IDisposable
     private const int Rings = 14;
     private const int Segments = 32;
     private const float DomeRadius = 100f;
-    private const float SkyFarPlane = 2400f;
+    private const float SkyFarPlane = 6000f; // the cloud field reaches 6 cells of 400 blocks (2 400) each way, more on the diagonal
 
     private readonly GraphicsDevice _device;
     private readonly BasicEffect _effect;

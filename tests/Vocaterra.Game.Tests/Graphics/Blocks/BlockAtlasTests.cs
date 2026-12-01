@@ -173,7 +173,9 @@ public sealed class BlockAtlasTests
         Assert.All(TestItems.Catalogue.All, static d => Assert.NotEqual(BlockCell.IconPlain, BlockAtlasLayout.IconFor(d))); // every item draws something in the hotbar
         var icons = TestItems.Catalogue.All.Select(static d => BlockAtlasLayout.IconFor(d)).ToList();
         Assert.Equal(icons.Count, icons.Distinct().Count()); // and a picture of its own
-        Assert.DoesNotContain(icons, static cell => Enum.GetValues<BlockId>().Any(b => Enum.GetValues<BlockFace>().Any(f => BlockAtlasLayout.CellFor(b, f) == cell))); // none borrows a block's face
+        var plants = new[] { BlockCell.TallGrass, BlockCell.Fern, BlockCell.Reeds, BlockCell.YellowFlower, BlockCell.WhiteFlower }; // G01: the five plant items draw their plant's own sprite, which is its icon too
+        Assert.DoesNotContain(icons.Except(plants), static cell => Enum.GetValues<BlockId>().Any(b => Enum.GetValues<BlockFace>().Any(f => BlockAtlasLayout.CellFor(b, f) == cell))); // none else borrows a block's face
+        Assert.Equal(plants.Length, icons.Intersect(plants).Count());
         Assert.Equal(BlockCell.IconPlain, BlockAtlasLayout.IconFor(new ItemDefinition((ItemId)999, "no-art", 1, "no-art", ItemHeld.Sprite, []))); // I01: a key with no art draws the fallback tile
     }
 
