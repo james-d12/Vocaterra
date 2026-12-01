@@ -249,7 +249,10 @@ public sealed class SmallTalkTests
                     break;
                 case "ask_directions":
                     Assert.Equal(npc + ".point", action.HostEvent);
-                    Assert.Contains(bundle.Agents[npc].Definition.States.Single(s => s.Id == state).Transitions, t => t.OnHostEvent == npc + ".unknown_place"); // and in that state it can say it does not know a place
+                    if (npc != NpcService.GuideAgent) // the guide's directions are her own mechanism (guide.point, GuideTurn)
+                    {
+                        Assert.Contains(bundle.Agents[npc].Definition.States.Single(s => s.Id == state).Transitions, t => t.OnHostEvent == npc + ".unknown_place"); // and in that state it can say it does not know a place
+                    }
                     break;
                 case "ask_repeat":
                     Assert.Equal(GuideEvents.Repeat, action.HostEvent);

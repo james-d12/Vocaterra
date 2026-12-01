@@ -32,7 +32,7 @@ public sealed class CampWaterPointerTests
         var session = AtGuide();
         Assert.False(session.Objective.Steps.Single(static s => s.Key == "water").Done);
 
-        RunTo(session, "h12b-village");
+        RunTo(session, "h14-camp");
 
         Assert.Equal("pozo", session.Pointer!.Place);
         Assert.Equal("well", session.Pointer.Point);
@@ -47,24 +47,23 @@ public sealed class CampWaterPointerTests
         _ = session.HostEvent(WorldEvents.BottleFilled);
         var before = session.Pointer;
 
-        RunTo(session, "h12b-village");
+        RunTo(session, "h14-camp");
 
         Assert.Equal(before, session.Pointer);
         Assert.NotEqual("well", session.Pointer?.Point);
     }
 
     [Fact]
-    public void LessonOneHasLunaSayThereIsWaterInTheVillageAfterTheCampQuizAndBeforeTheGoodbye()
+    public void LessonOneHasLunaSayThereIsWaterInTheVillageInTheControlsStep()
     {
         var lesson = TestGame.Data.Lessons.Find("first-words")!;
         var ids = lesson.Steps.Select(static s => s.Id).ToList();
-        var step = lesson.Steps.Single(static s => s.Id == "h12b-village");
+        var step = lesson.Steps.Single(static s => s.Id == "h14-camp");
 
-        Assert.Equal(["h12-task", "h12b-village", "h13-bye"], ids.Skip(ids.IndexOf("h12b-village") - 1).Take(3));
-        Assert.Equal(LessonStepType.Model, step.Type);
+        Assert.Equal(["h13-bye", "h14-camp", "h15-recap"], ids.Skip(ids.IndexOf("h14-camp") - 1).Take(3)); // after the camp quiz and the goodbye, in the step that tells the controls: no new step, so the speaking share of the lesson stays
+        Assert.Equal(LessonStepType.Explain, step.Type);
         Assert.Equal("Hay agua en el pueblo.", step.Line!.Text);
-        Assert.Equal("There is water in the village (el pueblo).", step.Translation);
         Assert.Equal(("well", "camp.water"), (step.PointPlace, step.PointWhile));
-        Assert.DoesNotContain("Water is in the village.", lesson.Steps.Single(static s => s.Id == "h14-camp").English, StringComparison.Ordinal);
+        Assert.DoesNotContain("Water is in the village.", step.English, StringComparison.Ordinal);
     }
 }

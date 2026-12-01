@@ -637,6 +637,11 @@ public sealed class LessonBook
                 line = LineOf(lesson, id, Text(element, "line"), speech);
                 translation = Required(locale, lesson, StepId(lesson, id, "translation"));
                 break;
+            case LessonStepType.Explain when element.TryGetProperty("line", out _):
+                // Z06d: an explain step may have its NPC say one line while the text is shown (Luna's «Hay agua en el pueblo.» in the controls step), with its English translation.
+                line = LineOf(lesson, id, Text(element, "line"), speech);
+                translation = Required(locale, lesson, StepId(lesson, id, "translation"));
+                break;
             default:
                 break;
         }
