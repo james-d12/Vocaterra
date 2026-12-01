@@ -6741,6 +6741,10 @@
 {"id":"dialogue:innkeeper_give.1","stages":{"render":"d24d852dd5fe6d36"}}
 {"id":"dialogue:innkeeper_help.1","stages":{"render":"efb48aed4321daeb"}}
 {"id":"dialogue:innkeeper_help_given.1","stages":{"render":"55a2cbc03a67bfe8"}}
+{"id":"dialogue:innkeeper_meet.1","stages":{"render":"6948cd461b7f9e22"}}
+{"id":"dialogue:innkeeper_meet_go.1","stages":{"render":"ddd0c0b838630449"}}
+{"id":"dialogue:innkeeper_meet_help.1","stages":{"render":"de2c38a755524177"}}
+{"id":"dialogue:innkeeper_met.1","stages":{"render":"748cfa4a3f6ee86a"}}
 {"id":"dialogue:innkeeper_nice.1","stages":{"render":"4ade6819164f7ba9"}}
 {"id":"dialogue:innkeeper_night.1","stages":{"render":"cb4aed76a58d2858"}}
 {"id":"dialogue:innkeeper_night.2","stages":{"render":"16fef972272b57bc"}}

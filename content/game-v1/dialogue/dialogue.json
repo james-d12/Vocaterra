@@ -2519,6 +2519,30 @@
         { "lineId": "farmer_receive_help.1", "text": "Puedes decir: «Aquí tienes el agua»." }
       ]
     },
+    "innkeeper_meet": {
+      "poolId": "innkeeper_meet",
+      "variants": [
+        { "lineId": "innkeeper_meet.1", "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?" }
+      ]
+    },
+    "innkeeper_meet_help": {
+      "poolId": "innkeeper_meet_help",
+      "variants": [
+        { "lineId": "innkeeper_meet_help.1", "text": "Yo me llamo Rosa. ¿Y tú?" }
+      ]
+    },
+    "innkeeper_met": {
+      "poolId": "innkeeper_met",
+      "variants": [
+        { "lineId": "innkeeper_met.1", "text": "¡Mucho gusto! ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_meet_go": {
+      "poolId": "innkeeper_meet_go",
+      "variants": [
+        { "lineId": "innkeeper_meet_go.1", "text": "Bien. ¿Quieres una habitación?" }
+      ]
+    },
     "innkeeper_offer": {
       "poolId": "innkeeper_offer",
       "variants": [

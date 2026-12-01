@@ -392,6 +392,10 @@
 {"id":"dialogue:innkeeper_give.1","text":"Está bien. La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_help.1","text":"Puedes decir: «Quiero una habitación, por favor».","kind":"npc"}
 {"id":"dialogue:innkeeper_help_given.1","text":"Puedes decir: «Buenas noches» o «Gracias».","kind":"npc"}
+{"id":"dialogue:innkeeper_meet.1","text":"¡Hola! Soy Rosa. ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:innkeeper_meet_go.1","text":"Bien. ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_meet_help.1","text":"Yo me llamo Rosa. ¿Y tú?","kind":"npc"}
+{"id":"dialogue:innkeeper_met.1","text":"¡Mucho gusto! ¿Quieres una habitación?","kind":"npc"}
 {"id":"dialogue:innkeeper_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:innkeeper_night.1","text":"Buenas noches. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_night.2","text":"¡Buenas noches!","kind":"npc"}
@@ -537,6 +541,7 @@
 {"id":"prompts:guide-open","text":"¡Hola! Soy la guía. ¿En qué te ayudo?","kind":"npc"}
 {"id":"prompts:guide-review","text":"¿Qué es esto?","kind":"npc"}
 {"id":"prompts:inn-given","text":"Buenas noches.","kind":"npc"}
+{"id":"prompts:inn-meet","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"prompts:inn-offer","text":"¿Quieres una habitación?","kind":"npc"}
 {"id":"prompts:lesson-apple","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"prompts:lesson-ate","text":"¿Qué comiste ayer?","kind":"npc"}
@@ -660,6 +665,39 @@
 {"id":"answer-sets/baker-proc:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/baker-proc:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/baker-proc:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name","text":"me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias1","text":"yo me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias2","text":"soy","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias3","text":"hola me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias4","text":"hola soy","kind":"learner"}
+{"id":"answer-sets/inn-meet:room","text":"quiero una habitación por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias1","text":"una habitación por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias2","text":"quiero una habitación","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias3","text":"hay una habitación","kind":"learner"}
+{"id":"answer-sets/inn-meet:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello","text":"hola","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias1","text":"hola rosa","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias2","text":"buenos días","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias3","text":"buenas tardes","kind":"learner"}
+{"id":"answer-sets/inn-meet:thanks","text":"gracias","kind":"learner"}
+{"id":"answer-sets/inn-meet:thanks.alias1","text":"muchas gracias","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye","text":"adiós","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias1","text":"hasta luego","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias2","text":"nos vemos","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias3","text":"hasta mañana","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing","text":"qué tal","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias1","text":"cómo estás","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple","text":"la manzana es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias1","text":"es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias2","text":"sí es roja","kind":"learner"}

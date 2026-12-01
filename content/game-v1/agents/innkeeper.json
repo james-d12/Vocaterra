@@ -2,6 +2,10 @@
   "agentId": "innkeeper",
   "initialState": "idle",
   "variantPools": [
+    { "id": "innkeeper_meet", "count": 1 },
+    { "id": "innkeeper_meet_help", "count": 1 },
+    { "id": "innkeeper_met", "count": 1 },
+    { "id": "innkeeper_meet_go", "count": 1 },
     { "id": "innkeeper_offer", "count": 1 },
     { "id": "innkeeper_room", "count": 2 },
     { "id": "innkeeper_give", "count": 1 },
@@ -27,6 +31,7 @@
     {
       "id": "idle",
       "transitions": [
+        { "onHostEvent": "innkeeper.meet", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_meet", "variantPoolId": "innkeeper_meet" }] },
         { "onHostEvent": "innkeeper.offer", "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_offer", "variantPoolId": "innkeeper_offer" }] },
         { "onHostEvent": "innkeeper.give", "to": "given", "actions": [{ "dialogueIntent": "innkeeper_give", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_give" }] },
         { "on": {"intent": "confirm", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
@@ -53,6 +58,33 @@
       ],
       "fallback": {
         "actions": [{ "dialogueIntent": "not_understood", "variantPoolId": "not_understood" }]
+      }
+    },
+    {
+      "id": "meeting",
+      "transitions": [
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_met", "variantPoolId": "innkeeper_met" }] },
+        { "on": {"intent": "greet", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_meet", "variantPoolId": "innkeeper_meet" }] },
+        { "on": {"intent": "ask_help", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_meet_help", "variantPoolId": "innkeeper_meet_help" }] },
+        { "on": {"intent": "request_item", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
+        { "on": {"intent": "ask_availability", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
+        { "on": {"intent": "dont_know", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_meet_go", "variantPoolId": "innkeeper_meet_go" }] },
+        { "on": {"communicated": false}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_meet_go", "variantPoolId": "innkeeper_meet_go" }] },
+        { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_well", "variantPoolId": "innkeeper_well" }] },
+        { "on": {"intent": "state_wellbeing", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_nice", "variantPoolId": "innkeeper_nice" }] },
+        { "on": {"intent": "ask_weather", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_sun", "variantPoolId": "innkeeper_sun" }] },
+        { "on": {"intent": "state_weather", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_yes", "variantPoolId": "innkeeper_yes" }] },
+        { "onHostEvent": "innkeeper.weather", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_weather", "variantPoolId": "innkeeper_weather" }] },
+        { "onHostEvent": "innkeeper.sun", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_sun", "variantPoolId": "innkeeper_sun" }] },
+        { "onHostEvent": "innkeeper.cloudy", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_cloudy", "variantPoolId": "innkeeper_cloudy" }] },
+        { "onHostEvent": "innkeeper.rain", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_rain", "variantPoolId": "innkeeper_rain" }] },
+        { "onHostEvent": "innkeeper.fair", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_fair", "variantPoolId": "innkeeper_fair" }] },
+        { "onHostEvent": "innkeeper.understood", "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_understood", "variantPoolId": "innkeeper_understood" }] },
+        { "on": {"intent": "thank", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_thank", "variantPoolId": "innkeeper_thank" }] },
+        { "on": {"intent": "farewell", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_bye", "variantPoolId": "innkeeper_bye" }] }
+      ],
+      "fallback": {
+        "actions": [{ "dialogueIntent": "innkeeper_meet_go", "variantPoolId": "innkeeper_meet_go" }]
       }
     },
     {

@@ -880,6 +880,16 @@
     "text": "¿Quieres una habitación?"
   },
   {
+    "promptId": "inn-meet",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "inn-meet",
+    "allowedIntentIds": ["ask_name", "ask_help", "dont_know", "request_item", "ask_availability", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "agentId": "innkeeper",
+    "slotGrammarIds": [],
+    "text": "¿Cómo te llamas?"
+  },
+  {
     "promptId": "inn-given",
     "mode": "Constrained",
     "difficulty": "Beginner",

@@ -1893,6 +1893,12 @@
       "matches": []
     },
     {
+      "key": "24ccd9b0148971990d585901e2c8df68be8551ab31a0f5bcd07139928f69d1b2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Mucho gusto! ¿Quieres una habitación?",
+      "matches": []
+    },
+    {
       "key": "24df3b4f88215b3c5ba206ca099f22de866fac209952bd4612aa76aacf4d7e66",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Otra vez, por favor",
@@ -3218,6 +3224,12 @@
       "matches": []
     },
     {
+      "key": "3c5ec86e29fff2608d96f18524a783729e0d07174956a59a435a5d8e0979a297",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola me llamo",
+      "matches": []
+    },
+    {
       "key": "3c62f09bd56e1991c9b43a7833778a354b0ed867161977905c9d0e2bab72dc7b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la pulsera",
@@ -3965,6 +3977,12 @@
       "matches": []
     },
     {
+      "key": "4a64e9eeb650215edf62877b08e19f41e8140c606e1d7593ef3f01bf89557385",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola soy",
+      "matches": []
+    },
+    {
       "key": "4a9d66370c65b66e9a62cea9b92f5c2a75173bee3550c359a475cecea673c464",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hola, Luna",
@@ -4496,6 +4514,12 @@
       "key": "53833b31361b5e8f9dffb59babc7fb528762bc3c6900065c044aef658fb237c3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es roja",
+      "matches": []
+    },
+    {
+      "key": "53bedfb6033f0430f9b961849e47b2cc13fe6c2f3a0ec077318557c73df95490",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo Rosa. ¿Y tú?",
       "matches": []
     },
     {
@@ -6054,6 +6078,12 @@
       "key": "6fb8bbeb3933c11c45dc5759904855e2be4ed3af4576e575ba04358f44f1d860",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Quieres hacer pan?",
+      "matches": []
+    },
+    {
+      "key": "6ff4d52a3dd9db31b6a20d7e1f6a824991e695983326f95a3da4c9831e55a049",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una habitación por favor",
       "matches": []
     },
     {
@@ -8624,6 +8654,12 @@
       "matches": []
     },
     {
+      "key": "9e77e15b50761dee50a0b932a65feeca2c3ecbb5bc9012f6a95187f45d7e86f2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien. ¿Quieres una habitación?",
+      "matches": []
+    },
+    {
       "key": "9e8d66b68c56752415b1597941bb46600d549a6c19f69817ee30416b6bc05cce",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué compró Luz ayer?",
@@ -9462,6 +9498,12 @@
       "matches": []
     },
     {
+      "key": "ad393fa7e3a213a7e7aaa2800ffe60053c303b6f8dd6b125b1a1778e88dcd2d9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?",
+      "matches": []
+    },
+    {
       "key": "ad78743a04022de3470aec9db4006659b34ebd57cdd28e181be66e18fcdd0ee8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo buscará madera para luz",
@@ -9885,6 +9927,12 @@
       "key": "b55a55454c4ec15a109210f1fa108457298b2cdddc511af92cea3ad2a18a10bb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Rosa",
+      "matches": []
+    },
+    {
+      "key": "b5ff06344cfc7102f74a66d71099e0340ecc81e7be0624f6f44a8d6c1e346416",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una habitación por favor",
       "matches": []
     },
     {
@@ -10665,6 +10713,12 @@
       "key": "c56b184c15d647c3161a85275140cce7366ce49d25ab648324dc29dde2653aa5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Piensa otra vez: ¿el o la?",
+      "matches": []
+    },
+    {
+      "key": "c57dcf587bf8e5e9693f3451550f296bd8ddae509a20f65ee4559fd1aeccfc49",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola rosa",
       "matches": []
     },
     {
