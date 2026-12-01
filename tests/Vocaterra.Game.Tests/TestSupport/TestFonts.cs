@@ -19,11 +19,13 @@ internal static class TestFonts
         Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf"),
     ];
 
-    private static readonly Lazy<IReadOnlyList<FontProvider>> Providers = new(static () => [.. Files.Select(static file => new FontProvider([new FontFace(file, IsPixel: false)], static () => 1f))]);
+    // One set of providers per thread: a provider and its fonts fill their caches as they measure and are not safe to share, and the layout tests run in parallel (a shared
+    // set once failed with "a concurrent update was performed on this collection"). A test measures on the thread it runs on.
+    private static readonly ThreadLocal<IReadOnlyList<FontProvider>> Providers = new(static () => [.. Files.Select(static file => new FontProvider([new FontFace(file, IsPixel: false)], static () => 1f))]);
 
     /// <summary>Each typeface at a size.</summary>
     /// <param name="size">The size in canvas pixels.</param>
-    public static IReadOnlyList<SpriteFontBase> At(int size) => [.. Providers.Value.Select(provider => provider.Get(size))];
+    public static IReadOnlyList<SpriteFontBase> At(int size) => [.. Providers.Value!.Select(provider => provider.Get(size))];
 
     /// <summary>The width of a text in the widest of the typefaces at a size.</summary>
     /// <param name="size">The size in canvas pixels.</param>
