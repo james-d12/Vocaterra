@@ -37,9 +37,7 @@ public sealed class NameAndBuildStepTests
         };
         var locale = TestGame.Locale.With(strings).WithPlayer(player);
         var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
-        var rows = root["phrases"]!.AsArray();
-        rows.Add(JsonNode.Parse("""{ "id": "me-llamo-player", "says": "says", "spanish": "Me llamo {player}.", "intent": "ask_name", "prompt": "smith-open", "variants": [], "audioLineIds": [] }"""));
-        rows.Add(JsonNode.Parse("""{ "id": "hola-me-llamo-player", "says": "says", "spanish": "Hola, me llamo {player}.", "intent": "ask_name", "prompt": "smith-open", "variants": [], "audioLineIds": [] }"""));
+        // «Me llamo {player}.» and «Hola, me llamo {player}.» are rows of the shipped sheet since Z03; the fixture lessons say them at the smith's prompt.
         var sheet = PhraseSheet.Parse(root.ToJsonString(), locale);
         var data = TestGame.Data.WithLocale(locale).WithPhrases(sheet);
         var (file, lessonStrings) = LocaleFixture.SplitLessons(Names);

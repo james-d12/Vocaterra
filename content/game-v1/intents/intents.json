@@ -73,7 +73,9 @@
         {"text": "estoy bien", "errors": [], "prompt": "smith-open"},
         {"text": "estoy muy bien, gracias", "errors": [], "prompt": "farmer-open"},
         {"text": "yo estoy bien", "errors": [], "prompt": "villager-open"},
-        {"text": "yo está muy bien", "errors": ["conj.person"], "prompt": "villager-open"}
+        {"text": "yo está muy bien", "errors": ["conj.person"], "prompt": "villager-open"},
+        {"text": "bien", "errors": [], "prompt": "lesson-wellbeing"},
+        {"text": "yo está bien gracias", "errors": ["conj.person"], "prompt": "lesson-wellbeing"}
       ]
     },
     {
@@ -997,6 +999,8 @@
         {"text": "me llamo luz", "errors": [], "prompt": "smith-open"},
         {"text": "soy luz", "errors": [], "prompt": "smith-open"},
         {"text": "yo soy domingo", "errors": [], "prompt": "farmer-open"},
+        {"text": "yo me llamo luz", "errors": [], "prompt": "lesson-my-name"},
+        {"text": "yo me llama luz", "errors": ["conj.person"], "prompt": "lesson-my-name"},
         "cómo se llama ella"
       ]
     },

@@ -85,6 +85,23 @@
       "matches": []
     },
     {
+      "key": "01a0cdd062d1e0e577e9ee14012e14b82261d7ef40a22f7c5fcaca1259bceaf4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, soy espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
+    },
+    {
       "key": "01a870737285f142fa7c47bd84811b89cf2f55d33127c7f0fb3cdb90a9693abb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros queremos agua",
@@ -547,6 +564,12 @@
       "key": "0cec631344478d4df4dce3be2e4f3bc7bc468b04b9a6321323c702868f603ed3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias no",
+      "matches": []
+    },
+    {
+      "key": "0cf0fb447d3e8f743c334c235ec0ae849bcf90554c54578af981dd30c90a25f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llama luz",
       "matches": []
     },
     {
@@ -1645,6 +1668,23 @@
       "matches": []
     },
     {
+      "key": "2413263322737b6f134abfb7b498033dbad68841ae6495409db2c00e55d8edea",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo está bien, gracias",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «está».",
+          "offset": 3,
+          "length": 4,
+          "replacements": [
+            "estoy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "241bbcec332f22e700d11394e80d7a948fd0483c515a9de7c81a695b21ef3faf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí",
@@ -2114,6 +2154,23 @@
       "matches": []
     },
     {
+      "key": "2da04dec06140f6f26891eec387e34b9d7808e96c9f002e1e721cee50878d9ba",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, yo me llama libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
+    },
+    {
       "key": "2dcb75107664a164bcf10b0f3e59e787527c5fe06e19e0d8932180cd9acb4129",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedo pagar con fruta",
@@ -2406,6 +2463,12 @@
       "key": "33aea77db6821aa18fda24e860fd4ea7350a2ba189417cefe08cea226c94c1a6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella hizo pan",
+      "matches": []
+    },
+    {
+      "key": "33f3cb8d609094d249d0361145b0f1a956777025f171a47d9f96fc1e04bbfe1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo espada.",
       "matches": []
     },
     {
@@ -2941,6 +3004,23 @@
       "matches": []
     },
     {
+      "key": "3eebd30faf8e67314655cfa538031bcfbbf81d4cea789e36da8289466a046718",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llamo espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "3f12063cd7af3ecdb1b473850f8a296b0e7c0b45310ef1a2ae3659b340f14600",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros fuimos al río",
@@ -3307,6 +3387,23 @@
       "matches": []
     },
     {
+      "key": "46c3d3d631efc1e314781ea0f17d0c4180d1131780090e17504259ac3f0ae3c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llama libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "46cadf85a5b405cb9121da0454e9412c3721c736850144b608ce4976b6063b85",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una camisa por favor",
@@ -3316,6 +3413,12 @@
       "key": "46e9905bed6f5b530b5127f321874ce206844511a32768f8f8f7034a8abb2739",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito fruta por favor",
+      "matches": []
+    },
+    {
+      "key": "4714a74a579775ac59bd7317b94a44f85183306b1ef9a5c5ff08e7b550a8428f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo",
       "matches": []
     },
     {
@@ -3345,6 +3448,12 @@
       "key": "4795e51ec0e5820e029e336ad8f6047b7bd29b5815681570181893f94869dbd8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Luz y Mar comieron pan",
+      "matches": []
+    },
+    {
+      "key": "47d455968faa30f5807d0bd24986ed7462232ff09ecd16b65ce1e2987e61c088",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy bien gracias",
       "matches": []
     },
     {
@@ -3977,6 +4086,23 @@
       "matches": []
     },
     {
+      "key": "533cedb83a1673e3ef370c67e430b3f97af3ed6d0be3bc3143d56237fbc41b44",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo está bien gracias",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «está».",
+          "offset": 3,
+          "length": 4,
+          "replacements": [
+            "estoy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "534916d0d1ac0660857171920f4cbdfd43ba3a09e3251b2b3f2d898ce465f178",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana voy a comer pan",
@@ -4333,6 +4459,23 @@
       "matches": []
     },
     {
+      "key": "5a7545750ee9bae8f7d3476dd2b40b38ae335d81819ce807e074b1cf97cf6247",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llama espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "5a9812585b309770a2c51a21b286e73f833e4794cec526b1672d6b5f8af046c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada sale de la espada.",
@@ -4520,6 +4663,12 @@
       "key": "5e9ab4c7812cc96b2900b0eaa03e03c80e1765cc5e2e9d2eea71c1dbebecf153",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí: «Tengo dos libros». ¡Muy bien!",
+      "matches": []
+    },
+    {
+      "key": "5e9b6a2a825ac9ac3b17769c9cf1d3a8bf317baa9d415f3af7d9e1b6b59e8430",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Aquí todos hablamos español, y tú también vas a hablar español.",
       "matches": []
     },
     {
@@ -5073,6 +5222,23 @@
       "matches": []
     },
     {
+      "key": "6881960d2ae7876d2af0903e7856a81d3a5a607359fbae609290fc46bdc90a21",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, yo me llama espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
+    },
+    {
       "key": "688701e7eefdeecb8f67435585da35ae9cf4f60879095562fcd475ed4cc3c366",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros fue al río",
@@ -5106,6 +5272,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compraré pan",
       "matches": []
+    },
+    {
+      "key": "68ed26d983b7d249ba89cf5b7988b75437dfb2ac55109a26056a8448688838d3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llamo libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
     },
     {
       "key": "69221a90e5c44f1e238c8fd26c8e668b3c4200f70a59e4bbc9fe0198179bdc94",
@@ -5709,6 +5892,12 @@
       "key": "74c1b508e406e85c6d655878afbbe9865db8b3b46fa3846c1dcaccbb463d8f91",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo fruta",
+      "matches": []
+    },
+    {
+      "key": "74cfd2207a3e0251a7d929b67e91f95971563b81c0d65e57b4ac19295ff8d145",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Muy bien, gracias.",
       "matches": []
     },
     {
@@ -6777,6 +6966,12 @@
       "matches": []
     },
     {
+      "key": "8adb1d4afd0c650a89a2f482b8424ccd85e614594f8aa9fa990144d3bfba997b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy",
+      "matches": []
+    },
+    {
       "key": "8b11bed4125eb059a809a6a5a6799ffa6ea4b6060ea954eda2b02e765d9f1af5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto es todo?",
@@ -7226,6 +7421,23 @@
       "matches": []
     },
     {
+      "key": "954de366b67a8c5aa654a29a8d8d1ff2576b75887fa288493307aeeb0fa6d372",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "soy espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 3,
+          "replacements": [
+            "Soy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "9576cbc70fdbbb9875ca91e8b1147cec197d76f61b26865cf618bede722c2176",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Todavía no.",
@@ -7262,6 +7474,23 @@
           "length": 5,
           "replacements": [
             "comieron"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "96080b66ca33214a10ec9c7fe40cbeb1c10fcd71b915f59098190064105f0aac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, soy libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
           ]
         }
       ]
@@ -7386,6 +7615,12 @@
       "matches": []
     },
     {
+      "key": "98d51c03c56fa50e7ef2f9c5b08ff833bea9abf546211f26183e18f144500352",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo",
+      "matches": []
+    },
+    {
       "key": "98d5ccf54ee264fd87e699524e32df6c48d053386e158be2e190b295119a3576",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo vas a la panadería",
@@ -7406,6 +7641,12 @@
       "key": "98f3a595bba1436b25f25ffdea8afa7d39f897ce9741a63b0b16c9dfbf9b4f32",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da un gorro",
+      "matches": []
+    },
+    {
+      "key": "990e8e4ba45a52c584eab1403847c98189f775c9aba5ae7ee80bb1758142f106",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien",
       "matches": []
     },
     {
@@ -8010,6 +8251,12 @@
       ]
     },
     {
+      "key": "a2863b380cd0ace69adf54e74baf9daf2985f92fb8ae7b7d8c07b14b7ef7a72a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy muy bien gracias",
+      "matches": []
+    },
+    {
       "key": "a2a315bed6839655c751e980ed3c94bafe17bde150c098a994d915e99d0e2fbf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer comí pan.",
@@ -8119,6 +8366,12 @@
       "key": "a544fc87a7d862161f534b936b20be6bd87f24b93d3183aae4874a22fe2d6530",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un terreno, por favor",
+      "matches": []
+    },
+    {
+      "key": "a5810a15fa08db90a709ef631626e9cb551769dabccd0862742650612424ca8f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo libro.",
       "matches": []
     },
     {
@@ -8470,6 +8723,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a hacer pan hoy",
       "matches": []
+    },
+    {
+      "key": "ac7126759e3bab47d978ee5a14cb22436af668d9688b3a276cd940de719146ec",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "soy libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 3,
+          "replacements": [
+            "Soy"
+          ]
+        }
+      ]
     },
     {
       "key": "ac8f1778dfbc2f9f4be60912556793e3c29f5466960b4deaf0743dccf36efd79",
@@ -9356,6 +9626,12 @@
       "matches": []
     },
     {
+      "key": "beb92910c54919efccd34b994d3c0d0dca5f77055794aa6dfac11ea5feaa2226",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo luz",
+      "matches": []
+    },
+    {
       "key": "bec9c7ba63b4e94e0771568d98c6f73e4b4d699ebd0e1fea0307a5d5713fe3a3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto es todo esto",
@@ -9513,6 +9789,12 @@
       "key": "c27fe955cf0b2a8a6aa9b8202fa497036d95283afad3d8677032bf72ba95c0ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Esto es una piedra",
+      "matches": []
+    },
+    {
+      "key": "c2a33e7a1e7a31af22acc600b7712ff8c214f6e4c903bbd0718abc5891c2e409",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Mucho gusto!",
       "matches": []
     },
     {
@@ -10974,6 +11256,12 @@
       "matches": []
     },
     {
+      "key": "e000cc62a5655e6720ca0809a7869139ae6a40e52593e76b64fb9ab3b37c544b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, me llamo libro.",
+      "matches": []
+    },
+    {
       "key": "e007adf47328423ccc097d9fa415000cd63725859521624de374c65aa241443e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la coraza",
@@ -11396,6 +11684,12 @@
       "key": "e743c52c02de0a833ef85403fd242f2776a1e79b570adc1dd22256459eec731f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Si necesitas ayuda, di «ayuda».",
+      "matches": []
+    },
+    {
+      "key": "e760b739196686b6a2f4ca5643759179ccc41f725f27176dd5ceab509bc8f8eb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, me llamo espada.",
       "matches": []
     },
     {
@@ -12206,6 +12500,12 @@
       ]
     },
     {
+      "key": "f5fa4071e3ea51eb41756abc56449c45c165b38ac30ff5b06866abb609b6f9b8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien gracias y tú",
+      "matches": []
+    },
+    {
       "key": "f60f3163e1e38a6bf04ece575b63e7741b8e1c88d16fd2fd5d2ee2cce4146e0f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es verdad.",
@@ -12303,6 +12603,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "f78f9ed84e14de24b974d0a67e6927c4e07274a530bf41c206358024c0c9684b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien gracias",
+      "matches": []
     },
     {
       "key": "f7cafbcd23cd27c8263c89190292db5f5936c5d304a15a487a8a232512d5e5fd",
@@ -12416,6 +12722,12 @@
       "key": "f992de354a5b37399a4f6d67c5c726a12897a8e4cadc900be70d65000d07e244",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ellos tienen pan.",
+      "matches": []
+    },
+    {
+      "key": "fa4225fcb9e600a68f6b965f845c99e8dca08f7c2d40db87c46ce72c637c0fbe",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Muy bien gracias",
       "matches": []
     },
     {

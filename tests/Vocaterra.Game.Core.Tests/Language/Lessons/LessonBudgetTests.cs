@@ -9,12 +9,12 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonBudgetTests(ITestOutputHelper output)
 {
     /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
-    private static readonly string[] RewrittenLessons = [];
+    private static readonly string[] RewrittenLessons = ["first-words"];
 
     [Fact]
     public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()
     {
-        var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases);
+        var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player);
         output.WriteLine(LessonMetrics.Table(rows));
         var problems = rows
             .Where(row => RewrittenLessons.Contains(row.Id, StringComparer.Ordinal))
@@ -37,7 +37,7 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
         var rows = LessonMetrics.Measure([Lesson("built", built, answered, plain), Lesson("none", plain)], id => spanish.GetValueOrDefault(id));
 
         Assert.Equal((2, 0), (rows[0].BuildSteps, rows[1].BuildSteps));
-        Assert.Equal(0, LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases).Count(row => row.BuildSteps is null));
+        Assert.Equal(0, LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player).Count(row => row.BuildSteps is null));
     }
 
     [Fact]
@@ -73,20 +73,24 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void ThePlansCountForFirstWordsIsReproducedFromTheBundle()
+    public void TheHolaLessonSaysSevenLinesWithEightNewItemsAndTwelveNewWordTypesAndReusesNothing()
     {
-        // Curriculum-plan 2.2: first-words says 9 lines with 13 new word types (before chunking) and reuses nothing.
-        var first = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases).Single(row => row.Id == "first-words");
+        // Curriculum-plan 3.2 and 3.4 (Z03): «Hola» (first-words) says 7 lines; its new items are hola, me llamo, bien, gracias, qué tal, otra vez, por favor and adiós (the plan's eight),
+        // from 12 word types (the player's name is no word of the lesson); it is the first lesson, so nothing is reused, and two of its steps are build steps.
+        var first = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player).Single(row => row.Id == "first-words");
 
-        Assert.Equal(9, first.PlayerLines);
-        Assert.Equal(13, first.NewWordTypes);
+        Assert.Equal(7, first.PlayerLines);
+        Assert.Equal(8, first.NewItems);
+        Assert.Equal(12, first.NewWordTypes);
         Assert.Equal(0, first.ReusedTokens);
+        Assert.Equal(2, first.BuildSteps);
+        Assert.Equal(16, first.Steps);
     }
 
     [Fact]
     public void TheBudgetsFollowTheTableOfThePlan()
     {
-        Assert.Equal(new LessonBudget(12, 16, 6, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
+        Assert.Equal(new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
         Assert.Equal(LessonBudget.For(2), LessonBudget.For(3));
         Assert.Equal(new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4), LessonBudget.For(4));
         var bad = new LessonMeasure("x", 4, 10, 2, [], 2, 9, 9, 10, 1, 1, 1, 50, null);

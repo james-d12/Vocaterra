@@ -460,3 +460,5 @@ farol
 saco
 # mochila: the backpack, the large bag worn on the back that adds twenty slots (I08b); in neither of the core's lists.
 mochila
+# tal: the chunk «¿Qué tal?» (how are you), said on the first day with «bien, gracias» (Z03, lesson 1); in the core's A2 list but not its A1 list.
+tal

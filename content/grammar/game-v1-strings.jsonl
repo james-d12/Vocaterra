@@ -182,6 +182,8 @@
 {"id":"dialogue:guide.lesson.baker.tomorrow.1","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.twenty.1","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.you.1","text":"Compraste dos panes. ¡Muy bien!","kind":"npc"}
+{"id":"dialogue:guide.lesson.bye.1","text":"¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:guide.lesson.everyone.1","text":"Aquí todos hablamos español, y tú también vas a hablar español.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apple.1","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apples.1","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.ate.1","text":"Ayer comí pan de Luz. ¡Me gustó mucho!","kind":"npc"}
@@ -199,6 +201,7 @@
 {"id":"dialogue:guide.lesson.farmer.went.1","text":"¿Fuiste al río?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.will_sell.1","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
+{"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.bought.1","text":"¿Qué compró Luz ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.end.1","text":"¡Muy bien! Ya conoces el pueblo.","kind":"npc"}
@@ -232,6 +235,7 @@
 {"id":"dialogue:guide.lesson.look.1","text":"Mira.","kind":"npc"}
 {"id":"dialogue:guide.lesson.name.1","text":"Me llamo Luna.","kind":"npc"}
 {"id":"dialogue:guide.lesson.need.1","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide.lesson.nice.1","text":"¡Mucho gusto!","kind":"npc"}
 {"id":"dialogue:guide.lesson.offer.1","text":"¿Quieres fruta?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.all.1","text":"¿Qué quieren ustedes?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.ate.1","text":"¿Qué comiste ayer?","kind":"npc"}
@@ -288,6 +292,7 @@
 {"id":"dialogue:guide.lesson.villager.works.1","text":"¿Dónde trabaja Domingo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.want.1","text":"¿Qué quieres?","kind":"npc"}
 {"id":"dialogue:guide.lesson.welcome.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:guide.lesson.your_name.1","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.name.correct.1","text":"¡Eso es! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.correct.2","text":"¡Muy bien! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.none.1","text":"Mira una cosa y dime qué es.","kind":"npc"}
@@ -517,6 +522,7 @@
 {"id":"prompts:lesson-big","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
 {"id":"prompts:lesson-bottle","text":"¿Tiene usted una botella?","kind":"npc"}
 {"id":"prompts:lesson-bought","text":"¿Qué compraste?","kind":"npc"}
+{"id":"prompts:lesson-bye","text":"¡Hasta luego!","kind":"npc"}
 {"id":"prompts:lesson-cheaper","text":"Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?","kind":"npc"}
 {"id":"prompts:lesson-coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
 {"id":"prompts:lesson-dear","text":"¿Es caro o es barato?","kind":"npc"}
@@ -539,6 +545,7 @@
 {"id":"prompts:lesson-mar-fished","text":"¿Y qué hizo Mar?","kind":"npc"}
 {"id":"prompts:lesson-market","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
 {"id":"prompts:lesson-must-go","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
+{"id":"prompts:lesson-my-name","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"prompts:lesson-name","text":"Me llamo Luna.","kind":"npc"}
 {"id":"prompts:lesson-need","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"prompts:lesson-offer","text":"¿Quieres fruta?","kind":"npc"}
@@ -561,6 +568,7 @@
 {"id":"prompts:lesson-water-went","text":"¿Fuiste al río?","kind":"npc"}
 {"id":"prompts:lesson-we","text":"¿Qué necesitamos?","kind":"npc"}
 {"id":"prompts:lesson-we-went","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}
+{"id":"prompts:lesson-wellbeing","text":"¿Qué tal?","kind":"npc"}
 {"id":"prompts:lesson-went","text":"¿Fuiste al río ayer?","kind":"npc"}
 {"id":"prompts:lesson-went-there","text":"¿Fuiste a la panadería?","kind":"npc"}
 {"id":"prompts:lesson-what","text":"Mira.","kind":"npc"}
@@ -719,6 +727,33 @@
 {"id":"answer-sets/lesson-bought:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-bought:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-bought:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye","text":"adiós","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias1","text":"hasta luego","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias2","text":"hasta mañana","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias3","text":"nos vemos","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper","text":"la manzana es más barata que el pan","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper.alias1","text":"la manzana es más barata","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper.alias2","text":"es más barata que el pan","kind":"learner"}
@@ -1066,6 +1101,35 @@
 {"id":"answer-sets/lesson-must-go:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-must-go:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-must-go:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name","text":"me llamo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias1","text":"yo me llamo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias2","text":"soy","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello","text":"hola","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello.alias1","text":"hola luna","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello.alias2","text":"buenos días","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need","text":"necesito agua","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias1","text":"necesito agua por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias2","text":"yo necesito agua","kind":"learner"}
@@ -1406,6 +1470,40 @@
 {"id":"answer-sets/lesson-we-went:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-we-went:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-we-went:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well","text":"bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias1","text":"muy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias2","text":"muy bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias3","text":"bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias4","text":"estoy bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias5","text":"estoy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias6","text":"estoy muy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how","text":"qué tal","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias1","text":"cómo estás","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias2","text":"y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias3","text":"bien gracias y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-went:went","text":"ayer fui al río","kind":"learner"}
 {"id":"answer-sets/lesson-went:went.alias1","text":"fui al río","kind":"learner"}
 {"id":"answer-sets/lesson-went:went.alias2","text":"sí, fui al río","kind":"learner"}
@@ -2489,7 +2587,9 @@
 {"id":"intents:ask_name.ex7","text":"me llamo luz","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex8","text":"soy luz","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex9","text":"yo soy domingo","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex10","text":"cómo se llama ella","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex10","text":"yo me llamo luz","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex11","text":"yo me llama luz","kind":"learner","errors":["conj.person"]}
+{"id":"intents:ask_name.ex12","text":"cómo se llama ella","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex0","text":"puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex1","text":"yo puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex2","text":"se puede pagar con fruta","kind":"learner","errors":[]}
@@ -3104,6 +3204,8 @@
 {"id":"intents:state_wellbeing.ex4","text":"estoy muy bien, gracias","kind":"learner","errors":[]}
 {"id":"intents:state_wellbeing.ex5","text":"yo estoy bien","kind":"learner","errors":[]}
 {"id":"intents:state_wellbeing.ex6","text":"yo está muy bien","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_wellbeing.ex7","text":"bien","kind":"learner","errors":[]}
+{"id":"intents:state_wellbeing.ex8","text":"yo está bien gracias","kind":"learner","errors":["conj.person"]}
 {"id":"intents:thank.ex0","text":"gracias","kind":"learner","errors":[]}
 {"id":"intents:thank.ex1","text":"muchas gracias","kind":"learner","errors":[]}
 {"id":"intents:thank.ex2","text":"mucho gracias","kind":"learner","errors":["gender.agree","noun.number"]}
@@ -3710,6 +3812,22 @@
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.variant1","text":"¿cuánto cuesta un terreno?","kind":"learner"}
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.variant2","text":"¿cuánto es el terreno?","kind":"learner"}
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.error","text":"cuánto cuestan el terreno","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:me-llamo-player.text","text":"Me llamo {player}.","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.variant1","text":"soy {player}","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.variant2","text":"yo me llamo {player}","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.error","text":"yo me llama {player}","kind":"template","errors":["conj.person"]}
+{"id":"PHRASES.md:bien-gracias.text","text":"Bien, gracias.","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant1","text":"muy bien, gracias","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant2","text":"bien","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant3","text":"estoy bien","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.error","text":"yo está bien, gracias","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:hola-me-llamo-player.text","text":"Hola, me llamo {player}.","kind":"template"}
+{"id":"PHRASES.md:hola-me-llamo-player.variant1","text":"hola, soy {player}","kind":"template"}
+{"id":"PHRASES.md:hola-me-llamo-player.error","text":"hola, yo me llama {player}","kind":"template","errors":["conj.person"]}
+{"id":"PHRASES.md:mucho-gusto.text","text":"¡Mucho gusto!","kind":"npc"}
+{"id":"PHRASES.md:muy-bien-gracias.text","text":"Muy bien, gracias.","kind":"npc"}
+{"id":"PHRASES.md:todos-hablamos-espanol.text","text":"Aquí todos hablamos español, y tú también vas a hablar español.","kind":"npc"}
+{"id":"PHRASES.md:hasta-luego.text","text":"¡Hasta luego!","kind":"npc"}
 {"id":"checks.json:hear.que-necesitas","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"checks.json:hear.quieres-pan","text":"¿Quieres pan?","kind":"npc"}
 {"id":"checks.json:hear.pedir-agua","text":"Quiero agua, por favor.","kind":"npc"}
@@ -3719,7 +3837,7 @@
 {"id":"checks.json:hear.quieres-fruta","text":"¿Quieres fruta?","kind":"npc"}
 {"id":"checks.json:hear.necesitas-madera","text":"Necesitas madera y frutas.","kind":"npc"}
 {"id":"checks.json:hear.me-llamo","text":"Me llamo Luna.","kind":"npc"}
-{"id":"checks.json:hear.es-madera","text":"¿Es madera?","kind":"npc"}
+{"id":"checks.json:hear.mucho-gusto","text":"¡Mucho gusto!","kind":"npc"}
 {"id":"checks.json:hear.de-nada","text":"De nada.","kind":"npc"}
 {"id":"checks.json:hear.que-quieres","text":"¿Qué quieres?","kind":"npc"}
 {"id":"checks.json:hear.tienes-fruta","text":"¿Tienes una fruta?","kind":"npc"}

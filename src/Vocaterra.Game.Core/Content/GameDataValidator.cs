@@ -769,10 +769,12 @@ public static class GameDataValidator
             {
                 if (phrase is not null && data.Phrases.Find(phrase) is { } row)
                 {
-                    Add($"the phrase '{row.Id}'", row.Spanish, lesson.Level);
+                    // Z03: a phrase that carries the player's name (Z02) is held to its level without the name: a name is never graded, whatever the player chose.
+                    string Held(string text) => row.NamesPlayer ? text.Replace(data.Locale.Player, string.Empty, StringComparison.Ordinal) : text;
+                    Add($"the phrase '{row.Id}'", Held(row.Spanish), lesson.Level);
                     foreach (var variant in row.Variants)
                     {
-                        Add($"a variant of the phrase '{row.Id}'", variant, LessonLevels.Ceiling);
+                        Add($"a variant of the phrase '{row.Id}'", Held(variant), LessonLevels.Ceiling);
                     }
                 }
 

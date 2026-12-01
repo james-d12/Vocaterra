@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Text;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Nlp.Core.Determinism;
+using Vocaterra.Nlp.Pipeline;
 
 namespace Vocaterra.Host.Tests;
 
@@ -37,6 +39,7 @@ public sealed class PhraseSheetTests
         "que-tienes-para-mi", "aqui-tienes-tres-frutas", "aqui-tienes-cinco-bloques", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-el-agua", // D-game-27: the hand-over (issue #42)
         "quiero-una-habitacion", "hay-una-habitacion", // Y06: the innkeeper's offer
         "quiero-un-terreno", "cuanto-cuesta-el-terreno", // Y11: the mayor's sale
+        "me-llamo-player", "bien-gracias", "hola-me-llamo-player", "mucho-gusto", "muy-bien-gracias", "todos-hablamos-espanol", "hasta-luego", // Z03: lesson 1, «Hola»
     ];
 
     private static readonly Lazy<IReadOnlyList<PhraseRow>> LoadedRows = new(ReadRows);
@@ -89,7 +92,9 @@ public sealed class PhraseSheetTests
             var examples = intent.Examples.Select(Plain).ToHashSet(StringComparer.Ordinal);
             foreach (var text in row.Texts)
             {
-                Assert.True(examples.Contains(Plain(text)), $"{row.Id}: '{text}' is not an example of intent {row.Intent} in intents.json.");
+                // A line that opens with a greeting and says more is read as its rest (Greeting.Rest, Z03), so the rest is the example.
+                var rest = RestAfterGreeting(row, text);
+                Assert.True(examples.Contains(Plain(text)) || rest is not null && examples.Contains(Plain(rest)), $"{row.Id}: '{text}' is not an example of intent {row.Intent} in intents.json.");
             }
         }
     }
@@ -103,7 +108,7 @@ public sealed class PhraseSheetTests
             Assert.Contains(row.Intent, prompt.AllowedIntentIds);
             foreach (var text in row.Texts)
             {
-                var result = new ConversationSession(GameContent.Bundle).Evaluate(text, row.Prompt, Now);
+                var result = ReadAsTheGameDoes(row, text);
 
                 Assert.True(result.Verdict.Intent.Value == row.Intent, $"{row.Id}: '{text}' resolved to {result.Verdict.Intent.Value}, not {row.Intent}.");
                 Assert.True(result.Verdict.Communicated, $"{row.Id}: '{text}' was not communicated.");
@@ -119,7 +124,7 @@ public sealed class PhraseSheetTests
         foreach (var row in LearnerRows)
         {
             Assert.True(row.ErrorText is not null && row.ErrorCodes.Count > 0, $"{row.Id} has no learner error example.");
-            var result = new ConversationSession(GameContent.Bundle).Evaluate(row.ErrorText!, row.Prompt, Now);
+            var result = ReadAsTheGameDoes(row, row.ErrorText!);
 
             var given = result.Verdict.Errors.Select(static e => e.Tag).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
             Assert.True(row.ErrorCodes.Order(StringComparer.Ordinal).SequenceEqual(given), $"{row.Id}: '{row.ErrorText}' at {row.Prompt} gives [{string.Join(", ", given)}], the sheet names [{string.Join(", ", row.ErrorCodes)}].");
@@ -191,12 +196,14 @@ public sealed class PhraseSheetTests
         {
             var copy = runtime.Find(row.Id)!;
             Assert.True(copy.Says == row.Says, $"{row.Id}: says '{copy.Says}' in phrases.json, '{row.Says}' in PHRASES.md.");
-            Assert.True(copy.Spanish == row.Spanish, $"{row.Id}: Spanish '{copy.Spanish}' in phrases.json, '{row.Spanish}' in PHRASES.md.");
-            Assert.True(copy.English == row.English, $"{row.Id}: English '{copy.English}' in phrases.json, '{row.English}' in PHRASES.md.");
+            // A row that carries the player's name (Z02) is filled for the default player at run time; the sheet keeps {player}.
+            string Raw(string value) => copy.NamesPlayer ? value.Replace(GameContent.Data.Locale.Player, "{player}", StringComparison.Ordinal) : value;
+            Assert.True(Raw(copy.Spanish) == row.Spanish, $"{row.Id}: Spanish '{copy.Spanish}' in phrases.json, '{row.Spanish}' in PHRASES.md.");
+            Assert.True(Raw(copy.English) == row.English, $"{row.Id}: English '{copy.English}' in phrases.json, '{row.English}' in PHRASES.md.");
             Assert.True(copy.Intent == (row.Intent == "-" ? null : row.Intent), $"{row.Id}: intent '{copy.Intent}' in phrases.json, '{row.Intent}' in PHRASES.md.");
             Assert.True(copy.Prompt == (row.Prompt == "-" ? null : row.Prompt), $"{row.Id}: prompt '{copy.Prompt}' in phrases.json, '{row.Prompt}' in PHRASES.md.");
-            Assert.True(copy.Variants.SequenceEqual(row.Variants), $"{row.Id}: variants differ: [{string.Join(" ; ", copy.Variants)}] against [{string.Join(" ; ", row.Variants)}].");
-            Assert.True(copy.Card == row.Card, $"{row.Id}: card '{copy.Card}' in phrases.json, '{row.Card}' in PHRASES.md.");
+            Assert.True(copy.Variants.Select(Raw).SequenceEqual(row.Variants), $"{row.Id}: variants differ: [{string.Join(" ; ", copy.Variants)}] against [{string.Join(" ; ", row.Variants)}].");
+            Assert.True(Raw(copy.Card) == row.Card, $"{row.Id}: card '{copy.Card}' in phrases.json, '{row.Card}' in PHRASES.md.");
             Assert.True(copy.AudioLineIds.SequenceEqual(row.AudioLineIds), $"{row.Id}: audio line ids differ: [{string.Join(" ; ", copy.AudioLineIds)}] against [{string.Join(" ; ", row.AudioLineIds)}].");
         }
     }
@@ -237,6 +244,25 @@ public sealed class PhraseSheetTests
         }
 
         return string.Join(' ', builder.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries));
+    }
+
+    // A row's text for the core: {player} is a name the lexicon knows (Luz), since the intents' examples are held to the lexicon (Z03).
+    private static string Fill(string text) => text.Replace("{player}", "Luz", StringComparison.Ordinal);
+
+    // The words after a greeting a line opens with, for a row whose intent is not the greeting itself (the game reads the rest as a second line, Greeting.Rest).
+    private static string? RestAfterGreeting(PhraseRow row, string text) =>
+        row.Intent == "greet" ? null : Greeting.Rest(text, GameContent.Data.Words);
+
+    // What the game reads: the line, or, when the line is not the row's intent and opens with a greeting, its rest.
+    private static PipelineResult ReadAsTheGameDoes(PhraseRow row, string text)
+    {
+        var whole = new ConversationSession(GameContent.Bundle).Evaluate(text, row.Prompt, Now);
+        if (whole.Verdict.Intent.Value != row.Intent && RestAfterGreeting(row, text) is { Length: > 0 } rest)
+        {
+            return new ConversationSession(GameContent.Bundle).Evaluate(rest, row.Prompt, Now);
+        }
+
+        return whole;
     }
 
     private static string SheetPath()
@@ -303,10 +329,10 @@ public sealed class PhraseSheetTests
         string Date)
     {
         /// <summary>The phrase and its accepted variants.</summary>
-        public IEnumerable<string> Texts => Variants.Prepend(Spanish);
+        public IEnumerable<string> Texts => Variants.Prepend(Spanish).Select(Fill);
 
         /// <summary>The text of the learner error example: <c>text (code, code)</c>.</summary>
-        public string? ErrorText => LearnerError == "-" ? null : LearnerError[..LearnerError.LastIndexOf('(')].Trim();
+        public string? ErrorText => LearnerError == "-" ? null : Fill(LearnerError[..LearnerError.LastIndexOf('(')].Trim());
 
         /// <summary>The error codes of the learner error example.</summary>
         public IReadOnlyList<string> ErrorCodes => LearnerError == "-"

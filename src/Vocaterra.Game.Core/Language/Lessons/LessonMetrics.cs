@@ -77,11 +77,12 @@ public static class LessonMetrics
     /// <summary>Measures every lesson of a book, in its order.</summary>
     /// <param name="book">The lesson book.</param>
     /// <param name="sheet">The phrase sheet, which holds the Spanish of each phrase.</param>
-    public static IReadOnlyList<LessonMeasure> Measure(LessonBook book, PhraseSheet sheet)
+    /// <param name="player">The player's name the sheet is filled with (Z03): a phrase that carries it is measured with <c>{player}</c> in its place, so the name the player chose is no word of the lesson.</param>
+    public static IReadOnlyList<LessonMeasure> Measure(LessonBook book, PhraseSheet sheet, string? player = null)
     {
         ArgumentNullException.ThrowIfNull(book);
         ArgumentNullException.ThrowIfNull(sheet);
-        return Measure(book.Lessons, id => sheet.Find(id)?.Spanish);
+        return Measure(book.Lessons, id => sheet.Find(id) is { } row ? (row.NamesPlayer && !string.IsNullOrEmpty(player) ? row.Spanish.Replace(player, "{player}", StringComparison.Ordinal) : row.Spanish) : null);
     }
 
     /// <summary>Measures lessons given in the order the player meets them.</summary>
@@ -249,7 +250,7 @@ public sealed record LessonBudget(
     /// <param name="position">The lesson's place, from 1.</param>
     public static LessonBudget For(int position) => position switch
     {
-        <= 1 => new LessonBudget(12, 16, 6, 0.40, 0, 0, 0, 45, 1),
+        <= 1 => new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1),
         <= 3 => new LessonBudget(12, 18, 6, 0.55, 0.40, 3, 0, 45, 3),
         _ => new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4),
     };

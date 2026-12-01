@@ -38,10 +38,8 @@ public sealed class LessonBookTests
         var lesson = book.Find("first-words")!;
         Assert.Equal(("first-words", "guide", true, 1), (lesson.Id, lesson.Npc, lesson.AutoStart, lesson.Session)); // it starts by itself when the player first talks to her
         Assert.Null(book.Find("sample"));
-        foreach (var unit in new[] { "u1", "u2", "u3", "u5", "u6" })
-        {
-            Assert.Contains(lesson.Steps, s => s.Id.StartsWith(unit + "-", StringComparison.Ordinal));
-        }
+        Assert.Equal(16, lesson.Steps.Count); // «Hola» (Z03, the plan's 3.4): h1 to h16
+        Assert.All(lesson.Steps.Select(static (s, i) => (s.Id, i)), t => Assert.StartsWith($"h{t.i + 1}-", t.Id, StringComparison.Ordinal));
 
         var firstClass = book.Find("first-class")!; // units u4 and u4v became Luna's first class (L01): she offers it once the introduction is done
         Assert.Equal(("guide", false, "first-words"), (firstClass.Npc, firstClass.AutoStart, firstClass.After));
@@ -49,7 +47,7 @@ public sealed class LessonBookTests
 
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type); // the recap of the phrases learnt closes it
         Assert.Equal(
-            ["hola", "si", "no", "que-es-esto", "no-se", "otra-vez", "mas-despacio"],
+            ["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "hola-me-llamo-player", "adios"],
             lesson.TaughtPhrases);
         Assert.Equal(["si-por-favor", "gracias", "quiero-madera", "tengo-fruta", "necesito-agua"], firstClass.TaughtPhrases);
         Assert.Equal(lesson.TaughtPhrases.Concat(firstClass.TaughtPhrases).Concat(book.Find("personas")!.TaughtPhrases).Concat(book.Find("ayer-y-manana")!.TaughtPhrases).Concat(book.Find("el-pueblo")!.TaughtPhrases).Concat(book.Find("numeros-y-pan")!.TaughtPhrases).Concat(book.Find("gente-del-pueblo")!.TaughtPhrases).Concat(book.Find("como-es")!.TaughtPhrases).Concat(book.Find("ayer-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("manana-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("el-mercado")!.TaughtPhrases).Concat(book.Find("en-la-panaderia")!.TaughtPhrases).Distinct(), book.TaughtPhrases); // quiero-madera is asked again at the start of Personas
@@ -75,7 +73,7 @@ public sealed class LessonBookTests
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
         foreach (var each in book.Lessons)
         {
-            foreach (var phrase in each.TaughtPhrases)
+            foreach (var phrase in each.TaughtPhrases.Where(id => !sheet.Find(id)!.NamesPlayer)) // «Me llamo {player}.» is asked in English alone, never quoted (the plan's 3.3)
             {
                 var uses = each.Steps.Where(s => s.WaitsOnTurn && s.Phrase == phrase).ToList();
                 if (uses[0].Type != LessonStepType.Repeat)
@@ -83,17 +81,15 @@ public sealed class LessonBookTests
                     var spanish = sheet.Find(phrase)!.Spanish.TrimEnd('.').Split(',')[0];
                     // an explain step before names it in English, or the step itself quotes the words it asks for (S26: "say “Tengo una fruta”")
                     var named = each.Steps.Take(each.Steps.ToList().IndexOf(uses[0]) + 1).Where(static s => s.Type is LessonStepType.Explain or LessonStepType.Answer);
-                    Assert.Contains(named, s => s.English.Contains("“" + spanish + "”", StringComparison.OrdinalIgnoreCase));
+                    var whole = sheet.Find(phrase)!.Spanish.TrimEnd('.', '!', '?').TrimStart('¿', '¡'); // «Bien, gracias» is quoted whole
+                    Assert.Contains(named, s => s.English.Contains("“" + spanish + "”", StringComparison.OrdinalIgnoreCase) || s.English.Contains("“" + whole + "”", StringComparison.OrdinalIgnoreCase));
                 }
 
                 Assert.All(uses.Skip(1), static s => Assert.Equal(LessonStepType.Answer, s.Type));
             }
         }
 
-        var asks = lesson.Steps.Where(static s => s.Phrase == "que-es-esto").ToList();
-        Assert.Equal(3, asks.Count);
-        Assert.True(asks[1].English.Length < asks[0].English.Length);
-        Assert.True(asks[2].English.Length <= asks[1].English.Length);
+        Assert.All(lesson.Steps.Where(static s => s.Build), static s => Assert.Equal(LessonStepType.Repeat, s.Type)); // the build steps give the English cue alone
     }
 
     [Fact]
@@ -197,6 +193,6 @@ public sealed class LessonBookTests
         var provenance = File.ReadAllText(Path.Combine(GameBundle.ResolveDirectory(), "provenance.json"));
         Assert.Contains("\"path\": \"game/lessons.json\", \"generatedBy\": \"hand-authored\"", provenance, StringComparison.Ordinal);
         Assert.DoesNotContain("english", File.ReadAllText(Repo.Path("content", "game-v1", "game", "lessons.json")).Split('"').Where(static token => token is "english" or "title" or "translation" or "help" or "retry"));
-        Assert.Equal("Welcome: first words with Luna", TestGame.Locale.Text(LessonBook.LessonId("first-words", "title")));
+        Assert.Equal("Hola: your first words with Luna", TestGame.Locale.Text(LessonBook.LessonId("first-words", "title")));
     }
 }

@@ -91,10 +91,10 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
         Assert.Contains("bakery", Book.Find("el-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and El pueblo's recap names it as the next place
         Assert.Equal(["baker", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
-        // Six phrases the learner says, and two review steps: the plan of session 4 or the greeting at the start, the "no" of session 1 at the stall's offer.
+        // Six phrases the learner says, and one review step: the plan of session 4 or the greeting at the start. The review of the "no" at the stall's offer (n8-no) went with the old first lesson (Z03): no lesson teaches "no" until Luna's classes (Z04).
         Assert.Equal(["quiero-dos-panes", "cuanto-cuesta", "voy-a-buscar-madera", "tengo-cuatro-monedas", "compre-dos-panes", "hay-pan"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["voy-a-comprar-pan", "hola"], ["no"]],
+            [["voy-a-comprar-pan", "hola"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);

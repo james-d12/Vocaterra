@@ -25,8 +25,8 @@ public sealed class BookSpeechTests
     private static readonly Lazy<IReadOnlyList<SpeechLine>> Lines = new(() => SpeechLines.Enumerate(TestGame.Bundle, TestGame.Nouns, Sheet.Value, TestGame.Data.Npcs));
     private static readonly Lazy<string> Folder = new(() => Path.Combine(GameBundle.ResolveDirectory(), SpeechLines.FolderName));
 
-    // The phrases that have no recording of their own on purpose: none (every phrase plays its own file or an NPC line).
-    private static readonly string[] PhrasesWithoutARecording = [];
+    // The phrases that have no recording of their own on purpose: the two that carry the player's name (Z02, Z03), which no file can say; every other phrase plays its own file or an NPC line.
+    private static readonly string[] PhrasesWithoutARecording = ["me-llamo-player", "hola-me-llamo-player"];
 
     private static readonly long Now = GuideSession.DefaultStartedAt;
 
@@ -354,7 +354,7 @@ public sealed class BookSpeechTests
         var lines = bench.Controls.Lines;
         var heading = lines.Select((line, index) => (line, index)).Single(static x => x.line.Practise is not null);
         Assert.Equal("first-words", heading.line.Practise);
-        Assert.Equal("Welcome", heading.line.Text); // the short title: the lessons page lists one row per lesson
+        Assert.Equal("Hola", heading.line.Text); // the short title: the lessons page lists one row per lesson
         Assert.Single(lines, static l => l.Practise is not null); // Personas is not completed
 
         var geometry = new BookGeometry(1280, 720);
@@ -386,7 +386,7 @@ public sealed class BookSpeechTests
         var button = BookPractise.ButtonRect(geometry, geometry.ContentTop);
         Assert.Equal("first-words", bench.Controls.ClickPractise(geometry, button.X + 3, button.Y + 3));
         Assert.Equal("first-words", bench.Session.Lessons.ReplayPending);
-        Assert.Equal("Practise again: talk to the guide to start “Welcome”", bench.Session.ObjectiveHud()[0].Text);
+        Assert.Equal("Practise again: talk to the guide to start “Hola”", bench.Session.ObjectiveHud()[0].Text);
 
         Assert.Null(bench.Controls.Practise("personas")); // never completed
         Assert.Equal("first-words", bench.Controls.PractiseFirst(geometry)); // the P key asks for the first lesson on screen

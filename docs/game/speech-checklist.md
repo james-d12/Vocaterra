@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1738 of the 1738 files have no mark (guide 564, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1756 of the 1756 files have no mark (guide 582, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -655,6 +655,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.twenty.1 | speech/baker/guide.lesson.baker.twenty.1.wav | baker | 1.0 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
 | guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.slow.wav | baker | 0.8 | Compraste dos panes. ¡Muy bien! |  |
 | guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.wav | baker | 1.0 | Compraste dos panes. ¡Muy bien! |  |
+| guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
+| guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.wav | guide | 1.0 | ¡Hasta luego! |  |
+| guide.lesson.everyone.1 | speech/guide/guide.lesson.everyone.1.slow.wav | guide | 0.8 | Aquí todos hablamos español, y tú también vas a hablar español. |  |
+| guide.lesson.everyone.1 | speech/guide/guide.lesson.everyone.1.wav | guide | 1.0 | Aquí todos hablamos español, y tú también vas a hablar español. |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.slow.wav | farmer | 0.8 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.wav | farmer | 1.0 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.slow.wav | farmer | 0.8 | Mira mis manzanas. Son rojas y grandes. |  |
@@ -689,6 +693,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.will_sell.1 | speech/farmer/guide.lesson.farmer.will_sell.1.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.slow.wav | guide | 0.8 | Mira. La madera es para la antorcha. |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.wav | guide | 1.0 | Mira. La madera es para la antorcha. |  |
+| guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.slow.wav | guide | 0.8 | Muy bien, gracias. |  |
+| guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.wav | guide | 1.0 | Muy bien, gracias. |  |
 | guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
 | guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.wav | fisher | 0.9 | ¿Qué compró Luz ayer? |  |
 | guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
@@ -755,6 +761,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.name.1 | speech/guide/guide.lesson.name.1.wav | guide | 1.0 | Me llamo Luna. |  |
 | guide.lesson.need.1 | speech/guide/guide.lesson.need.1.slow.wav | guide | 0.8 | ¿Qué necesitas? |  |
 | guide.lesson.need.1 | speech/guide/guide.lesson.need.1.wav | guide | 1.0 | ¿Qué necesitas? |  |
+| guide.lesson.nice.1 | speech/guide/guide.lesson.nice.1.slow.wav | guide | 0.8 | ¡Mucho gusto! |  |
+| guide.lesson.nice.1 | speech/guide/guide.lesson.nice.1.wav | guide | 1.0 | ¡Mucho gusto! |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.slow.wav | guide | 0.8 | ¿Quieres fruta? |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.wav | guide | 1.0 | ¿Quieres fruta? |  |
 | guide.lesson.shop.all.1 | speech/shopkeeper/guide.lesson.shop.all.1.slow.wav | shopkeeper | 0.8 | ¿Qué quieren ustedes? |  |
@@ -867,6 +875,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.wav | guide | 1.0 | ¿Qué quieres? |  |
 | guide.lesson.welcome.1 | speech/guide/guide.lesson.welcome.1.slow.wav | guide | 0.8 | De nada. |  |
 | guide.lesson.welcome.1 | speech/guide/guide.lesson.welcome.1.wav | guide | 1.0 | De nada. |  |
+| guide.lesson.your_name.1 | speech/guide/guide.lesson.your_name.1.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
+| guide.lesson.your_name.1 | speech/guide/guide.lesson.your_name.1.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | guide.name.none.1 | speech/guide/guide.name.none.1.slow.wav | guide | 0.8 | Mira una cosa y dime qué es. |  |
 | guide.name.none.1 | speech/guide/guide.name.none.1.wav | guide | 1.0 | Mira una cosa y dime qué es. |  |
 | guide.name.none.2 | speech/guide/guide.name.none.2.slow.wav | guide | 0.8 | No sé qué es. Mira algo. |  |
@@ -1149,6 +1159,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.wav | guide | 1.0 | Ayer fui al río. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.slow.wav | guide | 0.8 | Ayuda. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
+| phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera para Luz. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
@@ -1353,6 +1365,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-bottle | speech/shopkeeper/prompt.lesson-bottle.wav | shopkeeper | 1.0 | ¿Tiene usted una botella? |  |
 | prompt.lesson-bought | speech/baker/prompt.lesson-bought.slow.wav | baker | 0.8 | ¿Qué compraste? |  |
 | prompt.lesson-bought | speech/baker/prompt.lesson-bought.wav | baker | 1.0 | ¿Qué compraste? |  |
+| prompt.lesson-bye | speech/guide/prompt.lesson-bye.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
+| prompt.lesson-bye | speech/guide/prompt.lesson-bye.wav | guide | 1.0 | ¡Hasta luego! |  |
 | prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.lesson-coins | speech/baker/prompt.lesson-coins.slow.wav | baker | 0.8 | ¿Cuántas monedas tienes? |  |
@@ -1397,6 +1411,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-market | speech/shopkeeper/prompt.lesson-market.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | prompt.lesson-must-go | speech/smith/prompt.lesson-must-go.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
 | prompt.lesson-must-go | speech/smith/prompt.lesson-must-go.wav | smith | 1.0 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
+| prompt.lesson-my-name | speech/guide/prompt.lesson-my-name.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
+| prompt.lesson-my-name | speech/guide/prompt.lesson-my-name.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | prompt.lesson-name | speech/guide/prompt.lesson-name.slow.wav | guide | 0.8 | Me llamo Luna. |  |
 | prompt.lesson-name | speech/guide/prompt.lesson-name.wav | guide | 1.0 | Me llamo Luna. |  |
 | prompt.lesson-need | speech/guide/prompt.lesson-need.slow.wav | guide | 0.8 | ¿Qué necesitas? |  |
@@ -1441,6 +1457,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-we | speech/villager/prompt.lesson-we.wav | villager | 1.0 | ¿Qué necesitamos? |  |
 | prompt.lesson-we-went | speech/villager/prompt.lesson-we-went.slow.wav | villager | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
 | prompt.lesson-we-went | speech/villager/prompt.lesson-we-went.wav | villager | 1.0 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
+| prompt.lesson-wellbeing | speech/guide/prompt.lesson-wellbeing.slow.wav | guide | 0.8 | ¿Qué tal? |  |
+| prompt.lesson-wellbeing | speech/guide/prompt.lesson-wellbeing.wav | guide | 1.0 | ¿Qué tal? |  |
 | prompt.lesson-went | speech/shopkeeper/prompt.lesson-went.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
 | prompt.lesson-went | speech/shopkeeper/prompt.lesson-went.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | prompt.lesson-went-there | speech/fisher/prompt.lesson-went-there.slow.wav | fisher | 0.72 | ¿Fuiste a la panadería? |  |

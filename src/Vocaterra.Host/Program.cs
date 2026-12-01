@@ -98,7 +98,7 @@ if (options.ValidateContent || options.GrammarStringsOut is not null)
         $"content: {bundle.Manifest.BundleId} {bundle.ContentHash[..12]} and locale {locales.BundleHash[..12]} ({string.Join(", ", locales.Locales.Select(static l => l.Code))}): the game files hold together ({data.Nouns.Nouns.Count} nouns, {data.Phrases.Rows.Count} phrases, {data.Lessons.Lessons.Count} lessons, {data.Checks.Count} check items, {data.Speech.Count} speech lines, {data.Locale.Ids.Count} strings)"));
     Console.WriteLine();
     Console.WriteLine("lesson metrics (curriculum-plan 2.2 and 3.2; steps, speaking steps and share, lines said, new items and word types, share of words said before, spine verb tokens and different verbs, longest English text in words, build steps):");
-    Console.WriteLine(LessonMetrics.Table(LessonMetrics.Measure(data.Lessons, data.Phrases)));
+    Console.WriteLine(LessonMetrics.Table(LessonMetrics.Measure(data.Lessons, data.Phrases, data.Locale.Player)));
     return ExitOk;
 }
 

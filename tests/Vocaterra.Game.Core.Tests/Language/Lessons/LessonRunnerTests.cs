@@ -580,9 +580,9 @@ public sealed class LessonRunnerTests
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
         Assert.True(session.Lessons.Engaged); // the shipped lesson starts by itself
-        _ = LessonDriver.DoStep(session); // u1-welcome
-        _ = LessonDriver.DoStep(session); // u1-hello
-        _ = LessonDriver.DoStep(session); // u1-say-hola: a typed "Hola"
+        _ = LessonDriver.DoStep(session); // h1-welcome
+        _ = LessonDriver.DoStep(session); // h2-hello
+        _ = LessonDriver.DoStep(session); // h3-say-hello: a typed "Hola"
         var saved = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(saved, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
@@ -590,9 +590,9 @@ public sealed class LessonRunnerTests
         Assert.Equal(saved, SaveGame.Save(loaded));
         Assert.Equal(LessonStatus.InProgress, loaded.Lessons.StatusOf("first-words"));
         Assert.Equal(
-            [("u1-welcome", StepOutcome.Done), ("u1-hello", StepOutcome.Done), ("u1-say-hola", StepOutcome.Done)],
+            [("h1-welcome", StepOutcome.Done), ("h2-hello", StepOutcome.Done), ("h3-say-hello", StepOutcome.Done)],
             loaded.Lessons.OutcomesOf("first-words"));
-        Assert.Equal("u1-name", loaded.Lessons.Current!.Id);
+        Assert.Equal("h4-her-name", loaded.Lessons.Current!.Id);
         Assert.Equal(4, loaded.Lessons.StepNumber);
         Assert.False(loaded.Lessons.Engaged); // a load does not take the conversation over
         Assert.Equal(session.PhraseProgress.Records, loaded.PhraseProgress.Records);
@@ -604,7 +604,7 @@ public sealed class LessonRunnerTests
         Assert.True(loaded.Lessons.Engaged); // it starts by itself again where it stopped
         Assert.Equal(4, loaded.Lessons.StepNumber);
         var rest = LessonDriver.CompleteAll(loaded);
-        Assert.Equal("u1-name", rest[0].Id);
+        Assert.Equal("h4-her-name", rest[0].Id);
         Assert.Equal(LessonStatus.Completed, loaded.Lessons.StatusOf("first-words"));
     }
 

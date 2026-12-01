@@ -180,7 +180,7 @@ public sealed class PeopleLessonTests(ITestOutputHelper output)
         Assert.All(lesson.TaughtVerbs, static v => Assert.Contains(v.Tense, new[] { "pres", "pret", TaughtVerbForm.NearFuture }));
         var morphology = TestGame.Bundle.SpanishMorphology();
         Assert.Equal(
-            ["llamo", "llamas", "haces", "hace", "va a hacer", "hizo", "trabajo", "trabaja", "trabajó", "vivo", "vive"],
+            ["llamas", "haces", "hace", "va a hacer", "hizo", "trabajo", "trabaja", "trabajó", "vivo", "vive"],
             lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture)));
     }
 

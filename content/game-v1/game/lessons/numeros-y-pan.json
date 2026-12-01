@@ -189,17 +189,6 @@
       "line": "guide.lesson.shop.bread.1"
     },
     {
-      "id": "n8-no",
-      "type": "review",
-      "npc": "shopkeeper",
-      "candidates": [
-        {
-          "phrase": "no",
-          "line": "shop_offer.1"
-        }
-      ]
-    },
-    {
       "id": "n9-table",
       "type": "explain",
       "npc": "shopkeeper"
