@@ -5,7 +5,7 @@
   "npc": "fisher",
   "level": "a1",
   "autoStart": false,
-  "after": "ayer-y-manana",
+  "after": "en-la-tienda",
   "session": 4,
   "verbs": [
     {

@@ -4,7 +4,7 @@
     {
       "answerId": "hello",
       "canonical": "hola",
-      "aliases": ["buen día", "buenos días", "buenas tardes", "buenas noches", "hola luna"],
+      "aliases": ["buen día", "buenos días", "buenas tardes", "buenas noches", "hola luna", "mucho gusto", "mucho gusto pablo"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

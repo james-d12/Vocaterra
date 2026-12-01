@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1820 of the 1820 files have no mark (guide 644, villager 220, baker 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1846 of the 1846 files have no mark (guide 650, villager 220, baker 218, shopkeeper 194, farmer 176, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -801,18 +801,36 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.bottle.1 | speech/shopkeeper/guide.lesson.shop.bottle.1.wav | shopkeeper | 1.0 | ¿Tiene usted una botella? |  |
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.slow.wav | shopkeeper | 0.8 | Sí, hay pan. Es pan de Luz. |  |
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.wav | shopkeeper | 1.0 | Sí, hay pan. Es pan de Luz. |  |
+| guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.slow.wav | shopkeeper | 0.8 | ¿Quieres comprar pan? |  |
+| guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.wav | shopkeeper | 1.0 | ¿Quieres comprar pan? |  |
+| guide.lesson.shop.coins.1 | speech/shopkeeper/guide.lesson.shop.coins.1.slow.wav | shopkeeper | 0.8 | ¿Tienes monedas? |  |
+| guide.lesson.shop.coins.1 | speech/shopkeeper/guide.lesson.shop.coins.1.wav | shopkeeper | 1.0 | ¿Tienes monedas? |  |
+| guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav | shopkeeper | 0.8 | No hay problema. Hoy el pan es para ti. |  |
+| guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.wav | shopkeeper | 1.0 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.slow.wav | shopkeeper | 0.8 | ¿Bebiste agua ayer? |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.wav | shopkeeper | 1.0 | ¿Bebiste agua ayer? |  |
+| guide.lesson.shop.have.1 | speech/shopkeeper/guide.lesson.shop.have.1.slow.wav | shopkeeper | 0.8 | Tengo agua y pan. |  |
+| guide.lesson.shop.have.1 | speech/shopkeeper/guide.lesson.shop.have.1.wav | shopkeeper | 1.0 | Tengo agua y pan. |  |
+| guide.lesson.shop.how.1 | speech/shopkeeper/guide.lesson.shop.how.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide.lesson.shop.how.1 | speech/shopkeeper/guide.lesson.shop.how.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué tal? |  |
 | guide.lesson.shop.luz.1 | speech/shopkeeper/guide.lesson.shop.luz.1.slow.wav | shopkeeper | 0.8 | El pan es de Luz, de la panadería. |  |
 | guide.lesson.shop.luz.1 | speech/shopkeeper/guide.lesson.shop.luz.1.wav | shopkeeper | 1.0 | El pan es de Luz, de la panadería. |  |
 | guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
+| guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.slow.wav | shopkeeper | 0.8 | ¿Algo más? |  |
+| guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.wav | shopkeeper | 1.0 | ¿Algo más? |  |
+| guide.lesson.shop.name.1 | speech/shopkeeper/guide.lesson.shop.name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. ¿Cómo te llamas? |  |
+| guide.lesson.shop.name.1 | speech/shopkeeper/guide.lesson.shop.name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. ¿Cómo te llamas? |  |
 | guide.lesson.shop.need.1 | speech/shopkeeper/guide.lesson.shop.need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesita usted? |  |
 | guide.lesson.shop.need.1 | speech/shopkeeper/guide.lesson.shop.need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
+| guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.slow.wav | shopkeeper | 0.8 | Mucho gusto. |  |
+| guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.wav | shopkeeper | 1.0 | Mucho gusto. |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.slow.wav | shopkeeper | 0.8 | Ellos quieren agua. |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.wav | shopkeeper | 1.0 | Ellos quieren agua. |  |
 | guide.lesson.shop.tomorrow.1 | speech/shopkeeper/guide.lesson.shop.tomorrow.1.slow.wav | shopkeeper | 0.8 | ¿Qué vas a hacer mañana? |  |
 | guide.lesson.shop.tomorrow.1 | speech/shopkeeper/guide.lesson.shop.tomorrow.1.wav | shopkeeper | 1.0 | ¿Qué vas a hacer mañana? |  |
+| guide.lesson.shop.water.1 | speech/shopkeeper/guide.lesson.shop.water.1.slow.wav | shopkeeper | 0.8 | ¿Quieres agua? |  |
+| guide.lesson.shop.water.1 | speech/shopkeeper/guide.lesson.shop.water.1.wav | shopkeeper | 1.0 | ¿Quieres agua? |  |
 | guide.lesson.shop.went.1 | speech/shopkeeper/guide.lesson.shop.went.1.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
 | guide.lesson.shop.went.1 | speech/shopkeeper/guide.lesson.shop.went.1.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | guide.lesson.shop.you.1 | speech/shopkeeper/guide.lesson.shop.you.1.slow.wav | shopkeeper | 0.8 | Ayer fuiste al río. |  |
@@ -1279,6 +1297,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.me-gustan-las-manzanas | speech/guide/phrase.me-gustan-las-manzanas.wav | guide | 1.0 | Sí, me gustan las manzanas. |  |
 | phrase.me-gusto-el-pan | speech/guide/phrase.me-gusto-el-pan.slow.wav | guide | 0.8 | Sí, me gustó el pan de Luz. |  |
 | phrase.me-gusto-el-pan | speech/guide/phrase.me-gusto-el-pan.wav | guide | 1.0 | Sí, me gustó el pan de Luz. |  |
+| phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.slow.wav | guide | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.wav | guide | 1.0 | Mucho gusto. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.slow.wav | guide | 0.8 | Muy bien. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.wav | guide | 1.0 | Muy bien. |  |
 | phrase.necesitamos-agua | speech/guide/phrase.necesitamos-agua.slow.wav | guide | 0.8 | Necesitamos agua. |  |
@@ -1297,6 +1317,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.no-se | speech/guide/phrase.no-se.wav | guide | 1.0 | No sé. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.slow.wav | guide | 0.8 | No tengo agua. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.wav | guide | 1.0 | No tengo agua. |  |
+| phrase.no-tengo-monedas | speech/guide/phrase.no-tengo-monedas.slow.wav | guide | 0.8 | No tengo monedas. |  |
+| phrase.no-tengo-monedas | speech/guide/phrase.no-tengo-monedas.wav | guide | 1.0 | No tengo monedas. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.slow.wav | guide | 0.8 | Otra vez, por favor. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.wav | guide | 1.0 | Otra vez, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
@@ -1313,6 +1335,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.queremos-pan | speech/guide/phrase.queremos-pan.wav | guide | 1.0 | Queremos pan. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.wav | guide | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.slow.wav | guide | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.wav | guide | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.slow.wav | guide | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.wav | guide | 1.0 | Quiero dos panes, por favor. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.slow.wav | guide | 0.8 | Quiero harina. |  |
@@ -1491,6 +1515,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-plan-there | speech/fisher/prompt.lesson-plan-there.wav | fisher | 0.9 | ¿Qué vas a hacer allí? |  |
 | prompt.lesson-plan-we | speech/villager/prompt.lesson-plan-we.slow.wav | villager | 0.8 | ¿Qué vamos a comer? |  |
 | prompt.lesson-plan-we | speech/villager/prompt.lesson-plan-we.wav | villager | 1.0 | ¿Qué vamos a comer? |  |
+| prompt.lesson-price | speech/shopkeeper/prompt.lesson-price.slow.wav | shopkeeper | 0.8 | Tengo agua y pan. |  |
+| prompt.lesson-price | speech/shopkeeper/prompt.lesson-price.wav | shopkeeper | 1.0 | Tengo agua y pan. |  |
 | prompt.lesson-sell | speech/baker/prompt.lesson-sell.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | prompt.lesson-sell | speech/baker/prompt.lesson-sell.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | prompt.lesson-she | speech/villager/prompt.lesson-she.slow.wav | villager | 0.8 | ¿Qué quiere Luna? |  |
