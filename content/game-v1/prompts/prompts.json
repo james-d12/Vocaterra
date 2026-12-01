@@ -137,7 +137,7 @@
     "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
     "agentId": "guide",
     "slotGrammarIds": [],
-    "text": "Necesitas madera y frutas."
+    "text": "Necesitas madera, frutas y agua."
   },
   {
     "promptId": "lesson-thanks",

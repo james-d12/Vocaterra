@@ -535,6 +535,32 @@ public sealed partial class LessonRunner
             ?.Translation;
     }
 
+    /// <summary>
+    /// Whether the English under an NPC's Spanish line is withheld now (Z04b): the engaged lesson has a <c>listen</c> step with <c>holdEnglish</c> that plays this line and is
+    /// not answered yet, so the gloss would answer the quiz before it is asked. It holds for the line wherever it was said (the model step before, the repeat after «otra vez»).
+    /// </summary>
+    /// <param name="spanish">The line's text.</param>
+    public bool HoldsEnglishOf(string spanish)
+    {
+        ArgumentNullException.ThrowIfNull(spanish);
+        if (!Engaged || Active is not { } lesson)
+        {
+            return false;
+        }
+
+        var state = _states[lesson.Id];
+        var plain = PhraseSheet.Plain(spanish);
+        for (var index = state.Step; index < lesson.Steps.Count; index++)
+        {
+            if (lesson.Steps[index] is { Type: LessonStepType.Listen, HoldEnglish: true, Line: { } line } && string.Equals(PhraseSheet.Plain(line.Text), plain, StringComparison.Ordinal))
+            {
+                return index > state.Step || state.Pending is null; // the quiz itself: held until it is picked
+            }
+        }
+
+        return false;
+    }
+
     // The step in progress when it waits on a turn, the lesson is engaged and the panel is open on its NPC.
     private LessonStep? TurnStep() =>
         Engaged && Current is { WaitsOnTurn: true } step && CurrentNpc is { } npc && _session.TalkOpenOn(npc) ? step : null;

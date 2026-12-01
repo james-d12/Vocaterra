@@ -155,6 +155,7 @@ public static class LessonLevels
 /// <param name="PointPlace">For <c>do</c> (village-plan V02): a named place of the scene (<c>stall</c>) the beacon is pointed at when the step begins, or <see langword="null"/> for none; a step that waits for <c>beacon_reached</c> with that detail is done on arrival.</param>
 /// <param name="Build">For <c>repeat</c> and <c>answer</c> (Z02, the build step): while the step waits the strip shows its English and none of the phrase's Spanish; the help key, or a turn that did not work, shows it. Nothing else changes: grading, retries, fail-forward and the review spacing are as for any step.</param>
 /// <param name="NegationRetry">For <c>repeat</c> and <c>answer</c> (Z02c): the English line shown when the answer has the other negation than the phrase (the core reads <c>no</c> before the verb), or <see langword="null"/> for the step's retry line.</param>
+/// <param name="HoldEnglish">For <c>listen</c> (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line (an earlier model step's, the learner's «otra vez»), until the step is answered, so the quiz is not given away by the gloss.</param>
 /// <param name="FutureNote">For a <c>fut</c> step (V16): the English note shown after a plan said with <c>ir a</c> (<c>voy a comprar pan</c>) or in the present with a future-time word (<c>mañana compro pan</c>), which is right Spanish and is credited; it names the form the lesson practises. <see langword="null"/> for the step with no note.</param>
 public sealed record LessonStep(
     string Id,
@@ -183,7 +184,8 @@ public sealed record LessonStep(
     string? PointPlace = null,
     string? FutureNote = null,
     bool Build = false,
-    string? NegationRetry = null)
+    string? NegationRetry = null,
+    bool HoldEnglish = false)
 {
     /// <summary>The attempts a step allows when the file says nothing: one try and one retry, then the lesson moves on.</summary>
     public const int DefaultAttempts = 2;
@@ -710,6 +712,16 @@ public sealed class LessonBook
             }
         }
 
+        var holdEnglish = false;
+        if (element.TryGetProperty("holdEnglish", out var holdElement))
+        {
+            holdEnglish = holdElement.ValueKind == JsonValueKind.True;
+            if (holdElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || (holdEnglish && type != LessonStepType.Listen))
+            {
+                throw Bad(lesson, $"step '{id}' has \"holdEnglish\": it is true or false, and true goes with a listen step");
+            }
+        }
+
         var tense = Optional(element, "tense");
         if (tense is not null && (type is not (LessonStepType.Repeat or LessonStepType.Answer) || tense is not ("pres" or "pret" or TaughtVerbForm.NearFuture or TaughtVerbForm.SimpleFuture)))
         {
@@ -723,7 +735,7 @@ public sealed class LessonBook
             throw Bad(lesson, $"step '{id}' points the beacon at the noun '{point}' and at the place '{pointPlace}'; a do step points at one of them");
         }
 
-        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"));
+        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish);
     }
 
     // The candidates of a review step (X06, R07): each names a phrase, the NPC's line that asks it (its meaning is the line's own, line.<id> in the locale) and

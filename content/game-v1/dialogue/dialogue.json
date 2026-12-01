@@ -62,14 +62,14 @@
       "poolId": "guide_greet",
       "variants": [
         { "lineId": "guide_greet.1", "text": "¡Hola! Soy la guía." },
-        { "lineId": "guide_greet.2", "text": "¡Hola, amigo! ¿Qué buscas?" },
-        { "lineId": "guide_greet.3", "text": "Buenos días. ¿En qué te ayudo?" }
+        { "lineId": "guide_greet.2", "text": "¡Hola! ¿Qué tal?" },
+        { "lineId": "guide_greet.3", "text": "Hola. ¿Quieres agua?" }
       ]
     },
     "guide_greet_again": {
       "poolId": "guide_greet_again",
       "variants": [
-        { "lineId": "guide_greet_again.1", "text": "Hola otra vez. ¿Qué buscas?" },
+        { "lineId": "guide_greet_again.1", "text": "Hola otra vez. ¿Qué tal?" },
         { "lineId": "guide_greet_again.2", "text": "¡Hola! ¿Qué necesitas?" }
       ]
     },
@@ -588,12 +588,6 @@
         { "lineId": "guide.lesson.fine.1", "text": "Muy bien, gracias." }
       ]
     },
-    "guide.lesson.everyone": {
-      "poolId": "guide.lesson.everyone",
-      "variants": [
-        { "lineId": "guide.lesson.everyone.1", "text": "Aquí todos hablamos español, y tú también vas a hablar español." }
-      ]
-    },
     "guide.lesson.bye": {
       "poolId": "guide.lesson.bye",
       "variants": [
@@ -624,10 +618,16 @@
         { "lineId": "guide.lesson.want_wood.1", "text": "¿Quieres madera?" }
       ]
     },
-    "guide.lesson.tengo_agua": {
-      "poolId": "guide.lesson.tengo_agua",
+    "guide.lesson.tengo_madera": {
+      "poolId": "guide.lesson.tengo_madera",
       "variants": [
-        { "lineId": "guide.lesson.tengo_agua.1", "text": "Tengo agua." }
+        { "lineId": "guide.lesson.tengo_madera.1", "text": "Tengo madera." }
+      ]
+    },
+    "guide.lesson.que_tienes": {
+      "poolId": "guide.lesson.que_tienes",
+      "variants": [
+        { "lineId": "guide.lesson.que_tienes.1", "text": "¿Qué tienes?" }
       ]
     },
     "guide.lesson.tienes_madera": {
@@ -717,7 +717,7 @@
     "guide.lesson.task": {
       "poolId": "guide.lesson.task",
       "variants": [
-        { "lineId": "guide.lesson.task.1", "text": "Necesitas madera y frutas." }
+        { "lineId": "guide.lesson.task.1", "text": "Necesitas madera, frutas y agua." }
       ]
     },
     "guide.camp.inn": {
@@ -802,6 +802,12 @@
       "poolId": "guide.lesson.shop.they",
       "variants": [
         { "lineId": "guide.lesson.shop.they.1", "text": "Ellos quieren agua." }
+      ]
+    },
+    "guide.lesson.villager.your_name": {
+      "poolId": "guide.lesson.villager.your_name",
+      "variants": [
+        { "lineId": "guide.lesson.villager.your_name.1", "text": "¡Hola! ¿Cómo te llamas?" }
       ]
     },
     "guide.lesson.villager.want": {

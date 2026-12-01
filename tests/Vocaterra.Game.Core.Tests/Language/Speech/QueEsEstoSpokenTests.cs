@@ -15,9 +15,9 @@ public sealed class QueEsEstoSpokenTests(ITestOutputHelper output)
     private static readonly (string Step, string Spoken, string Intent)[] Said =
     [
         ("q0-how", "Bien, gracias.", "state_wellbeing"),
-        ("q0-name", "Me llamo Sam.", "ask_name"),
+        ("q0-ask", "¿Qué tal?", "ask_wellbeing"),
         ("q1-ask", "¿Qué es esto?", "ask_what"),
-        ("q1-say-wood", "Es madera.", "name_object"),
+        ("q2-name-wood", "Es madera.", "name_object"),
         ("q2-name-water", "Es agua.", "name_object"),
         ("q3-dont-know", "No sé.", "dont_know"),
         ("q4-yes", "Sí, por favor.", "confirm"), // «Sí.» alone is heard as «sé» (0.89): a one-syllable word the recognizer takes for «no sé»'s; the typed «Sí.» is the step's phrase

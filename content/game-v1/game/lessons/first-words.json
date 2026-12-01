@@ -67,9 +67,9 @@
       "line": "guide.lesson.fine.1"
     },
     {
-      "id": "h10-long",
+      "id": "h10-fast",
       "type": "model",
-      "line": "guide.lesson.everyone.1"
+      "line": "guide.lesson.task.1"
     },
     {
       "id": "h11-again",
@@ -81,28 +81,22 @@
       "id": "h12-task",
       "type": "listen",
       "line": "guide.lesson.task.1",
-      "correct": 0
+      "correct": 0,
+      "holdEnglish": true
     },
     {
-      "id": "h13-camp",
-      "type": "explain"
-    },
-    {
-      "id": "h14-introduce",
-      "type": "repeat",
-      "phrase": "hola-me-llamo-player",
-      "prompt": "lesson-my-name",
-      "build": true
-    },
-    {
-      "id": "h15-bye",
+      "id": "h13-bye",
       "type": "answer",
       "phrase": "adios",
       "prompt": "lesson-bye",
       "line": "guide.lesson.bye.1"
     },
     {
-      "id": "h16-recap",
+      "id": "h14-camp",
+      "type": "explain"
+    },
+    {
+      "id": "h15-recap",
       "type": "recap"
     }
   ]

@@ -67,7 +67,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Assert.Equal(
             [("q5-want-water", LessonStepType.Answer), ("q5-want-wood", LessonStepType.Answer), ("q5-no-thanks", LessonStepType.Answer), ("q6-what", LessonStepType.Answer)],
             first.Skip(first.ToList().FindIndex(static s => s.Id == "q5-want-water")).Take(4).Select(static s => (s.Id, s.Type)));
-        Assert.Equal(["t0-want", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-have-wood", "t4-ask", "t5-build"], second.Where(static s => s.Person is not null).Select(static s => s.Id));
+        Assert.Equal(["t0-want", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t3-need", "t3-have-wood", "t3-build", "t4-ask"], second.Where(static s => s.Person is not null).Select(static s => s.Id));
         Assert.Equal("q7-recap", first[^1].Id); // each class ends with its recap
         Assert.Equal("t6-recap", second[^1].Id);
     }
@@ -89,12 +89,12 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.Equal(
             [
-                "Sí, quiero agua", "Sí, quiero madera, por favor", "Quiero agua, por favor", "Quiero madera, por favor", "Sí, tengo madera", "No tengo agua", "Tengo madera", "Tengo madera y fruta",
-                "Tengo madera y fruta, pero no tengo agua", "Necesito agua", "Tengo madera", "¿Tienes agua?", "Necesito agua, pero no tengo agua",
+                "Sí, quiero agua", "Sí, quiero madera, por favor", "Quiero agua, por favor", "Quiero madera, por favor", "Sí, tengo madera", "No tengo agua", "Tengo madera y fruta",
+                "Tengo madera y fruta, pero no tengo agua", "Necesito agua", "Tengo madera", "Necesito agua, pero no tengo agua", "¿Tienes agua?",
             ],
             verbs.Select(static d => d.Sent));
         Assert.Equal(
-            ["state_want", "state_want", "state_want", "state_want", "state_have", "state_have", "state_have", "state_have", "state_have", "state_want", "state_have", "state_have", "state_want"],
+            ["state_want", "state_want", "state_want", "state_want", "state_have", "state_have", "state_have", "state_have", "state_want", "state_have", "state_want", "state_have"],
             verbs.Select(static d => d.Turn!.Intent));
         Assert.All(verbs, static d =>
         {
@@ -169,7 +169,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var session = SessionTwoAtVillager();
         Assert.True(session.Lessons.Engaged);
-        Assert.Equal("p1-intro", session.Lessons.Current!.Id);
+        Assert.Equal("p1-intro", session.Lessons.Current!.Id); // the name question (p0-hello, Z04b) is a review step: nothing is due in a new game
         var done = new List<LessonDriver.Done>();
 
         while (session.Lessons.Current is { } step && step.Id != "p2-walk")

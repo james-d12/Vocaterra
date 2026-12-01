@@ -20,8 +20,7 @@ public sealed class HolaSpokenTests(ITestOutputHelper output)
         ("h7-how", "Bien, gracias.", "state_wellbeing"),
         ("h8-ask-how", "¿Qué tal?", "ask_wellbeing"),
         ("h11-again", "Otra vez, por favor.", "ask_repeat"),
-        ("h14-introduce", "Hola, me llamo Sam.", "ask_name"),
-        ("h15-bye", "Adiós.", "farewell"),
+        ("h13-bye", "Adiós.", "farewell"),
     ];
 
     [ModelFact(needsKokoro: true)]

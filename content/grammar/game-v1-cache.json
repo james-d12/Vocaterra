@@ -79,6 +79,25 @@
       "matches": []
     },
     {
+      "key": "014ba8826e152d4e65fc57fa8586b7b3a6d41a9104b26ff2f8f3ce498254d033",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es un fruta",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 3,
+          "length": 8,
+          "replacements": [
+            "una fruta",
+            "unas frutas",
+            "un fruto"
+          ]
+        }
+      ]
+    },
+    {
       "key": "0158af74bb86abe80c156bbf7c53af6d03815c366f80aae8f738cb39129aa389",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy tengo que ir al río",
@@ -545,12 +564,6 @@
       "key": "0aea5cb1df49d10c213448b5e7f1878350862ae506e7d15c2342be6bea237d4e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero dos panes por favor",
-      "matches": []
-    },
-    {
-      "key": "0aefcd5921f04de49ded43495c92e014823550947d777a3549b767d3ff388527",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo agua.",
       "matches": []
     },
     {
@@ -1178,6 +1191,12 @@
       "matches": []
     },
     {
+      "key": "17a0f9a2b131fce2000b66477b2c134d7dd47087fccab6a4eb8d645421284d43",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué tienes?",
+      "matches": []
+    },
+    {
       "key": "17b3db03ccdb791eee6081a67bc7f8d00c39a25d368b0aa289770c66ba75513b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada sale de las espadas.",
@@ -1329,6 +1348,12 @@
       "key": "199a85e5bd8772a32f06492f38b19ea7d7f71a84df4de6c2b8aee412080fc97c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien, gracias. ¿Y tú?",
+      "matches": []
+    },
+    {
+      "key": "19c320b53ea43b79f066164ca80c131e185733ff2593510c7961922043a0e689",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola otra vez. ¿Qué tal?",
       "matches": []
     },
     {
@@ -4935,12 +4960,6 @@
       "matches": []
     },
     {
-      "key": "5e9b6a2a825ac9ac3b17769c9cf1d3a8bf317baa9d415f3af7d9e1b6b59e8430",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Aquí todos hablamos español, y tú también vas a hablar español.",
-      "matches": []
-    },
-    {
       "key": "5e9c183b47c9bbf5853f907e19637ce45ee0a592bd4b17db1552f641d0c451d8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace frío.",
@@ -5778,12 +5797,6 @@
       "matches": []
     },
     {
-      "key": "6c69449e700c66caf21c0769a963b2a05656ec8e04b4299a2fbbac34bd7430fb",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Necesitas madera y frutas.",
-      "matches": []
-    },
-    {
       "key": "6c935fc1d29fdf234d2b45b96e3c578163e40385e113cde2e0877a0d832ec975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué es esto?",
@@ -6007,6 +6020,12 @@
       "key": "713436c9773a0cc84899fb0f6d00a54ff3539573a59ddcd9a0c3254a6308cde3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te vendo tres bloques de madera",
+      "matches": []
+    },
+    {
+      "key": "71674b8e61dedf47115a2fbcc972a015d4c0d63223ee0bed24d18f38ee5ca7af",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Cómo te llamas?",
       "matches": []
     },
     {
@@ -8456,12 +8475,6 @@
       "matches": []
     },
     {
-      "key": "9e42337554bec578d3c2fbb77632262fd582f436adf05b1b5557dac4f3f1958d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Buenos días. ¿En qué te ayudo?",
-      "matches": []
-    },
-    {
       "key": "9e709aadb302b94b02019ee2018585cc3c0b895ee26b002417473010db33c022",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Después voy a comprar pan",
@@ -9350,6 +9363,12 @@
       "key": "ae571b6eba2e19bc5c3424654adf2cedd903474d356a78524f863283ade15568",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a comer fruta",
+      "matches": []
+    },
+    {
+      "key": "aeb828399230ebf8780b889c5917afec06b0e7fbfed052d9b13603bb01bfb336",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesitas madera, frutas y agua.",
       "matches": []
     },
     {
@@ -10243,6 +10262,12 @@
       ]
     },
     {
+      "key": "c01b05713041565bd5cf0ef98724435504af0ccee48543ec8bd4eb8b8eb114b3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Qué tal?",
+      "matches": []
+    },
+    {
       "key": "c06aa733f97832afe7f1d68489719bacecbd059e51af7c73e887f25a0bcb5a63",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan mañana",
@@ -10512,6 +10537,12 @@
       "matches": []
     },
     {
+      "key": "c715e8e8e03499657efa952d064f60a5e2626d4a3d7ac599db2153ed4fec68f2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola. ¿Quieres agua?",
+      "matches": []
+    },
+    {
       "key": "c71aa6f5a6b276db76db98846904dbb51d2dd629615a3b16b181889194247ce0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien, ¿y tú?",
@@ -10539,12 +10570,6 @@
       "key": "c76d6bbb8d8ddb42fe8a3355a3852e6f1906ad799b34b1b25b42d3ebfec24311",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es más barata que el pan",
-      "matches": []
-    },
-    {
-      "key": "c77bd230add3597a2b42d2da451ea768a3581367a71d3873215ee5d307c12e2c",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola, amigo! ¿Qué buscas?",
       "matches": []
     },
     {
@@ -12645,12 +12670,6 @@
       "key": "ee2f1eec79a6b468e0b6a8375f39f98340164ed3a12c91786767a89922528e25",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí tienes las frutas",
-      "matches": []
-    },
-    {
-      "key": "ee3f52c17fc70a0438caf8ec807119be069b018364eb73eb75f63cfa72e84b42",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hola otra vez. ¿Qué buscas?",
       "matches": []
     },
     {

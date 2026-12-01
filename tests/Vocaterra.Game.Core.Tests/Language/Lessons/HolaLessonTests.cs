@@ -8,16 +8,17 @@ using Vocaterra.Game.Core.Tests.TestSupport;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// Lesson 1, «Hola» (Z03, D-game-38): the shipped <c>first-words</c> through the real core, step by step: the sixteen steps, the name step that credits <c>me llamo</c> with any name and with none, the person retry
-/// for «¿cómo te llamas?», the joined step «Hola, me llamo …», the two build steps, «otra vez, por favor» repeating the longer line before it, and the player's name filled into the help and the recap.
+/// Lesson 1, «Hola» (Z03, D-game-38; Z04b): the shipped <c>first-words</c> through the real core, step by step: the fifteen steps, the name step that credits <c>me llamo</c> with any name and with none (and is the
+/// only time the lesson asks it), the person retry for «¿cómo te llamas?», the build step «¿Qué tal?», Luna's camp-task line said fast, «otra vez, por favor» repeating it, its quiz with the English withheld until
+/// it is answered, the goodbye before the camp controls, and the player's name filled into the help and the recap.
 /// </summary>
 public sealed class HolaLessonTests
 {
-    private const string LongLine = "Aquí todos hablamos español, y tú también vas a hablar español.";
+    private const string TaskLine = "Necesitas madera, frutas y agua.";
 
     private static readonly string[] StepIds =
     [
-        "h1-welcome", "h2-hello", "h3-say-hello", "h4-her-name", "h5-your-name", "h6-nice", "h7-how", "h8-ask-how", "h9-fine", "h10-long", "h11-again", "h12-task", "h13-camp", "h14-introduce", "h15-bye", "h16-recap",
+        "h1-welcome", "h2-hello", "h3-say-hello", "h4-her-name", "h5-your-name", "h6-nice", "h7-how", "h8-ask-how", "h9-fine", "h10-fast", "h11-again", "h12-task", "h13-bye", "h14-camp", "h15-recap",
     ];
 
     private static VoxelSession AtGuide(string player)
@@ -43,14 +44,14 @@ public sealed class HolaLessonTests
     }
 
     [Fact]
-    public void TheLessonIsSixteenStepsInTheOrderOfThePlanAndTheLearnerSpeaksInSeven()
+    public void TheLessonIsFifteenStepsInTheOrderOfThePlanAndTheLearnerSpeaksInSix()
     {
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-words")!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.True(lesson.AutoStart);
-        Assert.Equal(7, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
-        Assert.Equal(["h8-ask-how", "h14-introduce"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
+        Assert.Equal(6, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
+        Assert.Equal(["h8-ask-how"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal("1sg", lesson.Steps.Single(static s => s.Id == "h5-your-name").Person);
     }
 
@@ -64,7 +65,7 @@ public sealed class HolaLessonTests
         Assert.Equal(StepIds, steps.Select(static s => s.Id));
         Assert.All(steps, static s => Assert.Equal(StepOutcome.Done, s.Outcome));
         Assert.Equal("Me llamo Ana", steps.Single(static s => s.Id == "h5-your-name").Sent); // the phrase's Spanish with the name filled in
-        Assert.Equal("Hola, me llamo Ana", steps.Single(static s => s.Id == "h14-introduce").Sent);
+        Assert.Equal(["Hola", "Me llamo Ana", "Bien, gracias", "¿Qué tal?", "Otra vez, por favor", "Adiós"], steps.Where(static s => s.Sent is not null).Select(static s => s.Sent)); // the name is said once (Z04b)
     }
 
     // ---- The name step.
@@ -112,43 +113,14 @@ public sealed class HolaLessonTests
         Assert.Equal("Say: Me llamo Siobhán. It means my name is Siobhán. Any name is fine.", session.Lessons.View!.Hint);
     }
 
-    // ---- The joined step.
-
-    [Theory]
-    [InlineData("hola me llamo ana")]
-    [InlineData("hola, me llamo siobhan")]
-    [InlineData("hola me llamo")]
-    [InlineData("hola me llamo [unk]")] // the name lost to the recognizer
-    public void TheJoinedStepCreditsAGreetingThenMeLlamo(string said)
-    {
-        var session = AtStep("h14-introduce");
-
-        var turn = session.Say(said);
-
-        Assert.Equal("ask_name", turn.Intent); // read through Greeting.Rest: the words after the greeting answer
-        Assert.Contains(("h14-introduce", StepOutcome.Done), session.Lessons.OutcomesOf("first-words").Select(static o => (o.StepId, o.Outcome)));
-        Assert.Equal("h15-bye", session.Lessons.Current!.Id);
-    }
-
-    [Fact]
-    public void ABareHolaAtTheJoinedStepGetsTheRetry()
-    {
-        var session = AtStep("h14-introduce");
-
-        var turn = session.Say("hola");
-
-        Assert.Equal("greet", turn.Intent);
-        Assert.Equal("h14-introduce", session.Lessons.Current!.Id);
-        Assert.Equal("Not quite. Say hello, and then your name: hola, me llamo, and your name.", session.Lessons.View!.Hint);
-    }
-
     // ---- The build steps.
 
-    [Theory]
-    [InlineData("h8-ask-how", "Now ask her how she is, with the words she used.", "¿Qué tal?")]
-    [InlineData("h14-introduce", "In the village people will want to meet you. Say hello and your name in one go.", "Hola, me llamo Ana.")]
-    public void ABuildStepShowsOnlyTheEnglishCueUntilHelp(string stepId, string english, string spanish)
+    [Fact]
+    public void ABuildStepShowsOnlyTheEnglishCueUntilHelp()
     {
+        const string stepId = "h8-ask-how";
+        const string english = "Now ask her how she is, with the words she used.";
+        const string spanish = "¿Qué tal?";
         var session = AtStep(stepId);
 
         var view = session.Lessons.View!;
@@ -162,9 +134,10 @@ public sealed class HolaLessonTests
     }
 
     [Fact]
-    public void TheAskBackBuildStepIsDoneByQueTalAndByComoEstas()
+    public void TheAskBackBuildStepIsDoneByQueTalByComoEstasAndByAndYouToo()
     {
-        foreach (var said in new[] { "qué tal", "cómo estás" })
+        // «¿Y tú?» is what a speaker says back (Z04b): the core reads it as ask_wellbeing at this prompt, and so the longer «bien gracias y tú».
+        foreach (var said in new[] { "qué tal", "cómo estás", "y tú", "¿y tú?" })
         {
             var session = AtStep("h8-ask-how");
 
@@ -192,7 +165,7 @@ public sealed class HolaLessonTests
     // ---- Otra vez.
 
     [Fact]
-    public void OtraVezAtStepElevenMakesLunaSayTheLongLineOfStepTenAgain()
+    public void OtraVezAtStepElevenMakesLunaSayTheCampTaskOfStepTenAgain()
     {
         var session = AtGuide("Ana");
         LessonDriver.Done again = null!;
@@ -208,7 +181,7 @@ public sealed class HolaLessonTests
 
         Assert.Equal("Otra vez, por favor", again.Sent);
         Assert.Equal("ask_repeat", again.Turn!.Intent);
-        Assert.Equal([LongLine], again.Shown);
+        Assert.Equal([TaskLine], again.Shown);
         Assert.Contains(GuideEvents.Repeat, again.Turn.HostEvents);
         Assert.Equal(StepOutcome.Done, again.Outcome);
         Assert.Equal("h12-task", session.Lessons.Current!.Id);
@@ -219,13 +192,13 @@ public sealed class HolaLessonTests
     {
         foreach (var said in new[] { "adiós", "hasta luego" })
         {
-            var session = AtStep("h15-bye");
+            var session = AtStep("h13-bye");
             Assert.Equal("¡Hasta luego!", session.Lessons.Current!.Line!.Text);
 
             var turn = session.Say(said);
 
             Assert.Equal("farewell", turn.Intent);
-            Assert.Equal("h16-recap", session.Lessons.Current!.Id);
+            Assert.Equal("h14-camp", session.Lessons.Current!.Id); // the controls are the last thing read before play
         }
     }
 
@@ -234,14 +207,75 @@ public sealed class HolaLessonTests
     [Fact]
     public void ThePlayersNameFillsTheRecapAndTheSummary()
     {
-        var session = AtStep("h16-recap", "Siobhán");
+        var session = AtStep("h15-recap", "Siobhán");
 
         var view = session.Lessons.View!;
 
         Assert.StartsWith("Well done, Siobhán.", view.English, StringComparison.Ordinal);
         Assert.Contains("Me llamo Siobhán. = My name is Siobhán.", view.RecapLines);
-        Assert.Contains("Hola, me llamo Siobhán. = Hello, my name is Siobhán.", view.RecapLines);
+        Assert.DoesNotContain(view.RecapLines, static l => l.StartsWith("Hola, me llamo", StringComparison.Ordinal)); // the second «Me llamo» is cut (Z04b)
         Assert.Contains("Hola. = Hello.", view.RecapLines);
         Assert.Contains("Adiós. = Goodbye.", view.RecapLines);
+    }
+
+    // ---- Luna's camp task (Z04b).
+
+    [Fact]
+    public void LunaTellsTheCampTaskAtNormalSpeedAndTheQuizOffersItsMeaningAmongThreeThatDoNotNameWhatTheCampNeeds()
+    {
+        var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-words")!;
+        var fast = lesson.Steps.Single(static s => s.Id == "h10-fast");
+        var quiz = lesson.Steps.Single(static s => s.Id == "h12-task");
+
+        Assert.Equal((LessonStepType.Model, TaskLine), (fast.Type, fast.Line!.Text));
+        Assert.Equal((LessonStepType.Listen, TaskLine), (quiz.Type, quiz.Line!.Text)); // the same line, its third play
+        Assert.Equal(0, quiz.Correct);
+        Assert.Equal("Wood, fruit and water.", quiz.Options[0]);
+        Assert.True(quiz.HoldEnglish);
+
+        // The camp's list (objectives/camp.json: wood, fruit, a torch, water): no wrong option names any of it, and the right one names the three nouns the line says.
+        string[] campList = ["wood", "fruit", "frutas", "torch", "water", "bottle"];
+        Assert.All(quiz.Options.Skip(1), option => Assert.DoesNotContain(campList, word => option.Contains(word, StringComparison.OrdinalIgnoreCase)));
+        Assert.All(new[] { "madera", "frutas", "agua" }, noun => Assert.Contains(noun, TaskLine, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TheCampTaskLineSaysThreeOfTheFourThingsOnTheCampList()
+    {
+        // The checklist (objectives/camp.json) is madera, frutas, antorcha and agua: the line names the three raw things; the torch is made from the wood at the bench (the controls text).
+        var labels = TestGame.Data.Objectives.Find("camp")!.Steps.Select(static s => s.Label).ToList();
+
+        Assert.Equal(["madera", "frutas", "antorcha", "agua"], labels);
+        Assert.All(labels.Where(static l => l != "antorcha"), label => Assert.Contains(label, TaskLine, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TheEnglishOfTheCampTaskIsNotShownUntilTheQuizIsAnswered()
+    {
+        // The gloss under Luna's line would answer the quiz before it is asked: it waits for the pick (listen step, holdEnglish).
+        var session = AtStep("h10-fast");
+        Assert.Null(session.SupportForNpcLine("guide", TaskLine)); // she speaks fast: nothing to read yet
+        Assert.True(session.Lessons.Continue());
+
+        Assert.Equal("h11-again", session.Lessons.Current!.Id);
+        _ = session.Say("otra vez por favor"); // her repeat of the line is held too
+        Assert.Equal("h12-task", session.Lessons.Current!.Id);
+        Assert.Null(session.SupportForNpcLine("guide", TaskLine));
+
+        Assert.True(session.Lessons.Pick(1)); // a wrong pick: still held
+        Assert.Null(session.SupportForNpcLine("guide", TaskLine));
+        Assert.True(session.Lessons.Pick(0));
+
+        Assert.Equal("You need wood, fruit and water.", session.SupportForNpcLine("guide", TaskLine)); // answered: the gloss appears
+    }
+
+    [Fact]
+    public void TheLessonEndsOnTheGoodbyeThenTheControlsThenTheRecapAndSaysTheNameOnce()
+    {
+        var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-words")!;
+
+        Assert.Equal(["h13-bye", "h14-camp", "h15-recap"], lesson.Steps.Skip(12).Select(static s => s.Id));
+        Assert.Equal(["h5-your-name"], lesson.Steps.Where(static s => s.Phrase is "me-llamo-player" or "hola-me-llamo-player").Select(static s => s.Id));
+        Assert.Equal(["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "adios"], lesson.TaughtPhrases);
     }
 }

@@ -400,24 +400,52 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
         Assert.Equal(["necesito-pan", "queremos-pan", "tengo-botella"], ayer.Steps.Single(static s => s.Id == "y0-review").Candidates!.Select(static c => c.Phrase)); // and at the stall
     }
 
-    [Fact]
-    public void TheVillagerGreetsAndTheLearnerGreetsBackWhenHolaIsDue()
+    [Theory]
+    [InlineData("Ana", "hola me llamo ana")]
+    [InlineData("Siobhán", "hola me llamo siobhan")] // a name that is not the default Sam: the player's own, said the way the recognizer writes it
+    [InlineData("Ana", "hola soy ana")]
+    [InlineData("Ana", "me llamo ana")]
+    public void TheVillagerAsksTheNameAndTheLearnerAnswersWithAGreetingAndTheirName(string player, string said)
     {
-        var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
-        Assert.True(session.Say("hola").Communicated); // hola said in session 1, at the villager
-        session.EndTalk();
-        session.Day = 2; // a new play session: hola is due
-        session.Sitting = 2;
-
-        _ = session.OpenTalkForClass("villager");
+        // Z04b: the name comes back when a new person asks it (the villager, on day 2), not when Luna asks it again; the step is the review of «Me llamo» (lesson 1's row, at its prompt).
+        var session = AtVillagerOnDayTwo(player);
 
         var step = session.Lessons.Current!;
-        Assert.Equal(("p0-hello", LessonStepType.Review, "hola", "Hola."), (step.Id, step.Type, step.Phrase, step.Line!.Text));
-        Assert.True(session.Say("Hola").Communicated);
+        Assert.Equal(("p0-hello", LessonStepType.Review, "me-llamo-player", "¡Hola! ¿Cómo te llamas?", "lesson-my-name"), (step.Id, step.Type, step.Phrase, step.Line!.Text, step.Prompt));
+
+        var turn = session.Say(said);
+
+        Assert.Equal("ask_name", turn.Intent);
         Assert.Equal("p1-intro", session.Lessons.Current!.Id);
-        Assert.Equal("hola, lesson", session.Events.OfType<WorldEvent>().Single(static e => e.Name == WorldEvents.ReviewAnswered).Detail);
+        Assert.Equal("me-llamo-player, lesson", session.Events.OfType<WorldEvent>().Single(static e => e.Name == WorldEvents.ReviewAnswered).Detail);
+    }
+
+    [Fact]
+    public void TheVillagersNameQuestionIsSkippedWhenTheNameWasNeverSaidInLessonOne()
+    {
+        var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // the classes counted done, not played: «Me llamo» is not due
+        session.Day = 2;
+        session.Sitting = 2;
+        Stage.TeleportToNpc(session, "villager");
+
+        _ = session.OpenTalkForClass("villager");
+
+        Assert.Equal("p1-intro", session.Lessons.Current!.Id);
+    }
+
+    // Lesson 1 played for real with the player's name, the others counted, then the villager on the second day.
+    private static VoxelSession AtVillagerOnDayTwo(string player)
+    {
+        var session = HolaLessonTests.AtStep("h15-recap", player);
+        Assert.True(session.Lessons.Continue());
+        session.EndTalk();
+        Stage.CountLunasClassesDone(session);
+        session.Day = 2; // a new play session: «Me llamo» is due
+        session.Sitting = 2;
+        Stage.TeleportToNpc(session, "villager");
+        _ = session.OpenTalkForClass("villager");
+        Assert.Equal("personas", session.Lessons.Active?.Id);
+        return session;
     }
 }
