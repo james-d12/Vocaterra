@@ -879,6 +879,12 @@ public sealed partial class LessonRunner
             return ($"wrong tense: said {saidTense}, expected {tense}", step.TenseRetry);
         }
 
+        // Z06b (G3): the spine verb. The finite verb's lemma is the core's reading («voy a buscar» reads ir, «puedo buscar» reads poder).
+        if (step.Lemma is { } lemma && WrongLemma(turn, lemma) is { } saidLemma)
+        {
+            return ($"wrong verb: said {saidLemma}, expected {lemma}", step.LemmaRetry);
+        }
+
         // Z02c: the line with the other negation than the phrase («tengo agua» for «no tengo agua»). The phrase's own reading at the step's prompt is the reference.
         if (step.Phrase is { } phrase && !NegationAgrees(turn, phrase, step.Prompt ?? turn.Prompt))
         {
@@ -961,7 +967,7 @@ public sealed partial class LessonRunner
         var step = lesson.Steps[state.Step];
         // The step's trigger (C06): its event, and the NPC (S26: the walk from the villager to the stall ignores another NPC's panel) and the exact detail
         // when it names them.
-        if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || !trigger.Matches(world))
+        if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || (!trigger.Matches(world) && !(step.AlsoOn?.Any(also => also.Matches(world)) ?? false)))
         {
             return;
         }
@@ -1212,6 +1218,19 @@ public sealed partial class LessonRunner
             .Select(static w => w.Person![0] + (w.Number![0] is 'p' or 'P' ? "pl" : "sg"))
             .ToList();
         return verbs.Count == 0 || verbs.Contains(wanted, StringComparer.Ordinal) ? null : verbs[0];
+    }
+
+    // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null. A line with no finite verb (or none with a lemma)
+    // is not judged; with several verbs one with the expected lemma is enough.
+    private string? WrongLemma(GuideTurn turn, string wanted)
+    {
+        if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal)) || turn.Words is not { } words)
+        {
+            return null;
+        }
+
+        var lemmas = FiniteVerbs(words).Where(static w => !string.IsNullOrEmpty(w.Lemma)).Select(static w => w.Lemma!).ToList();
+        return lemmas.Count == 0 || lemmas.Contains(wanted, StringComparer.OrdinalIgnoreCase) ? null : lemmas[0];
     }
 
     // The finite verbs of an answer: those with a person and a number that are not infinitives. A verb inside a time word is not the answer's (V16: the viene of la
