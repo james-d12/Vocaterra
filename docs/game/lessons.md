@@ -14,9 +14,18 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
   the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `lesson-my-name` (`ask_name`, `greet`), `lesson-wellbeing`
   (`state_wellbeing`, `ask_wellbeing`) and `lesson-bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide-open` and `guide-review` allow `ask_name`).
-  **Luna's first class**, the lesson `first-class` (`after: first-words`, `autoStart: false`), follows; Z04 rebuilds it as «¿Qué es esto?» and adds a second class,
-  `tengo-y-necesito`, before `personas`. Until Z04 lands, yes and no, «¿Qué es esto?», «No sé» and «Más despacio» are taught by no lesson; their rows, lines and recordings stay in
-  the bundle. The camp objectives are unchanged.
+  The camp objectives are unchanged.
+- **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
+  warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
+  «No sé» of a fruit not met yet; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
+  gracias.», «Quiero agua, por favor.»). Six steps are build steps. Her second class, «Tengo y necesito» (`tengo-y-necesito`, `after: first-class`), has 18 steps in units `t0` to
+  `t6`: a warm-up («Es madera.», «Quiero madera, por favor.»), «Sí, tengo madera.», «No tengo agua.» (no before the verb), a chain of three build steps («Tengo madera.», «… y
+  fruta.», «…, pero no tengo agua.»), «Necesito agua.», the polite no and «Tengo madera.» as two steps (the core reads «no gracias tengo madera» as `deny` alone), «¿Tienes agua?»
+  asked of Luna (`person: "2sg"`), her longer line «No, no tengo agua. Hay agua en el pueblo.» said again slowly on «Más despacio, por favor», a listen step on where the water
+  is, «Necesito agua, pero no tengo agua.», and «Gracias» when she gives a fruit. `personas` follows both (`after: tengo-y-necesito`; `tengo-y-necesito` is in `requiredLessons`).
+  A step with the wrong negation gets the step's `negationRetry`, the wrong person its `personRetry`. Metrics: lesson 2 has 8 new items and 32% reuse; lesson 3 has 7 new items and
+  58% reuse. The prompt `lesson-name-it` (`name_object`, `dont_know`) is new; `state_have` and `state_want` in `intents/intents.json` take an optional leading «sí» or «no» and
+  an «y …» or «pero no tengo …» tail.
 - **Every other lesson is a class.** Nothing starts a class by itself. When the player talks to a teacher with a class open, the teacher adds one line, the offer
   (`guide.lesson.<npc>.offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
   walking away cost nothing: the offer is dropped, the NPC's prompt is where it was, and the teacher does not ask again that day. Any other line withdraws the offer, so a later «sí» is

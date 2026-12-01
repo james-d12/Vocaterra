@@ -339,7 +339,7 @@ Not planned: written at V09 after phase B of the village plan and checked at V24
   step.
 - **Testers who know A1.** The four lessons are `a2` and build on sessions 1 to 6 (numbers, prices, the three times, the people and their names). Recruit
   testers who have A1 Spanish, or have them play sessions 4 to 6 first.
-- **The battery.** A battery asks 64 items in session 7 and 88 in session 10 (section 4, step 3): about 14 and 20 minutes at the pilot's pace (36 items in
+- **The battery.** A battery asks 68 items in session 7 and 92 in session 10 (section 4, step 3): about 14 and 20 minutes at the pilot's pace (36 items in
   about 8). That is too long beside the lessons. The 32 items of phase B (eight a lesson, by `lesson` in `game/checks.json`) need a battery of their own, or a
   smaller fixed core than `coreSessions: 3`, decided before the bundle is frozen.
 - **The time.** A lesson takes about 6 to 10 minutes (the milestones' estimates: session 7 and 8 about 7 to 9, session 9 about 6 to 7, session 10 about 9 to

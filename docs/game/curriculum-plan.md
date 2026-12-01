@@ -217,6 +217,12 @@ pero, necesito, más despacio (seven items).
 The verbs lists name the forms the player says: lesson 2 querer 1sg; lesson 3 tener 1sg and 2sg (the 2sg asked by the player) and
 necesitar 1sg, so the book shows them.
 
+Built by Z04 (`820d5665`, 2026-12-01) as above, with three changes: step 5's «No, gracias. Tengo madera» is two steps (the core reads
+«no gracias tengo madera» as `deny` alone); «¿Tienes agua?» is read as `state_have` with `person: "2sg"` (the core has no question
+intent for it); and a last step, Luna's «Toma una fruta.» → «Gracias», teaches the thank-you the village lessons review. Lesson 3 has
+18 steps. Metrics: lesson 2, 18 steps, 14 spoken (78%), 8 new items, 32% reuse, 6 build steps; lesson 3, 18 steps, 14 spoken (78%),
+7 new items, 58% reuse, 3 spine verbs, 8 build steps.
+
 ### 3.7 Phase 2: the village (outline; Z06 specifies it)
 
 The village lessons keep their NPCs, places and orders; their content and order change to follow the spine. Proposed:
@@ -268,7 +274,7 @@ or NPC still uses them; rows nothing uses are removed with their speech.
 | Z01b | **Core (M103): negation in the verdict.** Found by Z01: the core ignores `no`, so a lesson cannot tell «Tengo agua» from «No tengo agua». The verdict says whether the main clause is negated; the spoken ambiguity («No, tengo madera») is read as negated and documented | Z01 | M | Sonnet 5.5 high | done 2026-11-30 (`b62f9724`) |
 | Z02c | **Game: negation in a lesson step.** A step credits a line only when its negation matches the phrase's (read by the core from the phrase's own Spanish) | Z01b | S | Haiku 5.5 | done 2026-11-30 (`bdbca427`) |
 | Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | done 2026-12-01 (`960a2267`) |
-| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | running |
+| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | done 2026-12-01 (`820d5665`) |
 | Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | done 2026-11-30 (`c3266015`) |
 | Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | | orchestrator | planned |
 | Z07+ | **Content: one village lesson per milestone**, as Z06 specifies, and the core milestones it schedules | Z06 | | | planned |
@@ -306,3 +312,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | 2026-11-30 | Z02b gated and merged (`6a40754b`, 14,668 passed; its first gate failed on format and was re-run after the fix): the name to the recognizer, Z05's build column live. Z01b gated and merged (`b62f9724`, 14,772 passed): `Verdict.Negated` and `ClauseNegation`; a typed comma after a leading `no` makes it an answer. Z02c launched. |
 | 2026-11-30 | Z02c gated and merged (`bdbca427`, 14,788 passed): a step compares the line's negation with its phrase's (`negationRetry`). Z04 waits only for Z03. |
 | 2026-12-01 | Z03 gated and merged (`960a2267`, 14,834 passed): lesson 1, «Hola», 16 steps, 8 new items; `numeros-y-pan` lost its `n8-no` review until a lesson teaches «no» again. Lessons 2 and 3 re-cut to the budget (3.2, 3.5, 3.6). Z04 launched in its own worktree cut from `feature/lessons` at the record commit. |
+| 2026-12-01 | Z04 gated and merged (`820d5665`, 14,969 passed): Luna's two classes, «¿Qué es esto?» (18 steps) and «Tengo y necesito» (18 steps), `personas` after them, the check battery 36 items. The first report swapped two village reviews of «Gracias» for «Bien, gracias»; sent back, lesson 3 now teaches «Gracias» and the reviews are as they were. Phase 1 of the series is done; Z06 (phase 2 with the owner) is next. |
