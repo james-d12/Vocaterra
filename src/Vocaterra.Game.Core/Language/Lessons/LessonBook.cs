@@ -153,7 +153,7 @@ public static class LessonLevels
 /// <param name="PresentNote">For an <c>ir-a</c> step (S27): the English note shown after a plan said in the present (<c>mañana voy al río</c>) or in the simple future (<c>compraré pan</c>, V16), which is right Spanish and is credited; it names the form the lesson practises. <see langword="null"/> for the step with no note.</param>
 /// <param name="Candidates">For <c>review</c> (X06, R07): the phrases the step may ask; <see cref="Line"/>, <see cref="Translation"/>, <see cref="Phrase"/> and <see cref="Prompt"/> are those of the first. At run time the runner asks the most overdue of those that are due.</param>
 /// <param name="PointWhile">For a step with a <c>pointPlace</c> (Z06d): the objective step (<c>camp.water</c>, objective id and step id) that must still be open for the beacon to be pointed, or <see langword="null"/> to point always: the arrow to the water goes only while the water is wanted.</param>
-/// <param name="PointPlace">For <c>do</c> and <c>model</c> (village-plan V02, Z06d): a named place of the scene (<c>stall</c>) the beacon is pointed at when the step begins, or <see langword="null"/> for none; a step that waits for <c>beacon_reached</c> with that detail is done on arrival.</param>
+/// <param name="PointPlace">For <c>do</c>, <c>model</c> and <c>explain</c> (village-plan V02, Z06d): a named place of the scene (<c>stall</c>) the beacon is pointed at when the step begins, or <see langword="null"/> for none; a step that waits for <c>beacon_reached</c> with that detail is done on arrival.</param>
 /// <param name="Build">For <c>repeat</c> and <c>answer</c> (Z02, the build step): while the step waits the strip shows its English and none of the phrase's Spanish; the help key, or a turn that did not work, shows it. Nothing else changes: grading, retries, fail-forward and the review spacing are as for any step.</param>
 /// <param name="NegationRetry">For <c>repeat</c> and <c>answer</c> (Z02c): the English line shown when the answer has the other negation than the phrase (the core reads <c>no</c> before the verb), or <see langword="null"/> for the step's retry line.</param>
 /// <param name="HoldEnglish">For <c>listen</c> (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line (an earlier model step's, the learner's «otra vez»), until the step is answered, so the quiz is not given away by the gloss.</param>
@@ -336,7 +336,7 @@ public sealed record LessonDefinition(
 /// <item><c>listen</c>: <c>line</c> and <c>correct</c> (the index of the right one of the locale's two to four options).</item>
 /// <item><c>repeat</c>: <c>phrase</c> (a row the learner says) and optionally <c>prompt</c> (default: the row's).</item>
 /// <item><c>answer</c>: <c>phrase</c>, <c>line</c> and optionally <c>prompt</c>.</item>
-/// <item><c>do</c>: <c>trigger</c> (C06: <c>{ "event", "npc"?, "detail"? }</c>, a world event with the NPC and the exact detail it must have) and optionally <c>point</c> (a noun the beacon goes to when the step begins) or <c>pointPlace</c> (a named place of the scene, village-plan V02; the validator checks it against the scene). A <c>model</c> step may carry <c>pointPlace</c> too (Z06d), with <c>pointWhile</c>, an objective step (<c>camp.water</c>) that must be open for the arrow to be set.</item>
+/// <item><c>do</c>: <c>trigger</c> (C06: <c>{ "event", "npc"?, "detail"? }</c>, a world event with the NPC and the exact detail it must have) and optionally <c>point</c> (a noun the beacon goes to when the step begins) or <c>pointPlace</c> (a named place of the scene, village-plan V02; the validator checks it against the scene). A <c>model</c> or <c>explain</c> step may carry <c>pointPlace</c> too (Z06d), with <c>pointWhile</c>, an objective step (<c>camp.water</c>) that must be open for the arrow to be set.</item>
 /// <item><c>recap</c>: optionally <c>phrases</c> (default: every phrase the lesson teaches).</item>
 /// <item><c>review</c> (X06, R07): <c>candidates</c>, a non-empty list of <c>{ phrase, line, prompt? }</c> naming phrases an earlier lesson of the file teaches and the existing line of the step's NPC that asks each (its meaning is the line's, <c>line.&lt;id&gt;</c> in the locale). At run time the most overdue candidate that is due is asked as an answer step (the help of the phrase's own rung); when none is due the step is skipped.</item>
 /// </list>
@@ -763,7 +763,7 @@ public sealed class LessonBook
         }
 
         var point = type == LessonStepType.Do ? Optional(element, "point") : null;
-        var pointPlace = type is LessonStepType.Do or LessonStepType.Model ? Optional(element, "pointPlace") : null;
+        var pointPlace = type is LessonStepType.Do or LessonStepType.Model or LessonStepType.Explain ? Optional(element, "pointPlace") : null;
         var pointWhile = pointPlace is null ? null : Optional(element, "pointWhile");
         if (pointWhile is not null && pointWhile.Split('.') is not [{ Length: > 0 }, { Length: > 0 }])
         {

@@ -77,7 +77,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             output.WriteLine($"{step.Id,-14} {step.Type,-8} {step.Sent,-26} {step.Outcome,-8} {string.Join(" / ", step.Shown)}");
         }
 
-        Assert.Equal(16, steps.Count); // the introduction, «Hola» (Z03, the plan's 3.4; Z04b cut the second «Me llamo»; Z06d added Luna's «Hay agua en el pueblo.», h12b-village)
+        Assert.Equal(15, steps.Count); // the introduction, «Hola» (Z03, the plan's 3.4; Z04b cut the second «Me llamo»)
         Assert.All(steps, static s => Assert.Equal(StepOutcome.Done, s.Outcome));
         Assert.Equal(["h1-welcome", "h2-hello", "h3-say-hello", "h4-her-name"], steps.Take(4).Select(static s => s.Id));
         Assert.Equal("h15-recap", steps[^1].Id);

@@ -3,12 +3,12 @@
 {"path":"en/controls.json","sha256":"b559a691d3e0052973359f14bed53da518d08666b82f373217b323af72c0dd9c","bytes":3360},
 {"path":"en/feedback.json","sha256":"63f09f143c1f5bafa929f1032bd6cae3a6b2909d9e155b46a7b193dcab300d27","bytes":3084},
 {"path":"en/keys.json","sha256":"5ac33d786c65aa423335074d8c1ba954f44645714953a658156a6830fb35ae91","bytes":1249},
-{"path":"en/lessons.json","sha256":"e0dabc47de2059b94bd1ee4a5267c233ce76e487ff3b8a2bd7603ffcee4f5b5e","bytes":113437},
-{"path":"en/lines.json","sha256":"19b634b3eec3c5b44d6e94469ba9b56fd4431412a8df8ec8aaa6d0da61a0a6bb","bytes":43989},
+{"path":"en/lessons.json","sha256":"31fda8c9759fab0504fad8f8bccd3059e12ff9ab53a41980316a26fa25d39dbf","bytes":113322},
+{"path":"en/lines.json","sha256":"fc787066f6123daa3faf0c5cf29646550a6641440b1b927c6a84e77e62bc3808","bytes":44364},
 {"path":"en/nouns.json","sha256":"abfc2fc6cbd6c3bb7082e99c4a3a536d7b32975039d8ed7f49b31897d005b451","bytes":2045},
-{"path":"en/phrases.json","sha256":"eb616eaf7d0ff7aeb260a06281d8a8343922cf70adf8aee110e305b1cdcba396","bytes":64672},
+{"path":"en/phrases.json","sha256":"4b7e8b14738bff3efd487c6742af50fc0d8081b83ad02885ba57d3f8474e62e1","bytes":64291},
 {"path":"en/tips.json","sha256":"a34d42d994a874a47892e2ba3792d3b330356b43db2f3898d0c0df21ea8a0643","bytes":1704},
 {"path":"en/ui.json","sha256":"c0c0fa66afaa686913b06ecbbc9a8d80cf2340e08bb3145ae6a47e8fd5bc4a32","bytes":36943},
 {"path":"en/verbs.json","sha256":"f6f7f20c7f21cceb323c8c9bc92e9def0c88980ae3f8382c7a2e1f20233b4158","bytes":5034},
 {"path":"locales.json","sha256":"009b08490bd45e1514538fd17ffc2b3e222b4fdc569182220ad6278fed2fd8ff","bytes":304}
-],"bundleHash":"b78f6023a2c0b384970b2efffed7c0611ccb006195d41400088a871fc235190c"}
+],"bundleHash":"f60960a6fcd82d097c9d411fd2ab3fdf374c9ebd28beac1319990558a02656c9"}

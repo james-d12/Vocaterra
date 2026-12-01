@@ -535,7 +535,7 @@
     "line.shop_cloudy.1": "It is cloudy today.",
     "line.shop_rain.1": "It is raining today.",
     "line.shop_fair.1": "The weather is nice.",
-    "line.shop_well.1": "Fine, thank you.",
+    "line.shop_well.1": "Fine, thank you. And you?",
     "line.shop_weather.1.mucho-frio": "Yes, it is very cold.",
     "line.shop_weather.1.mucho-calor": "Yes, it is very hot.",
     "line.shop_weather.1.mucho-sol": "Yes, it is very sunny.",
@@ -688,6 +688,13 @@
     "line.villager_job.1": "I am the mayor. I work in the village.",
     "line.villager_name.1": "My name is Tomás.",
     "line.villager_again.1": "Of course. Again.",
-    "line.villager_slower.1": "Of course. More slowly."
+    "line.villager_slower.1": "Of course. More slowly.",
+    "line.shop_job.1": "I sell things in the shop.",
+    "line.shop_name.1": "My name is Pablo.",
+    "line.shop_point.1": "Look, it is over there.",
+    "line.shop_point.2": "It is over that way, look.",
+    "line.shop_unknown_place.1": "I don't know where it is.",
+    "line.shop_again.1": "Of course. Again.",
+    "line.shop_slower.1": "Of course. More slowly."
   }
 }

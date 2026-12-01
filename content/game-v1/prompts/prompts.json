@@ -24,7 +24,7 @@
     "mode": "Open",
     "difficulty": "Beginner",
     "answerSetId": "places-basic",
-    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name"],
+    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name", "ask_activity"],
     "agentId": "guide",
     "slotGrammarIds": [],
     "text": "¿Qué es esto?"
@@ -34,7 +34,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "supplies",
-    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_availability", "state_have", "state_action", "describe", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "ask_wellbeing", "greet", "state_wellbeing", "thank", "farewell"],
+    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_availability", "state_have", "state_action", "describe", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "ask_wellbeing", "greet", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "shopkeeper",
     "slotGrammarIds": [],
     "text": "¿Qué necesitas?"
@@ -44,7 +44,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "shopkeeper",
     "slotGrammarIds": [],
     "text": "¿Quieres pan?"

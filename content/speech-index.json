@@ -15964,6 +15964,28 @@
       "Sha256": "216614fe952318bbb093faf3a1e13dd4ddcc36648ee5c0913a9403524e5a5d2a",
       "Bytes": 50444
     },
+    "speech/shopkeeper/shop_again.1.slow.wav": {
+      "Text": "Claro. Otra vez.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "44bfa37d7132615efb739f22ba9e932958f040eaead8157d571918007a35cf15",
+      "Bytes": 110444
+    },
+    "speech/shopkeeper/shop_again.1.wav": {
+      "Text": "Claro. Otra vez.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "0a6f201d35dda309712afddd8f6102d00f4c9ab46257091c0d021177e449e8d4",
+      "Bytes": 90044
+    },
     "speech/shopkeeper/shop_buy.1.slow.wav": {
       "Text": "\u00A1Gracias! Aqu\u00ED tienes.",
       "Speaker": "shopkeeper",
@@ -16382,6 +16404,50 @@
       "Sha256": "eed46a4e9ace6dfb7fa52be64faa1cf8bdfb87cbacba5e4cf570f5996fa42fb3",
       "Bytes": 124982
     },
+    "speech/shopkeeper/shop_job.1.slow.wav": {
+      "Text": "Vendo cosas en la tienda.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "004bc31e60201a2a5c336932c8af2b3297786bd45eab79e9fb4643af25eba934",
+      "Bytes": 111956
+    },
+    "speech/shopkeeper/shop_job.1.wav": {
+      "Text": "Vendo cosas en la tienda.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "86374e07a1d445437caecec491c20276823d0be16392fb25712d22010342fdac",
+      "Bytes": 89418
+    },
+    "speech/shopkeeper/shop_name.1.slow.wav": {
+      "Text": "Me llamo Pablo.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "a15fc046fb0a58f7f311eb4ebff026d7826f713b5db4eb21440d426f425fd01a",
+      "Bytes": 80852
+    },
+    "speech/shopkeeper/shop_name.1.wav": {
+      "Text": "Me llamo Pablo.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "3c72e297576a8da0c7230be7cee7ed79270ece4039af8ad476bfbad58fb91e0d",
+      "Bytes": 68444
+    },
     "speech/shopkeeper/shop_need.1.slow.wav": {
       "Text": "\u00BFQu\u00E9 necesitas?",
       "Speaker": "shopkeeper",
@@ -16514,6 +16580,50 @@
       "Sha256": "216614fe952318bbb093faf3a1e13dd4ddcc36648ee5c0913a9403524e5a5d2a",
       "Bytes": 50444
     },
+    "speech/shopkeeper/shop_point.1.slow.wav": {
+      "Text": "Mira, est\u00E1 all\u00ED.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "7eccf092c50c1471c6608b703f9921cf81414fea3100c55032af5f0d798be6ba",
+      "Bytes": 82042
+    },
+    "speech/shopkeeper/shop_point.1.wav": {
+      "Text": "Mira, est\u00E1 all\u00ED.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "4467228f18e603789ae494e9772f1d6b342c011b9b5b4d70630c473c54053c90",
+      "Bytes": 68444
+    },
+    "speech/shopkeeper/shop_point.2.slow.wav": {
+      "Text": "Est\u00E1 por all\u00ED, mira.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "7250af247e50e7014327bd8f3fd8dba35d902722e03c57c36af4c965d4993335",
+      "Bytes": 90444
+    },
+    "speech/shopkeeper/shop_point.2.wav": {
+      "Text": "Est\u00E1 por all\u00ED, mira.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "2932c8ab55528041964f6384c46891e6340f7a8aef51877b784855412b35c55a",
+      "Bytes": 76844
+    },
     "speech/shopkeeper/shop_price.1.slow.wav": {
       "Text": "El pan cuesta dos monedas.",
       "Speaker": "shopkeeper",
@@ -16579,6 +16689,28 @@
       "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "Sha256": "1b7e2de3e290501c71ba227bdeeb9bb73fe2b0f3c22146b8d2bd6e19ebaa82e5",
       "Bytes": 81644
+    },
+    "speech/shopkeeper/shop_slower.1.slow.wav": {
+      "Text": "Claro. M\u00E1s despacio.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "5c6b790f016b31945832e81c13b17b4819e970ce6abea1ad37043336fcf45c4a",
+      "Bytes": 122996
+    },
+    "speech/shopkeeper/shop_slower.1.wav": {
+      "Text": "Claro. M\u00E1s despacio.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "9455d7cf8035a230c24abdbcee6111ef553946ef67840e77c3f900f3e9ccb37e",
+      "Bytes": 105644
     },
     "speech/shopkeeper/shop_sun.1.slow.wav": {
       "Text": "Hoy hace sol.",
@@ -16689,6 +16821,28 @@
       "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "Sha256": "7df1551fa753bf5240e37418c958d2db8bd75211fd6f544301348a770399c0c1",
       "Bytes": 131340
+    },
+    "speech/shopkeeper/shop_unknown_place.1.slow.wav": {
+      "Text": "No s\u00E9 d\u00F3nde est\u00E1.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "6deeb65c1693a41589cb55df7f124c330e28f47687e176be20d06f87880bc295",
+      "Bytes": 83714
+    },
+    "speech/shopkeeper/shop_unknown_place.1.wav": {
+      "Text": "No s\u00E9 d\u00F3nde est\u00E1.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "72469c495d858c63228c6e406f33e65be11fc624318b45f447cfcc58192a424f",
+      "Bytes": 75644
     },
     "speech/shopkeeper/shop_weather.1.buen-tiempo.slow.wav": {
       "Text": "S\u00ED, hace buen tiempo.",
@@ -16933,26 +17087,26 @@
       "Bytes": 68444
     },
     "speech/shopkeeper/shop_well.1.slow.wav": {
-      "Text": "Bien, gracias.",
+      "Text": "Bien, gracias. \u00BFY t\u00FA?",
       "Speaker": "shopkeeper",
       "SpeakerId": 29,
       "Voice": "em_alex",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
-      "Sha256": "0422e033fbf2e5e5cb5efc313b6205543dde5861767e2dae611cad32213d289f",
-      "Bytes": 66586
+      "Sha256": "bcf2c672c1b5ab7d3db77970729c163b7248877c870620740c1a77ee02a0bb56",
+      "Bytes": 98848
     },
     "speech/shopkeeper/shop_well.1.wav": {
-      "Text": "Bien, gracias.",
+      "Text": "Bien, gracias. \u00BFY t\u00FA?",
       "Speaker": "shopkeeper",
       "SpeakerId": 29,
       "Voice": "em_alex",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
-      "Sha256": "275d9df73c9ab2fbb962ddce880b33e9babdead0f77d2b9d81f6a18aba4904e5",
-      "Bytes": 63644
+      "Sha256": "f807b6338eef03c6a6f7d458e92c37831939f828698c8218f67e515e867d2095",
+      "Bytes": 73708
     },
     "speech/shopkeeper/shop_wont_buy.1.slow.wav": {
       "Text": "No, gracias. Solo compro pan.",

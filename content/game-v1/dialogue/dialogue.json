@@ -2276,7 +2276,7 @@
     "shop_well": {
       "poolId": "shop_well",
       "variants": [
-        { "lineId": "shop_well.1", "text": "Bien, gracias." }
+        { "lineId": "shop_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "guide.lesson.baker.proc_harina": {
@@ -2864,6 +2864,43 @@
       "poolId": "villager_slower",
       "variants": [
         { "lineId": "villager_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "shop_job": {
+      "poolId": "shop_job",
+      "variants": [
+        { "lineId": "shop_job.1", "text": "Vendo cosas en la tienda." }
+      ]
+    },
+    "shop_name": {
+      "poolId": "shop_name",
+      "variants": [
+        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
+      ]
+    },
+    "shop_point": {
+      "poolId": "shop_point",
+      "variants": [
+        { "lineId": "shop_point.1", "text": "Mira, está allí." },
+        { "lineId": "shop_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "shop_unknown_place": {
+      "poolId": "shop_unknown_place",
+      "variants": [
+        { "lineId": "shop_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "shop_again": {
+      "poolId": "shop_again",
+      "variants": [
+        { "lineId": "shop_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "shop_slower": {
+      "poolId": "shop_slower",
+      "variants": [
+        { "lineId": "shop_slower.1", "text": "Claro. Más despacio." }
       ]
     }
   }

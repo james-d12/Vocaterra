@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1900 of the 1900 files have no mark (guide 650, baker 232, villager 228, farmer 186, shopkeeper 174, fisher 164, smith 146, innkeeper 120). Two files a line: the normal speed and the slow one.
+**To hear:** 1914 of the 1914 files have no mark (guide 650, baker 232, villager 228, shopkeeper 188, farmer 186, fisher 164, smith 146, innkeeper 120). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -1625,6 +1625,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.stall-offer | speech/shopkeeper/prompt.stall-offer.wav | shopkeeper | 1.0 | ¿Quieres pan? |  |
 | prompt.villager-open | speech/villager/prompt.villager-open.slow.wav | villager | 0.8 | Hola. |  |
 | prompt.villager-open | speech/villager/prompt.villager-open.wav | villager | 1.0 | Hola. |  |
+| shop_again.1 | speech/shopkeeper/shop_again.1.slow.wav | shopkeeper | 0.8 | Claro. Otra vez. |  |
+| shop_again.1 | speech/shopkeeper/shop_again.1.wav | shopkeeper | 1.0 | Claro. Otra vez. |  |
 | shop_buy.1 | speech/shopkeeper/shop_buy.1.slow.wav | shopkeeper | 0.8 | ¡Gracias! Aquí tienes. |  |
 | shop_buy.1 | speech/shopkeeper/shop_buy.1.wav | shopkeeper | 1.0 | ¡Gracias! Aquí tienes. |  |
 | shop_bye.1 | speech/shopkeeper/shop_bye.1.slow.wav | shopkeeper | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -1663,6 +1665,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_help_ask.1 | speech/shopkeeper/shop_help_ask.1.wav | shopkeeper | 1.0 | Puedes decir: «Quiero agua, por favor». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.slow.wav | shopkeeper | 0.8 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.wav | shopkeeper | 1.0 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
+| shop_job.1 | speech/shopkeeper/shop_job.1.slow.wav | shopkeeper | 0.8 | Vendo cosas en la tienda. |  |
+| shop_job.1 | speech/shopkeeper/shop_job.1.wav | shopkeeper | 1.0 | Vendo cosas en la tienda. |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesitas? |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.wav | shopkeeper | 1.0 | ¿Qué necesitas? |  |
 | shop_nice.1 | speech/shopkeeper/shop_nice.1.slow.wav | shopkeeper | 0.8 | ¡Qué bien! |  |
@@ -1675,12 +1681,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_none_offered.1 | speech/shopkeeper/shop_none_offered.1.wav | shopkeeper | 1.0 | ¿Cuántos panes me vendes? |  |
 | shop_offer.1 | speech/shopkeeper/shop_offer.1.slow.wav | shopkeeper | 0.8 | ¿Quieres pan? |  |
 | shop_offer.1 | speech/shopkeeper/shop_offer.1.wav | shopkeeper | 1.0 | ¿Quieres pan? |  |
+| shop_point.1 | speech/shopkeeper/shop_point.1.slow.wav | shopkeeper | 0.8 | Mira, está allí. |  |
+| shop_point.1 | speech/shopkeeper/shop_point.1.wav | shopkeeper | 1.0 | Mira, está allí. |  |
+| shop_point.2 | speech/shopkeeper/shop_point.2.slow.wav | shopkeeper | 0.8 | Está por allí, mira. |  |
+| shop_point.2 | speech/shopkeeper/shop_point.2.wav | shopkeeper | 1.0 | Está por allí, mira. |  |
 | shop_price.1 | speech/shopkeeper/shop_price.1.slow.wav | shopkeeper | 0.8 | El pan cuesta dos monedas. |  |
 | shop_price.1 | speech/shopkeeper/shop_price.1.wav | shopkeeper | 1.0 | El pan cuesta dos monedas. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.slow.wav | shopkeeper | 0.8 | Hoy llueve. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.wav | shopkeeper | 1.0 | Hoy llueve. |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.slow.wav | shopkeeper | 0.8 | Aquí tienes. ¡Gracias! |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.wav | shopkeeper | 1.0 | Aquí tienes. ¡Gracias! |  |
+| shop_slower.1 | speech/shopkeeper/shop_slower.1.slow.wav | shopkeeper | 0.8 | Claro. Más despacio. |  |
+| shop_slower.1 | speech/shopkeeper/shop_slower.1.wav | shopkeeper | 1.0 | Claro. Más despacio. |  |
 | shop_sun.1 | speech/shopkeeper/shop_sun.1.slow.wav | shopkeeper | 0.8 | Hoy hace sol. |  |
 | shop_sun.1 | speech/shopkeeper/shop_sun.1.wav | shopkeeper | 1.0 | Hoy hace sol. |  |
 | shop_thank.1 | speech/shopkeeper/shop_thank.1.slow.wav | shopkeeper | 0.8 | De nada. |  |
@@ -1691,6 +1703,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_true.1 | speech/shopkeeper/shop_true.1.wav | shopkeeper | 1.0 | Sí, es verdad. |  |
 | shop_understood.1 | speech/shopkeeper/shop_understood.1.slow.wav | shopkeeper | 0.8 | Te entiendo. ¿Quieres comprar algo? |  |
 | shop_understood.1 | speech/shopkeeper/shop_understood.1.wav | shopkeeper | 1.0 | Te entiendo. ¿Quieres comprar algo? |  |
+| shop_unknown_place.1 | speech/shopkeeper/shop_unknown_place.1.slow.wav | shopkeeper | 0.8 | No sé dónde está. |  |
+| shop_unknown_place.1 | speech/shopkeeper/shop_unknown_place.1.wav | shopkeeper | 1.0 | No sé dónde está. |  |
 | shop_weather.1.buen-tiempo | speech/shopkeeper/shop_weather.1.buen-tiempo.slow.wav | shopkeeper | 0.8 | Sí, hace buen tiempo. |  |
 | shop_weather.1.buen-tiempo | speech/shopkeeper/shop_weather.1.buen-tiempo.wav | shopkeeper | 1.0 | Sí, hace buen tiempo. |  |
 | shop_weather.1.calor | speech/shopkeeper/shop_weather.1.calor.slow.wav | shopkeeper | 0.8 | Sí, hace calor. |  |
@@ -1713,8 +1727,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_weather.1.sol | speech/shopkeeper/shop_weather.1.sol.wav | shopkeeper | 1.0 | Sí, hace sol. |  |
 | shop_weather.1.viento | speech/shopkeeper/shop_weather.1.viento.slow.wav | shopkeeper | 0.8 | Sí, hace viento. |  |
 | shop_weather.1.viento | speech/shopkeeper/shop_weather.1.viento.wav | shopkeeper | 1.0 | Sí, hace viento. |  |
-| shop_well.1 | speech/shopkeeper/shop_well.1.slow.wav | shopkeeper | 0.8 | Bien, gracias. |  |
-| shop_well.1 | speech/shopkeeper/shop_well.1.wav | shopkeeper | 1.0 | Bien, gracias. |  |
+| shop_well.1 | speech/shopkeeper/shop_well.1.slow.wav | shopkeeper | 0.8 | Bien, gracias. ¿Y tú? |  |
+| shop_well.1 | speech/shopkeeper/shop_well.1.wav | shopkeeper | 1.0 | Bien, gracias. ¿Y tú? |  |
 | shop_wont_buy.1 | speech/shopkeeper/shop_wont_buy.1.slow.wav | shopkeeper | 0.8 | No, gracias. Solo compro pan. |  |
 | shop_wont_buy.1 | speech/shopkeeper/shop_wont_buy.1.wav | shopkeeper | 1.0 | No, gracias. Solo compro pan. |  |
 | shop_wont_sell.1 | speech/shopkeeper/shop_wont_sell.1.slow.wav | shopkeeper | 0.8 | No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares. |  |
