@@ -475,9 +475,11 @@ public sealed class TitleScreen
         }
 
         Hover = _pointerMoved ? slot : null; // a pointer that has not moved since the page opened highlights nothing
-        if (slot is { } over && moved && over >= 0 && Page != TitlePage.New && !(Page == TitlePage.Main && over == TitleSlot.LoadGame && !HasWorlds))
+        if (slot is { } over && moved && over >= 0 && Page is not (TitlePage.New or TitlePage.Load) && !(Page == TitlePage.Main && over == TitleSlot.LoadGame && !HasWorlds))
         {
-            Choose(over); // moving the pointer over a button or a world chooses it (not on the New page: a field keeps the focus while the pointer wanders)
+            // Moving the pointer over a button chooses it. Not on the New page, where a field keeps the focus while the pointer wanders, and
+            // not on the Load page, where a world is chosen by a click only: the pointer crosses other worlds on its way to Load or Delete.
+            Choose(over);
         }
 
         if (!input.LeftClicked || slot is not { } clicked)
