@@ -51,7 +51,7 @@ public sealed class ChunkSnapshot : IBlockSource
     public bool Complete { get; private set; }
 
     /// <summary>The river's currents, or <see langword="null"/> for none (immutable, so shared).</summary>
-    public RiverCurrents? Currents { get; private set; }
+    public IRiverCurrents? Currents { get; private set; }
 
     /// <summary>Takes a snapshot of a resident chunk and what round it the mesher reads (a chunk that is not resident reads as air, as the grid's peek does; the floor under the world reads as stone).</summary>
     /// <param name="grid">The grid.</param>
@@ -59,7 +59,7 @@ public sealed class ChunkSnapshot : IBlockSource
     /// <param name="currents">The river's currents, or <see langword="null"/>.</param>
     /// <param name="lights">The lights near the chunk (<see cref="ChunkLightIndex.Near"/>): the blocks they stand on are kept, or <see langword="null"/>.</param>
     /// <returns>The snapshot, or <see langword="null"/> when the chunk is not resident.</returns>
-    public static ChunkSnapshot? Capture(VoxelGrid grid, VoxelChunkCoord coord, RiverCurrents? currents = null, IReadOnlyList<BlockPos>? lights = null)
+    public static ChunkSnapshot? Capture(VoxelGrid grid, VoxelChunkCoord coord, IRiverCurrents? currents = null, IReadOnlyList<BlockPos>? lights = null)
     {
         var snapshot = new ChunkSnapshot();
         return snapshot.Fill(grid, coord, currents, lights) ? snapshot : null;
@@ -71,7 +71,7 @@ public sealed class ChunkSnapshot : IBlockSource
     /// <param name="currents">The river's currents, or <see langword="null"/>.</param>
     /// <param name="lights">The lights near the chunk, or <see langword="null"/>.</param>
     /// <returns>Whether the chunk is resident (false leaves the snapshot unusable).</returns>
-    public bool Fill(VoxelGrid grid, VoxelChunkCoord coord, RiverCurrents? currents = null, IReadOnlyList<BlockPos>? lights = null)
+    public bool Fill(VoxelGrid grid, VoxelChunkCoord coord, IRiverCurrents? currents = null, IReadOnlyList<BlockPos>? lights = null)
     {
         ArgumentNullException.ThrowIfNull(grid);
         if (!grid.TryGetChunk(coord, out var self))

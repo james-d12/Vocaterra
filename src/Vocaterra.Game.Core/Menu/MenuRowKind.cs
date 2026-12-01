@@ -23,4 +23,7 @@ public enum MenuRowKind
 
     /// <summary>A button that does something once.</summary>
     Action,
+
+    /// <summary>A label with a value that is worked out as it is drawn; the cursor never stops on it (G03: a model's download status).</summary>
+    Status,
 }

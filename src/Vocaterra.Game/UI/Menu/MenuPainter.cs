@@ -134,7 +134,15 @@ public static class MenuPainter
 
             if (row.Kind == MenuRowKind.Note)
             {
-                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, ui.Ui(row.LabelKey), area.Width - 16), new Vector2(area.X + 8, textY), Dim);
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, row.NoteText(ui.Ui), area.Width - 16), new Vector2(area.X + 8, textY), Dim);
+                continue;
+            }
+
+            if (row.Kind == MenuRowKind.Status)
+            {
+                // A label with a value worked out as it is drawn (G03: a model's download status).
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, ui.Ui(row.LabelKey), MenuLayout.LabelWidth(layout.Row(shown))), new Vector2(area.X + 8, textY), DialoguePanel.EnglishColor);
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, row.ValueText(ui.Ui), MenuLayout.ControlWidth(layout.Row(shown))), new Vector2(MenuLayout.ControlX(layout.Row(shown)), textY), Dim);
                 continue;
             }
 
@@ -168,7 +176,8 @@ public static class MenuPainter
             }
             else
             {
-                DrawHelpers.Text(spriteBatch, font, ui.KeyName(Core.Input.GameKey.Enter), new Vector2(controlX, textY), Dim);
+                var action = row.ValueText(ui.Ui); // a button's own words (the Speech tab's download button), else the key that presses it
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, action.Length > 0 ? action : ui.KeyName(Core.Input.GameKey.Enter), MenuLayout.ControlWidth(layout.Row(shown))), new Vector2(controlX, textY), action.Length > 0 ? color : Dim);
             }
         }
 

@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Screens;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Sound;
@@ -20,7 +21,9 @@ public sealed class MicCheckScreen : IScreen
     private readonly bool _scriptedRun;
     private readonly Func<bool> _moreToCome;
     private readonly Action<string> _console;
+    private readonly SpeechModelsPanel? _models;
     private bool _scriptedSent;
+    private bool _loadingNotice;
     private int _shownTicks;
 
     /// <summary>Creates the mic check of a run.</summary>
@@ -32,8 +35,10 @@ public sealed class MicCheckScreen : IScreen
     /// <param name="scriptedRun">Whether the run is scripted.</param>
     /// <param name="moreToCome">Whether a scripted run has steps (or a battery) after the check, so the check goes on by itself.</param>
     /// <param name="console">Where the check's lines go.</param>
-    public MicCheckScreen(MicCheckModel? model, VoxelSession session, ListenSession listen, SoundFrontend sound, Func<MicCheckModel, int, int, MicCheckButton?> buttonAt, bool scriptedRun, Func<bool> moreToCome, Action<string> console)
+    /// <param name="models">The speech models' download (G03), or <see langword="null"/> for a run that offers none: while the voice is missing the check offers it.</param>
+    public MicCheckScreen(MicCheckModel? model, VoxelSession session, ListenSession listen, SoundFrontend sound, Func<MicCheckModel, int, int, MicCheckButton?> buttonAt, bool scriptedRun, Func<bool> moreToCome, Action<string> console, SpeechModelsPanel? models = null)
     {
+        _models = models;
         Model = model;
         _session = session;
         _listen = listen;
@@ -118,9 +123,42 @@ public sealed class MicCheckScreen : IScreen
     /// <summary>Once a frame while nothing is recorded: the meter falls back.</summary>
     public void FeedWhileIdle(double seconds)
     {
-        if (Model is { IsActive: true } check && !_listen.Listening)
+        if (Model is { IsActive: true } check)
         {
-            check.Feed(0, seconds);
+            SyncModels(check);
+            if (!_listen.Listening)
+            {
+                check.Feed(0, seconds);
+            }
+        }
+    }
+
+    // The speech models' download (G03): while the recognizer is not loaded and the voice is not installed the check offers the download; once the voice is
+    // installed it says the speech is loading (the game's reload is on its way), and it clears that line when the recognizer hears.
+    private void SyncModels(MicCheckModel check)
+    {
+        if (_models is null || _session.Worker is not { IsReady: true } worker)
+        {
+            return;
+        }
+
+        if (worker.CanHear)
+        {
+            check.Models = null;
+            if (_loadingNotice)
+            {
+                check.Notice = null;
+                _loadingNotice = false;
+            }
+
+            return;
+        }
+
+        check.Models = _models.IsOffering && !_models.VoiceInstalled ? _models : null;
+        if (_models.VoiceInstalled)
+        {
+            check.Notice = _session.Locale.Ui("loadingSpeech");
+            _loadingNotice = true;
         }
     }
 

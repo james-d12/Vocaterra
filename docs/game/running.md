@@ -52,6 +52,16 @@ gives one, Shift+click a full stack, free. A give teaches nothing: no word is ma
 `--craft-anything-open [query]` opens it at the end of a `--screenshot` run (the cheat must be on in the `--settings-file`, else the console
 says so); `--craft-anything-hover <noun|key>` names the item the pane shows.
 
+## Speech models (G03)
+
+No variable and no script are needed to speak to the game. It looks for its speech models in `~/.local/share/vocaterra/models` (beside the saves; `VOCATERRA_MODELS_DIR` still overrides
+the folder) and, when the Vosk model is not there, the **mic check** offers **Download speech models** (about 40 MB, with the progress and a cancel button) and the settings have a
+**Speech** tab with the same button and a status per model (installed, not installed, downloading, failed). Nothing downloads until the player presses the button, and typing always
+works. The download resumes after a break, checks the SHA-256 of the archive and of every file against `models/manifest.json`, and puts the model in place in one move, so a
+half-finished model never looks installed. The voice works as soon as it is installed, with no restart. Only the Vosk model is offered: the other two models of the manifest
+(Parakeet, Kokoro) are read by the command-line tools and the scripted `--speak` lines only, and `scripts/fetch-models.sh` fetches them into the same folder. A scripted run
+(a screenshot) and `--no-speech` offer no download. The pieces are in `src/Vocaterra.Game/README.md`, "Speech models (G03)".
+
 ## The 3D world (S2 to S4)
 
 The prototype's world is the first-person voxel scene: it loads the world from the bundle (`content/game-v1/game/scene.json`, S13: generator
@@ -246,7 +256,7 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --look 120,-5 --beacon rive
 # at the inn (Y13: this is r40-inn's route). The console prints every lesson step and its
 # outcome, each turn, each game event and the objective's steps; the PNGs show the lesson's end, the stall, the river, the closing card and the morning. One step is spoken
 # (S22): after the lesson the route greets the guide with `--wav` and the bundle's recorded "Hola." (the Kokoro line), so the step goes through Vosk (the
-# console prints "heard "hola"" and the greet intent). It needs the Vosk model in VOCATERRA_MODELS_DIR; the other steps are typed.
+# console prints "heard "hola"" and the greet intent). It needs the Vosk model (in VOCATERRA_MODELS_DIR, else in ~/.local/share/vocaterra/models); the other steps are typed.
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute \
   --lesson-run first-words --shot /tmp/s17-lesson.png \
   --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
@@ -466,7 +476,7 @@ guide has made her transfer offer, and the tester has closed her panel (or at on
 then the game saves to `playtest.save` in the session folder and shows the thank-you screen until Esc.
 
 ```bash
-# a playtest in a checkout (the speech models in VOCATERRA_MODELS_DIR; the pre-check first, then the world, then the post-check)
+# a playtest in a checkout (the speech models in VOCATERRA_MODELS_DIR, else in ~/.local/share/vocaterra/models; the pre-check first, then the world, then the post-check)
 dotnet run --project src/Vocaterra.Game -- --playtest
 dotnet run --project src/Vocaterra.Game -- --playtest --greyscale           # arm B of the A/B
 # the next-day recall of a playtest's save: the recall check, then the thank-you; nothing is saved

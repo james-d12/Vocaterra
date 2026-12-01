@@ -140,7 +140,7 @@
       ]
     },
     "streambed": {
-      "minWeight": 120,
+      "minWeight": 800,
       "rules": [
         { "block": "gravel", "chance": 500, "patch": { "cell": 9, "octaves": 2, "threshold": -100 } }
       ]

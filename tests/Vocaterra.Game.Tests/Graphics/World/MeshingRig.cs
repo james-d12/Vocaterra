@@ -17,7 +17,7 @@ internal sealed class MeshingRig : IChunkMeshSink, IDisposable
     private readonly Dictionary<VoxelChunkCoord, ChunkMeshResult> _meshes = [];
     private IReadOnlyList<VoxelChunkCoord> _wanted = [];
 
-    public MeshingRig(VoxelGrid grid, RiverCurrents? currents, JobPool? pool, Vector3 eye, int viewDistance = 96, LightBand band = LightBand.Day, bool data = false)
+    public MeshingRig(VoxelGrid grid, IRiverCurrents? currents, JobPool? pool, Vector3 eye, int viewDistance = 96, LightBand band = LightBand.Day, bool data = false)
     {
         Data = data;
         Grid = grid;
@@ -36,7 +36,7 @@ internal sealed class MeshingRig : IChunkMeshSink, IDisposable
     /// <summary>Whether the meshes carry their light as data (B17c).</summary>
     public bool Data { get; }
 
-    public RiverCurrents? Currents { get; }
+    public IRiverCurrents? Currents { get; }
 
     public LightBand Band { get; set; }
 

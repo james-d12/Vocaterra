@@ -134,7 +134,7 @@ public sealed partial class PlayerBody
     /// <param name="jump">Whether the jump key is down.</param>
     /// <param name="currents">The scene's river current, which pushes a body in water; <see langword="null"/> for none.</param>
     /// <param name="speedPermille">The walking speed in thousandths of <see cref="VoxelPhysics.WalkSpeed"/> (1000 walks, 1600 sprints, N02); in water it scales the wading or swimming speed the same way.</param>
-    internal (bool Jumped, bool Landed) Step(IVoxelReader grid, int intentX, int intentZ, bool jump, RiverCurrents? currents = null, int speedPermille = 1000)
+    internal (bool Jumped, bool Landed) Step(IVoxelReader grid, int intentX, int intentZ, bool jump, IRiverCurrents? currents = null, int speedPermille = 1000)
     {
         var wet = Immersion.Of(grid, this);
         if (wet.Feet) { return StepInWater(grid, intentX, intentZ, jump, wet, currents, speedPermille); }

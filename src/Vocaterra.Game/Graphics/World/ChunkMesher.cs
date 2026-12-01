@@ -34,7 +34,7 @@ public interface IBlockSource
 /// </summary>
 /// <param name="Grid">The grid to read.</param>
 /// <param name="Currents">The river's currents (still-looking source water in a river runs downstream), or <see langword="null"/> for none.</param>
-public sealed record GridBlockSource(VoxelGrid Grid, RiverCurrents? Currents = null) : IBlockSource
+public sealed record GridBlockSource(VoxelGrid Grid, IRiverCurrents? Currents = null) : IBlockSource
 {
     private readonly PeekReader _peek = new(Grid);
 

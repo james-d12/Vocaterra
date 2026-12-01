@@ -1,5 +1,6 @@
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Session;
 
 namespace Vocaterra.Game.Core.Language.Speech;
@@ -69,7 +70,7 @@ public sealed class MicCheckModel
     /// recognizer and while the result is up. Speech sits low on a linear scale (an RMS of 0.1 is already loud talking), so the meter follows the
     /// square root.
     /// </summary>
-    public double MeterFill => Math.Min(1.0, Math.Sqrt(Math.Clamp(Phase is MicCheckPhase.Thinking or MicCheckPhase.Passed or MicCheckPhase.Failed ? Peak : Level, 0, 1)) * 1.6);
+    public double MeterFill => OffersDownload ? (Models!.State == SpeechModelsState.Busy ? Models.Fraction : 0) : Math.Min(1.0, Math.Sqrt(Math.Clamp(Phase is MicCheckPhase.Thinking or MicCheckPhase.Passed or MicCheckPhase.Failed ? Peak : Level, 0, 1)) * 1.6);
 
     /// <summary>The loudest level of the current try, 0 to 1.</summary>
     public double Peak { get; private set; }
@@ -83,8 +84,17 @@ public sealed class MicCheckModel
     /// <summary>A message about the microphone that replaces the status line (no microphone, the voice is not loaded), or <see langword="null"/>. The player can always skip.</summary>
     public string? Notice { get; set; }
 
+    /// <summary>
+    /// The speech models' download (G03), set by the screen while the voice is missing and the recognizer is not loaded, else <see langword="null"/>: the screen then offers the
+    /// download with its size, shows its progress in place of the meter's level and the status line, and the buttons are the download's.
+    /// </summary>
+    public SpeechModelsPanel? Models { get; set; }
+
+    /// <summary>Whether the screen is offering, running or reporting the speech models' download (only before a try: it never replaces a result).</summary>
+    public bool OffersDownload => Models is { IsOffering: true } && Phase == MicCheckPhase.Ready;
+
     /// <summary>The line under the instruction for the phase: how to talk, or the result.</summary>
-    public string StatusText => Notice is not null && Phase is MicCheckPhase.Ready or MicCheckPhase.Failed ? Notice : Phase switch
+    public string StatusText => OffersDownload ? Models!.MicLine : Notice is not null && Phase is MicCheckPhase.Ready or MicCheckPhase.Failed ? Notice : Phase switch
     {
         MicCheckPhase.Listening => _ui.Ui("dialogueListening"),
         MicCheckPhase.Thinking => _ui.Ui("dialogueThinking"),
@@ -194,7 +204,12 @@ public sealed class MicCheckModel
     }
 
     /// <summary>The buttons the phase shows, in order: <c>Seguir</c> after a pass, <c>Otra vez</c> after a failed try, and <c>Saltar</c> unless the check passed.</summary>
-    public IReadOnlyList<MicCheckButton> Buttons => Phase switch
+    public IReadOnlyList<MicCheckButton> Buttons => OffersDownload ? [Models!.State switch
+    {
+        SpeechModelsState.Busy => MicCheckButton.CancelDownload,
+        SpeechModelsState.Failed => MicCheckButton.RetryDownload,
+        _ => MicCheckButton.Download,
+    }, MicCheckButton.Skip] : Phase switch
     {
         MicCheckPhase.Passed => [MicCheckButton.Continue],
         MicCheckPhase.Failed => [MicCheckButton.Retry, MicCheckButton.Skip],
@@ -214,6 +229,9 @@ public sealed class MicCheckModel
             case MicCheckButton.Retry:
                 Retry();
                 break;
+            case MicCheckButton.Download or MicCheckButton.CancelDownload or MicCheckButton.RetryDownload:
+                Models?.Act(); // the panel starts, cancels or retries by its own state
+                break;
             default:
                 Skip();
                 break;
@@ -231,6 +249,9 @@ public sealed class MicCheckModel
     {
         MicCheckButton.Continue => "micContinue",
         MicCheckButton.Retry => "micRetry",
+        MicCheckButton.Download => "micDownload",
+        MicCheckButton.CancelDownload => "speechActionCancel",
+        MicCheckButton.RetryDownload => "speechActionRetry",
         _ => "micSkip",
     });
 }

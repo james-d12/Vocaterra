@@ -276,8 +276,26 @@ others come through the platform's text input).
 **Where the pieces are:** `VoxelGame.cs` is the composition root and MonoGame's loop; the rules it wires live in `Vocaterra.Game.Core`
 (the screens, the turn flow, the scripts, the tick and the session). This project keeps what needs MonoGame or draws: `Startup/` (the command
 line, `SceneLocator`, the asset paths), `Diagnostics/` (the session log, the crash handler, the clocks), `Input/` (the devices, `InputSnapshot` and
-`KeyMap`, Keys to `GameKey`), `Sound/` (the outputs and the microphone), `Graphics/` (the renderers and the meshers, by feature) and `UI/` (the
+`KeyMap`, Keys to `GameKey`), `Sound/` (the outputs and the microphone), `Models/` (G03: the speech models' download over `HttpClient`: `SpeechModelDownloader`, `ModelInstaller`, `ArchiveExtractor`), `Graphics/` (the renderers and the meshers, by feature) and `UI/` (the
 layers and their layouts, by feature). Both trees are in `docs/game/architecture.md`.
+
+## Speech models (G03)
+
+The game finds its speech models in `~/.local/share/vocaterra/models` (`UserFolders.Models`, beside the saves), or in the folder `VOCATERRA_MODELS_DIR` names. When the Vosk model
+(the player's voice; the only model the interactive game reads) is not there, the mic check offers **Download speech models** with the size, and the settings have a **Speech**
+tab with a status row per model and one button (download, cancel, try again). Nothing downloads until the player presses it, and typing always works.
+
+- **`Models/SpeechModelDownloader`** (`ISpeechModelDownloads` of Core) runs the installs on a background task, one model at a time, smallest first; the screens read an immutable
+  `Progress` snapshot and never wait. A scripted run and `--no-speech` get no downloader (no Speech tab, no offer).
+- **`Models/ModelInstaller`** installs one manifest entry: the archive goes into `<models>/.staging/<id>/` (a partial file resumes with an HTTP `Range` request when the server
+  supports it, and starts again when it does not), its SHA-256 and size are checked against `models/manifest.json`, it is unpacked next to it, every listed file is checked
+  (a file with no pinned hash is accepted and reported unpinned, as `scripts/fetch-models.sh` does), and the model's folder is renamed into place in one move, so a half-finished model
+  never looks installed. A bad archive is deleted; a network failure keeps the partial for the retry. Requests go to the manifest's `source` only (https), with no user agent, cookies or credentials.
+- **`Models/ArchiveExtractor`** unpacks `zip` (System.IO.Compression) and `tar.bz2` (SharpZipLib's bzip2 decoder, MIT, with System.Formats.Tar), refusing a name that is rooted, has `..`, a backslash or a drive
+  colon, any link or special entry, a path named twice, and an archive that unpacks to more than its manifest lists.
+- **After the install** the voice model needs no restart: `VoxelGame` asks the turn worker to load it again (`TurnWorker.ReloadSpeech`, on the worker's own thread) and the mic check says the speech is loading until it hears.
+- The manifest is `models/manifest.json`, copied next to the executable by the project file, so a build without a checkout still has the list, sizes and hashes.
+- The Parakeet (open recognizer) and Kokoro (voices) models are not offered: only the command-line tools read Parakeet, and the NPCs' voices are pre-rendered into the bundle (the game loads Kokoro for the scripted `--speak` lines only). They stay with `scripts/fetch-models.sh`; offering one is a role added to `SpeechModelCatalogue.PlayerRoles` and a label key.
 
 ## Colour and antialiasing (B22)
 

@@ -39,7 +39,7 @@ internal static class SwimMotion
     /// <summary>The highest ledge a hop out can reach, in blocks above the feet (a one-block bank seen from a swimmer at the surface is about 2.0 above the feet; a two-block bank is 3.0).</summary>
     public const double HopReachBlocks = 2.25;
 
-    /// <summary>The drift of a river's water (<see cref="RiverCurrents"/>) on a body at its feet or swimming, in blocks per second (water-plan 4.6).</summary>
+    /// <summary>The drift of a river's water (<see cref="IRiverCurrents"/>) on a body at its feet or swimming, in blocks per second (water-plan 4.6).</summary>
     public const double RiverPushBlocksPerSecond = 0.6;
 
     /// <summary>
@@ -112,7 +112,7 @@ internal static class SwimMotion
     /// water. Flowing water (<see cref="FlowVector"/>) pushes at <see cref="FlowPush"/>; still water in a river column (<paramref name="currents"/>) at
     /// <see cref="RiverPush"/>; any other water not at all.
     /// </summary>
-    public static (int X, int Z, int Pull) Push(IVoxelReader grid, RiverCurrents? currents, int cellX, int cellY, int cellZ)
+    public static (int X, int Z, int Pull) Push(IVoxelReader grid, IRiverCurrents? currents, int cellX, int cellY, int cellZ)
     {
         var flow = FlowVector.At(grid, cellX, cellY, cellZ);
         if (flow.IsHorizontal || flow.Y < 0)

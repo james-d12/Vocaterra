@@ -85,15 +85,14 @@ public sealed class DevLaunchTests
     }
 
     [Fact]
-    public void TheFooterStopsRepeatingHowToSpeakOnceTheSpeakTipWasShownAndKeepsTheOtherKeys()
+    public void TheFooterSaysHowToSpeakInEveryConversationAndKeepsTheOtherKeys()
     {
         var ui = RouteScene.Shipped.Locale;
-        Assert.Contains("speak", DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false), StringComparison.Ordinal);
-        var quiet = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false, speakHintShown: true);
-        Assert.DoesNotContain("speak", quiet, StringComparison.Ordinal);
-        Assert.Contains("Esc", quiet, StringComparison.Ordinal);
-        var typing = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: true, speechUnavailable: false, speakHintShown: true);
-        Assert.DoesNotContain("speak", typing, StringComparison.Ordinal);
+        var buttons = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false);
+        Assert.Contains("Hold V or Space: speak", buttons, StringComparison.Ordinal);
+        Assert.Contains("Esc", buttons, StringComparison.Ordinal);
+        var typing = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: true, speechUnavailable: false);
+        Assert.Contains("hold V or Space: speak", typing, StringComparison.Ordinal);
         Assert.Contains("Enter: send", typing, StringComparison.Ordinal);
     }
 }

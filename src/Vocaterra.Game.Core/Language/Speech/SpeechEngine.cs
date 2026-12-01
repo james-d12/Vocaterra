@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Nlp.Asr;
 using Vocaterra.Nlp.Asr.Models;
@@ -8,7 +9,7 @@ using Vocaterra.Nlp.Response.Speech;
 namespace Vocaterra.Game.Core.Language.Speech;
 
 /// <summary>
-/// The speech models the game runs, loaded from the models folder (<c>VOCATERRA_MODELS_DIR</c>, the core's <see cref="ModelStore"/>): Vosk
+/// The speech models the game runs, loaded from the models folder (<c>VOCATERRA_MODELS_DIR</c>, else the game's own folder, G03; the core's <see cref="ModelStore"/>): Vosk
 /// small Spanish for the player's voice, and Kokoro (speaker 28, <c>ef_dora</c>) behind the core's <see cref="CachedSynthesizer"/> for the
 /// scripted <c>--speak</c> lines (and, in P8, the guide's voice).
 /// </summary>
@@ -78,9 +79,10 @@ public sealed class SpeechEngine : IDisposable
 
     /// <summary>
     /// The models store named by <c>VOCATERRA_MODELS_DIR</c> and the Vosk model inside it, or the reason there is none. A cheap check: nothing is
-    /// loaded.
+    /// loaded. It reads the variable only: a test never picks up the machine's own models folder (the game passes its own folder to
+    /// <see cref="FindModels(Func{string, string?}, string?, out string?)"/>).
     /// </summary>
-    /// <param name="problem">When the result is <see langword="null"/>, why (a message for the player, in Spanish).</param>
+    /// <param name="problem">When the result is <see langword="null"/>, why (a message for the player, in English).</param>
     public static ModelStore? FindModels(out string? problem) => FindModels(Environment.GetEnvironmentVariable, out problem);
 
     /// <summary>
@@ -89,21 +91,30 @@ public sealed class SpeechEngine : IDisposable
     /// </summary>
     /// <param name="getVariable">The environment's variable reader (<see cref="Environment.GetEnvironmentVariable(string)"/> in the game).</param>
     /// <param name="problem">When the result is <see langword="null"/>, why (a message for the player, in English).</param>
-    public static ModelStore? FindModels(Func<string, string?> getVariable, out string? problem)
+    public static ModelStore? FindModels(Func<string, string?> getVariable, out string? problem) => FindModels(getVariable, null, out problem);
+
+    /// <summary>
+    /// The same check with a folder to use when the variable names none (G03): the game passes its own <c>models</c> folder
+    /// (<see cref="ModelsFolder.Default"/>), so a player needs no environment variable.
+    /// </summary>
+    /// <param name="getVariable">The variable reader.</param>
+    /// <param name="defaultFolder">The folder used when <c>VOCATERRA_MODELS_DIR</c> is unset or blank, or <see langword="null"/> for none.</param>
+    /// <param name="problem">When the result is <see langword="null"/>, why (a message for the player, in English).</param>
+    public static ModelStore? FindModels(Func<string, string?> getVariable, string? defaultFolder, out string? problem)
     {
         ArgumentNullException.ThrowIfNull(getVariable);
-        ModelStore? store;
+        ModelStore store;
+        ModelsFolderChoice choice;
         try
         {
-            var root = ModelStore.RootFromEnvironment(getVariable);
-            if (root is null)
+            if (ModelsFolder.Resolve(getVariable, defaultFolder) is not { } found)
             {
                 problem = NoModelsFolder;
                 return null;
             }
 
-            var manifest = ManifestPath(root, getVariable);
-            store = manifest is null ? ModelStore.FromEnvironment(getVariable) : new ModelStore(root, ModelManifest.Load(manifest));
+            choice = found;
+            store = new ModelStore(choice.Root, LoadManifest(choice.Root, getVariable) ?? ModelManifest.Empty);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or System.Text.Json.JsonException or UnauthorizedAccessException)
         {
@@ -111,15 +122,9 @@ public sealed class SpeechEngine : IDisposable
             return null;
         }
 
-        if (store is null)
-        {
-            problem = NoModelsFolder;
-            return null;
-        }
-
         if (!Directory.Exists(store.ModelDirectory(VoskModelId)))
         {
-            problem = $"Speech model {VoskModelId} is missing from {store.RootDirectory}. You can still type.";
+            problem = choice.FromVariable ? $"Speech model {VoskModelId} is missing from {store.RootDirectory}. You can still type." : NoModelsFolder;
             return null;
         }
 
@@ -136,8 +141,8 @@ public sealed class SpeechEngine : IDisposable
     /// <summary>The environment variable that names a manifest file to use when the models folder holds none.</summary>
     public const string ManifestVariable = "VOCATERRA_MODELS_MANIFEST";
 
-    /// <summary>The message when no models folder is named (S17b: English, and what to do; the player can still type).</summary>
-    public const string NoModelsFolder = "Speech models not found: set VOCATERRA_MODELS_DIR (see scripts/fetch-models.sh). You can still type.";
+    /// <summary>The message when the speech models are not installed (S17b, G03: English, and what to do; the player can still type). The game downloads them from the mic check or the settings' Speech tab.</summary>
+    public const string NoModelsFolder = "Speech models are not installed. You can download them in the settings (Speech tab). You can still type.";
 
     /// <summary>
     /// The manifest to read, when it is not <c>manifest.json</c> in the models folder (where the core's <see cref="ModelStore"/> looks, and
@@ -146,6 +151,19 @@ public sealed class SpeechEngine : IDisposable
     /// the store reads the folder's own manifest.
     /// </summary>
     public static string? ManifestPath(string modelsRoot) => ManifestPath(modelsRoot, Environment.GetEnvironmentVariable);
+
+    /// <summary>
+    /// The manifest of a models folder: its own <c>manifest.json</c>, else the one <see cref="ManifestPath(string, Func{string, string?})"/> finds (the one shipped next to the game, G03), or
+    /// <see langword="null"/> when there is none.
+    /// </summary>
+    /// <param name="modelsRoot">The models folder.</param>
+    /// <param name="getVariable">The variable reader.</param>
+    /// <exception cref="InvalidDataException">The manifest file is not a valid manifest.</exception>
+    public static ModelManifest? LoadManifest(string modelsRoot, Func<string, string?> getVariable)
+    {
+        var path = ManifestPath(modelsRoot, getVariable) ?? Path.Combine(modelsRoot, ModelStore.ManifestFileName);
+        return File.Exists(path) ? ModelManifest.Load(path) : null;
+    }
 
     /// <summary>The manifest lookup with the variable read through <paramref name="getVariable"/> (S17b; see <see cref="FindModels(Func{string, string?}, out string?)"/>).</summary>
     /// <param name="modelsRoot">The models folder.</param>
@@ -185,9 +203,11 @@ public sealed class SpeechEngine : IDisposable
     /// <param name="problem">When the result is <see langword="null"/>, why (a message for the player, in Spanish).</param>
     /// <param name="clockMilliseconds">A clock for the timings only (the front-end's); nothing in an evaluation reads it.</param>
     /// <param name="cacheDirectory">The synthesis cache folder, or <see langword="null"/> for <see cref="DefaultCacheDirectory"/>.</param>
-    public static SpeechEngine? TryCreate(out string? problem, Func<double>? clockMilliseconds = null, string? cacheDirectory = null)
+    /// <param name="defaultModelsFolder">The game's own models folder, used when <c>VOCATERRA_MODELS_DIR</c> names none (G03), or <see langword="null"/> to read the variable only.</param>
+    /// <param name="getVariable">The variable reader, or <see langword="null"/> for the process environment (a test passes its own).</param>
+    public static SpeechEngine? TryCreate(out string? problem, Func<double>? clockMilliseconds = null, string? cacheDirectory = null, string? defaultModelsFolder = null, Func<string, string?>? getVariable = null)
     {
-        var store = FindModels(out problem);
+        var store = FindModels(getVariable ?? Environment.GetEnvironmentVariable, defaultModelsFolder, out problem);
         if (store is null)
         {
             return null;

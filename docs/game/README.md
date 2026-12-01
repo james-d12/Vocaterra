@@ -70,13 +70,12 @@ From the repository root. The .NET SDK is pinned in `global.json`; a user-local 
 ```bash
 dotnet build Vocaterra.sln -warnaserror     # the core and the game in one solution
 scripts/test.sh fast                        # the quick tier; scripts/test.sh full is what the gate and CI run
-export VOCATERRA_MODELS_DIR="$HOME/.local/share/vocaterra/models"
-scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0    # the speech models, once
+scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0    # the speech models, once, into ~/.local/share/vocaterra/models (optional: the game downloads Vosk itself)
 dotnet run --project src/Vocaterra.Game -- --seed 42                       # the game; add --quality low on software GL
 dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt stall-need    # one line through the core
 ```
 
-Without the models the game still runs, but nothing spoken is heard and the model-gated tests are skipped. The details are in
+The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_MODELS_DIR` to use another folder) and, when the Vosk model is missing, offers to download it (G03: the mic check and the settings' Speech tab; [running](running.md)). Without the model the game still runs, but nothing spoken is heard; the model-gated tests read `VOCATERRA_MODELS_DIR` only and are skipped without it. The details are in
 [building and testing](building-and-testing.md).
 
 ## Guides

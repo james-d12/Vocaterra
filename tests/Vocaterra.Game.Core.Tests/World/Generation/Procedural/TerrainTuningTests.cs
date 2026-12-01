@@ -164,7 +164,7 @@ public sealed class TerrainTuningTests(ITestOutputHelper output) : TerrainTuning
     [MemberData(nameof(Seeds))]
     public void Given_ASeed_When_TheRiversAreMapped_Then_TheirWaterReachesTheSeaOrALake(ulong seed)
     {
-        var s = WorldSample.Of(seed, 8192, 8);
+        var s = WorldSample.Of(seed, 2048, 2); // G04: a sample every 2 blocks over 4 km (it was every 8 over 16 km): a creek of 3 blocks of water is lost between samples at 8, and its dots would be counted as rivers that end on dry land
         bool River(int k) => s.Water[k] && s.Carve[k] > 63; // under water and carved by a river (a lake or the sea is water that is not)
         var (labels, touching) = s.Label(River, k => s.Water[k] && !River(k), 2);
         var edge = new bool[touching.Length];
