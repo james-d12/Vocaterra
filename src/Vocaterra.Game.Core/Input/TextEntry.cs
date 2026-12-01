@@ -125,6 +125,15 @@ public sealed class TextEntry
         Caret = 0;
     }
 
+    /// <summary>Replaces the text with <paramref name="text"/> (cut to <see cref="MaxLength"/>, characters the box does not take left out) and puts the caret at the end.</summary>
+    /// <param name="text">The new text.</param>
+    public void Replace(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        Clear();
+        _ = Insert(text);
+    }
+
     /// <summary>Returns the trimmed text and empties the box (what Enter sends).</summary>
     public string Take()
     {
