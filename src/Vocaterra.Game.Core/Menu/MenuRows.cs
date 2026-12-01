@@ -81,6 +81,7 @@ public static class MenuRows
                     MenuRow.Of(settings, SettingId.Fly),
                     MenuRow.Of(settings, SettingId.FlySpeed),
                     MenuRow.Of(settings, SettingId.BreakAll),
+                    MenuRow.Of(settings, SettingId.CraftAnything),
                 ]),
         };
         if (testing is not null)
