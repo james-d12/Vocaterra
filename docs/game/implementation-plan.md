@@ -692,7 +692,7 @@ creative mode: a JEI-like screen to search for any item and get it (D-game-40).
 
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| J01 | Craft anything: the cheat toggle (Gameplay, Cheats, after Break all; settings file); its own screen on G while the cheat is on, with a search box (Spanish noun, English word, item key; case and accents ignored), a grid of every catalogue item, a hover pane with the item's labels and its recipes (JEI); click gives one, Shift and click a full stack, free, through a simulation give command refused while the cheat is off; no word marked read; a launch flag and a scripted open for pictures; tests and screenshots at 800 x 600 and 1920 x 1080 | none | M/L | Sonnet 5.5, high | in progress (2026-11-30) |
+| J01 | Craft anything: the cheat toggle (Gameplay, Cheats, after Break all; settings file); its own screen on G while the cheat is on, with a search box (Spanish noun, English word, item key; case and accents ignored), a grid of every catalogue item, a hover pane with the item's labels and its recipes (JEI); click gives one, Shift and click a full stack, free, through a simulation give command refused while the cheat is off; no word marked read; a launch flag and a scripted open for pictures; tests and screenshots at 800 x 600 and 1920 x 1080 | none | M/L | Sonnet 5.5, high | done 2026-12-01 (merge `0da6c286`, gated: 14,587 passed, 23 timing, no flaky test); a give raises `ItemGiven` and teaches nothing; Shift+G types a g |
 
 ## 5. Findings log
 
