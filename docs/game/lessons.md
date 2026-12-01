@@ -7,9 +7,16 @@ next session, and the summary card with its second try. Each section names the m
 
 L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
 
-- **One required introduction.** `first-words` is Luna's first meeting on day 1: units u1, u2, u3, u5 and u6 (hello, yes and no, what is this, no sé, otra vez, más despacio),
-  25 steps, then the camp task. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). Units u4 and u4v (please, thanks, I want, I have, I need; 12 steps)
-  are **Luna's first class**, the lesson `first-class` (`after: first-words`, `autoStart: false`), with every step and line as they were. The camp objectives are unchanged.
+- **One required introduction (Z03, D-game-38).** `first-words`, «Hola», is Luna's first meeting on day 1: sixteen steps, `h1-welcome` to `h16-recap`, and about four to six
+  minutes. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). The player hears hello and her name, says hello, says their own name
+  (`me llamo {player}`; any name is credited, and so is a bare `me llamo` when the recognizer lost the name), hears «¡Mucho gusto!», answers «¿Qué tal?» with «Bien, gracias», asks
+  it back from the English cue alone (a build step), hears a longer line («Aquí todos hablamos español…») and asks «Otra vez, por favor», which makes Luna say that line again. Then the
+  camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
+  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `lesson-my-name` (`ask_name`, `greet`), `lesson-wellbeing`
+  (`state_wellbeing`, `ask_wellbeing`) and `lesson-bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide-open` and `guide-review` allow `ask_name`).
+  **Luna's first class**, the lesson `first-class` (`after: first-words`, `autoStart: false`), follows; Z04 rebuilds it as «¿Qué es esto?» and adds a second class,
+  `tengo-y-necesito`, before `personas`. Until Z04 lands, yes and no, «¿Qué es esto?», «No sé» and «Más despacio» are taught by no lesson; their rows, lines and recordings stay in
+  the bundle. The camp objectives are unchanged.
 - **Every other lesson is a class.** Nothing starts a class by itself. When the player talks to a teacher with a class open, the teacher adds one line, the offer
   (`guide.lesson.<npc>.offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
   walking away cost nothing: the offer is dropped, the NPC's prompt is where it was, and the teacher does not ask again that day. Any other line withdraws the offer, so a later «sí» is
@@ -61,11 +68,9 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --talk gu
   pickup then teaches the inventory. The objective area says `Go down the trail and find the guide` until the guide is met (the panel opened on her, or the first
   step of the checklist). The beacon points at her camp from the start.
 - **The guide's lesson** (`first-words`, `game/lessons.json`). Luna, the guide, greets the player who comes within five blocks of her
-  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Seven units since S26 (the verb unit
-  below), 37 steps (S17: six units, 34 steps, about eight minutes at a learner's pace, estimated 4.8 minutes for a quick reader who answers in 4 s, 7.5 for a slow one, from the real WAV lengths, plus about a minute to walk down the trail): hello, yes and
-  no, what is this, please and thank you (the guide offers fruit and the
-  learner picks it from a bush: a `do` step with a beacon on the nearest berry bush), getting unstuck (`No sé`, `Otra vez, por favor`, `Más despacio, por favor`
-  do what they say) and the camp's task, then a recap that opens the book's phrases page. While a lesson step takes a turn the guide's ordinary reply is not
+  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Its content since Z03 is described
+  under "Lessons are optional classes" above (S17's six units and 34 steps, cut to 25 by L01, were replaced by «Hola»'s sixteen steps); it ends with the camp's task and a
+  recap that opens the book's phrases page. «Otra vez, por favor» and «Más despacio, por favor» still do what they say with Luna at any time. While a lesson step takes a turn the guide's ordinary reply is not
   shown (the lesson speaks for her); a turn the core did not understand keeps her not-understood line and the English help.
 - **The ending (Y07).** Day one ends with the introduction, Luna's camp task and a room at the inn (D-game-32). The complete checklist (`camp.json`'s hook `point-inn`)
   stands the beacon on the inn (`session.json`'s `innBeacon`, the place `inn`, shown as `posada`) and Luna says «¡Muy bien! Ahora ve a la posada.» (pool

@@ -122,12 +122,16 @@ Checked by Z05 for every lesson this series rewrites:
 | Measure | Lesson 1 | Lessons 2 and 3 | From lesson 4 |
 | --- | --- | --- | --- |
 | Steps | 12 to 16 | 12 to 18 | 12 to 20 |
-| New items for the player to say (a word, or a fixed chunk such as «otra vez» or «por favor», as Z05 counts them) | at most 8 | at most 6 | at most 5 |
+| New items for the player to say (a word, or a fixed chunk such as «otra vez» or «por favor», as Z05 counts them) | at most 8 | at most 8 | at most 5 |
 | Share of steps where the player speaks (`repeat`, `answer`, `review`) | at least 40% | at least 55% | at least 60% |
-| Share of the player's words already said in earlier lessons | none | at least 40% | at least 60% |
+| Share of the player's words already said in earlier lessons | none | at least 30% (lesson 2), 40% (lesson 3) | at least 60% |
 | Spine verbs said by the player | | at least 3 | at least 5, three different verbs |
 | Words in one English text | at most 45 | at most 45 | at most 45 |
 | Build steps (Spanish hidden until help) | at least 1 | at least 3 | at least 4 |
+
+Z05 counts every noun and particle as an item, which the first estimates did not: lesson 1's limit went from 6 to 8 with Z03, lessons 2
+and 3's from 6 to 8 with Z04, and lesson 2's reuse floor to 30%, since lesson 1 leaves few words to reuse (the orchestrator, 2026-12-01).
+«¿Qué es esto?» counts as one chunk. The limits from lesson 4 stand until Z06 measures the village lessons.
 
 ### 3.3 The player's name
 
@@ -176,40 +180,42 @@ them comes back."), the sixteenth step. Step 10's line is written by Z03 with th
 content gate. Step 14 joins a greeting and a name: the core reads «hola me llamo james» as `greet`, so the step credits it only when
 the name part is said too (the game already reads a greeting and its rest as two lines, `Greeting.cs`); a bare «Hola» gets the retry.
 
+Built by Z03 (`960a2267`, 2026-12-01) as above, with step 8 at the prompt `lesson-wellbeing` (`lesson-hello`'s answer set has no «qué
+tal») and step 7's «¿Qué tal?» Luna's existing review line. Its metrics: 16 steps, 7 spoken (44%), 8 new items, 2 build steps.
+
 ### 3.5 Lesson 2: «¿Qué es esto?» (`first-class`, Luna's first class)
 
-The id stays `first-class` (`after: first-words`), offered when the player next talks to Luna. About 16 steps. New: «¿Qué es esto?»,
-«Es …» with madera, fruta and agua, «No sé», «sí» and «no», «quiero» with a noun, «y».
+The id stays `first-class` (`after: first-words`), offered when the player next talks to Luna. Eighteen steps (re-cut on 2026-12-01 to
+the budget; the brief `.claude/briefs/z04-luna-classes.md` holds the step ids and lines). New for the player to say: ¿qué es esto?, es,
+madera, agua, no sé, sí, no, quiero (eight items; fruta is heard only).
 
-1. Warm-up (review): «¿Qué tal?» → «Bien, gracias»; «¿Cómo te llamas?» → «Me llamo {player}».
-2. «¿Qué es esto?» (repeat), Luna holding a log → she answers «Es madera».
-3. She holds up fruit: «Mira.» → the player asks again → «Es una fruta.» (una: a).
-4. **The player names things** (build): she holds the log, «¿Qué es esto?» → «Es madera»; the fruit → «Es una fruta».
-5. Something the player has not met: «¿Qué es esto?» → «No sé» → «Es agua.»
-6. Yes and no: «¿Es agua?» (the water) → «Sí»; «¿Es madera?» (the fruit) → «No»; «¿Qué es?» → «Es una fruta» (two steps, principle 7).
-7. «Quiero»: «¿Quieres fruta?» → «Sí, quiero fruta» (the Spanish shown, the first time); «¿Quieres agua?» → «Sí, quiero agua, por
-   favor» (build); «¿Quieres madera?» → «No, gracias» (build).
-8. A thing given: «Toma.» → «Gracias» → «De nada» (heard).
-9. Build: «¿Qué quieres?» → «Quiero agua y fruta».
-10. Recap.
+1. Warm-up: «¿Qué tal?» → «Bien, gracias»; «¿Cómo te llamas?» → «Me llamo {player}».
+2. «¿Qué es esto?» (repeat), Luna holding a log → «Es madera.» → the player says «Es madera» (repeat).
+3. She holds up her bottle → the player asks again (build) → «Es agua.»
+4. **The player names things** (build): the log, «Mira. ¿Qué es esto?» → «Es madera»; the bottle → «Es agua».
+5. Something not met yet: «¿Qué es esto?» → «No sé» → «Es una fruta.» (heard).
+6. Yes and no: «¿Es agua?» (the bottle) → «Sí»; «¿Es madera?» (the fruit) → «No».
+7. «Quiero»: «¿Quieres agua?» → «Sí, quiero agua» (the Spanish shown); «¿Quieres madera?» → «Sí, quiero madera, por favor» (build);
+   «¿Quieres fruta?» → «No, gracias» (build); «¿Qué quieres?» → «Quiero agua, por favor» (build).
+8. Recap.
 
 ### 3.6 Lesson 3: «Tengo y necesito» (new, `tengo-y-necesito`)
 
-Luna's second class (`after: first-class`); `personas` gains `after: tengo-y-necesito`. About 15 steps. New: «tengo», «necesito», «no»
-before a verb, «pero», asking «¿Tienes…?», «Más despacio, por favor».
+Luna's second class (`after: first-class`); `personas` gains `after: tengo-y-necesito`. Sixteen steps. New: tengo, tienes, y, fruta,
+pero, necesito, más despacio (seven items).
 
-1. Warm-up (review): «¿Qué es esto?» → «Es madera»; «¿Quieres fruta?» → «Sí, quiero fruta, por favor».
-2. «Tengo agua.» (Luna shows her bottle) → «¿Tienes madera?» → «Sí, tengo madera» (build).
-3. «¿Tienes agua?» → «No, no tengo agua» (no before the verb).
+1. Warm-up (build): «Mira. ¿Qué es esto?» → «Es madera»; «¿Qué quieres?» → «Quiero madera, por favor».
+2. «Tengo agua.» (Luna shows her bottle) → «¿Tienes madera?» → «Sí, tengo madera» (the Spanish shown).
+3. «¿Tienes agua?» → «No tengo agua» (no before the verb; «No, no tengo agua» counts too).
 4. A build chain, one step each: «Tengo madera.» → «Tengo madera y fruta.» → «Tengo madera y fruta, pero no tengo agua.»
 5. «¿Qué necesitas?» → «Necesito agua»; «¿Necesitas madera?» → «No, gracias. Tengo madera» (build; never «No, tengo madera», which is
-   one transcript with «No tengo madera», principle 7).
-6. The player asks Luna: «¿Tienes agua?» → her longer answer («No, no tengo agua. Hay agua en el pueblo.») → «Más despacio, por favor» →
+   one transcript with «No tengo madera», principle 7; split into two steps if the core does not read it as one polite no and «tengo»).
+6. The player asks Luna «¿Tienes agua?» → her longer answer («No, no tengo agua. Hay agua en el pueblo.») → «Más despacio, por favor» →
    she says it slowly → a listen step on it (where the water is).
 7. Build: «Necesito agua, pero no tengo agua.» → recap: quiero, tengo, necesito, with no, y and pero.
 
-The verbs lists of lessons 2 and 3 name the forms the player says (querer 1sg; tener and necesitar 1sg and 2sg, the 2sg asked by the
-player), so the book shows them.
+The verbs lists name the forms the player says: lesson 2 querer 1sg; lesson 3 tener 1sg and 2sg (the 2sg asked by the player) and
+necesitar 1sg, so the book shows them.
 
 ### 3.7 Phase 2: the village (outline; Z06 specifies it)
 
@@ -261,8 +267,8 @@ or NPC still uses them; rows nothing uses are removed with their speech.
 | Z02b | **Game: the name to the recognizer.** Pass «me llamo {player}» and «soy {player}» as host phrases on turns that allow `ask_name`; switch on Z05's build column | Z01, Z02 | S | Haiku 5.5 | done 2026-11-30 (`6a40754b`) |
 | Z01b | **Core (M103): negation in the verdict.** Found by Z01: the core ignores `no`, so a lesson cannot tell «Tengo agua» from «No tengo agua». The verdict says whether the main clause is negated; the spoken ambiguity («No, tengo madera») is read as negated and documented | Z01 | M | Sonnet 5.5 high | done 2026-11-30 (`b62f9724`) |
 | Z02c | **Game: negation in a lesson step.** A step credits a line only when its negation matches the phrase's (read by the core from the phrase's own Spanish) | Z01b | S | Haiku 5.5 | done 2026-11-30 (`bdbca427`) |
-| Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | planned |
-| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | planned |
+| Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | done 2026-12-01 (`960a2267`) |
+| Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | running |
 | Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | done 2026-11-30 (`c3266015`) |
 | Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | | orchestrator | planned |
 | Z07+ | **Content: one village lesson per milestone**, as Z06 specifies, and the core milestones it schedules | Z06 | | | planned |
@@ -299,3 +305,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | 2026-11-30 | Z02b, Z01b and Z03 launched, each in its own worktree cut from `feature/lessons` at `a5ab1326`. |
 | 2026-11-30 | Z02b gated and merged (`6a40754b`, 14,668 passed; its first gate failed on format and was re-run after the fix): the name to the recognizer, Z05's build column live. Z01b gated and merged (`b62f9724`, 14,772 passed): `Verdict.Negated` and `ClauseNegation`; a typed comma after a leading `no` makes it an answer. Z02c launched. |
 | 2026-11-30 | Z02c gated and merged (`bdbca427`, 14,788 passed): a step compares the line's negation with its phrase's (`negationRetry`). Z04 waits only for Z03. |
+| 2026-12-01 | Z03 gated and merged (`960a2267`, 14,834 passed): lesson 1, «Hola», 16 steps, 8 new items; `numeros-y-pan` lost its `n8-no` review until a lesson teaches «no» again. Lessons 2 and 3 re-cut to the budget (3.2, 3.5, 3.6). Z04 launched in its own worktree cut from `feature/lessons` at the record commit. |
