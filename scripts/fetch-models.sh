@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the models listed in models/manifest.json, extracts them below ${VOCATERRA_MODELS_DIR:-<repo>/models}/<id>/ and verifies the
+# Downloads the models listed in models/manifest.json, extracts them below ${VOCATERRA_MODELS_DIR:-~/.local/share/vocaterra/models}/<id>/ (the folder the game reads and downloads into by itself, G03) and verifies the
 # SHA-256 of the archive and of every listed file.
 #
 # Usage: scripts/fetch-models.sh [--list] [model-id ...]
@@ -13,7 +13,8 @@ set -euo pipefail
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo_root="$(cd "$script_dir/.." && pwd)"
 manifest="$repo_root/models/manifest.json"
-dest="${VOCATERRA_MODELS_DIR:-${SLG_MODELS_DIR:-$repo_root/models}}"
+# The game's own models folder (UserFolders.Models: its data folder's models folder, ~/.local/share/vocaterra/models on every OS), so a fetched model needs no environment variable; the variable overrides it.
+dest="${VOCATERRA_MODELS_DIR:-${SLG_MODELS_DIR:-$HOME/.local/share/vocaterra/models}}"
 
 warn() { printf 'warning: %s\n' "$*" >&2; }
 fail() { printf 'error: %s\n' "$*" >&2; exit 1; }

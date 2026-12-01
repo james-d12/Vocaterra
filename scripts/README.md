@@ -93,7 +93,7 @@ It prints the counts and `result: PASS` or `result: FAIL`, and exits non-zero on
 
 ## fetch-models.sh
 
-Downloads the models listed in `models/manifest.json` into `${VOCATERRA_MODELS_DIR:-models}/<id>/`, checks the archive SHA-256, extracts it and verifies every listed file against its pinned hash. `--list` reports which models are present, missing, mismatching or unpinned without downloading anything, and model ids on the command line limit the work to those models. Entries without an archive are skipped with a warning because their ONNX export is manual. Needs bash, python3, curl, sha256sum (or shasum) and unzip or tar with bzip2.
+Downloads the models listed in `models/manifest.json` into `${VOCATERRA_MODELS_DIR:-~/.local/share/vocaterra/models}/<id>/` (the folder the game reads without a variable and downloads its speech model into by itself, G03), checks the archive SHA-256, extracts it and verifies every listed file against its pinned hash. `--list` reports which models are present, missing, mismatching or unpinned without downloading anything, and model ids on the command line limit the work to those models. Entries without an archive are skipped with a warning because their ONNX export is manual. Needs bash, python3, curl, sha256sum (or shasum) and unzip or tar with bzip2.
 
 ## fetch-lexicon-sources.sh
 

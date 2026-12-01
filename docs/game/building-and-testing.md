@@ -27,12 +27,13 @@ the scene builder itself calls `SceneBuilder.Build`.
 
 The speech models are not in the repository. Without them 27 model-gated tests of the game are skipped (44 in the whole suite with the core's, against 3 of the core's with
 the models; measured at V09 after phase B: 7218 passed and 44 skipped without them), and the speech runs (the mic check, `--speak`,
-`--playtest`) cannot hear. Fetch the pinned Vosk model and the Kokoro model once into a folder outside the repository, then point
-`VOCATERRA_MODELS_DIR` at it for the tests and the runs:
+`--playtest`) cannot hear. Fetch the pinned Vosk model and the Kokoro model once into a folder outside the repository (the script's default is the game's own
+models folder, `~/.local/share/vocaterra/models`, which the game reads without any variable since G03; the game also downloads the Vosk model itself when the player asks).
+The tests do not look there on their own: point `VOCATERRA_MODELS_DIR` at the folder for the tests (`scripts/test.sh` and the gate do it when the folder exists):
 
 ```bash
-export VOCATERRA_MODELS_DIR="$HOME/.local/share/vocaterra/models"
 scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0   # needs curl, python3, sha256sum, unzip or tar with bzip2
+export VOCATERRA_MODELS_DIR="$HOME/.local/share/vocaterra/models"          # for the tests and the model-gated tools
 ```
 
 On a Linux x64 build host the build copies only the linux-x64 native libraries (about 400 MB less per build); the commands and the output

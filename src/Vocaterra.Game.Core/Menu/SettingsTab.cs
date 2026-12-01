@@ -18,6 +18,9 @@ public enum SettingsTab
     /// <summary>The needs and the cheats.</summary>
     Gameplay,
 
+    /// <summary>The speech models: what is installed and the download (G03; absent in a run with no downloads, a scripted run).</summary>
+    Speech,
+
     /// <summary>The testing section (left out of a playtest and of the title).</summary>
     Testing,
 }

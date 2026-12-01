@@ -241,6 +241,7 @@ public sealed class VoxelLaunchOptionsTests
     [InlineData("distance", SettingsTab.Distance)]
     [InlineData("interface", SettingsTab.Interface)]
     [InlineData("gameplay", SettingsTab.Gameplay)]
+    [InlineData("speech", SettingsTab.Speech)]
     [InlineData("testing", SettingsTab.Testing)]
     public void TheSettingsTabFlagNamesTheTabTheSettingsPageOpensOn(string id, SettingsTab expected)
     {
@@ -254,7 +255,7 @@ public sealed class VoxelLaunchOptionsTests
     public void ABadSettingsTabIsRefusedWithTheIdsListed()
     {
         var message = Refuse("--settings-tab", "audio");
-        Assert.Contains("--settings-tab needs one of sound, graphics, distance, interface, gameplay, testing", message, StringComparison.Ordinal);
+        Assert.Contains("--settings-tab needs one of sound, graphics, distance, interface, gameplay, speech, testing", message, StringComparison.Ordinal);
         Assert.Contains("'audio'", message, StringComparison.Ordinal);
         Assert.Contains("--settings-tab", Refuse("--settings-tab", "Sound"), StringComparison.Ordinal);
     }

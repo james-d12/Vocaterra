@@ -148,7 +148,7 @@ public sealed record LaunchOptions
         + "  --menu                  open the menu (Esc) once the steps are done\n"
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
-        + "  --settings-tab <id>     open the settings page on this tab: sound, graphics, distance, interface, gameplay or testing (with --settings, or --title-page settings; Q06)\n"
+        + "  --settings-tab <id>     open the settings page on this tab: sound, graphics, distance, interface, gameplay, speech or testing (with --settings, or --title-page settings; Q06)\n"
         + "  --menu-scroll <n>       scroll the settings or controls page down by this many rows when it opens (a scripted run)\n"
         + "  --title                 open the title screen (New game, Load game, Settings, Quit) before any world is built. A run a person starts opens it by itself, whatever else it is given: --seed, --world and --terrain fill in the New game page,\n"
         + "                          --load opens the Load page, --playtest and --dev keep their effects once a world starts. Only automation skips it: a scripted run (--screenshot), --session, --skip-to-session, --check, --pregen, --session-dir\n"

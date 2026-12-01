@@ -137,7 +137,7 @@ Dialogue/         DialogueModel and its records, the speech buttons, TextWrap, t
 Language/         Book/ (the book's model, pages, tables, recordings, speakers, geometry and BookScreen; U07: a page is `BookLine`s of a `BookLineKind` (Section, Entry, Meta, Gap, Tiles, Detail), the list drops the details, which are the right page's block, and the layer reports the right page's speaker buttons to `BookModel.RightButtons` for the mouse), Checks/ (the battery's bank, plan,
                   grader, CheckScreen, CheckBattery and ICheckLog), Learner/, Lessons/ (LessonRunner, LessonFrontend, LessonActions),
                   Phrases/ (phrase progress, the support ladder, PhraseJournalRows), Speech/ (the evaluators, MicCheck, MicCheckModel,
-                  MicCheckScreen), Words/ (the noun catalogue, word progress, JournalRows, VerbReading, GreyscaleWorld)
+                  MicCheckScreen; Download/: the speech models' folder, catalogue, states and panel, G03), Words/ (the noun catalogue, word progress, JournalRows, VerbReading, GreyscaleWorld)
 Mathematics/      Angles, WorldRng, PresentationRng
 Navigation/       Beacon, the walk's path search, BeaconDirector, PointLabels, ScenePlaces (the places a word names, village-plan V02)
 Npc/              NpcService, WorldFacts, the aim at an NPC, the guide's turns and events, the NPCs' data (NpcRoster: since V01 also the prompt of
@@ -176,6 +176,7 @@ Diagnostics/      SessionLog (it implements Core's ICheckLog), CrashHandler, Cra
 Flow/             SessionStart, SessionEndingFlow (they read the wall clock, D-p2-2)
 Input/            InputDevices, InputSnapshot (it implements IInputFrame), KeyMap (Keys to GameKey, one table), MouseLook, WorldInput
 Sound/            SoundEffectOutput, DynamicSoundOutput, MicrophoneCapture
+Models/           SpeechModelDownloader, ModelInstaller, ArchiveExtractor: the in-game download of the speech models (HttpClient, resume, SHA-256, zip and tar.bz2; G03)
 Scripted/         ScriptedRunEnd (it saves the pictures)
 Streaming/        JobPool (the streamed world's worker threads: at most eight, the Worker threads setting (B07d), resized while the game runs; the others are the turn worker and the valley underground's two, see "Threads" below; lanes: chunk meshes (B21), residency, tiles, ring), WorkerPlan (Auto and the scripted two), ChunkResidency (plans, makes, installs and drops the voxel chunks of a streamed world), ColumnBandCache, StreamedWorldHost (B07: the pool, the residency and the far view behind SceneDrawer.Streaming)
 Graphics/         SceneDrawer, DrawHelpers, QualityPreset, ScreenshotWriter

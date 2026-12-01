@@ -992,14 +992,15 @@ public abstract partial class GuideSession : IDisposable
     /// </summary>
     /// <param name="clockMilliseconds">A clock for the timings only (the front-end's); <see langword="null"/> gives zeros.</param>
     /// <param name="loadSpeech">Whether to load Vosk (false: typed turns only, nothing is read from the models folder).</param>
-    public TurnWorker StartWorker(Func<double>? clockMilliseconds = null, bool loadSpeech = true)
+    /// <param name="defaultModelsFolder">The game's own models folder, read when <c>VOCATERRA_MODELS_DIR</c> names none (G03), or <see langword="null"/> to read the variable only.</param>
+    public TurnWorker StartWorker(Func<double>? clockMilliseconds = null, bool loadSpeech = true, string? defaultModelsFolder = null)
     {
         if (_worker is not null)
         {
             throw new InvalidOperationException("The turn worker is already started.");
         }
 
-        _worker = new TurnWorker(_npcs, Bundle, clockMilliseconds, loadSpeech, WorldSeed);
+        _worker = new TurnWorker(_npcs, Bundle, clockMilliseconds, loadSpeech, WorldSeed, defaultModelsFolder);
         _worker.Start();
         return _worker;
     }
