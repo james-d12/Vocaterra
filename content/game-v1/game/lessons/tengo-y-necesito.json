@@ -146,6 +146,13 @@
       "person": "1sg"
     },
     {
+      "id": "t5-thanks",
+      "type": "answer",
+      "phrase": "gracias",
+      "prompt": "lesson-thanks",
+      "line": "guide.lesson.take.1"
+    },
+    {
       "id": "t6-recap",
       "type": "recap"
     }

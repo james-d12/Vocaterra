@@ -99,9 +99,9 @@
 {"path":"game/lessons.json","sha256":"069465e68f9d4d93ba73bf330b47f269a3fae80cfe541141a757700ab8721cad","bytes":1775},
 {"path":"game/lessons/ayer-en-el-pueblo.json","sha256":"c5084170028ae59f4725a9123c7daa135223202e47e7b41a1913c74fd2eab703","bytes":4133},
 {"path":"game/lessons/ayer-y-manana.json","sha256":"bdefb8ed60768df44a9e9ce4b920cb901143416b37b0e8ec239407fef69fed2b","bytes":5279},
-{"path":"game/lessons/como-es.json","sha256":"71213067c998ce2728b5abfd49ddbf1cd67d6f971593238981502d8cf82bdcf4","bytes":4166},
+{"path":"game/lessons/como-es.json","sha256":"b7c4e5b6bd9c46f6de25725d93631fdbb98ba8c31be70a10facfcd94b41ec7e5","bytes":4124},
 {"path":"game/lessons/el-mercado.json","sha256":"856dd93f93f3529fcb8c5b18a3aebe9baa67aacec91955c188f12b3eebde1672","bytes":4880},
-{"path":"game/lessons/el-pueblo.json","sha256":"6f675cf15b62acc8f34c30183123b0f1e1676747ab0e940ab1d468fe972ca23a","bytes":3991},
+{"path":"game/lessons/el-pueblo.json","sha256":"68e4f54154d3cf9d71c7ecf618c00ca339c1c6cf220e579faf3be898510f756a","bytes":3949},
 {"path":"game/lessons/en-la-panaderia.json","sha256":"f779235e6126c80e2d00be3874e993f8556c0aa196a4e1705ccf8b58ff7f31bb","bytes":2970},
 {"path":"game/lessons/first-class.json","sha256":"6f8a411dcad8fb6c6928bc35a130b58bad2978155ce860a4a667fe668ab6aa70","bytes":3106},
 {"path":"game/lessons/first-words.json","sha256":"dfba1f8109c132e629c6138e259fd8fb79b94121ef877c7edcfd9995a5351cbb","bytes":2150},
@@ -109,7 +109,7 @@
 {"path":"game/lessons/manana-en-el-pueblo.json","sha256":"1d8f4035ef962ff9d1acf72d91fe9d9d520b6a35cdf132a5694bde6930660e9a","bytes":3618},
 {"path":"game/lessons/numeros-y-pan.json","sha256":"7ea3b0aeb640d6435cb8cccb8ad6cbce6b31f544505a2dacfec1e6657d04f3c8","bytes":4197},
 {"path":"game/lessons/personas.json","sha256":"877f64ab3e6ea56610638aa7a9401bc90b5cf76e254f2153564f863f329626dd","bytes":4606},
-{"path":"game/lessons/tengo-y-necesito.json","sha256":"d60a8949137ed957c7e17ae1cc80f9511241814a31208dd7f7910ac4735e3e88","bytes":3237},
+{"path":"game/lessons/tengo-y-necesito.json","sha256":"dee138b627720278fd94e16c112749d209334514ec696216fee8330305d21085","bytes":3395},
 {"path":"game/light.json","sha256":"6dd72bf3b2cd6a5750ec5d7673c222e5be90b74c4e9601d83792315ed1205bd3","bytes":1187},
 {"path":"game/needs.json","sha256":"e30c03d1382c5725a0a379c08d1a10580c08278f939a14b23136b09b91cb6a4d","bytes":4632},
 {"path":"game/nouns.json","sha256":"ab12b8a27f6833806bf28809c29a4e53bb0b3602cab9f0583ef07808be45ab32","bytes":4650},
@@ -130,7 +130,7 @@
 {"path":"game/objectives/my-land.json","sha256":"a0781e14d5f7de33bccb40d0ef42061ce34afd31953056bf99ef2a1c1b64f8e8","bytes":1688},
 {"path":"game/objectives/oven-wood.json","sha256":"82bd654671ab6ce1c825016cf03111e0a9030e8240ace6797feedea070195cb2","bytes":1356},
 {"path":"game/objectives/water-for-plants.json","sha256":"a3d73b65f06002eaf4d3f7d7bedd1d69f577c977eb536e8e2e0baa54fbdd8ade","bytes":1531},
-{"path":"game/phrases.json","sha256":"a6d9b363fd03003751b5a6188ac39651f99dc167a719ff4923a7044a94f769ce","bytes":46756},
+{"path":"game/phrases.json","sha256":"b5f142e87ced8a85c090e31c2dbe402ecfbf3bc84111c6fba2c907ce4a7b858c","bytes":46720},
 {"path":"game/procedures.json","sha256":"b187eeef5cb34f6c8a93e5e2d163413327ca45d0fba4a7a13c1b90cd1a08f133","bytes":206},
 {"path":"game/procedures/pan.json","sha256":"3b3a011555bb79537f48d60bbced70c6dbd6d73ab6d5159954826382839e0d54","bytes":1262},
 {"path":"game/recipes.json","sha256":"a26f8341e0a5c9a9988b4cd1af3a354fb9da99aaecf3f57dd2b960699469f9ad","bytes":5419},
@@ -1955,4 +1955,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"b75caf2393e2ec56b749f65f3c02e14ce9204ba1c456b3e643c16db28e5493b6"}
+],"bundleHash":"ed9ef3ff63546c745d09eacb065896ee274bda833ff119fcf160c2eb8142ac71"}

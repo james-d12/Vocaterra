@@ -26,6 +26,7 @@ public sealed class TengoNecesitoSpokenTests(ITestOutputHelper output)
         ("t4-ask", "¿Tienes agua?", "state_have", false),
         ("t4-slower", "Más despacio, por favor.", "ask_slower", false),
         ("t5-build", "Necesito agua, pero no tengo agua.", "state_want", true),
+        ("t5-thanks", "Gracias.", "thank", false),
     ];
 
     [ModelFact(needsKokoro: true)]

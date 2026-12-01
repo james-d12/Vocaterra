@@ -108,7 +108,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
             ["la-manzana-es-roja", "me-gusta-el-pan", "me-gustan-las-manzanas", "quiero-tres-manzanas-rojas", "voy-a-buscar-agua", "es-grande", "fui-al-rio", "me-gusto-el-pan"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["compre-dos-panes", "hola"], ["bien-gracias", "adios"]],
+            [["compre-dos-panes", "hola"], ["gracias", "adios"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);

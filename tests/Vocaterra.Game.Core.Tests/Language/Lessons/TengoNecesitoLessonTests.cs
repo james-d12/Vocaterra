@@ -18,7 +18,7 @@ public sealed class TengoNecesitoLessonTests
 
     private static readonly string[] StepIds =
     [
-        "t0-what", "t0-want", "t1-have", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-need-wood", "t3-have-wood", "t4-ask", "t4-long", "t4-slower", "t4-where", "t5-build",
+        "t0-what", "t0-want", "t1-have", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-need-wood", "t3-have-wood", "t4-ask", "t4-long", "t4-slower", "t4-where", "t5-build", "t5-thanks",
         "t6-recap",
     ];
 
@@ -48,14 +48,14 @@ public sealed class TengoNecesitoLessonTests
     }
 
     [Fact]
-    public void TheClassIsSeventeenStepsInTheOrderOfThePlanWithTheSplitPoliteNoAndTheLearnerSpeaksInThirteen()
+    public void TheClassIsEighteenStepsInTheOrderOfThePlanWithTheSplitPoliteNoAndTheLearnerSpeaksInFourteen()
     {
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("tengo-y-necesito")!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.False(lesson.AutoStart);
         Assert.Equal("first-class", lesson.After);
-        Assert.Equal(13, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
+        Assert.Equal(14, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
         Assert.Equal(["t0-what", "t0-want", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need-wood", "t3-have-wood", "t5-build"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal(
             ["t0-want", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-have-wood", "t5-build"],
@@ -77,7 +77,7 @@ public sealed class TengoNecesitoLessonTests
         Assert.Equal(
             [
                 "Es madera", "Quiero madera, por favor", "Sí, tengo madera", "No tengo agua", "Tengo madera", "Tengo madera y fruta", "Tengo madera y fruta, pero no tengo agua", "Necesito agua", "No, gracias", "Tengo madera",
-                "¿Tienes agua?", "Más despacio, por favor", "Necesito agua, pero no tengo agua",
+                "¿Tienes agua?", "Más despacio, por favor", "Necesito agua, pero no tengo agua", "Gracias",
             ],
             steps.Where(static s => s.Sent is not null).Select(static s => s.Sent));
         Assert.True(session.Lessons.IsDone("tengo-y-necesito"));
@@ -101,7 +101,8 @@ public sealed class TengoNecesitoLessonTests
     [InlineData("t4-ask", "tienes agua", "hola", "t4-long")]
     [InlineData("t4-ask", "tú tienes agua", "adiós", "t4-long")]
     [InlineData("t4-slower", "más despacio por favor", "hola", "t4-where")]
-    [InlineData("t5-build", "necesito agua pero no tengo agua", "hola", "t6-recap")]
+    [InlineData("t5-build", "necesito agua pero no tengo agua", "hola", "t5-thanks")]
+    [InlineData("t5-thanks", "gracias", "hola", "t6-recap")]
     public void EachSaidStepCreditsItsPhraseAndMissesAnotherIntent(string stepId, string right, string wrong, string next)
     {
         var session = AtStep(stepId);
@@ -125,6 +126,7 @@ public sealed class TengoNecesitoLessonTests
             ["t1-no-water"] = "¿Tienes agua?",
             ["t3-need"] = "¿Qué necesitas?",
             ["t3-need-wood"] = "¿Necesitas madera?",
+            ["t5-thanks"] = "Toma una fruta.",
         };
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("tengo-y-necesito")!;
 

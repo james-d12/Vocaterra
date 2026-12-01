@@ -3947,13 +3947,11 @@
 {"id":"PHRASES.md:si-quiero-madera-por-favor.error","text":"sí, yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:quiero-agua-por-favor.text","text":"Quiero agua, por favor.","kind":"learner"}
 {"id":"PHRASES.md:quiero-agua-por-favor.variant1","text":"quiero agua","kind":"learner"}
-{"id":"PHRASES.md:quiero-agua-por-favor.variant2","text":"necesito agua","kind":"learner"}
-{"id":"PHRASES.md:quiero-agua-por-favor.variant3","text":"yo quiero agua, por favor","kind":"learner"}
+{"id":"PHRASES.md:quiero-agua-por-favor.variant2","text":"yo quiero agua, por favor","kind":"learner"}
 {"id":"PHRASES.md:quiero-agua-por-favor.error","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:quiero-madera-por-favor.text","text":"Quiero madera, por favor.","kind":"learner"}
 {"id":"PHRASES.md:quiero-madera-por-favor.variant1","text":"quiero madera","kind":"learner"}
-{"id":"PHRASES.md:quiero-madera-por-favor.variant2","text":"necesito madera","kind":"learner"}
-{"id":"PHRASES.md:quiero-madera-por-favor.variant3","text":"yo quiero madera, por favor","kind":"learner"}
+{"id":"PHRASES.md:quiero-madera-por-favor.variant2","text":"yo quiero madera, por favor","kind":"learner"}
 {"id":"PHRASES.md:quiero-madera-por-favor.error","text":"yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:si-tengo-madera.text","text":"Sí, tengo madera.","kind":"learner"}
 {"id":"PHRASES.md:si-tengo-madera.variant1","text":"tengo madera","kind":"learner"}

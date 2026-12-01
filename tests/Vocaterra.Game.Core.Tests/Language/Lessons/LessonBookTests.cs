@@ -56,7 +56,7 @@ public sealed class LessonBookTests
             ["bien-gracias", "me-llamo-player", "que-es-esto", "es-madera-said", "es-agua", "no-se", "si", "no", "si-quiero-agua", "si-quiero-madera-por-favor", "no-gracias", "quiero-agua-por-favor"],
             firstClass.TaughtPhrases);
         Assert.Equal(
-            ["es-madera-said", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua", "necesito-agua", "no-gracias", "tienes-agua-said", "mas-despacio", "necesito-agua-pero-no-tengo"],
+            ["es-madera-said", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua", "necesito-agua", "no-gracias", "tienes-agua-said", "mas-despacio", "necesito-agua-pero-no-tengo", "gracias"],
             secondClass.TaughtPhrases);
         Assert.Equal(lesson.TaughtPhrases.Concat(firstClass.TaughtPhrases).Concat(secondClass.TaughtPhrases).Concat(book.Find("personas")!.TaughtPhrases).Concat(book.Find("ayer-y-manana")!.TaughtPhrases).Concat(book.Find("el-pueblo")!.TaughtPhrases).Concat(book.Find("numeros-y-pan")!.TaughtPhrases).Concat(book.Find("gente-del-pueblo")!.TaughtPhrases).Concat(book.Find("como-es")!.TaughtPhrases).Concat(book.Find("ayer-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("manana-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("el-mercado")!.TaughtPhrases).Concat(book.Find("en-la-panaderia")!.TaughtPhrases).Distinct(), book.TaughtPhrases); // quiero-madera is asked again at the start of Personas
         Assert.All(lesson.TaughtPhrases, id => Assert.True(RouteScene.DataOf(TestGame.Bundle).Phrases.Find(id)!.IsLearnerPhrase, id));

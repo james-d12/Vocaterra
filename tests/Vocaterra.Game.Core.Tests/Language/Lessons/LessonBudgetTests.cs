@@ -92,14 +92,14 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
     {
         // Z04: «¿Qué es esto?» (first-class) brings eight new items (¿qué es esto?, es, madera, agua, no sé, sí, no, quiero), reuses 32% of what the player says (bien gracias, me llamo and
         // the repeated phrases) and has six build steps; «Tengo y necesito» (tengo-y-necesito) brings seven (tengo, tienes, y, fruta, pero, necesito, más despacio), reuses 57%, says three
-        // spine verbs and has eight build steps. The plan's steps for lesson 3 were cut to seventeen (the polite no and the sentence after it are two steps).
+        // spine verbs and has eight build steps. The plan's steps for lesson 3 were cut to seventeen, and Luna's «Toma una fruta.» -> «Gracias.» makes eighteen (the polite no and the sentence after it are two steps).
         var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player);
         var second = rows.Single(row => row.Id == "first-class");
         var third = rows.Single(row => row.Id == "tengo-y-necesito");
 
         Assert.Equal((2, 18, 14, 14, 8, 8, 6, 1), (second.Position, second.Steps, second.SpeakingSteps, second.PlayerLines, second.NewItems, second.NewWordTypes, second.BuildSteps, second.SpineVerbs));
         Assert.InRange(second.ReuseShare, 0.30, 0.34);
-        Assert.Equal((3, 17, 13, 13, 7, 8, 8, 3), (third.Position, third.Steps, third.SpeakingSteps, third.PlayerLines, third.NewItems, third.NewWordTypes, third.BuildSteps, third.SpineVerbs));
+        Assert.Equal((3, 18, 14, 14, 7, 8, 8, 3), (third.Position, third.Steps, third.SpeakingSteps, third.PlayerLines, third.NewItems, third.NewWordTypes, third.BuildSteps, third.SpineVerbs));
         Assert.InRange(third.ReuseShare, 0.40, 0.60);
         Assert.Empty(LessonBudget.For(2).Violations(second));
         Assert.Empty(LessonBudget.For(3).Violations(third));

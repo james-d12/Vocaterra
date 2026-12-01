@@ -94,7 +94,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
             ["donde-esta-la-panaderia", "donde-esta-la-herreria", "esta-lejos", "hay-un-pozo", "voy-a-la-panaderia", "voy-a-comprar-pan", "fui-a-la-panaderia", "adios"],
             lesson.TaughtPhrases);
         Assert.Equal(2, lesson.Steps.Count(static s => s.Type == LessonStepType.Review)); // hola at the start, gracias at the end (X06)
-        Assert.Equal(["hola", "bien-gracias"], lesson.Steps.Where(static s => s.Type == LessonStepType.Review).SelectMany(static s => s.Candidates!).Select(static c => c.Phrase));
+        Assert.Equal(["hola", "gracias"], lesson.Steps.Where(static s => s.Type == LessonStepType.Review).SelectMany(static s => s.Candidates!).Select(static c => c.Phrase));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);
         foreach (var step in lesson.Steps)
