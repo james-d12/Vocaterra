@@ -6,6 +6,9 @@ namespace Vocaterra.Game.UI.Inventory;
 /// </summary>
 public static class HeadingText
 {
+    /// <summary>The mark a cut word ends in (one glyph, so it takes little room).</summary>
+    public const string CutMark = "…";
+
     /// <summary>How many letters the short mark keeps.</summary>
     public const int MarkLetters = 3;
 
@@ -20,17 +23,16 @@ public static class HeadingText
         return measure(noun) <= width ? noun : Mark(noun);
     }
 
-    /// <summary>The short mark of a noun: its first letters.</summary>
+    /// <summary>The short mark of a noun: its first letters and the cut mark.</summary>
     /// <param name="noun">The noun.</param>
     public static string Mark(string noun)
     {
         ArgumentNullException.ThrowIfNull(noun);
-        return noun.Length <= MarkLetters ? noun : noun[..MarkLetters];
+        return noun.Length <= MarkLetters ? noun : noun[..MarkLetters] + CutMark;
     }
 
     /// <summary>
-    /// The noun in the largest font step that holds it whole (K14, QA-2026-11-30-ui-3), else its longest prefix that fits the smallest step (never fewer than <see cref="MarkLetters"/>), so a narrow column reads
-    /// <c>arma</c> and <c>apar</c> rather than <c>arm</c> and <c>apa</c>.
+    /// The noun in the largest font step that holds it whole (K14, QA-2026-11-30-ui-3), else its longest prefix that fits the smallest step followed by <see cref="CutMark"/> (never a bare prefix).
     /// </summary>
     /// <param name="noun">The noun alone, without its article.</param>
     /// <param name="width">The room in pixels.</param>
@@ -49,12 +51,12 @@ public static class HeadingText
             }
         }
 
-        var cut = noun.Length;
-        while (cut > MarkLetters && measure(noun[..cut], steps) > width)
+        var cut = noun.Length - 1;
+        while (cut > 1 && measure(noun[..cut] + CutMark, steps) > width)
         {
             cut--;
         }
 
-        return (noun[..cut], steps);
+        return (noun[..cut] + CutMark, steps); // a word that is not whole always carries the mark, so a learner never takes a cut for a Spanish word
     }
 }
