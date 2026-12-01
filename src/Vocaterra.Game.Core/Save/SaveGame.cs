@@ -206,7 +206,8 @@ public static class SaveGame
             GivenOrders: session.GivenOrders is { Count: > 0 } given ? given : null,
             Worn: WornSave.Of(session.Simulation.Equipment),
             PassOpen: session.Pass.IsOpen && session.Pass.Locked,
-            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions));
+            Terrain: TerrainOptionSave.Of(session.Scene.TerrainOptions),
+            LeafDecay: state.LeafDecay is { Count: > 0 } ? state.LeafDecay : null);
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -449,7 +450,8 @@ public static class SaveGame
             document.Air ?? Vocaterra.Game.Core.Water.Breath.MaxAir,
             document.Flow,
             document.Systems?.Atmosphere, // E01: a save without an entry starts the clock as a new game has it
-            worn));
+            worn,
+            document.LeafDecay));
         session.Temperature.Restore(document.Systems?.Temperature); // I06c: the felt temperature (the band it falls in slows the walk and quickens the thirst)
         session.RestoreLand(document.Systems?.Land); // Y09: the pending plot and the owned one (the rules come from the scene)
         session.RestoreSleep(document.Systems?.Sleep); // Y02: the places made in play go back before anything that asks SleepPlaces (the objective's sleep line, the arrow)

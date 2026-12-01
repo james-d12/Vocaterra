@@ -49,6 +49,7 @@ public sealed partial class VoxelSimulation
         var spawn = scene.Spawn.Feet;
         Player = new PlayerBody(scene.Grid, (spawn.X * U) + (U / 2), spawn.Y * U, (spawn.Z * U) + (U / 2), scene.Spawn.Yaw);
         StartFlow();
+        StartLeafDecay();
         Fires = new FireRings(scene); // made with the simulation, so it hears of every stone set from the first tick (B06)
     }
 
@@ -196,7 +197,7 @@ public sealed partial class VoxelSimulation
     /// Advances one tick. Walking and jumping are levels (send the held ones every tick); <see cref="VoxelCommandKind.Interact"/> is held;
     /// the other commands are presses. A command kind the simulation does not know is ignored. Commands are applied in a fixed order
     /// whatever their order in the list: the hotbar selection and the facing (the last of each wins), then gathering (the last interact of
-    /// the tick), then placing and crafting (each in list order), then the walk (all move commands add up) with the jump and the physics, then the water (the flow step on every 15th tick, then the breath).
+    /// the tick), then placing and crafting (each in list order), then the walk (all move commands add up) with the jump and the physics, then the falling leaves (every 3rd tick), then the water (the flow step on every 15th tick, then the breath).
     /// </summary>
     public void Step(IReadOnlyList<VoxelCommand> commands)
     {
@@ -280,6 +281,7 @@ public sealed partial class VoxelSimulation
             _events.Add(new SimulationEvent(SimulationEventKind.PlayerLanded, Tick));
         }
 
+        StepLeafDecay();
         StepWater();
         StepAtmosphere();
         StepWear();
@@ -441,7 +443,7 @@ public sealed partial class VoxelSimulation
             slots[i] = Inventory.Slots[i];
         }
 
-        return new VoxelSimulationState(Tick, _selectedSlot, _gatherTarget, _gatherBlock, _gatherProgress, _noBottleHint, Player.State(), slots, _breath.Air, _flow.Queue.Snapshot(), CaptureAtmosphere() is { IsDefault: false } atmosphere ? atmosphere : null, Equipment.IsEmpty ? null : Equipment.Capture());
+        return new VoxelSimulationState(Tick, _selectedSlot, _gatherTarget, _gatherBlock, _gatherProgress, _noBottleHint, Player.State(), slots, _breath.Air, _flow.Queue.Snapshot(), CaptureAtmosphere() is { IsDefault: false } atmosphere ? atmosphere : null, Equipment.IsEmpty ? null : Equipment.Capture(), _leafDecay.Queue.Count > 0 ? _leafDecay.Queue.Snapshot() : null);
     }
 
     /// <summary>
@@ -474,6 +476,7 @@ public sealed partial class VoxelSimulation
         Player.Restore(state.Player);
         _breath.Restore(state.Air);
         _flow.Queue.Restore(state.Flow ?? []);
+        _leafDecay.Queue.Restore(state.LeafDecay ?? []);
         RestoreAtmosphere(state.Atmosphere);
         for (var i = 0; i < Inventory.SlotCount; i++)
         {
@@ -544,6 +547,7 @@ public sealed partial class VoxelSimulation
         }
 
         AppendFlowDigest(hash); // a run with no water waiting adds nothing
+        AppendLeafDecayDigest(hash); // a run with no leaves waiting to fall adds nothing
         AppendAtmosphereDigest(hash); // a clock never moved by a sleep or held, and a weather in its first spell, add nothing
         AppendWearDigest(hash); // nothing worn out or scuffed adds nothing (I07)
         AppendEquipmentDigest(hash); // nothing worn adds nothing (the active count is in the inventory's slots above: its length follows the worn bag)
