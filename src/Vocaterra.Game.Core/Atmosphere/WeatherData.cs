@@ -16,7 +16,7 @@ namespace Vocaterra.Game.Core.Atmosphere;
 public sealed record WeatherData(IReadOnlyList<WeatherKind> Kinds, string Start, double TransitionSeconds, double CloudAltitude = WeatherData.DefaultCloudAltitude)
 {
     /// <summary>The height of the clouds when the file names none.</summary>
-    public const double DefaultCloudAltitude = 168;
+    public const double DefaultCloudAltitude = 290;
 
     /// <summary>The lowest cloud height the validator accepts (above the lowest hills).</summary>
     public const double MinCloudAltitude = 80;

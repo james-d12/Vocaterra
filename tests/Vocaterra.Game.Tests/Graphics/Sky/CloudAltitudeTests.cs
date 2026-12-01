@@ -23,7 +23,7 @@ public sealed class CloudAltitudeTests
         var data = Shipped;
         var look = SkyLook.At(SkyLookInput.At(new AtmosphereSnapshot(12, DayPhase.Day, 1, WeatherChannels.Dry(0.9, 1, 0, 0.2), string.Empty, null), data.CloudAltitude));
 
-        Assert.Equal(168f, look.CloudAltitude); // the value the file holds
+        Assert.Equal(290f, look.CloudAltitude); // the value the file holds
         Assert.Equal((float)data.CloudAltitude, look.CloudAltitude);
         var (low, high) = Range(look.CloudAltitude);
         Assert.InRange(low, data.CloudAltitude - 1, data.CloudAltitude + 16);
