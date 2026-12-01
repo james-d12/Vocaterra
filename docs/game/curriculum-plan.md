@@ -223,6 +223,17 @@ intent for it); and a last step, Luna's «Toma una fruta.» → «Gracias», tea
 18 steps. Metrics: lesson 2, 18 steps, 14 spoken (78%), 8 new items, 32% reuse, 6 build steps; lesson 3, 18 steps, 14 spoken (78%),
 7 new items, 58% reuse, 3 spine verbs, 8 build steps.
 
+Revised by Z04b (`2d67f684`, 2026-12-01) after the owner's review of lessons 1 to 3 (they found lesson 1's long line «Aquí todos
+hablamos español…» confusing and too complicated and its closing «Me llamo» unnatural; the review is `.claude/briefs/z04b-review.md`,
+accepted whole). Lesson 1: the fast line is the camp task «Necesitas madera, frutas y agua.», its English held until the quiz
+(`holdEnglish`); the closing introduction cut, the lesson ending on the goodbye. Lesson 2: the warm-up asks «¿Qué tal?» back instead of
+the name; the echo step `q1-say-wood` cut. Lesson 3: Luna says «Tengo madera.» (not «Tengo agua.», which her «No, no tengo agua» later
+contradicted), asks «¿Qué tienes?» before the chain, and the «Necesito agua, pero no tengo agua» build comes before «¿Tienes agua?»; the
+warm-up names the fruit («Es una fruta.»). The name is said once in lesson 1 and asked again by the villager in `personas` (a review of
+«Me llamo»). Metrics after Z04b: lesson 1, 15 steps, 6 spoken (40%), 8 new items, 1 build step; lesson 2, 18 steps, 13 spoken (72%),
+8 new items, 34% reuse, 6 build steps; lesson 3, 17 steps, 13 spoken (76%), 8 new items, 55% reuse, 7 build steps. Fruit comes as
+«frutas» (the task line), «una fruta» (one) and «fruta» (in general), each card glossing its form.
+
 ### 3.7 Phase 2: the village (outline; Z06 specifies it)
 
 The village lessons keep their NPCs, places and orders; their content and order change to follow the spine. Proposed:
