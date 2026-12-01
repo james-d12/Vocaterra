@@ -561,8 +561,6 @@
         "(no)? [PRON]? [VERB:querer] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
         "(no)? [PRON]? [VERB:necesitar] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
         "(no)? [PRON]? [VERB:poder] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
-        "(no)? [PRON]? [VERB:querer] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
-        "(no)? [PRON]? [VERB:necesitar] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
         "(no)? [PRON]? [VERB:poder] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
         "(no)? [PRON]? [VERB:querer] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
         "(no)? [PRON]? [VERB:necesitar] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",

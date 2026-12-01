@@ -43,7 +43,6 @@ public class SpineReadingsTests
         { "lesson-wood-plan", "necesito buscar madera", "state_action item=madera - []" },
         { "lesson-wood-plan", "voy a buscar madera", "state_action item=madera - []" },
         { "lesson-wood-plan", "puedo hacer pan", "state_action item=pan - []" },
-        { "lesson-wood-plan", "quiero hacer pan", "state_action item=pan - []" },
         { "lesson-wood-plan", "quiero vender fruta", "state_action item=fruta - []" },
         { "lesson-wood-plan", "no puedo buscar madera", "state_action item=madera neg []" },
         { "lesson-wood-plan", "yo quiere buscar madera", "state_action item=madera - [conj.person=quiero]" },
