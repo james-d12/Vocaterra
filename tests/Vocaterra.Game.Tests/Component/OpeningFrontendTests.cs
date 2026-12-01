@@ -48,6 +48,7 @@ public sealed class OpeningFrontendTests
     {
         session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("innkeeper").Feet, session.Simulation.Player.FeetBlock)!.Value);
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
     }
 

@@ -105,6 +105,7 @@ public abstract partial class GuideSession : IDisposable
     private readonly SortedSet<string> _met = new(StringComparer.Ordinal);
     private long _keyWordsStart;
     private NpcOpening? _delayedOpening;
+    private bool _meetPending; // Z06c: the talk just opened is the player's first with this NPC
     private bool _talkOpen;
     private PhraseReview? _retry;
 
@@ -585,6 +586,7 @@ public abstract partial class GuideSession : IDisposable
         CurrentNpc = npc;
         _talkOpen = true;
         _delayedOpening = null;
+        _meetPending = !_met.Contains(npc); // Z06c: the first opening of an NPC the player has not met raises <npc>.meet
         _met.Add(npc); // L01: a class opens on having met its teacher
         _deckClaim = Deck.Claims(npc);
         if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
@@ -832,6 +834,8 @@ public abstract partial class GuideSession : IDisposable
 
     private NpcOpening OpenNow(string npc, bool logOpened)
     {
+        var firstMeeting = _meetPending; // Z06c: raised once, on the first opening after the first OpenTalk
+        _meetPending = false;
         NpcOpening opening;
         string? order = null;
         if (PendingTurns > 0)
@@ -857,7 +861,7 @@ public abstract partial class GuideSession : IDisposable
                 var orderOffer = order is null ? OrderOfferOf(npc) : null; // issue #54: an order not yet given is offered when the talk opens, and taken with «sí»
                 var landOffer = order is null && orderOffer is null ? LandOfferOf(npc) : null; // Y11: the mayor offers the stake, or the plot once it is marked
                 var offer = orderOffer?.HostEvent ?? landOffer ?? (order is null ? BakeOfferOf(npc, asked: false) : null); // W08: the teacher's offer to bake opens the talk, once a day until the learner has baked
-                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer);
+                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, firstMeeting);
                 if (orderOffer is { } made && string.Equals(_npcs.StateOf(npc), NpcHostEvents.OrderOfferState, StringComparison.Ordinal))
                 {
                     NoteOrderOffer(npc, made.Order);

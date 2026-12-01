@@ -400,7 +400,11 @@ public sealed partial class NpcService
     /// The host event of an order the player has brought the goods of (village-plan V03, <c>&lt;npc&gt;.delivered</c>), or <see langword="null"/>: when the NPC's state
     /// takes it, it is the opening instead of the NPC's own (<see cref="NpcOpening.Delivered"/>); when it does not, the talk opens as usual.
     /// </param>
-    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null)
+    /// <param name="firstMeeting">
+    /// Whether this is the first talk the player has with the NPC (Z06c): the host event <c>&lt;npc&gt;.meet</c> is then tried before the offer and the NPC's own opening, and an agent
+    /// whose state has no transition for it opens as usual.
+    /// </param>
+    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null, bool firstMeeting = false)
     {
         ArgumentNullException.ThrowIfNull(hostStateHash);
         var agent = AgentOf(npc);
@@ -418,7 +422,7 @@ public sealed partial class NpcService
             }
         }
 
-        foreach (var hostEvent in new[] { offer, OpeningEvent(agent, objectiveComplete) })
+        foreach (var hostEvent in new[] { firstMeeting ? NpcHostEvents.Of(npc, NpcHostEvents.Meet) : null, offer, OpeningEvent(agent, objectiveComplete) })
         {
             if (hostEvent is null)
             {
