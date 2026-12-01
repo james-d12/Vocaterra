@@ -19,7 +19,7 @@ public class LineTensesTests
         { "lesson-sell", "quiero vendo madera", "offer_item", true, ["conj.tense=vender"] },
         { "lesson-must-go", "tengo que voy al río", "state_obligation", true, ["conj.tense=ir"] },
         { "lesson-must-go", "tengo que va al río", "state_obligation", true, ["conj.tense=ir"] },
-        { "baker-open", "necesito compro pan", "state_action", true, ["conj.tense=comprar"] },
+        { "baker-open", "necesito compro pan", "request_item", true, ["conj.tense=comprar"] },
         { "farmer-open", "debo como más fruta", "state_action", true, ["conj.tense=comer"] },
         { "villager-open", "ella qué quiere", "unknown", false, [] },
         { "villager-open", "tú qué quieres", "unknown", false, [] },

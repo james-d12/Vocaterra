@@ -175,11 +175,19 @@
       "slotGrammars": [
         "[VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
         "[VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "[VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "[VERB:necesitar] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "[VERB:poder] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
         "me [VERB:dar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
         "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor"
       ],
       "lint": {"allowOverlap": ["ask_help"]},
       "examples": [
+        {"text": "quiero comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "necesito comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "puedo comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "quiero comprar dos panes, por favor", "errors": [], "prompt": "baker-open"},
+        {"text": "necesito comprar el pan", "errors": [], "prompt": "baker-open"},
         {"text": "quiero el pan de luz", "errors": [], "prompt": "baker-open"},
         {"text": "quiero dos panes de luz", "errors": [], "prompt": "baker-open"},
         {"text": "quiero agua, por favor", "errors": [], "prompt": "stall-need"},
@@ -399,12 +407,14 @@
       "intentId": "state_have",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "(sí|no)? (no)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item] (y [ART]? [NUM]? [NOUN])? (pero no [VERB:tener] [ART]? [NUM]? [NOUN])?"
+        "(sí|no)? (no)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item] (y [ART]? [NUM]? [NOUN])? (pero no [VERB:tener] [ART]? [NUM]? [NOUN])?"
       ],
       "keywordRules": [
         { "lemmas": ["tener"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
       "examples": [
+        {"text": "domingo tiene madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "mar tiene fruta", "errors": [], "prompt": "lesson-have"},
         {"text": "tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
         {"text": "tú tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
         {"text": "sí, tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
@@ -458,8 +468,8 @@
       "intentId": "state_want",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "(sí)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
-        "(sí)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -467,6 +477,8 @@
       ],
       "lint": {"allowOverlap": ["request_item", "ask_help"], "allowRuleOnly": ["luna quiere fruta", "necesito un poco de agua"]},
       "examples": [
+        {"text": "domingo quiere madera", "errors": [], "prompt": "lesson-she"},
+        {"text": "luz necesita pan", "errors": [], "prompt": "lesson-she"},
         {"text": "ella quiere fruta", "errors": [], "prompt": "lesson-she"},
         {"text": "luna quiere fruta", "errors": [], "prompt": "lesson-she"},
         {"text": "ella quiere frutas", "errors": [], "prompt": "lesson-she"},
@@ -545,7 +557,14 @@
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:vivir] en [ART] [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:pescar] en [ART] [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "[VERB:pescar] (mucho|poco)",
-        "[VERB:trabajar] (mucho|poco)"
+        "[VERB:trabajar] (mucho|poco)",
+        "(no)? [PRON]? [VERB:querer] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:necesitar] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:poder] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:poder] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:querer] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:necesitar] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:poder] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]"
       ],
       "keywordRules": [
         { "lemmas": ["ir"], "requiresSlots": [] },
@@ -555,6 +574,11 @@
       ],
       "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan"]},
       "examples": [
+        {"text": "puedo buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "quiero buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "necesito buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "puedo hacer pan", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "puedo vender fruta", "errors": [], "prompt": "lesson-wood-plan"},
         {"text": "mañana venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
         {"text": "venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
         {"text": "yo venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
