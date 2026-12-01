@@ -179,6 +179,18 @@
           "pattern": "^[123](sg|pl)$",
           "description": "repeat, answer: the person of the verb the step expects (its retry line is the locale's lesson.<id>.<step>.personRetry)."
         },
+        "lemma": {
+          "type": "string",
+          "minLength": 1,
+          "description": "repeat, answer, review (Z06b): the lemma of the spine verb the answer's finite verb must have (poder, ir, querer; its retry line is the locale's lesson.<id>.<step>.lemmaRetry)."
+        },
+        "alsoOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/trigger"
+          },
+          "description": "do (Z06b): further world events that also complete the step, a way forward when its trigger cannot happen."
+        },
         "tense": {
           "enum": [
             "pres",
