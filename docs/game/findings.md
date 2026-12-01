@@ -3484,3 +3484,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   given, one placed (`oak-log`, state 1), `--craft tabla` gave four, a plank placed, `--craft tronco` refused ("no item called
   'tronco'"); the agent built the K08 hut with the new mapping (39 pieces) and stairs from `tabla` at a placed table. Not shot: J01's
   craft-anything screen with the new item (its tests pass).
+- **The main merge into `feature/lessons` (2026-12-01).** The owner: "pull from main and fix any conflicts". Merged `main` (`c8f24f09`:
+  PRs #82 building, #85 the readable font, #86 craft anything) at `de8fcef9`; sixteen conflicts. Both branches had taken save version 13
+  (Z02 the player's name, K01 the per-cell state byte), so the merged format is **14** (`SaveGame.CurrentVersion` and
+  `OldestReadableVersion`; the fixture `save-v14.json` is lessons' fixture at version 14; the version tests follow, and the name test now
+  refuses a version 13 save); `LaunchOptions.cs` keeps `--name`, `--title-player` and `--craft-anything-hover`; `GameDataTests` 73 nouns,
+  205 phrases, 100 checks, 13 lessons; `cefr/a1.txt` and the grammar cache take both sides' entries (the cache merged three ways by key);
+  the manifests from `scripts/content.sh refresh`; the docs keep both sides (D-game-38 to 40, plan 4.18 and 4.19, `saves.md` for
+  version 14, the speech checklist's 1,816 files). Gated: 15,609 passed, 9 skipped; timing 24; no flaky; suite 779 s against 928 s.
