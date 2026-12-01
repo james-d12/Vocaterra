@@ -136,7 +136,7 @@ public sealed class InventoryEquipmentLayoutTests(ITestOutputHelper output)
         var layout = new InventoryLayout(width, height, slots, needs, Shipped);
 
         Assert.Equal((compact, tight), (layout.Compact, layout.Tight));
-        Assert.Equal(!layout.Compact, layout.HasLabelColumn); // the body rows' nouns stand beside the doll in the regular size only
+        Assert.Equal(!layout.Compact || layout.Tight, layout.HasLabelColumn); // the body rows' nouns stand beside the doll in the regular and the tight size (K14)
     }
 
     [Fact]
@@ -194,7 +194,7 @@ public sealed class InventoryEquipmentLayoutTests(ITestOutputHelper output)
             Assert.Equal(firstCell.Y, box.Y);
         }
 
-        Assert.Equal(0, new InventoryLayout(640, 480, 40, 5, Shipped).RowLabelBox(0).Width);
+        Assert.Equal(0, new InventoryLayout(800, 600, 40, 5, Shipped).RowLabelBox(0).Width); // the compact size has none
     }
 
     // ---- I04b: the headings, the stats line and the counted cells' nouns.
@@ -357,10 +357,39 @@ public sealed class InventoryEquipmentLayoutTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void Given_TheCompactAndTightSizes_When_TheDollIsLaidOut_Then_NoCountedNounIsDrawnAndTheHoverLineHasThem()
+    public void Given_TheCompactAndTightSizes_When_TheDollIsLaidOut_Then_OnlyTheCompactSizeDrawsNoNounsAndTheHoverLineHasThem()
     {
         Assert.False(new InventoryLayout(800, 600, 40, 5, Shipped).HasLabelColumn);
-        Assert.False(new InventoryLayout(533, 400, 30, 5, Shipped).HasLabelColumn);
+        Assert.True(new InventoryLayout(533, 400, 30, 5, Shipped).HasLabelColumn); // K14: the tight size lays the row labels out
+    }
+
+    [Theory]
+    [InlineData(800, 600, 150)]
+    [InlineData(533, 400, 100)]
+    public void Given_TheTightSizeAt800x600And150Percent_When_TheDollIsLaidOut_Then_EveryRowHasALabelBoxInsideThePanelBesideItsCells(int windowWidth, int windowHeight, int scale)
+    {
+        var (width, height) = scale == 100 ? (windowWidth, windowHeight) : UiScale.Canvas(scale, windowWidth, windowHeight);
+        foreach (var needs in new[] { 0, 5 })
+        {
+            var layout = new InventoryLayout(width, height, 30, needs, Shipped);
+            Assert.True(layout.Tight);
+            Assert.True(layout.HasLabelColumn);
+            for (var row = 0; row < layout.Shape.BodyRows; row++)
+            {
+                var box = layout.RowLabelBox(row);
+                Assert.True(box.Width >= 28, $"the label box of row {row} is {box.Width} px wide");
+                Assert.True(Inside(box, layout.Panel));
+                Assert.All(layout.Shape.Cells.Where(c => c.Row == row), cell => Assert.True(Apart(box, layout.EquipmentCellBox(cell)), $"the label of row {row} overlaps a cell"));
+            }
+
+            for (var column = 0; column < layout.Shape.ColumnHeadings.Count; column++)
+            {
+                if (layout.Shape.ColumnHeadings[column] is not null)
+                {
+                    Assert.True(Inside(layout.HeadingBox(column), layout.Panel));
+                }
+            }
+        }
     }
 
     // ---- A group added to equipment.json gets its cells with no change to the layout.

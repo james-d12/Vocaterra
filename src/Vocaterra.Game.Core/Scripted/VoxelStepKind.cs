@@ -23,6 +23,9 @@ public enum VoxelStepKind
     /// <summary>Place an item in a cell (<c>--place item@x,y,z</c>).</summary>
     Place,
 
+    /// <summary>Open or close an oak door, fence gate or trapdoor (<c>--toggle x,y,z</c>, K07): the right click on it, one <see cref="Simulation.VoxelCommandKind.Toggle"/> command; the log says opened, closed or refused.</summary>
+    Toggle,
+
     /// <summary>Select a hotbar slot (<c>--select 1..10</c>).</summary>
     Select,
 

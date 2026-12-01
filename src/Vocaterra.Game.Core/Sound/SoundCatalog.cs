@@ -46,6 +46,8 @@ public static class SoundCatalog
         File(SoundCue.BreakLeaf, 0.6, 0.05, "kenney-rpg_cloth3.wav", "kenney-rpg_cloth4.wav");
         File(SoundCue.BreakSoft, 0.8, 0.05, "kenney-impact_impactSoft_heavy_000.wav", "kenney-impact_impactSoft_heavy_001.wav", "kenney-impact_impactSoft_heavy_002.wav");
         File(SoundCue.PlaceBlock, 0.8, 0.05, "kenney-impact_impactPlank_medium_000.wav", "kenney-impact_impactPlank_medium_001.wav", "kenney-impact_impactPlank_medium_002.wav");
+        File(SoundCue.DoorOpen, 0.7, 0.05, "kenney-impact_impactWood_light_000.wav", "kenney-impact_impactWood_light_001.wav", "kenney-impact_impactWood_light_002.wav"); // K07: the wood tap of opening
+        File(SoundCue.DoorClose, 0.8, 0.05, "kenney-impact_impactPlank_medium_000.wav", "kenney-impact_impactPlank_medium_001.wav", "kenney-impact_impactPlank_medium_002.wav"); // K07: the plank thud of shutting
         File(SoundCue.PickUp, 0.7, 0.05, "kenney-rpg_handleSmallLeather.wav", "kenney-rpg_handleSmallLeather2.wav");
         File(SoundCue.CraftDone, 0.8, 0.0, "kenney-rpg_metalLatch.wav");
         Synth(SoundCue.BottleFill, 0.8);

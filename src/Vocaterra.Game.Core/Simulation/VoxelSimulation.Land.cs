@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Land;
 using Vocaterra.Game.Core.Voxel;
 
@@ -23,13 +22,32 @@ public sealed partial class VoxelSimulation
     public IBuildRules? BuildRules { get; set; }
 
     // The definition a gather works with: a plank block is gatherable only where the rules exist (the take-back), giving a plank's worth of wood.
-    private BlockDefinition GatherDefinition(BlockId id)
+    // An oak piece (K06) is always taken back, as its item (a double slab gives both slabs): where it may not be is the land rules' to refuse (TakeBackRefused), and a simulation with no rules is free.
+    private BlockDefinition GatherDefinition(BlockId id, BlockPos? cell = null)
     {
         var definition = BlockDefinition.Get(id);
+        if (id == BlockId.Table && cell is { } tableAt && IsSceneTable(tableAt))
+        {
+            return definition; // K09: the scene's own tables (the camp's workbench, the inn's) are never taken back
+        }
+
+        if (BlockDefinition.ItemFor(id) is { } oak)
+        {
+            var count = id == BlockId.OakSlab && cell is { } at && BlockState.Slab.Kind(Grid.GetState(at.X, at.Y, at.Z)) == SlabKind.Double ? 2 : 1;
+            return definition with { GatherTicks = PlankTakeBackTicks, Drop = oak, DropCount = count };
+        }
+
         return id == BlockId.Planks && BuildRules is not null
-            ? definition with { GatherTicks = PlankTakeBackTicks, Drop = ItemId.Wood, DropCount = 1 }
+            ? definition with { GatherTicks = PlankTakeBackTicks, Drop = BlockDefinition.PlanksItem, DropCount = 1 }
             : definition;
     }
+
+    private HashSet<BlockPos>? _sceneTables;
+
+    // Whether the table at the cell is one the scene built (K09). The scene's template index lists where the builder put each rare kind (it never changes, and a block the player places is the
+    // world's edit, not the template's), so a table is the scene's exactly when its cell is in that list. That is true in the valley and nowhere else, whatever the land rules or the save say about
+    // the column; a scene with no template (a test's hand-made grid) has no scene tables.
+    private bool IsSceneTable(BlockPos cell) => (_sceneTables ??= [.. Scene.Template?.Of(BlockId.Table) ?? []]).Contains(cell);
 
     // One tick of holding the gather button on a block of the player's camp (Y12): progress as a gather's, shown by the same events, and at the end the session is asked to pack the camp.
     private void StepPackCamp(BlockPos cell, BlockId id)
@@ -56,10 +74,12 @@ public sealed partial class VoxelSimulation
         _events.Add(new SimulationEvent(SimulationEventKind.CampPackRequested, Tick, cell.X, cell.Y, cell.Z));
     }
 
-    // Whether the rules refuse the player this plank block; says so once per hold.
+    // Whether the rules refuse the player this plank or oak block; says so once per hold. Planks come back on owned land only (Y09); an oak piece (K06) on owned land or on any column that is
+    // not protected, so outside the valley, where there are no land rules, every piece comes back.
     private bool TakeBackRefused(BlockId id, BlockPos cell)
     {
-        if (id != BlockId.Planks || BuildRules is not { } rules || rules.MayTakeBack(cell))
+        var oak = BlockDefinition.IsOakPiece(id) || id == BlockId.Table; // K09: a placed table comes back under the oak pieces' rule (a scene table never gathers, so never asks)
+        if ((id != BlockId.Planks && !oak) || (id == BlockId.Table && IsSceneTable(cell)) || BuildRules is not { } rules || rules.MayTakeBack(cell) || (oak && rules.ProtectionAt(cell.X, cell.Z) == Protection.None))
         {
             return false;
         }

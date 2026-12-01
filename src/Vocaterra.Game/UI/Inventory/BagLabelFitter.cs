@@ -10,6 +10,9 @@ public static class BagLabelFitter
     /// <summary>The fewest letters a cut label keeps.</summary>
     public const int MinLetters = 3;
 
+    /// <summary>The letters a cut label should keep for a reader to know the word (K14, QA-2026-11-30-ui-2): a smaller font that shows this many beats the normal one that shows fewer (a trapdoor and a gate both read <c>tr</c> or <c>por</c> at three).</summary>
+    public const int Comfortable = 5;
+
     /// <summary>How many font steps below the normal size a label may use: 0 is the normal size.</summary>
     public const int Steps = 3;
 
@@ -28,8 +31,8 @@ public static class BagLabelFitter
             return (label, 0);
         }
 
-        var need = Math.Min(DistinguishingLength(label, shown), label.Length);
-        var best = (Text: string.Empty, Step: Steps);
+        var need = Math.Min(Math.Max(DistinguishingLength(label, shown), Comfortable), label.Length);
+        var best = (Text: string.Empty, Step: 0, Cut: -1);
         for (var step = 0; step <= Steps; step++)
         {
             if (measure(label, step) <= maxWidth)
@@ -48,10 +51,13 @@ public static class BagLabelFitter
                 return (label[..cut] + "...", step);
             }
 
-            best = (cut > 0 ? label[..cut] + "..." : string.Empty, step);
+            if (cut > best.Cut)
+            {
+                best = (cut > 0 ? label[..cut] + "..." : string.Empty, step, cut); // the font that keeps the most letters so far (the larger one on a tie)
+            }
         }
 
-        return best; // the smallest font could not show the letters that tell it apart: the most that fits
+        return (best.Text, best.Step); // the smallest font could not show the letters that tell it apart: the most that fits
     }
 
     /// <summary>The shortest prefix length (at least <see cref="MinLetters"/>) at which <paramref name="label"/> reads differently from every other name in <paramref name="shown"/> that is cut there too.</summary>

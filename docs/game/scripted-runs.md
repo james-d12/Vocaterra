@@ -159,6 +159,36 @@ screenshot included.
 With `--mute` (or no sound device) the Spanish card shows at the audio-only rung and the act is recorded as read, not heard (design decision 19; `text shown` in the line). The line is a
 check on the run's output; the pictures are the check on the drawing (look at the PNG: the first rung has the English, the highlight appears only after a slip or a help).
 
+## The oak hut (K08)
+
+A scripted hut of every oak piece on the owned plot (`--own-plot 262,162`, ground at feet y 37), built in one run, then the tour's shots. The hut sits in x 264 to 268, z 164 to 167, with the door in the south wall, a fence and gate in front of it, a short stair run to the east and a trapdoor in the east wall. Run it with a Release build (`GAME_BIN`) and `DISPLAY=:0`, `timeout 5m`:
+
+```
+timeout 5m scripts/limited.sh "$GAME_BIN" --seed 42 --quality low --beacon none --dev --needs off --own-plot 262,162 --teleport 266,167 --give madera --give madera --give madera --give madera --give madera --give madera --give madera --give madera --give madera --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give planks --give oak-slab --give oak-slab --give oak-slab --give oak-slab --give oak-door --give oak-trapdoor --give oak-fence --give oak-fence --give oak-fence-gate --give oak-stairs --give oak-stairs --give oak-stairs --give oak-stairs --teleport 266,160 --place madera@264,37,164 --place madera@264,38,164 --place madera@268,37,164 --place madera@268,38,164 --place planks@265,37,164 --place planks@265,38,164 --place planks@266,37,164 --place planks@266,38,164 --place planks@267,37,164 --place planks@267,38,164 --place oak-slab@265,39,164 --place oak-slab@267,39,164 --place madera@266,39,164 --teleport 260,166 --place madera@264,37,167 --place madera@264,38,167 --place planks@264,37,165 --place planks@264,37,166 --place planks@264,38,165 --place planks@264,38,166 --teleport 267,169 --place oak-door@266,37,167 --place planks@265,37,167 --place planks@265,38,167 --place planks@267,37,167 --place planks@267,38,167 --place oak-slab@265,39,167 --place oak-slab@267,39,167 --place oak-fence@265,37,170 --place oak-fence-gate@266,37,170 --place oak-fence@267,37,170 --toggle 266,37,167 --teleport 272,166 --place madera@268,37,167 --place madera@268,38,167 --place planks@268,37,165 --place planks@268,38,165 --place planks@268,37,166 --place oak-trapdoor@268,38,166 --teleport 270,165 --place oak-stairs@269,37,168 --place oak-stairs@270,37,168 --place oak-stairs@271,37,168 --place oak-stairs@271,38,168 --screenshot "$W/hut.png" --frames 60
+```
+
+What each part shows:
+
+- **The log frame**: eight upright logs (`madera`, K15) at the corners (x 264 and 268, z 164 and 167, feet y 37 and 38), and a lying log on the north ridge at (266,39,164) (its axis is the face the player aims at: `place` aims at the cell, so the piece's state follows the player's direction from it).
+- **The planks walls**: `planks` (the `tabla` item, K15) in the north, west, east and the south wall beside the door, two high, with a trapdoor (`oak-trapdoor`) in the east wall's upper cell at (268,38,166).
+- **The door**: `oak-door` at (266,37,167) fills two cells; `--toggle 266,37,167` opens it in one shot (`toggle 266,37,167: opened oak-door`).
+- **The roof edge**: four `oak-slab`s on the north and south walls' tops at y 39, each placed from the player's side of the cell.
+- **The fence and gate**: `oak-fence`, `oak-fence-gate`, `oak-fence` at z 170 in front of the door (x 265 to 267, y 37); the fence's arms follow its neighbours.
+- **The stair run**: three `oak-stairs` in a row at (269 to 271, 37, 168) and one on the end at (271,38,168).
+
+The stands: `--teleport` is a repeatable step, so the hut is built in five groups, each with its stand point within the five-block reach. The `--give` lines put one piece in the bag each (nine logs, seventeen planks, four slabs, the door, the trapdoor, two fences, the gate, four stairs; `madera` is the log, `planks` the planks item; K15). The screenshot tour is the same command with `--teleport 262,174`-style stops and `--shot` steps before the final `--screenshot`; see the list below.
+
+Screenshot tour (`docs/game/screenshots/k08/`, the same run plus a `--shot` per stop, `--wait 2` before each, then `--screenshot`):
+
+- `01-front.png`: from the south, the fence and gate in front of the door.
+- `02-corner.png`: from the north-east, the log corner and the planks walls.
+- `03-inside-door.png`: from the south, through the open door.
+- `04-stair-run.png`: from the east, the stairs (small in frame; they are the lower right).
+- `05-fence-gate.png`: from the south-west, the fence and gate.
+- `06-final.png`: the final shot of the run.
+
+The far view of the hut from 100 blocks (`--teleport 166,166` at yaw 80 to 270, pitch -3 to -10) did not show it: the land between is a ridge. Not in the tour; a later run can try a higher stand.
+
 ## Comparing two captures
 
 Mask before comparing: every number followed by `ms` (the draw and frame timings, the turns' latency), the wall-clock times and dates, and

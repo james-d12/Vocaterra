@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -113,14 +112,14 @@ public sealed class WaterFlowTests
         var sim = SimWithChannel();
         Run(sim, 60 * 6);
         Assert.Equal(WaterLevel.Flowing(7), sim.Grid.GetWater(37, Ground, 30));
-        sim.GrantItems(ItemId.Wood, 2);
+        sim.GrantItems(BlockDefinition.PlanksItem, 2);
 
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 33, Ground, 30)]); // into a water cell
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 33, Ground, 30)]); // into a water cell
 
         var placed = Assert.Single(sim.Events, e => e.Kind == SimulationEventKind.BlockPlaced);
         Assert.Equal((33, Ground, 30, (int)BlockId.Planks), (placed.X, placed.Y, placed.Z, placed.Detail));
         Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(33, Ground, 30));
-        Assert.Equal(1, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(1, sim.Inventory.Count(BlockDefinition.PlanksItem));
         Assert.True(sim.Flow.Queue.Count > 0, "the placed block woke the stream");
 
         Run(sim, 60 * 6);
@@ -137,8 +136,8 @@ public sealed class WaterFlowTests
     public void Given_ADam_When_ItIsRemoved_Then_TheStreamRunsOnAgain()
     {
         var sim = SimWithChannel();
-        sim.GrantItems(ItemId.Wood, 1);
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 33, Ground, 30)]);
+        sim.GrantItems(BlockDefinition.PlanksItem, 1);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 33, Ground, 30)]);
         Run(sim, 60 * 6);
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(34, Ground, 30));
 
@@ -153,9 +152,9 @@ public sealed class WaterFlowTests
     public void Given_WaterOnlyBelowACell_When_APlankIsPlacedThere_Then_WaterStillCountsAsSomethingToBuildOn()
     {
         var sim = FlatSim(g => g.SetBlock(34, Ground, 33, BlockId.Water));
-        sim.GrantItems(ItemId.Wood, 1);
+        sim.GrantItems(BlockDefinition.PlanksItem, 1);
 
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 34, Ground + 1, 33)]);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 34, Ground + 1, 33)]);
 
         Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(34, Ground + 1, 33));
     }
@@ -164,12 +163,12 @@ public sealed class WaterFlowTests
     public void Given_ASolidBlockPlacedOnThePlayersOwnWaterCell_When_Tried_Then_ItIsRefused()
     {
         var sim = FlatSim(g => g.SetBlock(32, Ground, 32, BlockId.Water));
-        sim.GrantItems(ItemId.Wood, 1);
+        sim.GrantItems(BlockDefinition.PlanksItem, 1);
 
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 32, Ground, 32)]);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, Ground, 32)]);
 
         Assert.Equal(BlockId.Water, sim.Grid.GetBlock(32, Ground, 32));
-        Assert.Equal(1, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(1, sim.Inventory.Count(BlockDefinition.PlanksItem));
     }
 
     [Fact]
@@ -177,12 +176,12 @@ public sealed class WaterFlowTests
     {
         var a = SimWithChannel();
         var b = SimWithChannel();
-        a.GrantItems(ItemId.Wood, 1);
-        b.GrantItems(ItemId.Wood, 1);
+        a.GrantItems(BlockDefinition.PlanksItem, 1);
+        b.GrantItems(BlockDefinition.PlanksItem, 1);
 
         for (var tick = 0; tick < 600; tick++)
         {
-            VoxelCommand[] commands = tick == 200 ? [VoxelCommand.Place(ItemId.Wood, 33, Ground, 30)] : [];
+            VoxelCommand[] commands = tick == 200 ? [VoxelCommand.Place(BlockDefinition.PlanksItem, 33, Ground, 30)] : [];
             a.Step(commands);
             b.Step(commands);
             Assert.Equal(a.ComputeStateDigest(), b.ComputeStateDigest());

@@ -99,14 +99,17 @@ public sealed class InventoryLayer : IFrameLayer
         var pixel = view.Pixel;
         var equipment = view.Voxel.Equipment;
         var nouns = view.Session.Nouns;
+        var headingStep = Enumerable.Range(0, shape.ColumnHeadings.Count).Where(c => shape.ColumnHeadings[c] is not null).Select(c => HeadingText.Fit(shape.ColumnHeadings[c]!, layout.HeadingBox(c).Width, BagLabelFitter.Steps, Measure(view)).Step).DefaultIfEmpty(0).Max(); // the headings share one font (K14)
+        var rowStep = layout.Tight ? RowNounStep(view, layout) : 0;
         for (var column = 0; column < shape.ColumnHeadings.Count; column++)
         {
             if (shape.ColumnHeadings[column] is { } lemma)
             {
                 var box = layout.HeadingBox(column);
-                var text = HeadingText.Pick(lemma, box.Width, t => DrawHelpers.Width(font, t));
+                var (text, step) = HeadingText.Fit(lemma, box.Width, BagLabelFitter.Steps, Measure(view), headingStep);
+                var headingFont = view.Fonts.Get(FontProvider.NativeSize - (step * 2));
                 var colour = Color.Lerp(Unseen, Known, (float)view.Session.Words.SaturationOf(lemma));
-                DrawHelpers.Text(spriteBatch, font, text, new Vector2(layout.HeadingTextLeft(column, (int)Math.Ceiling(DrawHelpers.Width(font, text))), box.Y + ((box.Height - 16) / 2)), colour);
+                DrawHelpers.Text(spriteBatch, headingFont, text, new Vector2(layout.HeadingTextLeft(column, (int)Math.Ceiling(DrawHelpers.Width(headingFont, text))), box.Y + ((box.Height - 16) / 2) + step), colour);
             }
         }
 
@@ -117,9 +120,12 @@ public sealed class InventoryLayer : IFrameLayer
                 if (shape.RowLabels[row] is { } lemma)
                 {
                     var box = layout.RowLabelBox(row);
-                    var text = DrawHelpers.Fit(font, nouns.ForLemma(lemma)?.WithDefinite ?? lemma, box.Width);
+                    // The regular size has room for the noun with its article; the tight one writes the bare noun in the smallest font that holds it (K14)
+                    var (text, step) = layout.Tight
+                        ? HeadingText.Fit(lemma, box.Width, BagLabelFitter.Steps, Measure(view), rowStep)
+                        : (DrawHelpers.Fit(font, nouns.ForLemma(lemma)?.WithDefinite ?? lemma, box.Width), 0);
                     var colour = Color.Lerp(Unseen, Known, (float)view.Session.Words.SaturationOf(lemma));
-                    DrawHelpers.Text(spriteBatch, font, text, new Vector2(box.X, box.Y + ((box.Height - 16) / 2)), colour);
+                    DrawHelpers.Text(spriteBatch, view.Fonts.Get(FontProvider.NativeSize - (step * 2)), text, new Vector2(box.X, box.Y + ((box.Height - 16) / 2) + step), colour);
                 }
             }
         }
@@ -140,12 +146,39 @@ public sealed class InventoryLayer : IFrameLayer
             }
             else if (layout.HasLabelColumn && cell.Row >= shape.BodyRows && cell.Label is { } lemma)
             {
-                var text = DrawHelpers.Fit(font, lemma, box.Width - 2); // a counted slot with a noun writes it in the empty cell, which is wide enough for the whole word (the body rows' nouns stand beside the doll)
-                DrawHelpers.Text(spriteBatch, font, text, new Vector2(box.X + ((box.Width - DrawHelpers.Width(font, text)) / 2), box.Y + ((box.Height - 16) / 2)), Hints);
+                // a counted slot with a noun writes it in the empty cell, which is wide enough for the whole word at the regular size (the body rows' nouns stand beside the doll); the tight cell takes a smaller font (K14)
+                var (text, step) = layout.Tight
+                    ? HeadingText.Fit(lemma, box.Width - 2, BagLabelFitter.Steps, Measure(view), rowStep)
+                    : (DrawHelpers.Fit(font, lemma, box.Width - 2), 0);
+                var cellFont = view.Fonts.Get(FontProvider.NativeSize - (step * 2));
+                DrawHelpers.Text(spriteBatch, cellFont, text, new Vector2(box.X + ((box.Width - DrawHelpers.Width(cellFont, text)) / 2), box.Y + ((box.Height - 16) / 2) + step), Hints);
             }
         }
 
         DrawStats(spriteBatch, view, font, layout);
+    }
+
+    private static Func<string, int, float> Measure(FrameView view) => (text, step) => DrawHelpers.Width(view.Fonts.Get(FontProvider.NativeSize - (step * 2)), text);
+
+    // The tight size writes the body rows' nouns and the counted cells' nouns in one font: the largest step any of them needs (K14).
+    private static int RowNounStep(FrameView view, InventoryLayout layout)
+    {
+        var shape = layout.Shape;
+        var step = 0;
+        for (var row = 0; row < shape.BodyRows; row++)
+        {
+            if (shape.RowLabels[row] is { } lemma)
+            {
+                step = Math.Max(step, HeadingText.Fit(lemma, layout.RowLabelBox(row).Width, BagLabelFitter.Steps, Measure(view)).Step);
+            }
+        }
+
+        foreach (var cell in shape.Cells.Where(c => c.Row >= shape.BodyRows && c.Label is not null))
+        {
+            step = Math.Max(step, HeadingText.Fit(cell.Label!, layout.EquipmentCellBox(cell).Width - 2, BagLabelFitter.Steps, Measure(view)).Step);
+        }
+
+        return step;
     }
 
     // The stats line (I04): each stat that is not at its default as an icon and a number, the Spanish noun before it where the game has one and the room allows.
@@ -205,8 +238,9 @@ public sealed class InventoryLayer : IFrameLayer
             return;
         }
 
-        var hints = DrawHelpers.Width(font, ui.Ui("inventoryHints")) <= textWidth ? ui.Ui("inventoryHints") : ui.Ui("inventoryHintsShort");
-        DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, hints, textWidth), origin, Hints);
+        var (hints, step) = HintsText.Pick(ui.Ui("inventoryHints"), ui.Ui("inventoryHintsShort"), textWidth, BagLabelFitter.Steps, (t, s) => DrawHelpers.Width(view.Fonts.Get(FontProvider.NativeSize - (s * 2)), t));
+        var hintsFont = view.Fonts.Get(FontProvider.NativeSize - (step * 2));
+        DrawHelpers.Text(spriteBatch, hintsFont, DrawHelpers.Fit(hintsFont, hints, textWidth), origin + new Vector2(0, step), Hints);
     }
 
     // The sort button (I02): three bars that shorten, an icon only (the words are I04's).

@@ -175,6 +175,8 @@ public sealed class VoxelScript
                 return TeleportToNow(step);
             case VoxelStepKind.Interact:
                 return InteractTick(step, commands);
+            case VoxelStepKind.Toggle:
+                return ToggleTick(step, commands);
             case VoxelStepKind.Craft:
                 return CraftTick(step, commands, repair: false);
             case VoxelStepKind.Repair:
@@ -445,6 +447,35 @@ public sealed class VoxelScript
         return false;
     }
 
+    // K07: the right click on an oak piece, as one Toggle command in the first tick; the next tick names what the simulation did.
+    private bool ToggleTick(VoxelStep step, List<VoxelCommand> commands)
+    {
+        var where = $"{step.X},{step.Y},{step.Z}";
+        var block = _sim.Grid.GetBlock(step.X, step.Y, step.Z);
+        if (_stepTicks == 0)
+        {
+            if (!VoxelSimulation.IsOpenable(block))
+            {
+                _log($"toggle {where}: refused: {BlockDefinition.Get(block).Name} does not open");
+                return true;
+            }
+
+            AimAt(step.X, step.Y, step.Z);
+            commands.Add(VoxelCommand.Toggle(step.X, step.Y, step.Z));
+            return false;
+        }
+
+        var name = BlockDefinition.Get(block).Name;
+        foreach (var result in _sim.Events.Where(static e => e.Kind is SimulationEventKind.PieceToggled or SimulationEventKind.ToggleRefused))
+        {
+            _log(result.Kind == SimulationEventKind.PieceToggled
+                ? $"toggle {where}: {(result.Amount == 1 ? "opened" : "closed")} {name}"
+                : $"toggle {where}: refused: {((ToggleRefusal)result.Amount == ToggleRefusal.OutOfReach ? "out of reach" : "it would shut you in")} ({name})");
+        }
+
+        return true;
+    }
+
     private bool PlaceTick(VoxelStep step, List<VoxelCommand> commands)
     {
         if (_resolveItem(step.Item) is not { } item)
@@ -467,11 +498,30 @@ public sealed class VoxelScript
             return true;
         }
 
+        if (_sim.Events.Where(static e => e.Kind == SimulationEventKind.BuildRefused).Select(static e => (PlaceRefusal?)e.Amount).FirstOrDefault() is { } reason)
+        {
+            _log($"place {step.Item}@{step.X},{step.Y},{step.Z}: refused: {DescribeRefusal(reason, step.Item, block)}"); // K08
+            return true;
+        }
+
         _log(block == BlockId.Air
-            ? $"place {step.Item}@{step.X},{step.Y},{step.Z}: refused (out of reach, no {step.Item}, or not placeable there)"
-            : $"place {step.Item}@{step.X},{step.Y},{step.Z}: placed {BlockDefinition.Get(block).Name}");
+            ? $"place {step.Item}@{step.X},{step.Y},{step.Z}: refused: nothing was placed and no reason was recorded"
+            : $"place {step.Item}@{step.X},{step.Y},{step.Z}: placed {BlockDefinition.Get(block).Name}{(_sim.Grid.GetState(step.X, step.Y, step.Z) is var state and not 0 ? $" (state {state})" : string.Empty)}");
         return true;
     }
+
+    // The words of a refused placement (K08): the reason the simulation recorded, the block in the cell for an occupied one.
+    private static string DescribeRefusal(PlaceRefusal reason, string item, BlockId occupant) => reason switch
+    {
+        PlaceRefusal.OutOfReach => "out of reach",
+        PlaceRefusal.NoItem => $"no {item} in the bag",
+        PlaceRefusal.NoBlock => $"{item} makes no block",
+        PlaceRefusal.Occupied => $"cell occupied by {BlockDefinition.Get(occupant).Name}",
+        PlaceRefusal.NoNeighbour => "no block next to it",
+        PlaceRefusal.NoRoom => "a door needs air above it and a block below",
+        PlaceRefusal.Overlaps => "overlaps the player",
+        _ => reason.ToString(),
+    };
 
     // How many of the block's drop the inventory holds now.
     private int DropCount(BlockId block) => BlockDefinition.Get(block).Drop is { } drop ? _sim.Inventory.Count(drop) : 0;

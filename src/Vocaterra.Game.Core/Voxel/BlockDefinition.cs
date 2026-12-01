@@ -137,6 +137,13 @@ public sealed record BlockDefinition(
         new(BlockId.TinOre, "tin-ore", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Stone),
         new(BlockId.CopperOre, "copper-ore", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Stone),
         new(BlockId.Basalt, "basalt", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Stone),
+        new(BlockId.OakLog, "oak-log", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakStairs, "oak-stairs", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakSlab, "oak-slab", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakFence, "oak-fence", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakFenceGate, "oak-fence-gate", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakDoor, "oak-door", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
+        new(BlockId.OakTrapdoor, "oak-trapdoor", true, false, false, 0, null, 0, BlockId.Air, Material: Material.Wood),
     ];
 
     /// <summary>Every block kind, ordered by id.</summary>
@@ -223,14 +230,58 @@ public sealed record BlockDefinition(
         return null;
     }
 
+    // The oak items of K05: data rows 123 to 129 of items.json with no member in the code enum, so the block each makes is named here by its id (the data ids are appended only and never reused).
+    // (123 was the oak-log item until K15: madera now places the log, and the id stays unused.)
+    private const ItemId OakStairsItem = (ItemId)124;
+    private const ItemId OakSlabItem = (ItemId)125;
+    private const ItemId OakFenceItem = (ItemId)126;
+    private const ItemId OakFenceGateItem = (ItemId)127;
+    private const ItemId OakDoorItem = (ItemId)128;
+    private const ItemId OakTrapdoorItem = (ItemId)129;
+
+    // K09: the table item, data row 130 of items.json (named "table"), made by hand from four madera.
+    private const ItemId TableItem = (ItemId)130;
+
+    /// <summary>K15: the planks item, data row 131 of items.json (named "planks", the noun tabla), made by hand, four from one madera; it places <see cref="BlockId.Planks"/>.</summary>
+    public const ItemId PlanksItem = (ItemId)131;
+
     /// <summary>
-    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes planks and a
-    /// torch makes a torch; a berry is eaten, not placed.
+    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes a log (K15), planks their own block, a
+    /// torch a torch and each oak item its oak block (K06: a table here and not a field of the item's data, because the item catalogue has no block field and the
+    /// placing rule is the simulation's; the table is the one place that says which item is which block, and a test pins it against <see cref="ItemFor"/>); a berry is eaten, not placed.
     /// </summary>
     public static BlockId? PlacedBy(ItemId item) => item switch
     {
-        ItemId.Wood => BlockId.Planks,
+        ItemId.Wood => BlockId.OakLog, // K15: madera places a log, planks are their own item
+        PlanksItem => BlockId.Planks,
         ItemId.Torch => BlockId.Torch,
+        OakStairsItem => BlockId.OakStairs,
+        OakSlabItem => BlockId.OakSlab,
+        OakFenceItem => BlockId.OakFence,
+        OakFenceGateItem => BlockId.OakFenceGate,
+        OakDoorItem => BlockId.OakDoor,
+        OakTrapdoorItem => BlockId.OakTrapdoor,
+        TableItem => BlockId.Table,
+        _ => null,
+    };
+
+    /// <summary>Whether the block is one of the seven oak pieces (K06: the blocks a player places and takes back, <see cref="PlacedBy"/>).</summary>
+    public static bool IsOakPiece(BlockId id) => id is >= BlockId.OakLog and <= BlockId.OakTrapdoor;
+
+    /// <summary>
+    /// The item that taking back the block returns (one of it; a double slab two), or <see langword="null"/> for any other block: the seven oak pieces and the table (K09). A table the scene
+    /// built is never taken back; <c>VoxelSimulation</c> tells it from a placed one.
+    /// </summary>
+    public static ItemId? ItemFor(BlockId id) => id switch
+    {
+        BlockId.OakLog => ItemId.Wood, // K15
+        BlockId.OakStairs => OakStairsItem,
+        BlockId.OakSlab => OakSlabItem,
+        BlockId.OakFence => OakFenceItem,
+        BlockId.OakFenceGate => OakFenceGateItem,
+        BlockId.OakDoor => OakDoorItem,
+        BlockId.OakTrapdoor => OakTrapdoorItem,
+        BlockId.Table => TableItem,
         _ => null,
     };
 }

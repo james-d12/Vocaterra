@@ -169,9 +169,9 @@ public sealed class VoxelScriptTests
         Assert.Equal(0, run.Sim.GrantItems(ItemId.Wood, 3));
         Assert.Equal(BlockId.Air, run.Sim.Grid.GetBlock(18, 11, 17));
         run.Go();
-        Assert.Equal(BlockId.Planks, run.Sim.Grid.GetBlock(18, 11, 17));
+        Assert.Equal(BlockId.OakLog, run.Sim.Grid.GetBlock(18, 11, 17));
         Assert.Equal(2, run.Sim.Inventory.Count(ItemId.Wood));
-        Assert.Contains(run.Log, static l => l.Contains("placed planks", StringComparison.Ordinal));
+        Assert.Contains(run.Log, static l => l.Contains("placed oak-log", StringComparison.Ordinal));
     }
 
     [Fact]

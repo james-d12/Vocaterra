@@ -84,6 +84,7 @@ public sealed record LaunchOptions
         + "  --third-person          start in the behind-the-shoulder view (S15; F5 switches between it and first person)\n"
         + "  --dusk                  hold the day clock at the dusk hour (21): the low orange sun, the warm light and lanterns that glow at full strength (S15, E02)\n"
         + "  --time <hour>           hold the day clock at an hour from 0 to 24 (fractions allowed: 7.5 is half past seven) so the sky, the fog and the light show it: 0 midnight, 5 dawn, 13 noon, 21 dusk (E02)\n"
+        + "  --showcase building[@x,z] a developer's row of every oak piece in every state, written before the first frame on a flat floor, at the spawn's side or from the block column x,z (K04); never on by default\n"
         + "  --weather <id>          hold the weather at one of the loaded bundle's kinds (an id from game/weather.json; an unknown id is refused and the ids are listed) so the sky, the clouds, the fog and the light show it (E05)\n"
         + "  --temperature <n>       hold the temperature where the player stands at n degrees Celsius (negative and one decimal allowed, -5 or 12.5; more decimals round to the tenth): the feeling is that plus the\n"
         + "                          player's warmth, and the cold bands slow the walk, show the cold icon and say the line once (I06). F3 shows the temperature. Not saved\n"
@@ -560,6 +561,12 @@ public sealed record LaunchOptions
     /// <summary>The temperature <c>--temperature</c> holds the place at (I06), in tenths of a degree Celsius, or <see langword="null"/> when it is worked out from the world. Not saved.</summary>
     public int? TemperatureTenths { get; init; }
 
+    /// <summary>The showcase <c>--showcase</c> writes before the first frame (K04: <see cref="BuildingShowcase.Name"/>), or <see langword="null"/> for none (the default).</summary>
+    public string? Showcase { get; init; }
+
+    /// <summary>The block column (x, z) the showcase's row starts at, or <see langword="null"/> for a place beside the spawn.</summary>
+    public (int X, int Z)? ShowcaseAt { get; init; }
+
     /// <summary>The id of the weather kind <c>--weather</c> holds (E05), or <see langword="null"/> when the weather runs. Which ids exist is the bundle's: <see cref="CheckWeather"/> checks it once the data has loaded.</summary>
     public string? WeatherId { get; init; }
 
@@ -1011,8 +1018,8 @@ public sealed record LaunchOptions
             }
 
             if (arg is not ("--seed" or "--terrain" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
-                or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
-                or "--check" or "--pick" or "--time" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
+                or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
+                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
                 or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file" or "--craft-anything-hover"))
             {
@@ -1065,6 +1072,32 @@ public sealed record LaunchOptions
 
                     result = result with { TemperatureTenths = TemperatureUnits.FromCelsius(degrees) };
                     break;
+                case "--showcase":
+                    {
+                        var showAt = value.IndexOf('@', StringComparison.Ordinal);
+                        var showName = (showAt < 0 ? value : value[..showAt]).Trim();
+                        (int X, int Z)? showColumn = null;
+                        if (showName != BuildingShowcase.Name)
+                        {
+                            error = $"--showcase needs a showcase name ({BuildingShowcase.Name}), like building or building@230,222; got '{value}'.";
+                            return false;
+                        }
+
+                        if (showAt >= 0)
+                        {
+                            if (!VoxelStep.TryParseSignedColumn(value[(showAt + 1)..], out var showX, out var showZ))
+                            {
+                                error = $"--showcase building@ needs a block column like 230,222 (a minus sign is allowed); got '{value}'.";
+                                return false;
+                            }
+
+                            showColumn = (showX, showZ);
+                        }
+
+                        result = result with { Showcase = showName, ShowcaseAt = showColumn };
+                        break;
+                    }
+
                 case "--weather":
                     if (string.IsNullOrWhiteSpace(value))
                     {
@@ -1841,6 +1874,17 @@ public sealed record LaunchOptions
                     }
 
                     steps.Add(VoxelStep.Interact(interactX, interactY, interactZ));
+
+                    script.Add(new ScriptStep(ScriptStepKind.Move, steps[^1]));
+                    break;
+                case "--toggle":
+                    if (!VoxelStep.TryParseSignedBlock(value, out var toggleX, out var toggleY, out var toggleZ))
+                    {
+                        error = $"--toggle needs a block, like 266,37,165; got '{value}'.";
+                        return false;
+                    }
+
+                    steps.Add(VoxelStep.Toggle(toggleX, toggleY, toggleZ));
 
                     script.Add(new ScriptStep(ScriptStepKind.Move, steps[^1]));
                     break;

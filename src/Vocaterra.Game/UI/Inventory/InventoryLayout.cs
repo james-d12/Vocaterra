@@ -65,6 +65,11 @@ public readonly record struct InventoryLayout
         Compact = level > 0;
         Tight = level > 1;
         var m = Metrics.For(level);
+        if (level == 2 && m.LabelColumn > 0 && Sizes(m, rows, needsRows, _shape).Width > viewportWidth - (2 * Margin))
+        {
+            m = m with { LabelColumn = 0 }; // K14: the tight size writes the row labels only when the doll with them still fits the canvas (a group added to the data may not)
+        }
+
         CellWidth = m.CellWidth;
         CellHeight = m.CellHeight;
         Gap = m.Gap;
@@ -76,7 +81,7 @@ public readonly record struct InventoryLayout
         _headingHeight = _shape.HasHeadings ? m.Heading : 0;
         _sectionGap = m.SectionGap;
         _columnGap = m.ColumnGap;
-        _headingsOverhang = level == 0;
+        _headingsOverhang = true;
         _labelColumn = _shape.HasLabels ? m.LabelColumn : 0;
         HeaderTop = m.HeaderTop;
         DividerY = m.DividerY;
@@ -179,7 +184,7 @@ public readonly record struct InventoryLayout
     /// <summary>The trash cell, under the bag grid at its right edge.</summary>
     public PixelBox TrashCell { get; }
 
-    /// <summary>Whether the body rows' nouns stand in a column beside the doll (the regular size, when the data has labels).</summary>
+    /// <summary>Whether the body rows' nouns stand in a column beside the doll (the regular and the tight size, when the data has labels; the compact one leaves them to the hover line).</summary>
     public bool HasLabelColumn => _labelColumn > 0;
 
     /// <summary>What a point of the canvas is on: an equipment cell, a bag slot (the active ones, <paramref name="slotCount"/> of them), the sort button, the trash cell, or nothing.</summary>
@@ -249,7 +254,7 @@ public readonly record struct InventoryLayout
             return new PixelBox(DollLeft, GridTop, 0, 0);
         }
 
-        var width = Math.Max(_dollCell, _dollPitch - 4);
+        var width = Math.Max(Math.Max(_dollCell, _dollPitch - 4), Math.Min(30, _dollPitch)); // never narrower than a mark of three letters (30 px)
         var centre = HeadingCentre(column);
         var left = centre - (width / 2);
         var right = left + width;
@@ -341,7 +346,7 @@ public readonly record struct InventoryLayout
         {
             0 => new Metrics(64, 80, 6, 8, 44, 4, 66, 56, 70, 8, 16, 16, 44, 36, InventoryLayout.FooterHeight, 26, InventoryLayout.NeedsRowHeight, 10, 18, 110, 18, false, 28, 6, 8),
             1 => new Metrics(44, 56, 4, 6, 36, 3, 39, 36, 0, 6, 10, 16, 44, 36, InventoryLayout.FooterHeight, 26, InventoryLayout.NeedsRowHeight, 10, 16, 52, 16, false, 24, 4, 8),
-            _ => new Metrics(36, 50, 2, 2, 30, 2, 32, 30, 0, 4, 8, 8, 30, 26, 26, 20, InventoryLayout.NeedsRowHeight - 2, 6, 14, 46, 14, true, 20, 2, 0),
+            _ => new Metrics(36, 50, 2, 2, 28, 2, 30, 28, 34, 4, 4, 6, 30, 26, 26, 20, InventoryLayout.NeedsRowHeight - 2, 6, 14, 46, 14, true, 20, 2, 0),
         };
     }
 }

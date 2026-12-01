@@ -119,8 +119,9 @@ public sealed class SkyExposure : IChunkResidencyListener, IBlockChangeListener
                 }
             }
 
-            var block = chunk![x & (VoxelChunk.Size - 1), y & (VoxelChunk.Size - 1), z & (VoxelChunk.Size - 1)];
-            if (BlockDefinition.IsSolid(block) && !BlockDefinition.IsLeaves(block))
+            int lx = x & (VoxelChunk.Size - 1), ly = y & (VoxelChunk.Size - 1), lz = z & (VoxelChunk.Size - 1);
+            var block = chunk![lx, ly, lz];
+            if (StopsSky(block, block == BlockId.OakTrapdoor ? chunk.GetState(lx, ly, lz) : (byte)0))
             {
                 return y;
             }
@@ -128,6 +129,15 @@ public sealed class SkyExposure : IChunkResidencyListener, IBlockChangeListener
 
         return natural;
     }
+
+    /// <summary>
+    /// Whether a block shuts the sky out of the cells below it (K04): any solid block but leaves, as before, so the oak slab, stairs, fence and gate do (a fence stops it today), a closed oak trapdoor does and an open one (a panel against a side)
+    /// does not, and the oak door does not, as the scene's door, which is not solid, never did.
+    /// </summary>
+    /// <param name="block">The block.</param>
+    /// <param name="state">Its state byte (read only for a trapdoor).</param>
+    public static bool StopsSky(BlockId block, byte state) =>
+        BlockDefinition.IsSolid(block) && !BlockDefinition.IsLeaves(block) && block != BlockId.OakDoor && !(block == BlockId.OakTrapdoor && BlockState.Trapdoor.Open(state));
 
     /// <summary>The share of the sun's light at a point (<see cref="SkyDepthLight.Factor"/> of its depth), for the eye.</summary>
     /// <param name="x">The point's x.</param>
@@ -144,8 +154,8 @@ public sealed class SkyExposure : IChunkResidencyListener, IBlockChangeListener
     public void OnBlockChanged(BlockChange change)
     {
         // Only a change of what stops the sky, at or under the column's natural surface and inside the shaft reach, can move the surface the cells below read.
-        var was = BlockDefinition.IsSolid(change.OldBlock) && !BlockDefinition.IsLeaves(change.OldBlock);
-        var now = BlockDefinition.IsSolid(change.NewBlock) && !BlockDefinition.IsLeaves(change.NewBlock);
+        var was = StopsSky(change.OldBlock, change.OldState);
+        var now = StopsSky(change.NewBlock, change.NewState);
         var p = change.Position;
         if (was == now || p.Y > _natural(p.X, p.Z))
         {
