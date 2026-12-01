@@ -83,6 +83,9 @@ public enum SimulationEventKind
 
     /// <summary>(Durability, I07) An item was repaired at the workbench and has no wear again: <see cref="SimulationEvent.Detail"/> is the item id.</summary>
     ItemRepaired = 24,
+
+    /// <summary>(Craft anything, J01) The cheat gave an item free: <see cref="SimulationEvent.Detail"/> is the item id and <see cref="SimulationEvent.Amount"/> how many went in. It is a pickup for the bag, the log, the sound and the objectives, but it teaches nothing: the session's learning (word cards, heard and read) ignores it (D-game-40 item 4).</summary>
+    ItemGiven = 25,
 }
 
 /// <summary>An event a tick produced, for sounds, particles and the guide. </summary>

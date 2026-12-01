@@ -61,7 +61,7 @@ public enum VoxelCommandKind
 
     /// <summary>
     /// The craft-anything give (J01): <see cref="VoxelCommand.A"/> is the item's <see cref="Items.ItemId"/> and <see cref="VoxelCommand.B"/> how many. A press, applied with the placing and the crafting; refused with no change while
-    /// <see cref="VoxelSimulation.CraftAnything"/> is off, otherwise what fits goes in the bag free and raises <see cref="Event.SimulationEventKind.ItemPickedUp"/>.
+    /// <see cref="VoxelSimulation.CraftAnything"/> is off, otherwise what fits goes in the bag free and raises <see cref="Event.SimulationEventKind.ItemGiven"/>.
     /// </summary>
     Give = 12,
 }

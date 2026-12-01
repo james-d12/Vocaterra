@@ -3,7 +3,10 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Simulation;
+using Vocaterra.Game.Core.Sound;
+using Vocaterra.Game.Core.Tests.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
+using Vocaterra.Game.Core.Voxel;
 using static Vocaterra.Game.Core.Tests.Voxel.VoxelTestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Simulation;
@@ -32,7 +35,7 @@ public sealed class CraftAnythingGiveTests
         sim.Step([VoxelCommand.Give(Wood, 5)]);
 
         Assert.Equal(before, Held(sim, Wood));
-        Assert.DoesNotContain(sim.Events, static e => e.Kind == SimulationEventKind.ItemPickedUp);
+        Assert.DoesNotContain(sim.Events, static e => e.Kind == SimulationEventKind.ItemGiven);
         Assert.Equal(0, sim.Give(Wood, 5));
     }
 
@@ -59,13 +62,13 @@ public sealed class CraftAnythingGiveTests
     }
 
     [Fact]
-    public void Given_AGive_When_ItGoesIn_Then_TheItemPickedUpEventSaysWhatAndHowMany()
+    public void Given_AGive_When_ItGoesIn_Then_TheItemGivenEventSaysWhatAndHowMany()
     {
         var sim = Sim(cheat: true);
 
         sim.Step([VoxelCommand.Give(Wood, 7)]);
 
-        var pickup = Assert.Single(sim.Events, static e => e.Kind == SimulationEventKind.ItemPickedUp);
+        var pickup = Assert.Single(sim.Events, static e => e.Kind == SimulationEventKind.ItemGiven);
         Assert.Equal((int)Wood, pickup.Detail);
         Assert.Equal(7, pickup.Amount);
     }
@@ -81,7 +84,7 @@ public sealed class CraftAnythingGiveTests
         Assert.Equal(0, given);
         sim.Step([VoxelCommand.Give(Torch, 5)]);
         Assert.Equal(0, Held(sim, Torch));
-        Assert.DoesNotContain(sim.Events, static e => e.Kind == SimulationEventKind.ItemPickedUp);
+        Assert.DoesNotContain(sim.Events, static e => e.Kind == SimulationEventKind.ItemGiven);
     }
 
     [Fact]
@@ -95,7 +98,7 @@ public sealed class CraftAnythingGiveTests
         sim.Step([VoxelCommand.Give(Wood, limit)]);
 
         Assert.Equal(limit, Held(sim, Wood)); // limit - 3 held, 3 added, the rest dropped
-        var pickup = Assert.Single(sim.Events, static e => e.Kind == SimulationEventKind.ItemPickedUp);
+        var pickup = Assert.Single(sim.Events, static e => e.Kind == SimulationEventKind.ItemGiven);
         Assert.Equal(3, pickup.Amount);
     }
 
@@ -145,6 +148,44 @@ public sealed class CraftAnythingGiveTests
         var ids = MenuRows.Settings(settings, null).Select(static r => r.Id).ToList();
         Assert.Equal(ids.IndexOf(nameof(SettingId.BreakAll)) + 1, ids.IndexOf(nameof(SettingId.CraftAnything)));
         Assert.Equal("Craft anything", TestGame.Locale.Ui(PlayerSettings.Spec(SettingId.CraftAnything).LabelKey));
+    }
+
+    [Fact]
+    public void Given_AFirstGiveOfAnUnseenItem_When_TheSessionStepsIt_Then_NoWordIsMarkedAndNoCardIsQueuedButTheLogAndTheSoundSeeAPickup()
+    {
+        var session = TestGame.NewSession();
+        session.Simulation.CraftAnything = true;
+        var lemma = TestGame.Nouns.ForItem(Wood)!.Lemma;
+        var before = session.Words.RecordOf(lemma);
+        var carded = session.CardedLemmas();
+        _ = session.TakeWordCards();
+
+        session.Step([VoxelCommand.Give(Wood, 3)]);
+
+        Assert.Equal(3, session.Simulation.Inventory.Count(Wood));
+        Assert.Equal(before, session.Words.RecordOf(lemma)); // not heard, not read
+        Assert.Empty(session.TakeWordCards());
+        Assert.Equal(carded, session.CardedLemmas());
+        Assert.Contains(new SoundEventMapper().ForSimulation(Assert.Single(session.Simulation.Events), static (_, _, _) => BlockId.Air), static cue => cue == SoundCue.PickUp);
+    }
+
+    [Fact]
+    public void Given_AGatheredPickupOfTheSameItem_When_TheSessionStepsIt_Then_ItStillTeachesTheWord()
+    {
+        var session = TestGame.NewSession();
+        var lemma = TestGame.Nouns.ForItem(Wood)!.Lemma;
+        var before = session.Words.RecordOf(lemma);
+        var camp = session.Scene.Point("camp.guide");
+        Assert.True(VoxelWalker.WalkTo(session, cell => Math.Sqrt(Math.Pow(cell.X - camp.X, 2) + Math.Pow(cell.Y - camp.Y - 1, 2) + Math.Pow(cell.Z - camp.Z, 2)) <= 3.0));
+        var trunk = CampObjectiveTests.FindTrunk(session.Scene.Grid, session.Simulation.Player.FeetBlock, out var stand);
+        Assert.True(trunk is not null && stand is not null);
+        Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand!.Value));
+        Assert.True(VoxelWalker.Gather(session, trunk!.Value));
+
+        var cards = session.TakeWordCards();
+
+        Assert.Contains(cards, c => c.Lemma == lemma);
+        Assert.NotEqual(before, session.Words.RecordOf(lemma));
     }
 
     private static void FillBag(VoxelSimulation sim)
