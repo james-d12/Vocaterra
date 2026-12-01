@@ -1179,6 +1179,14 @@ The orchestrator's choices within it (the owner may overrule them): the spine an
 name required, kept per world in the save (version 13, no migration; 14 since `feature/lessons` took in `main` on 2026-12-01, where K01 had taken 13) and any name credited in the lesson; the lesson ids `first-words`
 and `first-class` kept; «Mucho gusto» heard in lesson 1 and said from lesson 4; the phase 2 order of the plan's 3.7, which moves the
 past to lesson 10 and folds `ayer-y-manana` into other lessons. Plan: `docs/game/curriculum-plan.md`, milestones Z01 to Z07.
+
+**Phase 2 (owner, 2026-12-01).** Shown the Z06 draft of the village lessons (`.claude/briefs/z06-phase2-draft.md`), the owner said: "go
+with all recommendations". So: (1) the past comes before the one-word future (lessons 10 and 11, the future last, in 12); (2)
+`en-la-panaderia` stays, optional, after `el-mercado`, and leaves the pass's `requiredLessons`; (3) the name is asked inside lessons 4, 5
+and 7 and by Rosa on day 1, the other NPCs' first meetings only if the owner later finds it missing; (4) «¿Cuánto cuesta?», «¿Dónde
+está…?» and «¿Cómo te llamas?» count as one item each, like «¿Qué es esto?»; (5) numbers are heard first and said only when a task needs
+one, and the stall keeps its once-a-day free loaf («Hoy el pan es para ti»). Milestones M104, Z06b, Z06c and Z07 to Z14.
+
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
 *Numbered D-game-39 because `feature/lessons` holds D-game-38.*

@@ -236,6 +236,12 @@ warm-up names the fruit («Es una fruta.»). The name is said once in lesson 1 a
 
 ### 3.7 Phase 2: the village (outline; Z06 specifies it)
 
+**Specified by Z06 (2026-12-01):** the lesson-by-lesson draft is `.claude/briefs/z06-phase2-draft.md` (lessons 4 to 6 in full, 7 to 13
+in outline, the core gaps, the milestones); the owner accepted all of its recommendations (D-game-38, "Phase 2"). Where it differs from
+the table below, the draft holds: numbers heard first and said when a task needs one; `personas` without `usted`; `ayer-y-manana`
+folded into lessons 5, 6, 8 and 10; `en-la-panaderia` optional after `el-mercado`, out of `requiredLessons`; the name asked in lessons
+4, 5 and 7 and by Rosa on day 1.
+
 The village lessons keep their NPCs, places and orders; their content and order change to follow the spine. Proposed:
 
 | # | Lesson (id kept where it fits) | Teacher | New (at most 5) | The spine in use |
@@ -287,8 +293,11 @@ or NPC still uses them; rows nothing uses are removed with their speech.
 | Z03 | **Content: lesson 1, «Hola»** (3.4): the new `first-words`, its rows, Luna's new lines and speech, the locale, the gate | Z01, Z02 | L | Sonnet 5.5 high | done 2026-12-01 (`960a2267`) |
 | Z04 | **Content: Luna's two classes** (3.5, 3.6): `first-class` rewritten, `tengo-y-necesito` new, `personas` after it | Z03, Z02c | L | Sonnet 5.5 high | done 2026-12-01 (`820d5665`) |
 | Z05 | **Game: the recycling check.** A test over the lesson book and the phrase sheet that measures each lesson (3.2): steps, speaking share, new items, reuse share, spine verbs, English length, build steps. It prints the table for every lesson and fails when a lesson this series has rewritten breaks its budget (the list of rewritten lessons is a constant the content milestones extend) | | S | Sonnet 5.5 medium | done 2026-11-30 (`c3266015`) |
-| Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | | orchestrator | planned |
-| Z07+ | **Content: one village lesson per milestone**, as Z06 specifies, and the core milestones it schedules | Z06 | | | planned |
+| Z06 | **Design: phase 2 specified** (3.7) lesson by lesson, with the owner | Z04 | M | Sonnet 5.5, high, then the owner | done 2026-12-01: `.claude/briefs/z06-phase2-draft.md`, accepted whole |
+| M104 | **Core: the spine's readings** (the draft's G1, G2, G4, in `intents.json`) | | S | Sonnet 5.5, medium | planned |
+| Z06b | **Game: measures and the step check** (the three chunks, `lemma`, gift `do` steps fail forward) | | S | Sonnet 5.5, medium | planned |
+| Z06c | **Game: Rosa's first meeting** (`<npc>.meet`, the name on day 1) | | M | Sonnet 5.5, medium | planned |
+| Z07 to Z14 | **Content: lessons 4 to 13** as the draft's section 6 orders them | M104, Z06b | L each | Sonnet 5.5, high | planned |
 
 Z01, Z02 and Z05 can run at once; Z02b after Z01 and Z02; Z03 after Z01 and Z02 (beside Z02b and Z01b); Z02c after Z01b; Z04 after Z03 (content milestones touch the same bundle files,
 so they run one after another).

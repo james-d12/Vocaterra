@@ -726,8 +726,18 @@ budgets and each milestone's scope are in [the curriculum plan](curriculum-plan.
 | Z04 | Content: Luna's two classes (`first-class` rewritten, `tengo-y-necesito` new, `personas` after it) | Z03, Z02c | L | Sonnet 5.5, high | done 2026-12-01 (`820d5665`, 14,969 passed): «¿Qué es esto?» and «Tengo y necesito», 18 steps each; `personas` after them; the battery 36 items |
 | Z04b | The owner's review of lessons 1 to 3 applied (2026-12-01): lesson 1's fast line becomes the camp task «Necesitas madera, frutas y agua.», its quiz and the end without a second «Me llamo»; lesson 2 opens with «¿Qué tal?» back, one echo step cut; lesson 3 «Tengo madera.», the build moved before the answer, one chain step cut; the name asked again in `personas`; Luna's greetings simplified (review `.claude/briefs/z04b-review.md`) | Z04 | M | Sonnet 5.5, high | done 2026-12-01 (`2d67f684`, 15,625 passed, none flaky): lessons of 15, 18 and 17 steps; `holdEnglish` on a listen step; Rosa's name question left for a later milestone |
 | Z05 | The recycling check: each lesson measured against the plan's budgets (section 3.2) | | S | Sonnet 5.5, medium | done: gated at `c3266015` on `feature/lessons` (2026-11-30), 14,435 passed, none flaky; the build column waits for Z02's flag |
-| Z06 | Phase 2 specified, the village lessons re-cut round the spine, with the owner | Z04 | M | Sonnet 5.5, high (draft), then the owner | draft done 2026-12-01 (`.claude/briefs/z06-phase2-draft.md`), with the owner |
-| Z07+ | Content: one village lesson per milestone, as Z06 specifies | Z06 | | | planned |
+| Z06 | Phase 2 specified, the village lessons re-cut round the spine, with the owner | Z04 | M | Sonnet 5.5, high (draft), then the owner | done 2026-12-01: the draft `.claude/briefs/z06-phase2-draft.md`, accepted whole by the owner ("go with all recommendations"; D-game-38, phase 2) |
+| M104 | Core (bundle `intents.json`): the spine's readings for phase 2: `quiero/necesito/puedo comprar <item>` read as `request_item` at a shop (G1); `buscar`, `hacer`, `vender` as infinitives after the spine (G2); a person's name as the subject of `quiere/necesita/tiene` (G4) | | S | Sonnet 5.5, medium | running (brief `.claude/briefs/m104-spine-readings.md`) |
+| Z06b | Game: the three question chunks in `LessonMetrics`; a step's `lemma` check with `lemmaRetry` (G3: «puedo buscar» against «voy a buscar»); a `do` step whose trigger is a free gift fails forward | | S | Sonnet 5.5, medium | running (brief `.claude/briefs/z06b-measures-and-checks.md`) |
+| Z06c | Game: the `<npc>.meet` event on a first meeting, and Rosa asking the player's name on day 1 | | M | Sonnet 5.5, medium | running (brief `.claude/briefs/z06c-first-meeting.md`) |
+| Z07 | Content: lesson 4 `en-la-tienda` (Pablo, the stall), and the book's new order | M104, Z06b | L | Sonnet 5.5, high | planned |
+| Z08 | Content: lesson 5 `el-pueblo` re-cut (Mar, the bridge) | Z07 | L | Sonnet 5.5, high | planned |
+| Z09 | Content: lesson 6 `numeros-y-pan` re-cut (Luz, the bakery) | Z08 | L | Sonnet 5.5, high | planned |
+| Z10 | Content: lesson 7 `gente-del-pueblo` re-cut | Z09 | L | Sonnet 5.5, high | planned |
+| Z11 | Content: lessons 8 and 9, `personas` and `como-es` | Z10 | L | Sonnet 5.5, high | planned |
+| Z12 | Content: lesson 10 `ayer` (new, the first past) | Z11 | M | Sonnet 5.5, medium | planned |
+| Z13 | Content: lessons 11 and 12, `ayer-en-el-pueblo` and `manana-en-el-pueblo` | Z12 | L | Sonnet 5.5, high | planned |
+| Z14 | Content: lesson 13 `el-mercado`, the optional bakery lesson, `ayer-y-manana` deleted, `requiredLessons` final | Z13 | L | Sonnet 5.5, high | planned |
 ### 4.19 Craft anything: a creative-mode item browser (the J series; owner, 2026-11-30, D-game-40)
 
 Branch `feature/craft-anything` (cut from `main` at `7c5edf69`, the PR #85 merge; worktree `.claude/worktrees/craft-anything`), commit
