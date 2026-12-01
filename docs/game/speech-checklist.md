@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1752 of the 1752 files have no mark (guide 578, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1758 of the 1758 files have no mark (guide 584, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -245,6 +245,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | card.estaca | speech/cards/card.estaca.wav | guide | 1.0 | la estaca |  |
 | card.farol | speech/cards/card.farol.slow.wav | guide | 0.8 | el farol |  |
 | card.farol | speech/cards/card.farol.wav | guide | 1.0 | el farol |  |
+| card.flor | speech/cards/card.flor.slow.wav | guide | 0.8 | la flor |  |
+| card.flor | speech/cards/card.flor.wav | guide | 1.0 | la flor |  |
 | card.fruta | speech/cards/card.fruta.slow.wav | guide | 0.8 | la fruta |  |
 | card.fruta | speech/cards/card.fruta.wav | guide | 1.0 | la fruta |  |
 | card.fuego | speech/cards/card.fuego.slow.wav | guide | 0.8 | el fuego |  |
@@ -257,12 +259,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | card.hacha | speech/cards/card.hacha.wav | guide | 1.0 | el hacha |  |
 | card.harina | speech/cards/card.harina.slow.wav | guide | 0.8 | la harina |  |
 | card.harina | speech/cards/card.harina.wav | guide | 1.0 | la harina |  |
+| card.helecho | speech/cards/card.helecho.slow.wav | guide | 0.8 | el helecho |  |
+| card.helecho | speech/cards/card.helecho.wav | guide | 1.0 | el helecho |  |
 | card.hierba | speech/cards/card.hierba.slow.wav | guide | 0.8 | la hierba |  |
 | card.hierba | speech/cards/card.hierba.wav | guide | 1.0 | la hierba |  |
 | card.hierro | speech/cards/card.hierro.slow.wav | guide | 0.8 | el hierro |  |
 | card.hierro | speech/cards/card.hierro.wav | guide | 1.0 | el hierro |  |
 | card.horno | speech/cards/card.horno.slow.wav | guide | 0.8 | el horno |  |
 | card.horno | speech/cards/card.horno.wav | guide | 1.0 | el horno |  |
+| card.junco | speech/cards/card.junco.slow.wav | guide | 0.8 | el junco |  |
+| card.junco | speech/cards/card.junco.wav | guide | 1.0 | el junco |  |
 | card.libro | speech/cards/card.libro.slow.wav | guide | 0.8 | el libro |  |
 | card.libro | speech/cards/card.libro.wav | guide | 1.0 | el libro |  |
 | card.losa | speech/cards/card.losa.slow.wav | guide | 0.8 | la losa |  |
