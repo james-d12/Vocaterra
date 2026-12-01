@@ -53,7 +53,7 @@ public sealed class CheckGraderTests
     [Fact]
     public void ConfirmAndDenyAtTheStallAreCorrectWhenTyped()
     {
-        Assert.True(Grader.GradeTyped(Item("say.si-por-favor"), "Sí, por favor.", InputKind.Typed, Now, "hash").Correct);
+        Assert.True(Grader.GradeTyped(Item("say.si"), "Sí.", InputKind.Typed, Now, "hash").Correct); // Z04: the first class's «Sí.» (the stall's «Sí, por favor.» item left the bank)
         Assert.True(Grader.GradeTyped(Item("say.no-gracias"), "No, gracias.", InputKind.Typed, Now, "hash").Correct);
     }
 

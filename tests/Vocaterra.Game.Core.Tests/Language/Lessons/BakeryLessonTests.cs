@@ -94,7 +94,7 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
         // Six phrases the learner says, and one review step: the plan of session 4 or the greeting at the start. The review of the "no" at the stall's offer (n8-no) went with the old first lesson (Z03): no lesson teaches "no" until Luna's classes (Z04).
         Assert.Equal(["quiero-dos-panes", "cuanto-cuesta", "voy-a-buscar-madera", "tengo-cuatro-monedas", "compre-dos-panes", "hay-pan"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["voy-a-comprar-pan", "hola"]],
+            [["voy-a-comprar-pan", "hola"], ["no"]], // n8-no is back (Z04: Luna's first class teaches «No»)
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);

@@ -18,6 +18,8 @@ public sealed class ClassTests
         var session = TestGame.NewSessionWithShippedLessons();
         _ = session.Simulation.GrantItems(Vocaterra.Game.Core.Items.ItemId.Stake, 1);
         session.Lessons.CountAsCompleted("first-words", 1);
+        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
+        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
         session.Day = 2;
         session.Sitting = 2;
         Stage.TeleportToNpc(session, "villager");
@@ -170,6 +172,7 @@ public sealed class ClassTests
         var session = TestGame.NewSessionWithShippedLessons();
         session.Lessons.CountAsCompleted("first-words", 1);
         session.Lessons.CountAsCompleted("first-class", 1);
+        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
         Assert.Null(session.Lessons.OfferStandingAt("guide")); // nothing else of Luna is open

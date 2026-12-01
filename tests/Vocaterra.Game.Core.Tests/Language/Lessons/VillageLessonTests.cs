@@ -23,6 +23,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionFourAtFisher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 3;
         session.Sitting = 3;
         Stage.TeleportToNpc(session, "villager");
@@ -93,7 +94,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
             ["donde-esta-la-panaderia", "donde-esta-la-herreria", "esta-lejos", "hay-un-pozo", "voy-a-la-panaderia", "voy-a-comprar-pan", "fui-a-la-panaderia", "adios"],
             lesson.TaughtPhrases);
         Assert.Equal(2, lesson.Steps.Count(static s => s.Type == LessonStepType.Review)); // hola at the start, gracias at the end (X06)
-        Assert.Equal(["hola", "gracias"], lesson.Steps.Where(static s => s.Type == LessonStepType.Review).SelectMany(static s => s.Candidates!).Select(static c => c.Phrase));
+        Assert.Equal(["hola", "bien-gracias"], lesson.Steps.Where(static s => s.Type == LessonStepType.Review).SelectMany(static s => s.Candidates!).Select(static c => c.Phrase));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);
         foreach (var step in lesson.Steps)
@@ -403,6 +404,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     public void TheVillagerGreetsAndTheLearnerGreetsBackWhenHolaIsDue()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         Assert.True(session.Say("hola").Communicated); // hola said in session 1, at the villager

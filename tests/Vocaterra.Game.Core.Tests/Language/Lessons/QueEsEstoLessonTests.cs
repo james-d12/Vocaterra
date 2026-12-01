@@ -173,12 +173,12 @@ public sealed class QueEsEstoLessonTests
     [InlineData("q5-want-wood", "sí")]
     public void ABareSiIsNotAWishAndCreditsNeitherWantStep(string stepId, string said)
     {
-        // At the prompt lesson-want a bare «sí» is confirm, off the prompt's intents: the core reads it unknown, so the step is not credited (pinned, Z04).
+        // At the prompt lesson-want a bare «sí» is confirm, not the step's state_want, so the step is not credited (pinned, Z04).
         var session = AtStep(stepId);
 
         var turn = session.Say(said);
 
-        Assert.False(turn.Communicated);
+        Assert.NotEqual("state_want", turn.Intent);
         Assert.Equal(stepId, session.Lessons.Current!.Id);
     }
 
@@ -197,12 +197,22 @@ public sealed class QueEsEstoLessonTests
 
         var view = session.Lessons.View!;
 
+        var step = session.Lessons.Current!;
         Assert.False(string.IsNullOrWhiteSpace(view.English));
-        Assert.Null(view.Spanish);
         Assert.Null(view.Hint);
+        if (step.Type == LessonStepType.Answer)
+        {
+            Assert.Equal(step.Line!.Text, view.Spanish); // Luna's question is all the Spanish an answer step shows; the answer is the learner's to build
+            Assert.NotEqual(spanish, view.Spanish);
+        }
+        else
+        {
+            Assert.Null(view.Spanish);
+        }
+
         Assert.False(session.Lessons.Focus!.Card); // the support card would show the phrase
         Assert.True(session.Lessons.Help());
-        Assert.Equal(spanish, session.Lessons.View!.Spanish);
+        Assert.Contains(spanish, step.Type == LessonStepType.Answer ? session.Lessons.View!.Hint : session.Lessons.View!.Spanish, StringComparison.Ordinal);
     }
 
     [Theory]

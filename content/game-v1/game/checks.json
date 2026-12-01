@@ -259,7 +259,7 @@
       "kind": "production",
       "phrase": "no-se",
       "lesson": "first-class",
-      "prompt": "lesson-name-it",
+      "prompt": "villager-open",
       "intent": "dont_know"
     },
     {

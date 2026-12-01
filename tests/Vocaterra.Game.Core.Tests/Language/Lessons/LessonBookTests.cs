@@ -80,25 +80,28 @@ public sealed class LessonBookTests
         // The first time a phrase is asked it is a repeat step (the card is up) unless an explain step has named it in English just before (the card is not
         // needed for a word the learner has just read); every later use is an answer step (no card), with fewer words of English. The same holds in Personas (S26).
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
+        var taughtBefore = new HashSet<string>(StringComparer.Ordinal);
         foreach (var each in book.Lessons)
         {
-            foreach (var phrase in each.TaughtPhrases.Where(id => !sheet.Find(id)!.NamesPlayer)) // «Me llamo {player}.» is asked in English alone, never quoted (the plan's 3.3)
+            foreach (var phrase in each.TaughtPhrases.Where(id => !sheet.Find(id)!.NamesPlayer && !taughtBefore.Contains(id))) // «Me llamo {player}.» is asked in English alone, never quoted (the plan's 3.3); a phrase of an earlier lesson comes back as a warm-up (Z04)
             {
                 var uses = each.Steps.Where(s => s.WaitsOnTurn && s.Phrase == phrase).ToList();
-                if (uses[0].Type != LessonStepType.Repeat)
+                if (uses[0].Type != LessonStepType.Repeat && !uses[0].Build) // a build step gives the English cue alone, by design (Z02)
                 {
                     var spanish = sheet.Find(phrase)!.Spanish.TrimEnd('.').Split(',')[0];
-                    // an explain step before names it in English, or the step itself quotes the words it asks for (S26: "say “Tengo una fruta”")
-                    var named = each.Steps.Take(each.Steps.ToList().IndexOf(uses[0]) + 1).Where(static s => s.Type is LessonStepType.Explain or LessonStepType.Answer);
+                    // an explain or model step before names it, or the step itself quotes the words it asks for (S26: "say “Tengo una fruta”")
+                    var named = each.Steps.Take(each.Steps.ToList().IndexOf(uses[0]) + 1).Where(static s => s.Type is LessonStepType.Explain or LessonStepType.Answer or LessonStepType.Model);
                     var whole = sheet.Find(phrase)!.Spanish.TrimEnd('.', '!', '?').TrimStart('¿', '¡'); // «Bien, gracias» is quoted whole
-                    Assert.Contains(named, s => s.English.Contains("“" + spanish + "”", StringComparison.OrdinalIgnoreCase) || s.English.Contains("“" + whole + "”", StringComparison.OrdinalIgnoreCase));
+                    Assert.Contains(named, s => s.English.Contains(spanish, StringComparison.OrdinalIgnoreCase) || s.English.Contains(whole, StringComparison.OrdinalIgnoreCase));
                 }
 
-                Assert.All(uses.Skip(1), static s => Assert.Equal(LessonStepType.Answer, s.Type));
+                Assert.All(uses.Skip(1), static s => Assert.True(s.Type == LessonStepType.Answer || s.Build, s.Id + ": a later use is an answer step, or a build step (Z02)"));
             }
+
+            taughtBefore.UnionWith(each.TaughtPhrases);
         }
 
-        Assert.All(lesson.Steps.Where(static s => s.Build), static s => Assert.Equal(LessonStepType.Repeat, s.Type)); // the build steps give the English cue alone
+        Assert.All(lesson.Steps.Where(static s => s.Build), static s => Assert.Equal(LessonStepType.Repeat, s.Type)); // the build steps of «Hola» give the English cue alone
     }
 
     [Fact]

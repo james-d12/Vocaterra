@@ -43,7 +43,7 @@ public sealed class SleepTests
     internal static VoxelSession EndedFirstSession()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("first-words", 1);
+        Stage.CountLunasClassesDone(session);
         session.SkipToEnding();
         Assert.True(session.SessionComplete);
         Assert.True(session.LodgingGiven);
@@ -110,7 +110,8 @@ public sealed class SleepTests
         loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three bushes the camp picked grow back
         SameAsALoad(loaded, session);
         Assert.Equal(2, session.Day);
-        Assert.True(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the villager was met on day 1: his class is open, whatever the day (L01)
+        Assert.True(session.Lessons.IsUnlocked(session.Lessons.Book.Find("first-class")!)); // Luna was met on day 1: her class is open, whatever the day (L01)
+        Assert.False(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the villager was met too, but «Personas» comes after Luna's two classes (Z04)
         Assert.NotEqual("villager", session.Pointer?.Point); // and the beacon does not send the player to a class's teacher
     }
 

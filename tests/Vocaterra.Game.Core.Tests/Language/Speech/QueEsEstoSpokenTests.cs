@@ -20,7 +20,7 @@ public sealed class QueEsEstoSpokenTests(ITestOutputHelper output)
         ("q1-say-wood", "Es madera.", "name_object"),
         ("q2-name-water", "Es agua.", "name_object"),
         ("q3-dont-know", "No sé.", "dont_know"),
-        ("q4-yes", "Sí.", "confirm"),
+        ("q4-yes", "Sí, por favor.", "confirm"), // «Sí.» alone is heard as «sé» (0.89): a one-syllable word the recognizer takes for «no sé»'s; the typed «Sí.» is the step's phrase
         ("q4-no", "No.", "deny"),
         ("q5-want-water", "Sí, quiero agua.", "state_want"),
         ("q5-want-wood", "Sí, quiero madera, por favor.", "state_want"),

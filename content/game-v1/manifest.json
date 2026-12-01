@@ -88,7 +88,7 @@
 {"path":"feedback/feedback-policy.json","sha256":"63e3ac7e5a4e7c95ca2d26212ae2536622e606be07cc2117f89cdb34f4da9dcf","bytes":492},
 {"path":"game/actions.json","sha256":"c61e638e2c2f4bf3c137786950668ffdc22526cc9ccccb32d1ef1100213f198d","bytes":728},
 {"path":"game/biomes.json","sha256":"673ef6b6e55be12876413c6617f639fec2b97c61a65adc5d549be8c129ceb94b","bytes":5763},
-{"path":"game/checks.json","sha256":"6409ca2354ba874e4fc23b58c89f58351d7fbde95604682f8e7275edb5aa75e1","bytes":27298},
+{"path":"game/checks.json","sha256":"9409e2e1ecf92553a29a925b91ae511c9ff8d2f3275a05a0a9015332f5ad5d9c","bytes":27297},
 {"path":"game/controls.json","sha256":"c2e01ce1c3b53fa3c6fd971f5e54f20c7cf9702eee5c9c932ae3fd18ed31800b","bytes":1040},
 {"path":"game/damage.json","sha256":"895753cd09a261894cd2f2a0e3bb8fb37c86eb0407f8f4b5251281ac33f1d45a","bytes":702},
 {"path":"game/day.json","sha256":"7b21f1b9cd2460c5cf9f3e029d0c826f88b883ab5ce34fd0a8cd94f983bc5508","bytes":830},
@@ -1955,4 +1955,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"04d94729b4c82cd5196b5f2fad472c27bc64c963f73e847cdd858e106e3cd0ee"}
+],"bundleHash":"b75caf2393e2ec56b749f65f3c02e14ce9204ba1c456b3e643c16db28e5493b6"}

@@ -63,6 +63,7 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
     {
         // At the villager's open prompt (open recognition, no answer set to steer it), each number said in a quantity: the recognizer hears the number word.
         using var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");

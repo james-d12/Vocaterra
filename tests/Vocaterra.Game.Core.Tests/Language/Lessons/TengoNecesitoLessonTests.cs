@@ -267,12 +267,22 @@ public sealed class TengoNecesitoLessonTests
 
         var view = session.Lessons.View!;
 
+        var step = session.Lessons.Current!;
         Assert.False(string.IsNullOrWhiteSpace(view.English));
-        Assert.Null(view.Spanish);
         Assert.Null(view.Hint);
+        if (step.Type == LessonStepType.Answer)
+        {
+            Assert.Equal(step.Line!.Text, view.Spanish); // Luna's question is all the Spanish an answer step shows; the answer is the learner's to build
+            Assert.NotEqual(spanish, view.Spanish);
+        }
+        else
+        {
+            Assert.Null(view.Spanish);
+        }
+
         Assert.False(session.Lessons.Focus!.Card);
         Assert.True(session.Lessons.Help());
-        Assert.Equal(spanish, session.Lessons.View!.Spanish);
+        Assert.Contains(spanish, step.Type == LessonStepType.Answer ? session.Lessons.View!.Hint : session.Lessons.View!.Spanish, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -283,7 +293,8 @@ public sealed class TengoNecesitoLessonTests
     {
         var session = AtStep(stepId);
 
-        Assert.Equal(spanish, session.Lessons.View!.Spanish);
+        var step = session.Lessons.Current!;
+        Assert.Contains(spanish.TrimEnd('.', '?').TrimStart('¿'), step.Type == LessonStepType.Answer ? session.Lessons.View!.English : session.Lessons.View!.Spanish, StringComparison.Ordinal); // an answer step names its Spanish in the English, a repeat step shows it
     }
 
     // ---- The class after the first, and the lesson after both.

@@ -67,7 +67,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Assert.Equal(
             [("q5-want-water", LessonStepType.Answer), ("q5-want-wood", LessonStepType.Answer), ("q5-no-thanks", LessonStepType.Answer), ("q6-what", LessonStepType.Answer)],
             first.Skip(first.ToList().FindIndex(static s => s.Id == "q5-want-water")).Take(4).Select(static s => (s.Id, s.Type)));
-        Assert.Equal(["t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-have-wood", "t4-ask", "t5-build"], second.Where(static s => s.Person is not null).Select(static s => s.Id));
+        Assert.Equal(["t0-want", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-have-wood", "t4-ask", "t5-build"], second.Where(static s => s.Person is not null).Select(static s => s.Id));
         Assert.Equal("q7-recap", first[^1].Id); // each class ends with its recap
         Assert.Equal("t6-recap", second[^1].Id);
     }
@@ -284,6 +284,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void AClassIsOpenOnceItsTeacherIsMetWhateverTheDay()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         Stage.TeleportToNpc(session, "villager");
 
         Assert.Equal(1, session.Day);
@@ -302,6 +303,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void TheObjectiveNeverNamesAClassAndTheBeaconDoesNotPointAtItsTeacher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 2;
         session.Sitting = 2;
         _ = session.OpenTalk("villager");
@@ -512,7 +514,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session));
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session));
     }
 
     [Fact]

@@ -24,6 +24,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionThreeAtVillager()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 3;
         session.Sitting = 3;
         Stage.TeleportToNpc(session, "villager");
@@ -526,6 +527,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     public void ALoadIntoSessionThreeUnlocksTheLessonAndTheSaveKeepsItsProgress()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 2;
         session.Sitting = 2;
         CompletePersonasSilently(session);

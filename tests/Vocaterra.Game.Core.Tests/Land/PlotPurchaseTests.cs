@@ -105,6 +105,8 @@ public sealed class PlotPurchaseTests
     {
         var session = TestGame.NewSessionWithShippedLessons(LandTestScene.Seed);
         session.Lessons.CountAsCompleted("first-words", 1);
+        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
+        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
         session.Day = 2;
         session.Sitting = 2;
         Stage.TeleportToNpc(session, Mayor);
