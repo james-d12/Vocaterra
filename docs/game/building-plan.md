@@ -11,7 +11,7 @@ worktree `.claude/worktrees/building`, commit prefix `K<nn>:`.
 | Question | Answer |
 | --- | --- |
 | Which oak pieces | **The building set:** oak log (placed along the axis of the clicked face), planks, stairs, slab (a double slab when two meet), a fence that joins its neighbours, a fence gate, a door (two blocks tall, opens) and a trapdoor (opens). Not now: bark-all-round wood, stripped logs, buttons, pressure plates, signs. |
-| How the player gets them | **Crafted from `madera` at the workbench (`mesa`).** Trees still drop `madera`, which still places as planks; shops, lessons, recipes and dialogue that name `madera` do not change. |
+| How the player gets them | **Crafted from `madera` at the workbench (`mesa`).** Trees still drop `madera`, which still places as planks; shops, lessons, recipes and dialogue that name `madera` do not change. *Amended 2026-12-01 (D-game-36 item 7, K15): placed `madera` is the oak log; planks are the item `tabla`, four from one `madera` by hand; the pieces and the `mesa` cost `tabla`.* |
 | Walking up | **Half-block steps:** a grounded walk climbs a slab or a stair step without a jump; a full block still steps up as today. |
 | Where | **The land rules apply in the valley; the procedural area is free to build in.** `LandRules` already covers only the valley (`LandRules.Create`: "the rules cover the valley only"); the series keeps it so and a test pins it for every new block. |
 
@@ -161,8 +161,8 @@ code-synthesised wood sound, D-game-18), and no other block changes. The scene's
 
 | Piece | Noun | Gender | Note |
 | --- | --- | --- | --- |
-| Log | `tronco` | m | new |
-| Planks | `madera` | f | existing (item `wood`, block `planks`) |
+| Log | `tronco` | m | new; since K15 the block placed by `madera` (the `tronco` item is gone) |
+| Planks | `tabla` | f | since K15 an item (131) placing block `planks`; before, `madera` placed planks |
 | Stairs | `escalera` | f | new |
 | Slab | `losa` | f | new; the agent checks it against the A2 lint and the lexicon, with `tabla` as the fallback |
 | Fence | `valla` | f | new; also names the scene's `Fence` block |
@@ -172,6 +172,8 @@ code-synthesised wood sound, D-game-18), and no other block changes. The scene's
 
 - **Recipes at the `mesa`, from `madera` only** (there are no sticks): `escalera` ×4 ← 6, `losa` ×6 ← 3, `valla` ×3 ← 4, `portón` ×1 ← 4,
   `puerta` ×3 ← 6, `trampilla` ×2 ← 6, `tronco` ×1 ← 4. The numbers are a first proposal, tuned at the owner's review.
+  *Since K15 (D-game-36 item 7): the same counts in `tabla`, not `madera`; `tabla` ×4 ← 1 `madera` by hand; the `mesa` ×1 ← 4 `tabla`
+  by hand; no `tronco` recipe.*
 - The colour rule applies as to any noun: the pieces are drawn grey until the learner knows the word.
 - Not in this series: shop rows, lessons, checks, NPC lines about the pieces. `CheckBankTests` lists the new items as lesson-free.
 - The content gate (`--strict --level a2`) stays clean; the edit re-hashes `content/game-v1` and runs the whole suite.

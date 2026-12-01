@@ -3474,3 +3474,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   files from base, ours and theirs with `git merge-file`, kept both sides, and committed `68bd38f4` before the gate. Lesson: before gating
   a merge, compare its deletions file by file with the merged branch's own. Gated (merge `2c4dcb91`): 15,072 passed, 9 skipped; timing
   24; no flaky. Spot-check: a door placed and opened, an out-of-reach door refused with its hint on screen.
+- **K15, wood places as a log and planks are crafted (2026-12-01, D-game-36 item 7).** `madera` (item `wood`, id 0) places
+  `BlockId.OakLog` with the aimed face's axis and comes back as `madera`; a new item `planks` (id 131, noun `tabla`, a UI-only icon cell)
+  places `BlockId.Planks` and comes back as planks; 4 `tabla` from 1 `madera` by hand; the stairs, slab, fence, gate, door, trapdoor and
+  `mesa` cost `tabla` at the old counts; torch, shield and axe repair keep `madera`. Removed: the `oak-log` item (id 123 left unused), the
+  `tronco` recipe; the `tronco` noun stays to name the log block in the book and the target line; the `IconOakLog` atlas cell stays (an
+  atlas test wants every world cell painted; retiring it is an atlas reorder). `tabla` joined the A1 list, the grammar strings and the
+  word cards (rendered `card.tabla`). Gate (merge `d01d46bd`): 15,070 passed, 9 skipped; timing 24; no flaky. Spot-check: two `madera`
+  given, one placed (`oak-log`, state 1), `--craft tabla` gave four, a plank placed, `--craft tronco` refused ("no item called
+  'tronco'"); the agent built the K08 hut with the new mapping (39 pieces) and stairs from `tabla` at a placed table. Not shot: J01's
+  craft-anything screen with the new item (its tests pass).
