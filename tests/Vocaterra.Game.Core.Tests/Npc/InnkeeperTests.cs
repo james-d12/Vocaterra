@@ -25,18 +25,34 @@ public sealed class InnkeeperTests
         return session;
     }
 
+    // Z06c: Rosa's first talk asks the name before the offer; this is the session at her offer, the name answered.
+    private static VoxelSession AtTheOffer()
+    {
+        var session = AtTheCounter();
+        _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam");
+        return session;
+    }
+
     private static int Granted(VoxelSession session) => session.Events.OfType<WorldEvent>().Count(static e => e.Name == WorldEvents.LodgingGranted);
 
     [Fact]
-    public void Given_TheFirstTalk_When_ItOpens_Then_RosaOffersTheRoomOnTheOfferPromptAndGivesNothingYet()
+    public void Given_TheFirstTalk_When_ItOpens_Then_RosaAsksTheNameThenOffersTheRoomAndGivesNothingYet()
     {
         var session = AtTheCounter();
 
         var opening = session.OpenTalk("innkeeper");
 
         Assert.True(opening.HostTurn);
-        Assert.Equal(["¡Hola! ¿Quieres una habitación?"], opening.Lines);
-        Assert.Equal(Offer, opening.Prompt);
+        Assert.Equal(["¡Hola! Soy Rosa. ¿Cómo te llamas?"], opening.Lines);
+        Assert.Equal("inn-meet", opening.Prompt);
+        Assert.False(session.LodgingGiven);
+
+        var turn = session.Say("me llamo Sam");
+
+        Assert.Equal("idle", turn.AgentState);
+        Assert.Equal(["¡Mucho gusto! ¿Quieres una habitación?"], turn.Replies);
+        Assert.Equal(Offer, session.Conversation.PromptOf("innkeeper"));
         Assert.False(session.LodgingGiven);
         Assert.Equal(0, Granted(session));
     }
@@ -50,8 +66,7 @@ public sealed class InnkeeperTests
     [InlineData("quiero una cama")]
     public void Given_TheOffer_When_ThePlayerAcceptsOrAsksForTheRoom_Then_LodgingIsGivenOnceAndTheAgentIsInTheGivenState(string line)
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
 
         var turn = session.Say(line);
 
@@ -67,8 +82,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_TheOffer_When_ThePlayerSaysNoSe_Then_TheRoomIsGivenAtOnce()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
 
         var turn = session.Say("no sé");
 
@@ -81,8 +95,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_TheOffer_When_ThePlayerSaysNoSe_Then_TheFailForwardIsCreditedToTheRoomPhraseNotToTheWaterPhrase()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
 
         _ = session.Say("no sé");
 
@@ -94,8 +107,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_TheOffer_When_TheLearnerMissesTwice_Then_PatienceGivesTheRoomAnyway()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
 
         var first = session.Say("zzz qqq");
         Assert.False(first.FailForward);
@@ -113,8 +125,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_ANoThanks_When_TheTalkEndsAndOpensAgain_Then_TheOfferIsStillOpenAndYesTakesIt()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
 
         var turn = session.Say("No, gracias.");
 
@@ -135,8 +146,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_TheRoomGiven_When_ThePlayerComesBackAndSaysYesAgain_Then_RosaSaysGoodnightAndNothingIsGrantedTwice()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
         _ = session.Say("sí");
         session.EndTalk();
 
@@ -156,8 +166,7 @@ public sealed class InnkeeperTests
     [Fact]
     public void Given_TheRoomGiven_When_TheGameIsSavedAndLoaded_Then_LodgingAndRosasStateSurvive()
     {
-        var session = AtTheCounter();
-        _ = session.OpenTalk("innkeeper");
+        var session = AtTheOffer();
         _ = session.Say("sí");
         session.EndTalk();
 

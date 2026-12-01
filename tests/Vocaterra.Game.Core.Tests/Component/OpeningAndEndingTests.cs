@@ -25,6 +25,7 @@ public sealed class OpeningAndEndingTests
     {
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.EndTalk();
         session.Step([]);
@@ -153,6 +154,7 @@ public sealed class OpeningAndEndingTests
 
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.Step([]);
 
@@ -177,6 +179,7 @@ public sealed class OpeningAndEndingTests
         var ending = new SessionEnding();
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.Step([]);
 

@@ -13750,6 +13750,94 @@
       "Sha256": "54db9c309b52dcdd546de04652f09bbf4ca029a524aa4f270e20f28a1f9ed145",
       "Bytes": 129782
     },
+    "speech/innkeeper/innkeeper_meet.1.slow.wav": {
+      "Text": "\u00A1Hola! Soy Rosa. \u00BFC\u00F3mo te llamas?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "db1ea168d62d795911437e1dad8632d87752b0845b6713556d973d5d01f76516",
+      "Sha256": "86d8585b67152f64e54cc480b9bcda3056cfc97385d8feeb799ac888bfed9ec9",
+      "Bytes": 198044
+    },
+    "speech/innkeeper/innkeeper_meet.1.wav": {
+      "Text": "\u00A1Hola! Soy Rosa. \u00BFC\u00F3mo te llamas?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
+      "Sha256": "c3bf85a4ec6694da426d770617b290cf1ffada5ac233ad9fe922cf788a220b89",
+      "Bytes": 162044
+    },
+    "speech/innkeeper/innkeeper_meet_go.1.slow.wav": {
+      "Text": "Bien. \u00BFQuieres una habitaci\u00F3n?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "db1ea168d62d795911437e1dad8632d87752b0845b6713556d973d5d01f76516",
+      "Sha256": "18444d34fe2bb2bd32b51fc95003701e24213a6bd373932c70e592ac0680ff99",
+      "Bytes": 136092
+    },
+    "speech/innkeeper/innkeeper_meet_go.1.wav": {
+      "Text": "Bien. \u00BFQuieres una habitaci\u00F3n?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
+      "Sha256": "0f09f6cb15d9ba88e423da72bf46cd7f5e020ec2cbc052f9094c54bcfac16373",
+      "Bytes": 124844
+    },
+    "speech/innkeeper/innkeeper_meet_help.1.slow.wav": {
+      "Text": "Yo me llamo Rosa. \u00BFY t\u00FA?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "db1ea168d62d795911437e1dad8632d87752b0845b6713556d973d5d01f76516",
+      "Sha256": "e1a14c0b0f39fb7c158680e5c0cd2899bb760ba728a8d9bbd799d36d70cfea67",
+      "Bytes": 96150
+    },
+    "speech/innkeeper/innkeeper_meet_help.1.wav": {
+      "Text": "Yo me llamo Rosa. \u00BFY t\u00FA?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
+      "Sha256": "9c90f18016361229502ad10207e9ea9128a6173e340b40910e52c423f53bff59",
+      "Bytes": 84568
+    },
+    "speech/innkeeper/innkeeper_met.1.slow.wav": {
+      "Text": "\u00A1Mucho gusto! \u00BFQuieres una habitaci\u00F3n?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "db1ea168d62d795911437e1dad8632d87752b0845b6713556d973d5d01f76516",
+      "Sha256": "059c5dd19d660f272377bf9eb88e29ec8ff1f050908c0292f00a37e0bd707b5d",
+      "Bytes": 158274
+    },
+    "speech/innkeeper/innkeeper_met.1.wav": {
+      "Text": "\u00A1Mucho gusto! \u00BFQuieres una habitaci\u00F3n?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
+      "Sha256": "b022ed5707d3087614fa165cb1d20306546257fbbdb09c2f5d8eee21d630be3d",
+      "Bytes": 150044
+    },
     "speech/innkeeper/innkeeper_nice.1.slow.wav": {
       "Text": "\u00A1Qu\u00E9 bien!",
       "Speaker": "innkeeper",
@@ -14387,6 +14475,28 @@
       "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
       "Sha256": "0547161f2327d22a2a0e67dbbb279cf5cb3de85120afacfe4bcd8d2520ae45ea",
       "Bytes": 67244
+    },
+    "speech/innkeeper/prompt.inn-meet.slow.wav": {
+      "Text": "\u00BFC\u00F3mo te llamas?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "db1ea168d62d795911437e1dad8632d87752b0845b6713556d973d5d01f76516",
+      "Sha256": "3b99ae694af17484bdb948997b4ae37e022c5ad485a969c75ca44bffc801e908",
+      "Bytes": 85244
+    },
+    "speech/innkeeper/prompt.inn-meet.wav": {
+      "Text": "\u00BFC\u00F3mo te llamas?",
+      "Speaker": "innkeeper",
+      "SpeakerId": 42,
+      "Voice": "pf_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "e453eec007af94fb913b74007f1c8f0b40406f4244356ab8bd951b2977b34cef",
+      "Sha256": "724676e49a326a56936ba28ea0a53b5a5fb2e41673751a2bb2cb7d67182ade51",
+      "Bytes": 68444
     },
     "speech/innkeeper/prompt.inn-offer.slow.wav": {
       "Text": "\u00BFQuieres una habitaci\u00F3n?",

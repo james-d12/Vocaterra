@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1820 of the 1820 files have no mark (guide 644, villager 220, baker 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1830 of the 1830 files have no mark (guide 644, villager 220, baker 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 106). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -1091,6 +1091,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_help.1 | speech/innkeeper/innkeeper_help.1.wav | innkeeper | 1.0 | Puedes decir: «Quiero una habitación, por favor». |  |
 | innkeeper_help_given.1 | speech/innkeeper/innkeeper_help_given.1.slow.wav | innkeeper | 0.8 | Puedes decir: «Buenas noches» o «Gracias». |  |
 | innkeeper_help_given.1 | speech/innkeeper/innkeeper_help_given.1.wav | innkeeper | 1.0 | Puedes decir: «Buenas noches» o «Gracias». |  |
+| innkeeper_meet.1 | speech/innkeeper/innkeeper_meet.1.slow.wav | innkeeper | 0.8 | ¡Hola! Soy Rosa. ¿Cómo te llamas? |  |
+| innkeeper_meet.1 | speech/innkeeper/innkeeper_meet.1.wav | innkeeper | 1.0 | ¡Hola! Soy Rosa. ¿Cómo te llamas? |  |
+| innkeeper_meet_go.1 | speech/innkeeper/innkeeper_meet_go.1.slow.wav | innkeeper | 0.8 | Bien. ¿Quieres una habitación? |  |
+| innkeeper_meet_go.1 | speech/innkeeper/innkeeper_meet_go.1.wav | innkeeper | 1.0 | Bien. ¿Quieres una habitación? |  |
+| innkeeper_meet_help.1 | speech/innkeeper/innkeeper_meet_help.1.slow.wav | innkeeper | 0.8 | Yo me llamo Rosa. ¿Y tú? |  |
+| innkeeper_meet_help.1 | speech/innkeeper/innkeeper_meet_help.1.wav | innkeeper | 1.0 | Yo me llamo Rosa. ¿Y tú? |  |
+| innkeeper_met.1 | speech/innkeeper/innkeeper_met.1.slow.wav | innkeeper | 0.8 | ¡Mucho gusto! ¿Quieres una habitación? |  |
+| innkeeper_met.1 | speech/innkeeper/innkeeper_met.1.wav | innkeeper | 1.0 | ¡Mucho gusto! ¿Quieres una habitación? |  |
 | innkeeper_nice.1 | speech/innkeeper/innkeeper_nice.1.slow.wav | innkeeper | 0.8 | ¡Qué bien! |  |
 | innkeeper_nice.1 | speech/innkeeper/innkeeper_nice.1.wav | innkeeper | 1.0 | ¡Qué bien! |  |
 | innkeeper_night.1 | speech/innkeeper/innkeeper_night.1.slow.wav | innkeeper | 0.8 | Buenas noches. Tu cama está allí. |  |
@@ -1413,6 +1421,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.guide-review | speech/guide/prompt.guide-review.wav | guide | 1.0 | ¿Qué es esto? |  |
 | prompt.inn-given | speech/innkeeper/prompt.inn-given.slow.wav | innkeeper | 0.8 | Buenas noches. |  |
 | prompt.inn-given | speech/innkeeper/prompt.inn-given.wav | innkeeper | 1.0 | Buenas noches. |  |
+| prompt.inn-meet | speech/innkeeper/prompt.inn-meet.slow.wav | innkeeper | 0.8 | ¿Cómo te llamas? |  |
+| prompt.inn-meet | speech/innkeeper/prompt.inn-meet.wav | innkeeper | 1.0 | ¿Cómo te llamas? |  |
 | prompt.inn-offer | speech/innkeeper/prompt.inn-offer.slow.wav | innkeeper | 0.8 | ¿Quieres una habitación? |  |
 | prompt.inn-offer | speech/innkeeper/prompt.inn-offer.wav | innkeeper | 1.0 | ¿Quieres una habitación? |  |
 | prompt.lesson-apple | speech/farmer/prompt.lesson-apple.slow.wav | farmer | 0.8 | ¿Cómo es la manzana? |  |
