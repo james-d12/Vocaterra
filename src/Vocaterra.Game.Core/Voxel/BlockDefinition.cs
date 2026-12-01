@@ -231,7 +231,7 @@ public sealed record BlockDefinition(
     }
 
     // The oak items of K05: data rows 123 to 129 of items.json with no member in the code enum, so the block each makes is named here by its id (the data ids are appended only and never reused).
-    private const ItemId OakLogItem = (ItemId)123;
+    // (123 was the oak-log item until K15: madera now places the log, and the id stays unused.)
     private const ItemId OakStairsItem = (ItemId)124;
     private const ItemId OakSlabItem = (ItemId)125;
     private const ItemId OakFenceItem = (ItemId)126;
@@ -242,16 +242,19 @@ public sealed record BlockDefinition(
     // K09: the table item, data row 130 of items.json (named "table"), made by hand from four madera.
     private const ItemId TableItem = (ItemId)130;
 
+    /// <summary>K15: the planks item, data row 131 of items.json (named "planks", the noun tabla), made by hand, four from one madera; it places <see cref="BlockId.Planks"/>.</summary>
+    public const ItemId PlanksItem = (ItemId)131;
+
     /// <summary>
-    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes planks, a
+    /// The block that placing one <paramref name="item"/> makes, or <see langword="null"/> when the item cannot be placed. Wood makes a log (K15), planks their own block, a
     /// torch a torch and each oak item its oak block (K06: a table here and not a field of the item's data, because the item catalogue has no block field and the
     /// placing rule is the simulation's; the table is the one place that says which item is which block, and a test pins it against <see cref="ItemFor"/>); a berry is eaten, not placed.
     /// </summary>
     public static BlockId? PlacedBy(ItemId item) => item switch
     {
-        ItemId.Wood => BlockId.Planks,
+        ItemId.Wood => BlockId.OakLog, // K15: madera places a log, planks are their own item
+        PlanksItem => BlockId.Planks,
         ItemId.Torch => BlockId.Torch,
-        OakLogItem => BlockId.OakLog,
         OakStairsItem => BlockId.OakStairs,
         OakSlabItem => BlockId.OakSlab,
         OakFenceItem => BlockId.OakFence,
@@ -271,7 +274,7 @@ public sealed record BlockDefinition(
     /// </summary>
     public static ItemId? ItemFor(BlockId id) => id switch
     {
-        BlockId.OakLog => OakLogItem,
+        BlockId.OakLog => ItemId.Wood, // K15
         BlockId.OakStairs => OakStairsItem,
         BlockId.OakSlab => OakSlabItem,
         BlockId.OakFence => OakFenceItem,

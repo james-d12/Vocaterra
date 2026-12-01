@@ -622,7 +622,7 @@ public static class BlockAtlasLayout
         ["lantern"] = BlockCell.IconLantern,
         ["backpack"] = BlockCell.IconBackpack,
         ["sack"] = BlockCell.IconSack,
-        ["oak-log"] = BlockCell.IconOakLog,
+        ["planks"] = BlockCell.Planks, // K15: the planks item draws the planks texture
         ["oak-stairs"] = BlockCell.IconOakStairs,
         ["oak-slab"] = BlockCell.IconOakSlab,
         ["oak-fence"] = BlockCell.IconOakFence,

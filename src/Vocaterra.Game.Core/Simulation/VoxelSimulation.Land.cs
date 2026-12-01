@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Land;
 using Vocaterra.Game.Core.Voxel;
 
@@ -39,7 +38,7 @@ public sealed partial class VoxelSimulation
         }
 
         return id == BlockId.Planks && BuildRules is not null
-            ? definition with { GatherTicks = PlankTakeBackTicks, Drop = ItemId.Wood, DropCount = 1 }
+            ? definition with { GatherTicks = PlankTakeBackTicks, Drop = BlockDefinition.PlanksItem, DropCount = 1 }
             : definition;
     }
 
