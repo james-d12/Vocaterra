@@ -40,6 +40,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-36 | Building: the oak set and shaped blocks (the K series, `docs/game/building-plan.md`) | decided (owner, 2026-11-27): the oak building set (log, planks, stairs, slab, fence, gate, door, trapdoor) crafted from `madera` at the `mesa`; half-block steps; a per-cell state byte; land rules in the valley only, the procedural area free to build | nothing |
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
+| D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1178,3 +1179,24 @@ lexend". Then: "can you also change default settings? grass is 100, fov is 85."
 
 The layout tests measure their text in the widest of the three faces (`TestFonts`), and the font tests hold each face to every character
 the shipped strings use.
+
+## D-game-40: craft anything, a creative-mode item browser (decided, 2026-11-30)
+
+*Numbered D-game-40 because `main` holds D-game-39 and `feature/lessons` D-game-38.*
+
+**The ask.** "Adding to the cheat menu a 'craft anything' like minecraft creative. What we are looking for is a new user interface like JEI
+from minecraft mods that allows you to search for any item and craft it."
+
+**Owner, 2026-11-30.** Offered a JEI-style grid docked beside the inventory and crafting panels, or a screen of its own with its own key; the
+owner chose **its own screen, its own key**.
+
+1. **The cheat.** A Craft anything toggle in the Gameplay tab's Cheats section, after Break all; off by default, kept in the global settings
+   file like the other cheats. The simulation refuses a give while it is off.
+2. **The screen.** Opened and closed with G (free on every branch on 2026-11-30) while the cheat is on, never over another panel. A search box
+   takes the typing; the grid shows every item of the catalogue (`game/items.json`, so items added later appear by themselves), filtered by the
+   query (case and accents ignored) against the Spanish noun, the English word and the item's key. Hovering an item shows, like JEI, its
+   labels and the recipes that make it (ingredients, counts, station) or that it has none.
+3. **The give.** A click gives one, Shift and a click a full stack, free: no ingredients, no station. It is a simulation command in the tick's
+   stream, like a craft, so a run stays deterministic; what does not fit is not given.
+4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
+

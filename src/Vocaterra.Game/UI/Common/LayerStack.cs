@@ -2,6 +2,7 @@ using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.UI.Book;
 using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Crafting;
+using Vocaterra.Game.UI.Creative;
 using Vocaterra.Game.UI.Dialogue;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
@@ -49,6 +50,7 @@ public static class LayerStack
             new BookLayer(),
             new InventoryLayer(),
             new CraftingLayer(),
+            new CreativeLayer(),
             new StationLayer(),
             new MenuLayer(),
             new CheckLayer(),

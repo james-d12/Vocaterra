@@ -46,6 +46,9 @@ public readonly record struct VoxelCommand(VoxelCommandKind Kind, int A = 0, int
     /// <summary>Craft the recipe at <paramref name="recipeIndex"/> of the simulation's recipe list.</summary>
     public static VoxelCommand Craft(int recipeIndex) => new(VoxelCommandKind.Craft, recipeIndex);
 
+    /// <summary>Give <paramref name="count"/> of <paramref name="item"/> free (the craft-anything cheat, J01): see <see cref="VoxelCommandKind.Give"/>.</summary>
+    public static VoxelCommand Give(ItemId item, int count) => new(VoxelCommandKind.Give, (int)item, count);
+
     /// <summary>Wear the item in bag slot <paramref name="bagSlot"/> in <paramref name="slot"/> (the equipment's slot by its group and index), swapping with what is worn there (I03a).</summary>
     public static VoxelCommand Equip(int bagSlot, EquipSlot slot) => new(VoxelCommandKind.Equip, bagSlot, slot.Group, slot.Index);
 

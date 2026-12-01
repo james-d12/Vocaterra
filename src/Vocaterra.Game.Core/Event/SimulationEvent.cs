@@ -84,14 +84,17 @@ public enum SimulationEventKind
     /// <summary>(Durability, I07) An item was repaired at the workbench and has no wear again: <see cref="SimulationEvent.Detail"/> is the item id.</summary>
     ItemRepaired = 24,
 
+    /// <summary>(Craft anything, J01) The cheat gave an item free: <see cref="SimulationEvent.Detail"/> is the item id and <see cref="SimulationEvent.Amount"/> how many went in. It is a pickup for the bag, the log, the sound and the objectives, but it teaches nothing: the session's learning (word cards, heard and read) ignores it (D-game-40 item 4).</summary>
+    ItemGiven = 25,
+
     /// <summary>(Building, K07) An oak door, fence gate or trapdoor was opened or closed: the cell clicked is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the block id and <see cref="SimulationEvent.Amount"/> is 1 when it opened, 0 when it closed.</summary>
-    PieceToggled = 25,
+    PieceToggled = 26,
 
     /// <summary>(Building, K07) A toggle was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the block id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>ToggleRefusal</c>).</summary>
-    ToggleRefused = 26,
+    ToggleRefused = 27,
 
     /// <summary>(Building, K08) A placement was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the item id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>PlaceRefusal</c>). A land refusal is <see cref="PlaceRefused"/>, not this.</summary>
-    BuildRefused = 27,
+    BuildRefused = 28,
 }
 
 /// <summary>An event a tick produced, for sounds, particles and the guide. </summary>

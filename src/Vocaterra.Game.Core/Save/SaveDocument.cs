@@ -141,6 +141,7 @@ public sealed record SaveDocument(
 /// <param name="FlyCheat">True when the player turned the fly cheat on (no gravity; jump rises, the descend key sinks). Written only when true.</param>
 /// <param name="FlySpeed">The flying speed in blocks per second (the fly cheat's slider); no field is the default (<see cref="Physics.VoxelPhysics.DefaultFlyBlocksPerSecond"/>). Written only when not the default.</param>
 /// <param name="BreakAllCheat">True when the player turned the break-all cheat on (the gather button breaks any block but bedrock and the liquids). Written only when true.</param>
+/// <param name="CraftAnythingCheat">True when the player turned the craft-anything cheat on (G opens the item browser; a click gives the item free; J01). Written only when true.</param>
 /// <param name="Font">The interface's typeface, as <see cref="Menu.SettingId.Font"/> counts it (1 Atkinson Hyperlegible, 2 Pixel Operator); no field is the default (0, Lexend). Written only when not the default.</param>
 public sealed record SaveSettings(
     SoundVolumes Sound,
@@ -172,7 +173,8 @@ public sealed record SaveSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool FlyCheat = false,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FlySpeed = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool BreakAllCheat = false,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Font = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Font = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CraftAnythingCheat = false)
 {
     /// <summary>The window's samples a pixel in the save's settings of a new game (B22).</summary>
     public const int DefaultMsaa = 4;
@@ -313,7 +315,8 @@ public sealed record SaveSettings(
         FlyCheat,
         OmitDefault(Menu.SettingId.FlySpeed, EffectiveOf(Menu.SettingId.FlySpeed)),
         BreakAllCheat,
-        OmitDefault(Menu.SettingId.Font, EffectiveOf(Menu.SettingId.Font)));
+        OmitDefault(Menu.SettingId.Font, EffectiveOf(Menu.SettingId.Font)),
+        CraftAnythingCheat);
 }
 
 /// <summary>

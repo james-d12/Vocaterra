@@ -42,6 +42,16 @@ like `--terrain`; not a start flag).
 **The title on every launch (Q05).** The game opens on the title screen on every normal launch, including `scripts/playtest/playtest.sh` and any run with `--seed`, `--world`, `--terrain`, `--load`, `--save`, `--playtest`, `--dev`, `--no-autosave` or a settings flag.
 `--seed`, `--world` and `--terrain` fill in the first New game page, so Create makes the world they name. `--load <path>` opens the Load page. `--playtest` keeps its effects once a world starts: the mic check, the strict save, and the pre-check or recall check. Only automation skips the title: a scripted run (`--screenshot`, with its title script flags), `--session`, `--skip-to-session`, `--check`, `--pregen`, `--session-dir`, `--debug-crash-after`, and `--no-title`, which builds the world from the other flags and opens in it.
 
+## Craft anything (J01, D-game-40)
+
+Gameplay tab, Cheats: **Craft anything** (off by default, kept in the settings file as `craftAnythingCheat`). While it is on and no other
+panel is open, **G** opens the item browser: a search box (typed letters go into it; Backspace deletes; Esc closes; G closes it while the box
+is empty, Shift+G types a g), a grid of every catalogue item filtered by the query (the Spanish label with or without its article, the English
+word or the item key; case, accents and `-` versus a space ignored) and, beside it, the hovered item's labels, stack limit and recipes. A click
+gives one, Shift+click a full stack, free. A give teaches nothing: no word is marked heard or read and no word card comes. Scripted:
+`--craft-anything-open [query]` opens it at the end of a `--screenshot` run (the cheat must be on in the `--settings-file`, else the console
+says so); `--craft-anything-hover <noun|key>` names the item the pane shows.
+
 ## The 3D world (S2 to S4)
 
 The prototype's world is the first-person voxel scene: it loads the world from the bundle (`content/game-v1/game/scene.json`, S13: generator

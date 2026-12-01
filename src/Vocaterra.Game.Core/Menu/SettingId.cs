@@ -103,4 +103,7 @@ public enum SettingId
 
     /// <summary>The interface's typeface: 0 Lexend (the default), 1 Atkinson Hyperlegible, 2 Pixel Operator (the earlier pixel font). The game maps each to its font file; a change takes effect at once.</summary>
     Font,
+
+    /// <summary>The craft-anything cheat: 0 off, 1 on. On, G opens a screen of every item of the catalogue with a search box, and a click on an item gives it free (J01, D-game-40).</summary>
+    CraftAnything,
 }
