@@ -217,11 +217,11 @@ public sealed class LandPlacementTests
         var trunk = session.Scene.Grid.BlocksOfKind(BlockId.Trunk).FirstOrDefault(b => rules.ProtectionAt(b.X, b.Z) == Protection.Village);
         Assert.NotEqual(default, trunk); // the village has trees (its orchard)
         session.Simulation.TeleportTo(Nearby(session, trunk));
-        var wood = session.Simulation.Inventory.Count(BlockDefinition.PlanksItem);
+        var wood = session.Simulation.Inventory.Count(ItemId.Wood);
 
         Assert.True(VoxelWalker.Gather(session, trunk));
 
-        Assert.Equal(wood + 1, session.Simulation.Inventory.Count(BlockDefinition.PlanksItem));
+        Assert.Equal(wood + 1, session.Simulation.Inventory.Count(ItemId.Wood));
         Assert.Empty(session.TakeHints());
     }
 

@@ -5100,6 +5100,23 @@
       "matches": []
     },
     {
+      "key": "68cdcc32f37a93a2165e864ca469109cae685e250527573a1357cde0313aae01",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "la tabla",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "La"
+          ]
+        }
+      ]
+    },
+    {
       "key": "68d4be426c696158346cfe14cd537a294543b7ed24f99d73846ac38fd01e15b5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compraré pan",

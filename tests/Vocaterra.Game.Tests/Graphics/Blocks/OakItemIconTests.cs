@@ -46,6 +46,6 @@ public sealed class OakItemIconTests
 
         Assert.Equal(pictures.Count, pictures.Distinct().Count());
         Assert.True(BlockAtlasLayout.CellCount <= BlockAtlasLayout.Columns * BlockAtlasLayout.ColourRows);
-        Assert.Equal(Keys.Length, BlockArtBuilding.Cells.Count);
+        Assert.Equal(Keys.Length + 1, BlockArtBuilding.Cells.Count);
     }
 }

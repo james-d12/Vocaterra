@@ -3906,6 +3906,7 @@
 {"id":"speech:card.ropa","text":"la ropa","kind":"npc"}
 {"id":"speech:card.saco","text":"el saco","kind":"npc"}
 {"id":"speech:card.sombrero","text":"el sombrero","kind":"npc"}
+{"id":"speech:card.tabla","text":"la tabla","kind":"npc"}
 {"id":"speech:card.tela","text":"la tela","kind":"npc"}
 {"id":"speech:card.terreno","text":"el terreno","kind":"npc"}
 {"id":"speech:card.tienda","text":"la tienda","kind":"npc"}

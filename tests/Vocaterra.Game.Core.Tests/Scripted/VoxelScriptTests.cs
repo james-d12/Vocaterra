@@ -171,7 +171,7 @@ public sealed class VoxelScriptTests
         run.Go();
         Assert.Equal(BlockId.OakLog, run.Sim.Grid.GetBlock(18, 11, 17));
         Assert.Equal(2, run.Sim.Inventory.Count(ItemId.Wood));
-        Assert.Contains(run.Log, static l => l.Contains("placed planks", StringComparison.Ordinal));
+        Assert.Contains(run.Log, static l => l.Contains("placed oak-log", StringComparison.Ordinal));
     }
 
     [Fact]

@@ -81,7 +81,7 @@ public sealed class ItemCatalogueTests
     [Fact]
     public void Given_AMemberHasARowOfAnotherId_When_TheCatalogueLoads_Then_ItFails()
     {
-        var moved = Shipped.Replace("\"name\": \"coin\", \"id\": 30", "\"name\": \"coin\", \"id\": 131", StringComparison.Ordinal);
+        var moved = Shipped.Replace("\"name\": \"coin\", \"id\": 30", "\"name\": \"coin\", \"id\": 140", StringComparison.Ordinal);
 
         var error = Assert.Throws<InvalidDataException>(() => ItemCatalogue.Parse(moved));
 

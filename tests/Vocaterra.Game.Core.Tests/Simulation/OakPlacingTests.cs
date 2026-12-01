@@ -102,10 +102,10 @@ public sealed class OakPlacingTests
     public void Given_WoodAndATorch_When_TheyArePlaced_Then_PlanksAndATorchStandAsBefore()
     {
         var sim = Sim();
-        _ = sim.GrantItems(ItemId.Wood, 1);
+        _ = sim.GrantItems(BlockDefinition.PlanksItem, 1);
         _ = sim.GrantItems(ItemId.Torch, 1);
 
-        Place(sim, ItemId.Wood, Ahead);
+        Place(sim, BlockDefinition.PlanksItem, Ahead);
         Place(sim, ItemId.Torch, Ahead with { X = 31 });
 
         Assert.Equal(BlockId.Planks, BlockAt(sim, Ahead));
@@ -540,7 +540,7 @@ public sealed class OakPlacingTests
         Assert.Equal(BlockId.Air, BlockAt(sim, doorCell));
         Assert.Equal(BlockId.Air, BlockAt(sim, doorCell with { Y = Feet + 2 }));
         Assert.Equal(8, sim.Inventory.Count(Door));
-        Assert.Equal(1, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(9, sim.Inventory.Count(ItemId.Wood)); // the trunk gives one madera on top of the logs in the bag
     }
 
     [Fact]

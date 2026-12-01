@@ -415,7 +415,7 @@ public enum BlockCell
     /// <summary>The icon of a tan sack (the item, I08b). Placed last, so no other cell moves.</summary>
     IconSack,
 
-    /// <summary>The icon of an oak log on its side (the item, K05). Placed last, so no other cell moves.</summary>
+    /// <summary>The icon of an oak log on its side (the item, K05); no item names it since K15 (the log item is gone), kept so no other cell moves.</summary>
     IconOakLog,
 
     /// <summary>The icon of oak stairs (the item, K05). Placed last, so no other cell moves.</summary>
