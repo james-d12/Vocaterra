@@ -8206,6 +8206,72 @@
       "Sha256": "6f412d3143fc98602b372fa20515ea410807a8de4f47dea6ff73bda420a8a8d9",
       "Bytes": 57644
     },
+    "speech/guide/guide.lesson.es_agua.1.slow.wav": {
+      "Text": "Es agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "a62ce9bac4edf43c3ffe2a494da59974e484497c9dece28b86faa0fe082e87d2",
+      "Bytes": 58844
+    },
+    "speech/guide/guide.lesson.es_agua.1.wav": {
+      "Text": "Es agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "927badeb17e32188c17ffe2a90b6ed2f464341b9223336624889905cc80cd2c3",
+      "Bytes": 48044
+    },
+    "speech/guide/guide.lesson.es_fruta.1.slow.wav": {
+      "Text": "Es una fruta.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "afc855f692c9c76d861a977deeb6d8d56d0a6f49ce054331d74f40faaed61c4f",
+      "Bytes": 72044
+    },
+    "speech/guide/guide.lesson.es_fruta.1.wav": {
+      "Text": "Es una fruta.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "89b652f91e25f023d9eeb980f4e584129dbe07ac432a8669a00556e60235cc62",
+      "Bytes": 58844
+    },
+    "speech/guide/guide.lesson.es_madera.1.slow.wav": {
+      "Text": "Es madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "2ed84b285bb2ef79e72163ae85ee42f3f5d1d68984035b21dc2f29e6dd86a74e",
+      "Bytes": 64844
+    },
+    "speech/guide/guide.lesson.es_madera.1.wav": {
+      "Text": "Es madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "42e98f362ef276c5da92c8554b703cfdeaafef2fbc30dedba3743e6d3b77c09d",
+      "Bytes": 51644
+    },
     "speech/guide/guide.lesson.everyone.1.slow.wav": {
       "Text": "Aqu\u00ED todos hablamos espa\u00F1ol, y t\u00FA tambi\u00E9n vas a hablar espa\u00F1ol.",
       "Speaker": "guide",
@@ -8337,6 +8403,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "b4837868c88aee76a0426cae4630a9f19c2048d0b0a408a92376374bc2b1a02a",
       "Bytes": 60572
+    },
+    "speech/guide/guide.lesson.hay_agua.1.slow.wav": {
+      "Text": "No, no tengo agua. Hay agua en el pueblo.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "0166969af541ee5c93b462859358a20e7094ef974164fb2708472e234ad91464",
+      "Bytes": 180452
+    },
+    "speech/guide/guide.lesson.hay_agua.1.wav": {
+      "Text": "No, no tengo agua. Hay agua en el pueblo.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "430eac65111c577bf30e6f1bdf4e8a68f14e4bb86d127705cd1f9acf1237f820",
+      "Bytes": 145244
     },
     "speech/guide/guide.lesson.hello.1.slow.wav": {
       "Text": "\u00A1Hola!",
@@ -8602,6 +8690,28 @@
       "Sha256": "8e95c3fb882ae4d81c0ed46e29d8ccd2f7673388deb88b81ab79364b6ad455e4",
       "Bytes": 58844
     },
+    "speech/guide/guide.lesson.necesitas_madera.1.slow.wav": {
+      "Text": "\u00BFNecesitas madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "ac6aa2c1890c87508d488182ad8d71b610f2b8e5a3c1d47f677e781ffc8f6b7a",
+      "Bytes": 86852
+    },
+    "speech/guide/guide.lesson.necesitas_madera.1.wav": {
+      "Text": "\u00BFNecesitas madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "df8ad0c3553a312453afa44bb7614d54ab1c81eef743ac3a22d7c0bbb4d57ec5",
+      "Bytes": 74444
+    },
     "speech/guide/guide.lesson.need.1.slow.wav": {
       "Text": "\u00BFQu\u00E9 necesitas?",
       "Speaker": "guide",
@@ -8712,6 +8822,72 @@
       "Sha256": "62657607fafc072f8c3891142ecd78c284cfc0ff7360ee1d454dfb731404a3fc",
       "Bytes": 98444
     },
+    "speech/guide/guide.lesson.tengo_agua.1.slow.wav": {
+      "Text": "Tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "fb49a2db067b0a0d6a2b9299bc67e57f83a511a7b5ecfe6982a93b2b4db4104b",
+      "Bytes": 69644
+    },
+    "speech/guide/guide.lesson.tengo_agua.1.wav": {
+      "Text": "Tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "06bf49a8693256c1e3661e14ea444fa19fd74a18168dd4f03d52a8ca65d34057",
+      "Bytes": 45860
+    },
+    "speech/guide/guide.lesson.tienes_agua.1.slow.wav": {
+      "Text": "\u00BFTienes agua?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "0876984818c5b8eb57c16b76cd0cfa1525d1531c5075912aec47380caeac2374",
+      "Bytes": 70844
+    },
+    "speech/guide/guide.lesson.tienes_agua.1.wav": {
+      "Text": "\u00BFTienes agua?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "56332d8402c923c10ec461f9af8463997a6ed1323938dc292967fd1fbb5f71c2",
+      "Bytes": 47420
+    },
+    "speech/guide/guide.lesson.tienes_madera.1.slow.wav": {
+      "Text": "\u00BFTienes madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "976c3892aa9bd6be329bbae8a09cb708f3967160defe110b94f515b993428288",
+      "Bytes": 75644
+    },
+    "speech/guide/guide.lesson.tienes_madera.1.wav": {
+      "Text": "\u00BFTienes madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "e4c08b6de386ec505f21ea295945e0a065b6c49d1675bfa678b9f646992c4459",
+      "Bytes": 53396
+    },
     "speech/guide/guide.lesson.want.1.slow.wav": {
       "Text": "\u00BFQu\u00E9 quieres?",
       "Speaker": "guide",
@@ -8733,6 +8909,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "15890bbb95fd6d25399fe700aa4ef95b58a49e05e566aad2d4a8f763c3df21ae",
       "Bytes": 49244
+    },
+    "speech/guide/guide.lesson.want_wood.1.slow.wav": {
+      "Text": "\u00BFQuieres madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "469f248244399e3b8ce581c529c4b070edd52ccb0ef6643631e26efba8b81c8e",
+      "Bytes": 76844
+    },
+    "speech/guide/guide.lesson.want_wood.1.wav": {
+      "Text": "\u00BFQuieres madera?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "d374f56e2a5a80902f604a9f9253a2eff1f9a78440d29099775507521f4b7c79",
+      "Bytes": 61244
     },
     "speech/guide/guide.lesson.welcome.1.slow.wav": {
       "Text": "De nada.",
@@ -10802,6 +11000,28 @@
       "Sha256": "24e353979e176ecdc974c28001fd36b6ca9d76ad00f66416b81b3e5b318c8b5e",
       "Bytes": 70844
     },
+    "speech/guide/phrase.es-agua.slow.wav": {
+      "Text": "Es agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "a62ce9bac4edf43c3ffe2a494da59974e484497c9dece28b86faa0fe082e87d2",
+      "Bytes": 58844
+    },
+    "speech/guide/phrase.es-agua.wav": {
+      "Text": "Es agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "927badeb17e32188c17ffe2a90b6ed2f464341b9223336624889905cc80cd2c3",
+      "Bytes": 48044
+    },
     "speech/guide/phrase.es-el-herrero.slow.wav": {
       "Text": "Es el herrero.",
       "Speaker": "guide",
@@ -10844,6 +11064,28 @@
       "Rate": 24000,
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "d324490c84cd979155801965628c8fac9b8615226bb5e99dd706ede8cf82ddab",
+      "Bytes": 51644
+    },
+    "speech/guide/phrase.es-madera-said.slow.wav": {
+      "Text": "Es madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "2ed84b285bb2ef79e72163ae85ee42f3f5d1d68984035b21dc2f29e6dd86a74e",
+      "Bytes": 64844
+    },
+    "speech/guide/phrase.es-madera-said.wav": {
+      "Text": "Es madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "42e98f362ef276c5da92c8554b703cfdeaafef2fbc30dedba3743e6d3b77c09d",
       "Bytes": 51644
     },
     "speech/guide/phrase.es-muy-caro.slow.wav": {
@@ -11440,6 +11682,28 @@
       "Sha256": "159a1ec9b64ed911e77e3826733de5e67b7824527c4a68e573b48e2fd66e9090",
       "Bytes": 74444
     },
+    "speech/guide/phrase.necesito-agua-pero-no-tengo.slow.wav": {
+      "Text": "Necesito agua, pero no tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "ff98d57e50d7243034b66f7e233e0e1add27dfec2f92388ce15ce272be7de025",
+      "Bytes": 124512
+    },
+    "speech/guide/phrase.necesito-agua-pero-no-tengo.wav": {
+      "Text": "Necesito agua, pero no tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "cb65d4f40abedf66dd838de0759a06957a32a98158bfed62f965097146e4902f",
+      "Bytes": 115668
+    },
     "speech/guide/phrase.necesito-agua.slow.wav": {
       "Text": "Necesito agua.",
       "Speaker": "guide",
@@ -11527,6 +11791,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "1e2ab196d36f19d8617d477277c3a91ee0e5ff02c401df3e242a5f375a423729",
       "Bytes": 39644
+    },
+    "speech/guide/phrase.no-tengo-agua.slow.wav": {
+      "Text": "No tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "2f9869b09f17502a5d19f2592b5aa9eae6b68c186c625475dc7026faed63e80b",
+      "Bytes": 82844
+    },
+    "speech/guide/phrase.no-tengo-agua.wav": {
+      "Text": "No tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "172afb8915027712f73c639883fe76aac3d9643682951c2ae0e31e477fcc1bdb",
+      "Bytes": 63644
     },
     "speech/guide/phrase.no.slow.wav": {
       "Text": "No.",
@@ -11704,6 +11990,28 @@
       "Sha256": "a66a90d606e425db4cdee6eabc77198077b7a3c54fe3c4e939ab6f09adcbb3eb",
       "Bytes": 56444
     },
+    "speech/guide/phrase.quiero-agua-por-favor.slow.wav": {
+      "Text": "Quiero agua, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "6f7f5e83ca7f7ff87c262d8320afa0dbf821fdb1bd6076b7d41246c39baf2876",
+      "Bytes": 99644
+    },
+    "speech/guide/phrase.quiero-agua-por-favor.wav": {
+      "Text": "Quiero agua, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "bc989cee4e5c70be36e233b138e97cfe904dfebed236d0f6b95f483207f43736",
+      "Bytes": 81644
+    },
     "speech/guide/phrase.quiero-dos-panes.slow.wav": {
       "Text": "Quiero dos panes, por favor.",
       "Speaker": "guide",
@@ -11747,6 +12055,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "1eae6f731da2a75b2597d38f4c1c7187d8db5edd3087182339bb948716e9cf8d",
       "Bytes": 54044
+    },
+    "speech/guide/phrase.quiero-madera-por-favor.slow.wav": {
+      "Text": "Quiero madera, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "b2b08da18c7c077456a5f6d137a848e066c7f633f598e06bdb90cb0b8ef3bcdb",
+      "Bytes": 92334
+    },
+    "speech/guide/phrase.quiero-madera-por-favor.wav": {
+      "Text": "Quiero madera, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "d8752ad8d4181b7901d3f35ef4bacd5703c3d16188b17a08457eba1eac68617a",
+      "Bytes": 87644
     },
     "speech/guide/phrase.quiero-madera.slow.wav": {
       "Text": "Quiero madera.",
@@ -11880,6 +12210,72 @@
       "Sha256": "c52b2d61f3a9fa7b2d317f869f7bc2454cb851e8e34115e4cad6ac86ced27670",
       "Bytes": 58844
     },
+    "speech/guide/phrase.si-quiero-agua.slow.wav": {
+      "Text": "S\u00ED, quiero agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "956e3eea4fcef2b711e102a05c19768c02335d9b7032897b5c30f92da7c4825f",
+      "Bytes": 74444
+    },
+    "speech/guide/phrase.si-quiero-agua.wav": {
+      "Text": "S\u00ED, quiero agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "4eaa22bc883dc20d759638c87f65d41e1051373120a49f8cb6d8f1dd9a69c047",
+      "Bytes": 63644
+    },
+    "speech/guide/phrase.si-quiero-madera-por-favor.slow.wav": {
+      "Text": "S\u00ED, quiero madera, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "1439b87c770cbe076cf31647f61a21a4bb372e5a2ec093b73f0440b4e4630511",
+      "Bytes": 99568
+    },
+    "speech/guide/phrase.si-quiero-madera-por-favor.wav": {
+      "Text": "S\u00ED, quiero madera, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "072ce5eaf0afe35b894ab48bd7024d28e30abfe4d4e61b047a4cb941906e81be",
+      "Bytes": 93644
+    },
+    "speech/guide/phrase.si-tengo-madera.slow.wav": {
+      "Text": "S\u00ED, tengo madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "641683d74cff3583d8d451cf44d1e8ceb43802e8c18d450c8bb6c14910338ed1",
+      "Bytes": 75716
+    },
+    "speech/guide/phrase.si-tengo-madera.wav": {
+      "Text": "S\u00ED, tengo madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "fb1e500cfee0ff74632d27ebc913385adbb8da168677f72e86576739f14de48e",
+      "Bytes": 67244
+    },
     "speech/guide/phrase.si.slow.wav": {
       "Text": "S\u00ED.",
       "Speaker": "guide",
@@ -11968,6 +12364,72 @@
       "Sha256": "b0158581ba04cfa99953a397dcc081487d7f44d3b92eda83e8f1056516279a4a",
       "Bytes": 55498
     },
+    "speech/guide/phrase.tengo-madera-pero-no-agua.slow.wav": {
+      "Text": "Tengo madera y fruta, pero no tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "d6310a15a36aea0466cf9ffcd876fb0078e05ab44478b16947ab40897b22767a",
+      "Bytes": 147662
+    },
+    "speech/guide/phrase.tengo-madera-pero-no-agua.wav": {
+      "Text": "Tengo madera y fruta, pero no tengo agua.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "bff49937cb62821354d6b8dbf5e5e542d1f8b64533d147c04aa2018d564eb4a0",
+      "Bytes": 124002
+    },
+    "speech/guide/phrase.tengo-madera-y-fruta.slow.wav": {
+      "Text": "Tengo madera y fruta.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "c62b0b7d95e31b64de89bbf175a522562a32c1a6d3eebfbf3f3c10b0128c3be3",
+      "Bytes": 85808
+    },
+    "speech/guide/phrase.tengo-madera-y-fruta.wav": {
+      "Text": "Tengo madera y fruta.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "af727c284c050d8765740a71562d7fafd933e27dfe7fa8e63c034b524754caa7",
+      "Bytes": 74794
+    },
+    "speech/guide/phrase.tengo-madera.slow.wav": {
+      "Text": "Tengo madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "3c217b35f9d8c3cd2126909160581a5d0c24e5288b8e395193c5d04147f1d60c",
+      "Bytes": 73244
+    },
+    "speech/guide/phrase.tengo-madera.wav": {
+      "Text": "Tengo madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "ba327f7bda14b5304eeb29c6692e36c6069439c5fad64a15c50eadc096903a05",
+      "Bytes": 48264
+    },
     "speech/guide/phrase.tengo-que-ir.slow.wav": {
       "Text": "Tengo que ir al r\u00EDo.",
       "Speaker": "guide",
@@ -11989,6 +12451,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "9a6f39d3d43e782df151c2ee9dbd2b961eb960d8465ad41ed1ae05015fc5ea4a",
       "Bytes": 66292
+    },
+    "speech/guide/phrase.tienes-agua-said.slow.wav": {
+      "Text": "\u00BFTienes agua?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "0876984818c5b8eb57c16b76cd0cfa1525d1531c5075912aec47380caeac2374",
+      "Bytes": 70844
+    },
+    "speech/guide/phrase.tienes-agua-said.wav": {
+      "Text": "\u00BFTienes agua?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "56332d8402c923c10ec461f9af8463997a6ed1323938dc292967fd1fbb5f71c2",
+      "Bytes": 47420
     },
     "speech/guide/phrase.tienes-veinte-panes.slow.wav": {
       "Text": "Tienes veinte panes.",
@@ -12451,6 +12935,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "ff9ada1686d7b4a9e9385bc910eb80a5128cdb7eda42998b9b4539ed6ad1d5d5",
       "Bytes": 64844
+    },
+    "speech/guide/prompt.lesson-name-it.slow.wav": {
+      "Text": "\u00BFQu\u00E9 es esto?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "9b50bae61eeb707f21133c4b609c5b74486d986360e1b368bb7ed07c7136e350",
+      "Bytes": 67244
+    },
+    "speech/guide/prompt.lesson-name-it.wav": {
+      "Text": "\u00BFQu\u00E9 es esto?",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "5b59a9b4c24f0040dfde397891db746c32c2fff7f1aa3f8a396604d5546b0249",
+      "Bytes": 55244
     },
     "speech/guide/prompt.lesson-name.slow.wav": {
       "Text": "Me llamo Luna.",

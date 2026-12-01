@@ -600,6 +600,60 @@
         { "lineId": "guide.lesson.bye.1", "text": "¡Hasta luego!" }
       ]
     },
+    "guide.lesson.es_madera": {
+      "poolId": "guide.lesson.es_madera",
+      "variants": [
+        { "lineId": "guide.lesson.es_madera.1", "text": "Es madera." }
+      ]
+    },
+    "guide.lesson.es_agua": {
+      "poolId": "guide.lesson.es_agua",
+      "variants": [
+        { "lineId": "guide.lesson.es_agua.1", "text": "Es agua." }
+      ]
+    },
+    "guide.lesson.es_fruta": {
+      "poolId": "guide.lesson.es_fruta",
+      "variants": [
+        { "lineId": "guide.lesson.es_fruta.1", "text": "Es una fruta." }
+      ]
+    },
+    "guide.lesson.want_wood": {
+      "poolId": "guide.lesson.want_wood",
+      "variants": [
+        { "lineId": "guide.lesson.want_wood.1", "text": "¿Quieres madera?" }
+      ]
+    },
+    "guide.lesson.tengo_agua": {
+      "poolId": "guide.lesson.tengo_agua",
+      "variants": [
+        { "lineId": "guide.lesson.tengo_agua.1", "text": "Tengo agua." }
+      ]
+    },
+    "guide.lesson.tienes_madera": {
+      "poolId": "guide.lesson.tienes_madera",
+      "variants": [
+        { "lineId": "guide.lesson.tienes_madera.1", "text": "¿Tienes madera?" }
+      ]
+    },
+    "guide.lesson.tienes_agua": {
+      "poolId": "guide.lesson.tienes_agua",
+      "variants": [
+        { "lineId": "guide.lesson.tienes_agua.1", "text": "¿Tienes agua?" }
+      ]
+    },
+    "guide.lesson.necesitas_madera": {
+      "poolId": "guide.lesson.necesitas_madera",
+      "variants": [
+        { "lineId": "guide.lesson.necesitas_madera.1", "text": "¿Necesitas madera?" }
+      ]
+    },
+    "guide.lesson.hay_agua": {
+      "poolId": "guide.lesson.hay_agua",
+      "variants": [
+        { "lineId": "guide.lesson.hay_agua.1", "text": "No, no tengo agua. Hay agua en el pueblo." }
+      ]
+    },
     "guide.lesson.is_wood": {
       "poolId": "guide.lesson.is_wood",
       "variants": [

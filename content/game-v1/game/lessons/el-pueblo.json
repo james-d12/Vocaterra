@@ -176,7 +176,8 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "gracias",
+          "phrase": "bien-gracias",
+          "prompt": "villager-open",
           "line": "guide.lesson.fisher.end.1"
         }
       ]

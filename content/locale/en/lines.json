@@ -637,6 +637,16 @@
     "line.villager_land_help_stake.1": "You can say: “Sí, por favor” (Yes, please).",
     "line.villager_land_help_sell.1": "You can say: “Quiero un terreno, por favor” (I want a plot of land, please).",
     "line.prompt.mayor-stake": "Would you like a plot of land?",
-    "line.prompt.mayor-sell": "Do you want the plot?"
+    "line.prompt.mayor-sell": "Do you want the plot?",
+    "line.guide.lesson.es_madera.1": "It is wood.",
+    "line.guide.lesson.es_agua.1": "It is water.",
+    "line.guide.lesson.es_fruta.1": "It is a fruit.",
+    "line.guide.lesson.want_wood.1": "Do you want wood?",
+    "line.guide.lesson.tengo_agua.1": "I have water.",
+    "line.guide.lesson.tienes_madera.1": "Do you have wood?",
+    "line.guide.lesson.tienes_agua.1": "Do you have water?",
+    "line.guide.lesson.necesitas_madera.1": "Do you need wood?",
+    "line.guide.lesson.hay_agua.1": "No, I don't have water. There is water in the village.",
+    "line.prompt.lesson-name-it": "What is this?"
   }
 }

@@ -34,32 +34,41 @@ public sealed class LessonBookTests
     {
         var book = RouteScene.DataOf(TestGame.Bundle).Lessons;
 
-        Assert.Equal(["first-words", "first-class", "personas", "ayer-y-manana", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "como-es", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia"], book.Lessons.Select(static l => l.Id));
+        Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "personas", "ayer-y-manana", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "como-es", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia"], book.Lessons.Select(static l => l.Id));
         var lesson = book.Find("first-words")!;
         Assert.Equal(("first-words", "guide", true, 1), (lesson.Id, lesson.Npc, lesson.AutoStart, lesson.Session)); // it starts by itself when the player first talks to her
         Assert.Null(book.Find("sample"));
         Assert.Equal(16, lesson.Steps.Count); // «Hola» (Z03, the plan's 3.4): h1 to h16
         Assert.All(lesson.Steps.Select(static (s, i) => (s.Id, i)), t => Assert.StartsWith($"h{t.i + 1}-", t.Id, StringComparison.Ordinal));
 
-        var firstClass = book.Find("first-class")!; // units u4 and u4v became Luna's first class (L01): she offers it once the introduction is done
+        var firstClass = book.Find("first-class")!; // Luna's first class (L01, rebuilt by Z04): she offers it once the introduction is done
         Assert.Equal(("guide", false, "first-words"), (firstClass.Npc, firstClass.AutoStart, firstClass.After));
-        Assert.All(firstClass.Steps, s => Assert.StartsWith("u4", s.Id, StringComparison.Ordinal));
+        Assert.All(firstClass.Steps.Select(static (s, i) => (s.Id, i)), t => Assert.Matches("^q[0-7]-", t.Id)); // the units of the book are the q0 to q7 prefixes
+        var secondClass = book.Find("tengo-y-necesito")!; // her second class (Z04)
+        Assert.Equal(("guide", false, "first-class"), (secondClass.Npc, secondClass.AutoStart, secondClass.After));
+        Assert.All(secondClass.Steps, s => Assert.Matches("^t[0-6]-", s.Id));
 
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type); // the recap of the phrases learnt closes it
         Assert.Equal(
             ["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "hola-me-llamo-player", "adios"],
             lesson.TaughtPhrases);
-        Assert.Equal(["si-por-favor", "gracias", "quiero-madera", "tengo-fruta", "necesito-agua"], firstClass.TaughtPhrases);
-        Assert.Equal(lesson.TaughtPhrases.Concat(firstClass.TaughtPhrases).Concat(book.Find("personas")!.TaughtPhrases).Concat(book.Find("ayer-y-manana")!.TaughtPhrases).Concat(book.Find("el-pueblo")!.TaughtPhrases).Concat(book.Find("numeros-y-pan")!.TaughtPhrases).Concat(book.Find("gente-del-pueblo")!.TaughtPhrases).Concat(book.Find("como-es")!.TaughtPhrases).Concat(book.Find("ayer-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("manana-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("el-mercado")!.TaughtPhrases).Concat(book.Find("en-la-panaderia")!.TaughtPhrases).Distinct(), book.TaughtPhrases); // quiero-madera is asked again at the start of Personas
+        Assert.Equal(
+            ["bien-gracias", "me-llamo-player", "que-es-esto", "es-madera-said", "es-agua", "no-se", "si", "no", "si-quiero-agua", "si-quiero-madera-por-favor", "no-gracias", "quiero-agua-por-favor"],
+            firstClass.TaughtPhrases);
+        Assert.Equal(
+            ["es-madera-said", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua", "necesito-agua", "no-gracias", "tienes-agua-said", "mas-despacio", "necesito-agua-pero-no-tengo"],
+            secondClass.TaughtPhrases);
+        Assert.Equal(lesson.TaughtPhrases.Concat(firstClass.TaughtPhrases).Concat(secondClass.TaughtPhrases).Concat(book.Find("personas")!.TaughtPhrases).Concat(book.Find("ayer-y-manana")!.TaughtPhrases).Concat(book.Find("el-pueblo")!.TaughtPhrases).Concat(book.Find("numeros-y-pan")!.TaughtPhrases).Concat(book.Find("gente-del-pueblo")!.TaughtPhrases).Concat(book.Find("como-es")!.TaughtPhrases).Concat(book.Find("ayer-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("manana-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("el-mercado")!.TaughtPhrases).Concat(book.Find("en-la-panaderia")!.TaughtPhrases).Distinct(), book.TaughtPhrases); // quiero-madera is asked again at the start of Personas
         Assert.All(lesson.TaughtPhrases, id => Assert.True(RouteScene.DataOf(TestGame.Bundle).Phrases.Find(id)!.IsLearnerPhrase, id));
         foreach (var type in Enum.GetValues<LessonStepType>().Where(static t => t is not (LessonStepType.Recap or LessonStepType.Review)))
         {
-            Assert.Contains(lesson.Steps.Concat(firstClass.Steps), s => s.Type == type); // built from the runner's step types: explain, model, listen, repeat, answer and do (a review needs an earlier lesson, X06)
+            Assert.Contains(lesson.Steps.Concat(firstClass.Steps).Concat(book.Find("personas")!.Steps), s => s.Type == type); // built from the runner's step types: explain, model, listen, repeat, answer and do (a review needs an earlier lesson, X06)
         }
 
-        var pick = Assert.Single(firstClass.Steps, static s => s.Type == LessonStepType.Do);
-        Assert.Equal(("item_picked_up", "fruta", "fruta"), (pick.Event, pick.Detail, pick.Point)); // the fruit Luna offers is picked up from a bush
-        Assert.False(string.IsNullOrWhiteSpace(pick.Hud));
+        Assert.DoesNotContain(firstClass.Steps.Concat(secondClass.Steps), static s => s.Type == LessonStepType.Do); // the fruit step went with the old class (Z04): Luna's classes are all talk
+        var walk = Assert.Single(book.Find("personas")!.Steps, static s => s.Type == LessonStepType.Do);
+        Assert.Equal(("talk_opened", "tienda"), (walk.Event, walk.Point)); // the do step the built-from-the-step-types check meets instead
+        Assert.False(string.IsNullOrWhiteSpace(walk.Hud));
     }
 
     [Fact]

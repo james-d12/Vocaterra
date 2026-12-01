@@ -5,6 +5,7 @@
   "npc": "villager",
   "level": "a1",
   "autoStart": false,
+  "after": "tengo-y-necesito",
   "session": 2,
   "verbs": [
     {
@@ -213,7 +214,8 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "si-por-favor",
+          "phrase": "si",
+          "prompt": "stall-offer",
           "line": "shop_offer.1"
         },
         {

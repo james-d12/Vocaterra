@@ -389,23 +389,23 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         session.Lessons.CountAsCompleted("first-words", 1); // the verb unit is Luna's first class (L01)
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalkForClass("guide");
-        while (session.Lessons.Current is { } step && step.Id != "u4v-say-want")
+        while (session.Lessons.Current is { } step && step.Id != "q6-what")
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        var before = Uses(session, "quiero-madera").Count();
-        _ = session.Say("quieres madera");
+        var before = Uses(session, "quiero-agua-por-favor").Count();
+        _ = session.Say("quieres agua por favor");
 
-        Assert.Equal("u4v-say-want", session.Lessons.Current!.Id); // a miss
-        Assert.Equal(before, Uses(session, "quiero-madera").Count()); // no phrase use
-        Assert.DoesNotContain(session.Events.OfType<PhraseUse>(), static e => e.PhraseId == "quiero-madera" && e.Line == "quieres madera");
+        Assert.Equal("q6-what", session.Lessons.Current!.Id); // a miss
+        Assert.Equal(before, Uses(session, "quiero-agua-por-favor").Count()); // no phrase use
+        Assert.DoesNotContain(session.Events.OfType<PhraseUse>(), static e => e.PhraseId == "quiero-agua-por-favor" && e.Line == "quieres agua por favor");
 
-        _ = session.Say("quiero madera");
+        _ = session.Say("quiero agua por favor");
 
-        var uses = Uses(session, "quiero-madera").ToList();
+        var uses = Uses(session, "quiero-agua-por-favor").ToList();
         Assert.Equal(before + 1, uses.Count);
-        Assert.Equal("quiero madera", uses[^1].Line);
+        Assert.Equal("quiero agua por favor", uses[^1].Line);
         Assert.True(uses[^1].Correct);
     }
 

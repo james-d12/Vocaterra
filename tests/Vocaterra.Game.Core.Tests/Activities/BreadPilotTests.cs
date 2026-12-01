@@ -264,10 +264,10 @@ public sealed class BreadPilotTests
         var book = Data.Lessons;
         var lesson = book.Find("en-la-panaderia")!;
 
-        Assert.Equal(["first-words", "first-class", "personas", "ayer-y-manana", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "como-es", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia"], book.Lessons.Select(static l => l.Id));
+        Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "personas", "ayer-y-manana", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "como-es", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia"], book.Lessons.Select(static l => l.Id));
         Assert.Equal(("baker", 11, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.Equal(["voy-a-hacer-pan", "hice-pan", "quiero-harina", "vendo-pan"], lesson.TaughtPhrases);
-        Assert.Equal([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], book.Lessons.Take(11).Select(static l => l.Session));
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], book.Lessons.Take(12).Select(static l => l.Session));
         Assert.DoesNotContain(book.Lessons.Take(11), static l => l.Steps.Any(s => s.Phrase is "voy-a-hacer-pan" or "hice-pan" or "quiero-harina" or "vendo-pan"));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
     }

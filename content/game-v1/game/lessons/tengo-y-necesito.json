@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "tengo-y-necesito",
+  "npc": "guide",
+  "level": "a1",
+  "autoStart": false,
+  "after": "first-class",
+  "verbs": [
+    {
+      "lemma": "tener",
+      "person": "1",
+      "number": "sg",
+      "tense": "pres"
+    },
+    {
+      "lemma": "tener",
+      "person": "2",
+      "number": "sg",
+      "tense": "pres"
+    },
+    {
+      "lemma": "necesitar",
+      "person": "1",
+      "number": "sg",
+      "tense": "pres"
+    }
+  ],
+  "steps": [
+    {
+      "id": "t0-what",
+      "type": "answer",
+      "phrase": "es-madera-said",
+      "prompt": "lesson-name-it",
+      "line": "guide.review.ask.1",
+      "build": true
+    },
+    {
+      "id": "t0-want",
+      "type": "answer",
+      "phrase": "quiero-madera-por-favor",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.want.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t1-have",
+      "type": "model",
+      "line": "guide.lesson.tengo_agua.1"
+    },
+    {
+      "id": "t1-have-wood",
+      "type": "answer",
+      "phrase": "si-tengo-madera",
+      "prompt": "lesson-have",
+      "line": "guide.lesson.tienes_madera.1",
+      "person": "1sg"
+    },
+    {
+      "id": "t1-no-water",
+      "type": "answer",
+      "phrase": "no-tengo-agua",
+      "prompt": "lesson-have",
+      "line": "guide.lesson.tienes_agua.1",
+      "person": "1sg"
+    },
+    {
+      "id": "t2-chain-1",
+      "type": "repeat",
+      "phrase": "tengo-madera",
+      "prompt": "lesson-have",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t2-chain-2",
+      "type": "repeat",
+      "phrase": "tengo-madera-y-fruta",
+      "prompt": "lesson-have",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t2-chain-3",
+      "type": "repeat",
+      "phrase": "tengo-madera-pero-no-agua",
+      "prompt": "lesson-have",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t3-need",
+      "type": "answer",
+      "phrase": "necesito-agua",
+      "prompt": "lesson-need",
+      "line": "guide.lesson.need.1",
+      "person": "1sg"
+    },
+    {
+      "id": "t3-need-wood",
+      "type": "answer",
+      "phrase": "no-gracias",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.necesitas_madera.1",
+      "build": true
+    },
+    {
+      "id": "t3-have-wood",
+      "type": "repeat",
+      "phrase": "tengo-madera",
+      "prompt": "lesson-have",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t4-ask",
+      "type": "repeat",
+      "phrase": "tienes-agua-said",
+      "prompt": "lesson-have",
+      "person": "2sg"
+    },
+    {
+      "id": "t4-long",
+      "type": "model",
+      "line": "guide.lesson.hay_agua.1"
+    },
+    {
+      "id": "t4-slower",
+      "type": "repeat",
+      "phrase": "mas-despacio",
+      "prompt": "lesson-unstuck"
+    },
+    {
+      "id": "t4-where",
+      "type": "listen",
+      "line": "guide.lesson.hay_agua.1",
+      "correct": 0
+    },
+    {
+      "id": "t5-build",
+      "type": "repeat",
+      "phrase": "necesito-agua-pero-no-tengo",
+      "prompt": "lesson-need",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "t6-recap",
+      "type": "recap"
+    }
+  ]
+}

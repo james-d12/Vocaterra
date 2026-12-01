@@ -249,27 +249,23 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheFruitStepWaitsForTheLearnerToPickAFruitAndPointsTheBeaconAtABush()
+    public void LunasTwoClassesFollowTheIntroductionOneAfterTheOtherAndNeitherStartsByItself()
     {
+        // Z04: the fruit step of the old class went (the camp task of «Hola» is the introduction's); the two classes are offered in turn and each ends with its recap.
         var session = AtFirstClass();
-        while (session.Lessons.Current is { } step && step.Id != "u4-pick")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
+        Assert.Equal("q0-how", session.Lessons.Current!.Id); // the first class opens with a warm-up of the introduction, no explanation
+        _ = LessonDriver.CompleteAll(session, "first-class");
+        Assert.False(session.Lessons.Engaged);
+        Assert.Equal("tengo-y-necesito", session.Lessons.OfferFor("guide")?.LessonId);
 
-        Assert.Equal("u4-pick", session.Lessons.Current!.Id);
-        Assert.Equal("fruta", session.Pointer!.Place); // the beacon is on the nearest berry bush
-        Assert.Contains("berry bush", session.Lessons.HudLine, StringComparison.Ordinal);
-        session.EndTalk(); // the player closes the panel to walk to the bush: a class at a do step stays engaged until the pickup (L01), and holds back nothing
-        Assert.True(session.Lessons.Engaged);
-        Assert.True(session.CanSave);
+        session.EndTalk();
+        _ = session.OpenTalkForClass("guide");
+        Assert.Equal("tengo-y-necesito", session.Lessons.Active?.Id);
+        _ = LessonDriver.CompleteAll(session, "tengo-y-necesito");
 
-        // A pickup of something else does not end the step; a fruit does.
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera"));
-        Assert.Equal("u4-pick", session.Lessons.Current!.Id);
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "fruta"));
-        Assert.Equal("u4-thanks", session.Lessons.Current!.Id);
-        Assert.Null(session.Lessons.HudLine);
+        Assert.Null(session.Lessons.OfferFor("guide"));
+        Assert.True(session.Lessons.IsDone("first-class"));
+        Assert.True(session.Lessons.IsDone("tengo-y-necesito"));
     }
 
     [Fact]
