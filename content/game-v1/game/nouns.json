@@ -4,7 +4,7 @@
   "generated_by": "hand-authored",
   "nouns": [
     { "lemma": "árbol", "items": [], "blocks": ["trunk", "leaves", "spruce-trunk", "spruce-leaves", "birch-trunk", "birch-leaves"] },
-    { "lemma": "hierba", "items": [], "blocks": ["grass"] },
+    { "lemma": "hierba", "items": ["tall-grass"], "blocks": ["grass", "tall-grass"] },
     { "lemma": "tierra", "items": [], "blocks": ["dirt"], "mass": true, "sources": ["tierra"] },
     { "lemma": "piedra", "items": [], "blocks": ["stone", "mossy-stone", "cobble"], "mass": true, "sources": ["piedra"] },
     { "lemma": "arena", "items": [], "blocks": ["sand"], "mass": true, "sources": ["arena"] },
@@ -75,6 +75,9 @@
     {"lemma": "losa", "items": ["oak-slab"], "blocks": ["oak-slab"]},
     {"lemma": "valla", "items": ["oak-fence"], "blocks": ["fence", "oak-fence"]},
     {"lemma": "portón", "items": ["oak-fence-gate"], "blocks": ["oak-fence-gate"]},
-    {"lemma": "trampilla", "items": ["oak-trapdoor"], "blocks": ["oak-trapdoor"]}
+    {"lemma": "trampilla", "items": ["oak-trapdoor"], "blocks": ["oak-trapdoor"]},
+    {"lemma": "flor", "items": ["yellow-flower", "white-flower"], "blocks": ["yellow-flower", "white-flower"], "labels": { "yellow-flower": "flor amarilla", "white-flower": "flor blanca" }},
+    {"lemma": "helecho", "items": ["fern"], "blocks": ["fern"]},
+    {"lemma": "junco", "items": ["reeds"], "blocks": ["reeds"]}
   ]
 }

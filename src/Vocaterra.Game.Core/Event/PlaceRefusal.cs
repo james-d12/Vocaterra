@@ -18,7 +18,7 @@ public enum PlaceRefusal
     /// <summary>No block lies next to the cell to place against.</summary>
     NoNeighbour = 5,
 
-    /// <summary>A door needs air above the cell and a block under it.</summary>
+    /// <summary>A door needs air above the cell and a block under it; a plant (G01) needs a solid block under it.</summary>
     NoRoom = 6,
 
     /// <summary>The block's true shape would overlap the player's box.</summary>

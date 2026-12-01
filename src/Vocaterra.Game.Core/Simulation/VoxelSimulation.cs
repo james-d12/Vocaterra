@@ -50,6 +50,7 @@ public sealed partial class VoxelSimulation
         Player = new PlayerBody(scene.Grid, (spawn.X * U) + (U / 2), spawn.Y * U, (spawn.Z * U) + (U / 2), scene.Spawn.Yaw);
         StartFlow();
         StartLeafDecay();
+        Grid.AddListener(new PlantSupport(Grid)); // G01: a plant goes with the ground it stood on
         Fires = new FireRings(scene); // made with the simulation, so it hears of every stone set from the first tick (B06)
     }
 
@@ -655,7 +656,8 @@ public sealed partial class VoxelSimulation
 
         var definition = GatherDefinition(id, cell);
         var gathers = definition.Gatherable && Inventory.CanAdd(definition.Drop!.Value, definition.DropCount);
-        var breaks = !gathers && BreakAll && BreaksUnderCheat(id); // the break-all cheat: what does not gather breaks, and gives nothing
+        var clears = definition.Clearable; // G01: tall grass, fern and reeds come out by hand and give nothing
+        var breaks = !gathers && (clears || (BreakAll && BreaksUnderCheat(id))); // the break-all cheat: what does not gather breaks, and gives nothing
         if ((!BreakAll && TakeBackRefused(id, cell)) || (!gathers && !breaks))
         {
             ResetGather();
@@ -674,7 +676,7 @@ public sealed partial class VoxelSimulation
             _gatherProgress++;
         }
 
-        var ticks = breaks ? BreakAllTicks : GatherTicksOf(id); // the held tool's speed on its own material (W02; the axe on a trunk, V03)
+        var ticks = breaks && !clears ? BreakAllTicks : GatherTicksOf(id); // the held tool's speed on its own material (W02; the axe on a trunk, V03)
         _events.Add(new SimulationEvent(SimulationEventKind.GatherProgress, Tick, cell.X, cell.Y, cell.Z, _gatherProgress, ticks));
         if (_gatherProgress < ticks)
         {

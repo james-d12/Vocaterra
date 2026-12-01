@@ -7,14 +7,20 @@ namespace Vocaterra.Game.Core.Voxel;
 /// Picking: a 3D digital differential analyser (an Amanatides and Woo grid walk) from a point along a direction, in exact integer
 /// arithmetic. It returns the first block that is not air within the reach: solid blocks, and also the walk-through ones a player can
 /// interact with (a berry bush, a torch, a door, the surface of water). The block the origin is inside is skipped. Undergrowth
-/// (<see cref="BlockDefinition.Decor"/>: tall grass, ferns, reeds, flowers, S14) is skipped like air, so it never hides a berry bush or a trunk
-/// behind it and never becomes the target of a gather or a placement. With <c>throughWater</c> (H05) water is skipped too, from above the
+/// (<see cref="BlockDefinition.Decor"/>: tall grass, ferns, reeds, flowers, S14) that a player works on (<see cref="BlockDefinition.Pickable"/>, G01) is picked through a small box (<see cref="PlantBox"/>),
+/// so the crosshair finds the blades and not the ground behind them, a gather clears or picks it and a placement aimed at it takes its cell; the rest of the decor (wheat, the stall's goods) is skipped like air.
+/// With <c>throughWater</c> (H05) water is skipped too, from above the
 /// surface and from below it: the outline, the debug text and a placement then act on the first block behind the water, and the placement
 /// cell (<see cref="BlockRayHit.Adjacent"/>) may itself be a water cell (a dam). Filling a bottle still uses the ray that stops at water.
 /// </summary>
 public static class BlockRay
 {
     private const int U = VoxelPhysics.UnitsPerBlock;
+
+    /// <summary>G01: the box, in sixteenths of a block, a ray has to enter to pick an undergrowth plant: a little narrower than the cell and lower than the blades are tall, so a ray passing beside the tuft goes on to the block behind it.</summary>
+    public static readonly ShapeBox PlantBox = new(3, 0, 3, 13, 12, 13);
+
+    private static readonly VoxelShape PlantShape = new([PlantBox], []);
 
     /// <summary>The default reach: 4 blocks from the eye to the face that is hit.</summary>
     public const int DefaultReachInBlocks = VoxelPhysics.ReachInBlocks;
@@ -115,9 +121,9 @@ public static class BlockRay
             }
 
             var id = grid.GetBlock(cx, cy, cz);
-            if (id == BlockId.Air || BlockDefinition.IsDecor(id) || (throughWater && id == BlockId.Water))
+            if (id == BlockId.Air || BlockDefinition.IsLookedThrough(id) || (throughWater && id == BlockId.Water))
             {
-                continue; // air, and undergrowth (S14): the crosshair looks through the grass at what stands behind it
+                continue; // air, and the decor nobody works on (S14): the crosshair looks through it at what stands behind it
             }
 
             var face = axis switch
@@ -132,9 +138,9 @@ public static class BlockRay
             long rx = originX - ((long)cx * U);
             long ry = originY - ((long)cy * U);
             long rz = originZ - ((long)cz * U);
-            if (BlockShapes.HasShape(id))
+            var picked = BlockDefinition.IsPickable(id) ? PlantShape : BlockShapes.HasShape(id) ? BlockShapes.Of(id, grid.GetState(cx, cy, cz), grid, cx, cy, cz) : null;
+            if (picked is { } shape)
             {
-                var shape = BlockShapes.Of(id, grid.GetState(cx, cy, cz), grid, cx, cy, cz);
                 if (!shape.IsDrawnCube)
                 {
                     var boxHit = HitBoxes(shape, rx, ry, rz, dx, dy, dz, reachUnits);

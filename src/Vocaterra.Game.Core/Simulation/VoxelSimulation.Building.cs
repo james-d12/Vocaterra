@@ -33,7 +33,8 @@ public sealed partial class VoxelSimulation
     {
         if (Target is { } hit && hit.Adjacent == cell)
         {
-            return new Click(hit.Face, hit.HitY, hit.Block == cell, true);
+            // G01: a plant in the cell is not a surface: aiming at it is a click on the ground it stands on (the top of the block under it), so stairs, slabs and logs go in as they would on bare ground.
+            return BlockDefinition.IsPickable(hit.Id) ? new Click(BlockFace.Up, 0, false, true) : new Click(hit.Face, hit.HitY, hit.Block == cell, true);
         }
 
         foreach (var face in new[] { BlockFace.Down, BlockFace.North, BlockFace.East, BlockFace.South, BlockFace.West, BlockFace.Up })
@@ -100,6 +101,9 @@ public sealed partial class VoxelSimulation
         return BlockShapes.HasShape(id) && BlockShapes.CoverOf(id, Grid.GetState(x, y, z), BlockFace.Up) == FaceCover.Full;
     }
 
+    // Whether a plant can stand on the cell (G01): the block under it is solid, as the support rule (PlantSupport) asks of the ground a plant already stands on.
+    private bool HasGround(BlockPos cell) => Grid.InBounds(cell.X, cell.Y - 1, cell.Z) && BlockDefinition.IsSolid(Grid.GetBlock(cell.X, cell.Y - 1, cell.Z));
+
     private static bool IsAirOrDecor(BlockId id) => id == BlockId.Air || BlockDefinition.IsDecor(id);
 
     /// <summary>
@@ -146,6 +150,11 @@ public sealed partial class VoxelSimulation
         else if (!IsEmptyOrDecor(here))
         {
             RefuseBuild(PlaceRefusal.Occupied, cell, item);
+            return;
+        }
+        else if (BlockDefinition.IsRooted(placed) && !HasGround(cell))
+        {
+            RefuseBuild(PlaceRefusal.NoRoom, cell, item); // G01: a plant needs a block under it
             return;
         }
         else if (!HasNeighbour(cell))
