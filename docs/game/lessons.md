@@ -41,6 +41,12 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   plays it (the model step before it, the «otra vez» repeat) until the step is answered, so the quiz is not answered by the gloss
   (`LessonRunner.HoldsEnglishOf`, read by `GuideSession.SupportForNpcLine`). Used at `first-words` `h12-task` and `tengo-y-necesito`
   `t4-where`.
+- **`lemma` and `alsoOn` (Z06b).** A `repeat`, `answer` or `review` step may carry `"lemma"` (`poder`, `ir`, `querer`): the lemma of
+  the spine verb its line must use, checked against the core's finite verbs after `person` and `tense` and before the negation, so «Voy a
+  comer pan» does not credit a `poder` step; a line with no finite verb, or with a `conj.*` error, is not judged by it; the retry is
+  `lesson.<id>.<step>.lemmaRetry`, else the step's `retry`. A `do` step may carry `alsoOn`, a list of triggers shaped like `trigger`, any of
+  which also completes it: the way forward when the main trigger cannot happen. `LessonMetrics.Chunks` also counts «cuánto cuesta»,
+  «dónde está» and «cómo te llamas» as one new item each (D-game-38, phase 2, the owner's decision 4).
 - **Every other lesson is a class.** Nothing starts a class by itself. When the player talks to a teacher with a class open, the teacher adds one line, the offer
   (`guide.lesson.<npc>.offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
   walking away cost nothing: the offer is dropped, the NPC's prompt is where it was, and the teacher does not ask again that day. Any other line withdraws the offer, so a later «sí» is
