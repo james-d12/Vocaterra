@@ -684,6 +684,16 @@ generation options, terrain sliders included; saves are kept one folder per worl
 | Q05 | The title screen opens on every normal launch (the owner, 2026-11-28: the menu must appear when the game loads). Before this, any world flag, including the `--playtest` that `playtest.sh` passes, skipped the title. Now `--seed`, `--world` and `--terrain` fill in the New page, and only automation or `--no-title` skips the title | Q04 | S/M | Sonnet 5.5, medium | done 2026-11-28 (merge `5185770d`, gated: 14,392 passed, one unrelated FLAKY guide test; `--playtest`, `--seed 42` and a plain launch open the title); report `.claude/briefs/q05-report.md` |
 | Q06 | Settings tabs (the owner, 2026-11-28: "reorganise the settings into clear sections and put them under new tabs, so its easier to navigate"): the one long settings page (Esc menu and title) becomes a row of tabs, each a short page: Sound (the five volumes); Graphics (quality, field of view, blur, view effects; "Shaders and effects"; the restart notes at its foot); Distance (view distance, the far view's rows, worker threads); Interface (text size; mouse sensitivity, invert Y); Gameplay (needs; cheats); Testing (only where the testing section is shown today). Tab and Shift+Tab, a click, or Up from the first row then Left and Right switch tabs; `--settings-tab <id>`; no setting added, removed or renamed; the grouping approved by the owner on 2026-11-28 ("this is fine") | Q05 | M | Sonnet 5.5, medium | done 2026-11-28 (merge `5f99e384`, gated: 14,430 passed plus 23 timing tests, 0 failed, no flaky test): the six tabs as planned, Tab/Shift+Tab, click and tab-bar keys, the last tab remembered (`SettingsTabMemory`), `--settings-tab`; report `.claude/briefs/q06-report.md` |
 
+### 4.19 Craft anything: a creative-mode item browser (the J series; owner, 2026-11-30, D-game-40)
+
+Branch `feature/craft-anything` (cut from `main` at `7c5edf69`, the PR #85 merge; worktree `.claude/worktrees/craft-anything`), commit
+prefix `J<nn>:`. (Section 4.18 is the Z series, lessons, on `feature/lessons`.) The owner asked for a "craft anything" cheat like Minecraft's
+creative mode: a JEI-like screen to search for any item and get it (D-game-40).
+
+| ID | What | Depends on | Size | Model | Status |
+| --- | --- | --- | --- | --- | --- |
+| J01 | Craft anything: the cheat toggle (Gameplay, Cheats, after Break all; settings file); its own screen on G while the cheat is on, with a search box (Spanish noun, English word, item key; case and accents ignored), a grid of every catalogue item, a hover pane with the item's labels and its recipes (JEI); click gives one, Shift and click a full stack, free, through a simulation give command refused while the cheat is off; no word marked read; a launch flag and a scripted open for pictures; tests and screenshots at 800 x 600 and 1920 x 1080 | none | M/L | Sonnet 5.5, high | done 2026-12-01 (merge `0da6c286`, gated: 14,587 passed, 23 timing, no flaky test); a give raises `ItemGiven` and teaches nothing; Shift+G types a g |
+
 ## 5. Findings log
 
 The findings log is in [findings.md](findings.md) (moved out on 2026-11-09; "section 5" in other documents means that file). Record a

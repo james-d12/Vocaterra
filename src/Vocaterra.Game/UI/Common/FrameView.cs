@@ -4,6 +4,7 @@ using Vocaterra.Game.Core.Activities;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Crafting;
+using Vocaterra.Game.Core.Items.Creative;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Speech;
@@ -68,6 +69,9 @@ public sealed class FrameView
 
     /// <summary>The crafting panel's state (C, or E at the workbench).</summary>
     public required CraftingScreen Crafting { get; init; }
+
+    /// <summary>The craft-anything screen's state (G while the cheat is on; J01), or <see langword="null"/> when this view has none.</summary>
+    public CreativeScreen? Creative { get; init; }
 
     /// <summary>The station overlay (W07, E at the oven), or <see langword="null"/> when this view has none.</summary>
     public StationPanel? Station { get; init; }

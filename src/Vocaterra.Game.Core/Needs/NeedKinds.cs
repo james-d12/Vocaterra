@@ -93,4 +93,7 @@ public enum PlayPause
 
     /// <summary>Speech is being processed (a turn is on the worker).</summary>
     SpeechProcessing = 1024,
+
+    /// <summary>The craft-anything screen (G, the cheat; J01) is open.</summary>
+    CraftAnything = 2048,
 }

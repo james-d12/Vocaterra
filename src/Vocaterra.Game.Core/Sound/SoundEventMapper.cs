@@ -90,6 +90,7 @@ public sealed partial class SoundEventMapper
             case SimulationEventKind.BlockPlaced:
                 return [SoundCue.PlaceBlock];
             case SimulationEventKind.ItemPickedUp:
+            case SimulationEventKind.ItemGiven: // the craft-anything give sounds as a pickup (J01)
                 return [SoundCue.PickUp];
             case SimulationEventKind.ItemCrafted:
                 return [SoundCue.CraftDone];

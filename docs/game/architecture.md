@@ -116,6 +116,7 @@ Input/            the keys without the engine (GameKey, IInputFrame, D-p2-1a), t
 Items/            Inventory (the active slots: base 30 and the worn bag's capacity, I03b), ItemDefinition (one row of game/items.json: name, id, stack, icon, held, tags, tool, wear, stats, look, capacity), IItemCatalogue and its loader ItemCatalogue (I01: the one source of
                   items, read once into GameData.Items and passed to what needs an item), ItemHeld, ScriptItemNames, InventoryScreen and its panel (InventoryPanel)
   Crafting/       Recipe, RecipeBook and their records, CraftingRules, CraftingScreen, CraftingRow, RecipePanelModel, CraftingPanel
+  Creative/       the craft-anything screen (J01): SearchText, CreativeItem, CreativeCatalogue, CreativePane, CreativeScreen, CreativePanel
 Activities/       the procedures at a station (W05 to W07): StationBook, ProcedureBook, ActionTable, ProcedureRunner (the run), and the station overlay: StationScreen (state and
                   the view it makes), StationView and StationCell (plain values: the strip, the fixtures, the targets, the page of what can be held, the selection, the verb
                   choice), InstructionStrip (the strip as a model of its own, built from a ProcedureView; W30's recipe-book page shows the same one), StationPanel (the IScreen: the
@@ -197,6 +198,7 @@ UI/
   Book/           BookLayer (the page by line kind, the right page by detail role, U07), ConjugationLayout
   Checks/         CheckLayer, CheckCardLayout, MicCheckLayer, MicCheckLayout
   Crafting/       CraftingLayer, CraftingLayout, RecipePanelLayer
+  Creative/       CreativeLayer, CreativeLayout (the craft-anything screen, J01)
   Station/        StationLayer, StationLayout, InstructionStripLayer, InstructionStripLayout (the strip's boxes and text lines, for a box the caller gives)
   Inventory/      InventoryLayer (the equipment panel's drawing), InventoryLayout (its geometry), StatIcons and StatLinePlacer (the stats line), HeadingText (a column heading as the room shrinks), HeldPlacement (where the held stack is drawn)
   Lesson/         LessonLayer, LessonStripLayout
@@ -398,6 +400,16 @@ Day one ends at the inn, day two offers land, and the land holds a camp (settlem
 | **The camp** (Y12): the kit sets up a fire ring, a tent and a bedroll on the owned plot, and can be packed back | `scene.json` stamp `camp` with its anchors, item `camp-kit` | `Land/CampPlan.cs`, `VoxelSession.Camp.cs`, `World/Layout/StampSpec.cs` (the turning); the section "The camp" above |
 
 The checklist `my-land` ("Mi terreno", from play session 2: `stake`, `buy`, `camp`, `fire`) never holds a session back; its steps are events (`item_picked_up`, `plot_bought`, `camp_placed`, `fire_lit` with the detail `camp.fire`), and `stake` counts the bag and one more once the plot is owned (`VoxelSession.HeldForSteps`: the mayor keeps the stake at the purchase, so the step stays done, in the run and after a load), and a load reads `buy`, `camp` and `fire` back from the save and the world (the restore hooks `plot-owned`, `camp-placed`, `camp-fire-lit`). The scripted runs that cover the series are r20 and r30 (the sleep), r40 to r43 (`scripted-runs.md`).
+
+## The craft-anything screen (J01)
+
+`Vocaterra.Game.Core/Items/Creative/` holds the logic. `CreativeCatalogue` lists the item catalogue with each item's Spanish label, English
+word and key, folded by `SearchText`; it searches and builds the hover pane (`CreativePane`) from the `RecipeBook`. `CreativeScreen` is the
+state (box, matches, scroll, pin). `CreativePanel` is an `IScreen` and takes the typing, the keys and the click. The give is a simulation
+command: `CreativePanel.TakeGives` adds `VoxelCommand.Give(item, count)` to the tick's commands with the crafts, and `VoxelSimulation`
+applies it only while its `CraftAnything` flag, set from the setting, is on, putting what fits in the bag and raising `ItemGiven`, which the
+session logs as a pickup (`WorldEvents.ItemPickedUp`, so pickup objectives count it) but never learns from (D-game-40 item 4). The drawing
+is `UI/Creative/CreativeLayer`; `CreativeLayout` holds the numbers (cells, scroll, hit test, a pane column that never overlaps the grid).
 
 ## Inventory and equipment
 
