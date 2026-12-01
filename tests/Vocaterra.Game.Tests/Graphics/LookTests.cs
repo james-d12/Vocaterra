@@ -672,7 +672,7 @@ public sealed class LookTests
     // ------------------------------------------------------------------ greyscale (D-game-6)
 
     [Fact]
-    public void WithGreyscaleEveryTreeKindIsGreyUntilArbolIsKnownAndPlantsAndSnowStayInColour()
+    public void WithGreyscaleEveryTreeKindIsGreyUntilArbolIsKnownAndPlantsAreGreyUntilTheirWords()
     {
         var words = new WordProgress(TestGame.Nouns);
         var grey = WordColours.GreyKinds(TestGame.Nouns, words);
@@ -689,8 +689,14 @@ public sealed class LookTests
         Assert.True(ChunkMesher.IsGrey(BlockId.Grass, grey)); // hierba is not known
         Assert.True(ChunkMesher.IsGrey(BlockId.Water, grey));
 
-        // Blocks no taught noun names stay in colour, as the bush does: the undergrowth, the snow and the bushes.
-        foreach (var kept in new[] { BlockId.TallGrass, BlockId.Fern, BlockId.Reeds, BlockId.YellowFlower, BlockId.WhiteFlower, BlockId.Snow, BlockId.Bush, BlockId.BerryBush, BlockId.Air })
+        // G01: the undergrowth plants are named by nouns now (hierba, helecho, junco, flor), so they are grey until their word is known, as the grass block is.
+        foreach (var named in new[] { BlockId.TallGrass, BlockId.Fern, BlockId.Reeds, BlockId.YellowFlower, BlockId.WhiteFlower })
+        {
+            Assert.True(ChunkMesher.IsGrey(named, grey), $"{named} is grey while its word is not known");
+        }
+
+        // Blocks no taught noun names stay in colour, as the bush does: the snow and the plain bush.
+        foreach (var kept in new[] { BlockId.Snow, BlockId.Bush, BlockId.BerryBush, BlockId.Air })
         {
             if (kept == BlockId.BerryBush)
             {

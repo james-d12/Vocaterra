@@ -518,7 +518,7 @@ public sealed class VoxelScript
         PlaceRefusal.NoBlock => $"{item} makes no block",
         PlaceRefusal.Occupied => $"cell occupied by {BlockDefinition.Get(occupant).Name}",
         PlaceRefusal.NoNeighbour => "no block next to it",
-        PlaceRefusal.NoRoom => "a door needs air above it and a block below",
+        PlaceRefusal.NoRoom => BlockDefinition.FromName(item) is { Decor: true } ? "a plant needs a block below" : "a door needs air above it and a block below", // G01: the plant items are named like their blocks
         PlaceRefusal.Overlaps => "overlaps the player",
         _ => reason.ToString(),
     };
