@@ -23,15 +23,16 @@ public sealed class SpeechProblemTests : IDisposable
     }
 
     [Fact]
-    public void WithNoModelsFolderTheMessageSaysWhatToSetAndThatTheTypedAnswerStillWorks()
+    public void WithNoModelsFolderTheMessageSaysWhereToDownloadThemAndThatTheTypedAnswerStillWorks()
     {
         var store = SpeechEngine.FindModels(_ => null, out var problem);
 
         Assert.Null(store);
         Assert.Equal(
-            "Speech models not found: set VOCATERRA_MODELS_DIR (see scripts/fetch-models.sh). You can still type.",
+            "Speech models are not installed. You can download them in the settings (Speech tab). You can still type.",
             problem);
         Assert.Equal(SpeechEngine.NoModelsFolder, problem);
+        Assert.DoesNotContain("VOCATERRA_MODELS_DIR", problem, StringComparison.Ordinal); // G03: no environment variable to set
     }
 
     [Fact]

@@ -85,6 +85,7 @@ public sealed class LocaleText
         "stationListen", "stationHeld", "stationPage", "stationHints", "stationNothingHeld", "stationSelection", "stationRight", "stationWrongThing", "stationWrongVerb",
         "stationOutOfOrder", "stationDone", "stationAgain", "stationBagFull", "stationMissing", "stationVerbs",
         "stationBakeAtOnce", "stationGuided", "stationNotEnough", "stationTalkType", "stationTalkListening", "stationTalkThinking", "stationTalkAnswer",
+        .. Language.Speech.Download.SpeechModelsText.UiKeys,
         .. Menu.MenuText.UiKeys,
         .. Title.TitleText.UiKeys,
     ];

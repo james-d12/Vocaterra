@@ -14,6 +14,7 @@ using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Navigation;
@@ -135,6 +136,7 @@ public sealed class VoxelGame : IDisposable
     private readonly NpcVoice _voice;
     private readonly MicCheckModel? _micCheck;
     private readonly MicCheckScreen _micScreen;
+    private readonly SpeechModelsPanel? _speechModels; // the speech models' download (G03): the mic check offers it and the Speech tab shows it; null in a run that offers none
     private readonly InputDevices _devices;
     private readonly TextEditKeys _textEdits = new();
     private readonly OpenKeySwallow _swallow = new();
@@ -216,7 +218,7 @@ public sealed class VoxelGame : IDisposable
     /// <param name="savedDialogue">The NPCs' conversation pages a loaded save holds (U08), or <see langword="null"/> for a new game.</param>
     /// <param name="settingsPath">The settings file the menu's settings page keeps its changes in (Q01), or <see langword="null"/> for none (a scripted run).</param>
     /// <param name="tabMemory">Where the settings page's last tab is kept while the game runs (Q06), or <see langword="null"/> for a menu that remembers it only for itself.</param>
-    public VoxelGame(IGameHost host, LaunchOptions options, VoxelSession session, Scene scene, NpcVoice voice, SceneLayout? layout = null, SaveSettings? savedSettings = null, IReadOnlyList<DialoguePageSave>? savedDialogue = null, string? settingsPath = null, SettingsTabMemory? tabMemory = null)
+    public VoxelGame(IGameHost host, LaunchOptions options, VoxelSession session, Scene scene, NpcVoice voice, SceneLayout? layout = null, SaveSettings? savedSettings = null, IReadOnlyList<DialoguePageSave>? savedDialogue = null, string? settingsPath = null, SettingsTabMemory? tabMemory = null, ISpeechModelDownloads? speechDownloads = null)
     {
         _host = host;
         _options = options;
@@ -264,6 +266,7 @@ public sealed class VoxelGame : IDisposable
         _lesson = new LessonFrontend(session, _dialogue, Console.WriteLine) { OnNote = _toasts.Show };
         session.Deck.Enabled = !options.IsScreenshotRun && options.Script.Count == 0; // the guide offers the warm-up in play and the playtest; the scripted runs stay as recorded (X06)
         _ending.MarkSeen(session); // a game loaded after its ending does not play it again
+        _speechModels = speechDownloads is null ? null : new SpeechModelsPanel(speechDownloads, session.Locale);
         _micCheck = options.ShowsMicCheck ? new MicCheckModel(session.LogMicCheck, session.Locale, session.Data.Words.Greeting) : null;
         _playtest = options.Playtest;
         _debug.Visible = options.Dev; // U01: clean by default; --dev (or F3, not in a playtest) shows the overlay and the developer note
@@ -336,7 +339,7 @@ public sealed class VoxelGame : IDisposable
             Console.WriteLine);
         _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
-        var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow());
+        var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
         _menu = new MenuScreen(
             menuTabs,
             new MenuMetrics(() => (_canvas.Width, _canvas.Height), () => _menu!.Rows, layout => _controlLines.For(layout), () => MenuTabBar.Widths(_drawer.View.Fonts.Get(FontProvider.NativeSize), session.Locale, menuTabs)),
@@ -525,7 +528,7 @@ public sealed class VoxelGame : IDisposable
             options.Playtest,
             new CheckBatteryHooks(_shots.Request, () => _shots.Pending, () => _micCheck is { IsActive: true }, index => _scenario?.SkipTo(index), Exit, EndPlaytest),
             Console.WriteLine);
-        _micScreen = new MicCheckScreen(_micCheck, session, _listen, _sound, (check, x, y) => MicCheckLayer.LayoutFor(check, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session.Locale).ButtonAt(x, y), options.IsScreenshotRun, () => _scenario is { IsDone: false } || _checks.Screen is { IsDone: false }, Console.WriteLine);
+        _micScreen = new MicCheckScreen(_micCheck, session, _listen, _sound, (check, x, y) => MicCheckLayer.LayoutFor(check, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session.Locale).ButtonAt(x, y), options.IsScreenshotRun, () => _scenario is { IsDone: false } || _checks.Screen is { IsDone: false }, Console.WriteLine, _speechModels);
         _playtestFlow = new PlaytestFlow(
             options.Playtest,
             options.IsPlaytestRecall,
@@ -590,7 +593,7 @@ public sealed class VoxelGame : IDisposable
         _greeting = new GuideGreeting(session, npc => _dialogueScreen.Open(npc, null), Console.WriteLine);
 
         CrashSource = new CrashSource(_sessionDirectory, options.ReportDir, session, _dialogue, _report, _autosave, _saves);
-        _session.StartWorker(options.TurnClock, options.NeedsSpeech);
+        _session.StartWorker(options.TurnClock, options.NeedsSpeech, UserFolders.Models);
     }
 
     // Closes the dialogue, the book, the inventory and the crafting panel, whichever is open (the playtest's post-check takes the screen, S12).
@@ -840,6 +843,7 @@ public sealed class VoxelGame : IDisposable
             _dialogueScreen.RunWatchdog(seconds); // a paused world does not time a turn out (S21)
         }
 
+        ReloadSpeechIfInstalled();
         _micScreen.DriveScripted();
         _reportScreen.DriveScripted(); // a scripted report is typed and saved here, while its panel is up (S21)
         _playtestFlow.StartIfDue(atStepBoundary: _scenario is null || _scenario.AtStepBoundary, WorldRunning, _dialogue.IsOpen);
@@ -1335,6 +1339,16 @@ public sealed class VoxelGame : IDisposable
     }
 
     // The fly cheat: the simulation flies (no gravity; jump rises, the descend key sinks) at the slider's speed.
+    // The speech models' download (G03): when the voice model arrives while the game runs and the recognizer was not loaded, the worker loads it now (no restart).
+    private void ReloadSpeechIfInstalled()
+    {
+        if (_speechModels is { } models && _session.Worker is { } worker && models.TakeReloadRequest(worker.IsReady, worker.CanHear))
+        {
+            Console.WriteLine("speech models: the voice model is installed; loading the recogniser");
+            worker.ReloadSpeech();
+        }
+    }
+
     private void ApplyFly()
     {
         _sim.Flying = _settings.Fly;

@@ -61,7 +61,7 @@ dotnet test Vocaterra.sln            # the core's unit, golden and fuzz suites a
 dotnet run --project src/Vocaterra.Game
 ```
 
-Tests that need the speech models read `VOCATERRA_MODELS_DIR` and are skipped without it; `scripts/fetch-models.sh` fetches the pinned models (`models/manifest.json`).
+The game reads the speech models from `~/.local/share/vocaterra/models` (or the folder `VOCATERRA_MODELS_DIR` names) and downloads the Vosk model itself, when the player asks, from the microphone check or the settings' Speech tab. Tests that need the speech models read `VOCATERRA_MODELS_DIR` only and are skipped without it; `scripts/fetch-models.sh` fetches the pinned models (`models/manifest.json`) into the same folder.
 
 `dotnet build Vocaterra.Nlp.slnf` builds the language core alone.
 

@@ -4,6 +4,7 @@ using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Reporting;
 using Vocaterra.Game.Core.Save;
@@ -595,6 +596,22 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
 
     [Theory]
     [MemberData(nameof(Cases))]
+    public void TheMicChecksDownloadOffersButtonsStayInsideItAndClearOfTheEscHintAtEveryScale(int windowWidth, int windowHeight, int scale)
+    {
+        var canvas = Canvas(windowWidth, windowHeight, scale);
+        foreach (var first in new[] { MicCheckButton.Download, MicCheckButton.CancelDownload, MicCheckButton.RetryDownload })
+        {
+            var layout = new MicCheckLayout(canvas.Width, canvas.Height, [first, MicCheckButton.Skip], Small, RouteScene.Shipped.Locale);
+            var escWidth = (int)Small("Esc: skip");
+            var escBox = new PixelBox(layout.Panel.Right - 40 - escWidth, layout.Panel.Bottom - 44, escWidth, 18);
+            Assert.All(layout.Buttons, b => Assert.True(Inside(b.Box, layout.Panel), $"{b.Button} {b.Box} is outside the panel"));
+            Assert.All(layout.Buttons, b => Assert.True(Apart(b.Box, escBox), $"{b.Button} overlaps the Esc hint"));
+            Assert.True(Apart(layout.Buttons[0].Box, layout.Buttons[1].Box));
+        }
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
     public void TheMicCheckHoldsItsButtonsAndMeterInsideItAtEveryScale(int windowWidth, int windowHeight, int scale)
     {
         var canvas = Canvas(windowWidth, windowHeight, scale);
@@ -793,7 +810,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             SetAutosaveOn = static _ => { },
             SaveNow = static () => { },
         };
-        var tabs = MenuRows.Tabs(new PlayerSettings(), hooks);
+        var tabs = MenuRows.Tabs(new PlayerSettings(), hooks, new SpeechModelsPanel(new NoDownloads(), ui)); // with the Speech tab (G03), so the seven tabs and its rows are held to the same layout rules
 
         // The menu's font runs to about 7.3 px a character on the canvas (measured on an 800 x 600 window at 150 percent); a label or note that fits at 7.4 is not cut with an ellipsis.
         static double Width(string text) => text.Length * 7.4;
@@ -1069,5 +1086,21 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         }
 
         Assert.True(smallest >= UiScale.MinFontSize, $"a font size constant of {smallest} px is under the minimum {UiScale.MinFontSize}");
+    }
+
+    // A download list with one model that is not installed (the Speech tab's rows for the layout checks).
+    private sealed class NoDownloads : ISpeechModelDownloads
+    {
+        public IReadOnlyList<SpeechModelEntry> Models { get; } = [new SpeechModelEntry("vosk-test", "asr-constrained", "Vosk test", 39_817_833)];
+
+        public IReadOnlyList<ModelDownloadProgress> Progress { get; } = [new ModelDownloadProgress("vosk-test", ModelDownloadStatus.Missing, 0, 39_817_833)];
+
+        public void Start()
+        {
+        }
+
+        public void Cancel()
+        {
+        }
     }
 }

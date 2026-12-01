@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Needs;
 
 namespace Vocaterra.Game.Core.Menu;
@@ -12,7 +13,8 @@ public static class MenuRows
     /// <summary>Builds the tabs, in the order the tab bar shows them.</summary>
     /// <param name="settings">The settings the rows change.</param>
     /// <param name="testing">The testing section's controls, or <see langword="null"/> for a run that has none (a playtest, the title): the Testing tab is then absent.</param>
-    public static IReadOnlyList<SettingsTabPage> Tabs(PlayerSettings settings, TestingHooks? testing)
+    /// <param name="speech">The speech models' download (G03), or <see langword="null"/> for a run that offers none (a scripted run): the Speech tab is then absent.</param>
+    public static IReadOnlyList<SettingsTabPage> Tabs(PlayerSettings settings, TestingHooks? testing, SpeechModelsPanel? speech = null)
     {
         ArgumentNullException.ThrowIfNull(settings);
         var tabs = new List<SettingsTabPage>
@@ -84,6 +86,11 @@ public static class MenuRows
                     MenuRow.Of(settings, SettingId.CraftAnything),
                 ]),
         };
+        if (speech is not null)
+        {
+            tabs.Add(new SettingsTabPage(SettingsTab.Speech, SpeechRows(speech)));
+        }
+
         if (testing is not null)
         {
             var rows = new List<MenuRow> { MenuRow.Note("testingNote") };
@@ -98,6 +105,27 @@ public static class MenuRows
     /// <param name="settings">The settings the rows change.</param>
     /// <param name="testing">The testing section's controls, or <see langword="null"/> for a run that has none.</param>
     public static IReadOnlyList<MenuRow> Settings(PlayerSettings settings, TestingHooks? testing) => [.. Tabs(settings, testing).SelectMany(static tab => tab.Rows)];
+
+    // The Speech tab (G03): what the models give, one status row for each, the progress and the one button; with no manifest the tab says there is nothing to download.
+    private static List<MenuRow> SpeechRows(SpeechModelsPanel speech)
+    {
+        var rows = new List<MenuRow> { MenuRow.Subheading("subSpeech"), MenuRow.Note("speechNote") };
+        if (speech.Models.Count == 0)
+        {
+            rows.Add(MenuRow.Note("speechNoManifest"));
+            return rows;
+        }
+
+        for (var i = 0; i < speech.Models.Count; i++)
+        {
+            var index = i;
+            rows.Add(MenuRow.Status("speechModel." + speech.Models[i].Id, SpeechModelCatalogue.RoleKey(speech.Models[i].Role), () => speech.StatusText(index)));
+        }
+
+        rows.Add(MenuRow.DynamicNote("speechProgress", "speechProgressLabel", () => speech.ProgressText));
+        rows.Add(MenuRow.Button("speechDownload", "speechActionLabel", speech.Act, () => speech.ActionLabel));
+        return rows;
+    }
 
     private static void AddTesting(List<MenuRow> rows, TestingHooks testing)
     {
