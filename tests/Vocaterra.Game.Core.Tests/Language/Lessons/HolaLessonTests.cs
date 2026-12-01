@@ -30,7 +30,7 @@ public sealed class HolaLessonTests
     }
 
     // The lesson as a learner who gets everything right plays it, up to (not including) the step.
-    private static VoxelSession AtStep(string stepId, string player = "Ana")
+    internal static VoxelSession AtStep(string stepId, string player = "Ana")
     {
         var session = AtGuide(player);
         while (session.Lessons.Current is { } step && step.Id != stepId)

@@ -239,3 +239,10 @@ r21, r26, r27 saves differ by the world digest and the stored time. r09, r12 dif
   `--mute`; r40, r41 and r43 with `--needs off` (the runs' default), r42 with `--needs on` (a death and a planting need the needs). r20 and r30 keep their own routes (the short way to the inn's bed, and the night at Luna's fire).
   `--mark-plot` is an aid that acts at the start, so the stake's refusal in the village is r43 and the stake in the meadow is r41. The stake has no scripted step of its own and no run plays it by hand: a
   scripted stake use (a step like `--place-camp`) is a dev-aid milestone if the owner wants it. No run pins an hour or a weather but r42 (`--set-time 23`).
+- **Z03 (lesson 1, «Hola», 2026-12-01):** the runs that name `first-words` (r04, r05, r06, r10, r16, r30, r40) play sixteen steps (`h1-welcome` to `h16-recap`; `units 0/16`, `done 16`) where they played 25,
+  and every run's closing summary says `first-words ... units 16/16` and `numeros-y-pan` 22 units (23 before: its review of «No» at the stall, `n8-no`, went with the old first lesson). The speech
+  line is `878 lines, 1756 files` (869 and 1738 before: five of Luna's lines, three prompts, and the recordings that go with them), the save holds seven phrase records more (and `si`, `no`, `que-es-esto`,
+  `no-se`, `mas-despacio` start with no scaffold), and `voice: cut off card.antorcha` is gone. r09 and r10 ask 32 items in the pre-check where they asked 31 (the first lesson's items are «Hola»'s: `hear.mucho-gusto`
+  for `hear.es-madera`, six said items for four); their `--pick` and `--say` lines (`PRE_PICKS`, `POST_PICKS`) still name the old items, so they type the wrong lines at the new ones: re-derive them from the
+  `check order:` line before the next baseline. r01 differs only in `sounds.log` (probably because the lesson starts when the walk reaches Luna and its first lines play at other lengths, so the voice marks and the ducked gains move; not isolated).
+  The pictures that show a lesson, the book's phrase counts or a save differ (r09, r21, r30, r40); the autosave's world digest and tick (r01: tick 2437) did not move.
