@@ -275,6 +275,16 @@ internal static class WorldGenValidator
             problems.Add($"{File}: height.drainage needs a widthMax from rivers.width to 64 blocks and a depthMax from rivers.depth to 32 (they are {d.WidthMax} and {d.DepthMax}).");
         }
 
+        if (d.SpringShare < 1 || d.SpringShare > 1000 || d.HeadWidth < 1 || d.ChannelMin < d.HeadWidth || d.ChannelMax < d.ChannelMin || d.ChannelMax > 48 || d.ChannelMax > 2 * d.WidthMax)
+        {
+            problems.Add($"{File}: height.drainage needs a springShare from 1 to 1000 thousandths of sourceArea, and the channel's widths to grow: 1 <= headWidth <= channelMin <= channelMax <= 48 blocks, the widest at most twice widthMax (they are {d.SpringShare}, {d.HeadWidth}, {d.ChannelMin}, {d.ChannelMax} and {d.WidthMax}).");
+        }
+
+        if (d.HeadDepth < 1 || d.HeadDepth > rivers.Depth || d.HeadUnder < 0 || d.HeadUnder > 8)
+        {
+            problems.Add($"{File}: height.drainage needs a headDepth from 1 to rivers.depth blocks and a headUnder from 0 to 8 blocks (they are {d.HeadDepth} and {d.HeadUnder}).");
+        }
+
         if (d.Jitter < 0 || d.Jitter * 4 > d.Spacing || d.Bow < 0 || d.Bow > 500)
         {
             problems.Add($"{File}: height.drainage needs a jitter of at most a quarter of the spacing and a bow from 0 to 500 thousandths of a reach (they are {d.Jitter} and {d.Bow}).");

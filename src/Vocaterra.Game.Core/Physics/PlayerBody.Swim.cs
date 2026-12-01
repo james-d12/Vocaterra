@@ -12,7 +12,7 @@ public sealed partial class PlayerBody
     /// jump and step-up. Swimming (water at the waist or higher): the slow horizontal speed, the drag, jump held to swim up, and a hop out
     /// onto a bank when a wall blocks the way. Swimming never reports a jump or a landing.
     /// </summary>
-    private (bool Jumped, bool Landed) StepInWater(IVoxelReader grid, int intentX, int intentZ, bool jump, Immersion immersion, RiverCurrents? currents, int speedPermille, bool lava = false)
+    private (bool Jumped, bool Landed) StepInWater(IVoxelReader grid, int intentX, int intentZ, bool jump, Immersion immersion, IRiverCurrents? currents, int speedPermille, bool lava = false)
     {
         var wasGrounded = Grounded;
         SteppedUp = false;

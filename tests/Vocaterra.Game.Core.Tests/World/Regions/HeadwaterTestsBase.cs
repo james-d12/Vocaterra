@@ -75,7 +75,7 @@ public abstract class HeadwaterTestsBase(ITestOutputHelper output)
                     if (inner)
                     {
                         spring++;
-                        Assert.InRange(data.WorldGen.Vertical.SeaLevel - shape.Height, 1, 3); // the first half of the way a stream is a shallow groove, not a trench
+                        Assert.InRange(shape.WaterLevel - shape.Height, 1, 3); // the first half of the way a stream is a shallow groove, not a trench (G04: the water is this deep, wherever its surface stands: it was the sea level then, and is now just under the ground)
                     }
                 }
 
