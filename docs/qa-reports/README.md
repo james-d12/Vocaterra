@@ -65,9 +65,9 @@ triage table below. Confirmed bugs also go into the findings logs ([game plan se
 | QA-2026-11-28-ui-3 | [2026-11-28-ui](2026-11-28-ui.md) | minor, game | A broken save's message shows the JSON parser's text to the player | fixed (Q04) |
 | QA-2026-11-30-world-1 | [2026-11-30-world](2026-11-30-world.md) | blocker, game | A save with any block the player placed hangs on load before the first frame | fixed (K11) |
 | QA-2026-11-30-world-2 | [2026-11-30-world](2026-11-30-world.md) | minor, game | The walk planner treats an open door or gate as a solid cell and routes round it | fixed (K12) |
-| QA-2026-11-30-ui-1 | [2026-11-30-ui](2026-11-30-ui.md) | major, game | A refused oak placement (out of reach, occupied, no neighbour, no room) or door toggle says nothing on screen; only the console logs it | planned (K13) |
-| QA-2026-11-30-ui-2 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | Oak item names cut to three letters in the bag at 800 x 600 and 150 percent (`tro...`, `tra...`, `por...`), so trapdoor and gate read alike | planned (K14) |
-| QA-2026-11-30-ui-3 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | The inventory's doll row labels, two headers and the footer's sort and trash keys are dropped at 800 x 600 and 150 percent | planned (K14) |
+| QA-2026-11-30-ui-1 | [2026-11-30-ui](2026-11-30-ui.md) | major, game | A refused oak placement (out of reach, occupied, no neighbour, no room) or door toggle says nothing on screen; only the console logs it | fixed (K13) |
+| QA-2026-11-30-ui-2 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | Oak item names cut to three letters in the bag at 800 x 600 and 150 percent (`tro...`, `tra...`, `por...`), so trapdoor and gate read alike | fixed (K14) |
+| QA-2026-11-30-ui-3 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | The inventory's doll row labels, two headers and the footer's sort and trash keys are dropped at 800 x 600 and 150 percent | fixed (K14) |
 
 ## Layout of a QA pass report
 

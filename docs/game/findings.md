@@ -3445,3 +3445,23 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (main is at 12). Gated (merge `1e9197fb`): 14,929 passed, 9 skipped; timing 24; no flaky; suite 957 s against 836 s, on a machine at
   load 20 to 25 from other sessions. Spot-check: an oak door placed and opened, the inventory drawn in the new font. K13 and K14, cut
   before the merge, take it in before their gates (K14 retunes its fit for the new font).
+- **K13, refusals on screen (2026-12-01, QA-2026-11-30-ui-1).** `VoxelSession.BuildHints.cs` maps `BuildRefused` and `ToggleRefused` to
+  hint toasts with seven locale keys: "Too far away. Move closer." (place and toggle), "Something is already there.", "Place it next to
+  another block.", "A door needs a block under it and room above.", "You are standing in the way.", "That would shut you in." (first
+  worded "Opening it would ...", but it fires on closing, the usual case). The same hint stays quiet for 240 ticks, one toast, since the
+  toast queue shows every line for 4 s; a different reason shows at once; the land hints are unchanged. `NoteRefusal` was not used (it
+  feeds the inventory panel). NoBlock and NoItem get no hint: live input sends a place only for a held placeable item on a block hit,
+  and nothing for air. Tests `BuildRefusalHintTests` (10). Gate (merge `ddaa8f45`, after the main merge): 14,939 passed, 9 skipped;
+  timing 24; no flaky. Spot-check: the out-of-reach door shows "Too far away. Move closer." in the new font. Scripted-run notes: `--give`
+  gives one item per flag; `--walk-to` takes whole numbers; `--teleport` cannot put the player inside a door's cell (`--walk-to` can).
+- **K14, the inventory at 800 x 600 and 150 percent (2026-12-01, QA-2026-11-30-ui-2 and ui-3).** Causes: I10b's `BagLabelFitter`
+  accepted the three letters that tell the bag's names apart, so at 36 px slots it never tried a smaller font; the tight layout
+  (533 x 400 canvas) had no label column, cut headings to three letters and fell back to hints without the button keys. Fixes:
+  `BagLabelFitter` wants five letters and takes the smaller step that shows the most; the tight layout gets a 34 px label column (doll
+  cell 28 px, pitch 30; none when a shape does not fit); `HeadingText.Fit` returns the whole noun at the smallest step that holds it, else
+  a prefix ending in `…`; `HintsText` keeps `bars: sort   bin: trash` from the long hint line (no locale edit). The first round drew
+  bare prefixes (`cabez`, `armad`); the orchestrator sent it back, since a learner could take a cut prefix for a Spanish word: every cut
+  now ends in the mark, and a `HeadingTextTests` theory holds the rule. Still needed with D-game-39's font (Lexend), checked after the
+  main merge. Gate (merge `93e20cbe`): 14,951 passed, 9 skipped; timing 24; no flaky. Spot-check at 800 x 600 and 150 percent: `trampi…`,
+  `portón`, `escal…`, `madera`, `puerta`; row labels `cabez…`, `cuerpo`, `pierna`, `pie`; headings `arma…`, `apari…`; the footer with
+  both button keys. Not ideal: at the compact sizes `madera` draws a step smaller than its neighbours.
