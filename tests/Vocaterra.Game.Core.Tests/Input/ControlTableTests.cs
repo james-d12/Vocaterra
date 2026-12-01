@@ -33,7 +33,7 @@ public sealed class ControlTableTests
         IGameCommand Named(string name) => new DelegateCommand(() => ran.Add(name));
         var commands = new GameCommands(Named("ToggleView"), Named("Save"), Named("CycleTextSize"), Named("EndPlaytest"), Named("ToggleDebug"), Named("Listen"), Named("TypeTo"), Named("TalkTo"),
             Named("NextTip"), Named("OpenBook"), Named("OpenCrafting"), Named("OpenInventory"), Named("OpenMenu"));
-        Assert.True(KeyBindings.World(commands, static () => false, static () => false, static () => false).RunFirst(TestInputFrame.Pressing(GameKey.Escape)));
+        Assert.True(KeyBindings.World(commands, static () => false, static () => false).RunFirst(TestInputFrame.Pressing(GameKey.Escape)));
         Assert.Equal(["OpenMenu"], ran);
     }
 
@@ -57,9 +57,9 @@ public sealed class ControlTableTests
             Named("NextTip"), Named("OpenBook"), Named("OpenCrafting"), Named("OpenInventory"), Named("OpenMenu"), OpenCraftAnything: Named("OpenCraftAnything"));
         var cheat = false;
 
-        var off = KeyBindings.World(commands, static () => false, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
+        var off = KeyBindings.World(commands, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
         cheat = true;
-        var on = KeyBindings.World(commands, static () => false, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
+        var on = KeyBindings.World(commands, static () => false, static () => false, craftAnythingOn: () => cheat).RunFirst(TestInputFrame.Pressing(GameKey.G));
 
         Assert.False(off);
         Assert.True(on);

@@ -11,7 +11,7 @@ public sealed class KeyBindingsTests
     public void JAndTheBookItemBothRunTheOpenBookCommand()
     {
         var (commands, ran) = Commands();
-        var world = KeyBindings.World(commands, static () => false, static () => false, static () => false);
+        var world = KeyBindings.World(commands, static () => false, static () => false);
         Assert.True(world.RunFirst(Pressed(GameKey.J)));
         Assert.Equal(["OpenBook"], ran);
 
@@ -26,54 +26,59 @@ public sealed class KeyBindingsTests
     }
 
     [Theory]
-    [InlineData(true, false, "TalkTo")]
-    [InlineData(false, true, "OpenCrafting")]
-    [InlineData(false, false, "OpenInventory")]
-    [InlineData(true, true, "TalkTo")]
-    public void ETalksToTheNpcElseOpensTheWorkbenchElseTheInventory(bool aimed, bool atWorkbench, string expected)
+    [InlineData(true, "TalkTo")]
+    [InlineData(false, "OpenInventory")]
+    public void ETalksToTheNpcElseOpensTheInventoryEvenAtTheWorkbench(bool aimed, string expected)
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, () => atWorkbench).RunFirst(Pressed(GameKey.E)));
-        Assert.Equal([expected], ran);
+        Assert.True(KeyBindings.World(commands, () => aimed, static () => false).RunFirst(Pressed(GameKey.E)));
+        Assert.Equal([expected], ran); // the owner, 2026-12-01: E at the workbench clashed with the inventory; the recipes are C's alone
+    }
+
+    [Fact]
+    public void COpensTheRecipes()
+    {
+        var (commands, ran) = Commands();
+        Assert.Equal(GameKey.C, InputKeys.Of("crafting"));
+        Assert.True(KeyBindings.World(commands, static () => false, static () => false).RunFirst(Pressed(GameKey.C)));
+        Assert.Equal(["OpenCrafting"], ran);
     }
 
     [Fact]
     public void VAndTOnAnNpcListenOrTypeAndOnlyTheFirstApplicableKeyRuns()
     {
         var (commands, ran) = Commands();
-        var aimed = KeyBindings.World(commands, static () => true, static () => false, static () => false);
+        var aimed = KeyBindings.World(commands, static () => true, static () => false);
         Assert.True(aimed.RunFirst(Pressed(GameKey.V, GameKey.T, GameKey.E, GameKey.J)));
         Assert.True(aimed.RunFirst(Pressed(GameKey.T, GameKey.E)));
         Assert.Equal(["Listen", "TypeTo"], ran);
 
         ran.Clear();
-        var away = KeyBindings.World(commands, static () => false, static () => false, static () => false);
+        var away = KeyBindings.World(commands, static () => false, static () => false);
         Assert.False(away.RunFirst(Pressed(GameKey.V)));
         Assert.False(away.RunFirst(Pressed(GameKey.Enter))); // no tip on screen
         Assert.Empty(ran);
     }
 
     [Theory]
-    [InlineData(true, false, false, "TalkTo")]
-    [InlineData(false, true, false, "OpenCrafting")]
-    [InlineData(false, false, true, "Sleep")]
-    [InlineData(false, false, false, "OpenInventory")]
-    public void EAtThePlayersLitFireSleepsAfterAnNpcAndTheWorkbenchAndBeforeTheInventory(bool aimed, bool atWorkbench, bool atFire, string expected)
+    [InlineData(true, false, "TalkTo")]
+    [InlineData(false, true, "Sleep")]
+    [InlineData(false, false, "OpenInventory")]
+    public void EAtThePlayersLitFireSleepsAfterAnNpcAndBeforeTheInventory(bool aimed, bool atFire, string expected)
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, () => atWorkbench, static () => false, () => atFire).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, static () => false, () => atFire).RunFirst(Pressed(GameKey.E)));
         Assert.Equal([expected], ran);
     }
 
     [Theory]
-    [InlineData(true, false, false, "TalkTo")]
-    [InlineData(false, true, false, "OpenCrafting")]
-    [InlineData(false, false, true, "DrinkByHand")]
-    [InlineData(false, false, false, "OpenInventory")]
-    public void EAtWaterDrinksByHandAfterTheNpcAndTheWorkbenchAndBeforeTheInventory(bool aimed, bool atWorkbench, bool atWater, string expected)
+    [InlineData(true, false, "TalkTo")]
+    [InlineData(false, true, "DrinkByHand")]
+    [InlineData(false, false, "OpenInventory")]
+    public void EAtWaterDrinksByHandAfterTheNpcAndBeforeTheInventory(bool aimed, bool atWater, string expected)
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, () => atWorkbench, static () => false, static () => false, () => atWater).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, static () => false, static () => false, () => atWater).RunFirst(Pressed(GameKey.E)));
         Assert.Equal([expected], ran);
     }
 
@@ -85,39 +90,37 @@ public sealed class KeyBindingsTests
     }
 
     [Theory]
-    [InlineData(true, true, true, "TalkTo")]
-    [InlineData(false, true, true, "OpenStation")]
-    [InlineData(false, true, false, "OpenStation")]
-    [InlineData(false, false, true, "OpenCrafting")]
-    [InlineData(false, false, false, "OpenInventory")]
-    public void ETalksToTheNpcThenOpensAStationThenTheWorkbenchThenTheInventory(bool aimedAtNpc, bool atStation, bool atWorkbench, string expected)
+    [InlineData(true, true, "TalkTo")]
+    [InlineData(false, true, "OpenStation")]
+    [InlineData(false, false, "OpenInventory")]
+    public void ETalksToTheNpcThenOpensAStationThenTheInventory(bool aimedAtNpc, bool atStation, string expected)
     {
         var (commands, ran) = Commands();
         commands = commands with { OpenStation = new DelegateCommand(() => ran.Add("OpenStation")) }; // W07: the entry priority of design 10.8
-        Assert.True(KeyBindings.World(commands, () => aimedAtNpc, static () => false, () => atWorkbench, atStation: () => atStation).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, () => aimedAtNpc, static () => false, atStation: () => atStation).RunFirst(Pressed(GameKey.E)));
         Assert.Equal([expected], ran);
     }
 
     [Fact]
-    public void AGameWithNoStationCommandKeepsTheOldPriority()
+    public void AGameWithNoStationCommandOpensTheInventoryAtAStation()
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => false, static () => true, atStation: static () => true).RunFirst(Pressed(GameKey.E)));
-        Assert.Equal(["OpenCrafting"], ran);
+        Assert.True(KeyBindings.World(commands, static () => false, static () => false, atStation: static () => true).RunFirst(Pressed(GameKey.E)));
+        Assert.Equal(["OpenInventory"], ran);
     }
 
     [Fact]
     public void EnterOnTheClosingCardSleepsBeforeItShowsTheNextTipAndNothingSleepsWithoutTheOffer()
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => false, static () => true, static () => false).RunFirst(Pressed(GameKey.Enter)));
+        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => true, static () => false).RunFirst(Pressed(GameKey.Enter)));
         Assert.Equal(["Sleep"], ran);
 
         ran.Clear();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => false, static () => false, static () => false).RunFirst(Pressed(GameKey.Enter)));
+        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => false, static () => false).RunFirst(Pressed(GameKey.Enter)));
         Assert.Equal(["NextTip"], ran); // the card is down: Enter is the tip's again
         ran.Clear();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => false, static () => false).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, static () => false, static () => false).RunFirst(Pressed(GameKey.E)));
         Assert.Equal(["OpenInventory"], ran); // a game that offers no sleep (the old bindings)
     }
 

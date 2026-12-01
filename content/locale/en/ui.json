@@ -603,7 +603,7 @@
     "ui.control.gather": "Hold to collect wood or fruit at the dot.",
     "ui.control.place": "Place the item you hold, eat the food you hold, or open and close a door, gate or trapdoor.",
     "ui.control.hotbar": "Choose an item in the bar.",
-    "ui.control.talk": "Talk to the person you aim at; open the workbench; drink at water; take back your belongings; sleep in a bed or at a lit fire.",
+    "ui.control.talk": "Talk to the person you aim at; drink at water; take back your belongings; sleep in a bed or at a lit fire.",
     "ui.control.type": "Type to the person you aim at.",
     "ui.control.listen": "Hold to speak to the person you aim at.",
     "ui.control.listenAlt": "Hold to speak, in a conversation.",
