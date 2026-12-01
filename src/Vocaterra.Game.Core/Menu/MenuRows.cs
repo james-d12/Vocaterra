@@ -65,6 +65,7 @@ public static class MenuRows
                 [
                     MenuRow.Subheading("subText"),
                     MenuRow.Of(settings, SettingId.TextSize),
+                    MenuRow.Of(settings, SettingId.Font),
                     MenuRow.Subheading("headingMouse"),
                     MenuRow.Of(settings, SettingId.MouseSensitivity),
                     MenuRow.Of(settings, SettingId.InvertY),
@@ -80,6 +81,7 @@ public static class MenuRows
                     MenuRow.Of(settings, SettingId.Fly),
                     MenuRow.Of(settings, SettingId.FlySpeed),
                     MenuRow.Of(settings, SettingId.BreakAll),
+                    MenuRow.Of(settings, SettingId.CraftAnything),
                 ]),
         };
         if (testing is not null)

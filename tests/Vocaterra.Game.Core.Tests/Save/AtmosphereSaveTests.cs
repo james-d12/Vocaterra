@@ -37,7 +37,7 @@ public sealed class AtmosphereSaveTests
     }
 
     [Fact]
-    public void TheSaveVersionIsThirteen() => Assert.Equal(13, SaveGame.CurrentVersion);
+    public void TheSaveVersionIsFourteen() => Assert.Equal(14, SaveGame.CurrentVersion);
 
     [Fact]
     public void ASleepWritesTheOffsetAndALoadRestoresTheSameHourAndContinuesTheSameWay()
@@ -109,7 +109,7 @@ public sealed class AtmosphereSaveTests
     }
 
     [Theory]
-    [InlineData("save-v13.json")]
+    [InlineData("save-v14.json")]
     public void TheFixtureStillLoadsWithTheClockOfANewGame(string fixture)
     {
         var text = SaveFixture.Read(fixture);
@@ -119,6 +119,6 @@ public sealed class AtmosphereSaveTests
         Assert.Null(loaded.Migration); // the fixture is read with this bundle's hash (SaveFixture), so the load is strict: its digest (recorded again for the 30-slot bag, I03b) is checked and still the world's
         Assert.Null(SaveGame.Parse(text).Systems?.Atmosphere);
         Assert.True(loaded.Simulation.Clock.State.IsDefault);
-        Assert.Equal(13, SaveGame.Parse(SaveOf(loaded)).Version);
+        Assert.Equal(14, SaveGame.Parse(SaveOf(loaded)).Version);
     }
 }

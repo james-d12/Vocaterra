@@ -7,7 +7,7 @@ using Vocaterra.Game.Core.Worlds;
 
 namespace Vocaterra.Game.Core.Tests.Save;
 
-/// <summary>The player's name in the save (Z02, version 13): written by Capture, restored with the world so <c>{player}</c> is the same name, and a save without a valid one, or of version 12, is refused.</summary>
+/// <summary>The player's name in the save (Z02, version 14; K01 took 13 on main): written by Capture, restored with the world so <c>{player}</c> is the same name, and a save without a valid one, or of version 13, is refused.</summary>
 public sealed class PlayerNameSaveTests
 {
     private static Scene Pristine(ulong seed = TestGame.Seed) => TestGame.Route(seed);
@@ -16,10 +16,10 @@ public sealed class PlayerNameSaveTests
         new(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, Pristine(), CreditRules.FullTyped, TestGame.NoLessons);
 
     [Fact]
-    public void TheSaveVersionIsThirteenAndTheOldestReadableToo()
+    public void TheSaveVersionIsFourteenAndTheOldestReadableToo()
     {
-        Assert.Equal(13, SaveGame.CurrentVersion);
-        Assert.Equal(13, SaveGame.OldestReadableVersion);
+        Assert.Equal(14, SaveGame.CurrentVersion);
+        Assert.Equal(14, SaveGame.OldestReadableVersion);
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public sealed class PlayerNameSaveTests
         var document = SaveGame.Parse(text);
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped);
 
-        Assert.Equal(13, document.Version);
+        Assert.Equal(14, document.Version);
         Assert.Equal("Siobhán O'Brien", document.PlayerName);
         Assert.Contains("\"playerName\":\"Siobhán O'Brien\"", text, StringComparison.Ordinal);
         Assert.Equal("Siobhán O'Brien", loaded.PlayerName);
@@ -55,14 +55,14 @@ public sealed class PlayerNameSaveTests
     }
 
     [Fact]
-    public void ASaveOfVersionTwelveIsRefusedLikeAnyOlderOne()
+    public void ASaveOfVersionThirteenIsRefusedLikeAnyOlderOne()
     {
         var document = SaveGame.Parse(SaveGame.Save(SessionFor("Ana")));
 
-        var ex = Assert.Throws<SaveException>(() => SaveGame.Parse(SaveGame.Serialize(document with { Version = 12 })));
+        var ex = Assert.Throws<SaveException>(() => SaveGame.Parse(SaveGame.Serialize(document with { Version = 13 })));
 
-        Assert.Contains("format version 12", ex.Message, StringComparison.Ordinal);
-        Assert.Contains("the oldest this game loads is 13", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("format version 13", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("the oldest this game loads is 14", ex.Message, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -79,11 +79,11 @@ public sealed class PlayerNameSaveTests
     }
 
     [Fact]
-    public void TheFixtureIsAVersionThirteenSaveThatLoadsWithItsName()
+    public void TheFixtureIsAVersionFourteenSaveThatLoadsWithItsName()
     {
-        var document = SaveGame.Parse(SaveFixture.Read("save-v13.json"));
+        var document = SaveGame.Parse(SaveFixture.Read("save-v14.json"));
 
-        Assert.Equal(13, document.Version);
+        Assert.Equal(14, document.Version);
         Assert.Equal("Sam", document.PlayerName);
     }
 }

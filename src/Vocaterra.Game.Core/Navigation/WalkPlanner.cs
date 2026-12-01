@@ -131,7 +131,7 @@ public static class WalkPlanner
                 continue; // no head room to step up
             }
 
-            if (Standable(grid, x, y, z))
+            if (Standable(grid, x, y, z, x - fromX, z - fromZ))
             {
                 // A drop needs the cells above the landing free all the way down, up to the head's height now: the body moves into the column first and falls there.
                 if (dy < 0)
@@ -139,7 +139,7 @@ public static class WalkPlanner
                     var clear = true;
                     for (var above = y + 1; above <= fromY + 1 && clear; above++)
                     {
-                        clear = !grid.BlocksBody(x, above, z);
+                        clear = !grid.BlocksBodyAlong(x, above, z, x - fromX, z - fromZ);
                     }
 
                     if (!clear)
@@ -156,10 +156,13 @@ public static class WalkPlanner
     }
 
     /// <summary>Whether a body can stand with its feet in the cell.</summary>
-    public static bool Standable(IVoxelReader grid, int x, int y, int z) =>
+    public static bool Standable(IVoxelReader grid, int x, int y, int z) => Standable(grid, x, y, z, 0, 0);
+
+    // dx and dz: the step that enters the cell (K12: a body walks past an open door's panel along it), 0 and 0 for none.
+    private static bool Standable(IVoxelReader grid, int x, int y, int z, int dx, int dz) =>
         grid.InBounds(x, y, z)
-        && !grid.BlocksBody(x, y, z)
-        && !grid.BlocksBody(x, y + 1, z)
+        && !grid.BlocksBodyAlong(x, y, z, dx, dz)
+        && !grid.BlocksBodyAlong(x, y + 1, z, dx, dz)
         && grid.CanStandOn(x, y - 1, z)
         && grid.GetBlock(x, y, z) != BlockId.Water
         && grid.GetBlock(x, y - 1, z) != BlockId.Water;

@@ -126,4 +126,26 @@ public sealed class FarViewChangedSectionTests(ITestOutputHelper output) : FarVi
         Assert.Equal(0, view.Stale);
         Assert.Contains(inner, _released);
     }
+
+    [Fact]
+    public void Given_AStandInChangedWhileItIsBeingMade_When_ItIsBuilt_Then_ItsDirtyMarkDoesNotHoldASettleUpForEver()
+    {
+        // K11: a save with a placed block never reached its first frame: the stand-in over the edit was changed while it was made, left the wanted set when built, and nothing asked for it again, so Stale stayed at 1 for the settle's whole bound.
+        using var pool = new JobPool(0);
+        var store = new Vocaterra.Game.Core.World.Lod.LodStore();
+        var view = new FarView(StreamedWorlds.Composition.World.Far, Small, pool, store) { HoldFine = static () => true };
+        var leaves = FarTileSelector.Select(Small, 192, 192, Voxel).ToHashSet();
+        view.Update(192, 192, Voxel, Release, 0);
+        var standIn = view.Requested.FirstOrDefault(k => !leaves.Contains(k));
+        Assert.NotEqual(default, standIn);
+
+        store.Changed.Enqueue(new Vocaterra.Game.Core.World.Lod.LodSectionKey(standIn.Level, standIn.Tx, 0, standIn.Tz));
+        var until = HangGuard.DeadlineAfter(30_000); // a fixed bound: without the fix Stale never reaches 0 and the test fails in 30 s, not in the suite's long guard
+        while ((view.Requested.Count > 0 || view.Stale > 0) && !HangGuard.Passed(until))
+        {
+            view.Update(192, 192, Voxel, Release, null);
+        }
+
+        Assert.Equal(0, view.Stale);
+    }
 }

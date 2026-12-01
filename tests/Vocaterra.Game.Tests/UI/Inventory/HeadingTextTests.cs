@@ -17,8 +17,25 @@ public sealed class HeadingTextTests
     [Fact]
     public void Given_RoomForNothingLonger_When_TheHeadingIsPicked_Then_ItIsTheShortMark()
     {
-        Assert.Equal("apa", HeadingText.Pick("apariencia", 36, Seven));
+        Assert.Equal("apa…", HeadingText.Pick("apariencia", 36, Seven));
         Assert.Equal("ro", HeadingText.Mark("ro"));
-        Assert.Equal("arm", HeadingText.Mark("armadura"));
+        Assert.Equal("arm…", HeadingText.Mark("armadura"));
+    }
+
+    [Theory]
+    [InlineData(10)]
+    [InlineData(25)]
+    [InlineData(30)]
+    [InlineData(40)]
+    [InlineData(60)]
+    [InlineData(200)]
+    public void Given_AnyRoom_When_TheShippedNounsAreFitted_Then_EachIsWholeOrCarriesTheCutMarkAndNeverABarePrefix(int room)
+    {
+        foreach (var noun in new[] { "ropa", "armadura", "apariencia", "cabeza", "cuerpo", "pierna", "pie", "mano", "espalda" })
+        {
+            var (text, _) = HeadingText.Fit(noun, room, 3, (t, step) => t.Length * (7f - step));
+
+            Assert.True(text == noun || (text.EndsWith(HeadingText.CutMark, StringComparison.Ordinal) && noun.StartsWith(text[..^1], StringComparison.Ordinal)), $"{noun} became {text} in {room} px");
+        }
     }
 }

@@ -48,6 +48,18 @@ public sealed class BagLabelFitterTests
     {
         var (text, step) = BagLabelFitter.Fit("zanahoria", ["zanahoria", "pan"], 56, Measure);
 
-        Assert.Equal(("zana...", 0), (text, step)); // 56 px is seven letters at the normal size: four and the three dots
+        Assert.Equal(("zanah...", 1), (text, step)); // 56 px is seven letters at the normal size (four and the dots), eight one step down: five letters (K14)
+    }
+
+    [Fact]
+    public void Given_TheOakWordsAtTheSmallestRoom_When_EachIsFitted_Then_NoTwoReadTheSameAndEachKeepsAtLeastThree()
+    {
+        // K14, QA-2026-11-30-ui-2: the tight bag at 800 x 600 and 150 percent, 34 px a slot
+        string[] oak = ["libro", "trampilla", "losa", "portón", "tablón", "madera", "mesa", "escalera", "valla", "puerta"];
+        var drawn = oak.Select(name => BagLabelFitter.Fit(name, oak, 34, Measure)).ToList();
+
+        Assert.Equal(drawn.Count, drawn.Select(d => d.Text).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.All(drawn.Zip(oak), pair => Assert.True(pair.First.Text.TrimEnd('.').Length >= Math.Min(pair.Second.Length, 3) || pair.First.Text == pair.Second, $"{pair.Second} became {pair.First.Text}"));
+        Assert.Contains(drawn, d => d.Step > 0);
     }
 }

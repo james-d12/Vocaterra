@@ -116,6 +116,7 @@ Input/            the keys without the engine (GameKey, IInputFrame, D-p2-1a), t
 Items/            Inventory (the active slots: base 30 and the worn bag's capacity, I03b), ItemDefinition (one row of game/items.json: name, id, stack, icon, held, tags, tool, wear, stats, look, capacity), IItemCatalogue and its loader ItemCatalogue (I01: the one source of
                   items, read once into GameData.Items and passed to what needs an item), ItemHeld, ScriptItemNames, InventoryScreen and its panel (InventoryPanel)
   Crafting/       Recipe, RecipeBook and their records, CraftingRules, CraftingScreen, CraftingRow, RecipePanelModel, CraftingPanel
+  Creative/       the craft-anything screen (J01): SearchText, CreativeItem, CreativeCatalogue, CreativePane, CreativeScreen, CreativePanel
 Activities/       the procedures at a station (W05 to W07): StationBook, ProcedureBook, ActionTable, ProcedureRunner (the run), and the station overlay: StationScreen (state and
                   the view it makes), StationView and StationCell (plain values: the strip, the fixtures, the targets, the page of what can be held, the selection, the verb
                   choice), InstructionStrip (the strip as a model of its own, built from a ProcedureView; W30's recipe-book page shows the same one), StationPanel (the IScreen: the
@@ -197,6 +198,7 @@ UI/
   Book/           BookLayer (the page by line kind, the right page by detail role, U07), ConjugationLayout
   Checks/         CheckLayer, CheckCardLayout, MicCheckLayer, MicCheckLayout
   Crafting/       CraftingLayer, CraftingLayout, RecipePanelLayer
+  Creative/       CreativeLayer, CreativeLayout (the craft-anything screen, J01)
   Station/        StationLayer, StationLayout, InstructionStripLayer, InstructionStripLayout (the strip's boxes and text lines, for a box the caller gives)
   Inventory/      InventoryLayer (the equipment panel's drawing), InventoryLayout (its geometry), StatIcons and StatLinePlacer (the stats line), HeadingText (a column heading as the room shrinks), HeldPlacement (where the held stack is drawn)
   Lesson/         LessonLayer, LessonStripLayout
@@ -399,6 +401,16 @@ Day one ends at the inn, day two offers land, and the land holds a camp (settlem
 
 The checklist `my-land` ("Mi terreno", from play session 2: `stake`, `buy`, `camp`, `fire`) never holds a session back; its steps are events (`item_picked_up`, `plot_bought`, `camp_placed`, `fire_lit` with the detail `camp.fire`), and `stake` counts the bag and one more once the plot is owned (`VoxelSession.HeldForSteps`: the mayor keeps the stake at the purchase, so the step stays done, in the run and after a load), and a load reads `buy`, `camp` and `fire` back from the save and the world (the restore hooks `plot-owned`, `camp-placed`, `camp-fire-lit`). The scripted runs that cover the series are r20 and r30 (the sleep), r40 to r43 (`scripted-runs.md`).
 
+## The craft-anything screen (J01)
+
+`Vocaterra.Game.Core/Items/Creative/` holds the logic. `CreativeCatalogue` lists the item catalogue with each item's Spanish label, English
+word and key, folded by `SearchText`; it searches and builds the hover pane (`CreativePane`) from the `RecipeBook`. `CreativeScreen` is the
+state (box, matches, scroll, pin). `CreativePanel` is an `IScreen` and takes the typing, the keys and the click. The give is a simulation
+command: `CreativePanel.TakeGives` adds `VoxelCommand.Give(item, count)` to the tick's commands with the crafts, and `VoxelSimulation`
+applies it only while its `CraftAnything` flag, set from the setting, is on, putting what fits in the bag and raising `ItemGiven`, which the
+session logs as a pickup (`WorldEvents.ItemPickedUp`, so pickup objectives count it) but never learns from (D-game-40 item 4). The drawing
+is `UI/Creative/CreativeLayer`; `CreativeLayout` holds the numbers (cells, scroll, hit test, a pane column that never overlaps the grid).
+
 ## Inventory and equipment
 
 How the bag, the worn gear and everything gear changes fit together, and where each part is extended. Every kind in this section (an item, a slot group, a stat, a damage cause, a temperature term, a cause of wear) is a row of data in
@@ -514,6 +526,80 @@ shape:** replace the fixed pack box by a lookup on the bag's look or id.
 ### Where the tests are
 
 `tests/Vocaterra.Game.Core.Tests/Items` (`Containers`, `Gear`, `Wearing`, the bag and the catalogue), `Stats`, `Temperature` and `Damage`; `Save/` for the worn items, the wear and the active bag; `tests/Vocaterra.Game.Tests/UI/Inventory` for the layout at every scale and slot count and `Graphics/Figures` for the avatar.
+
+## Building: the state byte and shaped blocks (the K series)
+
+The design is [the building plan](building-plan.md) (D-game-36).
+
+**The per-cell state byte (K01).** Besides its block id and water level, a cell may hold one state byte. It lives in `VoxelChunk` as a
+lazily allocated `byte[4096]` that stays null while every state in the chunk is 0 (like the water levels), so the built scene pays
+nothing. It is read with `IVoxelReader.GetState` (0 outside the world and where nothing is stored) and written with
+`SetBlock(x, y, z, id, state)`; `SetBlock(x, y, z, id)` writes state 0, so a replaced block never inherits the old block's facing, and
+air always holds 0. A state means nothing on its own: the block's id says how to read it (the `BlockState` layouts, K02). A state-only
+change is an edit: it bumps the chunk version and `BlockChange` carries `OldState` and `NewState`. The chunk digest takes the state
+bytes only when the chunk holds a non-zero state, so the digests and the save's `stateDigest` of every world without states are
+unchanged. `ChunkSnapshot` copies the states of its 18-cell neighbourhood (and holds no array while none is set) so the mesher can read
+them off the main thread. Saves (format 12) write the states of a changed chunk as run-length `StateRun`s, omitted when there are none.
+
+**Shapes (K02).** `BlockShapes.Of(id, state[, reader, x, y, z])` in `Voxel` is the one pure definition of a block's boxes, in sixteenths
+of a block (`ShapeBox`; y reaches 24 only for a fence's or a closed gate's collision). A `VoxelShape` holds `Drawn` (the mesher and the
+ray), `Collides` (bodies) and the `FaceCover` of each face worked out from the drawn boxes; the mesher hides a neighbour's face only
+behind a `Full` cover. Shapes are cached (the full cube shared, the 16 fence arm shapes, a table by oak id and state), so a call
+allocates nothing. The state layouts are in `BlockState` (log axis, stairs, slab, gate, door, trapdoor); horizontal directions are
+`Facing` (north is -Z, then clockwise); `BlockState.IsValid` says which states a block may hold. A block with no shape of its own is the
+full cube when solid and empty otherwise. The orientation rules are in the doc comment of `BlockShapes`.
+
+**Body collision, steps and the ray (K03).** `VoxelCollider` meets the true shapes: a plain solid cell is one full box; a block with a
+shape of its own (`BlockShapes.HasShape`) contributes its `Collides` boxes, in units (a sixteenth is 256). A cell is visited together with
+the block below it, so the part of a fence or closed gate above 16/16 is met from the cell above; a `Tall` block still blocks the whole
+cell above it, and lava still collides with nothing. `PlayerBody.MoveWithStepUp` lifts a grounded, non-rising body onto the top of the
+highest box it would overlap at the target that reaches down to its feet, when that top is at most one block up and the body fits
+there: a slab, a stair step and a block climb; a ceiling, a top slab or an upside-down stair never does. `BodyCollision` holds the shared
+planning rules that `VoxelGrid` and `SleepWalk.WalkView` call: a cell with any collision box blocks planning, only a full-cube
+collision can be stood on, and the cell above a fence or a `Tall` block is blocked (NPCs never use the oak pieces). `BlockRay` keeps its
+cell walk and, on a shaped cell, runs an exact-integer slab test against the drawn boxes, walking on when it misses;
+`BlockRayHit.{HitX, HitY, HitZ}` are 1/4096-block units within the cell, and `Adjacent` is the cell itself when the face hit lies
+inside the cell (the top of a bottom slab) and the neighbour when it is on the cell boundary.
+
+**Items (K05).** The seven oak pieces are data-only rows of `items.json` (ids 123 to 129, no `ItemId` members), crafted at the `mesa`
+from `madera`; their icons are UI-only atlas cells drawn by `BlockArtBuilding`.
+
+**Drawing (K04).** `ChunkMesher` gives the stairs, slab, fence, gate, door and trapdoor the kind `Shaped`: each is drawn as the boxes of
+its `BlockShapes` shape, every box face cropped from the block's picture to the face's extent (half a face shows half the picture), the
+faces two boxes share left out, and a face on the cell's boundary hidden only by a neighbour whose cover toward it is `Full`. A cube's face
+against a shaped block is hidden on the same rule, never behind a half block's open side. The log is a cube with an axis: cut ends on the
+two faces the axis runs through, the bark turned a quarter on its side faces. The mesher copies the state bytes into its neighbourhood only
+when the source holds any (`HasStates`), so a world without them pays nothing; its body rules call `BodyCollision`. `SkyExposure` lets a
+closed trapdoor shut out the sky and an open one or a door not. The far view (`FarTileMesher`) draws slabs and stairs as planks, the log as
+a trunk, and leaves out the thin pieces. The oak art cells come after every existing atlas cell (none moved; 19 colour rows).
+`DeveloperEdits` writes a block and state for developer options only (no land, reach or bag checks); `--showcase building[@x,z]` uses it.
+
+**Placing and taking back (K06).** `VoxelSimulation.Building` places an oak piece as its block with a state worked out from the player's
+yaw and the target ray's hit, never from the command (it stays `Place(item, x, y, z)`), so a scripted run is deterministic: a scripted
+placement, or a cell not aimed at, takes the click a player would make on the first block next to the cell, the one below first. The yaw's
+four exact diagonals belong to the facing clockwise of them. A slab on a slab of its kind becomes a double slab when the click goes to the
+open half; a door needs a block a body stands on, or a shaped block whose top is covered in full, and fills two cells; a piece is refused
+when its true shape overlaps the player's box. The land rules treat the oak pieces as planks in the valley (refused on protected columns,
+the village, the roads and Luna's camp) and allow them anywhere outside the valley in a streamed world; holding the use key on a piece
+takes it back on unprotected ground, wider than the planks' owned-land rule, and the bag gets the item. `SaveMigration` and
+`VoxelGridDiff` carry each cell's state, so a built house comes back with its facings when a save is applied to another bundle's scene;
+a state the block may not hold is written as 0.
+
+**Opening (K07).** `VoxelCommandKind.Toggle` (A, B, C = the cell) opens or closes an oak door, fence gate or trapdoor: it flips only the
+open bit, a door both its cells from either half. A gate that opens turns its facing round when the player stands on the side the facing
+points to, so it swings away. Refused, with `ToggleRefused` (`ToggleRefusal.OutOfReach`, `WouldTrapPlayer`), when the piece is out of
+reach or its new shape would overlap the player's box; no land rule applies (opening is not building). `PieceToggled` drives the
+`DoorOpen` and `DoorClose` cues (Kenney wood impacts, CC0; not positional, as no world cue is yet); a refusal is silent. The right click
+(`place`) sends it through `LiveVoxelInput.ToggleFor` whatever is held, and places nothing. `BlocksBody` reads the open shape, so walking
+and NPC planning follow it; NPCs never toggle.
+
+**Place refusals (K08).** A refused placement says why: `PlaceRefusal` (out of reach, no item in the bag, the item makes no block, cell
+occupied, no block next to it, a door needs air above and a block below, overlaps the player) travels on `SimulationEventKind.BuildRefused`;
+the land rules' refusal stays `PlaceRefused` with its protection.
+
+**The table (K09).** The `table` item (id 130, data-only, the noun `mesa`) places `BlockId.Table` through `BlockDefinition`'s `PlacedBy` and
+`ItemFor`. Its recipe has no station, so the C panel offers it anywhere; any placed table is a workbench. The land rules tell the scene's
+tables (`Scene.Template.Of`, the builder's template index) from the player's: the player's come back under the oak rule, the scene's never.
 
 ## Needs (N01)
 

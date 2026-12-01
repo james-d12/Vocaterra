@@ -47,7 +47,8 @@ public sealed partial class SoundEventMapper
     public static SoundMaterial MaterialOf(BlockId block) => block switch
     {
         BlockId.Trunk or BlockId.SpruceTrunk or BlockId.BirchTrunk or BlockId.Planks or BlockId.Timber or BlockId.Crate or BlockId.Counter or BlockId.Fence or BlockId.Sign
-            or BlockId.Bridge or BlockId.Door or BlockId.Table or BlockId.Stall or BlockId.Wall or BlockId.Roof or BlockId.Chest or BlockId.Torch or BlockId.Lantern => SoundMaterial.Wood,
+            or BlockId.Bridge or BlockId.Door or BlockId.Table or BlockId.Stall or BlockId.Wall or BlockId.Roof or BlockId.Chest or BlockId.Torch or BlockId.Lantern
+            or BlockId.OakLog or BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate or BlockId.OakDoor or BlockId.OakTrapdoor => SoundMaterial.Wood,
         BlockId.Stone or BlockId.MossyStone or BlockId.Cobble or BlockId.FireRing or BlockId.Slate or BlockId.Granite or BlockId.Limestone or BlockId.Bedrock or BlockId.IronOre or BlockId.TinOre
             or BlockId.CopperOre or BlockId.Basalt => SoundMaterial.Stone,
         BlockId.Leaves or BlockId.SpruceLeaves or BlockId.BirchLeaves or BlockId.Bush or BlockId.BerryBush or BlockId.TallGrass or BlockId.Fern or BlockId.Reeds
@@ -89,7 +90,10 @@ public sealed partial class SoundEventMapper
                 return [BreakOf(MaterialOf((BlockId)e.Detail))];
             case SimulationEventKind.BlockPlaced:
                 return [SoundCue.PlaceBlock];
+            case SimulationEventKind.PieceToggled:
+                return [e.Amount == 1 ? SoundCue.DoorOpen : SoundCue.DoorClose]; // K07 (a refused toggle, ToggleRefused, is silent)
             case SimulationEventKind.ItemPickedUp:
+            case SimulationEventKind.ItemGiven: // the craft-anything give sounds as a pickup (J01)
                 return [SoundCue.PickUp];
             case SimulationEventKind.ItemCrafted:
                 return [SoundCue.CraftDone];

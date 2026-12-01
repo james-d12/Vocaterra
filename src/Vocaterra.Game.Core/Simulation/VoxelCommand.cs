@@ -37,11 +37,17 @@ public readonly record struct VoxelCommand(VoxelCommandKind Kind, int A = 0, int
     /// <summary>Place <paramref name="item"/> at (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>).</summary>
     public static VoxelCommand Place(ItemId item, int x, int y, int z) => new(VoxelCommandKind.Place, (int)item, x, y, z);
 
+    /// <summary>Open or close the oak door, fence gate or trapdoor at (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>) (K07).</summary>
+    public static VoxelCommand Toggle(int x, int y, int z) => new(VoxelCommandKind.Toggle, x, y, z);
+
     /// <summary>Select the hotbar slot <paramref name="slot"/> (0 to 9).</summary>
     public static VoxelCommand SelectSlot(int slot) => new(VoxelCommandKind.SelectSlot, slot);
 
     /// <summary>Craft the recipe at <paramref name="recipeIndex"/> of the simulation's recipe list.</summary>
     public static VoxelCommand Craft(int recipeIndex) => new(VoxelCommandKind.Craft, recipeIndex);
+
+    /// <summary>Give <paramref name="count"/> of <paramref name="item"/> free (the craft-anything cheat, J01): see <see cref="VoxelCommandKind.Give"/>.</summary>
+    public static VoxelCommand Give(ItemId item, int count) => new(VoxelCommandKind.Give, (int)item, count);
 
     /// <summary>Wear the item in bag slot <paramref name="bagSlot"/> in <paramref name="slot"/> (the equipment's slot by its group and index), swapping with what is worn there (I03a).</summary>
     public static VoxelCommand Equip(int bagSlot, EquipSlot slot) => new(VoxelCommandKind.Equip, bagSlot, slot.Group, slot.Index);

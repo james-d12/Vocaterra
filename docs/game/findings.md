@@ -3318,6 +3318,32 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   and a second copy without it gives `textureGrad` its derivatives, since a centroid value's derivatives are unreliable on the edge. Seed 42's
   cavern (504,-30,176, `--msaa 4 --far-view off`) before and after: 781 pixels differ, all on block edges, 565 of them seams gone. The
   effects fallback (below OpenGL 3.3) keeps the seams under multisampling; a wider inset or an atlas gutter would cover it too.
+- **The content loop builds Debug but its goldens step needs Release (2026-11-28, K05 on `feature/building`).** K05's agent found
+  `scripts/content-loop.sh` building the Debug configuration while its goldens step reads a Release build, so the step failed until a
+  Release build was made by hand. Not fixed (the loop is shared tooling); a later tooling milestone or the next content milestone's brief
+  should say "build Release first" until it is.
+- **New nouns joined the A1 list (2026-11-28, K05).** `tronco`, `losa`, `valla`, `portón` and `trampilla` are in neither of the core's
+  lists, so K05 appended them to `cefr/a1.txt` with a "provisional until the language review (D-game-12)" note, as the stake's `estaca` was
+  (Y10); `escalera` was already in `a2.txt`. The scene's fence block is now named `valla`.
+- **A screenshot run that never exits (2026-11-28, K04).** Two of K04's far-view shots (`--far-view 2048` and `1024` with `--showcase`,
+  `--frames 240`, `--screenshot`) kept their game window open for 11 and 14 hours, holding two of limited.sh's three slots, so every other
+  heavy command on the machine queued behind them until the owner killed them. Not reproduced or fixed: a scripted run should end once its
+  shot is saved, and limited.sh has no time limit. A later milestone should find why the far view kept the run open and give
+  scripted runs a deadline.
+- **The suite's time grew 33 percent at K04's gate (2026-11-28).** 836 s to 1,112 s, mostly `ProceduralChunkSourceOrderTests` (120 s to
+  249 s) and `FarViewFlightTests` (127 s to 249 s), neither of which K04 changed. Another session's gate ran beside it; watch the next
+  gate's numbers before acting. At K06's gate the next day it was back to 806 s.
+- **A flaky allocation test (2026-11-28, K06's gate).** `ResidencyInFlightTests.Given_ASettledResidency_When_FramesRunAtTheSameEye_Then_TheyAllocateNothingOnTheGameThread(workers: 2)`
+  counted 2,152 bytes allocated on the game thread where it expects 0, then passed alone. K06 does not touch streaming. Not fixed; if it
+  recurs, a streaming milestone should find the allocation.
+- **A zero-allocation test failed once in CI (2026-11-28, run 46093898665).** K02's
+  `BlockShapesTests.Given_ManyCalls_When_ShapesAreRead_Then_NothingIsAllocated` counted 6,400 bytes on the runner; the next run passed.
+  With the streaming test above, two zero-allocation assertions flaked on one day: both likely count a first-call cost (tiered JIT or a
+  lazy cache). K08 should warm each up before counting.
+- **Scripted placements name no reason in the forest (2026-11-28, K06 spot-check).** At `--teleport 196,206`, `--place` of stairs, a
+  slab and a door at ground level beside the player answered only the generic "refused (out of reach, no item, or not placeable there)"
+  (the cells hold grass and plants, or the column is protected; the log does not say which). On an owned plot the same pieces placed. Worth
+  a precise refusal reason in the step's log when K08 builds its scripted hut.
 - **Q02, terrain options per world (2026-11-28, on `feature/main-menu`).** Five options (mountains, hills, ocean, continents, rivers)
   over `world.json`, bounded by `WorldGenValidator` (peaks under 384 blocks cap mountains at 150 percent; the smallest valid continent cell
   caps continents at 50). Temperature and the snow line were left out: they feed the cold needs through `TemperatureContext.Snows`, so
@@ -3345,5 +3371,116 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (an allocation count on the game thread; it passed alone, `.claude/gate-logs/flaky-*` of 2026-11-28). Left: at 800 x 600 and 150
   percent the New page's hint's second line sits partly under the buttons; the greyed Valley sliders are only a little dimmer.
 - **Q05, the title on every launch (2026-11-28, on `feature/main-menu`).** The owner found no menu when he started the game: Q01's rule let any start flag skip the title, and `playtest.sh` always passes `--playtest`, so his launcher never showed it (the brief's choice, not the agent's). Now only automation and `--no-title` skip it. Gate (merge `5185770d`): 14,392 passed, one FLAKY test outside the series, `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone). Spot-check: `--playtest`, `--seed 42` and a plain launch each waited on the title with no world built. Lesson for briefs: a menu that should greet the player is checked from the owner's real launcher, not only from a plain run.
+- **K08, the building close-out (2026-11-29, on `feature/building`).** Gated at merge `7395608d` (14,833 passed, 9 skipped; timing 24; no
+  flaky); the 2026-11-28 gate was cut off mid-suite when that session ended and was re-run whole. The K06 finding above is fixed: a
+  `--place` step names its refusal (out of reach; no item in the bag; the item makes no block; cell occupied; no block next to it; a door
+  needs air above and a block below; overlaps the player; the land rules). Reach is checked before the bag, so an unreachable cell says
+  "out of reach" even with nothing to place. The two zero-allocation tests above now warm up first (`BlockShapes` allocated about 37 KB on
+  its first pass over every state); the 2,152-byte streaming allocation was not found, so `ResidencyInFlightTests` may still flake. The far
+  view of the hut from 100 blocks was not taken (terrain hides it). Spot-check: on the owned plot stairs and a door placed, two refusals
+  named "out of reach", the door opened.
+- **K09, a table the player can make (2026-11-29, on `feature/building`).** Gated at merge `594c69d0` (14,845 passed, 9 skipped; timing
+  24; no flaky). The branch was cut before the main merge; a sync merged `feature/building` into it (only `manifest.json` conflicted,
+  re-hashed). Spot-check: `--craft table` from four `madera`, `--place table@265,37,164` placed it, and `--craft oak-stairs` changed from
+  "MissingStation" to "MissingIngredients" once the table stood. Not fixed: a scene table cell broken by a cheat and refilled by the player
+  counts as the scene's (cheat only).
 - **Q06, settings tabs (2026-11-28, on `feature/settings-tabs`).** The long settings page became six tabs (Sound, Graphics, Distance, Interface, Gameplay, Testing), the grouping approved by the owner. Gate (merge `5f99e384`): 14,430 passed, 23 timing tests, no flaky test. Spot-check: `--title-page settings --settings-tab gameplay` shows the tab with Needs and Cheats; `--settings-tab audio` is refused with the ids listed; the agent's screenshots at 800 x 600 (100 and 150 percent) and 1920 x 1080 show no overlap. The settings hint was shortened to fit 150 percent at 800 x 600. The agent's one failing test was a stale relative link in the orchestrator's moved main-menu handover (fixed): after a `git mv` into `done/`, run the doc-link test, as the orchestrator's rules say. Not fixed: the title's Settings page ignores `--menu-scroll` (as before Q06).
 - **B57, the JobPool resize test race (2026-11-29, on `feature/settings-tabs`).** CI on PR #84 (run 46202619680) failed `JobPoolTests.Given_APoolWithWorkers_When_ItIsResized_Then_ThreadsStartAndEndWithoutLosingAJob` with `Pending` 1: the test waited on its own counter, which a job bumps inside `Work()` before the worker's `_completed++` and `_running--`, so on the slower runner it read the pool one job early. The pool was right; the test now waits (bounded) for `Pending` 0 and `Completed` equal to the jobs as well. No other test in the file shares the pattern. Gate (merge `3789fc89`): 14,430 passed, 23 timing tests, no flaky test; the test passed 20 of 20 repeats. Lesson: a test that counts a thread pool's work waits on the pool's own counters, not on a counter its job bumps.
+- **The second main merge into `feature/building` (2026-11-29).** PR #82 showed CONFLICTING with `main` after PR #84 (Q06 settings tabs,
+  B57), so GitHub ran no CI. Merged `main` (`37bfe84d`) at `6f26d0f0`; four conflicts (`LaunchOptions.cs`: both sides' flags;
+  `content/locale/manifest.json`: re-hashed; `findings.md` and the handovers README: both sides, a duplicate main-menu row dropped). Gated:
+  14,883 passed, 9 skipped; timing 24; no flaky. Spot-check: an oak door placed and opened; `--settings --settings-tab graphics` opened the
+  Graphics tab.
+- **CI failed on PR #82 (2026-11-30, run 46323099889).** `BlockShapesTests.Given_ManyCalls_When_ShapesAreRead_Then_NothingIsAllocated`
+  counted 3,096 bytes on the runner although K08 warms it with 50 passes; the gate on this machine passed it. The warm-up is not enough on
+  a runner four times slower (tiering, OSR or call-counting work during the counted loop is the likely cost). K10 fixes the counting.
+- **QA, world, on the building work (2026-11-30, [report](../qa-reports/2026-11-30-world.md)).** A blocker: a save holding any block
+  the player placed (a plank, an oak piece, the K08 hut) hangs on load after the scene line, before the first frame (reproduced by the
+  orchestrator; an unedited save loads). The state byte is not the trigger, as a plain plank hangs too; K11 finds out whether `main` has
+  it. A minor bug: the walk planner reads the whole cell of an open door as solid (K12). Verified: the hut, slab steps at feet y 37.5, the
+  village land rule, building in the procedural area, the double slab taken back as two slabs, the table as a station. QA also noted that
+  its brief's wording "building only on owned land in the valley" is wrong: the Y09 rule refuses only protected columns, and unowned
+  meadow stays open, as D-game-36 says.
+- **K10, the zero-allocation tests on the CI runner (2026-11-30).** `AllocationProbe.SmallestRound` (Game.Core.Tests `TestSupport`,
+  linked into Game.Tests) measures up to six rounds and the tests assert that the smallest is 0, so a one-off JIT or tiering cost on a slow
+  runner no longer fails them while a per-call allocation still does (`AllocationProbeTests` shows both). Used by `BlockShapesTests` and
+  `ResidencyInFlightTests`; 20 of 20 repeats each, also pinned to two cores. The source of the stray bytes was not isolated. Stopped by the
+  owner before its gate on 2026-11-30 and gated on resuming (merge `29cdecd4`): 14,886 passed, 9 skipped; timing 24; no flaky; suite time
+  822 s against 961 s. CI on PR #82 is to confirm it.
+- **K12, the walk planner and open doors (2026-11-30, QA-2026-11-30-world-2).** `WalkPlanner` asked `BlocksBody`, true for a whole cell
+  whenever its shape has a box, so an open door's thin panel blocked the cell and the planner routed round it. The fix is one rule shared
+  with the body collision: `IVoxelReader.BlocksBodyAlong(x, y, z, dx, dz)` (`BodyCollision.BlocksBodyAlong`), which lets a body entering
+  the cell along a thin panel pass and answers `BlocksBody` otherwise; the planner passes the step that enters each cell.
+  `WalkPlannerPanelTests` covers open and closed doors, gates and trapdoors and a fence. The agent was stopped by the owner after its
+  targeted checks; the gate ran its suite (merge `a6689301`): 14,892 passed, 9 skipped; timing 24; no flaky; format clean. Spot-check
+  (the QA command, `--own-plot 262,162`, a door at 263,37,164): opened, `walk-to 263,166` arrived straight in 56 ticks; closed, "a route
+  of 3 turns" as before. No report (the record comes from the diff).
+- **K11, the load hang with a placed block (2026-11-30, QA-2026-11-30-world-1; agent report `.claude/briefs/k11-report.md`, not tracked).** Not the
+  restore and not the K series: a far-view bug on `main` too (origin/main `37bfe84d` times out on the same save). Restoring any chunk edit
+  makes `LodEdits` mark the far tile over it dirty; when that tile was a stand-in (level 4, not a leaf) being built at the time, `Collect`
+  dropped it from `_wanted` on completion, `Request` re-asks only leaves and `Invalidate` runs only on new store events, so the dirty mark
+  was never served and the scripted load settle in `StreamedWorldHost` spun on `Far.Stale == 1` to its 300 s bound (workers idle). Live
+  runs left that stand-in unrebuilt after an edit. Fix: `FarView.ForgetUnwantedDirty` at the start of `Invalidate` drops a dirty tile
+  that is neither wanted nor in build and disposes its cached tile; a leaf that needs it rebuilds it. Regression test
+  `FarViewChangedSectionTests` (fails without the fix, bounded). The stopped agent's WIP edit of `ChunkResidency` was debug output and
+  was reverted. Gate (merge `6cb25286`): 14,893 passed, 9 skipped; timing 24; no flaky. Spot-check: a save holding a placed, opened oak
+  door loaded in 17 s, digest equal, the door drawn open. The agent checked the K08 hut with a double slab, an open trapdoor and an open
+  gate across two loads (chunk sections byte-identical). `main` keeps the hang until PR #82 merges; the fix touches `FarView.cs`, which
+  `feature/lod-lifecycle` also edits.
+- **QA, ui, on the building work (2026-11-30, [report](../qa-reports/2026-11-30-ui.md)).** One major bug and two minor ones, confirmed
+  by the orchestrator. Major (K13): a placement refused for any reason but the land rule, and every refused toggle, says nothing on
+  screen; `BuildRefused` and `ToggleRefused` are raised by the simulation and read only by `VoxelScript`'s console log, and
+  `VoxelSession` maps only `PlaceRefused` and `TakeBackRefused` to the hint line (K08 made the reasons precise for the log only). Minor
+  (K14): at 800 x 600 and 150 percent the bag cuts the oak names to three letters (`tro...`, `tra...`, `por...`), the class of
+  QA-2026-11-19-ui-4 back for the new words, and the inventory drops the doll's row labels, shortens two headers to `arm` and `apa` and
+  leaves the sort and trash buttons without key text. Observations not filed: there is no placement ghost or allowed/refused colour (out
+  of scope in the building plan section 5); opening a piece gives no on-screen text; the book shows the oak words as `¿?` while the bag
+  names them, since no lesson or NPC line uses them yet; the crafting panel has no scripted scroll, so its oak rows below the fold were
+  checked only at 1920 x 1080. Not covered: the K08 hut tour (the machine was at load 16 to 30 from other sessions and two runs queued
+  past their timeouts).
+- **The third main merge into `feature/building` (2026-11-30).** The owner: "pull from main and fix any conflicts". Merged `main`
+  (`7c5edf69`, PR #85, D-game-39: the readable interface font, settings sections, new defaults) at `5899aab8`; three conflicts
+  (`LaunchOptions.cs`: both sides' flags, building's `--toggle` and `--showcase` with main's `--font`; `decisions.md`: D-game-36 and
+  D-game-39 both kept in id order, D-game-38 being on `feature/lessons`; `content/locale/manifest.json`: re-hashed). Save version stays 13
+  (main is at 12). Gated (merge `1e9197fb`): 14,929 passed, 9 skipped; timing 24; no flaky; suite 957 s against 836 s, on a machine at
+  load 20 to 25 from other sessions. Spot-check: an oak door placed and opened, the inventory drawn in the new font. K13 and K14, cut
+  before the merge, take it in before their gates (K14 retunes its fit for the new font).
+- **K13, refusals on screen (2026-12-01, QA-2026-11-30-ui-1).** `VoxelSession.BuildHints.cs` maps `BuildRefused` and `ToggleRefused` to
+  hint toasts with seven locale keys: "Too far away. Move closer." (place and toggle), "Something is already there.", "Place it next to
+  another block.", "A door needs a block under it and room above.", "You are standing in the way.", "That would shut you in." (first
+  worded "Opening it would ...", but it fires on closing, the usual case). The same hint stays quiet for 240 ticks, one toast, since the
+  toast queue shows every line for 4 s; a different reason shows at once; the land hints are unchanged. `NoteRefusal` was not used (it
+  feeds the inventory panel). NoBlock and NoItem get no hint: live input sends a place only for a held placeable item on a block hit,
+  and nothing for air. Tests `BuildRefusalHintTests` (10). Gate (merge `ddaa8f45`, after the main merge): 14,939 passed, 9 skipped;
+  timing 24; no flaky. Spot-check: the out-of-reach door shows "Too far away. Move closer." in the new font. Scripted-run notes: `--give`
+  gives one item per flag; `--walk-to` takes whole numbers; `--teleport` cannot put the player inside a door's cell (`--walk-to` can).
+- **K14, the inventory at 800 x 600 and 150 percent (2026-12-01, QA-2026-11-30-ui-2 and ui-3).** Causes: I10b's `BagLabelFitter`
+  accepted the three letters that tell the bag's names apart, so at 36 px slots it never tried a smaller font; the tight layout
+  (533 x 400 canvas) had no label column, cut headings to three letters and fell back to hints without the button keys. Fixes:
+  `BagLabelFitter` wants five letters and takes the smaller step that shows the most; the tight layout gets a 34 px label column (doll
+  cell 28 px, pitch 30; none when a shape does not fit); `HeadingText.Fit` returns the whole noun at the smallest step that holds it, else
+  a prefix ending in `…`; `HintsText` keeps `bars: sort   bin: trash` from the long hint line (no locale edit). The first round drew
+  bare prefixes (`cabez`, `armad`); the orchestrator sent it back, since a learner could take a cut prefix for a Spanish word: every cut
+  now ends in the mark, and a `HeadingTextTests` theory holds the rule. Still needed with D-game-39's font (Lexend), checked after the
+  main merge. Gate (merge `93e20cbe`): 14,951 passed, 9 skipped; timing 24; no flaky. Spot-check at 800 x 600 and 150 percent: `trampi…`,
+  `portón`, `escal…`, `madera`, `puerta`; row labels `cabez…`, `cuerpo`, `pierna`, `pie`; headings `arma…`, `apari…`; the footer with
+  both button keys. Not ideal: at the compact sizes `madera` draws a step smaller than its neighbours.
+- **J01, craft anything (2026-12-01, on `feature/craft-anything`; D-game-40).** The Craft anything cheat (Gameplay, Cheats) and its screen on G: a search box, a grid of every catalogue item, a JEI-style pane with the item's labels and recipes; click gives one, Shift+click a stack, through `VoxelCommand.Give`, refused while the cheat is off. Gate (merge `0da6c286`): 14,587 passed, 23 timing tests, no flaky test. Spot-check: `--craft-anything-open gorro` at 1280 x 720 and 125 percent finds 1 of 37 items; the agent's pictures at 1920 x 1080 and 800 x 600 (100 and 150 percent, three fonts) show no overlap. Found in verification: the give first raised `ItemPickedUp`, whose session handler teaches the word on a first pickup (a word card, the word heard and read), against D-game-40 item 4; fixed with a distinct `ItemGiven` event the session logs as a pickup but never learns from (test in `CraftAnythingGiveTests`). The agent's choice, accepted: G closes only while the box is empty and Shift+G types a g, so queries starting with g (`gorro`) work. Gives still advance objectives that count pickups or held goods (accepted for a cheat). The key is on the menu's Controls page, not in the in-game controls help (`game/controls.json`, left alone). Lesson: a cheat that reuses a gameplay event inherits that event's learning side effects; check the session's handler of any event a test aid raises.
+- **The fourth main merge into `feature/building` (2026-12-01).** The owner: "merge from main again and fix any issues". Main `5cf51fc8`
+  (PR #86, J01 craft anything, D-game-40). Both sides had added enum values at the same numbers: main's `ItemGiven = 25` and `Give = 12`
+  were kept and building's `PieceToggled`, `ToggleRefused`, `BuildRefused` and `Toggle` moved to 26, 27, 28 and 13 (no save or replay
+  stores them as numbers). A bug in the merge: the Haiku agent's resolution left `docs/game/findings.md` (3,467 lines) and
+  `docs/handovers/README.md` EMPTY and its report did not say so; the orchestrator saw 3,598 deletions against main's 22, re-merged both
+  files from base, ours and theirs with `git merge-file`, kept both sides, and committed `68bd38f4` before the gate. Lesson: before gating
+  a merge, compare its deletions file by file with the merged branch's own. Gated (merge `2c4dcb91`): 15,072 passed, 9 skipped; timing
+  24; no flaky. Spot-check: a door placed and opened, an out-of-reach door refused with its hint on screen.
+- **K15, wood places as a log and planks are crafted (2026-12-01, D-game-36 item 7).** `madera` (item `wood`, id 0) places
+  `BlockId.OakLog` with the aimed face's axis and comes back as `madera`; a new item `planks` (id 131, noun `tabla`, a UI-only icon cell)
+  places `BlockId.Planks` and comes back as planks; 4 `tabla` from 1 `madera` by hand; the stairs, slab, fence, gate, door, trapdoor and
+  `mesa` cost `tabla` at the old counts; torch, shield and axe repair keep `madera`. Removed: the `oak-log` item (id 123 left unused), the
+  `tronco` recipe; the `tronco` noun stays to name the log block in the book and the target line; the `IconOakLog` atlas cell stays (an
+  atlas test wants every world cell painted; retiring it is an atlas reorder). `tabla` joined the A1 list, the grammar strings and the
+  word cards (rendered `card.tabla`). Gate (merge `d01d46bd`): 15,070 passed, 9 skipped; timing 24; no flaky. Spot-check: two `madera`
+  given, one placed (`oak-log`, state 1), `--craft tabla` gave four, a plank placed, `--craft tronco` refused ("no item called
+  'tronco'"); the agent built the K08 hut with the new mapping (39 pieces) and stairs from `tabla` at a placed table. Not shot: J01's
+  craft-anything screen with the new item (its tests pass).

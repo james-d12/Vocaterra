@@ -603,6 +603,7 @@ public sealed class FarView
     // The tiles whose sections the store changed (real chunks came in): a tile that is wanted is made again, one that is not is dropped.
     private void Invalidate(Action<FarTile> dispose)
     {
+        ForgetUnwantedDirty(dispose);
         while (_store.Changed.TryDequeue(out var section))
         {
             var key = new FarTileKey(section.Level, section.X, section.Z);
@@ -628,6 +629,36 @@ public sealed class FarView
                 _ = _tiles.Remove(key);
             }
         }
+    }
+
+    // K11: a stand-in that was changed while it was being made leaves the wanted set the moment it is built (Collect), and Request only asks for leaves, so its dirty mark would never be served and Stale would stay above zero for ever (a settle
+    // waited its whole limit, a save with a placed block never reached its first frame). A dirty tile that is not wanted any more is dropped like any unwanted changed tile: it is made again from the new sections when a leaf waits for it.
+    private void ForgetUnwantedDirty(Action<FarTile> dispose)
+    {
+        if (_dirty.Count == 0)
+        {
+            return;
+        }
+
+        _idle.Clear();
+        foreach (var key in _dirty)
+        {
+            if (!_wanted.Contains(key) && !_building.Contains(key))
+            {
+                _idle.Add(key);
+            }
+        }
+
+        foreach (var key in _idle)
+        {
+            _ = _dirty.Remove(key);
+            if (_tiles.Remove(key, out var tile))
+            {
+                dispose(tile);
+            }
+        }
+
+        _idle.Clear();
     }
 
     // Takes the tiles the workers finished into the cache.

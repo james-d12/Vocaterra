@@ -414,6 +414,42 @@ public enum BlockCell
 
     /// <summary>The icon of a tan sack (the item, I08b). Placed last, so no other cell moves.</summary>
     IconSack,
+
+    /// <summary>The icon of an oak log on its side (the item, K05); no item names it since K15 (the log item is gone), kept so no other cell moves.</summary>
+    IconOakLog,
+
+    /// <summary>The icon of oak stairs (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakStairs,
+
+    /// <summary>The icon of an oak slab (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakSlab,
+
+    /// <summary>The icon of an oak fence (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakFence,
+
+    /// <summary>The icon of an oak fence gate (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakFenceGate,
+
+    /// <summary>The icon of an oak door (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakDoor,
+
+    /// <summary>The icon of an oak trapdoor (the item, K05). Placed last, so no other cell moves.</summary>
+    IconOakTrapdoor,
+
+    /// <summary>The lower half of an oak door (K04): planks in a frame, a panel and the handle. A world cell: placed last so no cell moves, and not interface-only (<see cref="IsUiOnly"/>).</summary>
+    OakDoorLower,
+
+    /// <summary>The upper half of an oak door (K04): planks in a frame, a small window and a panel.</summary>
+    OakDoorUpper,
+
+    /// <summary>An oak trapdoor (K04): planks in a frame with a ring handle.</summary>
+    OakTrapdoor,
+
+    /// <summary>The icon of a table (the item, K09). Placed last, so no other cell moves; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconTable,
+
+    /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconPlanks,
 }
 
 /// <summary>
@@ -430,7 +466,7 @@ public static class BlockAtlasLayout
     public const int Columns = 8;
 
     /// <summary>The rows of colour cells, at the top of the atlas.</summary>
-    public const int ColourRows = 17; // I08a: 17 rows (136 cells), for the ten gear icons and the thirteen of I08b (which fit); B11b: 15 rows, so basalt fits (113 cells); B10 had 14 rows for the nine underground blocks; Y03 had 13 rows for the bed and the bedroll (97 cells)
+    public const int ColourRows = 19; // K04 and K05: 19 rows (152 cells) for the oak door's two halves and the trapdoor (K04) and the seven oak pieces' icons (K05); 18 rows (144 cells) before, 17 (136) after I08a, for the ten gear icons and the thirteen of I08b; B11b: 15 rows, so basalt fits (113 cells); B10 had 14 rows for the nine underground blocks; Y03 had 13 rows for the bed and the bedroll (97 cells)
 
     /// <summary>The rows of the atlas: the colour cells, then their grey copies.</summary>
     public const int Rows = 2 * ColourRows;
@@ -494,6 +530,10 @@ public static class BlockAtlasLayout
             BlockId.Lantern => BlockCell.Lantern,
             BlockId.Crate => up || down ? BlockCell.CrateTop : BlockCell.CrateSide,
             BlockId.Counter => up ? BlockCell.Planks : BlockCell.CrateSide,
+            BlockId.OakLog => up || down ? BlockCell.TrunkEnd : BlockCell.TrunkSide, // the upright log; the mesher turns it to its axis (K04, ChunkMesher.LogCell)
+            BlockId.OakDoor => BlockCell.OakDoorLower, // the mesher picks the upper half by the state (K04)
+            BlockId.OakTrapdoor => BlockCell.OakTrapdoor,
+            BlockId.OakStairs or BlockId.OakSlab or BlockId.OakFence or BlockId.OakFenceGate => BlockCell.Planks,
             BlockId.Slate => BlockCell.Slate,
             BlockId.Granite => BlockCell.Granite,
             BlockId.Limestone => BlockCell.Limestone,
@@ -539,7 +579,11 @@ public static class BlockAtlasLayout
     /// </summary>
     /// <param name="column">The cell's column.</param>
     /// <param name="row">The cell's row within the colour block (a grey copy's row minus <see cref="ColourRows"/>).</param>
-    public static bool IsUiOnly(int column, int row) => (row * Columns) + column >= (int)BlockCell.IconBowl;
+    public static bool IsUiOnly(int column, int row)
+    {
+        var index = (row * Columns) + column;
+        return index >= (int)BlockCell.IconBowl && index is < (int)BlockCell.OakDoorLower or > (int)BlockCell.OakTrapdoor; // K04: the oak door and trapdoor cells come last but are world cells (K09: the table icon comes after them and is interface-only)
+    }
 
     // The art by icon key (I01): the keys of game/items.json and of the station fixtures (W07). An item's `icon` names one; a key with no art draws the fallback tile.
     private static readonly Dictionary<string, BlockCell> IconCells = new(StringComparer.Ordinal)
@@ -581,6 +625,14 @@ public static class BlockAtlasLayout
         ["lantern"] = BlockCell.IconLantern,
         ["backpack"] = BlockCell.IconBackpack,
         ["sack"] = BlockCell.IconSack,
+        ["planks"] = BlockCell.IconPlanks,
+        ["oak-stairs"] = BlockCell.IconOakStairs,
+        ["oak-slab"] = BlockCell.IconOakSlab,
+        ["oak-fence"] = BlockCell.IconOakFence,
+        ["oak-fence-gate"] = BlockCell.IconOakFenceGate,
+        ["oak-door"] = BlockCell.IconOakDoor,
+        ["oak-trapdoor"] = BlockCell.IconOakTrapdoor,
+        ["table"] = BlockCell.IconTable,
         ["bowl"] = BlockCell.IconBowl,
         ["spoon"] = BlockCell.IconSpoon,
         ["oven"] = BlockCell.IconOven,

@@ -10,7 +10,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-2 | Licence of this repository | superseded by D-game-20 (was MIT, owner, 2026-10-21) | nothing |
 | D-game-3 | Continuous integration | active since 2026-10-31 (`.github/workflows/ci.yml`: build, test, offline grammar replay and the live LanguageTool job, on pushes to `main`, pull requests and manual runs); reopened by the owner on 2026-10-23; SonarCloud and models in CI are not built | nothing |
 | D-game-4 | Whether `content/game-v1` tracks the core's sample bundle or diverges from it | superseded (owner, 2026-10-23, R02): there is one bundle; the core's sample is deleted and the core runs on `content/game-v1` | nothing |
-| D-game-5 | Art, font and sound sources while D-game-2 is open | decided: CC0 only (owner, 2026-10-21) | nothing |
+| D-game-5 | Art, font and sound sources while D-game-2 is open | decided: CC0 only (owner, 2026-10-21); amended by D-game-39 (owner, 2026-11-30): a font may also be SIL OFL 1.1 | nothing |
 | D-game-7 | One repository for the game and the core | done (owner, 2026-10-21): `nlp/` and `game/` as sibling folders of `james-d12/Vocaterra`, project references, one orchestrator and one gate | nothing |
 | D-game-6 | When a noun counts as known (drawn in colour), and what typed input earns | decided (owner, 2026-10-21); amended the same day: spaced uses with growing gaps, the guide prompts due words; amended again for the prototype brief: the world in full colour, the grey atlas behind `--greyscale` | nothing |
 | D-game-8 | The prototype brief adopted | decided (owner, 2026-10-21): 3D voxel, first person, MonoGame; the 2D slice parked (tag `2d-slice-p7`, removed at S4); Latin American neutral Spanish; nothing gated behind language or voice | nothing |
@@ -37,8 +37,11 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-32 | The inn, bought land and the campsite (the Y series, `docs/game/settlement-plan.md` section 8) | decided (owner, 2026-11-10): the first slice built now on `feature/settlement`, in a new worktree from `main`; the inn's bed free once the innkeeper has given the room; placing refused in the village and on the roads, the camp kit and taking planks back only on owned land; saves break (version 8); amends D-game-15, D-game-24, D-game-25 and the village plan's principle 1, and takes W22's first lot and W23's stake out of the hold | nothing |
 | D-game-34 | A tall procedural world round hand-crafted regions (the B series, `docs/game/biomes-plan.md`) | decided (owner, 2026-11-15): an endless, streamed world, y −64 to 320, generated outside authored regions (biomes, great ranges, rivers, lakes and sea above; rock layers, caves, lava and iron, tin and copper ores below); the valley the first region, opened by a pass to the east; amends the prototype brief's LEAVE FOR LATER line, D-game-22's inward growth and the adaptation design's decision 15; takes over the settlement plan's phase 7; saves break (version 9); the pass opens once every lesson listed in `world.json` (all of today's) is complete, or at once with a cheat setting, and until then a rockfall closes it and the valley's edge stays a wall; no lesson uses the new land; nothing new can be gathered (no digging, no ore items or nouns); lava blocks the body and does no harm | nothing |
 | D-game-35 | Inventory and equipment (the I series, `docs/game/inventory-plan.md`) | decided (owner, 2026-11-15; building started the same day with I00; I01 waits for the owner's word): items move to data first (W12 taken over); a bag of the hotbar and 20 slots, a backpack slot whose bag (`el saco` 10, `la mochila` 20) adds slots; clothing, armour and cosmetic layers on head, body, legs and feet, three accessories and an off-hand; armour gives a rating for combat to come and reduces nothing yet; clothing's warmth against a temperature from the day, the weather and shelter, cold slows and never harms; every gear item craftable and buyable; gear drawn on the avatar; durability for gear and tools (W13 taken over); sort and trash; gear nouns above A2 join the world words; saves break; amends D-game-23 (c) | I00 to I10 |
+| D-game-36 | Building: the oak set and shaped blocks (the K series, `docs/game/building-plan.md`) | decided (owner, 2026-11-27): the oak building set (log, planks, stairs, slab, fence, gate, door, trapdoor) crafted from `madera` at the `mesa`; half-block steps; a per-cell state byte; land rules in the valley only, the procedural area free to build | nothing; amended 2026-12-01: placed madera is a log, planks crafted by hand four per madera and used by the building recipes (item 7, K15) |
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-38 | Lessons that build on each other, and the player's name (the Z series, `docs/game/curriculum-plan.md`) | decided (owner, 2026-11-30): the lessons are rebuilt round a small spine of useful phrases, verbs and nouns that build up and come back throughout, after Paul Noble's courses; the first lesson teaches core Spanish, «me llamo» among it; the player picks a name at the start; amends D-game-15, D-game-25 item 1 (the introduction's content), D-game-37 item 1 (the New game page gains the name) and village-plan 3.5 for the lessons it rewrites | Z01 to Z07 |
+| D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
+| D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -92,6 +95,9 @@ What G2 measured: copying was conflict-free, but each re-sync needed rewording (
 **Owner, 2026-10-21.** While D-game-2 is open, every art, font and sound file committed to this repository is CC0 (for example the Kenney
 packs and CC0 OpenGameArt sets); placeholders drawn in code come first. Each file is recorded in `assets/ATTRIBUTION.md` with its source URL
 and licence. Research section 8 lists the candidates.
+
+**Amended (owner, 2026-11-30; D-game-39).** A font may also be under the SIL Open Font License 1.1, committed unmodified with its `OFL.txt`
+beside it. Art and sound stay CC0 only.
 
 ## D-game-6: when a noun is known (decided)
 
@@ -1090,6 +1096,36 @@ W13 move to this series, and W26 keeps only the tailor and its voice trial.
 11. **(b) The small bag:** "el saco". The small bag (10 slots) is `el saco`; the large one stays `la mochila` (20). «La bolsa» keeps
     naming the whole inventory («Tu bolsa está llena»).
 
+## D-game-36: building, the oak set and shaped blocks (decided, 2026-11-27)
+
+*Numbered D-game-36 because D-game-33 is reserved on `feature/talk-sets` and `main` holds D-game-35.*
+
+The owner, 2026-11-27: "Can you work on adding a building system to the game? we need basics so player can place blocks, lets introduce
+an oak wood complete item set, so stairs, slabs, planks, etc. like minecraft." The plan is [the building plan](building-plan.md) (the K
+series, on `feature/building`). The owner's answers, the same day:
+
+1. **The building set:** oak log (placed along the clicked face's axis), planks, stairs, slab (double when two meet), a fence that joins
+   its neighbours, a fence gate, a door two blocks tall and a trapdoor, the last three opening. Not now: bark-all-round or stripped wood,
+   buttons, pressure plates, signs.
+2. **Crafted from `madera` at the `mesa`.** Trees still drop `madera`, which still places as planks; nothing that names `madera` changes.
+3. **Half-block steps:** a grounded walk climbs a slab or a stair step without a jump; a full block still steps up as today.
+4. **"Building restrictions apply within the valley, but the procedural area is free build":** the land rules (Y09, D-game-32 (c)) stay
+   as they are in the valley and refuse nothing outside it.
+5. **Following from 1 to 3 (the orchestrator's design, the plan's section 3):** a cell gains an optional state byte (facing, half, axis,
+   open), stored like water; shapes are lists of boxes shared by collision, the ray and the mesher; the save takes its next version at
+   K01's merge and refuses older saves (the standing rule).
+6. **A table the player can make (owner, 2026-11-28: "we need a table for a lot of recipes but we currently cant make one? ... we should
+   add that in pls"):** 49 of the 50 recipes need the `mesa`, and the only one is the scene's workbench at Luna's camp, so building in the
+   procedural area meant walking back. A `mesa` item, crafted by hand from `madera`, places a `Table` block; any table in reach is a
+   workbench (crafting already reads the block). The orchestrator's terms (K09): four `madera` by hand, as Minecraft's crafting table;
+   placed and taken back under the oak pieces' land rules; the scene's own tables never come back.
+7. **Wood places as a log; planks are crafted (owner, 2026-12-01; amends 1 and 2):** "what is stupid is wood becomes a plank when you
+   place it, and you have to 'craft' a trunk ... We should be able to craft planks, and the current trunk model should be what a regular
+   madera wood model is when placed. planks are 4x per wood." Placed `madera` puts down the oak log block and comes back as `madera`; the
+   separate log item (`tronco`) and its recipe go. Planks become an item (`tabla`) made by hand, four from one `madera`. Answers the same
+   day: the stairs, slab, fence, gate, door, trapdoor and the `mesa` cost planks with today's counts, as in Minecraft; the torch, the
+   shield and the axe's repair keep costing `madera`. Milestone K15.
+
 ## Already decided
 
 - **The core by project reference** (D-game-7; until 2026-10-21 "packages only" from a submodule's local feed). The game never copies core
@@ -1140,6 +1176,58 @@ goes with it. D-game-37 item 1: the New game page gains the name. Village-plan 3
 holds for a lesson this series rewrites.
 
 The orchestrator's choices within it (the owner may overrule them): the spine and the per-lesson budgets of the plan's 3.1 and 3.2; the
-name required, kept per world in the save (version 13, no migration) and any name credited in the lesson; the lesson ids `first-words`
+name required, kept per world in the save (version 13, no migration; 14 since `feature/lessons` took in `main` on 2026-12-01, where K01 had taken 13) and any name credited in the lesson; the lesson ids `first-words`
 and `first-class` kept; «Mucho gusto» heard in lesson 1 and said from lesson 4; the phase 2 order of the plan's 3.7, which moves the
 past to lesson 10 and folds `ayer-y-manana` into other lessons. Plan: `docs/game/curriculum-plan.md`, milestones Z01 to Z07.
+## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
+
+*Numbered D-game-39 because `feature/lessons` holds D-game-38.*
+
+**The ask.** "Can we use a different font entirely that is much more readable. The current font is too angled and blurry, it does match the
+theme of the game. However it sacrifices readability." Pixel Operator (D-game-5's CC0 pick, 2026-10-21) is a 16 px bitmap-style face. Most
+of the blur came from how it was drawn: the 2D layers are laid out on a canvas and magnified to the window by the text scale (X08; 150 percent
+by default), and a glyph rasterised at 16 px and then magnified by 1.25 or 1.5 under point sampling comes out uneven.
+
+**What was offered.** Five faces drawn in the game (the settings page at 2000 x 1125 and 125 percent, the first lesson's dialogue, and a Spanish
+sample): Aileron (CC0), Atkinson Hyperlegible, Nunito, Lexend and Comic Neue (all SIL OFL 1.1). Comic Sans was asked about and cannot ship
+(Microsoft's licence does not allow bundling it); Comic Neue is its OFL look-alike.
+
+**Owner, 2026-11-30.** "I like lexend. But lets allow an option to change the font from pixel operator, lexend and atkinson. By default use
+lexend". Then: "can you also change default settings? grass is 100, fov is 85."
+
+1. **The Font row** (`SettingId.Font`) on the Interface tab, under Font size: Lexend (the default), Atkinson Hyperlegible or Pixel Operator.
+   It takes effect at once, is kept in the settings file (`font`, left out at the default) and has a launch option (`--font lexend|atkinson|pixel`).
+2. **Sharp text at every text size.** A smooth face is rasterised at the window's density (FontStashSharp's `FontResolutionFactor` set to the
+   text scale, snapped to quarter steps), so each texel of a glyph lands on one window pixel; sizes and measurements stay in canvas pixels, so
+   no layout moves. Pixel Operator keeps its one 16 px raster, magnified with the canvas as before.
+3. **D-game-5 amended:** a font may be SIL OFL 1.1 (Lexend and Atkinson Hyperlegible are), committed unmodified with its `OFL.txt` beside it
+   and listed in `assets/ATTRIBUTION.md`. Art and sound stay CC0 only.
+4. **The settings page's sections** (asked the same day: "shaders and effects is a sub section, but its not obvious and is weirdly indented"):
+   a section's heading inside a tab is drawn in gold at the labels' left edge, set low in its row, with a faint rule to the row's right edge;
+   the headings and subheadings of a tab share that one look ("Needs a restart" included).
+5. **New defaults:** the grass at 100 percent (60 before) and the field of view at 85 degrees (70 before). A settings file that left either
+   at its old default carries no field for it, so it now reads the new default.
+
+The layout tests measure their text in the widest of the three faces (`TestFonts`), and the font tests hold each face to every character
+the shipped strings use.
+
+## D-game-40: craft anything, a creative-mode item browser (decided, 2026-11-30)
+
+*Numbered D-game-40 because `main` holds D-game-39 and `feature/lessons` D-game-38.*
+
+**The ask.** "Adding to the cheat menu a 'craft anything' like minecraft creative. What we are looking for is a new user interface like JEI
+from minecraft mods that allows you to search for any item and craft it."
+
+**Owner, 2026-11-30.** Offered a JEI-style grid docked beside the inventory and crafting panels, or a screen of its own with its own key; the
+owner chose **its own screen, its own key**.
+
+1. **The cheat.** A Craft anything toggle in the Gameplay tab's Cheats section, after Break all; off by default, kept in the global settings
+   file like the other cheats. The simulation refuses a give while it is off.
+2. **The screen.** Opened and closed with G (free on every branch on 2026-11-30) while the cheat is on, never over another panel. A search box
+   takes the typing; the grid shows every item of the catalogue (`game/items.json`, so items added later appear by themselves), filtered by the
+   query (case and accents ignored) against the Spanish noun, the English word and the item's key. Hovering an item shows, like JEI, its
+   labels and the recipes that make it (ingredients, counts, station) or that it has none.
+3. **The give.** A click gives one, Shift and a click a full stack, free: no ingredients, no station. It is a simulation command in the tick's
+   stream, like a craft, so a run stays deterministic; what does not fit is not given.
+4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
+

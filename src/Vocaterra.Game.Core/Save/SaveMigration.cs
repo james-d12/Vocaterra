@@ -88,7 +88,7 @@ public static class SaveMigration
     /// <param name="report">Collects what was applied and skipped.</param>
     internal static void ApplyWorld(VoxelGrid grid, IReadOnlyList<ChunkEdit> edits, Collector report)
     {
-        var pending = new List<(int X, int Y, int Z, BlockId Block)>();
+        var pending = new List<(int X, int Y, int Z, BlockId Block, byte State)>();
         var skipped = new List<string>();
         foreach (var edit in edits)
         {
@@ -99,6 +99,7 @@ public static class SaveMigration
                 continue;
             }
 
+            var states = StatesOf(edit);
             var position = 0;
             foreach (var run in edit.Runs)
             {
@@ -109,14 +110,14 @@ public static class SaveMigration
                     var y = corner.Y + (position >> (2 * VoxelChunk.Shift));
                     if (Enum.IsDefined(run.Block) && grid.InBounds(x, y, z) && grid.GetBlock(x, y, z) != run.Block)
                     {
-                        pending.Add((x, y, z, run.Block));
+                        pending.Add((x, y, z, run.Block, states?[position] ?? 0));
                     }
                 }
             }
         }
 
         var applied = 0;
-        var placed = new List<(int X, int Y, int Z, BlockId Block)>();
+        var placed = new List<(int X, int Y, int Z, BlockId Block, byte State)>();
         foreach (var cell in pending)
         {
             var now = grid.GetBlock(cell.X, cell.Y, cell.Z);
@@ -145,7 +146,7 @@ public static class SaveMigration
                 var cell = placed[i];
                 if (HasNeighbour(grid, cell.X, cell.Y, cell.Z))
                 {
-                    VoxelGridDiff.SetCell(grid, cell.X, cell.Y, cell.Z, cell.Block);
+                    VoxelGridDiff.SetCell(grid, cell.X, cell.Y, cell.Z, cell.Block, cell.State);
                     placed.RemoveAt(i);
                     applied++;
                     progress = true;
@@ -169,7 +170,33 @@ public static class SaveMigration
         return definition.Gatherable && definition.BecomesWhenGathered == saved;
     }
 
-    private static bool IsPlaceable(BlockId block) => block is BlockId.Planks or BlockId.Torch;
+    // The blocks a player places (K06 adds the oak pieces), so a built house of a save made from another bundle comes back with its states.
+    private static bool IsPlaceable(BlockId block) => block is BlockId.Planks or BlockId.Torch or BlockId.Table || BlockDefinition.IsOakPiece(block);
+
+    // The state of each cell of a chunk edit (null when it has none); a state the block may not hold reads as 0, as the shapes read it.
+    private static byte[]? StatesOf(ChunkEdit edit)
+    {
+        if (edit.States is not { Count: > 0 } runs)
+        {
+            return null;
+        }
+
+        var states = new byte[VoxelChunk.Volume];
+        foreach (var run in runs)
+        {
+            if (run.State is < 1 or > byte.MaxValue)
+            {
+                continue;
+            }
+
+            for (var i = Math.Max(0, run.Start); i < Math.Min(VoxelChunk.Volume, run.Start + run.Length); i++)
+            {
+                states[i] = (byte)run.State;
+            }
+        }
+
+        return states;
+    }
 
     private static bool IsEmptyOrDecor(BlockId id) => id == BlockId.Air || BlockDefinition.IsDecor(id);
 

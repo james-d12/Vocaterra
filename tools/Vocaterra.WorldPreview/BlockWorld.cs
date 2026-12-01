@@ -95,6 +95,9 @@ internal sealed class BlockWorld
 /// <summary>The colour of each block in the underground pictures: by the block's own name in the game's table (a tool's palette, not a rule of the world), a hue from the id for a block it has no colour for.</summary>
 internal static class BlockColours
 {
+    /// <summary>The planks colour: the oak pieces other than the log are cut from it (K08).</summary>
+    private static readonly Rgb PlanksColour = new(196, 150, 90);
+
     private static readonly Dictionary<string, Rgb> ByName = new(StringComparer.Ordinal)
     {
         ["stone"] = new Rgb(128, 128, 132),
@@ -118,6 +121,14 @@ internal static class BlockColours
         ["trunk"] = new Rgb(98, 70, 40),
         ["leaves"] = new Rgb(44, 112, 50),
         ["path"] = new Rgb(170, 146, 100),
+        ["planks"] = PlanksColour,
+        ["oak-log"] = new Rgb(102, 68, 38),
+        ["oak-stairs"] = PlanksColour,
+        ["oak-slab"] = PlanksColour,
+        ["oak-fence"] = PlanksColour,
+        ["oak-fence-gate"] = PlanksColour,
+        ["oak-door"] = PlanksColour,
+        ["oak-trapdoor"] = PlanksColour,
     };
 
     /// <summary>The colour of a block; air is the picture's own background (the sky or an open cave).</summary>

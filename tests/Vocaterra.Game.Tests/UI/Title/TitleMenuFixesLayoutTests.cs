@@ -3,7 +3,7 @@ using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Title;
-using Vocaterra.Game.Graphics;
+using Vocaterra.Game.Tests.TestSupport;
 using Vocaterra.Game.UI.Common;
 using Vocaterra.Game.UI.Title;
 
@@ -20,11 +20,8 @@ public sealed class TitleMenuFixesLayoutTests
 
     private static readonly Lazy<LocaleText> English = new(() => TestGame.Data.Locale);
 
-    private static readonly Lazy<Func<string, float>> Measure = new(() =>
-    {
-        var font = new FontProvider(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf")).Get(FontProvider.NativeSize);
-        return text => DrawHelpers.Width(font, text);
-    });
+    // The widest of the three typefaces the Font setting offers.
+    private static readonly Lazy<Func<string, float>> Measure = new(static () => static text => TestFonts.Widest(FontProvider.NativeSize, text));
 
     /// <summary>Every window size and scale.</summary>
     public static TheoryData<int, int, int> Cases

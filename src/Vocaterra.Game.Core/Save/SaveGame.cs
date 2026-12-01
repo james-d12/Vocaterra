@@ -59,15 +59,15 @@ public static class SaveGame
     public const string UnreadableMessage = "This save cannot be read: the file is damaged or is not a Vocaterra save.";
 
     /// <summary>
-    /// The format version this code writes. Version 13 (Z02) adds the player's <c>playerName</c> (<see cref="Worlds.PlayerNames"/>), which fills <c>{player}</c> in the lessons' text; a save of version 12 is refused like any older one. Version 12 (Q01 and Q02) drops the player's <c>settings</c> from the save (they live in the one global settings file, <see cref="SettingsFile"/>) and adds the optional <c>terrain</c>, the world's terrain options by id and value (left out at the defaults); a save of version 11 is refused like any older one. Version 11 (I07) adds the optional <c>wear</c> of an inventory slot and of a worn item (left out at 0). Version 10 (I03b) stores the inventory's active slots only (the base and the worn bag's capacity; 30 with no bag) and adds the optional <c>worn</c> entry, the worn items by group id, slot
-    /// name and item name, and, with 13, is the oldest this code reads: the game is unreleased, so a save of an older version is refused and none is migrated. (Version 9, B05, keyed the world edits by chunk coordinates
+    /// The format version this code writes. Version 14 (Z02, numbered 14 when <c>feature/lessons</c> took in main, whose K01 had taken 13) adds the player's <c>playerName</c> (<see cref="Worlds.PlayerNames"/>), which fills <c>{player}</c> in the lessons' text; a save of version 13 is refused like any older one. Version 13 (K01) adds the optional <c>states</c> runs of a chunk edit (<see cref="StateRun"/>: the per-cell state byte, left out for a chunk with none); a save of version 12 is refused like any older one. Version 12 (Q01 and Q02) drops the player's <c>settings</c> from the save (they live in the one global settings file, <see cref="SettingsFile"/>) and adds the optional <c>terrain</c>, the world's terrain options by id and value (left out at the defaults); a save of version 11 is refused like any older one. Version 11 (I07) adds the optional <c>wear</c> of an inventory slot and of a worn item (left out at 0). Version 10 (I03b) stores the inventory's active slots only (the base and the worn bag's capacity; 30 with no bag) and adds the optional <c>worn</c> entry, the worn items by group id, slot
+    /// name and item name, and, with 14, is the oldest this code reads: the game is unreleased, so a save of an older version is refused and none is migrated. (Version 9, B05, keyed the world edits by chunk coordinates
     /// (<see cref="ChunkEdit"/>: X, Y, Z, Y may be negative) instead of the dense chunk index, dropped <c>world</c> (the chunk counts) and checks the world's state digest (<see cref="WorldStateDigest"/>, the changed chunks only);
     /// I01 stored an inventory slot's item by its name in place of the code's enum name; version 8, Y02, added the optional <c>sleep</c> entry of <c>systems</c>.)
     /// </summary>
-    public const int CurrentVersion = 13;
+    public const int CurrentVersion = 14;
 
-    /// <summary>The oldest format version this code reads: 13. The game is unreleased, so a save of an older version is refused and none is migrated (Q01, Q02, Y02, B05, I01, I03b).</summary>
-    public const int OldestReadableVersion = 13;
+    /// <summary>The oldest format version this code reads: 14. The game is unreleased, so a save of an older version is refused and none is migrated (Z02, K01, Q01, Q02, Y02, B05, I01, I03b).</summary>
+    public const int OldestReadableVersion = 14;
 
     /// <summary>The terrain options of the world a save was made on (Q02), in this game's option table: the options to build the scene with before <see cref="Restore"/>.</summary>
     /// <param name="document">The save.</param>

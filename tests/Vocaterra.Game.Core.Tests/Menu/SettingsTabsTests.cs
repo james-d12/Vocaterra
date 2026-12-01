@@ -78,8 +78,8 @@ public sealed class SettingsTabsTests
         Assert.Equal(
             [nameof(SettingId.ViewDistance), nameof(SettingId.FarDistance), nameof(SettingId.FarDetail), nameof(SettingId.FarTrees), nameof(SettingId.FarTextures), nameof(SettingId.FarExact), nameof(SettingId.FarLight), nameof(SettingId.Workers)],
             Settings(SettingsTab.Distance));
-        Assert.Equal([nameof(SettingId.TextSize), nameof(SettingId.MouseSensitivity), nameof(SettingId.InvertY)], Settings(SettingsTab.Interface));
-        Assert.Equal([nameof(SettingId.NeedsRate), nameof(SettingId.RelaxedNeeds), nameof(SettingId.PassCheat), nameof(SettingId.Fly), nameof(SettingId.FlySpeed), nameof(SettingId.BreakAll)], Settings(SettingsTab.Gameplay));
+        Assert.Equal([nameof(SettingId.TextSize), nameof(SettingId.Font), nameof(SettingId.MouseSensitivity), nameof(SettingId.InvertY)], Settings(SettingsTab.Interface)); // the Font row under Font size (D-game-39)
+        Assert.Equal([nameof(SettingId.NeedsRate), nameof(SettingId.RelaxedNeeds), nameof(SettingId.PassCheat), nameof(SettingId.Fly), nameof(SettingId.FlySpeed), nameof(SettingId.BreakAll), nameof(SettingId.CraftAnything)], Settings(SettingsTab.Gameplay)); // Craft anything right after Break all (J01)
     }
 
     [Fact]

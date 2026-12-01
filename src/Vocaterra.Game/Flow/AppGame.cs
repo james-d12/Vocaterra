@@ -57,6 +57,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private SpriteBatch? _spriteBatch;
     private Texture2D? _pixel;
     private FontProvider? _fonts;
+    private int _titleFont; // the title's settings' typeface, kept for LoadContent, which makes the fonts after the first title
     private VoxelGame? _world;
     private TitleChoice? _pending;
     private Phase _phase;
@@ -166,7 +167,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData([Color.White]);
-        _fonts = new FontProvider(AssetPaths.Font);
+        _fonts = FontProvider.ForGame(_titleFont);
         _devices.Start();
         if (_initial is { } initial)
         {
@@ -316,6 +317,15 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         var title = new TitleScreen(_store, metrics, menu, _randomSeed, number => _ui.Ui("titleDefaultName", ("n", number.ToString(CultureInfo.InvariantCulture))), _terrainOptions);
         title.Diagnostics = Console.Error.WriteLine; // the parser's words behind a refused save: the console, not the page (Q04)
         settings.Changed += id => ApplyTitleSetting(settings, canvas, id);
+        _titleFont = settings.Font;
+        _fonts?.Face = settings.Font;
+        settings.Changed += id =>
+        {
+            if (id == SettingId.Font && _fonts is not null)
+            {
+                _fonts.Face = settings.Font; // the typeface takes effect at once on the title too
+            }
+        };
         _persistence = _settingsPath is null ? null : new SettingsPersistence(_settingsPath, settings, static () => (long)MonotonicClock.Milliseconds(), Console.WriteLine);
         return (title, canvas, devices);
     }

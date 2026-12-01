@@ -33,6 +33,9 @@ public sealed record VoxelStep(VoxelStepKind Kind, double Yaw = 0, double Pitch 
     /// <summary>A step that places an item.</summary>
     public static VoxelStep Place(string item, int x, int y, int z) => new(VoxelStepKind.Place, X: x, Y: y, Z: z, Item: item);
 
+    /// <summary>A step that opens or closes an oak door, gate or trapdoor (K07).</summary>
+    public static VoxelStep Toggle(int x, int y, int z) => new(VoxelStepKind.Toggle, X: x, Y: y, Z: z);
+
     /// <summary>A step that selects a hotbar slot (1 to 10).</summary>
     public static VoxelStep Select(int slot) => new(VoxelStepKind.Select, Slot: slot);
 

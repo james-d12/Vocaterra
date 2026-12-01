@@ -220,7 +220,7 @@ public sealed class VoxelFrontendTests
 
         // Sent through the simulation, the placement works.
         sim.Step([VoxelCommand.Place(placement.Value.Item, placement.Value.At.X, placement.Value.At.Y, placement.Value.At.Z)]);
-        Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(placement.Value.At.X, placement.Value.At.Y, placement.Value.At.Z));
+        Assert.Equal(BlockId.OakLog, sim.Grid.GetBlock(placement.Value.At.X, placement.Value.At.Y, placement.Value.At.Z));
     }
 
     [Fact]
@@ -292,7 +292,7 @@ public sealed class VoxelFrontendTests
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(16, 11, 17));
         _ = sim.GrantItems(ItemId.Wood, 1);
         sim.Step([VoxelCommand.Place(ItemId.Wood, 16, 11, 17)]);
-        Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(16, 11, 17));
+        Assert.Equal(BlockId.OakLog, sim.Grid.GetBlock(16, 11, 17));
         var due = tracker.Due().Select(static c => (c.X, c.Y, c.Z)).ToList();
         Assert.Equal([(0, 0, 1), (1, 0, 1)], due);
         foreach (var coord in tracker.Due())
@@ -322,7 +322,7 @@ public sealed class VoxelFrontendTests
         Assert.Equal(BlockId.Leaves, sim.Grid.GetBlock(11, 15, 17)); // S14's oak has a crown three columns wide: its east edge on this layer
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(12, 15, 17)); // the cell beside the leaves, on the top layer of chunk (0, 0, 1)
         sim.Step([VoxelCommand.Place(ItemId.Wood, 12, 15, 17)]);
-        Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(12, 15, 17));
+        Assert.Equal(BlockId.OakLog, sim.Grid.GetBlock(12, 15, 17));
         var due = tracker.Due().Select(static c => (c.X, c.Y, c.Z)).ToList();
         Assert.Equal([(0, 0, 1), (0, 1, 1)], due); // the chunk above looks down across the edge
     }

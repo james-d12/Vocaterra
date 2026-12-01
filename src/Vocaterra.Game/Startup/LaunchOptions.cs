@@ -84,6 +84,7 @@ public sealed record LaunchOptions
         + "  --third-person          start in the behind-the-shoulder view (S15; F5 switches between it and first person)\n"
         + "  --dusk                  hold the day clock at the dusk hour (21): the low orange sun, the warm light and lanterns that glow at full strength (S15, E02)\n"
         + "  --time <hour>           hold the day clock at an hour from 0 to 24 (fractions allowed: 7.5 is half past seven) so the sky, the fog and the light show it: 0 midnight, 5 dawn, 13 noon, 21 dusk (E02)\n"
+        + "  --showcase building[@x,z] a developer's row of every oak piece in every state, written before the first frame on a flat floor, at the spawn's side or from the block column x,z (K04); never on by default\n"
         + "  --weather <id>          hold the weather at one of the loaded bundle's kinds (an id from game/weather.json; an unknown id is refused and the ids are listed) so the sky, the clouds, the fog and the light show it (E05)\n"
         + "  --temperature <n>       hold the temperature where the player stands at n degrees Celsius (negative and one decimal allowed, -5 or 12.5; more decimals round to the tenth): the feeling is that plus the\n"
         + "                          player's warmth, and the cold bands slow the walk, show the cold icon and say the line once (I06). F3 shows the temperature. Not saved\n"
@@ -142,6 +143,8 @@ public sealed record LaunchOptions
         + "  --book-detail <lines>  scroll the book's right page down by this many lines when it opens (a scripted run, X03)\n"
         + "  --inventory             open the inventory screen once the steps are done\n"
         + "  --crafting              open the crafting panel once the steps are done\n"
+        + "  --craft-anything-open [query]  open the Craft anything screen (J01, D-game-40) once the steps are done, with the search box holding the query if one is given (the next word, when it does not begin with --); the cheat must be on (the Gameplay tab, or craftAnythingCheat in the settings file), else the console says so and nothing opens\n"
+        + "  --craft-anything-hover <item>  with --craft-anything-open: the item the hover pane shows (a noun or an item key, like --give's), since a picture has no pointer\n"
         + "  --menu                  open the menu (Esc) once the steps are done\n"
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
@@ -195,7 +198,8 @@ public sealed record LaunchOptions
         + "  --underwater-blur <off|low|medium|high>  how much the view softens under water (H05; default low)\n"
         + "  --view-distance <blocks>     draw this far instead of the quality's distance (48 to 576 in steps of 16, the menu's Draw distance; or the settings file's; default Auto)\n"
         + "  --msaa <0|2|4|8>        the samples per pixel of the window's antialiasing, 0 for none (B22; default the quality's: 4 at medium and high; changing the quality in the menu takes effect for it at the next start)\n"
-        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 70, or the settings file's; the menu's Field of view)\n"
+        + "  --font <lexend|atkinson|pixel>  the interface's typeface: Lexend (the default or the settings file's), Atkinson Hyperlegible or Pixel Operator, the earlier pixel font (the Interface tab's Font row; saved)\n"
+        + "  --fov <degrees>         the vertical field of view, 60 to 110 in steps of 5 (default 85, or the settings file's; the menu's Field of view)\n"
         + "  --mouse-sensitivity <percent>  the mouse sensitivity, 25 to 300 in steps of 5 (default 100, or the settings file's; the menu's Mouse sensitivity)\n"
         + "  --invert-y on|off       moving the mouse up looks down (default off, or the settings file's; the menu's Invert mouse Y)\n"
         + "  --pour <x,y,z>          put a water source in this cell, which then flows (a debug step for screenshots, H06); a step\n"
@@ -515,6 +519,15 @@ public sealed record LaunchOptions
     /// <summary>Whether the crafting panel is opened once the script is done (<c>--crafting</c>).</summary>
     public bool ShowCrafting { get; init; }
 
+    /// <summary>Whether the Craft anything screen is opened once the script is done (<c>--craft-anything-open</c>, J01).</summary>
+    public bool ShowCraftAnything { get; init; }
+
+    /// <summary>What the Craft anything screen's search box holds when it opens (<c>--craft-anything-open &lt;query&gt;</c>), or <see langword="null"/> for an empty box.</summary>
+    public string? CraftAnythingQuery { get; init; }
+
+    /// <summary>The item the Craft anything screen's pane shows with no pointer (<c>--craft-anything-hover</c>), as the noun or key the script gave, or <see langword="null"/>.</summary>
+    public string? CraftAnythingHover { get; init; }
+
     /// <summary>The named point of the scene the beacon starts on (<c>--beacon</c>), or <see langword="null"/>.</summary>
     public string? Beacon { get; init; }
 
@@ -539,6 +552,9 @@ public sealed record LaunchOptions
     /// <summary>The samples per pixel given by <c>--msaa</c> (0, 2, 4 or 8), or <see langword="null"/> for the quality's own (B22).</summary>
     public int? Msaa { get; init; }
 
+    /// <summary>The typeface given by <c>--font</c>, as <see cref="SettingId.Font"/> counts it, or <see langword="null"/> for the save's (Lexend for a new game).</summary>
+    public int? Font { get; init; }
+
     /// <summary>Whether <c>--greyscale</c> was given: blocks whose noun is not known are drawn grey (the playtest A/B, D-game-6).</summary>
     public bool Greyscale { get; init; }
 
@@ -556,6 +572,12 @@ public sealed record LaunchOptions
 
     /// <summary>The temperature <c>--temperature</c> holds the place at (I06), in tenths of a degree Celsius, or <see langword="null"/> when it is worked out from the world. Not saved.</summary>
     public int? TemperatureTenths { get; init; }
+
+    /// <summary>The showcase <c>--showcase</c> writes before the first frame (K04: <see cref="BuildingShowcase.Name"/>), or <see langword="null"/> for none (the default).</summary>
+    public string? Showcase { get; init; }
+
+    /// <summary>The block column (x, z) the showcase's row starts at, or <see langword="null"/> for a place beside the spawn.</summary>
+    public (int X, int Z)? ShowcaseAt { get; init; }
 
     /// <summary>The id of the weather kind <c>--weather</c> holds (E05), or <see langword="null"/> when the weather runs. Which ids exist is the bundle's: <see cref="CheckWeather"/> checks it once the data has loaded.</summary>
     public string? WeatherId { get; init; }
@@ -652,7 +674,7 @@ public sealed record LaunchOptions
     public string? WorldSavePath => WorldFolder is null ? null : Path.Combine(WorldFolder, Core.Worlds.WorldFiles.SaveFileName);
 
     /// <summary>The settings the command line fixed for this run, each over the settings file's value (a flag wins for the run).</summary>
-    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa);
+    public LaunchSettings ToLaunchSettings() => new(IsScreenshotRun, SfxVolume, AmbientVolume, TextScale, Quality, UnderwaterBlur, ViewEffects, NeedsRate, RelaxedNeeds, ViewDistance, FieldOfView, MouseSensitivity, InvertY, VoiceVolume, UiVolume, WeatherVolume, PassOpen, Grass, Workers, FarDistance, FarDetail, FarTrees, FarTextures, FarExact, GlShaders, SunFollowsHour, ClimateColours, WaterShader, HeightFog, FarLight, Msaa, Font);
 
     /// <summary>The options of a playtest's world chosen on the title (Q05), with the check the playtest implies: the pre-check for a new world, the recall check for a saved one. Any other run is unchanged.</summary>
     /// <param name="loadsASave">Whether the world has a save to load.</param>
@@ -810,6 +832,13 @@ public sealed record LaunchOptions
             {
                 error = string.Empty;
                 return false;
+            }
+
+            if (arg is "--craft-anything-open")
+            {
+                var query = i + 1 < args.Count && !args[i + 1].StartsWith("--", StringComparison.Ordinal) ? args[++i] : null; // the query is optional
+                result = result with { ShowCraftAnything = true, CraftAnythingQuery = query };
+                continue;
             }
 
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
@@ -1003,10 +1032,10 @@ public sealed record LaunchOptions
             }
 
             if (arg is not ("--seed" or "--terrain" or "--save" or "--load" or "--screenshot" or "--frames" or "--say" or "--content" or "--locale" or "--scene" or "--look" or "--walk-to" or "--interact"
-                or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
-                or "--check" or "--pick" or "--time" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
+                or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
+                or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-player" or "--name" or "--title-terrain" or "--saves-dir" or "--settings-file"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-player" or "--name" or "--title-terrain" or "--saves-dir" or "--settings-file" or "--craft-anything-hover"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1057,6 +1086,32 @@ public sealed record LaunchOptions
 
                     result = result with { TemperatureTenths = TemperatureUnits.FromCelsius(degrees) };
                     break;
+                case "--showcase":
+                    {
+                        var showAt = value.IndexOf('@', StringComparison.Ordinal);
+                        var showName = (showAt < 0 ? value : value[..showAt]).Trim();
+                        (int X, int Z)? showColumn = null;
+                        if (showName != BuildingShowcase.Name)
+                        {
+                            error = $"--showcase needs a showcase name ({BuildingShowcase.Name}), like building or building@230,222; got '{value}'.";
+                            return false;
+                        }
+
+                        if (showAt >= 0)
+                        {
+                            if (!VoxelStep.TryParseSignedColumn(value[(showAt + 1)..], out var showX, out var showZ))
+                            {
+                                error = $"--showcase building@ needs a block column like 230,222 (a minus sign is allowed); got '{value}'.";
+                                return false;
+                            }
+
+                            showColumn = (showX, showZ);
+                        }
+
+                        result = result with { Showcase = showName, ShowcaseAt = showColumn };
+                        break;
+                    }
+
                 case "--weather":
                     if (string.IsNullOrWhiteSpace(value))
                     {
@@ -1681,6 +1736,19 @@ public sealed record LaunchOptions
 
                     result = result with { Msaa = msaa };
                     break;
+                case "--craft-anything-hover":
+                    result = result with { CraftAnythingHover = value };
+                    break;
+                case "--font":
+                    var font = PlayerSettings.FontIds.ToList().IndexOf(value);
+                    if (font < 0)
+                    {
+                        error = $"--font needs {string.Join(", ", PlayerSettings.FontIds)}; got '{value}'.";
+                        return false;
+                    }
+
+                    result = result with { Font = font };
+                    break;
                 case "--teleport":
                     if (!VoxelStep.TryParseSignedColumn(value, out var teleportX, out var teleportZ))
                     {
@@ -1832,6 +1900,17 @@ public sealed record LaunchOptions
                     }
 
                     steps.Add(VoxelStep.Interact(interactX, interactY, interactZ));
+
+                    script.Add(new ScriptStep(ScriptStepKind.Move, steps[^1]));
+                    break;
+                case "--toggle":
+                    if (!VoxelStep.TryParseSignedBlock(value, out var toggleX, out var toggleY, out var toggleZ))
+                    {
+                        error = $"--toggle needs a block, like 266,37,165; got '{value}'.";
+                        return false;
+                    }
+
+                    steps.Add(VoxelStep.Toggle(toggleX, toggleY, toggleZ));
 
                     script.Add(new ScriptStep(ScriptStepKind.Move, steps[^1]));
                     break;
@@ -2016,9 +2095,9 @@ public sealed record LaunchOptions
             }
         }
 
-        if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting))
+        if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting || result.ShowCraftAnything))
         {
-            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
+            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting, --craft-anything-open and --beacon steps need --screenshot (the script).";
             return false;
         }
 

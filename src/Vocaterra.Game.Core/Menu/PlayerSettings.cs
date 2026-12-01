@@ -5,15 +5,15 @@ namespace Vocaterra.Game.Core.Menu;
 
 /// <summary>
 /// The player's settings as the game holds them while it runs (the menu issue): the four volumes, the graphics quality, the text size, the underwater blur, the needs' view effects,
-/// the mouse sensitivity and Invert Y, the field of view, the draw distance, the drive rate, the relaxed needs and the cheats (the pass, flying and its speed, breaking every block). The menu changes them through <see cref="Set"/>, which limits a value to its range and
+/// the mouse sensitivity and Invert Y, the field of view, the draw distance, the drive rate, the relaxed needs and the cheats (the pass, flying and its speed, breaking every block, craft anything). The menu changes them through <see cref="Set"/>, which limits a value to its range and
 /// its steps (<see cref="Spec"/>), and <see cref="Changed"/> tells the front-end to apply the one that moved (the mixer, the canvas, the camera). They are kept in the save's settings
 /// (<see cref="ToSave"/>, <see cref="FromSave"/>); a launch option wins over the save for the run (<see cref="LaunchSettings"/>). Nothing here reaches the simulation but the drive rate
 /// and the relaxed needs, which the session already has as its settings (N05, N09).
 /// </summary>
 public sealed class PlayerSettings
 {
-    /// <summary>The grass density of a new game, in percent (B18): a plain of grass shows a tuft on six columns in ten, which reads as a lush meadow without hiding the ground or the paths.</summary>
-    public const int DefaultGrass = 60;
+    /// <summary>The grass density of a new game, in percent (B18): every grass column of the lushest biome carries a tuft (the owner, 2026-11-30; 60 until then).</summary>
+    public const int DefaultGrass = 100;
 
     private static readonly string[] OnOff = ["settingsOff", "settingsOn"];
 
@@ -31,7 +31,7 @@ public sealed class PlayerSettings
         new(SettingId.ViewEffects, SettingKind.Toggle, 0, 1, 1, 1, "settingsEffects", ChoiceKeys: OnOff),
         new(SettingId.MouseSensitivity, SettingKind.Slider, 25, 300, 5, 100, "settingsSensitivity", "%"),
         new(SettingId.InvertY, SettingKind.Toggle, 0, 1, 1, 0, "settingsInvertY", ChoiceKeys: OnOff),
-        new(SettingId.FieldOfView, SettingKind.Slider, 60, 110, 5, 70, "settingsFov", "°"),
+        new(SettingId.FieldOfView, SettingKind.Slider, 60, 110, 5, 85, "settingsFov", "°"), // 85 degrees by default (the owner, 2026-11-30; 70 until then)
         new(SettingId.NeedsRate, SettingKind.Slider, 50, 400, 25, 100, "settingsRate", "%"),
         new(SettingId.RelaxedNeeds, SettingKind.Toggle, 0, 1, 1, 0, "settingsRelaxed", ChoiceKeys: OnOff),
         new(SettingId.PassCheat, SettingKind.Toggle, 0, 1, 1, 0, "settingsPass", ChoiceKeys: OnOff),
@@ -52,6 +52,8 @@ public sealed class PlayerSettings
         new(SettingId.HeightFog, SettingKind.Toggle, 0, 1, 1, 1, "settingsHeightFog", ChoiceKeys: OnOff),
         new(SettingId.FarLight, SettingKind.Toggle, 0, 1, 1, 1, "settingsFarLight", ChoiceKeys: OnOff),
         new(SettingId.Msaa, SettingKind.Choice, 0, 3, 1, 2, "settingsMsaa", ChoiceKeys: ["settingsOff", "msaa2", "msaa4", "msaa8"]),
+        new(SettingId.Font, SettingKind.Choice, 0, 2, 1, 0, "settingsFont", ChoiceKeys: ["fontLexend", "fontAtkinson", "fontPixel"]),
+        new(SettingId.CraftAnything, SettingKind.Toggle, 0, 1, 1, 0, "settingsCraftAnything", ChoiceKeys: OnOff),
     ];
 
     private readonly int[] _values;
@@ -64,6 +66,9 @@ public sealed class PlayerSettings
 
     /// <summary>Raised after a setting changed to another value, with the setting.</summary>
     public event Action<SettingId>? Changed;
+
+    /// <summary>The typefaces' ids on the command line (<c>--font</c>), by the <see cref="SettingId.Font"/> index.</summary>
+    public static IReadOnlyList<string> FontIds { get; } = ["lexend", "atkinson", "pixel"];
 
     /// <summary>The text sizes in percent, by the <see cref="SettingId.TextSize"/> index.</summary>
     public static IReadOnlyList<int> TextPercents => SaveSettings.TextScaleLevels;
@@ -131,6 +136,9 @@ public sealed class PlayerSettings
     /// <summary>Whether the break-all cheat is on: the gather button breaks any block but bedrock and the liquids.</summary>
     public bool BreakAll => Get(SettingId.BreakAll) == 1;
 
+    /// <summary>Whether the craft-anything cheat is on: G opens the item browser and a click gives the item free (J01).</summary>
+    public bool CraftAnything => Get(SettingId.CraftAnything) == 1;
+
     /// <summary>The decorative grass's density, 0 (none) to 1 (every grass column in the lushest biome).</summary>
     public double Grass => Get(SettingId.Grass) / 100.0;
 
@@ -156,6 +164,9 @@ public sealed class PlayerSettings
 
     /// <summary>The window's antialiasing in samples a pixel: 0, 2, 4 or 8 (read when the window opens).</summary>
     public int Msaa => SaveSettings.MsaaLevels[Get(SettingId.Msaa)];
+
+    /// <summary>The interface's typeface, as <see cref="SettingId.Font"/> counts it (0 Lexend, 1 Atkinson Hyperlegible, 2 Pixel Operator).</summary>
+    public int Font => Get(SettingId.Font);
 
     /// <summary>The value of a setting, as the menu counts it (see <see cref="SettingId"/>).</summary>
     /// <param name="id">The setting.</param>
@@ -224,6 +235,8 @@ public sealed class PlayerSettings
             settings._values[(int)SettingId.Fly] = clean.FlyCheat ? 1 : 0;
             settings._values[(int)SettingId.FlySpeed] = clean.EffectiveOf(SettingId.FlySpeed);
             settings._values[(int)SettingId.BreakAll] = clean.BreakAllCheat ? 1 : 0;
+            settings._values[(int)SettingId.Font] = clean.EffectiveOf(SettingId.Font);
+            settings._values[(int)SettingId.CraftAnything] = clean.CraftAnythingCheat ? 1 : 0;
         }
 
         if (launch.SfxVolume is { } sfx)
@@ -314,6 +327,7 @@ public sealed class PlayerSettings
             (SettingId.FarTrees, launch.FarTrees),
             (SettingId.FarTextures, launch.FarTextures),
             (SettingId.FarExact, launch.FarExact),
+            (SettingId.Font, launch.Font),
         })
         {
             if (value is { } given)
@@ -395,7 +409,9 @@ public sealed class PlayerSettings
         Msaa: Msaa,
         FlyCheat: Fly,
         FlySpeed: SaveSettings.OmitDefault(SettingId.FlySpeed, FlySpeed),
-        BreakAllCheat: BreakAll).Clamped();
+        BreakAllCheat: BreakAll,
+        Font: SaveSettings.OmitDefault(SettingId.Font, Font),
+        CraftAnythingCheat: CraftAnything).Clamped();
 
     /// <summary>The drive rate as the menu and the console write it (<c>×1.25</c>).</summary>
     /// <param name="rate">The rate.</param>

@@ -462,3 +462,15 @@ saco
 mochila
 # tal: the chunk «¿Qué tal?» (how are you), said on the first day with «bien, gracias» (Z03, lesson 1); in the core's A2 list but not its A1 list.
 tal
+# tronco: the log block madera places (K15; it named the oak-log item before), provisional until the language review (D-game-12); in neither of the core's lists.
+tronco
+# losa: the oak slab, a half block (K05, building plan 3.7), provisional until the language review (D-game-12); in neither of the core's lists.
+losa
+# valla: the oak fence, said also of the scene's fence (K05, building plan 3.7), provisional until the language review (D-game-12); in neither of the core's lists.
+valla
+# portón: the oak fence gate, said «los portones» (K05, building plan 3.7), provisional until the language review (D-game-12); in neither of the core's lists.
+portón
+# trampilla: the oak trapdoor, a hatch in the floor (K05, building plan 3.7), provisional until the language review (D-game-12); in neither of the core's lists.
+trampilla
+# tabla: the plank, crafted four from one madera (K15), provisional until the language review (D-game-12); in neither of the core's lists.
+tabla

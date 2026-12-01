@@ -425,6 +425,11 @@ public sealed partial class VoxelSession : GuideSession
                     LogWorld(WorldEvents.ItemPickedUp, null, Nouns.ForItem((ItemId)e.Detail)?.Lemma ?? Data.Items.Get((ItemId)e.Detail).Name);
                     _eventAmount = 1;
                     break;
+                case SimulationEventKind.ItemGiven:
+                    _eventAmount = e.Amount; // the craft-anything give (J01): logged and counted as a pickup, but teaches nothing (no LearnItem: D-game-40 item 4)
+                    LogWorld(WorldEvents.ItemPickedUp, null, Nouns.ForItem((ItemId)e.Detail)?.Lemma ?? Data.Items.Get((ItemId)e.Detail).Name);
+                    _eventAmount = 1;
+                    break;
                 case SimulationEventKind.ItemCrafted:
                     LearnItem((ItemId)e.Detail);
                     _eventAmount = e.Amount; // W01: a craft is a world event, counted as a pickup is (the output's count)
@@ -483,6 +488,12 @@ public sealed partial class VoxelSession : GuideSession
                     break;
                 case SimulationEventKind.TakeBackRefused:
                     _hints.Add(Locale.Ui(LandTakeBackHint));
+                    break;
+                case SimulationEventKind.BuildRefused:
+                    NoteBuildHint(BuildHintFor((PlaceRefusal)e.Amount), e.Tick);
+                    break;
+                case SimulationEventKind.ToggleRefused:
+                    NoteBuildHint(ToggleHintFor((ToggleRefusal)e.Amount), e.Tick);
                     break;
                 case SimulationEventKind.MoveRefused:
                     NoteRefusal(MoveRefusalText.KeyFor((MoveReason)e.Detail, (EquipResult)e.Amount, e.X), e.Tick);
