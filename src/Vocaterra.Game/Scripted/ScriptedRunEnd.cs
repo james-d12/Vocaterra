@@ -49,6 +49,7 @@ public sealed class ScriptedRunEnd
     private readonly ShotRequest _shots;
     private readonly (Action Book, Action Inventory, Action Crafting) _openAtEnd;
     private readonly Action<MenuPage, int>? _openMenu;
+    private readonly Action? _openCreative;
     private readonly Action _exit;
     private readonly Action<string> _console;
     private readonly Action<long, string>? _logRunaway;
@@ -84,7 +85,8 @@ public sealed class ScriptedRunEnd
         Action exit,
         Action<string> console,
         Action<long, string>? logRunaway = null,
-        Action<MenuPage, int>? openMenu = null)
+        Action<MenuPage, int>? openMenu = null,
+        Action? openCreative = null)
     {
         _options = options;
         _session = session;
@@ -98,6 +100,7 @@ public sealed class ScriptedRunEnd
         _console = console;
         _logRunaway = logRunaway;
         _openMenu = openMenu;
+        _openCreative = openCreative;
     }
 
     /// <summary>The exit code of a run cut short at <see cref="RunawayTicks"/> whose picture was saved: the script did not finish, so the capture is not the one asked for (V26).</summary>
@@ -139,6 +142,11 @@ public sealed class ScriptedRunEnd
             if (_options.ShowCrafting)
             {
                 _openAtEnd.Crafting();
+            }
+
+            if (_options.ShowCraftAnything)
+            {
+                _openCreative?.Invoke(); // J01: the Craft anything screen (it says so on the console when the cheat is off)
             }
 
             if (_options.ShowMenu is { } page)

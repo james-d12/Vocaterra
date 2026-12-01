@@ -93,6 +93,7 @@ public sealed partial class SoundEventMapper
             case SimulationEventKind.PieceToggled:
                 return [e.Amount == 1 ? SoundCue.DoorOpen : SoundCue.DoorClose]; // K07 (a refused toggle, ToggleRefused, is silent)
             case SimulationEventKind.ItemPickedUp:
+            case SimulationEventKind.ItemGiven: // the craft-anything give sounds as a pickup (J01)
                 return [SoundCue.PickUp];
             case SimulationEventKind.ItemCrafted:
                 return [SoundCue.CraftDone];

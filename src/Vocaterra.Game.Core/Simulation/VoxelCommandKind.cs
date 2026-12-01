@@ -60,8 +60,14 @@ public enum VoxelCommandKind
     SlotMove = 11,
 
     /// <summary>
+    /// The craft-anything give (J01): <see cref="VoxelCommand.A"/> is the item's <see cref="Items.ItemId"/> and <see cref="VoxelCommand.B"/> how many. A press, applied with the placing and the crafting; refused with no change while
+    /// <see cref="VoxelSimulation.CraftAnything"/> is off, otherwise what fits goes in the bag free and raises <see cref="Event.SimulationEventKind.ItemGiven"/>.
+    /// </summary>
+    Give = 12,
+
+    /// <summary>
     /// Open or close the oak door, fence gate or trapdoor at (<see cref="VoxelCommand.A"/>, <see cref="VoxelCommand.B"/>, <see cref="VoxelCommand.C"/>) (K07): the right click on one. A press. A refusal (out of reach, the player would be
     /// shut in) changes nothing and raises <see cref="Event.SimulationEventKind.ToggleRefused"/>. A separate kind, not an extension of <see cref="Place"/>: it takes no item, uses none up and is not building, so no land rule applies.
     /// </summary>
-    Toggle = 12,
+    Toggle = 13,
 }

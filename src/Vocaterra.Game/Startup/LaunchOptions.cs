@@ -143,6 +143,8 @@ public sealed record LaunchOptions
         + "  --book-detail <lines>  scroll the book's right page down by this many lines when it opens (a scripted run, X03)\n"
         + "  --inventory             open the inventory screen once the steps are done\n"
         + "  --crafting              open the crafting panel once the steps are done\n"
+        + "  --craft-anything-open [query]  open the Craft anything screen (J01, D-game-40) once the steps are done, with the search box holding the query if one is given (the next word, when it does not begin with --); the cheat must be on (the Gameplay tab, or craftAnythingCheat in the settings file), else the console says so and nothing opens\n"
+        + "  --craft-anything-hover <item>  with --craft-anything-open: the item the hover pane shows (a noun or an item key, like --give's), since a picture has no pointer\n"
         + "  --menu                  open the menu (Esc) once the steps are done\n"
         + "  --settings              open the menu on its settings page once the steps are done\n"
         + "  --controls              open the menu on its controls page once the steps are done\n"
@@ -505,6 +507,15 @@ public sealed record LaunchOptions
     /// <summary>Whether the crafting panel is opened once the script is done (<c>--crafting</c>).</summary>
     public bool ShowCrafting { get; init; }
 
+    /// <summary>Whether the Craft anything screen is opened once the script is done (<c>--craft-anything-open</c>, J01).</summary>
+    public bool ShowCraftAnything { get; init; }
+
+    /// <summary>What the Craft anything screen's search box holds when it opens (<c>--craft-anything-open &lt;query&gt;</c>), or <see langword="null"/> for an empty box.</summary>
+    public string? CraftAnythingQuery { get; init; }
+
+    /// <summary>The item the Craft anything screen's pane shows with no pointer (<c>--craft-anything-hover</c>), as the noun or key the script gave, or <see langword="null"/>.</summary>
+    public string? CraftAnythingHover { get; init; }
+
     /// <summary>The named point of the scene the beacon starts on (<c>--beacon</c>), or <see langword="null"/>.</summary>
     public string? Beacon { get; init; }
 
@@ -809,6 +820,13 @@ public sealed record LaunchOptions
                 return false;
             }
 
+            if (arg is "--craft-anything-open")
+            {
+                var query = i + 1 < args.Count && !args[i + 1].StartsWith("--", StringComparison.Ordinal) ? args[++i] : null; // the query is optional
+                result = result with { ShowCraftAnything = true, CraftAnythingQuery = query };
+                continue;
+            }
+
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
                     or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
             {
@@ -1003,7 +1021,7 @@ public sealed record LaunchOptions
                 or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-terrain" or "--saves-dir" or "--settings-file" or "--craft-anything-hover"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1692,6 +1710,9 @@ public sealed record LaunchOptions
 
                     result = result with { Msaa = msaa };
                     break;
+                case "--craft-anything-hover":
+                    result = result with { CraftAnythingHover = value };
+                    break;
                 case "--font":
                     var font = PlayerSettings.FontIds.ToList().IndexOf(value);
                     if (font < 0)
@@ -2048,9 +2069,9 @@ public sealed record LaunchOptions
             }
         }
 
-        if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting))
+        if (screenshot is null && (framesGiven || script.Count > 0 || beacon is not null || journal || inventory || crafting || result.ShowCraftAnything))
         {
-            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting and --beacon steps need --screenshot (the script).";
+            error = "--frames, --look, --walk-to, --teleport, --teleport-to, --interact, --place, --place-camp, --pour, --set-time, --set-weather, --select, --craft, --move, --station, --station-say, --act, --proc-help, --eat, --equip, --wear, --repair, --drink, --take-belongings, --need, --talk, --say, --speak, --wav, --leave, --lesson, --lesson-run, --book-practise, --lesson-next, --lesson-skip, --lesson-help, --lesson-pick, --shot, --title-do, --title-select, --main-menu, --sleep, --report, --report-open, --journal, --inventory, --crafting, --craft-anything-open and --beacon steps need --screenshot (the script).";
             return false;
         }
 
