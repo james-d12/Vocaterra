@@ -41,7 +41,7 @@ public sealed class GameAndHostRepliesTests
     [InlineData("hace frío", "smith-open", "Sí, hace frío.")]
     [InlineData("llueve", "farmer-open", "¡Sí!")]
     [InlineData("¿qué tiempo hace?", "baker-open", "Hoy hace sol.")]
-    [InlineData("¿cómo estás?", "fisher-open", "Bien, gracias.")]
+    [InlineData("¿cómo estás?", "fisher-open", "Bien, gracias. ¿Y tú?")]
     public void TheHostPrintsTheNewRepliesAsItsAgentLine(string line, string prompt, string reply)
     {
         var session = new ConversationSession(GameContent.Bundle);

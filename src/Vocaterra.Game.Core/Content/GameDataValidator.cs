@@ -705,6 +705,15 @@ public static class GameDataValidator
             {
                 problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' points at the place '{step.PointPlace}', which is not a point of the scene.");
             }
+
+            foreach (var step in lesson.Steps.Where(static step => step.PointWhile is not null))
+            {
+                var parts = step.PointWhile!.Split('.');
+                if (!data.Objectives.Objectives.Any(o => string.Equals(o.Id, parts[0], StringComparison.Ordinal) && o.Steps.Any(s => string.Equals(s.Id, parts[1], StringComparison.Ordinal))))
+                {
+                    problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' has pointWhile '{step.PointWhile}', which is not a step of an objective.");
+                }
+            }
         }
     }
 

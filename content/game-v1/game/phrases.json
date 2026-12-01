@@ -207,6 +207,7 @@
     {"id": "tengo-madera-pero-no-agua", "says": "says", "spanish": "Tengo madera y fruta, pero no tengo agua.", "intent": "state_have", "prompt": "lesson-have", "variants": ["tengo madera, pero no tengo agua"], "audioLineIds": []},
     {"id": "necesito-agua-pero-no-tengo", "says": "says", "spanish": "Necesito agua, pero no tengo agua.", "intent": "state_want", "prompt": "lesson-need", "variants": ["necesito agua, pero no tengo"], "audioLineIds": []},
     {"id": "tienes-agua-said", "says": "says", "spanish": "¿Tienes agua?", "intent": "state_have", "prompt": "lesson-have", "variants": ["tú tienes agua"], "audioLineIds": ["guide.lesson.tienes_agua.1"]},
-    {"id": "hay-agua", "says": "hears", "spanish": "No, no tengo agua. Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.hay_agua.1"]}
+    {"id": "hay-agua", "says": "hears", "spanish": "No, no tengo agua. Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.hay_agua.1"]},
+    {"id": "hay-agua-en-el-pueblo", "says": "hears", "spanish": "Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.village.1"]}
   ]
 }

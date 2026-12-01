@@ -39,7 +39,11 @@
     { "id": "farmer_thank", "count": 2 },
     { "id": "farmer_offer_order", "count": 1 },
     { "id": "farmer_order_yes", "count": 1 },
-    { "id": "farmer_ok", "count": 1 }
+    { "id": "farmer_ok", "count": 1 },
+    { "id": "farmer_again", "count": 1 },
+    { "id": "farmer_point", "count": 2 },
+    { "id": "farmer_slower", "count": 1 },
+    { "id": "farmer_unknown_place", "count": 1 }
   ],
   "states": [
     {
@@ -47,6 +51,10 @@
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_well", "variantPoolId": "farmer_well" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_sun", "variantPoolId": "farmer_sun" }] },
+        { "on": {"intent": "ask_directions", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_point", "hostEvent": "farmer.point", "variantPoolId": "farmer_point" }] },
+        { "onHostEvent": "farmer.unknown_place", "to": "idle", "actions": [{ "dialogueIntent": "farmer_unknown_place", "variantPoolId": "farmer_unknown_place" }] },
+        { "on": {"intent": "ask_repeat", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_again", "hostEvent": "guide.repeat", "variantPoolId": "farmer_again" }] },
+        { "on": {"intent": "ask_slower", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "farmer_slower" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_yes", "variantPoolId": "farmer_yes" }] },
         { "onHostEvent": "farmer.weather", "to": "idle", "actions": [{ "dialogueIntent": "farmer_weather", "variantPoolId": "farmer_weather" }] },
         { "onHostEvent": "farmer.sun", "to": "idle", "actions": [{ "dialogueIntent": "farmer_sun", "variantPoolId": "farmer_sun" }] },
@@ -119,6 +127,10 @@
         { "onHostEvent": "farmer.offer_gone", "to": "idle", "actions": [{ "dialogueIntent": "farmer_hello", "variantPoolId": "farmer_hello" }] },
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_well", "variantPoolId": "farmer_well" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_sun", "variantPoolId": "farmer_sun" }] },
+        { "on": {"intent": "ask_directions", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_point", "hostEvent": "farmer.point", "variantPoolId": "farmer_point" }] },
+        { "onHostEvent": "farmer.unknown_place", "to": "offering_order", "actions": [{ "dialogueIntent": "farmer_unknown_place", "variantPoolId": "farmer_unknown_place" }] },
+        { "on": {"intent": "ask_repeat", "communicated": true}, "to": "offering_order", "actions": [{ "dialogueIntent": "farmer_again", "hostEvent": "guide.repeat", "variantPoolId": "farmer_again" }] },
+        { "on": {"intent": "ask_slower", "communicated": true}, "to": "offering_order", "actions": [{ "dialogueIntent": "farmer_slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "farmer_slower" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "farmer_yes", "variantPoolId": "farmer_yes" }] },
         { "onHostEvent": "farmer.weather", "to": "idle", "actions": [{ "dialogueIntent": "farmer_weather", "variantPoolId": "farmer_weather" }] },
         { "onHostEvent": "farmer.understood", "to": "idle", "actions": [{ "dialogueIntent": "farmer_understood", "variantPoolId": "farmer_understood" }] },

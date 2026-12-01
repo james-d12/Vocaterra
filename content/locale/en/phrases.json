@@ -616,6 +616,9 @@
     "phrase.tienes-agua-said.meaning": "Do you have water?",
     "phrase.hay-agua.card": "No, no tengo agua. Hay agua en el pueblo. = No, I don't have water. There is water in the village. · hay = there is",
     "phrase.hay-agua.explain": "“Hay” means “there is”: there is water in the village.",
-    "phrase.hay-agua.meaning": "No, I don't have water. There is water in the village."
+    "phrase.hay-agua.meaning": "No, I don't have water. There is water in the village.",
+    "phrase.hay-agua-en-el-pueblo.card": "Hay agua en el pueblo. = There is water in the village. · hay = there is · el pueblo = the village",
+    "phrase.hay-agua-en-el-pueblo.explain": "“Hay” means “there is”, and “el pueblo” is the village: there is water in the village.",
+    "phrase.hay-agua-en-el-pueblo.meaning": "There is water in the village (el pueblo)."
   }
 }

@@ -85,6 +85,13 @@
       "holdEnglish": true
     },
     {
+      "id": "h12b-village",
+      "type": "model",
+      "line": "guide.lesson.village.1",
+      "pointPlace": "well",
+      "pointWhile": "camp.water"
+    },
+    {
       "id": "h13-bye",
       "type": "answer",
       "phrase": "adios",
