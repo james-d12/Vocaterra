@@ -175,18 +175,33 @@ public static class CloudField
                     continue;
                 }
 
+                // The owner, 2026-12-01: big clouds (six times the first slabs) on cells only a little wider than the largest, so the gaps between them are narrow; and clouds of
+                // varied sizes and shapes. The shape comes from hashes of their own, so it is not tied to the cell's rank (when it fades in under a rising cover).
+                var extra = BlockArtNature.Mix((uint)cx, (uint)cz, 0xC10E);
+                var shape = BlockArtNature.Mix((uint)cx, (uint)cz, 0xC10F);
                 var originX = (cx * CellSize) + drift + (((h & 0xFF) / 255f) * 40f);
                 var originZ = (cz * CellSize) + ((((h >> 8) & 0xFF) / 255f) * 40f);
-                var y = altitude + ((((h >> 16) & 0xF) / 15f) * 14f);
-                var width = 180f + ((((h >> 24) & 0xF) / 15f) * 204f); // the owner, 2026-12-01: clouds six times the size of the first slabs (180 to 384 by 108 to 240, three times as thick), on cells
-                var depth = 108f + ((((h >> 4) & 0xF) / 15f) * 132f); // only a little wider than the largest cloud, so the gaps between them are narrow
-                var thick = 15f + (((h >> 12) & 3) * 3f);
+                var y = altitude + ((((extra >> 24) & 0xFF) / 255f) * 14f); // a fine height, so two clouds that meet seldom share a face
+                var size = 0.3f + (0.7f * MathF.Sqrt(((extra >> 16) & 0xFF) / 255f)); // most clouds large, some small
+                var stretch = ((((extra >> 8) & 0xFF) / 255f) * 2f) - 1f; // -1 long north to south, 1 long east to west
+                var width = 270f * size * (1f + (0.5f * stretch));
+                var depth = 270f * size * (1f - (0.4f * stretch));
+                var thick = 4f + (size * (12f + (((h >> 12) & 3) * 1.5f))); // small clouds thinner, so every lump stays a flat slab
                 boxes.Add(new CloudBox(originX, y, originZ, width, depth, thick, alpha));
-                var extra = BlockArtNature.Mix((uint)cx, (uint)cz, 0xC10E);
-                boxes.Add(new CloudBox(originX + (width * 0.45f), y + 1f, originZ + (depth * 0.35f), width * 0.7f, depth * 0.8f, thick + 1f, alpha));
+
+                // A second lump, placed and sized by the hash, and often a third on the other side: no two clouds have the same outline.
+                var secondX = 0.2f + (((shape & 0xFF) / 255f) * 0.45f);
+                var secondZ = 0.1f + ((((shape >> 8) & 0xFF) / 255f) * 0.5f);
+                var secondW = 0.55f + ((((shape >> 16) & 0xF) / 15f) * 0.4f);
+                var secondD = 0.55f + ((((shape >> 20) & 0xF) / 15f) * 0.4f);
+                boxes.Add(new CloudBox(originX + (width * secondX), y + 1f, originZ + (depth * secondZ), width * secondW, depth * secondD, thick + 1f, alpha));
                 if ((extra & 3) != 0)
                 {
-                    boxes.Add(new CloudBox(originX - (width * 0.2f), y - 0.5f, originZ + (depth * 0.5f), width * 0.5f, depth * 0.7f, thick - 3f, alpha));
+                    var thirdX = -0.35f + ((((shape >> 24) & 0xF) / 15f) * 0.3f);
+                    var thirdZ = 0.25f + ((((shape >> 28) & 0xF) / 15f) * 0.5f);
+                    var thirdW = 0.45f + ((((extra >> 2) & 0xF) / 15f) * 0.3f);
+                    var thirdD = 0.5f + ((((extra >> 4) & 0xF) / 15f) * 0.3f);
+                    boxes.Add(new CloudBox(originX + (width * thirdX), y - 0.5f, originZ + (depth * thirdZ), width * thirdW, depth * thirdD, thick - 3f, alpha));
                 }
             }
         }
