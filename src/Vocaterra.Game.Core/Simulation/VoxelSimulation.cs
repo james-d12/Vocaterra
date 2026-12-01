@@ -97,6 +97,29 @@ public sealed partial class VoxelSimulation
     public bool BreakAll { get; set; }
 
     /// <summary>
+    /// Whether the front-end draws a decorative tuft on the top of the grass block at (x, y, z) (G02): the host installs it from the rule its grass layer is built by (the biome's weight, the tuft's rank, the
+    /// quality's cap and the density slider), because the tufts are not blocks and the simulation cannot see them. Asked only for a grass block (<see cref="GrassGround"/>) with air above it and no cut mark. With none
+    /// (a scene, a test, a headless run) no tuft is drawn and the grass is gathered as it was. A host setting like <see cref="BreakAll"/>: not state, not in the digest.
+    /// </summary>
+    public Func<int, int, int, bool>? TuftAt { get; set; }
+
+    /// <summary>The ticks it takes to clear the decorative tuft on a grass block by hand (G02): the same as clearing tall grass (<see cref="BlockDefinition.PlantClearTicks"/>).</summary>
+    public const int TuftClearTicks = BlockDefinition.PlantClearTicks;
+
+    /// <summary>
+    /// Whether a decorative tuft stands on the grass block at the cell and holding interact on it clears the tuft first (G02): the block is grass ground with air above and no cut mark, and <see cref="TuftAt"/> says a
+    /// tuft is drawn there. Always false while <see cref="TuftAt"/> is not set.
+    /// </summary>
+    /// <param name="cell">The block's cell.</param>
+    public bool TuftCovers(BlockPos cell) =>
+        TuftAt is { } tuft
+        && Grid.InBounds(cell.X, cell.Y + 1, cell.Z)
+        && GrassGround.Contains(Grid.GetBlock(cell.X, cell.Y, cell.Z))
+        && !BlockState.Grass.IsCut(Grid.GetState(cell.X, cell.Y, cell.Z))
+        && Grid.GetBlock(cell.X, cell.Y + 1, cell.Z) == BlockId.Air
+        && tuft(cell.X, cell.Y, cell.Z);
+
+    /// <summary>
     /// Whether the craft-anything cheat is on (J01, D-game-40): a <see cref="VoxelCommandKind.Give"/> puts an item in the bag free; while it is off the command is refused and nothing changes.
     /// A host setting like <see cref="BreakAll"/>: not state, not in the digest; a simulation nobody sets refuses every give.
     /// </summary>
@@ -149,6 +172,12 @@ public sealed partial class VoxelSimulation
 
         return definition.GatherTicks;
     }
+
+    /// <summary>
+    /// <see cref="GatherTicksOf"/> for the block at a cell: the ticks the bar of that hold counts to, which for a grass block with a tuft on it (<see cref="TuftCovers"/>) is the tuft's <see cref="TuftClearTicks"/> (G02).
+    /// </summary>
+    /// <param name="cell">The block's cell.</param>
+    public int GatherTicksAt(BlockPos cell) => TuftCovers(cell) ? TuftClearTicks : GatherTicksOf(Grid.GetBlock(cell.X, cell.Y, cell.Z));
 
     // The selected hotbar slot's tool when it works on the block's material and is not worn out (I07: a worn-out tool works at bare hands' speed), else null.
     private ToolSpec? ToolOn(BlockDefinition definition)
@@ -666,6 +695,12 @@ public sealed partial class VoxelSimulation
             return;
         }
 
+        if (TuftCovers(cell))
+        {
+            StepClearTuft(cell, id); // G02: the tuft drawn on the grass comes off first; a further hold works on the block itself
+            return;
+        }
+
         var definition = GatherDefinition(id, cell);
         var gathers = definition.Gatherable && Inventory.CanAdd(definition.Drop!.Value, definition.DropCount);
         var clears = definition.Clearable; // G01: tall grass, fern and reeds come out by hand and give nothing
@@ -720,6 +755,32 @@ public sealed partial class VoxelSimulation
 
         _events.Add(new SimulationEvent(SimulationEventKind.BlockRemoved, Tick, cell.X, cell.Y, cell.Z, (int)id));
         _events.Add(new SimulationEvent(SimulationEventKind.ItemPickedUp, Tick, cell.X, cell.Y, cell.Z, (int)drop, definition.DropCount));
+    }
+
+    // One tick of clearing the tuft on a grass block (G02): progress as clearing tall grass, shown by the same events; at the end the block gets the cut mark and stays, and nothing is dropped.
+    private void StepClearTuft(BlockPos cell, BlockId id)
+    {
+        if (_gatherTarget != cell || _gatherBlock != id)
+        {
+            _gatherTarget = cell;
+            _gatherBlock = id;
+            _gatherProgress = 0;
+        }
+
+        if (GatherStepsNow())
+        {
+            _gatherProgress++;
+        }
+
+        _events.Add(new SimulationEvent(SimulationEventKind.GatherProgress, Tick, cell.X, cell.Y, cell.Z, _gatherProgress, TuftClearTicks));
+        if (_gatherProgress < TuftClearTicks)
+        {
+            return;
+        }
+
+        _ = Grid.SetBlock(cell.X, cell.Y, cell.Z, id, BlockState.Grass.WithCut(Grid.GetState(cell.X, cell.Y, cell.Z)));
+        ResetGather();
+        _events.Add(new SimulationEvent(SimulationEventKind.TuftCleared, Tick, cell.X, cell.Y, cell.Z));
     }
 
     /// <summary>

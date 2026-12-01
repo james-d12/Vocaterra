@@ -88,6 +88,8 @@ public sealed partial class SoundEventMapper
                 return [HitOf(MaterialOf(blockAt(e.X, e.Y, e.Z)))];
             case SimulationEventKind.BlockRemoved:
                 return [BreakOf(MaterialOf((BlockId)e.Detail))];
+            case SimulationEventKind.TuftCleared:
+                return [BreakOf(SoundMaterial.Leaf)]; // G02: a tuft of grass pulled out sounds as the tall grass does
             case SimulationEventKind.BlockPlaced:
                 return [SoundCue.PlaceBlock];
             case SimulationEventKind.PieceToggled:

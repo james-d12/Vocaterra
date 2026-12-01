@@ -77,6 +77,24 @@ public sealed class BuildRefusalHintTests
     }
 
     [Fact]
+    public void Given_APlantAndGroundThatIsNotGrass_When_ThePlantIsPlaced_Then_TheWrongGroundHintShows()
+    {
+        var (session, cell) = Meadow();
+        var grid = session.Scene.Grid;
+        grid.SetBlock(cell.X, cell.Y - 1, cell.Z, BlockId.Dirt);
+        var tallGrass = (ItemId)132;
+        _ = session.Simulation.GrantItems(tallGrass, 1);
+        var before = grid.GetBlock(cell.X, cell.Y, cell.Z); // the meadow may have its own plant in the cell
+        _ = session.TakeHints();
+
+        Place(session, tallGrass, cell);
+
+        Assert.Equal([Text("buildWrongGround")], session.TakeHints());
+        Assert.Equal(before, grid.GetBlock(cell.X, cell.Y, cell.Z));
+        Assert.Equal("That plant will not grow there. Try a block of grass.", Text("buildWrongGround"));
+    }
+
+    [Fact]
     public void Given_ThePlayersOwnCell_When_APieceIsPlacedThere_Then_TheStandingInTheWayHintShows()
     {
         var (session, _) = Meadow();
