@@ -1544,3 +1544,11 @@ this file. What is still open is collected in [open-items](../open-items.md).
   a `nice_to_meet` intent is a one-intent change if the game wants another answer. `encantada de conocerte` stays unknown (`conocerte` is not in the lexicon). `y tú` and `y usted` read as
   `ask_wellbeing`, with the harmless side effect that `yo y tú` does too. *Host phrases:* the pipeline's entry points take extra phrases for a constrained recognition's grammar (normalised and
   merged with the answer set's, ignored in Open mode, not in the replay record; the repair step's retry grammar is the answer set's only, so the host passes them again on a retry).
+- **M103, negation in the verdict (2026-11-30; game Z01b, D-game-38).** A line is negated when a negation word stands right before a finite verb (clitics between), per clause:
+  `Negated` is "a clause is negated", and `ClauseNegation` lists the clauses of a line of several that has a negated one (`tengo madera pero no tengo agua`: false, true). A first
+  version listed every multi-clause line and moved lines with no negation (`como` is also a verb: `nosotros comemos como siempre` was `[false,false]`), so the list is kept only when a
+  clause denies. *Answer particles:* a bare `no` and `no gracias` have no verb and report nothing; `no sé` and `no entiendo` are the intent `dont_know`, which the catalog marks
+  `inherentNegation`, so they report no negation. *Speech and typing:* the pipeline passes the raw transcript, so typed commas reach the normalizer; `CaptureBreaks` records them, and a
+  break between `no` and its verb makes `no` an answer (`No, tengo madera.` is not negated). A spoken transcript has no punctuation, so `no tengo madera` is negated, the usual reading
+  without a pause. *Identity baseline:* re-recorded, 155 inputs, all negated lines. *Not read:* `nadie`, `nada`, `ni` (`no tengo ni pan ni agua` is one negated clause); a negation word
+  with an adverb before the verb (`no siempre tengo pan`); a question is read like a statement (`¿no tienes pan?` is negated). *Seen, not changed:* `guide-open` reads `no gracias` as `thank`.

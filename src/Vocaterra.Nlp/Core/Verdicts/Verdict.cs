@@ -19,6 +19,16 @@ namespace Vocaterra.Nlp.Core.Verdicts;
 /// and the line is not communicated, and it changes neither: a host may answer the line, the core does not. Null otherwise, and left out of the canonical JSON
 /// while null, so a verdict without it serializes as before M72.
 /// </param>
+/// <param name="Negated">
+/// Z01b (M103): true when the line is negated, that is, at least one of its clauses has a negation word (<c>no</c>, <c>nunca</c>, <c>tampoco</c>) before its finite verb
+/// (<c>no tengo pan</c>, <c>no es agua</c>, <c>tengo madera pero no tengo agua</c>); false for an affirmative line, for a bare answer particle (<c>no</c>, <c>no gracias</c>) and for an
+/// intent that carries its own negation (<c>dont_know</c>: <c>no sé</c>). A spoken <c>no tengo madera</c> is read as negated, since the transcript has no pause. Omitted from the
+/// canonical JSON while false, so a verdict of an affirmative line serializes as before M103.
+/// </param>
+/// <param name="ClauseNegation">
+/// Z01b (M103): for a line of two or more clauses (one per finite verb), whether each clause is negated, in line order (<c>tengo madera pero no tengo agua</c>: false, true);
+/// null for a line of one clause or none, for a line none of whose clauses is negated, and for an intent that carries its own negation. Omitted from the canonical JSON while null.
+/// </param>
 public sealed record Verdict(
     IntentId Intent,
     SlotMap Slots,
@@ -29,7 +39,9 @@ public sealed record Verdict(
     double Confidence,
     ResolvedBy ResolvedBy,
     VersionStamp Versions,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IntentId? OffPromptIntent = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IntentId? OffPromptIntent = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool Negated = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<bool>? ClauseNegation = null)
 {
     /// <summary>Structural equality including list contents.</summary>
     public bool Equals(Verdict? other)
@@ -44,7 +56,9 @@ public sealed record Verdict(
             && Confidence.Equals(other.Confidence)
             && ResolvedBy == other.ResolvedBy
             && EqualityComparer<VersionStamp>.Default.Equals(Versions, other.Versions)
-            && Nullable.Equals(OffPromptIntent, other.OffPromptIntent);
+            && Nullable.Equals(OffPromptIntent, other.OffPromptIntent)
+            && Negated == other.Negated
+            && ValueEquality.ListEquals(ClauseNegation ?? Array.Empty<bool>(), other.ClauseNegation ?? Array.Empty<bool>());
     }
 
     /// <summary>Hash consistent with <see cref="Equals(Verdict)"/>.</summary>
@@ -61,6 +75,8 @@ public sealed record Verdict(
         hash.Add(ResolvedBy);
         hash.Add(Versions);
         hash.Add(OffPromptIntent);
+        hash.Add(Negated);
+        ValueEquality.AddList(ref hash, ClauseNegation ?? Array.Empty<bool>());
         return hash.ToHashCode();
     }
 }

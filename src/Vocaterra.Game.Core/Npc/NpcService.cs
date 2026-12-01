@@ -835,6 +835,8 @@ public sealed partial class NpcService
             AccentNotes = AccentNotesOf(result),
             OffPromptIntent = offPrompt ? verdict.OffPromptIntent!.Value.Value : null,
             HeardOpen = heardOpen,
+            Negated = verdict.Negated,
+            ClauseNegation = verdict.ClauseNegation,
         };
     }
 

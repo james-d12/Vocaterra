@@ -23,6 +23,10 @@ namespace Vocaterra.Nlp.Evaluation;
 /// The line's near miss of the answer set (M75, <c>AnswerNearMisses.Find</c>): the one word by which it misses the nearest answer phrase, a slip pair. Null when there
 /// is none, and when the line matched an answer or the prompt is open (the pipeline and <c>TextGrader</c> then do not look; the assembler ignores it there).
 /// </param>
+/// <param name="InherentNegation">
+/// Z01b (M103): true when the resolved intent carries its own negation (the catalog's <c>inherentNegation</c>, <c>dont_know</c>): the verdict then reports no negation,
+/// since «no sé» is the intent and not a negated <c>saber</c>. False otherwise.
+/// </param>
 public sealed record VerdictInputs(
     PromptSpec Prompt,
     AsrResult Asr,
@@ -36,4 +40,5 @@ public sealed record VerdictInputs(
     VersionStamp Versions,
     IReadOnlyList<string>? CanonicalAnswers = null,
     ErrorTagSet? ErrorTags = null,
-    AnswerNearMiss? NearMiss = null);
+    AnswerNearMiss? NearMiss = null,
+    bool InherentNegation = false);

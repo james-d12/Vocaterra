@@ -1,6 +1,7 @@
 namespace Vocaterra.Nlp.Language.Tests.Intent;
 
 using System.Text.Json;
+using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Language.Intent;
 
@@ -181,5 +182,30 @@ public class IntentCatalogTests
         Assert.Empty(intent.Grammars);
         Assert.Empty(intent.KeywordRules);
         Assert.Equal(2, intent.ExampleSpecs.Count);
+    }
+
+    // Z01b: an intent that carries its own negation says so in the catalog; a catalog that does not use it serializes as before.
+    [Fact]
+    public void InherentNegationIsReadWrittenAndOffByDefault()
+    {
+        var catalog = IntentCatalog.Load(
+            """
+            {"schemaVersion":1,"intents":[
+              {"intentId":"dont_know","inherentNegation":true,"slotGrammars":["no sé"]},
+              {"intentId":"greet","slotGrammars":["hola"]}]}
+            """);
+
+        Assert.True(catalog.Find("dont_know")!.InherentNegation);
+        Assert.False(catalog.Find("greet")!.InherentNegation);
+        Assert.True(catalog.CarriesNegation(new IntentResolution(new IntentId("dont_know"), SlotMap.Empty, IntentRung.Grammar, 1.0, 1.0)));
+        Assert.False(catalog.CarriesNegation(new IntentResolution(new IntentId("greet"), SlotMap.Empty, IntentRung.Grammar, 1.0, 1.0)));
+        Assert.False(catalog.CarriesNegation(new IntentResolution(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0)));
+        Assert.True(catalog.CarriesNegation(new IntentResolution(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0) with { OffPromptIntent = new IntentId("dont_know") }));
+
+        var json = catalog.ToJson();
+        Assert.Contains("\"inherentNegation\":true", json, StringComparison.Ordinal);
+        Assert.Equal(1, json.Split("inherentNegation").Length - 1);
+        Assert.Equal(json, IntentCatalog.Load(json).ToJson());
+        Assert.DoesNotContain("inherentNegation", IntentFixtures.Catalog.ToJson(), StringComparison.Ordinal);
     }
 }

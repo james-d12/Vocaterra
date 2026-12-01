@@ -24,7 +24,7 @@ public sealed class TextGrader
     /// <summary>The model hash a scripted transcript carries, as in the command-line tool's <c>--transcript</c> mode.</summary>
     public const string ScriptedModelHash = "scripted-transcript";
 
-    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
 
     private readonly ContentBundle _bundle;
     private readonly Func<NormalizedText, PromptSpec, AnalysisResult> _analyze;
@@ -98,7 +98,8 @@ public sealed class TextGrader
             _bundle.Language.ErrorTags,
             match.Type == MatchType.None && prompt.Mode == RecognitionMode.Constrained
                 ? AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, language, _bundle.Lexicon, _bundle.AnalysisRules, Normalization)
-                : null));
+                : null,
+            _bundle.Intents.CarriesNegation(intent)));
     }
 
     private static string CleanTranscript(string transcript)

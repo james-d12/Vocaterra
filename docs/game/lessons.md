@@ -414,6 +414,19 @@ phrase is never recorded (`NamesPlayer`), and the core never sees the placeholde
 accepts `{player}` in any locale string. Lesson turns go through `Greeting.Rest` as NPC turns do, so a step whose phrase joins a greeting
 and a name («Hola, me llamo {player}.», intent `ask_name`) credits `hola me llamo ana` and gives a bare `hola` the retry.
 
+**The name to the recognizer (Z02b).** At a prompt that allows `ask_name`, a spoken turn gives the recognizer «me llamo {player}» and «soy
+{player}» as host phrases (`SpokenUtteranceEvaluator.HostPhrasesFor`, passed by `NpcService`, and again for the vocative-removed second read),
+so a name the model knows is heard; a name it does not know comes back as `[unk]`, which leaves `me llamo`, still `ask_name`. Typed turns and
+prompts that do not allow `ask_name` pass none. The name is the one the session was made under (`Locale.Player`).
+
+**Negation (Z02c).** A repeat or answer step credits a line only when the core reads its negation as the phrase's own reading does, at the
+step's prompt: the same negated clause (`Verdict.Negated`), and, when the phrase has a clause list (`Verdict.ClauseNegation`), the same
+list. So «Tengo agua» does not answer «No tengo agua», and «tengo madera y tengo agua» does not answer «Tengo madera, pero no tengo agua».
+The phrase's reading is made once by the typed evaluator and kept per phrase and prompt (`LessonRunner.NegationOf`). Not compared: phrases
+whose intent is `confirm`, `deny` or `dont_know` (answer particles), and phrases with no intent. A mismatch is a miss with the step's
+`negationRetry` line (`lesson.<id>.<step>.negationRetry` in `content/locale`), else its retry line. Free talk credits the same match, so a
+line with the other negation is not a use of the phrase.
+
 ## The recycling check (Z05, D-game-38)
 
 `LessonMetrics` (Vocaterra.Game.Core, beside the lesson book) measures each lesson in `game/lessons.json` order: steps; speaking steps
@@ -422,7 +435,7 @@ candidates); new items (word types of those lines not said in an earlier lesson,
 twelve fixed chunks counted as one item each: `me llamo`, `qué tal`, `por favor`, `otra vez`, `más despacio`, `no sé`, `de nada`, `mucho
 gusto`, `hasta luego`, `buenos días`, `voy a`, `tengo que`); the reuse share (the player's word tokens said in an earlier lesson); spine
 verb tokens (forms of querer, tener, necesitar, poder, ir) and the number of different verbs; the longest English text in words; and
-build steps (a column that reads n/a until the build flag exists). The host's `--validate-content` prints the table, one row a lesson.
+build steps (the steps with `build: true`, live since Z02b). The host's `--validate-content` prints the table, one row a lesson.
 `LessonBudgetTests` holds every lesson named in its `RewrittenLessons` list to the curriculum plan's 3.2 budget for its place: lesson 1
 (12 to 16 steps, at most 6 new items, at least 40% speaking, at least 1 build step); lessons 2 and 3 (12 to 18 steps, at most 6 new
 items, at least 55% speaking, at least 40% reuse, at least 3 spine verbs, at least 3 build steps); lesson 4 on (12 to 20 steps, at most 5

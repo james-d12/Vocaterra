@@ -241,6 +241,7 @@
     },
     {
       "intentId": "dont_know",
+      "inherentNegation": true,
       "requiredSlots": [],
       "slotGrammars": [
         "no [VERB:saber]",

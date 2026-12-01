@@ -2,6 +2,7 @@ using System.Globalization;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
+using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
@@ -178,17 +179,22 @@ public sealed partial class LessonRunner
     private readonly GuideSession _session;
     private readonly LessonBook _book;
     private readonly LocaleText _locale;
+    private readonly TypedUtteranceEvaluator _reader;
     private readonly Dictionary<string, State> _states = new(StringComparer.Ordinal);
+
+    // Z02c: the negation each phrase expects at a prompt, read once from the phrase's own Spanish (null: not compared), per phrase and prompt.
+    private readonly Dictionary<(string Phrase, string Prompt), PhraseNegation?> _negations = new();
     private string? _activeId;
     private string? _replayId;
     private bool _engaged;
     private int _version;
 
-    internal LessonRunner(GuideSession session, LessonBook book, LocaleText english)
+    internal LessonRunner(GuideSession session, LessonBook book, LocaleText english, TypedUtteranceEvaluator reader)
     {
         _session = session;
         _book = book;
         _locale = english;
+        _reader = reader;
         foreach (var lesson in book.Lessons)
         {
             _states[lesson.Id] = new State();
@@ -847,8 +853,71 @@ public sealed partial class LessonRunner
             return ($"wrong tense: said {saidTense}, expected {tense}", step.TenseRetry);
         }
 
+        // Z02c: the line with the other negation than the phrase («tengo agua» for «no tengo agua»). The phrase's own reading at the step's prompt is the reference.
+        if (step.Phrase is { } phrase && !NegationAgrees(turn, phrase, step.Prompt ?? turn.Prompt))
+        {
+            return ($"negation: said {(turn.Negated ? "negated" : "affirmative")}", step.NegationRetry);
+        }
+
         return null;
     }
+
+    /// <summary>
+    /// Whether the line has the negation the phrase expects (Z02c): the same <see cref="GuideTurn.Negated"/>, and, when the phrase has a clause list, the same
+    /// <see cref="GuideTurn.ClauseNegation"/>. A phrase with no expectation (its intent is <c>confirm</c>, <c>deny</c> or <c>dont_know</c>, an answer particle, or its
+    /// own reading does not communicate at the prompt) is not compared, so it agrees with any line.
+    /// </summary>
+    /// <param name="turn">The line as the core read it.</param>
+    /// <param name="phraseId">The phrase the line is credited as.</param>
+    /// <param name="promptId">The prompt the phrase is read at.</param>
+    internal bool NegationAgrees(GuideTurn turn, string phraseId, string promptId)
+    {
+        if (NegationOf(phraseId, promptId) is not { } expected)
+        {
+            return true;
+        }
+
+        if (turn.Negated != expected.Negated)
+        {
+            return false;
+        }
+
+        return expected.ClauseNegation is null || (turn.ClauseNegation is { } said && said.SequenceEqual(expected.ClauseNegation));
+    }
+
+    // The negation the phrase's Spanish has at the prompt, read once and kept (Z02c): the typed reading of the phrase's own text, with its player's name filled as the
+    // sheet holds it. Null when the phrase has no row, its intent is one of the answer particles or carries no negation to compare, or its reading does not communicate.
+    private PhraseNegation? NegationOf(string phraseId, string promptId)
+    {
+        var key = (phraseId, promptId);
+        if (_negations.TryGetValue(key, out var known))
+        {
+            return known;
+        }
+
+        PhraseNegation? expected = null;
+        if (_session.Phrases.Find(phraseId) is { Intent: { } intent } row
+            && !NegationFreeIntents.Contains(intent)
+            && _session.Bundle.Prompts.TryGetValue(promptId, out var prompt))
+        {
+            var verdict = _reader.Analyze(row.Spanish, prompt).Verdict;
+            if (verdict.Communicated)
+            {
+                expected = new PhraseNegation(verdict.Negated, verdict.ClauseNegation);
+            }
+        }
+
+        _negations[key] = expected;
+        return expected;
+    }
+
+    // The intents whose lines answer a question with a particle («No», «no quiero», «No sé»): the learner answers no whatever the negation of the phrase (Z02c).
+    private static readonly HashSet<string> NegationFreeIntents = new(StringComparer.Ordinal) { "confirm", "deny", "dont_know" };
+
+    /// <summary>The negation a phrase expects at a prompt (Z02c): what its own Spanish reads as.</summary>
+    /// <param name="Negated">Whether a clause of the phrase is negated.</param>
+    /// <param name="ClauseNegation">The clause list of a phrase of several clauses with one negated, or <see langword="null"/>.</param>
+    private sealed record PhraseNegation(bool Negated, IReadOnlyList<bool>? ClauseNegation);
 
     // "Ayuda" and "no sé" ask for help and are never an attempt, except in the step that teaches the phrase itself (S17: "No sé" is a lesson phrase).
     private static bool IsServiceIntent(string intent) =>

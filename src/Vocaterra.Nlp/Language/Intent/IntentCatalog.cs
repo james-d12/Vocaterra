@@ -1,5 +1,6 @@
 using System.Text;
 using Vocaterra.Nlp.Core.Determinism;
+using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
 
 namespace Vocaterra.Nlp.Language.Intent;
@@ -10,7 +11,7 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 
 /// <summary>
 /// The set of intents the content defines, loaded from canonical JSON:
-/// <c>{ "schemaVersion": 1, "intents": [ { "intentId", "requiredSlots", "slotGrammars", "keywordRules", "examples", "lint" } ] }</c>.
+/// <c>{ "schemaVersion": 1, "intents": [ { "intentId", "requiredSlots", "slotGrammars", "keywordRules", "examples", "lint", "inherentNegation" } ] }</c>.
 /// </summary>
 /// <remarks>
 /// A keyword rule is <c>{ "lemmas": [..], "requiresSlots": [..], "slotFromNoun": "item", "slotFromNumber": "qty" }</c>; when a rule lists
@@ -114,6 +115,18 @@ public sealed class IntentCatalog
         return _byId.TryGetValue(intentId, out var intent) ? intent : null;
     }
 
+    /// <summary>
+    /// True when the intent the line was read as, or the one it was read as off the prompt, carries its own negation (<see cref="IntentDefinition.InherentNegation"/>, Z01b),
+    /// so that the verdict reports no negation for it.
+    /// </summary>
+    /// <param name="resolution">The intent stage's resolution of the line.</param>
+    public bool CarriesNegation(IntentResolution resolution)
+    {
+        ArgumentNullException.ThrowIfNull(resolution);
+        var intent = resolution.Intent.IsUnknown ? resolution.OffPromptIntent : resolution.Intent;
+        return intent is { } id && !id.IsUnknown && Find(id.Value)?.InherentNegation == true;
+    }
+
     /// <summary>Returns the required slot names of an intent (ordinal-sorted); empty for an unknown intent.</summary>
     public IReadOnlyList<string> RequiredSlots(string intentId)
     {
@@ -140,7 +153,8 @@ public sealed class IntentCatalog
                     .Select(static rule => new KeywordRuleEntry(rule.Lemmas, rule.RequiresSlots, rule.SlotFromNoun, rule.SlotFromNumber))
                     .ToArray(),
                 intent.ExampleSpecs,
-                intent.Lint.IsEmpty ? null : intent.Lint));
+                intent.Lint.IsEmpty ? null : intent.Lint,
+                intent.InherentNegation));
         }
 
         return CanonicalJson.Serialize(new IntentCatalogFile(CurrentSchemaVersion, entries));
@@ -181,7 +195,7 @@ public sealed class IntentCatalog
                 $"Intent '{id}' has no slotGrammars, keywordRules or examples, so nothing can produce it; add at least one slot grammar, keyword rule or example.");
         }
 
-        return new IntentDefinition(new IntentId(id), required, grammars, rules, examples, DeclareSlots(required, grammars, rules), BuildLint(entry.Lint, id));
+        return new IntentDefinition(new IntentId(id), required, grammars, rules, examples, DeclareSlots(required, grammars, rules), BuildLint(entry.Lint, id), entry.InherentNegation);
     }
 
     private static string[] SlotNames(IReadOnlyList<string>? names, string intentId, string member)
