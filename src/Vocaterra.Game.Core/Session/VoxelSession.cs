@@ -484,6 +484,12 @@ public sealed partial class VoxelSession : GuideSession
                 case SimulationEventKind.TakeBackRefused:
                     _hints.Add(Locale.Ui(LandTakeBackHint));
                     break;
+                case SimulationEventKind.BuildRefused:
+                    NoteBuildHint(BuildHintFor((PlaceRefusal)e.Amount), e.Tick);
+                    break;
+                case SimulationEventKind.ToggleRefused:
+                    NoteBuildHint(ToggleHintFor((ToggleRefusal)e.Amount), e.Tick);
+                    break;
                 case SimulationEventKind.MoveRefused:
                     NoteRefusal(MoveRefusalText.KeyFor((MoveReason)e.Detail, (EquipResult)e.Amount, e.X), e.Tick);
                     break;
