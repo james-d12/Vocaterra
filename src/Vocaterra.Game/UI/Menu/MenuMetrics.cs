@@ -39,6 +39,10 @@ public sealed class MenuMetrics : IMenuMetrics
         }
     }
 
+    // The part of a choice row that is its "<" arrow, in canvas pixels from the value's left edge: the arrow and its space are about 14 pixels at the native size, with room to miss.
+    private const int PreviousWidth = 26;
+    private const int PreviousSlack = 8;
+
     /// <inheritdoc />
     public MenuHit? HitAt(MenuPage page, int settingsScroll, int x, int y)
     {
@@ -82,7 +86,9 @@ public sealed class MenuMetrics : IMenuMetrics
             }
 
             var track = MenuLayout.Track(row);
-            return new MenuHit(index, rows[index].Kind == MenuRowKind.Slider && x >= track.X - 6 && x <= track.Right + 6);
+            var controlX = MenuLayout.ControlX(row);
+            var onPrevious = rows[index].Kind == MenuRowKind.Choice && x >= controlX - PreviousSlack && x < controlX + PreviousWidth; // the "< " drawn at the start of the value
+            return new MenuHit(index, rows[index].Kind == MenuRowKind.Slider && x >= track.X - 6 && x <= track.Right + 6, OnPrevious: onPrevious);
         }
 
         return null;
