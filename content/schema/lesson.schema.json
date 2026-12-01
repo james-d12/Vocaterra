@@ -166,6 +166,10 @@
           "minLength": 1,
           "description": "repeat, answer: the bundle prompt the answer is evaluated at (default: the row's)."
         },
+        "holdEnglish": {
+          "type": "boolean",
+          "description": "listen (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line, until the step is answered, so the gloss does not give the quiz away."
+        },
         "build": {
           "type": "boolean",
           "description": "repeat, answer (Z02, the build step): while the step waits the strip shows the step's English and none of the phrase's Spanish; H shows it, and so does a turn that did not work. Grading, retries, fail-forward and the review spacing are unchanged."

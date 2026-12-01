@@ -360,7 +360,7 @@ public sealed class LearnerRecordTests
         var whole = resumed.Lessons.Record.Single(static r => r.LessonId == "first-words");
         Assert.Equal(LessonStatus.Completed, whole.Status);
         Assert.Equal(1, whole.CompletedSession); // the day, which a load keeps (V25)
-        Assert.Equal(16, whole.Units.Count); // the introduction, «Hola» (Z03)
+        Assert.Equal(15, whole.Units.Count); // the introduction, «Hola» (Z03)
         Assert.Equal(unit.Count(static s => s.Sent is not null) + rest.Count(static s => s.Sent is not null), whole.Turns);
         Assert.Equal(1, whole.HelpUses);
     }
@@ -376,7 +376,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(LessonStatus.Completed, row.Status);
         Assert.Equal(1, row.CompletedSession);
         Assert.Equal(steps.Count, row.Units.Count);
-        Assert.Equal(16, steps.Count); // «Hola» (Z03)
+        Assert.Equal(15, steps.Count); // «Hola» (Z03)
         Assert.Equal(steps.Count(static s => s.Sent is not null), row.Turns);
         Assert.Equal(0, row.HelpUses); // the lesson never needed its help path
         Assert.Equal(0, row.DontKnowUses); // no step asks for "No sé" any more (Luna's class does, Z04)
@@ -407,7 +407,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(session.Lessons.Book.Lessons.Select(static l => l.Id), session.Lessons.Record.Select(static r => r.LessonId));
         var row = session.Lessons.Record.Single(static r => r.LessonId == "first-words");
         Assert.Equal(LessonStatus.NotStarted, row.Status);
-        Assert.Equal(16, row.StepCount);
+        Assert.Equal(15, row.StepCount);
         Assert.Empty(row.Units);
         Assert.Equal(session.Lessons.Book.Lessons.Single(static l => l.Id == "first-words").TaughtPhrases, row.Phrases);
     }

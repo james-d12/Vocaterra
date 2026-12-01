@@ -14,18 +14,17 @@ public sealed class TengoNecesitoSpokenTests(ITestOutputHelper output)
 {
     private static readonly (string Step, string Spoken, string Intent, bool Negated)[] Said =
     [
-        ("t0-what", "Es madera.", "name_object", false),
+        ("t0-what", "Es una fruta.", "name_object", false),
         ("t0-want", "Quiero madera, por favor.", "state_want", false),
         ("t1-have-wood", "Sí, tengo madera.", "state_have", false),
         ("t1-no-water", "No tengo agua.", "state_have", true),
-        ("t2-chain-1", "Tengo madera.", "state_have", false),
-        ("t2-chain-2", "Tengo madera y fruta.", "state_have", false),
-        ("t2-chain-3", "Tengo madera y fruta, pero no tengo agua.", "state_have", true),
+        ("t2-chain-1", "Tengo madera y fruta.", "state_have", false),
+        ("t2-chain-2", "Tengo madera y fruta, pero no tengo agua.", "state_have", true),
         ("t3-need", "Necesito agua.", "state_want", false),
         ("t3-need-wood", "No, gracias.", "deny", false),
         ("t4-ask", "¿Tienes agua?", "state_have", false),
         ("t4-slower", "Más despacio, por favor.", "ask_slower", false),
-        ("t5-build", "Necesito agua, pero no tengo agua.", "state_want", true),
+        ("t3-build", "Necesito agua, pero no tengo agua.", "state_want", true),
         ("t5-thanks", "Gracias.", "thank", false),
     ];
 

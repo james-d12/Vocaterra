@@ -372,6 +372,7 @@
       "examples": [
         "es un árbol",
         "es una piedra",
+        "es una fruta",
         "eso es un árbol",
         "esto es una piedra",
         "es una hierba",
@@ -389,7 +390,9 @@
         {"text": "es la herrero", "errors": ["gender.agree"], "prompt": "lesson-who"},
         {"text": "esto es agua", "errors": [], "prompt": "lesson-name-it"},
         {"text": "es un madera", "errors": ["gender.agree"], "prompt": "lesson-name-it"},
-        {"text": "es una agua", "errors": ["gender.agree"], "prompt": "lesson-name-it"}
+        {"text": "es una agua", "errors": ["gender.agree"], "prompt": "lesson-name-it"},
+        {"text": "esto es una fruta", "errors": [], "prompt": "lesson-name-it"},
+        {"text": "es un fruta", "errors": ["gender.agree"], "prompt": "lesson-name-it"}
       ]
     },
     {

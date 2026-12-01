@@ -77,10 +77,10 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             output.WriteLine($"{step.Id,-14} {step.Type,-8} {step.Sent,-26} {step.Outcome,-8} {string.Join(" / ", step.Shown)}");
         }
 
-        Assert.Equal(16, steps.Count); // the introduction, «Hola» (Z03, the plan's 3.4)
+        Assert.Equal(15, steps.Count); // the introduction, «Hola» (Z03, the plan's 3.4; Z04b cut the second «Me llamo»)
         Assert.All(steps, static s => Assert.Equal(StepOutcome.Done, s.Outcome));
         Assert.Equal(["h1-welcome", "h2-hello", "h3-say-hello", "h4-her-name"], steps.Take(4).Select(static s => s.Id));
-        Assert.Equal("h16-recap", steps[^1].Id);
+        Assert.Equal("h15-recap", steps[^1].Id);
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("first-words"));
         Assert.Null(session.Lessons.Active);
         Assert.Equal("first-class", session.Lessons.OfferFor("guide")?.LessonId); // Luna's first class is offered, never started by itself
@@ -97,7 +97,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
 
         // A turn the lesson took shows nothing of the guide's chatter ("¿Qué buscas?", "A ver qué es.", "¡Muy bien!"): the lesson's next step is what she says.
         var turns = steps.Where(static s => s.Turn is not null && s.Id is not "h11-again").ToList();
-        Assert.True(turns.Count >= 6);
+        Assert.True(turns.Count >= 5);
         Assert.All(turns, s =>
         {
             Assert.True(s.Turn!.LessonHandled, s.Id);
@@ -121,7 +121,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             }
         }
 
-        const string Long = "Aquí todos hablamos español, y tú también vas a hablar español."; // step h10's line, said at normal speed
+        const string Long = "Necesitas madera, frutas y agua."; // step h10's line, said at normal speed
         Assert.Equal("Otra vez, por favor", again.Sent);
         Assert.Equal("ask_repeat", again.Turn!.Intent);
         Assert.Equal([Long], again.Shown);
@@ -280,7 +280,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         var view = session.Lessons.View!;
 
         Assert.Equal(LessonStepType.Recap, view.Type);
-        Assert.Equal(7, view.RecapLines.Count);
+        Assert.Equal(6, view.RecapLines.Count);
         Assert.Contains("Hola. = Hello.", view.RecapLines);
         Assert.Contains("Bien, gracias. = Fine, thank you.", view.RecapLines);
         Assert.Contains("¿Qué tal? = How are you?", view.RecapLines);

@@ -87,8 +87,9 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "hola",
-          "line": "villager_hello.1"
+          "phrase": "me-llamo-player",
+          "prompt": "lesson-my-name",
+          "line": "guide.lesson.villager.your_name.1"
         }
       ]
     },

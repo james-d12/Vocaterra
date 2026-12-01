@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1816 of the 1816 files have no mark (guide 642, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1820 of the 1820 files have no mark (guide 644, villager 220, baker 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -677,8 +677,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.es_fruta.1 | speech/guide/guide.lesson.es_fruta.1.wav | guide | 1.0 | Es una fruta. |  |
 | guide.lesson.es_madera.1 | speech/guide/guide.lesson.es_madera.1.slow.wav | guide | 0.8 | Es madera. |  |
 | guide.lesson.es_madera.1 | speech/guide/guide.lesson.es_madera.1.wav | guide | 1.0 | Es madera. |  |
-| guide.lesson.everyone.1 | speech/guide/guide.lesson.everyone.1.slow.wav | guide | 0.8 | Aquí todos hablamos español, y tú también vas a hablar español. |  |
-| guide.lesson.everyone.1 | speech/guide/guide.lesson.everyone.1.wav | guide | 1.0 | Aquí todos hablamos español, y tú también vas a hablar español. |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.slow.wav | farmer | 0.8 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.wav | farmer | 1.0 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.slow.wav | farmer | 0.8 | Mira mis manzanas. Son rojas y grandes. |  |
@@ -789,6 +787,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.nice.1 | speech/guide/guide.lesson.nice.1.wav | guide | 1.0 | ¡Mucho gusto! |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.slow.wav | guide | 0.8 | ¿Quieres fruta? |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.wav | guide | 1.0 | ¿Quieres fruta? |  |
+| guide.lesson.que_tienes.1 | speech/guide/guide.lesson.que_tienes.1.slow.wav | guide | 0.8 | ¿Qué tienes? |  |
+| guide.lesson.que_tienes.1 | speech/guide/guide.lesson.que_tienes.1.wav | guide | 1.0 | ¿Qué tienes? |  |
 | guide.lesson.shop.all.1 | speech/shopkeeper/guide.lesson.shop.all.1.slow.wav | shopkeeper | 0.8 | ¿Qué quieren ustedes? |  |
 | guide.lesson.shop.all.1 | speech/shopkeeper/guide.lesson.shop.all.1.wav | shopkeeper | 1.0 | ¿Qué quieren ustedes? |  |
 | guide.lesson.shop.ate.1 | speech/shopkeeper/guide.lesson.shop.ate.1.slow.wav | shopkeeper | 0.8 | ¿Qué comiste ayer? |  |
@@ -829,10 +829,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.slow.wav | guide | 0.8 | Toma una fruta. |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.wav | guide | 1.0 | Toma una fruta. |  |
-| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.slow.wav | guide | 0.8 | Necesitas madera y frutas. |  |
-| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.wav | guide | 1.0 | Necesitas madera y frutas. |  |
-| guide.lesson.tengo_agua.1 | speech/guide/guide.lesson.tengo_agua.1.slow.wav | guide | 0.8 | Tengo agua. |  |
-| guide.lesson.tengo_agua.1 | speech/guide/guide.lesson.tengo_agua.1.wav | guide | 1.0 | Tengo agua. |  |
+| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
+| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
+| guide.lesson.tengo_madera.1 | speech/guide/guide.lesson.tengo_madera.1.slow.wav | guide | 0.8 | Tengo madera. |  |
+| guide.lesson.tengo_madera.1 | speech/guide/guide.lesson.tengo_madera.1.wav | guide | 1.0 | Tengo madera. |  |
 | guide.lesson.tienes_agua.1 | speech/guide/guide.lesson.tienes_agua.1.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
 | guide.lesson.tienes_agua.1 | speech/guide/guide.lesson.tienes_agua.1.wav | guide | 1.0 | ¿Tienes agua? |  |
 | guide.lesson.tienes_madera.1 | speech/guide/guide.lesson.tienes_madera.1.slow.wav | guide | 0.8 | ¿Tienes madera? |  |
@@ -901,6 +901,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.will_make.1 | speech/villager/guide.lesson.villager.will_make.1.wav | villager | 1.0 | ¿Qué va a hacer Domingo? |  |
 | guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.slow.wav | villager | 0.8 | ¿Dónde trabaja Domingo? |  |
 | guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.wav | villager | 1.0 | ¿Dónde trabaja Domingo? |  |
+| guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.slow.wav | villager | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
+| guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.wav | villager | 1.0 | ¡Hola! ¿Cómo te llamas? |  |
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.slow.wav | guide | 0.8 | ¿Qué quieres? |  |
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.wav | guide | 1.0 | ¿Qué quieres? |  |
 | guide.lesson.want_wood.1 | speech/guide/guide.lesson.want_wood.1.slow.wav | guide | 0.8 | ¿Quieres madera? |  |
@@ -987,12 +989,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_gift_used.1 | speech/guide/guide_gift_used.1.wav | guide | 1.0 | Hoy ya no tengo agua. |  |
 | guide_greet.1 | speech/guide/guide_greet.1.slow.wav | guide | 0.8 | ¡Hola! Soy la guía. |  |
 | guide_greet.1 | speech/guide/guide_greet.1.wav | guide | 1.0 | ¡Hola! Soy la guía. |  |
-| guide_greet.2 | speech/guide/guide_greet.2.slow.wav | guide | 0.8 | ¡Hola, amigo! ¿Qué buscas? |  |
-| guide_greet.2 | speech/guide/guide_greet.2.wav | guide | 1.0 | ¡Hola, amigo! ¿Qué buscas? |  |
-| guide_greet.3 | speech/guide/guide_greet.3.slow.wav | guide | 0.8 | Buenos días. ¿En qué te ayudo? |  |
-| guide_greet.3 | speech/guide/guide_greet.3.wav | guide | 1.0 | Buenos días. ¿En qué te ayudo? |  |
-| guide_greet_again.1 | speech/guide/guide_greet_again.1.slow.wav | guide | 0.8 | Hola otra vez. ¿Qué buscas? |  |
-| guide_greet_again.1 | speech/guide/guide_greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué buscas? |  |
+| guide_greet.2 | speech/guide/guide_greet.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide_greet.2 | speech/guide/guide_greet.2.wav | guide | 1.0 | ¡Hola! ¿Qué tal? |  |
+| guide_greet.3 | speech/guide/guide_greet.3.slow.wav | guide | 0.8 | Hola. ¿Quieres agua? |  |
+| guide_greet.3 | speech/guide/guide_greet.3.wav | guide | 1.0 | Hola. ¿Quieres agua? |  |
+| guide_greet_again.1 | speech/guide/guide_greet_again.1.slow.wav | guide | 0.8 | Hola otra vez. ¿Qué tal? |  |
+| guide_greet_again.1 | speech/guide/guide_greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué tal? |  |
 | guide_greet_again.2 | speech/guide/guide_greet_again.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué necesitas? |  |
 | guide_greet_again.2 | speech/guide/guide_greet_again.2.wav | guide | 1.0 | ¡Hola! ¿Qué necesitas? |  |
 | guide_help.1 | speech/guide/guide_help.1.slow.wav | guide | 0.8 | ¡Claro, te ayudo! |  |
@@ -1227,6 +1229,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.es-madera-said | speech/guide/phrase.es-madera-said.wav | guide | 1.0 | Es madera. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.slow.wav | guide | 0.8 | Es muy caro. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.wav | guide | 1.0 | Es muy caro. |  |
+| phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.slow.wav | guide | 0.8 | Es una fruta. |  |
+| phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.wav | guide | 1.0 | Es una fruta. |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.slow.wav | guide | 0.8 | ¿Está lejos? |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.wav | guide | 1.0 | ¿Está lejos? |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
@@ -1493,8 +1497,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-she | speech/villager/prompt.lesson-she.wav | villager | 1.0 | ¿Qué quiere Luna? |  |
 | prompt.lesson-sign | speech/villager/prompt.lesson-sign.slow.wav | villager | 0.8 | El letrero dice: tienda, río, montaña. |  |
 | prompt.lesson-sign | speech/villager/prompt.lesson-sign.wav | villager | 1.0 | El letrero dice: tienda, río, montaña. |  |
-| prompt.lesson-task | speech/guide/prompt.lesson-task.slow.wav | guide | 0.8 | Necesitas madera y frutas. |  |
-| prompt.lesson-task | speech/guide/prompt.lesson-task.wav | guide | 1.0 | Necesitas madera y frutas. |  |
+| prompt.lesson-task | speech/guide/prompt.lesson-task.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
+| prompt.lesson-task | speech/guide/prompt.lesson-task.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
 | prompt.lesson-thanks | speech/guide/prompt.lesson-thanks.slow.wav | guide | 0.8 | ¡Muy bien! Tienes una fruta. |  |
 | prompt.lesson-thanks | speech/guide/prompt.lesson-thanks.wav | guide | 1.0 | ¡Muy bien! Tienes una fruta. |  |
 | prompt.lesson-they-ate | speech/smith/prompt.lesson-they-ate.slow.wav | smith | 0.8 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |

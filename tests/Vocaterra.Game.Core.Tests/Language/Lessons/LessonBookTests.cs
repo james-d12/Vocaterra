@@ -38,7 +38,7 @@ public sealed class LessonBookTests
         var lesson = book.Find("first-words")!;
         Assert.Equal(("first-words", "guide", true, 1), (lesson.Id, lesson.Npc, lesson.AutoStart, lesson.Session)); // it starts by itself when the player first talks to her
         Assert.Null(book.Find("sample"));
-        Assert.Equal(16, lesson.Steps.Count); // «Hola» (Z03, the plan's 3.4): h1 to h16
+        Assert.Equal(15, lesson.Steps.Count); // «Hola» (Z03, the plan's 3.4; Z04b cut the second «Me llamo»): h1 to h15
         Assert.All(lesson.Steps.Select(static (s, i) => (s.Id, i)), t => Assert.StartsWith($"h{t.i + 1}-", t.Id, StringComparison.Ordinal));
 
         var firstClass = book.Find("first-class")!; // Luna's first class (L01, rebuilt by Z04): she offers it once the introduction is done
@@ -50,13 +50,13 @@ public sealed class LessonBookTests
 
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type); // the recap of the phrases learnt closes it
         Assert.Equal(
-            ["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "hola-me-llamo-player", "adios"],
+            ["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "adios"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            ["bien-gracias", "me-llamo-player", "que-es-esto", "es-madera-said", "es-agua", "no-se", "si", "no", "si-quiero-agua", "si-quiero-madera-por-favor", "no-gracias", "quiero-agua-por-favor"],
+            ["bien-gracias", "que-tal", "que-es-esto", "es-madera-said", "es-agua", "no-se", "si", "no", "si-quiero-agua", "si-quiero-madera-por-favor", "no-gracias", "quiero-agua-por-favor"],
             firstClass.TaughtPhrases);
         Assert.Equal(
-            ["es-madera-said", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua", "necesito-agua", "no-gracias", "tienes-agua-said", "mas-despacio", "necesito-agua-pero-no-tengo", "gracias"],
+            ["es-una-fruta", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua", "necesito-agua", "no-gracias", "tengo-madera", "necesito-agua-pero-no-tengo", "tienes-agua-said", "mas-despacio", "gracias"],
             secondClass.TaughtPhrases);
         Assert.Equal(lesson.TaughtPhrases.Concat(firstClass.TaughtPhrases).Concat(secondClass.TaughtPhrases).Concat(book.Find("personas")!.TaughtPhrases).Concat(book.Find("ayer-y-manana")!.TaughtPhrases).Concat(book.Find("el-pueblo")!.TaughtPhrases).Concat(book.Find("numeros-y-pan")!.TaughtPhrases).Concat(book.Find("gente-del-pueblo")!.TaughtPhrases).Concat(book.Find("como-es")!.TaughtPhrases).Concat(book.Find("ayer-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("manana-en-el-pueblo")!.TaughtPhrases).Concat(book.Find("el-mercado")!.TaughtPhrases).Concat(book.Find("en-la-panaderia")!.TaughtPhrases).Distinct(), book.TaughtPhrases); // quiero-madera is asked again at the start of Personas
         Assert.All(lesson.TaughtPhrases, id => Assert.True(RouteScene.DataOf(TestGame.Bundle).Phrases.Find(id)!.IsLearnerPhrase, id));

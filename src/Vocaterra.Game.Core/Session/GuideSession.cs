@@ -255,6 +255,11 @@ public abstract partial class GuideSession : IDisposable
     {
         ArgumentNullException.ThrowIfNull(npc);
         ArgumentNullException.ThrowIfNull(spanish);
+        if (Lessons.HoldsEnglishOf(spanish))
+        {
+            return null; // a listen step's quiz (Z04b): the gloss waits for the answer
+        }
+
         var support = Data.SupportForLine(npc, spanish) ?? Lessons.TranslationOf(spanish);
         return support is not null && Support.EnglishForLines ? support : null;
     }

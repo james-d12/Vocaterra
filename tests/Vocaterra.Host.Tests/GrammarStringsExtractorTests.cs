@@ -41,6 +41,7 @@ public sealed class GrammarStringsExtractorTests
         ["hola-me-llamo-player"] = ["conj.person"],
         ["es-madera-said"] = ["gender.agree"], // Z04: Luna's two classes
         ["es-agua"] = ["gender.agree"],
+        ["es-una-fruta"] = ["gender.agree"], // Z04b: lesson 3's warm-up
         ["si-quiero-agua"] = ["conj.person"],
         ["si-quiero-madera-por-favor"] = ["conj.person"],
         ["quiero-agua-por-favor"] = ["conj.person"],

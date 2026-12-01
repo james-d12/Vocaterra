@@ -433,7 +433,7 @@
 {"id":"intent-example-0222","stages":{"normalize":"f88c3ab3062ef49e","analyze":"7959f636ea2149e8","match":"8a896c3cbbea82ef","grade":"60215f8ca3410a8c","pipeline":"33a382e359f90ae0","recast":"e5f7cb2544f0a88f","g2p":"1a8d8654a2923582"}}
 {"id":"intent-example-0223","stages":{"normalize":"000ca0c76eaff4a8","analyze":"cd510d9eadd72e87","match":"8a896c3cbbea82ef","grade":"60215f8ca3410a8c","pipeline":"d042fd709a71d552","recast":"97fc1234501ea873","g2p":"3e358b24d4d88267"}}
 {"id":"intent-example-0224","stages":{"normalize":"7f4fbdc53029fedb","analyze":"aa52b6127c227dce","match":"8a896c3cbbea82ef","grade":"60215f8ca3410a8c","pipeline":"aec0d63a6a796808","recast":"c1ac718d8e49ff02","g2p":"608c7009d2c266a2"}}
-{"id":"cli-example-0001","stages":{"normalize":"70751b5a0d8df24d","analyze":"34f6f0427eb0f2c8","match":"021b268e490656a1","grade":"58bebed1bfc3db1f","pipeline":"57158bbeded2601b","recast":"e5c968e19aca7aee","g2p":"a3367bcae0a3f210"}}
+{"id":"cli-example-0001","stages":{"normalize":"70751b5a0d8df24d","analyze":"34f6f0427eb0f2c8","match":"021b268e490656a1","grade":"58bebed1bfc3db1f","pipeline":"794502b61379d207","recast":"e5c968e19aca7aee","g2p":"a3367bcae0a3f210"}}
 {"id":"cli-example-0002","stages":{"normalize":"175619efe79876de","analyze":"7b02ae086178bdaf","match":"8aa2275b6eb86ece","grade":"360c7dca7f9a4fb2","pipeline":"2bbea2a4565894a1","recast":"23828ede389ee33c","g2p":"54e6d44341a38696"}}
 {"id":"cli-example-0003","stages":{"normalize":"fee50716cc44d976","analyze":"f87434fefd602f9b","match":"609d3121aea74d52","grade":"a103668cee52c237","pipeline":"2da52287170f3816","recast":"e0034af0a8065933","g2p":"302ac53b6886fd3c"}}
 {"id":"cli-example-0004","stages":{"normalize":"3822ae837204b94f","analyze":"882256e7c1a0f602","match":"48bef443b5c8d99e","grade":"ff167b139f250129","pipeline":"3f8540bc909a6904","recast":"b1218f85861f3bbf","g2p":"0398a104ff6a2ced"}}
@@ -1420,7 +1420,7 @@
 {"id":"fuzz-correct-0071","stages":{"normalize":"74a1e45e13a8e885","analyze":"a823b74b89615ef9","match":"c839559715c3cd12","grade":"48deb9309a3fdf33","pipeline":"3900f02978beba93","recast":"15d46ea9d6e7f1ba","g2p":"aec0595a2da791a5"}}
 {"id":"fuzz-correct-0072","stages":{"normalize":"173d9ff84584d283","analyze":"f641b3e8637ce933","match":"6f3315c8746c9746","grade":"440f6a1e597fe08e","pipeline":"4a9096b98e3a032e","recast":"03fa4c24cabcafb7","g2p":"910a8d936bc46d9a"}}
 {"id":"fuzz-correct-0073","stages":{"normalize":"cd69511e8830a6f4","analyze":"fbac8c3ac70c51e6","match":"d4f02685bf0eb8ea","grade":"7b8d3a9f05b86415","pipeline":"acefc6bd753e0a42","recast":"07066513a56406da","g2p":"779dc7441318be88"}}
-{"id":"fuzz-correct-0074","stages":{"normalize":"84f188bcbe1d8193","analyze":"382bf0152c8c8e5c","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"a40509e35e210421","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
+{"id":"fuzz-correct-0074","stages":{"normalize":"84f188bcbe1d8193","analyze":"382bf0152c8c8e5c","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"fc94723801b07936","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
 {"id":"fuzz-correct-0075","stages":{"normalize":"84569f8a2aa68342","analyze":"e6eb8a87792fbcbd","match":"4fa750f0bc0a6454","grade":"5d9e84cd895401e1","pipeline":"d1edef6deeeae163","recast":"779791ddc2e302f3","g2p":"b12319ddeec94b41"}}
 {"id":"fuzz-correct-0076","stages":{"normalize":"b5ab37605cbf3ec4","analyze":"e184dce669ea6c28","match":"505cb7faa9439433","grade":"440f6a1e597fe08e","pipeline":"b56f9525490db2de","recast":"2abf8d851284545f","g2p":"2544b1423ceecb41"}}
 {"id":"fuzz-correct-0077","stages":{"normalize":"b06d8ffacf725037","analyze":"f9499b3bdd974ff1","match":"8aa2275b6eb86ece","grade":"440f6a1e597fe08e","pipeline":"cd5e685a72f39bcc","recast":"628b9244399a1ee8","g2p":"263db1602c0e7436"}}
@@ -1933,7 +1933,7 @@
 {"id":"fuzz-correct-0584","stages":{"normalize":"e9cb98008eeceb87","analyze":"b31ebabea7460b2c","match":"b9226d8fadae6aff","grade":"a0d81d61995e4711","pipeline":"6e302fa00f170c1a","recast":"e63075584fd645f8","g2p":"27c5bce6a8a34b9a"}}
 {"id":"fuzz-correct-0585","stages":{"normalize":"185bf38ab847a332","analyze":"ead71859883674c6","match":"9e8fc53ac3f4ecd9","grade":"eb67643c5d435310","pipeline":"334b4db0e84e66c1","recast":"3e10c52106101864","g2p":"030a73985001bd53"}}
 {"id":"fuzz-correct-0586","stages":{"normalize":"6a279321d07a3e3f","analyze":"d8d65d29aaea7e25","match":"543cefd20bbed651","grade":"440f6a1e597fe08e","pipeline":"5d2e64423c43c1d7","recast":"c3dd319a31601f75","g2p":"a8e56e4fd1883a40"}}
-{"id":"fuzz-correct-0587","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"7c0ca0822923c5aa","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
+{"id":"fuzz-correct-0587","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"f42c5e5691d66cbc","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
 {"id":"fuzz-correct-0588","stages":{"normalize":"f990eaee1ebbb2e3","analyze":"24fa5d6078133062","match":"c52886aaf82cf450","grade":"440f6a1e597fe08e","pipeline":"b5bae531dc3809b5","recast":"e7f40ae61dfef512","g2p":"2eadebb1353122fb"}}
 {"id":"fuzz-correct-0589","stages":{"normalize":"c2c2e7ed07032b7a","analyze":"3eea68f39bd5f4a6","match":"b9226d8fadae6aff","grade":"440f6a1e597fe08e","pipeline":"3233a69824e33846","recast":"d10e56d20d3f1eb4","g2p":"de470fbe23c349d6"}}
 {"id":"fuzz-correct-0590","stages":{"normalize":"bcbc7c86c4137863","analyze":"002a82e2f2ed8067","match":"45dfdc08ff30c57a","grade":"eb67643c5d435310","pipeline":"ff887f18c22245b7","recast":"59000b82f7c733b4","g2p":"fbbcabd28be73ddf"}}
@@ -1981,7 +1981,7 @@
 {"id":"fuzz-correct-0632","stages":{"normalize":"e4ce3f6bbe09f83f","analyze":"9a39f7c04f4e15ae","match":"2cae7fbfaf9b78c5","grade":"440f6a1e597fe08e","pipeline":"39e45031af0848ef","recast":"55270c2e8e1cfb1d","g2p":"279a7c5185f90215"}}
 {"id":"fuzz-correct-0633","stages":{"normalize":"d98e847c1c93086e","analyze":"308b4909173c6ba3","match":"c52886aaf82cf450","grade":"440f6a1e597fe08e","pipeline":"369a1e67befe60ad","recast":"d7ff5160120a1905","g2p":"3d63be159046840d"}}
 {"id":"fuzz-correct-0634","stages":{"normalize":"04c5a233176316f0","analyze":"719e5f66c3eee62a","match":"d4f02685bf0eb8ea","grade":"440f6a1e597fe08e","pipeline":"3cbcc09d222b989f","recast":"2da5cd56271fe32d","g2p":"23234e6bf880b09c"}}
-{"id":"fuzz-correct-0635","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"fb657daa63c931a2","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
+{"id":"fuzz-correct-0635","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"4b77563157453453","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
 {"id":"fuzz-correct-0636","stages":{"normalize":"1f52d1c8f93b623c","analyze":"abd4bbe2c0bb4aa8","match":"543cefd20bbed651","grade":"440f6a1e597fe08e","pipeline":"272f27ee7d847cfe","recast":"397a897d191de255","g2p":"5617e4f1d8907ddb"}}
 {"id":"fuzz-correct-0637","stages":{"normalize":"f82255b1046db8eb","analyze":"ed75abe5f3808fcc","match":"5122951714a212e1","grade":"440f6a1e597fe08e","pipeline":"8197df25f80024a4","recast":"ce1e4ce633bebea6","g2p":"abe649f309ca2311"}}
 {"id":"fuzz-correct-0638","stages":{"normalize":"5784259bbfe54e4d","analyze":"cfdd18b113498725","match":"b9226d8fadae6aff","grade":"e7260d1e101baa2c","pipeline":"3d7e8e6b8036aa7b","recast":"fe827801aecec7c5","g2p":"708dcaf79ba164a1"}}
@@ -2259,14 +2259,14 @@
 {"id":"fuzz-correct-0910","stages":{"normalize":"04704eefce9fab0e","analyze":"41458c1f6806c44f","match":"4fa750f0bc0a6454","grade":"440f6a1e597fe08e","pipeline":"949b618c050e7228","recast":"d282982a06d080d1","g2p":"565f8cbb88498b3c"}}
 {"id":"fuzz-correct-0911","stages":{"normalize":"e640917e7d3b63bd","analyze":"9eee89e545c33f5a","match":"505cb7faa9439433","grade":"611e823b53629e3b","pipeline":"41ab54df16462e25","recast":"e250a35bb6a32962","g2p":"963200c85c184e67"}}
 {"id":"fuzz-correct-0912","stages":{"normalize":"f032d2bf63719a0d","analyze":"82ae53376b52edc1","match":"609d3121aea74d52","grade":"440f6a1e597fe08e","pipeline":"211e690be9b1893b","recast":"4a5cb58a5e8844a8","g2p":"222b6c15a62a6949"}}
-{"id":"fuzz-correct-0913","stages":{"normalize":"70751b5a0d8df24d","analyze":"34f6f0427eb0f2c8","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"2101921401557532","recast":"e5c968e19aca7aee","g2p":"a3367bcae0a3f210"}}
+{"id":"fuzz-correct-0913","stages":{"normalize":"70751b5a0d8df24d","analyze":"34f6f0427eb0f2c8","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"31af5e9d33d63bae","recast":"e5c968e19aca7aee","g2p":"a3367bcae0a3f210"}}
 {"id":"fuzz-correct-0914","stages":{"normalize":"72d541a91450ab64","analyze":"6c9dc95c9bacfa5e","match":"6b81134d9cd307bf","grade":"a625d45084493a6f","pipeline":"30e4c37f1fe65498","recast":"b4bc18a037b3df24","g2p":"2fc6ea24605a8142"}}
 {"id":"fuzz-correct-0915","stages":{"normalize":"9ed1815975970f96","analyze":"76b578da11bd4323","match":"0c9cf08a862b0bdf","grade":"440f6a1e597fe08e","pipeline":"bb9bee2f0952ffb3","recast":"b557c7599c1a391c","g2p":"a8c0ab216cf23dfa"}}
 {"id":"fuzz-correct-0916","stages":{"normalize":"d97b6da13a746275","analyze":"b576e1ccdcd7b4a2","match":"6b81134d9cd307bf","grade":"440f6a1e597fe08e","pipeline":"9da948cd7bb4ff94","recast":"2695be49dacfa61b","g2p":"346e2d70e309f855"}}
 {"id":"fuzz-correct-0917","stages":{"normalize":"35d8f71b0d849c2a","analyze":"88150c5d6e0e4e9a","match":"38472739ea0659a9","grade":"440f6a1e597fe08e","pipeline":"d1c3ca83485e5e5c","recast":"f807f1cb6080a7e8","g2p":"258b200f8aa28224"}}
 {"id":"fuzz-correct-0918","stages":{"normalize":"ec7dfa4ee738edf1","analyze":"a304b045ec003632","match":"d4f02685bf0eb8ea","grade":"440f6a1e597fe08e","pipeline":"0327d9c1f3180adb","recast":"b417d0fc113dab1b","g2p":"e0dd589e12389fc8"}}
 {"id":"fuzz-correct-0919","stages":{"normalize":"27f160a42996f66d","analyze":"fe0961bbbab6dae0","match":"5122951714a212e1","grade":"3fc593cf8ac4737e","pipeline":"0878b62f8448c4f8","recast":"954e5ec3f2be6848","g2p":"f4dc63f1b218b3ad"}}
-{"id":"fuzz-correct-0920","stages":{"normalize":"69282ee2ae9515eb","analyze":"3c5b4790eb0238e8","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"8dee6af2d9b276f3","recast":"e39b808e2192766e","g2p":"3d782d2419e0f8aa"}}
+{"id":"fuzz-correct-0920","stages":{"normalize":"69282ee2ae9515eb","analyze":"3c5b4790eb0238e8","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"beab9fa796e781d0","recast":"e39b808e2192766e","g2p":"3d782d2419e0f8aa"}}
 {"id":"fuzz-correct-0921","stages":{"normalize":"336ed7b3c0437dc2","analyze":"209772533bd7e7fe","match":"543cefd20bbed651","grade":"48deb9309a3fdf33","pipeline":"3c643be79cbce10d","recast":"35e5877cea9d375f","g2p":"64a932740cff3732"}}
 {"id":"fuzz-correct-0922","stages":{"normalize":"ff4334cdb8696e4b","analyze":"4b1001aaa27e454f","match":"6b81134d9cd307bf","grade":"440f6a1e597fe08e","pipeline":"5805955dc8941747","recast":"d3e5a99acd0a641d","g2p":"12b371f0ac6fe971"}}
 {"id":"fuzz-correct-0923","stages":{"normalize":"02ae69e9cb5d93ff","analyze":"33e2aca9a43af31c","match":"d50fdb4b83afeb2d","grade":"e9a18ba21ee1048f","pipeline":"181a97eb0619b359","recast":"b7db32b6862533ac","g2p":"3973e128c49901c1"}}
@@ -2917,7 +2917,7 @@
 {"id":"fuzz-correct-1568","stages":{"normalize":"d73a63c43966e889","analyze":"7befc37fddf1a2c8","match":"9e8fc53ac3f4ecd9","grade":"48deb9309a3fdf33","pipeline":"90a4c16619f2fa1f","recast":"5507108bb9b37667","g2p":"3e89d0d468fbadd6"}}
 {"id":"fuzz-correct-1569","stages":{"normalize":"baae8d334fbb6dae","analyze":"2708d932405fe35d","match":"8aa2275b6eb86ece","grade":"95426508aff90cee","pipeline":"de9b46ffa6f60cf8","recast":"f79c4897f4fc154c","g2p":"ee62157b4b59752a"}}
 {"id":"fuzz-correct-1570","stages":{"normalize":"8afbfd82dcfeeeec","analyze":"56afa43e0cb1e780","match":"d50fdb4b83afeb2d","grade":"3d5f5f8d8f48e4fc","pipeline":"f68d622ee08e9c29","recast":"0719b277739e3952","g2p":"c3fdf409330060af"}}
-{"id":"fuzz-correct-1571","stages":{"normalize":"1f8f8c7b4a88096f","analyze":"3400e64668572a5f","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"216e67180dd18d65","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
+{"id":"fuzz-correct-1571","stages":{"normalize":"1f8f8c7b4a88096f","analyze":"3400e64668572a5f","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"4be22a8a437b9476","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
 {"id":"fuzz-correct-1572","stages":{"normalize":"7f25cd568c4633f8","analyze":"07cf50b50731f1d4","match":"6f3315c8746c9746","grade":"440f6a1e597fe08e","pipeline":"d8e1bdba305caa46","recast":"e84d3ceadb8d982e","g2p":"db277374fdfecd06"}}
 {"id":"fuzz-correct-1573","stages":{"normalize":"c97dd2c2b25697fd","analyze":"9e9ff7dede6f3d2b","match":"5ae7be2cdeb4420e","grade":"88c7162eba7e9534","pipeline":"cdb32ca800d1ff70","recast":"04a06452677210a3","g2p":"fb76017c471de4a6"}}
 {"id":"fuzz-correct-1574","stages":{"normalize":"8aa328117e0076f0","analyze":"0ffa0eab7c290a9e","match":"8aa2275b6eb86ece","grade":"440f6a1e597fe08e","pipeline":"5bbce930fdce6204","recast":"6dc94ab71ad112cf","g2p":"b52ee8e13eb85c6e"}}
@@ -2979,7 +2979,7 @@
 {"id":"fuzz-correct-1630","stages":{"normalize":"810026c7da20104b","analyze":"67ed48ccea381de1","match":"2cae7fbfaf9b78c5","grade":"ff721197d0ba2604","pipeline":"ad3537b1653437e5","recast":"70f14d618e906e45","g2p":"b6ea9fd65bb31cbe"}}
 {"id":"fuzz-correct-1631","stages":{"normalize":"66af5270dd4f9fb8","analyze":"972ceaba85281f58","match":"0c9cf08a862b0bdf","grade":"3227bfef2ba0ec79","pipeline":"e5e99d7b40587053","recast":"05b7083d8416208b","g2p":"0cffdda65ea87dd5"}}
 {"id":"fuzz-correct-1632","stages":{"normalize":"1086a962bd197c2f","analyze":"bd8d4bf55babe5b2","match":"48bef443b5c8d99e","grade":"5d9e84cd895401e1","pipeline":"98c56dc049679b36","recast":"67ce6fc58cd8d3f3","g2p":"e669a189dc0e76ad"}}
-{"id":"fuzz-correct-1633","stages":{"normalize":"32b1fcfa4ff6817a","analyze":"8b29aab795928d0e","match":"01fd233f05dec068","grade":"39b566259df0dbd7","pipeline":"d78a33a068912b80","recast":"9a15d9253c28ff08","g2p":"5fa2756b23cb29a5"}}
+{"id":"fuzz-correct-1633","stages":{"normalize":"32b1fcfa4ff6817a","analyze":"8b29aab795928d0e","match":"01fd233f05dec068","grade":"39b566259df0dbd7","pipeline":"1e0ba887bae57b46","recast":"9a15d9253c28ff08","g2p":"5fa2756b23cb29a5"}}
 {"id":"fuzz-correct-1634","stages":{"normalize":"24781d4ed5164379","analyze":"dda4a8ff8474add3","match":"609d3121aea74d52","grade":"440f6a1e597fe08e","pipeline":"1c8e05791c5d693e","recast":"7ab006cf0382e982","g2p":"9b6869415cb9acc1"}}
 {"id":"fuzz-correct-1635","stages":{"normalize":"412137d15de2b8ef","analyze":"4cac1e9da01bcfb2","match":"6b81134d9cd307bf","grade":"440f6a1e597fe08e","pipeline":"14afd3a6dacd083d","recast":"3aafd0dbfd8463b5","g2p":"ade9fe1187c9190f"}}
 {"id":"fuzz-correct-1636","stages":{"normalize":"4ca503262cf381b0","analyze":"4bee39ec5ddf953e","match":"8aa2275b6eb86ece","grade":"440f6a1e597fe08e","pipeline":"e1a60b216ec64f88","recast":"2377922c8f3d7b66","g2p":"d0011be2f1b0c34c"}}
@@ -3396,7 +3396,7 @@
 {"id":"fuzz-correct-2047","stages":{"normalize":"7256f409e5e96ee9","analyze":"0236256d5e65525d","match":"38472739ea0659a9","grade":"440f6a1e597fe08e","pipeline":"f5b16d9679d6688b","recast":"f1e1499c20d67988","g2p":"03b040649fe57711"}}
 {"id":"fuzz-correct-2048","stages":{"normalize":"be3fb1766b3ec110","analyze":"836d26dbab7d9c30","match":"5122951714a212e1","grade":"555c9dc0d3304e9c","pipeline":"9aa81feb952a3ddd","recast":"1e3c55c5d743d91b","g2p":"87182ee9e877f5ef"}}
 {"id":"fuzz-correct-2049","stages":{"normalize":"430e9f714358814a","analyze":"d3865859ad3efc09","match":"2c01817ab5afc264","grade":"440f6a1e597fe08e","pipeline":"f77cfaefa2be59a6","recast":"e0c037af894f3c5a","g2p":"6f2b9b5958a3964f"}}
-{"id":"fuzz-correct-2050","stages":{"normalize":"87d9f42eba68e024","analyze":"a008241fd33a40b0","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"6d804375d3345c30","recast":"f6790bb57268879a","g2p":"5a737aed06370d7e"}}
+{"id":"fuzz-correct-2050","stages":{"normalize":"87d9f42eba68e024","analyze":"a008241fd33a40b0","match":"b10a067211224e0c","grade":"8d8ba9631ec28e94","pipeline":"10779442ef32a90e","recast":"f6790bb57268879a","g2p":"5a737aed06370d7e"}}
 {"id":"fuzz-correct-2051","stages":{"normalize":"4e4217d150d287ef","analyze":"25a2257d2302b96b","match":"43463561d3ca90b2","grade":"440f6a1e597fe08e","pipeline":"ccff8df5e1644660","recast":"6e2d3cf7a289d638","g2p":"6c3446c767deee5c"}}
 {"id":"fuzz-correct-2052","stages":{"normalize":"88b5298991aa17f5","analyze":"f3acc7209d8e0c9e","match":"543cefd20bbed651","grade":"440f6a1e597fe08e","pipeline":"33c2cccf30c188bb","recast":"ba88842721d3cf26","g2p":"d4c23afbbfe54856"}}
 {"id":"fuzz-correct-2053","stages":{"normalize":"e303e00ed739da9d","analyze":"0e9b814ce0198376","match":"d4f02685bf0eb8ea","grade":"1e660efdbb4d3eba","pipeline":"f09536242f509dbb","recast":"64aa683dca4d01df","g2p":"4aabfc188af4df63"}}
@@ -3664,7 +3664,7 @@
 {"id":"fuzz-correct-2315","stages":{"normalize":"20c2a4f96da93d3a","analyze":"2959fc138f306cce","match":"8aa2275b6eb86ece","grade":"440f6a1e597fe08e","pipeline":"0b8fd7be857176de","recast":"525e8503c3342e89","g2p":"6b05eb86f386bf4d"}}
 {"id":"fuzz-correct-2316","stages":{"normalize":"06c6204adf8e35ee","analyze":"247c6c4cf5cb9df0","match":"6b81134d9cd307bf","grade":"440f6a1e597fe08e","pipeline":"5569c6a6030eec21","recast":"c6716d0c27a6f1e6","g2p":"6f421628ae2c8ed0"}}
 {"id":"fuzz-correct-2317","stages":{"normalize":"1528576842025a8a","analyze":"ba4d28493ecd5260","match":"543cefd20bbed651","grade":"611e823b53629e3b","pipeline":"bc80d0ffe5e743e9","recast":"f64edda123be5a4b","g2p":"088918c7bb036f2b"}}
-{"id":"fuzz-correct-2318","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"8c46a0ff10877c0b","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
+{"id":"fuzz-correct-2318","stages":{"normalize":"d7b110d774eaaab8","analyze":"dbb7bd6bc878f5a9","match":"543cefd20bbed651","grade":"8d8ba9631ec28e94","pipeline":"cc89bfb826e0c38e","recast":"178dea3b1907e118","g2p":"e598a0b5abe37c02"}}
 {"id":"fuzz-correct-2319","stages":{"normalize":"25e2dc60abdf886b","analyze":"a5cd89e5defe93b4","match":"6f3315c8746c9746","grade":"440f6a1e597fe08e","pipeline":"1bcc1ee9a5e481be","recast":"e8cfcb863c8ce897","g2p":"f1a4bccee2aeaee3"}}
 {"id":"fuzz-correct-2320","stages":{"normalize":"9eec1356d56fb538","analyze":"b5156a305aa6042e","match":"6f3315c8746c9746","grade":"440f6a1e597fe08e","pipeline":"77b91dd73ea82dcd","recast":"09d3876dfab09116","g2p":"25037b02ce98e4d7"}}
 {"id":"fuzz-correct-2321","stages":{"normalize":"e047eea16632ec06","analyze":"81b3841f6f0fde46","match":"c52886aaf82cf450","grade":"440f6a1e597fe08e","pipeline":"7480513962dbfba4","recast":"0bffb40989c54a2b","g2p":"62afc53b3dda1384"}}
@@ -6535,7 +6535,6 @@
 {"id":"dialogue:guide.lesson.es_agua.1","stages":{"render":"f63458475eadd194"}}
 {"id":"dialogue:guide.lesson.es_fruta.1","stages":{"render":"34593338803df22c"}}
 {"id":"dialogue:guide.lesson.es_madera.1","stages":{"render":"2de9fdfa0b57b61a"}}
-{"id":"dialogue:guide.lesson.everyone.1","stages":{"render":"5e551ef7e68452fc"}}
 {"id":"dialogue:guide.lesson.farmer.apple.1","stages":{"render":"3598ed9898358ea1"}}
 {"id":"dialogue:guide.lesson.farmer.apples.1","stages":{"render":"f1b268e0bad68cfc"}}
 {"id":"dialogue:guide.lesson.farmer.ate.1","stages":{"render":"b3256570ed363393"}}
@@ -6591,6 +6590,7 @@
 {"id":"dialogue:guide.lesson.need.1","stages":{"render":"6ff24d0780505b4c"}}
 {"id":"dialogue:guide.lesson.nice.1","stages":{"render":"cdad59b2495f9a51"}}
 {"id":"dialogue:guide.lesson.offer.1","stages":{"render":"535d682a4793c7b9"}}
+{"id":"dialogue:guide.lesson.que_tienes.1","stages":{"render":"a674aa7031df142e"}}
 {"id":"dialogue:guide.lesson.shop.all.1","stages":{"render":"a1e8a6b2acfb3f73"}}
 {"id":"dialogue:guide.lesson.shop.ate.1","stages":{"render":"ff7d0450b39a99b6"}}
 {"id":"dialogue:guide.lesson.shop.ayer.1","stages":{"render":"d3e165956e5203cc"}}
@@ -6611,8 +6611,8 @@
 {"id":"dialogue:guide.lesson.smith.must.1","stages":{"render":"9280ab7122c68858"}}
 {"id":"dialogue:guide.lesson.smith.wood.1","stages":{"render":"2450a6913c3d768b"}}
 {"id":"dialogue:guide.lesson.take.1","stages":{"render":"a5724a6fb82f0bf2"}}
-{"id":"dialogue:guide.lesson.task.1","stages":{"render":"df720b38ea03597f"}}
-{"id":"dialogue:guide.lesson.tengo_agua.1","stages":{"render":"4c675f096b9c4b7e"}}
+{"id":"dialogue:guide.lesson.task.1","stages":{"render":"10e75e8930eb8d48"}}
+{"id":"dialogue:guide.lesson.tengo_madera.1","stages":{"render":"d05d826ccca75920"}}
 {"id":"dialogue:guide.lesson.tienes_agua.1","stages":{"render":"8060b8d89106b8cc"}}
 {"id":"dialogue:guide.lesson.tienes_madera.1","stages":{"render":"ad62138ee1cf7c71"}}
 {"id":"dialogue:guide.lesson.villager.ate.1","stages":{"render":"30d34b4c5447c760"}}
@@ -6647,6 +6647,7 @@
 {"id":"dialogue:guide.lesson.villager.who.1","stages":{"render":"07493ce1096d7f76"}}
 {"id":"dialogue:guide.lesson.villager.will_make.1","stages":{"render":"e79a4b9863700c4c"}}
 {"id":"dialogue:guide.lesson.villager.works.1","stages":{"render":"5c3da46770e72b9b"}}
+{"id":"dialogue:guide.lesson.villager.your_name.1","stages":{"render":"561a0d1d9cf72f5f"}}
 {"id":"dialogue:guide.lesson.want.1","stages":{"render":"14fe4ea784d9be11"}}
 {"id":"dialogue:guide.lesson.want_wood.1","stages":{"render":"b8090a8b37494179"}}
 {"id":"dialogue:guide.lesson.welcome.1","stages":{"render":"267bead7d57632ce"}}
@@ -6688,9 +6689,9 @@
 {"id":"dialogue:guide_find.3","stages":{"render":"655ff90cc5fa0412"}}
 {"id":"dialogue:guide_gift_used.1","stages":{"render":"d5a7354e3a120d75"}}
 {"id":"dialogue:guide_greet.1","stages":{"render":"e08d8b2ee9c776e5"}}
-{"id":"dialogue:guide_greet.2","stages":{"render":"c165af1f2f3a39ba"}}
-{"id":"dialogue:guide_greet.3","stages":{"render":"62c153bafafefdc6"}}
-{"id":"dialogue:guide_greet_again.1","stages":{"render":"38087823561442c4"}}
+{"id":"dialogue:guide_greet.2","stages":{"render":"da4137b08f3a21fa"}}
+{"id":"dialogue:guide_greet.3","stages":{"render":"8d617cb11d650664"}}
+{"id":"dialogue:guide_greet_again.1","stages":{"render":"07775a1a17f68a74"}}
 {"id":"dialogue:guide_greet_again.2","stages":{"render":"4e231402eede0e06"}}
 {"id":"dialogue:guide_help.1","stages":{"render":"0211c538d115638c"}}
 {"id":"dialogue:guide_help.2","stages":{"render":"eeaf4245ec9c7294"}}

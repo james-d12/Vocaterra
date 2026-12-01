@@ -194,11 +194,11 @@ public sealed class LessonFrontendTests
         run.Go(60000);
 
         var done = run.Log.Where(static l => l.StartsWith("  event: lesson first-words step ", StringComparison.Ordinal) && (l.EndsWith(" done", StringComparison.Ordinal) || l.Contains(" done (", StringComparison.Ordinal))).ToList();
-        Assert.Equal(16, done.Count); // every step, its outcome printed by the event line
-        Assert.Contains("  event: lesson first-words completed (done 16, skipped 0, moved on 0)", run.Log);
+        Assert.Equal(15, done.Count); // every step, its outcome printed by the event line
+        Assert.Contains("  event: lesson first-words completed (done 15, skipped 0, moved on 0)", run.Log);
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("first-words"));
         Assert.True(run.Session.GuideMet);
-        Assert.Equal(["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "hola-me-llamo-player", "adios"],
+        Assert.Equal(["hola", "me-llamo-player", "bien-gracias", "que-tal", "otra-vez", "adios"],
             run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
     }
 

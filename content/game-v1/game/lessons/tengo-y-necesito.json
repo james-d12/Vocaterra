@@ -30,7 +30,7 @@
     {
       "id": "t0-what",
       "type": "answer",
-      "phrase": "es-madera-said",
+      "phrase": "es-una-fruta",
       "prompt": "lesson-name-it",
       "line": "guide.review.ask.1",
       "build": true
@@ -47,7 +47,7 @@
     {
       "id": "t1-have",
       "type": "model",
-      "line": "guide.lesson.tengo_agua.1"
+      "line": "guide.lesson.tengo_madera.1"
     },
     {
       "id": "t1-have-wood",
@@ -67,22 +67,15 @@
     },
     {
       "id": "t2-chain-1",
-      "type": "repeat",
-      "phrase": "tengo-madera",
+      "type": "answer",
+      "phrase": "tengo-madera-y-fruta",
       "prompt": "lesson-have",
+      "line": "guide.lesson.que_tienes.1",
       "build": true,
       "person": "1sg"
     },
     {
       "id": "t2-chain-2",
-      "type": "repeat",
-      "phrase": "tengo-madera-y-fruta",
-      "prompt": "lesson-have",
-      "build": true,
-      "person": "1sg"
-    },
-    {
-      "id": "t2-chain-3",
       "type": "repeat",
       "phrase": "tengo-madera-pero-no-agua",
       "prompt": "lesson-have",
@@ -114,6 +107,14 @@
       "person": "1sg"
     },
     {
+      "id": "t3-build",
+      "type": "repeat",
+      "phrase": "necesito-agua-pero-no-tengo",
+      "prompt": "lesson-need",
+      "build": true,
+      "person": "1sg"
+    },
+    {
       "id": "t4-ask",
       "type": "repeat",
       "phrase": "tienes-agua-said",
@@ -135,15 +136,8 @@
       "id": "t4-where",
       "type": "listen",
       "line": "guide.lesson.hay_agua.1",
-      "correct": 0
-    },
-    {
-      "id": "t5-build",
-      "type": "repeat",
-      "phrase": "necesito-agua-pero-no-tengo",
-      "prompt": "lesson-need",
-      "build": true,
-      "person": "1sg"
+      "correct": 0,
+      "holdEnglish": true
     },
     {
       "id": "t5-thanks",

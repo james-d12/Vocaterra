@@ -7,14 +7,14 @@ using Vocaterra.Game.Core.Tests.TestSupport;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// Lesson 2, «¿Qué es esto?» (Z04, D-game-38): Luna's first class, <c>first-class</c>, through the real core, step by step: the eighteen steps, what each said step credits and what it does not, the six build steps,
-/// the person retry for «¿Quieres agua?» answered with <c>quieres</c>, the bare «sí» that is not a wish, and the recap.
+/// Lesson 2, «¿Qué es esto?» (Z04, D-game-38; Z04b): Luna's first class, <c>first-class</c>, through the real core, step by step: the eighteen steps, what each said step credits and what it does not, the six build steps,
+/// the warm-up that asks Luna «¿Qué tal?» back (she is not asked her name again), the person retry for «¿Quieres agua?» answered with <c>quieres</c>, the bare «sí» that is not a wish, and the recap.
 /// </summary>
 public sealed class QueEsEstoLessonTests
 {
     private static readonly string[] StepIds =
     [
-        "q0-how", "q0-name", "q1-ask", "q1-wood", "q1-say-wood", "q1-ask-again", "q1-water", "q2-name-wood", "q2-name-water", "q3-dont-know", "q3-fruit", "q4-yes", "q4-no", "q5-want-water", "q5-want-wood", "q5-no-thanks",
+        "q0-how", "q0-ask", "q0-fine", "q1-ask", "q1-wood", "q1-ask-again", "q1-water", "q2-name-wood", "q2-name-water", "q3-dont-know", "q3-fruit", "q4-yes", "q4-no", "q5-want-water", "q5-want-wood", "q5-no-thanks",
         "q6-what", "q7-recap",
     ];
 
@@ -43,16 +43,16 @@ public sealed class QueEsEstoLessonTests
     }
 
     [Fact]
-    public void TheClassIsEighteenStepsInTheOrderOfThePlanAndTheLearnerSpeaksInFourteen()
+    public void TheClassIsEighteenStepsInTheOrderOfThePlanAndTheLearnerSpeaksInThirteen()
     {
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-class")!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.False(lesson.AutoStart);
         Assert.Equal("first-words", lesson.After);
-        Assert.Equal(14, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
-        Assert.Equal(["q1-ask-again", "q2-name-wood", "q2-name-water", "q5-want-wood", "q5-no-thanks", "q6-what"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
-        Assert.Equal(["q0-name", "q5-want-water", "q5-want-wood", "q6-what"], lesson.Steps.Where(static s => s.Person == "1sg").Select(static s => s.Id));
+        Assert.Equal(13, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
+        Assert.Equal(["q0-ask", "q1-ask-again", "q2-name-water", "q5-want-wood", "q5-no-thanks", "q6-what"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
+        Assert.Equal(["q5-want-water", "q5-want-wood", "q6-what"], lesson.Steps.Where(static s => s.Person == "1sg").Select(static s => s.Id));
         Assert.Equal(["querer 1 sg pres"], lesson.TaughtVerbs.Select(static v => $"{v.Lemma} {v.Person} {v.Number} {v.Tense}"));
     }
 
@@ -66,22 +66,22 @@ public sealed class QueEsEstoLessonTests
         Assert.Equal(StepIds, steps.Select(static s => s.Id));
         Assert.All(steps, static s => Assert.Equal(StepOutcome.Done, s.Outcome));
         Assert.Equal(
-            ["Bien, gracias", "Me llamo Ana", "¿Qué es esto?", "Es madera", "¿Qué es esto?", "Es madera", "Es agua", "No sé", "Sí", "No", "Sí, quiero agua", "Sí, quiero madera, por favor", "No, gracias", "Quiero agua, por favor"],
+            ["Bien, gracias", "¿Qué tal?", "¿Qué es esto?", "¿Qué es esto?", "Es madera", "Es agua", "No sé", "Sí", "No", "Sí, quiero agua", "Sí, quiero madera, por favor", "No, gracias", "Quiero agua, por favor"],
             steps.Where(static s => s.Sent is not null).Select(static s => s.Sent));
-        Assert.Equal(["state_wellbeing", "ask_name", "ask_what", "name_object", "ask_what", "name_object", "name_object", "dont_know", "confirm", "deny", "state_want", "state_want", "deny", "state_want"], steps.Where(static s => s.Turn is not null).Select(static s => s.Turn!.Intent));
+        Assert.Equal(["state_wellbeing", "ask_wellbeing", "ask_what", "ask_what", "name_object", "name_object", "dont_know", "confirm", "deny", "state_want", "state_want", "deny", "state_want"], steps.Where(static s => s.Turn is not null).Select(static s => s.Turn!.Intent));
         Assert.Equal("tengo-y-necesito", session.Lessons.OfferFor("guide")?.LessonId); // her second class is next (Z04)
     }
 
     // ---- What each said step credits, and what it does not.
 
     [Theory]
-    [InlineData("q0-how", "bien gracias", "hola", "q0-name")]
-    [InlineData("q0-name", "me llamo ana", "hola", "q1-ask")]
+    [InlineData("q0-how", "bien gracias", "hola", "q0-ask")]
+    [InlineData("q0-ask", "qué tal", "hola", "q0-fine")]
+    [InlineData("q0-ask", "cómo estás", "adiós", "q0-fine")]
     [InlineData("q1-ask", "qué es esto", "hola", "q1-wood")]
-    [InlineData("q1-say-wood", "es madera", "hola", "q1-ask-again")]
-    [InlineData("q1-say-wood", "esto es madera", "adiós", "q1-ask-again")]
     [InlineData("q1-ask-again", "qué es eso", "adiós", "q1-water")]
     [InlineData("q2-name-wood", "es madera", "hola", "q2-name-water")]
+    [InlineData("q2-name-wood", "esto es madera", "adiós", "q2-name-water")]
     [InlineData("q2-name-water", "es agua", "hola", "q3-dont-know")]
     [InlineData("q2-name-water", "esto es agua", "adiós", "q3-dont-know")]
     [InlineData("q3-dont-know", "no sé", "es madera", "q3-fruit")]
@@ -110,7 +110,6 @@ public sealed class QueEsEstoLessonTests
         var expected = new Dictionary<string, string>
         {
             ["q0-how"] = "¿Qué tal?",
-            ["q0-name"] = "¿Cómo te llamas?",
             ["q2-name-wood"] = "Mira. ¿Qué es esto?",
             ["q2-name-water"] = "A ver, ¿qué es esto?",
             ["q3-dont-know"] = "¿Qué es esto? Mira bien.",
@@ -124,7 +123,7 @@ public sealed class QueEsEstoLessonTests
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-class")!;
 
         Assert.Equal(expected, lesson.Steps.Where(static s => s.Type == LessonStepType.Answer).ToDictionary(static s => s.Id, static s => s.Line!.Text));
-        Assert.Equal(["Es madera.", "Es agua.", "Es una fruta."], lesson.Steps.Where(static s => s.Type == LessonStepType.Model).Select(static s => s.Line!.Text));
+        Assert.Equal(["Muy bien, gracias.", "Es madera.", "Es agua.", "Es una fruta."], lesson.Steps.Where(static s => s.Type == LessonStepType.Model).Select(static s => s.Line!.Text));
     }
 
     [Fact]
@@ -185,8 +184,8 @@ public sealed class QueEsEstoLessonTests
     // ---- The build steps.
 
     [Theory]
+    [InlineData("q0-ask", "¿Qué tal?")]
     [InlineData("q1-ask-again", "¿Qué es esto?")]
-    [InlineData("q2-name-wood", "Es madera.")]
     [InlineData("q2-name-water", "Es agua.")]
     [InlineData("q5-want-wood", "Sí, quiero madera, por favor.")]
     [InlineData("q5-no-thanks", "No, gracias.")]
@@ -217,7 +216,6 @@ public sealed class QueEsEstoLessonTests
 
     [Theory]
     [InlineData("q1-ask", "¿Qué es esto?")]
-    [InlineData("q1-say-wood", "Es madera.")]
     public void TheFirstTimeAFormIsMetItsSpanishIsShown(string stepId, string spanish)
     {
         var session = AtStep(stepId);
@@ -227,18 +225,75 @@ public sealed class QueEsEstoLessonTests
     }
 
     [Fact]
-    public void TheNameStepAsksForTheNameInEnglishWithTheChosenName()
+    public void TheFirstTimeThePlayerSaysEsMaderaTheEnglishNamesItBecauseTheEchoStepIsCut()
     {
-        var session = AtStep("q0-name", "Siobhán");
+        // Z04b: Luna says «Es madera.» (q1-wood), then the player says it for the first time when she asks (q2-name-wood), a plain answer step whose English quotes the Spanish.
+        var session = AtStep("q2-name-wood");
 
-        Assert.Equal("She asks your name again. Tell her: “My name is Siobhán.”", session.Lessons.View!.English);
-        Assert.Equal("¿Cómo te llamas?", session.Lessons.Current!.Line!.Text);
+        var step = session.Lessons.Current!;
+        Assert.Equal(LessonStepType.Answer, step.Type);
+        Assert.False(step.Build);
+        Assert.Equal("Mira. ¿Qué es esto?", session.Lessons.View!.Spanish);
+        Assert.Contains("“Es madera”", session.Lessons.View.English, StringComparison.Ordinal);
+    }
+
+    // ---- The warm-up (Z04b): the name is not asked again.
+
+    [Fact]
+    public void TheWarmUpAsksLunaHowSheIsAndShesAnswersAsInLessonOneAndNeverAsksTheNameAgain()
+    {
+        var session = AtStep("q0-ask");
+        var lesson = session.Lessons.Active!;
+
+        Assert.Equal("que-tal", session.Lessons.Current!.Phrase);
+        Assert.True(session.Lessons.Current.Build);
+        Assert.DoesNotContain(lesson.Steps, static s => s.Phrase is "me-llamo-player" || s.Line?.LineId == "guide.lesson.your_name.1");
+
+        var turn = session.Say("qué tal");
+
+        Assert.Equal("ask_wellbeing", turn.Intent);
+        Assert.Equal("q0-fine", session.Lessons.Current!.Id);
+        Assert.Equal("Muy bien, gracias.", session.Lessons.Current.Line!.Text);
+    }
+
+    [Fact]
+    public void TheYesHelpDoesNotTeachTheSiWithoutAnAccentThatMeansIf()
+    {
+        var session = AtStep("q4-yes");
+
+        Assert.True(session.Lessons.Help());
+
+        Assert.Equal("Say: Sí (SEE). It means yes.", session.Lessons.View!.Hint);
+    }
+
+    [Fact]
+    public void WhatLunaPointsAtIsNamedInTheEnglishOfEachStepSoEstoRefersToSomething()
+    {
+        // Nothing is drawn for what Luna shows (the NPC figures hold no item), so each step's English says what she points at.
+        var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-class")!;
+
+        string[] englishOf(params string[] ids) => ids.Select(id => lesson.Steps.Single(s => s.Id == id).English).ToArray();
+        Assert.All(englishOf("q1-ask", "q2-name-wood"), text => Assert.Contains("log", text, StringComparison.Ordinal));
+        Assert.All(englishOf("q1-ask-again", "q2-name-water", "q4-yes"), text => Assert.Contains("bottle", text, StringComparison.Ordinal));
+        Assert.All(englishOf("q3-dont-know", "q4-no"), text => Assert.Contains("fruit", text, StringComparison.Ordinal));
+        Assert.DoesNotContain(lesson.Steps, static s => s.English.Contains("holds up", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void TheOfferOfTheClassTellsThePlayerWhatToSayBeforeSiIsTaught()
+    {
+        // «¿Quieres una clase? ¿Sí o no?» comes before q4-yes teaches «sí»: the gloss under it says Sí is yes and No is no.
+        var gloss = TestGame.Data.SupportForLine("guide", "¿Quieres una clase? ¿Sí o no?");
+
+        Assert.NotNull(gloss);
+        Assert.Contains("“Sí” for yes", gloss, StringComparison.Ordinal);
+        Assert.Contains("“No” for no", gloss, StringComparison.Ordinal);
     }
 
     // ---- The recap.
 
     [Fact]
-    public void TheRecapListsTheFourteenSaidStepsPhrasesOnce()
+    public void TheRecapListsTheThirteenSaidStepsPhrasesOnce()
     {
         var session = AtStep("q7-recap");
 
@@ -253,6 +308,7 @@ public sealed class QueEsEstoLessonTests
         Assert.Contains("No. = No.", view.RecapLines);
         Assert.Contains("Sí, quiero agua. = Yes, I want water.", view.RecapLines);
         Assert.Contains("Quiero agua, por favor. = I want water, please.", view.RecapLines);
-        Assert.Equal(12, view.RecapLines.Count); // 14 said steps, 2 repeated phrases (¿Qué es esto?, Es madera.)
+        Assert.Contains("¿Qué tal? = How are you?", view.RecapLines); // the warm-up's question
+        Assert.Equal(12, view.RecapLines.Count); // 13 said steps, 1 repeated phrase (¿Qué es esto?)
     }
 }

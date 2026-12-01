@@ -39,8 +39,8 @@ public sealed class PhraseSheetTests
         "que-tienes-para-mi", "aqui-tienes-tres-frutas", "aqui-tienes-cinco-bloques", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-el-agua", // D-game-27: the hand-over (issue #42)
         "quiero-una-habitacion", "hay-una-habitacion", // Y06: the innkeeper's offer
         "quiero-un-terreno", "cuanto-cuesta-el-terreno", // Y11: the mayor's sale
-        "me-llamo-player", "bien-gracias", "hola-me-llamo-player", "mucho-gusto", "muy-bien-gracias", "todos-hablamos-espanol", "hasta-luego", // Z03: lesson 1, «Hola»
-        "es-madera-said", "es-agua", "si-quiero-agua", "si-quiero-madera-por-favor", "quiero-agua-por-favor", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", // Z04: Luna's two classes
+        "me-llamo-player", "bien-gracias", "hola-me-llamo-player", "mucho-gusto", "muy-bien-gracias", "hasta-luego", // Z03: lesson 1, «Hola»
+        "es-madera-said", "es-agua", "es-una-fruta", "si-quiero-agua", "si-quiero-madera-por-favor", "quiero-agua-por-favor", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", // Z04: Luna's two classes
         "tengo-madera-pero-no-agua", "necesito-agua-pero-no-tengo", "tienes-agua-said", "hay-agua",
     ];
 
