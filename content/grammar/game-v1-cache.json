@@ -952,6 +952,12 @@
       "matches": []
     },
     {
+      "key": "13cd8e8a6241593161cf13b53761cea2b09c071684d05eefe11eeb571a03c9f7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo hacer pan",
+      "matches": []
+    },
+    {
       "key": "13fbf2c3fc998904758e9acd080051f579abcdca2f3125146aa7bba4e3fabf31",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quieres madera, por favor",
@@ -978,6 +984,12 @@
       "key": "142751c2b6d1eab421602b92bd601a0e60e7287629da63b1e182338868edec0e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito pantalones",
+      "matches": []
+    },
+    {
+      "key": "143c37a9612e137eb087351c69014d88991de220bfe0706b5e34fa0ced3d89a9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo vender fruta",
       "matches": []
     },
     {
@@ -1499,6 +1511,12 @@
       "matches": []
     },
     {
+      "key": "1b73f9a62f9aac7a2b1e51c42713b7753c6041e7d9607e92ee3c2862c194270d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar tiene fruta",
+      "matches": []
+    },
+    {
       "key": "1b92f801c853cd33dad32b0053ca4c38e7aca6eae35165785ec628860818c21c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una chaqueta por favor",
@@ -1851,6 +1869,12 @@
       "matches": []
     },
     {
+      "key": "24a67b9018d9050c4dbb8e7ee5e02cf9e7c4b7d957909ceba121228eb579d067",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo buscar madera",
+      "matches": []
+    },
+    {
       "key": "24a74c10434b62438e7c3395e32dd2aa7fd9ee1bcc7547b6517e9a1bd9fe7f3a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quién es grande",
@@ -2127,6 +2151,12 @@
       "key": "298b8614941aa8741e8633e94c341af3ea6c3c07b3893e2be77d2739ec28d6fc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda el río",
+      "matches": []
+    },
+    {
+      "key": "29930ecaadb4dc57e57857c8ccc3658341ef20652ed2555c6d16b7be8dc51cca",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar el pan",
       "matches": []
     },
     {
@@ -2775,6 +2805,12 @@
       "matches": []
     },
     {
+      "key": "370b0b40b192a1afcf59070bdc01f6266dfd01dd30a3759c3fd327398ccc5942",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo quiere madera",
+      "matches": []
+    },
+    {
       "key": "370e7fab1b75a79ef9bae64f2c38960dfa04c850b1fc0ec78aac95a8fac566ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "dos espadas de espada",
@@ -2848,6 +2884,12 @@
       "key": "37ffaf7068524fced0eba748ddcc28f04c7d747c318b733f584421a3f1b8bfe0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí aquí tienes la madera",
+      "matches": []
+    },
+    {
+      "key": "3803e54d8e0b51b151af99106107894bd1a5f869fcfe88eb1b9f1eaa6a4353ae",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Luz necesita pan",
       "matches": []
     },
     {
@@ -5108,6 +5150,12 @@
       "matches": []
     },
     {
+      "key": "5fd78a2fcf8a3d62d5223e2ccf0984016465f656b9312e4a886df4852991a2e2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero buscar madera",
+      "matches": []
+    },
+    {
       "key": "601b2958f2cfd769569e81088283e72e85f0cfc6c237885364babe7553d0fc82",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escucha: tengo. Ahora tú.",
@@ -6594,6 +6642,12 @@
       "key": "7a08b0d56f30fc7add7d7d0d4701679cc5c86a5f24d63d9a385a61adceef896d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tengo que ir al río",
+      "matches": []
+    },
+    {
+      "key": "7a45ca55e3065f7f1e34e60e3e5a32ad61b645441c87bb348f0db27aab4720ed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo comprar pan",
       "matches": []
     },
     {
@@ -8739,6 +8793,12 @@
       "matches": []
     },
     {
+      "key": "a227fb7a7dcdc4839726f96fb96f1884deaabea8972714f006de491486198109",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar pan",
+      "matches": []
+    },
+    {
       "key": "a24d72e18b42fed0f3ad3926d87691687d723e9c018c2fa41612839cbabcbd9f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Más despasio, por favor",
@@ -9669,6 +9729,12 @@
       "matches": []
     },
     {
+      "key": "b30ecac8b049c7cf3bf273014916207bb41ed35623ceff56e8f504e4b06acf90",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito buscar madera",
+      "matches": []
+    },
+    {
       "key": "b31222584e8bf1b4632291a16131b3584b96b14ff685926bc91865a118abba52",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí no hay un libro.",
@@ -10029,6 +10095,12 @@
       "key": "bb23686f117fce1dbba0fbcfdff5a9de2c7db232d91abbc9cea68b8935a13d37",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pon la madera en el horno.",
+      "matches": []
+    },
+    {
+      "key": "bbb6d4b53432688910d3bb952bb86ea61ba514940e3367b03bc59cb1b1d0409b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar dos panes, por favor",
       "matches": []
     },
     {
@@ -12244,6 +12316,12 @@
       "key": "e535154c9d5c62a7decd5714a1ca84f321c3ca4a39c920d6511ce95e57f8514e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, tengo madera.",
+      "matches": []
+    },
+    {
+      "key": "e53f9d571a5f564a690dd5140f46e9946ed6cdc2613a6cdec5d5d657c436d80a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo tiene madera",
       "matches": []
     },
     {
