@@ -691,6 +691,7 @@ review stops are in [the building plan](building-plan.md).
 | K12 | Fix QA-2026-11-30-world-2: the walk planner passes open doors, gates and trapdoors as the body collision does | K07 | S/M | Sonnet 5.5, medium | done (2026-11-30; gated at merge `a6689301`) |
 | K13 | Fix QA-2026-11-30-ui-1: every refused placement (out of reach, occupied, no neighbour, no room for a door, overlap with the player) and refused toggle (out of reach, would shut the player in) shows a learner-readable hint as the land refusal does, mapped from `BuildRefused` and `ToggleRefused` in `Vocaterra.Game.Core`, text in `content/locale/en/ui.json` | K08 | S/M | Sonnet 5.5, medium | done (2026-12-01; gated at merge `ddaa8f45`) |
 | K14 | Fix QA-2026-11-30-ui-2 and ui-3: the bag's item names tell the oak words apart at 800 x 600 and 150 percent (as I10b did for `madera` and `manzana`), and the doll's row labels, headers and footer keys are kept or shortened rather than dropped at that size | K05 | S/M | Sonnet 5.5, medium | done (2026-12-01; gated at merge `93e20cbe`) |
+| K15 | Wood places as a log; planks are an item (`tabla`), four from one `madera` by hand; the building recipes and the `mesa` cost planks with today's counts; the `tronco` item and recipe removed (D-game-36 item 7, owner 2026-12-01) | K14, the fourth main merge | M | Sonnet 5.5, medium | in progress (2026-12-01) |
 
 ### 4.17 The main menu and new worlds (the Q series; owner, 2026-11-27, D-game-37)
 
