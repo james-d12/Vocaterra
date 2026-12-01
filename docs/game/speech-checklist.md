@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1846 of the 1846 files have no mark (guide 650, villager 220, baker 218, shopkeeper 194, farmer 176, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1852 of the 1852 files have no mark (guide 650, villager 220, baker 218, shopkeeper 200, farmer 176, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -807,6 +807,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.coins.1 | speech/shopkeeper/guide.lesson.shop.coins.1.wav | shopkeeper | 1.0 | ¿Tienes monedas? |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav | shopkeeper | 0.8 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.wav | shopkeeper | 1.0 | No hay problema. Hoy el pan es para ti. |  |
+| guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.slow.wav | shopkeeper | 0.8 | Ahora tienes pan. |  |
+| guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.wav | shopkeeper | 1.0 | Ahora tienes pan. |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.slow.wav | shopkeeper | 0.8 | ¿Bebiste agua ayer? |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.wav | shopkeeper | 1.0 | ¿Bebiste agua ayer? |  |
 | guide.lesson.shop.have.1 | speech/shopkeeper/guide.lesson.shop.have.1.slow.wav | shopkeeper | 0.8 | Tengo agua y pan. |  |
@@ -825,6 +827,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.need.1 | speech/shopkeeper/guide.lesson.shop.need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
 | guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.slow.wav | shopkeeper | 0.8 | Mucho gusto. |  |
 | guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.wav | shopkeeper | 1.0 | Mucho gusto. |  |
+| guide.lesson.shop.offer.1 | speech/shopkeeper/guide.lesson.shop.offer.1.slow.wav | shopkeeper | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
+| guide.lesson.shop.offer.1 | speech/shopkeeper/guide.lesson.shop.offer.1.wav | shopkeeper | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.slow.wav | shopkeeper | 0.8 | Ellos quieren agua. |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.wav | shopkeeper | 1.0 | Ellos quieren agua. |  |
 | guide.lesson.shop.tomorrow.1 | speech/shopkeeper/guide.lesson.shop.tomorrow.1.slow.wav | shopkeeper | 0.8 | ¿Qué vas a hacer mañana? |  |
@@ -1627,6 +1631,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_help_ask.1 | speech/shopkeeper/shop_help_ask.1.wav | shopkeeper | 1.0 | Puedes decir: «Quiero agua, por favor». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.slow.wav | shopkeeper | 0.8 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.wav | shopkeeper | 1.0 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesitas? |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.wav | shopkeeper | 1.0 | ¿Qué necesitas? |  |
 | shop_nice.1 | speech/shopkeeper/shop_nice.1.slow.wav | shopkeeper | 0.8 | ¡Qué bien! |  |

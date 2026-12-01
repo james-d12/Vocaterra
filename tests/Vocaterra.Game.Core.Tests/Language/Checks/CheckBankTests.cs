@@ -26,18 +26,19 @@ public sealed class CheckBankTests
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
     [Fact]
-    public void TheBundleHoldsFortyFourComprehensionItemsAndFiftySixProductionItems()
+    public void TheBundleHoldsFortyFourComprehensionItemsAndSixtyProductionItems()
     {
         // The pilot's 31 (sixteen heard, fifteen said) and, since village-plan V10, El pueblo's eight (four of each), since V11 Números y pan's eight, since V12 Gente
         // del pueblo's eight, since V13 ¿Cómo es?'s eight, since V14 Ayer en el pueblo's eight, since V17 Mañana en el pueblo's eight (four of
         // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(100, bank.Count);
+        Assert.Equal(104, bank.Count); // Z07 added the stall class's four said items (mucho-gusto-said, necesito-pan, no-tengo-monedas, the whole sentence)
         Assert.Equal(44, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
             ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
                 "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
+                "say.mucho-gusto-said", "say.necesito-pan", "say.no-tengo-monedas", "say.quiero-comprar-pan-pero-no-tengo-monedas",
                 "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
                 "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia",
                 "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes",
@@ -51,6 +52,7 @@ public sealed class CheckBankTests
         Assert.Equal(
             ["request_item", "deny", "ask_directions", "greet", "ask_name", "state_wellbeing", "ask_wellbeing", "ask_repeat", "farewell",
                 "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
+                "greet", "state_want", "state_have", "state_want",
                 "state_want", "state_want", "state_action", "state_action",
                 "ask_directions", "ask_far", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",
@@ -130,7 +132,7 @@ public sealed class CheckBankTests
 
         var problems = Problems(Battery(Production.Replace("\"lesson\":null", "\"lesson\":\"no-such-lesson\"", StringComparison.Ordinal)));
 
-        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, tengo-y-necesito, personas, ayer-y-manana, el-pueblo, numeros-y-pan, gente-del-pueblo, como-es, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
+        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, tengo-y-necesito, en-la-tienda, el-pueblo, numeros-y-pan, gente-del-pueblo, personas, como-es, ayer-y-manana, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
     }
 
     [Fact]

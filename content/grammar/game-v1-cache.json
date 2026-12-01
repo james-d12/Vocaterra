@@ -377,6 +377,12 @@
       "matches": []
     },
     {
+      "key": "07b22b8e4df0c14e8aa07eee9e0e455681f8ccb75720ab1ee7f693cd6a820fa8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Pablo.",
+      "matches": []
+    },
+    {
       "key": "07d595333c75d90181ddfd281032f1c62b5725f1716172744c27cb118e118f3b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí está el agua",
@@ -3715,6 +3721,12 @@
       "key": "467168b6c7363b9264eb9cc736753fe1240f5ca9ebbcbf432697f11bd71c33dd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros necesitamos agua",
+      "matches": []
+    },
+    {
+      "key": "46bf05c2ec11d311342d770b14ef7dfa63288fe7e3e63404e3dfbc5a6013b4e3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar pan pero no tengo monedas",
       "matches": []
     },
     {
@@ -8298,6 +8310,12 @@
       "matches": []
     },
     {
+      "key": "9a43dadba72ed9b59a26144369b643bc60f51a0a7a7d1d4493be128f806db6b5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ahora tienes pan.",
+      "matches": []
+    },
+    {
       "key": "9a4c101b8ef13132addc8e60c7df4f63916ccdd0733eb93e30f0ae5826883a77",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí gracias",
@@ -11848,6 +11866,12 @@
       "key": "dc6e759ea74898c9d6f5d70be48dfe517fd3ca166992fb68657c5b1a4d152603",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escuchar la frase",
+      "matches": []
+    },
+    {
+      "key": "dd07f425b0ddd6bd8cd14925708c67dcad430104af1ea4ad60d9bb6d421108f4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar pan, pero no tengo monedas",
       "matches": []
     },
     {

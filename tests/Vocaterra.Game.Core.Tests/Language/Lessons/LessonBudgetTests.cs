@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonBudgetTests(ITestOutputHelper output)
 {
     /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
-    private static readonly string[] RewrittenLessons = ["first-words", "first-class", "tengo-y-necesito"];
+    private static readonly string[] RewrittenLessons = ["first-words", "first-class", "tengo-y-necesito", "en-la-tienda"];
 
     [Fact]
     public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()
@@ -105,6 +105,22 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
         Assert.InRange(third.ReuseShare, 0.40, 0.60);
         Assert.Empty(LessonBudget.For(2).Violations(second));
         Assert.Empty(LessonBudget.For(3).Violations(third));
+    }
+
+    [Fact]
+    public void ThePabloLessonIsFourthSaysTenLinesWithFiveNewItemsAndReusesWhatTheThreeBeforeTaught()
+    {
+        // Z07: «En la tienda» (en-la-tienda): 16 steps, 10 of them the player's (63%), five new items (mucho gusto, pan, cuánto cuesta, monedas, comprar: the question chunk counts as one, Z06b), reuse
+        // above the 60% floor of lessons 4 and after (the greeting, the name, quiero, necesito, tengo, no, pero, por favor and gracias come back), five spine verb tokens of three verbs, six build steps.
+        var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player);
+        var fourth = rows.Single(row => row.Id == "en-la-tienda");
+
+        output.WriteLine(LessonMetrics.Table([fourth]));
+        Assert.Equal((4, 16, 10, 10, 5, 5, 3, 6), (fourth.Position, fourth.Steps, fourth.SpeakingSteps, fourth.PlayerLines, fourth.NewItems, fourth.SpineTokens, fourth.SpineVerbs, fourth.BuildSteps));
+        Assert.True(fourth.NewItems <= 5);
+        Assert.True(fourth.ReuseShare >= 0.60, $"reuse {fourth.ReuseShare:P0}");
+        Assert.True(fourth.SpeakingShare >= 0.40, $"speaking {fourth.SpeakingShare:P0}");
+        Assert.Empty(LessonBudget.For(4).Violations(fourth));
     }
 
     [Fact]

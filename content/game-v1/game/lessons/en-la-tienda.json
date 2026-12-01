@@ -98,6 +98,11 @@
       }
     },
     {
+      "id": "s4-got",
+      "type": "model",
+      "line": "guide.lesson.shop.got.1"
+    },
+    {
       "id": "s4-more",
       "type": "answer",
       "phrase": "no-gracias",

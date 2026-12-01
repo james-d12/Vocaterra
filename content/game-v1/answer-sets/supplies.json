@@ -10,7 +10,7 @@
     {
       "answerId": "bread",
       "canonical": "quiero pan por favor",
-      "aliases": ["un pan por favor", "quiero un pan", "quiero pan", "pan por favor", "necesito pan", "necesito pan por favor", "me da pan", "me da pan por favor", "me das pan", "me das pan por favor"],
+      "aliases": ["un pan por favor", "quiero un pan", "quiero pan", "pan por favor", "necesito pan", "necesito pan por favor", "me da pan", "me da pan por favor", "me das pan", "me das pan por favor", "quiero comprar pan", "quiero comprar pan pero no tengo monedas", "yo quiero comprar pan pero no tengo monedas"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

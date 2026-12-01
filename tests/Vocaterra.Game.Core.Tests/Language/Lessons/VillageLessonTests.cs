@@ -19,30 +19,12 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Ayer y mañana done in session 3 (El pueblo comes after it), then session 4 at the fisher: his lesson starts by itself.
+    // «En la tienda» done in session 2 (El pueblo comes after it since Z07), then session 4 at the fisher: his class is offered and taken.
     private static VoxelSession SessionFourAtFisher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
-        session.Day = 3;
-        session.Sitting = 3;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
-        Assert.Equal("ayer-y-manana", session.Lessons.Active!.Id);
-        while (session.Lessons.StatusOf("ayer-y-manana") == LessonStatus.InProgress)
-        {
-            if (session.Lessons.Current is { Id: "f3-walk" })
-            {
-                session.EndTalk();
-                Stage.TeleportToNpc(session, "shopkeeper");
-                _ = session.OpenTalkForClass("shopkeeper");
-                continue;
-            }
-
-            _ = LessonDriver.DoStep(session);
-        }
-
-        session.EndTalk();
+        Stage.CountLunasClassesDone(session); // «En la tienda» comes after Luna's two classes (Z04, Z07)
+        session.Lessons.CountAsCompleted("en-la-tienda", 2);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -83,7 +65,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("fisher", 4, false, "ayer-y-manana"), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After));
+        Assert.Equal(("fisher", 4, false, "en-la-tienda"), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After));
         Assert.StartsWith("Session 4", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bridge", lesson.Objective, StringComparison.Ordinal); // the objective line sends the player down the road to the bridge
         Assert.Contains("El pueblo", lesson.Objective, StringComparison.Ordinal);
@@ -424,9 +406,9 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     public void TheVillagersNameQuestionIsSkippedWhenTheNameWasNeverSaidInLessonOne()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountLunasClassesDone(session); // the classes counted done, not played: «Me llamo» is not due
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // the classes counted done, not played: «Me llamo» is not due
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
 
         _ = session.OpenTalkForClass("villager");
@@ -440,9 +422,9 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
         var session = HolaLessonTests.AtStep("h15-recap", player);
         Assert.True(session.Lessons.Continue());
         session.EndTalk();
-        Stage.CountLunasClassesDone(session);
-        session.Day = 2; // a new play session: «Me llamo» is due
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas");
+        session.Day = 6; // a new play session: «Me llamo» is due
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         Assert.Equal("personas", session.Lessons.Active?.Id);

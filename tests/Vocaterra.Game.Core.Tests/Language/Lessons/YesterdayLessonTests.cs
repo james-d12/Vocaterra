@@ -28,6 +28,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     {
         var session = FarmLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("como-es"));
+        session.Lessons.CountAsCompleted("ayer-y-manana", 7); // «Ayer en el pueblo» comes after «Ayer y mañana» since Z07 (its slot after «¿Cómo es?»): counted done, not played
         session.EndTalk();
         session.Day = 8;
         session.Sitting = 8;
@@ -69,7 +70,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("villager", 8, false, "como-es", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("villager", 8, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 8", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the villager in the square
         Assert.Contains("Ayer en el pueblo", lesson.Objective, StringComparison.Ordinal);
@@ -170,7 +171,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         // every person and tener que. The validator holds it to A2, and the earlier six stay a1.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
         Assert.Equal(
-            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2],
+            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2], // Z07: the old Ayer y mañana (a1) waits after ¿Cómo es? (a2)
             Book.Lessons.Select(static l => l.Level));
         Assert.Contains("pescar", TestGame.Bundle.Cefr["a1"]);
     }

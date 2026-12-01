@@ -346,6 +346,12 @@
         { "lineId": "not_understood.2", "text": "Perdón, ¿qué dices?" }
       ]
     },
+    "shop_name": {
+      "poolId": "shop_name",
+      "variants": [
+        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
+      ]
+    },
     "shop_need": {
       "poolId": "shop_need",
       "variants": [
@@ -826,6 +832,12 @@
       "poolId": "guide.lesson.shop.gift",
       "variants": [
         { "lineId": "guide.lesson.shop.gift.1", "text": "No hay problema. Hoy el pan es para ti." }
+      ]
+    },
+    "guide.lesson.shop.got": {
+      "poolId": "guide.lesson.shop.got",
+      "variants": [
+        { "lineId": "guide.lesson.shop.got.1", "text": "Ahora tienes pan." }
       ]
     },
     "guide.lesson.shop.more": {
@@ -1905,6 +1917,12 @@
       "poolId": "guide.lesson.baker.offer",
       "variants": [
         { "lineId": "guide.lesson.baker.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.shop.offer": {
+      "poolId": "guide.lesson.shop.offer",
+      "variants": [
+        { "lineId": "guide.lesson.shop.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
       ]
     },
     "guide.lesson.farmer.offer": {

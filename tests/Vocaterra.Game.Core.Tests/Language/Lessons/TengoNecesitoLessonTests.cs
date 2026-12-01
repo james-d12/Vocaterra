@@ -380,13 +380,13 @@ public sealed class TengoNecesitoLessonTests
     // ---- The class after the first, and the lesson after both.
 
     [Fact]
-    public void LunasSecondClassComesAfterTheFirstAndPersonasAfterBoth()
+    public void LunasSecondClassComesAfterTheFirstAndTheStallsClassAfterBoth()
     {
         var session = TestGame.NewSessionWithShippedLessons();
         var book = session.Lessons.Book;
 
         Assert.Equal("first-class", book.Find("tengo-y-necesito")!.After);
-        Assert.Equal("tengo-y-necesito", book.Find("personas")!.After);
+        Assert.Equal("tengo-y-necesito", book.Find("en-la-tienda")!.After);
         Assert.Contains("tengo-y-necesito", TestGame.Data.Pass.RequiredLessons);
 
         session.Lessons.CountAsCompleted("first-words", 1);
@@ -398,6 +398,6 @@ public sealed class TengoNecesitoLessonTests
         session.Lessons.CountAsCompleted("first-class", 1);
         Assert.Equal(LessonWaitKind.Open, session.Lessons.WaitOf("tengo-y-necesito")!.Kind);
         session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
-        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf("personas")!.Kind); // the villager is next
+        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf("en-la-tienda")!.Kind); // the shopkeeper is next (Z07)
     }
 }
