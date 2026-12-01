@@ -8,6 +8,24 @@
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {
+      "answerId": "have-wood",
+      "canonical": "sí tengo madera",
+      "aliases": ["tengo madera", "sí yo tengo madera", "yo tengo madera", "tengo madera y fruta", "yo tengo madera y fruta"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "have-not",
+      "canonical": "no tengo agua",
+      "aliases": ["no no tengo agua", "no tengo madera", "tengo madera y fruta pero no tengo agua", "tengo madera pero no tengo agua", "yo no tengo agua"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "you-have",
+      "canonical": "tienes agua",
+      "aliases": ["tú tienes agua", "tienes madera"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
       "answerId": "help",
       "canonical": "ayuda",
       "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],

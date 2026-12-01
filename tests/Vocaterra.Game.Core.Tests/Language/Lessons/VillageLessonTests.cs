@@ -23,6 +23,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionFourAtFisher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 3;
         session.Sitting = 3;
         Stage.TeleportToNpc(session, "villager");
@@ -403,6 +404,7 @@ public sealed class VillageLessonTests(ITestOutputHelper output)
     public void TheVillagerGreetsAndTheLearnerGreetsBackWhenHolaIsDue()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         Assert.True(session.Say("hola").Communicated); // hola said in session 1, at the villager

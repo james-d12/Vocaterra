@@ -94,17 +94,21 @@ public sealed class OpeningAndEndingTests
     public void ADoStepOfTheLessonPutsItsShortLineInTheObjectiveAreaWhileItWaits()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.TeleportToNpc(session, "guide");
-        _ = session.OpenTalk("guide");
-        _ = LessonDriver.CompleteAll(session); // the introduction, then Luna's first class (L01), whose fruit step this is
-        session.EndTalk();
-        _ = session.OpenTalkForClass("guide");
-        while (session.Lessons.Current is { Id: not "u4-pick" })
+        foreach (var done in new[] { "first-words", "first-class", "tengo-y-necesito" }) // Luna's classes have no do step since Z04: the walk to the stall of «Personas» is the one
+        {
+            session.Lessons.CountAsCompleted(done, 1);
+        }
+
+        session.Day = 2;
+        session.Sitting = 2;
+        Stage.TeleportToNpc(session, "villager");
+        _ = session.OpenTalkForClass("villager");
+        while (session.Lessons.Current is { Id: not "p2-walk" })
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        Assert.Equal("Pick a fruit from a berry bush, then go back to Luna", Hud(session));
+        Assert.Equal("Walk to the stall and talk to the shopkeeper", Hud(session));
     }
 
     [Fact]

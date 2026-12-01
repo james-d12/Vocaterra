@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonBudgetTests(ITestOutputHelper output)
 {
     /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
-    private static readonly string[] RewrittenLessons = ["first-words"];
+    private static readonly string[] RewrittenLessons = ["first-words", "first-class", "tengo-y-necesito"];
 
     [Fact]
     public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()
@@ -88,10 +88,29 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void LunasTwoClassesSayFourteenAndThirteenLinesWithinTheirBudgetAndReuseWhatLessonOneTaught()
+    {
+        // Z04: «¿Qué es esto?» (first-class) brings eight new items (¿qué es esto?, es, madera, agua, no sé, sí, no, quiero), reuses 32% of what the player says (bien gracias, me llamo and
+        // the repeated phrases) and has six build steps; «Tengo y necesito» (tengo-y-necesito) brings seven (tengo, tienes, y, fruta, pero, necesito, más despacio), reuses 57%, says three
+        // spine verbs and has eight build steps. The plan's steps for lesson 3 were cut to seventeen, and Luna's «Toma una fruta.» -> «Gracias.» makes eighteen (the polite no and the sentence after it are two steps).
+        var rows = LessonMetrics.Measure(TestGame.Data.Lessons, TestGame.Phrases, TestGame.Locale.Player);
+        var second = rows.Single(row => row.Id == "first-class");
+        var third = rows.Single(row => row.Id == "tengo-y-necesito");
+
+        Assert.Equal((2, 18, 14, 14, 8, 8, 6, 1), (second.Position, second.Steps, second.SpeakingSteps, second.PlayerLines, second.NewItems, second.NewWordTypes, second.BuildSteps, second.SpineVerbs));
+        Assert.InRange(second.ReuseShare, 0.30, 0.34);
+        Assert.Equal((3, 18, 14, 14, 7, 8, 8, 3), (third.Position, third.Steps, third.SpeakingSteps, third.PlayerLines, third.NewItems, third.NewWordTypes, third.BuildSteps, third.SpineVerbs));
+        Assert.InRange(third.ReuseShare, 0.40, 0.60);
+        Assert.Empty(LessonBudget.For(2).Violations(second));
+        Assert.Empty(LessonBudget.For(3).Violations(third));
+    }
+
+    [Fact]
     public void TheBudgetsFollowTheTableOfThePlan()
     {
         Assert.Equal(new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1), LessonBudget.For(1));
-        Assert.Equal(LessonBudget.For(2), LessonBudget.For(3));
+        Assert.Equal(new LessonBudget(12, 18, 8, 0.55, 0.30, 3, 0, 45, 3), LessonBudget.For(2)); // Z04: eight new items, and a reuse floor of 30% since lesson 1 leaves few words to reuse
+        Assert.Equal(new LessonBudget(12, 18, 8, 0.55, 0.40, 3, 0, 45, 3), LessonBudget.For(3));
         Assert.Equal(new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4), LessonBudget.For(4));
         var bad = new LessonMeasure("x", 4, 10, 2, [], 2, 9, 9, 10, 1, 1, 1, 50, null);
         Assert.Equal(7, LessonBudget.For(bad.Position).Violations(bad).Count);

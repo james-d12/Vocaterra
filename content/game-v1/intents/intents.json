@@ -386,14 +386,17 @@
         {"text": "domingo es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "él es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "es un herrero", "errors": [], "prompt": "lesson-who"},
-        {"text": "es la herrero", "errors": ["gender.agree"], "prompt": "lesson-who"}
+        {"text": "es la herrero", "errors": ["gender.agree"], "prompt": "lesson-who"},
+        {"text": "esto es agua", "errors": [], "prompt": "lesson-name-it"},
+        {"text": "es un madera", "errors": ["gender.agree"], "prompt": "lesson-name-it"},
+        {"text": "es una agua", "errors": ["gender.agree"], "prompt": "lesson-name-it"}
       ]
     },
     {
       "intentId": "state_have",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "(sí)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item]"
+        "(sí|no)? (no)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item] (y [ART]? [NUM]? [NOUN])? (pero no [VERB:tener] [ART]? [NUM]? [NOUN])?"
       ],
       "keywordRules": [
         { "lemmas": ["tener"], "requiresSlots": ["item"], "slotFromNoun": "item" }
@@ -426,15 +429,34 @@
         {"text": "tengo cuatro moneda", "errors": ["noun.number"], "prompt": "lesson-coins"},
         "ella tiene madera",
         "nosotros tenemos agua",
-        "ellos tienen pan"
+        "ellos tienen pan",
+        {"text": "sí, tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "sí, yo tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "sí, yo teno madera", "errors": ["conj.irregular"], "prompt": "lesson-have"},
+        {"text": "no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "no, no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo no tienes agua", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "yo tienes madera", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tengo madera y fruta", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tengo madera y fruta", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tienes madera y fruta", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tengo madera y fruta, pero no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tengo madera, pero no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tienes madera y fruta, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tienes agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tú tienes agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"}
       ]
     },
     {
       "intentId": "state_want",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "[VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
-        "[VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item]"
+        "(sí)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
+        "(sí)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -478,7 +500,23 @@
         {"text": "yo necesitas agua", "errors": ["conj.person"], "prompt": "lesson-need"},
         {"text": "ella quere fruta", "errors": ["conj.irregular"], "prompt": "lesson-she"},
         "ellos quieren agua",
-        "usted necesita pan"
+        "usted necesita pan",
+        {"text": "sí, quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quieres agua", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "sí, quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, quiero madera", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "quiero agua, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero agua, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres agua, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "yo quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "necesito agua, pero no tengo agua", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito agua, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"}
       ]
     },
     {

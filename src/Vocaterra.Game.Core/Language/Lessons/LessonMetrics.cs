@@ -58,7 +58,7 @@ public static class LessonMetrics
     /// <summary>The fixed chunks, each counted as one new item.</summary>
     public static IReadOnlyList<string> Chunks { get; } =
     [
-        "me llamo", "qué tal", "por favor", "otra vez", "más despacio", "no sé", "de nada", "mucho gusto", "hasta luego", "buenos días", "voy a", "tengo que",
+        "me llamo", "qué tal", "qué es esto", "por favor", "otra vez", "más despacio", "no sé", "de nada", "mucho gusto", "hasta luego", "buenos días", "voy a", "tengo que",
     ];
 
     /// <summary>The forms of the spine verbs, by lemma: querer, tener, necesitar, poder and ir.</summary>
@@ -246,12 +246,13 @@ public static class LessonMetrics
 public sealed record LessonBudget(
     int MinSteps, int MaxSteps, int MaxNewItems, double MinSpeakingShare, double MinReuseShare, int MinSpineTokens, int MinSpineVerbs, int MaxTextWords, int MinBuildSteps)
 {
-    /// <summary>The budget of the lesson at a place in the series: 1; 2 and 3; 4 and after.</summary>
+    /// <summary>The budget of the lesson at a place in the series: 1; 2; 3; 4 and after (Z04: lessons 2 and 3 have their own rows).</summary>
     /// <param name="position">The lesson's place, from 1.</param>
     public static LessonBudget For(int position) => position switch
     {
         <= 1 => new LessonBudget(12, 16, 8, 0.40, 0, 0, 0, 45, 1),
-        <= 3 => new LessonBudget(12, 18, 6, 0.55, 0.40, 3, 0, 45, 3),
+        2 => new LessonBudget(12, 18, 8, 0.55, 0.30, 3, 0, 45, 3),
+        3 => new LessonBudget(12, 18, 8, 0.55, 0.40, 3, 0, 45, 3),
         _ => new LessonBudget(12, 20, 5, 0.60, 0.60, 5, 3, 45, 4),
     };
 

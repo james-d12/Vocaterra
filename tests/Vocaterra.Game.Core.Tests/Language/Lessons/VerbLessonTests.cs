@@ -12,7 +12,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The verbs in the lessons (S26, D-game-19): the verb unit of the guide's lesson (yo and tú of querer, tener and necesitar), the lesson "Personas" of session 2 with the villager and the shopkeeper
+/// The verbs in the lessons (S26, D-game-19; Luna's two classes since Z04): the want, have and need steps of the guide's classes (yo of querer, tener and necesitar, tú of tener), the lesson "Personas" of session 2 with the villager and the shopkeeper
 /// (él, ella, usted, nosotros, ustedes and ellos of six verbs), the unlocking of lessons by play session, the replay of a completed lesson, the save of all of it, and the verb forms each lesson
 /// declares that it teaches (the conjugation tables of S28 read them).
 /// </summary>
@@ -31,6 +31,11 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionTwoAtVillager()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        foreach (var done in new[] { "first-words", "first-class", "tengo-y-necesito" }) // «Personas» comes after Luna's second class (Z04)
+        {
+            session.Lessons.CountAsCompleted(done, 1);
+        }
+
         session.Day = 2;
         session.Sitting = 2;
         Stage.TeleportToNpc(session, "villager");
@@ -40,80 +45,90 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // ---- Session 1: the verb unit
+    // ---- Session 1: the verbs of Luna's classes
+
+    // The first class done, then the second taken from her offer.
+    private static VoxelSession AtSecondClass()
+    {
+        var session = AtGuide();
+        _ = LessonDriver.CompleteAll(session, "first-class");
+        session.EndTalk();
+        _ = session.OpenTalkForClass("guide");
+        Assert.Equal("tengo-y-necesito", session.Lessons.Active?.Id);
+        return session;
+    }
 
     [Fact]
-    public void TheVerbUnitComesAfterPleaseAndThankYouAndBeforeGettingUnstuck()
+    public void TheWantStepsAreInTheFirstClassAndTheHaveAndNeedStepsInTheSecond()
     {
-        var steps = Book.Find("first-class")!.Steps;
-        var ids = steps.Select(static s => s.Id).ToList();
-        var first = ids.IndexOf("u4v-intro");
+        var first = Book.Find("first-class")!.Steps;
+        var second = Book.Find("tengo-y-necesito")!.Steps;
 
-        Assert.Equal("u4-welcome", ids[first - 1]); // "De nada", the end of please and thank you
         Assert.Equal(
-            [("u4v-intro", LessonStepType.Explain), ("u4v-ask-want", LessonStepType.Model), ("u4v-say-want", LessonStepType.Repeat), ("u4v-ask-have", LessonStepType.Answer), ("u4v-ask-need", LessonStepType.Answer)],
-            steps.Skip(first).Take(5).Select(static s => (s.Id, s.Type)));
-        Assert.Equal(first + 5, ids.Count); // the class ends with the verb unit: getting unstuck stayed in the introduction (L01)
-        Assert.DoesNotContain(steps, static s => s.Id == "u3-table"); // cut to keep the lesson under ten minutes
-        Assert.Contains("the ending is -o", steps[first].English, StringComparison.Ordinal); // the English names the pattern once...
-        Assert.True(steps.Single(static s => s.Id == "u4v-ask-need").English.Length < steps.Single(static s => s.Id == "u4v-say-want").English.Length); // ...and thins
+            [("q5-want-water", LessonStepType.Answer), ("q5-want-wood", LessonStepType.Answer), ("q5-no-thanks", LessonStepType.Answer), ("q6-what", LessonStepType.Answer)],
+            first.Skip(first.ToList().FindIndex(static s => s.Id == "q5-want-water")).Take(4).Select(static s => (s.Id, s.Type)));
+        Assert.Equal(["t0-want", "t1-have-wood", "t1-no-water", "t2-chain-1", "t2-chain-2", "t2-chain-3", "t3-need", "t3-have-wood", "t4-ask", "t5-build"], second.Where(static s => s.Person is not null).Select(static s => s.Id));
+        Assert.Equal("q7-recap", first[^1].Id); // each class ends with its recap
+        Assert.Equal("t6-recap", second[^1].Id);
     }
 
     [Fact]
     public void TheGuideAsksQueQuieresAndTienesMaderaAndTheLearnerAnswersWithTheYoFormsThroughTheCore()
     {
         var session = AtGuide();
-        var done = new List<LessonDriver.Done>();
-        while (session.Lessons.Current is { } step && step.Id != "u5-intro")
+        var first = LessonDriver.CompleteAll(session, "first-class");
+        session.EndTalk();
+        _ = session.OpenTalkForClass("guide");
+        var second = LessonDriver.CompleteAll(session, "tengo-y-necesito");
+
+        var verbs = first.Concat(second).Where(static d => d.Turn is { Intent: "state_want" or "state_have" }).ToList();
+        foreach (var d in verbs)
         {
-            done.Add(LessonDriver.DoStep(session));
+            output.WriteLine($"{d.Id,-14} {d.Type,-8} {d.Sent,-44} {d.Turn?.Intent}");
         }
 
-        var unit = done.Where(static d => d.Id.StartsWith("u4v-", StringComparison.Ordinal)).ToList();
-        foreach (var d in unit)
-        {
-            output.WriteLine($"{d.Id,-14} {d.Type,-8} {d.Sent,-20} {d.Turn?.Intent}");
-        }
-
-        Assert.Equal(["Quiero madera", "Tengo una fruta", "Necesito agua"], unit.Where(static d => d.Sent is not null).Select(static d => d.Sent));
-        Assert.Equal(["state_want", "state_have", "state_want"], unit.Where(static d => d.Turn is not null).Select(static d => d.Turn!.Intent));
-        Assert.All(unit.Where(static d => d.Turn is not null), static d =>
+        Assert.Equal(
+            [
+                "Sí, quiero agua", "Sí, quiero madera, por favor", "Quiero agua, por favor", "Quiero madera, por favor", "Sí, tengo madera", "No tengo agua", "Tengo madera", "Tengo madera y fruta",
+                "Tengo madera y fruta, pero no tengo agua", "Necesito agua", "Tengo madera", "¿Tienes agua?", "Necesito agua, pero no tengo agua",
+            ],
+            verbs.Select(static d => d.Sent));
+        Assert.Equal(
+            ["state_want", "state_want", "state_want", "state_want", "state_have", "state_have", "state_have", "state_have", "state_have", "state_want", "state_have", "state_have", "state_want"],
+            verbs.Select(static d => d.Turn!.Intent));
+        Assert.All(verbs, static d =>
         {
             Assert.True(d.Turn!.Communicated, d.Id);
             Assert.Empty(d.Turn.Errors);
             Assert.Empty(d.Turn.HostEvents); // the guide hands nothing over: it is a lesson, not a request
             Assert.Equal(StepOutcome.Done, d.Outcome);
         });
-        Assert.Equal(["lesson-want", "lesson-have", "lesson-need"], unit.Where(static d => d.Turn is not null).Select(static d => d.Turn!.Prompt));
+        Assert.All(verbs, static d => Assert.Contains(d.Turn!.Prompt, new[] { "lesson-want", "lesson-have", "lesson-need" }));
     }
 
     [Fact]
-    public void TheTuFormInsteadOfTheYoFormIsAPersonSlipAndTheStepStillEnds()
+    public void TheTuFormNextToYoIsAPersonSlipAndTheStepStillEnds()
     {
         var session = AtGuide();
-        while (session.Lessons.Current is { } step && step.Id != "u4v-say-want")
+        while (session.Lessons.Current is { } step && step.Id != "q6-what")
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        var turn = session.Say("yo quieres madera");
+        var turn = session.Say("yo quieres agua por favor");
 
         Assert.True(turn.Communicated);
         Assert.Contains(turn.Errors, static e => e.Tag == "conj.person");
-        Assert.Equal("u4v-ask-have", session.Lessons.Current!.Id); // a slip is the phrase tracking's business: the lesson goes on
+        Assert.Equal("q7-recap", session.Lessons.Current!.Id); // a slip is the phrase tracking's business: the lesson goes on
         Assert.Equal(StepOutcome.Done, session.Lessons.OutcomesOf("first-class")[^1].Outcome);
     }
 
     [Fact]
     public void TheRegularizedFormOfTenerIsAnIrregularSlip()
     {
-        var session = AtGuide();
-        while (session.Lessons.Current is { } step && step.Id != "u4v-ask-have")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
+        var session = TengoNecesitoLessonTests.AtStep("t1-have-wood");
 
-        var turn = session.Say("yo teno una fruta");
+        var turn = session.Say("sí yo teno madera");
 
         Assert.Contains(turn.Errors, static e => e.Tag == "conj.irregular");
     }
@@ -269,6 +284,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void AClassIsOpenOnceItsTeacherIsMetWhateverTheDay()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         Stage.TeleportToNpc(session, "villager");
 
         Assert.Equal(1, session.Day);
@@ -287,6 +303,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void TheObjectiveNeverNamesAClassAndTheBeaconDoesNotPointAtItsTeacher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         session.Day = 2;
         session.Sitting = 2;
         _ = session.OpenTalk("villager");
@@ -301,8 +318,8 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALoadIntoTheNextSessionUnlocksItsLessonAndTheSaveHoldsTheSession()
     {
-        var session = AtGuide();
-        _ = LessonDriver.CompleteAll(session, "first-class");
+        var session = AtSecondClass();
+        _ = LessonDriver.CompleteAll(session, "tengo-y-necesito");
         session.EndTalk();
         session.Day = 2; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
         session.Sitting = 2;
@@ -329,7 +346,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         var session = AtGuide();
         _ = LessonDriver.CompleteAll(session, "first-class");
         session.EndTalk();
-        Assert.Null(session.Lessons.OfferFor("guide"));
+        Assert.Equal("tengo-y-necesito", session.Lessons.OfferFor("guide")!.LessonId); // her second class is the next on offer (Z04)
 
         Assert.True(session.Lessons.RequestReplay("first-class"));
 
@@ -346,14 +363,14 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.Empty(opening.Lines); // the lesson speaks first
         Assert.True(session.Lessons.Engaged);
-        Assert.Equal("u4-intro", session.Lessons.Current!.Id); // from its first step
+        Assert.Equal("q0-how", session.Lessons.Current!.Id); // from its first step
         Assert.Null(session.Lessons.ReplayPending);
         Assert.True(session.Lessons.IsDone("first-class")); // still done while it runs again
         Assert.Null(session.Lessons.ReplayHud);
 
         var again = LessonDriver.CompleteAll(session, "first-class");
 
-        Assert.Equal(12, again.Count);
+        Assert.Equal(18, again.Count);
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("first-class"));
     }
 
@@ -454,13 +471,11 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     // ---- The verb forms a lesson declares it teaches
 
     [Fact]
-    public void FirstWordsDeclaresYoAndTuOfQuererTenerAndNecesitar()
+    public void LunasClassesDeclareTheFormsTheLearnerSaysAndOnlyThose()
     {
-        var forms = Book.Find("first-class")!.TaughtVerbs;
-
-        Assert.Equal(
-            ["querer 1 sg pres", "querer 2 sg pres", "tener 1 sg pres", "tener 2 sg pres", "necesitar 1 sg pres", "necesitar 2 sg pres"],
-            forms.Select(Show));
+        // Z04: a form belongs to one lesson and is declared only where the learner says it: quieres and necesitas (Luna's questions) went with the old class.
+        Assert.Equal(["querer 1 sg pres"], Book.Find("first-class")!.TaughtVerbs.Select(Show));
+        Assert.Equal(["tener 1 sg pres", "tener 2 sg pres", "necesitar 1 sg pres"], Book.Find("tengo-y-necesito")!.TaughtVerbs.Select(Show));
     }
 
     [Fact]
@@ -499,7 +514,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session));
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session));
     }
 
     [Fact]
@@ -559,12 +574,20 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void TuForYoIsAMissAtQueQuieresAndTheRetryNamesTheEnding()
     {
         var session = AtGuide();
-        while (session.Lessons.Current is { } step && step.Id != "u4v-say-want")
+        while (session.Lessons.Current is { } step && step.Id != "q6-what")
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        AssertMissThenDone(session, "quieres madera", "quiero madera", "u4v-say-want", "u4v-ask-have", "-o");
+        AssertMissThenDone(session, "quieres agua por favor", "quiero agua por favor", "q6-what", "q7-recap", "quiero means I want");
+    }
+
+    [Fact]
+    public void TuForYoIsAMissAtTienesMaderaAndTheRetryNamesTheForm()
+    {
+        var session = TengoNecesitoLessonTests.AtStep("t1-have-wood");
+
+        AssertMissThenDone(session, "tienes madera", "tengo madera", "t1-have-wood", "t1-no-water", "tengo means I have");
     }
 
     [Fact]
@@ -595,14 +618,14 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void AMissIsStillFailForwardAndAStepWithNoDeclaredPersonJudgesNothingOfIt()
     {
         var session = AtGuide();
-        while (session.Lessons.Current is { } step && step.Id != "u4v-say-want")
+        while (session.Lessons.Current is { } step && step.Id != "q5-want-water")
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        _ = session.Say("quieres madera");
+        _ = session.Say("quieres agua");
         _ = session.Say("quieres fruta");
-        Assert.Equal("u4v-ask-have", session.Lessons.Current!.Id); // the second miss moves on (attempts, D-game-9)
+        Assert.Equal("q5-want-wood", session.Lessons.Current!.Id); // the second miss moves on (attempts, D-game-9)
         Assert.Equal(StepOutcome.MovedOn, session.Lessons.OutcomesOf("first-class")[^1].Outcome);
 
         const string Plain = """

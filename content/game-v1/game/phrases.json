@@ -193,6 +193,20 @@
     {"id": "mucho-gusto", "says": "hears", "spanish": "¡Mucho gusto!", "intent": null, "prompt": "lesson-my-name", "variants": [], "audioLineIds": ["guide.lesson.nice.1"]},
     {"id": "muy-bien-gracias", "says": "hears", "spanish": "Muy bien, gracias.", "intent": null, "prompt": "lesson-wellbeing", "variants": [], "audioLineIds": ["guide.lesson.fine.1"]},
     {"id": "todos-hablamos-espanol", "says": "hears", "spanish": "Aquí todos hablamos español, y tú también vas a hablar español.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.everyone.1"]},
-    {"id": "hasta-luego", "says": "hears", "spanish": "¡Hasta luego!", "intent": null, "prompt": "lesson-bye", "variants": [], "audioLineIds": ["guide.lesson.bye.1"]}
+    {"id": "hasta-luego", "says": "hears", "spanish": "¡Hasta luego!", "intent": null, "prompt": "lesson-bye", "variants": [], "audioLineIds": ["guide.lesson.bye.1"]},
+    {"id": "es-madera-said", "says": "says", "spanish": "Es madera.", "intent": "name_object", "prompt": "lesson-name-it", "variants": ["esto es madera"], "audioLineIds": ["guide.lesson.es_madera.1"]},
+    {"id": "es-agua", "says": "says", "spanish": "Es agua.", "intent": "name_object", "prompt": "lesson-name-it", "variants": ["esto es agua"], "audioLineIds": ["guide.lesson.es_agua.1"]},
+    {"id": "si-quiero-agua", "says": "says", "spanish": "Sí, quiero agua.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero agua", "sí, yo quiero agua", "yo quiero agua"], "audioLineIds": []},
+    {"id": "si-quiero-madera-por-favor", "says": "says", "spanish": "Sí, quiero madera, por favor.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero madera, por favor", "sí, quiero madera", "sí, yo quiero madera, por favor"], "audioLineIds": []},
+    {"id": "quiero-agua-por-favor", "says": "says", "spanish": "Quiero agua, por favor.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero agua", "yo quiero agua, por favor"], "audioLineIds": []},
+    {"id": "quiero-madera-por-favor", "says": "says", "spanish": "Quiero madera, por favor.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero madera", "yo quiero madera, por favor"], "audioLineIds": []},
+    {"id": "si-tengo-madera", "says": "says", "spanish": "Sí, tengo madera.", "intent": "state_have", "prompt": "lesson-have", "variants": ["tengo madera", "sí, yo tengo madera", "yo tengo madera"], "audioLineIds": []},
+    {"id": "no-tengo-agua", "says": "says", "spanish": "No tengo agua.", "intent": "state_have", "prompt": "lesson-have", "variants": ["no, no tengo agua", "yo no tengo agua"], "audioLineIds": []},
+    {"id": "tengo-madera", "says": "says", "spanish": "Tengo madera.", "intent": "state_have", "prompt": "lesson-have", "variants": ["yo tengo madera"], "audioLineIds": []},
+    {"id": "tengo-madera-y-fruta", "says": "says", "spanish": "Tengo madera y fruta.", "intent": "state_have", "prompt": "lesson-have", "variants": ["yo tengo madera y fruta"], "audioLineIds": []},
+    {"id": "tengo-madera-pero-no-agua", "says": "says", "spanish": "Tengo madera y fruta, pero no tengo agua.", "intent": "state_have", "prompt": "lesson-have", "variants": ["tengo madera, pero no tengo agua"], "audioLineIds": []},
+    {"id": "necesito-agua-pero-no-tengo", "says": "says", "spanish": "Necesito agua, pero no tengo agua.", "intent": "state_want", "prompt": "lesson-need", "variants": ["necesito agua, pero no tengo"], "audioLineIds": []},
+    {"id": "tienes-agua-said", "says": "says", "spanish": "¿Tienes agua?", "intent": "state_have", "prompt": "lesson-have", "variants": ["tú tienes agua"], "audioLineIds": ["guide.lesson.tienes_agua.1"]},
+    {"id": "hay-agua", "says": "hears", "spanish": "No, no tengo agua. Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.hay_agua.1"]}
   ]
 }

@@ -11,6 +11,18 @@ namespace Vocaterra.Game.Core.Tests.TestSupport;
 /// <summary>Moves a headless player about the route for the tests of the NPCs: next to an NPC, next to the water, and the fill itself.</summary>
 internal static class Stage
 {
+    /// <summary>Counts the introduction and Luna's two classes as done (Z04), so that «Personas» and the lessons after it are open once their teachers are met.</summary>
+    public static void CountLunasClassesDone(VoxelSession session)
+    {
+        foreach (var id in new[] { "first-words", "first-class", "tengo-y-necesito" })
+        {
+            if (!session.Lessons.IsDone(id))
+            {
+                session.Lessons.CountAsCompleted(id, 1);
+            }
+        }
+    }
+
     /// <summary>The cell the scripted run would stop at to talk to the NPC (about two blocks away, with a clear line to it), from where the player is now.</summary>
     public static BlockPos StandOffOf(VoxelSession session, string npc) =>
         NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc(npc).Feet, session.Simulation.Player.FeetBlock)

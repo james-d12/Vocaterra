@@ -24,7 +24,6 @@ public sealed class NegationStepTests
     // The phrases the tests add to the shipped sheet: the learner says them at lesson-have, where the core reads state_have.
     private static readonly (string Id, string Spanish)[] Extra =
     [
-        ("no-tengo-agua", "No tengo agua."),
         ("tengo-agua", "Tengo agua."),
         ("madera-pero-no-agua", "Tengo madera, pero no tengo agua."),
     ];

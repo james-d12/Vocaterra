@@ -369,6 +369,8 @@ public sealed class BookPagesTests
         Assert.Equal("meet Mar first", LessonLines(session, "el-pueblo").Why.Aside);
 
         session.Lessons.CountAsCompleted("first-words", 1);
+        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
+        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
         _ = session.OpenTalk("villager");
         _ = session.OpenTalk("fisher");
         (title, why) = LessonLines(session, "personas");
@@ -400,6 +402,8 @@ public sealed class BookPagesTests
     {
         var session = TestGame.NewSessionWithShippedLessons();
         session.Lessons.CountAsCompleted("first-words", 1);
+        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
+        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
         session.Day = 2;
         session.Sitting = 2;
         Assert.True(session.Lessons.Start("personas"));

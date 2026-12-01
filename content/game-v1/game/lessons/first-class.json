@@ -12,111 +12,132 @@
       "person": "1",
       "number": "sg",
       "tense": "pres"
-    },
-    {
-      "lemma": "querer",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "tener",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "tener",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "necesitar",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "necesitar",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
     }
   ],
   "steps": [
     {
-      "id": "u4-intro",
-      "type": "explain"
-    },
-    {
-      "id": "u4-offer",
-      "type": "model",
-      "line": "guide.lesson.offer.1"
-    },
-    {
-      "id": "u4-yes",
-      "type": "repeat",
-      "phrase": "si-por-favor",
-      "prompt": "lesson-offer"
-    },
-    {
-      "id": "u4-take",
-      "type": "model",
-      "line": "guide.lesson.take.1"
-    },
-    {
-      "id": "u4-pick",
-      "type": "do",
-      "trigger": {
-        "event": "item_picked_up",
-        "detail": "fruta"
-      },
-      "point": "fruta"
-    },
-    {
-      "id": "u4-thanks",
+      "id": "q0-how",
       "type": "answer",
-      "phrase": "gracias",
-      "prompt": "lesson-thanks",
-      "line": "guide.lesson.have.1"
+      "phrase": "bien-gracias",
+      "prompt": "lesson-wellbeing",
+      "line": "guide.review.phrase.muy_bien.1"
     },
     {
-      "id": "u4-welcome",
-      "type": "model",
-      "line": "guide.lesson.welcome.1"
+      "id": "q0-name",
+      "type": "answer",
+      "phrase": "me-llamo-player",
+      "prompt": "lesson-my-name",
+      "line": "guide.lesson.your_name.1",
+      "person": "1sg"
     },
     {
-      "id": "u4v-intro",
-      "type": "explain"
-    },
-    {
-      "id": "u4v-ask-want",
-      "type": "model",
-      "line": "guide.lesson.want.1"
-    },
-    {
-      "id": "u4v-say-want",
+      "id": "q1-ask",
       "type": "repeat",
-      "phrase": "quiero-madera",
+      "phrase": "que-es-esto",
+      "prompt": "lesson-what"
+    },
+    {
+      "id": "q1-wood",
+      "type": "model",
+      "line": "guide.lesson.es_madera.1"
+    },
+    {
+      "id": "q1-say-wood",
+      "type": "repeat",
+      "phrase": "es-madera-said",
+      "prompt": "lesson-name-it"
+    },
+    {
+      "id": "q1-ask-again",
+      "type": "repeat",
+      "phrase": "que-es-esto",
+      "prompt": "lesson-what",
+      "build": true
+    },
+    {
+      "id": "q1-water",
+      "type": "model",
+      "line": "guide.lesson.es_agua.1"
+    },
+    {
+      "id": "q2-name-wood",
+      "type": "answer",
+      "phrase": "es-madera-said",
+      "prompt": "lesson-name-it",
+      "line": "guide.review.ask.1",
+      "build": true
+    },
+    {
+      "id": "q2-name-water",
+      "type": "answer",
+      "phrase": "es-agua",
+      "prompt": "lesson-name-it",
+      "line": "guide.review.ask.2",
+      "build": true
+    },
+    {
+      "id": "q3-dont-know",
+      "type": "answer",
+      "phrase": "no-se",
+      "prompt": "lesson-name-it",
+      "line": "guide.review.ask.3"
+    },
+    {
+      "id": "q3-fruit",
+      "type": "model",
+      "line": "guide.lesson.es_fruta.1"
+    },
+    {
+      "id": "q4-yes",
+      "type": "answer",
+      "phrase": "si",
+      "prompt": "lesson-yesno",
+      "line": "guide.lesson.is_water.1"
+    },
+    {
+      "id": "q4-no",
+      "type": "answer",
+      "phrase": "no",
+      "prompt": "lesson-yesno",
+      "line": "guide.lesson.is_wood.1"
+    },
+    {
+      "id": "q5-want-water",
+      "type": "answer",
+      "phrase": "si-quiero-agua",
       "prompt": "lesson-want",
+      "line": "guide.review.phrase.si_por_favor.1",
       "person": "1sg"
     },
     {
-      "id": "u4v-ask-have",
+      "id": "q5-want-wood",
       "type": "answer",
-      "phrase": "tengo-fruta",
-      "prompt": "lesson-have",
-      "line": "guide.lesson.have_fruit.1",
+      "phrase": "si-quiero-madera-por-favor",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.want_wood.1",
+      "build": true,
       "person": "1sg"
     },
     {
-      "id": "u4v-ask-need",
+      "id": "q5-no-thanks",
       "type": "answer",
-      "phrase": "necesito-agua",
-      "prompt": "lesson-need",
-      "line": "guide.lesson.need.1",
+      "phrase": "no-gracias",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.offer.1",
+      "build": true
+    },
+    {
+      "id": "q6-what",
+      "type": "answer",
+      "phrase": "quiero-agua-por-favor",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.want.1",
+      "build": true,
       "person": "1sg"
+    },
+    {
+      "id": "q7-recap",
+      "type": "recap"
     }
   ]
 }
