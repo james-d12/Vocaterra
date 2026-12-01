@@ -6,7 +6,7 @@ namespace Vocaterra.Game.Tests.Graphics.Blocks;
 /// <summary>The icons of the seven oak pieces (K05): each item names its own key, the atlas draws it in a UI-only cell, and no two pictures are alike.</summary>
 public sealed class OakItemIconTests
 {
-    private static readonly string[] Keys = ["oak-log", "oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor", "table"];
+    private static readonly string[] Keys = ["oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor", "table", "planks"];
 
     private static int Painted(BlockCell cell)
     {
@@ -21,7 +21,6 @@ public sealed class OakItemIconTests
     }
 
     [Theory]
-    [InlineData("oak-log", BlockCell.IconOakLog)]
     [InlineData("oak-stairs", BlockCell.IconOakStairs)]
     [InlineData("oak-slab", BlockCell.IconOakSlab)]
     [InlineData("oak-fence", BlockCell.IconOakFence)]
@@ -29,6 +28,7 @@ public sealed class OakItemIconTests
     [InlineData("oak-door", BlockCell.IconOakDoor)]
     [InlineData("oak-trapdoor", BlockCell.IconOakTrapdoor)]
     [InlineData("table", BlockCell.IconTable)]
+    [InlineData("planks", BlockCell.IconPlanks)]
     public void Given_AnOakItemsIconKey_When_ItIsLooked_Then_TheAtlasHasItsOwnPaintedCell(string key, BlockCell expected)
     {
         Assert.Equal(expected, BlockAtlasLayout.IconForKey(key));
@@ -46,6 +46,6 @@ public sealed class OakItemIconTests
 
         Assert.Equal(pictures.Count, pictures.Distinct().Count());
         Assert.True(BlockAtlasLayout.CellCount <= BlockAtlasLayout.Columns * BlockAtlasLayout.ColourRows);
-        Assert.Equal(Keys.Length, BlockArtBuilding.Cells.Count);
+        Assert.Equal(Keys.Length + 1, BlockArtBuilding.Cells.Count);
     }
 }

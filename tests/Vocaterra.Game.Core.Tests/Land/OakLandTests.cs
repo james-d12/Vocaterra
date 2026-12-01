@@ -15,11 +15,11 @@ namespace Vocaterra.Game.Core.Tests.Land;
 /// </summary>
 public sealed class OakLandTests
 {
-    private static readonly ItemId[] Items = [(ItemId)123, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
+    private static readonly ItemId[] Items = [ItemId.Wood, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129];
 
     public static TheoryData<int, BlockId> Pieces => new()
     {
-        { 123, BlockId.OakLog },
+        { 0, BlockId.OakLog },
         { 124, BlockId.OakStairs },
         { 125, BlockId.OakSlab },
         { 126, BlockId.OakFence },
@@ -181,11 +181,11 @@ public sealed class OakLandTests
     public void Given_AnOakPieceAndAPlankOnTheSameMeadowColumn_When_TheyAreHeldOn_Then_OnlyTheOakPieceComesBackSincePlanksNeedOwnedLand()
     {
         var session = ValleySession();
-        _ = session.Simulation.GrantItems(ItemId.Wood, 1);
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 1);
         var cell = InMeadow(session);
         var beside = cell with { X = cell.X + 1 };
         PlaceAt(session, (ItemId)124, cell);
-        PlaceAt(session, ItemId.Wood, beside);
+        PlaceAt(session, BlockDefinition.PlanksItem, beside);
 
         Assert.True(VoxelWalker.Gather(session, cell));
         Assert.False(VoxelWalker.Gather(session, beside, maxTicks: 40));

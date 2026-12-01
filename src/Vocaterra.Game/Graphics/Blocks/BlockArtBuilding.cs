@@ -189,6 +189,26 @@ public static class BlockArtBuilding
                 ".oooo......oooo.",
                 "................",
             ]),
+        // K15: the planks item, three boards stacked
+        [BlockCell.IconPlanks] = (Planks,
+            [
+                "................",
+                "................",
+                "................",
+                "..oooooooooooo..",
+                ".ohhhhhhhhhhhmo.",
+                ".orrhhhhhhhhmmso",
+                ".ooooooooooooooo",
+                ".ohhhhhhhhhhhmo.",
+                ".orrhhhhhhhhmmso",
+                ".ooooooooooooooo",
+                ".ohhhhhhhhhhhmo.",
+                ".ommmmmmmmmmmmso",
+                "..oooooooooooo..",
+                "................",
+                "................",
+                "................",
+            ]),
     };
 
     /// <summary>Whether this class draws the cell.</summary>

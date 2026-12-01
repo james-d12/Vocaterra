@@ -242,19 +242,19 @@ public sealed class GatheringAndPlacingTests
     public void PlacingUsesUpTheItemAndRaisesTheEvent()
     {
         var sim = FlatSim();
-        sim.GrantItems(ItemId.Wood, 3);
+        sim.GrantItems(BlockDefinition.PlanksItem, 3);
         var cell = new BlockPos(32, GroundTop + 1, 30); // on the ground, two blocks ahead
-        sim.Step([VoxelCommand.Place(ItemId.Wood, cell.X, cell.Y, cell.Z)]);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, cell.X, cell.Y, cell.Z)]);
         Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal(2, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(2, sim.Inventory.Count(BlockDefinition.PlanksItem));
         var placed = Assert.Single(sim.Events, e => e.Kind == SimulationEventKind.BlockPlaced);
-        Assert.Equal((cell.X, cell.Y, cell.Z, (int)BlockId.Planks, (int)ItemId.Wood), (placed.X, placed.Y, placed.Z, placed.Detail, placed.Amount));
+        Assert.Equal((cell.X, cell.Y, cell.Z, (int)BlockId.Planks, (int)BlockDefinition.PlanksItem), (placed.X, placed.Y, placed.Z, placed.Detail, placed.Amount));
 
         // The same cell is taken now; an item the player lacks places nothing; a cell in the air with nothing next to it is refused.
-        sim.Step([VoxelCommand.Place(ItemId.Wood, cell.X, cell.Y, cell.Z)]);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, cell.X, cell.Y, cell.Z)]);
         sim.Step([VoxelCommand.Place(ItemId.Torch, cell.X + 1, cell.Y, cell.Z)]);
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 4, 31)]);
-        Assert.Equal(2, sim.Inventory.Count(ItemId.Wood));
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 4, 31)]);
+        Assert.Equal(2, sim.Inventory.Count(BlockDefinition.PlanksItem));
         Assert.DoesNotContain(sim.Events, e => e.Kind == SimulationEventKind.BlockPlaced);
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(32, GroundTop + 4, 31));
     }
@@ -263,17 +263,17 @@ public sealed class GatheringAndPlacingTests
     public void PlacingIsLimitedByReachAndNeverBuriesThePlayer()
     {
         var sim = FlatSim();
-        sim.GrantItems(ItemId.Wood, 5);
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 1, 20)]); // 12 blocks away
+        sim.GrantItems(BlockDefinition.PlanksItem, 5);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 1, 20)]); // 12 blocks away
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(32, GroundTop + 1, 20));
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 1, 32)]); // the player's own cell
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 2, 32)]); // the player's head cell
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 1, 32)]); // the player's own cell
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 2, 32)]); // the player's head cell
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(32, GroundTop + 1, 32));
         Assert.Equal(BlockId.Air, sim.Grid.GetBlock(32, GroundTop + 2, 32));
-        Assert.Equal(5, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(5, sim.Inventory.Count(BlockDefinition.PlanksItem));
 
         // A cell the body only touches along an edge is fine.
-        sim.Step([VoxelCommand.Place(ItemId.Wood, 33, GroundTop + 1, 32)]);
+        sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 33, GroundTop + 1, 32)]);
         Assert.Equal(BlockId.Planks, sim.Grid.GetBlock(33, GroundTop + 1, 32));
     }
 
@@ -324,7 +324,7 @@ public sealed class GatheringAndPlacingTests
         {
             var sim = FlatSim(g => g.SetBlock(Ahead.X, Ahead.Y, Ahead.Z, BlockId.Trunk));
             Run(sim, 60, InteractAhead);
-            sim.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 1, 30)]);
+            sim.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 1, 30)]);
             sim.Step([VoxelCommand.SelectSlot(3)]);
             return sim.ComputeStateDigest();
         }
@@ -332,7 +332,7 @@ public sealed class GatheringAndPlacingTests
         Assert.Equal(Play(), Play());
         var other = FlatSim(g => g.SetBlock(Ahead.X, Ahead.Y, Ahead.Z, BlockId.Trunk));
         Run(other, 60, InteractAhead);
-        other.Step([VoxelCommand.Place(ItemId.Wood, 32, GroundTop + 1, 30)]);
+        other.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, 32, GroundTop + 1, 30)]);
         other.Step([VoxelCommand.SelectSlot(2)]);
         Assert.NotEqual(Play(), other.ComputeStateDigest());
     }

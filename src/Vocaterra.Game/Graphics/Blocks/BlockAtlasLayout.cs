@@ -415,7 +415,7 @@ public enum BlockCell
     /// <summary>The icon of a tan sack (the item, I08b). Placed last, so no other cell moves.</summary>
     IconSack,
 
-    /// <summary>The icon of an oak log on its side (the item, K05). Placed last, so no other cell moves.</summary>
+    /// <summary>The icon of an oak log on its side (the item, K05); no item names it since K15 (the log item is gone), kept so no other cell moves.</summary>
     IconOakLog,
 
     /// <summary>The icon of oak stairs (the item, K05). Placed last, so no other cell moves.</summary>
@@ -447,6 +447,9 @@ public enum BlockCell
 
     /// <summary>The icon of a table (the item, K09). Placed last, so no other cell moves; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
     IconTable,
+
+    /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconPlanks,
 }
 
 /// <summary>
@@ -622,7 +625,7 @@ public static class BlockAtlasLayout
         ["lantern"] = BlockCell.IconLantern,
         ["backpack"] = BlockCell.IconBackpack,
         ["sack"] = BlockCell.IconSack,
-        ["oak-log"] = BlockCell.IconOakLog,
+        ["planks"] = BlockCell.IconPlanks,
         ["oak-stairs"] = BlockCell.IconOakStairs,
         ["oak-slab"] = BlockCell.IconOakSlab,
         ["oak-fence"] = BlockCell.IconOakFence,

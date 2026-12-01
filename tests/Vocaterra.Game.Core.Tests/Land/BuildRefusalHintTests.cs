@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Land;
 /// <summary>A refused placement or toggle says why on the hint line (K13), once for a repeated press, and a successful one says nothing.</summary>
 public sealed class BuildRefusalHintTests
 {
-    private const ItemId Log = (ItemId)123;
+    private const ItemId Log = ItemId.Wood; // K15: madera places the log
     private const ItemId Door = (ItemId)128;
 
     private static (VoxelSession Session, BlockPos Cell) Meadow()

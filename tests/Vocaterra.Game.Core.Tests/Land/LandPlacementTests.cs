@@ -18,7 +18,7 @@ public sealed class LandPlacementTests
     private static VoxelSession NewSession()
     {
         var session = TestGame.NewSession(LandTestScene.Seed);
-        _ = session.Simulation.GrantItems(ItemId.Wood, 5);
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 5);
         _ = session.Simulation.GrantItems(ItemId.Torch, 2);
         return session;
     }
@@ -38,12 +38,12 @@ public sealed class LandPlacementTests
     public void Given_ColumnsOfTheVillage_When_PlanksArePlaced_Then_ItIsRefusedWithTheVillageHintAndTheWoodStays()
     {
         var (session, cell) = BesideVillage(Protection.Village);
-        var wood = session.Simulation.Inventory.Count(ItemId.Wood);
+        var wood = session.Simulation.Inventory.Count(BlockDefinition.PlanksItem);
 
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
 
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal(wood, session.Simulation.Inventory.Count(ItemId.Wood));
+        Assert.Equal(wood, session.Simulation.Inventory.Count(BlockDefinition.PlanksItem));
         var refusal = Assert.Single(session.Simulation.Events, static e => e.Kind == SimulationEventKind.PlaceRefused);
         Assert.Equal((cell.X, cell.Y, cell.Z, (int)Protection.Village), (refusal.X, refusal.Y, refusal.Z, refusal.Detail));
         Assert.DoesNotContain(session.Simulation.Events, static e => e.Kind == SimulationEventKind.BlockPlaced);
@@ -58,7 +58,7 @@ public sealed class LandPlacementTests
         var deck = session.Scene.Grid.BlocksOfKind(BlockId.Bridge).First(b => b.X == 230);
         var cell = LandTestScene.StandBeside(session, deck.X, deck.Z);
 
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
 
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
         Assert.Equal(["You cannot build on the road."], session.TakeHints());
@@ -72,7 +72,7 @@ public sealed class LandPlacementTests
         var (x, z) = LandTestScene.OpenColumn(session.Scene.Grid, camp.X, camp.Z, 10, (cx, cz) => LandTestScene.RulesOf(session).ProtectionAt(cx, cz) == Protection.Camp);
         var cell = LandTestScene.StandBeside(session, x, z);
 
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
 
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
         Assert.Equal(["You cannot build at the camp."], session.TakeHints());
@@ -86,10 +86,10 @@ public sealed class LandPlacementTests
         var cell = LandTestScene.StandBeside(session, x + 5, z + 5);
         Assert.False(LandTestScene.RulesOf(session).IsProtected(cell.X, cell.Z));
 
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
 
         Assert.Equal(BlockId.Planks, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal(4, session.Simulation.Inventory.Count(ItemId.Wood));
+        Assert.Equal(4, session.Simulation.Inventory.Count(BlockDefinition.PlanksItem));
         Assert.Empty(session.TakeHints());
     }
 
@@ -104,7 +104,7 @@ public sealed class LandPlacementTests
         Assert.False(LandTestScene.RulesOf(session).IsProtected(river.X + 1, river.Z));
         session.Simulation.TeleportTo(new BlockPos(river.X - 1, level, river.Z)); // the player wades in the stream
 
-        PlaceAt(session, ItemId.Wood, new BlockPos(river.X + 1, level, river.Z));
+        PlaceAt(session, BlockDefinition.PlanksItem, new BlockPos(river.X + 1, level, river.Z));
 
         Assert.Equal(BlockId.Planks, grid.GetBlock(river.X + 1, level, river.Z));
         Assert.Empty(session.TakeHints());
@@ -144,7 +144,7 @@ public sealed class LandPlacementTests
         var session = NewSession();
         var (x, z) = LandTestScene.NorthPlot;
         var cell = LandTestScene.StandBeside(session, x + 5, z + 5);
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
         _ = session.TakeHints();
         var (yaw, pitch) = VoxelWalker.AimAt(session, cell);
 
@@ -154,7 +154,7 @@ public sealed class LandPlacementTests
         }
 
         Assert.Equal(BlockId.Planks, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal(4, session.Simulation.Inventory.Count(ItemId.Wood));
+        Assert.Equal(4, session.Simulation.Inventory.Count(BlockDefinition.PlanksItem));
         Assert.Equal(["You can only take planks back on your own land."], session.TakeHints());
     }
 
@@ -166,13 +166,13 @@ public sealed class LandPlacementTests
         Assert.True(session.SetPendingPlot(x, z).Ok);
         Assert.True(session.OwnPlot());
         var cell = LandTestScene.StandBeside(session, x + 5, z + 5);
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
         Assert.Equal(BlockId.Planks, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
 
         Assert.True(VoxelWalker.Gather(session, cell));
 
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
-        Assert.Equal(5, session.Simulation.Inventory.Count(ItemId.Wood));
+        Assert.Equal(5, session.Simulation.Inventory.Count(BlockDefinition.PlanksItem));
         Assert.Empty(session.TakeHints());
     }
 
@@ -186,7 +186,7 @@ public sealed class LandPlacementTests
         var (ox, oz) = (x + 14, z + 14); // beside the plot, in the meadow
         var cell = LandTestScene.StandBeside(session, ox, oz);
         Assert.False(session.IsOwned(cell.X, cell.Z));
-        PlaceAt(session, ItemId.Wood, cell);
+        PlaceAt(session, BlockDefinition.PlanksItem, cell);
         Assert.Equal(BlockId.Planks, session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z));
         _ = session.TakeHints();
 
@@ -259,7 +259,7 @@ public sealed class LandPlacementTests
     {
         var scene = TestGame.Route(LandTestScene.Seed);
         var simulation = VoxelSimulation.Create(scene, TestItems.Catalogue);
-        _ = simulation.GrantItems(ItemId.Wood, 1);
+        _ = simulation.GrantItems(BlockDefinition.PlanksItem, 1);
         var village = scene.Point("village");
         var (x, z) = LandTestScene.OpenColumn(scene.Grid, village.X, village.Z, 12, static (_, _) => true);
         var (standY, _, _) = LandRules.GroundOf(scene.Grid, x, z + 2);
@@ -267,7 +267,7 @@ public sealed class LandPlacementTests
         simulation.TeleportTo(new BlockPos(x, standY + 1, z + 2));
         Assert.True(LandRules.Create(TestGame.Data.Land, TestGame.Data.Scene, scene).IsProtected(x, z));
 
-        simulation.Step([VoxelCommand.Place(ItemId.Wood, column.X, column.Y, column.Z)]);
+        simulation.Step([VoxelCommand.Place(BlockDefinition.PlanksItem, column.X, column.Y, column.Z)]);
 
         Assert.Equal(BlockId.Planks, scene.Grid.GetBlock(column.X, column.Y, column.Z));
         Assert.Null(simulation.BuildRules);
