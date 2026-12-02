@@ -39,7 +39,6 @@
     { "id": "shop_no_room", "count": 1 },
     { "id": "shop_again", "count": 1 },
     { "id": "shop_job", "count": 1 },
-    { "id": "shop_name", "count": 1 },
     { "id": "shop_point", "count": 2 },
     { "id": "shop_slower", "count": 1 },
     { "id": "shop_unknown_place", "count": 1 }

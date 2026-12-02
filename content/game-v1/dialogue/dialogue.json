@@ -2938,12 +2938,6 @@
         { "lineId": "shop_job.1", "text": "Vendo cosas en la tienda." }
       ]
     },
-    "shop_name": {
-      "poolId": "shop_name",
-      "variants": [
-        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
-      ]
-    },
     "shop_point": {
       "poolId": "shop_point",
       "variants": [

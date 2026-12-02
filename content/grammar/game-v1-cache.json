@@ -4240,12 +4240,6 @@
       "matches": []
     },
     {
-      "key": "4eab7a585c625e4b7710a836b831a182837ffbdb221fe9a04db12c2636e1b3d4",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¿Tienes monedas?",
-      "matches": []
-    },
-    {
       "key": "4eb1a0a05d35f8ac03228cde80446a6f42917f4571db758777427309f7898c01",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Comí fruta ayer",
@@ -5320,12 +5314,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "616f3930e861a1558beb7276cc72b781f5774a956b0732eab5505af4d106d6ec",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "No tengo monedas",
-      "matches": []
     },
     {
       "key": "61834aa789116f33783a26df19eb9825575e1a15d3619dfae9d29d2e520494c1",
@@ -8973,12 +8961,6 @@
       "matches": []
     },
     {
-      "key": "a2d4c782571269c2c066585addeeca4ec360e3eb88772f69d01702ba2f33dce1",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "No tengo monedas.",
-      "matches": []
-    },
-    {
       "key": "a33344c0bd5fb9980c6153885badb7de52daceb9b8c06d6d261972e6d43ab584",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto cuesta una manzana",
@@ -11793,12 +11775,6 @@
       "matches": []
     },
     {
-      "key": "d906d726f9fc0ca92637f0474b80235179eb43e7b81af872960926df11a51eeb",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo no tengo monedas",
-      "matches": []
-    },
-    {
       "key": "d909997c5c7a64b492be6add2231f90e489aa7acd3081509979a91cc0fa2c7aa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la moneda",
@@ -12022,12 +11998,6 @@
       "key": "dd62911a9e18bbac80388c801214c51c0a1cee3b5466bdd986bd266cd197f5fc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Él es el herrero",
-      "matches": []
-    },
-    {
-      "key": "dd8ec2468779addb31fe37ca188249c8227a0d03f686163b3488d4a8ac97d620",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo no tienes monedas",
       "matches": []
     },
     {
@@ -12507,12 +12477,6 @@
       "key": "e4e50e7bec848744aaf71c5c994d8a84ee8d336bf1619be4afb285a2e9bfb20c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Quiero agua, por favor».",
-      "matches": []
-    },
-    {
-      "key": "e4efbcc91b786ba2b2497a07eef8bb001ceadc25727f697d3b8fe0e7401d3b0f",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "No, no tengo monedas",
       "matches": []
     },
     {
@@ -13527,23 +13491,6 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es verdad.",
       "matches": []
-    },
-    {
-      "key": "f6645bdf1db57e549e9fb195314091c26587f70c844ee5929524aabed02f6e89",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "No no tengo monedas",
-      "matches": [
-        {
-          "rule": "COMMA_REPETITION",
-          "issueType": "uncategorized",
-          "message": "Probablemente falta una coma.",
-          "offset": 0,
-          "length": 5,
-          "replacements": [
-            "No, no"
-          ]
-        }
-      ]
     },
     {
       "key": "f66b6b4974958f5c4c01f1d241dc773dec98098ce2988aed0ec8926b6bd9579e",

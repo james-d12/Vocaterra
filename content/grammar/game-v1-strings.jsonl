@@ -1045,9 +1045,6 @@
 {"id":"answer-sets/lesson-have:have-not.alias3","text":"tengo madera y fruta pero no tengo agua","kind":"learner"}
 {"id":"answer-sets/lesson-have:have-not.alias4","text":"tengo madera pero no tengo agua","kind":"learner"}
 {"id":"answer-sets/lesson-have:have-not.alias5","text":"yo no tengo agua","kind":"learner"}
-{"id":"answer-sets/lesson-have:have-not.alias6","text":"no tengo monedas","kind":"learner"}
-{"id":"answer-sets/lesson-have:have-not.alias7","text":"no no tengo monedas","kind":"learner"}
-{"id":"answer-sets/lesson-have:have-not.alias8","text":"yo no tengo monedas","kind":"learner"}
 {"id":"answer-sets/lesson-have:you-have","text":"tienes agua","kind":"learner"}
 {"id":"answer-sets/lesson-have:you-have.alias1","text":"tú tienes agua","kind":"learner"}
 {"id":"answer-sets/lesson-have:you-have.alias2","text":"tienes madera","kind":"learner"}
@@ -4422,10 +4419,6 @@
 {"id":"PHRASES.md:mucho-gusto-said.text","text":"Mucho gusto.","kind":"learner"}
 {"id":"PHRASES.md:mucho-gusto-said.variant1","text":"mucho gusto, Pablo","kind":"learner"}
 {"id":"PHRASES.md:mucho-gusto-said.error","text":"mucha gusto","kind":"learner","errors":["gender.agree"]}
-{"id":"PHRASES.md:no-tengo-monedas.text","text":"No tengo monedas.","kind":"learner"}
-{"id":"PHRASES.md:no-tengo-monedas.variant1","text":"no, no tengo monedas","kind":"learner"}
-{"id":"PHRASES.md:no-tengo-monedas.variant2","text":"yo no tengo monedas","kind":"learner"}
-{"id":"PHRASES.md:no-tengo-monedas.error","text":"yo no tienes monedas","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.text","text":"Quiero comprar pan, pero no tengo monedas.","kind":"learner"}
 {"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.variant1","text":"quiero comprar pan pero no tengo monedas","kind":"learner"}
 {"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.variant2","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner"}
