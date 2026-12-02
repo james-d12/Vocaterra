@@ -25,9 +25,13 @@
     <Using Include="Vocaterra.Nlp.Phonology" />
   </ItemGroup>
 
-  <!-- The resources keep the logical names they had in the engine. -->
+  <!-- The resources keep the logical names they had in the engine. The lexicon seed's place in the content is this one property (CL11): the move of
+       the content into layers (CL12) changes it, and a build can override it with -p:VocaterraLexiconSeed=<path>. -->
+  <PropertyGroup>
+    <VocaterraLexiconSeed Condition="'$(VocaterraLexiconSeed)' == ''">$(MSBuildThisFileDirectory)../../content/game-v1/lexicon/seed.json</VocaterraLexiconSeed>
+  </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="../../content/game-v1/lexicon/seed.json" LogicalName="Vocaterra.Nlp.Language.Lexicon.seed.json" />
+    <EmbeddedResource Include="$(VocaterraLexiconSeed)" LogicalName="Vocaterra.Nlp.Language.Lexicon.seed.json" />
     <EmbeddedResource Include="Phonology/Data/exceptions.json" LogicalName="Vocaterra.Nlp.Phonology.Data.exceptions.json" />
   </ItemGroup>
 

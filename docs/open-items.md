@@ -41,7 +41,7 @@ Deferred by the owner and not to be raised: core D1's remainder and D4, and D-ga
 | Item | What | Detail |
 | --- | --- | --- |
 | Pull requests | None open on 2026-12-02; #51 (`feature/german`) was closed unmerged on 2026-11-30 | GitHub |
-| Content layers | CL01 to CL05 and CL10 done (2026-12-02); CL06 being finished and CL11 running | [content-layers plan](game/content-layers-plan.md) section 4 |
+| Content layers | CL01 to CL05, CL10 and CL11 done (2026-12-02); CL06 being finished; the rest waits for the Z series | [content-layers plan](game/content-layers-plan.md) section 4 |
 | Listening | Every speech file, none marked (the count is the checklist's "To hear" line) | [speech checklist](game/speech-checklist.md) |
 | Pre-flight | The owner's pre-flight, steps 1 to 7; the next-day recall has never been run | [playtest](game/playtest.md) section 12 |
 | W11 | The bread pilot: three tester sittings, delayed recall, the go or no-go | [activities plan](game/activities-plan.md) |

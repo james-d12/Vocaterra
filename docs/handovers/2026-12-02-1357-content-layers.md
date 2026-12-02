@@ -1,16 +1,13 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:40 UTC, after the owner's "cl06 finish it. and cl11 launch it".
-- **Running:**
-  - CL06 being finished: Haiku 5.5 in `.claude/worktrees/cl06` on `CL06-housekeeping`. It merges `feature/content-layers`, checks M107
-    against CL10's source and CL04's schemas, rehashes and runs the checks (brief `.claude/briefs/cl06-finish.md`).
-  - CL11, the game reads through the bundle source: Sonnet 5.5 at medium, branch `CL11-game-reads-source`, worktree
-    `.claude/worktrees/cl11`, cut at `7fe0294b` (brief `.claude/briefs/cl11-game-reads-source.md`).
-  - Gate each as it reports, one at a time. CL06 rehashes the bundle, so whichever is gated second re-runs on the new hash.
-- **After these:** everything left moves or rewrites content and waits for the Z series in `main` (CL07 to CL09, CL12 to CL14, CL19,
-  CL20).
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 21:59 UTC, after the CL11 gate.
+- **Running:** CL06 being finished on `CL06-housekeeping`, worktree `.claude/worktrees/cl06` (resumed after the owner's pause). Gate it
+  when it reports; CL11 and CL06 both touched SpeechRender, so expect the gate's merge to need a hand: if it reports a merge failure, ask
+  the agent to merge `feature/content-layers` and rerun.
+- **Then:** gate each, one at a time. Everything left after them moves or rewrites content and waits for the Z series in `main`.
 - **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
-  (`028955aa`).
+  (`028955aa`), CL11 (`81d2cd91`).
+- **Before CL12:** a core change gives the content tool's `grammar` a `--layout` (found by CL11; see `docs/game/findings.md`).
 
 ## Where things stand
 
@@ -64,7 +61,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:40 UTC, after the owner's 
 
 ## Next steps
 
-1. **Gate CL06 and CL11** as they report (see the top). After CL10, CL11 (the game reads through the
+1. **Gate CL06** when it reports (see the top). After CL10, CL11 (the game reads through the
    source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.

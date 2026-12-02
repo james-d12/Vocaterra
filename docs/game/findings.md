@@ -3535,3 +3535,23 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
   overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
   `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.
+- **CL11, the game reads through the bundle source (2026-12-02, D-game-41).** `GameContentPaths.Open(path?)` is the one place that opens
+  the content: it returns a `GameContentRoot` (the root, the bundle source, the locale source, `Physical` and `PhysicalFolder` for tools
+  that write, the grammar, schema, phrases and speech-index paths). A root with `layout.json` opens as a `LayoutSource`; any other folder
+  is a bundle folder (`DirectorySource`) whose parent is the root. `VOCATERRA_CONTENT_DIR` now names the content root, and a bundle folder
+  still works. The host files were already read from the loaded bundle's verified bytes, so they follow the layout by virtual path. The
+  locale is a bundle of its own (its own manifest and hash), so it has its own optional `locale-layout.json` at the root, else
+  `content/locale`. `GameLanguages`, `LocaleBundle`, the host, `GameSetup`, `SceneLocator`, SpeechRender, the authoring tools and the world
+  preview take the source. The Spanish pack's seed is one MSBuild property, `VocaterraLexiconSeed`. The scripts pass `--layout` when a
+  layout exists; `merge-gate.sh` uses two fixed, repository-relative values (`CONTENT_GATE_BUNDLE_ARG`, `CONTENT_GATE_LAYOUT_ARGS`) that equal
+  the old arguments while no layout is committed. Guards: `GameContentSourceTests` (the real content, an identity layout and a layered copy
+  load the same hashes, core catalogs, host-file bytes and about 20 `GameData` catalogs) and `OnlyTheLocatorDecidesBetweenALayoutAndAFolder`.
+  Before and after identical: the host demos (two stall-need and one villager-open transcript, `--validate-content`, `--help`, the
+  3,920-line `--grammar-strings` output) and `prerender-speech.sh --check` (1,758 unchanged). **For CL12:** the content tool's `grammar`
+  takes no `--layout` (a core change before the move); `NpcVoice` and `SpeechStore` read WAVs from a folder, so a layout must map `speech/`
+  whole; `tests/Shared/GameBundleLocator.cs`, `Repo.cs` and `TempBundle` read files from disk and must follow; the `--content` help texts
+  still say "bundle folder". Gated (merge `81d2cd91`): 15,695 passed, 9 skipped; timing 24; no flaky.
+- **A recurring test-time warning (2026-12-02).** Three gates of the CL series warned that the suite grew 16 to 29 percent, each time in
+  classes the milestone did not touch, above all `OpenFallbackMeasurementTests` (231 s to 373 s) and `ProceduralCurrentsTests`, and each
+  time while another full suite shared the machine (load 10 to 17). The gate compares against the previous gate whatever the load; read the
+  warning with the load beside it.

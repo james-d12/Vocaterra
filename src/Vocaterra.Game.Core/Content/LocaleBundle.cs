@@ -35,8 +35,11 @@ public sealed class LocaleBundle
 
     private readonly Dictionary<string, LocaleText> _texts = new(StringComparer.Ordinal);
 
-    private LocaleBundle(string directory, ContentManifest manifest, IReadOnlyList<LocaleInfo> locales)
+    private readonly IBundleSource _source;
+
+    private LocaleBundle(IBundleSource source, string directory, ContentManifest manifest, IReadOnlyList<LocaleInfo> locales)
     {
+        _source = source;
         Directory = directory;
         Manifest = manifest;
         Locales = locales;
@@ -70,20 +73,26 @@ public sealed class LocaleBundle
             throw new DirectoryNotFoundException($"The locale bundle {directory} was not found (it sits beside {GameContentPaths.RelativeBundleDirectory}).");
         }
 
-        var manifestPath = Path.Combine(directory, "manifest.json");
-        if (!File.Exists(manifestPath))
-        {
-            throw new InvalidDataException($"The locale bundle {directory} has no manifest.json (scripts/content.sh refresh writes it).");
-        }
+        return Load(new DirectorySource(directory));
+    }
 
-        var manifest = ContentManifest.FromJson(File.ReadAllText(manifestPath, Encoding.UTF8));
-        var problems = Differences(manifest, ContentManifest.Compute(directory));
+    /// <summary>Loads the bundle a source presents (the folder <c>content/locale</c>, or a layout of it) and checks every file against its manifest.</summary>
+    /// <param name="source">The locale bundle's source (<see cref="GameContentRoot.OpenLocale"/>).</param>
+    /// <exception cref="InvalidDataException">The manifest is missing, a file differs from it or is not in it, or <c>locales.json</c> is malformed.</exception>
+    public static LocaleBundle Load(IBundleSource source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        var directory = source.Location;
+        var manifestBytes = source.ReadManifest()
+            ?? throw new InvalidDataException($"The locale bundle {directory} has no manifest.json (scripts/content.sh refresh writes it).");
+        var manifest = ContentManifest.FromJson(Text(manifestBytes));
+        var problems = Differences(manifest, ContentManifest.Compute(source));
         if (problems.Count > 0)
         {
             throw new InvalidDataException($"The locale bundle {directory} does not match its manifest (run scripts/content.sh refresh after an edit):\n  {string.Join("\n  ", problems)}");
         }
 
-        return new LocaleBundle(Path.GetFullPath(directory), manifest, ParseLocales(File.ReadAllText(Path.Combine(directory, LocalesFile), Encoding.UTF8)));
+        return new LocaleBundle(source, Path.GetFullPath(directory), manifest, ParseLocales(Text(source.ReadBytes(LocalesFile))));
     }
 
     /// <summary>The strings of a locale, with the default locale as its fallback (the default locale has none).</summary>
@@ -107,7 +116,7 @@ public sealed class LocaleBundle
         var prefix = code + "/";
         var files = Manifest.Files
             .Where(file => file.Path.StartsWith(prefix, StringComparison.Ordinal) && file.Path.EndsWith(".json", StringComparison.Ordinal))
-            .Select(file => (file.Path, File.ReadAllText(Path.Combine(Directory, file.Path), Encoding.UTF8)))
+            .Select(file => (file.Path, Text(_source.ReadBytes(file.Path))))
             .ToList();
         var text = LocaleText.Parse(code, BundleHash, files, fallback);
         _texts[code] = text;
@@ -121,6 +130,13 @@ public sealed class LocaleBundle
     {
         ArgumentNullException.ThrowIfNull(gameBundle);
         return asked ?? gameBundle.Manifest.SupportLanguage ?? DefaultCode;
+    }
+
+    /// <summary>The text of a file's bytes, as <see cref="File.ReadAllText(string, Encoding)"/> reads it (a leading byte order mark is dropped).</summary>
+    private static string Text(byte[] bytes)
+    {
+        var text = Encoding.UTF8.GetString(bytes);
+        return text.Length > 0 && text[0] == '\uFEFF' ? text[1..] : text;
     }
 
     private static List<string> Differences(ContentManifest stored, ContentManifest computed)
