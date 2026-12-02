@@ -126,9 +126,21 @@ public static partial class ContentLoader
     {
         var builder = ImmutableSortedDictionary.CreateBuilder<string, PromptSpec>(StringComparer.Ordinal);
         var owners = new Dictionary<string, string>(StringComparer.Ordinal);
+        var read = new List<(string Path, PromptFile File)>();
         foreach (var path in CatalogPaths(files, ContentPaths.PromptFolder, ContentPaths.Prompts, problems))
         {
-            if (ParseText(files, path, PromptShorthand.Expand, problems) is not { } prompts)
+            if (ParseText(files, path, PromptShorthand.Read, problems) is { } file)
+            {
+                read.Add((path, file));
+            }
+        }
+
+        // An overlay file adds members (the prompt's text, in a course) to a prompt another file defines, by promptId; the composed prompt has no hash of its own,
+        // each file keeps its own under its own virtual path (ADR 0013).
+        PromptShorthand.Compose(read, problems);
+        foreach (var (path, file) in read)
+        {
+            if (file.Overlay || ParseText(files, path, _ => PromptShorthand.ExpandEntries(file), problems) is not { } prompts)
             {
                 continue;
             }

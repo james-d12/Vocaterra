@@ -27,7 +27,8 @@
 #        scripts/content.sh author <command> [options]
 #   bundleDir defaults to content/game-v1 (relative to the repository root). Options after it are passed on, for example
 #   `hash content/game-v1 --bundle-id game-v1` (hash keeps the manifest's bundle id unless one is given) or
-#   `cefr-check content/game-v1 --level a2`.
+#   `cefr-check content/game-v1 --level a2`. `validate`, `hash`, `pack`, `lint` and `cefr-check` also take `--layout <file>` (CL10, ADR 0013): the
+#   bundleDir is then the content root of a layout file, e.g. `validate content --layout content/layout.json`; it is passed on like any option.
 #
 # The tool runs from source (`dotnet run --project tools/Vocaterra.Nlp.ContentBuilder`), so it is always the core at this commit; no
 # feed, no install. The sandbox used by delegated agents refuses command lines that contain the words `eval` or `hash`; run such a command

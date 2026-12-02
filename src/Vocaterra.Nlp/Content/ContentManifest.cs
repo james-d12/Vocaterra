@@ -113,18 +113,22 @@ public sealed record ContentManifest(
     public static ContentManifest Compute(string bundleDir, string? bundleId = null, string? contentVersion = null, string? language = null, string? supportLanguage = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(bundleDir);
-        if (!Directory.Exists(bundleDir))
-        {
-            throw new DirectoryNotFoundException($"Bundle directory not found: {bundleDir}");
-        }
+        return Compute(new DirectorySource(bundleDir), bundleId, contentVersion, language, supportLanguage, new DirectoryInfo(Path.GetFullPath(bundleDir)).Name);
+    }
 
+    /// <summary>
+    /// Builds a manifest from the files a source presents, under their virtual paths (CL10, M108): the same manifest the files would have if they lay in one
+    /// folder at those paths. The identity fields come from the arguments, else from the source's existing manifest when it parses, else <paramref name="fallbackId"/>.
+    /// </summary>
+    public static ContentManifest Compute(IBundleSource source, string? bundleId = null, string? contentVersion = null, string? language = null, string? supportLanguage = null, string? fallbackId = null)
+    {
+        ArgumentNullException.ThrowIfNull(source);
         ContentManifest? existing = null;
-        var manifestPath = Path.Combine(bundleDir, ContentPaths.Manifest);
-        if (File.Exists(manifestPath))
+        if (source.ReadManifest() is { } existingBytes)
         {
             try
             {
-                existing = FromJson(File.ReadAllText(manifestPath, Encoding.UTF8));
+                existing = FromJson(ContentFiles.DecodeText(existingBytes) ?? Encoding.UTF8.GetString(existingBytes));
             }
             catch (JsonException)
             {
@@ -133,12 +137,12 @@ public sealed record ContentManifest(
         }
 
         var files = new List<ManifestFile>();
-        foreach (var path in ContentFiles.Enumerate(bundleDir))
+        foreach (var path in source.Paths)
         {
-            files.Add(ContentFiles.Digest(path, File.ReadAllBytes(Path.Combine(bundleDir, path))));
+            files.Add(ContentFiles.Digest(path, source.ReadBytes(path)));
         }
 
-        var id = bundleId ?? existing?.BundleId ?? new DirectoryInfo(Path.GetFullPath(bundleDir)).Name;
+        var id = bundleId ?? existing?.BundleId ?? fallbackId ?? "bundle";
         var version = contentVersion ?? existing?.ContentVersion ?? DefaultContentVersion;
         var targetLanguage = language ?? existing?.Language;
         return new ContentManifest(CurrentSchemaVersion, id, version, files, ComputeBundleHash(files, targetLanguage), targetLanguage, supportLanguage ?? existing?.SupportLanguage);
