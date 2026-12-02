@@ -1187,6 +1187,10 @@ and 7 and by Rosa on day 1, the other NPCs' first meetings only if the owner lat
 está…?» and «¿Cómo te llamas?» count as one item each, like «¿Qué es esto?»; (5) numbers are heard first and said only when a task needs
 one, and the stall keeps its once-a-day free loaf («Hoy el pan es para ti»). Milestones M104, Z06b, Z06c and Z07 to Z14.
 
+**«Pueblo» said in lesson 5 (owner, 2026-12-02).** Told that saying «pueblo» needs «el» or «al», a sixth new item in lesson 5
+(the plan's 3.2 allows five), the owner said: "el or al is fine for lesson 5". So lesson 5 (`el-pueblo`, Z08) has the player say
+«pueblo» with «el» or «al», and its new-item limit is six (an exception like lesson 1's eight); the other lessons keep five.
+
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
 *Numbered D-game-39 because `feature/lessons` holds D-game-38.*

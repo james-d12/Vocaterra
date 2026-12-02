@@ -55,7 +55,11 @@ lines (`fisher_greet`, `fisher_offer_order`, `fisher_order_yes`, `fisher_bye`, `
      panadería.». The strip says it.
    - The rest as the draft: `r1-meet` («¡Hola! Me llamo Mar. ¿Y tú?» / «Me llamo {player}.»), `r5-thanks`, `r6-where` («¿Dónde está la
      panadería?»), `r7-left` (`holdEnglish`), `r8-right` («Gracias.»), `r10-plan` («Voy a comprar pan.»), `r11-bye`, `r12-recap`.
-   - **«Pueblo»** stays heard in this lesson (Mar's «En el pueblo, mira la torre…»): saying it needs «el» or «al», a sixth new item.
+   - **«Pueblo» is said in this lesson** (the owner, 2026-12-02: "el or al is fine for lesson 5"; D-game-38): the player says «pueblo»
+     once with «el» or «al» at a step where it is natural and echoes nothing, for example the answer at `r9-going`, «Voy al pueblo, a la
+     panadería.», or another step you find reads better (say which and why). Mar's «En el pueblo, mira la torre…» stays heard. Check the
+     line on the CLI at its prompt. It is the lesson's sixth new item: `LessonBudgetTests` allows `el-pueblo` six (an exception like lesson
+     1's eight); the others keep five.
    - **The way to the bakery:** after the lesson the objective line and the beacon lead to the bakery (the draft: `fisher.point` already
      points there; check it, and use `pointPlace` on a step if it does not).
    - Mar's free-talk first meeting (Z06d gave every NPC «Me llamo …» for «¿Cómo te llamas?»): if the player has already talked to Mar,
@@ -67,8 +71,8 @@ lines (`fisher_greet`, `fisher_offer_order`, `fisher_order_yes`, `fisher_bye`, `
    the existing lines the draft names. The English in `content/locale/en/lessons.json` and `phrases.json`. The old lesson's rows stay in the
    sheet while another lesson or NPC uses them; remove a row nothing uses, and its line if nothing else says it (say which).
 3. **Tests.** The lesson's own test class (as lesson 4's: the step list, the lines, the credits of each said phrase with a non-default
-   player name, the build steps, the order cases of item 1, the beacon after the lesson); `LessonBudgetTests` gets `el-pueblo` (at most 5
-   new items, reuse at least 60 percent, speaking at least 40 percent); the order and scripted-run tests that named the old steps.
+   player name, the build steps, the order cases of item 1, the beacon after the lesson); `LessonBudgetTests` gets `el-pueblo` (at most 6
+   new items, «pueblo» with «el»/«al» the sixth; reuse at least 60 percent, speaking at least 40 percent); the order and scripted-run tests that named the old steps.
 
 ## The content loop (D-game-10 and D-game-12; content/README.md "The edit loop")
 
