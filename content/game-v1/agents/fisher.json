@@ -28,7 +28,11 @@
     { "id": "fisher_unknown_place", "count": 1 },
     { "id": "fisher_offer_order", "count": 1 },
     { "id": "fisher_order_yes", "count": 1 },
-    { "id": "fisher_ok", "count": 1 }
+    { "id": "fisher_ok", "count": 1 },
+    { "id": "fisher_again", "count": 1 },
+    { "id": "fisher_job", "count": 1 },
+    { "id": "fisher_name", "count": 1 },
+    { "id": "fisher_slower", "count": 1 }
   ],
   "states": [
     {
@@ -36,6 +40,10 @@
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_well", "variantPoolId": "fisher_well" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_sun", "variantPoolId": "fisher_sun" }] },
+        { "on": {"intent": "ask_activity", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_job", "variantPoolId": "fisher_job" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_name", "variantPoolId": "fisher_name" }] },
+        { "on": {"intent": "ask_repeat", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_again", "hostEvent": "guide.repeat", "variantPoolId": "fisher_again" }] },
+        { "on": {"intent": "ask_slower", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "fisher_slower" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_yes", "variantPoolId": "fisher_yes" }] },
         { "onHostEvent": "fisher.weather", "to": "idle", "actions": [{ "dialogueIntent": "fisher_weather", "variantPoolId": "fisher_weather" }] },
         { "onHostEvent": "fisher.sun", "to": "idle", "actions": [{ "dialogueIntent": "fisher_sun", "variantPoolId": "fisher_sun" }] },
@@ -70,6 +78,10 @@
       "transitions": [
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_well", "variantPoolId": "fisher_well" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_sun", "variantPoolId": "fisher_sun" }] },
+        { "on": {"intent": "ask_activity", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_job", "variantPoolId": "fisher_job" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_name", "variantPoolId": "fisher_name" }] },
+        { "on": {"intent": "ask_repeat", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_again", "hostEvent": "guide.repeat", "variantPoolId": "fisher_again" }] },
+        { "on": {"intent": "ask_slower", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "fisher_slower" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "pointing", "actions": [{ "dialogueIntent": "fisher_yes", "variantPoolId": "fisher_yes" }] },
         { "onHostEvent": "fisher.understood", "to": "pointing", "actions": [{ "dialogueIntent": "fisher_understood", "variantPoolId": "fisher_understood" }] },
         { "onHostEvent": "fisher.greet", "to": "pointing", "actions": [{ "dialogueIntent": "fisher_hello", "variantPoolId": "fisher_hello" }] },
@@ -124,6 +136,10 @@
         { "onHostEvent": "fisher.offer_gone", "to": "idle", "actions": [{ "dialogueIntent": "fisher_hello", "variantPoolId": "fisher_hello" }] },
         { "on": {"intent": "ask_wellbeing", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_well", "variantPoolId": "fisher_well" }] },
         { "on": {"intent": "ask_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_sun", "variantPoolId": "fisher_sun" }] },
+        { "on": {"intent": "ask_activity", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_job", "variantPoolId": "fisher_job" }] },
+        { "on": {"intent": "ask_name", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_name", "variantPoolId": "fisher_name" }] },
+        { "on": {"intent": "ask_repeat", "communicated": true}, "to": "offering_order", "actions": [{ "dialogueIntent": "fisher_again", "hostEvent": "guide.repeat", "variantPoolId": "fisher_again" }] },
+        { "on": {"intent": "ask_slower", "communicated": true}, "to": "offering_order", "actions": [{ "dialogueIntent": "fisher_slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "fisher_slower" }] },
         { "on": {"intent": "state_weather", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "fisher_yes", "variantPoolId": "fisher_yes" }] },
         { "onHostEvent": "fisher.weather", "to": "idle", "actions": [{ "dialogueIntent": "fisher_weather", "variantPoolId": "fisher_weather" }] },
         { "onHostEvent": "fisher.understood", "to": "idle", "actions": [{ "dialogueIntent": "fisher_understood", "variantPoolId": "fisher_understood" }] },

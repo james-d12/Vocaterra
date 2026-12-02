@@ -306,7 +306,22 @@ public sealed partial class VoxelSession : GuideSession
     internal override void LessonPointAt(string npc, string noun) => PointAtFound(npc, Places.Resolve(noun, Viewpoint, LiveFacts)); // a label first (#43: tienda is the stall, not the nearest roof)
 
     /// <inheritdoc />
-    internal override void LessonPointAtPlace(string npc, string place) => PointAtPlace(npc, place);
+    internal override void LessonPointAtPlace(string npc, string place, string? whileOpen = null)
+    {
+        if (whileOpen is not null && StepDone(whileOpen))
+        {
+            return; // Z06d: the water is already fetched (or the camp is done and the arrow is at the inn): the lesson's arrow would send the player back
+        }
+
+        PointAtPlace(npc, place);
+    }
+
+    // Whether an objective step named as <objective>.<step> is done (the validator checks the name).
+    private bool StepDone(string name)
+    {
+        var parts = name.Split('.');
+        return Objectives.FirstOrDefault(o => string.Equals(o.Id, parts[0], StringComparison.Ordinal))?.Step(parts[1]) is { Done: true };
+    }
 
     /// <summary>
     /// The scene's name of the place an arrow a save kept points at (the save keeps its word and its block, village-plan V02): a named place with that label on that

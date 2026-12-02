@@ -1131,7 +1131,7 @@ public sealed partial class LessonRunner
         }
         else if (step.PointPlace is { } place)
         {
-            _session.LessonPointAtPlace(lesson.NpcOf(step), place); // or to a place of the scene, whose arrival (beacon_reached) the step may wait for (village-plan V02)
+            _session.LessonPointAtPlace(lesson.NpcOf(step), place, step.PointWhile); // or to a place of the scene, whose arrival (beacon_reached) the step may wait for (village-plan V02)
         }
 
         _version++;

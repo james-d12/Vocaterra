@@ -377,6 +377,12 @@
       "matches": []
     },
     {
+      "key": "07b22b8e4df0c14e8aa07eee9e0e455681f8ccb75720ab1ee7f693cd6a820fa8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Pablo.",
+      "matches": []
+    },
+    {
       "key": "07d595333c75d90181ddfd281032f1c62b5725f1716172744c27cb118e118f3b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí está el agua",
@@ -570,6 +576,12 @@
       "key": "0b9e6e6559d3f347fa66822e178d262fe653612008505965af0fc8cde5bed3c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "En qué trabajas",
+      "matches": []
+    },
+    {
+      "key": "0ba764095a78a4b27946e930143cbd4c6c831fff65edc9e02224180d1e68bb74",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy el alcalde. Trabajo en el pueblo.",
       "matches": []
     },
     {
@@ -1682,6 +1694,12 @@
       "key": "1f30284196ecc8dd09c060f13bcb7353c9c17f51491ee195649dc43a72c91975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo sueño.",
+      "matches": []
+    },
+    {
+      "key": "1f5c20bd41ce391f5d3712c6e4a77c46bdb43e8c3a7ba012c5e51b998ec9076e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hago pan. Trabajo en la panadería.",
       "matches": []
     },
     {
@@ -3330,6 +3348,12 @@
       "matches": []
     },
     {
+      "key": "3f73f08faa4ab893d2a459da006050b87ea5d660150ba5d25b58c7a40db1e93f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Rosa.",
+      "matches": []
+    },
+    {
       "key": "3f83688827fc48c64ab66e7191290fadf5fb657a364ed75cc877fdd03157ec65",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué tú hace",
@@ -3674,6 +3698,12 @@
       "key": "467168b6c7363b9264eb9cc736753fe1240f5ca9ebbcbf432697f11bd71c33dd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros necesitamos agua",
+      "matches": []
+    },
+    {
+      "key": "46a994dcaeefb2b13c2f4c8427cb8a0a699fc408170faf170075e266c86cf5ac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy el pescador. Pesco en el río.",
       "matches": []
     },
     {
@@ -4464,6 +4494,12 @@
       "matches": []
     },
     {
+      "key": "542496f18b82cfe7a654c618af2daa521231dafd020a7f95821a3b5a96523564",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vendo cosas en la tienda.",
+      "matches": []
+    },
+    {
       "key": "54a7b7825d36a9faf87000dc89d85c92ec5d6a6b51282adddb4079e6cca00ff9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí tienes el botella",
@@ -5062,6 +5098,12 @@
       "matches": []
     },
     {
+      "key": "5edeb08468414f723136c885913be0bf53bca0d75339e4207069a36a9b706944",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Tomás.",
+      "matches": []
+    },
+    {
       "key": "5f05aada629310ab4ac43faaf8f344049eb916d51c1440dfc418c194895c9b0d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un agua, por favor",
@@ -5171,6 +5213,12 @@
       "key": "60966005f3ff5a9d85319257c06984516d82510a189688e336cb4b26b4da89c4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te doy las frutas",
+      "matches": []
+    },
+    {
+      "key": "60a83a51413a506ce5dfde17c35ee62b832a753865080f27bf659cab72b9cfc5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Mar.",
       "matches": []
     },
     {
@@ -9286,6 +9334,12 @@
       "matches": []
     },
     {
+      "key": "abc65ab81d9038d70f019f79a6c372aefeec0db5652693ee6fd2c08e2e48c8d6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Trabajo en la posada.",
+      "matches": []
+    },
+    {
       "key": "abf34e0842568620d7af4e8146c35c93c6d471a8b63a310277d2f01a9fc1913d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy no tengo más.",
@@ -10840,6 +10894,12 @@
       "matches": []
     },
     {
+      "key": "c9ae77f3fa9ef0e2842f51b94203a93f14842d8e04513b50f5da2d305f964134",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Luz.",
+      "matches": []
+    },
+    {
       "key": "c9b191eef369fd6a709e1d0396e72a80cf2a416bd86809acb47c7fbc60716448",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das un cinturón",
@@ -12047,6 +12107,12 @@
       "matches": []
     },
     {
+      "key": "e085507e9b21e362ebb9eb38632acf3ead6fd06908f4cb813c310399616263a3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hay agua en el pueblo.",
+      "matches": []
+    },
+    {
       "key": "e0a4b89c184a6049a28021ad310d831b0d8b9d0e2c33ada463e279d239576e5e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes repetir, por favor",
@@ -12848,6 +12914,12 @@
       "key": "ee89be42575906438868579c88165e2de2f46b6fd964c819e95a5f02f6a5bf26",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a la tienda.",
+      "matches": []
+    },
+    {
+      "key": "ee9e360872399b4c34f53193dc22a80dc923f94c51195ffc217e558db226eecf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy la guía. Te ayudo.",
       "matches": []
     },
     {
