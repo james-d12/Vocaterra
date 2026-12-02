@@ -667,7 +667,8 @@ public sealed class PipelineFuzzTests(ITestOutputHelper output)
             [.. answerSet.Answers.Select(static answer => answer.Canonical)],
             NearMiss: match.Type == Vocaterra.Nlp.Core.Stages.MatchType.None && prompt.Mode == RecognitionMode.Constrained
                 ? AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, SpanishLanguagePack.Instance, bundle.Lexicon, bundle.AnalysisRules, PipelineHarness.Normalization)
-                : null));
+                : null,
+            InherentNegation: bundle.Intents.CarriesNegation(intent)));
 
         Determinism.AssertSame(Oracle, "The verdict (pipeline against the stages called by hand)", c, () => trace.Result.Verdict, () => byHand);
     }
