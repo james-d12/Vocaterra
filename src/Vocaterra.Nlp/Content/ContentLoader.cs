@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Decision.ConversationAgents;
@@ -29,30 +30,41 @@ namespace Vocaterra.Nlp.Content;
 /// </remarks>
 public static partial class ContentLoader
 {
-    /// <summary>Loads and validates the bundle in the directory; throws <see cref="ContentValidationException"/> listing every problem.</summary>
+    /// <summary>Loads and validates the bundle in the directory (a <see cref="DirectorySource"/>); throws <see cref="ContentValidationException"/> listing every problem.</summary>
     public static ContentBundle Load(string bundleDir, ContentLoadOptions? options = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(bundleDir);
-        options ??= ContentLoadOptions.Default;
         if (!Directory.Exists(bundleDir))
         {
             throw new ContentValidationException([$"Bundle directory '{bundleDir}' does not exist."]);
         }
 
+        return Load(new DirectorySource(bundleDir), options);
+    }
+
+    /// <summary>
+    /// Loads and validates the bundle a source presents: every file is read through the source, so the bundle may lie in layers (a <see cref="LayoutSource"/>);
+    /// the manifest, the hashes and the catalogs speak the virtual paths, and a problem names the physical file behind each (ADR 0013).
+    /// Throws <see cref="ContentValidationException"/> listing every problem.
+    /// </summary>
+    public static ContentBundle Load(IBundleSource source, ContentLoadOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        options ??= ContentLoadOptions.Default;
         var problems = new List<string>();
-        var manifest = ReadManifest(bundleDir, problems);
+        var manifest = ReadManifest(source, problems);
         if (manifest is null)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
         var language = ResolveLanguage(manifest, options, problems);
         if (language is null)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
-        var files = new BundleFiles(bundleDir);
+        var files = new BundleFiles(source);
         if (options.VerifyHashes)
         {
             VerifyHashes(manifest, files, problems);
@@ -63,7 +75,7 @@ public static partial class ContentLoader
         ContentValidator.Validate(parts, files, problems);
         if (problems.Count > 0)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
         return new ContentBundle(
@@ -123,10 +135,10 @@ public static partial class ContentLoader
         return pack;
     }
 
-    private static ContentManifest? ReadManifest(string bundleDir, List<string> problems)
+    private static ContentManifest? ReadManifest(IBundleSource source, List<string> problems)
     {
-        var path = Path.Combine(bundleDir, ContentPaths.Manifest);
-        if (!File.Exists(path))
+        var bytes = source.ReadManifest();
+        if (bytes is null)
         {
             problems.Add($"{ContentPaths.Manifest}: file is missing.");
             return null;
@@ -135,7 +147,7 @@ public static partial class ContentLoader
         ContentManifest manifest;
         try
         {
-            manifest = ContentManifest.FromJson(File.ReadAllText(path, Encoding.UTF8));
+            manifest = ContentManifest.FromJson(ContentFiles.DecodeText(bytes) ?? Encoding.UTF8.GetString(bytes));
         }
         catch (JsonException ex)
         {
@@ -150,6 +162,32 @@ public static partial class ContentLoader
         }
 
         return manifest;
+    }
+
+    // The exception for the problems found: each virtual path in them is followed by the physical file behind it when that differs (a layout source), so a
+    // problem names the file to edit. A directory source's problems are returned as they are.
+    private static ContentValidationException Refused(IBundleSource source, List<string> problems)
+    {
+        var moved = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var path in source.Paths.Append(ContentPaths.Manifest))
+        {
+            var physical = source.PhysicalName(path);
+            if (!string.Equals(physical, path, StringComparison.Ordinal))
+            {
+                moved.Add(path, physical);
+            }
+        }
+
+        if (moved.Count == 0 || problems.Count == 0)
+        {
+            return new ContentValidationException(problems);
+        }
+
+        var pattern = string.Join('|', moved.Keys.OrderByDescending(static key => key.Length).ThenBy(static key => key, StringComparer.Ordinal).Select(Regex.Escape));
+        var regex = new Regex(
+            "(?<![\\w/.-])(?:" + pattern + ")(?![\\w/-])",
+            RegexOptions.CultureInvariant);
+        return new ContentValidationException(problems.Select(problem => regex.Replace(problem, match => $"{moved[match.Value]} (as {match.Value})")));
     }
 
     private static void VerifyHashes(ContentManifest manifest, BundleFiles files, List<string> problems)
@@ -574,18 +612,17 @@ internal sealed class LoadedParts
     }
 }
 
-/// <summary>All files of a bundle directory read into memory, addressed by relative path.</summary>
+/// <summary>All files of a bundle source read into memory, addressed by virtual path.</summary>
 internal sealed class BundleFiles
 {
     private readonly Dictionary<string, byte[]> _bytes = new(StringComparer.Ordinal);
 
-    public BundleFiles(string bundleDir)
+    public BundleFiles(IBundleSource source)
     {
-        var paths = ContentFiles.Enumerate(bundleDir);
-        var root = Path.GetFullPath(bundleDir);
+        var paths = source.Paths;
         foreach (var path in paths)
         {
-            _bytes.Add(path, File.ReadAllBytes(Path.Combine(root, path)));
+            _bytes.Add(path, source.ReadBytes(path));
         }
 
         Paths = paths;

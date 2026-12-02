@@ -388,6 +388,52 @@ written as it is (the expansion adds nothing), and a prompt whose list lacks an 
 with nothing shared and with a shared list and prompt defaults built in the test, and loads the real files split into several files per kind in a temporary copy to the same
 catalogs.
 
+### The bundle source and the layout file (CL10, M108, ADR 0013)
+
+A bundle is read through an `IBundleSource`: the virtual paths of its files (ordinal order, never the manifest), each file's bytes, the manifest's bytes and the full path the
+manifest is written to, and `PhysicalName(path)`, the file behind a virtual path. `ContentLoader.Load(string dir, ...)` and `ContentManifest.Compute(string dir, ...)` mean a
+`DirectorySource` (the files below one folder, except the manifest and dot-files), and read exactly as before. The manifest, the hashes and the catalogs speak the virtual
+paths, so a bundle laid out in layers has the hash of the same files in one folder.
+
+```csharp
+IBundleSource source = LayoutSource.Open("content/layout.json");              // content root: the folder of the layout file (or pass one)
+ContentBundle bundle = SpanishContent.Load(source);                           // ContentLoader.Load(IBundleSource, options) with the Spanish pack
+ContentManifest manifest = ContentManifest.Compute(source);                   // the same manifest, virtual paths
+```
+
+`layout.json` sits at the content root, outside the virtual tree: it is not listed in the manifest and is not hashed (a move changes it, and must not change the hash).
+
+```json
+{
+  "schemaVersion": 1,
+  "manifest": "manifest.json",
+  "mappings": [
+    { "virtual": "agents/{id}.json",     "physical": "game/npcs/{id}/behaviour.json" },
+    { "virtual": "dialogue/{id}.json",   "physical": "languages/es/npcs/{id}/lines.json" },
+    { "virtual": "lexicon/",             "physical": "languages/es/reference/lexicon/" },
+    { "virtual": "provenance.json",      "physical": "provenance.json" },
+    { "virtual": "effects/effects.json", "physical": "game/effects.json", "optional": true }
+  ]
+}
+```
+
+A mapping is a file; a folder (both sides end in `/`; every file below, at any depth, keeps its relative path); or a pattern (`{name}` placeholders, the same names on both sides, each
+once; a placeholder stands for one or more characters of one segment). `manifest` (optional) is the manifest's physical path. The mappings are a set, whatever their order. Folder and
+pattern sweeps leave out dot-names, the manifest and the layout file. `LayoutSource.Open` refuses, listing every problem and naming the layout file and the physical file: two
+physical files claiming one virtual path, one physical file at two virtual paths, a mapping that matches nothing (unless `"optional": true`), a physical file outside the content root
+(`..`, an absolute path, a link that leads out), a malformed path or placeholder, and a mapping that would make the manifest or the layout file a bundle file. `LayoutFile` reads and
+writes the file (`FromJson`, `ToJson`, `Identity(paths)`).
+
+When a load finds a problem with a mapped file, the text names the physical file and the virtual name: `layers/game/npcs/baker/behaviour.json (as agents/baker.json): hash mismatch ...`.
+A directory source's problems are unchanged.
+
+**A prompt from two layers.** A prompts file with `"overlay": true` (`{ "overlay": true, "prompts": [ { "promptId": "baker-open", "text": "..." } ] }`) adds members to the prompt of the same
+`promptId` that another file defines, before that file's `defaults` apply: the structure in the game layer, the text in the course. It takes no `defaults`; a member given in both files, a
+prompt overlaid twice and an overlay whose prompt no file defines are refused, naming the files. Each file is hashed under its own virtual path; the composed prompt has no hash of its own.
+
+**The content tool.** `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout <file>` beside `<bundle dir>`, which then names the content root:
+`scripts/content.sh hash content --layout content/layout.json`. The manifest is written with virtual paths; `pack` writes the virtual tree and the manifest. Without the option nothing changes.
+
 ### Lint a bundle (M27a)
 
 The loader checks references; `ContentLinter` checks behaviour: it runs the real analyzer, intent resolver and grader on the bundle's own

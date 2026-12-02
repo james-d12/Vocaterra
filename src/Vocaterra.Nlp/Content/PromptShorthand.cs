@@ -106,6 +106,8 @@ public sealed record PromptDefaults(
 /// default's entries the prompt does not list (in the default's order). A prompt that writes no list gets the default's.</item>
 /// <item><c>"defaults": false</c> in a prompt opts out of every default of the file: the prompt is read as written (this is how a list is replaced instead of added to).</item>
 /// <item><c>promptId</c> and <c>text</c> have no default.</item>
+/// <item>A file with <c>"overlay": true</c> (CL10, M108) holds no prompts of its own: its entries add members (the text, in a course) to the prompt of the same <c>promptId</c>
+/// in another file, before that file's defaults apply (see <see cref="Compose"/>).</item>
 /// </list>
 /// </summary>
 public static class PromptShorthand
@@ -113,12 +115,29 @@ public static class PromptShorthand
     private static readonly string[] ListKeys = ["allowedIntentIds", "slotGrammarIds"];
 
     /// <summary>Reads a prompts file (the array, or the object with defaults) into its prompts, in file order.</summary>
-    /// <exception cref="JsonException">The text is not a list of prompts after the defaults, or has a prompt without a member nothing supplies.</exception>
+    /// <exception cref="JsonException">The text is not a list of prompts after the defaults, or has a prompt without a member nothing supplies, or is an overlay file (which only a bundle load can complete).</exception>
     public static IReadOnlyList<PromptSpec> Expand(string json)
     {
         ArgumentNullException.ThrowIfNull(json);
+        var file = Read(json);
+        if (file.Overlay)
+        {
+            throw new JsonException("An overlay prompts file adds members to prompts that another file defines; it loads only as part of a bundle.");
+        }
+
+        return ExpandEntries(file);
+    }
+
+    /// <summary>
+    /// Reads the shape of a prompts file without expanding it: the array, or the object with <c>defaults</c> and <c>prompts</c> and, for an overlay file
+    /// (CL10, M108), <c>"overlay": true</c>. An overlay file adds members to prompts that another file defines, by <c>promptId</c> (see <see cref="Compose"/>):
+    /// it takes no <c>defaults</c>, and each entry names its <c>promptId</c> and the members it adds.
+    /// </summary>
+    internal static PromptFile Read(string json)
+    {
         JsonArray prompts;
         PromptDefaults? defaults = null;
+        var overlay = false;
         switch (ShorthandJson.Parse(json))
         {
             case JsonArray array:
@@ -127,15 +146,25 @@ public static class PromptShorthand
             case JsonObject root:
                 foreach (var key in root.Select(static pair => pair.Key))
                 {
-                    if (key is not ("defaults" or "prompts"))
+                    if (key is not ("defaults" or "prompts" or "overlay"))
                     {
-                        throw new JsonException($"A prompts file has an unknown key '{key}' (expected defaults and prompts).");
+                        throw new JsonException($"A prompts file has an unknown key '{key}' (expected defaults, prompts and overlay).");
                     }
+                }
+
+                if (root.ContainsKey("overlay"))
+                {
+                    overlay = root["overlay"] is JsonValue flag && flag.TryGetValue<bool>(out var on) ? on : throw new JsonException("A prompts file's 'overlay' must be true or false.");
                 }
 
                 prompts = root["prompts"] as JsonArray ?? throw new JsonException("A prompts file with defaults needs a 'prompts' array.");
                 if (root["defaults"] is { } node)
                 {
+                    if (overlay)
+                    {
+                        throw new JsonException("An overlay prompts file takes no 'defaults': the defaults belong to the file that defines the prompt.");
+                    }
+
                     defaults = PromptDefaults.FromNode(node);
                 }
 
@@ -144,8 +173,100 @@ public static class PromptShorthand
                 throw new JsonException("A prompts file is an array of prompts, or an object with defaults and prompts.");
         }
 
-        var result = new List<PromptSpec>(prompts.Count);
-        foreach (var node in prompts)
+        if (overlay)
+        {
+            foreach (var node in prompts)
+            {
+                if (node is not JsonObject entry || ShorthandJson.AsString(entry["promptId"]) is not { Length: > 0 })
+                {
+                    throw new JsonException("Every entry of an overlay prompts file needs a promptId.");
+                }
+
+                if (entry.ContainsKey("defaults"))
+                {
+                    throw new JsonException($"overlay prompt '{ShorthandJson.AsString(entry["promptId"])}': 'defaults' has no meaning in an overlay.");
+                }
+            }
+        }
+
+        return new PromptFile(defaults, prompts, overlay);
+    }
+
+    /// <summary>
+    /// Adds the members of every overlay entry to the prompt of the same <c>promptId</c> in the other files (CL10, M108, ADR 0013): the prompt is one object
+    /// put together from the layers before any default applies, so the defaults of the file that defines it still fill what neither gives. A member written
+    /// in both is a problem, a prompt overlaid twice is a problem, and an overlay entry whose prompt no file defines is a problem; each names the file.
+    /// </summary>
+    /// <param name="files">The files read, in the order the problems should be reported; the overlay files are told apart by <see cref="PromptFile.Overlay"/>.</param>
+    /// <param name="problems">Receives the problems.</param>
+    internal static void Compose(IReadOnlyList<(string Path, PromptFile File)> files, List<string> problems)
+    {
+        var bases = new Dictionary<string, (string Path, JsonObject Entry)>(StringComparer.Ordinal);
+        foreach (var (path, file) in files)
+        {
+            if (file.Overlay)
+            {
+                continue;
+            }
+
+            foreach (var node in file.Prompts)
+            {
+                if (node is JsonObject entry && ShorthandJson.AsString(entry["promptId"]) is { } id)
+                {
+                    bases.TryAdd(id, (path, entry));
+                }
+            }
+        }
+
+        var overlaid = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (path, file) in files)
+        {
+            if (!file.Overlay)
+            {
+                continue;
+            }
+
+            foreach (var entry in file.Prompts.OfType<JsonObject>())
+            {
+                var id = ShorthandJson.AsString(entry["promptId"])!;
+                if (!bases.TryGetValue(id, out var target))
+                {
+                    problems.Add($"{path}: overlay prompt '{id}' has no prompt to add to: no other prompts file defines it.");
+                    continue;
+                }
+
+                if (!overlaid.TryAdd(id, path))
+                {
+                    problems.Add($"{path}: prompt '{id}' is already overlaid by {overlaid[id]}.");
+                    continue;
+                }
+
+                foreach (var (key, value) in entry.ToList())
+                {
+                    if (string.Equals(key, "promptId", StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
+                    if (target.Entry.ContainsKey(key))
+                    {
+                        problems.Add($"{path}: prompt '{id}' gives '{key}' twice: it is also in {target.Path}.");
+                    }
+                    else
+                    {
+                        target.Entry[key] = value?.DeepClone();
+                    }
+                }
+            }
+        }
+    }
+
+    /// <summary>The prompts of a read file (not an overlay), with its defaults applied, in file order.</summary>
+    internal static IReadOnlyList<PromptSpec> ExpandEntries(PromptFile file)
+    {
+        var defaults = file.Defaults;
+        var result = new List<PromptSpec>(file.Prompts.Count);
+        foreach (var node in file.Prompts)
         {
             if (node is JsonObject prompt)
             {
@@ -310,3 +431,6 @@ public static class PromptShorthand
         return ShorthandJson.StringArray(own);
     }
 }
+
+/// <summary>A prompts file as written: its defaults, its entries (still unexpanded) and whether it is an overlay (see <see cref="PromptShorthand.Read"/>).</summary>
+internal sealed record PromptFile(PromptDefaults? Defaults, JsonArray Prompts, bool Overlay);

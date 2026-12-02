@@ -318,6 +318,11 @@ hash and gated in tests ([ADR 0004](adr/0004-model-pinning-and-gating.md)).
 
 ## Gotchas
 
+- A bundle is read through an `IBundleSource` (ADR 0013, M108): `DirectorySource` for one folder, `LayoutSource` for a bundle in layers mapped by `layout.json`. Code in the loader, the
+  manifest builder or the content tool reads files through the source, never with `Directory`/`File` on a bundle path, and names a file in a problem by the virtual path the loader
+  already uses (the loader adds the physical name). A new catalog reader takes `BundleFiles`, not a folder. The manifest and the bundle hash speak virtual paths only: a change that
+  would put a physical path into a hash, a manifest or a catalog is wrong. The layout file is not part of the bundle and is not hashed. A new `--layout`-aware command passes the layout
+  to `LayoutSource.Open(layoutFile, bundleDir)` and loads the source (`SpanishContent.Load(source)`).
 - The normalizer's `ConvertIndefiniteArticles` defaults to `true` (`una espada` becomes `1 espada`). The pipeline passes `false`; when you
   normalize text for agreement checks, `[ART]` grammar tokens or answer matching, pass `new NormalizationOptions(ConvertIndefiniteArticles: false)`.
 - `System.IO.MatchType` collides with `Vocaterra.Nlp.Core.Stages.MatchType` under implicit usings: add

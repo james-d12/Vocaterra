@@ -169,6 +169,25 @@ public sealed class CoreSchemaTests
     }
 
     [Fact]
+    public async Task ThePromptsFileValidatesTheOverlayForm_AndRefusesWhatTheReaderRefuses()
+    {
+        // CL10 (M108): a file with "overlay": true adds members to prompts another file defines; PromptShorthand.Read is what it matches.
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "text": "¡Buenos días!" } ] }"""));
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "agentId": "baker", "slotGrammarIds": [], "text": "Hola" }, { "promptId": "baker-free", "mode": "Open" } ] }"""));
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [] }"""));
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": false, "defaults": { "mode": "Open" }, "prompts": [ { "promptId": "x", "answerSetId": "a", "allowedIntentIds": [], "slotGrammarIds": [] } ] }""")); // false is the usual form
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "text": "no id" } ] }""")); // an entry without promptId
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "", "text": "x" } ] }""")); // an empty promptId
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "defaults": { "mode": "Open" }, "prompts": [ { "promptId": "x" } ] }""")); // an overlay takes no defaults
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "x", "defaults": false } ] }""")); // an entry cannot opt out of defaults
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": "yes", "prompts": [] }""")); // overlay is a boolean
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true }""")); // needs a prompts array
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ "x" ] }""")); // an entry is an object
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlays": true, "prompts": [] }""")); // an unknown file key
+        Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "x", "mode": "Tricky" } ] }""")); // a mode the enum lacks
+    }
+
+    [Fact]
     public async Task TheDialogueCatalogValidatesItsShorthand()
     {
         Assert.Empty(await Problems("dialogue.schema.json", """
