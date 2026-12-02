@@ -255,12 +255,12 @@ public sealed class BundleSourceProofTests(ITestOutputHelper output) : IDisposab
         using var copy = new TempBundle();
         Layer(copy);
         File.AppendAllText(copy.PathOf("layers/game/npcs/baker/behaviour.json"), "\n");
-        File.AppendAllText(copy.PathOf("layers/game/effects/effects.json"), "\n");
+        File.AppendAllText(copy.PathOf("layers/game/host/items.json"), "\n");
 
         var problems = Assert.Throws<ContentValidationException>(() => SpanishContent.Load(LayoutSource.Open(copy.PathOf(LayoutFile.FileName)), Verified)).Problems;
 
         Assert.Contains(problems, static problem => problem.StartsWith("layers/game/npcs/baker/behaviour.json (as agents/baker.json): hash mismatch", StringComparison.Ordinal));
-        Assert.Contains(problems, static problem => problem.StartsWith("layers/game/effects/effects.json (as effects/effects.json): hash mismatch", StringComparison.Ordinal));
+        Assert.Contains(problems, static problem => problem.StartsWith("layers/game/host/items.json (as game/items.json): hash mismatch", StringComparison.Ordinal));
         Assert.DoesNotContain(problems, static problem => problem.Contains("layers/layers", StringComparison.Ordinal));
     }
 
