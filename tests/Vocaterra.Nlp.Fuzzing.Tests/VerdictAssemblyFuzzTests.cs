@@ -216,7 +216,8 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
         }
 
         var unknown = inputs.Intent.Intent.IsUnknown;
-        if ((unknown || inputs.Intent.Rung != IntentRung.Grammar) && inputs.NearMiss is { } nearMiss && inputs.KnownLexiconWords.Contains(nearMiss.Actual))
+        // M108: a line the catalog reads as another intent (an off-prompt intent) is correct and off the prompt, so it is no near miss of an answer.
+        if ((unknown || inputs.Intent.Rung != IntentRung.Grammar) && !(unknown && inputs.Intent.OffPromptIntent is not null) && inputs.NearMiss is { } nearMiss && inputs.KnownLexiconWords.Contains(nearMiss.Actual))
         {
             return Heard(new ErrorTag(ErrorTags.VocabWrong, nearMiss.Span, nearMiss.Expected, nearMiss.Actual), inputs);
         }

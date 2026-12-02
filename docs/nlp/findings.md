@@ -1579,3 +1579,10 @@ this file. What is still open is collected in [open-items](../open-items.md).
   by-hand composition now passes `InherentNegation` (the pipeline was right: «no sabe por favor» reads `dont_know`, which carries its own
   negation). Gated (merge `4dcd740b`): 16,278 passed, 9 skipped; timing 24; no flaky; the agent's fuzz run 143 passed in 2 m 30 s. Core
   briefs now run the fuzz suite before reporting (`docs/process/milestone-briefs.md`).
+- **M108, «y tú» off the prompt is no near miss (2026-12-02).** CI's re-run after M107 (run 46955961356) failed one fuzz test (seed
+  `chQrXCoqiBH1`): at `lesson-what`, whose alias is «y esto», the correct «y tú» (M104's `ask_wellbeing`) was one pronoun from the alias, so
+  M75's near-miss rule derived `vocab.wrong` («tú», expected «esto»); «y usted» the same. `DeriveVocabWrong` now skips the near-miss branch
+  when the catalog reads the line as another intent; «cuál es esto» keeps its `vocab.wrong`. The agent's fuzz run found two more, fixed
+  without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
+  of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
+  word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
