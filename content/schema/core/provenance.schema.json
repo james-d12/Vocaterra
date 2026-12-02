@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "provenance.json",
+  "description": "The provenance file (ContentProvenance, ContentValidator): one item per bundle file, saying where the file came from, who approved it and, for a host-rendered file, which model rendered it. The loader requires an item for every file of the bundle except this one, and refuses an item for a file that is not in the bundle. The rules below are the loader's (ValidateProvenance, ValidateModelFields).",
+  "type": "object",
+  "required": ["items"],
+  "additionalProperties": true,
+  "properties": {
+    "items": { "type": "array", "items": { "$ref": "#/definitions/item" }, "description": "One item per bundle file, in any order; the loader refuses a path listed twice." }
+  },
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": ["path", "generatedBy"],
+      "additionalProperties": true,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "The file's path in the bundle, relative, with / separators." },
+        "generatedBy": {
+          "type": "string",
+          "enum": ["hand-authored", "llm-draft", "wiktionary-import", "model-output"],
+          "description": "How the file came to be: hand-authored (a person wrote it); llm-draft (a language model drafted it, and a person must approve it before it ships); wiktionary-import (imported from Wiktionary, CC BY-SA: see ATTRIBUTION.md); model-output (a model rendered host-owned text a person has reviewed, such as speech; it names its model)."
+        },
+        "approvedBy": { "type": ["string", "null"], "minLength": 1, "description": "The reviewer's name, or null when nobody has approved the file. Set together with approvedOn." },
+        "approvedOn": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The approval date, YYYY-MM-DD, or null. Set together with approvedBy." },
+        "model": { "type": "string", "minLength": 1, "description": "The model the output was rendered with. Required for model-output; the other kinds refuse it." },
+        "voice": { "type": "string", "minLength": 1, "description": "The voice the output was rendered in (model-output only)." },
+        "speaker": { "type": "string", "minLength": 1, "description": "The speaker id within the model, as text (model-output only)." },
+        "source": { "type": "string", "minLength": 1, "description": "The text or line id the output renders (model-output only)." }
+      },
+      "allOf": [
+        {
+          "description": "approvedBy and approvedOn are both null (or left out), or both set.",
+          "anyOf": [
+            { "properties": { "approvedBy": { "type": "null" }, "approvedOn": { "type": "null" } } },
+            { "required": ["approvedBy", "approvedOn"], "properties": { "approvedBy": { "type": "string", "minLength": 1 }, "approvedOn": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } } }
+          ]
+        },
+        {
+          "description": "A language-model draft must be approved by a person before it ships.",
+          "anyOf": [
+            { "properties": { "generatedBy": { "enum": ["hand-authored", "wiktionary-import", "model-output"] } } },
+            { "required": ["approvedBy"], "properties": { "approvedBy": { "type": "string", "minLength": 1 } } }
+          ]
+        },
+        {
+          "description": "model-output names its model; every other kind leaves the model fields out.",
+          "anyOf": [
+            { "properties": { "generatedBy": { "enum": ["hand-authored", "llm-draft", "wiktionary-import"] } }, "not": { "anyOf": [ { "required": ["model"] }, { "required": ["voice"] }, { "required": ["speaker"] }, { "required": ["source"] } ] } },
+            { "properties": { "generatedBy": { "enum": ["model-output"] } }, "required": ["model"] }
+          ]
+        }
+      ]
+    }
+  }
+}

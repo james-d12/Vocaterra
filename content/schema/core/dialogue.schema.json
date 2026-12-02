@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "dialogue/*.json",
+  "description": "The dialogue catalog (DialogueCatalog, DialogueShorthand, CL03): the lines the NPCs and the feedback say, as pools of interchangeable variants keyed by the dialogue intent. Every .json file under dialogue/ (any depth) is read and the pools of all files form one catalog; a pool id may be defined in one file only. dialogue/dialogue.json is the usual single file.",
+  "type": "object",
+  "required": [
+    "pools"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pools": {
+      "type": "object",
+      "description": "The pools keyed by dialogue intent. A key is the pool's id unless the pool writes its own poolId.",
+      "additionalProperties": {
+        "$ref": "#/definitions/pool"
+      }
+    }
+  },
+  "definitions": {
+    "pool": {
+      "type": "object",
+      "required": [
+        "variants"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "poolId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The pool's id. Left out, it is the key of the pool in pools; a value that is written is kept as it is (the speech files, the locale and the checklists may name it)."
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/line"
+          },
+          "description": "The interchangeable phrasings of the pool; an agent's action draws one of them (the variant index is part of the step's record)."
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "lineId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The line's id, unique across the catalog. Left out, it is <poolId>.<n>, n counted from 1 in the order of the pool's variants. A value that is written is kept as it is."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The line in the target language, with its {name} placeholders (filled from the verdict's slots and the host, by the template parser)."
+        }
+      }
+    }
+  }
+}
