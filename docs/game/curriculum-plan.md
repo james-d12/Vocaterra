@@ -264,6 +264,14 @@ the opening event and two lines a person). The later core gaps (object pronouns 
 core milestones that Z06 schedules if its lessons use them. Cognates (es posible, es normal, es importante), a quick win in these audio
 courses, are an option for Z06.
 
+**Lesson 4 as built (Z07, 2026-12-02).** `en-la-tienda`, Pablo, `after: tengo-y-necesito`, session 2, 16 steps: «Bien, gracias.», «Me
+llamo {player}.», «Mucho gusto.» (said for the first time), «¿Tienes agua?» (lesson 3's phrase, asked of Pablo), «Necesito pan.», «Quiero
+agua, por favor.», «¿Cuánto cuesta?» (prompt `lesson-price`), «Quiero comprar pan, pero no tengo monedas.» (the answer to «¿Quieres comprar
+pan?»; the player says they have no coins once), Pablo's free loaf, a free-talk request (`request_item {pan}`, waits for `item_given`), «No,
+gracias.», «Adiós.». The draft's steps 9 to 11 fold into that one answer; the «¿Tienes monedas?» step and its row `no-tengo-monedas` were
+dropped (the no-echo rule), and «¿Tienes agua?» added to keep five spine-verb tokens. Metrics: 10 said (63%), 5 new items (mucho gusto,
+pan, cuánto cuesta, monedas, comprar), reuse 69%, 5 spine tokens of 3 verbs, 5 build steps. The same-day replay is `GiftRequired`'s.
+
 ### 3.8 The build step (game)
 
 A `repeat` step today shows its phrase's Spanish on the strip. A build step needs the English only. The lesson schema gains a step flag
@@ -298,7 +306,7 @@ or NPC still uses them; rows nothing uses are removed with their speech.
 | Z06b | **Game: measures and the step check** (the three chunks, `lemma`, gift `do` steps fail forward) | | S | Sonnet 5.5, medium | done 2026-12-01 (`7d3864c0`, 15,642 passed) |
 | Z06c | **Game: Rosa's first meeting** (`<npc>.meet`, the name on day 1) | | M | Sonnet 5.5, medium | done 2026-12-01 (`dc2753f3`, 15,720 passed) |
 | Z06d | **Content: one small-talk set for every NPC** (the owner's asks: «¿Qué haces?», «¿Cómo te llamas?», «¿Dónde está…?», «Bien, gracias. ¿Y tú?», «otra vez», «más despacio»), Luna's «Hay agua en el pueblo.» in lesson 1, the arrow to the well while the camp's water is open | Z06c | M | Sonnet 5.5, medium | done (`a29a37e8`, 15,797 passed) |
-| Z07 to Z14 | **Content: lessons 4 to 13** as the draft's section 6 orders them | M104, Z06b | L each | Sonnet 5.5, high | Z07 in progress (stopped for the day 2026-12-01 before its full run); Z08's brief written; Z09 to Z14 planned |
+| Z07 to Z14 | **Content: lessons 4 to 13** as the draft's section 6 orders them | M104, Z06b | L each | Sonnet 5.5, high | Z07 done (`551836ac`); Z08 in progress; Z09 to Z14 planned |
 
 Z01, Z02 and Z05 can run at once; Z02b after Z01 and Z02; Z03 after Z01 and Z02 (beside Z02b and Z01b); Z02c after Z01b; Z04 after Z03 (content milestones touch the same bundle files,
 so they run one after another).
@@ -336,3 +344,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | 2026-12-01 | Z04 gated and merged (`820d5665`, 14,969 passed): Luna's two classes, «¿Qué es esto?» (18 steps) and «Tengo y necesito» (18 steps), `personas` after them, the check battery 36 items. The first report swapped two village reviews of «Gracias» for «Bien, gracias»; sent back, lesson 3 now teaches «Gracias» and the reviews are as they were. Phase 1 of the series is done; Z06 (phase 2 with the owner) is next. |
 | 2026-12-01 | Z04b (`2d67f684`), Z06 (the phase 2 draft, accepted whole), Z06b (`7d3864c0`), M104 (`e9f40174`) and Z06c (`dc2753f3`) gated and merged. Z06d built (its gate stopped when the owner ended the day, to re-run as is); Z07 (lesson 4) stopped before its full run; Z08's brief written. Restart steps in the open handover. |
 | 2026-12-02 | Z06d gated and merged (`a29a37e8`, 15,797 passed, timing 24, no flaky): all eight NPCs answer «¿Qué tal?» with «Bien, gracias. ¿Y tú?», and «¿Qué haces?», «¿Cómo te llamas?», «¿Dónde está…?», «otra vez» and «más despacio»; Luna's «Hay agua en el pueblo.» in lesson 1's controls step; the arrow to the well while the camp's water is open. |
+| 2026-12-02 | Z07 gated and merged (`551836ac`, 15,864 passed, timing 24, no flaky): lesson 4 «En la tienda», 16 steps (steps listed in 3.7). The owner decided «pueblo» is said in lesson 5 with «el»/«al» (its new-item limit six). Z08 launched. |
