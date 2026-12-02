@@ -82,7 +82,7 @@ public sealed class BundleSourceProofTests(ITestOutputHelper output) : IDisposab
         var loaded = SpanishContent.Load(identity);
         Assert.Equal(FullSnapshot(TestSupport.Bundle), FullSnapshot(loaded));
         Assert.Equal(TestSupport.Bundle.Manifest, loaded.Manifest);
-        output.WriteLine($"identity layout over content/game-v1: {identity.Paths.Count} files, hash {loaded.ContentHash}");
+        output.WriteLine($"identity layout over the real bundle: {identity.Paths.Count} files, hash {loaded.ContentHash}");
     }
 
     [Fact]
