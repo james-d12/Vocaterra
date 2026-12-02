@@ -744,8 +744,8 @@ section 5), which replace M27b and M27c.
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
 | CL00 | The series registered: the review, the plan, D-game-41, the core rows, the index rows, the handover | none | S | orchestrator | done 2026-12-02 |
-| CL01 | One content locator for the tests and the scripts; the game's host-file paths in one table; no file moves | none | S | Haiku 5.5 | proposed |
-| CL02 | Core M105: the agent shorthand (positional `include` of modules with `{npc}`, `anyState`, bare pool ids, derived `variantPools`) and a converter; proved on all 8 agents | none | M | Sonnet 5.5, high | proposed |
+| CL01 | One content locator for the tests and the scripts; the game's host-file paths in one table; no file moves | none | S | Haiku 5.5 | in progress: launched 2026-12-02 (Haiku 5.5, high effort, owner), worktree `.claude/worktrees/cl01` |
+| CL02 | Core M105: the agent shorthand (positional `include` of modules with `{npc}`, `anyState`, bare pool ids, derived `variantPools`) and a converter; proved on all 8 agents | none | M | Sonnet 5.5, high | in progress: launched 2026-12-02 (Sonnet 5.5, high effort, owner), worktree `.claude/worktrees/cl02` |
 | CL03 | Core M106: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | proposed |
 | CL04 | JSON schemas for the core's formats, mapped to editors by glob | none | S | Haiku 5.5 | proposed |
 | CL05 | The authoring library and a read-only CLI: `check --watch`, `refs`, `graph`, `talk`, `lesson` | CL01 | M | Sonnet 5.5, medium | proposed |
