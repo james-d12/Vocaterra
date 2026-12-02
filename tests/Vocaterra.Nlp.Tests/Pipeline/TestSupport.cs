@@ -163,7 +163,7 @@ internal static class TestSupport
     public static TempBundle CliBundle()
     {
         var copy = new TempBundle();
-        copy.Write("effects/effects.json", EffectsJson);
+        copy.WriteWithProvenance("effects/effects.json", EffectsJson);
         AddPrompt(copy, QuizPrompt);
         copy.Rehash();
         return copy;
@@ -193,7 +193,7 @@ internal static class TestSupport
     private static ContentBundle BuildEffectsBundle()
     {
         using var copy = new TempBundle(rehash: false);
-        copy.Write("effects/effects.json", EffectsJson);
+        copy.WriteWithProvenance("effects/effects.json", EffectsJson);
         return copy.Load();
     }
 

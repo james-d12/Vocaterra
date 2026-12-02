@@ -32,14 +32,14 @@ public class ProgramTests
     {
         using var bundle = new TempBundle();
         bundle.Touch("prompts/prompts.json");
-        bundle.Delete("effects/effects.json");
+        bundle.Delete("evaluation/evaluation-config.json");
 
         var (code, output, error) = Run("validate", bundle.Directory);
 
         Assert.Equal(Program.ExitInvalid, code);
         Assert.Equal(string.Empty, output);
         Assert.Contains("prompts/prompts.json: hash mismatch", error, StringComparison.Ordinal);
-        Assert.Contains("effects/effects.json: file is missing", error, StringComparison.Ordinal);
+        Assert.Contains("evaluation/evaluation-config.json: file is missing", error, StringComparison.Ordinal);
         Assert.StartsWith("Content bundle is invalid (", error, StringComparison.Ordinal);
     }
 
@@ -114,7 +114,7 @@ public class ProgramTests
     {
         using var bundle = new TempBundle();
         var before = ContentManifest.FromJson(bundle.Read("manifest.json")).BundleHash;
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
         bundle.Write("extra/notes.txt", "new file");
         Assert.Equal(Program.ExitInvalid, Run("validate", bundle.Directory).Code);
 

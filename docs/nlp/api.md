@@ -353,7 +353,7 @@ How a prompt combines with it:
 
 **Several files per kind.** Every `*.json` file under `intents/`, `prompts/` and `dialogue/` is read (at any depth), in ordinal path order, and the entries of each in file
 order: the intents of all intent files are one catalog (each file `{ "schemaVersion": 1, "intents": [ ... ] }`), the prompts of all prompt files one list, the pools of all
-dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). An id that two files define
+dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M107): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
 (an intent id, a prompt id, a pool key, and across dialogue files a pool id or a line id) is refused naming both files: `dialogue/b.json: pool 'x' is already defined in
 dialogue/a.json.` The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
 is named in the problem; a fault that only the files together have is named with the folder. The path constants are `ContentPaths.IntentFolder`, `PromptFolder`,

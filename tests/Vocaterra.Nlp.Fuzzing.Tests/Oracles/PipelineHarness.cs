@@ -210,7 +210,7 @@ public sealed class PipelineHarness : IGeneratorInputs
         }
         """;
 
-    private static readonly Lazy<ContentBundle> EffectsBundleLazy = new(() => BuildCopy(copy => copy.Write("effects/effects.json", EffectsJson)));
+    private static readonly Lazy<ContentBundle> EffectsBundleLazy = new(() => BuildCopy(copy => copy.WriteWithProvenance("effects/effects.json", EffectsJson)));
 
     /// <summary>
     /// A copy of <see cref="Bundle"/> (same bundle hash; hash verification is off because the copy is edited) that carries <see cref="EffectsJson"/>: the
@@ -232,7 +232,7 @@ public sealed class PipelineHarness : IGeneratorInputs
     {
         return BuildCopy(copy =>
         {
-            copy.Write("effects/effects.json", EffectsJson);
+            copy.WriteWithProvenance("effects/effects.json", EffectsJson);
 
             // Two plain dialogue pools for the host turn to voice (the game's own pools are the agents' replies).
             copy.EditJson("dialogue/dialogue.json", root =>
