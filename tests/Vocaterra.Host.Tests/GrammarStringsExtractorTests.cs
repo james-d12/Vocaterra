@@ -183,9 +183,9 @@ public sealed class GrammarStringsExtractorTests
     {
         var texts = All.Select(static line => line.Text).ToHashSet(StringComparer.Ordinal);
         using var index = JsonDocument.Parse(File.ReadAllText(Path.Combine(ContentDirectory, "speech-index.json"), Encoding.UTF8));
-        foreach (var file in index.RootElement.GetProperty("Files").EnumerateObject())
+        foreach (var file in index.RootElement.GetProperty("files").EnumerateObject())
         {
-            var text = file.Value.GetProperty("Text").GetString()!.Normalize(NormalizationForm.FormC);
+            var text = file.Value.GetProperty("text").GetString()!.Normalize(NormalizationForm.FormC);
             Assert.Contains(text, texts);
         }
     }

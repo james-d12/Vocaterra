@@ -21,7 +21,7 @@
         2
       ]
     },
-    "generated_by": {
+    "generatedBy": {
       "type": "string",
       "description": "Who or what wrote the file (hand-authored)."
     },

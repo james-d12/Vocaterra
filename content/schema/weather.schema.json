@@ -8,7 +8,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
-    "generated_by": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
     "about": { "type": "string", "maxLength": 160 },
     "start": { "type": "string", "description": "The id of the kind a new game starts in." },
     "transitionSeconds": { "type": "number", "minimum": 0, "description": "How long a change from one kind to the next takes to blend the channels; not above the shortest spell." },

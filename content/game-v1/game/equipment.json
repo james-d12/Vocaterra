@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/equipment.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "Where gear is worn and what each place accepts (I03a, D-game-35, inventory-plan 3.4). (notes: content/notes/game/equipment.md)",
   "bagSlots": 30,
   "groups": [

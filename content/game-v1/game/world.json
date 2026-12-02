@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/world.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The procedural world's numbers (B01, D-game-34). (notes: content/notes/game/world.md)",
   "vertical": { "minY": -64, "maxY": 1024, "seaLevel": 32 },
   "climate": {

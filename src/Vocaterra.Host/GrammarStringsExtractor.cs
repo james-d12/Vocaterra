@@ -228,9 +228,9 @@ public static class GrammarStringsExtractor
     {
         var known = lines.Select(static line => line.Text).ToHashSet(StringComparer.Ordinal);
         var document = ReadJson(indexPath);
-        foreach (var file in document.RootElement.GetProperty("Files").EnumerateObject().OrderBy(static file => file.Name, StringComparer.Ordinal))
+        foreach (var file in document.RootElement.GetProperty("files").EnumerateObject().OrderBy(static file => file.Name, StringComparer.Ordinal))
         {
-            var text = file.Value.GetProperty("Text").GetString()!.Normalize(NormalizationForm.FormC);
+            var text = file.Value.GetProperty("text").GetString()!.Normalize(NormalizationForm.FormC);
             if (known.Add(text))
             {
                 var name = Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(file.Name));

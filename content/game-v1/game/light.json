@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/light.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The light round the player (I05b, D-game-35, inventory plan 3.8). (notes: content/notes/game/light.md)",
   "radiusBase": 2.0,
   "radiusPerPoint": 0.6,

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/weather.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The weather (E04, D-game-31). (notes: content/notes/game/weather.md)",
   "start": "sunny",
   "transitionSeconds": 45,

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/day.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The day and night cycle (E01, D-game-31). (notes: content/notes/game/day.md)",
   "cycleSeconds": 2400,
   "dawnHour": 4,

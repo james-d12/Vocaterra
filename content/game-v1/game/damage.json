@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/damage.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The causes of damage the player can take and which modifiers apply to each (I05a, D-game-35 item 7). (notes: content/notes/game/damage.md)",
   "causes": [
     { "id": "drowning", "modifiers": [] }

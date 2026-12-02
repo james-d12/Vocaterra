@@ -52,7 +52,7 @@ internal static class Program
     private const string GeneratedByModelOutput = "model-output";
     private const string ChecklistMarksHeader = "ok / cut-off / mismatch";
 
-    private static readonly JsonSerializerOptions IndexJson = new() { WriteIndented = true };
+    private static readonly JsonSerializerOptions IndexJson = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     private static readonly JsonSerializerOptions TrialJson = new(JsonSerializerDefaults.Web);
 
     /// <summary>
@@ -339,7 +339,7 @@ internal static class Program
             return new IndexFile(1, SpeechEngine.KokoroModelId, new SortedDictionary<string, IndexEntry>(StringComparer.Ordinal));
         }
 
-        var loaded = JsonSerializer.Deserialize<IndexFile>(File.ReadAllText(path, Encoding.UTF8))
+        var loaded = JsonSerializer.Deserialize<IndexFile>(File.ReadAllText(path, Encoding.UTF8), IndexJson)
             ?? throw new InvalidDataException($"The speech index '{path}' is empty.");
         return loaded with { Files = new SortedDictionary<string, IndexEntry>(loaded.Files, StringComparer.Ordinal) };
     }

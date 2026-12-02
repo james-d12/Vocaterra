@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/land.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "Where the player may build and where land can be bought (Y09, D-game-32 (c)). (notes: content/notes/game/land.md)",
   "protectedSites": [
     { "site": "village", "protection": "village", "margin": 2, "includeBlend": true },

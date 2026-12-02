@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/world-options.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The terrain options of a new world (Q02, D-game-37): the sliders of the New game page. (notes: content/notes/game/world-options.md)",
   "options": [
     {

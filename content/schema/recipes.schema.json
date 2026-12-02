@@ -8,7 +8,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
-    "generated_by": { "type": "string" },
+    "generatedBy": { "type": "string" },
     "recipes": { "type": "array", "items": { "$ref": "#/definitions/recipe" } }
   },
   "definitions": {

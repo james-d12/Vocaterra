@@ -8,7 +8,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
-    "generated_by": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
     "items": { "type": "array", "items": { "$ref": "#/definitions/item" }, "description": "The items in catalogue order. Names and ids are unique." }
   },
   "definitions": {

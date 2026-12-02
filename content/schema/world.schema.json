@@ -8,7 +8,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
-    "generated_by": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
     "about": { "type": "string", "maxLength": 160 },
     "vertical": {
       "type": "object",

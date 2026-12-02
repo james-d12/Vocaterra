@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/biomes.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The biomes (B01, D-game-34). (notes: content/notes/game/biomes.md)",
   "dither": { "temperature": 50, "humidity": 50 },
   "biomes": [

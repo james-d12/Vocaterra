@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/underground.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "about": "The underground (B11, D-game-34). (notes: content/notes/game/underground.md)",
   "strata": {
     "stone": "stone",

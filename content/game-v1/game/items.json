@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/items.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "items": [
     { "name": "wood", "id": 0, "stack": 99, "icon": "wood", "held": "log", "tags": ["material"] },
     { "name": "torch", "id": 21, "stack": 99, "icon": "torch", "held": "torch", "tags": ["placeable", "offhand"], "wear": "offhand", "stats": { "light": 9 } },
