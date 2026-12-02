@@ -17,6 +17,8 @@ namespace Vocaterra.Nlp.Content;
 /// <item><c>"anyState": { "start": [...], "end": [...], "except": ["stateId"] }</c> puts the <c>start</c> elements before and the <c>end</c> elements after the
 /// transitions of every state but the listed ones.</item>
 /// <item>An action may be a string, a pool id: <c>"baker_thank"</c> is <c>{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }</c>.</item>
+/// <item>An object action may leave out <c>variantPoolId</c>: it is then the <c>dialogueIntent</c> when the dialogue has a pool of that id, and none when it has not;
+/// <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M106).</item>
 /// <item><c>variantPools</c> may be left out: the pools are the ones the actions name, each as large as the dialogue pool of its action, in ordinal order.</item>
 /// </list>
 /// Expansion is pure: the same text, modules and dialogue always give the same definition.
@@ -45,7 +47,7 @@ public static partial class AgentShorthand
 
         var problems = new List<string>();
         var agentId = root["agentId"] is JsonValue idValue && idValue.TryGetValue<string>(out var id) ? id : string.Empty;
-        var expander = new Expander(agentId, modules, symbolic: false, where, problems);
+        var expander = new Expander(agentId, modules, symbolic: false, where, problems, dialogue);
         expander.ExpandAgent(root);
         if (problems.Count > 0)
         {
@@ -203,7 +205,9 @@ public static partial class AgentShorthand
         }
     }
 
-    private static void NormalizeActions(JsonNode? holder)
+    // A string action becomes the pair; an object action that leaves out variantPoolId gets its dialogueIntent when the dialogue has a pool of that id
+    // (an explicit null stays null, and with no dialogue to ask nothing is added: an action that names no pool keeps none).
+    private static void NormalizeActions(JsonNode? holder, DialogueCatalog? dialogue)
     {
         if (holder is JsonObject obj && obj["actions"] is JsonArray actions)
         {
@@ -213,11 +217,20 @@ public static partial class AgentShorthand
                 {
                     actions[i] = new JsonObject { ["dialogueIntent"] = poolId, ["variantPoolId"] = poolId };
                 }
+                else if (dialogue is not null
+                    && actions[i] is JsonObject action
+                    && !action.ContainsKey("variantPoolId")
+                    && action["dialogueIntent"] is JsonValue intent
+                    && intent.TryGetValue<string>(out var dialogueIntent)
+                    && dialogue.TryGetPool(dialogueIntent, out _))
+                {
+                    action["variantPoolId"] = dialogueIntent;
+                }
             }
         }
     }
 
-    private sealed class Expander(string agentId, IReadOnlyDictionary<string, BehaviourModule> modules, bool symbolic, string where, List<string> problems)
+    private sealed class Expander(string agentId, IReadOnlyDictionary<string, BehaviourModule> modules, bool symbolic, string where, List<string> problems, DialogueCatalog? dialogue = null)
     {
         // A symbolic expansion (the converter's templates) keeps the built-in names as placeholders instead of filling them in.
         private string AgentValue => symbolic ? "{agent}" : agentId;
@@ -273,11 +286,11 @@ public static partial class AgentShorthand
 
                 foreach (var transition in expanded)
                 {
-                    NormalizeActions(transition);
+                    NormalizeActions(transition, dialogue);
                 }
 
                 state["transitions"] = expanded;
-                NormalizeActions(state["fallback"]);
+                NormalizeActions(state["fallback"], dialogue);
             }
         }
 

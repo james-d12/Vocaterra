@@ -57,7 +57,7 @@ public static partial class AgentShorthand
             var node = new JsonObject
             {
                 ["id"] = state.Id,
-                ["transitions"] = ConvertTransitions(agent.AgentId, state.Transitions, templates, byId),
+                ["transitions"] = ConvertTransitions(agent.AgentId, state.Transitions, templates, byId, dialogue),
             };
             if (state.Fallback is { } fallback)
             {
@@ -67,7 +67,7 @@ public static partial class AgentShorthand
                     fallbackNode["to"] = fallback.To;
                 }
 
-                fallbackNode["actions"] = ActionsNode(fallback.Actions);
+                fallbackNode["actions"] = ActionsNode(fallback.Actions, dialogue);
                 node["fallback"] = fallbackNode;
             }
 
@@ -109,7 +109,7 @@ public static partial class AgentShorthand
 
     private static AgentTransition ToTransition(JsonNode? node)
     {
-        NormalizeActions(node);
+        NormalizeActions(node, null);
         return CanonicalJson.Deserialize<AgentTransition>(node!.ToJsonString());
     }
 
@@ -118,7 +118,7 @@ public static partial class AgentShorthand
         return JsonNode.Parse(CanonicalJson.Serialize(transition))!;
     }
 
-    private static JsonArray ConvertTransitions(string agentId, IReadOnlyList<AgentTransition> transitions, List<ModuleTemplate> templates, Dictionary<string, BehaviourModule> modules)
+    private static JsonArray ConvertTransitions(string agentId, IReadOnlyList<AgentTransition> transitions, List<ModuleTemplate> templates, Dictionary<string, BehaviourModule> modules, DialogueCatalog dialogue)
     {
         var actual = transitions.Select(Canonical).ToList();
         var result = new JsonArray();
@@ -145,7 +145,7 @@ public static partial class AgentShorthand
 
             if (include is null)
             {
-                result.Add(TransitionNode(transitions[i]));
+                result.Add(TransitionNode(transitions[i], dialogue));
                 i++;
             }
             else
@@ -302,7 +302,7 @@ public static partial class AgentShorthand
         return true;
     }
 
-    private static JsonObject TransitionNode(AgentTransition transition)
+    private static JsonObject TransitionNode(AgentTransition transition, DialogueCatalog dialogue)
     {
         var node = new JsonObject();
         if (transition.OnHostEvent is null || !IsEmpty(transition.On))
@@ -338,7 +338,7 @@ public static partial class AgentShorthand
         }
 
         node["to"] = transition.To;
-        node["actions"] = ActionsNode(transition.Actions);
+        node["actions"] = ActionsNode(transition.Actions, dialogue);
         return node;
     }
 
@@ -347,7 +347,9 @@ public static partial class AgentShorthand
         return condition is null || condition == new AgentCondition();
     }
 
-    private static JsonArray ActionsNode(IReadOnlyList<AgentActionDefinition> actions)
+    // An action that names no pool is written with an explicit null when a dialogue pool of its intent exists (left out, the loader would give it that pool, and a
+    // pool adds a draw); a host-event action whose pool is its intent is written without the pool when that pool exists (the loader gives it back).
+    private static JsonArray ActionsNode(IReadOnlyList<AgentActionDefinition> actions, DialogueCatalog dialogue)
     {
         var result = new JsonArray();
         foreach (var action in actions)
@@ -364,7 +366,15 @@ public static partial class AgentShorthand
                 node["hostEvent"] = action.HostEvent;
             }
 
-            if (action.VariantPoolId is not null)
+            var intentHasPool = dialogue.TryGetPool(action.DialogueIntent, out _);
+            if (action.VariantPoolId is null)
+            {
+                if (intentHasPool)
+                {
+                    node["variantPoolId"] = null;
+                }
+            }
+            else if (!(intentHasPool && string.Equals(action.VariantPoolId, action.DialogueIntent, StringComparison.Ordinal)))
             {
                 node["variantPoolId"] = action.VariantPoolId;
             }

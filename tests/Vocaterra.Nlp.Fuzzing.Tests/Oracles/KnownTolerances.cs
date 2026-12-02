@@ -152,6 +152,11 @@ public static class KnownTolerances
         ("answer-sets/", "answers/*/aliases", ContentFieldReason.Optional),
         ("answer-sets/", "answers/*/dialects", ContentFieldReason.Optional),
         ("answer-sets/", "answers/*/dialects/*", ContentFieldReason.Optional),
+
+        // CL03 (M106): a pool may leave out its poolId (it is the pool's key) and a line its lineId (it is <poolId>.<n>), so neither is required of the file. A
+        // line id the default would repeat is still refused: the catalog checks the ids after the defaults.
+        ("dialogue/dialogue.json", "pools/*/poolId", ContentFieldReason.Optional),
+        ("dialogue/dialogue.json", "pools/*/variants/*/lineId", ContentFieldReason.Optional),
         ("dialogue/dialogue.json", "pools/answer_accepted", ContentFieldReason.Optional),
         ("dialogue/dialogue.json", "pools/feedback.*", ContentFieldReason.Optional),
         ("effects/effects.json", "effects/*/requiresCommunicated", ContentFieldReason.Optional),
