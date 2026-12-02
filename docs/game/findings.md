@@ -3537,3 +3537,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   the name; r09, r20, r30 differ by the scene digest (G04) and the merged speech count only. The agent's first full run had one
   `OutOfMemoryException` in `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone, under the memory cap while
   other work ran): watch for it.
+- **Z07b, NPCs answer «no» (2026-12-02, the owner: "yes fix the gaps").** With core M106's `negated` condition, every NPC has a refusal
+  pool and a negated twin before each want, plan or have transition (no host event); `deny` is back on `stall-need`; a two-clause person
+  error (M105) shows the step's `personRetry` (`LessonRunner.WrongPerson` had returned null on any core `conj.*`). Gated (merge
+  `add2d821`): 16,263 passed, 9 skipped; timing 24; no flaky; suite 1,391 s with other sessions loading the machine (load 25 at the
+  start). Spot-check (CLI): «no quiero pan» at `baker-open` → «Bueno. ¿Qué necesitas?» (no bread; before: «Toma tu pan. ¡Gracias!»),
+  «quiero pan, por favor» → «Toma tu pan. ¡Gracias!»; «no, gracias» at `stall-need` → `deny` «Está bien.»; «no quiero fruta» at
+  `fisher-open` → «Está bien.»; «no» at `lesson-yesno` unchanged. Not run: the route in the game and the scripted runs (the session
+  tests cover the baker). Known, not fixed: «no estoy bien» still gets «¡Qué bien!»; «no» alone and «no, gracias» at the NPCs' open
+  prompts read `unknown` / `thank` (no `deny` there); «no tengo monedas» at `villager-open` is `unknown`; the new Spanish has no Opus pass
+  yet (`llm-opus (provisional)` pending).

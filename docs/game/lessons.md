@@ -462,6 +462,12 @@ skips it (outcome Skipped, «order known»; `GuideSession.OrderOfStepKnown`, ove
 An objective with a `lessonStep` no longer needs a delivery `do` step. `r6-where` sets the beacon to the bakery. Known: when the order was
 delivered before the lesson, `r5-thanks` («¡Gracias! Hay fruta en el campamento de Luna.») still plays.
 
+## The person retry in a two-clause line (Z07b)
+
+Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error
+as a person miss at a 1sg step when the line holds no pronoun, and shows the step's `personRetry` (lesson 4 `s3-buy`, lesson 5
+`r2-seek`); a flagged pronoun line («yo quieres …») stays the core's slip.
+
 ## The player's name and build steps (Z02, D-game-38)
 
 A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the
