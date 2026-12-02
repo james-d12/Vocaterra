@@ -36,7 +36,7 @@ public class SpineReadingsTests
         { "baker-open", "voy a comprar pan", "state_action item=pan - []" },
         { "lesson-want", "quiero comprar pan", "state_want item=pan - []" },
         { "stall-need", "yo quiere comprar pan", "request_item item=pan - [conj.person=quiero]" },
-        { "stall-need", "no quiero comprar pan", "state_action item=pan neg []" },
+        { "stall-need", "no quiero comprar pan", "request_item item=pan neg []" },
         // G2: more infinitives after the spine
         { "lesson-wood-plan", "puedo buscar madera", "state_action item=madera - []" },
         { "lesson-wood-plan", "quiero buscar madera", "state_action item=madera - []" },

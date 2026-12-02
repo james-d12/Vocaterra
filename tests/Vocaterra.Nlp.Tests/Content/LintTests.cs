@@ -155,6 +155,7 @@ public class LintTests
         Assert.Empty(Of(Sample, "reach.answer-set"));
         Assert.Empty(Of(Sample, "reach.agent"));
         Assert.Empty(Of(Sample, "reach.state"));
+        Assert.Empty(Of(Sample, "reach.transition"));
     }
 
     [Fact]
@@ -501,6 +502,31 @@ public class LintTests
         var state = Assert.Single(Of(report, "reach.state"));
         Assert.Equal(["villager", "fx_island"], state.Ids);
         Assert.Equal("agents/villager.json", state.Path);
+    }
+
+    [Fact]
+    public void ANegatedTransitionAfterAPlainOneForTheSameIntentIsAWarning()
+    {
+        using var fixture = new LintFixture().Edit(
+            "agents/villager.json",
+            "\"states\": [",
+            "\"states\": [{ \"id\": \"fx_a\", \"transitions\": [ { \"on\": { \"intent\": \"greet\" }, \"to\": \"fx_a\", \"actions\": [] }, { \"on\": { \"intent\": \"greet\", \"negated\": true }, \"to\": \"fx_a\", \"actions\": [] } ] },");
+
+        var finding = Assert.Single(Of(fixture.Lint(), "reach.transition"));
+
+        Assert.Equal(LintSeverity.Warning, finding.Severity);
+        Assert.Equal(["villager", "fx_a"], finding.Ids);
+    }
+
+    [Fact]
+    public void ANegatedTransitionBeforeAPlainOneIsNotReported()
+    {
+        using var fixture = new LintFixture().Edit(
+            "agents/villager.json",
+            "\"states\": [",
+            "\"states\": [{ \"id\": \"fx_a\", \"transitions\": [ { \"on\": { \"intent\": \"greet\", \"negated\": true }, \"to\": \"fx_a\", \"actions\": [] }, { \"on\": { \"intent\": \"greet\" }, \"to\": \"fx_a\", \"actions\": [] } ] },");
+
+        Assert.Empty(Of(fixture.Lint(), "reach.transition"));
     }
 
     // ---- 5. CEFR ---------------------------------------------------------------------------------------------------------------------

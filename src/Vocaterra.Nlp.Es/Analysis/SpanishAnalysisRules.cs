@@ -68,6 +68,9 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
     public IReadOnlyList<bool> NegatedClauses(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks) =>
         SpanishNegation.NegatedClauses(resolved, breaks, this);
 
+    public IReadOnlyList<ErrorTag> ClausePersonErrors(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks, IReadOnlyList<int> questions, IReadOnlyList<ErrorTag> found) =>
+        SpanishClausePerson.Errors(resolved, breaks, questions, found, _morphology, this);
+
     public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) =>
         new SpanishAgreementChecker(resolved, _morphology, errors, this);
 }

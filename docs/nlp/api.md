@@ -677,6 +677,26 @@ if (verdict.Negated)
 }
 ```
 
+**An agent answers a negated line (M106).** A transition's condition (`AgentCondition`, the `on` member of an agent file's transition) has an optional `negated`
+beside `intent` and `communicated`: `true` takes only a line whose verdict has `Negated` true, `false` only one with it false, and absent takes either, so every
+existing agent file behaves as it did. The first matching transition in the listed order wins, as for the other predicates, so the negated one goes first:
+
+```json
+{ "on": { "intent": "request_item", "negated": true }, "to": "need", "actions": [ { "dialogueIntent": "never_mind" } ] },
+{ "on": { "intent": "request_item" }, "to": "need", "actions": [ { "dialogueIntent": "sell" } ] }
+```
+
+The loader refuses a `negated` on a host-event transition (it has no verdict); the lint (`reach.transition`, a warning) reports a `negated: true` transition that
+comes after a plain one for the same intent in the same state, which takes the line first. The members are `AgentCondition.Negated` (`bool?`, the last parameter,
+omitted from the canonical JSON while null); `AgentTransition`, `AgentDefinition` and the boundary's list of public types are otherwise unchanged.
+
+**Readings of a negated line with `deny` allowed (M106).** A negated clause with a verb reads its verb's intent with `Negated` true, and `deny` keeps the bare
+answers: at a prompt allowing `deny` beside `request_item`, `state_want`, `state_action` and `state_have`, `no quiero pan`, `no quiero comprar pan` and `no necesito pan`
+read `request_item` (the `item` slot is `pan`), `no tengo monedas` reads `state_have`, `no`, `no gracias` and `no, gracias` read `deny`. Two causes were fixed: the
+rules rung treated `deny`'s bare `no` rule as a tie with the verb's rule (one lemma each), and the rung is skipped on a tie; in a line with a negated clause a
+tie on the lemma count now goes to the rule that fills more slots. And the verb-first `request_item` grammars had no place for the `no` (`state_have` and
+`state_want` read it through their keyword rules), so they begin with `(no)?`.
+
 ### The weather and `¿cómo estás?` (M74)
 
 The owner's items 1 and 3 of 2026-11-02 (D-game-22): three intents of `content/game-v1`'s catalog, and an order of the resolver's grammar rung that keeps the
@@ -789,6 +809,14 @@ The checks work on the whole utterance, not on clauses, and on the verb forms th
 
 `conj.person` is reported on the verb token, with `expected` the form of the verb for the person and number of its subject and `actual` the form said:
 
+- **The person of each clause (M105, `IAnalysisRules.ClausePersonErrors`):** in a line of several clauses, a clause with no subject of its own is the speaker's. A
+  second-person singular declarative verb with no subject pronoun, question word or subordinator in its clause, beside a clause with a first-person singular verb, gives `conj.person`
+  with the first-person form as `expected`: `quieres comprar pan, pero no tengo monedas` gives `quiero`, `quiero comprar pan, pero no tienes monedas` and `quiero pan y
+  tienes agua` give `tengo`. Not flagged: a clause a question mark ends (`tengo pan, ¿tienes agua?`, `¿tienes agua? quiero pan`), a clause with its own subject (`quiero pan y
+  tú tienes agua`), a subordinate clause (`quiero que tengas pan`), an imperative, and a line with no first-person clause (`quieres agua`, `tienes pan y quieres agua`). A
+  spoken line has no question marks and is read as a statement. `Verdict.Negated`, the intent and the slots do not change. Public additions: `NormalizedText.Questions` (the
+  indexes of the tokens a `?` follows; captured with `CaptureBreaks`, null when none, omitted from JSON, part of equality) and the default interface member
+  `IAnalysisRules.ClausePersonErrors`.
 - **A subject pronoun before its verb:** the verb after a subject pronoun, past at most two adverbs or clitics, agrees with it (`yo quiere` gives
   `quiero`; a bare infinitive, `yo comprar`, gives `compro`). A pronoun after a preposition is no subject (M56: `a ella le gustan las manzanas` is clean).
   **A pronoun right after a finite verb (M66)** is that verb's subject, as a question puts it, so the word after the pronoun is not its verb: `¿puede usted vender

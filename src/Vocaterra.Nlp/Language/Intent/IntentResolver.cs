@@ -25,7 +25,8 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 /// </para>
 /// <para>
 /// Rung 2 (rules): a rule fires when all its lemmas occur and all its required slots can be filled; the rule with the most lemmas wins,
-/// and when two different intents tie at the top the rung is ambiguous and is skipped. Slots come from the first noun or numeral that is
+/// and when two different intents tie at the top the rung is ambiguous and is skipped. In a line with a negated clause (<see cref="AnalysisResult.Negated"/>, M106) a tie
+/// on the lemma count goes to the rule that fills more slots (so «no quiero comprar pan» is the purchase and not deny's bare <c>no</c>). Slots come from the first noun or numeral that is
 /// not itself a rule keyword (a noun in "por favor" is ignored). Margin is 1 and confidence is
 /// <see cref="IntentResolverOptions.RulesConfidence"/>.
 /// </para>
@@ -351,7 +352,16 @@ public sealed class IntentResolver
                 }
 
                 var specificity = rule.Lemmas.Count;
-                if (specificity > bestSpecificity)
+
+                // M106: in a line with a negated clause the negation word is the clause's, so a slotless rule that rests on it alone (deny's `no`) says less than a rule
+                // that found the clause's own content (querer and the item): at equal specificity the rule that fills more slots takes the line.
+                var moreSlots = analysis.Negated && specificity == bestSpecificity ? slots.Count.CompareTo(winnerSlots.Count) : 0;
+                if (moreSlots < 0)
+                {
+                    continue;
+                }
+
+                if (specificity > bestSpecificity || moreSlots > 0)
                 {
                     bestSpecificity = specificity;
                     winner = candidate;

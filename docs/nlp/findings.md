@@ -1552,3 +1552,22 @@ this file. What is still open is collected in [open-items](../open-items.md).
   break between `no` and its verb makes `no` an answer (`No, tengo madera.` is not negated). A spoken transcript has no punctuation, so `no tengo madera` is negated, the usual reading
   without a pause. *Identity baseline:* re-recorded, 155 inputs, all negated lines. *Not read:* `nadie`, `nada`, `ni` (`no tengo ni pan ni agua` is one negated clause); a negation word
   with an adverb before the verb (`no siempre tengo pan`); a question is read like a statement (`¿no tienes pan?` is negated). *Seen, not changed:* `guide-open` reads `no gracias` as `thank`.
+- **M106, negation an agent can answer (2026-12-02, for game Z07b).** A transition's condition may name `negated` (matched against
+  `Verdict.Negated`; on a host-event transition it is a load problem; a `negated: true` transition after a plain one for the same intent
+  is the lint warning `reach.transition`). Two causes of the stall's readings, fixed at the source: at a prompt allowing `deny`, a negated
+  verb clause read `unknown` because deny's bare `no` rule tied the verb's rule on lemma count and the rules rung skips ties (now the rule
+  that fills more slots wins, in a negated line only); «no quiero pan» read `unknown` at `stall-need` because the verb-first `request_item`
+  grammars had no place for `no` (five now begin with `(no)?`). Gated (merge `2cebd849`): 15,888 passed, 9 skipped; timing 24; no flaky.
+  Spot-check (CLI): «no quiero pan» at `stall-need` and `baker-open` is `request_item {pan}`, negated; greetings, «me llamo Ana» and «no» at
+  `lesson-yesno` unchanged. **Until game Z07b adds `negated: true` transitions, an NPC acts on a negated request as on a plain one: at
+  `baker-open` «no quiero pan» gets «Toma tu pan. ¡Gracias!»** (before M106 it was `unknown`). Z07b must land before `feature/lessons` goes
+  to a pull request.
+- **M105, the person of each clause (2026-12-02, for game Z07b).** The person check ran only on a subject pronoun before the verb
+  (`CheckSubjectVerb`), so a subjectless second-person verb beside a first-person clause was never checked («quieres comprar pan, pero no
+  tengo monedas», Z07). `SpanishClausePerson` (through `IAnalysisRules.ClausePersonErrors`) flags a 2sg declarative verb when a 1sg clause
+  is joined to it by a typed break or a conjunction; a clause ended by a typed `?`, with its own subject, a question word or an `o`
+  alternative is left alone (`NormalizedText.Questions`). Gated (merge `36f5663a`): 15,951 passed, 9 skipped; timing 24; no flaky; the
+  identity baseline did not move. Spot-check (CLI): «quieres comprar pan, pero no tengo monedas» at `lesson-want` quieres>quiero; the
+  correct line, «tengo pan, ¿tienes agua?», «bien, gracias, ¿y tú?», «buenos días, ¿cómo está usted?» clean. Known: spoken lines carry no
+  `?`, so a spoken «tienes agua y quiero pan» is flagged; 3sg and vosotros are not checked. Seen, already so before: «hola, me llamo Ana,
+  ¿y tú?» is `unknown` at `villager-open` (the kept gap «hola me llamo»).
