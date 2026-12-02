@@ -1,5 +1,61 @@
 {
   "pools": {
+    "baker_refuse": {
+      "poolId": "baker_refuse",
+      "variants": [
+        { "lineId": "baker_refuse.1", "text": "Vale. Si quieres pan, aquí estoy." },
+        { "lineId": "baker_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "farmer_refuse": {
+      "poolId": "farmer_refuse",
+      "variants": [
+        { "lineId": "farmer_refuse.1", "text": "Vale. Si quieres manzanas, aquí estoy." },
+        { "lineId": "farmer_refuse.2", "text": "Bueno, está bien." }
+      ]
+    },
+    "fisher_refuse": {
+      "poolId": "fisher_refuse",
+      "variants": [
+        { "lineId": "fisher_refuse.1", "text": "Vale. Aquí estoy." },
+        { "lineId": "fisher_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "guide_refuse": {
+      "poolId": "guide_refuse",
+      "variants": [
+        { "lineId": "guide_refuse.1", "text": "Vale. ¿Qué necesitas?" },
+        { "lineId": "guide_refuse.2", "text": "Está bien. Aquí estoy." }
+      ]
+    },
+    "innkeeper_refuse": {
+      "poolId": "innkeeper_refuse",
+      "variants": [
+        { "lineId": "innkeeper_refuse.1", "text": "Vale. Si quieres una habitación, aquí estoy." },
+        { "lineId": "innkeeper_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "shopkeeper_refuse": {
+      "poolId": "shopkeeper_refuse",
+      "variants": [
+        { "lineId": "shopkeeper_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
+        { "lineId": "shopkeeper_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "smith_refuse": {
+      "poolId": "smith_refuse",
+      "variants": [
+        { "lineId": "smith_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
+        { "lineId": "smith_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "villager_refuse": {
+      "poolId": "villager_refuse",
+      "variants": [
+        { "lineId": "villager_refuse.1", "text": "Vale. ¿Qué necesitas?" },
+        { "lineId": "villager_refuse.2", "text": "Está bien." }
+      ]
+    },
     "farewell_reply": {
       "poolId": "farewell_reply",
       "variants": [

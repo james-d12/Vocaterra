@@ -2,6 +2,7 @@
   "agentId": "innkeeper",
   "initialState": "idle",
   "variantPools": [
+    { "id": "innkeeper_refuse", "count": 2 },
     { "id": "innkeeper_meet", "count": 1 },
     { "id": "innkeeper_meet_help", "count": 1 },
     { "id": "innkeeper_met", "count": 1 },
@@ -41,6 +42,7 @@
         { "onHostEvent": "innkeeper.offer", "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_offer", "variantPoolId": "innkeeper_offer" }] },
         { "onHostEvent": "innkeeper.give", "to": "given", "actions": [{ "dialogueIntent": "innkeeper_give", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_give" }] },
         { "on": {"intent": "confirm", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
+        { "on": {"intent": "request_item", "negated": true, "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_refuse", "variantPoolId": "innkeeper_refuse" }] },
         { "on": {"intent": "request_item", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
         { "on": {"intent": "ask_availability", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
         { "on": {"intent": "deny", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_no", "variantPoolId": "innkeeper_no" }] },
@@ -78,6 +80,7 @@
         { "on": {"intent": "ask_name", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_met", "variantPoolId": "innkeeper_met" }] },
         { "on": {"intent": "greet", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_meet", "variantPoolId": "innkeeper_meet" }] },
         { "on": {"intent": "ask_help", "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_meet_help", "variantPoolId": "innkeeper_meet_help" }] },
+        { "on": {"intent": "request_item", "negated": true, "communicated": true}, "to": "meeting", "actions": [{ "dialogueIntent": "innkeeper_refuse", "variantPoolId": "innkeeper_refuse" }] },
         { "on": {"intent": "request_item", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
         { "on": {"intent": "ask_availability", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_room", "hostEvent": "innkeeper.room", "variantPoolId": "innkeeper_room" }] },
         { "on": {"intent": "dont_know", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "innkeeper_meet_go", "variantPoolId": "innkeeper_meet_go" }] },
@@ -108,6 +111,7 @@
       "id": "given",
       "transitions": [
         { "on": {"intent": "confirm", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_night", "variantPoolId": "innkeeper_night" }] },
+        { "on": {"intent": "request_item", "negated": true, "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_refuse", "variantPoolId": "innkeeper_refuse" }] },
         { "on": {"intent": "request_item", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_night", "variantPoolId": "innkeeper_night" }] },
         { "on": {"intent": "ask_availability", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_night", "variantPoolId": "innkeeper_night" }] },
         { "on": {"intent": "ask_help", "communicated": true}, "to": "given", "actions": [{ "dialogueIntent": "innkeeper_help_given", "variantPoolId": "innkeeper_help_given" }] },

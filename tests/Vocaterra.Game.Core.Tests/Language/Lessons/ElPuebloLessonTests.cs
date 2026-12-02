@@ -236,6 +236,8 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("r2-seek", "necesitas monedas pero no tienes", "necesito means I need")]
+    [InlineData("r2-seek", "necesitas monedas pero no tengo", "necesito means I need")]
+    [InlineData("r2-seek", "necesito monedas pero no tienes", "necesito means I need")]
     [InlineData("r3-buy", "sí quieres comprar pan", "quiero means I want")]
     [InlineData("r9-going", "vas a la panadería del pueblo", "“voy”, not “vas”")]
     [InlineData("r10-plan", "vas a comprar pan", "voy a comprar")]
