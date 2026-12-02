@@ -1552,3 +1552,13 @@ this file. What is still open is collected in [open-items](../open-items.md).
   break between `no` and its verb makes `no` an answer (`No, tengo madera.` is not negated). A spoken transcript has no punctuation, so `no tengo madera` is negated, the usual reading
   without a pause. *Identity baseline:* re-recorded, 155 inputs, all negated lines. *Not read:* `nadie`, `nada`, `ni` (`no tengo ni pan ni agua` is one negated clause); a negation word
   with an adverb before the verb (`no siempre tengo pan`); a question is read like a statement (`¿no tienes pan?` is negated). *Seen, not changed:* `guide-open` reads `no gracias` as `thank`.
+- **M106, negation an agent can answer (2026-12-02, for game Z07b).** A transition's condition may name `negated` (matched against
+  `Verdict.Negated`; on a host-event transition it is a load problem; a `negated: true` transition after a plain one for the same intent
+  is the lint warning `reach.transition`). Two causes of the stall's readings, fixed at the source: at a prompt allowing `deny`, a negated
+  verb clause read `unknown` because deny's bare `no` rule tied the verb's rule on lemma count and the rules rung skips ties (now the rule
+  that fills more slots wins, in a negated line only); «no quiero pan» read `unknown` at `stall-need` because the verb-first `request_item`
+  grammars had no place for `no` (five now begin with `(no)?`). Gated (merge `2cebd849`): 15,888 passed, 9 skipped; timing 24; no flaky.
+  Spot-check (CLI): «no quiero pan» at `stall-need` and `baker-open` is `request_item {pan}`, negated; greetings, «me llamo Ana» and «no» at
+  `lesson-yesno` unchanged. **Until game Z07b adds `negated: true` transitions, an NPC acts on a negated request as on a plain one: at
+  `baker-open` «no quiero pan» gets «Toma tu pan. ¡Gracias!»** (before M106 it was `unknown`). Z07b must land before `feature/lessons` goes
+  to a pull request.
