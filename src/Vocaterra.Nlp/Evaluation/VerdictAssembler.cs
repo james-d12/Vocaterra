@@ -278,7 +278,10 @@ public static class VerdictAssembler
 
         // M75: a near miss names its word, the line's word that is one slip from the nearest answer phrase's, with the answer's word as the expected text.
         var unknown = inputs.Intent.Intent.IsUnknown;
+        // M108: a line the catalog understands as another intent (OffPromptIntent: «y tú» is ask_wellbeing, one pronoun from «y esto» at lesson-what) is correct and
+        // merely not this prompt's, so it is no near miss of an answer; a near miss is a line understood by no intent of the catalog, or by a rule that reads it as the answer.
         if ((unknown || inputs.Intent.Rung != IntentRung.Grammar)
+            && !(unknown && inputs.Intent.OffPromptIntent is not null)
             && inputs.NearMiss is { } nearMiss
             && ContainsOrdinal(inputs.KnownLexiconWords, nearMiss.Actual))
         {

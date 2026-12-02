@@ -61,6 +61,35 @@ public class OffPromptLineTests
         Assert.Null(verdict.OffPromptIntent);
     }
 
+    // M108 (PR #89's CI, fuzz seed chQrXCoqiBH1): «y tú» is one pronoun from the alias «y esto» of lesson-what, which made it a near miss with vocab.wrong over «tú»
+    // although the catalog reads it as ask_wellbeing. A line understood as another intent is correct and off the prompt, at every prompt that has an expected word.
+    [Theory]
+    [InlineData("y tú")]
+    [InlineData("y usted")]
+    [InlineData("mucho gusto")]
+    [InlineData("encantado")]
+    [InlineData("me llamo Ana")]
+    [InlineData("soy Ana")]
+    public void ACorrectIntroductionLineAtALessonPromptGetsNoWrongWord(string transcript)
+    {
+        foreach (var promptId in TestSupport.Bundle.Prompts.Keys.Where(static id => id.StartsWith("lesson-", StringComparison.Ordinal)))
+        {
+            var verdict = Evaluate(transcript, promptId).Verdict;
+
+            Assert.DoesNotContain(verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
+        }
+    }
+
+    [Fact]
+    public void YTuAtLessonWhatIsOffPromptWithNoError()
+    {
+        var verdict = Evaluate("y tú", "lesson-what").Verdict;
+
+        Assert.Empty(verdict.Errors);
+        Assert.Equal(1.0, verdict.Correctness);
+        Assert.Equal(new IntentId("ask_wellbeing"), verdict.OffPromptIntent);
+    }
+
     [Fact]
     public void ANearMissOfAnAnswerKeepsItsTag()
     {
