@@ -24,7 +24,8 @@ public class CatalogProofTests(ITestOutputHelper output)
         Answer Most(string canonical)
         {
             return Bundle.AnswerSets.Values.SelectMany(static set => set.Answers).Where(answer => answer.Canonical == canonical)
-                .GroupBy(static answer => answer.AnswerId + "|" + string.Join(",", answer.Aliases)).OrderByDescending(static group => group.Count()).First().First() with { Dialects = [] };
+                .GroupBy(static answer => answer.AnswerId + "|" + string.Join(",", answer.Aliases)).OrderByDescending(static group => group.Count()).First().First() with
+            { Dialects = [] };
         }
 
         return new SharedAnswerList("help-and-dont-know", [Most("ayuda"), Most("no sé")]);
