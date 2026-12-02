@@ -3501,3 +3501,21 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
   percent longer (1,027 s to 1,230 s). The growth was in classes the milestone did not touch (`ProceduralCurrentsTests` 253 s to 345 s,
   `OpenFallbackMeasurementTests` 231 s to 340 s), under a load average near 30, so it is load, not the change.
+- **CL05, the authoring library and read-only CLI (2026-12-02, D-game-41).** `tools/Vocaterra.Authoring` (the library: `Workspace`,
+  `IdIndex`, `NpcGraph`, `LessonScript`, `TalkSession`; references Vocaterra.Game.Core only, no package) and `tools/Vocaterra.Authoring.Cli`
+  (`check [--watch]`, `refs <id>`, `graph <npc>` in Mermaid or text, `talk <npc> [--script]` on `NpcService` with the `--transcript` seed
+  and time, `lesson <id>`), run by `scripts/content.sh author <command>`; `content/README.md` has a "Tools" section. One line outside the
+  tools: `InternalsVisibleTo Vocaterra.Authoring` in Vocaterra.Game.Core, so `Workspace` lists every validator problem rather than the
+  load's first throw. Known limits: `refs` matches exact ids, keys and locale-key segments, not prose; `manifest.json`, `provenance.json`,
+  `speech/` and the imported lexicon are not indexed; `talk` runs in an empty world (a purchase answers "you need more coins"). The
+  expected outputs (`tests/Vocaterra.Authoring.Tests/Expected/`, re-recorded with `VOCATERRA_RECORD_GOLDEN=1`) move with CL07, CL09 and
+  CL12. The gate's licence scan does not cover the new projects (no packages beyond the test ones). Gated (merge `8a9283a2`): 15,404
+  passed, 9 skipped; timing 24; no flaky.
+- **CL03 (core M106), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
+  dialogue, prompt or answer-set files directly and will break when CL08 shortens or splits them (`FontTests` lines 70 and 81,
+  `FourthNpcTests` 132 to 137, `WeatherAnswerBundleTests` 92, `GrammarStringsExtractorTests` 156); its brief must name them. Gated (merge
+  `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
+  `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
+  machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
+- **CL06, housekeeping (2026-12-02): stopped by the owner** before it reported. Its branch `CL06-housekeeping` holds the prose move, M107
+  (the optional effects file), one key style, and two fixes (provenance of the pipeline's effects copies, the save-v13 digest); not gated.

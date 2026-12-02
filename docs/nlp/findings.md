@@ -1548,3 +1548,19 @@ this file. What is still open is collected in [open-items](../open-items.md).
   optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
   `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
   tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
+- **M106, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+  unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
+  `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
+  `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
+  added to (own entries first), `"defaults": false` to opt out. Every `*.json` under `intents/`, `prompts/` and `dialogue/` is read in ordinal
+  path order; a duplicate id across files is refused naming both files; the catalogs are keyed by id, so file order reaches only the order
+  of reported problems. Converters `DialogueShorthand`, `AnswerSetShorthand` and `PromptShorthand` (`docs/nlp/api.md`). Proof
+  (`CatalogProofTests`): canonical equality after `Convert` and expansion, with nothing shared and with a shared «ayuda»/«no sé» list and
+  prompt defaults: 497 `lineId`, 413 `poolId`, 64 includes (128 answers written once), 294 dialect lists, and 86 `difficulty`, 83 `mode`, 86
+  `slotGrammarIds` and 100 intent entries saved; a split copy (3 dialogue, 2 prompt, 3 intent files) loads to the same catalogs. *Findings:*
+  (1) only 50 of 86 prompts end their intent list with `ask_help, dont_know`; the rest hold them mid-list, so CL08 drops the pair from all
+  of them only by reordering, which canonical equality counts. (2) An absent `variantPoolId` used to mean no pool; it now means the
+  intent's pool when one exists. One `HostTurnTests` fixture and two shorthand tests relied on the old meaning (fixed with an explicit
+  `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
+  name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
+  optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
