@@ -41,7 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
-| D-game-41 | One UI system and the survival HUD (the F series, `docs/game/ui-plan.md`) | decided (owner, 2026-12-02): centralise the UI (a surface registry, HUD regions, a theme, widgets, one hit-test path) and build the board's Normal HUD on it: rows of ten for armour, health, hunger and thirst, armour shown, a five-state thermometer as data; no Minimal mode for now | F01 to F09 |
+| D-game-42 | One UI system and the survival HUD (the F series, `docs/game/ui-plan.md`) | decided (owner, 2026-12-02): centralise the UI (a surface registry, HUD regions, a theme, widgets, one hit-test path) and build the board's Normal HUD on it: rows of ten for armour, health, hunger and thirst, armour shown, a five-state thermometer as data; no Minimal mode for now | F01 to F09 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1207,9 +1207,9 @@ owner chose **its own screen, its own key**.
    stream, like a craft, so a run stays deterministic; what does not fit is not given.
 4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
 
-## D-game-41: one UI system and the survival HUD (decided, 2026-12-02)
+## D-game-42: one UI system and the survival HUD (decided, 2026-12-02)
 
-*Numbered D-game-41 because `main` and every feature branch end at D-game-40 on 2026-12-02.*
+*Numbered D-game-42 because `feature/content-layers` holds D-game-41 (content in layers, the same day); this decision was first written as D-game-41 in commit `4142aa73` and renumbered before any merge. Its status table is section 4.21 of the game plan, since that branch has 4.20.*
 
 **The ask.** With the board `design/sources/ui-design-board-v1.png` ("Survival HUD: Normal and Minimal"): "Review this image that shows how
 the UI could be overhauled. I need you to review the current UI, and in a new git worktree from main, propose how to unify the API to a more

@@ -718,7 +718,7 @@ creative mode: a JEI-like screen to search for any item and get it (D-game-40).
 | --- | --- | --- | --- | --- | --- |
 | J01 | Craft anything: the cheat toggle (Gameplay, Cheats, after Break all; settings file); its own screen on G while the cheat is on, with a search box (Spanish noun, English word, item key; case and accents ignored), a grid of every catalogue item, a hover pane with the item's labels and its recipes (JEI); click gives one, Shift and click a full stack, free, through a simulation give command refused while the cheat is off; no word marked read; a launch flag and a scripted open for pictures; tests and screenshots at 800 x 600 and 1920 x 1080 | none | M/L | Sonnet 5.5, high | done 2026-12-01 (merge `0da6c286`, gated: 14,587 passed, 23 timing, no flaky test); a give raises `ItemGiven` and teaches nothing; Shift+G types a g |
 
-### 4.20 One UI system and the survival HUD (the F series; owner, 2026-12-02, D-game-41)
+### 4.21 One UI system and the survival HUD (the F series; owner, 2026-12-02, D-game-42)
 
 Branch `feature/ui-overhaul` (cut from `main` at `f2e4ad8a`; worktree `.claude/worktrees/ui-overhaul`), commit prefix `F<nn>:`. The owner
 asked to centralise the UI and gave a board for the survival HUD; the plan is [ui-plan](ui-plan.md), whose section 5 holds each milestone's
@@ -726,7 +726,7 @@ full scope.
 
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| F00 | The survey, the proposal, the owner's answers, D-game-41, the board as a design source | none | owner | Opus 5.5 (the session) | done 2026-12-02 |
+| F00 | The survey, the proposal, the owner's answers, D-game-42, the board as a design source | none | owner | Opus 5.5 (the session) | done 2026-12-02 |
 | F01 | `UiTheme`: surfaces, text roles, status colours, type ramp; the contrast test over every pair; the raw-colour allow-list test | none | M | Sonnet 5.5, medium | todo |
 | F02 | The surface registry: draw order, input order, pauses and visibility from one table; `LayerStack`, `ScreenStack`'s lists and the hand `PlayPause` block go | none | L | Sonnet 5.5, high | todo |
 | F03 | HUD regions: anchored boxes for every HUD part; the placement handshakes leave `FrameView` | F02 | L | Sonnet 5.5, high | todo |

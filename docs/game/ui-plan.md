@@ -4,9 +4,9 @@ The owner, 2026-12-02, with the board `design/sources/ui-design-board-v1.png` ("
 image that shows how the UI could be overhauled. I need you to review the current UI, and in a new git worktree from main, propose how
 to unify the API to a more centralised UI." Branch `feature/ui-overhaul` (cut from `main` at `f2e4ad8a`), worktree
 `.claude/worktrees/ui-overhaul`, commit prefix `F<nn>:`. **Status: decided** on 2026-12-02
-([D-game-41](decisions.md#d-game-41-one-ui-system-and-the-survival-hud-decided-2026-12-02)): both the centralisation and the HUD, the
+([D-game-42](decisions.md#d-game-42-one-ui-system-and-the-survival-hud-decided-2026-12-02)): both the centralisation and the HUD, the
 board's Normal HUD with armour shown, no Minimal mode for now; the owner's answers are in section 7, the statuses in
-[the game plan](implementation-plan.md) section 4.20. The series letter is **F** (front-end; A, D, F, O and P were the letters no
+[the game plan](implementation-plan.md) section 4.21. The series letter is **F** (front-end; A, D, F, O and P were the letters no
 milestone had used, and O reads as a zero).
 
 ## 1. The board
@@ -198,11 +198,11 @@ its bilingual warning line, so it does not reproduce another game's HUD.
 
 Sizes follow the owner's model rule (Haiku 5.5 small; Sonnet 5.5 medium effort for medium, high for large or design-heavy). Each milestone
 leaves the game looking as it did unless its row says otherwise, so a screenshot comparison catches a regression. The statuses are kept in
-[the game plan](implementation-plan.md) section 4.20.
+[the game plan](implementation-plan.md) section 4.21.
 
 | Id | Work | Depends on | Size |
 | --- | --- | --- | --- |
-| F00 | The owner's answers (section 7); D-game-41; the board committed as a design source. | none | owner (done 2026-12-02) |
+| F00 | The owner's answers (section 7); D-game-42; the board committed as a design source. | none | owner (done 2026-12-02) |
 | F01 | `UiTheme`: the surfaces, text roles, status colours and type ramp; the contrast test over every pair; the `new Color(` allow-list test at today's count. No layer changes yet. | none | M |
 | F02 | The surface registry: `UiSurface`, `UiBand`, `UiRegistry`; `LayerStack`, the two `ScreenStack` lists and the hand `PlayPause` block replaced; the visibility guards that name other screens become `HiddenUnder`. Tests: every screen registered, ids unique, pause bits owned once, draw and input order pinned against today's. | none | L |
 | F03 | HUD regions: one HUD layout owns the anchors; the needs block, the breath meter, the tips, the objective, toasts, the plot line and the prompts claim boxes; the placement handshakes leave `FrameView`. Overlap test at the smallest canvas. | F02 | L |
