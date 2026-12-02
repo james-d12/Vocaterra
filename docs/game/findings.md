@@ -3531,3 +3531,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
   (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
   (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
+- **CL10 (core M108), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
+  seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
+  overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
+  `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.

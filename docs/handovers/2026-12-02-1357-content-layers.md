@@ -1,12 +1,15 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 19:25 UTC, after the CL04 gate.
-- **Running:** CL10 (M108) on `CL10-bundle-source`, worktree `.claude/worktrees/cl10`: its agent reported, verified; it is now merging
-  CL04 and teaching `content/schema/core/prompts.schema.json` the prompt overlay form (`"overlay": true`), then a full run. Then gate it.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 19:51 UTC, after the CL10 gate.
+- **Running:** nothing.
+- **What can run next without the Z series:** CL11 (the game reads through the bundle source: content root, game layer, course,
+  locale; the Spanish pack's seed path), which needs CL01 and CL10, both done. Everything after it moves or rewrites content and waits
+  for the Z series in `main` (CL07 to CL09, CL12 to CL14, CL19, CL20).
 - **CL06 was stopped by the owner** before it reported. Its branch `CL06-housekeeping` (worktree `.claude/worktrees/cl06`, clean) holds
   six commits: the prose move, M107, one key style, a merge of `feature/content-layers`, and two fixes. It is not gated. Ask the owner
   whether to gate it as it is, finish it, or drop it; do not relaunch it unasked.
-- **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`).
+- **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
+  (`028955aa`).
 
 ## Where things stand
 
@@ -60,7 +63,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 19:25 UTC, after the CL04 gat
 
 ## Next steps
 
-1. **Gate CL10** after its follow-up; **the owner's word on CL06** (see the top). After CL10, CL11 (the game reads through the
+1. **CL11 next** (see the top); **the owner's word on CL06** (see the top). After CL10, CL11 (the game reads through the
    source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
