@@ -50,6 +50,7 @@ internal static class LintReachability
         foreach (var machine in bundle.Agents.Values)
         {
             ReportUnreachableStates(context, machine);
+            ReportShadowedNegated(context, machine);
         }
 
         ReportPools(context, agents, none);
@@ -105,6 +106,42 @@ internal static class LintReachability
                 $"{ContentPaths.AgentFolder}{definition.AgentId}.json",
                 [definition.AgentId, state.Id],
                 $"state '{state.Id}' of agent '{definition.AgentId}' cannot be reached from the initial state '{definition.InitialState}'.");
+        }
+    }
+
+    // M106: a `negated: true` transition after a plain one (same intent or any intent, no other predicate) never fires: the plain one takes the line first.
+    private static void ReportShadowedNegated(LintContext context, AgentStateMachine machine)
+    {
+        foreach (var state in machine.Definition.States)
+        {
+            var transitions = state.Transitions.Where(static transition => transition.OnHostEvent is null).ToList();
+            for (var i = 0; i < transitions.Count; i++)
+            {
+                var later = transitions[i].On;
+                if (later.Negated != true)
+                {
+                    continue;
+                }
+
+                for (var j = 0; j < i; j++)
+                {
+                    var earlier = transitions[j].On;
+                    if (earlier.Negated is null
+                        && earlier.AnyErrorTag is null
+                        && earlier.NoErrorTag is null
+                        && (earlier.Intent is null || earlier.Intent == later.Intent)
+                        && (earlier.Communicated is null || earlier.Communicated == later.Communicated))
+                    {
+                        context.Add(
+                            LintSeverity.Warning,
+                            "reach.transition",
+                            $"{ContentPaths.AgentFolder}{machine.AgentId}.json",
+                            [machine.AgentId, state.Id],
+                            $"state '{state.Id}' of agent '{machine.AgentId}': the negated transition for '{later.Intent ?? "any intent"}' comes after a plain one for it and is never taken.");
+                        break;
+                    }
+                }
+            }
         }
     }
 
