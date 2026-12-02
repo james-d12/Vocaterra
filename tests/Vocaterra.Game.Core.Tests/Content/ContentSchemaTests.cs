@@ -16,7 +16,7 @@ namespace Vocaterra.Game.Core.Tests.Content;
 public sealed class ContentSchemaTests
 {
     // The folders whose JSON files are the game's own content (the core's files of content/game-v1 keep their own formats and carry no $schema).
-    private static readonly string[] GameFolders = [Path.Combine("content", "game-v1", "game"), Path.Combine("content", "locale")];
+    private static readonly string[] GameFolders = [Repo.Bundle(Vocaterra.Game.Core.Content.GameFiles.HostFolder), Repo.Locale()];
 
     public static TheoryData<string> GameFiles()
     {
@@ -244,11 +244,10 @@ public sealed class ContentSchemaTests
     // Schemas written before the files that use them: procedure.schema.json is the shape of game/procedures/<id>.json, which W10 adds (W05 has none).
     private static readonly HashSet<string> Pending = new(StringComparer.Ordinal) { "procedure.schema.json" };
 
-    private static string SchemaFolder => Repo.Path("content", "schema") + Path.DirectorySeparatorChar;
+    private static string SchemaFolder => Repo.Schema() + Path.DirectorySeparatorChar;
 
     private static IEnumerable<string> EnumerateGameFiles() =>
         GameFolders
-            .Select(folder => Repo.Path(folder))
             .Where(Directory.Exists)
             .SelectMany(static folder => Directory.EnumerateFiles(folder, "*.json", SearchOption.AllDirectories))
             .Where(static file => !string.Equals(Path.GetFileName(file), "manifest.json", StringComparison.Ordinal))

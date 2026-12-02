@@ -33,8 +33,6 @@ public sealed record StationDefinition(string Id, string Prop, string Npc, IRead
 /// </summary>
 public sealed class StationBook
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/stations.json";
 
     /// <summary>The schema version of the file.</summary>
     public const int SchemaVersion = 1;
@@ -57,7 +55,7 @@ public sealed class StationBook
     public static StationBook Load(ContentBundle bundle)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        return Parse(GameData.HostText(bundle, RelativePath));
+        return Parse(GameData.HostText(bundle, GameFiles.Stations));
     }
 
     /// <summary>Builds the book from the file's text.</summary>
@@ -72,7 +70,7 @@ public sealed class StationBook
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Stations} must have schemaVersion {SchemaVersion}.");
             }
 
             var stations = new List<StationDefinition>();
@@ -82,7 +80,7 @@ public sealed class StationBook
                 var id = element.GetProperty("id").GetString()!;
                 if (!ids.Add(id))
                 {
-                    throw new InvalidDataException($"{RelativePath}: the station '{id}' is listed twice.");
+                    throw new InvalidDataException($"{GameFiles.Stations}: the station '{id}' is listed twice.");
                 }
 
                 var fixtures = element.GetProperty("fixtures").EnumerateArray().Select(static f => new StationFixture(
@@ -91,7 +89,7 @@ public sealed class StationBook
                 var repeated = fixtures.GroupBy(static f => f.Noun, StringComparer.Ordinal).FirstOrDefault(static g => g.Count() > 1);
                 if (repeated is not null)
                 {
-                    throw new InvalidDataException(string.Create(CultureInfo.InvariantCulture, $"{RelativePath}: the station '{id}' has the fixture '{repeated.Key}' twice."));
+                    throw new InvalidDataException(string.Create(CultureInfo.InvariantCulture, $"{GameFiles.Stations}: the station '{id}' has the fixture '{repeated.Key}' twice."));
                 }
 
                 stations.Add(new StationDefinition(id, element.GetProperty("prop").GetString()!, element.GetProperty("npc").GetString()!, fixtures));
@@ -101,7 +99,7 @@ public sealed class StationBook
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Stations} is malformed: {ex.Message}", ex);
         }
     }
 }

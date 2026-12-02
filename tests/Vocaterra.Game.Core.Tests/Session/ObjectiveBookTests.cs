@@ -18,7 +18,7 @@ public sealed class ObjectiveBookTests
 {
     private static ObjectiveBook Book => TestGame.Data.Objectives;
 
-    private static string ObjectiveFile(string id) => File.ReadAllText(Repo.Path("content", "game-v1", "game", "objectives", id + ".json"));
+    private static string ObjectiveFile(string id) => File.ReadAllText(Repo.Bundle(GameFiles.ObjectivesFolder, id + ".json"));
 
     [Fact]
     public void TheShippedSessionIsTheOneTheCodeHeld()

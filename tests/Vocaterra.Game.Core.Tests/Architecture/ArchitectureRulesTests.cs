@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Architecture;
 
@@ -154,16 +155,5 @@ public sealed class ArchitectureRulesTests
 
     /// <summary>The repository root (it holds <c>Directory.Packages.props</c>): the first ancestor of the test
     /// output that holds <c>content/game-v1</c>.</summary>
-    private static string GameRoot()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "content", "game-v1", "manifest.json")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new DirectoryNotFoundException("content/game-v1 was not found above the test output folder.");
-    }
+    private static string GameRoot() => Repo.Root;
 }

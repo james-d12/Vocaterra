@@ -197,7 +197,7 @@ public sealed class NeedsHudTests
 
     private static Vocaterra.Game.Core.Language.Words.GameWords GameWordsFor(GameData data, Dictionary<string, string> lines)
     {
-        var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(Repo.Root, "content", "game-v1", "game", "words.json")))!.AsObject();
+        var json = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Repo.Bundle(GameFiles.Words)))!.AsObject();
         var hud = new System.Text.Json.Nodes.JsonObject();
         foreach (var (key, value) in lines)
         {

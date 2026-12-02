@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Words;
 
 namespace Vocaterra.Game.Core.Tests.TestSupport;
@@ -14,7 +15,7 @@ internal static class WordsFile
     /// <param name="valueJson">The new value, as JSON.</param>
     public static GameWords With(string key, string valueJson)
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "words.json"));
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.Words));
         var pattern = "\"" + Regex.Escape(key) + "\": (\\[[^\\]]*\\]|\\{[^}]*\\})";
         var replaced = Regex.Replace(json, pattern, "\"" + key + "\": " + valueJson.Replace("$", "$$", StringComparison.Ordinal));
         if (replaced == json)

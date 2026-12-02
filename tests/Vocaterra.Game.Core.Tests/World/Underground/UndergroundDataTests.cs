@@ -67,7 +67,7 @@ public sealed class UndergroundDataTests
     [Fact]
     public void Given_TheFileText_When_ItIsParsedAgain_Then_ItEqualsTheLoadedOne()
     {
-        var text = File.ReadAllText(Repo.Path("content", "game-v1", "game", "underground.json"));
+        var text = File.ReadAllText(Repo.Bundle(GameFiles.Underground));
 
         var parsed = UndergroundData.Parse(text);
 

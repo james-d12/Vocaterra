@@ -53,19 +53,17 @@ public static class GrammarStringsExtractor
         ArgumentNullException.ThrowIfNull(data);
         ArgumentException.ThrowIfNullOrEmpty(bundleDirectory);
         var bundle = data.Bundle;
-        var contentDirectory = Directory.GetParent(Path.GetFullPath(bundleDirectory))?.FullName
-            ?? throw new InvalidOperationException($"{bundleDirectory} has no parent folder for the content sheets.");
 
         var lines = new List<GrammarStringLine>();
         AddDialogue(lines, bundle);
         AddPrompts(lines, bundle);
         AddAnswerSets(lines, bundle);
         AddIntents(lines, bundle);
-        AddPhraseSheet(lines, Path.Combine(contentDirectory, "PHRASES.md"));
+        AddPhraseSheet(lines, GameContentPaths.PhrasesPath(bundleDirectory));
         AddChecks(lines, data);
         AddWords(lines, data);
         AddNpcs(lines, data);
-        AddSpeechIndex(lines, Path.Combine(contentDirectory, "speech-index.json"));
+        AddSpeechIndex(lines, GameContentPaths.SpeechIndexPath(bundleDirectory));
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var line in lines)

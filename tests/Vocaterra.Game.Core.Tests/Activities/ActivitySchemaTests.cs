@@ -9,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Activities;
 /// </summary>
 public sealed class ActivitySchemaTests
 {
-    private static string Schema(string name) => Path.Combine(Repo.Path("content", "schema"), name);
+    private static string Schema(string name) => Path.Combine(Repo.Schema(), name);
 
     // The design's pan example with its items as the game names them: flour is not one yet (W12), so the test's pan uses wood for it.
     private const string Pan = """

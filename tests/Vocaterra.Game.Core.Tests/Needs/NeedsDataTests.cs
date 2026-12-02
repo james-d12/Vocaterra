@@ -134,7 +134,7 @@ public sealed class NeedsDataTests
     [Fact]
     public void TheLoaderRefusesAFileWithoutSleepPlaces()
     {
-        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, NeedsData.RelativePath))!.AsObject();
+        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Needs))!.AsObject();
         _ = json.Remove("sleepPlaces");
 
         Assert.Throws<InvalidDataException>(() => NeedsData.Parse(json.ToJsonString()));

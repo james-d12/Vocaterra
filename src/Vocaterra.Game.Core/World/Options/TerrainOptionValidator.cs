@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.World.Biomes;
 
 namespace Vocaterra.Game.Core.World.Options;
@@ -13,7 +14,7 @@ namespace Vocaterra.Game.Core.World.Options;
 /// </summary>
 internal static partial class TerrainOptionValidator
 {
-    private const string File = TerrainOptionData.RelativePath;
+    private const string File = GameFiles.WorldOptions;
     private const int MostStops = 64;
 
     /// <summary>Every problem of the rows, in a fixed order; empty when they hold together.</summary>

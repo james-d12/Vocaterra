@@ -8,7 +8,7 @@ namespace Vocaterra.WorldPreview.Tests;
 
 public sealed class BundleFixture
 {
-    public BundleFixture() => Data = Cli.Load(Repo.Path("content", "game-v1"));
+    public BundleFixture() => Data = Cli.Load(Repo.Bundle());
 
     public GameData Data { get; }
 }

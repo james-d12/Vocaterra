@@ -18,12 +18,12 @@ public sealed class NpcRosterTests
 {
     private static NpcRoster Npcs => TestGame.Data.Npcs;
 
-    private static string NpcFile(string id) => File.ReadAllText(Repo.Path("content", "game-v1", "game", "npcs", id + ".json"));
+    private static string NpcFile(string id) => File.ReadAllText(Repo.Bundle(GameFiles.NpcsFolder, id + ".json"));
 
     // The shipped host-event table with one entry's field set to another value.
     private static string HostEvents(Action<JsonArray>? change = null)
     {
-        var root = JsonNode.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "host-events.json")))!;
+        var root = JsonNode.Parse(File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
         change?.Invoke(root["events"]!.AsArray());
         return root.ToJsonString();
     }

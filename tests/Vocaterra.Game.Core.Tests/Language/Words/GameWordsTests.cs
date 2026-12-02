@@ -53,7 +53,7 @@ public sealed class GameWordsTests
     [Fact]
     public void AFileThatLacksAWordIsRefused()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "words.json"));
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.Words));
 
         Assert.Throws<InvalidDataException>(() => GameWords.Parse(json.Replace("\"blockUnit\": \"bloque\",", string.Empty, StringComparison.Ordinal)));
         Assert.Throws<InvalidDataException>(() => GameWords.Parse(System.Text.RegularExpressions.Regex.Replace(json, "\"timeWords\": \\[[^\\]]*\\]", "\"timeWords\": []")));
@@ -88,7 +88,7 @@ public sealed class GameWordsTests
     [Fact]
     public void ALabelIsAWordAndAPropNeedsANameForOne()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.Scene));
 
         Assert.Throws<SceneLayoutException>(() => SceneLayout.Parse(json.Replace("\"label\": \"lago\"", "\"label\": \" \"", StringComparison.Ordinal)));
         Assert.Throws<SceneLayoutException>(() => SceneLayout.Parse(json.Replace("\"name\": \"bridge\", \"label\"", "\"label\"", StringComparison.Ordinal)));
@@ -98,7 +98,7 @@ public sealed class GameWordsTests
     public void ARiverThatIsNoCatalogueNounIsAProblem()
     {
         // The key words are the NPC files' since V01 (NpcRosterTests checks them).
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "words.json"))
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.Words))
             .Replace("\"river\": \"río\"", "\"river\": \"mar\"", StringComparison.Ordinal);
         var problems = GameDataValidator.Validate(TestGame.Data.WithWords(GameWords.Parse(json)));
 

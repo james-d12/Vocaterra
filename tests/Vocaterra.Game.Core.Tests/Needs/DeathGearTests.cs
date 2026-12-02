@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Gear;
 using Vocaterra.Game.Core.Needs;
@@ -106,7 +107,7 @@ public sealed class DeathGearTests
         var unknown = TestGame.Data.Needs.Death with { KeepInBag = "everything" };
 
         _ = Assert.Throws<InvalidOperationException>(() => unknown.Keeps(GearItems.Catalogue.Get(ItemId.Wood)));
-        var text = File.ReadAllText(Repo.Path("content", "game-v1", "game", "needs.json")).Replace("\"keepInBag\": \"stacksOfOne\"", "\"keepInBag\": \"everything\"", StringComparison.Ordinal);
+        var text = File.ReadAllText(Repo.Bundle(GameFiles.Needs)).Replace("\"keepInBag\": \"stacksOfOne\"", "\"keepInBag\": \"everything\"", StringComparison.Ordinal);
         var error = Assert.Throws<InvalidDataException>(() => NeedsData.Parse(text));
         Assert.Contains("keepInBag", error.Message, StringComparison.Ordinal);
         Assert.Contains("everything", error.Message, StringComparison.Ordinal);

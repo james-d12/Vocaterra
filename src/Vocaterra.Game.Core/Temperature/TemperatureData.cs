@@ -15,8 +15,6 @@ namespace Vocaterra.Game.Core.Temperature;
 /// <param name="Bands">The bands, warmest first, each with a lower bound below the one before.</param>
 public sealed record TemperatureData(IReadOnlyList<TemperatureTermSpec> Terms, TemperatureEnvironment Environment, TemperatureLag Lag, IReadOnlyList<TemperatureBand> Bands)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/temperature.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 2;
@@ -44,7 +42,7 @@ public sealed record TemperatureData(IReadOnlyList<TemperatureTermSpec> Terms, T
 
     /// <summary>Loads <c>game/temperature.json</c> from a bundle.</summary>
     /// <param name="bundle">The bundle.</param>
-    public static TemperatureData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static TemperatureData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Temperature));
 
     /// <summary>Parses the file's text.</summary>
     /// <param name="json">The file's text.</param>
@@ -58,7 +56,7 @@ public sealed record TemperatureData(IReadOnlyList<TemperatureTermSpec> Terms, T
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Temperature} must have schemaVersion {SchemaVersion}.");
             }
 
             var terms = root.GetProperty("terms").EnumerateArray().Select(static row => new TemperatureTermSpec(row.GetProperty("id").GetString() ?? string.Empty, row.Clone())).ToList();
@@ -77,7 +75,7 @@ public sealed record TemperatureData(IReadOnlyList<TemperatureTermSpec> Terms, T
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Temperature} is malformed: {ex.Message}", ex);
         }
     }
 

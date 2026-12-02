@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Session;
@@ -191,12 +192,12 @@ public sealed class LessonBookTests
     {
         var bundle = TestGame.Bundle;
 
-        Assert.True(bundle.TryReadHostFile(LessonBook.RelativePath, out _));
-        Assert.Contains(LessonBook.RelativePath, bundle.HostFilePaths);
+        Assert.True(bundle.TryReadHostFile(GameFiles.Lessons, out _));
+        Assert.Contains(GameFiles.Lessons, bundle.HostFilePaths);
         Assert.DoesNotContain("game/english.json", bundle.HostFilePaths); // the support language left the bundle (C03)
         var provenance = File.ReadAllText(Path.Combine(GameBundle.ResolveDirectory(), "provenance.json"));
         Assert.Contains("\"path\": \"game/lessons.json\", \"generatedBy\": \"hand-authored\"", provenance, StringComparison.Ordinal);
-        Assert.DoesNotContain("english", File.ReadAllText(Repo.Path("content", "game-v1", "game", "lessons.json")).Split('"').Where(static token => token is "english" or "title" or "translation" or "help" or "retry"));
+        Assert.DoesNotContain("english", File.ReadAllText(Repo.Bundle(GameFiles.Lessons)).Split('"').Where(static token => token is "english" or "title" or "translation" or "help" or "retry"));
         Assert.Equal("Welcome: first words with Luna", TestGame.Locale.Text(LessonBook.LessonId("first-words", "title")));
     }
 }

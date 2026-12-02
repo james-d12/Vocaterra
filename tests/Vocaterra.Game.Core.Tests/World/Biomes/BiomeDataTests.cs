@@ -159,7 +159,7 @@ public sealed class BiomeDataTests
     [Fact]
     public void Given_TheSchema_When_ItsAmbientBedsAreRead_Then_TheyAreTheBedsABiomeMayName()
     {
-        using var schema = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Repo.Path("content", "schema", "biomes.schema.json")));
+        using var schema = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Repo.Schema("biomes.schema.json")));
         var names = schema.RootElement.GetProperty("properties").GetProperty("biomes").GetProperty("items").GetProperty("properties").GetProperty("ambient").GetProperty("propertyNames").GetProperty("enum").EnumerateArray().Select(static e => e.GetString()).ToList();
 
         Assert.Equal(Vocaterra.Game.Core.Sound.AmbientBeds.ByPlace.Order(StringComparer.Ordinal), names.Order(StringComparer.Ordinal));

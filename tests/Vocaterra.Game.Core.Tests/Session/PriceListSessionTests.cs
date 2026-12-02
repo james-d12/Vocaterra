@@ -18,7 +18,7 @@ public sealed class PriceListSessionTests
 {
     private static GameData Listed()
     {
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Data.Bundle, HostEventTable.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Data.Bundle, GameFiles.HostEvents))!;
         foreach (var entry in root["events"]!.AsArray())
         {
             switch (entry!["event"]!.GetValue<string>())

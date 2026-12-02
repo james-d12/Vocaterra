@@ -129,7 +129,7 @@ public sealed class LessonLevelTests
     // The shipped sheet with one more variant on a row.
     private static PhraseSheet SheetWithVariant(string phrase, string variant)
     {
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!;
         root["phrases"]!.AsArray().Single(row => row!["id"]!.GetValue<string>() == phrase)!["variants"]!.AsArray().Add(variant);
         return PhraseSheet.Parse(root.ToJsonString(), TestGame.Locale);
     }

@@ -241,16 +241,13 @@ public sealed record WorldGenData(VerticalRange Vertical, ClimateData Climate, H
     /// <summary>The blend's numbers: the file's <c>regionBlend</c> section, or <see cref="Regions.RegionBlendData.Default"/>.</summary>
     public RegionBlendData Blend => RegionBlend ?? RegionBlendData.Default;
 
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/world.json";
-
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
 
     /// <summary>Reads the world's numbers from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static WorldGenData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static WorldGenData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.World));
 
     /// <summary>Builds the world's numbers from the file's text. The shape is checked here; the values are <see cref="WorldGenValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/world.json</c>.</param>
@@ -264,7 +261,7 @@ public sealed record WorldGenData(VerticalRange Vertical, ClimateData Climate, H
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.World} must have schemaVersion {SchemaVersion}.");
             }
 
             var vertical = root.GetProperty("vertical");
@@ -291,7 +288,7 @@ public sealed record WorldGenData(VerticalRange Vertical, ClimateData Climate, H
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.World} is malformed: {ex.Message}", ex);
         }
     }
 

@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-using Vocaterra.Game.Core.World.Biomes;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.World.Generation;
 using Vocaterra.Nlp.Content;
 
@@ -19,7 +19,7 @@ public sealed record WorldStateHeader(ulong Seed, byte[] TemplateDigest, int Gen
     public const int DigestLength = 32;
 
     /// <summary>The bundle's world-generation files, in hashing order. A file the bundle does not have is left out (<c>underground.json</c> arrives with the caves).</summary>
-    public static readonly IReadOnlyList<string> GenerationFiles = [WorldGenData.RelativePath, BiomeData.RelativePath, "game/underground.json"];
+    public static readonly IReadOnlyList<string> GenerationFiles = [GameFiles.World, GameFiles.Biomes, GameFiles.Underground];
 
     /// <summary>
     /// The text of <c>game/biomes.json</c> as the generation sees it (B14): without the <c>ambient</c> property of each row, which only the sound reads, so a change of a bed's weight does not move the world's digest
@@ -108,7 +108,7 @@ public sealed record WorldStateHeader(ulong Seed, byte[] TemplateDigest, int Gen
 
             hash.AppendData(System.Text.Encoding.UTF8.GetBytes(path));
             hash.AppendData([0]);
-            hash.AppendData(path == BiomeData.RelativePath ? WithoutPresentation(bytes.Span) : bytes.Span);
+            hash.AppendData(path == GameFiles.Biomes ? WithoutPresentation(bytes.Span) : bytes.Span);
             hash.AppendData([0]);
         }
 

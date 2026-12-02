@@ -27,7 +27,7 @@ public sealed class WeatherAnswerBundleTests
         var turn = npcs.Say("baker", "¿qué tiempo hace?", new GuideScene(new GuideCell(0, 0, 0), WeatherKey: "mist"), new StoredTimestamp(GuideSession.DefaultStartedAt + 5), "hash");
 
         Assert.Equal(["Hay niebla."], turn.Replies);
-        Assert.DoesNotContain(GameDataValidator.Validate(Complete.Value), static p => p.StartsWith("game/npcs/baker.json", StringComparison.Ordinal) || p.StartsWith("game/weather.json", StringComparison.Ordinal)); // the other six NPCs have no pool for mist: the rule names them
+        Assert.DoesNotContain(GameDataValidator.Validate(Complete.Value), static p => p.StartsWith("game/npcs/baker.json", StringComparison.Ordinal) || p.StartsWith(GameFiles.Weather, StringComparison.Ordinal)); // the other six NPCs have no pool for mist: the rule names them
     }
 
     [Fact]
@@ -64,7 +64,7 @@ public sealed class WeatherAnswerBundleTests
                 }
             }
 
-            Edit(copy, "game/weather.json", root =>
+            Edit(copy, GameFiles.Weather, root =>
             {
                 var kinds = root["kinds"]!.AsArray();
                 var mist = new JsonObject
