@@ -15,14 +15,23 @@ public static class ContentPaths
     /// <summary>Folder of lexicon files (every <c>*.json</c> file is merged into one lexicon).</summary>
     public const string LexiconFolder = "lexicon/";
 
-    /// <summary>Folder of answer sets (one <c>&lt;answerSetId&gt;.json</c> per set).</summary>
+    /// <summary>Folder of answer sets (one <c>&lt;answerSetId&gt;.json</c> per set; the folder <see cref="SharedAnswerFolder"/> below it holds lists, not sets).</summary>
     public const string AnswerSetFolder = "answer-sets/";
 
-    /// <summary>The intent catalog.</summary>
+    /// <summary>Folder of shared answer lists (one <c>&lt;listId&gt;.json</c> per list, CL03): answers that answer sets include by name (see <see cref="AnswerSetShorthand"/>).</summary>
+    public const string SharedAnswerFolder = "answer-sets/shared/";
+
+    /// <summary>The intent catalog (the usual single file; see <see cref="IntentFolder"/>).</summary>
     public const string Intents = "intents/intents.json";
 
-    /// <summary>The prompt list.</summary>
+    /// <summary>Folder of intent files (CL03): every <c>*.json</c> below it is read, in ordinal path order, and the intents of all of them are one catalog.</summary>
+    public const string IntentFolder = "intents/";
+
+    /// <summary>The prompt list (the usual single file; see <see cref="PromptFolder"/>).</summary>
     public const string Prompts = "prompts/prompts.json";
+
+    /// <summary>Folder of prompt files (CL03): every <c>*.json</c> below it is read, in ordinal path order, and the prompts of all of them are one list.</summary>
+    public const string PromptFolder = "prompts/";
 
     /// <summary>Folder of agent definitions (one <c>&lt;agentId&gt;.json</c> per agent).</summary>
     public const string AgentFolder = "agents/";
@@ -33,8 +42,11 @@ public static class ContentPaths
     /// </summary>
     public const string BehaviourFolder = "behaviours/";
 
-    /// <summary>The dialogue catalog.</summary>
+    /// <summary>The dialogue catalog (the usual single file; see <see cref="DialogueFolder"/>).</summary>
     public const string Dialogue = "dialogue/dialogue.json";
+
+    /// <summary>Folder of dialogue files (CL03): every <c>*.json</c> below it is read, in ordinal path order, and the pools of all of them are one catalog.</summary>
+    public const string DialogueFolder = "dialogue/";
 
     /// <summary>The feedback policy.</summary>
     public const string FeedbackPolicy = "feedback/feedback-policy.json";
@@ -54,7 +66,10 @@ public static class ContentPaths
     /// </summary>
     internal static bool IsLoaderOwned(string path)
     {
-        return path is Provenance or Attribution or Intents or Prompts or Dialogue or FeedbackPolicy or EvaluationConfig or Effects
+        return path is Provenance or Attribution or FeedbackPolicy or EvaluationConfig or Effects
+            || (path.StartsWith(IntentFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            || (path.StartsWith(PromptFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            || (path.StartsWith(DialogueFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(LexiconFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(AnswerSetFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(AgentFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))

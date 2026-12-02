@@ -27,7 +27,7 @@ namespace Vocaterra.Nlp.Content;
 /// has a <c>not_understood</c> pool; every dialogue template renders against a sample slot map (see <c>SampleSlots</c>) using the
 /// bundle's own lexicon; provenance covers every file, a language-model draft is approved by a person, and a model output (host-owned only) names its model.
 /// </remarks>
-public static class ContentLoader
+public static partial class ContentLoader
 {
     /// <summary>Loads and validates the bundle in the directory; throws <see cref="ContentValidationException"/> listing every problem.</summary>
     public static ContentBundle Load(string bundleDir, ContentLoadOptions? options = null)
@@ -207,16 +207,16 @@ public static class ContentLoader
         var parts = new LoadedParts
         {
             Provenance = ParseRequired(files, ContentPaths.Provenance, ContentProvenance.FromJson, problems),
-            Intents = ParseRequired(files, ContentPaths.Intents, json => IntentCatalog.Load(json, language.Folding), problems),
-            Dialogue = ParseRequired(files, ContentPaths.Dialogue, DialogueCatalog.FromJson, problems),
+            Intents = ParseIntentFiles(files, language, problems),
+            Dialogue = ParseDialogueFiles(files, problems),
             FeedbackPolicy = ParseRequired(files, ContentPaths.FeedbackPolicy, FeedbackPolicy.FromJson, problems),
             EvaluationConfig = ParseRequired(files, ContentPaths.EvaluationConfig, ParseEvaluationConfig, problems),
             Effects = ParseRequired(files, ContentPaths.Effects, EffectTable.FromJson, problems),
         };
 
         parts.Lexicon = ParseLexicon(files, parts, options, language, problems);
-        parts.Prompts = ParseRequired(files, ContentPaths.Prompts, ParsePrompts, problems) ?? LoadedParts.EmptyMap<PromptSpec>();
-        parts.AnswerSets = ParseFolder(files, ContentPaths.AnswerSetFolder, ".json", AnswerSet.FromJson, static set => set.AnswerSetId, "answerSetId", problems);
+        parts.Prompts = ParsePromptFiles(files, problems);
+        parts.AnswerSets = ParseAnswerSets(files, problems);
         var modules = ParseFolder(files, ContentPaths.BehaviourFolder, ".json", BehaviourModule.FromJson, static module => module.ModuleId, "moduleId", problems);
         problems.AddRange(AgentShorthand.CheckModules(modules));
         parts.Agents = ParseFolder(
@@ -362,30 +362,6 @@ public static class ContentLoader
         }
 
         return lemmas.Count;
-    }
-
-    private static ImmutableSortedDictionary<string, PromptSpec> ParsePrompts(string json)
-    {
-        var list = CanonicalJson.Deserialize<List<PromptSpec>>(json);
-        var builder = ImmutableSortedDictionary.CreateBuilder<string, PromptSpec>(StringComparer.Ordinal);
-        foreach (var prompt in list)
-        {
-            if ((object?)prompt is null
-                || string.IsNullOrWhiteSpace(prompt.PromptId)
-                || (object?)prompt.AnswerSetId is null
-                || (object?)prompt.AllowedIntentIds is null
-                || (object?)prompt.SlotGrammarIds is null)
-            {
-                throw new JsonException("Every prompt needs promptId, answerSetId, allowedIntentIds and slotGrammarIds.");
-            }
-
-            if (!builder.TryAdd(prompt.PromptId, prompt))
-            {
-                throw new JsonException($"Duplicate promptId '{prompt.PromptId}'.");
-            }
-        }
-
-        return builder.ToImmutable();
     }
 
     private static EvaluationConfig ParseEvaluationConfig(string json)

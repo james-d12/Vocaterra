@@ -201,7 +201,7 @@ public class AgentShorthandTests
     [Fact]
     public void ABarePoolIdIsAnActionWithThatDialogueIntentAndPool()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ "baker_hello", { "dialogueIntent": "baker_bye", "hostEvent": "wave" } ] } ], "fallback": { "to": "idle", "actions": [ "not_understood" ] } }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ "baker_hello", { "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": null } ] } ], "fallback": { "to": "idle", "actions": [ "not_understood" ] } }""");
 
         var state = Expand(agent).States[0];
 
@@ -214,7 +214,7 @@ public class AgentShorthandTests
     [Fact]
     public void VariantPoolsAreDerivedFromTheDialogueInOrdinalOrder()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ "baker_thank", "baker_bye", "baker_thank", { "dialogueIntent": "odd" } ] } ], "fallback": { "actions": [ "not_understood" ] } }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ "baker_thank", "baker_bye", "baker_thank", { "dialogueIntent": "odd", "variantPoolId": null } ] } ], "fallback": { "actions": [ "not_understood" ] } }""");
 
         var definition = Expand(agent);
 
@@ -356,5 +356,49 @@ public class AgentShorthandTests
         var agent = Agent("""{ "id": "idle", "transitions": [ { "include": "thanks" } ] }""");
 
         Assert.Equal(Canon(Expand(agent, Modules(Thanks))), Canon(Expand(agent, Modules(Thanks))));
+    }
+
+    // ---- CL03 (M106): the action default
+
+    private static string OneAction(string action)
+    {
+        return Agent($$"""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ {{action}} ] } ] }""");
+    }
+
+    [Fact]
+    public void AnActionThatLeavesOutVariantPoolIdGetsItsDialogueIntent_WhenTheDialogueHasAPoolOfThatId()
+    {
+        var definition = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "hostEvent": "wave" }"""));
+
+        Assert.Equal(new AgentActionDefinition("baker_bye", "wave", "baker_bye"), definition.States[0].Transitions.Single().Actions.Single());
+        Assert.Equal("baker_bye:2", Pools(definition));
+    }
+
+    [Fact]
+    public void AnActionThatLeavesOutVariantPoolIdKeepsNone_WhenTheDialogueHasNoPoolOfThatId()
+    {
+        var definition = Expand(OneAction("""{ "dialogueIntent": "host_only", "hostEvent": "wave" }"""));
+
+        Assert.Null(definition.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+        Assert.Equal(string.Empty, Pools(definition));
+    }
+
+    [Fact]
+    public void ANullVariantPoolIdMeansNone_EvenWhenTheDialogueHasThePool()
+    {
+        var definition = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": null }"""));
+
+        Assert.Null(definition.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+        Assert.Equal(string.Empty, Pools(definition));
+    }
+
+    [Fact]
+    public void AWrittenVariantPoolIdIsKept_AndWithoutADialogueNoActionGetsAPool()
+    {
+        var written = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "variantPoolId": "baker_thank" }"""));
+        var noDialogue = AgentShorthand.Expand(OneAction("""{ "dialogueIntent": "baker_bye" }"""), Modules(), null, "agents/x.json");
+
+        Assert.Equal("baker_thank", written.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+        Assert.Null(noDialogue.States[0].Transitions.Single().Actions.Single().VariantPoolId);
     }
 }
