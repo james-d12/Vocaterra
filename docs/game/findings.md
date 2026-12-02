@@ -3553,3 +3553,8 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `negated` (1), and `$.negated` differs between the pipeline and the stages by hand for «no sabe por favor» (1). The merge gate leaves the
   fuzz suite to CI (D-game-34 item 58), so the core milestones' gates did not see it. Planned with the owner: Z07c (the lesson checks the
   person itself) then core M107; core briefs now run the fuzz suite before reporting.
+- **Z07c, the lesson checks the person of every verb (2026-12-02).** `LessonRunner.WrongPerson` judges every finite verb at a step with
+  `person`, independent of the core's `conj.person` (`PersonRuleTests`: 16 cases, each with and without the core's flag; a sweep of 188
+  phrase and variant lines over every 1sg step). Gated (merge `ab5aafd6`): 16,279 passed, 9 skipped; timing 24; no flaky. Found:
+  `gente-del-pueblo` `g6-works`' variant «trabaja en la herrería» reads as a 2sg imperative (a content or core-reading issue, older than
+  Z07c; for Z10, which re-cuts that lesson).

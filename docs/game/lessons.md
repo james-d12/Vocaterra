@@ -468,6 +468,14 @@ Since core M105 flags a second-person verb beside a first-person clause as `conj
 as a person miss at a 1sg step when the line holds no pronoun, and shows the step's `personRetry` (lesson 4 `s3-buy`, lesson 5
 `r2-seek`); a flagged pronoun line («yo quieres …») stays the core's slip.
 
+Z07c: a step with `person` judges the person of every finite verb itself, so the outcome does not depend on the core flagging
+`conj.person` (M105 did; M107 stops). All finite verbs must have the step's person; the first that differs is the "said" person and the
+step shows `personRetry`. Not judged: a verb in a clause the player typed with a closing `?` when another verb stands outside a question (a
+line that is only a question is judged whole; the game reads the marks from the raw line, and a spoken line has none); a line the core
+owns (any other `conj.*`, or a `conj.person` that is not a second-person verb with no pronoun before it at a 1sg step: «yo quieres», «él
+trabajo», «te llama»); and at a step whose own phrase has a verb of another person, one verb of the wanted person is enough (only
+`gente-del-pueblo` `g6-works`, whose variant «trabaja en la herrería» reads as a 2sg imperative).
+
 ## The player's name and build steps (Z02, D-game-38)
 
 A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the
