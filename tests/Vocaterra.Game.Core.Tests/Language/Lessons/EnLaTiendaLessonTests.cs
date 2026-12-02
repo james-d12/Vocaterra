@@ -390,7 +390,7 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal("como-es", after["ayer-y-manana"]); // the old lesson waits in the slot of the new «ayer» until Z12 folds it and Z14 deletes it
         Assert.Equal("ayer-y-manana", after["ayer-en-el-pueblo"]);
         Assert.Equal("ayer-y-manana", after["en-la-panaderia"]);
-            }
+    }
 
     [Fact]
     public void EveryLessonOfTheChainComesAfterAnEarlierOneAndNoneIsLeftUnreachable()
