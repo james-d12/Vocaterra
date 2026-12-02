@@ -22,7 +22,7 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
     // El pueblo done in session 4 (Números y pan comes after it), then session 5 at the baker: her lesson starts by itself.
     private static VoxelSession SessionFiveAtBaker(int wood = 0)
     {
-        var session = VillageLessonTests.AtStep("(after the last step)"); // no step has this id: El pueblo runs to its end
+        var session = ElPuebloLessonTests.AtStep("(after the last step)"); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
         session.Day = 5;
@@ -91,10 +91,10 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
         Assert.Contains("bakery", Book.Find("el-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and El pueblo's recap names it as the next place
         Assert.Equal(["baker", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
-        // Six phrases the learner says, and two review steps: the plan of session 4 or the greeting at the start, the "no" of session 1 at the stall's offer.
+        // Six phrases the learner says, and one review step: the plan of session 4 or the greeting at the start. The review of the "no" at the stall's offer (n8-no) went with the old first lesson (Z03): no lesson teaches "no" until Luna's classes (Z04).
         Assert.Equal(["quiero-dos-panes", "cuanto-cuesta", "voy-a-buscar-madera", "tengo-cuatro-monedas", "compre-dos-panes", "hay-pan"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["voy-a-comprar-pan", "hola"], ["no"]],
+            [["voy-a-comprar-pan", "hola"], ["no"]], // n8-no is back (Z04: Luna's first class teaches «No»)
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);
@@ -409,7 +409,7 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
     {
         // D-game-27 (issue #42): no class is offered, started or resumed while the NPC waits for the goods, so her question and a lesson step never share the panel;
         // the class follows the hand-over in the same talk.
-        var session = VillageLessonTests.AtStep("(after the last step)");
+        var session = ElPuebloLessonTests.AtStep("(after the last step)");
         session.EndTalk();
         session.Day = 5;
         session.Sitting = 5;

@@ -105,6 +105,7 @@ public abstract partial class GuideSession : IDisposable
     private readonly SortedSet<string> _met = new(StringComparer.Ordinal);
     private long _keyWordsStart;
     private NpcOpening? _delayedOpening;
+    private bool _meetPending; // Z06c: the talk just opened is the player's first with this NPC
     private bool _talkOpen;
     private PhraseReview? _retry;
 
@@ -145,7 +146,7 @@ public abstract partial class GuideSession : IDisposable
         var book = Data.Lessons;
         PhraseProgress = new PhraseProgress(Phrases, playSession, data.Npcs.ScaffoldPhrases.Concat(book.TaughtPhrases).Concat(data.Procedures.Procedures.SelectMany(static p => p.Rows))); // W06: every instruction row of a procedure is a scaffold
         Procedures = new ProcedureRunner(data.Procedures, data.Stations, Nouns, PhraseProgress, Credit, worldSeed);
-        Lessons = new LessonRunner(this, book, Locale);
+        Lessons = new LessonRunner(this, book, Locale, new TypedUtteranceEvaluator(data.Bundle)); // Z02c: the phrases' own negation is read at the step's prompt
         Support = new PhraseSupport(Phrases, PhraseProgress, Bundle, data.Npcs, Locale, null); // every scaffold phrase has its card from rung 1, whether or not a class taught it (L01)
         Deck = new ReviewDeck(this);
         Tips = new TipFeed(this, Data.Tips);
@@ -158,6 +159,12 @@ public abstract partial class GuideSession : IDisposable
 
     /// <summary>The game's content: the bundle and every game file read from it (the session's own lessons when a test gave some).</summary>
     public GameData Data { get; }
+
+    /// <summary>
+    /// The player's name (Z02): the one place the lesson and locale code read it from. It is the name <see cref="Data"/> was made for (<see cref="Content.GameData.ForPlayer"/>), set when the world starts and never changed after, so it is
+    /// read-only; the save holds it.
+    /// </summary>
+    public string PlayerName => Data.Locale.Player;
 
     /// <summary>The content bundle.</summary>
     public ContentBundle Bundle { get; }
@@ -249,6 +256,11 @@ public abstract partial class GuideSession : IDisposable
     {
         ArgumentNullException.ThrowIfNull(npc);
         ArgumentNullException.ThrowIfNull(spanish);
+        if (Lessons.HoldsEnglishOf(spanish))
+        {
+            return null; // a listen step's quiz (Z04b): the gloss waits for the answer
+        }
+
         var support = Data.SupportForLine(npc, spanish) ?? Lessons.TranslationOf(spanish);
         return support is not null && Support.EnglishForLines ? support : null;
     }
@@ -574,6 +586,7 @@ public abstract partial class GuideSession : IDisposable
         CurrentNpc = npc;
         _talkOpen = true;
         _delayedOpening = null;
+        _meetPending = !_met.Contains(npc); // Z06c: the first opening of an NPC the player has not met raises <npc>.meet
         _met.Add(npc); // L01: a class opens on having met its teacher
         _deckClaim = Deck.Claims(npc);
         if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
@@ -703,8 +716,11 @@ public abstract partial class GuideSession : IDisposable
     {
     }
 
-    /// <summary>A lesson step sends the beacon to a named place of the scene (village-plan V02, a <c>do</c> step with a <c>pointPlace</c>). The 3D scene does it.</summary>
-    internal virtual void LessonPointAtPlace(string npc, string place)
+    /// <summary>
+    /// A lesson step sends the beacon to a named place of the scene (village-plan V02, a <c>do</c> or <c>model</c> step with a <c>pointPlace</c>). The 3D scene does it.
+    /// <paramref name="whileOpen"/> (Z06d, <c>pointWhile</c>) names an objective step, <c>objective.step</c>, that must still be open for it to do so.
+    /// </summary>
+    internal virtual void LessonPointAtPlace(string npc, string place, string? whileOpen = null)
     {
     }
 
@@ -714,6 +730,14 @@ public abstract partial class GuideSession : IDisposable
     /// </summary>
     /// <param name="order">The order's objective id.</param>
     internal virtual bool OrderDelivered(string order) => false;
+
+    /// <summary>
+    /// Whether the order a lesson's step gives (<c>lessonStep</c>, issue #54) is already the player's or done (Z08): taken from its NPC's own offer before the lesson was open, or delivered.
+    /// The step that would ask for it again is skipped, so a class never asks for an order the player has taken or finished. The 3D scene keeps the objectives.
+    /// </summary>
+    /// <param name="lesson">The lesson.</param>
+    /// <param name="step">The step.</param>
+    internal virtual bool OrderOfStepKnown(string lesson, string step) => false;
 
     /// <summary>
     /// Whether the bag already holds what a lesson's <c>do</c> step waits for a pickup of (V23a): at least <paramref name="needed"/> of the noun's items, so a learner who
@@ -821,6 +845,8 @@ public abstract partial class GuideSession : IDisposable
 
     private NpcOpening OpenNow(string npc, bool logOpened)
     {
+        var firstMeeting = _meetPending; // Z06c: raised once, on the first opening after the first OpenTalk
+        _meetPending = false;
         NpcOpening opening;
         string? order = null;
         if (PendingTurns > 0)
@@ -846,7 +872,7 @@ public abstract partial class GuideSession : IDisposable
                 var orderOffer = order is null ? OrderOfferOf(npc) : null; // issue #54: an order not yet given is offered when the talk opens, and taken with «sí»
                 var landOffer = order is null && orderOffer is null ? LandOfferOf(npc) : null; // Y11: the mayor offers the stake, or the plot once it is marked
                 var offer = orderOffer?.HostEvent ?? landOffer ?? (order is null ? BakeOfferOf(npc, asked: false) : null); // W08: the teacher's offer to bake opens the talk, once a day until the learner has baked
-                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer);
+                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, firstMeeting);
                 if (orderOffer is { } made && string.Equals(_npcs.StateOf(npc), NpcHostEvents.OrderOfferState, StringComparison.Ordinal))
                 {
                     NoteOrderOffer(npc, made.Order);
@@ -1408,7 +1434,8 @@ public abstract partial class GuideSession : IDisposable
         var formMiss = !handOverTurn && Lessons.IsFormMiss(turn);
         var retryAnswer = phraseReview is not null && ReferenceEquals(phraseReview, _retry) && turn.Communicated && !IsHelpRequest(turn);
         var recovered = false;
-        if (turn.Taken && !formMiss && PhraseOf(turn, support) is { } phrase)
+        // Z02c: a line with the other negation than the phrase it would credit («tengo agua» for «No tengo agua») is not a use of it, in free talk as in a step.
+        if (turn.Taken && !formMiss && PhraseOf(turn, support) is { } phrase && Lessons.NegationAgrees(turn, phrase, turn.Prompt))
         {
             var kind = Classify(turn, phrase, previousRepair, phraseReview, support);
             var detail = PhraseSheet.DetailOf(turn.Slots);

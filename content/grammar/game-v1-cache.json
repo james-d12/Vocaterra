@@ -9,6 +9,12 @@
       "matches": []
     },
     {
+      "key": "007090bb0c1d9d9347194b7556708901aefcdb4ce11b1ecf3a7e413c85bee7e1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera y fruta.",
+      "matches": []
+    },
+    {
       "key": "007984611dde74c95aa709787cae2974c822e674a0791289078b2121bf4e68a3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el bol",
@@ -73,6 +79,25 @@
       "matches": []
     },
     {
+      "key": "014ba8826e152d4e65fc57fa8586b7b3a6d41a9104b26ff2f8f3ce498254d033",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es un fruta",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 3,
+          "length": 8,
+          "replacements": [
+            "una fruta",
+            "unas frutas",
+            "un fruto"
+          ]
+        }
+      ]
+    },
+    {
       "key": "0158af74bb86abe80c156bbf7c53af6d03815c366f80aae8f738cb39129aa389",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy tengo que ir al río",
@@ -83,6 +108,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gustó el pan de luz",
       "matches": []
+    },
+    {
+      "key": "01a0cdd062d1e0e577e9ee14012e14b82261d7ef40a22f7c5fcaca1259bceaf4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, soy espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
     },
     {
       "key": "01a870737285f142fa7c47bd84811b89cf2f55d33127c7f0fb3cdb90a9693abb",
@@ -211,6 +253,12 @@
       "matches": []
     },
     {
+      "key": "04d9acae3eb6b4a14aa6b9ce03af5c9179f816f27a7201c53c0cb2dc6a68c392",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito agua, pero no tengo agua.",
+      "matches": []
+    },
+    {
       "key": "0551fe6de3d5c61c37ccbb4cef561c32984859eca7dbbc0159768a1f57296b11",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí me gusta el pan",
@@ -223,6 +271,12 @@
       "matches": []
     },
     {
+      "key": "058f7cfc0d7315040e5c33ad1db70c745cc1274a32cd78190da8a0dfcb4f0d68",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto",
+      "matches": []
+    },
+    {
       "key": "05a7dfeb101c9f001ea34804385bbf01c89e2496bcfdf016dd771a03dbe84387",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella tiene madera",
@@ -232,6 +286,12 @@
       "key": "05adcb39d1029afab5914fc3627c519ab73de4d763cd94fc4c75b054905d08ff",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es grande",
+      "matches": []
+    },
+    {
+      "key": "0604edb73494b802eeafd1ec991d822950a7b28742fbfc9b43ead60fc0b85edb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo no tienes agua",
       "matches": []
     },
     {
@@ -299,6 +359,12 @@
       "matches": []
     },
     {
+      "key": "06f7fe0d907db04e2af6cdf0efbf4003b24f37abd40b9e2aff43c9fd3cef20ac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera, pero no tengo agua",
+      "matches": []
+    },
+    {
       "key": "06fe2e1bedc86e299c39358360123d50490c99243cbdd74cfea240bbe07db7a2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana compré pan",
@@ -308,6 +374,12 @@
       "key": "079db4741b8085f96cb32bab84fd98b68ecadbe5b1b0d75c48f245e7e6ba33ae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco el letrero",
+      "matches": []
+    },
+    {
+      "key": "07b22b8e4df0c14e8aa07eee9e0e455681f8ccb75720ab1ee7f693cd6a820fa8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Pablo.",
       "matches": []
     },
     {
@@ -327,6 +399,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El libro está allí, libro, a un libro.",
       "matches": []
+    },
+    {
+      "key": "081b7b180f43c3358cc8be8a9ec61335c1ac89b9b3f5b09d7779f031a180e306",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo quieres agua",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «yo» y «quieres».",
+          "offset": 7,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
     },
     {
       "key": "082eafebd33be8ed4669e2bab03e4c72a90af98e9a507345eed9b4b2df6e3870",
@@ -373,6 +462,12 @@
       "key": "08be35b787fe4aec66702af786f3c478e3fe49a6cf6c87d96a99a58678160251",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Agua, por favor",
+      "matches": []
+    },
+    {
+      "key": "08f2a07ff22f3d4a3bb447be7a3c960bd6a744eb0f2e8a5db73739b999e1920d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es fruta",
       "matches": []
     },
     {
@@ -442,6 +537,12 @@
       "matches": []
     },
     {
+      "key": "0a8b0f25b6fc448f5d31e30bd45c60db429359531a168d499fc8e006183b9248",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito dinero pero no tengo",
+      "matches": []
+    },
+    {
       "key": "0a8c5de4c1dbd73ba4eb8e2242de01a3e023599e6fc60f77544cd2b556aaa9bf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto cuesta todo",
@@ -481,6 +582,12 @@
       "key": "0b9e6e6559d3f347fa66822e178d262fe653612008505965af0fc8cde5bed3c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "En qué trabajas",
+      "matches": []
+    },
+    {
+      "key": "0ba764095a78a4b27946e930143cbd4c6c831fff65edc9e02224180d1e68bb74",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy el alcalde. Trabajo en el pueblo.",
       "matches": []
     },
     {
@@ -541,6 +648,12 @@
       "key": "0cec631344478d4df4dce3be2e4f3bc7bc468b04b9a6321323c702868f603ed3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias no",
+      "matches": []
+    },
+    {
+      "key": "0cf0fb447d3e8f743c334c235ec0ae849bcf90554c54578af981dd30c90a25f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llama luz",
       "matches": []
     },
     {
@@ -798,6 +911,12 @@
       "matches": []
     },
     {
+      "key": "12a5ed9fbf834a4a61988adc27779e551517a532d14ea993b18f37d840721087",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres madera?",
+      "matches": []
+    },
+    {
       "key": "12c7b966e6d9f740a2ee7d199bf47f2db7b5533433dca6d2afefc69712f6b746",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es la tierra",
@@ -810,9 +929,21 @@
       "matches": []
     },
     {
+      "key": "132c685c811bdadd994b28384a672ce7ef9e1b7b45211b13df6065251d6b0085",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto.",
+      "matches": []
+    },
+    {
       "key": "132d4e601f9a720646138bd0e26498b17c95af2e65334018ec9d98598fd53c54",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, me gustó",
+      "matches": []
+    },
+    {
+      "key": "1331a91c704cf2ab8c18b6b82c36a80ff9d2eb7d010866e9dc0a410cacfc8fde",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito agua, pero no tengo agua",
       "matches": []
     },
     {
@@ -845,6 +976,29 @@
       "matches": []
     },
     {
+      "key": "13cd8e8a6241593161cf13b53761cea2b09c071684d05eefe11eeb571a03c9f7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo hacer pan",
+      "matches": []
+    },
+    {
+      "key": "13fbf2c3fc998904758e9acd080051f579abcdca2f3125146aa7bba4e3fabf31",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quieres madera, por favor",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quieres».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
+    },
+    {
       "key": "14274954291e27d711e143a41fc9f0edb1c4b899b7c30ff2db9968687c31553c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un gorro por favor",
@@ -854,6 +1008,12 @@
       "key": "142751c2b6d1eab421602b92bd601a0e60e7287629da63b1e182338868edec0e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito pantalones",
+      "matches": []
+    },
+    {
+      "key": "143c37a9612e137eb087351c69014d88991de220bfe0706b5e34fa0ced3d89a9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo vender fruta",
       "matches": []
     },
     {
@@ -1019,6 +1179,12 @@
       "matches": []
     },
     {
+      "key": "16e1a29422c72e9f959ea4d62a584a805b66bf02e91e6835d93b6e2372baa13b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera y fruta, pero no tengo agua.",
+      "matches": []
+    },
+    {
       "key": "16e2fc7bf370fc0a800ac1e43f05c8ab7b388ae43c04e2e6969a43c14486befc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, yo tengo una fruta",
@@ -1061,9 +1227,21 @@
       "matches": []
     },
     {
+      "key": "17a0f9a2b131fce2000b66477b2c134d7dd47087fccab6a4eb8d645421284d43",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué tienes?",
+      "matches": []
+    },
+    {
       "key": "17b3db03ccdb791eee6081a67bc7f8d00c39a25d368b0aa289770c66ba75513b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada sale de las espadas.",
+      "matches": []
+    },
+    {
+      "key": "17b78e3647574a2bc1855231d7081e31b584e8646945a090102c461f3ec49f05",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí quiero madera",
       "matches": []
     },
     {
@@ -1197,9 +1375,21 @@
       "matches": []
     },
     {
+      "key": "1995cfe7c0e5213484a7e1cd08f19e008bc725577cce0234ea5a2da27eec6783",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto, Luna",
+      "matches": []
+    },
+    {
       "key": "199a85e5bd8772a32f06492f38b19ea7d7f71a84df4de6c2b8aee412080fc97c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien, gracias. ¿Y tú?",
+      "matches": []
+    },
+    {
+      "key": "19c320b53ea43b79f066164ca80c131e185733ff2593510c7961922043a0e689",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola otra vez. ¿Qué tal?",
       "matches": []
     },
     {
@@ -1279,6 +1469,12 @@
       "matches": []
     },
     {
+      "key": "1a8bd35e7b868f5656c1e689eadf401f1e9494f904f807e29761282ae67f54e5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y hay pan en la panadería.",
+      "matches": []
+    },
+    {
       "key": "1a8e35c71a11b2178bb8ca3cd77564285070b73b44728ac9b78954e089b3c9bd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué hizo Luz ayer?",
@@ -1342,6 +1538,12 @@
       "key": "1b73c5554ff78209084542bb52dca585f2eb757b0bf49aaa4ac7322548fca34c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el pueblo por favor",
+      "matches": []
+    },
+    {
+      "key": "1b73f9a62f9aac7a2b1e51c42713b7753c6041e7d9607e92ee3c2862c194270d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar tiene fruta",
       "matches": []
     },
     {
@@ -1447,6 +1649,12 @@
       "matches": []
     },
     {
+      "key": "1dbdb4558e5135cb73f8fdb25cfe7e12d86498df671065a67a4dfdffe7c25a7a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero madera, por favor",
+      "matches": []
+    },
+    {
       "key": "1dbf3cf9bd183ef5a7b1ee4c5d11872ee5525555516062c8dc92e7dc27e68417",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quince manzanas, quince monedas.",
@@ -1471,6 +1679,24 @@
       "matches": []
     },
     {
+      "key": "1e17cfc667b7627d14f09a7ac42e449a10576ab6d7d8a037774e837a1f4f41e4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera pero no tengo agua",
+      "matches": []
+    },
+    {
+      "key": "1e3eb6f1678e3ee69440aad1c22f60e58c14f08fc2c7c0fc2cde1d56dfc248df",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito monedas, pero no tengo",
+      "matches": []
+    },
+    {
+      "key": "1e651633a380c260af5e23b0f9ccad1c2945331c0de6cba130847b0d4f85f84d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantada",
+      "matches": []
+    },
+    {
       "key": "1ec55cf790ac9cf93776f9cf217dc4510dceb40bacb5af54cf6a02719d2a98fa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compré tres manzanas rojas",
@@ -1483,15 +1709,15 @@
       "matches": []
     },
     {
-      "key": "1f2272a54c8cd0e897f50082556752bb1354217ce68d668df8a71923f6df53cc",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! ¿Fuiste a la panadería?",
-      "matches": []
-    },
-    {
       "key": "1f30284196ecc8dd09c060f13bcb7353c9c17f51491ee195649dc43a72c91975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo sueño.",
+      "matches": []
+    },
+    {
+      "key": "1f5c20bd41ce391f5d3712c6e4a77c46bdb43e8c3a7ba012c5e51b998ec9076e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hago pan. Trabajo en la panadería.",
       "matches": []
     },
     {
@@ -1644,6 +1870,29 @@
       "matches": []
     },
     {
+      "key": "23c575ccf7624b3802e15c139a0f885b38f2845c059d2e2c639f9f8bec4b4804",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo necesito monedas pero no tengo",
+      "matches": []
+    },
+    {
+      "key": "2413263322737b6f134abfb7b498033dbad68841ae6495409db2c00e55d8edea",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo está bien, gracias",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «está».",
+          "offset": 3,
+          "length": 4,
+          "replacements": [
+            "estoy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "241bbcec332f22e700d11394e80d7a948fd0483c515a9de7c81a695b21ef3faf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí",
@@ -1662,9 +1911,21 @@
       "matches": []
     },
     {
+      "key": "24a67b9018d9050c4dbb8e7ee5e02cf9e7c4b7d957909ceba121228eb579d067",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo buscar madera",
+      "matches": []
+    },
+    {
       "key": "24a74c10434b62438e7c3395e32dd2aa7fd9ee1bcc7547b6517e9a1bd9fe7f3a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quién es grande",
+      "matches": []
+    },
+    {
+      "key": "24ccd9b0148971990d585901e2c8df68be8551ab31a0f5bcd07139928f69d1b2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Mucho gusto! ¿Quieres una habitación?",
       "matches": []
     },
     {
@@ -1677,6 +1938,12 @@
       "key": "24e8564b05e5229212fee92761d92c96fd22d02e96110e7b6b9a0b29066fab4e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan",
+      "matches": []
+    },
+    {
+      "key": "250350ac4fea57cd54065f74b6c61223e84131916e17b61b73b81b8b24cb62db",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí quiero agua",
       "matches": []
     },
     {
@@ -1746,6 +2013,12 @@
       "matches": []
     },
     {
+      "key": "2682059c887bc3e09622d7cfb316dfc32ac3ccbd3419b6dd420f4a1114061d3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito dinero, pero no tengo",
+      "matches": []
+    },
+    {
       "key": "26998144c14d5fa673f62e068a6778bae0da26450789b4ea2183cec8a4563a39",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Quiero una habitación, por favor».",
@@ -1755,6 +2028,12 @@
       "key": "26e1f4bffa8be420ce10a29aa55bc42c55085e58e504ef4df410624921730453",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a hacer el pan",
+      "matches": []
+    },
+    {
+      "key": "26efd713ccd3f0e8e40256d0496207c05b0d8fbd19acb65913130e67b049dc1e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Necesitas madera?",
       "matches": []
     },
     {
@@ -1887,6 +2166,12 @@
       "matches": []
     },
     {
+      "key": "28df0aa62474033fd42b1cf38c4172671998f3f97fae25057fa105c333acbcd8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar pan, pero no tengo monedas.",
+      "matches": []
+    },
+    {
       "key": "28f55c9aa6e24cda2a69b3fdf6e08440707f91fd172855fdac1536b8f287621e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una chaqueta por favor",
@@ -1923,6 +2208,12 @@
       "matches": []
     },
     {
+      "key": "29930ecaadb4dc57e57857c8ccc3658341ef20652ed2555c6d16b7be8dc51cca",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar el pan",
+      "matches": []
+    },
+    {
       "key": "29960dfb7ddcc6809a11b3d167ab27565a202dddde962418bb446b223d9b1007",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes repetir por favor",
@@ -1932,6 +2223,18 @@
       "key": "2999b85162b15def97cd6e59c56dff4dd0240d0780d8ecc29fcb0ddb66b290bc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz compra pescado",
+      "matches": []
+    },
+    {
+      "key": "299c916bd3a19c7cf188f61e282ffb1162b5cdf5289186430f2ac49f500052ae",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.",
+      "matches": []
+    },
+    {
+      "key": "29db8b35bbe2449f6effe80fcf547a751c8217437c61378ede5d3a68b6e65cf7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No, no tengo agua. Hay agua en el pueblo.",
       "matches": []
     },
     {
@@ -1947,6 +2250,23 @@
           "length": 6,
           "replacements": [
             "gusta"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "29ef5c20bcc949984f1375a39268f654c077633556e887aaa1989be147f1aa05",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tienes madera y fruta",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «tienes».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "tengo"
           ]
         }
       ]
@@ -1988,6 +2308,12 @@
       "matches": []
     },
     {
+      "key": "2a92fd95e07ec9364e5296e481766b9d1b1da20ea3288e46c8da5d6b7caf1e5f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a la panadería del pueblo",
+      "matches": []
+    },
+    {
       "key": "2aa0cf79b3e5531ef2f1c60f229fc00efec2288755648b0efb782feb82cf58d0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace mucho calor.",
@@ -2023,6 +2349,12 @@
       "matches": []
     },
     {
+      "key": "2b1b41f31d7a7cff172b7e7df76652f982312a0d03d3f7754cb2eb117ae2beb9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y usted",
+      "matches": []
+    },
+    {
       "key": "2b30b9da3dff53fe3a959878cbcd38685ad7e41b9c0263176d26893681e252b2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo estás",
@@ -2038,6 +2370,18 @@
       "key": "2b5b5e242ab2d3fb9773c765da5b7feb20f30e4b952843c76eebe2931b8d2c72",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un pan por favor",
+      "matches": []
+    },
+    {
+      "key": "2b76d5b3a8d8484c2ef0e7b9db37600021c219fcc56e1dc857dc2a9500f49a29",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es madera.",
+      "matches": []
+    },
+    {
+      "key": "2b8a44737b10dd210a393a6429804c4cf9ea7344cc47994e8c7bff5fffbe7dac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Cuánto cuesta el pan por favor",
       "matches": []
     },
     {
@@ -2107,6 +2451,23 @@
       "matches": []
     },
     {
+      "key": "2da04dec06140f6f26891eec387e34b9d7808e96c9f002e1e721cee50878d9ba",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, yo me llama libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
+    },
+    {
       "key": "2dcb75107664a164bcf10b0f3e59e787527c5fe06e19e0d8932180cd9acb4129",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedo pagar con fruta",
@@ -2157,6 +2518,12 @@
       "key": "2ecf02f84bd1183b2b3b50590ff906bc2cd2bfd0e85aeace5c02c09af9fb9d9a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí tienes el agua.",
+      "matches": []
+    },
+    {
+      "key": "2f1f19d576763382c8ef4be69dbeb0f4f4d3f3b2561bf1226a703625da699633",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo quiero agua",
       "matches": []
     },
     {
@@ -2244,6 +2611,12 @@
       "matches": []
     },
     {
+      "key": "309faec24d8eb9578d7c7632723695626c4aefca487d0b66762f4a0c55b680d5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo agua.",
+      "matches": []
+    },
+    {
       "key": "30ab11ab554abd0b7c0424971acc19c4b1ad40cb1e49ec57ae427bdfc64babac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Estás de vuelta.",
@@ -2286,6 +2659,23 @@
           "length": 2,
           "replacements": [
             "La"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "313186a47ca440aaafe1820dd433ab7fc990c15f9b9488e165b0eb1e42db6b26",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quieres comprar pan, pero no tengo monedas",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quieres».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "quiero"
           ]
         }
       ]
@@ -2402,6 +2792,18 @@
       "matches": []
     },
     {
+      "key": "33bf6acaa197b60821e8e1d39456da6a2536be3378417984f02bf63dccf7eb14",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto, Pablo",
+      "matches": []
+    },
+    {
+      "key": "33f3cb8d609094d249d0361145b0f1a956777025f171a47d9f96fc1e04bbfe1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo espada.",
+      "matches": []
+    },
+    {
       "key": "343f37a7d0ec787034dd2fb3b0be1cf04fd5529b0b61672d23dcd5aed169f634",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el río",
@@ -2498,6 +2900,12 @@
       "matches": []
     },
     {
+      "key": "370b0b40b192a1afcf59070bdc01f6266dfd01dd30a3759c3fd327398ccc5942",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo quiere madera",
+      "matches": []
+    },
+    {
       "key": "370e7fab1b75a79ef9bae64f2c38960dfa04c850b1fc0ec78aac95a8fac566ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "dos espadas de espada",
@@ -2521,6 +2929,12 @@
       "matches": []
     },
     {
+      "key": "3755efe8121f00240d0c9e8a92aef87161e27dca47c4076a08d7f37a99840098",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tienes agua",
+      "matches": []
+    },
+    {
       "key": "3772738acab1ebdda2537209a39e84471cce20a1205369eed93dd333f139aa82",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo fuiste al río",
@@ -2536,6 +2950,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "3781d8441d2d8fda13dc559b7deae83885f78b0f7db036fa26196966cfa474e5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera y fruta",
+      "matches": []
     },
     {
       "key": "37a587750086b90e8d9a4b73b52eb5d6856880069de8384792106bad843f3ec9",
@@ -2559,6 +2979,12 @@
       "key": "37ffaf7068524fced0eba748ddcc28f04c7d747c318b733f584421a3f1b8bfe0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí aquí tienes la madera",
+      "matches": []
+    },
+    {
+      "key": "3803e54d8e0b51b151af99106107894bd1a5f869fcfe88eb1b9f1eaa6a4353ae",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Luz necesita pan",
       "matches": []
     },
     {
@@ -2739,6 +3165,12 @@
       "matches": []
     },
     {
+      "key": "39e0e5cda829651c87531b233af08ca9d3715f3c08f6f36ab3f07aeac7f0073f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres comprar algo?",
+      "matches": []
+    },
+    {
       "key": "39e4a6436f5321742b69d6afa7ec2a3d87936b0e85482e0652712449c7f956fd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo una fruta",
@@ -2748,6 +3180,12 @@
       "key": "3a094824281d6b4988f2a6b00d4c847e39909c3dd35ec4343d7363b53ad1a5d6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La manzana es roja.",
+      "matches": []
+    },
+    {
+      "key": "3a222de4ba4a587498ddc04b71f3ca099078065893a6612ce88469983a2b3e95",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucha gusto",
       "matches": []
     },
     {
@@ -2840,6 +3278,12 @@
       "matches": []
     },
     {
+      "key": "3c5ec86e29fff2608d96f18524a783729e0d07174956a59a435a5d8e0979a297",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola me llamo",
+      "matches": []
+    },
+    {
       "key": "3c62f09bd56e1991c9b43a7833778a354b0ed867161977905c9d0e2bab72dc7b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la pulsera",
@@ -2922,6 +3366,12 @@
       "matches": []
     },
     {
+      "key": "3e580313a5a171b6bf5bbf91ba3843d32114068b16e0591776a8dc9d8f464df6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero agua.",
+      "matches": []
+    },
+    {
       "key": "3e6ac7e0053cf1c67e6cd622aea53dc1848ae133e4f1257284e89edaa2eeab5f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un collar",
@@ -2932,6 +3382,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Queda lejos",
       "matches": []
+    },
+    {
+      "key": "3eebd30faf8e67314655cfa538031bcfbbf81d4cea789e36da8289466a046718",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llamo espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
     },
     {
       "key": "3f12063cd7af3ecdb1b473850f8a296b0e7c0b45310ef1a2ae3659b340f14600",
@@ -2970,6 +3437,12 @@
       "matches": []
     },
     {
+      "key": "3f73f08faa4ab893d2a459da006050b87ea5d660150ba5d25b58c7a40db1e93f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Rosa.",
+      "matches": []
+    },
+    {
       "key": "3f83688827fc48c64ab66e7191290fadf5fb657a364ed75cc877fdd03157ec65",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué tú hace",
@@ -2999,6 +3472,12 @@
       "matches": []
     },
     {
+      "key": "3fb4851b933acbf43cb1601a8101fa29cdb0a19998e5252bb7f52823c7c4d89e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo agua y pan.",
+      "matches": []
+    },
+    {
       "key": "3ff2ec5ded9a7a4e9256cb9cc27ee247f3da93461be7e3c1dc46f1ddf2677df6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana venderé fruta",
@@ -3021,6 +3500,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el campamento por favor",
       "matches": []
+    },
+    {
+      "key": "40aa10b18a2aad3ffe0f83b06a5cc5d0299f183efae5017b1a209638216c25a4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No no tengo agua",
+      "matches": [
+        {
+          "rule": "COMMA_REPETITION",
+          "issueType": "uncategorized",
+          "message": "Probablemente falta una coma.",
+          "offset": 0,
+          "length": 5,
+          "replacements": [
+            "No, no"
+          ]
+        }
+      ]
     },
     {
       "key": "40d163c6277eb174e68c70e63a6ecb025e5e897ac961940227717f5e7932bffe",
@@ -3097,6 +3593,12 @@
       "key": "41d333883b2291fdb6d3479ae71f27204ca710eeded0eb1d2e6950d36b8d5508",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da dos panes",
+      "matches": []
+    },
+    {
+      "key": "41eee42f118edb98d12e229b3edf7f08eb600cc4f35eeb6834958aa381d75242",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y tú",
       "matches": []
     },
     {
@@ -3294,6 +3796,35 @@
       "matches": []
     },
     {
+      "key": "46a994dcaeefb2b13c2f4c8427cb8a0a699fc408170faf170075e266c86cf5ac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy el pescador. Pesco en el río.",
+      "matches": []
+    },
+    {
+      "key": "46bf05c2ec11d311342d770b14ef7dfa63288fe7e3e63404e3dfbc5a6013b4e3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar pan pero no tengo monedas",
+      "matches": []
+    },
+    {
+      "key": "46c3d3d631efc1e314781ea0f17d0c4180d1131780090e17504259ac3f0ae3c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llama libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "46cadf85a5b405cb9121da0454e9412c3721c736850144b608ce4976b6063b85",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una camisa por favor",
@@ -3303,6 +3834,12 @@
       "key": "46e9905bed6f5b530b5127f321874ce206844511a32768f8f8f7034a8abb2739",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito fruta por favor",
+      "matches": []
+    },
+    {
+      "key": "4714a74a579775ac59bd7317b94a44f85183306b1ef9a5c5ff08e7b550a8428f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo",
       "matches": []
     },
     {
@@ -3323,6 +3860,12 @@
       ]
     },
     {
+      "key": "475b7bbcc37cacbbb7697ff6ef89ee83c97660f0d9a73dac9a4cb3869708a888",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es una fruta.",
+      "matches": []
+    },
+    {
       "key": "4790aed56f8a92408606351195d74a319441d0097f814d288772ab6e58ab29a5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! ¿Qué compraste en el mercado?",
@@ -3332,6 +3875,12 @@
       "key": "4795e51ec0e5820e029e336ad8f6047b7bd29b5815681570181893f94869dbd8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Luz y Mar comieron pan",
+      "matches": []
+    },
+    {
+      "key": "47d455968faa30f5807d0bd24986ed7462232ff09ecd16b65ce1e2987e61c088",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy bien gracias",
       "matches": []
     },
     {
@@ -3364,6 +3913,12 @@
       "matches": []
     },
     {
+      "key": "481ba47689634cb3e2a988c71137821f282ca18a924ddd421649df513de3fd40",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero agua",
+      "matches": []
+    },
+    {
       "key": "4820f5bc5ff20c198d6df83f56ee70d6b110d3bd40fa429ba9a0cec4fe0ac749",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella quiere frutas",
@@ -3380,6 +3935,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo hambre.",
       "matches": []
+    },
+    {
+      "key": "489576dedea29763ac8dfe0531bc1c1714d7474b5422e86a2074123f68643b4e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quieres comprar pan",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quieres».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
     },
     {
       "key": "48da4caa422f989e44e78a49e0aac787096f66277a76fd95726dbea7226ed41e",
@@ -3485,6 +4057,12 @@
       "key": "4a5f8470b34aa556327f63181b36587826303e09651e5c938af9f3d5085181be",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué es eso",
+      "matches": []
+    },
+    {
+      "key": "4a64e9eeb650215edf62877b08e19f41e8140c606e1d7593ef3f01bf89557385",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola soy",
       "matches": []
     },
     {
@@ -3744,6 +4322,12 @@
       ]
     },
     {
+      "key": "4ec709816220471cba01cf0f90fcc49e9a298941ed05c21146b29689b6d30f82",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a la panadería en el pueblo",
+      "matches": []
+    },
+    {
       "key": "4f03650b1b477329949c6119a821f99f7127f224aa38ad964d3ffeefe243d702",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Gracias! Hay árboles cerca del pueblo.",
@@ -3753,6 +4337,12 @@
       "key": "4f59d1cd8073e7670bb107f35c5444214e3cc4bdf314d5965df5ce9cd01ddf94",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Guía",
+      "matches": []
+    },
+    {
+      "key": "4f71d8bf0e758c40d187e8ee0a918431c5d205efc1a8f41f8fa4cabafe031db2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo agua",
       "matches": []
     },
     {
@@ -3964,6 +4554,40 @@
       "matches": []
     },
     {
+      "key": "53326c333279895b58829b38c1fb8e165bea8f515743ed8bc5117179ade717b6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tú tengo agua",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Tú» y «tengo».",
+          "offset": 3,
+          "length": 5,
+          "replacements": [
+            "tienes"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "533cedb83a1673e3ef370c67e430b3f97af3ed6d0be3bc3143d56237fbc41b44",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo está bien gracias",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «está».",
+          "offset": 3,
+          "length": 4,
+          "replacements": [
+            "estoy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "534916d0d1ac0660857171920f4cbdfd43ba3a09e3251b2b3f2d898ce465f178",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana voy a comer pan",
@@ -3976,6 +4600,12 @@
       "matches": []
     },
     {
+      "key": "53bedfb6033f0430f9b961849e47b2cc13fe6c2f3a0ec077318557c73df95490",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo Rosa. ¿Y tú?",
+      "matches": []
+    },
+    {
       "key": "53c5436e94bee4993d519b420f73992141a346ad97db679189fa769577821f4b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito un hacha por favor",
@@ -3985,6 +4615,18 @@
       "key": "5401782de14a6a7fbebba35f8e850c9ac4b68c77d89b6d89155149d92cd8eecf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bueno. La habitación es gratis.",
+      "matches": []
+    },
+    {
+      "key": "542496f18b82cfe7a654c618af2daa521231dafd020a7f95821a3b5a96523564",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vendo cosas en la tienda.",
+      "matches": []
+    },
+    {
+      "key": "5478f69c09188279a5c39a2283c365f765e97bd70787759c8e395dd3fda57b2b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito monedas pero no tengo",
       "matches": []
     },
     {
@@ -4081,6 +4723,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "56a0769d19564bd67a00ae945ad197babf842ba9436e603411b3a339688bbf4f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Esto es agua",
+      "matches": []
     },
     {
       "key": "56a28f0ecd86057f8521257e3091040113d79afc61735716c243360349570a10",
@@ -4193,6 +4841,12 @@
       "key": "57c49ef947be6f40e9a17be26d6e4784253b884dcc7592c3a5f3650c424aa7b7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, yo tengo una botella",
+      "matches": []
+    },
+    {
+      "key": "57e9c12d2acb30665b55ed41fd2f8af355a809bf804271c32a8802488206a4d3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto. ¿Qué buscas?",
       "matches": []
     },
     {
@@ -4337,6 +4991,23 @@
       "matches": []
     },
     {
+      "key": "5a7545750ee9bae8f7d3476dd2b40b38ae335d81819ce807e074b1cf97cf6247",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llama espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "5a9812585b309770a2c51a21b286e73f833e4794cec526b1672d6b5f8af046c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada sale de la espada.",
@@ -4409,6 +5080,12 @@
       "matches": []
     },
     {
+      "key": "5ca6e79559d476d3bc41efea7c9255cf8b7dad918a6ca8f04cdb210b59446b80",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo quiero comprar pan",
+      "matches": []
+    },
+    {
       "key": "5cadad99cde1963e537c66439b08878c901c5b5946e5d88557dcb6e98e807cb6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito tela",
@@ -4461,6 +5138,12 @@
       "matches": []
     },
     {
+      "key": "5d2d22e6bba37ff26bdfcfc13eb7eb480e78616781e0a9fb187399adac2a42a8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy luz",
+      "matches": []
+    },
+    {
       "key": "5d3ede35bd262f7bdee41cb26bad5274041fd179aae5a57d7977aa5f9c4637db",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da fruta por favor",
@@ -4503,12 +5186,6 @@
       "matches": []
     },
     {
-      "key": "5e31a8b35d671a943d28e5a6ae879b72d876a9dd255260c07c3da2d0eb8a198d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo hambre. ¿Tienes fruta?",
-      "matches": []
-    },
-    {
       "key": "5e54c6dfeca32f3c0c26ede493d024beb505e7b560a862f75cb8aa23fa1516ab",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan.",
@@ -4545,6 +5222,12 @@
       "matches": []
     },
     {
+      "key": "5eaafce1313018ff4adacac5911c41daeea1a0e6472c0475cc14dd492616e4cd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. ¿Qué necesitas?",
+      "matches": []
+    },
+    {
       "key": "5eb532f926b2d6893d1eb9fc2e933b350a9cfd632f836ad2e4aafe7faea4cfff",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La manzana es roja",
@@ -4554,6 +5237,12 @@
       "key": "5ecb14ef692797400cf75adfa15152145ac88e1b6059676387a44d38c650f290",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No te entendí bien. ¿Me lo dices otra vez?",
+      "matches": []
+    },
+    {
+      "key": "5edeb08468414f723136c885913be0bf53bca0d75339e4207069a36a9b706944",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Tomás.",
       "matches": []
     },
     {
@@ -4645,6 +5334,12 @@
       "matches": []
     },
     {
+      "key": "5fd78a2fcf8a3d62d5223e2ccf0984016465f656b9312e4a886df4852991a2e2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero buscar madera",
+      "matches": []
+    },
+    {
       "key": "601b2958f2cfd769569e81088283e72e85f0cfc6c237885364babe7553d0fc82",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escucha: tengo. Ahora tú.",
@@ -4660,6 +5355,12 @@
       "key": "60966005f3ff5a9d85319257c06984516d82510a189688e336cb4b26b4da89c4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te doy las frutas",
+      "matches": []
+    },
+    {
+      "key": "60a83a51413a506ce5dfde17c35ee62b832a753865080f27bf659cab72b9cfc5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Mar.",
       "matches": []
     },
     {
@@ -4829,6 +5530,12 @@
       "matches": []
     },
     {
+      "key": "63614f051fab39045d1b4edbc51430422531fa937837d127ac22ab20a03b9a0d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Tienes madera?",
+      "matches": []
+    },
+    {
       "key": "63668fc25f4b3521f261dfd40a480ef34c95602ae271fdca9fad96e23044b269",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay pans",
@@ -4851,6 +5558,12 @@
       "key": "63712398bdf6507174b4de79ee00b70b50d652dc391d30030b3d9f74f4d9990c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
+      "matches": []
+    },
+    {
+      "key": "637afe94e901c4d6ab17fec7ee67e682bba45b19e016475e45c506880a842d9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bueno, está bien.",
       "matches": []
     },
     {
@@ -4887,6 +5600,12 @@
       "key": "63f9420cc59cde1d1cb552837a0b6c9713aa0addf8a48d14b743b2a45b8c6467",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una manzana",
+      "matches": []
+    },
+    {
+      "key": "640fca2c0283338c9bcca7aba984b2b45792f9c06816365fc049d5b9f2b11bc1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tengo madera",
       "matches": []
     },
     {
@@ -4969,6 +5688,24 @@
       "matches": []
     },
     {
+      "key": "65fe6a26e51be9e21b11e10b0952b30b722bec56fbdffc876c447c2b76ddaf91",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es un madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 3,
+          "length": 9,
+          "replacements": [
+            "una madera",
+            "unas maderas"
+          ]
+        }
+      ]
+    },
+    {
       "key": "6623e81c35cf980c3137a7baa981869310acebf1a06ba555afe7974fc6aa4cd4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay una pozo en el pueblo",
@@ -5041,6 +5778,12 @@
       "matches": []
     },
     {
+      "key": "67a9cbda05554a134528cd7a766fc117db4f4696d9e0c8ce6c99fce83826c461",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito monedas, pero no tengo.",
+      "matches": []
+    },
+    {
       "key": "67b40459fc4f15d2a1272f7f9af12abd24171c05b68fdb22d43c87437e1f64df",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, es madera",
@@ -5069,6 +5812,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mar y yo fuimos al río",
       "matches": []
+    },
+    {
+      "key": "6881960d2ae7876d2af0903e7856a81d3a5a607359fbae609290fc46bdc90a21",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, yo me llama espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
+          ]
+        }
+      ]
     },
     {
       "key": "688701e7eefdeecb8f67435585da35ae9cf4f60879095562fcd475ed4cc3c366",
@@ -5121,6 +5881,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compraré pan",
       "matches": []
+    },
+    {
+      "key": "68ed26d983b7d249ba89cf5b7988b75437dfb2ac55109a26056a8448688838d3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "yo me llamo libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "Yo"
+          ]
+        }
+      ]
     },
     {
       "key": "69221a90e5c44f1e238c8fd26c8e668b3c4200f70a59e4bbc9fe0198179bdc94",
@@ -5294,12 +6071,6 @@
       "matches": []
     },
     {
-      "key": "6c69449e700c66caf21c0769a963b2a05656ec8e04b4299a2fbbac34bd7430fb",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Necesitas madera y frutas.",
-      "matches": []
-    },
-    {
       "key": "6c935fc1d29fdf234d2b45b96e3c578163e40385e113cde2e0877a0d832ec975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué es esto?",
@@ -5388,6 +6159,12 @@
       "matches": []
     },
     {
+      "key": "6e93fe9ca96a8d0d523b483fdf49df25c2fc927b38c2876d9cb235489c98ea85",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y tú?",
+      "matches": []
+    },
+    {
       "key": "6f24023986e675e034f585c2a83d608f6fdf09a2c7bb26011638c5410d7df37f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Va a hacer un hacha hoy",
@@ -5429,6 +6206,12 @@
       "matches": []
     },
     {
+      "key": "6ff4d52a3dd9db31b6a20d7e1f6a824991e695983326f95a3da4c9831e55a049",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una habitación por favor",
+      "matches": []
+    },
+    {
       "key": "701002d75497898996c037a37b8ea54ceab148a7d239a26a01ef1bfe4d11e1c2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mezcla con la cuchara.",
@@ -5444,6 +6227,18 @@
       "key": "70691c35cfec90abe5dd0b93b3f8092674991fb1b13f31a15ecd2326fd41a19a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada está espada, a dos espadas.",
+      "matches": []
+    },
+    {
+      "key": "707211c86bd2037f3a391f19e8ad5b8ad60fbb82db42169c851ee79301a8e0e3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a la panadería del pueblo",
+      "matches": []
+    },
+    {
+      "key": "7075a52f744f425eed2628880f5fc5d327738cf19656ffb8bd1f91fb31fbf01b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tengo madera y fruta",
       "matches": []
     },
     {
@@ -5514,6 +6309,18 @@
       "matches": []
     },
     {
+      "key": "71373118f053b71758e2cd27bf2e7c9ca33c1f3e03ad37977f317cee7a49525b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero comprar pan",
+      "matches": []
+    },
+    {
+      "key": "71674b8e61dedf47115a2fbcc972a015d4c0d63223ee0bed24d18f38ee5ca7af",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Cómo te llamas?",
+      "matches": []
+    },
+    {
       "key": "717b69851bf04f83792cc20a5c06a9737aa5ed0e78a64091458ce737d47ebb39",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "después",
@@ -5571,6 +6378,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "72b29fcb628425d779094038cae303b9e74e2225b6af228fcf582daff0443726",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí quiero madera por favor",
+      "matches": []
     },
     {
       "key": "72b5feae1bbd482991f7bc3a7364c28c084d84a7707f1e1ec3268863e88b5213",
@@ -5641,6 +6454,12 @@
       "key": "73223f33b3d1cfb7bc2d197357d1d63089683e81e090bb795f65b26d0575a391",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pescó en el río",
+      "matches": []
+    },
+    {
+      "key": "73312f568df15fc194b54feefa9903e806bd4fa83eae637fcd4470eba8fb9c9e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es agua.",
       "matches": []
     },
     {
@@ -5721,6 +6540,12 @@
       "matches": []
     },
     {
+      "key": "74cfd2207a3e0251a7d929b67e91f95971563b81c0d65e57b4ac19295ff8d145",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Muy bien, gracias.",
+      "matches": []
+    },
+    {
       "key": "74d0bef96c9d24cb4edebdfe0a52c4a68256ec706f5365652c3cebd9a4fb21cc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Harina, por favor",
@@ -5749,6 +6574,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "754fe9b889ad396e51534ad2e19f40b14b8e437a52f6dadeb519330acc13bd7b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Aquí estoy.",
+      "matches": []
     },
     {
       "key": "759458594e4cfa69015c7b3a83abed84ff9c763fe97d4a27ff4585fb3b1c6e81",
@@ -6004,6 +6835,12 @@
       "matches": []
     },
     {
+      "key": "79472154e4a3205f73965d66c1d9317f08b34db72df3778a8e439daae468af10",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo no tengo agua",
+      "matches": []
+    },
+    {
       "key": "79a64d3437f32210a5e86c7553510abe9dfcd29e9cb3f5baa52c651135433b3f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escucha.",
@@ -6025,6 +6862,12 @@
       "key": "7a08b0d56f30fc7add7d7d0d4701679cc5c86a5f24d63d9a385a61adceef896d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tengo que ir al río",
+      "matches": []
+    },
+    {
+      "key": "7a45ca55e3065f7f1e34e60e3e5a32ad61b645441c87bb348f0db27aab4720ed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Puedo comprar pan",
       "matches": []
     },
     {
@@ -6121,6 +6964,12 @@
       ]
     },
     {
+      "key": "7b7bed0d5f24badd1d98f0ca2196fcfe3d10a52d02ed12f22aed9655fefd7176",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Tienes agua?",
+      "matches": []
+    },
+    {
       "key": "7bb9a1fade3cba807787cf67e6af7e02e07c4ce8485f03e6e667b2a5fa153d14",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Domingo trabaja en el herrería",
@@ -6184,6 +7033,12 @@
       "key": "7c99a22b980e812c81e232201f5006cb03fff27cafd2fd11e4dd72742d762598",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Está lejos?",
+      "matches": []
+    },
+    {
+      "key": "7cc41ae0b88432459da31ee082dcfc0087aabb5718b8fdaa27f53b160a62ce1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es madera",
       "matches": []
     },
     {
@@ -6329,9 +7184,15 @@
       "matches": []
     },
     {
-      "key": "7fdaf6ac142306f542404f2355e80ee71f7f8c82f7677bbd035fcd21c746f32e",
+      "key": "7fbb14a233c415c810cc46f5de054e4c715947f4c34f67c6cc66fd078d57550a",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Muy bien! Ya conoces el pueblo.",
+      "text": "Sí, quiero madera, por favor.",
+      "matches": []
+    },
+    {
+      "key": "7fdfdc8c8a9e569623c250c1b086534f12a38cb51d79c476d44016f881f9def9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Me llamo Mar. ¿Y tú?",
       "matches": []
     },
     {
@@ -6404,6 +7265,12 @@
       "key": "81fa97097da9124824c0a6864136a463b978ece75d14ae17cbd0fb05e30ccf16",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Se puede pagar con fruta?",
+      "matches": []
+    },
+    {
+      "key": "820e5238e95e8858d19d668186fc3493b6f4928991a45eb3879af90082b04e16",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Adónde vas?",
       "matches": []
     },
     {
@@ -6586,6 +7453,12 @@
       "key": "84a14d2a1eea3ff47a6230ca203440fa764fcb6f6523fe06cd88839635238fd6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Después voy a buscar madera",
+      "matches": []
+    },
+    {
+      "key": "84ac9e108581d006ed7969e252fe6981267fa5d767c235278a41386923a503a7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito agua pero no tengo",
       "matches": []
     },
     {
@@ -6797,6 +7670,12 @@
       "matches": []
     },
     {
+      "key": "8adb1d4afd0c650a89a2f482b8424ccd85e614594f8aa9fa990144d3bfba997b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy",
+      "matches": []
+    },
+    {
       "key": "8b11bed4125eb059a809a6a5a6799ffa6ea4b6060ea954eda2b02e765d9f1af5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto es todo?",
@@ -6955,6 +7834,12 @@
       "key": "8e58935223855a7b58d49e4f7ced3c6dc06b6c7b8c8d3e66d47852485107dd80",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Trabaja en la herrería",
+      "matches": []
+    },
+    {
+      "key": "8e878677092f97ac52d56781eedd7ceffebbebed93d21f27d508661ead18df85",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero agua, por favor",
       "matches": []
     },
     {
@@ -7226,6 +8111,12 @@
       "matches": []
     },
     {
+      "key": "94191be9d0a67719b39ef5c4b55de4b3fd14c10ccb95e1973535fa2bf1eb2440",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero madera",
+      "matches": []
+    },
+    {
       "key": "9431d3f911e1789c2cc6ab510ea961fc0b29dab82be0e2aaa8352b8eda700059",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira este pan. ¿Cómo es?",
@@ -7280,9 +8171,32 @@
       "matches": []
     },
     {
+      "key": "954de366b67a8c5aa654a29a8d8d1ff2576b75887fa288493307aeeb0fa6d372",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "soy espada",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 3,
+          "replacements": [
+            "Soy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "9576cbc70fdbbb9875ca91e8b1147cec197d76f61b26865cf618bede722c2176",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Todavía no.",
+      "matches": []
+    },
+    {
+      "key": "95b16bb6257beab1f5f0df4e2f1d0ef895f222b056a02ca9022f0ad3556eb62c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No hay problema. Hoy el pan es para ti.",
       "matches": []
     },
     {
@@ -7316,6 +8230,23 @@
           "length": 5,
           "replacements": [
             "comieron"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "96080b66ca33214a10ec9c7fe40cbeb1c10fcd71b915f59098190064105f0aac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "hola, soy libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 4,
+          "replacements": [
+            "Hola"
           ]
         }
       ]
@@ -7416,6 +8347,12 @@
       ]
     },
     {
+      "key": "97d4ee31ea38bc8e5bb9db3cef15ae8a4e01414f541b3f8ebfac55ac7d32b672",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo madera",
+      "matches": []
+    },
+    {
       "key": "97e42c4f7dcf8e42b4e2b15afb7d853a34924bd31ff87b0eaed8c92fc161aaeb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Queremos pan",
@@ -7440,6 +8377,18 @@
       "matches": []
     },
     {
+      "key": "9898d2037377806a2a8b25c469fa5e3d97880b8ce844cb1f6aeeb0aff7896d7e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí tengo madera",
+      "matches": []
+    },
+    {
+      "key": "98d51c03c56fa50e7ef2f9c5b08ff833bea9abf546211f26183e18f144500352",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo",
+      "matches": []
+    },
+    {
       "key": "98d5ccf54ee264fd87e699524e32df6c48d053386e158be2e190b295119a3576",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo vas a la panadería",
@@ -7460,6 +8409,12 @@
       "key": "98f3a595bba1436b25f25ffdea8afa7d39f897ce9741a63b0b16c9dfbf9b4f32",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da un gorro",
+      "matches": []
+    },
+    {
+      "key": "990e8e4ba45a52c584eab1403847c98189f775c9aba5ae7ee80bb1758142f106",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien",
       "matches": []
     },
     {
@@ -7521,6 +8476,12 @@
       ]
     },
     {
+      "key": "99b2ff5693fa3ca8e67465b4a9af455d02a173c59af5c1509ca12418c8a2637e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera.",
+      "matches": []
+    },
+    {
       "key": "99cf1d943ed6e6107b2cabe044ffab030fcc39d8ad5848bed4244d54fde14fc9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero cuero por favor",
@@ -7556,6 +8517,18 @@
       "matches": []
     },
     {
+      "key": "9a14cf6b994937ae7c129064e31d5346182cf075acd8d09378040b5c512f7119",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero madera, por favor",
+      "matches": []
+    },
+    {
+      "key": "9a43dadba72ed9b59a26144369b643bc60f51a0a7a7d1d4493be128f806db6b5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ahora tienes pan.",
+      "matches": []
+    },
+    {
       "key": "9a4c101b8ef13132addc8e60c7df4f63916ccdd0733eb93e30f0ae5826883a77",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí gracias",
@@ -7580,6 +8553,12 @@
       "matches": []
     },
     {
+      "key": "9adf760c0487f97d8820f8f92c55f6b4f12c82882ddd49bb28567cc16ce7659f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No es una fruta",
+      "matches": []
+    },
+    {
       "key": "9b35beb3f8389f739b72334064c4dc7a3def91ffdfaf991e7cfb36ac1333dd00",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola!",
@@ -7601,6 +8580,12 @@
       "key": "9b900b165121d2855d2bffa35dfb7a2d57751abb9ba2ba6a60ab53925a2bd6f9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Fuiste al río?",
+      "matches": []
+    },
+    {
+      "key": "9b919852a6560c930e9beb67f6ffc518d7fb68e8d8f8007335ec37cab3e47e8e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Esto es fruta",
       "matches": []
     },
     {
@@ -7681,6 +8666,12 @@
       "matches": []
     },
     {
+      "key": "9cae10dd084c4fb2df7ce62ad1ba1b8b6d7893b35fa22aab952acd3fda9fa314",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo quiero madera, por favor",
+      "matches": []
+    },
+    {
       "key": "9cb4e1d5ab6545c6629900b3b073e648fd9e0c1cf48c1982574d806c92ce958d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero tres manzanas rojas, por favor",
@@ -7690,6 +8681,12 @@
       "key": "9cbf6f4e1abe4259dfb006ff7bdf7890e7f49748d522c9368967c59f0bc9750d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo voy a comprar pan",
+      "matches": []
+    },
+    {
+      "key": "9cc2e52dd69bd3f0fb65e59b5eb22973d626e4b2f3b4403136aa6b5fb4da15fb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, quiero comprar pan.",
       "matches": []
     },
     {
@@ -7714,6 +8711,12 @@
       "key": "9d03cf861bf71c8ae9d7e327624afe6094dc8538cb2e53d7aa095ab0da08d554",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes una espada.",
+      "matches": []
+    },
+    {
+      "key": "9d304a9a549759281d57ba20abd962797662dcb3febed4bd2d89884a6411de1e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Esto es una fruta",
       "matches": []
     },
     {
@@ -7834,15 +8837,15 @@
       "matches": []
     },
     {
-      "key": "9e42337554bec578d3c2fbb77632262fd582f436adf05b1b5557dac4f3f1958d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Buenos días. ¿En qué te ayudo?",
-      "matches": []
-    },
-    {
       "key": "9e709aadb302b94b02019ee2018585cc3c0b895ee26b002417473010db33c022",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Después voy a comprar pan",
+      "matches": []
+    },
+    {
+      "key": "9e77e15b50761dee50a0b932a65feeca2c3ecbb5bc9012f6a95187f45d7e86f2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien. ¿Quieres una habitación?",
       "matches": []
     },
     {
@@ -7928,6 +8931,12 @@
       ]
     },
     {
+      "key": "9fc94af1b663aa258c037a540ca79f551d56b30c385cc07bc2378de01852835b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera y fruta, pero no tengo agua",
+      "matches": []
+    },
+    {
       "key": "9feb798de7420c6e4c95a713a8f7112586e89a595fb640f2975cce87cc2cfb21",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Hay panes?",
@@ -7943,6 +8952,12 @@
       "key": "a02b71c6a7c390ee1a761146bd5f8b9634fdc25068cf21a5253de9058ae9fb7c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Él va a hacer un hacha",
+      "matches": []
+    },
+    {
+      "key": "a078d692703b2ca9ffed9e9a5aed63aae3b19d9e3e60bc1fe07fdbcdb67c78a9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí yo tengo madera",
       "matches": []
     },
     {
@@ -8056,6 +9071,12 @@
       "matches": []
     },
     {
+      "key": "a227fb7a7dcdc4839726f96fb96f1884deaabea8972714f006de491486198109",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito comprar pan",
+      "matches": []
+    },
+    {
       "key": "a24d72e18b42fed0f3ad3926d87691687d723e9c018c2fa41612839cbabcbd9f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Más despasio, por favor",
@@ -8073,6 +9094,18 @@
           ]
         }
       ]
+    },
+    {
+      "key": "a2863b380cd0ace69adf54e74baf9daf2985f92fb8ae7b7d8c07b14b7ef7a72a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy muy bien gracias",
+      "matches": []
+    },
+    {
+      "key": "a29f41fb10ef531266618ef4a0051c8cfd3cc5526e5d125b37487c254c619c7a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tú tienes agua",
+      "matches": []
     },
     {
       "key": "a2a315bed6839655c751e980ed3c94bafe17bde150c098a994d915e99d0e2fbf",
@@ -8163,6 +9196,12 @@
       "matches": []
     },
     {
+      "key": "a3d4fa42cae166ecc78d9e5942ea5f3c1583697769a736ed01ce26ae251ebe14",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo necesito monedas, pero no tengo",
+      "matches": []
+    },
+    {
       "key": "a42d93d29a9de3bc93017d61cdc77cf7269cf7756502eb972b6470eeae715907",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, está cerca.",
@@ -8204,6 +9243,12 @@
       "matches": []
     },
     {
+      "key": "a5810a15fa08db90a709ef631626e9cb551769dabccd0862742650612424ca8f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo libro.",
+      "matches": []
+    },
+    {
       "key": "a58fca91ade36d9822b885572fb4d2d4d1801c917a43c5a3cb81a5b471e05d90",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tiene que ir al río",
@@ -8219,6 +9264,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "a5b2f755aa6d46d982e6f4c9197fc5ab0db1909ff3a70048605ca994bfeac67c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Y con las monedas, ¿adónde vas?",
+      "matches": []
     },
     {
       "key": "a5bed1a85f2937a45ff733c483cefb363548fd368d0c286536f1b3ab202171c7",
@@ -8465,6 +9516,12 @@
       ]
     },
     {
+      "key": "a97699a5beeeedcb529f57b94ce6195c51e870ecce6a737b722591f600989961",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar pan pero no tengo monedas",
+      "matches": []
+    },
+    {
       "key": "a9b6854acab2755470ffbee03fc036709c4d52389b871fb905b5ff267df0d731",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué necesita usted?",
@@ -8501,6 +9558,23 @@
       "matches": []
     },
     {
+      "key": "ab493155908564be723957375548cc43c38b1f3c162709cbde3b68542d18e59c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo necesitas agua, pero no tengo agua",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «necesitas».",
+          "offset": 3,
+          "length": 9,
+          "replacements": [
+            "necesito"
+          ]
+        }
+      ]
+    },
+    {
       "key": "ab4a7657ac2d37641cd571fd06ac9f8ffb4b347e68466b59b294446d718de631",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira, está allí.",
@@ -8522,6 +9596,12 @@
       "key": "ab9a1946667043a5a1aad6e9b123efa460799ee63de9e026f8f39c7e3a92a13e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bebí agua ayer",
+      "matches": []
+    },
+    {
+      "key": "abc65ab81d9038d70f019f79a6c372aefeec0db5652693ee6fd2c08e2e48c8d6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Trabajo en la posada.",
       "matches": []
     },
     {
@@ -8552,6 +9632,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a hacer pan hoy",
       "matches": []
+    },
+    {
+      "key": "ac7126759e3bab47d978ee5a14cb22436af668d9688b3a276cd940de719146ec",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "soy libro",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 3,
+          "replacements": [
+            "Soy"
+          ]
+        }
+      ]
     },
     {
       "key": "ac8f1778dfbc2f9f4be60912556793e3c29f5466960b4deaf0743dccf36efd79",
@@ -8616,6 +9713,12 @@
       "key": "ad2ce93378346ccdb72079a761f52df64543124b5c349409cbc900e2dba12e8b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo tú te llama",
+      "matches": []
+    },
+    {
+      "key": "ad393fa7e3a213a7e7aaa2800ffe60053c303b6f8dd6b125b1a1778e88dcd2d9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?",
       "matches": []
     },
     {
@@ -8684,6 +9787,12 @@
       "matches": []
     },
     {
+      "key": "aeb828399230ebf8780b889c5917afec06b0e7fbfed052d9b13603bb01bfb336",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesitas madera, frutas y agua.",
+      "matches": []
+    },
+    {
       "key": "af0b86645325919e8d74655a2db8abbb6f3c46bc9ef2d29fd2e7b91adf70dda5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo un poco de sueño.",
@@ -8730,6 +9839,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Fui a la tienda",
       "matches": []
+    },
+    {
+      "key": "b027e75b33aecae39989ade9ed2efe202fd0969be258e27e973239a610e97485",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tienes madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «tienes».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "tengo"
+          ]
+        }
+      ]
     },
     {
       "key": "b039e4290bb75ce713a5cacf819f2ad93bc7ddefd41d3c41b07d85605af281e2",
@@ -8792,6 +9918,12 @@
       "matches": []
     },
     {
+      "key": "b0e5bb8d2253c4c5a9bf69e8428c79e6326c4b408b0f09df037ad35fa7364874",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es agua",
+      "matches": []
+    },
+    {
       "key": "b141e8069240ad8419b8750e3ac083ab3eb374183cddfdaebac116360fe73fa9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo bebiste agua",
@@ -8832,12 +9964,6 @@
       ]
     },
     {
-      "key": "b163c1a27d4d6bba8f34ecd0d8c376e522e015ce035e236b065aa4fb35fc696a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, hay un pozo.",
-      "matches": []
-    },
-    {
       "key": "b17e6266628f0de9b8ac16d2942b39aa35e9801503affcc2b5727c83cbd99b04",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Claro, te ayudo!",
@@ -8853,6 +9979,18 @@
       "key": "b1a12c56b42d4213f7d4a74501acfae20a2f71e1644f07f0b6db64111672453c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Adónde vas?",
+      "matches": []
+    },
+    {
+      "key": "b1bfeb495525aa783f4704c9e0020bc5db15be9961869d55ba78851b409981b7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es una fruta",
+      "matches": []
+    },
+    {
+      "key": "b1c1216983c4c20d4db106ef861e325e762c0621168f3e4d0e70437b57e8d272",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mucho gusto pablo",
       "matches": []
     },
     {
@@ -8892,6 +10030,12 @@
       "matches": []
     },
     {
+      "key": "b26874f8b665a7af84b86eb56e834290b74b4b65f28cc5c57809b522c6db4452",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo tengo madera",
+      "matches": []
+    },
+    {
       "key": "b27029188b0bb9aa6c0a3ba7a39c4ec8efe94ee3b20491aabcb873047a2551d3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quiero vender madera",
@@ -8901,6 +10045,12 @@
       "key": "b2bf015437b83300ee74cbda29634fe6e7facac7113e04a33983091b9147b31b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "agua",
+      "matches": []
+    },
+    {
+      "key": "b30ecac8b049c7cf3bf273014916207bb41ed35623ceff56e8f504e4b06acf90",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito buscar madera",
       "matches": []
     },
     {
@@ -8992,10 +10142,35 @@
       "matches": []
     },
     {
+      "key": "b5ff06344cfc7102f74a66d71099e0340ecc81e7be0624f6f44a8d6c1e346416",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una habitación por favor",
+      "matches": []
+    },
+    {
       "key": "b6543d05cb08b01c582e2ab470402d679621309bed126e379815cb60507f8bbc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una manzana cuesta una moneda.",
       "matches": []
+    },
+    {
+      "key": "b659973d5d0b23eabf93ab56e3366d2755c5e89cf04b2b881b67df2beddf6489",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo teno madera",
+      "matches": [
+        {
+          "rule": "MORFOLOGIK_RULE_ES",
+          "issueType": "misspelling",
+          "message": "Se ha encontrado un posible error ortográfico.",
+          "offset": 7,
+          "length": 4,
+          "replacements": [
+            "tenue",
+            "Teno",
+            "seno"
+          ]
+        }
+      ]
     },
     {
       "key": "b666e949d812c8b09567c7271fb9647b74055e2118b3f3a605e388befbbe8a78",
@@ -9242,6 +10417,12 @@
       "matches": []
     },
     {
+      "key": "bbb6d4b53432688910d3bb952bb86ea61ba514940e3367b03bc59cb1b1d0409b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar dos panes, por favor",
+      "matches": []
+    },
+    {
       "key": "bbddef125aafc435a824d098754bdaeb05797e95f8c4b9529468a8f8a1d64ae9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "León trabaja en el campo",
@@ -9287,6 +10468,12 @@
       "key": "bc81491e03277515e7a759820593a6eff5b975054e619619fe82f097960c21ce",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy fui al río",
+      "matches": []
+    },
+    {
+      "key": "bc84845e4008831d99c0407dfd6ec2e520802efc54bee90caa790504ada983f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantado",
       "matches": []
     },
     {
@@ -9426,6 +10613,12 @@
       "matches": []
     },
     {
+      "key": "beb92910c54919efccd34b994d3c0d0dca5f77055794aa6dfac11ea5feaa2226",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo me llamo luz",
+      "matches": []
+    },
+    {
       "key": "bec9c7ba63b4e94e0771568d98c6f73e4b4d699ebd0e1fea0307a5d5713fe3a3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto es todo esto",
@@ -9508,6 +10701,12 @@
       ]
     },
     {
+      "key": "c01b05713041565bd5cf0ef98724435504af0ccee48543ec8bd4eb8b8eb114b3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Qué tal?",
+      "matches": []
+    },
+    {
       "key": "c06aa733f97832afe7f1d68489719bacecbd059e51af7c73e887f25a0bcb5a63",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan mañana",
@@ -9538,6 +10737,12 @@
       "matches": []
     },
     {
+      "key": "c0e23577e3003f3c4adfe3985bc5375a5076ceebb1056d38533619fd967a1e11",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Es una agua",
+      "matches": []
+    },
+    {
       "key": "c10eed6c41e3bb71343d082677fee372234f1e691b430592bf061614bd28c7e3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada está aquí.",
@@ -9562,6 +10767,12 @@
       "matches": []
     },
     {
+      "key": "c1d3d620fc708309c7662406cedf095ef3a6b91ba4476619b719ad8a7da9849b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero comprar pan",
+      "matches": []
+    },
+    {
       "key": "c1e5c6a32d146ee5e7c8765c940a36f5d2d8d92ee8d9c88ea3c304f8f82216e0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una antorcha",
@@ -9583,6 +10794,12 @@
       "key": "c27fe955cf0b2a8a6aa9b8202fa497036d95283afad3d8677032bf72ba95c0ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Esto es una piedra",
+      "matches": []
+    },
+    {
+      "key": "c2a33e7a1e7a31af22acc600b7712ff8c214f6e4c903bbd0718abc5891c2e409",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Mucho gusto!",
       "matches": []
     },
     {
@@ -9705,9 +10922,21 @@
       "matches": []
     },
     {
+      "key": "c53f815ea2a0e998edc9af181ac4d2a47cfcbd641a43943303d3f6a9e4351544",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Eso es agua",
+      "matches": []
+    },
+    {
       "key": "c56b184c15d647c3161a85275140cce7366ce49d25ab648324dc29dde2653aa5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Piensa otra vez: ¿el o la?",
+      "matches": []
+    },
+    {
+      "key": "c57dcf587bf8e5e9693f3451550f296bd8ddae509a20f65ee4559fd1aeccfc49",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola rosa",
       "matches": []
     },
     {
@@ -9759,9 +10988,21 @@
       "matches": []
     },
     {
+      "key": "c715e8e8e03499657efa952d064f60a5e2626d4a3d7ac599db2153ed4fec68f2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola. ¿Quieres agua?",
+      "matches": []
+    },
+    {
       "key": "c71aa6f5a6b276db76db98846904dbb51d2dd629615a3b16b181889194247ce0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien, ¿y tú?",
+      "matches": []
+    },
+    {
+      "key": "c73b38407068990cadd130459d2ae8f249954e974c5666c5f72dfe5f5e83ef11",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero agua",
       "matches": []
     },
     {
@@ -9780,12 +11021,6 @@
       "key": "c76d6bbb8d8ddb42fe8a3355a3852e6f1906ad799b34b1b25b42d3ebfec24311",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es más barata que el pan",
-      "matches": []
-    },
-    {
-      "key": "c77bd230add3597a2b42d2da451ea768a3581367a71d3873215ee5d307c12e2c",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola, amigo! ¿Qué buscas?",
       "matches": []
     },
     {
@@ -9821,6 +11056,12 @@
       "key": "c8163b5359acb00f6496353986d5942be17b86be59af9c541ccda0e34197001d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quero madera",
+      "matches": []
+    },
+    {
+      "key": "c843464246c5052d378e15d1ac1608db6d452ecce613ec8691f73be3704f5070",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Esto es madera",
       "matches": []
     },
     {
@@ -9894,6 +11135,12 @@
       ]
     },
     {
+      "key": "c8ee0952e9661146aab0d26de021e7515b2a21eef146a82d39ae17119e1fc515",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Está bien. Aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "c8f28e7e26de6d928d47319f7a78b93a66649d5f42eb45cfc122371dfe31c664",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo voy a comer pan",
@@ -9921,6 +11168,12 @@
       "key": "c983a38c52d42f8d8e8521ec7030281de21f64eead232df189b05c27186d5a32",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ya tienes todo.",
+      "matches": []
+    },
+    {
+      "key": "c9ae77f3fa9ef0e2842f51b94203a93f14842d8e04513b50f5da2d305f964134",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Luz.",
       "matches": []
     },
     {
@@ -9954,6 +11207,12 @@
       "matches": []
     },
     {
+      "key": "ca318d20149ab380b27df0487a4551ecf7fe432e8305d3b0655f1ef55a00b9d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres algo, aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "ca381ad9b5a9def24b162e4dcaf77695de455b546941d3fe9ab0a3795ac42fd3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy llueve.",
@@ -9966,6 +11225,12 @@
       "matches": []
     },
     {
+      "key": "ca837afd98e0eaa07434273a75a94ca2d9632d2a4f1b89cd41b0f05671286ae5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No, no tengo agua",
+      "matches": []
+    },
+    {
       "key": "caa33bf237334f388434e576845c0770bb04a7740369621c2f6a8e86f9da0bf3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "mañana",
@@ -9975,6 +11240,12 @@
       "key": "caa598caa560129632ecaae08f1534410af1126136d80f842e2306dddb6be68f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Esto es una mesa.",
+      "matches": []
+    },
+    {
+      "key": "cae356ac1436321597477f2847bfa6c16cef8c9eef7c5b4c3c29e05a3183767b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bueno. ¿Qué necesitas?",
       "matches": []
     },
     {
@@ -10041,6 +11312,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay agua aquí",
       "matches": []
+    },
+    {
+      "key": "cbead6ec745eb90fdec43760b57e2d139aa625c71c604bf84c389a626030be3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo necesitas monedas, pero no tengo",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «necesitas».",
+          "offset": 3,
+          "length": 9,
+          "replacements": [
+            "necesito"
+          ]
+        }
+      ]
     },
     {
       "key": "cc01da7dc63f000176ac63973b3547a342755be052d0adc6a5f8bb1f68a95d87",
@@ -10226,6 +11514,23 @@
       "matches": []
     },
     {
+      "key": "cfe4a38f5d3b9d5448321873f680607750e6f19b82f25f823bf8ec0a8ff20305",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tienes madera y fruta, pero no tengo agua",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «tienes».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "tengo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "cfef13ed02bb3f608b35fc5b570c20c74c59cee57b2b0d4d84245d1285d92f0c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "a la derecha",
@@ -10294,6 +11599,12 @@
       "key": "d10212e620fd2eebe0f3e703e8c4ec6c2ecce7350d5507db261878aa36295c58",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un gorro",
+      "matches": []
+    },
+    {
+      "key": "d10b91626d451c9d3d77571f69d3568d9511fba787cfd41166c58a6f842aeebe",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me llamo Pablo. ¿Cómo te llamas?",
       "matches": []
     },
     {
@@ -10406,6 +11717,12 @@
       "key": "d2f3eadd304b45b5c69ce67ab997f70ddd908a9cb2da331a574c4e393f4bc84c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí hay un libro.",
+      "matches": []
+    },
+    {
+      "key": "d309e31e46fca91fd78d9feecf52e024de35b3309422e1eac9118eae9de14009",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tienes madera",
       "matches": []
     },
     {
@@ -10577,6 +11894,12 @@
       "key": "d6d5e1de43b93b2d6b126893741d0508dda618df68d69dae538808fd59a90c35",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ellos comieron pan.",
+      "matches": []
+    },
+    {
+      "key": "d71897d5e78e4f8b1806e97aba15ca6bdb00a1c3953c1b3dc207bba43c37f2b0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero comprar pan pero no tengo monedas",
       "matches": []
     },
     {
@@ -10853,6 +12176,12 @@
       "matches": []
     },
     {
+      "key": "dd07f425b0ddd6bd8cd14925708c67dcad430104af1ea4ad60d9bb6d421108f4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero comprar pan, pero no tengo monedas",
+      "matches": []
+    },
+    {
       "key": "dd1702873e3783e9ac415bd9d50b0d88b36657d5bcbd6a5e952cb83d8d5049d9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No hay una espada cerca.",
@@ -10868,6 +12197,12 @@
       "key": "dd291ea119c2c8dd0c4d43c23f12e29474947e5e32a907ea18a37e1ba878ce4c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das una mochila",
+      "matches": []
+    },
+    {
+      "key": "dd3d258d646633c0b21ca634595be6fc5b6c777a46aa6b5b78275a2a77a90b01",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Encantado, Luna",
       "matches": []
     },
     {
@@ -10910,6 +12245,12 @@
       "key": "ddf3379f5abf2801daffefcf6fcb0324be48dc8c5cfaef3a42fc2fc129ba224f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, ayer bebí agua",
+      "matches": []
+    },
+    {
+      "key": "de10ccec446d01dfcdde98e83a2fc9418eeff6a383aeab54fb587467ecc56283",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres comprar pan?",
       "matches": []
     },
     {
@@ -11043,6 +12384,12 @@
       "matches": []
     },
     {
+      "key": "e000cc62a5655e6720ca0809a7869139ae6a40e52593e76b64fb9ab3b37c544b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, me llamo libro.",
+      "matches": []
+    },
+    {
       "key": "e007adf47328423ccc097d9fa415000cd63725859521624de374c65aa241443e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la coraza",
@@ -11090,9 +12437,21 @@
       "matches": []
     },
     {
+      "key": "e085507e9b21e362ebb9eb38632acf3ead6fd06908f4cb813c310399616263a3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hay agua en el pueblo.",
+      "matches": []
+    },
+    {
       "key": "e0a4b89c184a6049a28021ad310d831b0d8b9d0e2c33ada463e279d239576e5e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes repetir, por favor",
+      "matches": []
+    },
+    {
+      "key": "e0d5b0cab4d64086a42224b8ddc610e1e701bde78b774696965ffdeafc1c7114",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito agua, pero no tengo",
       "matches": []
     },
     {
@@ -11137,9 +12496,21 @@
       "matches": []
     },
     {
+      "key": "e14d3852f9d5f049caf0d1dae9a2c74b2fb9ab65339273294cdada0255722a9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres manzanas, aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "e158ca730a8e235db6fff248c97c30fd898569a6e06362904e63f1e7afab5877",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer voy a comer fruta",
+      "matches": []
+    },
+    {
+      "key": "e17d5901bc2d2c1f4e133a9e984044d8a40b74ccb2099e1cfa212b291132ab4a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres una habitación, aquí estoy.",
       "matches": []
     },
     {
@@ -11350,6 +12721,18 @@
       "matches": []
     },
     {
+      "key": "e535154c9d5c62a7decd5714a1ca84f321c3ca4a39c920d6511ce95e57f8514e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, tengo madera.",
+      "matches": []
+    },
+    {
+      "key": "e53f9d571a5f564a690dd5140f46e9946ed6cdc2613a6cdec5d5d657c436d80a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo tiene madera",
+      "matches": []
+    },
+    {
       "key": "e541bad1e25f028482a7a4f7140e0b109ef174ede60f8011a443c240b1ecec3c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el hierro",
@@ -11432,6 +12815,12 @@
       "matches": []
     },
     {
+      "key": "e66aa1a285eab6406f7fef6cb18ea68922946565aef9a10de989022b96127b07",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero comprar pan, pero no tengo monedas",
+      "matches": []
+    },
+    {
       "key": "e696bbff9046621d10e34e6e6e127dc5cca6a85f60e62ca43dbbb45f7148adba",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito un anillo",
@@ -11468,9 +12857,21 @@
       "matches": []
     },
     {
+      "key": "e760b739196686b6a2f4ca5643759179ccc41f725f27176dd5ceab509bc8f8eb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, me llamo espada.",
+      "matches": []
+    },
+    {
       "key": "e76750cc5153948711b7fe91e1275660a01830397751add7f41bea87fa917b19",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Eso es! «Yo tengo dos espadas».",
+      "matches": []
+    },
+    {
+      "key": "e77d8b3e936beb8880078a7bd2e63f0dd42db0b3f50d5c9ac7da94ca55d7b3f3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero madera, por favor.",
       "matches": []
     },
     {
@@ -11716,6 +13117,12 @@
       "matches": []
     },
     {
+      "key": "ec1fc0fc28872cac53c08a4247ba81db31a7c2c5582d95b7debc3ba61c2417a0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo soy domingo",
+      "matches": []
+    },
+    {
       "key": "ec220724cb8905f1570b9316afe7b906bb9d720c58d43ba915ea9d45c4cc7834",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Dónde está el río?",
@@ -11812,12 +13219,6 @@
       "matches": []
     },
     {
-      "key": "ee3f52c17fc70a0438caf8ec807119be069b018364eb73eb75f63cfa72e84b42",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hola otra vez. ¿Qué buscas?",
-      "matches": []
-    },
-    {
       "key": "ee7f0391da04fbccc6c4ccc72ee9b3622ba40a83bb5d9fd1dcf91f94cd41b903",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo madera",
@@ -11861,6 +13262,18 @@
       "key": "ee89be42575906438868579c88165e2de2f46b6fd964c819e95a5f02f6a5bf26",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a la tienda.",
+      "matches": []
+    },
+    {
+      "key": "ee8cf680f01232bbc898d7da8107dd0abb39e903ba6f686ebb460f5d88ec9f70",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a la panadería del pueblo.",
+      "matches": []
+    },
+    {
+      "key": "ee9e360872399b4c34f53193dc22a80dc923f94c51195ffc217e558db226eecf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Soy la guía. Te ayudo.",
       "matches": []
     },
     {
@@ -11960,6 +13373,12 @@
       "key": "f0068021b5d34f9c7cdda2d54934b8417c4782c7c8656482c5961b8c677bb8ba",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito agua, por favor",
+      "matches": []
+    },
+    {
+      "key": "f0334eede51b2623285de9484b304767fb5367888fcc62f8c4fb36d6c3271e2a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo madera y fruta pero no tengo agua",
       "matches": []
     },
     {
@@ -12158,6 +13577,40 @@
       "matches": []
     },
     {
+      "key": "f3a14b0161039b862c72335547a13ea2109abb21c4b3ac8e6193a6c5566fce1d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo quieres madera, por favor",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «yo» y «quieres».",
+          "offset": 7,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "f3a9afd6d74411d3c09348aeeac890c9f207dfebda9dcae6b1c5a3f8853bd089",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo vas a la panadería del pueblo",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «vas».",
+          "offset": 3,
+          "length": 3,
+          "replacements": [
+            "voy"
+          ]
+        }
+      ]
+    },
+    {
       "key": "f3afda98640914015a8f07f9cfc9c5b4c9e67fff67bfcf701aa4842f7ffff342",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo que ir al río",
@@ -12286,6 +13739,12 @@
       ]
     },
     {
+      "key": "f5fa4071e3ea51eb41756abc56449c45c165b38ac30ff5b06866abb609b6f9b8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien gracias y tú",
+      "matches": []
+    },
+    {
       "key": "f60f3163e1e38a6bf04ece575b63e7741b8e1c88d16fd2fd5d2ee2cce4146e0f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es verdad.",
@@ -12383,6 +13842,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "f78f9ed84e14de24b974d0a67e6927c4e07274a530bf41c206358024c0c9684b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien gracias",
+      "matches": []
     },
     {
       "key": "f7cafbcd23cd27c8263c89190292db5f5936c5d304a15a487a8a232512d5e5fd",
@@ -12499,6 +13964,18 @@
       "matches": []
     },
     {
+      "key": "fa04eb23ec0483c71be279fe695b353b91735cc0ef3bd56c6fa1930dcfd1e2fb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito agua pero no tengo agua",
+      "matches": []
+    },
+    {
+      "key": "fa4225fcb9e600a68f6b965f845c99e8dca08f7c2d40db87c46ce72c637c0fbe",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Muy bien gracias",
+      "matches": []
+    },
+    {
       "key": "fa46f18ec3f6551b49bd8c258d82a51d66b332f3043f6b6130be81d89ff1a922",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito zapatos",
@@ -12529,9 +14006,21 @@
       "matches": []
     },
     {
+      "key": "facba49f18ab04f857af23775931a655928ca3ae3d2b1527033f00789f76ab7d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí quiero comprar pan",
+      "matches": []
+    },
+    {
       "key": "fb2fc29a23f61c9df56fb1b02a21ce4106591c1761b6d3911a1d4e8a1a26f06c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a buscar madera luego",
+      "matches": []
+    },
+    {
+      "key": "fb7c27654bef2f4d21be40cc6f17207e1bf98413a65196ad29192d2298b27566",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres pan, aquí estoy.",
       "matches": []
     },
     {

@@ -17,9 +17,9 @@ public sealed class GameDataTests
 
         Assert.Empty(GameDataValidator.Validate(data));
         Assert.Equal(76, data.Nouns.Nouns.Count); // G01 flor, helecho, junco (the undergrowth plants; hierba gained the tall-grass item); K05 six oak nouns (tronco, escalera, losa, valla, portón, trampilla); I08b casco, coraza, greba, bota, anillo, pulsera, cinturón, collar, amuleto, escudo, farol, saco and mochila; I08a tela, cuero, hierro, sombrero, gorro, camisa, chaqueta, abrigo, pantalón and zapato (the materials and the clothes); I04b bolsa, ropa, apariencia (no item); I04 seven for the equipment panel (cabeza, cuerpo, pierna, pie, espalda, armadura, calor; no item); Y12 campamento (the camp, no item); Y11 terreno (the plot, no item) and equipo (the camp kit); W10 six for the bread; V03 added moneda, manzana and hacha, N07 fuego, Y10 estaca
-        Assert.Equal(184, data.Phrases.Rows.Count); // Y11 the mayor's two (quiero-un-terreno, cuanto-cuesta-el-terreno); // D-game-27 the hand-over's five; V10 added El pueblo's fifteen, V11 Números y pan's sixteen, V12 Gente del pueblo's sixteen, V13 ¿Cómo es?'s sixteen, V14 Ayer en el pueblo's sixteen, V17 Mañana en el pueblo's ten, V15 El mercado's twenty, PR #48 the small talk's two
-        Assert.Equal(95, data.Checks.Count);
-        Assert.Equal(12, data.Lessons.Lessons.Count); // W10 added the bakery class; L01 split Luna's first class from the introduction
+        Assert.Equal(210, data.Phrases.Rows.Count); // Z08 lesson 5's three said rows (necesito-monedas-pero-no-tengo, si-quiero-comprar-pan, voy-a-la-panaderia-del-pueblo); Z07 lesson 4's two (mucho-gusto-said, quiero-comprar-pan-pero-no-tengo-monedas); Z04 Luna's two classes' fourteen (thirteen said, one heard); Z03 the first lesson's seven (three said, four heard); Y11 the mayor's two (quiero-un-terreno, cuanto-cuesta-el-terreno); // D-game-27 the hand-over's five; V10 added El pueblo's fifteen, V11 Números y pan's sixteen, V12 Gente del pueblo's sixteen, V13 ¿Cómo es?'s sixteen, V14 Ayer en el pueblo's sixteen, V17 Mañana en el pueblo's ten, V15 El mercado's twenty, PR #48 the small talk's two
+        Assert.Equal(102, data.Checks.Count); // Z08: El pueblo's eight items became seven (three heard, four said); Z07: the stall class's three said items
+        Assert.Equal(14, data.Lessons.Lessons.Count); // Z07 added the stall class (en-la-tienda); Z04 added Luna's second class; W10 added the bakery class; L01 split Luna's first class from the introduction
         Assert.Equal("prototype-valley", data.Scene.Name);
     }
 
@@ -61,13 +61,12 @@ public sealed class GameDataTests
             static p => Assert.Equal("locale en: the string 'phrase.hola-x.explain' is asked for by no content or code (an orphan).", p),
             static p => Assert.StartsWith("game/scene.json: the scene places the NPC 'miller'", p, StringComparison.Ordinal),
             static p => Assert.Equal("game/scene.json: the scene does not place the NPC 'villager'.", p),
-            static p => Assert.Equal("game/lessons.json: the lesson 'personas' is said at 'villager', whom the scene does not place.", p),
-            static p => Assert.Equal("game/lessons.json: the lesson 'ayer-y-manana' is said at 'villager', whom the scene does not place.", p),
-            static p => Assert.Equal("game/lessons.json: the lesson 'el-pueblo' is said at 'villager', whom the scene does not place.", p), // the signpost step (V10)
             static p => Assert.Equal("game/lessons.json: the lesson 'gente-del-pueblo' is said at 'villager', whom the scene does not place.", p), // its first and last parts (V12)
+            static p => Assert.Equal("game/lessons.json: the lesson 'personas' is said at 'villager', whom the scene does not place.", p), // the book's order since Z07
+            static p => Assert.Equal("game/lessons.json: the lesson 'ayer-y-manana' is said at 'villager', whom the scene does not place.", p),
             static p => Assert.Equal("game/lessons.json: the lesson 'ayer-en-el-pueblo' is said at 'villager', whom the scene does not place.", p)); // the day of the village (V14)
         var error = Assert.Throws<InvalidDataException>(() => GameData.Checked(data));
-        Assert.Contains("(9 problems)", error.Message, StringComparison.Ordinal);
+        Assert.Contains("(8 problems)", error.Message, StringComparison.Ordinal);
         Assert.Contains("hola-x", error.Message, StringComparison.Ordinal);
     }
 }

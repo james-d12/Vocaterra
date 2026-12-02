@@ -269,6 +269,7 @@ restaurante
 rico
 rojo
 ropa
+rosa
 rápido
 río
 saber
@@ -460,6 +461,8 @@ farol
 saco
 # mochila: the backpack, the large bag worn on the back that adds twenty slots (I08b); in neither of the core's lists.
 mochila
+# tal: the chunk «¿Qué tal?» (how are you), said on the first day with «bien, gracias» (Z03, lesson 1); in the core's A2 list but not its A1 list.
+tal
 # tronco: the log block madera places (K15; it named the oak-log item before), provisional until the language review (D-game-12); in neither of the core's lists.
 tronco
 # losa: the oak slab, a half block (K05, building plan 3.7), provisional until the language review (D-game-12); in neither of the core's lists.
@@ -472,6 +475,8 @@ portón
 trampilla
 # tabla: the plank, crafted four from one madera (K15), provisional until the language review (D-game-12); in neither of the core's lists.
 tabla
+# pablo: the shopkeeper's name, said in his own line «Me llamo Pablo.» when he meets the player (Z07, lesson 4); a first name, in neither of the core's lists.
+pablo
 # helecho: the fern, an undergrowth plant a player clears or places (G01), provisional until the language review (D-game-12); in neither of the core's lists.
 helecho
 # junco: the reeds, an undergrowth plant at the water's edge (G01), provisional until the language review (D-game-12); in neither of the core's lists.

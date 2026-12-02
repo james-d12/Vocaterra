@@ -56,14 +56,14 @@ public sealed class TitleTerrainLayoutTests
         Assert.True(Inside(layout.Panel, window), $"the panel {layout.Panel} is outside the {width}x{height} canvas");
         Assert.Equal(Rows, layout.TerrainRowCount);
         Assert.True(layout.TerrainCapacity >= 2, $"only {layout.TerrainCapacity} sliders are shown at {width}x{height}");
-        if (scale <= 125)
+        if (scale <= 100 || (scale <= 125 && height >= 700))
         {
-            Assert.Equal(Rows, layout.TerrainCapacity); // at 100 and 125 percent every slider is on the page
+            Assert.Equal(Rows, layout.TerrainCapacity); // at 100 percent, and at 125 on a canvas that tall, every slider is on the page (Z02's Your name row took 60 pixels: a 1280 x 720 window at 125 scrolls the sliders)
         }
 
         var pieces = new List<(string Name, PixelBox Box)>
         {
-            ("name", layout.NameField), ("seed", layout.SeedField), ("random", layout.RandomButton), ("type", layout.TypeRow), ("hint", layout.TerrainHint),
+            ("player", layout.PlayerField), ("name", layout.NameField), ("seed", layout.SeedField), ("random", layout.RandomButton), ("type", layout.TypeRow), ("hint", layout.TerrainHint),
             ("defaults", layout.DefaultsButton), ("create", layout.Create), ("back", layout.NewBack), ("notice", layout.Notice),
         };
         for (var shown = 0; shown < layout.TerrainCapacity; shown++)

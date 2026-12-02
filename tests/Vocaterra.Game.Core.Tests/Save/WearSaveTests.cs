@@ -34,8 +34,8 @@ public sealed class WearSaveTests
     [Fact]
     public void Given_TheSaveFormat_When_ItsVersionIsRead_Then_ItIsTwelve()
     {
-        Assert.Equal(13, SaveGame.CurrentVersion);
-        Assert.Equal(13, SaveGame.OldestReadableVersion);
+        Assert.Equal(14, SaveGame.CurrentVersion);
+        Assert.Equal(14, SaveGame.OldestReadableVersion);
     }
 
     [Fact]

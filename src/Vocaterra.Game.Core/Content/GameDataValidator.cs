@@ -231,7 +231,7 @@ public static class GameDataValidator
             allowed.UnionWith(new[] { "title", "text", "summary", "objective" }.Select(field => LessonBook.LessonId(lesson.Id, field)));
             foreach (var step in lesson.Steps)
             {
-                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "presentNote", "futureNote", "hud" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
+                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "presentNote", "futureNote", "hud" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
                 allowed.UnionWith(Enumerable.Range(1, LessonBook.MaxOptions).Select(n => LessonBook.StepId(lesson.Id, step.Id, "option." + n.ToString(CultureInfo.InvariantCulture))));
             }
         }
@@ -251,6 +251,11 @@ public static class GameDataValidator
         {
             foreach (var (kind, name) in LocaleText.NamePlaceholders(locale.Raw(id) ?? string.Empty))
             {
+                if (kind == "player")
+                {
+                    continue; // Z02: {player} is the player's name, known to every string
+                }
+
                 if (kind == "npc" ? data.Npcs.Find(name) is null : !InputKeys.Defaults.ContainsKey(name))
                 {
                     problems.Add($"{file}: the string '{id}' names {{{kind}:{name}}}, which is not {(kind == "npc" ? "one of the NPCs" : "a command with a key")}.");
@@ -700,6 +705,15 @@ public static class GameDataValidator
             {
                 problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' points at the place '{step.PointPlace}', which is not a point of the scene.");
             }
+
+            foreach (var step in lesson.Steps.Where(static step => step.PointWhile is not null))
+            {
+                var parts = step.PointWhile!.Split('.');
+                if (!data.Objectives.Objectives.Any(o => string.Equals(o.Id, parts[0], StringComparison.Ordinal) && o.Steps.Any(s => string.Equals(s.Id, parts[1], StringComparison.Ordinal))))
+                {
+                    problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' has pointWhile '{step.PointWhile}', which is not a step of an objective.");
+                }
+            }
         }
     }
 
@@ -764,10 +778,12 @@ public static class GameDataValidator
             {
                 if (phrase is not null && data.Phrases.Find(phrase) is { } row)
                 {
-                    Add($"the phrase '{row.Id}'", row.Spanish, lesson.Level);
+                    // Z03: a phrase that carries the player's name (Z02) is held to its level without the name: a name is never graded, whatever the player chose.
+                    string Held(string text) => row.NamesPlayer ? text.Replace(data.Locale.Player, string.Empty, StringComparison.Ordinal) : text;
+                    Add($"the phrase '{row.Id}'", Held(row.Spanish), lesson.Level);
                     foreach (var variant in row.Variants)
                     {
-                        Add($"a variant of the phrase '{row.Id}'", variant, LessonLevels.Ceiling);
+                        Add($"a variant of the phrase '{row.Id}'", Held(variant), LessonLevels.Ceiling);
                     }
                 }
 
@@ -842,7 +858,7 @@ public static class GameDataValidator
         CheckHandOver(data, objective, npc, machine, file, problems);
         CheckOrderOffer(data, npc, machine, file, problems);
 
-        // V13: the lesson an order names as the one that tells it keeps the order back until its step that waits for the delivery, so it must have that step.
+        // V13: the lesson an order names as the one that tells it keeps the order back until its step that waits for the delivery, so it must have that step (Z08: unless it names a lessonStep and only gives the order).
         if (objective.Lesson is { } lesson)
         {
             var told = data.Lessons.Find(lesson);
@@ -850,8 +866,8 @@ public static class GameDataValidator
             {
                 problems.Add($"{file}: the order names the lesson '{lesson}', which is not one of the lessons.");
             }
-            else if (!told.Steps.Any(step => step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered } trigger }
-                && string.Equals(trigger.Npc, npc, StringComparison.Ordinal) && string.Equals(trigger.Detail, objective.Id, StringComparison.Ordinal)))
+            else if (objective.LessonStep is null && !told.Steps.Any(step => step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered } trigger }
+                && string.Equals(trigger.Npc, npc, StringComparison.Ordinal) && string.Equals(trigger.Detail, objective.Id, StringComparison.Ordinal))) // Z08: a lesson that only gives the order (lessonStep) has no delivery step: the goods are far from its NPC (el-pueblo)
             {
                 problems.Add($"{file}: the order names the lesson '{lesson}', which has no do step that waits for its delivery (order_delivered at '{npc}' with the detail '{objective.Id}').");
             }

@@ -3484,3 +3484,79 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   given, one placed (`oak-log`, state 1), `--craft tabla` gave four, a plank placed, `--craft tronco` refused ("no item called
   'tronco'"); the agent built the K08 hut with the new mapping (39 pieces) and stairs from `tabla` at a placed table. Not shot: J01's
   craft-anything screen with the new item (its tests pass).
+- **The main merge into `feature/lessons` (2026-12-01).** The owner: "pull from main and fix any conflicts". Merged `main` (`c8f24f09`:
+  PRs #82 building, #85 the readable font, #86 craft anything) at `de8fcef9`; sixteen conflicts. Both branches had taken save version 13
+  (Z02 the player's name, K01 the per-cell state byte), so the merged format is **14** (`SaveGame.CurrentVersion` and
+  `OldestReadableVersion`; the fixture `save-v14.json` is lessons' fixture at version 14; the version tests follow, and the name test now
+  refuses a version 13 save); `LaunchOptions.cs` keeps `--name`, `--title-player` and `--craft-anything-hover`; `GameDataTests` 73 nouns,
+  205 phrases, 100 checks, 13 lessons; `cefr/a1.txt` and the grammar cache take both sides' entries (the cache merged three ways by key);
+  the manifests from `scripts/content.sh refresh`; the docs keep both sides (D-game-38 to 40, plan 4.18 and 4.19, `saves.md` for
+  version 14, the speech checklist's 1,816 files). Gated: 15,609 passed, 9 skipped; timing 24; no flaky; suite 779 s against 928 s.
+- **Z06d, one small-talk set for every NPC (2026-12-02, the owner's asks of 2026-12-01).** All eight NPCs answer «¿Qué tal?» with
+  «Bien, gracias. ¿Y tú?», and «¿Qué haces?», «¿Cómo te llamas?», «¿Dónde está…?», «otra vez» and «más despacio» in every free-talk
+  state; Luna says «Hay agua en el pueblo.» in lesson 1's controls step and the arrow points at the village well while the camp's water is
+  open (`pointPlace`/`pointWhile`). Gated (merge `a29a37e8`): 15,797 passed, 9 skipped; timing 24; no flaky; suite 780 s against 950 s.
+  Spot-check (CLI): «qué tal» at `inn-meet` → «Bien, gracias. ¿Y tú?»; «dónde está el río» at `stall-offer` → «Mira, está allí.»; «qué
+  haces» at `baker-open`, «cómo te llamas» at `fisher-open` graded right; «me llamo Sam» at `baker-open` is read `ask_name` and answered
+  «Me llamo Luz.» (a core gap the owner keeps until a lesson needs it). Known, not fixed: on Luna's panel the English under her heard line
+  is the step text, not the line's gloss; `scripts/content-loop.sh`'s fast tier tests Release `--no-build` while the loop builds Debug.
+- **Z07, lesson 4 «En la tienda» (2026-12-02).** Pablo's lesson, 16 steps (curriculum plan 3.7, "Lesson 4 as built"); the book's new
+  order with `en-la-tienda` fourth. The orchestrator's echo review sent one change: the player said «No tengo monedas.» and at once
+  «… pero no tengo monedas.»; `s3-coins` and its row went, and «¿Tienes agua?» (lesson 3) joined to keep the spine budget. The merge
+  with Z06d left silent duplicates the auto-merge did not flag (a doubled `ask_name` transition in four shopkeeper states, doubled
+  `shop_name` pools and English line): after a content merge, look for doubled keys, not only conflict markers. Gated (merge
+  `551836ac`): 15,864 passed, 9 skipped; timing 24; no flaky; suite 789 s. Spot-check (CLI, Z07's build): «quiero comprar pan, pero
+  no tengo monedas» `request_item {pan}`, «cuánto cuesta el pan» at `lesson-price` → «El pan cuesta dos monedas.», «hola, qué tal» at
+  `stall-need` → «Bien, gracias. ¿Y tú?». Not run: the route from the title through lessons 1 to 3 (the agent used `--skip-to-session 2`);
+  no with-models run (the shared models folder is empty on this machine).
+  - **Core gap: the person in a two-clause line.** «quieres comprar pan, pero no tengo monedas» and «quiero comprar pan, pero no tienes
+    monedas» are credited at `s3-buy` with no person retry (the core checks the person of one clause); `s3-buy.personRetry` stays in the
+    locale, unreachable. Kept under the owner's rule (fix when a lesson needs it).
+  - **Pre-existing, found at the spot-check (also on `feature/lessons` before Z07):** «no quiero comprar pan» at `stall-need` and
+    `villager-open` reads `state_action {pan}` and the NPC answers «¡Qué bien!» (the reply ignores the negation); «no quiero pan» at
+    `stall-need` is `unknown`; «no, gracias» there reads `thank` («De nada.»). Candidates for a small milestone (a negated `state_action`
+    reply pool, or `Verdict.Negated` read by the agent).
+- **Z08, lesson 5 «El pueblo» (2026-12-02).** Mar's lesson, 12 steps at the bridge (curriculum plan 3.7, "Lesson 5 as built"); the fruit
+  order given inside the lesson and skipped when already known (`OrderOfStepKnown`). The first gate left the branch out on a
+  `manifest.json` conflict (M106 had landed); the agent merged again (`2fe7b92e`, baseline unmoved). Gated (merge `c243dda2`): 16,010
+  passed, 9 skipped; timing 24; no flaky; the suite took 1,269 s against 769 s, with other work loading the machine (load 13 at the start).
+  Spot-check (CLI): «voy al pueblo» and «voy a la panadería del pueblo» at `lesson-going` read `state_action`; «necesitas monedas, pero no
+  tengo» at `lesson-need` carries `conj.person` (M105); «no quiero fruta» at `fisher-open` gets «¡Eso es!» (Z07b's case). The new Spanish
+  read by the orchestrator: natural. Known, not fixed: the dead rows `esta-lejos`, `hay-un-pozo`, `esta-cerca`, `hay-tres-casas`,
+  `fuiste-a-la-panaderia`, `el-letrero`, `fui-a-la-panaderia`, the pools fisher.{near,hay,went} and villager.sign, the answer sets and
+  prompts `lesson-far`, `lesson-hay`, `lesson-went-there` and the prompt `lesson-sign` (a cleanup milestone); «delivered before» still plays
+  r5's thanks.
+- **Z08m, main merged into `feature/lessons` again (2026-12-02).** The owner: "we also need to merge from main at some point and fix any
+  conflicts". Merged `origin/main` (PRs #87 and #88: G01 plants, G02 grass and placement requirements, G03 speech models found by default,
+  G04 springs and rivers with a new generator version, settings and dialogue fixes) at `013397ca`. Main had added `LeafDecay` and
+  `GeneratorVersion` to the save at version 13; the merged save is version 14 with both sides' fields, main's generator check and
+  `ComputeSaveDigest`; `save-v13-generator5.json` became `save-v14-generator5.json`; `save-v14.json`'s stateDigest follows the merged world
+  (G04). `GameDataTests` 76 nouns; `cefr/a1.txt` a union; lesson 1's camp step names main's workbench key (C). Gated (merge `4bddf5e3`):
+  16,251 passed, 9 skipped; timing 24; no flaky; suite 999 s. Spot-check (the agent's runs, two screenshots looked at): no lesson place
+  moved under G04 (the valley is authored); lesson 1 from the title, Pablo's and Mar's classes to their ends, a strict save and load with
+  the name; r09, r20, r30 differ by the scene digest (G04) and the merged speech count only. The agent's first full run had one
+  `OutOfMemoryException` in `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone, under the memory cap while
+  other work ran): watch for it.
+- **Z07b, NPCs answer «no» (2026-12-02, the owner: "yes fix the gaps").** With core M106's `negated` condition, every NPC has a refusal
+  pool and a negated twin before each want, plan or have transition (no host event); `deny` is back on `stall-need`; a two-clause person
+  error (M105) shows the step's `personRetry` (`LessonRunner.WrongPerson` had returned null on any core `conj.*`). Gated (merge
+  `add2d821`): 16,263 passed, 9 skipped; timing 24; no flaky; suite 1,391 s with other sessions loading the machine (load 25 at the
+  start). Spot-check (CLI): «no quiero pan» at `baker-open` → «Bueno. ¿Qué necesitas?» (no bread; before: «Toma tu pan. ¡Gracias!»),
+  «quiero pan, por favor» → «Toma tu pan. ¡Gracias!»; «no, gracias» at `stall-need` → `deny` «Está bien.»; «no quiero fruta» at
+  `fisher-open` → «Está bien.»; «no» at `lesson-yesno` unchanged. Not run: the route in the game and the scripted runs (the session
+  tests cover the baker). Known, not fixed: «no estoy bien» still gets «¡Qué bien!»; «no» alone and «no, gracias» at the NPCs' open
+  prompts read `unknown` / `thank` (no `deny` there); «no tengo monedas» at `villager-open` is `unknown`; the new Spanish has no Opus pass
+  yet (`llm-opus (provisional)` pending).
+- **CI on PR #89 failed in the fuzz suite (2026-12-02, run 46935331030).** No `pull_request` run started for #89, so the orchestrator ran
+  the workflow by hand. `languagetool` passed; `build-and-test` failed 6 of 142 fuzz tests (every other assembly passed): M105's
+  clause-person rule flags correct Spanish with an unstated «tú» (4 tests), the decision fuzz's reference rules do not know M106's
+  `negated` (1), and `$.negated` differs between the pipeline and the stages by hand for «no sabe por favor» (1). The merge gate leaves the
+  fuzz suite to CI (D-game-34 item 58), so the core milestones' gates did not see it. Planned with the owner: Z07c (the lesson checks the
+  person itself) then core M107; core briefs now run the fuzz suite before reporting.
+- **Z07c, the lesson checks the person of every verb (2026-12-02).** `LessonRunner.WrongPerson` judges every finite verb at a step with
+  `person`, independent of the core's `conj.person` (`PersonRuleTests`: 16 cases, each with and without the core's flag; a sweep of 188
+  phrase and variant lines over every 1sg step). Gated (merge `ab5aafd6`): 16,279 passed, 9 skipped; timing 24; no flaky. Found:
+  `gente-del-pueblo` `g6-works`' variant «trabaja en la herrería» reads as a 2sg imperative (a content or core-reading issue, older than
+  Z07c; for Z10, which re-cuts that lesson).
+- **CI on PR #89 green (2026-12-02, run 46965826329)** after Z07c, M107 and M108: `build-and-test` (with the fuzz suite) and
+  `languagetool` passed. The run before (46955961356) had one fuzz failure left, fixed by M108.

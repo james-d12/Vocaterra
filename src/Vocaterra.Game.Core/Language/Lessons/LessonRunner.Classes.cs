@@ -66,7 +66,7 @@ public sealed partial class LessonRunner
             return;
         }
 
-        var lineId = $"guide.lesson.{npc}.offer.1";
+        var lineId = $"guide.lesson.{_session.Data.Npcs.Find(npc)?.PoolPrefix ?? npc}.offer.1"; // the shopkeeper's pools are guide.lesson.shop.* (his poolPrefix), so his offer is in his voice
         var line = _session.Data.Speech.FirstOrDefault(l => string.Equals(l.LineId, lineId, StringComparison.Ordinal));
         if (line is null)
         {

@@ -15,7 +15,8 @@
     "when": "never"
   },
   "acknowledgementPools": [
-    "answer_accepted"
+    "answer_accepted",
+    "guide_nice"
   ],
   "weatherAnswers": [
     "ask_weather"

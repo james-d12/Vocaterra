@@ -155,6 +155,11 @@
       "rule": "MIN_DIAS_SEMANA",
       "text": "¿Dónde trabaja Domingo?",
       "reason": "Domingo is the smith's name (VILLAGE_PLAN V12, D-game-22), a proper name, so it takes a capital as the rule itself allows (\"excepto si forman parte de un nombre propio\"); the rule reads the word as the day of the week."
+    },
+    {
+      "rule": "COMMA_REPETITION",
+      "id": "answer-sets/lesson-have:have-not.alias1",
+      "reason": "The spoken form of «No, no tengo agua.» (Z04, step t1-no-water): the recognizer gives no punctuation, so the transcript is «no no tengo agua» (curriculum-plan principle 7), and the constrained grammar must hold exactly what Vosk can hear. The typed form with its comma is the phrase's variant."
     }
   ]
 }

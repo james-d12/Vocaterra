@@ -36,6 +36,28 @@ public sealed class GrammarStringsExtractorTests
         ["que-es-esto"] = ["vocab.wrong"],
         ["otra-vez"] = ["gender.agree"],
         ["mas-despacio"] = ["vocab.unknown"],
+        ["me-llamo-player"] = ["conj.person"], // Z03: yo me llama {player}
+        ["bien-gracias"] = ["conj.person"],
+        ["hola-me-llamo-player"] = ["conj.person"],
+        ["es-madera-said"] = ["gender.agree"], // Z04: Luna's two classes
+        ["es-agua"] = ["gender.agree"],
+        ["es-una-fruta"] = ["gender.agree"], // Z04b: lesson 3's warm-up
+        ["si-quiero-agua"] = ["conj.person"],
+        ["si-quiero-madera-por-favor"] = ["conj.person"],
+        ["quiero-agua-por-favor"] = ["conj.person"],
+        ["quiero-madera-por-favor"] = ["conj.person"],
+        ["si-tengo-madera"] = ["conj.irregular"],
+        ["no-tengo-agua"] = ["conj.person"],
+        ["tengo-madera"] = ["conj.person"],
+        ["tengo-madera-y-fruta"] = ["conj.person"],
+        ["tengo-madera-pero-no-agua"] = ["conj.person"],
+        ["necesito-agua-pero-no-tengo"] = ["conj.person"],
+        ["tienes-agua-said"] = ["conj.person"],
+        ["mucho-gusto-said"] = ["gender.agree"], // Z07: lesson 4
+        ["quiero-comprar-pan-pero-no-tengo-monedas"] = ["conj.person"],
+        ["necesito-monedas-pero-no-tengo"] = ["conj.person"], // Z08: lesson 5 (the error example)
+        ["si-quiero-comprar-pan"] = ["conj.person"],
+        ["voy-a-la-panaderia-del-pueblo"] = ["conj.person"],
         ["quiero-madera"] = ["conj.person"],
         ["tengo-fruta"] = ["conj.irregular"],
         ["necesito-agua"] = ["conj.person"],
@@ -246,7 +268,7 @@ public sealed class GrammarStringsExtractorTests
         foreach (var (id, tags) in ExpectedLearnerErrors)
         {
             var line = errors.Single(e => e.Id == "PHRASES.md:" + id + ".error");
-            Assert.Equal("learner", line.Kind);
+            Assert.Equal(id.EndsWith("-player", StringComparison.Ordinal) ? "template" : "learner", line.Kind); // a row that carries the player's name is a template (Z02)
             Assert.Equal(tags, line.Errors!.ToArray());
         }
     }
@@ -274,10 +296,12 @@ public sealed class GrammarStringsExtractorTests
         foreach (var row in runtime.Rows)
         {
             var text = byId["PHRASES.md:" + row.Id + ".text"];
-            Assert.Equal(row.Spanish.Normalize(NormalizationForm.FormC), text.Text);
+            // A row that carries the player's name (Z02) is a template in the strings, whose names the extractor tries one by one.
+            string Raw(string value) => row.NamesPlayer ? value.Replace(GameContent.Data.Locale.Player, "{player}", StringComparison.Ordinal) : value;
+            Assert.Equal(Raw(row.Spanish).Normalize(NormalizationForm.FormC), text.Text);
             for (var i = 0; i < row.Variants.Count; i++)
             {
-                Assert.Equal(row.Variants[i].Normalize(NormalizationForm.FormC), byId[$"PHRASES.md:{row.Id}.variant{i + 1}"].Text);
+                Assert.Equal(Raw(row.Variants[i]).Normalize(NormalizationForm.FormC), byId[$"PHRASES.md:{row.Id}.variant{i + 1}"].Text);
             }
         }
     }

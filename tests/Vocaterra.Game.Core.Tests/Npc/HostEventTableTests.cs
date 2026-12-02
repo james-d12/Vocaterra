@@ -99,7 +99,7 @@ public sealed class HostEventTableTests
         var events = root["events"]!.AsArray();
         events.Add(Event("villager", "villager.go", new JsonObject { ["kind"] = "point_at_place", ["place"] = "mill" }));
         events.Add(Event("villager", "villager.show", new JsonObject { ["kind"] = "point_at_place", ["place"] = "signpost" }));
-        events.Add(Event("shopkeeper", "stall.point", new JsonObject { ["kind"] = "point_at_slot", ["slot"] = "place" }));
+        events.Add(Event("guide", "guide.show", new JsonObject { ["kind"] = "point_at_slot", ["slot"] = "place" }));
         events.Add(Event("fisher", "fisher.sell", new JsonObject { ["kind"] = "sell", ["item"] = "bread", ["price"] = 2 }));
         events.Add(Event("fisher", "fisher.buy", new JsonObject { ["kind"] = "buy", ["item"] = "wood", ["price"] = 1 }));
 
@@ -107,7 +107,7 @@ public sealed class HostEventTableTests
 
         Assert.Contains("game/host-events.json: villager's 'villager.go' points at the place 'mill', which is not a point of the scene.", problems);
         Assert.Contains(
-            "game/host-events.json: shopkeeper's 'stall.point' points at the place the learner names, and no state of agents/shopkeeper.json takes 'shopkeeper.unknown_place' to say it does not know one.",
+            "game/host-events.json: guide's 'guide.show' points at the place the learner names, and no state of agents/guide.json takes 'guide.unknown_place' to say it does not know one.",
             problems);
         Assert.Contains("game/host-events.json: fisher's 'fisher.sell' sells, and no state of agents/fisher.json takes 'fisher.cant_pay' to say the coins are too few.", problems);
         Assert.Contains("game/host-events.json: fisher's 'fisher.sell' sells, and no state of agents/fisher.json takes 'fisher.none_asked' to answer a request for none.", problems); // V19

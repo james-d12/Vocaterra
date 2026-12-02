@@ -1,5 +1,61 @@
 {
   "pools": {
+    "baker_refuse": {
+      "poolId": "baker_refuse",
+      "variants": [
+        { "lineId": "baker_refuse.1", "text": "Vale. Si quieres pan, aquí estoy." },
+        { "lineId": "baker_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "farmer_refuse": {
+      "poolId": "farmer_refuse",
+      "variants": [
+        { "lineId": "farmer_refuse.1", "text": "Vale. Si quieres manzanas, aquí estoy." },
+        { "lineId": "farmer_refuse.2", "text": "Bueno, está bien." }
+      ]
+    },
+    "fisher_refuse": {
+      "poolId": "fisher_refuse",
+      "variants": [
+        { "lineId": "fisher_refuse.1", "text": "Vale. Aquí estoy." },
+        { "lineId": "fisher_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "guide_refuse": {
+      "poolId": "guide_refuse",
+      "variants": [
+        { "lineId": "guide_refuse.1", "text": "Vale. ¿Qué necesitas?" },
+        { "lineId": "guide_refuse.2", "text": "Está bien. Aquí estoy." }
+      ]
+    },
+    "innkeeper_refuse": {
+      "poolId": "innkeeper_refuse",
+      "variants": [
+        { "lineId": "innkeeper_refuse.1", "text": "Vale. Si quieres una habitación, aquí estoy." },
+        { "lineId": "innkeeper_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "shop_refuse": {
+      "poolId": "shop_refuse",
+      "variants": [
+        { "lineId": "shop_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
+        { "lineId": "shop_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "smith_refuse": {
+      "poolId": "smith_refuse",
+      "variants": [
+        { "lineId": "smith_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
+        { "lineId": "smith_refuse.2", "text": "Está bien." }
+      ]
+    },
+    "villager_refuse": {
+      "poolId": "villager_refuse",
+      "variants": [
+        { "lineId": "villager_refuse.1", "text": "Vale. ¿Qué necesitas?" },
+        { "lineId": "villager_refuse.2", "text": "Está bien." }
+      ]
+    },
     "farewell_reply": {
       "poolId": "farewell_reply",
       "variants": [
@@ -62,14 +118,14 @@
       "poolId": "guide_greet",
       "variants": [
         { "lineId": "guide_greet.1", "text": "¡Hola! Soy la guía." },
-        { "lineId": "guide_greet.2", "text": "¡Hola, amigo! ¿Qué buscas?" },
-        { "lineId": "guide_greet.3", "text": "Buenos días. ¿En qué te ayudo?" }
+        { "lineId": "guide_greet.2", "text": "¡Hola! ¿Qué tal?" },
+        { "lineId": "guide_greet.3", "text": "Hola. ¿Quieres agua?" }
       ]
     },
     "guide_greet_again": {
       "poolId": "guide_greet_again",
       "variants": [
-        { "lineId": "guide_greet_again.1", "text": "Hola otra vez. ¿Qué buscas?" },
+        { "lineId": "guide_greet_again.1", "text": "Hola otra vez. ¿Qué tal?" },
         { "lineId": "guide_greet_again.2", "text": "¡Hola! ¿Qué necesitas?" }
       ]
     },
@@ -346,6 +402,12 @@
         { "lineId": "not_understood.2", "text": "Perdón, ¿qué dices?" }
       ]
     },
+    "shop_name": {
+      "poolId": "shop_name",
+      "variants": [
+        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
+      ]
+    },
     "shop_need": {
       "poolId": "shop_need",
       "variants": [
@@ -570,6 +632,96 @@
         { "lineId": "guide.lesson.name.1", "text": "Me llamo Luna." }
       ]
     },
+    "guide.lesson.your_name": {
+      "poolId": "guide.lesson.your_name",
+      "variants": [
+        { "lineId": "guide.lesson.your_name.1", "text": "¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.nice": {
+      "poolId": "guide.lesson.nice",
+      "variants": [
+        { "lineId": "guide.lesson.nice.1", "text": "¡Mucho gusto!" }
+      ]
+    },
+    "guide.lesson.fine": {
+      "poolId": "guide.lesson.fine",
+      "variants": [
+        { "lineId": "guide.lesson.fine.1", "text": "Muy bien, gracias." }
+      ]
+    },
+    "guide.lesson.bye": {
+      "poolId": "guide.lesson.bye",
+      "variants": [
+        { "lineId": "guide.lesson.bye.1", "text": "¡Hasta luego!" }
+      ]
+    },
+    "guide.lesson.es_madera": {
+      "poolId": "guide.lesson.es_madera",
+      "variants": [
+        { "lineId": "guide.lesson.es_madera.1", "text": "Es madera." }
+      ]
+    },
+    "guide.lesson.es_agua": {
+      "poolId": "guide.lesson.es_agua",
+      "variants": [
+        { "lineId": "guide.lesson.es_agua.1", "text": "Es agua." }
+      ]
+    },
+    "guide.lesson.es_fruta": {
+      "poolId": "guide.lesson.es_fruta",
+      "variants": [
+        { "lineId": "guide.lesson.es_fruta.1", "text": "Es una fruta." }
+      ]
+    },
+    "guide.lesson.want_wood": {
+      "poolId": "guide.lesson.want_wood",
+      "variants": [
+        { "lineId": "guide.lesson.want_wood.1", "text": "¿Quieres madera?" }
+      ]
+    },
+    "guide.lesson.tengo_madera": {
+      "poolId": "guide.lesson.tengo_madera",
+      "variants": [
+        { "lineId": "guide.lesson.tengo_madera.1", "text": "Tengo madera." }
+      ]
+    },
+    "guide.lesson.que_tienes": {
+      "poolId": "guide.lesson.que_tienes",
+      "variants": [
+        { "lineId": "guide.lesson.que_tienes.1", "text": "¿Qué tienes?" }
+      ]
+    },
+    "guide.lesson.tienes_madera": {
+      "poolId": "guide.lesson.tienes_madera",
+      "variants": [
+        { "lineId": "guide.lesson.tienes_madera.1", "text": "¿Tienes madera?" }
+      ]
+    },
+    "guide.lesson.tienes_agua": {
+      "poolId": "guide.lesson.tienes_agua",
+      "variants": [
+        { "lineId": "guide.lesson.tienes_agua.1", "text": "¿Tienes agua?" }
+      ]
+    },
+    "guide.lesson.necesitas_madera": {
+      "poolId": "guide.lesson.necesitas_madera",
+      "variants": [
+        { "lineId": "guide.lesson.necesitas_madera.1", "text": "¿Necesitas madera?" }
+      ]
+    },
+    "guide.lesson.village": {
+      "poolId": "guide.lesson.village",
+      "variants": [
+        { "lineId": "guide.lesson.village.1", "text": "Hay agua en el pueblo." }
+      ]
+    },
+    "guide.lesson.hay_agua": {
+      "poolId": "guide.lesson.hay_agua",
+      "variants": [
+        { "lineId": "guide.lesson.hay_agua.1", "text": "No, no tengo agua. Hay agua en el pueblo." }
+      ]
+    },
     "guide.lesson.is_wood": {
       "poolId": "guide.lesson.is_wood",
       "variants": [
@@ -633,7 +785,7 @@
     "guide.lesson.task": {
       "poolId": "guide.lesson.task",
       "variants": [
-        { "lineId": "guide.lesson.task.1", "text": "Necesitas madera y frutas." }
+        { "lineId": "guide.lesson.task.1", "text": "Necesitas madera, frutas y agua." }
       ]
     },
     "guide.camp.inn": {
@@ -696,6 +848,60 @@
         { "lineId": "guide.lesson.villager.go.1", "text": "Vamos a la tienda." }
       ]
     },
+    "guide.lesson.shop.how": {
+      "poolId": "guide.lesson.shop.how",
+      "variants": [
+        { "lineId": "guide.lesson.shop.how.1", "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.shop.name": {
+      "poolId": "guide.lesson.shop.name",
+      "variants": [
+        { "lineId": "guide.lesson.shop.name.1", "text": "Me llamo Pablo. ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.shop.nice": {
+      "poolId": "guide.lesson.shop.nice",
+      "variants": [
+        { "lineId": "guide.lesson.shop.nice.1", "text": "Mucho gusto." }
+      ]
+    },
+    "guide.lesson.shop.have": {
+      "poolId": "guide.lesson.shop.have",
+      "variants": [
+        { "lineId": "guide.lesson.shop.have.1", "text": "Tengo agua y pan." }
+      ]
+    },
+    "guide.lesson.shop.water": {
+      "poolId": "guide.lesson.shop.water",
+      "variants": [
+        { "lineId": "guide.lesson.shop.water.1", "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.lesson.shop.buy": {
+      "poolId": "guide.lesson.shop.buy",
+      "variants": [
+        { "lineId": "guide.lesson.shop.buy.1", "text": "¿Quieres comprar pan?" }
+      ]
+    },
+    "guide.lesson.shop.gift": {
+      "poolId": "guide.lesson.shop.gift",
+      "variants": [
+        { "lineId": "guide.lesson.shop.gift.1", "text": "No hay problema. Hoy el pan es para ti." }
+      ]
+    },
+    "guide.lesson.shop.got": {
+      "poolId": "guide.lesson.shop.got",
+      "variants": [
+        { "lineId": "guide.lesson.shop.got.1", "text": "Ahora tienes pan." }
+      ]
+    },
+    "guide.lesson.shop.more": {
+      "poolId": "guide.lesson.shop.more",
+      "variants": [
+        { "lineId": "guide.lesson.shop.more.1", "text": "¿Algo más?" }
+      ]
+    },
     "guide.lesson.shop.need": {
       "poolId": "guide.lesson.shop.need",
       "variants": [
@@ -718,6 +924,12 @@
       "poolId": "guide.lesson.shop.they",
       "variants": [
         { "lineId": "guide.lesson.shop.they.1", "text": "Ellos quieren agua." }
+      ]
+    },
+    "guide.lesson.villager.your_name": {
+      "poolId": "guide.lesson.villager.your_name",
+      "variants": [
+        { "lineId": "guide.lesson.villager.your_name.1", "text": "¡Hola! ¿Cómo te llamas?" }
       ]
     },
     "guide.lesson.villager.want": {
@@ -891,16 +1103,40 @@
         { "lineId": "fisher_ok.1", "text": "Está bien." }
       ]
     },
+    "guide.lesson.fisher.meet": {
+      "poolId": "guide.lesson.fisher.meet",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.meet.1", "text": "¡Hola! Me llamo Mar. ¿Y tú?" }
+      ]
+    },
+    "guide.lesson.fisher.seek": {
+      "poolId": "guide.lesson.fisher.seek",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.seek.1", "text": "Mucho gusto. ¿Qué buscas?" }
+      ]
+    },
+    "guide.lesson.fisher.buy": {
+      "poolId": "guide.lesson.fisher.buy",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.buy.1", "text": "¿Quieres comprar algo?" }
+      ]
+    },
+    "guide.lesson.fisher.order": {
+      "poolId": "guide.lesson.fisher.order",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.order.1", "text": "Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas." }
+      ]
+    },
+    "guide.lesson.fisher.bread": {
+      "poolId": "guide.lesson.fisher.bread",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.bread.1", "text": "Y hay pan en la panadería." }
+      ]
+    },
     "guide.lesson.fisher.left": {
       "poolId": "guide.lesson.fisher.left",
       "variants": [
         { "lineId": "guide.lesson.fisher.left.1", "text": "En el pueblo, mira la torre. La panadería está a la izquierda." }
-      ]
-    },
-    "guide.lesson.fisher.more": {
-      "poolId": "guide.lesson.fisher.more",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.more.1", "text": "¿Algo más?" }
       ]
     },
     "guide.lesson.fisher.right": {
@@ -921,16 +1157,10 @@
         { "lineId": "guide.lesson.fisher.hay.1", "text": "En el pueblo hay una tienda, una panadería y tres casas." }
       ]
     },
-    "guide.lesson.fisher.well": {
-      "poolId": "guide.lesson.fisher.well",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.well.1", "text": "Sí, hay un pozo." }
-      ]
-    },
     "guide.lesson.fisher.going": {
       "poolId": "guide.lesson.fisher.going",
       "variants": [
-        { "lineId": "guide.lesson.fisher.going.1", "text": "¿Adónde vas?" }
+        { "lineId": "guide.lesson.fisher.going.1", "text": "Y con las monedas, ¿adónde vas?" }
       ]
     },
     "guide.lesson.fisher.plan": {
@@ -943,18 +1173,6 @@
       "poolId": "guide.lesson.fisher.went",
       "variants": [
         { "lineId": "guide.lesson.fisher.went.1", "text": "¿Fuiste a la panadería?" }
-      ]
-    },
-    "guide.lesson.fisher.hungry": {
-      "poolId": "guide.lesson.fisher.hungry",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.hungry.1", "text": "Tengo hambre. ¿Tienes fruta?" }
-      ]
-    },
-    "guide.lesson.fisher.end": {
-      "poolId": "guide.lesson.fisher.end",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.end.1", "text": "¡Muy bien! Ya conoces el pueblo." }
       ]
     },
     "guide.lesson.villager.sign": {
@@ -1348,10 +1566,10 @@
         { "lineId": "farmer_bye.2", "text": "Hasta luego." }
       ]
     },
-    "guide.lesson.villager.went_bakery": {
-      "poolId": "guide.lesson.villager.went_bakery",
+    "guide.lesson.villager.going_bakery": {
+      "poolId": "guide.lesson.villager.going_bakery",
       "variants": [
-        { "lineId": "guide.lesson.villager.went_bakery.1", "text": "¡Hola! ¿Fuiste a la panadería?" }
+        { "lineId": "guide.lesson.villager.going_bakery.1", "text": "¡Hola! ¿Adónde vas?" }
       ]
     },
     "guide.lesson.villager.smith": {
@@ -1763,6 +1981,12 @@
         { "lineId": "guide.lesson.baker.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
       ]
     },
+    "guide.lesson.shop.offer": {
+      "poolId": "guide.lesson.shop.offer",
+      "variants": [
+        { "lineId": "guide.lesson.shop.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
     "guide.lesson.farmer.offer": {
       "poolId": "guide.lesson.farmer.offer",
       "variants": [
@@ -1928,7 +2152,7 @@
     "smith_well": {
       "poolId": "smith_well",
       "variants": [
-        { "lineId": "smith_well.1", "text": "Bien, gracias." }
+        { "lineId": "smith_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "baker_yes": {
@@ -1970,7 +2194,7 @@
     "baker_well": {
       "poolId": "baker_well",
       "variants": [
-        { "lineId": "baker_well.1", "text": "Bien, gracias." }
+        { "lineId": "baker_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "farmer_yes": {
@@ -2012,7 +2236,7 @@
     "farmer_well": {
       "poolId": "farmer_well",
       "variants": [
-        { "lineId": "farmer_well.1", "text": "Bien, gracias." }
+        { "lineId": "farmer_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "fisher_yes": {
@@ -2054,7 +2278,7 @@
     "fisher_well": {
       "poolId": "fisher_well",
       "variants": [
-        { "lineId": "fisher_well.1", "text": "Bien, gracias." }
+        { "lineId": "fisher_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "villager_yes": {
@@ -2138,7 +2362,7 @@
     "guide_well": {
       "poolId": "guide_well",
       "variants": [
-        { "lineId": "guide_well.1", "text": "Bien, gracias." }
+        { "lineId": "guide_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "shop_yes": {
@@ -2180,7 +2404,7 @@
     "shop_well": {
       "poolId": "shop_well",
       "variants": [
-        { "lineId": "shop_well.1", "text": "Bien, gracias." }
+        { "lineId": "shop_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "guide.lesson.baker.proc_harina": {
@@ -2357,6 +2581,30 @@
         { "lineId": "farmer_receive_help.1", "text": "Puedes decir: «Aquí tienes el agua»." }
       ]
     },
+    "innkeeper_meet": {
+      "poolId": "innkeeper_meet",
+      "variants": [
+        { "lineId": "innkeeper_meet.1", "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?" }
+      ]
+    },
+    "innkeeper_meet_help": {
+      "poolId": "innkeeper_meet_help",
+      "variants": [
+        { "lineId": "innkeeper_meet_help.1", "text": "Yo me llamo Rosa. ¿Y tú?" }
+      ]
+    },
+    "innkeeper_met": {
+      "poolId": "innkeeper_met",
+      "variants": [
+        { "lineId": "innkeeper_met.1", "text": "¡Mucho gusto! ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_meet_go": {
+      "poolId": "innkeeper_meet_go",
+      "variants": [
+        { "lineId": "innkeeper_meet_go.1", "text": "Bien. ¿Quieres una habitación?" }
+      ]
+    },
     "innkeeper_offer": {
       "poolId": "innkeeper_offer",
       "variants": [
@@ -2411,7 +2659,7 @@
     "innkeeper_well": {
       "poolId": "innkeeper_well",
       "variants": [
-        { "lineId": "innkeeper_well.1", "text": "Bien, gracias." }
+        { "lineId": "innkeeper_well.1", "text": "Bien, gracias. ¿Y tú?" }
       ]
     },
     "innkeeper_nice": {
@@ -2560,6 +2808,221 @@
       "poolId": "villager_land_help_sell",
       "variants": [
         { "lineId": "villager_land_help_sell.1", "text": "Puedes decir: «Quiero un terreno, por favor»." }
+      ]
+    },
+    "baker_job": {
+      "poolId": "baker_job",
+      "variants": [
+        { "lineId": "baker_job.1", "text": "Hago pan. Trabajo en la panadería." }
+      ]
+    },
+    "baker_name": {
+      "poolId": "baker_name",
+      "variants": [
+        { "lineId": "baker_name.1", "text": "Me llamo Luz." }
+      ]
+    },
+    "baker_point": {
+      "poolId": "baker_point",
+      "variants": [
+        { "lineId": "baker_point.1", "text": "Mira, está allí." },
+        { "lineId": "baker_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "baker_unknown_place": {
+      "poolId": "baker_unknown_place",
+      "variants": [
+        { "lineId": "baker_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "baker_again": {
+      "poolId": "baker_again",
+      "variants": [
+        { "lineId": "baker_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "baker_slower": {
+      "poolId": "baker_slower",
+      "variants": [
+        { "lineId": "baker_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "farmer_point": {
+      "poolId": "farmer_point",
+      "variants": [
+        { "lineId": "farmer_point.1", "text": "Mira, está allí." },
+        { "lineId": "farmer_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "farmer_unknown_place": {
+      "poolId": "farmer_unknown_place",
+      "variants": [
+        { "lineId": "farmer_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "farmer_again": {
+      "poolId": "farmer_again",
+      "variants": [
+        { "lineId": "farmer_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "farmer_slower": {
+      "poolId": "farmer_slower",
+      "variants": [
+        { "lineId": "farmer_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "fisher_job": {
+      "poolId": "fisher_job",
+      "variants": [
+        { "lineId": "fisher_job.1", "text": "Soy el pescador. Pesco en el río." }
+      ]
+    },
+    "fisher_name": {
+      "poolId": "fisher_name",
+      "variants": [
+        { "lineId": "fisher_name.1", "text": "Me llamo Mar." }
+      ]
+    },
+    "fisher_again": {
+      "poolId": "fisher_again",
+      "variants": [
+        { "lineId": "fisher_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "fisher_slower": {
+      "poolId": "fisher_slower",
+      "variants": [
+        { "lineId": "fisher_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "guide_job": {
+      "poolId": "guide_job",
+      "variants": [
+        { "lineId": "guide_job.1", "text": "Soy la guía. Te ayudo." }
+      ]
+    },
+    "guide_nice": {
+      "poolId": "guide_nice",
+      "variants": [
+        { "lineId": "guide_nice.1", "text": "¡Qué bien!" }
+      ]
+    },
+    "innkeeper_job": {
+      "poolId": "innkeeper_job",
+      "variants": [
+        { "lineId": "innkeeper_job.1", "text": "Trabajo en la posada." }
+      ]
+    },
+    "innkeeper_name": {
+      "poolId": "innkeeper_name",
+      "variants": [
+        { "lineId": "innkeeper_name.1", "text": "Me llamo Rosa." }
+      ]
+    },
+    "innkeeper_point": {
+      "poolId": "innkeeper_point",
+      "variants": [
+        { "lineId": "innkeeper_point.1", "text": "Mira, está allí." },
+        { "lineId": "innkeeper_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "innkeeper_unknown_place": {
+      "poolId": "innkeeper_unknown_place",
+      "variants": [
+        { "lineId": "innkeeper_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "innkeeper_again": {
+      "poolId": "innkeeper_again",
+      "variants": [
+        { "lineId": "innkeeper_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "innkeeper_slower": {
+      "poolId": "innkeeper_slower",
+      "variants": [
+        { "lineId": "innkeeper_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "smith_point": {
+      "poolId": "smith_point",
+      "variants": [
+        { "lineId": "smith_point.1", "text": "Mira, está allí." },
+        { "lineId": "smith_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "smith_unknown_place": {
+      "poolId": "smith_unknown_place",
+      "variants": [
+        { "lineId": "smith_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "smith_again": {
+      "poolId": "smith_again",
+      "variants": [
+        { "lineId": "smith_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "smith_slower": {
+      "poolId": "smith_slower",
+      "variants": [
+        { "lineId": "smith_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "villager_job": {
+      "poolId": "villager_job",
+      "variants": [
+        { "lineId": "villager_job.1", "text": "Soy el alcalde. Trabajo en el pueblo." }
+      ]
+    },
+    "villager_name": {
+      "poolId": "villager_name",
+      "variants": [
+        { "lineId": "villager_name.1", "text": "Me llamo Tomás." }
+      ]
+    },
+    "villager_again": {
+      "poolId": "villager_again",
+      "variants": [
+        { "lineId": "villager_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "villager_slower": {
+      "poolId": "villager_slower",
+      "variants": [
+        { "lineId": "villager_slower.1", "text": "Claro. Más despacio." }
+      ]
+    },
+    "shop_job": {
+      "poolId": "shop_job",
+      "variants": [
+        { "lineId": "shop_job.1", "text": "Vendo cosas en la tienda." }
+      ]
+    },
+    "shop_point": {
+      "poolId": "shop_point",
+      "variants": [
+        { "lineId": "shop_point.1", "text": "Mira, está allí." },
+        { "lineId": "shop_point.2", "text": "Está por allí, mira." }
+      ]
+    },
+    "shop_unknown_place": {
+      "poolId": "shop_unknown_place",
+      "variants": [
+        { "lineId": "shop_unknown_place.1", "text": "No sé dónde está." }
+      ]
+    },
+    "shop_again": {
+      "poolId": "shop_again",
+      "variants": [
+        { "lineId": "shop_again.1", "text": "Claro. Otra vez." }
+      ]
+    },
+    "shop_slower": {
+      "poolId": "shop_slower",
+      "variants": [
+        { "lineId": "shop_slower.1", "text": "Claro. Más despacio." }
       ]
     }
   }

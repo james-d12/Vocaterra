@@ -11,7 +11,7 @@ namespace Vocaterra.Game.Core.Tests.TestSupport;
 internal static class SaveFixture
 {
     /// <summary>The text of a fixture, with its bundle hash set to the current bundle's.</summary>
-    /// <param name="name">The file name under <c>Fixtures/</c>, for example <c>save-v13.json</c>.</param>
+    /// <param name="name">The file name under <c>Fixtures/</c>, for example <c>save-v14.json</c>.</param>
     /// <param name="generatorVersion">Whether the text names the generator version of this build (G04: a fixture records a world of the current generator, and moves with it); false leaves the field out, as a save from before G04 has it.</param>
     public static string Read(string name, bool generatorVersion = true)
     {

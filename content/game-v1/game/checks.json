@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/checks.schema.json",
   "schemaVersion": 2,
-  "about": "The check battery (S11, D-game-10): run with --check pre|post|recall, outside the world; it never changes the learner model, the phrase progress or the world. Production items are graded by the core at the row's prompt (communicated and the row's intent = correct; errors are recorded; no sé is allowed and recorded as dont_know). Comprehension items play the row's pre-rendered line (speech index id: the line id) and offer three options; the options are shown in an order drawn from the world seed and the check kind, so pre and post differ in order but not in content. The item's id is hear.<row> (comprehension) or say.<row> (production). The items' questions, options and situations are the locale's (content/locale/<code>/checks.json, check.<id>.*) since C03. Since VILLAGE_PLAN V07 (schema 2) every item names the lesson it belongs to (lesson: the lesson's id, or null for an item of no lesson: the free run's phrases at the stall and the villager, which no lesson's step practises), and a battery asks the items of the lessons its play session has unlocked (a lesson's session at most the play session), and always those of no lesson and of the lessons of the first coreSessions sessions: the lessons of sessions 1 to 3 are the pilot's battery of 31 items (docs/game/PLAYTEST.md), asked whole in the pilot's first session and at its recall.",
+  "about": "The check battery (S11, D-game-10): run with --check pre|post|recall, outside the world; it never changes the learner model, the phrase progress or the world. Production items are graded by the core at the row's prompt (communicated and the row's intent = correct; errors are recorded; no sé is allowed and recorded as dont_know). Comprehension items play the row's pre-rendered line (speech index id: the line id) and offer three options; the options are shown in an order drawn from the world seed and the check kind, so pre and post differ in order but not in content. The item's id is hear.<row> (comprehension) or say.<row> (production). The items' questions, options and situations are the locale's (content/locale/<code>/checks.json, check.<id>.*) since C03. Since VILLAGE_PLAN V07 (schema 2) every item names the lesson it belongs to (lesson: the lesson's id, or null for an item of no lesson: the free run's phrases at the stall and the villager, which no lesson's step practises), and a battery asks the items of the lessons its play session has unlocked (a lesson's session at most the play session), and always those of no lesson and of the lessons of the first coreSessions sessions: the lessons of sessions 1 to 3 are the pilot's battery of 36 items (docs/game/PLAYTEST.md; 31 until Z03, 36 since Z04, 33 since Z07, when «Personas» and «Ayer y mañana» moved out of the first three sessions and the stall's class came in), asked whole in the pilot's first session and at its recall.",
   "coreSessions": 3,
   "items": [
     {
@@ -55,20 +55,6 @@
       "correct": 0
     },
     {
-      "id": "hear.si-por-favor",
-      "kind": "comprehension",
-      "phrase": "si-por-favor",
-      "lesson": "first-class",
-      "line": "phrase.si-por-favor",
-      "spanish": "Sí, por favor.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 1
-    },
-    {
       "id": "hear.no-gracias",
       "kind": "comprehension",
       "phrase": "no-gracias",
@@ -101,29 +87,15 @@
       "correct": 2
     },
     {
-      "id": "hear.quieres-fruta",
-      "kind": "comprehension",
-      "phrase": "quieres-fruta",
-      "lesson": "first-class",
-      "line": "guide.lesson.offer.1",
-      "spanish": "¿Quieres fruta?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 1
-    },
-    {
       "id": "hear.necesitas-madera",
       "kind": "comprehension",
       "phrase": "necesitas-madera",
       "lesson": "first-words",
       "line": "guide.lesson.task.1",
-      "spanish": "Necesitas madera y frutas.",
+      "spanish": "Necesitas madera, frutas y agua.",
       "options": [
         {
-          "icon": "WaterBottle"
+          "icon": "Bread"
         },
         {},
         {}
@@ -145,54 +117,12 @@
       "correct": 1
     },
     {
-      "id": "hear.es-madera",
+      "id": "hear.mucho-gusto",
       "kind": "comprehension",
-      "phrase": "es-madera",
+      "phrase": "mucho-gusto",
       "lesson": "first-words",
-      "line": "guide.lesson.is_wood.1",
-      "spanish": "¿Es madera?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.de-nada",
-      "kind": "comprehension",
-      "phrase": "de-nada",
-      "lesson": "first-class",
-      "line": "guide.lesson.welcome.1",
-      "spanish": "De nada.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 1
-    },
-    {
-      "id": "hear.que-quieres",
-      "kind": "comprehension",
-      "phrase": "que-quieres",
-      "lesson": "first-class",
-      "line": "guide.lesson.want.1",
-      "spanish": "¿Qué quieres?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.tienes-fruta",
-      "kind": "comprehension",
-      "phrase": "tienes-fruta",
-      "lesson": "first-class",
-      "line": "guide.lesson.have_fruit.1",
-      "spanish": "¿Tienes una fruta?",
+      "line": "guide.lesson.nice.1",
+      "spanish": "¡Mucho gusto!",
       "options": [
         {},
         {},
@@ -223,14 +153,6 @@
       "intent": "request_item"
     },
     {
-      "id": "say.si-por-favor",
-      "kind": "production",
-      "phrase": "si-por-favor",
-      "lesson": "first-class",
-      "prompt": "stall-offer",
-      "intent": "confirm"
-    },
-    {
       "id": "say.no-gracias",
       "kind": "production",
       "phrase": "no-gracias",
@@ -247,28 +169,36 @@
       "intent": "ask_directions"
     },
     {
-      "id": "say.si",
+      "id": "say.hola",
       "kind": "production",
-      "phrase": "si",
+      "phrase": "hola",
       "lesson": "first-words",
-      "prompt": "lesson-yesno",
-      "intent": "confirm"
+      "prompt": "villager-open",
+      "intent": "greet"
     },
     {
-      "id": "say.no",
+      "id": "say.me-llamo-player",
       "kind": "production",
-      "phrase": "no",
+      "phrase": "me-llamo-player",
       "lesson": "first-words",
-      "prompt": "lesson-yesno",
-      "intent": "deny"
+      "prompt": "lesson-my-name",
+      "intent": "ask_name"
     },
     {
-      "id": "say.que-es-esto",
+      "id": "say.bien-gracias",
       "kind": "production",
-      "phrase": "que-es-esto",
+      "phrase": "bien-gracias",
       "lesson": "first-words",
-      "prompt": "lesson-what",
-      "intent": "ask_what"
+      "prompt": "lesson-wellbeing",
+      "intent": "state_wellbeing"
+    },
+    {
+      "id": "say.que-tal",
+      "kind": "production",
+      "phrase": "que-tal",
+      "lesson": "first-words",
+      "prompt": "villager-open",
+      "intent": "ask_wellbeing"
     },
     {
       "id": "say.otra-vez",
@@ -279,28 +209,144 @@
       "intent": "ask_repeat"
     },
     {
-      "id": "say.mas-despacio",
+      "id": "say.adios",
       "kind": "production",
-      "phrase": "mas-despacio",
+      "phrase": "adios",
       "lesson": "first-words",
-      "prompt": "lesson-unstuck",
-      "intent": "ask_slower"
+      "prompt": "villager-open",
+      "intent": "farewell"
     },
     {
-      "id": "say.quiero-madera",
+      "id": "hear.es-madera",
+      "kind": "comprehension",
+      "phrase": "es-madera",
+      "lesson": "first-class",
+      "line": "guide.lesson.is_wood.1",
+      "spanish": "¿Es madera?",
+      "options": [
+        {},
+        {},
+        {}
+      ],
+      "correct": 0
+    },
+    {
+      "id": "say.que-es-esto",
       "kind": "production",
-      "phrase": "quiero-madera",
+      "phrase": "que-es-esto",
+      "lesson": "first-class",
+      "prompt": "lesson-what",
+      "intent": "ask_what"
+    },
+    {
+      "id": "say.si",
+      "kind": "production",
+      "phrase": "si",
+      "lesson": "first-class",
+      "prompt": "lesson-yesno",
+      "intent": "confirm"
+    },
+    {
+      "id": "say.no",
+      "kind": "production",
+      "phrase": "no",
+      "lesson": "first-class",
+      "prompt": "lesson-yesno",
+      "intent": "deny"
+    },
+    {
+      "id": "say.no-se",
+      "kind": "production",
+      "phrase": "no-se",
+      "lesson": "first-class",
+      "prompt": "villager-open",
+      "intent": "dont_know"
+    },
+    {
+      "id": "say.si-quiero-agua",
+      "kind": "production",
+      "phrase": "si-quiero-agua",
       "lesson": "first-class",
       "prompt": "lesson-want",
       "intent": "state_want"
     },
     {
-      "id": "say.tengo-fruta",
+      "id": "say.es-madera-said",
       "kind": "production",
-      "phrase": "tengo-fruta",
+      "phrase": "es-madera-said",
       "lesson": "first-class",
+      "prompt": "lesson-name-it",
+      "intent": "name_object"
+    },
+    {
+      "id": "say.no-tengo-agua",
+      "kind": "production",
+      "phrase": "no-tengo-agua",
+      "lesson": "tengo-y-necesito",
       "prompt": "lesson-have",
       "intent": "state_have"
+    },
+    {
+      "id": "say.necesito-agua",
+      "kind": "production",
+      "phrase": "necesito-agua",
+      "lesson": "tengo-y-necesito",
+      "prompt": "lesson-need",
+      "intent": "state_want"
+    },
+    {
+      "id": "say.mas-despacio",
+      "kind": "production",
+      "phrase": "mas-despacio",
+      "lesson": "tengo-y-necesito",
+      "prompt": "lesson-unstuck",
+      "intent": "ask_slower"
+    },
+    {
+      "id": "say.si-tengo-madera",
+      "kind": "production",
+      "phrase": "si-tengo-madera",
+      "lesson": "tengo-y-necesito",
+      "prompt": "lesson-have",
+      "intent": "state_have"
+    },
+    {
+      "id": "hear.hay-agua",
+      "kind": "comprehension",
+      "phrase": "hay-agua",
+      "lesson": "tengo-y-necesito",
+      "line": "guide.lesson.hay_agua.1",
+      "spanish": "No, no tengo agua. Hay agua en el pueblo.",
+      "options": [
+        {},
+        {},
+        {}
+      ],
+      "correct": 0
+    },
+    {
+      "id": "say.mucho-gusto-said",
+      "kind": "production",
+      "phrase": "mucho-gusto-said",
+      "lesson": "en-la-tienda",
+      "prompt": "lesson-hello",
+      "intent": "greet"
+    },
+    {
+      "id": "say.necesito-pan",
+      "kind": "production",
+      "phrase": "necesito-pan",
+      "lesson": "en-la-tienda",
+      "prompt": "lesson-usted",
+      "intent": "state_want"
+    },
+    {
+      "id": "say.quiero-comprar-pan-pero-no-tengo-monedas",
+      "kind": "production",
+      "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
+      "lesson": "en-la-tienda",
+      "prompt": "lesson-want",
+      "intent": "state_want"
     },
     {
       "id": "say.ella-quiere-fruta",
@@ -367,8 +413,8 @@
       "kind": "comprehension",
       "phrase": "que-buscas",
       "lesson": "el-pueblo",
-      "line": "fisher_greet.1",
-      "spanish": "¿Qué buscas?",
+      "line": "guide.lesson.fisher.seek.1",
+      "spanish": "Mucho gusto. ¿Qué buscas?",
       "options": [
         {},
         {},
@@ -391,12 +437,12 @@
       "correct": 0
     },
     {
-      "id": "hear.hay-tres-casas",
+      "id": "hear.adonde-vas",
       "kind": "comprehension",
-      "phrase": "hay-tres-casas",
+      "phrase": "adonde-vas",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.hay.1",
-      "spanish": "En el pueblo hay una tienda, una panadería y tres casas.",
+      "line": "guide.lesson.fisher.going.1",
+      "spanish": "Y con las monedas, ¿adónde vas?",
       "options": [
         {},
         {},
@@ -405,18 +451,12 @@
       "correct": 0
     },
     {
-      "id": "hear.fuiste-a-la-panaderia",
-      "kind": "comprehension",
-      "phrase": "fuiste-a-la-panaderia",
+      "id": "say.necesito-monedas-pero-no-tengo",
+      "kind": "production",
+      "phrase": "necesito-monedas-pero-no-tengo",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.went.1",
-      "spanish": "¿Fuiste a la panadería?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
+      "prompt": "lesson-need",
+      "intent": "state_want"
     },
     {
       "id": "say.donde-esta-la-panaderia",
@@ -427,12 +467,12 @@
       "intent": "ask_directions"
     },
     {
-      "id": "say.esta-lejos",
+      "id": "say.voy-a-la-panaderia-del-pueblo",
       "kind": "production",
-      "phrase": "esta-lejos",
+      "phrase": "voy-a-la-panaderia-del-pueblo",
       "lesson": "el-pueblo",
-      "prompt": "lesson-far",
-      "intent": "ask_far"
+      "prompt": "lesson-going",
+      "intent": "state_action"
     },
     {
       "id": "say.voy-a-comprar-pan",
@@ -440,14 +480,6 @@
       "phrase": "voy-a-comprar-pan",
       "lesson": "el-pueblo",
       "prompt": "lesson-plan-there",
-      "intent": "state_action"
-    },
-    {
-      "id": "say.fui-a-la-panaderia",
-      "kind": "production",
-      "phrase": "fui-a-la-panaderia",
-      "lesson": "el-pueblo",
-      "prompt": "lesson-went-there",
       "intent": "state_action"
     },
     {

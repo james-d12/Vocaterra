@@ -11,10 +11,14 @@
       "hay-una-habitacion",
       "si-por-favor",
       "no-gracias"
+    ],
+    "inn-meet": [
+      "me-llamo-player"
     ]
   },
   "prompts": {
     "idle": "inn-offer",
+    "meeting": "inn-meet",
     "given": "inn-given"
   },
   "opening": {

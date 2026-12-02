@@ -8,7 +8,8 @@
         "hola [NOUN]?",
         "(buenos|buenas) (día|días|tardes|noches)",
         "buen día",
-        "buenas"
+        "buenas",
+        "(mucho gusto|encantado|encantada) [WORD]?"
       ],
       "keywordRules": [
         { "lemmas": ["hola"], "requiresSlots": [] }
@@ -21,7 +22,12 @@
         {"text": "buen día", "errors": [], "prompt": "villager-open"},
         {"text": "hola, Luna", "errors": [], "prompt": "villager-open"},
         {"text": "buenos día", "errors": ["noun.number"], "prompt": "villager-open"},
-        "hola amigo"
+        "hola amigo",
+        {"text": "mucho gusto", "errors": [], "prompt": "villager-open"},
+        {"text": "encantado", "errors": [], "prompt": "villager-open"},
+        {"text": "encantada", "errors": [], "prompt": "villager-open"},
+        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"}, {"text": "mucho gusto, Pablo", "errors": [], "prompt": "villager-open"},
+        {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"}
       ]
     },
     {
@@ -30,7 +36,8 @@
       "slotGrammars": [
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? (cómo|como) (estás|está|están|estáis) (tú|usted|ustedes|vosotros|vosotras)?",
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? qué tal",
-        "(muy)? bien (gracias)? y (tú|usted)"
+        "(muy)? bien (gracias)? y (tú|usted)",
+        "y (tú|usted)"
       ],
       "keywordRules": [],
       "examples": [
@@ -45,7 +52,10 @@
         {"text": "buenas tardes, ¿qué tal?", "errors": [], "prompt": "stall-need"},
         {"text": "bien, ¿y tú?", "errors": [], "prompt": "stall-need"},
         {"text": "muy bien, gracias, ¿y usted?", "errors": [], "prompt": "baker-open"},
-        {"text": "cómo estás usted", "errors": ["conj.person"], "prompt": "villager-open"}
+        {"text": "cómo estás usted", "errors": ["conj.person"], "prompt": "villager-open"},
+        {"text": "y tú", "errors": [], "prompt": "villager-open"},
+        {"text": "¿y tú?", "errors": [], "prompt": "baker-open"},
+        {"text": "y usted", "errors": [], "prompt": "smith-open"}
       ]
     },
     {
@@ -63,7 +73,9 @@
         {"text": "estoy bien", "errors": [], "prompt": "smith-open"},
         {"text": "estoy muy bien, gracias", "errors": [], "prompt": "farmer-open"},
         {"text": "yo estoy bien", "errors": [], "prompt": "villager-open"},
-        {"text": "yo está muy bien", "errors": ["conj.person"], "prompt": "villager-open"}
+        {"text": "yo está muy bien", "errors": ["conj.person"], "prompt": "villager-open"},
+        {"text": "bien", "errors": [], "prompt": "lesson-wellbeing"},
+        {"text": "yo está bien gracias", "errors": ["conj.person"], "prompt": "lesson-wellbeing"}
       ]
     },
     {
@@ -161,13 +173,23 @@
       "intentId": "request_item",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "[VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
-        "[VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "(no)? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
+        "(no)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "(no)? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "(no)? [VERB:necesitar] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "(no)? [VERB:poder] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
         "me [VERB:dar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
         "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor"
       ],
       "lint": {"allowOverlap": ["ask_help"]},
       "examples": [
+        {"text": "quiero comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "stall-need"},
+        {"text": "necesito comprar pan pero no tengo monedas", "errors": [], "prompt": "stall-need"},
+        {"text": "necesito comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "puedo comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "quiero comprar dos panes, por favor", "errors": [], "prompt": "baker-open"},
+        {"text": "necesito comprar el pan", "errors": [], "prompt": "baker-open"},
         {"text": "quiero el pan de luz", "errors": [], "prompt": "baker-open"},
         {"text": "quiero dos panes de luz", "errors": [], "prompt": "baker-open"},
         {"text": "quiero agua, por favor", "errors": [], "prompt": "stall-need"},
@@ -229,6 +251,7 @@
     },
     {
       "intentId": "dont_know",
+      "inherentNegation": true,
       "requiredSlots": [],
       "slotGrammars": [
         "no [VERB:saber]",
@@ -350,34 +373,50 @@
       "intentId": "name_object",
       "requiredSlots": ["object"],
       "slotGrammars": [
-        "[VERB:ser] [ART] [NOUN:object]",
-        "(eso|esto) [VERB:ser] [ART] [NOUN:object]",
-        "(domingo|luz|mar|león) [VERB:ser] [ART] [NOUN:object]"
+        "(no)? [VERB:ser] [ART] [NOUN:object]",
+        "(no)? [VERB:ser] (agua|madera|fruta|pan|piedra|tierra|hierba|arena|hielo|carbón|cobre|cuero|harina|tela|hierro|sal|carne|leche|comida):object",
+        "(no)? (eso|esto) [VERB:ser] [ART] [NOUN:object]",
+        "(no)? (eso|esto) [VERB:ser] (agua|madera|fruta|pan|piedra|tierra|hierba|arena|hielo|carbón|cobre|cuero|harina|tela|hierro|sal|carne|leche|comida):object",
+        "(no)? (domingo|luz|mar|león) [VERB:ser] [ART] [NOUN:object]"
       ],
       "examples": [
         "es un árbol",
         "es una piedra",
+        "es una fruta",
         "eso es un árbol",
         "esto es una piedra",
         "es una hierba",
         "es la tierra",
+        "es madera",
+        "es agua",
+        "esto es madera",
+        "eso es agua",
+        "no es agua",
+        "no es una fruta",
         {"text": "es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "domingo es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "él es el herrero", "errors": [], "prompt": "lesson-who"},
         {"text": "es un herrero", "errors": [], "prompt": "lesson-who"},
-        {"text": "es la herrero", "errors": ["gender.agree"], "prompt": "lesson-who"}
+        {"text": "es la herrero", "errors": ["gender.agree"], "prompt": "lesson-who"},
+        {"text": "esto es agua", "errors": [], "prompt": "lesson-name-it"},
+        {"text": "es un madera", "errors": ["gender.agree"], "prompt": "lesson-name-it"},
+        {"text": "es una agua", "errors": ["gender.agree"], "prompt": "lesson-name-it"},
+        {"text": "esto es una fruta", "errors": [], "prompt": "lesson-name-it"},
+        {"text": "es un fruta", "errors": ["gender.agree"], "prompt": "lesson-name-it"}
       ]
     },
     {
       "intentId": "state_have",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "(sí)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item]"
+        "(sí|no)? (no)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:tener] [ART]? [NUM:qty]? [NOUN:item] (y [ART]? [NUM]? [NOUN])? (pero no [VERB:tener] [ART]? [NUM]? [NOUN])?"
       ],
       "keywordRules": [
         { "lemmas": ["tener"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
       "examples": [
+        {"text": "domingo tiene madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "mar tiene fruta", "errors": [], "prompt": "lesson-have"},
         {"text": "tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
         {"text": "tú tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
         {"text": "sí, tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
@@ -405,15 +444,35 @@
         {"text": "tengo cuatro moneda", "errors": ["noun.number"], "prompt": "lesson-coins"},
         "ella tiene madera",
         "nosotros tenemos agua",
-        "ellos tienen pan"
+        "ellos tienen pan",
+        {"text": "sí, tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "sí, yo tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tengo madera", "errors": [], "prompt": "lesson-have"},
+        {"text": "sí, yo teno madera", "errors": ["conj.irregular"], "prompt": "lesson-have"},
+        {"text": "no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "no, no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo no tienes agua", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "yo tienes madera", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tengo madera y fruta", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tengo madera y fruta", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tienes madera y fruta", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tengo madera y fruta, pero no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tengo madera, pero no tengo agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "yo tienes madera y fruta, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "tienes agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tú tienes agua", "errors": [], "prompt": "lesson-have"},
+        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"}
       ]
     },
     {
       "intentId": "state_want",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "[VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
-        "[VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item]"
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "(sí)? [PRON]? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -421,6 +480,8 @@
       ],
       "lint": {"allowOverlap": ["request_item", "ask_help"], "allowRuleOnly": ["luna quiere fruta", "necesito un poco de agua"]},
       "examples": [
+        {"text": "domingo quiere madera", "errors": [], "prompt": "lesson-she"},
+        {"text": "luz necesita pan", "errors": [], "prompt": "lesson-she"},
         {"text": "ella quiere fruta", "errors": [], "prompt": "lesson-she"},
         {"text": "luna quiere fruta", "errors": [], "prompt": "lesson-she"},
         {"text": "ella quiere frutas", "errors": [], "prompt": "lesson-she"},
@@ -457,7 +518,36 @@
         {"text": "yo necesitas agua", "errors": ["conj.person"], "prompt": "lesson-need"},
         {"text": "ella quere fruta", "errors": ["conj.irregular"], "prompt": "lesson-she"},
         "ellos quieren agua",
-        "usted necesita pan"
+        "usted necesita pan",
+        {"text": "sí, quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero agua", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quieres agua", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "sí, quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, quiero madera", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "quiero agua, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero agua, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres agua, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "yo quiero madera, por favor", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "necesito agua, pero no tengo agua", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito agua, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"},
+        {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres comprar pan, pero no tengo monedas", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "necesito monedas, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito monedas pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesito monedas, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito dinero, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesitas monedas, pero no tengo", "errors": ["conj.person"], "prompt": "lesson-need"},
+        {"text": "sí, quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres comprar pan", "errors": ["conj.person"], "prompt": "lesson-want"}
       ]
     },
     {
@@ -467,8 +557,8 @@
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:comer] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:comer] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:beber] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
-        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:ir] a [ART]? [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
-        "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [ART]? [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:ir] a [ART]? [NOUN:place] ((del|en el) pueblo)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [ART]? [NOUN:place] ((del|en el) pueblo)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:vender] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
@@ -483,7 +573,14 @@
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:vivir] en [ART] [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:pescar] en [ART] [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "[VERB:pescar] (mucho|poco)",
-        "[VERB:trabajar] (mucho|poco)"
+        "[VERB:trabajar] (mucho|poco)",
+        "(no)? [PRON]? [VERB:querer] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:necesitar] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:poder] [VERB:buscar] [NUM:qty]? [NOUN:item] (para luz|para domingo|para mar|para león)?",
+        "(no)? [PRON]? [VERB:poder] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:querer] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:necesitar] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
+        "(no)? [PRON]? [VERB:poder] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]"
       ],
       "keywordRules": [
         { "lemmas": ["ir"], "requiresSlots": [] },
@@ -493,6 +590,11 @@
       ],
       "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan"]},
       "examples": [
+        {"text": "puedo buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "quiero buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "necesito buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "puedo hacer pan", "errors": [], "prompt": "lesson-wood-plan"},
+        {"text": "puedo vender fruta", "errors": [], "prompt": "lesson-wood-plan"},
         {"text": "mañana venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
         {"text": "venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
         {"text": "yo venderé fruta", "errors": [], "prompt": "lesson-will-sell"},
@@ -569,6 +671,11 @@
         {"text": "yo voy a la panadería", "errors": [], "prompt": "lesson-going"},
         {"text": "hoy voy a la panadería", "errors": [], "prompt": "lesson-going"},
         {"text": "voy a la panadería hoy", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy a la panadería del pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "yo voy a la panadería del pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy a la panadería en el pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy al pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "yo vas a la panadería del pueblo", "errors": ["conj.person"], "prompt": "lesson-going"},
         {"text": "voy a la herrería", "errors": [], "prompt": "lesson-going"},
         {"text": "yo vas a la panadería", "errors": ["conj.person"], "prompt": "lesson-going"},
         {"text": "voy a comprar pan", "errors": [], "prompt": "lesson-plan-there"},
@@ -958,7 +1065,8 @@
       "slotGrammars": [
         "cómo te [VERB:llamar] (tú)?",
         "cómo se [VERB:llamar] (usted|él|ella)",
-        "me [VERB:llamar] [WORD:name]"
+        "me [VERB:llamar] [WORD:name]",
+        "soy [NAME:name]"
       ],
       "keywordRules": [
         { "lemmas": ["llamar"], "requiresSlots": [] }
@@ -975,6 +1083,10 @@
         "cómo se llama él",
         {"text": "me llamo domingo", "errors": [], "prompt": "farmer-open"},
         {"text": "me llamo luz", "errors": [], "prompt": "smith-open"},
+        {"text": "soy luz", "errors": [], "prompt": "smith-open"},
+        {"text": "yo soy domingo", "errors": [], "prompt": "farmer-open"},
+        {"text": "yo me llamo luz", "errors": [], "prompt": "lesson-my-name"},
+        {"text": "yo me llama luz", "errors": ["conj.person"], "prompt": "lesson-my-name"},
         "cómo se llama ella"
       ]
     },

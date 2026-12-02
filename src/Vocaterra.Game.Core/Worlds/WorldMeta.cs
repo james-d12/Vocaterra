@@ -15,7 +15,7 @@ public enum WorldKind
 }
 
 /// <summary>
-/// What a world's folder says about it (<c>world.json</c>, Q01): the name the player gave, the seed and type it was made with, when it was made and last played (Unix seconds), and,
+/// What a world's folder says about it (<c>world.json</c>, Q01): the name the player gave the world, the player's own name (Z02), the seed and type it was made with, when it was made and last played (Unix seconds), and,
 /// from Q03, the terrain options it was made with. The save itself is the folder's other file (<see cref="WorldFiles.SaveFileName"/>).
 /// </summary>
 /// <param name="Schema">The file's schema version (<see cref="CurrentSchema"/>).</param>
@@ -25,6 +25,7 @@ public enum WorldKind
 /// <param name="Created">When the world was made, in Unix seconds.</param>
 /// <param name="LastPlayed">When the world was last started or left, in Unix seconds.</param>
 /// <param name="Terrain">The terrain options the world was made with, by option id (Q02 and Q03 fill this in; <see langword="null"/>, and left out of the file, for the defaults).</param>
+/// <param name="Player">The player's name (Z02, <see cref="PlayerNames"/>): it fills <c>{player}</c> in the lessons' text, and the save holds it too.</param>
 public sealed record WorldMeta(
     int Schema,
     string Name,
@@ -32,10 +33,11 @@ public sealed record WorldMeta(
     WorldKind World,
     long Created,
     long LastPlayed,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyDictionary<string, int>? Terrain = null)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyDictionary<string, int>? Terrain = null,
+    string Player = "")
 {
     /// <summary>The schema version this code writes and reads.</summary>
-    public const int CurrentSchema = 1;
+    public const int CurrentSchema = 2;
 
     /// <summary>The text of the metadata file: canonical JSON.</summary>
     public string Serialize() => CanonicalJson.Serialize(this);
@@ -75,6 +77,12 @@ public sealed record WorldMeta(
         if (string.IsNullOrWhiteSpace(meta.Name))
         {
             problem = $"{WorldFiles.MetaFileName} has no name.";
+            return null;
+        }
+
+        if (PlayerNames.Check(meta.Player) != PlayerNameProblem.None)
+        {
+            problem = $"{WorldFiles.MetaFileName} has no valid player name.";
             return null;
         }
 

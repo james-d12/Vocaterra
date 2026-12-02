@@ -79,6 +79,9 @@ public sealed class TitleScreen
     /// <summary>Whether there is a world to load (Load game is greyed when there is none).</summary>
     public bool HasWorlds => _worlds.Count > 0;
 
+    /// <summary>The New page's Your name field (Z02): the player's name, above the world's.</summary>
+    public TextField Player { get; } = new(PlayerNames.MaxLength);
+
     /// <summary>The New page's world name field.</summary>
     public TextField Name { get; } = new(WorldNames.MaxLength);
 
@@ -127,7 +130,7 @@ public sealed class TitleScreen
     {
         get
         {
-            var order = new List<int> { TitleSlot.NameField, TitleSlot.SeedField, TitleSlot.RandomSeed, TitleSlot.WorldType };
+            var order = new List<int> { TitleSlot.PlayerField, TitleSlot.NameField, TitleSlot.SeedField, TitleSlot.RandomSeed, TitleSlot.WorldType };
             if (TerrainEnabled)
             {
                 order.AddRange(Enumerable.Range(0, _terrainValues.Length).Select(TitleSlot.Terrain));
@@ -191,6 +194,9 @@ public sealed class TitleScreen
     /// <summary>Why the name typed is refused, or <see cref="NameProblem.None"/>.</summary>
     public NameProblem NameIssue => WorldNames.Check(Name.Text, _names);
 
+    /// <summary>Why the player's name typed is refused, or <see cref="PlayerNameProblem.None"/> (Z02).</summary>
+    public PlayerNameProblem PlayerIssue => PlayerNames.Check(Player.Text);
+
     /// <summary>The line shown under the page (a refusal, a failure, a world deleted), or <see langword="null"/>.</summary>
     public TitleNotice? Notice { get; private set; }
 
@@ -204,7 +210,7 @@ public sealed class TitleScreen
     public MenuScreen SettingsMenu => _settings;
 
     /// <summary>Whether the front-end should deliver typed characters (<see cref="Type"/>): a text field has the focus.</summary>
-    public bool TakesText => Page == TitlePage.New && Selected is TitleSlot.NameField or TitleSlot.SeedField;
+    public bool TakesText => Page == TitlePage.New && Selected is TitleSlot.PlayerField or TitleSlot.NameField or TitleSlot.SeedField;
 
     /// <summary>Opens the title on a page (the start of the title, and a scripted run's page).</summary>
     /// <param name="page">The page.</param>
@@ -235,11 +241,17 @@ public sealed class TitleScreen
         Notice = notice ?? Notice;
     }
 
-    /// <summary>Fills the New page's fields (a scripted run's picture of a refusal): the name and the seed's text.</summary>
-    /// <param name="name">The name, or <see langword="null"/> to keep the default.</param>
+    /// <summary>Fills the New page's fields (a scripted run's picture of a refusal): the world's name, the seed's text and the player's name.</summary>
+    /// <param name="name">The world's name, or <see langword="null"/> to keep the default.</param>
     /// <param name="seed">The seed's text, or <see langword="null"/> to leave it blank.</param>
-    public void Prefill(string? name, string? seed)
+    /// <param name="player">The player's name (Z02), or <see langword="null"/> to leave it as it is.</param>
+    public void Prefill(string? name, string? seed, string? player = null)
     {
+        if (player is not null)
+        {
+            Player.Set(player);
+        }
+
         if (name is not null)
         {
             Name.Set(name);
@@ -261,7 +273,11 @@ public sealed class TitleScreen
             return;
         }
 
-        if (Selected == TitleSlot.NameField)
+        if (Selected == TitleSlot.PlayerField)
+        {
+            _ = Player.Insert(c);
+        }
+        else if (Selected == TitleSlot.NameField)
         {
             if (_freshName)
             {
@@ -375,7 +391,8 @@ public sealed class TitleScreen
     private void OpenNew()
     {
         Refresh();
-        GoTo(TitlePage.New, TitleSlot.NameField);
+        GoTo(TitlePage.New, TitleSlot.PlayerField);
+        Player.Set(string.Empty); // the player's name is asked each time: there is no default (Z02)
         Name.Set(WorldNames.Next(_names, _defaultName));
         _freshName = true;
         Seed.Set(string.Empty);
@@ -551,9 +568,9 @@ public sealed class TitleScreen
         }
 
         var change = (input.Pressed(GameKey.Right) ? 1 : 0) - (input.Pressed(GameKey.Left) ? 1 : 0);
-        if (Selected is TitleSlot.NameField or TitleSlot.SeedField)
+        if (Selected is TitleSlot.PlayerField or TitleSlot.NameField or TitleSlot.SeedField)
         {
-            EditField(Selected == TitleSlot.NameField ? Name : Seed, input, edits);
+            EditField(Selected == TitleSlot.PlayerField ? Player : Selected == TitleSlot.NameField ? Name : Seed, input, edits);
         }
         else if (Selected == TitleSlot.WorldType)
         {
@@ -567,7 +584,7 @@ public sealed class TitleScreen
             StepTerrain(Selected - TitleSlot.TerrainFirst, change);
         }
 
-        if (input.Pressed(GameKey.Enter) || (input.Pressed(GameKey.Space) && Selected is not (TitleSlot.NameField or TitleSlot.SeedField)))
+        if (input.Pressed(GameKey.Enter) || (input.Pressed(GameKey.Space) && Selected is not (TitleSlot.PlayerField or TitleSlot.NameField or TitleSlot.SeedField)))
         {
             Activate(Selected, byKey: true);
         }
@@ -719,6 +736,9 @@ public sealed class TitleScreen
     {
         switch (slot)
         {
+            case TitleSlot.PlayerField:
+                Focus(byKey ? TitleSlot.NameField : TitleSlot.PlayerField); // Enter in the player's name goes on to the world's; a click puts the caret there
+                break;
             case TitleSlot.NameField:
                 Focus(byKey ? TitleSlot.SeedField : TitleSlot.NameField); // Enter in the name goes on to the seed; a click puts the caret there
                 break;
@@ -854,6 +874,14 @@ public sealed class TitleScreen
 
     private void Create()
     {
+        var playerIssue = PlayerIssue;
+        if (playerIssue != PlayerNameProblem.None)
+        {
+            Focus(TitleSlot.PlayerField);
+            Notice = new TitleNotice(PlayerNames.KeyOf(playerIssue), PlayerNames.Clean(Player.Text));
+            return;
+        }
+
         var issue = NameIssue;
         if (issue != NameProblem.None)
         {
@@ -867,7 +895,7 @@ public sealed class TitleScreen
         try
         {
             var terrain = TerrainEnabled ? TerrainOptions : WorldOptions.Default; // the sliders off their defaults go to world.json (none for the defaults, so a default world's file is as it was, and none for a Valley world, which they do not shape)
-            var entry = _store.Create(name, seed.Seed, WorldType, terrain.IsDefault ? null : terrain.Values);
+            var entry = _store.Create(name, seed.Seed, WorldType, terrain.IsDefault ? null : terrain.Values, PlayerNames.Clean(Player.Text));
             Choice = new TitleChoice(TitleChoiceKind.NewWorld, entry);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)

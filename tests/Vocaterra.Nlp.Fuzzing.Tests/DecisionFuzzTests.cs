@@ -364,6 +364,19 @@ public sealed class DecisionFuzzTests(ITestOutputHelper output)
         return new AgentStepResult(new AgentState(state.AgentId, target, state.InteractionCounter + 1), steps);
     }
 
+    [Fact]
+    public void TheReferenceRulesKnowNegated()
+    {
+        var plain = new Verdict(new IntentId("greet"), SlotMap.Empty, true, 1.0, [], [], 1.0, ResolvedBy.Grammar, VersionStamp.Empty);
+        var negated = plain with { Negated = true };
+        Assert.True(ConditionHolds(new AgentCondition(Negated: true), negated));
+        Assert.False(ConditionHolds(new AgentCondition(Negated: true), plain));
+        Assert.True(ConditionHolds(new AgentCondition(Negated: false), plain));
+        Assert.False(ConditionHolds(new AgentCondition(Negated: false), negated));
+        Assert.True(ConditionHolds(new AgentCondition(), negated));
+        Assert.True(ConditionHolds(new AgentCondition(), plain));
+    }
+
     private static bool ConditionHolds(AgentCondition condition, Verdict verdict)
     {
         if (condition.Intent is { } intent && intent != verdict.Intent.ToString())
@@ -372,6 +385,11 @@ public sealed class DecisionFuzzTests(ITestOutputHelper output)
         }
 
         if (condition.Communicated is { } communicated && communicated != verdict.Communicated)
+        {
+            return false;
+        }
+
+        if (condition.Negated is { } negated && negated != verdict.Negated)
         {
             return false;
         }

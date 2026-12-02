@@ -28,7 +28,7 @@ public class OffPromptLineTests
     [InlineData("el río es grande", "baker-open", "describe")]
     [InlineData("la panadería está cerca", "smith-open", null)]
     [InlineData("me gusta el pan", "fisher-open", "state_like")]
-    [InlineData("dónde está la panadería", "farmer-open", "ask_directions")]
+    [InlineData("dónde está la panadería", "farmer-receive", "ask_directions")] // Z06d: every free-talk prompt takes it now; the order prompt does not
     [InlineData("Dos panes son caros", "farmer-open", null)]
     public void ACorrectLineThePromptDoesNotTakeHasNoErrorAndCarriesItsIntent(string transcript, string promptId, string? offPrompt)
     {
@@ -59,6 +59,35 @@ public class OffPromptLineTests
         Assert.True(verdict.Communicated);
         Assert.Empty(verdict.Errors);
         Assert.Null(verdict.OffPromptIntent);
+    }
+
+    // M108 (PR #89's CI, fuzz seed chQrXCoqiBH1): «y tú» is one pronoun from the alias «y esto» of lesson-what, which made it a near miss with vocab.wrong over «tú»
+    // although the catalog reads it as ask_wellbeing. A line understood as another intent is correct and off the prompt, at every prompt that has an expected word.
+    [Theory]
+    [InlineData("y tú")]
+    [InlineData("y usted")]
+    [InlineData("mucho gusto")]
+    [InlineData("encantado")]
+    [InlineData("me llamo Ana")]
+    [InlineData("soy Ana")]
+    public void ACorrectIntroductionLineAtALessonPromptGetsNoWrongWord(string transcript)
+    {
+        foreach (var promptId in TestSupport.Bundle.Prompts.Keys.Where(static id => id.StartsWith("lesson-", StringComparison.Ordinal)))
+        {
+            var verdict = Evaluate(transcript, promptId).Verdict;
+
+            Assert.DoesNotContain(verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
+        }
+    }
+
+    [Fact]
+    public void YTuAtLessonWhatIsOffPromptWithNoError()
+    {
+        var verdict = Evaluate("y tú", "lesson-what").Verdict;
+
+        Assert.Empty(verdict.Errors);
+        Assert.Equal(1.0, verdict.Correctness);
+        Assert.Equal(new IntentId("ask_wellbeing"), verdict.OffPromptIntent);
     }
 
     [Fact]
@@ -136,7 +165,7 @@ public class OffPromptLineTests
     [Fact]
     public void AQuestionAboutWorkAtAPromptThatDoesNotTakeItIsOffThePrompt()
     {
-        var verdict = Evaluate("¿qué haces?", "villager-open").Verdict;
+        var verdict = Evaluate("¿qué haces?", "baker-receive").Verdict;
 
         Assert.Equal(IntentId.Unknown, verdict.Intent);
         Assert.Equal(new IntentId("ask_activity"), verdict.OffPromptIntent);

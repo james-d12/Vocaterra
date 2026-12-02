@@ -288,7 +288,7 @@ public sealed class SlotGrammar
                 builder.Append(']');
                 break;
             case WordNode word:
-                builder.Append("[WORD");
+                builder.Append(word.NamesOnly ? "[NAME" : "[WORD");
                 if (word.Slot is not null)
                 {
                     builder.Append(':').Append(word.Slot);
@@ -517,7 +517,7 @@ internal sealed class SlotGrammarParser
         var parts = content.Split(':');
         var tag = parts[0].Trim().ToUpperInvariant();
         var args = parts.Skip(1).Select(static part => part.Trim()).ToArray();
-        if (tag == "WORD")
+        if (tag is "WORD" or "NAME")
         {
             if (args.Length > 1)
             {
@@ -530,7 +530,7 @@ internal sealed class SlotGrammarParser
                 throw Error($"invalid slot name '{wordSlot}' in '[{content}]'");
             }
 
-            return new WordNode(wordSlot);
+            return new WordNode(wordSlot, tag == "NAME");
         }
 
         if (!TagToPos.TryGetValue(tag, out var pos))

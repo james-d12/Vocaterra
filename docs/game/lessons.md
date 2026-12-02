@@ -7,9 +7,51 @@ next session, and the summary card with its second try. Each section names the m
 
 L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
 
-- **One required introduction.** `first-words` is Luna's first meeting on day 1: units u1, u2, u3, u5 and u6 (hello, yes and no, what is this, no sé, otra vez, más despacio),
-  25 steps, then the camp task. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). Units u4 and u4v (please, thanks, I want, I have, I need; 12 steps)
-  are **Luna's first class**, the lesson `first-class` (`after: first-words`, `autoStart: false`), with every step and line as they were. The camp objectives are unchanged.
+- **One required introduction (Z03, D-game-38).** `first-words`, «Hola», is Luna's first meeting on day 1: fifteen steps since Z04b, `h1-welcome` to `h15-recap`, and about four to six
+  minutes. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). The player hears hello and her name, says hello, says their own name
+  (`me llamo {player}`; any name is credited, and so is a bare `me llamo` when the recognizer lost the name), hears «¡Mucho gusto!», answers «¿Qué tal?» with «Bien, gracias», asks
+  it back from the English cue alone (a build step), hears a longer line («Aquí todos hablamos español…») and asks «Otra vez, por favor», which makes Luna say that line again. Then the
+  camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
+  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `lesson-my-name` (`ask_name`, `greet`), `lesson-wellbeing`
+  (`state_wellbeing`, `ask_wellbeing`) and `lesson-bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide-open` and `guide-review` allow `ask_name`).
+  The camp objectives are unchanged.
+- **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
+  warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
+  «No sé» of a fruit not met yet; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
+  gracias.», «Quiero agua, por favor.»). Six steps are build steps. Her second class, «Tengo y necesito» (`tengo-y-necesito`, `after: first-class`), has 18 steps (17 since Z04b) in units `t0` to
+  `t6`: a warm-up («Es madera.», «Quiero madera, por favor.»), «Sí, tengo madera.», «No tengo agua.» (no before the verb), a chain of three build steps («Tengo madera.», «… y
+  fruta.», «…, pero no tengo agua.»), «Necesito agua.», the polite no and «Tengo madera.» as two steps (the core reads «no gracias tengo madera» as `deny` alone), «¿Tienes agua?»
+  asked of Luna (`person: "2sg"`), her longer line «No, no tengo agua. Hay agua en el pueblo.» said again slowly on «Más despacio, por favor», a listen step on where the water
+  is, «Necesito agua, pero no tengo agua.», and «Gracias» when she gives a fruit. `personas` follows both (`after: tengo-y-necesito`; `tengo-y-necesito` is in `requiredLessons`).
+  A step with the wrong negation gets the step's `negationRetry`, the wrong person its `personRetry`. Metrics: lesson 2 has 8 new items and 32% reuse; lesson 3 has 7 new items and
+  58% reuse. The prompt `lesson-name-it` (`name_object`, `dont_know`) is new; `state_have` and `state_want` in `intents/intents.json` take an optional leading «sí» or «no» and
+  an «y …» or «pero no tengo …» tail.
+- **The owner's review of the three Luna lessons (Z04b, 2026-12-01).** The owner found lesson 1's long line «Aquí todos hablamos español…»
+  confusing and too complicated, and its second «Me llamo {player}» at the end unnatural; an Opus review (`.claude/briefs/z04b-review.md`)
+  followed, and the owner accepted all of it. Lesson 1 (15 steps): Luna says the camp task «Necesitas madera, frutas y agua.» at normal
+  speed (`h10-fast`), «Otra vez, por favor» makes her say it again, and a `listen` step quizzes it with no wrong option on the camp list;
+  the lesson ends on the goodbye (`h13-bye`), the controls (`h14-camp`) and the recap; the name is said once. Lesson 2 (18 steps): the
+  warm-up has the player ask «¿Qué tal?» back and Luna answer «Muy bien, gracias.»; `q1-say-wood` is cut, so `q2-name-wood` is the first
+  «Es madera»; each step's English says what Luna points at (nothing is drawn in her hands); her offer's English says to answer «Sí» or
+  «No». Lesson 3 (17 steps): Luna has wood («Tengo madera.») and no water; after the fruit warm-up («Es una fruta.») she asks «¿Qué
+  tienes?» before the chain; «Necesito agua, pero no tengo agua.» (`t3-build`) comes before «¿Tienes agua?». In `personas`, `p0-hello`
+  reviews «Me llamo» with the villager's «¡Hola! ¿Cómo te llamas?» (a review step, so it is asked when «Me llamo» is due). Luna's free-talk
+  greetings are now «¡Hola! ¿Qué tal?», «Hola. ¿Quieres agua?» and «Hola otra vez. ¿Qué tal?».
+- **`holdEnglish` (Z04b).** On a `listen` step, `"holdEnglish": true` withholds the English gloss of the step's line wherever the lesson
+  plays it (the model step before it, the «otra vez» repeat) until the step is answered, so the quiz is not answered by the gloss
+  (`LessonRunner.HoldsEnglishOf`, read by `GuideSession.SupportForNpcLine`). Used at `first-words` `h12-task` and `tengo-y-necesito`
+  `t4-where`.
+- **Luna points down the road (Z06d).** Lesson 1's controls step (`h14-camp`) has Luna say «Hay agua en el pueblo.» (heard only,
+  `guide.lesson.village.1`, no phrase row) and point down the road: `pointPlace: well` with `pointWhile: camp.water` sends the arrow to the
+  village well while the camp's water is open; the camp done, `point-inn` takes over. An `explain` step may carry a `line`; `pointPlace`
+  also works on `model` and `explain` steps (`CampWaterPointerTests`). Lesson 3's «No, no tengo agua. Hay agua en el pueblo.» stays as the
+  callback.
+- **`lemma` and `alsoOn` (Z06b).** A `repeat`, `answer` or `review` step may carry `"lemma"` (`poder`, `ir`, `querer`): the lemma of
+  the spine verb its line must use, checked against the core's finite verbs after `person` and `tense` and before the negation, so «Voy a
+  comer pan» does not credit a `poder` step; a line with no finite verb, or with a `conj.*` error, is not judged by it; the retry is
+  `lesson.<id>.<step>.lemmaRetry`, else the step's `retry`. A `do` step may carry `alsoOn`, a list of triggers shaped like `trigger`, any of
+  which also completes it: the way forward when the main trigger cannot happen. `LessonMetrics.Chunks` also counts «cuánto cuesta»,
+  «dónde está» and «cómo te llamas» as one new item each (D-game-38, phase 2, the owner's decision 4).
 - **Every other lesson is a class.** Nothing starts a class by itself. When the player talks to a teacher with a class open, the teacher adds one line, the offer
   (`guide.lesson.<npc>.offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
   walking away cost nothing: the offer is dropped, the NPC's prompt is where it was, and the teacher does not ask again that day. Any other line withdraws the offer, so a later «sí» is
@@ -61,11 +103,9 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --talk gu
   pickup then teaches the inventory. The objective area says `Go down the trail and find the guide` until the guide is met (the panel opened on her, or the first
   step of the checklist). The beacon points at her camp from the start.
 - **The guide's lesson** (`first-words`, `game/lessons.json`). Luna, the guide, greets the player who comes within five blocks of her
-  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Seven units since S26 (the verb unit
-  below), 37 steps (S17: six units, 34 steps, about eight minutes at a learner's pace, estimated 4.8 minutes for a quick reader who answers in 4 s, 7.5 for a slow one, from the real WAV lengths, plus about a minute to walk down the trail): hello, yes and
-  no, what is this, please and thank you (the guide offers fruit and the
-  learner picks it from a bush: a `do` step with a beacon on the nearest berry bush), getting unstuck (`No sé`, `Otra vez, por favor`, `Más despacio, por favor`
-  do what they say) and the camp's task, then a recap that opens the book's phrases page. While a lesson step takes a turn the guide's ordinary reply is not
+  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Its content since Z03 is described
+  under "Lessons are optional classes" above (S17's six units and 34 steps, cut to 25 by L01, were replaced by «Hola»'s sixteen steps); it ends with the camp's task and a
+  recap that opens the book's phrases page. «Otra vez, por favor» and «Más despacio, por favor» still do what they say with Luna at any time. While a lesson step takes a turn the guide's ordinary reply is not
   shown (the lesson speaks for her); a turn the core did not understand keeps her not-understood line and the English help.
 - **The ending (Y07).** Day one ends with the introduction, Luna's camp task and a room at the inn (D-game-32). The complete checklist (`camp.json`'s hook `point-inn`)
   stands the beacon on the inn (`session.json`'s `innBeacon`, the place `inn`, shown as `posada`) and Luna says «¡Muy bien! Ahora ve a la posada.» (pool
@@ -401,6 +441,82 @@ From play session 2 the tracker shows a second checklist, **Mi terreno** (`objec
 - **The camp.** The kit's right click on the owned ground sets up a camp (`campamento`), a torch on its ring lights the fire (`fuego`), and a night at the bedroll or the lit ring ends the session "at your camp". Holding the gather button on the camp packs it back into the kit.
 
 There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/villager.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
+
+## Lesson 4, «En la tienda» (Z07, D-game-38 phase 2)
+
+`en-la-tienda` (the shopkeeper Pablo, `after: tengo-y-necesito`, session 2, level a1) is the first village lesson of the rebuilt series;
+its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 4 as built"). The `do` step `s4-ask` waits for
+`item_given` at the shopkeeper; «Quiero comprar pan», «Quiero pan, por favor» and «Necesito pan» all read `request_item {pan}`. The
+same-day replay is covered by `GiftRequired`: the loaf is given while the step waits and not counted twice; outside the lesson a second
+loaf is refused («Hoy no tengo más pan.»). The stall's free-talk prompt `stall-need` does not allow `deny` (it made «no quiero comprar
+pan» unknown). The book's order is now `first-words`, `first-class`, `tengo-y-necesito`, `en-la-tienda`, `el-pueblo`, `numeros-y-pan`,
+`gente-del-pueblo`, `personas`, `como-es`, `ayer-y-manana` (kept until Z12 folds it and Z14 deletes it), `ayer-en-el-pueblo`,
+`manana-en-el-pueblo`, `el-mercado`, `en-la-panaderia`; `requiredLessons` gains `en-la-tienda`.
+
+## Lesson 5, «El pueblo» (Z08, D-game-38 phase 2)
+
+`el-pueblo` (the fisher Mar, `after: en-la-tienda`, session 4, level a1) replaces the old 24-step walk with 12 steps at Mar's bridge; its
+steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 5 as built"). The fisher's order `fruit-for-mar` is given
+inside the lesson (`lesson: el-pueblo`, `lessonStep: r4-order`): when the order is already taken or delivered, advancing into `r4-order`
+skips it (outcome Skipped, «order known»; `GuideSession.OrderOfStepKnown`, overridden in `VoxelSession`); a resume or a load does not skip.
+An objective with a `lessonStep` no longer needs a delivery `do` step. `r6-where` sets the beacon to the bakery. Known: when the order was
+delivered before the lesson, `r5-thanks` («¡Gracias! Hay fruta en el campamento de Luna.») still plays.
+
+## The person retry in a two-clause line (Z07b)
+
+Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error
+as a person miss at a 1sg step when the line holds no pronoun, and shows the step's `personRetry` (lesson 4 `s3-buy`, lesson 5
+`r2-seek`); a flagged pronoun line («yo quieres …») stays the core's slip.
+
+Z07c: a step with `person` judges the person of every finite verb itself, so the outcome does not depend on the core flagging
+`conj.person` (M105 did; M107 stops). All finite verbs must have the step's person; the first that differs is the "said" person and the
+step shows `personRetry`. Not judged: a verb in a clause the player typed with a closing `?` when another verb stands outside a question (a
+line that is only a question is judged whole; the game reads the marks from the raw line, and a spoken line has none); a line the core
+owns (any other `conj.*`, or a `conj.person` that is not a second-person verb with no pronoun before it at a 1sg step: «yo quieres», «él
+trabajo», «te llama»); and at a step whose own phrase has a verb of another person, one verb of the wanted person is enough (only
+`gente-del-pueblo` `g6-works`, whose variant «trabaja en la herrería» reads as a 2sg imperative).
+
+## The player's name and build steps (Z02, D-game-38)
+
+A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the
+strip shows its English text and none of the phrase's Spanish, and the support card stays down; H shows the Spanish, and so does a turn
+that did not work. Grading, retries, fail-forward and review spacing are unchanged; an answer step still shows its NPC line. Because the
+card stays down, a build step's phrase use counts as unaided unless help is pressed. `{player}` in a locale string (lesson text,
+translation, help, retry, recap, objective) is the player's name. A phrase's Spanish in `phrases.json` may carry it too (`Me llamo
+{player}.`): the sheet holds it filled for the world's player (`GameData.ForPlayer`), the strip, book and summary show it filled, such a
+phrase is never recorded (`NamesPlayer`), and the core never sees the placeholder, since grading uses what the player said. The validator
+accepts `{player}` in any locale string. Lesson turns go through `Greeting.Rest` as NPC turns do, so a step whose phrase joins a greeting
+and a name («Hola, me llamo {player}.», intent `ask_name`) credits `hola me llamo ana` and gives a bare `hola` the retry.
+
+**The name to the recognizer (Z02b).** At a prompt that allows `ask_name`, a spoken turn gives the recognizer «me llamo {player}» and «soy
+{player}» as host phrases (`SpokenUtteranceEvaluator.HostPhrasesFor`, passed by `NpcService`, and again for the vocative-removed second read),
+so a name the model knows is heard; a name it does not know comes back as `[unk]`, which leaves `me llamo`, still `ask_name`. Typed turns and
+prompts that do not allow `ask_name` pass none. The name is the one the session was made under (`Locale.Player`).
+
+**Negation (Z02c).** A repeat or answer step credits a line only when the core reads its negation as the phrase's own reading does, at the
+step's prompt: the same negated clause (`Verdict.Negated`), and, when the phrase has a clause list (`Verdict.ClauseNegation`), the same
+list. So «Tengo agua» does not answer «No tengo agua», and «tengo madera y tengo agua» does not answer «Tengo madera, pero no tengo agua».
+The phrase's reading is made once by the typed evaluator and kept per phrase and prompt (`LessonRunner.NegationOf`). Not compared: phrases
+whose intent is `confirm`, `deny` or `dont_know` (answer particles), and phrases with no intent. A mismatch is a miss with the step's
+`negationRetry` line (`lesson.<id>.<step>.negationRetry` in `content/locale`), else its retry line. Free talk credits the same match, so a
+line with the other negation is not a use of the phrase.
+
+## The recycling check (Z05, D-game-38)
+
+`LessonMetrics` (Vocaterra.Game.Core, beside the lesson book) measures each lesson in `game/lessons.json` order: steps; speaking steps
+(`repeat`, `answer`, `review`) and their share; the player's lines (the Spanish of `repeat` and `answer` phrases and of `review`
+candidates); new items (word types of those lines not said in an earlier lesson, lower-cased, punctuation and `{player}` dropped, with
+twelve fixed chunks counted as one item each: `me llamo`, `qué tal`, `por favor`, `otra vez`, `más despacio`, `no sé`, `de nada`, `mucho
+gusto`, `hasta luego`, `buenos días`, `voy a`, `tengo que`); the reuse share (the player's word tokens said in an earlier lesson); spine
+verb tokens (forms of querer, tener, necesitar, poder, ir) and the number of different verbs; the longest English text in words; and
+build steps (the steps with `build: true`, live since Z02b). The host's `--validate-content` prints the table, one row a lesson.
+`LessonBudgetTests` holds every lesson named in its `RewrittenLessons` list to the curriculum plan's 3.2 budget for its place: lesson 1
+(12 to 16 steps, at most 6 new items, at least 40% speaking, at least 1 build step); lessons 2 and 3 (12 to 18 steps, at most 6 new
+items, at least 55% speaking, at least 40% reuse, at least 3 spine verbs, at least 3 build steps); lesson 4 on (12 to 20 steps, at most 5
+new items, at least 60% speaking, at least 60% reuse, at least 5 spine verbs of 3 different verbs, at least 4 build steps); every English
+text at most 45 words. Each content milestone of the Z series adds its lesson's id to that list. The list is empty until Z03, so today's
+twelve lessons are reported, not held: all of them would break several budgets (25 steps in `first-words`, a 92-word text in
+`ayer-y-manana`).
 
 ## The session summary and the second try (X04, R01 and R02)
 

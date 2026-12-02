@@ -179,6 +179,7 @@ public sealed partial class NpcService
     public const string PhraseSkillPrefix = "phrase.";
 
     private readonly ContentBundle _bundle;
+    private readonly string _player; // Z02b: the player's name, which the recognizer hears in «me llamo {player}» at a prompt that allows ask_name
     private readonly Dictionary<string, NpcPatienceRule> _patience;
     private readonly TypedUtteranceEvaluator _typed;
     private readonly IGuideFacts _worldFacts;
@@ -243,6 +244,7 @@ public sealed partial class NpcService
         ArgumentNullException.ThrowIfNull(facts);
         var bundle = data.Bundle;
         _bundle = bundle;
+        _player = data.Locale.Player;
         _worldFacts = facts;
         _facts = facts;
         _nouns = data.Nouns;
@@ -398,7 +400,11 @@ public sealed partial class NpcService
     /// The host event of an order the player has brought the goods of (village-plan V03, <c>&lt;npc&gt;.delivered</c>), or <see langword="null"/>: when the NPC's state
     /// takes it, it is the opening instead of the NPC's own (<see cref="NpcOpening.Delivered"/>); when it does not, the talk opens as usual.
     /// </param>
-    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null)
+    /// <param name="firstMeeting">
+    /// Whether this is the first talk the player has with the NPC (Z06c): the host event <c>&lt;npc&gt;.meet</c> is then tried before the offer and the NPC's own opening, and an agent
+    /// whose state has no transition for it opens as usual.
+    /// </param>
+    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null, bool firstMeeting = false)
     {
         ArgumentNullException.ThrowIfNull(hostStateHash);
         var agent = AgentOf(npc);
@@ -416,7 +422,7 @@ public sealed partial class NpcService
             }
         }
 
-        foreach (var hostEvent in new[] { offer, OpeningEvent(agent, objectiveComplete) })
+        foreach (var hostEvent in new[] { firstMeeting ? NpcHostEvents.Of(npc, NpcHostEvents.Meet) : null, offer, OpeningEvent(agent, objectiveComplete) })
         {
             if (hostEvent is null)
             {
@@ -645,8 +651,9 @@ public sealed partial class NpcService
         else
         {
             var spoken = _spoken ?? throw new InvalidOperationException("No speech is attached to the NPCs.");
-            var heard = spoken.Analyze(clip, prompt, scene.PromptOverride is null && !scene.Review); // V31: the open decode only in free talk, at the seven prompts
-            analysis = LineReading.Read(_words, heard, heard.OtherPass, static a => a.Asr, agent.Npc.Name, prompt, recognition => spoken.AnalyzeRecognized(recognition, clip, prompt), static a => a.Verdict);
+            var hostPhrases = SpokenUtteranceEvaluator.HostPhrasesFor(prompt, _player); // Z02b: the name, at a prompt that allows ask_name; a retry passes them again
+            var heard = spoken.Analyze(clip, prompt, scene.PromptOverride is null && !scene.Review, hostPhrases); // V31: the open decode only in free talk, at the seven prompts
+            analysis = LineReading.Read(_words, heard, heard.OtherPass, static a => a.Asr, agent.Npc.Name, prompt, recognition => spoken.AnalyzeRecognized(recognition, clip, prompt, hostPhrases), static a => a.Verdict);
             heardOpen = prompt.Mode == RecognitionMode.Constrained && analysis.Asr.Mode == RecognitionMode.Open;
             said = heardOpen && heard.Asr.Mode != RecognitionMode.Open ? heard.OtherPass!.Transcript : heard.Asr.Transcript;
         }
@@ -832,6 +839,8 @@ public sealed partial class NpcService
             AccentNotes = AccentNotesOf(result),
             OffPromptIntent = offPrompt ? verdict.OffPromptIntent!.Value.Value : null,
             HeardOpen = heardOpen,
+            Negated = verdict.Negated,
+            ClauseNegation = verdict.ClauseNegation,
         };
     }
 
