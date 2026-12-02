@@ -677,6 +677,26 @@ if (verdict.Negated)
 }
 ```
 
+**An agent answers a negated line (M106).** A transition's condition (`AgentCondition`, the `on` member of an agent file's transition) has an optional `negated`
+beside `intent` and `communicated`: `true` takes only a line whose verdict has `Negated` true, `false` only one with it false, and absent takes either, so every
+existing agent file behaves as it did. The first matching transition in the listed order wins, as for the other predicates, so the negated one goes first:
+
+```json
+{ "on": { "intent": "request_item", "negated": true }, "to": "need", "actions": [ { "dialogueIntent": "never_mind" } ] },
+{ "on": { "intent": "request_item" }, "to": "need", "actions": [ { "dialogueIntent": "sell" } ] }
+```
+
+The loader refuses a `negated` on a host-event transition (it has no verdict); the lint (`reach.transition`, a warning) reports a `negated: true` transition that
+comes after a plain one for the same intent in the same state, which takes the line first. The members are `AgentCondition.Negated` (`bool?`, the last parameter,
+omitted from the canonical JSON while null); `AgentTransition`, `AgentDefinition` and the boundary's list of public types are otherwise unchanged.
+
+**Readings of a negated line with `deny` allowed (M106).** A negated clause with a verb reads its verb's intent with `Negated` true, and `deny` keeps the bare
+answers: at a prompt allowing `deny` beside `request_item`, `state_want`, `state_action` and `state_have`, `no quiero pan`, `no quiero comprar pan` and `no necesito pan`
+read `request_item` (the `item` slot is `pan`), `no tengo monedas` reads `state_have`, `no`, `no gracias` and `no, gracias` read `deny`. Two causes were fixed: the
+rules rung treated `deny`'s bare `no` rule as a tie with the verb's rule (one lemma each), and the rung is skipped on a tie; in a line with a negated clause a
+tie on the lemma count now goes to the rule that fills more slots. And the verb-first `request_item` grammars had no place for the `no` (`state_have` and
+`state_want` read it through their keyword rules), so they begin with `(no)?`.
+
 ### The weather and `¿cómo estás?` (M74)
 
 The owner's items 1 and 3 of 2026-11-02 (D-game-22): three intents of `content/game-v1`'s catalog, and an order of the resolver's grammar rung that keeps the
