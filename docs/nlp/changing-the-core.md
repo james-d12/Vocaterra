@@ -339,3 +339,10 @@ hash and gated in tests ([ADR 0004](adr/0004-model-pinning-and-gating.md)).
   counts as `communicated`.
 - Tests that need the Vosk model look for it through `VOCATERRA_MODELS_DIR` and the committed manifest; if the files do not verify they are
   skipped, which looks like a pass. Check the skipped count when you expect them to run.
+
+## The schemas of the core's formats
+
+The core's file formats have JSON Schemas in `content/schema/core/`, mapped to the files by `mappings.json` (CL04). A change to a format's
+shape (a key, a shorthand form, a type) changes its schema in the same commit; `CoreSchemaTests` (`tests/Vocaterra.Game.Core.Tests/Content`)
+fails when a core file or a shorthand fixture disagrees with its schema. In a prompt, `mode` and `difficulty` are optional (the first
+value of the enum is used).

@@ -1,14 +1,12 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 18:33 UTC, after launching CL04 and CL10 (the owner: "continue next").
-- **Running**, cut from `feature/content-layers` at `ae2cc3a4`, briefs in `.claude/briefs/`:
-  - CL04, the core's JSON schemas: Haiku 5.5, branch `CL04-core-schemas`, worktree `.claude/worktrees/cl04`;
-  - CL10 (M108), the bundle source seam and ADR 0013: Sonnet 5.5 at high, branch `CL10-bundle-source`, worktree `.claude/worktrees/cl10`.
-  - Gate each as it reports, one gate at a time, from the `feature/content-layers` checkout.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 19:25 UTC, after the CL04 gate.
+- **Running:** CL10 (M108) on `CL10-bundle-source`, worktree `.claude/worktrees/cl10`: its agent reported, verified; it is now merging
+  CL04 and teaching `content/schema/core/prompts.schema.json` the prompt overlay form (`"overlay": true`), then a full run. Then gate it.
 - **CL06 was stopped by the owner** before it reported. Its branch `CL06-housekeeping` (worktree `.claude/worktrees/cl06`, clean) holds
   six commits: the prose move, M107, one key style, a merge of `feature/content-layers`, and two fixes. It is not gated. Ask the owner
   whether to gate it as it is, finish it, or drop it; do not relaunch it unasked.
-- **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`).
+- **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`).
 
 ## Where things stand
 
@@ -62,7 +60,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 18:33 UTC, after launching CL
 
 ## Next steps
 
-1. **Gate CL04 and CL10** as they report; **the owner's word on CL06** (see the top). After CL10, CL11 (the game reads through the
+1. **Gate CL10** after its follow-up; **the owner's word on CL06** (see the top). After CL10, CL11 (the game reads through the
    source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.

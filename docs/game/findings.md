@@ -3519,3 +3519,15 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
 - **CL06, housekeeping (2026-12-02): stopped by the owner** before it reported. Its branch `CL06-housekeeping` holds the prose move, M107
   (the optional effects file), one key style, and two fixes (provenance of the pipeline's effects copies, the save-v13 digest); not gated.
+- **CL04, JSON schemas for the core's formats (2026-12-02, D-game-41).** 14 draft-07 schemas in `content/schema/core/` (agent, behaviour,
+  intents, prompts, dialogue, answer set, shared answers, feedback policy, evaluation config, effects, lexicon, lexicon source sidecar,
+  provenance, manifest), each accepting the long form and the CL02 and CL03 shorthand, strict where the loader refuses unknown keys and open
+  where it ignores them, every property described. `mappings.json` maps globs to schemas (first match wins; no `$schema` key in the hashed
+  core files); `content/schema/README.md` gives the VS Code and JetBrains snippets (`.vscode/` is ignored by git). Guard `CoreSchemaTests`
+  (Game.Core.Tests, NJsonSchema): all 88 core JSON files of the bundle, the 4.7 MB Wiktionary lexicon included, validate in about 4 s,
+  plus valid and invalid fixtures for every shorthand form and loader refusal. *Found:* `AgentShorthand.cs`'s class summary names an `npc`
+  key on an include, which the loader refuses (`npc` goes in `with`): the comment is wrong; the prompts' `mode` and `difficulty` are
+  optional in the loader (the enum's first value), which the core's docs do not say; the lexicon's `case`, `verbForm`, `declension`,
+  `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
+  (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
+  (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
