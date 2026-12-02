@@ -4,9 +4,9 @@ using Vocaterra.Nlp.Core.Verdicts;
 namespace Vocaterra.Nlp.Pipeline.Tests;
 
 /// <summary>
-/// M105: the person of each clause, read at the prompts of <c>content/game-v1</c> through the whole pipeline (Z07: «Quiero comprar pan, pero no tengo monedas.» at
-/// <c>lesson-want</c>, and the stall's <c>stall-need</c>). Each row is the prompt, the line and what the verdict says: the intent, whether it is negated and the
-/// person errors as <c>actual&gt;expected</c>. The correct line and its wrong-person twins read the same intent and the same negation: only the errors differ.
+/// M107: the clause's person, read at the prompts of <c>content/game-v1</c> through the whole pipeline. The core flags no unstated «tú» beside a first-person clause (M105's
+/// rule is removed; the game's lesson step checks the person itself); a pronoun subject (<c>yo quieres pan</c>) is still flagged. Each row is the prompt, the line and the intent,
+/// whether it is negated and the person errors as <c>actual&gt;expected</c>.
 /// </summary>
 public class ClausePersonLinesTests
 {
@@ -26,22 +26,36 @@ public class ClausePersonLinesTests
     {
         { "lesson-want", "Quiero comprar pan, pero no tengo monedas.", "state_want neg []" },
         { "lesson-want", "quiero comprar pan, pero no tengo monedas", "state_want neg []" },
-        { "lesson-want", "quieres comprar pan, pero no tengo monedas", "state_want neg [quieres>quiero]" },
-        { "lesson-want", "Quieres comprar pan, pero no tengo monedas.", "state_want neg [quieres>quiero]" },
-        { "lesson-want", "quiero comprar pan, pero no tienes monedas", "state_want neg [tienes>tengo]" },
+        { "lesson-want", "quieres comprar pan, pero no tengo monedas", "state_want neg []" },
+        { "lesson-want", "Quieres comprar pan, pero no tengo monedas.", "state_want neg []" },
+        { "lesson-want", "quiero comprar pan, pero no tienes monedas", "state_want neg []" },
         { "lesson-want", "yo quieres pan y tengo agua", "state_want - [quieres>quiero]" },
+        { "lesson-want", "no necesito comprar las veintidós prácticas pero no tienes cantidad", "state_want neg []" },
         { "lesson-want", "quiero pan y tengo agua", "state_want - []" },
         { "lesson-want", "tengo agua y quiero pan", "state_want - []" },
         { "lesson-want", "quiero pan, ¿y tú?", "state_want - []" },
         { "lesson-want", "¿tienes agua? quiero pan", "state_want - []" },
         { "stall-need", "quiero pan, pero no tengo monedas", "state_have neg []" },
-        { "stall-need", "quieres pan, pero no tengo monedas", "state_have neg [quieres>quiero]" },
-        { "stall-need", "quiero pan, pero no tienes monedas", "state_have neg [tienes>tengo]" },
+        { "stall-need", "quieres pan, pero no tengo monedas", "state_have neg []" },
+        { "stall-need", "quiero pan, pero no tienes monedas", "state_have neg []" },
         { "stall-need", "tengo pan, ¿tienes agua?", "state_have - []" },
         { "stall-need", "quiero dos espadas", "request_item - []" },
         { "lesson-want", "yo quieres agua", "state_want - [quieres>quiero]" },
         { "lesson-want", "quiero agua, por favor", "state_want - []" },
     };
+
+    /// <summary>
+    /// M107 (O14, seed 2Lndju2Lj-B4): «no sabe por favor» at <c>lesson-wellbeing</c> reads an intent that carries its own negation, so the verdict reports no negation (Z01b);
+    /// the fuzz's by-hand composition had left <c>InherentNegation</c> out and saw <c>negated</c> true.
+    /// </summary>
+    [Fact]
+    public void AnIntentThatCarriesItsOwnNegationReportsNoNegation()
+    {
+        var spec = TestSupport.Bundle.Prompts["lesson-wellbeing"];
+        var result = TestSupport.Pipeline("no sabe por favor", spec.Mode).Evaluate(TestSupport.Clip(), spec, TestSupport.Context(agentId: "innkeeper"));
+        var carries = TestSupport.Bundle.Intents.Find(result.Verdict.Intent.Value)?.InherentNegation == true;
+        Assert.Equal("dont_know True False", $"{result.Verdict.Intent.Value} {carries} {result.Verdict.Negated}");
+    }
 
     [Theory]
     [MemberData(nameof(Lines))]

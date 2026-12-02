@@ -5,8 +5,8 @@ using Vocaterra.Nlp.Language.Analysis;
 using Vocaterra.Nlp.Language.Normalization;
 
 /// <summary>
-/// M105: the person of each clause of a line of several. A second-person verb with no subject of its own beside a first-person clause is a person error
-/// (<c>quieres comprar pan, pero no tengo monedas</c>), as <c>yo quieres pan</c> is; a clause put to the listener, one with its own subject and one a subordinator opens are not.
+/// M107: the core does not check the person of each clause (M105's rule is removed): a second-person verb with no subject beside a first-person clause is an unstated
+/// «tú», not an error. A pronoun subject (<c>yo quieres pan</c>) is still checked, as before M105.
 /// </summary>
 public class ClausePersonTests
 {
@@ -21,18 +21,15 @@ public class ClausePersonTests
     }
 
     [Theory]
-    [InlineData("quieres comprar pan, pero no tengo monedas", "quieres>quiero")]
-    [InlineData("Quieres comprar pan, pero no tengo monedas.", "quieres>quiero")]
-    [InlineData("quieres comprar pan pero no tengo monedas", "quieres>quiero")]
-    [InlineData("quiero comprar pan, pero no tienes monedas", "tienes>tengo")]
-    [InlineData("quiero comprar pan, pero no tienes monedas.", "tienes>tengo")]
-    [InlineData("quiero pan y tienes agua", "tienes>tengo")]
-    [InlineData("tienes agua y quiero pan", "tienes>tengo")]
-    [InlineData("yo quieres pan y tengo agua", "quieres>quiero")]
-    [InlineData("yo quiero pan y quieres agua", "quieres>quiero")]
-    public void ASecondPersonVerbBesideAFirstPersonClauseIsAPersonError(string line, string expected)
+    [InlineData("quieres comprar pan, pero no tengo monedas")]
+    [InlineData("quiero comprar pan, pero no tienes monedas")]
+    [InlineData("quiero pan y tienes agua")]
+    [InlineData("no necesito comprar las veintidós prácticas pero no tienes cantidad")]
+    [InlineData("les cargo un bailarín y nos archivas unas penas")]
+    [InlineData("no necesito comprar las veintidós prácticas pero no tienes los nueve oxígenos")]
+    public void AnUnstatedTuIsNotAPersonError(string line)
     {
-        Assert.Equal(expected, Person(line));
+        Assert.Equal(string.Empty, Person(line));
     }
 
     [Theory]
@@ -82,8 +79,9 @@ public class ClausePersonTests
     }
 
     [Fact]
-    public void AWordWithAPersonErrorAlreadyGetsNoSecond()
+    public void APronounSubjectIsStillCheckedInALineOfSeveralClauses()
     {
         Assert.Equal("quieres>quiero", Person("yo quieres pan y tengo agua"));
+        Assert.Equal("quieres>quiero", Person("yo quieres pan, pero no tengo monedas"));
     }
 }
