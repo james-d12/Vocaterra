@@ -41,7 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
-| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone | CL01 to CL18, core M105 to M108 |
+| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14) | CL01 to CL18, core M105 to M108 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1253,8 +1253,26 @@ The full request and the review are in `docs/research/2026-12-02-content-structu
 - **Shorthand apart from behaviour changes:** shorthand that loads to the same objects is kept apart from changes of behaviour, whose
   goldens are re-recorded in a commit of their own.
 
-**Open, not blocking** (the plan's section 5):
-- whether `PHRASES.md` is generated or written by hand;
-- whether `villager` is renamed `mayor`, and the shopkeeper's prefixes;
-- NPC names per course;
-- whether the generated speech stays in the course's hash.
+**Owner, later on 2026-12-02: the plan's section 5.**
+
+1. **`villager` is renamed `mayor`.**
+   - **The owner's words:** "rename villager to major", read as `mayor`, because the NPC's label is «Alcalde» and its prompts are
+     already `mayor-*`.
+   - **When:** in CL09, in the same migration as the naming convention, so that each line and recording is renamed once.
+   - **Old saves:** an old save loses the villager's conversation state at a non-strict load (X01).
+   - **The shopkeeper:** its `shop_` and `stall-` prefixes follow the convention.
+2. **NPC names and labels are set per course** (CL14). Every course uses the same names unless it changes them.
+3. **`PHRASES.md`: the owner asked what it is for and what is recommended.** The recommendation (the plan's section 5) is to generate
+   it from the data:
+   - first, its four sheet-only columns (the learner error, the NPC and situation, the reviewer and the date) move into course data
+     outside the hash;
+   - then the sheet becomes a generated view that a test keeps current;
+   - D-game-10's "source of truth" passes to the course's phrase data.
+
+   This is open until the owner agrees.
+4. **The generated speech: the owner asked for a recommendation.** The recommendation (the plan's section 5) is to take the
+   recordings out of the bundle's hash:
+   - they are pinned instead by their own index;
+   - a test checks every line has a recording made from its current text and voice.
+
+   This is open until the owner agrees.

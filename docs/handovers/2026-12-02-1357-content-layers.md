@@ -1,13 +1,15 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 13:57 UTC: the series is registered, nothing is running, and the owner picks the
-first milestone.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:15 UTC.
+- **The owner's answers:** two of the plan's section 5 questions are answered (`villager` renamed `mayor`; NPC names per course).
+- **Recommendations:** two are recommended and await the owner's yes (`PHRASES.md` generated; the speech out of the hash).
+- **Nothing is running.**
 
 ## Where things stand
 
 - **Branch:** `feature/content-layers`, cut from `main` at `f2e4ad8a`, in the worktree `.claude/worktrees/content-layers`, pushed to
   `origin`.
-  - **Its one commit:** registers the series and holds documents only.
+  - **Its commits:** they register the series and record the owner's answers, and hold documents only.
   - **Pull request:** none opened. Open one when the owner asks, or when the first milestone lands.
 - **Where the series is written up:**
   - the plan: [content-layers plan](../game/content-layers-plan.md);
@@ -21,6 +23,11 @@ first milestone.
   - an authoring CLI first, and the Studio after;
   - pluggable only, proved with a toy course and a pseudo-locale, German a later decision;
   - write up and register, with no content or code changes until the owner picks a milestone.
+- **Later the same day, the plan's section 5:**
+  - `villager` is renamed `mayor` (the owner wrote "major"; the NPC's label is «Alcalde»), in CL09 with the naming convention;
+  - NPC names and labels are set per course (CL14);
+  - for `PHRASES.md` and the generated speech, the owner asked for a recommendation. Both are written in the plan's sections 5.1 and
+    5.2, and await the owner's yes.
 
 ## Done
 
@@ -49,11 +56,11 @@ first milestone.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
    `main`. Then bring `feature/content-layers` up to date with `main`.
 3. **Do CL09 before the owner starts marking the speech checklist.** Today 0 of 1,758 files are marked.
-4. **Ask the owner the questions in the plan's section 5** as their milestones come up:
-   - `PHRASES.md` generated (CL06);
-   - `villager` renamed `mayor` (CL09);
-   - NPC names per course (CL14);
-   - the speech in the course hash (CL06).
+4. **The two recommendations of the plan's section 5.** When the owner says yes:
+   - **The sheet:** move its part out of CL06 into Phase B.
+   - **The speech:** register the milestone that takes the speech out of the hash after CL12, and reduce M107 to the optional effects
+     file.
+   - **The record:** amend D-game-41, and D-game-10 for the sheet.
 5. **Recheck ids before taking them.** The CL ids, D-game-41 and M105 to M108 were free on every branch on 2026-12-02; M102 to M104 are
    on `feature/lessons`.
 
