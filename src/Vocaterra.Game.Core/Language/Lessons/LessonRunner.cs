@@ -1245,11 +1245,11 @@ public sealed partial class LessonRunner
         return verbs.FirstOrDefault(person => !string.Equals(person, wanted, StringComparison.Ordinal));
     }
 
-    private static string PersonOf(GuideWord word) => word.Person![0] + (word.Number![0] is 'p' or 'P' ? "pl" : "sg");
+    private static string PersonOf(GuideWord word) => word.Person is { Length: > 0 } person && word.Number is { Length: > 0 } number ? person[0] + (number[0] is 'p' or 'P' ? "pl" : "sg") : string.Empty;
 
     // Whether the core's own error stands for the line's person: any conj.* other than conj.person (a tense next to a time word), or a conj.person that is not core M105's. M105's
-    // was a second-person verb with no subject pronoun beside a first-person clause, so at a 1sg step a conj.person on a line with a second-person verb and no subject pronoun is the
-    // step's to judge (M107 removes the error, the outcome stays). Another conj.person (yo quieres, él trabajo, te llama, Luz y Mar comió, me gusta las manzanas) stays the core's slip.
+    // was a second-person verb after no subject pronoun (past at most adverbs) beside a first-person clause, so at a 1sg step such an error is the step's to judge (M107 removes the
+    // error, the outcome stays). Another conj.person (yo quieres, él trabajo, te llama, Luz y Mar comió, me gusta las manzanas) stays the core's slip.
     private static bool CoreOwnsPerson(GuideTurn turn, IReadOnlyList<GuideWord> words, string wanted)
     {
         if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal) && e.Tag != "conj.person"))
@@ -1257,17 +1257,28 @@ public sealed partial class LessonRunner
             return true;
         }
 
-        if (!turn.Errors.Any(static e => e.Tag == "conj.person"))
+        foreach (var error in turn.Errors.Where(static e => e.Tag == "conj.person"))
         {
-            return false;
+            var at = words.ToList().FindIndex(w => w.Span == error.Span);
+            if (at < 0 || !string.Equals(wanted, "1sg", StringComparison.Ordinal) || PersonOf(words[at]) is not "2sg" || !string.Equals(words[at].Pos, "verb", StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            var before = at - 1;
+            while (before >= 0 && string.Equals(words[before].Pos, "adv", StringComparison.Ordinal))
+            {
+                before--;
+            }
+
+            if (before >= 0 && string.Equals(words[before].Pos, "pron", StringComparison.Ordinal))
+            {
+                return true; // a pronoun subject the core flags (yo quieres): its slip, not the step's retry
+            }
         }
 
-        var subject = words.Any(static w => string.Equals(w.Pos, "pron", StringComparison.Ordinal) && SubjectPronouns.Contains(Fold(w.Text)));
-        var secondPerson = words.Any(w => string.Equals(wanted, "1sg", StringComparison.Ordinal) && string.Equals(w.Pos, "verb", StringComparison.Ordinal) && w.Person == "2" && w.Number is { Length: > 0 } n && n[0] is 's' or 'S');
-        return subject || !secondPerson;
+        return false;
     }
-
-    private static readonly HashSet<string> SubjectPronouns = new(StringComparer.Ordinal) { "yo", "tu", "el", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras", "ellos", "ellas", "ustedes" };
 
     // The persons the verbs of the step's own phrase (and its variants) have, read once and kept; empty when the step has no phrase row.
     private HashSet<string> PhrasePersons(LessonStep step, GuideTurn turn)
