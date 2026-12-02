@@ -3558,3 +3558,5 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   phrase and variant lines over every 1sg step). Gated (merge `ab5aafd6`): 16,279 passed, 9 skipped; timing 24; no flaky. Found:
   `gente-del-pueblo` `g6-works`' variant «trabaja en la herrería» reads as a 2sg imperative (a content or core-reading issue, older than
   Z07c; for Z10, which re-cuts that lesson).
+- **CI on PR #89 green (2026-12-02, run 46965826329)** after Z07c, M107 and M108: `build-and-test` (with the fuzz suite) and
+  `languagetool` passed. The run before (46955961356) had one fuzz failure left, fixed by M108.
