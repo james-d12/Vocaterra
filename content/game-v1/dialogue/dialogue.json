@@ -35,11 +35,11 @@
         { "lineId": "innkeeper_refuse.2", "text": "Está bien." }
       ]
     },
-    "shopkeeper_refuse": {
-      "poolId": "shopkeeper_refuse",
+    "shop_refuse": {
+      "poolId": "shop_refuse",
       "variants": [
-        { "lineId": "shopkeeper_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
-        { "lineId": "shopkeeper_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
+        { "lineId": "shop_refuse.1", "text": "Vale. Si quieres algo, aquí estoy." },
+        { "lineId": "shop_refuse.2", "text": "Bueno. ¿Qué necesitas?" }
       ]
     },
     "smith_refuse": {

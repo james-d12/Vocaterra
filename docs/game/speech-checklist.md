@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1986 of the 1986 files have no mark (guide 674, baker 236, villager 232, shopkeeper 210, farmer 190, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1986 of the 1986 files have no mark (guide 670, baker 236, villager 232, shopkeeper 214, farmer 190, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -1749,6 +1749,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_price.1 | speech/shopkeeper/shop_price.1.wav | shopkeeper | 1.0 | El pan cuesta dos monedas. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.slow.wav | shopkeeper | 0.8 | Hoy llueve. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.wav | shopkeeper | 1.0 | Hoy llueve. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.slow.wav | shopkeeper | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.wav | shopkeeper | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.slow.wav | shopkeeper | 0.8 | Bueno. ¿Qué necesitas? |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.wav | shopkeeper | 1.0 | Bueno. ¿Qué necesitas? |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.slow.wav | shopkeeper | 0.8 | Aquí tienes. ¡Gracias! |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.wav | shopkeeper | 1.0 | Aquí tienes. ¡Gracias! |  |
 | shop_slower.1 | speech/shopkeeper/shop_slower.1.slow.wav | shopkeeper | 0.8 | Claro. Más despacio. |  |
@@ -1795,10 +1799,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_wont_sell.1 | speech/shopkeeper/shop_wont_sell.1.wav | shopkeeper | 1.0 | No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares. |  |
 | shop_yes.1 | speech/shopkeeper/shop_yes.1.slow.wav | shopkeeper | 0.8 | ¡Sí! |  |
 | shop_yes.1 | speech/shopkeeper/shop_yes.1.wav | shopkeeper | 1.0 | ¡Sí! |  |
-| shopkeeper_refuse.1 | speech/guide/shopkeeper_refuse.1.slow.wav | guide | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
-| shopkeeper_refuse.1 | speech/guide/shopkeeper_refuse.1.wav | guide | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
-| shopkeeper_refuse.2 | speech/guide/shopkeeper_refuse.2.slow.wav | guide | 0.8 | Bueno. ¿Qué necesitas? |  |
-| shopkeeper_refuse.2 | speech/guide/shopkeeper_refuse.2.wav | guide | 1.0 | Bueno. ¿Qué necesitas? |  |
 | smith_again.1 | speech/smith/smith_again.1.slow.wav | smith | 0.8 | Claro. Otra vez. |  |
 | smith_again.1 | speech/smith/smith_again.1.wav | smith | 1.0 | Claro. Otra vez. |  |
 | smith_buy.1 | speech/smith/smith_buy.1.slow.wav | smith | 0.8 | ¡Gracias! Aquí tienes tus monedas. |  |

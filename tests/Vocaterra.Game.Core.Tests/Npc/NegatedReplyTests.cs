@@ -83,7 +83,7 @@ public sealed class NegatedReplyTests
             {
                 checkedPoints++;
                 Assert.DoesNotContain(actions, static a => a.HostEvent is not null);
-                Assert.Equal(npc + "_refuse", Assert.Single(actions).DialogueIntent);
+                Assert.Equal((npc == "shopkeeper" ? "shop" : npc) + "_refuse", Assert.Single(actions).DialogueIntent);
                 Assert.True(verdict.Communicated, where);
             }
         }

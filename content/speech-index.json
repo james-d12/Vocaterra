@@ -14164,50 +14164,6 @@
       "Sha256": "6cfbb352803281d0937596acbd5933a799d8bb8df3546e2a40022e5907e72cf4",
       "Bytes": 51644
     },
-    "speech/guide/shopkeeper_refuse.1.slow.wav": {
-      "Text": "Vale. Si quieres algo, aqu\u00ED estoy.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "8a9de4354f381b3f11fe9e7fb3fedd430eb933be5cf09b168ca7c3de04148c87",
-      "Bytes": 161244
-    },
-    "speech/guide/shopkeeper_refuse.1.wav": {
-      "Text": "Vale. Si quieres algo, aqu\u00ED estoy.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "40366306388bc32a210a0a1edf99bc26b6afa38a3a3bb3de1d33778ba53e7328",
-      "Bytes": 132044
-    },
-    "speech/guide/shopkeeper_refuse.2.slow.wav": {
-      "Text": "Bueno. \u00BFQu\u00E9 necesitas?",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "3a84384c377dbeac9a4b836c2ea8377d2294821dd26a724163c402efd6ee9696",
-      "Bytes": 123644
-    },
-    "speech/guide/shopkeeper_refuse.2.wav": {
-      "Text": "Bueno. \u00BFQu\u00E9 necesitas?",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "4a2c3bb5aa63e59f688d8c6febaf4437938d688da9b2383799485b3ddadc85a6",
-      "Bytes": 89380
-    },
     "speech/innkeeper/answer_accepted.1.innkeeper.slow.wav": {
       "Text": "\u00A1Muy bien!",
       "Speaker": "innkeeper",
@@ -17375,6 +17331,50 @@
       "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "Sha256": "71ffb6187bb2a1ba521b74d8ae57558869b1411f0c38c67d16b650c4af46dc28",
       "Bytes": 56444
+    },
+    "speech/shopkeeper/shop_refuse.1.slow.wav": {
+      "Text": "Vale. Si quieres algo, aqu\u00ED estoy.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "b12cc30985441a1e3f82c89ce4377c42d6565fa4af09a8f84fea70b90523cd32",
+      "Bytes": 160580
+    },
+    "speech/shopkeeper/shop_refuse.1.wav": {
+      "Text": "Vale. Si quieres algo, aqu\u00ED estoy.",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "07965facffae86271638b3ca26c160a4dab884f7ccca97f06ba19d9df7b13ee2",
+      "Bytes": 140444
+    },
+    "speech/shopkeeper/shop_refuse.2.slow.wav": {
+      "Text": "Bueno. \u00BFQu\u00E9 necesitas?",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "Sha256": "95fdae03cc31c843fe8eda6e363ee8b8cb708996b9e20e2215d171c5a77a9349",
+      "Bytes": 127244
+    },
+    "speech/shopkeeper/shop_refuse.2.wav": {
+      "Text": "Bueno. \u00BFQu\u00E9 necesitas?",
+      "Speaker": "shopkeeper",
+      "SpeakerId": 29,
+      "Voice": "em_alex",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "Sha256": "a30a24af64f87d25895cde326c80fca0db1fea0e65a7d4a8b50c182a667079ad",
+      "Bytes": 104444
     },
     "speech/shopkeeper/shop_sell.1.slow.wav": {
       "Text": "Aqu\u00ED tienes. \u00A1Gracias!",

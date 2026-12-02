@@ -482,6 +482,8 @@
 {"id":"dialogue:shop_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:shop_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:shop_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:shop_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:shop_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:shop_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:shop_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:shop_sun.1","text":"Hoy hace sol.","kind":"npc"}
@@ -495,8 +497,6 @@
 {"id":"dialogue:shop_wont_buy.1","text":"No, gracias. Solo compro pan.","kind":"npc"}
 {"id":"dialogue:shop_wont_sell.1","text":"No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
 {"id":"dialogue:shop_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"dialogue:shopkeeper_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
-{"id":"dialogue:shopkeeper_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:smith_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:smith_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:smith_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}

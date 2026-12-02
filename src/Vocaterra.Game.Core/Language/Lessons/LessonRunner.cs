@@ -1214,15 +1214,13 @@ public sealed partial class LessonRunner
         _session.RefreshLessonSupport();
     }
 
-    private static readonly HashSet<string> SubjectPronouns = new(StringComparer.OrdinalIgnoreCase) { "yo", "tú", "tu", "él", "ella", "usted", "nosotros", "nosotras", "ustedes", "ellos", "ellas", "vosotros", "vosotras" };
-
     // The person and number (1sg...) of the answer's finite verb when they are not the expected ones and the core found no error to flag, else null. A line with no finite verb
     // is not judged. When the line has several verbs, one with the expected person is enough.
     private string? WrongPerson(GuideTurn turn, string wanted)
     {
         // Z07b (core M105): a second-person verb beside a first-person clause («quieres comprar pan, pero no tengo monedas») is a conj.person the core flags with no subject pronoun
         // said; it is the same miss as quieres for quiero, so the step's personRetry names it. A conj.person next to a pronoun (yo quieres) stays the core's slip.
-        if (wanted == "1sg" && turn.Errors.Any(static e => e.Tag == "conj.person") && turn.Words is { } said && !said.Any(static w => SubjectPronouns.Contains(w.Text)))
+        if (wanted == "1sg" && turn.Errors.Any(static e => e.Tag == "conj.person") && turn.Words is { } said && !said.Any(static w => string.Equals(w.Pos, "pron", StringComparison.Ordinal)))
         {
             return "2sg";
         }
