@@ -3484,3 +3484,20 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   given, one placed (`oak-log`, state 1), `--craft tabla` gave four, a plank placed, `--craft tronco` refused ("no item called
   'tronco'"); the agent built the K08 hut with the new mapping (39 pieces) and stairs from `tabla` at a placed table. Not shot: J01's
   craft-anything screen with the new item (its tests pass).
+- **CL01, one content locator (2026-12-02, D-game-41).** The game finds its bundle through `GameContentPaths`
+  (`Vocaterra.Game.Core/Content`: `VOCATERRA_CONTENT_DIR` first, then the folders above the executable and the current directory, as
+  `GameBundle.Locate` did) and names its host files once, in `GameFiles` (33 entries; the 23 loaders' own `RelativePath` constants are
+  gone). The core's tests' `tests/Shared/GameBundleLocator.cs` now reads `VOCATERRA_CONTENT_DIR` first too (it ignored it). About 35 test
+  files and six scripts stopped spelling the path; the scripts source `scripts/lib/content-paths.sh`. The merge gate uses its
+  repository-relative names, so an environment variable never changes what the gate checks. Guards: `ContentPathGuardTests` (the bundle path
+  in a string literal only in the two locators, the guard itself and the core CLI's usage text) and `GameFilesTests` (every entry exists,
+  every JSON file under `game/` is listed). Still spelling the path, on purpose: `.github/workflows/ci.yml` and some docs (CL12 updates them).
+  The agent's full run failed one rule test (`ArchitectureRulesTests`' Environment allow-list named the old file), fixed and re-run alone.
+  Before and after identical: `prerender-speech.sh --check` (1,758 unchanged) and two host demos byte for byte; no file under `content/`.
+  Gated (merge `8baac6ec`): 15,318 passed, 9 skipped; timing 24; no flaky.
+- **CL02 (core M105), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
+  rules read the loaded `AgentDefinition` (no raw agent JSON in the game), so they see the expanded agents. The first gate was killed at the
+  shared 16 GB memory cap (exit 143) while another session's full test run was going; it was re-run once that run ended, as the
+  machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
+  percent longer (1,027 s to 1,230 s). The growth was in classes the milestone did not touch (`ProceduralCurrentsTests` 253 s to 345 s,
+  `OpenFallbackMeasurementTests` 231 s to 340 s), under a load average near 30, so it is load, not the change.

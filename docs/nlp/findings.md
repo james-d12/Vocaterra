@@ -1533,3 +1533,18 @@ this file. What is still open is collected in [open-items](../open-items.md).
   a lexicon noun (accents ignored) right before an adjective that belongs to no noun is re-rolled (the same skip reason); the oracle is unchanged. Regression: `NameReadAsNounTests` (the analyser's
   reading of «laná doloroso les», the failing recipe, 3 000 draws of the pattern analysed clean). Plan row text proposed: "M101 done: seed `3gcdMpDLcrQ4` fixed in the realiser (a name that is a noun
   once its accents are ignored is re-rolled before a loose adjective)."
+- **M105, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
+  goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
+  `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`
+  (always the agent's id, not settable), `anyState` (`start`, `end`, `except`), an action written as a bare pool id, and `variantPools`
+  derived from the dialogue when left out. `AgentShorthand.Convert`, `Expand` and `CheckModules` are public (`docs/nlp/api.md`); CL07
+  calls `Convert`. Proof (`AgentShorthandProofTests`): for all 8 agents `Expand(Convert(agent, modules))` equals the loaded definition as
+  canonical JSON, with no modules and with `weather`, `thanks` and `not-understood` modules built from the baker's transitions (130 to 123
+  for the baker, 7 fewer for each agent, since only the weather run collapses). *Findings:* (1) the long form's `variantPools` order is
+  neither first use nor sorted; the derived list is ordinal and the proof compares the lists sorted; the machine looks pools up by id, so
+  the order reaches no behaviour. (2) The shopkeeper's pools are `shop_*` but its host events are `shopkeeper.*`, hence `{agent}`. (3) A
+  given `variantPools` count must now equal its dialogue pool's size; a smaller count used to pass (none in the bundle). (4) The 270
+  repeats within agents are left for CL07 (`anyState` and larger modules). The fuzz tolerance is one entry, `agents/` `variantPools`
+  optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
+  `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
+  tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.

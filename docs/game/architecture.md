@@ -29,7 +29,9 @@ The host in `src/Vocaterra.Host` makes the calls of the core's API document, in 
 to the core). Each step below names the call in the host.
 
 1. **Load a bundle.** `SpanishContent.Load(directory)` (the core's `ContentLoader.Load` with the Spanish pack registered) verifies every file's hash and the cross-references, and returns the bundle with its
-   `ContentHash`. The game's bundle is `content/game-v1`. A bundle is hashed and its manifest rewritten by the core's content tool, through
+   `ContentHash`. The game's bundle is `content/game-v1`, found by `GameContentPaths.LocateBundle` (`VOCATERRA_CONTENT_DIR` first,
+   then the folders above the executable and the current directory); the host files the game reads are named once, in `GameFiles`
+   (`Vocaterra.Game.Core/Content`), and a test checks that every JSON file of the bundle's `game/` folder is in it (CL01). A bundle is hashed and its manifest rewritten by the core's content tool, through
    `scripts/content.sh`.
 2. **Build the services.** `PipelineServices` takes a word recognizer, an optional phoneme recognizer, an embedding model, a synthesizer and
    the bundle. The host uses the scripted recognizer (the typed line is the transcript), `FakeEmbeddingModel` and `SilentSynthesizer`, so no

@@ -1,15 +1,9 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:55 UTC.
-- **Running:** CL01 and CL02, launched on the owner's word ("proceed with CL01 and CL02, use high effort"):
-  - CL01, the content locator: Haiku 5.5 at high effort, branch `CL01-content-locator`, worktree `.claude/worktrees/cl01`;
-  - CL02 (M105), the agent shorthand: Sonnet 5.5 at high effort, branch `CL02-agent-shorthand`, worktree `.claude/worktrees/cl02`.
-  - Both were cut from `feature/content-layers` at `ae05186a`. Their briefs are `.claude/briefs/cl01-content-locator.md` and
-    `cl02-agent-shorthand.md`.
-- **When each reports:** verify the report, then gate it with `GATE_TARGET=feature/content-layers scripts/merge-gate.sh
-  "CL01:CL01-content-locator"` (or `"CL02:CL02-agent-shorthand"`) from the `feature/content-layers` checkout. Then record the
-  statuses and findings, push, and remove the worktree and branch.
-- **The owner's answers:** all four of the plan's section 5 questions are answered (see below).
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 16:02 UTC, after the CL01 and CL02 gates.
+- **Running:** nothing. CL01 and CL02 are merged into `feature/content-layers` and pushed; their worktrees and branches are removed.
+- **Next to pick (the owner):** CL03 (M106, the dialogue and answer defaults), CL04 (the core's JSON schemas), CL05 (the authoring
+  CLI, which needed CL01), CL06 (housekeeping) and CL10 (M108, after CL03). None of them moves content.
 
 ## Where things stand
 
@@ -52,6 +46,10 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:55 UTC.
   - M107 reduced;
   - D-game-10 marked to be amended by CL19.
 
+- **CL01 and CL02 (2026-12-02):** the content locator (merge `8baac6ec`) and the agent shorthand, core M105 (merge `60aa1a10`).
+  Gates: 15,318 and 15,385 passed, timing 24, no flaky. CL02's first gate was killed at the shared memory cap while another
+  session's tests ran, and passed on the re-run. Findings in `docs/game/findings.md` and `docs/nlp/findings.md`.
+
 ## Checks run
 
 - `MarkdownLinkTests`, through `scripts/limited.sh`.
@@ -59,8 +57,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:55 UTC.
 
 ## Next steps
 
-1. **Gate CL01 and CL02** when their agents report (see the top). Then CL05 can start, since it builds on CL01; CL03 and CL04 can
-   start any time.
+1. **Launch the next milestones the owner picks** (see the top). CL05 can start now that CL01 is in; CL03, CL04 and CL06 any time.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
