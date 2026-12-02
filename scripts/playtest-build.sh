@@ -14,6 +14,8 @@ if [ -d "$HOME/.dotnet" ]; then export DOTNET_ROOT="$HOME/.dotnet"; export PATH=
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
 
 if [ "$#" -ne 1 ]; then
   echo "usage: scripts/playtest-build.sh <destination folder outside the repository>" >&2
@@ -31,7 +33,7 @@ mkdir -p "$DEST"
 
 MODELS="${VOCATERRA_MODELS_DIR:-$HOME/.local/share/vocaterra/models}"
 MANIFEST="$ROOT/models/manifest.json"
-BUNDLE="$ROOT/content/game-v1"
+BUNDLE="$(cd "$ROOT" && cd "$CONTENT_BUNDLE_DIR" && pwd)"
 VOSK_ID="vosk-model-small-es-0.42"
 
 [ -d "$MODELS/$VOSK_ID" ] || { echo "scripts/playtest-build.sh: the Vosk model is not in $MODELS (run scripts/fetch-models.sh with VOCATERRA_MODELS_DIR set)." >&2; exit 1; }
@@ -48,7 +50,7 @@ echo "build commit: $BUILD_COMMIT"
 
 echo "== 3. the bundle with its speech, the models, the tester's README and the launcher"
 mkdir -p "$DEST/content" "$DEST/models"
-cp -r "$BUNDLE" "$DEST/content/game-v1"
+cp -r "$BUNDLE" "$DEST/$CONTENT_BUNDLE_REL"
 cp "$MANIFEST" "$DEST/models/manifest.json"
 cp -r "$MODELS/$VOSK_ID" "$DEST/models/$VOSK_ID"
 cp "$ROOT/scripts/playtest/tester-readme.md" "$DEST/README.md"
@@ -56,7 +58,7 @@ cp "$ROOT/scripts/playtest/playtest.sh" "$DEST/playtest.sh"
 chmod +x "$DEST/playtest.sh" "$DEST/Vocaterra.Game"
 
 echo "== 4. check the folder"
-python3 -I - "$DEST" "$MANIFEST" "$VOSK_ID" <<'PY'
+python3 -I - "$DEST" "$MANIFEST" "$VOSK_ID" "$CONTENT_BUNDLE_REL" <<'PY'
 import hashlib
 import json
 import os
@@ -146,7 +148,7 @@ report(not mismatch, f"Vosk model files match the manifest ({len(pinned['files']
 
 # The bundle: its manifest and the speech WAVs. The expected count is what the bundle manifest lists (S18: 300 in game-v1, the S9 files
 # plus the S17 lesson's and the ending's), so a bundle change needs no edit here.
-bundle = os.path.join(dest, "content", "game-v1")
+bundle = os.path.join(dest, *sys.argv[4].split("/"))
 with open(os.path.join(bundle, "manifest.json"), encoding="utf-8") as handle:
     bundle_manifest = json.load(handle)
 listed = [f["path"] for f in bundle_manifest["files"] if f["path"].startswith("speech/") and f["path"].endswith(".wav")]

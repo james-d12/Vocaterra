@@ -34,6 +34,8 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
 
 usage() {
   echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [options]" >&2
@@ -48,14 +50,14 @@ esac
 PROJECT="$ROOT/tools/Vocaterra.Nlp.ContentBuilder"
 HOST="$ROOT/src/Vocaterra.Host"
 if [ "$1" != "refresh" ]; then
-  BUNDLE="${2:-content/game-v1}"
+  BUNDLE="${2:-$CONTENT_BUNDLE_DIR}"
   exec dotnet run --project "$PROJECT" -- "$1" "$BUNDLE" "${@:3}"
 fi
 
 # ---- refresh: every step after an edit, in order; the first failure stops it.
-GAME=content/game-v1
-LOCALE=content/locale
-STRINGS=content/grammar/game-v1-strings.jsonl
+GAME="$CONTENT_BUNDLE_DIR"
+LOCALE="$CONTENT_LOCALE_DIR"
+STRINGS="$CONTENT_GRAMMAR_STRINGS_PATH"
 tool() { dotnet run --project "$PROJECT" -- "$@"; }
 step() { printf '\n== refresh: %s\n' "$*"; }
 
