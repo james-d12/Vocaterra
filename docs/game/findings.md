@@ -3547,3 +3547,9 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   tests cover the baker). Known, not fixed: «no estoy bien» still gets «¡Qué bien!»; «no» alone and «no, gracias» at the NPCs' open
   prompts read `unknown` / `thank` (no `deny` there); «no tengo monedas» at `villager-open` is `unknown`; the new Spanish has no Opus pass
   yet (`llm-opus (provisional)` pending).
+- **CI on PR #89 failed in the fuzz suite (2026-12-02, run 46935331030).** No `pull_request` run started for #89, so the orchestrator ran
+  the workflow by hand. `languagetool` passed; `build-and-test` failed 6 of 142 fuzz tests (every other assembly passed): M105's
+  clause-person rule flags correct Spanish with an unstated «tú» (4 tests), the decision fuzz's reference rules do not know M106's
+  `negated` (1), and `$.negated` differs between the pipeline and the stages by hand for «no sabe por favor» (1). The merge gate leaves the
+  fuzz suite to CI (D-game-34 item 58), so the core milestones' gates did not see it. Planned with the owner: Z07c (the lesson checks the
+  person itself) then core M107; core briefs now run the fuzz suite before reporting.
