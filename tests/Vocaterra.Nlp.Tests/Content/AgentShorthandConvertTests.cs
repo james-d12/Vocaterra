@@ -69,14 +69,19 @@ public class AgentShorthandConvertTests
     [Fact]
     public void ActionsThatArePoolIdsAreWrittenAsStrings()
     {
-        var agent = Load(Agent($$"""{ "on": {}, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }, { "dialogueIntent": "baker_bye" }, { "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": "baker_bye" } ] }""", extra: """{ "id": "baker_thank", "count": 2 }, { "id": "baker_bye", "count": 1 }"""));
+        var agent = Load(Agent($$"""{ "on": {}, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }, { "dialogueIntent": "baker_bye", "variantPoolId": null }, { "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": "baker_bye" } ] }""", extra: """{ "id": "baker_thank", "count": 2 }, { "id": "baker_bye", "count": 1 }"""));
 
         var actions = Written(agent)["states"]![0]!["transitions"]![0]!["actions"]!.AsArray();
 
         Assert.Equal("baker_thank", actions[0]!.GetValue<string>());
         Assert.Equal("baker_bye", actions[1]!["dialogueIntent"]!.GetValue<string>());
+
+        // CL03: the dialogue has a pool baker_bye, so an action that names none says so (left out, the loader would give it that pool); a host-event action
+        // whose pool is its intent leaves the pool out (the loader gives it back).
+        Assert.True(actions[1]!.AsObject().ContainsKey("variantPoolId"));
         Assert.Null(actions[1]!["variantPoolId"]);
         Assert.Equal("wave", actions[2]!["hostEvent"]!.GetValue<string>());
+        Assert.False(actions[2]!.AsObject().ContainsKey("variantPoolId"));
         AssertRoundTrips(agent);
     }
 

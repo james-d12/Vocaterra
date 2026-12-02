@@ -34,7 +34,7 @@ public sealed class HostTurnTests
                 transitions.Insert(0, JsonNode.Parse("""
                     {"onHostEvent":"guide.ask","to":"pointing","actions":[
                       {"dialogueIntent":"guide_ask","hostEvent":"ui.ask","variantPoolId":"guide_ask_v"},
-                      {"dialogueIntent":"guide_hint"}]}
+                      {"dialogueIntent":"guide_hint","variantPoolId":null}]}
                     """));
             });
         var services = new PipelineServices(new ScriptedWordRecognizer(TestSupport.Asr(TestSupport.WorkedExample)), null, null, null, _bundle);

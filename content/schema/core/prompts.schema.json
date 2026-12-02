@@ -1,0 +1,262 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "prompts/*.json",
+  "description": "The prompts (PromptSpec, PromptShorthand, CL03): what the game asks the learner to say, the answer set it is checked against, the intents it allows and the agent it belongs to. A prompts file is today's array of prompts, or an object { \"defaults\", \"prompts\" } whose defaults apply to the prompts of that file, or an overlay object { \"overlay\": true, \"prompts\" } that adds members (the text, in a course) to prompts another file defines (CL10, M108). Every .json file under prompts/ (any depth) is read and the prompts of all files form one list (prompts/prompts.json is the usual single file).",
+  "oneOf": [
+    {
+      "type": "array",
+      "description": "The plain form: an array of prompts, each with every member it needs.",
+      "items": {
+        "$ref": "#/definitions/promptWithoutDefaults"
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "prompts"
+      ],
+      "additionalProperties": false,
+      "description": "The defaults form: the file's defaults, and the prompts they apply to. The loader refuses a key other than defaults, prompts and overlay.",
+      "properties": {
+        "defaults": {
+          "$ref": "#/definitions/defaults"
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/prompt"
+          },
+          "description": "The prompts of this file. A prompt may leave out what the file's defaults supply."
+        },
+        "overlay": {
+          "enum": [
+            false
+          ],
+          "description": "false is the same as leaving the key out: this file defines prompts. true makes the file an overlay (the third form), which takes no defaults."
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "overlay",
+        "prompts"
+      ],
+      "additionalProperties": false,
+      "description": "The overlay form (CL10, M108): a file that defines no prompt of its own and adds members, usually the text, to the prompt of the same promptId that another file defines, before that file's defaults apply (a game layer holds a prompt's structure, a course its text). It takes no defaults. The loader refuses a member given in both files, a prompt overlaid twice and an entry whose prompt no other file defines.",
+      "properties": {
+        "overlay": {
+          "enum": [
+            true
+          ],
+          "description": "true: this file adds to prompts defined elsewhere instead of defining prompts."
+        },
+        "defaults": {
+          "not": {},
+          "description": "An overlay takes no defaults: the defaults belong to the file that defines the prompt, and they still apply to the composed prompt."
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/overlayPrompt"
+          },
+          "description": "The entries to add: each names its promptId and the members it adds."
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the prompts of the file share. A prompt's own member wins over a default (mode, difficulty, answerSetId, agentId); the lists allowedIntentIds and slotGrammarIds are added to: the prompt's own entries first, then the default's entries it does not list yet. \"defaults\": false in a prompt replaces the lists instead. The loader refuses a key other than these six.",
+      "properties": {
+        "mode": {
+          "$ref": "#/definitions/mode"
+        },
+        "difficulty": {
+          "$ref": "#/definitions/difficulty"
+        },
+        "answerSetId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer set a prompt that writes none is checked against."
+        },
+        "allowedIntentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Intents every prompt of the file may express, added to each prompt's own list."
+        },
+        "agentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The agent a prompt that writes none belongs to. null is a value (no agent)."
+        },
+        "slotGrammarIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Slot grammars every prompt of the file may use, added to each prompt's own list."
+        }
+      }
+    },
+    "prompt": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": true,
+      "description": "One prompt. The prompt needs, after the file's defaults are applied, a promptId, an answerSetId, an allowedIntentIds list and a slotGrammarIds list (the loader refuses a prompt without them).",
+      "properties": {
+        "promptId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The prompt's id, unique across the prompt files: the id other files name the prompt by."
+        },
+        "mode": {
+          "$ref": "#/definitions/mode"
+        },
+        "difficulty": {
+          "$ref": "#/definitions/difficulty"
+        },
+        "answerSetId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer set the learner's utterance is matched against."
+        },
+        "allowedIntentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The intents the learner's utterance may express for this prompt (the constrained recognition allows only these; the file's defaults add to them)."
+        },
+        "agentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The conversation agent the prompt belongs to (agents/<agentId>.json); null for none."
+        },
+        "slotGrammarIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The slot grammars that may fill the prompt's slots (the file's defaults add to them)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The prompt's text in the target language, as the learner sees it."
+        },
+        "defaults": {
+          "type": "boolean",
+          "description": "false opts the prompt out of every default of its file: it is read as written, so every member must be there (how a list is replaced instead of added to). true is the same as leaving it out."
+        }
+      }
+    },
+    "promptWithoutDefaults": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/prompt"
+        },
+        {
+          "required": [
+            "answerSetId",
+            "allowedIntentIds",
+            "slotGrammarIds"
+          ],
+          "description": "In the plain form every member the defaults would supply is written out."
+        }
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "Constrained",
+        "Open"
+      ],
+      "description": "The recognition mode: Constrained matches the utterance against the answer set and the allowed intents; Open lets the free recognition run (the open-recognition fallback for free talk). Left out, the enum's first value, Constrained, is used."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ],
+      "description": "The difficulty tier the evaluation settings (evaluation-config.json) and the feedback rules use. Left out, Beginner is used."
+    },
+    "overlayPrompt": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": true,
+      "description": "One entry of an overlay file: the id of a prompt another file defines, and the members to add to it (any member of a prompt, usually text). A member the prompt already has is refused by the loader, and \"defaults\" has no meaning here.",
+      "properties": {
+        "promptId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of the prompt to add to; some other prompts file must define it, and no other overlay may add to it."
+        },
+        "mode": {
+          "$ref": "#/definitions/mode"
+        },
+        "difficulty": {
+          "$ref": "#/definitions/difficulty"
+        },
+        "answerSetId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer set, when the structure layer leaves it to the overlay."
+        },
+        "allowedIntentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Intents to allow, when the structure layer gives none."
+        },
+        "agentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The conversation agent, when the structure layer gives none; null for none."
+        },
+        "slotGrammarIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Slot grammars, when the structure layer gives none."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The prompt's text in the target language, as the learner sees it (the usual content of an overlay)."
+        },
+        "defaults": {
+          "not": {},
+          "description": "Not allowed here: an overlay entry has no defaults to opt out of."
+        }
+      }
+    }
+  }
+}

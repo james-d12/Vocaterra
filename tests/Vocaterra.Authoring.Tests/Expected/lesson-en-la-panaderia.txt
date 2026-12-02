@@ -1,0 +1,113 @@
+lesson en-la-panaderia: En la panadería: at the bakery
+  taught by baker, level a2, session 11, after ayer-y-manana
+  verbs: hacer 1sg ir-a; hacer 1sg pret
+  Session 11, an optional class: bread with Luz. She shows you at the oven, in short commands (pon, echa, mezcla, saca), how to make bread; you only need to understand them. You say what you are going to do (voy a hacer pan) and what you did (hice pan), ask for flour (quiero harina) and sell a loaf (vendo pan).
+  when done: You understand Luz's commands at the oven (pon, echa, mezcla, saca), you can say what you are going to make (voy a hacer pan) and what you made (hice pan), ask for flour at the stall (quiero harina) and sell bread (vendo pan).
+
+1. k0-review [review]
+   text: Luz asks something you have answered before. Answer her.
+   baker says: ¿Qué quieres?  (What do you want?)
+   prompt: baker-open
+   phrase: quiero-dos-panes
+   accepted: Quiero dos panes, por favor. | quiero dos panes | dos panes, por favor | me da dos panes, por favor | quiero un pan, por favor
+   may ask: quiero-dos-panes at baker-open, after baker says: ¿Qué quieres?
+   may ask: vendo-madera at baker-open, after baker says: ¿Qué quieres?
+   notes: attempts 2
+
+2. k0-intro [explain]
+   text: Luz will show you how to make bread. Her instructions are short commands: pon (put), echa (pour), mezcla (mix), saca (take out). You only need to understand them. You do not have to take this class to bake: the oven is always open.
+
+3. k1-plan [model]
+   text: She plans the day. Hoy vamos a hacer pan: vamos a is “we are going to”, and she asks for your help (¿me ayudas?).
+   baker says: Hoy vamos a hacer pan. ¿Me ayudas?  (Today we are going to make bread. Will you help me?)
+
+4. k1-answer [answer]
+   text: She asks what you are going to do today. Say it with voy a and the infinitive hacer (to make): “Voy a hacer pan”.
+   baker says: ¿Qué vas a hacer hoy?  (What are you going to do today?)
+   prompt: lesson-bake-plan
+   phrase: voy-a-hacer-pan
+   accepted: Voy a hacer pan. | yo voy a hacer pan | voy a hacer el pan | hoy voy a hacer pan | voy a hacer pan hoy | mañana voy a hacer pan
+   help: Say: Voy a hacer pan. It means I am going to make bread.
+   retry: Not quite. Say: Voy a hacer pan.
+   notes: person 1sg; tense ir-a; attempts 2
+
+5. k2-mezcla [listen]
+   text: These are her commands at the oven. Listen to the first one. What must you do?
+   baker says: Mezcla con la cuchara.  (Mix with the spoon.)
+   option 1: Mix with the spoon.  <- right
+   option 2: Put the flour in the bowl.
+   option 3: Take the bread out of the oven.
+   help: Mezcla is the command of mezclar, to mix; la cuchara is the spoon.
+   retry: Not quite. Listen again: mezcla con la cuchara.
+   notes: attempts 2
+
+6. k2-saca [listen]
+   text: One more command. What must you do?
+   baker says: Saca el pan del horno.  (Take the bread out of the oven.)
+   option 1: Take the bread out of the oven.  <- right
+   option 2: Put the dough in the oven.
+   option 3: Mix with the spoon.
+   help: Saca is the command of sacar, to take out; del horno is out of the oven.
+   retry: Not quite. Listen again: saca el pan del horno.
+   notes: attempts 2
+
+7. k3-oven [do]
+   text: Make bread at the oven: follow the arrow to the oven by the bakery, press E and do what she says. Hold a thing with the number keys, choose where it goes with Tab, then press Enter. If something is missing, ask her: “Quiero madera”, “Quiero agua”.
+   waits for: procedure_done at baker (pan)
+   help: The oven is the stone vault against the bakery's east wall. Press E next to it. H shows the help, R repeats her command.
+   notes: beacon at place oven; hud: Make bread at the oven
+
+8. k3-back [do]
+   text: Take your bread to Luz at the bakery and press E to talk to her.
+   waits for: talk_opened at baker
+   help: She stands by the bakery door, left of the tower.
+   notes: beacon at place npc.baker; hud: Talk to Luz about your bread
+
+9. k4-report [answer]
+   text: She asks what you did (hiciste, you did). Tell her, in the past: “Hice pan”.
+   baker says: ¿Qué hiciste?  (What did you do?)
+   prompt: lesson-made-bread
+   phrase: hice-pan
+   accepted: Hice pan. | yo hice pan | hice el pan | hoy hice pan | ayer hice pan | hice pan hoy
+   help: Say: Hice pan. It means I made bread.
+   retry: Not quite. Say: Hice pan.
+   notes: person 1sg; tense pret; attempts 2
+
+10. k5-walk [do] at shopkeeper
+   text: Press Esc, follow the arrow to the stall and press E to talk to the shopkeeper. Flour costs a coin there, and he buys your bread for a coin.
+   waits for: talk_opened at shopkeeper
+   help: The stall is on the west side of the square, by the road to the bridge.
+   notes: beacon at place stall; hud: Talk to the shopkeeper at the stall
+
+11. k5-flour [answer] at shopkeeper
+   text: He asks what you need. Flour (harina) is for your next bread: “Quiero harina”. It costs a coin.
+   shopkeeper says: ¿Qué necesitas?  (What do you need?)
+   prompt: stall-need
+   phrase: quiero-harina
+   accepted: Quiero harina. | quiero la harina | necesito harina | quiero harina, por favor | harina, por favor | me das harina | me da harina
+   help: Say: Quiero harina. It means I want flour.
+   retry: Not quite. Say: Quiero harina.
+   notes: attempts 2
+
+12. k5-sell [answer] at shopkeeper
+   text: Now sell him a loaf. He asks what you need again; say what you are doing: “Vendo pan” (I am selling bread). He pays a coin for each loaf.
+   shopkeeper says: ¿Qué necesitas?  (What do you need?)
+   prompt: stall-need
+   phrase: vendo-pan
+   accepted: Vendo pan. | yo vendo pan | te vendo pan | le vendo pan | vendo un pan | vendo dos panes
+   help: Say: Vendo pan. It means I am selling bread. You need bread in your bag; a bake gives you two or three.
+   retry: Not quite. Say: Vendo pan.
+   notes: attempts 2
+
+13. k6-review [review] at shopkeeper
+   text: He asks something you have answered before. Answer him.
+   shopkeeper says: ¿Qué necesitas?  (What do you need?)
+   prompt: stall-need
+   phrase: hay-pan
+   accepted: ¿Hay pan? | ¿hay pan aquí? | ¿hay panes?
+   may ask: hay-pan at stall-need, after shopkeeper says: ¿Qué necesitas?
+   may ask: compre-tres-manzanas at lesson-market, after shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?
+   notes: attempts 2
+
+14. k7-recap [recap] at shopkeeper
+   text: You can now follow a recipe by its commands (pon, echa, mezcla, saca), say what you are going to make and what you made, ask for flour and sell bread. Bake whenever you like: bread feeds you, and a loaf sells for a coin.

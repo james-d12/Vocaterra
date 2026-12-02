@@ -1,15 +1,16 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 17:04 UTC, after launching CL03, CL05 and CL06 (the owner: "Continue next").
-- **Running**, each cut from `feature/content-layers` at `6261d7a1`, briefs in `.claude/briefs/`:
-  - CL03 (M106), the dialogue, answer and prompt defaults: Sonnet 5.5 at medium, branch `CL03-answer-defaults`, worktree
-    `.claude/worktrees/cl03`;
-  - CL05, the authoring library and read-only CLI: Sonnet 5.5 at medium, branch `CL05-authoring-cli`, worktree `.claude/worktrees/cl05`;
-  - CL06 (with M107), housekeeping: Haiku 5.5, branch `CL06-housekeeping`, worktree `.claude/worktrees/cl06`.
-- **When each reports:** verify it, then `GATE_TARGET=feature/content-layers scripts/merge-gate.sh "CL0n:<branch>"` from the
-  `feature/content-layers` checkout, one gate at a time. CL06 edits the bundle (rehash), so a later gate re-runs the content loop.
-- **After CL03:** CL04 (the core's JSON schemas, so they include CL03's defaults) and CL10 (M108).
-- **Done:** CL01 (merge `8baac6ec`) and CL02 / M105 (merge `60aa1a10`).
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:40 UTC, after the owner's "cl06 finish it. and cl11 launch it".
+- **Running:**
+  - CL06 being finished: Haiku 5.5 in `.claude/worktrees/cl06` on `CL06-housekeeping`. It merges `feature/content-layers`, checks M107
+    against CL10's source and CL04's schemas, rehashes and runs the checks (brief `.claude/briefs/cl06-finish.md`).
+  - CL11, the game reads through the bundle source: Sonnet 5.5 at medium, branch `CL11-game-reads-source`, worktree
+    `.claude/worktrees/cl11`, cut at `7fe0294b` (brief `.claude/briefs/cl11-game-reads-source.md`).
+  - Gate each as it reports, one at a time. CL06 rehashes the bundle, so whichever is gated second re-runs on the new hash.
+- **After these:** everything left moves or rewrites content and waits for the Z series in `main` (CL07 to CL09, CL12 to CL14, CL19,
+  CL20).
+- **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
+  (`028955aa`).
 
 ## Where things stand
 
@@ -63,7 +64,8 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 17:04 UTC, after launching CL
 
 ## Next steps
 
-1. **Gate CL03, CL05 and CL06** as they report (see the top), then launch CL04 and CL10.
+1. **Gate CL06 and CL11** as they report (see the top). After CL10, CL11 (the game reads through the
+   source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into

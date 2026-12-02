@@ -1,0 +1,16 @@
+[
+  { "glob": "content/game-v1/manifest.json", "schema": "manifest.schema.json" },
+  { "glob": "content/game-v1/provenance.json", "schema": "provenance.schema.json" },
+  { "glob": "content/game-v1/intents/**/*.json", "schema": "intents.schema.json" },
+  { "glob": "content/game-v1/prompts/**/*.json", "schema": "prompts.schema.json" },
+  { "glob": "content/game-v1/dialogue/**/*.json", "schema": "dialogue.schema.json" },
+  { "glob": "content/game-v1/agents/**/*.json", "schema": "agent.schema.json" },
+  { "glob": "content/game-v1/behaviours/**/*.json", "schema": "behaviour.schema.json" },
+  { "glob": "content/game-v1/answer-sets/shared/**/*.json", "schema": "shared-answers.schema.json" },
+  { "glob": "content/game-v1/answer-sets/**/*.json", "schema": "answer-set.schema.json" },
+  { "glob": "content/game-v1/feedback/feedback-policy.json", "schema": "feedback-policy.schema.json" },
+  { "glob": "content/game-v1/evaluation/evaluation-config.json", "schema": "evaluation-config.schema.json" },
+  { "glob": "content/game-v1/effects/effects.json", "schema": "effects.schema.json" },
+  { "glob": "content/game-v1/lexicon/*.source.json", "schema": "lexicon-source.schema.json" },
+  { "glob": "content/game-v1/lexicon/**/*.json", "schema": "lexicon.schema.json" }
+]

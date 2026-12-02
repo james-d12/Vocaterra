@@ -1548,3 +1548,34 @@ this file. What is still open is collected in [open-items](../open-items.md).
   optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
   `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
   tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
+- **M106, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+  unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
+  `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
+  `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
+  added to (own entries first), `"defaults": false` to opt out. Every `*.json` under `intents/`, `prompts/` and `dialogue/` is read in ordinal
+  path order; a duplicate id across files is refused naming both files; the catalogs are keyed by id, so file order reaches only the order
+  of reported problems. Converters `DialogueShorthand`, `AnswerSetShorthand` and `PromptShorthand` (`docs/nlp/api.md`). Proof
+  (`CatalogProofTests`): canonical equality after `Convert` and expansion, with nothing shared and with a shared «ayuda»/«no sé» list and
+  prompt defaults: 497 `lineId`, 413 `poolId`, 64 includes (128 answers written once), 294 dialect lists, and 86 `difficulty`, 83 `mode`, 86
+  `slotGrammarIds` and 100 intent entries saved; a split copy (3 dialogue, 2 prompt, 3 intent files) loads to the same catalogs. *Findings:*
+  (1) only 50 of 86 prompts end their intent list with `ask_help, dont_know`; the rest hold them mid-list, so CL08 drops the pair from all
+  of them only by reordering, which canonical equality counts. (2) An absent `variantPoolId` used to mean no pool; it now means the
+  intent's pool when one exists. One `HostTurnTests` fixture and two shorthand tests relied on the old meaning (fixed with an explicit
+  `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
+  name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
+  optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
+- **M108, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
+  the manifest, the physical name of a file) with `DirectorySource` (today's behaviour exactly) and `LayoutSource` (`layout.json`: file,
+  folder and `{name}` pattern mappings, `optional` ones). `ContentLoader.Load`, `ContentManifest.Compute` and `SpanishContent.Load` take a
+  source, the string overloads meaning a directory; ContentBuilder's `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout`.
+  A prompts file may be an overlay (`"overlay": true`), merged by `promptId` in the catalog reader; a member given twice is refused.
+  *Decisions (ADR 0013):* the layout sits at the content root outside the virtual tree and is not hashed (a move changes the layout, never
+  the hash; a wrong layout fails as a manifest or file-hash mismatch); the manifest keeps virtual paths; problems read `physical (as
+  virtual)`; a composed prompt is hashed as its parts, so a pure move changes no hash and a split (CL14) changes it once. Proof: identity
+  layouts (one mapping per file, and one per folder) over game-v1 give the same files, bytes, manifest, hash and catalogs; a layered copy
+  keeps the hash; a dialogue split by NPC keeps the catalogs; split prompts compose to identical prompts; `hash --layout` reproduces the
+  manifest byte for byte. *Fixed in the milestone:* `LeavesRoot` threw on a missing folder (an optional mapping); a link problem was also
+  reported as "matches no file". Not done: `grammar` and `lexicon-report` take no `--layout` (they write a cache beside the bundle); the
+  link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
+  fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
+  in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.

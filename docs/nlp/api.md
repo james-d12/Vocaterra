@@ -272,6 +272,12 @@ before every state's own transitions and the `end` elements after them, in each 
 
 **A bare pool id as an action.** An action may be a string: `"baker_thank"` means `{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }`.
 
+**The action default (CL03, M106).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
+id, and none when it has not. `"variantPoolId": null` says none whatever the dialogue has, and a given id is kept. This is for the author who writes
+`{ "dialogueIntent": "baker_thank", "hostEvent": "wave" }`; an action that names no pool must be written with an explicit `null` where the dialogue has the
+pool, because a pool adds a draw and moves every later variant. (Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
+`Convert` writes the explicit `null` where it is needed, and leaves out the pool of a host-event action whose pool is its intent when the pool exists.
+
 **`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
 the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).
 A pool named by actions whose dialogue pools differ in size cannot be derived and is refused (list `variantPools`). When `variantPools` is given, each count must
@@ -297,6 +303,136 @@ agent's `AgentDefinition` (compared as canonical JSON, with the pool lists sorte
 ```csharp
 var module = BehaviourModule.FromJson("""{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""");
 ```
+
+### The catalog shorthand (CL03, M106)
+
+The dialogue, answer-set and prompt files may leave out what repeats, and the intent, prompt and dialogue catalogs may be spread over several files. All of it is
+additive: today's files stay valid and load unchanged, a file may mix the two forms, and the loader hands the host the same objects (`bundle.Dialogue`,
+`bundle.AnswerSets`, `bundle.Prompts`, `bundle.Intents`, `bundle.Agents`) whichever way the files are written. A host that reads the catalogs only through the bundle
+sees nothing of it. The core names no game word in any of it: the defaults a prompts file applies are written by the content.
+
+**Dialogue** (`DialogueShorthand`). A pool may leave out `poolId` (it is the pool's key); a line may leave out `lineId` (it is `<poolId>.<n>`, the pool's id as written or
+defaulted, n counted from 1 in the order of the pool's `variants`). A value that is written is kept as it is (line ids may be named by the speech files, the locale and
+checklists).
+
+```json
+{ "pools": { "baker_thank": { "variants": [ { "text": "Gracias." }, { "text": "De nada." } ] } } }
+```
+
+is `baker_thank` with the lines `baker_thank.1` and `baker_thank.2`.
+
+**Answer sets** (`AnswerSetShorthand`). `"dialects": [...]` beside `answerSetId` is the dialect list of every answer that writes none of its own (an answer's own
+`dialects`, also `[]`, wins). An element of `answers` may be `{ "include": "<listId>" }`: the answers of the shared list `answer-sets/shared/<listId>.json` (the file name
+is the id; a folder the loader owns, which is not read as answer sets), in place and in order. A list is `{ "listId": "help", "answers": [ ... ] }`, its answers may leave
+out `dialects` (they take the including set's) and it may include other lists. The same syntax as the agent shorthand's include, without `with`.
+
+```json
+{ "answerSetId": "baker-proc", "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [ { "answerId": "again", "canonical": "otra vez por favor", "aliases": ["otra vez"] }, { "include": "help-and-dont-know" } ] }
+```
+
+The loader refuses, naming the file: an unknown list (`answer-sets/baker-proc.json: answers: unknown answer list 'nope' (expected answer-sets/shared/nope.json)`), an include
+cycle (found in `answer-sets/shared/` on its own as well), a list whose `listId` is not its file name, an unknown key, and an answer id used twice after the expansion
+(`Duplicate answerId`, as it always did).
+
+**Prompts** (`PromptShorthand`, `PromptDefaults`). A prompts file is today's array, or `{ "defaults": { ... }, "prompts": [ ... ] }`. `defaults` has any of `mode`, `difficulty`,
+`answerSetId`, `allowedIntentIds`, `agentId` and `slotGrammarIds`, and applies to the prompts of that file only (a bundle with several prompt files writes it in each).
+How a prompt combines with it:
+
+- `mode`, `difficulty`, `answerSetId`, `agentId`: the prompt's own value wins; a prompt that writes none gets the default's. `"agentId": null` is a value.
+- `allowedIntentIds`, `slotGrammarIds`: the lists are **added to**, not replaced: the prompt's own entries first, in the order written, then the default's entries the prompt
+  does not list yet, in the default's order. A prompt with no list of its own gets the default's.
+- `"defaults": false` in a prompt opts that prompt out of every default of the file: it is read as written (so every member must be there). This is how a list is replaced
+  instead of added to. `"defaults": true` is the same as leaving it out.
+- `promptId` and `text` have no default. An unknown key of `defaults`, or one that is not a member above, is refused.
+
+```json
+{ "defaults": { "mode": "Constrained", "difficulty": "Beginner", "allowedIntentIds": ["ask_help", "dont_know"], "slotGrammarIds": [] },
+  "prompts": [ { "promptId": "baker-open", "answerSetId": "baker-proc", "allowedIntentIds": ["greet", "state_want"], "agentId": "baker" } ] }
+```
+
+**Several files per kind.** Every `*.json` file under `intents/`, `prompts/` and `dialogue/` is read (at any depth), in ordinal path order, and the entries of each in file
+order: the intents of all intent files are one catalog (each file `{ "schemaVersion": 1, "intents": [ ... ] }`), the prompts of all prompt files one list, the pools of all
+dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). An id that two files define
+(an intent id, a prompt id, a pool key, and across dialogue files a pool id or a line id) is refused naming both files: `dialogue/b.json: pool 'x' is already defined in
+dialogue/a.json.` The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
+is named in the problem; a fault that only the files together have is named with the folder. The path constants are `ContentPaths.IntentFolder`, `PromptFolder`,
+`DialogueFolder` and `SharedAnswerFolder`.
+
+*Order.* Nothing the catalogs hold depends on the order of the files or of the entries: intents, prompts, answer sets and dialogue pools are keyed by id and enumerate in
+ordinal id order (an intent's own grammars and keyword rules keep their written order inside the intent, which is one entry of one file), so a first-match rule is a rule of one
+intent and of the resolver, never of the files. The order shows only in the order of the problems the loader reports. A test loads the same intents in both file orders.
+
+**The converters.** Each shorthand has its inverse next to `AgentShorthand`; none invents a shared list, a module or a default (choosing them is the author's, CL08's work):
+
+```csharp
+DialogueCatalog dialogue = DialogueShorthand.Expand(text);               // one file; the loader's call
+string shorthand = DialogueShorthand.Convert(bundle.Dialogue);            // no poolId that is the key, no lineId that is <poolId>.<n>
+
+SharedAnswerList help = SharedAnswerList.FromJson(listText);              // ListId, Answers (an empty Dialects means "the including set's")
+AnswerSet set = AnswerSetShorthand.Expand(text, lists, "answer-sets/s.json");   // lists: list text by list id; throws ContentValidationException
+IReadOnlyList<string> problems = AnswerSetShorthand.CheckLists(lists);    // cycles and unknown includes inside the lists
+string text2 = AnswerSetShorthand.Convert(bundle.AnswerSets["s"], [help]);
+
+var defaults = new PromptDefaults(RecognitionMode.Constrained, Difficulty.Beginner, AllowedIntentIds: ["ask_help", "dont_know"], SlotGrammarIds: []);
+IReadOnlyList<PromptSpec> prompts = PromptShorthand.Expand(text);         // the array or the object; file order
+string text3 = PromptShorthand.Convert(bundle.Prompts.Values.ToList(), defaults);   // null defaults writes the plain array
+```
+
+`DialogueShorthand.Convert` drops each `poolId` equal to its key and each `lineId` equal to the default. `AnswerSetShorthand.Convert` writes the dialect list most answers
+share (the first on a tie; not an empty one) once beside the id, an answer with another list writes its own (an empty `dialects` where the others have some), and replaces each run
+of answers that equals a given list (id, canonical, aliases, and dialects equal to the list's or, where the list has none, to the set's) by an include, the longest first.
+`PromptShorthand.Convert` leaves out each scalar equal to the default; a list that ends with the default's entries is written without them, a list that holds them elsewhere is
+written as it is (the expansion adds nothing), and a prompt whose list lacks an entry of the default's is written in full with `"defaults": false`. In every case
+`Expand(Convert(x))` is `x`, compared as canonical JSON: the milestone's proof test (`CatalogProofTests`) shows it for every pool, answer set and prompt of `content/game-v1`,
+with nothing shared and with a shared list and prompt defaults built in the test, and loads the real files split into several files per kind in a temporary copy to the same
+catalogs.
+
+### The bundle source and the layout file (CL10, M108, ADR 0013)
+
+A bundle is read through an `IBundleSource`: the virtual paths of its files (ordinal order, never the manifest), each file's bytes, the manifest's bytes and the full path the
+manifest is written to, and `PhysicalName(path)`, the file behind a virtual path. `ContentLoader.Load(string dir, ...)` and `ContentManifest.Compute(string dir, ...)` mean a
+`DirectorySource` (the files below one folder, except the manifest and dot-files), and read exactly as before. The manifest, the hashes and the catalogs speak the virtual
+paths, so a bundle laid out in layers has the hash of the same files in one folder.
+
+```csharp
+IBundleSource source = LayoutSource.Open("content/layout.json");              // content root: the folder of the layout file (or pass one)
+ContentBundle bundle = SpanishContent.Load(source);                           // ContentLoader.Load(IBundleSource, options) with the Spanish pack
+ContentManifest manifest = ContentManifest.Compute(source);                   // the same manifest, virtual paths
+```
+
+`layout.json` sits at the content root, outside the virtual tree: it is not listed in the manifest and is not hashed (a move changes it, and must not change the hash).
+
+```json
+{
+  "schemaVersion": 1,
+  "manifest": "manifest.json",
+  "mappings": [
+    { "virtual": "agents/{id}.json",     "physical": "game/npcs/{id}/behaviour.json" },
+    { "virtual": "dialogue/{id}.json",   "physical": "languages/es/npcs/{id}/lines.json" },
+    { "virtual": "lexicon/",             "physical": "languages/es/reference/lexicon/" },
+    { "virtual": "provenance.json",      "physical": "provenance.json" },
+    { "virtual": "effects/effects.json", "physical": "game/effects.json", "optional": true }
+  ]
+}
+```
+
+A mapping is a file; a folder (both sides end in `/`; every file below, at any depth, keeps its relative path); or a pattern (`{name}` placeholders, the same names on both sides, each
+once; a placeholder stands for one or more characters of one segment). `manifest` (optional) is the manifest's physical path. The mappings are a set, whatever their order. Folder and
+pattern sweeps leave out dot-names, the manifest and the layout file. `LayoutSource.Open` refuses, listing every problem and naming the layout file and the physical file: two
+physical files claiming one virtual path, one physical file at two virtual paths, a mapping that matches nothing (unless `"optional": true`), a physical file outside the content root
+(`..`, an absolute path, a link that leads out), a malformed path or placeholder, and a mapping that would make the manifest or the layout file a bundle file. `LayoutFile` reads and
+writes the file (`FromJson`, `ToJson`, `Identity(paths)`).
+
+When a load finds a problem with a mapped file, the text names the physical file and the virtual name: `layers/game/npcs/baker/behaviour.json (as agents/baker.json): hash mismatch ...`.
+A directory source's problems are unchanged.
+
+**A prompt from two layers.** A prompts file with `"overlay": true` (`{ "overlay": true, "prompts": [ { "promptId": "baker-open", "text": "..." } ] }`) adds members to the prompt of the same
+`promptId` that another file defines, before that file's `defaults` apply: the structure in the game layer, the text in the course. It takes no `defaults`; a member given in both files, a
+prompt overlaid twice and an overlay whose prompt no file defines are refused, naming the files. Each file is hashed under its own virtual path; the composed prompt has no hash of its own.
+
+**The content tool.** `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout <file>` beside `<bundle dir>`, which then names the content root:
+`scripts/content.sh hash content --layout content/layout.json`. The manifest is written with virtual paths; `pack` writes the virtual tree and the manifest. Without the option nothing changes.
 
 ### Lint a bundle (M27a)
 

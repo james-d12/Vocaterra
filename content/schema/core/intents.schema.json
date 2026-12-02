@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "intents/*.json",
+  "description": "The intent catalog (IntentCatalog, Vocaterra.Nlp.Language.Intent): the intents the learner's utterances can express, each with its slots, slot grammars, keyword rules and example utterances. Every .json file under intents/ (any depth) is read, in path order, and the intents of all files form one catalog (CL03). intents/intents.json is the usual single file.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "intents"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ],
+      "description": "The intent catalog schema version the loader reads (1)."
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/intent"
+      },
+      "description": "The intents of this file. An intentId may be defined in one file only."
+    }
+  },
+  "definitions": {
+    "intent": {
+      "type": "object",
+      "required": [
+        "intentId"
+      ],
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "slotGrammars"
+          ]
+        },
+        {
+          "required": [
+            "keywordRules"
+          ]
+        },
+        {
+          "required": [
+            "examples"
+          ]
+        }
+      ],
+      "description": "One intent. It needs at least one of slotGrammars, keywordRules or examples, so that something can produce it (the loader refuses one with none of them).",
+      "properties": {
+        "intentId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "not": {
+            "enum": [
+              "unknown"
+            ]
+          },
+          "description": "The intent's id: non-empty, no whitespace, and not unknown (reserved for a verdict that has no intent). It is the intent a verdict reports and the prompts' allowedIntentIds name."
+        },
+        "requiredSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/slotName"
+          },
+          "description": "The slots the intent must fill for a verdict to carry it (a request names its item; a quantity its qty)."
+        },
+        "slotGrammars": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The ids of the slot grammars (the language pack's grammars) that can produce this intent from an utterance."
+        },
+        "keywordRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/keywordRule"
+          },
+          "description": "Keyword rules: the lemmas that signal the intent, with the slots they fill. A rule is tried after the grammars, in the order written."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/example"
+          },
+          "description": "Example utterances of the intent. The content lint checks each against the intent; an example with errors names the errors the learner is expected to make."
+        },
+        "lint": {
+          "$ref": "#/definitions/lintWaivers"
+        }
+      }
+    },
+    "slotName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S+$",
+      "description": "A slot's name: non-empty, no whitespace (for example item, qty, place)."
+    },
+    "keywordRule": {
+      "type": "object",
+      "required": [
+        "lemmas"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "lemmas": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The lemmas that fire the rule (any of them)."
+        },
+        "requiresSlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/slotName"
+          },
+          "description": "Slots that must be filled for the rule to fire."
+        },
+        "slotFromNoun": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "description": "The slot filled with the lemma of the first noun in the utterance."
+        },
+        "slotFromNumber": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S+$",
+          "description": "The slot filled with the first number in the utterance (a quantity: qty)."
+        }
+      },
+      "description": "A keyword rule of an intent."
+    },
+    "example": {
+      "description": "An example utterance: a string, or an object with the text and, optionally, the errors expected and the prompt it answers.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "The utterance; no errors are expected."
+        },
+        {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The utterance."
+            },
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "The error tags the utterance is expected to carry (the content lint compares the verdict with them)."
+            },
+            "prompt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "The prompt the example answers, when the lint must check it under that prompt."
+            }
+          },
+          "description": "The object form of an example. The loader refuses a key other than text, errors and prompt."
+        }
+      ]
+    },
+    "lintWaivers": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Waivers for the content lint's findings on this intent. A waived finding is still reported, marked as waived. A key the loader does not know is ignored.",
+      "properties": {
+        "allowOverlap": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Intent ids this intent may overlap with: confusion findings between this intent and a listed one (in either direction) are waived."
+        },
+        "allowRuleOnly": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Example texts of this intent that are meant to be covered by a keyword rule only."
+        },
+        "allowHomograph": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Verb lemmas used in this intent's grammars whose forms are also nouns, and whose reading the author has checked."
+        }
+      }
+    }
+  }
+}
