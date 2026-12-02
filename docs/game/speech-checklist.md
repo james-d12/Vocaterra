@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1956 of the 1956 files have no mark (guide 660, baker 232, villager 228, shopkeeper 210, farmer 186, fisher 174, smith 146, innkeeper 120). Two files a line: the normal speed and the slow one.
+**To hear:** 1948 of the 1948 files have no mark (guide 660, baker 232, villager 228, shopkeeper 210, farmer 186, fisher 166, smith 146, innkeeper 120). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -753,22 +753,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.wav | fisher | 0.9 | ¿Quieres comprar algo? |  |
 | guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
 | guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
-| guide.lesson.fisher.end.1 | speech/fisher/guide.lesson.fisher.end.1.slow.wav | fisher | 0.72 | ¡Muy bien! Ya conoces el pueblo. |  |
-| guide.lesson.fisher.end.1 | speech/fisher/guide.lesson.fisher.end.1.wav | fisher | 0.9 | ¡Muy bien! Ya conoces el pueblo. |  |
 | guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.slow.wav | fisher | 0.72 | Y con las monedas, ¿adónde vas? |  |
 | guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.wav | fisher | 0.9 | Y con las monedas, ¿adónde vas? |  |
 | guide.lesson.fisher.hay.1 | speech/fisher/guide.lesson.fisher.hay.1.slow.wav | fisher | 0.72 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | guide.lesson.fisher.hay.1 | speech/fisher/guide.lesson.fisher.hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
-| guide.lesson.fisher.hungry.1 | speech/fisher/guide.lesson.fisher.hungry.1.slow.wav | fisher | 0.72 | Tengo hambre. ¿Tienes fruta? |  |
-| guide.lesson.fisher.hungry.1 | speech/fisher/guide.lesson.fisher.hungry.1.wav | fisher | 0.9 | Tengo hambre. ¿Tienes fruta? |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.slow.wav | fisher | 0.72 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.wav | fisher | 0.9 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
 | guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.slow.wav | fisher | 0.72 | ¿Qué hará Luz mañana? |  |
 | guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.wav | fisher | 0.9 | ¿Qué hará Luz mañana? |  |
 | guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.slow.wav | fisher | 0.72 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
 | guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.wav | fisher | 0.9 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
-| guide.lesson.fisher.more.1 | speech/fisher/guide.lesson.fisher.more.1.slow.wav | fisher | 0.72 | ¿Algo más? |  |
-| guide.lesson.fisher.more.1 | speech/fisher/guide.lesson.fisher.more.1.wav | fisher | 0.9 | ¿Algo más? |  |
 | guide.lesson.fisher.near.1 | speech/fisher/guide.lesson.fisher.near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
 | guide.lesson.fisher.near.1 | speech/fisher/guide.lesson.fisher.near.1.wav | fisher | 0.9 | No, está cerca. La montaña está lejos. |  |
 | guide.lesson.fisher.offer.1 | speech/fisher/guide.lesson.fisher.offer.1.slow.wav | fisher | 0.72 | ¿Quieres una clase? ¿Sí o no? |  |
@@ -785,8 +779,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.fisher.sold.1 | speech/fisher/guide.lesson.fisher.sold.1.wav | fisher | 0.9 | ¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más. |  |
 | guide.lesson.fisher.tomorrow.1 | speech/fisher/guide.lesson.fisher.tomorrow.1.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
 | guide.lesson.fisher.tomorrow.1 | speech/fisher/guide.lesson.fisher.tomorrow.1.wav | fisher | 0.9 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
-| guide.lesson.fisher.well.1 | speech/fisher/guide.lesson.fisher.well.1.slow.wav | fisher | 0.72 | Sí, hay un pozo. |  |
-| guide.lesson.fisher.well.1 | speech/fisher/guide.lesson.fisher.well.1.wav | fisher | 0.9 | Sí, hay un pozo. |  |
 | guide.lesson.fisher.went.1 | speech/fisher/guide.lesson.fisher.went.1.slow.wav | fisher | 0.72 | ¿Fuiste a la panadería? |  |
 | guide.lesson.fisher.went.1 | speech/fisher/guide.lesson.fisher.went.1.wav | fisher | 0.9 | ¿Fuiste a la panadería? |  |
 | guide.lesson.guide.offer.1 | speech/guide/guide.lesson.guide.offer.1.slow.wav | guide | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |

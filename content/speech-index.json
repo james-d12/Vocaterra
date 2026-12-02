@@ -7626,28 +7626,6 @@
       "Sha256": "2b8098626de2e9e9f99cb6694a4bf92d6e658e8ef9cce0fb5c1b23502db536dd",
       "Bytes": 317554
     },
-    "speech/fisher/guide.lesson.fisher.end.1.slow.wav": {
-      "Text": "\u00A1Muy bien! Ya conoces el pueblo.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "a3cfab29b6f018e3392c845af93573f5a72fdb56769aeeb7be09805c1dff29ba",
-      "Bytes": 167114
-    },
-    "speech/fisher/guide.lesson.fisher.end.1.wav": {
-      "Text": "\u00A1Muy bien! Ya conoces el pueblo.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "cc01bec2a070d1470d0e25f5faf86d538db5938f7da7dd30709ae5f72fe68aba",
-      "Bytes": 146444
-    },
     "speech/fisher/guide.lesson.fisher.going.1.slow.wav": {
       "Text": "Y con las monedas, \u00BFad\u00F3nde vas?",
       "Speaker": "fisher",
@@ -7691,28 +7669,6 @@
       "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "Sha256": "9c6e75c3699b011d331b115fbef769d3fd5cd3d5b7a4714bd763d3f1a327f933",
       "Bytes": 173244
-    },
-    "speech/fisher/guide.lesson.fisher.hungry.1.slow.wav": {
-      "Text": "Tengo hambre. \u00BFTienes fruta?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "76d43be874766ba21a5077dd19df6245dc886beca6e302b6b7807db7fff00f9b",
-      "Bytes": 147974
-    },
-    "speech/fisher/guide.lesson.fisher.hungry.1.wav": {
-      "Text": "Tengo hambre. \u00BFTienes fruta?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "a81312789e322e3fbb1f95177dc3ddf995103af43489c9cc9be5e50328c338c4",
-      "Bytes": 110476
     },
     "speech/fisher/guide.lesson.fisher.left.1.slow.wav": {
       "Text": "En el pueblo, mira la torre. La panader\u00EDa est\u00E1 a la izquierda.",
@@ -7779,28 +7735,6 @@
       "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "Sha256": "3f065f5bec50deeeaf843e7338270df3dc5f8783782ab1970fb314dfc44556a9",
       "Bytes": 117018
-    },
-    "speech/fisher/guide.lesson.fisher.more.1.slow.wav": {
-      "Text": "\u00BFAlgo m\u00E1s?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "6b7ca5bb6e9bda1f9ee56253a8b0d3fb479a613a0511fd2d3b02ff9474dc6889",
-      "Bytes": 59280
-    },
-    "speech/fisher/guide.lesson.fisher.more.1.wav": {
-      "Text": "\u00BFAlgo m\u00E1s?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "a86408f2cc20f4fe2d4b843ab98bde89bf4a5f34b1eaf1cd3cc347509b32a899",
-      "Bytes": 52186
     },
     "speech/fisher/guide.lesson.fisher.near.1.slow.wav": {
       "Text": "No, est\u00E1 cerca. La monta\u00F1a est\u00E1 lejos.",
@@ -7977,28 +7911,6 @@
       "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "Sha256": "f9c6d04f238c55a5a00ac62323d4eeee3a879a7cc910dd76cba42c1a355988a1",
       "Bytes": 121454
-    },
-    "speech/fisher/guide.lesson.fisher.well.1.slow.wav": {
-      "Text": "S\u00ED, hay un pozo.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "b459676a9cb7417e81214d75f7a0688c9124b27b246a19177674bffee54714b4",
-      "Bytes": 81972
-    },
-    "speech/fisher/guide.lesson.fisher.well.1.wav": {
-      "Text": "S\u00ED, hay un pozo.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "db8ab74277b099c9c8f181a7e2e0a75dc33970e44b085c43e88bda2c2471df8d",
-      "Bytes": 74444
     },
     "speech/fisher/guide.lesson.fisher.went.1.slow.wav": {
       "Text": "\u00BFFuiste a la panader\u00EDa?",

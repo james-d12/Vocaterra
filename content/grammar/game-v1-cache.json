@@ -5186,12 +5186,6 @@
       "matches": []
     },
     {
-      "key": "5e31a8b35d671a943d28e5a6ae879b72d876a9dd255260c07c3da2d0eb8a198d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo hambre. ¿Tienes fruta?",
-      "matches": []
-    },
-    {
       "key": "5e54c6dfeca32f3c0c26ede493d024beb505e7b560a862f75cb8aa23fa1516ab",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comprar pan.",
@@ -7175,12 +7169,6 @@
       "key": "7fbb14a233c415c810cc46f5de054e4c715947f4c34f67c6cc66fd078d57550a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, quiero madera, por favor.",
-      "matches": []
-    },
-    {
-      "key": "7fdaf6ac142306f542404f2355e80ee71f7f8c82f7677bbd035fcd21c746f32e",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Muy bien! Ya conoces el pueblo.",
       "matches": []
     },
     {
@@ -9905,12 +9893,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "b163c1a27d4d6bba8f34ecd0d8c376e522e015ce035e236b065aa4fb35fc696a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, hay un pozo.",
-      "matches": []
     },
     {
       "key": "b17e6266628f0de9b8ac16d2942b39aa35e9801503affcc2b5727c83cbd99b04",
