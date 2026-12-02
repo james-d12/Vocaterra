@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1986 of the 1986 files have no mark (guide 670, baker 236, villager 232, shopkeeper 214, farmer 190, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1986 of the 1986 files have no mark (guide 672, baker 236, villager 232, shopkeeper 214, farmer 188, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -659,34 +659,36 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.bake.1 | speech/baker/guide.lesson.baker.bake.1.wav | baker | 1.0 | Hoy vamos a hacer pan. ¿Me ayudas? |  |
 | guide.lesson.baker.bake_plan.1 | speech/baker/guide.lesson.baker.bake_plan.1.slow.wav | baker | 0.8 | ¿Qué vas a hacer hoy? |  |
 | guide.lesson.baker.bake_plan.1 | speech/baker/guide.lesson.baker.bake_plan.1.wav | baker | 1.0 | ¿Qué vas a hacer hoy? |  |
-| guide.lesson.baker.bought.1 | speech/baker/guide.lesson.baker.bought.1.slow.wav | baker | 0.8 | ¿Qué compraste? |  |
-| guide.lesson.baker.bought.1 | speech/baker/guide.lesson.baker.bought.1.wav | baker | 1.0 | ¿Qué compraste? |  |
-| guide.lesson.baker.coins.1 | speech/baker/guide.lesson.baker.coins.1.slow.wav | baker | 0.8 | ¿Cuántas monedas tienes? |  |
-| guide.lesson.baker.coins.1 | speech/baker/guide.lesson.baker.coins.1.wav | baker | 1.0 | ¿Cuántas monedas tienes? |  |
+| guide.lesson.baker.count.1 | speech/baker/guide.lesson.baker.count.1.slow.wav | baker | 0.8 | Uno, dos, tres, cuatro, cinco. Tengo cinco panes. |  |
+| guide.lesson.baker.count.1 | speech/baker/guide.lesson.baker.count.1.wav | baker | 1.0 | Uno, dos, tres, cuatro, cinco. Tengo cinco panes. |  |
 | guide.lesson.baker.fifteen.1 | speech/baker/guide.lesson.baker.fifteen.1.slow.wav | baker | 0.8 | Once, doce, trece, catorce, quince. |  |
 | guide.lesson.baker.fifteen.1 | speech/baker/guide.lesson.baker.fifteen.1.wav | baker | 1.0 | Once, doce, trece, catorce, quince. |  |
-| guide.lesson.baker.five.1 | speech/baker/guide.lesson.baker.five.1.slow.wav | baker | 0.8 | Uno, dos, tres, cuatro, cinco. |  |
-| guide.lesson.baker.five.1 | speech/baker/guide.lesson.baker.five.1.wav | baker | 1.0 | Uno, dos, tres, cuatro, cinco. |  |
 | guide.lesson.baker.fresh.1 | speech/baker/guide.lesson.baker.fresh.1.slow.wav | baker | 0.8 | ¡Qué bien! Mañana tendré pan fresco. |  |
 | guide.lesson.baker.fresh.1 | speech/baker/guide.lesson.baker.fresh.1.wav | baker | 1.0 | ¡Qué bien! Mañana tendré pan fresco. |  |
+| guide.lesson.baker.go.1 | speech/baker/guide.lesson.baker.go.1.slow.wav | baker | 0.8 | ¡Gracias! ¿Qué vas a hacer ahora? |  |
+| guide.lesson.baker.go.1 | speech/baker/guide.lesson.baker.go.1.wav | baker | 1.0 | ¡Gracias! ¿Qué vas a hacer ahora? |  |
+| guide.lesson.baker.got.1 | speech/baker/guide.lesson.baker.got.1.slow.wav | baker | 0.8 | ¡Muy bien! Ahora tienes dos panes. |  |
+| guide.lesson.baker.got.1 | speech/baker/guide.lesson.baker.got.1.wav | baker | 1.0 | ¡Muy bien! Ahora tienes dos panes. |  |
+| guide.lesson.baker.help.1 | speech/baker/guide.lesson.baker.help.1.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Puedes buscar madera? |  |
+| guide.lesson.baker.help.1 | speech/baker/guide.lesson.baker.help.1.wav | baker | 1.0 | Necesito madera para el horno. ¿Puedes buscar madera? |  |
+| guide.lesson.baker.how.1 | speech/baker/guide.lesson.baker.how.1.slow.wav | baker | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide.lesson.baker.how.1 | speech/baker/guide.lesson.baker.how.1.wav | baker | 1.0 | ¡Hola! ¿Qué tal? |  |
 | guide.lesson.baker.how_many.1 | speech/baker/guide.lesson.baker.how_many.1.slow.wav | baker | 0.8 | ¿Cuántos panes quieres? |  |
 | guide.lesson.baker.how_many.1 | speech/baker/guide.lesson.baker.how_many.1.wav | baker | 1.0 | ¿Cuántos panes quieres? |  |
-| guide.lesson.baker.loaves.1 | speech/baker/guide.lesson.baker.loaves.1.slow.wav | baker | 0.8 | Tengo diez panes. |  |
-| guide.lesson.baker.loaves.1 | speech/baker/guide.lesson.baker.loaves.1.wav | baker | 1.0 | Tengo diez panes. |  |
 | guide.lesson.baker.made.1 | speech/baker/guide.lesson.baker.made.1.slow.wav | baker | 0.8 | ¿Qué hiciste? |  |
 | guide.lesson.baker.made.1 | speech/baker/guide.lesson.baker.made.1.wav | baker | 1.0 | ¿Qué hiciste? |  |
 | guide.lesson.baker.mar.1 | speech/baker/guide.lesson.baker.mar.1.slow.wav | baker | 0.8 | ¿Y qué hizo Mar ayer? |  |
 | guide.lesson.baker.mar.1 | speech/baker/guide.lesson.baker.mar.1.wav | baker | 1.0 | ¿Y qué hizo Mar ayer? |  |
 | guide.lesson.baker.market.1 | speech/baker/guide.lesson.baker.market.1.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | guide.lesson.baker.market.1 | speech/baker/guide.lesson.baker.market.1.wav | baker | 1.0 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
-| guide.lesson.baker.model.1 | speech/baker/guide.lesson.baker.model.1.slow.wav | baker | 0.8 | Ayer compré fruta en la tienda. |  |
-| guide.lesson.baker.model.1 | speech/baker/guide.lesson.baker.model.1.wav | baker | 1.0 | Ayer compré fruta en la tienda. |  |
+| guide.lesson.baker.next.1 | speech/baker/guide.lesson.baker.next.1.slow.wav | baker | 0.8 | Mañana hay más pan. ¿Qué vas a hacer? |  |
+| guide.lesson.baker.next.1 | speech/baker/guide.lesson.baker.next.1.wav | baker | 1.0 | Mañana hay más pan. ¿Qué vas a hacer? |  |
 | guide.lesson.baker.not_yet.1 | speech/baker/guide.lesson.baker.not_yet.1.slow.wav | baker | 0.8 | Todavía no. |  |
 | guide.lesson.baker.not_yet.1 | speech/baker/guide.lesson.baker.not_yet.1.wav | baker | 1.0 | Todavía no. |  |
 | guide.lesson.baker.offer.1 | speech/baker/guide.lesson.baker.offer.1.slow.wav | baker | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.baker.offer.1 | speech/baker/guide.lesson.baker.offer.1.wav | baker | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
-| guide.lesson.baker.oven.1 | speech/baker/guide.lesson.baker.oven.1.slow.wav | baker | 0.8 | Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer? |  |
-| guide.lesson.baker.oven.1 | speech/baker/guide.lesson.baker.oven.1.wav | baker | 1.0 | Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer? |  |
+| guide.lesson.baker.order.1 | speech/baker/guide.lesson.baker.order.1.slow.wav | baker | 0.8 | Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien? |  |
+| guide.lesson.baker.order.1 | speech/baker/guide.lesson.baker.order.1.wav | baker | 1.0 | Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien? |  |
 | guide.lesson.baker.pay.1 | speech/baker/guide.lesson.baker.pay.1.slow.wav | baker | 0.8 | Te pago una moneda por cada bloque de madera. |  |
 | guide.lesson.baker.pay.1 | speech/baker/guide.lesson.baker.pay.1.wav | baker | 1.0 | Te pago una moneda por cada bloque de madera. |  |
 | guide.lesson.baker.plan.1 | speech/baker/guide.lesson.baker.plan.1.slow.wav | baker | 0.8 | ¡Hola! ¿Qué vas a hacer hoy? |  |
@@ -711,14 +713,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.proc_sacar.1 | speech/baker/guide.lesson.baker.proc_sacar.1.wav | baker | 1.0 | Saca el pan del horno. |  |
 | guide.lesson.baker.sell.1 | speech/baker/guide.lesson.baker.sell.1.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | guide.lesson.baker.sell.1 | speech/baker/guide.lesson.baker.sell.1.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
-| guide.lesson.baker.ten.1 | speech/baker/guide.lesson.baker.ten.1.slow.wav | baker | 0.8 | Seis, siete, ocho, nueve, diez. |  |
-| guide.lesson.baker.ten.1 | speech/baker/guide.lesson.baker.ten.1.wav | baker | 1.0 | Seis, siete, ocho, nueve, diez. |  |
 | guide.lesson.baker.tomorrow.1 | speech/baker/guide.lesson.baker.tomorrow.1.slow.wav | baker | 0.8 | ¿Qué harás mañana? |  |
 | guide.lesson.baker.tomorrow.1 | speech/baker/guide.lesson.baker.tomorrow.1.wav | baker | 1.0 | ¿Qué harás mañana? |  |
+| guide.lesson.baker.total.1 | speech/baker/guide.lesson.baker.total.1.slow.wav | baker | 0.8 | Dos panes, cuatro monedas. ¿Tienes cuatro monedas? |  |
+| guide.lesson.baker.total.1 | speech/baker/guide.lesson.baker.total.1.wav | baker | 1.0 | Dos panes, cuatro monedas. ¿Tienes cuatro monedas? |  |
 | guide.lesson.baker.twenty.1 | speech/baker/guide.lesson.baker.twenty.1.slow.wav | baker | 0.8 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
 | guide.lesson.baker.twenty.1 | speech/baker/guide.lesson.baker.twenty.1.wav | baker | 1.0 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
-| guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.slow.wav | baker | 0.8 | Compraste dos panes. ¡Muy bien! |  |
-| guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.wav | baker | 1.0 | Compraste dos panes. ¡Muy bien! |  |
 | guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
 | guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.wav | guide | 1.0 | ¡Hasta luego! |  |
 | guide.lesson.es_agua.1 | speech/guide/guide.lesson.es_agua.1.slow.wav | guide | 0.8 | Es agua. |  |
@@ -733,8 +733,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.wav | farmer | 1.0 | Mira mis manzanas. Son rojas y grandes. |  |
 | guide.lesson.farmer.ate.1 | speech/farmer/guide.lesson.farmer.ate.1.slow.wav | farmer | 0.8 | Ayer comí pan de Luz. ¡Me gustó mucho! |  |
 | guide.lesson.farmer.ate.1 | speech/farmer/guide.lesson.farmer.ate.1.wav | farmer | 1.0 | Ayer comí pan de Luz. ¡Me gustó mucho! |  |
-| guide.lesson.farmer.bought.1 | speech/farmer/guide.lesson.farmer.bought.1.slow.wav | farmer | 0.8 | ¡Hola! ¿Qué compraste en la panadería? |  |
-| guide.lesson.farmer.bought.1 | speech/farmer/guide.lesson.farmer.bought.1.wav | farmer | 1.0 | ¡Hola! ¿Qué compraste en la panadería? |  |
 | guide.lesson.farmer.cheaper.1 | speech/farmer/guide.lesson.farmer.cheaper.1.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | guide.lesson.farmer.cheaper.1 | speech/farmer/guide.lesson.farmer.cheaper.1.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | guide.lesson.farmer.dear.1 | speech/farmer/guide.lesson.farmer.dear.1.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
@@ -1307,8 +1305,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.wav | guide | 1.0 | ¿Cómo te llamas? |  |
-| phrase.compre-dos-panes | speech/guide/phrase.compre-dos-panes.slow.wav | guide | 0.8 | Compré dos panes. |  |
-| phrase.compre-dos-panes | speech/guide/phrase.compre-dos-panes.wav | guide | 1.0 | Compré dos panes. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.slow.wav | guide | 0.8 | Compré tres manzanas. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.wav | guide | 1.0 | Compré tres manzanas. |  |
 | phrase.cuanto-cuesta | speech/guide/phrase.cuanto-cuesta.slow.wav | guide | 0.8 | ¿Cuánto cuesta? |  |
@@ -1409,6 +1405,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.no-se | speech/guide/phrase.no-se.wav | guide | 1.0 | No sé. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.slow.wav | guide | 0.8 | No tengo agua. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.wav | guide | 1.0 | No tengo agua. |  |
+| phrase.no-tengo-cuatro-monedas | speech/guide/phrase.no-tengo-cuatro-monedas.slow.wav | guide | 0.8 | No tengo cuatro monedas. |  |
+| phrase.no-tengo-cuatro-monedas | speech/guide/phrase.no-tengo-cuatro-monedas.wav | guide | 1.0 | No tengo cuatro monedas. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.slow.wav | guide | 0.8 | Otra vez, por favor. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.wav | guide | 1.0 | Otra vez, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
@@ -1435,6 +1433,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.wav | guide | 1.0 | Quiero madera. |  |
 | phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.slow.wav | guide | 0.8 | Quiero madera, por favor. |  |
 | phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.wav | guide | 1.0 | Quiero madera, por favor. |  |
+| phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.slow.wav | guide | 0.8 | Quiero pan, por favor. |  |
+| phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.wav | guide | 1.0 | Quiero pan, por favor. |  |
 | phrase.quiero-tres-manzanas-rojas | speech/guide/phrase.quiero-tres-manzanas-rojas.slow.wav | guide | 0.8 | Quiero tres manzanas rojas. |  |
 | phrase.quiero-tres-manzanas-rojas | speech/guide/phrase.quiero-tres-manzanas-rojas.wav | guide | 1.0 | Quiero tres manzanas rojas. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.slow.wav | guide | 0.8 | Quiero un terreno, por favor. |  |
@@ -1447,6 +1447,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.si | speech/guide/phrase.si.wav | guide | 1.0 | Sí. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.slow.wav | guide | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.wav | guide | 1.0 | Sí, por favor. |  |
+| phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.slow.wav | guide | 0.8 | Sí, puedo buscar madera. |  |
+| phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.wav | guide | 1.0 | Sí, puedo buscar madera. |  |
 | phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.slow.wav | guide | 0.8 | Sí, quiero agua. |  |
 | phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.wav | guide | 1.0 | Sí, quiero agua. |  |
 | phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.slow.wav | guide | 0.8 | Sí, quiero comprar pan. |  |
@@ -1457,8 +1459,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.wav | guide | 1.0 | Sí, tengo madera. |  |
 | phrase.tengo-botella | speech/guide/phrase.tengo-botella.slow.wav | guide | 0.8 | Tengo una botella. |  |
 | phrase.tengo-botella | speech/guide/phrase.tengo-botella.wav | guide | 1.0 | Tengo una botella. |  |
-| phrase.tengo-cuatro-monedas | speech/guide/phrase.tengo-cuatro-monedas.slow.wav | guide | 0.8 | Tengo cuatro monedas. |  |
-| phrase.tengo-cuatro-monedas | speech/guide/phrase.tengo-cuatro-monedas.wav | guide | 1.0 | Tengo cuatro monedas. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.slow.wav | guide | 0.8 | Tengo una fruta. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.wav | guide | 1.0 | Tengo una fruta. |  |
 | phrase.tengo-madera | speech/guide/phrase.tengo-madera.slow.wav | guide | 0.8 | Tengo madera. |  |

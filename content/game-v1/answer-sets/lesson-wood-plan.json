@@ -2,6 +2,12 @@
   "answerSetId": "lesson-wood-plan",
   "answers": [
     {
+      "answerId": "can",
+      "canonical": "sí puedo buscar madera",
+      "aliases": ["puedo buscar madera", "sí yo puedo buscar madera", "yo puedo buscar madera", "puedo buscar la madera", "sí puedo buscar la madera", "no puedo buscar madera", "sí puedes buscar madera"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
       "answerId": "plan",
       "canonical": "voy a buscar madera",
       "aliases": ["yo voy a buscar madera", "voy a buscar la madera", "luego voy a buscar madera", "voy a buscar madera luego", "después voy a buscar madera", "luego busco madera", "después busco madera"],

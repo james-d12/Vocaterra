@@ -109,7 +109,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
             ["la-manzana-es-roja", "me-gusta-el-pan", "me-gustan-las-manzanas", "quiero-tres-manzanas-rojas", "voy-a-buscar-agua", "es-grande", "fui-al-rio", "me-gusto-el-pan"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["compre-dos-panes", "hola"], ["gracias", "adios"]],
+            [["hola"], ["gracias", "adios"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);
@@ -279,12 +279,12 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         Assert.Equal(7, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews, asked by León: session 5's report at the start and, at the end, a thanks or a goodbye of session 1, both due by now.
+        // The reviews, asked by León: session 1's hello at the start (Z09: it was session 5's report «Compré dos panes» before lesson 6 was re-cut) and, at the end, a thanks or a goodbye of session 1, both due by now.
         var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal(("c0-review", "Compré dos panes", "farmer", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
+        Assert.Equal(("c0-review", "Hola", "farmer", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
         Assert.Equal("c7-review", reviews[1].Id);
         Assert.Contains(reviews[1].Sent, new[] { "Gracias", "Adiós" });
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ReviewAnswered && e.Detail == "compre-dos-panes, lesson");
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ReviewAnswered && e.Detail == "hola, lesson");
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(

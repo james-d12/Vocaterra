@@ -193,7 +193,7 @@ public sealed class OrderOfferTests
     public void AClassThatTellsTheOrderIsOfferedInItsPlaceAndANoToTheClassLetsTheOrderBeOfferedNext()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(session, 5); // Números y pan, Luz's class, is open, and it tells her order (lessonStep n3-oven)
+        SessionSkip.Apply(session, 5); // Números y pan, Luz's class, is open, and it tells her order (lessonStep b7-order)
         Stage.TeleportToNpc(session, "baker");
 
         var opening = session.OpenTalk("baker");
@@ -263,7 +263,7 @@ public sealed class OrderOfferTests
 
         Assert.Equal(["axe-handle", "fruit-for-mar", "oven-wood", "water-for-plants"], orders.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(
-            [("axe-handle", "gente-del-pueblo", "g4-offer"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "n3-oven"), ("water-for-plants", "como-es", "c3-plan")],
+            [("axe-handle", "gente-del-pueblo", "g4-offer"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "b7-order"), ("water-for-plants", "como-es", "c3-plan")],
             orders.Values.OrderBy(static o => o.Id, StringComparer.Ordinal).Select(static o => (o.Id, o.Lesson, o.LessonStep)));
         foreach (var npc in orders.Values.Select(static o => o.DeliverTo!))
         {
@@ -285,7 +285,7 @@ public sealed class OrderOfferTests
             TestGame.Nouns);
         var late = ObjectiveBook.Parse(
             "o.json",
-            """{ "schemaVersion": 1, "id": "oven-wood", "deliverTo": "baker", "deliver": [ { "item": "wood", "count": 5 } ], "lesson": "numeros-y-pan", "lessonStep": "n5-coins" }""",
+            """{ "schemaVersion": 1, "id": "oven-wood", "deliverTo": "baker", "deliver": [ { "item": "wood", "count": 5 } ], "lesson": "numeros-y-pan", "lessonStep": "b11-pay" }""",
             "oven-wood",
             TestGame.Nouns);
         var objectives = book.Objectives.Where(static o => o.Id != "oven-wood").Concat([toVillager, noStep, late]).ToList();
@@ -296,7 +296,7 @@ public sealed class OrderOfferTests
         Assert.Contains("game/objectives/bread-run.json: the order is offered when the talk opens, and the initial state of agents/villager.json does not take 'villager.offer_order' into 'offering_order'.", problems);
         Assert.Contains("game/objectives/bread-run.json: agents/villager.json has no state 'offering_order' to wait in for the answer to its offer.", problems);
         Assert.Contains("game/objectives/more-wood.json: lessonStep names 'no-such', which is not a step of the lesson 'numeros-y-pan'.", problems);
-        Assert.Contains(problems, static p => p.StartsWith("game/objectives/oven-wood.json: lessonStep 'n5-coins' comes at or after the step", StringComparison.Ordinal));
+        Assert.Contains(problems, static p => p.StartsWith("game/objectives/oven-wood.json: lessonStep 'b11-pay' comes at or after the step", StringComparison.Ordinal));
     }
 
     [Fact]

@@ -267,7 +267,7 @@ public sealed class RenewalTests
         // The shipped bread lesson's texts, with one step: the villager gives the bread (its real do step waits for a sale at the baker).
         const string book = """
             { "schemaVersion": 1, "lessons": [ { "id": "numeros-y-pan", "npc": "villager", "level": "a1", "session": 1, "steps": [
-              { "id": "n6-buy", "type": "do", "npc": "villager", "trigger": { "event": "item_given", "npc": "villager", "detail": "pan, request" } }
+              { "id": "b12-buy", "type": "do", "npc": "villager", "trigger": { "event": "item_given", "npc": "villager", "detail": "pan, request" } }
             ] } ] }
             """;
         var lessons = LessonBook.Parse(book, data.Phrases, data.Speech, data.Bundle.Prompts, data.Locale, data.Npcs.Ids);

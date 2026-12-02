@@ -28,7 +28,7 @@ public sealed class PeopleLessonTests(ITestOutputHelper output)
     // fruit to the fisher, so the two coins are granted. With goods, the learner also carries the order's wood.
     private static VoxelSession SessionSixAtVillager(int coins = 2, int wood = 0)
     {
-        var session = BakeryLessonTests.AtStep("(after the last step)"); // no step has this id: Números y pan runs to its end
+        var session = NumerosYPanLessonTests.AtStep("(after the last step)"); // no step has this id: Números y pan runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("numeros-y-pan"));
         session.EndTalk();
         session.Day = 6;

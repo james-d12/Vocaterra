@@ -241,7 +241,7 @@ public sealed class LessonFrontendTests
     public void ALessonRunStepSkipsADoStepItHasNothingToWalkToAndGoesOn()
     {
         // village-plan V11: Números y pan waits for an order and a purchase the run does not make. The run skips each such step with the panel still open; a skip after
-        // closing it did nothing, and the run walked back to the baker and asked again for ever.
+        // closing it did nothing, and the run walked back to the baker and asked again for ever (Z09: b10-back and b12-buy).
         var shipped = TestGame.Data.Lessons;
         using var run = new Harness([new(ScriptStepKind.LessonRun, Value: "numeros-y-pan")], shipped);
         run.Session.Day = 5;
@@ -250,19 +250,19 @@ public sealed class LessonFrontendTests
         run.Go(120000);
 
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("numeros-y-pan"));
-        Assert.Single(run.Log, static l => l == "lesson-run: the step 'n4-back' has nothing to walk to; it is skipped");
-        Assert.Single(run.Log, static l => l == "lesson-run: the step 'n6-buy' has nothing to walk to; it is skipped");
-        Assert.Contains("  event: lesson numeros-y-pan step 11 do (n4-back) skipped", run.Log);
+        Assert.Single(run.Log, static l => l == "lesson-run: the step 'b10-back' has nothing to walk to; it is skipped");
+        Assert.Single(run.Log, static l => l == "lesson-run: the step 'b12-buy' has nothing to walk to; it is skipped");
+        Assert.Contains("  event: lesson numeros-y-pan step 10 do (b10-back) skipped", run.Log);
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).Distinct();
-        Assert.Equal(["baker", "shopkeeper"], opened); // from the bakery to the stall
+        Assert.Equal(["baker"], opened); // the class stays at the bakery (Z09: no walk to the stall)
     }
 
     [Fact]
     [Trait(TestSpeed.Trait, TestSpeed.Slow)]
     public void ALessonRunAfterOneThatEndedAtAnotherNpcWalksToItsOwnNpc()
     {
-        // village-plan V12: Números y pan ends at the stall with the panel open, and Gente del pueblo starts at the villager. The run closes the panel and walks to him;
-        // it typed "Es el herrero" at the shopkeeper for ever, where the line is not the lesson's.
+        // village-plan V12: Números y pan ended at the stall with the panel open (Z09: it ends at the bakery now), and Gente del pueblo starts at the villager. The run closes the
+        // panel and walks to him; it typed "Es el herrero" at the shopkeeper for ever, where the line is not the lesson's.
         var shipped = TestGame.Data.Lessons;
         using var run = new Harness([new(ScriptStepKind.LessonRun, Value: "numeros-y-pan"), new(ScriptStepKind.LessonRun, Value: "gente-del-pueblo")], shipped);
         run.Session.Day = 6;
@@ -274,7 +274,7 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("gente-del-pueblo"));
         Assert.DoesNotContain(run.Log, static l => l.Contains("(shopkeeper,", StringComparison.Ordinal) && l.Contains("\"Es el herrero\"", StringComparison.Ordinal));
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).Distinct();
-        Assert.Equal(["baker", "shopkeeper", "villager", "smith", "farmer"], opened); // the stall, then the square, the smithy and the field
+        Assert.Equal(["baker", "villager", "smith", "farmer"], opened); // the bakery, then the square, the smithy and the field
     }
 
     [Fact]
