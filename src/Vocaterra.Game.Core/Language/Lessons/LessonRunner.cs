@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
@@ -7,6 +8,7 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Nlp.Core.Verdicts;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
 
@@ -869,7 +871,7 @@ public sealed partial class LessonRunner
     // The reason and the retry line when the answer is the step's phrase with the wrong person or tense of verb, else null. Person first, then tense.
     private (string Reason, string? Retry)? FormMiss(LessonStep step, GuideTurn turn)
     {
-        if (step.Person is { } person && WrongPerson(turn, person) is { } said)
+        if (step.Person is { } person && WrongPerson(step, turn, person) is { } said)
         {
             return ($"wrong person: said {said}, expected {person}", step.PersonRetry);
         }
@@ -1214,27 +1216,139 @@ public sealed partial class LessonRunner
         _session.RefreshLessonSupport();
     }
 
-    // The person and number (1sg...) of the answer's finite verb when they are not the expected ones and the core found no error to flag, else null. A line with no finite verb
-    // is not judged. When the line has several verbs, one with the expected person is enough.
-    private string? WrongPerson(GuideTurn turn, string wanted)
+    // The person and number (1sg...) of the first finite verb that is not the expected one, else null (Z07c). Every finite verb of the line must have the step's person: the
+    // step knows its line is all one person, so «quieres comprar pan, pero no tengo monedas» is a miss at a 1sg step whether or not the core flags it (core M105 did; M107 does not).
+    // Not judged: a line with no finite verb; a verb in a clause the player ended with «?» while another verb stands outside one (the game reads it from the raw line, so a spoken
+    // line has none; a line that is only a question is judged whole: «¿cómo te llamas?» is not the answer); a line the core owns (see CoreOwnsPerson); and, when the step's own
+    // phrase has a verb of another person, the old rule, one verb of the wanted person is enough.
+    internal string? WrongPerson(LessonStep step, GuideTurn turn, string wanted)
     {
-        // Z07b (core M105): a second-person verb beside a first-person clause («quieres comprar pan, pero no tengo monedas») is a conj.person the core flags with no subject pronoun
-        // said; it is the same miss as quieres for quiero, so the step's personRetry names it. A conj.person next to a pronoun (yo quieres) stays the core's slip.
-        if (wanted == "1sg" && turn.Errors.Any(static e => e.Tag == "conj.person") && turn.Words is { } said && !said.Any(static w => string.Equals(w.Pos, "pron", StringComparison.Ordinal)))
-        {
-            return "2sg";
-        }
-
-        if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal)) || turn.Words is not { } words)
+        if (turn.Words is not { } words || CoreOwnsPerson(turn, words, wanted))
         {
             return null;
         }
 
-        var verbs = FiniteVerbs(words)
-            .Select(static w => w.Person![0] + (w.Number![0] is 'p' or 'P' ? "pl" : "sg"))
-            .ToList();
-        return verbs.Count == 0 || verbs.Contains(wanted, StringComparer.Ordinal) ? null : verbs[0];
+        var all = FiniteVerbs(words);
+        var questions = QuestionSpans(turn.Line, words);
+        var asserted = all.Where(w => !questions.Contains(w.Span)).ToList();
+        var verbs = (asserted.Count > 0 ? asserted : all).Select(PersonOf).ToList();
+        if (verbs.Count == 0)
+        {
+            return null;
+        }
+
+        if (PhrasePersons(step, turn).Any(person => !string.Equals(person, wanted, StringComparison.Ordinal)))
+        {
+            return verbs.Contains(wanted, StringComparer.Ordinal) ? null : verbs[0];
+        }
+
+        return verbs.FirstOrDefault(person => !string.Equals(person, wanted, StringComparison.Ordinal));
     }
+
+    private static string PersonOf(GuideWord word) => word.Person![0] + (word.Number![0] is 'p' or 'P' ? "pl" : "sg");
+
+    // Whether the core's own error stands for the line's person: any conj.* other than conj.person (a tense next to a time word), or a conj.person that is not core M105's. M105's
+    // was a second-person verb with no subject pronoun beside a first-person clause, so at a 1sg step a conj.person on a line with a second-person verb and no subject pronoun is the
+    // step's to judge (M107 removes the error, the outcome stays). Another conj.person (yo quieres, él trabajo, te llama, Luz y Mar comió, me gusta las manzanas) stays the core's slip.
+    private static bool CoreOwnsPerson(GuideTurn turn, IReadOnlyList<GuideWord> words, string wanted)
+    {
+        if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal) && e.Tag != "conj.person"))
+        {
+            return true;
+        }
+
+        if (!turn.Errors.Any(static e => e.Tag == "conj.person"))
+        {
+            return false;
+        }
+
+        var subject = words.Any(static w => string.Equals(w.Pos, "pron", StringComparison.Ordinal) && SubjectPronouns.Contains(Fold(w.Text)));
+        var secondPerson = words.Any(w => string.Equals(wanted, "1sg", StringComparison.Ordinal) && string.Equals(w.Pos, "verb", StringComparison.Ordinal) && w.Person == "2" && w.Number is { Length: > 0 } n && n[0] is 's' or 'S');
+        return subject || !secondPerson;
+    }
+
+    private static readonly HashSet<string> SubjectPronouns = new(StringComparer.Ordinal) { "yo", "tu", "el", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras", "ellos", "ellas", "ustedes" };
+
+    // The persons the verbs of the step's own phrase (and its variants) have, read once and kept; empty when the step has no phrase row.
+    private HashSet<string> PhrasePersons(LessonStep step, GuideTurn turn)
+    {
+        var promptId = step.Prompt ?? turn.Prompt;
+        var key = (step.Phrase ?? string.Empty, promptId);
+        if (_phrasePersons.TryGetValue(key, out var known))
+        {
+            return known;
+        }
+
+        var persons = new HashSet<string>(StringComparer.Ordinal);
+        if (step.Phrase is { } phraseId && _session.Phrases.Find(phraseId) is { } row && _session.Bundle.Prompts.TryGetValue(promptId, out var prompt))
+        {
+            foreach (var text in row.Texts)
+            {
+                if (_reader.Analyze(text, prompt).Words is { } resolved)
+                {
+                    var words = GuideWord.From(resolved);
+                    var questions = QuestionSpans(text, words);
+                    persons.UnionWith(FiniteVerbs(words).Where(w => !questions.Contains(w.Span)).Select(PersonOf));
+                }
+            }
+        }
+
+        _phrasePersons[key] = persons;
+        return persons;
+    }
+
+    private readonly Dictionary<(string Phrase, string Prompt), HashSet<string>> _phrasePersons = new();
+
+    // The spans of the words in a clause the line ends with «?» (Z07c). The core keeps the question marks to itself (NormalizedText.Questions is not in the pipeline's result), so the game
+    // finds each normalized word in the raw line, in order, and looks at the mark that closes its clause. A word it cannot find (a number word) is not in a question.
+    private static HashSet<TextSpan> QuestionSpans(string line, IReadOnlyList<GuideWord> words)
+    {
+        var spans = new HashSet<TextSpan>();
+        if (!line.Contains('?', StringComparison.Ordinal) && !line.Contains('\uFF1F', StringComparison.Ordinal))
+        {
+            return spans;
+        }
+
+        var folded = Fold(line);
+        var cursor = 0;
+        foreach (var word in words)
+        {
+            var text = Fold(word.Text);
+            var at = IndexOfWord(folded, text, cursor);
+            if (at < 0)
+            {
+                continue;
+            }
+
+            cursor = at + text.Length;
+            var mark = folded.AsSpan(cursor).IndexOfAny(ClauseMarks);
+            if (mark >= 0 && folded[cursor + mark] is '?' or '\uFF1F')
+            {
+                spans.Add(word.Span);
+            }
+        }
+
+        return spans;
+    }
+
+    private static readonly char[] ClauseMarks = [',', '.', ';', ':', '!', '?', '\uFF1F', '\u00BF', '\u00A1'];
+
+    private static int IndexOfWord(string line, string word, int from)
+    {
+        for (var at = line.IndexOf(word, from, StringComparison.Ordinal); at >= 0; at = line.IndexOf(word, at + 1, StringComparison.Ordinal))
+        {
+            if ((at == 0 || !char.IsLetterOrDigit(line[at - 1])) && (at + word.Length == line.Length || !char.IsLetterOrDigit(line[at + word.Length])))
+            {
+                return at;
+            }
+        }
+
+        return -1;
+    }
+
+    // Lower case with the accents taken off, so «tú» and «tu», «compré» and «compre» compare equal.
+    private static string Fold(string text) =>
+        new([.. text.Normalize(NormalizationForm.FormD).Where(static c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).Select(char.ToLowerInvariant)]);
 
     // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null. A line with no finite verb (or none with a lemma)
     // is not judged; with several verbs one with the expected lemma is enough.
