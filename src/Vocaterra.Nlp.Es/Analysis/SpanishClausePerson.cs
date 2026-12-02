@@ -16,7 +16,7 @@ using Vocaterra.Nlp.Language.Morphology;
 /// A finite verb is flagged when every reading it has is a second-person declarative form (not an imperative, which shares its spelling with the third person, and not
 /// a subjunctive), another clause of the line has a first-person singular verb, and the clause is none of: one a question mark ends («tengo pan, ¿tienes agua?»,
 /// «¿tienes agua? quiero pan»: put to the listener); one with a subject pronoun of its own before or after the verb (<c>quiero pan y tú tienes agua</c>); one a question
-/// word or a subordinator opens (<c>quiero que tengas pan</c>, <c>quiero pan porque tienes agua</c>), whose subject is its own. A clause begins after the last
+/// word or a subordinator opens (<c>quiero que tengas pan</c>, <c>quiero pan porque tienes agua</c>), whose subject is its own; or one next to an alternative with <c>o</c> (<c>comes pan o yo como fruta</c>). A clause begins after the last
 /// break of the typed text or the last finite verb before it. Spoken text carries no marks, so a spoken line is read as a statement. The expected form is the verb
 /// in the first person singular, in the verb's own tense; a word that already has a person error gets no second one.
 /// </remarks>
@@ -65,7 +65,8 @@ internal static class SpanishClausePerson
 
             var start = Math.Max(n > 0 ? verbs[n - 1] + 1 : 0, breaks.Where(b => b <= verb).DefaultIfEmpty(0).Max());
             var end = breaks.Where(b => b > verb).DefaultIfEmpty(resolved.Count).Min();
-            if (questions.Any(q => q >= verb && q < end) || HasOwnSubject(resolved, start, verb, end, rules))
+            var next = n + 1 < verbs.Count ? verbs[n + 1] : resolved.Count;
+            if (questions.Any(q => q >= verb && q < end) || HasOwnSubject(resolved, start, verb, end, rules) || HasAlternative(resolved, n > 0 ? verbs[n - 1] + 1 : 0, next))
             {
                 continue;
             }
@@ -82,6 +83,20 @@ internal static class SpanishClausePerson
 
     private static bool IsSecondDeclarative(LexicalFeatures reading) =>
         reading.Person == "2" && reading.Mood is not (LexiconSchema.Imperative or LexiconSchema.Subjunctive);
+
+    // «comes pan o yo como fruta»: an alternative between clauses (o, u) puts the speaker and the listener side by side, as «tú o yo» does; it is left alone.
+    private static bool HasAlternative(IReadOnlyList<AnalyzedToken> resolved, int from, int to)
+    {
+        for (var i = from; i < to; i++)
+        {
+            if (resolved[i].Token.Text is "o" or "u")
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     // A subject pronoun, a question word or a subordinator in the clause before the verb, or a subject pronoun right after it (tienes tú).
     private static bool HasOwnSubject(IReadOnlyList<AnalyzedToken> resolved, int start, int verb, int end, IAnalysisRules rules)

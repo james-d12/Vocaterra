@@ -51,6 +51,7 @@ public class ClausePersonTests
     [InlineData("quiero saber cuánto tienes")]
     [InlineData("quiero pan, compra pan")]
     [InlineData("quiero pan, ten agua")]
+    [InlineData("comes pan o yo como fruta")]
     public void ACorrectLineHasNoPersonError(string line)
     {
         Assert.Equal(string.Empty, Person(line));
