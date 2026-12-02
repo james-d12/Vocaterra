@@ -112,9 +112,12 @@ public static class GameContentPaths
     /// <exception cref="ContentValidationException">The layout file is refused (the problems name the files).</exception>
     public static GameContentRoot Open(string? path = null)
     {
-        var chosen = path ?? LocateBundle()
-            ?? throw new DirectoryNotFoundException(
-                $"The content was not found. Run from inside the repository or set {DirectoryVariable} (a content root or a bundle folder).");
+        var chosen = path ?? LocateBundle();
+        if (chosen is null)
+        {
+            throw new DirectoryNotFoundException($"The content was not found. Run from inside the repository or set {DirectoryVariable} (a content root or a bundle folder).");
+        }
+
         var full = Path.GetFullPath(chosen);
         var layout = Path.Combine(full, LayoutFileName);
         if (File.Exists(layout))
