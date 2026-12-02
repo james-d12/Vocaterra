@@ -1579,3 +1579,8 @@ this file. What is still open is collected in [open-items](../open-items.md).
   link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
   fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
   in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.
+- **M107, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
+  when present and otherwise uses an empty effect table; a present file is validated as before. game-v1's empty file and its provenance
+  item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
+  tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge
+  `97b999ed`): 15,842 passed.

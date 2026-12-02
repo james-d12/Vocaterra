@@ -749,7 +749,7 @@ section 5), which replace M27b and M27c.
 | CL03 | Core M106: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M106) |
 | CL04 | JSON schemas for the core's formats, mapped to editors by glob | none | S | Haiku 5.5 | done 2026-12-02 (merge `1e8dbd38`; Haiku 5.5) |
 | CL05 | The authoring library and a read-only CLI: `check --watch`, `refs`, `graph`, `talk`, `lesson` | CL01 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `8a9283a2`; Sonnet 5.5, medium) |
-| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M107), one key style | none | S | Haiku 5.5 | in progress: being finished (Haiku 5.5), resumed 2026-12-02 after the owner's pause, worktree `.claude/worktrees/cl06` |
+| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M107), one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M107; stopped and resumed by the owner) |
 | CL07 | The agents migrated to behaviour modules (`content migrate agents`) | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL08 | Dialogue, answer sets and prompts migrated to the defaults (`content migrate defaults`) | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
 | CL09 | Shared small talk with per-NPC overrides; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); speech files and glosses renamed without new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |

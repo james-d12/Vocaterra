@@ -3517,8 +3517,21 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
   `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
   machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
-- **CL06, housekeeping (2026-12-02): stopped by the owner** before it reported. Its branch `CL06-housekeeping` holds the prose move, M107
-  (the optional effects file), one key style, and two fixes (provenance of the pipeline's effects copies, the save-v13 digest); not gated.
+- **CL06, housekeeping, with core M107 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on his word
+  ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
+  `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
+  nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
+  or over 160 characters fails, naming the file and path. M107: the core reads `effects/effects.json` through the source when present,
+  else an empty table; the file and its provenance item are deleted; no fuzz tolerance was needed. One key style: `generatedBy` in the
+  game's 14 files and schemas; camelCase keys in `content/speech-index.json` (SpeechRender, `GrammarStringsExtractor`); the core's lexicon
+  `generated_by` and `provenance.json` left as they are. The content hash is now `9ad3d227…` (was `b1cbcda4…`); the goldens did not
+  move; the save fixture's `stateDigest` moved once, since it hashes the raw bytes of `world.json`, `biomes.json` and `underground.json`.
+  `prerender-speech.sh --check`: 1,758 unchanged. *First gate FAILED* (one test, not flaky): CL10's
+  `BundleSourceProofTests.AProblemWithALayeredFileNamesThePhysicalFile` damaged `effects/effects.json`, which CL06 deleted: each branch
+  passed alone, the merge did not. The failed merge was dropped from the local feature branch (never pushed); the test now damages
+  `game/items.json`; no other test assumed the effects file. Once, a solution-wide run rejected `Vocaterra.Authoring.Tests.dll` as an
+  invalid argument; it passed alone and in the next runs (watch for it). Gated (merge `97b999ed`): 15,842 passed, 9 skipped; timing 24;
+  no flaky.
 - **CL04, JSON schemas for the core's formats (2026-12-02, D-game-41).** 14 draft-07 schemas in `content/schema/core/` (agent, behaviour,
   intents, prompts, dialogue, answer set, shared answers, feedback policy, evaluation config, effects, lexicon, lexicon source sidecar,
   provenance, manifest), each accepting the long form and the CL02 and CL03 shorthand, strict where the loader refuses unknown keys and open
