@@ -27,7 +27,8 @@
       ]
     },
     "about": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 160
     },
     "drives": {
       "type": "object",

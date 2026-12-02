@@ -9,7 +9,7 @@
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
     "generated_by": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
-    "about": { "type": "string" },
+    "about": { "type": "string", "maxLength": 160 },
     "radiusBase": { "type": "number", "minimum": 0, "maximum": 32, "description": "The reach, in blocks, of the faintest light." },
     "radiusPerPoint": { "type": "number", "minimum": 0, "maximum": 4, "description": "The blocks of reach each point of the light stat adds." },
     "strengthPerPoint": { "type": "number", "minimum": 0, "maximum": 1, "description": "The strength each point of the light stat adds, before maxStrength." },

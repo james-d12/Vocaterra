@@ -98,6 +98,13 @@ Everything the game says, shows and builds its world from, outside the code. The
 - **Changing a format.** Change the loader, the schema and the files together. A field the loader reads but the schema lacks fails the test
   for the file that uses it.
 
+## Design prose: `notes/` (CL06)
+
+A design text longer than one line of 160 characters (an `about`, `notes` or `description` in `game-v1/`) does not stay in the hashed data:
+its prose lives in `content/notes/<the data file's path>.md`, listed in `content/notes/README.md`, and the data file keeps one short line that
+points there. Edit the prose in the note; the bundle hash does not move. `ProseLengthTests` refuses a longer string in the bundle, and
+`python3 -I scripts/migrations/cl06-prose-out.py` makes the move again (it is idempotent).
+
 ## The edit loop
 
 1. Edit the files (the schema checks them in the editor).

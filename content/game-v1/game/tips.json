@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/tips.schema.json",
   "schemaVersion": 1,
-  "about": "The first-time tips (S16): what each waits for (a trigger: start, aimed_npc or a world event, with an npc or an exact detail when it names one; C06) and how long it waits. Their text is the locale's (content/locale/<code>/tips.json, tip.<id>).",
+  "about": "The first-time tips (S16): what each waits for (a trigger: start, aimed_npc or a world event, with an npc... (notes: content/notes/game/tips.md)",
   "tips": [
     {
       "id": "look",

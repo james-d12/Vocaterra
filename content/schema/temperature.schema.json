@@ -26,7 +26,8 @@
       "description": "Who or what wrote the file (hand-authored)."
     },
     "about": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 160
     },
     "terms": {
       "type": "array",
