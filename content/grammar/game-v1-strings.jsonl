@@ -3722,6 +3722,9 @@
 {"id":"intents:state_want.ex52","text":"necesito agua, pero no tengo agua","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex53","text":"necesito agua, pero no tengo","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex54","text":"yo necesitas agua, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex55","text":"quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex56","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex57","text":"yo quieres comprar pan, pero no tengo monedas","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_weather.ex0","text":"hace frío","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex1","text":"hace calor","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex2","text":"hace sol","kind":"learner","errors":[]}

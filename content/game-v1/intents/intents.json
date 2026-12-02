@@ -471,7 +471,8 @@
       "requiredSlots": ["item"],
       "slotGrammars": [
         "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
-        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "[PRON]? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -533,7 +534,10 @@
         {"text": "yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
         {"text": "necesito agua, pero no tengo agua", "errors": [], "prompt": "lesson-need"},
         {"text": "necesito agua, pero no tengo", "errors": [], "prompt": "lesson-need"},
-        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"}
+        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"},
+        {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres comprar pan, pero no tengo monedas", "errors": ["conj.person"], "prompt": "lesson-want"}
       ]
     },
     {

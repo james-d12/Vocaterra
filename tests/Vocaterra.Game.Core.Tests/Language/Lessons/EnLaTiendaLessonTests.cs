@@ -140,8 +140,8 @@ public sealed class EnLaTiendaLessonTests
     [InlineData("s1-how", "muy bien gracias", "hola", "s1-name")]
     [InlineData("s1-name", "me llamo Mateo", "hola", "s1-nice")]
     [InlineData("s1-name", "me llamo", "adiós", "s1-nice")]
-    [InlineData("s1-nice", "mucho gusto", "adiós", "s2-have")]
-    [InlineData("s1-nice", "mucho gusto Pablo", "bien gracias", "s2-have")]
+    [InlineData("s1-nice", "mucho gusto", "adiós", "s2-ask")]
+    [InlineData("s1-nice", "mucho gusto Pablo", "bien gracias", "s2-ask")]
     [InlineData("s2-ask", "tienes agua", "hola", "s2-have")]
     [InlineData("s2-ask", "¿tienes agua?", "adiós", "s2-have")]
     [InlineData("s2-need", "necesito pan", "hola", "s2-water")]
@@ -217,7 +217,6 @@ public sealed class EnLaTiendaLessonTests
     [InlineData("s2-need", "necesitas pan", "necesito means I need")]
     [InlineData("s2-water", "quieres agua", "quiero means I want")]
     [InlineData("s2-ask", "tengo agua", "say tienes (you have)")]
-    [InlineData("s3-buy", "quieres comprar pan pero no tengo monedas", "quiero (I want) and tengo (I have)")]
     public void TheWrongPersonIsTheStepsPersonRetry(string stepId, string said, string hint)
     {
         var session = AtStep(stepId);

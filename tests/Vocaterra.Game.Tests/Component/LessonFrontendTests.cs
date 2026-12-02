@@ -432,13 +432,13 @@ public sealed class LessonFrontendTests
     {
         // L01: the session opens the talk (and makes the offer) before the panel opens, as the game and the scripted runs do; the line waits for the panel and then goes on it.
         var session = new VoxelSession(TestGame.Data, 42, GuideSession.DefaultStartedAt, RouteScene.Build(), CreditRules.FullTyped, TestGame.Data.Lessons);
-        foreach (var before in session.Lessons.Book.Lessons.TakeWhile(static l => l.Id != "el-pueblo")) // Z07: the mayor's class comes after the stall's, so the chain before it is counted done
+        foreach (var before in session.Lessons.Book.Lessons.TakeWhile(static l => l.Id != "personas")) // Z07: the mayor's class, «Personas», comes after «Gente del pueblo», so the chain before it is counted done
         {
             session.Lessons.CountAsCompleted(before.Id, before.Session);
         }
 
-        session.Day = 4;
-        session.Sitting = 4;
+        session.Day = 6;
+        session.Sitting = 6;
         _ = session.Simulation.GrantItems(ItemId.Stake, 1); // Y11: with no stake the mayor offers it before the class
         session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("villager").Feet, session.Simulation.Player.FeetBlock)!.Value);
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
