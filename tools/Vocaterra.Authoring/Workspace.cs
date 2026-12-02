@@ -13,20 +13,28 @@ namespace Vocaterra.Authoring;
 /// </summary>
 public sealed class Workspace
 {
-    private Workspace(string bundleDirectory, string localeDirectory, ContentBundle? bundle, GameData? data, IReadOnlyList<Problem> problems)
+    private Workspace(string bundleDirectory, string localeDirectory, IBundleSource bundleSource, IBundleSource? localeSource, ContentBundle? bundle, GameData? data, IReadOnlyList<Problem> problems)
     {
         BundleDirectory = bundleDirectory;
         LocaleDirectory = localeDirectory;
+        BundleSource = bundleSource;
+        LocaleSource = localeSource;
         Bundle = bundle;
         Data = data;
         Problems = problems;
     }
 
-    /// <summary>The bundle's folder.</summary>
+    /// <summary>The bundle's folder; for a content root with a layout file, the content root (the folder to watch).</summary>
     public string BundleDirectory { get; }
 
     /// <summary>The locale bundle's folder (beside the game's by default).</summary>
     public string LocaleDirectory { get; }
+
+    /// <summary>The source the bundle is read through (a folder or the root's layout, <see cref="GameContentPaths.Open"/>).</summary>
+    public IBundleSource BundleSource { get; }
+
+    /// <summary>The source the locale bundle is read through, or <see langword="null"/> when the locale could not be opened.</summary>
+    public IBundleSource? LocaleSource { get; }
 
     /// <summary>The loaded bundle, or <see langword="null"/> when the core's load refused it.</summary>
     public ContentBundle? Bundle { get; }
@@ -47,42 +55,44 @@ public sealed class Workspace
         Bundle is null ? "no bundle loaded" : $"bundle {Bundle.Manifest.BundleId}, locale {Data?.Locale.Code ?? "?"}";
 
     /// <summary>Opens the content: the core's load, then the game's files, then the validator.</summary>
-    /// <param name="bundleDirectory">The bundle's folder, or <see langword="null"/> for the game's own search (<see cref="GameContentPaths.LocateBundle"/>).</param>
+    /// <param name="bundleDirectory">The bundle's folder or the content root, or <see langword="null"/> for the game's own search (<see cref="GameContentPaths.LocateBundle"/>).</param>
     /// <param name="localeDirectory">The locale bundle's folder, or <see langword="null"/> for the one beside the bundle.</param>
     /// <exception cref="DirectoryNotFoundException">No bundle folder was given and none was found.</exception>
     public static Workspace Open(string? bundleDirectory = null, string? localeDirectory = null)
     {
-        var bundlePath = bundleDirectory ?? GameContentPaths.LocateBundle()
-            ?? throw new DirectoryNotFoundException($"No content bundle was found: run from the repository, or name the bundle's folder or set {GameContentPaths.DirectoryVariable}.");
-        bundlePath = Path.GetFullPath(bundlePath);
-        var localePath = Path.GetFullPath(localeDirectory ?? LocaleBundle.DirectoryBeside(bundlePath));
+        var content = GameContentPaths.Open(bundleDirectory);
+        var bundlePath = content.BundleDirectory;
+        var localePath = Path.GetFullPath(localeDirectory ?? content.LocaleDirectory);
+        var bundleSource = content.Bundle;
+        IBundleSource? localeSource = null;
         var problems = new List<Problem>();
 
         ContentBundle bundle;
         try
         {
-            bundle = GameLanguages.Load(bundlePath);
+            bundle = GameLanguages.Load(bundleSource);
         }
         catch (ContentValidationException ex)
         {
             problems.AddRange(ex.Problems.Select(Problem.Parse));
-            return new Workspace(bundlePath, localePath, null, null, problems);
+            return new Workspace(bundlePath, localePath, bundleSource, null, null, null, problems);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
         {
             problems.Add(Problem.Parse(ex.Message));
-            return new Workspace(bundlePath, localePath, null, null, problems);
+            return new Workspace(bundlePath, localePath, bundleSource, null, null, null, problems);
         }
 
         LocaleBundle locales;
         try
         {
-            locales = LocaleBundle.Load(localePath);
+            localeSource = localeDirectory is null ? content.OpenLocale() : new DirectorySource(localePath);
+            locales = LocaleBundle.Load(localeSource);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or ContentValidationException)
         {
             problems.Add(Problem.Parse(ex.Message));
-            return new Workspace(bundlePath, localePath, bundle, null, problems);
+            return new Workspace(bundlePath, localePath, bundleSource, localeSource, bundle, null, problems);
         }
 
         GameData? data = null;
@@ -108,6 +118,6 @@ public sealed class Workspace
             }
         }
 
-        return new Workspace(bundlePath, localePath, bundle, data, problems);
+        return new Workspace(bundlePath, localePath, bundleSource, localeSource, bundle, data, problems);
     }
 }

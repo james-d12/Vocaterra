@@ -27,7 +27,7 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-# The content paths (CL01): the bundle folder and the layout beside it.
+# The content paths (CL01, CL11): the bundle folder, or the content root with its layout.json (content.sh and the renderer both read it).
 source "$ROOT/scripts/lib/content-paths.sh"
 export VOCATERRA_MODELS_DIR="${VOCATERRA_MODELS_DIR:-$HOME/.local/share/vocaterra/models}"
 

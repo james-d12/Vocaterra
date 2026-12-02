@@ -87,6 +87,30 @@ public sealed class ContentPathGuardTests
     }
 
     [Fact]
+    public void OnlyTheLocatorDecidesBetweenALayoutAndAFolder()
+    {
+        // CL11: the game's code and tools open the content through GameContentPaths.Open; no other file of theirs names the layout files (the core's own
+        // projects, Vocaterra.Nlp*, own the layout format and are not the game's).
+        var offences = new List<string>();
+        foreach (var (relative, full) in Sources())
+        {
+            if (relative.StartsWith("tests/", StringComparison.Ordinal) || relative.Contains("/Vocaterra.Nlp", StringComparison.Ordinal)
+                || relative == "src/Vocaterra.Game.Core/Content/GameContentPaths.cs")
+            {
+                continue;
+            }
+
+            var text = File.ReadAllText(full);
+            foreach (var literal in LiteralsOf(text).Where(literal => literal.Value is "layout.json" or "locale-layout.json"))
+            {
+                offences.Add($"{relative}:{LineOf(text, literal.Start)}: \"{literal.Value}\" (use GameContentPaths.Open)");
+            }
+        }
+
+        Assert.Empty(offences);
+    }
+
+    [Fact]
     public void EveryAllowListEntryIsAFileThatStillNeedsIt()
     {
         foreach (var (file, reason) in Allowed)

@@ -158,13 +158,13 @@ grep -E "^lint:" "$CONTENTLOG" | tail -1
 # own level (a1 or a2) is the game's validator's: the host's --validate-content holds each lesson's Spanish and tenses to it.
 if [ -f "$CONTENT_PHRASES_REL" ]; then
   echo "== lint --strict --level a2 --fail-on-level (the bundle's ceiling; fails the gate)" >> "$CONTENTLOG"
-  if "$L" bash scripts/content.sh lint "$CONTENT_BUNDLE_REL" --strict --level a2 --fail-on-level --host-pools 'guide.*' >> "$CONTENTLOG" 2>&1; then
+  if "$L" bash scripts/content.sh lint "$CONTENT_GATE_BUNDLE_ARG" --strict --level a2 --fail-on-level --host-pools 'guide.*' "${CONTENT_GATE_LAYOUT_ARGS[@]}" >> "$CONTENTLOG" 2>&1; then
     echo "content gate: lint --strict --level a2 --fail-on-level clean (the ceiling, fails the gate)"
   else
     content_rc=1; echo "content gate: FAIL (lint --strict --level a2 --fail-on-level: a lemma above A2, or another lint error or warning)"
   fi
   echo "== cefr-check a2 (the ceiling; a lemma it lists fails the gate)" >> "$CONTENTLOG"
-  CEFR_A2="$("$L" bash scripts/content.sh cefr-check "$CONTENT_BUNDLE_REL" --level a2 2>&1)"
+  CEFR_A2="$("$L" bash scripts/content.sh cefr-check "$CONTENT_GATE_BUNDLE_ARG" --level a2 "${CONTENT_GATE_LAYOUT_ARGS[@]}" 2>&1)"
   cefr_a2_rc=$?
   printf '%s\n' "$CEFR_A2" >> "$CONTENTLOG"
   if [ "$cefr_a2_rc" -eq 0 ] && ! grep -Eq ', [1-9][0-9]* not in the list$' <<<"$CEFR_A2"; then
@@ -173,11 +173,11 @@ if [ -f "$CONTENT_PHRASES_REL" ]; then
     content_rc=1; echo "content gate: FAIL (cefr-check a2 lists a lemma above A2, or did not run)"
   fi
   echo "== cefr-check a1 (a report for the owner: the lemmas above A1; never fails the gate)" >> "$CONTENTLOG"
-  CEFR_A1="$("$L" bash scripts/content.sh cefr-check "$CONTENT_BUNDLE_REL" --level a1 2>&1)"
+  CEFR_A1="$("$L" bash scripts/content.sh cefr-check "$CONTENT_GATE_BUNDLE_ARG" --level a1 "${CONTENT_GATE_LAYOUT_ARGS[@]}" 2>&1)"
   printf '%s\n' "$CEFR_A1" >> "$CONTENTLOG"
   echo "content gate: cefr-check a1 report, does not fail: $(sed -nE 's/^cefr a1: [0-9]+ lemmas in (.+), [0-9]+ covered, ([0-9]+) not in the list$/\2 above A1 in \1/p' <<<"$CEFR_A1" | paste -sd ';' - | sed 's/;/; /g')"
   echo "== the game's validator (the host's --validate-content: the game's files, and each lesson's Spanish and tenses within its level)" >> "$CONTENTLOG"
-  if "$L" dotnet run --project src/Vocaterra.Host -c "$CONFIG" --no-build -- --content "$CONTENT_BUNDLE_REL" --validate-content >> "$CONTENTLOG" 2>&1; then
+  if "$L" dotnet run --project src/Vocaterra.Host -c "$CONFIG" --no-build -- --content "$CONTENT_GATE_BUNDLE_ARG" --validate-content >> "$CONTENTLOG" 2>&1; then
     echo "content gate: --validate-content clean (each lesson within its level, fails the gate)"
   else
     content_rc=1; echo "content gate: FAIL (--validate-content; see $CONTENTLOG)"
@@ -190,7 +190,7 @@ fi
 GRAMMARLOG=".claude/gate-logs/grammar-$STAMP.log"
 grammar_rc=0
 if [ -f "$CONTENT_GRAMMAR_CACHE_REL" ]; then
-  { "$L" bash scripts/content.sh grammar "$CONTENT_BUNDLE_REL" --strings "$CONTENT_GRAMMAR_STRINGS_REL" --strings-only --offline \
+  { "$L" bash scripts/content.sh grammar "$CONTENT_GATE_BUNDLE_ARG" --strings "$CONTENT_GRAMMAR_STRINGS_REL" --strings-only --offline \
       --strict; } >> "$GRAMMARLOG" 2>&1 || grammar_rc=1
   echo "grammar (required, game-v1): $(grep -E '^grammar:' "$GRAMMARLOG" | tail -1)"
   [ "$grammar_rc" -eq 0 ] || echo "grammar: FAIL (game-v1; see $GRAMMARLOG)"

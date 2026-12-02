@@ -244,8 +244,9 @@ internal static class Cli
     /// <summary>Loads the bundle and its default locale through <see cref="GameData"/>, as the game and the speech renderer do.</summary>
     public static GameData Load(string bundleDirectory)
     {
-        var bundle = GameBundle.Load(bundleDirectory);
-        return GameData.Load(bundle, LocaleBundle.Load(LocaleBundle.DirectoryBeside(bundleDirectory)).Text(LocaleBundle.DefaultCode));
+        var content = GameContentPaths.Open(bundleDirectory);
+        var bundle = GameLanguages.Load(content.Bundle);
+        return GameData.Load(bundle, LocaleBundle.Load(content.OpenLocale()).Text(LocaleBundle.DefaultCode));
     }
 
     internal static string FindBundle()
