@@ -3516,3 +3516,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
     `villager-open` reads `state_action {pan}` and the NPC answers «¡Qué bien!» (the reply ignores the negation); «no quiero pan» at
     `stall-need` is `unknown`; «no, gracias» there reads `thank` («De nada.»). Candidates for a small milestone (a negated `state_action`
     reply pool, or `Verdict.Negated` read by the agent).
+- **Z08, lesson 5 «El pueblo» (2026-12-02).** Mar's lesson, 12 steps at the bridge (curriculum plan 3.7, "Lesson 5 as built"); the fruit
+  order given inside the lesson and skipped when already known (`OrderOfStepKnown`). The first gate left the branch out on a
+  `manifest.json` conflict (M106 had landed); the agent merged again (`2fe7b92e`, baseline unmoved). Gated (merge `c243dda2`): 16,010
+  passed, 9 skipped; timing 24; no flaky; the suite took 1,269 s against 769 s, with other work loading the machine (load 13 at the start).
+  Spot-check (CLI): «voy al pueblo» and «voy a la panadería del pueblo» at `lesson-going` read `state_action`; «necesitas monedas, pero no
+  tengo» at `lesson-need` carries `conj.person` (M105); «no quiero fruta» at `fisher-open` gets «¡Eso es!» (Z07b's case). The new Spanish
+  read by the orchestrator: natural. Known, not fixed: the dead rows `esta-lejos`, `hay-un-pozo`, `esta-cerca`, `hay-tres-casas`,
+  `fuiste-a-la-panaderia`, `el-letrero`, `fui-a-la-panaderia`, the pools fisher.{near,hay,went} and villager.sign, the answer sets and
+  prompts `lesson-far`, `lesson-hay`, `lesson-went-there` and the prompt `lesson-sign` (a cleanup milestone); «delivered before» still plays
+  r5's thanks.

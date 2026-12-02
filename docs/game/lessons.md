@@ -453,6 +453,15 @@ pan» unknown). The book's order is now `first-words`, `first-class`, `tengo-y-n
 `gente-del-pueblo`, `personas`, `como-es`, `ayer-y-manana` (kept until Z12 folds it and Z14 deletes it), `ayer-en-el-pueblo`,
 `manana-en-el-pueblo`, `el-mercado`, `en-la-panaderia`; `requiredLessons` gains `en-la-tienda`.
 
+## Lesson 5, «El pueblo» (Z08, D-game-38 phase 2)
+
+`el-pueblo` (the fisher Mar, `after: en-la-tienda`, session 4, level a1) replaces the old 24-step walk with 12 steps at Mar's bridge; its
+steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 5 as built"). The fisher's order `fruit-for-mar` is given
+inside the lesson (`lesson: el-pueblo`, `lessonStep: r4-order`): when the order is already taken or delivered, advancing into `r4-order`
+skips it (outcome Skipped, «order known»; `GuideSession.OrderOfStepKnown`, overridden in `VoxelSession`); a resume or a load does not skip.
+An objective with a `lessonStep` no longer needs a delivery `do` step. `r6-where` sets the beacon to the bakery. Known: when the order was
+delivered before the lesson, `r5-thanks` («¡Gracias! Hay fruta en el campamento de Luna.») still plays.
+
 ## The player's name and build steps (Z02, D-game-38)
 
 A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the
