@@ -1,0 +1,25 @@
+talking to baker, Luz (Panadera), seed 42, time 1760000000; state idle, prompt baker-open
+  baker: ¿Qué quieres?  (What do you want?)
+> hola
+  verdict: greet, communicated, correctness 1.00
+  baker: ¿Qué quieres?  (What do you want?)
+  state: idle (unchanged), prompt baker-open
+> quiero dos panes
+  verdict: request_item, communicated, correctness 1.00
+  baker: Necesitas más monedas.  (You need more coins.)
+  raises: baker.sell_bread
+  state: idle (unchanged), prompt baker-open
+> /event baker.delivered
+  host event: baker.delivered
+  baker: ¡Gracias! Toma cuatro monedas.  (Thank you! Here are four coins.)
+  raises: baker.pay
+  state: idle (unchanged), prompt baker-open
+> /event baker.nothing
+  the agent has no transition for baker.nothing in state idle; nothing changed
+> sí
+  verdict: unknown, not communicated, correctness 1.00
+  baker: Te entiendo. ¿Quieres pan?  (I understand you. Do you want bread?)
+  state: idle (unchanged), prompt baker-open
+> /state
+  state idle, prompt baker-open
+  baker: ¿Qué quieres?  (What do you want?)

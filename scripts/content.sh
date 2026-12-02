@@ -18,8 +18,13 @@
 #   LanguageTool steps. Run it through scripts/limited.sh (it runs several tools one after the other; it never calls limited.sh itself).
 #   It is the first step of scripts/content-loop.sh, the whole edit loop in one command (V18).
 #
+# `author <command> [options]` runs the authoring CLI (CL05, tools/Vocaterra.Authoring.Cli, read-only): `check [--watch]`, `refs <id>`, `graph <npc>`,
+#   `talk <npc> [--script <file>]` and `lesson [<id>]`. It is the game's tool, beside the core's ContentBuilder: every other verb still goes to that.
+#   `scripts/content.sh author help` prints its usage. `talk` and `check --watch` are interactive: run them in a terminal.
+#
 # Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [tool options]
 #        scripts/content.sh refresh
+#        scripts/content.sh author <command> [options]
 #   bundleDir defaults to content/game-v1 (relative to the repository root). Options after it are passed on, for example
 #   `hash content/game-v1 --bundle-id game-v1` (hash keeps the manifest's bundle id unless one is given) or
 #   `cefr-check content/game-v1 --level a2`.
@@ -40,9 +45,14 @@ source "$ROOT/scripts/lib/content-paths.sh"
 usage() {
   echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [options]" >&2
   echo "       scripts/content.sh refresh" >&2
+  echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
+# The authoring CLI (CL05): its own project, run from source like the core's tool; the arguments after `author` are its own.
+if [ "$1" = "author" ]; then
+  exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
+fi
 case "$1" in
   validate|hash|cefr-check|lint|pack|verify-pack|grammar|refresh) ;;
   *) echo "scripts/content.sh: unknown command '$1'" >&2; usage ;;

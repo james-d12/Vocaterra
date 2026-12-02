@@ -64,7 +64,15 @@ Runs the language core's content tool on a game content bundle (default `content
   `cefr-check --level a1` is a report of what is above A1 and never fails. Each lesson's own level is the host's `--validate-content`.
   `content-loop.sh` (below) runs it as its first step.
 
-The tool is the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
+- `author <command> [options]` runs the authoring CLI (CL05, `tools/Vocaterra.Authoring.Cli`, on the library `tools/Vocaterra.Authoring`), the
+  game's read-only tool for authors; every other verb above still goes to the core's tool. Commands: `check [--watch]` (the core's load and the
+  game's validator, problems as `file: message`; `--watch` runs it again on a change and leaves on Ctrl+C), `refs <id>` (where an id is defined
+  and used, by kind of file, with the JSON path; close matches for an unknown id), `graph <npc> [--format mermaid|text]` (the agent's states and
+  transitions), `talk <npc> [--script <file>]` (a talk on `NpcService` with the fixed seed and time of a `--transcript` run; `/event <name>`,
+  `/state`, `/quit`) and `lesson [<id>]` (a lesson as a script to review). `author help` prints the usage. Run it through `limited.sh` like
+  the rest (`scripts/limited.sh scripts/content.sh author check`); `--content <folder>` names another bundle.
+
+The core's verbs run the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
 current commit. Needs bash and the .NET SDK (`~/.dotnet` is used when present).
 
 ## content-loop.sh
