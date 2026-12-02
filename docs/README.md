@@ -59,7 +59,8 @@ Documents beside the code or data they describe stay there: `content/README.md`,
 | [implementation-plan](game/implementation-plan.md), [findings](game/findings.md) | Section 4 the milestone tables; the findings log ("section 5") in its own file |
 | [decisions](game/decisions.md) | The owner's decisions, D-game-1 onward |
 | [scenario-plan](game/scenario-plan.md) | The S series, the prototype scenario (done) |
-| [content-plan](game/content-plan.md) | The C series, content as data (closed 2026-10-29; C09 and C10 wait for the owner) |
+| [content-plan](game/content-plan.md) | The C series, content as data (closed 2026-10-29; C09 waits for the owner; C10 is replaced by CL05 and CL17) |
+| [content-layers-plan](game/content-layers-plan.md) | The CL series, content in layers: the game, a course per language learnt and a locale per interface language; shorthand without copies; one naming convention; the authoring CLI, then the Studio (registered 2026-12-02, D-game-41; nothing built) |
 | [village-plan](game/village-plan.md) | The V series, the village and its lessons |
 | [settlement-plan](game/settlement-plan.md) | The inn, purchased land and the campsite: the proposal, its review and the Y series (the first slice, Y00 to Y14, on `feature/settlement` until its pull request); a larger village and map as later phases |
 | [water-plan](game/water-plan.md) | The H series, flowing water, swimming, breath and the view under water (built 2026-11-07 to 2026-11-08; in `main`) |

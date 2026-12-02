@@ -31,13 +31,14 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
+| [2026-12-02-1357-content-layers](2026-12-02-1357-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | The owner's pick of the first milestone; the content rewrites wait for the Z series |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |
 | [2026-11-19-2035-lod-lifecycle](2026-11-19-2035-lod-lifecycle.md) | The far view's LOD lifecycle after PR #72 (B49 to B55, from two reviews) on `feature/lod-lifecycle` (to cut from main) | The owner's merge of PR #72 and his flight and display checks |
 | [2026-11-09-2332-npc-lines](2026-11-09-2332-npc-lines.md) | Issue #53 (NPC lines not spoken) on `fix/issue-53-npc-lines` | The owner's check in the game and the merge of PR #59 |
 
-The open pull request #51 (`feature/german`) carries its own state on its branch.
+Pull request #51 (`feature/german`) was closed unmerged on 2026-11-30. Its T03 and T04 are redone by CL13 and CL15 (D-game-41).
 
 **Done**
 

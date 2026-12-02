@@ -159,8 +159,9 @@ side and running it, since the hash is computed from the files.
 
 ## Adding things
 
-These steps are by hand. An authoring CLI that does them (`new npc|objective|lesson`, `refs <id>` to find an id's uses, and `check`) is
-specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not built.
+These steps are by hand. No authoring CLI is built yet. The planned one (`check`, `refs <id>`, `talk <npc>`, `lesson <id>`, then
+`new npc|objective|lesson` and `rename`) is part of the CL series, which also moves this folder into layers: `game/`, `languages/<l2>/` and
+`locales/<l1>/` (D-game-41, [the content-layers plan](../docs/game/content-layers-plan.md)). It replaces C10.
 
 - **A trigger.** A tip, a lesson's `do` step and an objective's step wait for a trigger: `{ "event": "<world event>", "npc": "<agent>", "detail":
   "<exact detail>" }` (only `event` is required; a tip may also wait for `start` or `aimed_npc`). The events are `WorldEvents` (`Event/WorldEvent.cs`), and the

@@ -41,6 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
+| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone | CL01 to CL18, core M105 to M108 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1206,3 +1207,54 @@ owner chose **its own screen, its own key**.
    stream, like a craft, so a run stays deterministic; what does not fit is not given.
 4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
 
+## D-game-41: content in layers, the languages pluggable, an authoring CLI first (decided, 2026-12-02)
+
+*Numbered D-game-41 because D-game-40 is the highest on every branch on 2026-12-02.*
+
+**The ask.** A review of `content/` "to identify anywhere we can improve in how we are separating content":
+- reducing duplication, "e.g. duplicated dialogue options across npcs";
+- inconsistent naming ("`agents/` but they should really be called npcs");
+- "a clearer separation between game content, and language content";
+- "both the target language (language we are learning), and the lagnuage the game is in (locale) to be modular so we can slot in new
+  languages. E.g. I want English Locale, so I can learn German, instead of Spanish";
+- "supporting tools we could have to make managing the content easier, especiially around dialogue, lessons", with the 2026-11-04 Studio
+  plan as a source of ideas.
+
+The full request and the review are in `docs/research/2026-12-02-content-structure.md`.
+
+**Owner, 2026-12-02.** Asked four questions after the review, the owner took the recommendation each time.
+
+1. **The layout: by layer.**
+   - `content/game/` holds ids, numbers and rules, and no word the learner reads.
+   - `content/languages/<l2>/` holds a course: everything for learning one language, with its support text for each L1 in
+     `support/<l1>/`.
+   - `content/locales/<l1>/` holds the interface.
+
+   Inside each layer, every NPC and every lesson has a folder of its own. The core still sees one bundle with one language
+   (ADR 0011), through a layout file.
+2. **The tools: an authoring CLI first, the Studio after,** both on one library.
+   - **First:** the read-only commands (`check`, `refs`, `graph`, `talk`, `lesson`).
+   - **After the new layout:** the writing commands (`new`, `rename`, `fmt`, `coverage`, `strings`).
+   - **Last:** the Studio, planned again on the library.
+
+   C10 is replaced by CL05 and CL17. The Studio plan of 2026-11-04 is answered: it is planned again as CL18.
+3. **German: pluggable only.** The series makes the language learnt and the interface language pluggable. It proves this with a toy
+   course (`languages/xx`, on the core's test pack `Xx`) and a pseudo-locale (`locales/qps`). Adding German is a separate decision for
+   later. Of the seven decisions in the German report (2026-11-04):
+   - **Settled here:** the bundle shape (decision 2), as layers, and the saves (decision 3), as one save profile per language (CL15).
+   - **Still open:** decisions 1 and 4 to 7.
+4. **The scope now: write up and register.**
+   - **Registered:** the review, the plan and the milestones (CL00 to CL18, with core M105 to M108 replacing M27b and M27c).
+   - **Not yet:** nothing in the content or code changes until the owner picks a milestone.
+
+**Rules the series follows.**
+- **Rewrites:** each content rewrite is a re-runnable migration command, and it waits for the Z series to be in `main`.
+- **No save backward compatibility:** a changed save format raises the version and refuses older saves.
+- **Shorthand apart from behaviour changes:** shorthand that loads to the same objects is kept apart from changes of behaviour, whose
+  goldens are re-recorded in a commit of their own.
+
+**Open, not blocking** (the plan's section 5):
+- whether `PHRASES.md` is generated or written by hand;
+- whether `villager` is renamed `mayor`, and the shopkeeper's prefixes;
+- NPC names per course;
+- whether the generated speech stays in the course's hash.
