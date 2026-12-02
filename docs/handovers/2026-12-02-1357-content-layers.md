@@ -1,9 +1,15 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 16:02 UTC, after the CL01 and CL02 gates.
-- **Running:** nothing. CL01 and CL02 are merged into `feature/content-layers` and pushed; their worktrees and branches are removed.
-- **Next to pick (the owner):** CL03 (M106, the dialogue and answer defaults), CL04 (the core's JSON schemas), CL05 (the authoring
-  CLI, which needed CL01), CL06 (housekeeping) and CL10 (M108, after CL03). None of them moves content.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 17:04 UTC, after launching CL03, CL05 and CL06 (the owner: "Continue next").
+- **Running**, each cut from `feature/content-layers` at `6261d7a1`, briefs in `.claude/briefs/`:
+  - CL03 (M106), the dialogue, answer and prompt defaults: Sonnet 5.5 at medium, branch `CL03-answer-defaults`, worktree
+    `.claude/worktrees/cl03`;
+  - CL05, the authoring library and read-only CLI: Sonnet 5.5 at medium, branch `CL05-authoring-cli`, worktree `.claude/worktrees/cl05`;
+  - CL06 (with M107), housekeeping: Haiku 5.5, branch `CL06-housekeeping`, worktree `.claude/worktrees/cl06`.
+- **When each reports:** verify it, then `GATE_TARGET=feature/content-layers scripts/merge-gate.sh "CL0n:<branch>"` from the
+  `feature/content-layers` checkout, one gate at a time. CL06 edits the bundle (rehash), so a later gate re-runs the content loop.
+- **After CL03:** CL04 (the core's JSON schemas, so they include CL03's defaults) and CL10 (M108).
+- **Done:** CL01 (merge `8baac6ec`) and CL02 / M105 (merge `60aa1a10`).
 
 ## Where things stand
 
@@ -57,7 +63,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 16:02 UTC, after the CL01 and
 
 ## Next steps
 
-1. **Launch the next milestones the owner picks** (see the top). CL05 can start now that CL01 is in; CL03, CL04 and CL06 any time.
+1. **Gate CL03, CL05 and CL06** as they report (see the top), then launch CL04 and CL10.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
