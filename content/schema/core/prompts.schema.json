@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "prompts/*.json",
-  "description": "The prompts (PromptSpec, PromptShorthand, CL03): what the game asks the learner to say, the answer set it is checked against, the intents it allows and the agent it belongs to. A prompts file is today's array of prompts, or an object { \"defaults\", \"prompts\" } whose defaults apply to the prompts of that file. Every .json file under prompts/ (any depth) is read and the prompts of all files form one list (prompts/prompts.json is the usual single file).",
+  "description": "The prompts (PromptSpec, PromptShorthand, CL03): what the game asks the learner to say, the answer set it is checked against, the intents it allows and the agent it belongs to. A prompts file is today's array of prompts, or an object { \"defaults\", \"prompts\" } whose defaults apply to the prompts of that file, or an overlay object { \"overlay\": true, \"prompts\" } that adds members (the text, in a course) to prompts another file defines (CL10, M108). Every .json file under prompts/ (any depth) is read and the prompts of all files form one list (prompts/prompts.json is the usual single file).",
   "oneOf": [
     {
       "type": "array",
@@ -16,7 +16,7 @@
         "prompts"
       ],
       "additionalProperties": false,
-      "description": "The defaults form: the file's defaults, and the prompts they apply to. The loader refuses a key other than defaults and prompts.",
+      "description": "The defaults form: the file's defaults, and the prompts they apply to. The loader refuses a key other than defaults, prompts and overlay.",
       "properties": {
         "defaults": {
           "$ref": "#/definitions/defaults"
@@ -27,6 +27,40 @@
             "$ref": "#/definitions/prompt"
           },
           "description": "The prompts of this file. A prompt may leave out what the file's defaults supply."
+        },
+        "overlay": {
+          "enum": [
+            false
+          ],
+          "description": "false is the same as leaving the key out: this file defines prompts. true makes the file an overlay (the third form), which takes no defaults."
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "overlay",
+        "prompts"
+      ],
+      "additionalProperties": false,
+      "description": "The overlay form (CL10, M108): a file that defines no prompt of its own and adds members, usually the text, to the prompt of the same promptId that another file defines, before that file's defaults apply (a game layer holds a prompt's structure, a course its text). It takes no defaults. The loader refuses a member given in both files, a prompt overlaid twice and an entry whose prompt no other file defines.",
+      "properties": {
+        "overlay": {
+          "enum": [
+            true
+          ],
+          "description": "true: this file adds to prompts defined elsewhere instead of defining prompts."
+        },
+        "defaults": {
+          "not": {},
+          "description": "An overlay takes no defaults: the defaults belong to the file that defines the prompt, and they still apply to the composed prompt."
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/overlayPrompt"
+          },
+          "description": "The entries to add: each names its promptId and the members it adds."
         }
       }
     }
@@ -164,6 +198,65 @@
         "Advanced"
       ],
       "description": "The difficulty tier the evaluation settings (evaluation-config.json) and the feedback rules use. Left out, Beginner is used."
+    },
+    "overlayPrompt": {
+      "type": "object",
+      "required": [
+        "promptId"
+      ],
+      "additionalProperties": true,
+      "description": "One entry of an overlay file: the id of a prompt another file defines, and the members to add to it (any member of a prompt, usually text). A member the prompt already has is refused by the loader, and \"defaults\" has no meaning here.",
+      "properties": {
+        "promptId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of the prompt to add to; some other prompts file must define it, and no other overlay may add to it."
+        },
+        "mode": {
+          "$ref": "#/definitions/mode"
+        },
+        "difficulty": {
+          "$ref": "#/definitions/difficulty"
+        },
+        "answerSetId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer set, when the structure layer leaves it to the overlay."
+        },
+        "allowedIntentIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Intents to allow, when the structure layer gives none."
+        },
+        "agentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The conversation agent, when the structure layer gives none; null for none."
+        },
+        "slotGrammarIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Slot grammars, when the structure layer gives none."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The prompt's text in the target language, as the learner sees it (the usual content of an overlay)."
+        },
+        "defaults": {
+          "not": {},
+          "description": "Not allowed here: an overlay entry has no defaults to opt out of."
+        }
+      }
     }
   }
 }
