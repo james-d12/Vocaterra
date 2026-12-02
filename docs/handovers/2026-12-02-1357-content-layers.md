@@ -1,11 +1,13 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 18:14 UTC, after the CL05 and CL03 gates and the owner's stop of CL06.
-- **Running:** nothing.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 18:33 UTC, after launching CL04 and CL10 (the owner: "continue next").
+- **Running**, cut from `feature/content-layers` at `ae2cc3a4`, briefs in `.claude/briefs/`:
+  - CL04, the core's JSON schemas: Haiku 5.5, branch `CL04-core-schemas`, worktree `.claude/worktrees/cl04`;
+  - CL10 (M108), the bundle source seam and ADR 0013: Sonnet 5.5 at high, branch `CL10-bundle-source`, worktree `.claude/worktrees/cl10`.
+  - Gate each as it reports, one gate at a time, from the `feature/content-layers` checkout.
 - **CL06 was stopped by the owner** before it reported. Its branch `CL06-housekeeping` (worktree `.claude/worktrees/cl06`, clean) holds
   six commits: the prose move, M107, one key style, a merge of `feature/content-layers`, and two fixes. It is not gated. Ask the owner
   whether to gate it as it is, finish it, or drop it; do not relaunch it unasked.
-- **Next, once the owner says:** CL04 (the core's JSON schemas, now that CL03 is in) and CL10 (M108, the bundle source seam).
 - **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`).
 
 ## Where things stand
@@ -60,7 +62,8 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 18:14 UTC, after the CL05 and
 
 ## Next steps
 
-1. **The owner's word on CL06** (see the top), then CL04 and CL10.
+1. **Gate CL04 and CL10** as they report; **the owner's word on CL06** (see the top). After CL10, CL11 (the game reads through the
+   source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
