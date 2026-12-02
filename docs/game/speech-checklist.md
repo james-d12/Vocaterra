@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1948 of the 1948 files have no mark (guide 660, baker 232, villager 228, shopkeeper 210, farmer 186, fisher 166, smith 146, innkeeper 120). Two files a line: the normal speed and the slow one.
+**To hear:** 1986 of the 1986 files have no mark (guide 670, baker 236, villager 232, shopkeeper 214, farmer 190, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -139,6 +139,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_receive.1 | speech/baker/baker_receive.1.wav | baker | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | baker_receive_help.1 | speech/baker/baker_receive_help.1.slow.wav | baker | 0.8 | Puedes decir: «Aquí tienes cinco bloques de madera». |  |
 | baker_receive_help.1 | speech/baker/baker_receive_help.1.wav | baker | 1.0 | Puedes decir: «Aquí tienes cinco bloques de madera». |  |
+| baker_refuse.1 | speech/baker/baker_refuse.1.slow.wav | baker | 0.8 | Vale. Si quieres pan, aquí estoy. |  |
+| baker_refuse.1 | speech/baker/baker_refuse.1.wav | baker | 1.0 | Vale. Si quieres pan, aquí estoy. |  |
+| baker_refuse.2 | speech/baker/baker_refuse.2.slow.wav | baker | 0.8 | Bueno. ¿Qué necesitas? |  |
+| baker_refuse.2 | speech/baker/baker_refuse.2.wav | baker | 1.0 | Bueno. ¿Qué necesitas? |  |
 | baker_sell.1 | speech/baker/baker_sell.1.slow.wav | baker | 0.8 | Aquí tienes el pan. ¡Gracias! |  |
 | baker_sell.1 | speech/baker/baker_sell.1.wav | baker | 1.0 | Aquí tienes el pan. ¡Gracias! |  |
 | baker_sell.2 | speech/baker/baker_sell.2.slow.wav | baker | 0.8 | Toma tu pan. ¡Gracias! |  |
@@ -407,6 +411,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer_receive.1 | speech/farmer/farmer_receive.1.wav | farmer | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | farmer_receive_help.1 | speech/farmer/farmer_receive_help.1.slow.wav | farmer | 0.8 | Puedes decir: «Aquí tienes el agua». |  |
 | farmer_receive_help.1 | speech/farmer/farmer_receive_help.1.wav | farmer | 1.0 | Puedes decir: «Aquí tienes el agua». |  |
+| farmer_refuse.1 | speech/farmer/farmer_refuse.1.slow.wav | farmer | 0.8 | Vale. Si quieres manzanas, aquí estoy. |  |
+| farmer_refuse.1 | speech/farmer/farmer_refuse.1.wav | farmer | 1.0 | Vale. Si quieres manzanas, aquí estoy. |  |
+| farmer_refuse.2 | speech/farmer/farmer_refuse.2.slow.wav | farmer | 0.8 | Bueno, está bien. |  |
+| farmer_refuse.2 | speech/farmer/farmer_refuse.2.wav | farmer | 1.0 | Bueno, está bien. |  |
 | farmer_sell.1 | speech/farmer/farmer_sell.1.slow.wav | farmer | 0.8 | Aquí tienes. ¡Gracias! |  |
 | farmer_sell.1 | speech/farmer/farmer_sell.1.wav | farmer | 1.0 | Aquí tienes. ¡Gracias! |  |
 | farmer_sell.2 | speech/farmer/farmer_sell.2.slow.wav | farmer | 0.8 | Toma. ¡Gracias! |  |
@@ -583,6 +591,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher_receive.1 | speech/fisher/fisher_receive.1.wav | fisher | 0.9 | ¡Hola! ¿Qué tienes para mí? |  |
 | fisher_receive_help.1 | speech/fisher/fisher_receive_help.1.slow.wav | fisher | 0.72 | Puedes decir: «Aquí tienes tres frutas». |  |
 | fisher_receive_help.1 | speech/fisher/fisher_receive_help.1.wav | fisher | 0.9 | Puedes decir: «Aquí tienes tres frutas». |  |
+| fisher_refuse.1 | speech/fisher/fisher_refuse.1.slow.wav | fisher | 0.72 | Vale. Aquí estoy. |  |
+| fisher_refuse.1 | speech/fisher/fisher_refuse.1.wav | fisher | 0.9 | Vale. Aquí estoy. |  |
+| fisher_refuse.2 | speech/fisher/fisher_refuse.2.slow.wav | fisher | 0.72 | Está bien. |  |
+| fisher_refuse.2 | speech/fisher/fisher_refuse.2.wav | fisher | 0.9 | Está bien. |  |
 | fisher_slower.1 | speech/fisher/fisher_slower.1.slow.wav | fisher | 0.72 | Claro. Más despacio. |  |
 | fisher_slower.1 | speech/fisher/fisher_slower.1.wav | fisher | 0.9 | Claro. Más despacio. |  |
 | fisher_sun.1 | speech/fisher/fisher_sun.1.slow.wav | fisher | 0.72 | Hoy hace sol. |  |
@@ -1101,6 +1113,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_point.3 | speech/guide/guide_point.3.wav | guide | 1.0 | ¡Claro! Miro. |  |
 | guide_rain.1 | speech/guide/guide_rain.1.slow.wav | guide | 0.8 | Hoy llueve. |  |
 | guide_rain.1 | speech/guide/guide_rain.1.wav | guide | 1.0 | Hoy llueve. |  |
+| guide_refuse.1 | speech/guide/guide_refuse.1.slow.wav | guide | 0.8 | Vale. ¿Qué necesitas? |  |
+| guide_refuse.1 | speech/guide/guide_refuse.1.wav | guide | 1.0 | Vale. ¿Qué necesitas? |  |
+| guide_refuse.2 | speech/guide/guide_refuse.2.slow.wav | guide | 0.8 | Está bien. Aquí estoy. |  |
+| guide_refuse.2 | speech/guide/guide_refuse.2.wav | guide | 1.0 | Está bien. Aquí estoy. |  |
 | guide_slower.1 | speech/guide/guide_slower.1.slow.wav | guide | 0.8 | Claro. Más despacio. |  |
 | guide_slower.1 | speech/guide/guide_slower.1.wav | guide | 1.0 | Claro. Más despacio. |  |
 | guide_slower.2 | speech/guide/guide_slower.2.slow.wav | guide | 0.8 | ¡Claro! Te lo digo más despacio. |  |
@@ -1189,6 +1205,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_point.2 | speech/innkeeper/innkeeper_point.2.wav | innkeeper | 1.0 | Está por allí, mira. |  |
 | innkeeper_rain.1 | speech/innkeeper/innkeeper_rain.1.slow.wav | innkeeper | 0.8 | Hoy llueve. |  |
 | innkeeper_rain.1 | speech/innkeeper/innkeeper_rain.1.wav | innkeeper | 1.0 | Hoy llueve. |  |
+| innkeeper_refuse.1 | speech/innkeeper/innkeeper_refuse.1.slow.wav | innkeeper | 0.8 | Vale. Si quieres una habitación, aquí estoy. |  |
+| innkeeper_refuse.1 | speech/innkeeper/innkeeper_refuse.1.wav | innkeeper | 1.0 | Vale. Si quieres una habitación, aquí estoy. |  |
+| innkeeper_refuse.2 | speech/innkeeper/innkeeper_refuse.2.slow.wav | innkeeper | 0.8 | Está bien. |  |
+| innkeeper_refuse.2 | speech/innkeeper/innkeeper_refuse.2.wav | innkeeper | 1.0 | Está bien. |  |
 | innkeeper_room.1 | speech/innkeeper/innkeeper_room.1.slow.wav | innkeeper | 0.8 | ¡Claro! La habitación es gratis. Tu cama está allí. |  |
 | innkeeper_room.1 | speech/innkeeper/innkeeper_room.1.wav | innkeeper | 1.0 | ¡Claro! La habitación es gratis. Tu cama está allí. |  |
 | innkeeper_room.2 | speech/innkeeper/innkeeper_room.2.slow.wav | innkeeper | 0.8 | ¡Muy bien! La habitación es gratis. Tu cama está allí. |  |
@@ -1729,6 +1749,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_price.1 | speech/shopkeeper/shop_price.1.wav | shopkeeper | 1.0 | El pan cuesta dos monedas. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.slow.wav | shopkeeper | 0.8 | Hoy llueve. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.wav | shopkeeper | 1.0 | Hoy llueve. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.slow.wav | shopkeeper | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.wav | shopkeeper | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.slow.wav | shopkeeper | 0.8 | Bueno. ¿Qué necesitas? |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.wav | shopkeeper | 1.0 | Bueno. ¿Qué necesitas? |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.slow.wav | shopkeeper | 0.8 | Aquí tienes. ¡Gracias! |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.wav | shopkeeper | 1.0 | Aquí tienes. ¡Gracias! |  |
 | shop_slower.1 | speech/shopkeeper/shop_slower.1.slow.wav | shopkeeper | 0.8 | Claro. Más despacio. |  |
@@ -1827,6 +1851,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith_receive.1 | speech/smith/smith_receive.1.wav | smith | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | smith_receive_help.1 | speech/smith/smith_receive_help.1.slow.wav | smith | 0.8 | Puedes decir: «Aquí tienes la madera y las monedas». |  |
 | smith_receive_help.1 | speech/smith/smith_receive_help.1.wav | smith | 1.0 | Puedes decir: «Aquí tienes la madera y las monedas». |  |
+| smith_refuse.1 | speech/smith/smith_refuse.1.slow.wav | smith | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
+| smith_refuse.1 | speech/smith/smith_refuse.1.wav | smith | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
+| smith_refuse.2 | speech/smith/smith_refuse.2.slow.wav | smith | 0.8 | Está bien. |  |
+| smith_refuse.2 | speech/smith/smith_refuse.2.wav | smith | 1.0 | Está bien. |  |
 | smith_sell.1 | speech/smith/smith_sell.1.slow.wav | smith | 0.8 | Aquí tienes. ¡Gracias! |  |
 | smith_sell.1 | speech/smith/smith_sell.1.wav | smith | 1.0 | Aquí tienes. ¡Gracias! |  |
 | smith_slower.1 | speech/smith/smith_slower.1.slow.wav | smith | 0.8 | Claro. Más despacio. |  |
@@ -1937,6 +1965,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | villager_point.2 | speech/villager/villager_point.2.wav | villager | 1.0 | Está allí, mira. |  |
 | villager_rain.1 | speech/villager/villager_rain.1.slow.wav | villager | 0.8 | Hoy llueve. |  |
 | villager_rain.1 | speech/villager/villager_rain.1.wav | villager | 1.0 | Hoy llueve. |  |
+| villager_refuse.1 | speech/villager/villager_refuse.1.slow.wav | villager | 0.8 | Vale. ¿Qué necesitas? |  |
+| villager_refuse.1 | speech/villager/villager_refuse.1.wav | villager | 1.0 | Vale. ¿Qué necesitas? |  |
+| villager_refuse.2 | speech/villager/villager_refuse.2.slow.wav | villager | 0.8 | Está bien. |  |
+| villager_refuse.2 | speech/villager/villager_refuse.2.wav | villager | 1.0 | Está bien. |  |
 | villager_slower.1 | speech/villager/villager_slower.1.slow.wav | villager | 0.8 | Claro. Más despacio. |  |
 | villager_slower.1 | speech/villager/villager_slower.1.wav | villager | 1.0 | Claro. Más despacio. |  |
 | villager_sun.1 | speech/villager/villager_sun.1.slow.wav | villager | 0.8 | Hoy hace sol. |  |

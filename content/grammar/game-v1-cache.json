@@ -5222,6 +5222,12 @@
       "matches": []
     },
     {
+      "key": "5eaafce1313018ff4adacac5911c41daeea1a0e6472c0475cc14dd492616e4cd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. ¿Qué necesitas?",
+      "matches": []
+    },
+    {
       "key": "5eb532f926b2d6893d1eb9fc2e933b350a9cfd632f836ad2e4aafe7faea4cfff",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La manzana es roja",
@@ -5552,6 +5558,12 @@
       "key": "63712398bdf6507174b4de79ee00b70b50d652dc391d30030b3d9f74f4d9990c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
+      "matches": []
+    },
+    {
+      "key": "637afe94e901c4d6ab17fec7ee67e682bba45b19e016475e45c506880a842d9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bueno, está bien.",
       "matches": []
     },
     {
@@ -6562,6 +6574,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "754fe9b889ad396e51534ad2e19f40b14b8e437a52f6dadeb519330acc13bd7b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Aquí estoy.",
+      "matches": []
     },
     {
       "key": "759458594e4cfa69015c7b3a83abed84ff9c763fe97d4a27ff4585fb3b1c6e81",
@@ -11117,6 +11135,12 @@
       ]
     },
     {
+      "key": "c8ee0952e9661146aab0d26de021e7515b2a21eef146a82d39ae17119e1fc515",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Está bien. Aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "c8f28e7e26de6d928d47319f7a78b93a66649d5f42eb45cfc122371dfe31c664",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo voy a comer pan",
@@ -11183,6 +11207,12 @@
       "matches": []
     },
     {
+      "key": "ca318d20149ab380b27df0487a4551ecf7fe432e8305d3b0655f1ef55a00b9d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres algo, aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "ca381ad9b5a9def24b162e4dcaf77695de455b546941d3fe9ab0a3795ac42fd3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy llueve.",
@@ -11210,6 +11240,12 @@
       "key": "caa598caa560129632ecaae08f1534410af1126136d80f842e2306dddb6be68f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Esto es una mesa.",
+      "matches": []
+    },
+    {
+      "key": "cae356ac1436321597477f2847bfa6c16cef8c9eef7c5b4c3c29e05a3183767b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bueno. ¿Qué necesitas?",
       "matches": []
     },
     {
@@ -12460,9 +12496,21 @@
       "matches": []
     },
     {
+      "key": "e14d3852f9d5f049caf0d1dae9a2c74b2fb9ab65339273294cdada0255722a9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres manzanas, aquí estoy.",
+      "matches": []
+    },
+    {
       "key": "e158ca730a8e235db6fff248c97c30fd898569a6e06362904e63f1e7afab5877",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer voy a comer fruta",
+      "matches": []
+    },
+    {
+      "key": "e17d5901bc2d2c1f4e133a9e984044d8a40b74ccb2099e1cfa212b291132ab4a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres una habitación, aquí estoy.",
       "matches": []
     },
     {
@@ -13967,6 +14015,12 @@
       "key": "fb2fc29a23f61c9df56fb1b02a21ce4106591c1761b6d3911a1d4e8a1a26f06c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a buscar madera luego",
+      "matches": []
+    },
+    {
+      "key": "fb7c27654bef2f4d21be40cc6f17207e1bf98413a65196ad29192d2298b27566",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale. Si quieres pan, aquí estoy.",
       "matches": []
     },
     {

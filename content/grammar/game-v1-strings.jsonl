@@ -34,6 +34,8 @@
 {"id":"dialogue:baker_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:baker_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:baker_receive_help.1","text":"Puedes decir: «Aquí tienes cinco bloques de madera».","kind":"npc"}
+{"id":"dialogue:baker_refuse.1","text":"Vale. Si quieres pan, aquí estoy.","kind":"npc"}
+{"id":"dialogue:baker_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:baker_sell.1","text":"Aquí tienes el pan. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:baker_sell.2","text":"Toma tu pan. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:baker_slower.1","text":"Claro. Más despacio.","kind":"npc"}
@@ -80,6 +82,8 @@
 {"id":"dialogue:farmer_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:farmer_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:farmer_receive_help.1","text":"Puedes decir: «Aquí tienes el agua».","kind":"npc"}
+{"id":"dialogue:farmer_refuse.1","text":"Vale. Si quieres manzanas, aquí estoy.","kind":"npc"}
+{"id":"dialogue:farmer_refuse.2","text":"Bueno, está bien.","kind":"npc"}
 {"id":"dialogue:farmer_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:farmer_sell.2","text":"Toma. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:farmer_slower.1","text":"Claro. Más despacio.","kind":"npc"}
@@ -133,6 +137,8 @@
 {"id":"dialogue:fisher_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:fisher_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:fisher_receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
+{"id":"dialogue:fisher_refuse.1","text":"Vale. Aquí estoy.","kind":"npc"}
+{"id":"dialogue:fisher_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:fisher_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:fisher_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:fisher_thank.1","text":"De nada.","kind":"npc"}
@@ -393,6 +399,8 @@
 {"id":"dialogue:guide_point.2","text":"Un minuto, miro.","kind":"npc"}
 {"id":"dialogue:guide_point.3","text":"¡Claro! Miro.","kind":"npc"}
 {"id":"dialogue:guide_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:guide_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide_refuse.2","text":"Está bien. Aquí estoy.","kind":"npc"}
 {"id":"dialogue:guide_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:guide_slower.2","text":"¡Claro! Te lo digo más despacio.","kind":"npc"}
 {"id":"dialogue:guide_sun.1","text":"Hoy hace sol.","kind":"npc"}
@@ -427,6 +435,8 @@
 {"id":"dialogue:innkeeper_point.1","text":"Mira, está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:innkeeper_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:innkeeper_refuse.1","text":"Vale. Si quieres una habitación, aquí estoy.","kind":"npc"}
+{"id":"dialogue:innkeeper_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.1","text":"¡Claro! La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.2","text":"¡Muy bien! La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_slower.1","text":"Claro. Más despacio.","kind":"npc"}
@@ -472,6 +482,8 @@
 {"id":"dialogue:shop_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:shop_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:shop_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:shop_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:shop_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:shop_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:shop_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:shop_sun.1","text":"Hoy hace sol.","kind":"npc"}
@@ -511,6 +523,8 @@
 {"id":"dialogue:smith_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:smith_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:smith_receive_help.1","text":"Puedes decir: «Aquí tienes la madera y las monedas».","kind":"npc"}
+{"id":"dialogue:smith_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:smith_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:smith_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:smith_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:smith_sun.1","text":"Hoy hace sol.","kind":"npc"}
@@ -556,6 +570,8 @@
 {"id":"dialogue:villager_point.1","text":"Mira, está allí.","kind":"npc"}
 {"id":"dialogue:villager_point.2","text":"Está allí, mira.","kind":"npc"}
 {"id":"dialogue:villager_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:villager_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:villager_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:villager_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:villager_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:villager_thank.1","text":"De nada.","kind":"npc"}

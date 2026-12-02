@@ -217,6 +217,8 @@ public sealed class EnLaTiendaLessonTests
     [InlineData("s2-need", "necesitas pan", "necesito means I need")]
     [InlineData("s2-water", "quieres agua", "quiero means I want")]
     [InlineData("s2-ask", "tengo agua", "say tienes (you have)")]
+    [InlineData("s3-buy", "quieres comprar pan pero no tengo monedas", "quiero (I want) and tengo (I have)")]
+    [InlineData("s3-buy", "quiero comprar pan pero no tienes monedas", "quiero (I want) and tengo (I have)")]
     public void TheWrongPersonIsTheStepsPersonRetry(string stepId, string said, string hint)
     {
         var session = AtStep(stepId);
