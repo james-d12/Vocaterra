@@ -190,6 +190,10 @@ public static class KnownTolerances
         ("lexicon/", "report/*", ContentFieldReason.SilentDefault),
         ("lexicon/", "report/*/*", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback", ContentFieldReason.Optional),
+
+        // M105: an agent may leave out `variantPools`; the loader derives each pool, with the size of the dialogue pool of the action that names it, so
+        // the pool list is optional. A pool that is listed must still be the size of its dialogue pool, so no entry below it is optional.
+        ("agents/", "variantPools", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback/actions/*/variantPoolId", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/hostEvent", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/variantPoolId", ContentFieldReason.Optional),
