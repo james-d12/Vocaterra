@@ -100,6 +100,43 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
     }
 
+    // M105: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
+    // below it are not on the tolerance list, and these are checked on their own.
+    [Theory]
+    [InlineData("baker")]
+    [InlineData("villager")]
+    public void DroppingVariantPools_IsAccepted_AndAListedPoolWithoutACountIsRefused(string agent)
+    {
+        var file = $"agents/{agent}.json";
+        Assert.Equal(KnownTolerances.ContentFieldReason.Optional, KnownTolerances.AcceptedContentField(file, ["variantPools"]));
+        Assert.Null(KnownTolerances.AcceptedContentField(file, ["variantPools", "0"]));
+        Assert.Null(KnownTolerances.AcceptedContentField(file, ["variantPools", "0", "count"]));
+        foreach (var (mutation, accepted) in new[]
+        {
+            (new ContentMutation(ContentMutationKind.RemoveProperty, file, ["variantPools"], string.Empty), true),
+            (new ContentMutation(ContentMutationKind.RemoveProperty, file, ["variantPools", "0", "count"], string.Empty), false),
+        })
+        {
+            var directory = ContentMutationGen.Shared.Materialize(mutation);
+            try
+            {
+                if (accepted)
+                {
+                    Assert.Equal(agent, ContentLoader.Load(directory, LoadOptions).Agents[agent].AgentId);
+                }
+                else
+                {
+                    var ex = Assert.Throws<ContentValidationException>(() => ContentLoader.Load(directory, LoadOptions));
+                    Assert.Contains(ex.Problems, problem => problem.StartsWith(file + ":", StringComparison.Ordinal));
+                }
+            }
+            finally
+            {
+                DeleteQuietly(directory);
+            }
+        }
+    }
+
     [Fact]
     public void TheUnmutatedBundle_AlwaysLoads_WithTheCommittedHash()
     {

@@ -222,7 +222,7 @@ The bytes are the ones the load read and checked: the bundle keeps them from the
 bytes that changed after the load (a changed file fails the next load, not this read). A path is accepted only when it is relative, uses `/`
 separators, has no empty, `.` or `..` segment, and names a host-owned file of this bundle. `TryReadHostFile` returns false for an unlisted
 path, an absolute path, a path with `..`, a backslash or a drive letter, and for a file the loader owns (`provenance.json`,
-`ATTRIBUTION.md`, `lexicon/`, `answer-sets/`, `agents/`, `cefr/`, `intents/`, `prompts/`, `dialogue/`, `feedback/`, `evaluation/`,
+`ATTRIBUTION.md`, `lexicon/`, `answer-sets/`, `agents/`, `behaviours/`, `cefr/`, `intents/`, `prompts/`, `dialogue/`, `feedback/`, `evaluation/`,
 `effects/`). A bundle loaded with `VerifyHashes = false` has no host files.
 
 A host file that a model rendered (pre-rendered speech, for example) is listed with the provenance kind `GeneratedByKinds.ModelOutput`,
@@ -233,6 +233,69 @@ A host file that a model rendered (pre-rendered speech, for example) is listed w
 ```json
 { "path": "speech/shop_need.1.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null,
   "model": "kokoro-multi-lang-v1_0", "voice": "af_bella", "speaker": "3", "source": "shop_need.1" }
+```
+
+### The agent shorthand (M105)
+
+An agent file may be written shorter. The shorthand is additive: today's long form stays valid and loads unchanged, and a file may mix the two. Whatever is
+written, the loader hands the host the same `AgentDefinition` objects (`bundle.Agents`), so a host that reads agents only through the bundle (as the game does)
+sees the expanded definition and nothing else. Expansion is pure and deterministic (no clock, no random numbers).
+
+**A module and an include.** A transition module is a file in the new folder `behaviours/` (not under `agents/`, which the loader reads at any depth as agents),
+`behaviours/<moduleId>.json`, with the id equal to the file name like an agent:
+
+```json
+{ "moduleId": "thanks",
+  "transitions": [
+    { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }
+```
+
+In a state's `transitions` list (and in a module's), an element may be an include instead of a transition. It expands in place and in order, so the first-match
+order of the state is the order written, to the module's transitions with every `{name}` in their string values replaced:
+
+```json
+{ "id": "idle", "transitions": [
+    { "include": "thanks" },                                  // {npc} is the agent's id: baker_thank
+    { "include": "thanks", "with": { "npc": "shop" } },       // shop_thank, for the agent `shopkeeper` whose pools are `shop_*`
+    { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] } ] }
+```
+
+- `{npc}` is the include's `npc` value; without one it is the enclosing include's (a nested include inherits it), and at the top the agent's id.
+- `{agent}` is always the agent's id (a host event is `<agentId>.<name>` whatever the pool prefix is); an include may not set it.
+- Any other name is given in `with`; a module may include other modules (`"with"` values may hold the outer placeholders).
+- The loader refuses, naming the file and the state (`agents/baker.json: state 'idle': ...`): an unknown module, a placeholder with no value, a `with` key the module
+  never uses, an include cycle (also found in `behaviours/` on its own: `behaviours/a.json: ...`), and a module file whose `moduleId` is not its file name.
+
+**`anyState`.** An agent may have `"anyState": { "start": [ ... ], "end": [ ... ], "except": [ "<stateId>", ... ] }`. The `start` elements (transitions or includes) go
+before every state's own transitions and the `end` elements after them, in each state but the listed ones. It is sugar for the same includes written in each state;
+`fallback` stays per state. An unknown key, or an `except` state that does not exist, is refused.
+
+**A bare pool id as an action.** An action may be a string: `"baker_thank"` means `{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }`.
+
+**`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
+the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).
+A pool named by actions whose dialogue pools differ in size cannot be derived and is refused (list `variantPools`). When `variantPools` is given, each count must
+equal the size of its dialogue pool (before M105 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
+the sizes it saw before.
+
+**The converter.** `AgentShorthand` (`Vocaterra.Nlp.Content`) holds the expansion and its inverse:
+
+```csharp
+IReadOnlyDictionary<string, BehaviourModule> modules = ...;      // BehaviourModule.FromJson(text), by ModuleId
+AgentDefinition agent = AgentShorthand.Expand(text, modules, bundle.Dialogue, "agents/baker.json");   // the loader's call; throws ContentValidationException
+
+string shorthand = AgentShorthand.Convert(bundle.Agents["baker"].Definition, modules.Values.ToList(), bundle.Dialogue);   // the file text, indented
+IReadOnlyList<string> problems = AgentShorthand.CheckModules(modules);                                 // cycles and unknown includes inside the modules
+```
+
+`Convert` writes actions as bare pool ids where the form allows (no host event, `variantPoolId` equal to the `dialogueIntent`), leaves out `variantPools` when the
+dialogue derives the pools the agent lists (as a set: the list's order is not kept), and replaces each run of a state's transitions that equals the expansion of
+a module, with the values its placeholders took (`npc` is written only when it is not the agent's id), by an include; the longest run wins, the first module on a
+tie. It never invents a module and never writes `anyState`: which modules exist is the author's choice. `Expand(Convert(agent, modules))` gives back the
+agent's `AgentDefinition` (compared as canonical JSON, with the pool lists sorted by id); the milestone's test proves it for each agent of `content/game-v1`.
+
+```csharp
+var module = BehaviourModule.FromJson("""{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""");
 ```
 
 ### Lint a bundle (M27a)

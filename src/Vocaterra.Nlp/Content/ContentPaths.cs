@@ -27,6 +27,12 @@ public static class ContentPaths
     /// <summary>Folder of agent definitions (one <c>&lt;agentId&gt;.json</c> per agent).</summary>
     public const string AgentFolder = "agents/";
 
+    /// <summary>
+    /// Folder of behaviour modules (one <c>&lt;moduleId&gt;.json</c> per module, M105): transitions that agents include by name (see <see cref="AgentShorthand"/>).
+    /// It is not under <see cref="AgentFolder"/>, which the loader reads at any depth as agents.
+    /// </summary>
+    public const string BehaviourFolder = "behaviours/";
+
     /// <summary>The dialogue catalog.</summary>
     public const string Dialogue = "dialogue/dialogue.json";
 
@@ -52,6 +58,7 @@ public static class ContentPaths
             || (path.StartsWith(LexiconFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(AnswerSetFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(AgentFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+            || (path.StartsWith(BehaviourFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             || (path.StartsWith(CefrFolder, StringComparison.Ordinal) && path.EndsWith(".txt", StringComparison.OrdinalIgnoreCase));
     }
 

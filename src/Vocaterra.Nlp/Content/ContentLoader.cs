@@ -23,7 +23,7 @@ namespace Vocaterra.Nlp.Content;
 /// <remarks>
 /// Problems are collected, not thrown one at a time: a <see cref="ContentValidationException"/> lists everything wrong with the bundle.
 /// Cross-reference checks: every prompt's answer set, allowed intents, agent and slot grammar ids exist; every agent condition intent and dialogue
-/// intent exists, and each variant pool is no larger than the dialogue pool it draws from; every effect intent exists; the dialogue catalog
+/// intent exists, and each variant pool has exactly the size of the dialogue pool it draws from (an agent may leave its variantPools out, see <see cref="AgentShorthand"/>); every effect intent exists; the dialogue catalog
 /// has a <c>not_understood</c> pool; every dialogue template renders against a sample slot map (see <c>SampleSlots</c>) using the
 /// bundle's own lexicon; provenance covers every file, a language-model draft is approved by a person, and a model output (host-owned only) names its model.
 /// </remarks>
@@ -217,7 +217,16 @@ public static class ContentLoader
         parts.Lexicon = ParseLexicon(files, parts, options, language, problems);
         parts.Prompts = ParseRequired(files, ContentPaths.Prompts, ParsePrompts, problems) ?? LoadedParts.EmptyMap<PromptSpec>();
         parts.AnswerSets = ParseFolder(files, ContentPaths.AnswerSetFolder, ".json", AnswerSet.FromJson, static set => set.AnswerSetId, "answerSetId", problems);
-        parts.Agents = ParseFolder(files, ContentPaths.AgentFolder, ".json", AgentStateMachine.FromJson, static machine => machine.AgentId, "agentId", problems);
+        var modules = ParseFolder(files, ContentPaths.BehaviourFolder, ".json", BehaviourModule.FromJson, static module => module.ModuleId, "moduleId", problems);
+        problems.AddRange(AgentShorthand.CheckModules(modules));
+        parts.Agents = ParseFolder(
+            files,
+            ContentPaths.AgentFolder,
+            ".json",
+            (path, text) => new AgentStateMachine(AgentShorthand.Expand(text, modules, parts.Dialogue, path)),
+            static machine => machine.AgentId,
+            "agentId",
+            problems);
         parts.Cefr = ParseCefr(files, problems);
         return parts;
     }
@@ -441,10 +450,24 @@ public static class ContentLoader
         List<string> problems)
         where T : class
     {
+        return ParseFolder(files, folder, extension, (_, text) => parse(text), idOf, idName, problems);
+    }
+
+    // The parser also gets the file's path, for a problem that names more than the file (an agent's include of a module that does not exist).
+    private static ImmutableSortedDictionary<string, T> ParseFolder<T>(
+        BundleFiles files,
+        string folder,
+        string extension,
+        Func<string, string, T> parse,
+        Func<T, string> idOf,
+        string idName,
+        List<string> problems)
+        where T : class
+    {
         var builder = ImmutableSortedDictionary.CreateBuilder<string, T>(StringComparer.Ordinal);
         foreach (var path in files.InFolder(folder, extension))
         {
-            var item = ParseText(files, path, parse, problems);
+            var item = ParseText(files, path, text => parse(path, text), problems);
             if (item is null)
             {
                 continue;
@@ -490,6 +513,12 @@ public static class ContentLoader
         try
         {
             return parse(text);
+        }
+        catch (ContentValidationException ex)
+        {
+            // Already worded as problems that name the file (and the state).
+            problems.AddRange(ex.Problems);
+            return null;
         }
         catch (Exception ex) when (IsContentError(ex))
         {
