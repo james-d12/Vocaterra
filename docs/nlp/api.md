@@ -809,6 +809,14 @@ The checks work on the whole utterance, not on clauses, and on the verb forms th
 
 `conj.person` is reported on the verb token, with `expected` the form of the verb for the person and number of its subject and `actual` the form said:
 
+- **The person of each clause (M105, `IAnalysisRules.ClausePersonErrors`):** in a line of several clauses, a clause with no subject of its own is the speaker's. A
+  second-person singular declarative verb with no subject pronoun, question word or subordinator in its clause, beside a clause with a first-person singular verb, gives `conj.person`
+  with the first-person form as `expected`: `quieres comprar pan, pero no tengo monedas` gives `quiero`, `quiero comprar pan, pero no tienes monedas` and `quiero pan y
+  tienes agua` give `tengo`. Not flagged: a clause a question mark ends (`tengo pan, ¿tienes agua?`, `¿tienes agua? quiero pan`), a clause with its own subject (`quiero pan y
+  tú tienes agua`), a subordinate clause (`quiero que tengas pan`), an imperative, and a line with no first-person clause (`quieres agua`, `tienes pan y quieres agua`). A
+  spoken line has no question marks and is read as a statement. `Verdict.Negated`, the intent and the slots do not change. Public additions: `NormalizedText.Questions` (the
+  indexes of the tokens a `?` follows; captured with `CaptureBreaks`, null when none, omitted from JSON, part of equality) and the default interface member
+  `IAnalysisRules.ClausePersonErrors`.
 - **A subject pronoun before its verb:** the verb after a subject pronoun, past at most two adverbs or clitics, agrees with it (`yo quiere` gives
   `quiero`; a bare infinitive, `yo comprar`, gives `compro`). A pronoun after a preposition is no subject (M56: `a ella le gustan las manzanas` is clean).
   **A pronoun right after a finite verb (M66)** is that verb's subject, as a question puts it, so the word after the pronoun is not its verb: `¿puede usted vender

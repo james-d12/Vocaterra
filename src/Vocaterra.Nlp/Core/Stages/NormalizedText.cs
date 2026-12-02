@@ -26,6 +26,14 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<int>? Breaks { get; init; }
 
+    /// <summary>
+    /// The indexes of the tokens a question mark follows (the word before a <c>?</c>: in «¿tienes agua? quiero pan» the index of <c>agua</c>), ascending; null when the
+    /// source has none or the normalizer was not asked to capture them (M105, additive, <c>NormalizationOptions.CaptureBreaks</c>, off by default). It lets a language's
+    /// rules tell a clause put to the listener from one the speaker states. It is not part of <see cref="Text"/> or the tokens, and omitted from JSON while null.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<int>? Questions { get; init; }
+
     /// <summary>Structural equality including token list contents.</summary>
     public bool Equals(NormalizedText? other)
     {
@@ -33,6 +41,7 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
             && string.Equals(Text, other.Text, StringComparison.Ordinal)
             && string.Equals(FinalMark, other.FinalMark, StringComparison.Ordinal)
             && ValueEquality.ListEquals(Breaks ?? Array.Empty<int>(), other.Breaks ?? Array.Empty<int>())
+            && ValueEquality.ListEquals(Questions ?? Array.Empty<int>(), other.Questions ?? Array.Empty<int>())
             && ValueEquality.ListEquals(Tokens, other.Tokens);
     }
 
@@ -47,6 +56,7 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
         }
 
         ValueEquality.AddList(ref hash, Breaks ?? Array.Empty<int>());
+        ValueEquality.AddList(ref hash, Questions ?? Array.Empty<int>());
         ValueEquality.AddList(ref hash, Tokens);
         return hash.ToHashCode();
     }

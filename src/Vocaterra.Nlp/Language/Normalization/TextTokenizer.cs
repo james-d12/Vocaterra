@@ -9,7 +9,8 @@ namespace Vocaterra.Nlp.Language.Normalization;
 /// <param name="Text">The word as the token text: NFC, invariant lower case, hyphen variants unified to <c>-</c>.</param>
 /// <param name="Original">The NFC form of the source substring.</param>
 /// <param name="AfterMark">True when a clause mark (see <see cref="TextTokenizer.IsClauseMark"/>) stands between this word and the one before it in the source (Z01b).</param>
-public readonly record struct TokenizedWord(string Text, string Original, bool AfterMark = false);
+/// <param name="EndsQuestion">True when a question mark stands between this word and the one after it, or after it at the end of the source (M105).</param>
+public readonly record struct TokenizedWord(string Text, string Original, bool AfterMark = false, bool EndsQuestion = false);
 
 /// <summary>
 /// The language-neutral part of text normalization (M53): NFC, invariant lower case, punctuation dropped, white space collapsed, and the final
@@ -79,6 +80,11 @@ public static class TextTokenizer
             if (!char.IsLetterOrDigit(input[i]))
             {
                 mark |= IsClauseMark(input[i]);
+                if (input[i] is '?' or '\uFF1F' && words.Count > 0 && !words[^1].EndsQuestion)
+                {
+                    words[^1] = words[^1] with { EndsQuestion = true };
+                }
+
                 i++;
                 continue;
             }
@@ -144,12 +150,13 @@ public static class TextTokenizer
 
     /// <summary>Joins words with single spaces into <see cref="NormalizedText"/>, with one token per word.</summary>
     /// <param name="words">The words, in order.</param>
-    /// <param name="captureBreaks">Record the words that follow a clause mark in <see cref="NormalizedText.Breaks"/> (Z01b); the result is null for text with none.</param>
+    /// <param name="captureBreaks">Record the words that follow a clause mark in <see cref="NormalizedText.Breaks"/> (Z01b) and the words a question mark follows in <see cref="NormalizedText.Questions"/> (M105); each is null for text with none.</param>
     public static NormalizedText Build(IReadOnlyList<TokenizedWord> words, bool captureBreaks = false)
     {
         var text = new StringBuilder();
         var tokens = new Token[words.Count];
         List<int>? breaks = null;
+        List<int>? questions = null;
         for (var i = 0; i < tokens.Length; i++)
         {
             if (i > 0)
@@ -162,10 +169,15 @@ public static class TextTokenizer
             }
 
             var word = words[i];
+            if (captureBreaks && word.EndsQuestion)
+            {
+                (questions ??= []).Add(i);
+            }
+
             tokens[i] = new Token(word.Text, new TextSpan(text.Length, word.Text.Length), word.Original);
             text.Append(word.Text);
         }
 
-        return new NormalizedText(text.ToString(), tokens) { Breaks = breaks };
+        return new NormalizedText(text.ToString(), tokens) { Breaks = breaks, Questions = questions };
     }
 }

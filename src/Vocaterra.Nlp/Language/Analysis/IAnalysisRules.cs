@@ -172,6 +172,18 @@ public interface IAnalysisRules
     /// <param name="breaks">The indexes of the tokens that follow a clause mark of the source text (<see cref="NormalizedText.Breaks"/>); empty when none was captured.</param>
     IReadOnlyList<bool> NegatedClauses(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks) => [];
 
+    /// <summary>
+    /// The person errors of the clauses of a line that has more than one (M105): a clause with no subject of its own is the speaker's, so a second-person verb in a
+    /// statement beside a first-person clause (<c>quieres comprar pan, pero no tengo monedas</c>, <c>quiero pan y no tienes agua</c>) is a person error, as <c>yo quieres
+    /// pan</c> is; a clause put to the listener (a question mark ends it: «tengo pan, ¿tienes agua?»), one with a subject of its own or one a subordinator opens is not.
+    /// The errors are added after those of the agreement checker, and none to a word that already has a person error. The default is none.
+    /// </summary>
+    /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
+    /// <param name="breaks">The indexes of the tokens that follow a clause mark of the source text (<see cref="NormalizedText.Breaks"/>); empty when none was captured.</param>
+    /// <param name="questions">The indexes of the tokens a question mark follows (<see cref="NormalizedText.Questions"/>); empty when none was captured.</param>
+    /// <param name="found">The errors the checker found so far.</param>
+    IReadOnlyList<ErrorTag> ClausePersonErrors(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks, IReadOnlyList<int> questions, IReadOnlyList<ErrorTag> found) => [];
+
     /// <summary>Creates the agreement checker (subject-verb, tense, copula, noun phrase agreement and word order) for one resolved sentence.</summary>
     /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
     /// <param name="errors">The list the checker adds its errors to.</param>
