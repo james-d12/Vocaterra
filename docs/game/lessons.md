@@ -442,6 +442,17 @@ From play session 2 the tracker shows a second checklist, **Mi terreno** (`objec
 
 There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/villager.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
 
+## Lesson 4, «En la tienda» (Z07, D-game-38 phase 2)
+
+`en-la-tienda` (the shopkeeper Pablo, `after: tengo-y-necesito`, session 2, level a1) is the first village lesson of the rebuilt series;
+its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 4 as built"). The `do` step `s4-ask` waits for
+`item_given` at the shopkeeper; «Quiero comprar pan», «Quiero pan, por favor» and «Necesito pan» all read `request_item {pan}`. The
+same-day replay is covered by `GiftRequired`: the loaf is given while the step waits and not counted twice; outside the lesson a second
+loaf is refused («Hoy no tengo más pan.»). The stall's free-talk prompt `stall-need` does not allow `deny` (it made «no quiero comprar
+pan» unknown). The book's order is now `first-words`, `first-class`, `tengo-y-necesito`, `en-la-tienda`, `el-pueblo`, `numeros-y-pan`,
+`gente-del-pueblo`, `personas`, `como-es`, `ayer-y-manana` (kept until Z12 folds it and Z14 deletes it), `ayer-en-el-pueblo`,
+`manana-en-el-pueblo`, `el-mercado`, `en-la-panaderia`; `requiredLessons` gains `en-la-tienda`.
+
 ## The player's name and build steps (Z02, D-game-38)
 
 A `repeat` or `answer` step may carry `"build": true` (schema; a load error on other step types). While a build repeat step waits, the

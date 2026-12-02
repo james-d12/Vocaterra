@@ -20,6 +20,11 @@ specification, with the orchestrator's changes below), and `.claude/briefs/z04b-
 exists only to trigger a feature, no echo of a line just said, conversations that open and close as real ones do, facts consistent across
 lessons, nothing asked before it is taught, the English says what is pointed at).
 
+**Lesson 4 as merged (2026-12-02, `551836ac`):** read `.claude/briefs/z07-report.md` for its 16 steps. Z07 dropped the «¿Tienes
+monedas?» step and the row `no-tengo-monedas` (the player says «Quiero comprar pan, pero no tengo monedas.» once, at `s3-buy`) and added
+«¿Tienes agua?» asked of Pablo; the stall's `stall-need` prompt no longer allows `deny`. Lesson 5 must not repeat lesson 4's lines as
+new, and must keep its facts (the gift loaf, two coins, no coins).
+
 ## Read first (the sections named, not whole long files)
 
 CLAUDE.md; the draft (above); `docs/game/curriculum-plan.md` 3.1 to 3.3, 3.7 and 3.9; `docs/game/lessons.md` (the step types, the flags

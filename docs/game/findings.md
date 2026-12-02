@@ -3500,3 +3500,19 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   haces» at `baker-open`, «cómo te llamas» at `fisher-open` graded right; «me llamo Sam» at `baker-open` is read `ask_name` and answered
   «Me llamo Luz.» (a core gap the owner keeps until a lesson needs it). Known, not fixed: on Luna's panel the English under her heard line
   is the step text, not the line's gloss; `scripts/content-loop.sh`'s fast tier tests Release `--no-build` while the loop builds Debug.
+- **Z07, lesson 4 «En la tienda» (2026-12-02).** Pablo's lesson, 16 steps (curriculum plan 3.7, "Lesson 4 as built"); the book's new
+  order with `en-la-tienda` fourth. The orchestrator's echo review sent one change: the player said «No tengo monedas.» and at once
+  «… pero no tengo monedas.»; `s3-coins` and its row went, and «¿Tienes agua?» (lesson 3) joined to keep the spine budget. The merge
+  with Z06d left silent duplicates the auto-merge did not flag (a doubled `ask_name` transition in four shopkeeper states, doubled
+  `shop_name` pools and English line): after a content merge, look for doubled keys, not only conflict markers. Gated (merge
+  `551836ac`): 15,864 passed, 9 skipped; timing 24; no flaky; suite 789 s. Spot-check (CLI, Z07's build): «quiero comprar pan, pero
+  no tengo monedas» `request_item {pan}`, «cuánto cuesta el pan» at `lesson-price` → «El pan cuesta dos monedas.», «hola, qué tal» at
+  `stall-need` → «Bien, gracias. ¿Y tú?». Not run: the route from the title through lessons 1 to 3 (the agent used `--skip-to-session 2`);
+  no with-models run (the shared models folder is empty on this machine).
+  - **Core gap: the person in a two-clause line.** «quieres comprar pan, pero no tengo monedas» and «quiero comprar pan, pero no tienes
+    monedas» are credited at `s3-buy` with no person retry (the core checks the person of one clause); `s3-buy.personRetry` stays in the
+    locale, unreachable. Kept under the owner's rule (fix when a lesson needs it).
+  - **Pre-existing, found at the spot-check (also on `feature/lessons` before Z07):** «no quiero comprar pan» at `stall-need` and
+    `villager-open` reads `state_action {pan}` and the NPC answers «¡Qué bien!» (the reply ignores the negation); «no quiero pan» at
+    `stall-need` is `unknown`; «no, gracias» there reads `thank` («De nada.»). Candidates for a small milestone (a negated `state_action`
+    reply pool, or `Verdict.Negated` read by the agent).
