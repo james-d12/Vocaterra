@@ -1047,6 +1047,36 @@
         { "lineId": "fisher_ok.1", "text": "Está bien." }
       ]
     },
+    "guide.lesson.fisher.meet": {
+      "poolId": "guide.lesson.fisher.meet",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.meet.1", "text": "¡Hola! Me llamo Mar. ¿Y tú?" }
+      ]
+    },
+    "guide.lesson.fisher.seek": {
+      "poolId": "guide.lesson.fisher.seek",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.seek.1", "text": "Mucho gusto. ¿Qué buscas?" }
+      ]
+    },
+    "guide.lesson.fisher.buy": {
+      "poolId": "guide.lesson.fisher.buy",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.buy.1", "text": "¿Quieres comprar algo?" }
+      ]
+    },
+    "guide.lesson.fisher.order": {
+      "poolId": "guide.lesson.fisher.order",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.order.1", "text": "Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas." }
+      ]
+    },
+    "guide.lesson.fisher.bread": {
+      "poolId": "guide.lesson.fisher.bread",
+      "variants": [
+        { "lineId": "guide.lesson.fisher.bread.1", "text": "Y hay pan en la panadería." }
+      ]
+    },
     "guide.lesson.fisher.left": {
       "poolId": "guide.lesson.fisher.left",
       "variants": [
@@ -1086,7 +1116,7 @@
     "guide.lesson.fisher.going": {
       "poolId": "guide.lesson.fisher.going",
       "variants": [
-        { "lineId": "guide.lesson.fisher.going.1", "text": "¿Adónde vas?" }
+        { "lineId": "guide.lesson.fisher.going.1", "text": "Y con las monedas, ¿adónde vas?" }
       ]
     },
     "guide.lesson.fisher.plan": {
@@ -1504,10 +1534,10 @@
         { "lineId": "farmer_bye.2", "text": "Hasta luego." }
       ]
     },
-    "guide.lesson.villager.went_bakery": {
-      "poolId": "guide.lesson.villager.went_bakery",
+    "guide.lesson.villager.going_bakery": {
+      "poolId": "guide.lesson.villager.going_bakery",
       "variants": [
-        { "lineId": "guide.lesson.villager.went_bakery.1", "text": "¡Hola! ¿Fuiste a la panadería?" }
+        { "lineId": "guide.lesson.villager.going_bakery.1", "text": "¡Hola! ¿Adónde vas?" }
       ]
     },
     "guide.lesson.villager.smith": {

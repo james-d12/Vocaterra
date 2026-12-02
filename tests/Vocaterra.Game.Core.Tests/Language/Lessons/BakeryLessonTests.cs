@@ -22,7 +22,7 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
     // El pueblo done in session 4 (Números y pan comes after it), then session 5 at the baker: her lesson starts by itself.
     private static VoxelSession SessionFiveAtBaker(int wood = 0)
     {
-        var session = VillageLessonTests.AtStep("(after the last step)"); // no step has this id: El pueblo runs to its end
+        var session = ElPuebloLessonTests.AtStep("(after the last step)"); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
         session.Day = 5;
@@ -409,7 +409,7 @@ public sealed class BakeryLessonTests(ITestOutputHelper output)
     {
         // D-game-27 (issue #42): no class is offered, started or resumed while the NPC waits for the goods, so her question and a lesson step never share the panel;
         // the class follows the hand-over in the same talk.
-        var session = VillageLessonTests.AtStep("(after the last step)");
+        var session = ElPuebloLessonTests.AtStep("(after the last step)");
         session.EndTalk();
         session.Day = 5;
         session.Sitting = 5;

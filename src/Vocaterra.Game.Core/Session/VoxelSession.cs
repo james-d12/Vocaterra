@@ -773,6 +773,10 @@ public sealed partial class VoxelSession : GuideSession
         Objectives.Any(o => o.Spec.IsOrder && o.Complete && string.Equals(o.Id, order, StringComparison.Ordinal));
 
     /// <inheritdoc />
+    internal override bool OrderOfStepKnown(string lesson, string step) =>
+        Objectives.Any(o => o.Spec.IsOrder && string.Equals(o.Spec.Lesson, lesson, StringComparison.Ordinal) && string.Equals(o.Spec.LessonStep, step, StringComparison.Ordinal) && (o.Complete || HasOrder(o.Id)));
+
+    /// <inheritdoc />
     internal override bool HoldsPickup(string lemma, int needed) => Nouns.ForLemma(lemma) is not null && HeldOfNoun(lemma) >= needed;
 
     /// <inheritdoc />

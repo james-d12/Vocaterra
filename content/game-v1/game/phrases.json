@@ -59,7 +59,7 @@
     {"id": "esta-cerca", "says": "hears", "spanish": "No, está cerca. La montaña está lejos.", "intent": null, "prompt": "lesson-far", "variants": [], "audioLineIds": ["guide.lesson.fisher.near.1"]},
     {"id": "hay-tres-casas", "says": "hears", "spanish": "En el pueblo hay una tienda, una panadería y tres casas.", "intent": null, "prompt": "lesson-hay", "variants": [], "audioLineIds": ["guide.lesson.fisher.hay.1"]},
     {"id": "hay-un-pozo", "says": "says", "spanish": "¿Hay un pozo en el pueblo?", "intent": "ask_availability", "prompt": "lesson-hay", "variants": ["hay un pozo", "¿hay un pozo aquí?"], "audioLineIds": []},
-    {"id": "adonde-vas", "says": "hears", "spanish": "¿Adónde vas?", "intent": null, "prompt": "lesson-going", "variants": [], "audioLineIds": ["guide.lesson.fisher.going.1"]},
+    {"id": "adonde-vas", "says": "hears", "spanish": "Y con las monedas, ¿adónde vas?", "intent": null, "prompt": "lesson-going", "variants": [], "audioLineIds": ["guide.lesson.fisher.going.1"]},
     {"id": "voy-a-la-panaderia", "says": "says", "spanish": "Voy a la panadería.", "intent": "state_action", "prompt": "lesson-going", "variants": ["yo voy a la panadería", "hoy voy a la panadería", "voy a la panadería hoy"], "audioLineIds": []},
     {"id": "que-vas-a-hacer-alli", "says": "hears", "spanish": "¿Qué vas a hacer allí?", "intent": null, "prompt": "lesson-plan-there", "variants": [], "audioLineIds": ["guide.lesson.fisher.plan.1"]},
     {"id": "voy-a-comprar-pan", "says": "says", "spanish": "Voy a comprar pan.", "intent": "state_action", "prompt": "lesson-plan-there", "variants": ["yo voy a comprar pan", "voy a comprar el pan", "mañana voy a comprar pan", "luego voy a comprar pan", "voy a comprar pan mañana"], "audioLineIds": []},
@@ -209,6 +209,9 @@
     {"id": "tienes-agua-said", "says": "says", "spanish": "¿Tienes agua?", "intent": "state_have", "prompt": "lesson-have", "variants": ["tú tienes agua"], "audioLineIds": ["guide.lesson.tienes_agua.1"]},
     {"id": "hay-agua", "says": "hears", "spanish": "No, no tengo agua. Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.hay_agua.1"]},
     {"id": "mucho-gusto-said", "says": "says", "spanish": "Mucho gusto.", "intent": "greet", "prompt": "lesson-hello", "variants": ["mucho gusto, Pablo"], "audioLineIds": ["guide.lesson.shop.nice.1"]},
-    {"id": "quiero-comprar-pan-pero-no-tengo-monedas", "says": "says", "spanish": "Quiero comprar pan, pero no tengo monedas.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero comprar pan pero no tengo monedas", "yo quiero comprar pan, pero no tengo monedas"], "audioLineIds": []}
+    {"id": "quiero-comprar-pan-pero-no-tengo-monedas", "says": "says", "spanish": "Quiero comprar pan, pero no tengo monedas.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero comprar pan pero no tengo monedas", "yo quiero comprar pan, pero no tengo monedas"], "audioLineIds": []},
+    {"id": "necesito-monedas-pero-no-tengo", "says": "says", "spanish": "Necesito monedas, pero no tengo.", "intent": "state_want", "prompt": "lesson-need", "variants": ["necesito monedas pero no tengo", "yo necesito monedas, pero no tengo", "necesito dinero, pero no tengo"], "audioLineIds": []},
+    {"id": "si-quiero-comprar-pan", "says": "says", "spanish": "Sí, quiero comprar pan.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero comprar pan", "yo quiero comprar pan"], "audioLineIds": []},
+    {"id": "voy-a-la-panaderia-del-pueblo", "says": "says", "spanish": "Voy a la panadería del pueblo.", "intent": "state_action", "prompt": "lesson-going", "variants": ["yo voy a la panadería del pueblo", "voy a la panadería en el pueblo", "voy al pueblo"], "audioLineIds": []}
   ]
 }

@@ -99,7 +99,7 @@ public sealed class PeopleLessonTests(ITestOutputHelper output)
             lesson.TaughtPhrases);
         Assert.Equal(["smith", "farmer"], lesson.Steps.Where(static s => s.Phrase == "como-te-llamas").Select(lesson.NpcOf));
         Assert.Equal(
-            [["fui-a-la-panaderia", "hola"], ["necesito-pan"]],
+            [["voy-a-la-panaderia-del-pueblo", "hola"], ["necesito-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 28);
@@ -258,8 +258,8 @@ public sealed class PeopleLessonTests(ITestOutputHelper output)
         // The reviews, asked by the villager: session 4's report at the start (due by now); session 2's need at the end, which session 3 reviewed and which is
         // not due again in this run, whose sessions follow one another with no time between them (a learner's days apart would make it due), so it is skipped.
         var review = Assert.Single(done, static d => d.Type == "review");
-        Assert.Equal(("g0-review", "Sí, fui a la panadería", "villager", true), (review.Id, review.Sent, review.Turn!.Npc, review.Turn.Communicated));
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ReviewAnswered && e.Detail == "fui-a-la-panaderia, lesson");
+        Assert.Equal(("g0-review", "Voy a la panadería del pueblo", "villager", true), (review.Id, review.Sent, review.Turn!.Npc, review.Turn.Communicated));
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ReviewAnswered && e.Detail == "voy-a-la-panaderia-del-pueblo, lesson");
         Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "g7-review").Outcome);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();

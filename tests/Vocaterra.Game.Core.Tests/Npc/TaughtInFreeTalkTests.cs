@@ -22,6 +22,9 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
 
     private static readonly string[] Answers = ["confirm", "deny"];
 
+    // The yes-or-no question an NPC waits on: its offer of a lesson's thing, or (Mar, whose class gives his order at its fourth step, Z08) the offer of his order.
+    private static string OfferPrompt(IReadOnlyDictionary<string, string> prompts) => prompts.TryGetValue("offering", out var offering) ? offering : prompts[NpcHostEvents.OrderOfferState];
+
     private static bool Takes(string intent, string? row) =>
         string.Equals(intent, row, StringComparison.Ordinal) || (row == "state_want" && intent == "request_item");
 
@@ -40,7 +43,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             var row = data.Phrases.Find(step.Phrase!)!;
             var yesOrNo = Answers.Contains(row.Intent, StringComparer.Ordinal);
             npcs.Rollback(fresh[npc]); // each row to the NPC as the learner finds it: in its first state, at its open prompt
-            var scene = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: yesOrNo ? data.Npcs.Find(npc)!.Prompts["offering"] : null);
+            var scene = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: yesOrNo ? OfferPrompt(data.Npcs.Find(npc)!.Prompts) : null);
             var turn = npcs.Say(npc, row.Spanish, scene, Now, "hash");
             var answer = turn.Replies.Concat(turn.FollowUp ?? []).ToList(); // a miss of the world (no place here, no coin) is answered after the turn (AnswerMisses)
             phaseB += lesson.Session >= 7 ? 1 : 0;

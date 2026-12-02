@@ -11,9 +11,9 @@
     "phrase.adonde-tienes-que-ir.card": "Mar fue al río y te busca. ¿Adónde tienes que ir? = Mar went to the river and is looking for you. Where do you have to go? · fue = he went · te busca = is looking for you · tienes que ir = you have to go",
     "phrase.adonde-tienes-que-ir.explain": "Tienes que and an infinitive is what you have to do; fue is he went.",
     "phrase.adonde-tienes-que-ir.meaning": "Mar went to the river and is looking for you. Where do you have to go?",
-    "phrase.adonde-vas.card": "¿Adónde vas? = Where are you going? · adónde = where to · vas = you go",
+    "phrase.adonde-vas.card": "Y con las monedas, ¿adónde vas? = And with the coins, where are you going? · adónde = where to · vas = you go",
     "phrase.adonde-vas.explain": "The fisher asks where you are going. Answer with voy a and the place.",
-    "phrase.adonde-vas.meaning": "Where are you going?",
+    "phrase.adonde-vas.meaning": "And with the coins, where are you going?",
     "phrase.ayer-bebi-agua.card": "Ayer bebí agua. = Yesterday I drank water. · bebí = I drank · agua = water",
     "phrase.ayer-bebi-agua.explain": "Say you drank water yesterday. “Bebí” means “I drank”: -í, like comí.",
     "phrase.ayer-bebi-agua.meaning": "Yesterday I drank water.",
@@ -622,6 +622,15 @@
     "phrase.mucho-gusto-said.meaning": "Nice to meet you.",
     "phrase.quiero-comprar-pan-pero-no-tengo-monedas.card": "Quiero comprar pan, pero no tengo monedas. = I want to buy bread, but I don't have coins. · comprar = to buy · pero = but",
     "phrase.quiero-comprar-pan-pero-no-tengo-monedas.explain": "“Comprar” is “to buy”. After “quiero” the next verb stays as it is: quiero comprar. “Pero” joins the two halves.",
-    "phrase.quiero-comprar-pan-pero-no-tengo-monedas.meaning": "I want to buy bread, but I don't have coins."
+    "phrase.quiero-comprar-pan-pero-no-tengo-monedas.meaning": "I want to buy bread, but I don't have coins.",
+    "phrase.necesito-monedas-pero-no-tengo.card": "Necesito monedas, pero no tengo. = I need coins, but I don't have any. · necesito = I need · monedas = coins · pero = but",
+    "phrase.necesito-monedas-pero-no-tengo.explain": "A need and a lack, joined by “pero”: the “no” goes before the verb, as in “no tengo”.",
+    "phrase.necesito-monedas-pero-no-tengo.meaning": "I need coins, but I don't have any.",
+    "phrase.si-quiero-comprar-pan.card": "Sí, quiero comprar pan. = Yes, I want to buy bread. · sí = yes · quiero comprar = I want to buy",
+    "phrase.si-quiero-comprar-pan.explain": "Say yes and what you want: after “quiero” the next verb stays as it is, “quiero comprar”.",
+    "phrase.si-quiero-comprar-pan.meaning": "Yes, I want to buy bread.",
+    "phrase.voy-a-la-panaderia-del-pueblo.card": "Voy a la panadería del pueblo. = I am going to the village bakery. · voy a = I am going to · del pueblo = of the village",
+    "phrase.voy-a-la-panaderia-del-pueblo.explain": "“Voy a” and a place says where you are going; “del pueblo” is “of the village” (de and el join into del).",
+    "phrase.voy-a-la-panaderia-del-pueblo.meaning": "I am going to the village bakery."
   }
 }

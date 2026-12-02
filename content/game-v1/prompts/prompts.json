@@ -334,7 +334,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "places-village",
-    "allowedIntentIds": ["ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
+    "allowedIntentIds": ["state_want", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
     "agentId": "fisher",
     "slotGrammarIds": [],
     "text": "¿Qué buscas?"

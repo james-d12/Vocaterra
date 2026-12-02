@@ -75,8 +75,8 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "fui-a-la-panaderia",
-          "line": "guide.lesson.villager.went_bakery.1"
+          "phrase": "voy-a-la-panaderia-del-pueblo",
+          "line": "guide.lesson.villager.going_bakery.1"
         },
         {
           "phrase": "hola",

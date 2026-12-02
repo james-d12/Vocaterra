@@ -180,6 +180,9 @@
       "canonical": "más despacio por favor",
       "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    },
+    {"answerId": "necesito-monedas-pero-no-tengo", "canonical": "necesito monedas pero no tengo", "aliases": ["yo necesito monedas pero no tengo", "necesito dinero pero no tengo"], "dialects": ["es-MX", "es-CO", "es-AR"]},
+    {"answerId": "si-quiero-comprar-pan", "canonical": "sí quiero comprar pan", "aliases": ["quiero comprar pan", "yo quiero comprar pan"], "dialects": ["es-MX", "es-CO", "es-AR"]},
+    {"answerId": "voy-a-la-panaderia-del-pueblo", "canonical": "voy a la panadería del pueblo", "aliases": ["yo voy a la panadería del pueblo", "voy al pueblo"], "dialects": ["es-MX", "es-CO", "es-AR"]}
   ]
 }

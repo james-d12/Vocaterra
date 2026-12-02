@@ -1081,8 +1081,9 @@ public sealed partial class LessonRunner
 
     // ---- Steps.
 
-    // A step begins: its state is fresh, its sounds are queued and the support state follows.
-    private void Enter(LessonDefinition lesson, State state)
+    // A step begins: its state is fresh, its sounds are queued and the support state follows. `advanced` is true when the learner reached the step from the one before it (not a lesson
+    // starting or taken up again after a pause or a load).
+    private void Enter(LessonDefinition lesson, State state, bool advanced = false)
     {
         var step = lesson.Steps[state.Step];
         state.Asked = null;
@@ -1097,6 +1098,14 @@ public sealed partial class LessonRunner
             }
 
             step = state.Asked = step with { Phrase = chosen.Phrase, Prompt = chosen.Prompt, Line = chosen.Line, Translation = chosen.Translation };
+        }
+
+        if (advanced && step.Type is LessonStepType.Answer or LessonStepType.Repeat && _session.OrderOfStepKnown(lesson.Id, step.Id))
+        {
+            // Z08: the step is where its order is told and asked for (the objective's lessonStep), and the player took the order from its NPC's own offer before this class was open, or has
+            // done it: the NPC does not ask for it again. Skipped, not done: the learner said nothing.
+            Finish(lesson, state, StepOutcome.Skipped, "order known");
+            return;
         }
 
         if (step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered, Detail: { } order } } && _session.OrderDelivered(order))
@@ -1188,7 +1197,7 @@ public sealed partial class LessonRunner
         if (state.Step + 1 < lesson.Steps.Count)
         {
             state.Step++;
-            Enter(lesson, state);
+            Enter(lesson, state, advanced: true);
             return;
         }
 
