@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "evaluation/evaluation-config.json",
+  "description": "The evaluation settings (EvaluationConfig, Vocaterra.Nlp.Evaluation): for each difficulty tier, the correctness penalty of each error tag and the thresholds an utterance is judged by (communicated, correct, pronounced), with the epsilon band around each threshold. The loader requires the three tiers; a tier's numbers are always written here, because the loader reads a missing number as 0.",
+  "type": "object",
+  "required": [
+    "beginner",
+    "intermediate",
+    "advanced"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "beginner": {
+      "$ref": "#/definitions/tier",
+      "description": "The settings for the beginner tier."
+    },
+    "intermediate": {
+      "$ref": "#/definitions/tier",
+      "description": "The settings for the intermediate tier."
+    },
+    "advanced": {
+      "$ref": "#/definitions/tier",
+      "description": "The settings for the advanced tier."
+    }
+  },
+  "definitions": {
+    "tier": {
+      "type": "object",
+      "required": [
+        "errorWeights",
+        "communicatedConfidenceThreshold",
+        "correctnessThreshold",
+        "pronunciationThreshold",
+        "epsilon",
+        "unknownTagWeight"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "errorWeights": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z_]+(\\.[a-z0-9_]+)*$": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "The correctness penalty of each error tag (conj.tense, vocab.wrong, pron.r ...), 0 or more. A pronunciation tag without an entry costs nothing; any other tag without one costs unknownTagWeight."
+        },
+        "communicatedConfidenceThreshold": {
+          "type": "number",
+          "description": "The confidence at which an utterance counts as communicated (the epsilon band is around it)."
+        },
+        "correctnessThreshold": {
+          "type": "number",
+          "description": "The correctness an utterance needs to count as correct (the epsilon band is around it)."
+        },
+        "pronunciationThreshold": {
+          "type": "number",
+          "description": "The pronunciation score an utterance needs to count as pronounced well (the epsilon band is around it)."
+        },
+        "epsilon": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The half-width of the band around each threshold where the verdict is uncertain rather than decided."
+        },
+        "unknownTagWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The correctness penalty of a non-pronunciation tag that has no entry in errorWeights."
+        }
+      }
+    }
+  }
+}

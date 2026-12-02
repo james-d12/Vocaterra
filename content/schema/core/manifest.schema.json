@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "manifest.json",
+  "description": "The bundle manifest (ContentManifest, Vocaterra.Nlp.Content): the schema version, the bundle's identity, the hash of every file and the bundle hash. The loader checks every listed file's hash and the bundle hash, so a bundle is changed by rehashing it (scripts/content.sh hash), never by editing this file by hand. Files are listed in ordinal path order.",
+  "type": "object",
+  "required": ["schemaVersion", "bundleId", "contentVersion", "files", "bundleHash"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "enum": [1], "description": "The manifest schema version the loader reads (1)." },
+    "bundleId": { "type": "string", "minLength": 1, "description": "The bundle's id." },
+    "contentVersion": { "type": "string", "minLength": 1, "description": "The content version of the bundle." },
+    "language": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$", "description": "The BCP-47 tag of the language the bundle teaches (es, de-DE). Absent means Spanish, and keeps the Spanish hash." },
+    "supportLanguage": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$", "description": "The BCP-47 tag of the learner's support language. Recorded and passed through, never interpreted, and not hashed." },
+    "files": { "type": "array", "items": { "$ref": "#/definitions/file" }, "description": "Every file of the bundle except this manifest, in ordinal path order." },
+    "bundleHash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The bundle hash: a SHA-256 over the path and hash of every file (and the language, when it is written)." }
+  },
+  "definitions": {
+    "file": {
+      "type": "object",
+      "required": ["path", "sha256", "bytes"],
+      "additionalProperties": true,
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "description": "The file's path in the bundle, relative, with / separators." },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The SHA-256 of the file's hashed form (text files are hashed after NFC normalization and LF line endings)." },
+        "bytes": { "type": "integer", "minimum": 0, "description": "The size of the hashed form in bytes." }
+      }
+    }
+  }
+}

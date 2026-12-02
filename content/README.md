@@ -9,7 +9,7 @@ Everything the game says, shows and builds its world from, outside the code. The
 | --- | --- | --- |
 | `game-v1/` | The content bundle: the core's files and the game's files, in the target language (Spanish), with ids for everything the learner reads in their own language. Its `manifest.json` pins the sha256 of every file; a save records the bundle's hash. | yes, by its manifest |
 | `locale/` | The learner's support language (L1): `locales.json` and one folder per locale (`en/` only), every string by its id. Outside game-v1's hash, so an edit here touches no save, fixture or golden; game-v1's `supportLanguage` names the default locale. | yes, by its own manifest |
-| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. | no |
+| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. The core's formats are in `schema/core/` (CL04: one schema per format, mapped to editors by glob in `core/mappings.json`; see `schema/README.md`). | no |
 | `grammar/` | The grammar check's strings, its committed LanguageTool cache and its waivers (`docs/game/content.md`). | no |
 | `PHRASES.md` | The phrase sheet's source of truth (D-game-10); `PhraseSheetTests` keeps `game-v1/game/phrases.json` in step with it. | no |
 | `speech-index.json` | What each pre-rendered WAV of `game-v1/speech/<speaker>/` (the word cards in `speech/cards/`) says, and how it was rendered. | no |
