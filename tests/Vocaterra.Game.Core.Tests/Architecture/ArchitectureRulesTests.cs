@@ -50,7 +50,7 @@ public sealed class ArchitectureRulesTests
         ["Save/SettingsFile.cs"] = "the global settings file (Q01): read whole, written through SaveFile into a folder it makes; the front-end gives the path",
         ["Worlds/WorldStore.cs"] = "the saves folder (Q01): one folder per world with its metadata file and its save, listed, made and deleted; the front-end gives the base folder",
         ["Content/LocaleBundle.cs"] = "loads the locale bundle from its folder, beside the game bundle",
-        ["Session/GameBundle.cs"] = "finds the game bundle's folder: the environment variable, then the folders above the program",
+        ["Content/GameContentPaths.cs"] = "finds the game bundle's folder: the environment variable, then the folders above the program (CL01: moved from Session/GameBundle.cs)",
         ["Language/Speech/SpeechEngine.cs"] = "finds the model store and the manifest (environment variables, the cache folder) and checks the model folders exist",
         ["Reporting/BuildCommit.cs"] = "reads the build's commit from the environment (a function the caller can replace in tests)",
         ["Sound/SoundMixer.cs"] = "opens the optional sound log the mixer is asked to write",
