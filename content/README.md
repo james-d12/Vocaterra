@@ -142,6 +142,24 @@ Everything the game says, shows and builds its world from, outside the code. The
    or the loop with `--tier full`) before the milestone ends. The core's tests run on `game-v1` too (R02), so a failing core test is the signal
    that the edit broke something the core relies on.
 
+## Tools
+
+`scripts/content.sh author <command>` runs the authoring CLI (CL05; read-only: it never writes a content file). Run it through
+`scripts/limited.sh` like the other verbs; `author help` prints the usage.
+
+- `check [--watch]`: the core's load and the game's validator, problems as `file: message`. `--watch` runs it again whenever a file under
+  `game-v1/` or `locale/` changes, and leaves on Ctrl+C. It is the quick check while editing; `scripts/content.sh refresh` is still the step
+  that rewrites the manifests.
+- `refs <id>`: where an id is defined (file and JSON path) and every use, grouped by kind of file. Use it before a rename or a removal: it
+  reads the JSON itself, so it also works on a bundle that does not load. An unknown id lists the ids it looks like.
+- `graph <npc> [--format mermaid|text]`: the NPC's agent, its states and transitions, each with what triggers it (an intent or a host event)
+  and the pools it says. Mermaid by default: paste it in a `mermaid` code block and GitHub draws it.
+- `talk <npc> [--script <file>]`: a conversation with the NPC on the game's own `NpcService`, with the seed and the stored time of a host
+  `--transcript` run. Each line typed prints the verdict, the NPC's reply with its English gloss and the state change; `/event <name>` raises
+  a host event (`/event baker.delivered`), `/state` shows the state, `/quit` leaves. `--script` reads the lines from a file.
+- `lesson [<id>]`: a lesson as a script a person can review (each step, its prompt, the accepted answers, the lines spoken, the English text);
+  with no id, the list of lessons.
+
 ## Items (I01)
 
 `game/items.json` holds one row per item the player can hold, and nothing in code lists items: `GameData.Items` (an `IItemCatalogue`) is read once and passed to what needs an item's name, stack limit,
