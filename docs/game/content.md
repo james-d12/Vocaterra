@@ -29,6 +29,12 @@ scripts/content.sh lint content/game-v1 --strict --level a2 --fail-on-level --ho
 scripts/content.sh grammar content/game-v1 --strings content/grammar/game-v1-strings.jsonl --strings-only --offline   # the grammar check from the committed cache, no server
 ```
 
+**Small talk with every NPC (Z06d, 2026-12-02).** Every NPC answers, in every state that answers the weather (the free-talk states),
+`ask_activity`, `ask_name` (Rosa's `meeting` state excepted: she asks the player's name there), `ask_wellbeing` with «Bien, gracias. ¿Y
+tú?», `ask_directions` (`<npc>.point`, with `unknown_place` for a place it does not know) and `ask_repeat` / `ask_slower` (the agent raises
+`guide.repeat` / `guide.repeat_slow`, and the game says the NPC's last line again, slowly for «más despacio»). `SmallTalkTests`
+(`tests/Vocaterra.Game.Core.Tests/Npc/SmallTalkTests.cs`) keeps it so.
+
 **The grammar check (S23, core M30, D10).** The review chain is lint, `cefr-check`, grammar, then the Opus pass (D-game-12). The grammar step
 sends every Spanish string the player hears or says to a LanguageTool server on this machine (never the public API) and reads the answers back
 through a committed cache. It covers the bundle's dialogue, prompts, answer sets and intents, the phrase sheet (the phrases, the accepted variants

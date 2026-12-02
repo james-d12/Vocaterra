@@ -3492,3 +3492,11 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   205 phrases, 100 checks, 13 lessons; `cefr/a1.txt` and the grammar cache take both sides' entries (the cache merged three ways by key);
   the manifests from `scripts/content.sh refresh`; the docs keep both sides (D-game-38 to 40, plan 4.18 and 4.19, `saves.md` for
   version 14, the speech checklist's 1,816 files). Gated: 15,609 passed, 9 skipped; timing 24; no flaky; suite 779 s against 928 s.
+- **Z06d, one small-talk set for every NPC (2026-12-02, the owner's asks of 2026-12-01).** All eight NPCs answer «¿Qué tal?» with
+  «Bien, gracias. ¿Y tú?», and «¿Qué haces?», «¿Cómo te llamas?», «¿Dónde está…?», «otra vez» and «más despacio» in every free-talk
+  state; Luna says «Hay agua en el pueblo.» in lesson 1's controls step and the arrow points at the village well while the camp's water is
+  open (`pointPlace`/`pointWhile`). Gated (merge `a29a37e8`): 15,797 passed, 9 skipped; timing 24; no flaky; suite 780 s against 950 s.
+  Spot-check (CLI): «qué tal» at `inn-meet` → «Bien, gracias. ¿Y tú?»; «dónde está el río» at `stall-offer` → «Mira, está allí.»; «qué
+  haces» at `baker-open`, «cómo te llamas» at `fisher-open` graded right; «me llamo Sam» at `baker-open` is read `ask_name` and answered
+  «Me llamo Luz.» (a core gap the owner keeps until a lesson needs it). Known, not fixed: on Luna's panel the English under her heard line
+  is the step text, not the line's gloss; `scripts/content-loop.sh`'s fast tier tests Release `--no-build` while the loop builds Debug.
