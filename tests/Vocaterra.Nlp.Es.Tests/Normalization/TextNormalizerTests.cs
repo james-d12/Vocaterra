@@ -252,4 +252,34 @@ public class TextNormalizerTests
         Assert.Equal("voy a el río", contraction.Text);
         Assert.Equal([1], contraction.Breaks);
     }
+
+    // M105: the tokens a question mark follows.
+    [Theory]
+    [InlineData("¿Tienes agua? Quiero pan.", "1")]
+    [InlineData("Tengo pan, ¿tienes agua?", "3")]
+    [InlineData("¿Cómo te llamas?", "2")]
+    [InlineData("Quiero pan, ¿y tú?", "3")]
+    [InlineData("Quiero pan.", "")]
+    [InlineData("¿Quieres... agua?", "1")]
+    [InlineData("¿Cuánto cuestan dos espadas?", "3")]
+    public void QuestionsAreTheTokensAQuestionMarkFollows(string input, string expected)
+    {
+        var result = SpanishTextNormalizer.Normalize(input, new NormalizationOptions(CaptureBreaks: true));
+
+        Assert.Equal(expected, string.Join(',', result.Questions ?? []));
+        Assert.Equal(expected.Length == 0, result.Questions is null);
+        Assert.Null(SpanishTextNormalizer.Normalize(input).Questions);
+    }
+
+    [Fact]
+    public void AQuestionMarkSurvivesANumberWordAndAContraction()
+    {
+        var number = SpanishTextNormalizer.Normalize("¿cuánto cuestan treinta y dos?", new NormalizationOptions(CaptureBreaks: true));
+        var contraction = SpanishTextNormalizer.Normalize("¿voy al?", new NormalizationOptions(ExpandContractions: true, CaptureBreaks: true));
+
+        Assert.Equal("cuánto cuestan 32", number.Text);
+        Assert.Equal([2], number.Questions);
+        Assert.Equal("voy a el", contraction.Text);
+        Assert.Equal([2], contraction.Questions);
+    }
 }

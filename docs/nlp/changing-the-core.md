@@ -317,6 +317,8 @@ hash and gated in tests ([ADR 0004](adr/0004-model-pinning-and-gating.md)).
 
 ## Gotchas
 
+- A clause of a line is a finite verb (M103 negation, M105 person). The agreement checker only sees one resolved sentence and no punctuation, so a rule that needs the typed
+  breaks or question marks (`NormalizedText.Breaks`, `.Questions`) lives in an `IAnalysisRules` method that gets them (`NegatedClauses`, `ClausePersonErrors`), not in the checker.
 - The normalizer's `ConvertIndefiniteArticles` defaults to `true` (`una espada` becomes `1 espada`). The pipeline passes `false`; when you
   normalize text for agreement checks, `[ART]` grammar tokens or answer matching, pass `new NormalizationOptions(ConvertIndefiniteArticles: false)`.
 - `System.IO.MatchType` collides with `Vocaterra.Nlp.Core.Stages.MatchType` under implicit usings: add

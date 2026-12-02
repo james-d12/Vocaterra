@@ -249,6 +249,9 @@ public sealed class LinguisticAnalyzer
         var notes = ReadAccentedVerbs(names, ref resolved, ref checkErrors);
         errors.AddRange(checkErrors);
 
+        // M105: the person of each clause of a line with more than one (a second-person verb beside a first-person clause), on the resolved readings.
+        errors.AddRange(_rules.ClausePersonErrors(resolved, text.Breaks ?? [], text.Questions ?? [], errors));
+
         // A slip's error gives way to a check's error of the same tag on the same word (hay un pans: the article's number, pan, not the plural's ending).
         foreach (var slipError in slipErrors)
         {
