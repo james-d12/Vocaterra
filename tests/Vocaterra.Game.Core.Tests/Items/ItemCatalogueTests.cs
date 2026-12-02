@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
@@ -8,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Items;
 /// <summary>The item catalogue (I01): <c>game/items.json</c> read once, checked against the code's <see cref="ItemId"/> members, and asked by id and by name.</summary>
 public sealed class ItemCatalogueTests
 {
-    private static readonly string Shipped = File.ReadAllText(Repo.Path("content", "game-v1", "game", "items.json"));
+    private static readonly string Shipped = File.ReadAllText(Repo.Bundle(GameFiles.Items));
 
     [Fact]
     public void Given_TheShippedBundle_When_TheCatalogueLoads_Then_ItHasTheFiftyRowsInTheFilesOrderAndEveryEnumMember()

@@ -183,9 +183,9 @@ public sealed class DamagePipelineTests
 
     [Fact]
     public void Given_TheShippedFile_When_ItIsCheckedAgainstTheSchema_Then_ItPasses() =>
-        Assert.Empty(Schema().Validate(File.ReadAllText(Repo.Path("content", "game-v1", "game", "damage.json"))));
+        Assert.Empty(Schema().Validate(File.ReadAllText(Repo.Bundle(GameFiles.Damage))));
 
-    private static JsonSchema Schema() => JsonSchema.FromFileAsync(Repo.Path("content", "schema", "damage.schema.json")).GetAwaiter().GetResult();
+    private static JsonSchema Schema() => JsonSchema.FromFileAsync(Repo.Schema("damage.schema.json")).GetAwaiter().GetResult();
 
     [Fact]
     public void Given_ArmourWornInTheSession_When_PlayerDrowns_Then_TheDamageIsExactlyTheDrowningRuleWithNoReduction()

@@ -511,7 +511,7 @@ public sealed class CampLifeTests
     [Fact]
     public void Given_EveryStampOfTheScene_When_TheyAreTurnedToEachSide_Then_TheCellsAreThoseTheScenesOldRotationGave()
     {
-        var layout = SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var layout = SceneLayout.Load(Repo.Bundle(GameFiles.Scene));
         Assert.NotEmpty(layout.Stamps);
 
         foreach (var stamp in layout.Stamps.Values)
@@ -554,7 +554,7 @@ public sealed class CampLifeTests
     [Fact]
     public void Given_TheTentStamp_When_ItIsComparedWithTheCampStamp_Then_TheCampHoldsTheTentsCanvasRowsAsDrawn()
     {
-        var layout = SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var layout = SceneLayout.Load(Repo.Bundle(GameFiles.Scene));
         var tent = layout.Stamps["tent"];
         var camp = layout.Stamps[CampPlan.StampName];
 
@@ -577,7 +577,7 @@ public sealed class CampLifeTests
     [InlineData("\"fire\": [2, 1]", "\"fire\": [2, 2]", "'fire' anchor on an empty cell")]
     public void Given_ABrokenCampStamp_When_TheContentIsValidated_Then_TheProblemNamesTheAnchor(string from, string to, string expected)
     {
-        var text = File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var text = File.ReadAllText(Repo.Bundle(GameFiles.Scene));
         Assert.Contains(from, text, StringComparison.Ordinal);
 
         var problems = GameDataValidator.Validate(TestGame.Data.WithScene(SceneLayout.Parse(text.Replace(from, to, StringComparison.Ordinal)))).Where(static p => p.Contains("'camp'", StringComparison.Ordinal)).ToList();
@@ -588,7 +588,7 @@ public sealed class CampLifeTests
     [Fact]
     public void Given_AnEmptyStamp_When_ItIsParsedWithAnAnchorOutsideTheDrawing_Then_TheLayoutIsRefused()
     {
-        var text = File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var text = File.ReadAllText(Repo.Bundle(GameFiles.Scene));
 
         Assert.Throws<SceneLayoutException>(() => SceneLayout.Parse(text.Replace("\"wake\": [2, 3]", "\"wake\": [2, 30]", StringComparison.Ordinal)));
     }

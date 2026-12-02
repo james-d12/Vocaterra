@@ -153,7 +153,7 @@ public sealed class HostActionTests
     // The bundle's content with the villager's villager.give mapped to another action.
     private static GameData WithVillagerGive(JsonObject action)
     {
-        var root = JsonNode.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "host-events.json")))!;
+        var root = JsonNode.Parse(File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
         root["events"]!.AsArray().First(e => e!["event"]!.GetValue<string>() == "villager.give")!["action"] = action;
         return TestGame.Data.WithHostEvents(HostEventTable.Parse(root.ToJsonString(), TestItems.Catalogue));
     }

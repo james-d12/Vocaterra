@@ -7,7 +7,7 @@ namespace Vocaterra.WorldPreview;
 /// <summary>The command line of the world preview: the commands <c>biomes</c>, <c>heights</c>, <c>slice</c> and <c>maps</c> (biomes and heights of one area), and their options.</summary>
 internal static class Cli
 {
-    private const string Usage = """
+    private static readonly string Usage = $"""
         Vocaterra.WorldPreview: draws the procedural world's climate, height and biome model as PNG pictures. It only reads.
 
         usage: WorldPreview <command> [options]
@@ -29,7 +29,7 @@ internal static class Cli
           --size <n>       the side of the area in blocks (default 4096)
           --scale <n>      blocks per pixel (default 4; the size must be a multiple of it)
           --out <path>     a folder, or a .png file for one picture (default: the current folder; the file is named from the seed, the centre, the size and the scale)
-          --content <dir>  the content bundle (default: content/game-v1 of the checkout)
+          --content <dir>  the content bundle (default: {GameContentPaths.RelativeBundleDirectory} of the checkout)
           --threads <n>    worker threads (default 4)
           --world <free|valley>  free: the procedural world alone (default); valley: the world as the game's streamed mode makes it round the valley (B06): the valley's own ground inside its footprint, the land eased into its edge across the blend margin, the continentalness pulled towards land; maps then show the footprint (red), the margin (orange) and the land-bias radius (yellow)
           --region <layout.json>  (B15) place a town from a layout file on the procedural ground (implies --world valley): its region is built at --region-x --region-z (the block of its first column, rounded down to a chunk; default 0 0) and --region-layer (its first chunk layer; default: the layer that puts its floor under its lowest ground), and the maps carry its outlines too
@@ -252,17 +252,14 @@ internal static class Cli
     {
         foreach (var start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
         {
-            for (var d = new DirectoryInfo(start); d is not null; d = d.Parent)
+            var found = GameContentPaths.FindBundle(start);
+            if (found is not null)
             {
-                var candidate = Path.Combine(d.FullName, "content", "game-v1");
-                if (File.Exists(Path.Combine(candidate, "manifest.json")))
-                {
-                    return candidate;
-                }
+                return found;
             }
         }
 
-        throw new ArgumentException("content/game-v1 was not found; run from the checkout or give --content.");
+        throw new ArgumentException($"{GameContentPaths.RelativeBundleDirectory} was not found; run from the checkout or give --content.");
     }
 
     private static string Prefix(Vocaterra.Game.Core.World.IPlaceInfo? places, Vocaterra.Game.Core.World.Regions.ProceduralReliefRegion? town) =>

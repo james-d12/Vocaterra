@@ -46,12 +46,14 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
 L="$ROOT/scripts/limited.sh"
 LOCK="${XDG_RUNTIME_DIR:-/tmp}/vocaterra-heavy.lock"   # the lock limited.sh holds (keep in step with it)
-GAME=content/game-v1
-STRINGS=content/grammar/game-v1-strings.jsonl
-CACHE=content/grammar/game-v1-cache.json
-WAIVERS=content/grammar/game-v1-waivers.json
+GAME="$CONTENT_BUNDLE_DIR"
+STRINGS="$CONTENT_GRAMMAR_STRINGS_PATH"
+CACHE="$CONTENT_GRAMMAR_CACHE_PATH"
+WAIVERS="$CONTENT_GRAMMAR_WAIVERS_PATH"
 GOLDEN_DATA=tests/Vocaterra.Nlp.Golden.Tests/Data
 GOLDEN_PROJECT=tests/Vocaterra.Nlp.Golden.Tests/Vocaterra.Nlp.Golden.Tests.csproj
 STREAM_TEST=tests/Vocaterra.Nlp.Fuzzing.Tests/FuzzLanguageStreamTests.cs

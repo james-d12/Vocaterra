@@ -27,9 +27,9 @@ public sealed class GameDataTests
     public void TheSceneIsTheBundlesVerifiedFileNotASecondReadFromDisk()
     {
         // The layout is parsed from the bytes the core hashed against the manifest: the same layout as the file on disk, read once.
-        var fromDisk = SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var fromDisk = SceneLayout.Load(Repo.Bundle(GameFiles.Scene));
 
-        Assert.Equal(GameData.HostText(TestGame.Bundle, GameData.ScenePath), File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json")));
+        Assert.Equal(GameData.HostText(TestGame.Bundle, GameData.ScenePath), File.ReadAllText(Repo.Bundle(GameFiles.Scene)));
         Assert.Equal(fromDisk.Sites.Select(static s => s.Name), TestGame.Data.Scene.Sites.Select(static s => s.Name));
         Assert.Equal(fromDisk.Npcs, TestGame.Data.Scene.Npcs);
     }
@@ -47,9 +47,9 @@ public sealed class GameDataTests
     {
         // A missing phrase explanation in the locale and a scene that places another NPC, which the lessons at the villager feel too: every problem is
         // listed, in the files' order.
-        var files = Directory.GetFiles(Repo.Path("content", "locale", "en"), "*.json").Order(StringComparer.Ordinal)
+        var files = Directory.GetFiles(Repo.Locale("en"), "*.json").Order(StringComparer.Ordinal)
             .Select(static f => (Path.GetFileName(f), File.ReadAllText(f).Replace("\"phrase.hola.explain\":", "\"phrase.hola-x.explain\":", StringComparison.Ordinal)));
-        var scene = File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json"))
+        var scene = File.ReadAllText(Repo.Bundle(GameFiles.Scene))
             .Replace("\"name\": \"villager\"", "\"name\": \"miller\"", StringComparison.Ordinal);
         var data = TestGame.Data.WithLocale(LocaleText.Parse("en", "h", files)).WithScene(SceneLayout.Parse(scene));
 

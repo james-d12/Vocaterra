@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Nlp.Content;
@@ -13,8 +14,6 @@ namespace Vocaterra.Game.Core.Items.Crafting;
 /// </summary>
 public sealed class RecipeBook
 {
-    /// <summary>The recipes' path inside the bundle folder.</summary>
-    public const string RelativePath = "game/recipes.json";
 
     private readonly Dictionary<string, int> _indexByOutput;
     private readonly Dictionary<string, int> _repairByOutput;
@@ -38,15 +37,15 @@ public sealed class RecipeBook
     public IReadOnlyList<Recipe> Rules { get; }
 
     /// <summary>
-    /// Builds the book from the bundle's host file <see cref="RelativePath"/>, whose bytes are the ones the load hashed against the manifest.
+    /// Builds the book from the bundle's host file <see cref="GameFiles.Recipes"/>, whose bytes are the ones the load hashed against the manifest.
     /// </summary>
     /// <exception cref="InvalidDataException">The file is missing from the bundle, is malformed, or names something that is not a catalogue noun.</exception>
     public static RecipeBook Load(ContentBundle bundle, NounCatalog nouns)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Recipes, out var bytes))
         {
-            throw new InvalidDataException($"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+            throw new InvalidDataException($"The bundle has no host file {GameFiles.Recipes}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         return Parse(Encoding.UTF8.GetString(bytes.Span), nouns);
@@ -62,7 +61,7 @@ public sealed class RecipeBook
         var root = document.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1)
         {
-            throw new InvalidDataException($"{RelativePath} must have schemaVersion 1.");
+            throw new InvalidDataException($"{GameFiles.Recipes} must have schemaVersion 1.");
         }
 
         var entries = new List<RecipeEntry>();
@@ -71,19 +70,19 @@ public sealed class RecipeBook
         foreach (var element in root.GetProperty("recipes").EnumerateArray())
         {
             var outputLemma = element.GetProperty("output").GetString() ?? throw new InvalidDataException("A recipe has no output.");
-            var output = nouns.ForLemma(outputLemma) ?? throw new InvalidDataException($"{RelativePath}: output '{outputLemma}' is not a catalogue noun.");
-            var outputItem = ItemOf(output, RelativePath);
+            var output = nouns.ForLemma(outputLemma) ?? throw new InvalidDataException($"{GameFiles.Recipes}: output '{outputLemma}' is not a catalogue noun.");
+            var outputItem = ItemOf(output, GameFiles.Recipes);
             if (element.TryGetProperty("makes", out var makes) && makes.ValueKind == JsonValueKind.String)
             {
                 // A noun that covers several items (manzana: the apple and the roast apple) says which one the recipe makes, by the item's key.
                 var made = output.Items.Cast<ItemId?>().FirstOrDefault(i => string.Equals(nouns.Items.Get(i!.Value).Name, makes.GetString(), StringComparison.Ordinal));
-                outputItem = made ?? throw new InvalidDataException($"{RelativePath}: '{outputLemma}' does not name the item '{makes.GetString()}' that its recipe makes.");
+                outputItem = made ?? throw new InvalidDataException($"{GameFiles.Recipes}: '{outputLemma}' does not name the item '{makes.GetString()}' that its recipe makes.");
             }
 
             var repairs = element.TryGetProperty("repairs", out var repairsValue) && repairsValue.ValueKind == JsonValueKind.True;
             if (!(repairs ? seenRepairs : seen).Add(outputLemma))
             {
-                throw new InvalidDataException($"{RelativePath}: '{outputLemma}' has more than one {(repairs ? "repair row" : "recipe")}.");
+                throw new InvalidDataException($"{GameFiles.Recipes}: '{outputLemma}' has more than one {(repairs ? "repair row" : "recipe")}.");
             }
 
             var count = PositiveCount(element.GetProperty("count"), outputLemma);
@@ -91,13 +90,13 @@ public sealed class RecipeBook
             foreach (var part in element.GetProperty("ingredients").EnumerateArray())
             {
                 var lemma = part.GetProperty("item").GetString() ?? throw new InvalidDataException($"A recipe for '{outputLemma}' has an ingredient with no item.");
-                var noun = nouns.ForLemma(lemma) ?? throw new InvalidDataException($"{RelativePath}: ingredient '{lemma}' of '{outputLemma}' is not a catalogue noun.");
-                ingredients.Add(new RecipeIngredient(noun, ItemOf(noun, RelativePath), PositiveCount(part.GetProperty("count"), outputLemma)));
+                var noun = nouns.ForLemma(lemma) ?? throw new InvalidDataException($"{GameFiles.Recipes}: ingredient '{lemma}' of '{outputLemma}' is not a catalogue noun.");
+                ingredients.Add(new RecipeIngredient(noun, ItemOf(noun, GameFiles.Recipes), PositiveCount(part.GetProperty("count"), outputLemma)));
             }
 
             if (ingredients.Count == 0)
             {
-                throw new InvalidDataException($"{RelativePath}: the recipe for '{outputLemma}' has no ingredients.");
+                throw new InvalidDataException($"{GameFiles.Recipes}: the recipe for '{outputLemma}' has no ingredients.");
             }
 
             NounEntry? station = null;
@@ -105,10 +104,10 @@ public sealed class RecipeBook
             if (element.TryGetProperty("station", out var stationValue) && stationValue.ValueKind == JsonValueKind.String)
             {
                 var lemma = stationValue.GetString()!;
-                station = nouns.ForLemma(lemma) ?? throw new InvalidDataException($"{RelativePath}: station '{lemma}' of '{outputLemma}' is not a catalogue noun.");
+                station = nouns.ForLemma(lemma) ?? throw new InvalidDataException($"{GameFiles.Recipes}: station '{lemma}' of '{outputLemma}' is not a catalogue noun.");
                 stationBlock = station.Blocks.Count > 0
                     ? station.Blocks[0]
-                    : throw new InvalidDataException($"{RelativePath}: station '{lemma}' of '{outputLemma}' names no block.");
+                    : throw new InvalidDataException($"{GameFiles.Recipes}: station '{lemma}' of '{outputLemma}' names no block.");
             }
 
             var rule = new Recipe(outputItem, count, ingredients.Select(static i => new Ingredient(i.Item, i.Count)).ToList(), stationBlock, repairs);
@@ -143,7 +142,7 @@ public sealed class RecipeBook
     private static int PositiveCount(JsonElement value, string recipe)
     {
         var count = value.GetInt32();
-        return count > 0 ? count : throw new InvalidDataException($"{RelativePath}: a count in the recipe for '{recipe}' is not positive.");
+        return count > 0 ? count : throw new InvalidDataException($"{GameFiles.Recipes}: a count in the recipe for '{recipe}' is not positive.");
     }
 
     private static ItemId ItemOf(NounEntry noun, string file) =>

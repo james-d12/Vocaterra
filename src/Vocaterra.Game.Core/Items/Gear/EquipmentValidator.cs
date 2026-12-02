@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Stats;
 
 namespace Vocaterra.Game.Core.Items.Gear;
@@ -9,7 +10,7 @@ namespace Vocaterra.Game.Core.Items.Gear;
 /// </summary>
 internal static partial class EquipmentValidator
 {
-    private const string File = EquipmentData.RelativePath;
+    private const string File = GameFiles.Equipment;
 
     /// <summary>The most slots the inventory may have with no bag (a sanity limit).</summary>
     private const int MaxBagSlots = 100;
@@ -99,7 +100,7 @@ internal static partial class EquipmentValidator
         {
             if (StatRules.Find(key)?.Problem(amount) is { } problem) // I05a: each key the code reads has its range
             {
-                problems.Add($"game/items.json: the stat '{key}' of '{item.Name}' is {amount}; {problem}.");
+                problems.Add($"{GameFiles.Items}: the stat '{key}' of '{item.Name}' is {amount}; {problem}.");
             }
         }
 
@@ -107,7 +108,7 @@ internal static partial class EquipmentValidator
         {
             if (item.Stats is { Count: > 0 } || item.Look is not null)
             {
-                problems.Add($"game/items.json: '{item.Name}' has stats or a look but no wear, so it can never be worn.");
+                problems.Add($"{GameFiles.Items}: '{item.Name}' has stats or a look but no wear, so it can never be worn.");
             }
 
             return;
@@ -116,12 +117,12 @@ internal static partial class EquipmentValidator
         var slotGroups = data.Groups.Where(g => g.Slots.Any(s => string.Equals(s.Wear, item.Wear, StringComparison.Ordinal))).ToList();
         if (slotGroups.Count == 0)
         {
-            problems.Add($"game/items.json: '{item.Name}' is worn on '{item.Wear}', and no slot of {File} is for that.");
+            problems.Add($"{GameFiles.Items}: '{item.Name}' is worn on '{item.Wear}', and no slot of {File} is for that.");
         }
         else if (!slotGroups.Exists(g => item.Tags.Any(g.AcceptsTag)))
         {
             var accepted = string.Join(", ", slotGroups.SelectMany(static g => g.Accepts).Distinct(StringComparer.Ordinal));
-            problems.Add($"game/items.json: '{item.Name}' is worn on '{item.Wear}' but carries none of the tags the groups with such a slot accept ({accepted}).");
+            problems.Add($"{GameFiles.Items}: '{item.Name}' is worn on '{item.Wear}' but carries none of the tags the groups with such a slot accept ({accepted}).");
         }
     }
 

@@ -49,8 +49,6 @@ public sealed record TerrainOption(string Id, string Label, string Hint, string 
 /// <param name="Options">The rows, in the order the page shows them.</param>
 public sealed record TerrainOptionData(IReadOnlyList<TerrainOption> Options)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/world-options.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -73,7 +71,7 @@ public sealed record TerrainOptionData(IReadOnlyList<TerrainOption> Options)
     /// <summary>Reads the rows from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static TerrainOptionData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static TerrainOptionData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.WorldOptions));
 
     /// <summary>Builds the rows from the file's text. The shape is checked here; the values are <see cref="TerrainOptionValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/world-options.json</c>.</param>
@@ -87,7 +85,7 @@ public sealed record TerrainOptionData(IReadOnlyList<TerrainOption> Options)
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.WorldOptions} must have schemaVersion {SchemaVersion}.");
             }
 
             var rows = new List<TerrainOption>();
@@ -110,7 +108,7 @@ public sealed record TerrainOptionData(IReadOnlyList<TerrainOption> Options)
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.WorldOptions} is malformed: {ex.Message}", ex);
         }
     }
 

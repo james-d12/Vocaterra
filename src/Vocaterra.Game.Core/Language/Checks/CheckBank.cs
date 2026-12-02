@@ -80,8 +80,6 @@ public sealed record CheckItem(
 /// </remarks>
 public sealed class CheckBank : IReadOnlyList<CheckItem>
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/checks.json";
 
     /// <summary>The file's schema version: 2 since village-plan V07 (an item's <c>lesson</c>, the battery's <c>coreSessions</c>).</summary>
     public const int SchemaVersion = 2;
@@ -134,9 +132,9 @@ public sealed class CheckBank : IReadOnlyList<CheckItem>
     public static CheckBank Load(ContentBundle bundle, LocaleText locale)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Checks, out var bytes))
         {
-            throw new InvalidDataException($"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+            throw new InvalidDataException($"The bundle has no host file {GameFiles.Checks}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         return Parse(Encoding.UTF8.GetString(bytes.Span), locale);

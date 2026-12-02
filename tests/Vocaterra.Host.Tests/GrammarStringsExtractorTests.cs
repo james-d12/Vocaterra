@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Vocaterra.Game.Core.Content;
 
 namespace Vocaterra.Host.Tests;
 
@@ -128,7 +129,7 @@ public sealed class GrammarStringsExtractorTests
         var committed = File.ReadAllText(StringsPath, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
         Assert.True(
             committed == GrammarStringsExtractor.ToJsonl(All),
-            "content/grammar/game-v1-strings.jsonl is out of date: run dotnet run --project src/Vocaterra.Host -- --content content/game-v1 --grammar-strings content/grammar/game-v1-strings.jsonl");
+            $"content/grammar/game-v1-strings.jsonl is out of date: run dotnet run --project src/Vocaterra.Host -- --content {GameContentPaths.RelativeBundleDirectory} --grammar-strings content/grammar/game-v1-strings.jsonl");
     }
 
     [Fact]

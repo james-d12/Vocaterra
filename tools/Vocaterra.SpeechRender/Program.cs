@@ -43,8 +43,8 @@ internal static class Program
     /// <summary>The speed of the <c>.slow</c> file (Más despacio), as a fraction of the speaker's own speed (0.8 of 1.0 for every voice so far).</summary>
     private const float SlowFactor = 0.8f;
 
-    private const string DefaultBundle = "content/game-v1";
-    private const string DefaultIndex = "content/speech-index.json";
+    private const string DefaultBundle = GameContentPaths.RelativeBundleDirectory;
+    private static readonly string DefaultIndex = GameContentPaths.RelativeSpeechIndexPath;
     private const string DefaultChecklist = "docs/game/speech-checklist.md";
     private const string DefaultTrial = "docs/game/voice-trial";
     private const string TrialFileName = "trial.json";
@@ -474,7 +474,7 @@ internal static class Program
         builder.Append("**Provisional voices** (village-plan V06, D-game-22 (d)). The voices below were chosen from the voice trial and their NPCs' lines recorded\n");
         builder.Append($"in them before the owner heard them: hear each in the trial, `{DefaultTrial}/` (its README; the trial is at the model's own level,\n");
         builder.Append("the recordings carry the gain of the table above), then the NPC's rows. A voice the owner rejects is changed in the NPC's file,\n");
-        builder.Append("`content/game-v1/game/npcs/<id>.json` (`voice`: `speaker`, `name`, `speed`, and `gain` for a voice louder or quieter than the Spanish\n");
+        builder.Append($"`{GameContentPaths.RelativeBundleDirectory}/{GameFiles.NpcsFolder}<id>.json` (`voice`: `speaker`, `name`, `speed`, and `gain` for a voice louder or quieter than the Spanish\n");
         builder.Append("three), and `scripts/limited.sh scripts/prerender-speech.sh` renders that NPC's lines again: the speech index records each file's voice, so\n");
         builder.Append("only its files are rendered (`--force` renders every file and is not needed), and their rows lose their marks. The bundle's hash moves, so\n");
         builder.Append("the content loop follows (`content/README.md`, \"The edit loop\"). A voice is listed here while the trial's `trial.json` names its NPC.\n\n");

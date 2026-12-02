@@ -11,6 +11,11 @@ import re
 import sys
 
 base, new = sys.argv[1], sys.argv[2]
+# The content layout (CL01: scripts/lib/content-paths.sh and Vocaterra.Game.Core's GameContentPaths name the same folders): the masked
+# repository folders are the content root, the game's bundle folder and the locale folder.
+CONTENT_ROOT = "content"
+BUNDLE_FOLDER = "game-v1"
+LOCALE_FOLDER = "locale"
 MASKS = [
     (re.compile(r"\d+(\.\d+)?\s?ms\b"), "<ms>"),
     (re.compile(r"\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?"), "<time>"),
@@ -21,7 +26,7 @@ MASKS = [
     (re.compile(r'"(bundle|bundleHash|contentHash|locale_bundle|localeHash)":\s?"[0-9a-f]{12,64}"'), r'"\1": "<hash>"'),
     (re.compile(r"\b(bundle|locale) [0-9a-f]{12}\b"), r"\1 <hash>"),
     (re.compile(r"\b(hash) [0-9a-f]{64}\b"), r"\1 <hash>"),
-    (re.compile(r"(\S{0,150}/)?(content|src|tests|assets)/(game-v1|locale|Vocaterra\.)"), r"<repo>/\2/\3"),
+    (re.compile(r"(\S{0,150}/)?(" + re.escape(CONTENT_ROOT) + r"|src|tests|assets)/(" + re.escape(BUNDLE_FOLDER) + "|" + re.escape(LOCALE_FOLDER) + r"|Vocaterra\.)"), r"<repo>/\2/\3"),
     (re.compile(r"^limited\.sh: .*\n", re.M), ""),
     (re.compile(r"^gl: .*\n", re.M), ""),  # the context facts and the path in force (B17b): an effects run and a GLSL run of the same steps compare equal
 ]

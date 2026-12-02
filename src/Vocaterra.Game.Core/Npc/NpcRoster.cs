@@ -128,10 +128,10 @@ public sealed record SlotReply(string Slot, string Event, IReadOnlyList<string> 
 public sealed class NpcRoster
 {
     /// <summary>The index of the NPC files inside the bundle folder.</summary>
-    public const string IndexPath = "game/npcs.json";
+    public const string IndexPath = GameFiles.Npcs;
 
     /// <summary>The folder of the NPC files inside the bundle folder.</summary>
-    public const string Folder = "game/npcs/";
+    public const string Folder = GameFiles.NpcsFolder;
 
     /// <summary>The schema version of an NPC file.</summary>
     public const int SchemaVersion = 2;

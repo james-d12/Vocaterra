@@ -96,10 +96,10 @@ public sealed record ObjectiveSpec(
 public sealed class ObjectiveBook
 {
     /// <summary>The session file inside the bundle folder.</summary>
-    public const string SessionPath = "game/session.json";
+    public const string SessionPath = GameFiles.Session;
 
     /// <summary>The folder of the objective files inside the bundle folder.</summary>
-    public const string Folder = "game/objectives/";
+    public const string Folder = GameFiles.ObjectivesFolder;
 
     /// <summary>The restore hooks a step may name: <c>lesson-begun</c> (one once a lesson was begun), <c>lodging-given</c> (one once the player has been given lodging, Y07), <c>plot-owned</c> (one once the player owns land, Y11).</summary>
     public static IReadOnlyList<string> RestoreHooks { get; } = ["lesson-begun", "lodging-given", "plot-owned", "camp-placed", "camp-fire-lit"];

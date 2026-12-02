@@ -22,7 +22,7 @@ public sealed record LocaleInfo(string Code, string Name, string Glyphs);
 public sealed class LocaleBundle
 {
     /// <summary>The bundle's folder name, beside the game's bundle (<c>content/locale</c>).</summary>
-    public const string FolderName = "locale";
+    public const string FolderName = GameContentPaths.LocaleFolderName;
 
     /// <summary>The bundle id its manifest carries.</summary>
     public const string BundleId = "locale";
@@ -56,13 +56,7 @@ public sealed class LocaleBundle
 
     /// <summary>The locale bundle's folder beside a game bundle's (<c>content/game-v1</c> gives <c>content/locale</c>).</summary>
     /// <param name="gameBundleDirectory">The game bundle's folder.</param>
-    public static string DirectoryBeside(string gameBundleDirectory)
-    {
-        ArgumentNullException.ThrowIfNull(gameBundleDirectory);
-        var parent = System.IO.Directory.GetParent(Path.GetFullPath(gameBundleDirectory))?.FullName
-            ?? throw new DirectoryNotFoundException($"{gameBundleDirectory} has no parent folder for the locale bundle.");
-        return Path.Combine(parent, FolderName);
-    }
+    public static string DirectoryBeside(string gameBundleDirectory) => GameContentPaths.LocaleDirectory(gameBundleDirectory);
 
     /// <summary>Loads the bundle and checks every file against its manifest.</summary>
     /// <param name="directory">The bundle's folder (<c>content/locale</c>).</param>
@@ -73,7 +67,7 @@ public sealed class LocaleBundle
         ArgumentNullException.ThrowIfNull(directory);
         if (!System.IO.Directory.Exists(directory))
         {
-            throw new DirectoryNotFoundException($"The locale bundle {directory} was not found (it sits beside content/game-v1).");
+            throw new DirectoryNotFoundException($"The locale bundle {directory} was not found (it sits beside {GameContentPaths.RelativeBundleDirectory}).");
         }
 
         var manifestPath = Path.Combine(directory, "manifest.json");
