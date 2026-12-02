@@ -5,7 +5,7 @@
   "npc": "villager",
   "level": "a2",
   "autoStart": false,
-  "after": "como-es",
+  "after": "ayer-y-manana",
   "session": 8,
   "verbs": [
     {

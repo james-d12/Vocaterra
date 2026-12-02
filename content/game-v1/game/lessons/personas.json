@@ -5,8 +5,8 @@
   "npc": "villager",
   "level": "a1",
   "autoStart": false,
-  "after": "tengo-y-necesito",
-  "session": 2,
+  "after": "gente-del-pueblo",
+  "session": 6,
   "verbs": [
     {
       "lemma": "querer",

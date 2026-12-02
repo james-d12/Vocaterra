@@ -31,6 +31,9 @@ public sealed class PlotPurchaseTests
     {
         var session = TestGame.NewSessionWithShippedLessons(LandTestScene.Seed, CreditRules.FullTyped);
         SessionSkip.Apply(session, 2);
+        Stage.CountBookBefore(session, "personas"); // Z07: the villager's first class is Personas, after Gente del pueblo; the chain before it is counted done
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, Mayor);
         if (coins > 0)
         {
@@ -104,11 +107,9 @@ public sealed class PlotPurchaseTests
     public void Given_ADayTwoClassAtTheMayor_When_HeOffersTheStakeAndTheLearnerAnswers_Then_TheClassIsOfferedInTheSameTalkAfterwards()
     {
         var session = TestGame.NewSessionWithShippedLessons(LandTestScene.Seed);
-        session.Lessons.CountAsCompleted("first-words", 1);
-        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
-        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, Mayor);
 
         var opening = session.OpenTalk(Mayor);

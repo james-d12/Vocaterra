@@ -616,6 +616,12 @@
     "phrase.tienes-agua-said.meaning": "Do you have water?",
     "phrase.hay-agua.card": "No, no tengo agua. Hay agua en el pueblo. = No, I don't have water. There is water in the village. · hay = there is",
     "phrase.hay-agua.explain": "“Hay” means “there is”: there is water in the village.",
-    "phrase.hay-agua.meaning": "No, I don't have water. There is water in the village."
+    "phrase.hay-agua.meaning": "No, I don't have water. There is water in the village.",
+    "phrase.mucho-gusto-said.card": "Mucho gusto. = Nice to meet you. · mucho = much · gusto = pleasure",
+    "phrase.mucho-gusto-said.explain": "“Mucho gusto” is what you say when you meet someone: literally “much pleasure”.",
+    "phrase.mucho-gusto-said.meaning": "Nice to meet you.",
+    "phrase.quiero-comprar-pan-pero-no-tengo-monedas.card": "Quiero comprar pan, pero no tengo monedas. = I want to buy bread, but I don't have coins. · comprar = to buy · pero = but",
+    "phrase.quiero-comprar-pan-pero-no-tengo-monedas.explain": "“Comprar” is “to buy”. After “quiero” the next verb stays as it is: quiero comprar. “Pero” joins the two halves.",
+    "phrase.quiero-comprar-pan-pero-no-tengo-monedas.meaning": "I want to buy bread, but I don't have coins."
   }
 }

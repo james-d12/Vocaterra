@@ -70,33 +70,32 @@ public sealed class CheckPlanTests
         Assert.Equal(Bank.Count, plan.Count);
     }
 
-    // The pilot's battery (docs/game/playtest.md, sections 3, 4 and 8): these 36 items in this order (31 until Z03, 32 after it), the pre- and post-check in the first play session, the recall
+    // The pilot's battery (docs/game/playtest.md, sections 3, 4 and 8): these 32 items in this order (31 until Z03, 36 after Z04; Z07 moved Personas and Ayer y mañana out of sessions 1 to 3 and put the stall's class in), the pre- and post-check in the first play session, the recall
     // in the second.
     private static readonly string[] PilotBattery =
     [
         "hear.que-necesitas", "hear.quieres-pan", "hear.pedir-agua", "hear.no-gracias", "hear.donde-esta-el-rio",
-        "hear.necesitas-madera", "hear.me-llamo", "hear.mucho-gusto", "hear.que-quieren-ustedes",
+        "hear.necesitas-madera", "hear.me-llamo", "hear.mucho-gusto",
         "say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
         "hear.es-madera", "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said",
         "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera", "hear.hay-agua",
-        "say.ella-quiere-fruta", "say.necesitamos-agua", "hear.que-vas-a-comer", "hear.que-comiste-ayer",
-        "say.voy-a-comer-pan", "say.ayer-comi-fruta",
+        "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
     ];
 
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
-    public void ThePilotsSessionsAskTheWholeBatteryOfThirtySix(int playSession)
+    public void ThePilotsSessionsAskTheWholeBatteryOfThirtyTwo(int playSession)
     {
         // village-plan V07: a battery asks the items of the lessons its play session has unlocked, and the lessons of the first three sessions are the pilot's,
-        // asked from the first session on (coreSessions). So the pilot's batteries are the 36 items, in the same order (the bank's), as the bundle holds them.
+        // asked from the first session on (coreSessions). So the pilot's batteries are the 32 items, in the same order (the bank's), as the bundle holds them.
         var data = RouteScene.DataOf(TestGame.Bundle);
         Assert.Equal(PilotBattery, data.Checks.AskedIn(playSession, data.Lessons).Select(static i => i.Id));
         foreach (var kind in new[] { CheckKind.Pre, CheckKind.Post, CheckKind.Recall })
         {
             var plan = CheckPlan.For(data.Checks, data.Lessons, playSession, kind, TestGame.Seed);
-            Assert.Equal(36, plan.Count);
+            Assert.Equal(32, plan.Count);
             Assert.Equal(Describe(CheckPlan.For(Bank.Where(static i => PilotBattery.Contains(i.Id)).ToList(), kind, TestGame.Seed)), Describe(plan)); // the bank as it was before V10
         }
     }

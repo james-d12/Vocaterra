@@ -96,6 +96,7 @@ public sealed class NextSessionTests
         TeleportToFire(session);
         Sleep(session);
         session.SetNeed(NeedMeter.Sleep, 40);
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
         session.OpenTalk("villager");
         Assert.True(session.Lessons.Start("personas")); // a class taken, then left with Esc: paused
         session.EndTalk();

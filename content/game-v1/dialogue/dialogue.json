@@ -346,6 +346,12 @@
         { "lineId": "not_understood.2", "text": "Perdón, ¿qué dices?" }
       ]
     },
+    "shop_name": {
+      "poolId": "shop_name",
+      "variants": [
+        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
+      ]
+    },
     "shop_need": {
       "poolId": "shop_need",
       "variants": [
@@ -784,6 +790,60 @@
       "poolId": "guide.lesson.villager.go",
       "variants": [
         { "lineId": "guide.lesson.villager.go.1", "text": "Vamos a la tienda." }
+      ]
+    },
+    "guide.lesson.shop.how": {
+      "poolId": "guide.lesson.shop.how",
+      "variants": [
+        { "lineId": "guide.lesson.shop.how.1", "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.shop.name": {
+      "poolId": "guide.lesson.shop.name",
+      "variants": [
+        { "lineId": "guide.lesson.shop.name.1", "text": "Me llamo Pablo. ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.shop.nice": {
+      "poolId": "guide.lesson.shop.nice",
+      "variants": [
+        { "lineId": "guide.lesson.shop.nice.1", "text": "Mucho gusto." }
+      ]
+    },
+    "guide.lesson.shop.have": {
+      "poolId": "guide.lesson.shop.have",
+      "variants": [
+        { "lineId": "guide.lesson.shop.have.1", "text": "Tengo agua y pan." }
+      ]
+    },
+    "guide.lesson.shop.water": {
+      "poolId": "guide.lesson.shop.water",
+      "variants": [
+        { "lineId": "guide.lesson.shop.water.1", "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.lesson.shop.buy": {
+      "poolId": "guide.lesson.shop.buy",
+      "variants": [
+        { "lineId": "guide.lesson.shop.buy.1", "text": "¿Quieres comprar pan?" }
+      ]
+    },
+    "guide.lesson.shop.gift": {
+      "poolId": "guide.lesson.shop.gift",
+      "variants": [
+        { "lineId": "guide.lesson.shop.gift.1", "text": "No hay problema. Hoy el pan es para ti." }
+      ]
+    },
+    "guide.lesson.shop.got": {
+      "poolId": "guide.lesson.shop.got",
+      "variants": [
+        { "lineId": "guide.lesson.shop.got.1", "text": "Ahora tienes pan." }
+      ]
+    },
+    "guide.lesson.shop.more": {
+      "poolId": "guide.lesson.shop.more",
+      "variants": [
+        { "lineId": "guide.lesson.shop.more.1", "text": "¿Algo más?" }
       ]
     },
     "guide.lesson.shop.need": {
@@ -1859,6 +1919,12 @@
         { "lineId": "guide.lesson.baker.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
       ]
     },
+    "guide.lesson.shop.offer": {
+      "poolId": "guide.lesson.shop.offer",
+      "variants": [
+        { "lineId": "guide.lesson.shop.offer.1", "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
     "guide.lesson.farmer.offer": {
       "poolId": "guide.lesson.farmer.offer",
       "variants": [
@@ -2870,12 +2936,6 @@
       "poolId": "shop_job",
       "variants": [
         { "lineId": "shop_job.1", "text": "Vendo cosas en la tienda." }
-      ]
-    },
-    "shop_name": {
-      "poolId": "shop_name",
-      "variants": [
-        { "lineId": "shop_name.1", "text": "Me llamo Pablo." }
       ]
     },
     "shop_point": {

@@ -52,7 +52,8 @@ public sealed class PhraseSheetLookupTests
                 "que-tienes-para-mi", "aqui-tienes-tres-frutas", "aqui-tienes-cinco-bloques", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-el-agua", "quiero-una-habitacion", "hay-una-habitacion", "quiero-un-terreno", "cuanto-cuesta-el-terreno",
                 "me-llamo-player", "bien-gracias", "hola-me-llamo-player", "mucho-gusto", "muy-bien-gracias", "hasta-luego",
                 "es-madera-said", "es-agua", "es-una-fruta", "si-quiero-agua", "si-quiero-madera-por-favor", "quiero-agua-por-favor", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", "tengo-madera-pero-no-agua",
-                "necesito-agua-pero-no-tengo", "tienes-agua-said", "hay-agua"],
+                "necesito-agua-pero-no-tengo", "tienes-agua-said", "hay-agua",
+                "mucho-gusto-said", "quiero-comprar-pan-pero-no-tengo-monedas"],
             sheet.Rows.Select(static r => r.Id));
         Assert.Equal("Quiero agua, por favor.", sheet.Find("pedir-agua")!.CardPhrase);
         Assert.Equal("¿Dónde está el río?", sheet.Find("donde-esta-el-rio")!.CardPhrase);

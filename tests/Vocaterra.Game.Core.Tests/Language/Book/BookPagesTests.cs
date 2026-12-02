@@ -368,9 +368,7 @@ public sealed class BookPagesTests
         Assert.Equal(BookMark.Wait, title.Mark);
         Assert.Equal("meet Mar first", LessonLines(session, "el-pueblo").Why.Aside);
 
-        session.Lessons.CountAsCompleted("first-words", 1);
-        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
-        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
         _ = session.OpenTalk("villager");
         _ = session.OpenTalk("fisher");
         (title, why) = LessonLines(session, "personas");
@@ -378,7 +376,7 @@ public sealed class BookPagesTests
         Assert.Equal(BookTone.Seen, title.Tone);
         Assert.Equal("personas", title.Practise); // the "Ask for a class" button
         Assert.True(title.Ask);
-        Assert.Equal("after “Ayer y mañana”", LessonLines(session, "el-pueblo").Why.Aside);
+        Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer-y-manana").Why.Aside); // Z07: the old lesson waits in the book after ¿Cómo es?
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
     }
 
@@ -414,7 +412,7 @@ public sealed class BookPagesTests
         var (title, _) = LessonLines(session, "personas");
         Assert.StartsWith("in progress: ", title.Aside, StringComparison.Ordinal);
         Assert.Equal(BookMark.Half, title.Mark); // under way: no wait text
-        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 3, "villager"), session.Lessons.WaitOf("ayer-y-manana"));
+        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 7, "villager"), session.Lessons.WaitOf("ayer-y-manana")); // Z07: the old lesson waits in the book after ¿Cómo es?, session 7
     }
 
     [Fact]

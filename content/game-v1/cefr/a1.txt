@@ -475,3 +475,5 @@ portón
 trampilla
 # tabla: the plank, crafted four from one madera (K15), provisional until the language review (D-game-12); in neither of the core's lists.
 tabla
+# pablo: the shopkeeper's name, said in his own line «Me llamo Pablo.» when he meets the player (Z07, lesson 4); a first name, in neither of the core's lists.
+pablo

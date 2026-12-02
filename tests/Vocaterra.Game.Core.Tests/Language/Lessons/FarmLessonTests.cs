@@ -30,6 +30,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
     {
         var session = PeopleLessonTests.AtStep("(after the last step)"); // no step has this id: Gente del pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("gente-del-pueblo"));
+        session.Lessons.CountAsCompleted("personas", 6); // «¿Cómo es?» comes after «Personas» since Z07, which follows «Gente del pueblo»: counted done, not played
         session.EndTalk();
         session.Day = 7;
         session.Sitting = 7;
@@ -94,7 +95,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("farmer", 7, false, "gente-del-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("farmer", 7, false, "personas", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 7", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("field", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the farmer at the field
         Assert.Contains("León", lesson.Objective, StringComparison.Ordinal);

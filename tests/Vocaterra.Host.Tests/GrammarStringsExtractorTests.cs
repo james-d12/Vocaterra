@@ -53,6 +53,8 @@ public sealed class GrammarStringsExtractorTests
         ["tengo-madera-pero-no-agua"] = ["conj.person"],
         ["necesito-agua-pero-no-tengo"] = ["conj.person"],
         ["tienes-agua-said"] = ["conj.person"],
+        ["mucho-gusto-said"] = ["gender.agree"], // Z07: lesson 4
+        ["quiero-comprar-pan-pero-no-tengo-monedas"] = ["conj.person"],
         ["quiero-madera"] = ["conj.person"],
         ["tengo-fruta"] = ["conj.irregular"],
         ["necesito-agua"] = ["conj.person"],

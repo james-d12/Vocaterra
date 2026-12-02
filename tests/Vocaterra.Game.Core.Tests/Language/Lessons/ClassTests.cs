@@ -17,11 +17,9 @@ public sealed class ClassTests
     {
         var session = TestGame.NewSessionWithShippedLessons();
         _ = session.Simulation.GrantItems(Vocaterra.Game.Core.Items.ItemId.Stake, 1);
-        session.Lessons.CountAsCompleted("first-words", 1);
-        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
-        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
         return session;
     }
@@ -61,11 +59,12 @@ public sealed class ClassTests
         var session = Vocaterra.Game.Core.Tests.Save.SleepTests.EndedFirstSession();
         SaveGame.Sleep(session, SaveGame.Capture(session));
         _ = session.Simulation.GrantItems(Vocaterra.Game.Core.Items.ItemId.Stake, 1); // Y11: with no stake the mayor offers it first, then the class (PlotPurchaseTests)
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "shopkeeper");
 
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("shopkeeper");
 
-        Assert.Equal("personas", session.Lessons.OfferStandingAt("villager"));
+        Assert.Equal("en-la-tienda", session.Lessons.OfferStandingAt("shopkeeper")); // Z07: the villager's first class is no longer open on day 2; the stall's is
+        Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "guide.lesson.shop.offer.1" && c.Npc == "shopkeeper"); // his offer is in his own voice (his poolPrefix is shop)
         var turn = session.Say("No, gracias.");
         Assert.True(turn.LessonHandled);
         Assert.Null(session.Lessons.Active);

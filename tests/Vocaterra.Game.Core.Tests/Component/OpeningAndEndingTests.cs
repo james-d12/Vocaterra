@@ -95,13 +95,9 @@ public sealed class OpeningAndEndingTests
     public void ADoStepOfTheLessonPutsItsShortLineInTheObjectiveAreaWhileItWaits()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        foreach (var done in new[] { "first-words", "first-class", "tengo-y-necesito" }) // Luna's classes have no do step since Z04: the walk to the stall of «Personas» is the one
-        {
-            session.Lessons.CountAsCompleted(done, 1);
-        }
-
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // Luna's classes have no do step since Z04: the walk to the stall of «Personas» is the one (the chain before it counted done, Z07)
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         while (session.Lessons.Current is { Id: not "p2-walk" })

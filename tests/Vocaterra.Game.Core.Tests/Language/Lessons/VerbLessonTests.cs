@@ -31,13 +31,9 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionTwoAtVillager()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        foreach (var done in new[] { "first-words", "first-class", "tengo-y-necesito" }) // «Personas» comes after Luna's second class (Z04)
-        {
-            session.Lessons.CountAsCompleted(done, 1);
-        }
-
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
+        session.Day = 6;
+        session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         return session;
@@ -140,7 +136,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var personas = Book.Find("personas")!;
 
-        Assert.Equal(("villager", 2, false), (personas.Npc, personas.Session, personas.AutoStart));
+        Assert.Equal(("villager", 6, false), (personas.Npc, personas.Session, personas.AutoStart)); // Z07: Personas shares session 6 with Gente del pueblo, which it follows
         Assert.Contains("Personas", personas.Objective, StringComparison.Ordinal); // the objective names it
         Assert.Equal(["villager", "shopkeeper"], personas.Steps.Select(personas.NpcOf).Distinct());
         Assert.Equal(["quiero-madera", "ella-quiere-fruta", "necesitamos-agua", "necesito-pan", "tengo-botella", "queremos-pan"], personas.TaughtPhrases); // the first is the reminder of session 1
@@ -204,7 +200,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("personas"));
-        Assert.Equal(2, session.Lessons.Record.Single(static r => r.LessonId == "personas").CompletedSession);
+        Assert.Equal(6, session.Lessons.Record.Single(static r => r.LessonId == "personas").CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
         var turns = done.Where(static d => d.Turn is not null).ToList();
         Assert.Equal(["Quiero madera", "Ella quiere fruta", "Necesitamos agua", "Necesito pan", "Tengo una botella", "Queremos pan"], turns.Select(static d => d.Sent));
@@ -217,7 +213,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
         Assert.Equal(["villager", "villager", "villager", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
-        Assert.Equal("ayer-y-manana", session.Lessons.OfferFor("villager")?.LessonId); // personas is done: the villager's next class of the series is on offer (L01)
+        Assert.Null(session.Lessons.OfferFor("villager")); // personas is done: the villager's next class, the old Ayer y mañana, waits for ¿Cómo es? since Z07 (L01)
     }
 
     [Fact]
@@ -284,7 +280,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void AClassIsOpenOnceItsTeacherIsMetWhateverTheDay()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
         Stage.TeleportToNpc(session, "villager");
 
         Assert.Equal(1, session.Day);
@@ -303,9 +299,9 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     public void TheObjectiveNeverNamesAClassAndTheBeaconDoesNotPointAtItsTeacher()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
-        session.Day = 2;
-        session.Sitting = 2;
+        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
+        session.Day = 6;
+        session.Sitting = 6;
         _ = session.OpenTalk("villager");
         session.EndTalk();
         session.BeginPlaySession();
@@ -332,9 +328,9 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Assert.Equal(SaveGame.CurrentVersion, document.Version);
         Assert.Equal(2, document.Session);
         Assert.Equal(2, loaded.Day);
-        Assert.False(loaded.Lessons.IsUnlocked(loaded.Lessons.Book.Find("personas")!)); // the villager is not met yet: the day opens nothing
-        _ = loaded.OpenTalk("villager");
-        Assert.Equal("personas", loaded.Lessons.OfferFor("villager")!.LessonId); // the first class of the series
+        Assert.False(loaded.Lessons.IsUnlocked(loaded.Lessons.Book.Find("en-la-tienda")!)); // Pablo is not met yet: the day opens nothing
+        _ = loaded.OpenTalk("shopkeeper");
+        Assert.Equal("en-la-tienda", loaded.Lessons.OfferFor("shopkeeper")!.LessonId); // the first class of the series after Luna's (Z07)
         Assert.Equal(LessonStatus.Completed, loaded.Lessons.StatusOf("first-class"));
     }
 
@@ -514,7 +510,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session));
+        Assert.Equal([1, 1, 1, 2, 4, 5, 6, 6, 7, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session)); // Z07: the book's order; session 3 is empty until the renumbering (Z14)
     }
 
     [Fact]

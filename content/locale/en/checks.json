@@ -232,6 +232,9 @@
     "check.say.es-madera-said.situation": "A guide holds up a log and asks what it is. Say what it is.",
     "check.say.no-tengo-agua.situation": "A guide asks if you have water. You don't. Say so.",
     "check.say.necesito-agua.situation": "A guide asks what you need. You need water. Say so.",
+    "check.say.mucho-gusto-said.situation": "A shopkeeper tells you his name and says he is glad to meet you. Say it back.",
+    "check.say.necesito-pan.situation": "A shopkeeper asks what you need. You need bread. Say so.",
+    "check.say.quiero-comprar-pan-pero-no-tengo-monedas.situation": "The shopkeeper asks if you want to buy bread. You do, but you have no coins. Say both.",
     "check.say.mas-despacio.situation": "A guide speaks too fast. Ask her to say it more slowly.",
     "check.say.si-tengo-madera.situation": "A guide asks if you have wood. You do. Say yes, and say that you have it."
   }

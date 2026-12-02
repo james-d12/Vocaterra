@@ -210,6 +210,16 @@
     "text": "¿Qué necesitas?"
   },
   {
+    "promptId": "lesson-price",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-price",
+    "allowedIntentIds": ["ask_price", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "shopkeeper",
+    "slotGrammarIds": [],
+    "text": "Tengo agua y pan."
+  },
+  {
     "promptId": "lesson-she",
     "mode": "Constrained",
     "difficulty": "Beginner",

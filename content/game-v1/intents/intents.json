@@ -26,7 +26,7 @@
         {"text": "mucho gusto", "errors": [], "prompt": "villager-open"},
         {"text": "encantado", "errors": [], "prompt": "villager-open"},
         {"text": "encantada", "errors": [], "prompt": "villager-open"},
-        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"},
+        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"}, {"text": "mucho gusto, Pablo", "errors": [], "prompt": "villager-open"},
         {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"}
       ]
     },
@@ -175,15 +175,17 @@
       "slotGrammars": [
         "[VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
         "[VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
-        "[VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
-        "[VERB:necesitar] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
-        "[VERB:poder] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
+        "[VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "[VERB:necesitar] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "[VERB:poder] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
         "me [VERB:dar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
         "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor"
       ],
       "lint": {"allowOverlap": ["ask_help"]},
       "examples": [
         {"text": "quiero comprar pan", "errors": [], "prompt": "stall-need"},
+        {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "stall-need"},
+        {"text": "necesito comprar pan pero no tengo monedas", "errors": [], "prompt": "stall-need"},
         {"text": "necesito comprar pan", "errors": [], "prompt": "stall-need"},
         {"text": "puedo comprar pan", "errors": [], "prompt": "stall-need"},
         {"text": "quiero comprar dos panes, por favor", "errors": [], "prompt": "baker-open"},
@@ -469,7 +471,8 @@
       "requiredSlots": ["item"],
       "slotGrammars": [
         "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
-        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
+        "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
+        "[PRON]? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -531,7 +534,10 @@
         {"text": "yo quieres madera, por favor", "errors": ["conj.person"], "prompt": "lesson-want"},
         {"text": "necesito agua, pero no tengo agua", "errors": [], "prompt": "lesson-need"},
         {"text": "necesito agua, pero no tengo", "errors": [], "prompt": "lesson-need"},
-        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"}
+        {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"},
+        {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres comprar pan, pero no tengo monedas", "errors": ["conj.person"], "prompt": "lesson-want"}
       ]
     },
     {

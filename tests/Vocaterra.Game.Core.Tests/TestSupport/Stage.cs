@@ -23,6 +23,22 @@ internal static class Stage
         }
     }
 
+    /// <summary>
+    /// Counts as done, in their own sessions, every lesson the book lists before this one (Z07: the village lessons now come in the book's order, so a lesson is open once the whole chain before it is done), without playing them.
+    /// </summary>
+    /// <param name="session">The session.</param>
+    /// <param name="lessonId">The lesson whose predecessors are counted.</param>
+    public static void CountBookBefore(VoxelSession session, string lessonId)
+    {
+        foreach (var lesson in session.Lessons.Book.Lessons.TakeWhile(l => !string.Equals(l.Id, lessonId, StringComparison.Ordinal)))
+        {
+            if (!session.Lessons.IsDone(lesson.Id))
+            {
+                session.Lessons.CountAsCompleted(lesson.Id, lesson.Session);
+            }
+        }
+    }
+
     /// <summary>The cell the scripted run would stop at to talk to the NPC (about two blocks away, with a clear line to it), from where the player is now.</summary>
     public static BlockPos StandOffOf(VoxelSession session, string npc) =>
         NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc(npc).Feet, session.Simulation.Player.FeetBlock)
