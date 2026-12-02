@@ -1571,3 +1571,11 @@ this file. What is still open is collected in [open-items](../open-items.md).
   correct line, «tengo pan, ¿tienes agua?», «bien, gracias, ¿y tú?», «buenos días, ¿cómo está usted?» clean. Known: spoken lines carry no
   `?`, so a spoken «tienes agua y quiero pan» is flagged; 3sg and vosotros are not checked. Seen, already so before: «hola, me llamo Ana,
   ¿y tú?» is `unknown` at `villager-open` (the kept gap «hola me llamo»).
+- **M107, the core stops flagging correct Spanish; the fuzz suite passes again (2026-12-02).** CI on PR #89 failed 6 fuzz tests after
+  M105 and M106 (the merge gate leaves the fuzz suite to CI). M105's clause-person error is removed: no rule on the line alone tells a
+  slip from an unstated «tú» («no necesito comprar … pero no tienes cantidad», «les cargo un bailarín y nos archivas unas penas»); only
+  pronoun subjects («yo quieres») are checked, and the game's lesson step judges the person (game Z07c). `NormalizedText.Questions` and
+  `TokenizedWord.EndsQuestion` stay. The decision fuzz's reference model now knows `negated` (the machine was right); the pipeline fuzz's
+  by-hand composition now passes `InherentNegation` (the pipeline was right: «no sabe por favor» reads `dont_know`, which carries its own
+  negation). Gated (merge `4dcd740b`): 16,278 passed, 9 skipped; timing 24; no flaky; the agent's fuzz run 143 passed in 2 m 30 s. Core
+  briefs now run the fuzz suite before reporting (`docs/process/milestone-briefs.md`).
