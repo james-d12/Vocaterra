@@ -196,7 +196,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         // The lexicon has every one; compré and quiero belong to earlier lessons.
         var morphology = TestGame.Bundle.SpanishMorphology();
         Assert.Equal(
-            ["vendo", "puedo", "pago", "voy a vender", "venderé", "venderás"],
+            ["vendo", "pago", "voy a vender", "venderé", "venderás"],
             lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture)));
     }
 

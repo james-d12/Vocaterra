@@ -279,12 +279,11 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         Assert.Equal(7, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews, asked by León: session 1's hello at the start (Z09: it was session 5's report «Compré dos panes» before lesson 6 was re-cut) and, at the end, a thanks or a goodbye of session 1, both due by now.
+        // The reviews, asked by León: since Z09 the first one (c0-review) has only «Hola» left to ask (it was session 5's report «Compré dos panes» before lesson 6 was re-cut), and the run
+        // of the earlier lessons in these tests never said «Hola», so nothing is due there and the step is skipped; at the end a thanks of lesson 6 (said there) or a goodbye is due.
         var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal(("c0-review", "Hola", "farmer", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
-        Assert.Equal("c7-review", reviews[1].Id);
-        Assert.Contains(reviews[1].Sent, new[] { "Gracias", "Adiós" });
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ReviewAnswered && e.Detail == "hola, lesson");
+        Assert.Equal("c7-review", reviews.Single().Id);
+        Assert.Contains(reviews[0].Sent, new[] { "Gracias", "Adiós" });
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(

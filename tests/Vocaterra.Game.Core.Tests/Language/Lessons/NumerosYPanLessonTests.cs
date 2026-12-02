@@ -345,6 +345,20 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     }
 
     [Theory]
+    [InlineData("no puedo buscar madera")]
+    [InlineData("no, no puedo buscar madera")]
+    public void SayingYouCannotLookForWoodAtTheHelpStepIsAMissWithItsNegationRetry(string said)
+    {
+        var session = AtStep("b6-help");
+
+        var turn = session.Say(said);
+
+        Assert.True(turn.Negated);
+        Assert.Equal("b6-help", session.Lessons.Current!.Id); // not credited: the step is «sí, puedo»
+        Assert.Equal("She asks if you can look for wood: if you can, say yes. Sí, puedo buscar madera.", session.Lessons.View!.Hint);
+    }
+
+    [Theory]
     [InlineData("b2-want", "quieres pan por favor", "quiero means I want")]
     [InlineData("b4-two", "quieres dos panes por favor", "quiero means I want")]
     [InlineData("b5-coins", "no tienes cuatro monedas", "tengo means I have")]

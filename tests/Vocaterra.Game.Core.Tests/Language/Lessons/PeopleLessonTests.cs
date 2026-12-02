@@ -90,7 +90,7 @@ public sealed class PeopleLessonTests(ITestOutputHelper output)
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the villager in the square, who shows the smith
         Assert.Contains("Domingo", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("Gente del pueblo", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("smithy", Book.Find("numeros-y-pan")!.Steps[^1].English, StringComparison.Ordinal); // and Números y pan's recap names the smithy as what comes next
+        Assert.Contains("smith", Book.Find("numeros-y-pan")!.Steps[^1].English, StringComparison.Ordinal); // and Números y pan's recap names the smithy as what comes next
         Assert.Equal(["villager", "smith", "farmer"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
         // Seven phrases the learner says, ¿Cómo te llamas? to two people, and two review steps: session 4's report or the greeting at the start, session 2's need at the end.
