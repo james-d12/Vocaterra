@@ -12444,28 +12444,6 @@
       "Sha256": "172afb8915027712f73c639883fe76aac3d9643682951c2ae0e31e477fcc1bdb",
       "Bytes": 63644
     },
-    "speech/guide/phrase.no-tengo-monedas.slow.wav": {
-      "Text": "No tengo monedas.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "2ec185b36cb7103ab1d900fb95470388eca731fc1afffc4d9240a4d77ca13c77",
-      "Bytes": 80922
-    },
-    "speech/guide/phrase.no-tengo-monedas.wav": {
-      "Text": "No tengo monedas.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "a349e85e957ca7a4160ca2f1080c65902c67fd1c78a838014fb02f00ed324de3",
-      "Bytes": 68444
-    },
     "speech/guide/phrase.no.slow.wav": {
       "Text": "No.",
       "Speaker": "guide",
@@ -15545,28 +15523,6 @@
       "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "Sha256": "8f1e2847a6a684991125bb096c37dc324d71041f528b59da3708a252e08e55aa",
       "Bytes": 75644
-    },
-    "speech/shopkeeper/guide.lesson.shop.coins.1.slow.wav": {
-      "Text": "\u00BFTienes monedas?",
-      "Speaker": "shopkeeper",
-      "SpeakerId": 29,
-      "Voice": "em_alex",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
-      "Sha256": "c4b32c919bdff8fd7d95455fb55ebb37a20e528fd8342ae75a1ca37c8f52f803",
-      "Bytes": 80444
-    },
-    "speech/shopkeeper/guide.lesson.shop.coins.1.wav": {
-      "Text": "\u00BFTienes monedas?",
-      "Speaker": "shopkeeper",
-      "SpeakerId": 29,
-      "Voice": "em_alex",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
-      "Sha256": "2a11bc538153efdefe5f8d5fb9612e48c6c4485626e1db962192ab14a86cc980",
-      "Bytes": 53364
     },
     "speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav": {
       "Text": "No hay problema. Hoy el pan es para ti.",

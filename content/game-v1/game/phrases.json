@@ -209,7 +209,6 @@
     {"id": "tienes-agua-said", "says": "says", "spanish": "¿Tienes agua?", "intent": "state_have", "prompt": "lesson-have", "variants": ["tú tienes agua"], "audioLineIds": ["guide.lesson.tienes_agua.1"]},
     {"id": "hay-agua", "says": "hears", "spanish": "No, no tengo agua. Hay agua en el pueblo.", "intent": null, "prompt": "lesson-unstuck", "variants": [], "audioLineIds": ["guide.lesson.hay_agua.1"]},
     {"id": "mucho-gusto-said", "says": "says", "spanish": "Mucho gusto.", "intent": "greet", "prompt": "lesson-hello", "variants": ["mucho gusto, Pablo"], "audioLineIds": ["guide.lesson.shop.nice.1"]},
-    {"id": "no-tengo-monedas", "says": "says", "spanish": "No tengo monedas.", "intent": "state_have", "prompt": "lesson-have", "variants": ["no, no tengo monedas", "yo no tengo monedas"], "audioLineIds": []},
     {"id": "quiero-comprar-pan-pero-no-tengo-monedas", "says": "says", "spanish": "Quiero comprar pan, pero no tengo monedas.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero comprar pan pero no tengo monedas", "yo quiero comprar pan, pero no tengo monedas"], "audioLineIds": []}
   ]
 }

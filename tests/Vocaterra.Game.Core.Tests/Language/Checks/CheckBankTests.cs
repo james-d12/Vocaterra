@@ -33,12 +33,12 @@ public sealed class CheckBankTests
         // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(104, bank.Count); // Z07 added the stall class's four said items (mucho-gusto-said, necesito-pan, no-tengo-monedas, the whole sentence)
+        Assert.Equal(103, bank.Count); // Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
         Assert.Equal(44, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
             ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
                 "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
-                "say.mucho-gusto-said", "say.necesito-pan", "say.no-tengo-monedas", "say.quiero-comprar-pan-pero-no-tengo-monedas",
+                "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
                 "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
                 "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia",
                 "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes",

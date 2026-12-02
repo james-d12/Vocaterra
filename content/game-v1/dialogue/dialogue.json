@@ -822,12 +822,6 @@
         { "lineId": "guide.lesson.shop.water.1", "text": "¿Quieres agua?" }
       ]
     },
-    "guide.lesson.shop.coins": {
-      "poolId": "guide.lesson.shop.coins",
-      "variants": [
-        { "lineId": "guide.lesson.shop.coins.1", "text": "¿Tienes monedas?" }
-      ]
-    },
     "guide.lesson.shop.buy": {
       "poolId": "guide.lesson.shop.buy",
       "variants": [

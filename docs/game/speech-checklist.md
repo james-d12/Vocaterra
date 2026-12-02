@@ -835,8 +835,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.wav | shopkeeper | 1.0 | Sí, hay pan. Es pan de Luz. |  |
 | guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.slow.wav | shopkeeper | 0.8 | ¿Quieres comprar pan? |  |
 | guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.wav | shopkeeper | 1.0 | ¿Quieres comprar pan? |  |
-| guide.lesson.shop.coins.1 | speech/shopkeeper/guide.lesson.shop.coins.1.slow.wav | shopkeeper | 0.8 | ¿Tienes monedas? |  |
-| guide.lesson.shop.coins.1 | speech/shopkeeper/guide.lesson.shop.coins.1.wav | shopkeeper | 1.0 | ¿Tienes monedas? |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav | shopkeeper | 0.8 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.wav | shopkeeper | 1.0 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.slow.wav | shopkeeper | 0.8 | Ahora tienes pan. |  |
@@ -1381,8 +1379,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.no-se | speech/guide/phrase.no-se.wav | guide | 1.0 | No sé. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.slow.wav | guide | 0.8 | No tengo agua. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.wav | guide | 1.0 | No tengo agua. |  |
-| phrase.no-tengo-monedas | speech/guide/phrase.no-tengo-monedas.slow.wav | guide | 0.8 | No tengo monedas. |  |
-| phrase.no-tengo-monedas | speech/guide/phrase.no-tengo-monedas.wav | guide | 1.0 | No tengo monedas. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.slow.wav | guide | 0.8 | Otra vez, por favor. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.wav | guide | 1.0 | Otra vez, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |

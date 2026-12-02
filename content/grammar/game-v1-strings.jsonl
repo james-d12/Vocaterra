@@ -265,7 +265,6 @@
 {"id":"dialogue:guide.lesson.shop.bottle.1","text":"¿Tiene usted una botella?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.bread.1","text":"Sí, hay pan. Es pan de Luz.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.buy.1","text":"¿Quieres comprar pan?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.coins.1","text":"¿Tienes monedas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.gift.1","text":"No hay problema. Hoy el pan es para ti.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.got.1","text":"Ahora tienes pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.had.1","text":"¿Bebiste agua ayer?","kind":"npc"}

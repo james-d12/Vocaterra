@@ -66,15 +66,6 @@
       "line": "shop_price.1"
     },
     {
-      "id": "s3-coins",
-      "type": "answer",
-      "phrase": "no-tengo-monedas",
-      "prompt": "lesson-have",
-      "line": "guide.lesson.shop.coins.1",
-      "build": true,
-      "person": "1sg"
-    },
-    {
       "id": "s3-buy",
       "type": "answer",
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",

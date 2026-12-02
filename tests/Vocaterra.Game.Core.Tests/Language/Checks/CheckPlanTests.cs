@@ -79,7 +79,7 @@ public sealed class CheckPlanTests
         "say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
         "hear.es-madera", "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said",
         "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera", "hear.hay-agua",
-        "say.mucho-gusto-said", "say.necesito-pan", "say.no-tengo-monedas", "say.quiero-comprar-pan-pero-no-tengo-monedas",
+        "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
     ];
 
     [Theory]

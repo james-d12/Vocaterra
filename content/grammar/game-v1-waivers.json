@@ -160,11 +160,6 @@
       "rule": "COMMA_REPETITION",
       "id": "answer-sets/lesson-have:have-not.alias1",
       "reason": "The spoken form of «No, no tengo agua.» (Z04, step t1-no-water): the recognizer gives no punctuation, so the transcript is «no no tengo agua» (curriculum-plan principle 7), and the constrained grammar must hold exactly what Vosk can hear. The typed form with its comma is the phrase's variant."
-    },
-    {
-      "rule": "COMMA_REPETITION",
-      "id": "answer-sets/lesson-have:have-not.alias7",
-      "reason": "The spoken form of «No, no tengo monedas.» (Z07, step s3-coins), as the waiver of alias1 says of «No, no tengo agua.»: the recognizer gives no punctuation, so the transcript is «no no tengo monedas» and the constrained grammar must hold exactly what Vosk can hear. The typed form with its comma is the phrase's variant."
     }
   ]
 }

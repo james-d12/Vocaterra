@@ -16,7 +16,7 @@
     {
       "answerId": "have-not",
       "canonical": "no tengo agua",
-      "aliases": ["no no tengo agua", "no tengo madera", "tengo madera y fruta pero no tengo agua", "tengo madera pero no tengo agua", "yo no tengo agua", "no tengo monedas", "no no tengo monedas", "yo no tengo monedas"],
+      "aliases": ["no no tengo agua", "no tengo madera", "tengo madera y fruta pero no tengo agua", "tengo madera pero no tengo agua", "yo no tengo agua"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

@@ -341,14 +341,6 @@
       "intent": "state_want"
     },
     {
-      "id": "say.no-tengo-monedas",
-      "kind": "production",
-      "phrase": "no-tengo-monedas",
-      "lesson": "en-la-tienda",
-      "prompt": "lesson-have",
-      "intent": "state_have"
-    },
-    {
       "id": "say.quiero-comprar-pan-pero-no-tengo-monedas",
       "kind": "production",
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
