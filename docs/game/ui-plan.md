@@ -3,18 +3,21 @@
 The owner, 2026-12-02, with the board `design/sources/ui-design-board-v1.png` ("Survival HUD: Normal and Minimal", v1.0): "Review this
 image that shows how the UI could be overhauled. I need you to review the current UI, and in a new git worktree from main, propose how
 to unify the API to a more centralised UI." Branch `feature/ui-overhaul` (cut from `main` at `f2e4ad8a`), worktree
-`.claude/worktrees/ui-overhaul`. **Status: a proposal.** No decision is recorded and nothing is built; section 7 lists what the owner
-decides. The series letter is proposed as **F** (front-end; A, D, F, O and P are the letters no milestone has used, and O reads as a zero).
+`.claude/worktrees/ui-overhaul`, commit prefix `F<nn>:`. **Status: decided** on 2026-12-02
+([D-game-41](decisions.md#d-game-41-one-ui-system-and-the-survival-hud-decided-2026-12-02)): both the centralisation and the HUD, the
+board's Normal HUD with armour shown, no Minimal mode for now; the owner's answers are in section 7, the statuses in
+[the game plan](implementation-plan.md) section 4.20. The series letter is **F** (front-end; A, D, F, O and P were the letters no
+milestone had used, and O reads as a zero).
 
 ## 1. The board
 
 | Part | What it asks |
 | --- | --- |
 | Normal HUD (default) | Above the hotbar: an armour row (marked "future") over a row of ten hearts on the left; a sleep moon and a thermometer in the middle over a stamina bar with a bolt; a row of hunger icons over a row of thirst drops on the right. |
-| Minimal HUD | Three short bars at the bottom left (health, thirst, stamina), each with its icon; no hotbar in the mock-up. |
+| Minimal HUD | Three short bars at the bottom left (health, thirst, stamina), each with its icon; no hotbar in the mock-up. **Not built for now** (owner, 2026-12-02). |
 | HUD indicators | Seven: armour, health, hunger, thirst, sleep, stamina (short-term), temperature (cold, normal, hot). |
 | Example states | Healthy, hungry, tired, cold and hot, each in both modes: one icon or bar changes and a one-line warning heads the cell. |
-| HUD settings | Display mode (Normal or Minimal); show stamina only when active; show survival warnings; show the temperature icon. |
+| HUD settings | Display mode (Normal or Minimal); show stamina only when active; show survival warnings; show the temperature icon. The display mode waits with Minimal mode. |
 | Temperature icon | Five states: cold (blue), cool (light blue), normal (grey), warm (orange), hot (red), with the risk of each. |
 
 What the board does not show and the game has: the objective tracker, tips, toasts, the lesson strip, the dialogue panel and bubble, the
@@ -95,8 +98,8 @@ playtest hint, loading).
 ### 3.2 HUD regions (row 7)
 
 The HUD gets **anchored regions** that stack what claims them, laid out once per frame by a `HudLayout` that owns the whole HUD:
-bottom-centre (the hotbar, and above it the survival cluster in Normal mode, then the stage line), bottom-left (the survival bars in
-Minimal mode), top-right (the objective, then toasts), top-left (debug, then tips), centre (the crosshair and the prompts). A part asks for
+bottom-centre (the hotbar, and above it the survival cluster, then the stage line), bottom-left (free; a Minimal mode would use it),
+top-right (the objective, then toasts), top-left (debug, then tips), centre (the crosshair and the prompts). A part asks for
 a size in a region and gets a box; the breath meter claims a row in the survival cluster instead of calling `NeedsHudLayer.PlaceFor`, the
 tips stand under the debug overlay because both are in the top-left region, and `DebugOverlayBottom` and the other placement handshakes
 leave `FrameView`. The regions are engine-free and tested like the layouts are now: no two boxes overlap at the 533 × 400 canvas
@@ -139,52 +142,79 @@ facts that several read (the session, the simulation, the camera) stay.
 
 ## 4. The survival HUD on that system
 
-The board's HUD is the first thing built on the new pieces, and it is where they prove themselves.
+The board's Normal HUD is the first thing built on the new pieces, and it is where they prove themselves. Minimal mode is not built
+(owner, 2026-12-02); nothing below closes the door on it, since a Minimal layout would be one more claim on the bottom-left region.
 
-- **The model (Core).** `NeedsHud` grows into a `SurvivalHud` read-out: health, armour (from the stat sheet; the row hides at 0), hunger,
-  thirst, sleep (each 0 to 1 and its stage), stamina (value, maximum and whether it is in use), the temperature state, and the warnings.
-  Engine-free, tested in `Vocaterra.Game.Core.Tests`.
-- **The temperature state is data.** A band row in `game/temperature.json` gets an `icon` field (`cold`, `cool`, `normal`, `warm`, `hot`);
-  the HUD reads the field and the code still names no band (I06). The six bands map to the board's five as the owner chooses (section 7, Q4).
-- **Normal mode** in the bottom-centre region: the survival cluster above the hotbar in the board's arrangement, drawn with IconRow
-  (health and armour on the left, hunger and thirst on the right, ten icons each, half icons for odd values), the sleep and temperature
-  icons and the stamina Meter between them. The icons are the game's own CC0 pixel art (D-game-5): the existing loaf, drop and moon
-  (`NeedIcons`), and new heart, shield, bolt and thermometer icons drawn in the same style.
-- **Minimal mode** in the bottom-left region: one Meter per shown need with its icon (the board shows health, thirst and stamina).
-- **Warnings** are today's stage line (Spanish over English), restyled with the board's mark (a tick, an exclamation, a snowflake, a
-  flame) and placed by the region. Every warning stays bilingual: the line is part of the learning, not only a status.
-- **Settings** on the Interface tab, rows of `PlayerSettings` (one table: range, default, save field, command-line flag): `hudMode`
-  (normal, minimal; `--hud`), `staminaWhenActive` (on by default: today's behaviour), `survivalWarnings` (on), `temperatureIcon` (on). Old
-  saves are not migrated (no save backward compatibility while the game is unreleased).
-- **The example states become screenshot tests.** The board's ten cells (five states in two modes) become a scripted screenshot set using
-  `--set-need` and a held temperature, so a QA run or a gate can compare the HUD against the board.
+- **The model (Core).** `NeedsHud` grows into a `SurvivalHud` read-out: health, armour, hunger, thirst (each 0 to 1 and its stage), sleep
+  (its level and stage), stamina (value, maximum and whether it is in use), the temperature state, and the warnings. Engine-free, tested in
+  `Vocaterra.Game.Core.Tests`.
+- **The cluster** stands in the bottom-centre region above the hotbar, in the board's arrangement:
 
-Two things on the board are not taken as drawn. The board calls itself "Minecraft-style", and rows of hearts and drumsticks over a
-nine-slot hotbar are that game's signature look; the proposal keeps the genre's idea (rows of icons over the hotbar) but with the game's
-own icons, its ten-slot hotbar and its bilingual warning line, so it does not reproduce another game's HUD. And the board's minimal mode
-drops hunger and sleep, which in this game are what the player most needs to watch (section 7, Q3).
+  | Left | Middle | Right |
+  | --- | --- | --- |
+  | armour row (ten shields) over the health row (ten hearts) | the sleep moon and the thermometer over the stamina bar with its bolt | the hunger row (ten loaves) over the thirst row (ten drops) |
 
-## 5. Milestones (proposed)
+- **Rows of ten (Q2).** Health, hunger and thirst run 0 to 100, so each icon is 10 points and a half icon 5; an icon is full, half or
+  empty (the IconRow widget). The four stage notches under the hunger and thirst icons go: the row shows the level, and a row whose drive is
+  at a warning stage pulses as the health bar does now (at most 1.2 swings a second, the view effects' rule). Health keeps its pulse and its
+  red frame at a low stage.
+- **Armour (Q5).** The armour row reads the stat sheet's `armour` sum. Each shield is 2 points, so the full row is 20, the point where
+  `ArmourDamageModifier` reaches its 80 percent cap; the full set of today's items (helmet 2, cuirass 5, greaves 3, boots 2, shield 3) fills
+  7½ shields. The row is hidden while the player's armour is 0, so a player without armour sees what they see now.
+- **Sleep** has no row on the board, so it stays one icon, the moon, keeping its four stage notches (today's look); at a warning stage it
+  takes the board's ring.
+- **Stamina** is the existing bar with a bolt before it. With "Show stamina only when active" on (the default, today's behaviour) it shows
+  while stamina is below its maximum; off, it always shows.
+- **The temperature icon (Q4)** replaces the snowflake: a thermometer in five states. The state is data: each band row in
+  `game/temperature.json` gets an `icon` field, so the code still names no band (I06). The board describes each state by its effect, and so
+  do the bands, so the mapping follows the effect, not the band's name:
+
+  | Band (`id`) | Its effect | Icon |
+  | --- | --- | --- |
+  | `very-cold` | chill 2 | `cold` (dark blue): risk, slower stamina, damage |
+  | `cold` | chill 1 | `cool` (light blue): minor impact |
+  | `cool`, `warm` | none | `normal` (grey): no penalty |
+  | `hot` | heat 1 | `warm` (orange): minor thirst drain |
+  | `very-hot` | heat 2 | `hot` (red): risk, thirst, damage |
+
+  The validator requires the field on every band and one of the five values. With "Show temperature icon" on (the default) the
+  thermometer always shows; off, it shows only while the state is not `normal`, so turning it off never hides a danger.
+- **Warnings** are today's stage line (Spanish over English) and the cold's and the heat's lines, restyled with the board's marks (an
+  exclamation for a drive, a snowflake for the cold, a flame for the heat) and placed by the region. Every warning stays bilingual: the
+  line is part of the learning, not only a status. With "Show survival warnings" off the lines are not shown; the icons still change.
+- **Settings** on the Interface tab, rows of `PlayerSettings` (one table: range, default, settings file, command-line flag):
+  `staminaWhenActive` (on), `survivalWarnings` (on), `temperatureIcon` (on). The display mode row waits for Minimal mode.
+- **The icons** are the game's own CC0 pixel art (D-game-5): the existing loaf, drop and moon (`NeedIcons`) and new heart, shield, bolt
+  and thermometer icons drawn in the same style, each with its full, half and empty forms where a row uses it.
+- **The example states become screenshot tests.** The board's five Normal cells (healthy, hungry, tired, cold, hot), plus armour on and
+  off, become a scripted screenshot set using `--set-need` and a held temperature, at 800 × 600 and 1920 × 1080, so a QA run or a gate can
+  compare the HUD against the board.
+
+The board calls itself "Minecraft-style", and rows of hearts and drumsticks over a nine-slot hotbar are that game's signature look. The
+plan keeps the genre's idea (rows of icons over the hotbar) with the game's own icons (a loaf, not a drumstick), its ten-slot hotbar and
+its bilingual warning line, so it does not reproduce another game's HUD.
+
+## 5. Milestones
 
 Sizes follow the owner's model rule (Haiku 5.5 small; Sonnet 5.5 medium effort for medium, high for large or design-heavy). Each milestone
-leaves the game looking as it did unless its row says otherwise, so a screenshot comparison catches a regression.
+leaves the game looking as it did unless its row says otherwise, so a screenshot comparison catches a regression. The statuses are kept in
+[the game plan](implementation-plan.md) section 4.20.
 
-| Id | Work | Size |
-| --- | --- | --- |
-| F00 | The owner's answers to section 7; a D-game decision; the board committed as a design source. | owner |
-| F01 | `UiTheme`: the surfaces, text roles, status colours and type ramp; the contrast test over every pair; the `new Color(` allow-list test at today's count. No layer changes yet. | medium |
-| F02 | The surface registry: `UiSurface`, `UiBand`, `UiRegistry`; `LayerStack`, the two `ScreenStack` lists and the hand `PlayPause` block replaced; the visibility guards that name other screens become `HiddenUnder`. Tests: every screen registered, ids unique, pause bits owned once, draw and input order pinned against today's. | large |
-| F03 | HUD regions: one HUD layout owns the anchors; the breath meter, the tips, the objective, toasts, the plot line and the prompts claim boxes; the placement handshakes leave `FrameView`. Overlap test at the smallest canvas. | large |
-| F04 | Widgets: Panel, Meter, IconRow, Slot, Button, TextBlock (Tabs from the menu); port the inventory and crafting panels onto them; their allow-list entries go. | large |
-| F05 | One hit-test path: the arrange step and `IPointerMap<THit>`; the menu, title, inventory, station and book move to it; the duplicate layout builds in `VoxelGame` go. | medium |
-| F06 | The survival HUD model (`SurvivalHud`), the band `icon` field in `temperature.json` and its schema, Normal mode, the new icons. Visible change: the board's Normal HUD. | large |
-| F07 | Minimal mode, the four settings rows, the warning marks; the screenshot set of the board's ten states. Visible change: the board's Minimal HUD and settings. | medium |
-| F08 | Port the remaining panels and HUD parts (book, station, creative, dialogue, checks, menu, title, report) to the theme and widgets; the allow-list reaches zero. | large, may split |
-| F09 | `FrameView` reduced to `UiFrame`; surface models through the registry. Docs: `architecture.md`'s UI section rewritten, `code-guidelines.md` gets the UI rules (no raw colour, register every surface, layouts engine-free). | medium |
+| Id | Work | Depends on | Size |
+| --- | --- | --- | --- |
+| F00 | The owner's answers (section 7); D-game-41; the board committed as a design source. | none | owner (done 2026-12-02) |
+| F01 | `UiTheme`: the surfaces, text roles, status colours and type ramp; the contrast test over every pair; the `new Color(` allow-list test at today's count. No layer changes yet. | none | M |
+| F02 | The surface registry: `UiSurface`, `UiBand`, `UiRegistry`; `LayerStack`, the two `ScreenStack` lists and the hand `PlayPause` block replaced; the visibility guards that name other screens become `HiddenUnder`. Tests: every screen registered, ids unique, pause bits owned once, draw and input order pinned against today's. | none | L |
+| F03 | HUD regions: one HUD layout owns the anchors; the needs block, the breath meter, the tips, the objective, toasts, the plot line and the prompts claim boxes; the placement handshakes leave `FrameView`. Overlap test at the smallest canvas. | F02 | L |
+| F04 | Widgets: Panel, Meter, IconRow, Slot, Button, TextBlock (Tabs from the menu); port the inventory and crafting panels onto them; their allow-list entries go. | F01 | L |
+| F05 | One hit-test path: the arrange step and `IPointerMap<THit>`; the menu, title, inventory, station and book move to it; the duplicate layout builds in `VoxelGame` go. | F02 | M |
+| F06 | The survival HUD model (`SurvivalHud`): the rows' levels, armour from the stat sheet, sleep, stamina, the warnings; the band `icon` field in `temperature.json`, its schema and validator, and the hash. Engine-free; no visible change. | none | M |
+| F07 | The Normal HUD: the cluster drawn with the theme and IconRow and Meter in the bottom-centre region; the new icons; the thermometer replaces the snowflake; the warning marks; the three settings rows and their flags; the screenshot set. Visible change: the board's Normal HUD. | F01, F03, F04, F06 | L |
+| F08 | Port the remaining panels and HUD parts (book, station, creative, dialogue, checks, menu, title, report) to the theme and widgets; the allow-list reaches zero. | F04, F05 | L, may split |
+| F09 | `FrameView` reduced to `UiFrame`; surface models through the registry. Docs: `architecture.md`'s UI section rewritten, `code-guidelines.md` gets the UI rules (no raw colour, register every surface, layouts engine-free). | F08 | M |
 
-F01 to F05 are the centralisation and could run before or alongside F06 and F07; the HUD could also be built first on the old structure
-and moved later, but building it on F01 to F03 is less work overall, because the HUD is the part that needs the regions and the theme most.
-F01 and F02 do not touch each other's files and can run as two agents; F03 needs F02.
+F01, F02 and F06 touch different files and can run at once; F03 and F05 follow F02, F04 follows F01, and F07 brings the four together.
+Minimal mode, if the owner asks for it later, is one more milestone after F07: the display mode row and a bottom-left layout of Meters.
 
 ## 6. What does not change
 
@@ -197,14 +227,14 @@ F01 and F02 do not touch each other's files and can run as two agents; F03 needs
   Gum, ImGui.NET) was considered and is not proposed: the game's layouts are already testable without a running engine, which a
   library's widget tree would lose, and the screens are few and custom.
 
-## 7. Owner questions
+## 7. The owner's answers (2026-12-02)
 
-| # | Question | Proposed answer |
+| # | Question | Answer |
 | --- | --- | --- |
-| Q1 | Take the centralisation (F01 to F05, F08, F09) as well as the HUD, or the HUD alone? | Both, the centralisation first: the HUD needs the regions and the theme. |
-| Q2 | Normal mode's icons: rows of ten (the board) or the current bars with stage notches? | Rows of ten for health, hunger and thirst, as the board shows; the stage notches go, the icon rows show the same thing. |
-| Q3 | Minimal mode's meters: the board's three (health, thirst, stamina) or all five? | All five drives that are not full, each bar shown only while it is below full or warning; health always. |
-| Q4 | The six temperature bands onto the board's five icons? | very-cold and cold → cold; cool → cool; warm → normal; hot → warm; very-hot → hot. Or add a `normal` band between cool and warm. |
-| Q5 | Show armour now (the stat exists) or keep it "future"? | Now, hidden while the player's armour is 0. |
-| Q6 | Minimal mode: keep the hotbar? | Keep it; the board's mock-up omits it, but the game needs it. |
-| Q7 | Series letter and branch. | F, on `feature/ui-overhaul` (this worktree). |
+| Q1 | Take the centralisation (F01 to F05, F08, F09) as well as the HUD, or the HUD alone? | "do both". |
+| Q2 | Normal mode's icons: rows of ten (the board) or the current bars with stage notches? | "do whatever u recommend": rows of ten for armour, health, hunger and thirst; sleep keeps its one moon with notches (section 4). |
+| Q3 | Minimal mode's meters? | "lets ignore minimal mode for now": not built. |
+| Q4 | The six temperature bands onto the board's five icons? | "do what you think is best": by effect, as the table in section 4 sets out. |
+| Q5 | Show armour now or keep it "future"? | "Yes show armor": the armour row, hidden at 0. |
+| Q6 | Minimal mode: keep the hotbar? | "minimal mode is not needed for this". |
+| Q7 | Series letter and branch. | "that is fine": F, on `feature/ui-overhaul`. |

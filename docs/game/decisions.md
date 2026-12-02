@@ -41,6 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
+| D-game-41 | One UI system and the survival HUD (the F series, `docs/game/ui-plan.md`) | decided (owner, 2026-12-02): centralise the UI (a surface registry, HUD regions, a theme, widgets, one hit-test path) and build the board's Normal HUD on it: rows of ten for armour, health, hunger and thirst, armour shown, a five-state thermometer as data; no Minimal mode for now | F01 to F09 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1206,3 +1207,24 @@ owner chose **its own screen, its own key**.
    stream, like a craft, so a run stays deterministic; what does not fit is not given.
 4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
 
+## D-game-41: one UI system and the survival HUD (decided, 2026-12-02)
+
+*Numbered D-game-41 because `main` and every feature branch end at D-game-40 on 2026-12-02.*
+
+**The ask.** With the board `design/sources/ui-design-board-v1.png` ("Survival HUD: Normal and Minimal"): "Review this image that shows how
+the UI could be overhauled. I need you to review the current UI, and in a new git worktree from main, propose how to unify the API to a more
+centralised UI." The survey and the proposal are `ui-plan` sections 2 and 3.
+
+**Owner, 2026-12-02**, answering `ui-plan` section 7:
+
+1. **Both.** The centralisation (a surface registry for the draw order, the input order, the pauses and the visibility; HUD regions; a
+   theme as the only source of colour and type size; widgets; one hit-test path; `FrameView` reduced) and the survival HUD, the HUD built on
+   the new pieces (`ui-plan` section 5, F01 to F09).
+2. **Rows of ten** ("do whatever u recommend"): armour, health, hunger and thirst as rows of ten icons with halves; the hunger and thirst
+   notches go; sleep keeps one moon with its notches; stamina keeps its bar.
+3. **No Minimal mode for now** ("lets ignore minimal mode for now"; "minimal mode is not needed for this"); the display mode setting waits
+   with it.
+4. **The temperature icon by effect** ("do what you think is best"): a band's `icon` field in `game/temperature.json`; very-cold → cold,
+   cold → cool, cool and warm → normal, hot → warm, very-hot → hot. The code names no band (I06 kept).
+5. **Armour shown** ("Yes show armor"): ten shields of 2 points, the full row the armour cap, hidden at 0.
+6. **The series letter F** on `feature/ui-overhaul` ("that is fine").
