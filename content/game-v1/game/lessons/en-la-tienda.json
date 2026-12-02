@@ -33,6 +33,13 @@
       "line": "guide.lesson.shop.nice.1"
     },
     {
+      "id": "s2-ask",
+      "type": "repeat",
+      "phrase": "tienes-agua-said",
+      "prompt": "lesson-have",
+      "person": "2sg"
+    },
+    {
       "id": "s2-have",
       "type": "model",
       "line": "guide.lesson.shop.have.1"

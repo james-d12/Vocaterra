@@ -15,7 +15,7 @@ public sealed class EnLaTiendaLessonTests
 {
     private static readonly string[] StepIds =
     [
-        "s1-how", "s1-name", "s1-nice", "s2-have", "s2-need", "s2-water", "s2-price", "s2-cost", "s3-buy", "s3-gift", "s4-ask", "s4-got", "s4-more", "s5-bye", "s6-recap",
+        "s1-how", "s1-name", "s1-nice", "s2-ask", "s2-have", "s2-need", "s2-water", "s2-price", "s2-cost", "s3-buy", "s3-gift", "s4-ask", "s4-got", "s4-more", "s5-bye", "s6-recap",
     ];
 
     // Luna's three lessons done, then Pablo's class taken from his offer.
@@ -78,9 +78,10 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.False(lesson.AutoStart);
         Assert.Equal(("shopkeeper", "tengo-y-necesito", 2, LessonLevels.A1), (lesson.Npc, lesson.After, lesson.Session, lesson.Level));
-        Assert.Equal(9, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
+        Assert.Equal(10, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
         Assert.Equal(["s1-how", "s1-name", "s2-water", "s3-buy", "s4-more"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal(["s1-name", "s2-need", "s2-water", "s3-buy"], lesson.Steps.Where(static s => s.Person == "1sg").Select(static s => s.Id));
+        Assert.Equal(["s2-ask"], lesson.Steps.Where(static s => s.Person == "2sg").Select(static s => s.Id));
         Assert.Equal(["item_given"], lesson.Steps.Where(static s => s.Type == LessonStepType.Do).Select(static s => s.Event!));
         Assert.Equal(("shopkeeper", "pan, request"), (lesson.Steps.Single(static s => s.Id == "s4-ask").Npc ?? "shopkeeper", lesson.Steps.Single(static s => s.Id == "s4-ask").Detail!));
     }
@@ -106,7 +107,7 @@ public sealed class EnLaTiendaLessonTests
         Assert.Contains(("s4-ask", StepOutcome.Done), session.Lessons.OutcomesOf("en-la-tienda").Select(static o => (o.StepId, o.Outcome)));
         Assert.Equal(
             [
-                "Bien, gracias", "Me llamo Mateo", "Mucho gusto", "Necesito pan", "Quiero agua, por favor", "¿Cuánto cuesta?", "Quiero comprar pan, pero no tengo monedas", "No, gracias", "Adiós",
+                "Bien, gracias", "Me llamo Mateo", "Mucho gusto", "¿Tienes agua?", "Necesito pan", "Quiero agua, por favor", "¿Cuánto cuesta?", "Quiero comprar pan, pero no tengo monedas", "No, gracias", "Adiós",
             ],
             steps.Where(static s => s.Sent is not null).Select(static s => s.Sent));
         Assert.True(session.Lessons.IsDone("en-la-tienda"));
@@ -141,6 +142,8 @@ public sealed class EnLaTiendaLessonTests
     [InlineData("s1-name", "me llamo", "adiós", "s1-nice")]
     [InlineData("s1-nice", "mucho gusto", "adiós", "s2-have")]
     [InlineData("s1-nice", "mucho gusto Pablo", "bien gracias", "s2-have")]
+    [InlineData("s2-ask", "tienes agua", "hola", "s2-have")]
+    [InlineData("s2-ask", "¿tienes agua?", "adiós", "s2-have")]
     [InlineData("s2-need", "necesito pan", "hola", "s2-water")]
     [InlineData("s2-water", "quiero agua por favor", "hola", "s2-price")]
     [InlineData("s2-water", "quiero agua", "adiós", "s2-price")]
@@ -213,7 +216,8 @@ public sealed class EnLaTiendaLessonTests
     [Theory]
     [InlineData("s2-need", "necesitas pan", "necesito means I need")]
     [InlineData("s2-water", "quieres agua", "quiero means I want")]
-    [InlineData("s3-buy", "quiero comprar pan pero no tienes monedas", "quiero (I want) and tengo (I have)")]
+    [InlineData("s2-ask", "tengo agua", "say tienes (you have)")]
+    [InlineData("s3-buy", "quieres comprar pan pero no tengo monedas", "quiero (I want) and tengo (I have)")]
     public void TheWrongPersonIsTheStepsPersonRetry(string stepId, string said, string hint)
     {
         var session = AtStep(stepId);

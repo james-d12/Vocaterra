@@ -26,7 +26,7 @@
         {"text": "mucho gusto", "errors": [], "prompt": "villager-open"},
         {"text": "encantado", "errors": [], "prompt": "villager-open"},
         {"text": "encantada", "errors": [], "prompt": "villager-open"},
-        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"},
+        {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"}, {"text": "mucho gusto, Pablo", "errors": [], "prompt": "villager-open"},
         {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"}
       ]
     },

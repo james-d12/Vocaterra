@@ -26,7 +26,7 @@ public sealed class CheckBankTests
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
     [Fact]
-    public void TheBundleHoldsFortyFourComprehensionItemsAndSixtyProductionItems()
+    public void TheBundleHoldsFortyFourComprehensionItemsAndFiftyNineProductionItems()
     {
         // The pilot's 31 (sixteen heard, fifteen said) and, since village-plan V10, El pueblo's eight (four of each), since V11 Números y pan's eight, since V12 Gente
         // del pueblo's eight, since V13 ¿Cómo es?'s eight, since V14 Ayer en el pueblo's eight, since V17 Mañana en el pueblo's eight (four of
@@ -52,7 +52,7 @@ public sealed class CheckBankTests
         Assert.Equal(
             ["request_item", "deny", "ask_directions", "greet", "ask_name", "state_wellbeing", "ask_wellbeing", "ask_repeat", "farewell",
                 "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
-                "greet", "state_want", "state_have", "state_want",
+                "greet", "state_want", "state_want",
                 "state_want", "state_want", "state_action", "state_action",
                 "ask_directions", "ask_far", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",

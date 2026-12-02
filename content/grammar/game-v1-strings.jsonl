@@ -3203,7 +3203,8 @@
 {"id":"intents:greet.ex9","text":"encantado","kind":"learner","errors":[]}
 {"id":"intents:greet.ex10","text":"encantada","kind":"learner","errors":[]}
 {"id":"intents:greet.ex11","text":"mucho gusto, Luna","kind":"learner","errors":[]}
-{"id":"intents:greet.ex12","text":"encantado, Luna","kind":"learner","errors":[]}
+{"id":"intents:greet.ex12","text":"mucho gusto, Pablo","kind":"learner","errors":[]}
+{"id":"intents:greet.ex13","text":"encantado, Luna","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex0","text":"aquí tienes la madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex1","text":"aquí tienes cinco bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex2","text":"sí, aquí tienes la madera","kind":"learner","errors":[]}
