@@ -50,6 +50,8 @@ over every agent); how the game reads `personRetry` (`LessonRunner`).
    `personRetry` again (Z07 removed that test case; restore it, and make `s3-buy.personRetry`, still in the locale, reachable). Lesson 5's
    build steps with a two-clause line (`r2-seek` «Necesito monedas, pero no tengo.»): add a `personRetry` where the step has a 1sg verb and
    a test for «necesitas monedas, pero no tengo».
+   Also Mar: since Z08, `fisher-open` allows `state_want` and the fisher sends it to `answer_accepted`, so «no quiero fruta» gets
+   «¡Eso es!»; give it a negated twin too.
 4. **A test over every agent** (beside `SmallTalkTests`): for each NPC, each free-talk state and each of «no quiero pan», «no quiero
    comprar pan», «no necesito pan», the step raises no give, sell, buy or order host event and the reply is not the plain transition's;
    the plain lines still get their plain replies. A session-level test that the baker hands over no bread for «no quiero pan».
