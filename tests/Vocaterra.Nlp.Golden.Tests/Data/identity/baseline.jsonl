@@ -6831,6 +6831,8 @@
 {"id":"dialogue:shop_point.2","stages":{"render":"916681fbb8b263a7"}}
 {"id":"dialogue:shop_price.1","stages":{"render":"bba7ea0cd2b25a11"}}
 {"id":"dialogue:shop_rain.1","stages":{"render":"7483f41e03f09f2d"}}
+{"id":"dialogue:shop_refuse.1","stages":{"render":"6e395009686688c5"}}
+{"id":"dialogue:shop_refuse.2","stages":{"render":"5496314bffce4bfc"}}
 {"id":"dialogue:shop_sell.1","stages":{"render":"8bac32291ec51509"}}
 {"id":"dialogue:shop_slower.1","stages":{"render":"0a3f599ff8e607f8"}}
 {"id":"dialogue:shop_sun.1","stages":{"render":"a931165fb9761165"}}
@@ -6844,8 +6846,6 @@
 {"id":"dialogue:shop_wont_buy.1","stages":{"render":"8d88758dfa11a29c"}}
 {"id":"dialogue:shop_wont_sell.1","stages":{"render":"9d5324ead1f325e1"}}
 {"id":"dialogue:shop_yes.1","stages":{"render":"b075610fe2c4cccd"}}
-{"id":"dialogue:shopkeeper_refuse.1","stages":{"render":"6e395009686688c5"}}
-{"id":"dialogue:shopkeeper_refuse.2","stages":{"render":"5496314bffce4bfc"}}
 {"id":"dialogue:smith_again.1","stages":{"render":"4628bbc0402e8218"}}
 {"id":"dialogue:smith_buy.1","stages":{"render":"fd02f092f399f214"}}
 {"id":"dialogue:smith_bye.1","stages":{"render":"ab9fdc9e11aa15a8"}}
