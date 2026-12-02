@@ -11,8 +11,9 @@ public sealed class MenuRow
     private readonly Action? _run;
     private readonly string? _minKey;
     private readonly IReadOnlyList<string>? _names;
+    private readonly Func<string>? _valueText;
 
-    private MenuRow(string id, MenuRowKind kind, string labelKey, int min, int max, int step, string suffix, IReadOnlyList<string>? choiceKeys, Func<int>? get, Action<int>? set, Action? run, string? minKey = null, IReadOnlyList<string>? names = null)
+    private MenuRow(string id, MenuRowKind kind, string labelKey, int min, int max, int step, string suffix, IReadOnlyList<string>? choiceKeys, Func<int>? get, Action<int>? set, Action? run, string? minKey = null, IReadOnlyList<string>? names = null, Func<string>? valueText = null)
     {
         Id = id;
         Kind = kind;
@@ -27,6 +28,7 @@ public sealed class MenuRow
         _run = run;
         _minKey = minKey;
         _names = names;
+        _valueText = valueText;
     }
 
     /// <summary>The row's name (the setting's, or a testing row's).</summary>
@@ -54,7 +56,7 @@ public sealed class MenuRow
     public IReadOnlyList<string> ChoiceKeys { get; }
 
     /// <summary>Whether the cursor can stop on the row.</summary>
-    public bool Selectable => Kind is not (MenuRowKind.Heading or MenuRowKind.Subheading or MenuRowKind.Note);
+    public bool Selectable => Kind is not (MenuRowKind.Heading or MenuRowKind.Subheading or MenuRowKind.Note or MenuRowKind.Status);
 
     /// <summary>The value now (0 for a row that has none).</summary>
     public int Value => _get?.Invoke() ?? 0;
@@ -137,10 +139,39 @@ public sealed class MenuRow
     /// <param name="id">The row's name.</param>
     /// <param name="labelKey">The locale's key of its name.</param>
     /// <param name="run">What it does.</param>
-    public static MenuRow Button(string id, string labelKey, Action run)
+    /// <param name="valueText">What the button shows in place of the Enter key's name (a button whose action changes with a state, G03), or <see langword="null"/>.</param>
+    public static MenuRow Button(string id, string labelKey, Action run, Func<string>? valueText = null)
     {
         ArgumentNullException.ThrowIfNull(run);
-        return new(id, MenuRowKind.Action, labelKey, 0, 0, 0, string.Empty, null, null, null, run);
+        return new(id, MenuRowKind.Action, labelKey, 0, 0, 0, string.Empty, null, null, null, run, valueText: valueText);
+    }
+
+    /// <summary>A line of text the front-end works out each time it is drawn (the download's progress or its failure, G03); like a note, it has the row's whole width.</summary>
+    /// <param name="id">The row's name.</param>
+    /// <param name="labelKey">The locale's key of a stand-in text (what a scan of the labels measures).</param>
+    /// <param name="text">The text now (already in the player's words).</param>
+    public static MenuRow DynamicNote(string id, string labelKey, Func<string> text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        return new(id, MenuRowKind.Note, labelKey, 0, 0, 0, string.Empty, null, null, null, null, valueText: text);
+    }
+
+    /// <summary>The text of a note: its locale string, or what a dynamic note works out now.</summary>
+    /// <param name="ui">The locale's interface words by key.</param>
+    public string NoteText(Func<string, string> ui)
+    {
+        ArgumentNullException.ThrowIfNull(ui);
+        return _valueText?.Invoke() ?? ui(LabelKey);
+    }
+
+    /// <summary>A label with a value the front-end works out each time it is drawn (a model's download status, G03); the cursor never stops on it.</summary>
+    /// <param name="id">The row's name.</param>
+    /// <param name="labelKey">The locale's key of its label.</param>
+    /// <param name="value">The value's text now (already in the player's words).</param>
+    public static MenuRow Status(string id, string labelKey, Func<string> value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        return new(id, MenuRowKind.Status, labelKey, 0, 0, 0, string.Empty, null, null, null, null, valueText: value);
     }
 
     /// <summary>Left or Right: a slider moves by a step and stops at its ends, a choice cycles round, a toggle flips.</summary>
@@ -219,6 +250,7 @@ public sealed class MenuRow
             MenuRowKind.Slider => Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + Suffix,
             MenuRowKind.Choice when _names is not null => NameOf(ui),
             MenuRowKind.Choice or MenuRowKind.Toggle => ui(ChoiceKeys[Math.Clamp(Value - Min, 0, ChoiceKeys.Count - 1)]),
+            MenuRowKind.Status or MenuRowKind.Action when _valueText is not null => _valueText(),
             _ => string.Empty,
         };
     }

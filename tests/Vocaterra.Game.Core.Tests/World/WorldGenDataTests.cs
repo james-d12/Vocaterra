@@ -26,7 +26,7 @@ public sealed class WorldGenDataTests
         Assert.Equal(Shipped.Height.RangeFactor, world.Height.RangeFactor);
         Assert.Equal(Shipped.Height.Peaks, world.Height.Peaks);
         Assert.Equal(Shipped.Height with { Base = [], RangeFactor = [], Peaks = [] }, world.Height with { Base = [], RangeFactor = [], Peaks = [] });
-        Assert.Equal(new VerticalRange(-64, 320, 32), world.Vertical);
+        Assert.Equal(new VerticalRange(-64, 1024, 32), world.Vertical);
         Assert.Equal(new NoiseSpec(4096, 3, 4500, 1300), world.Climate.Continentalness);
         Assert.Equal(new ContinentSpec(8000, 800, 2, 1, 560, 340, 1800, 3600, 720, 6000, 23, 1800, 800, 6), world.Climate.Continents);
         Assert.Equal(new NoiseSpec(12288, 2, 0, 0), world.Climate.Erosion);
@@ -44,7 +44,7 @@ public sealed class WorldGenDataTests
     {
         Assert.Empty(Problems(Shipped));
         Assert.Equal(32, Shipped.Vertical.SeaLevel); // the valley keeps its coordinates
-        Assert.Equal((-64, 320), (Shipped.Vertical.MinY, Shipped.Vertical.MaxY));
+        Assert.Equal((-64, 1024), (Shipped.Vertical.MinY, Shipped.Vertical.MaxY)); // 320 until 2026-12-01: the ground still stops at the clamp, the sky above is for building
         Assert.Equal((280, 310), (Shipped.Height.SoftCapAbove, Shipped.Height.Clamp));
         Assert.True(Shipped.Height.Rivers.Depth >= 1 && Shipped.Height.Lakes.Depth >= 1 && Shipped.Height.Water.Step >= 1);
         Assert.Equal(4, Shipped.Climate.LatticeBlocks);
@@ -85,7 +85,7 @@ public sealed class WorldGenDataTests
         Assert.True(Names(Problems(With(Shipped, static h => h with { Base = [new SplinePoint(0, 40)] })), "at least two control points"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Base = [new SplinePoint(10, 40), new SplinePoint(10, 50)] })), "inputs must rise"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Base = [new SplinePoint(-2000, 40), new SplinePoint(10, 50)] })), "the input -2000"));
-        Assert.True(Names(Problems(With(Shipped, static h => h with { Base = [new SplinePoint(0, 40), new SplinePoint(10, 900)] })), "the output 900"));
+        Assert.True(Names(Problems(With(Shipped, static h => h with { Base = [new SplinePoint(0, 40), new SplinePoint(10, 1100)] })), "the output 1100"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { RangeFactor = [new SplinePoint(0, 40), new SplinePoint(10, 1500)] })), "height.rangeFactor"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Peaks = [new SplinePoint(-5, 0), new SplinePoint(10, 100)] })), "height.peaks"));
     }
@@ -96,7 +96,7 @@ public sealed class WorldGenDataTests
         static WorldGenData With(WorldGenData w, Func<HeightData, HeightData> change) => w with { Height = change(w.Height) };
 
         Assert.True(Names(Problems(With(Shipped, static h => h with { SoftCapAbove = 320 })), "softCapAbove below clamp"));
-        Assert.True(Names(Problems(With(Shipped, static h => h with { Clamp = 400 })), "softCapAbove below clamp"));
+        Assert.True(Names(Problems(With(Shipped, static h => h with { Clamp = 1100 })), "softCapAbove below clamp"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Terraces = h.Terraces with { FromHeight = 200, ToHeight = 100 } })), "height.terraces"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Crags = h.Crags with { HeightFrom = 300, HeightTo = 200 } })), "height.crags"));
         Assert.True(Names(Problems(With(Shipped, static h => h with { Rivers = h.Rivers with { Depth = 0 } })), "height.rivers"));

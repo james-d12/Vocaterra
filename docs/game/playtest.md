@@ -72,7 +72,7 @@ The tester runs `./playtest.sh` in that folder. The launcher sets `VOCATERRA_MOD
 game in it (not built), the launcher says so and asks for `scripts/playtest-build.sh` first; it does not start.
 
 **A checkout** (for the owner or a developer): `dotnet run --project src/Vocaterra.Game -- --playtest` from the repository root, with
-`VOCATERRA_MODELS_DIR` set. The developer build also carries Kokoro (`--speak`), which the playtest build does not.
+the speech models in `~/.local/share/vocaterra/models` (or `VOCATERRA_MODELS_DIR`; the game offers to download the Vosk model when it is missing). The developer build also carries Kokoro (`--speak`), which the playtest build does not.
 
 **Fresh clone.** A clone needs the .NET 10 SDK, the speech models (`scripts/fetch-models.sh`) and `dotnet build Vocaterra.sln`. The
 README's build steps are the reference; S12's fresh-clone check is in `docs/game/building-and-testing.md`.

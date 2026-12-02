@@ -7310,6 +7310,23 @@
       "matches": []
     },
     {
+      "key": "830e5e816fcc66d3593aa94478fde8c5c324a44eb995605aab4e535b224a37a0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "el junco",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "El"
+          ]
+        }
+      ]
+    },
+    {
       "key": "833a44366c4768b42e4afe50e691926eff9b20107a2ebb3a8d701984ea55c4d1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Buenos días, cómo está usted",
@@ -7657,6 +7674,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comer el pan",
       "matches": []
+    },
+    {
+      "key": "8bc6a41962781b6b523eed3e5d2e367b7d2cae39f4c167d54e5192ff24b58ed0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "el helecho",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "El"
+          ]
+        }
+      ]
     },
     {
       "key": "8befececba331a367fa4fe281aa38ec65da756c79621996225a3a48c058c250c",
@@ -9078,6 +9112,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Hay pan aquí?",
       "matches": []
+    },
+    {
+      "key": "a3559eb8673d7420777ec6983acb7c4067360f9ecc5fb1a2530e1c65adccceb7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "la flor",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "La"
+          ]
+        }
+      ]
     },
     {
       "key": "a3591601d252b675abafe873f4a4827c35d15c800a60423302e582062ab626db",

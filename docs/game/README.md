@@ -70,13 +70,12 @@ From the repository root. The .NET SDK is pinned in `global.json`; a user-local 
 ```bash
 dotnet build Vocaterra.sln -warnaserror     # the core and the game in one solution
 scripts/test.sh fast                        # the quick tier; scripts/test.sh full is what the gate and CI run
-export VOCATERRA_MODELS_DIR="$HOME/.local/share/vocaterra/models"
-scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0    # the speech models, once
+scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0    # the speech models, once, into ~/.local/share/vocaterra/models (optional: the game downloads Vosk itself)
 dotnet run --project src/Vocaterra.Game -- --seed 42                       # the game; add --quality low on software GL
 dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt stall-need    # one line through the core
 ```
 
-Without the models the game still runs, but nothing spoken is heard and the model-gated tests are skipped. The details are in
+The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_MODELS_DIR` to use another folder) and, when the Vosk model is missing, offers to download it (G03: the mic check and the settings' Speech tab; [running](running.md)). Without the model the game still runs, but nothing spoken is heard; the model-gated tests read `VOCATERRA_MODELS_DIR` only and are skipped without it. The details are in
 [building and testing](building-and-testing.md).
 
 ## Guides
@@ -90,7 +89,7 @@ Without the models the game still runs, but nothing spoken is heard and the mode
 | [The book](book.md) | The learner's book, its pages, replay, the conjugation tables |
 | [Saves](saves.md) | Saves across content updates, autosave and the crash report |
 | [Inn, land and settlement plan](settlement-plan.md) | The proposal (inn accommodation, the first purchased campsite, usable interiors and village/map expansion), its review, and the first slice as the Y series (section 8, D-game-32) |
-| [Procedural world and biomes plan](biomes-plan.md) | The B series: an endless, streamed, tall world (y −64 to 320) generated round hand-crafted regions, with biomes, caves, lava and ores, and the valley opened by a pass (D-game-34) |
+| [Procedural world and biomes plan](biomes-plan.md) | The B series: an endless, streamed, tall world (y −64 to 1024 since 2026-12-01; 320 before) generated round hand-crafted regions, with biomes, caves, lava and ores, and the valley opened by a pass (D-game-34) |
 | [Inventory and equipment plan](inventory-plan.md) | The I series: items as data, the bag and its backpack slot, clothing, armour, cosmetic, accessory and off-hand slots, temperature and warmth, gear on the player, durability (D-game-35, decided 2026-11-15; building held until the owner says) |
 | [Curriculum plan](curriculum-plan.md) | The Z series: the lessons rebuilt round a spine of phrases, verbs and nouns that build up and come back, the player's name chosen at the start, the new first lesson (D-game-38) |
 | [Sound and display](sound-and-display.md) | The audio system and sounds, UI scale and readable text |

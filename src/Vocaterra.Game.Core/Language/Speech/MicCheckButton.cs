@@ -11,4 +11,13 @@ public enum MicCheckButton
 
     /// <summary><c>Saltar</c>: skip the check.</summary>
     Skip,
+
+    /// <summary>Download the speech models (G03), offered when the voice is not installed.</summary>
+    Download,
+
+    /// <summary>Stop the download that is running.</summary>
+    CancelDownload,
+
+    /// <summary>Try the download again after it failed.</summary>
+    RetryDownload,
 }

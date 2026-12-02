@@ -95,6 +95,9 @@ public enum SimulationEventKind
 
     /// <summary>(Building, K08) A placement was refused and changed nothing: the cell is in X, Y, Z, <see cref="SimulationEvent.Detail"/> is the item id and <see cref="SimulationEvent.Amount"/> the reason (a cast <c>PlaceRefusal</c>). A land refusal is <see cref="PlaceRefused"/>, not this.</summary>
     BuildRefused = 28,
+
+    /// <summary>(Gathering, G02) The decorative tuft on the top of a grass block was cleared by hand: the grass block's cell is in X, Y, Z. The block stays (it gets the cut mark, <c>BlockState.Grass</c>) and nothing is dropped.</summary>
+    TuftCleared = 29,
 }
 
 /// <summary>An event a tick produced, for sounds, particles and the guide. </summary>

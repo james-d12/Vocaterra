@@ -4,7 +4,8 @@ namespace Vocaterra.Game.Core.Menu;
 /// <param name="Index">The button (a <see cref="MenuItem"/>) on the main page, the row's index in the shown tab's rows, or the tab's index; -1 for the Back button.</param>
 /// <param name="OnTrack">Whether the pointer is on a slider row's track, so a click sets the value there.</param>
 /// <param name="IsTab">Whether <paramref name="Index"/> is a tab of the tab bar.</param>
-public readonly record struct MenuHit(int Index, bool OnTrack = false, bool IsTab = false)
+/// <param name="OnPrevious">Whether the pointer is on a choice row's "&lt;" arrow, so a click goes to the previous value rather than the next.</param>
+public readonly record struct MenuHit(int Index, bool OnTrack = false, bool IsTab = false, bool OnPrevious = false)
 {
     /// <summary>The Back button.</summary>
     public static MenuHit Back { get; } = new(-1);

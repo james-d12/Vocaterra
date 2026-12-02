@@ -173,7 +173,7 @@ public sealed class VoxelRenderer : IDisposable, IChunkResidencyListener, IChunk
     /// <param name="groundClimate">The ground temperature and humidity at a block (<see cref="GroundClimate.Of"/>), which the grass and the oak leaves take their colour from (B22); <see langword="null"/> for the colour map's middle everywhere.</param>
     /// <param name="naturalSurface">The natural surface y of a block column (<c>IPlaceInfo.NaturalSurfaceAt</c>), from which the ground darkens with depth (B12, <see cref="SkyDepthLight"/>); <see langword="null"/> for no darkening.</param>
     /// <param name="biomeAt">The id of the biome of a block column (<c>IPlaceInfo.BiomeAt</c>), which sets how lush the decorative grass is there (B18); <see langword="null"/> where the world has no place query (the valley).</param>
-    public VoxelRenderer(GraphicsDevice device, BlockAtlas atlas, WaterTextures water, VoxelGrid grid, QualityPreset preset, in SkyLook look, RiverCurrents? currents = null, Action<string>? log = null, Func<int, int, int>? naturalSurface = null, Func<int, int, string?>? biomeAt = null, Func<int, int, int, (int Temperature, int Humidity)>? groundClimate = null)
+    public VoxelRenderer(GraphicsDevice device, BlockAtlas atlas, WaterTextures water, VoxelGrid grid, QualityPreset preset, in SkyLook look, IRiverCurrents? currents = null, Action<string>? log = null, Func<int, int, int>? naturalSurface = null, Func<int, int, string?>? biomeAt = null, Func<int, int, int, (int Temperature, int Humidity)>? groundClimate = null)
     {
         ArgumentNullException.ThrowIfNull(preset);
         _device = device;
@@ -601,6 +601,17 @@ public sealed class VoxelRenderer : IDisposable, IChunkResidencyListener, IChunk
 
     /// <summary>The decorative grass's density in percent (0 draws nothing extra).</summary>
     public int GrassPercent => _grassPercent;
+
+    /// <summary>
+    /// Whether the grass layer draws a tuft on the top of the grass block at (x, y, z) now (G02): the rule the layer is built and drawn by (<see cref="GrassMesher.IsDrawn"/>) at the quality's cap and the slider's
+    /// share, with the biome read as the layer reads it. Close to the eye the distance does not thin the layer, so this is what the player sees. The game installs it as the simulation's
+    /// <c>VoxelSimulation.TuftAt</c>, which asks it only for a grass block with open air over it. Always false while the slider is 0.
+    /// </summary>
+    /// <param name="x">The block's x.</param>
+    /// <param name="y">The block's y.</param>
+    /// <param name="z">The block's z.</param>
+    public bool TuftDrawnAt(int x, int y, int z) =>
+        _grassPercent > 0 && GrassMesher.IsDrawn(x, y, z, GrassMesher.WeightAt(_grassBiomes, _grassBiomeAt, x, z), Preset.GrassCapPercent / 100f, _grassPercent / 100f);
 
     /// <summary>How many quads of decorative grass the last <see cref="DrawWorld"/> drew.</summary>
     public int DrawnGrassQuads => _drawnGrassQuads;

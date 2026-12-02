@@ -16,6 +16,8 @@
     <PackageReference Include="FontStashSharp.MonoGame" />
     <!-- B17a: an MIT OpenGL binding for the game's own GLSL passes on MonoGame's context (Graphics/Gl); engine code, so here and nowhere else. -->
     <PackageReference Include="Silk.NET.OpenGL" />
+    <!-- G03: the bzip2 decoder of the in-game speech model download (Models/ArchiveExtractor), for the tar.bz2 archives. MIT. -->
+    <PackageReference Include="SharpZipLib" />
     <!-- Direct, so that Vosk.targets copies libvosk.so into the output (build/ assets of a package do not flow to the projects that reach it
          through another package). The recognizer itself is the core's, loaded by the game layer. -->
     <PackageReference Include="Vosk" />
@@ -67,6 +69,12 @@
     <None Include="../../assets/fonts/atkinson-hyperlegible/AtkinsonHyperlegible-Regular.ttf" Link="assets/fonts/AtkinsonHyperlegible-Regular.ttf" CopyToOutputDirectory="PreserveNewest" />
     <!-- The sounds (S24): 16-bit PCM WAV files, all CC0, each listed in assets/audio/SOURCES.md. -->
     <None Include="../../assets/audio/*.wav" Link="assets/audio/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The speech models' manifest (G03): the in-game download reads it from models/manifest.json next to the executable (SpeechEngine.ManifestPath walks up from there), so a
+       player who has no checkout still has the list, sizes and SHA-256 hashes to download and verify against. -->
+  <ItemGroup>
+    <None Include="../../models/manifest.json" Link="models/manifest.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- The decorative grass's weights by biome (B18): render data, kept out of the world's own files so that no setting or weight can move the generation digest. -->

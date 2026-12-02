@@ -22,7 +22,7 @@
     "control.talk.text": "Talk to someone. {key:type} lets you type, {key:listen} lets you speak.",
     "control.inventory.keys": "{key:inventory}",
     "control.inventory.text": "Look at everything you carry.",
-    "control.craft.keys": "{key:crafting}, or {key:talk} at the workbench",
+    "control.craft.keys": "{key:crafting}",
     "control.craft.text": "Make things from what you carry.",
     "control.journal.keys": "{key:book} (Tab turns the page)",
     "control.journal.text": "Your words and phrases, and how well you know them.",

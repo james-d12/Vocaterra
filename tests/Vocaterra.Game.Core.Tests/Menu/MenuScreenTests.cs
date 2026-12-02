@@ -197,6 +197,24 @@ public sealed class MenuScreenTests
     }
 
     [Fact]
+    public void Given_AChoiceRow_When_ItsLeftArrowIsClicked_Then_ItGoesBackAndAClickElsewhereGoesOn()
+    {
+        var rig = Build();
+        rig.Menu.OpenSettings();
+        rig.Menu.SelectTab(SettingsTab.Graphics); // Quality is its first row
+        var quality = rig.Menu.Rows.ToList().FindIndex(static row => row.Id == SettingId.Quality.ToString());
+        rig.Metrics.Hit = (_, _, _, _) => new MenuHit(quality); // the value, away from the arrow
+        rig.Menu.HandleInput(new TestInputFrame { LeftDown = true });
+        Assert.Equal(QualityLevel.Low, rig.Settings.Quality); // High + 1 wraps to Low
+
+        rig.Metrics.Hit = (_, _, _, _) => new MenuHit(quality, OnPrevious: true); // the "<" arrow
+        rig.Menu.HandleInput(new TestInputFrame { LeftDown = true });
+        Assert.Equal(QualityLevel.High, rig.Settings.Quality); // back from Low wraps to High
+        rig.Menu.HandleInput(new TestInputFrame { LeftDown = true });
+        Assert.Equal(QualityLevel.Medium, rig.Settings.Quality);
+    }
+
+    [Fact]
     public void Given_ASliderRow_When_DraggedWithTheMouse_Then_TheValueFollowsThePointerAndStopsOnRelease()
     {
         var rig = Build();

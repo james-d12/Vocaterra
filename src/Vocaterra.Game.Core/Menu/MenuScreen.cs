@@ -388,6 +388,10 @@ public sealed class MenuScreen : IScreen
                 _dragging = clicked.Index;
             }
         }
+        else if (row.Kind == MenuRowKind.Choice && clicked.OnPrevious)
+        {
+            row.Change(-1); // the "<" arrow goes back (the owner, 2026-12-01: a click anywhere went forward, so going back meant cycling round)
+        }
         else
         {
             row.Activate();

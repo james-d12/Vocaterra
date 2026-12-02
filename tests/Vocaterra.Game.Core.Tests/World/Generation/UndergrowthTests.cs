@@ -38,19 +38,22 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
     // ------------------------------------------------------------------ the plants as blocks
 
     [Fact]
-    public void ThePlantsAreWalkThroughAndTheyAreTheOnlyDecor()
+    public void ThePlantsAreWalkThroughAndTheyAreTheOnlyPickableDecor()
     {
         foreach (var plant in Plants)
         {
             var definition = BlockDefinition.Get(plant);
             Assert.False(definition.Solid, $"{plant} must not collide");
             Assert.True(definition.Decor);
-            Assert.False(definition.Gatherable);
+            Assert.True(definition.Pickable); // G01: the ray picks them, a hold clears or picks them
+            Assert.Equal(plant is BlockId.YellowFlower or BlockId.WhiteFlower, definition.Gatherable); // the flowers are picked into the bag, the rest cleared for nothing
+            Assert.Equal(!definition.Gatherable, definition.Clearable);
             Assert.True(definition.Transparent);
             Assert.True(BlockDefinition.IsDecor(plant));
         }
 
         Assert.Equal(Plants.Length + 4, BlockDefinition.All.Count(static d => d.Decor)); // the five plants, wheat and the stall's three goods (S15)
+        Assert.Equal(Plants.Length, BlockDefinition.All.Count(static d => d.Pickable)); // G01: only the five plants have gather ticks; wheat and the goods are looked through
         Assert.Equal(Plants.Length, BlockDefinition.All.Count(static d => BlockDefinition.IsUndergrowth(d.Id)));
         Assert.False(BlockDefinition.IsDecor(BlockId.Bush)); // the plain bush and the berry bush stay targets
         Assert.False(BlockDefinition.IsDecor(BlockId.BerryBush));
@@ -77,18 +80,17 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
     }
 
     [Theory]
-    [InlineData(BlockId.TallGrass)]
-    [InlineData(BlockId.Fern)]
-    [InlineData(BlockId.Reeds)]
-    [InlineData(BlockId.YellowFlower)]
-    [InlineData(BlockId.WhiteFlower)]
-    public void TheBlockRaySkipsUndergrowthAndHitsWhatStandsBehindIt(BlockId plant)
+    [InlineData(BlockId.Wheat)]
+    [InlineData(BlockId.Loaves)]
+    [InlineData(BlockId.Apples)]
+    [InlineData(BlockId.Bottles)]
+    public void TheBlockRaySkipsDecorNobodyWorksOnAndHitsWhatStandsBehindIt(BlockId decor)
     {
-        // The eye is at layer 11 in the flat scene and looks north: a plant at (32, 11, 31) and (32, 11, 30), a stone at (32, 11, 28).
+        // The eye is at layer 11 in the flat scene and looks north: the decor at (32, 11, 31) and (32, 11, 30), a stone at (32, 11, 28).
         var sim = FlatSim(g =>
         {
-            g.SetBlock(32, 11, 31, plant);
-            g.SetBlock(32, 11, 30, plant);
+            g.SetBlock(32, 11, 31, decor);
+            g.SetBlock(32, 11, 30, decor);
             g.SetBlock(32, 11, 28, BlockId.Stone);
         });
         var hit = sim.Target;
@@ -96,12 +98,12 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
         Assert.Equal(new BlockPos(32, 11, 28), hit.Value.Block);
         Assert.Equal(BlockId.Stone, hit.Value.Id);
 
-        // With nothing behind the plants the ray finds nothing at all (it does not stop on the grass).
-        var alone = FlatSim(g => g.SetBlock(32, 11, 31, plant));
+        // With nothing behind it the ray finds nothing at all (it does not stop on the decor).
+        var alone = FlatSim(g => g.SetBlock(32, 11, 31, decor));
         Assert.Null(alone.Target);
 
-        // Looking down at grass on the ground hits the ground under it, and the cell to place in is the plant's own cell.
-        var floor = FlatSim(g => g.SetBlock(32, GroundTop + 1, 32, plant));
+        // Looking down at decor on the ground hits the ground under it, and the cell to place in is the decor's own cell.
+        var floor = FlatSim(g => g.SetBlock(32, GroundTop + 1, 32, decor));
         floor.Step([VoxelCommand.Look(0, -Angles.MaxPitch)]);
         var below = floor.Target;
         Assert.NotNull(below);
@@ -109,16 +111,45 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
         Assert.Equal(new BlockPos(32, GroundTop + 1, 32), below.Value.Adjacent);
     }
 
+    [Theory]
+    [InlineData(BlockId.TallGrass)]
+    [InlineData(BlockId.Fern)]
+    [InlineData(BlockId.Reeds)]
+    [InlineData(BlockId.YellowFlower)]
+    [InlineData(BlockId.WhiteFlower)]
+    public void TheBlockRayPicksAPlantNotWhatStandsBehindIt(BlockId plant)
+    {
+        // G01: the same line of sight as the decor above (eye at layer 11, looking north): the nearer plant is the target, so it can be cleared or picked.
+        var sim = FlatSim(g =>
+        {
+            g.SetBlock(32, 11, 31, plant);
+            g.SetBlock(32, 11, 28, BlockId.Stone);
+        });
+        var hit = sim.Target;
+        Assert.NotNull(hit);
+        Assert.Equal(new BlockPos(32, 11, 31), hit.Value.Block);
+        Assert.Equal(plant, hit.Value.Id);
+        Assert.Equal(hit.Value.Block, hit.Value.Adjacent); // the pick box lies inside the cell, so a block placed aiming at it takes its cell
+
+        // Looking straight down at a plant on the ground hits the plant, and the cell to place in is its own.
+        var floor = FlatSim(g => g.SetBlock(32, GroundTop + 1, 32, plant));
+        floor.Step([VoxelCommand.Look(0, -Angles.MaxPitch)]);
+        var below = floor.Target;
+        Assert.NotNull(below);
+        Assert.Equal(new BlockPos(32, GroundTop + 1, 32), below.Value.Block);
+        Assert.Equal(below.Value.Block, below.Value.Adjacent);
+    }
+
     [Fact]
     public void UndergrowthNeverBlocksGatheringTheBerryBushBehindIt()
     {
-        // A berry bush two blocks ahead with tall grass in the cells between the eye and the bush.
+        // A berry bush two blocks ahead with decor (wheat) and a plant below the line of sight (a fern at the feet) in the cells between the eye and the bush.
         var bush = new BlockPos(32, GroundTop + 2, 30);
         var sim = FlatSim(g =>
         {
             g.SetBlock(bush.X, bush.Y, bush.Z, BlockId.BerryBush);
-            g.SetBlock(32, GroundTop + 2, 31, BlockId.TallGrass);
-            g.SetBlock(32, GroundTop + 2, 32, BlockId.Fern);
+            g.SetBlock(32, GroundTop + 2, 31, BlockId.Wheat);
+            g.SetBlock(32, GroundTop + 1, 31, BlockId.Fern); // under the horizontal line of sight: the pick box (12 sixteenths) stops below the eye
         });
         Assert.Equal(bush, sim.Target!.Value.Block);
         var ticks = BlockDefinition.Get(BlockId.BerryBush).GatherTicks;
@@ -129,11 +160,12 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
 
         Assert.Equal(1, sim.Inventory.Count(ItemId.Berry));
         Assert.Equal(BlockId.Bush, sim.Grid.GetBlock(bush.X, bush.Y, bush.Z));
-        Assert.Equal(BlockId.TallGrass, sim.Grid.GetBlock(32, GroundTop + 2, 31)); // the grass in front is untouched
+        Assert.Equal(BlockId.Wheat, sim.Grid.GetBlock(32, GroundTop + 2, 31)); // the plants in front are untouched
+        Assert.Equal(BlockId.Fern, sim.Grid.GetBlock(32, GroundTop + 1, 31));
     }
 
     [Fact]
-    public void PlantsCannotBeGatheredAndABlockPlacedIntoTheirCellTakesTheirPlace()
+    public void AGrassTuftIsClearedByHandAndABlockPlacedIntoItsCellTakesItsPlace()
     {
         var sim = FlatSim(g => g.SetBlock(32, GroundTop + 1, 30, BlockId.TallGrass));
         for (var i = 0; i < 90; i++)
@@ -141,13 +173,14 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
             sim.Step([VoxelCommand.Interact(32, GroundTop + 1, 30)]);
         }
 
-        Assert.Equal(BlockId.TallGrass, sim.Grid.GetBlock(32, GroundTop + 1, 30));
-        Assert.Equal(0, sim.Inventory.Count(ItemId.Wood));
+        Assert.Equal(BlockId.Air, sim.Grid.GetBlock(32, GroundTop + 1, 30)); // G01: cleared by holding interact
+        Assert.Equal(0, sim.Inventory.Count(ItemId.Wood)); // and nothing is dropped
 
-        // A torch placed in the grass's cell (it is next to the ground) replaces it.
-        sim.Inventory.Add(ItemId.Torch, 1);
-        sim.Step([VoxelCommand.Place(ItemId.Torch, 32, GroundTop + 1, 30)]);
-        Assert.Equal(BlockId.Torch, sim.Grid.GetBlock(32, GroundTop + 1, 30));
+        // A torch placed in a grass tuft's cell (it is next to the ground) replaces it.
+        var other = FlatSim(g => g.SetBlock(32, GroundTop + 1, 30, BlockId.TallGrass));
+        other.Inventory.Add(ItemId.Torch, 1);
+        other.Step([VoxelCommand.Place(ItemId.Torch, 32, GroundTop + 1, 30)]);
+        Assert.Equal(BlockId.Torch, other.Grid.GetBlock(32, GroundTop + 1, 30));
     }
 
     [Fact]

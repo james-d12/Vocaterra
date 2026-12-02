@@ -150,7 +150,7 @@ public sealed class HeightModelTests
     [Fact]
     public void Given_TheHillsAtTheCoastAndFarInland_When_TheColumnsAreShaped_Then_TheCoastIsCalmerAndInlandIsRugged()
     {
-        var model = new HeightModel(World, 42);
+        var model = new HeightModel(World with { Height = World.Height with { DrainageData = null } }, 42); // the hills' own spread: a river across the line (G04: there are more of them) is a valley, not a hill
         int Spread(int continentalness)
         {
             var heights = Enumerable.Range(0, 400).Select(i => model.Shape(i * 5, i * 3, Climate(continentalness, -4096, 0)).Height).ToArray();
@@ -208,7 +208,11 @@ public sealed class HeightModelTests
 
         Assert.True(path[^1].Sea);
         Assert.Equal(sea, path[^1].Level); // it meets the sea at the sea's level
-        Assert.All(path, p => Assert.Equal(0, (p.Level - sea) % World.Height.Water.Step)); // the surface steps in whole steps above the sea
+        var source = World.Height.DrainageData!.SourceArea;
+        Assert.All(path.Where(p => p.Area >= source), p => Assert.Equal(0, (p.Level - sea) % World.Height.Water.Step)); // the surface of a river steps in whole steps above the sea
+        Assert.Contains(path, p => p.Area >= source && p.Level > sea);
+        // G04: a creek (fewer nodes drain into it than the source area) steps by single blocks, so its surface follows the ground close under it; it still never rises (DrainageNetworkTests) and still ends at a step of the river it runs into.
+        Assert.All(path.Where(p => p.Area < source && !p.Sea), p => Assert.True(p.Level >= sea));
         Assert.All(path, p => Assert.True(p.Level >= sea));
         Assert.True(path.Select(static p => p.Level).Distinct().Count() > 1, "a river of this size has a step");
     }

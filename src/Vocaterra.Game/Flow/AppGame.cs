@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Scripted;
@@ -45,6 +46,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     private readonly Func<SaveSettings?> _readSettings;
     private readonly Func<ulong> _randomSeed;
     private readonly TerrainOptionData _terrainOptions;
+    private readonly ISpeechModelDownloads? _speechDownloads;
     private readonly Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? _startWorld;
     private readonly Action<VoxelGame> _worldStarted;
     private readonly Action<VoxelGame> _worldEnded;
@@ -93,7 +95,8 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     /// <param name="worldEnded">Told when a world has ended, after it was closed (the program touches the world's last-played time).</param>
     /// <param name="notice">A line the title shows on its first page, or <see langword="null"/>.</param>
     /// <param name="terrainOptions">The bundle's terrain options, one slider each on the New game page (Q03).</param>
-    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions)
+    /// <param name="speechDownloads">The speech models' downloads (G03), or <see langword="null"/> for a run that offers none (a scripted run): the title's settings and every world get the Speech tab and the mic check's download offer.</param>
+    public AppGame(LaunchOptions options, LocaleText ui, WorldStore store, string? settingsPath, Func<SaveSettings?> readSettings, Func<ulong> randomSeed, StartedWorld? initial, Func<TitleChoice, IReadOnlyList<ScriptStep>, WorldAttempt>? startWorld, Action<VoxelGame> worldStarted, Action<VoxelGame> worldEnded, TitleNotice? notice, TerrainOptionData terrainOptions, ISpeechModelDownloads? speechDownloads = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(ui);
@@ -107,6 +110,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         _readSettings = readSettings;
         _randomSeed = randomSeed;
         _terrainOptions = terrainOptions;
+        _speechDownloads = speechDownloads;
         _initial = initial;
         _startWorld = startWorld;
         _worldStarted = worldStarted;
@@ -302,7 +306,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
         var canvas = new UiCanvas(settings.TextPercent, () => (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         var devices = new InputDevices(canvas);
         var metrics = new TitleMetrics(() => (canvas.Width, canvas.Height), () => _terrainOptions.Options.Count);
-        var tabs = MenuRows.Tabs(settings, null); // the testing section needs a world
+        var tabs = MenuRows.Tabs(settings, null, _speechDownloads is null ? null : new SpeechModelsPanel(_speechDownloads, _ui)); // the testing section needs a world
         MenuScreen? menu = null;
         menu = new MenuScreen(
             tabs,
@@ -507,7 +511,7 @@ internal sealed class AppGame : Microsoft.Xna.Framework.Game, IGameHost
     {
         _persistence?.Close(); // the world keeps the settings file from here on
         _persistence = null;
-        _world = new VoxelGame(this, started.Options, started.Session, started.Scene, started.Voice, savedSettings: _readSettings(), savedDialogue: started.SavedDialogue, settingsPath: _settingsPath, tabMemory: _tabMemory);
+        _world = new VoxelGame(this, started.Options, started.Session, started.Scene, started.Voice, savedSettings: _readSettings(), savedDialogue: started.SavedDialogue, settingsPath: _settingsPath, tabMemory: _tabMemory, speechDownloads: _speechDownloads);
         _world.Load();
         _phase = Phase.World;
         _worldStarted(_world);

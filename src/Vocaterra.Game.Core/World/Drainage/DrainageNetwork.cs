@@ -8,7 +8,8 @@ namespace Vocaterra.Game.Core.World.Drainage;
 /// <param name="Route16">The surface the water is routed over, in sixteenths of a block: the level moved by the relief noise and dented where the lake field is high (what the flood fills).</param>
 /// <param name="Sea">Whether the node is at or under the sea's level: the end of every river.</param>
 /// <param name="Excluded">Whether the node lies where no river and no lake may be (a region's margin and the clearance round it): the water runs round it.</param>
-internal readonly record struct DrainageNode(int Level16, int Route16, bool Sea, bool Excluded);
+/// <param name="Creek16">G04: the level a spring's stream would have at the node, in sixteenths of a block: just under the smooth ground (0: none, the stream is at <paramref name="Level16"/>). The water of a node that few nodes drain through is held between this and <paramref name="Level16"/>.</param>
+internal readonly record struct DrainageNode(int Level16, int Route16, bool Sea, bool Excluded, int Creek16 = 0);
 
 /// <summary>The land under the drainage network: one node's level, as a pure function of its block (it is called from any thread).</summary>
 internal interface IDrainageSurface
@@ -19,11 +20,15 @@ internal interface IDrainageSurface
     DrainageNode NodeAt(int x, int z);
 }
 
-/// <summary>The river at a column (B02c): how deep in the channel the column is, the water's level there and how large the river is.</summary>
-/// <param name="Core">The profile across the river, 0 (beyond its reach) to <see cref="IntMath.One"/> (on its centre line), before the squaring that narrows the water.</param>
+/// <summary>The river at a column (B02c, G04): how far the carve reaches over the column, the water's level there, the nodes that drain into the river and how deep its bed is.</summary>
+/// <param name="Weight">The carve at the column, 0 (beyond the river's reach) to <see cref="IntMath.One"/> (on its centre line): <see cref="DrainageNetwork.EdgeWeight"/> at the edge of the water, falling to 0 over the bank, and never above that outside the water.</param>
 /// <param name="Level16">The surface of the river's water at the nearest point of its line, in sixteenths of a block (never higher than the water upstream).</param>
-/// <param name="Size">How large the river is, 0 (a stream at its source) to <see cref="IntMath.One"/> (the largest): the ground that drains into it.</param>
-internal readonly record struct RiverHit(int Core, int Level16, int Size);
+/// <param name="Area">The nodes that drain into the river at the nearest point of its line (so how large it is).</param>
+/// <param name="Bed16">How far under the surface the bed lies at the column, in sixteenths of a block, where the column is in the channel (at least 2); 0 on the bank: only a column in the channel holds water.</param>
+/// <param name="Half16">Half the width of the water at the nearest point of the river's line, in sixteenths of a block, after the fades.</param>
+/// <param name="FlowX">East part of the way the water runs at the nearest point of the river's line (downstream), a unit vector in 1/256 (<c>FlowVector.One</c>).</param>
+/// <param name="FlowZ">South part of the way the water runs there, in 1/256.</param>
+internal readonly record struct RiverHit(int Weight, int Level16, int Area, int Bed16, int Half16, int FlowX = 0, int FlowZ = 0);
 
 /// <summary>The lake at a column (B02c): how deep the water would stand there, and the lake's level.</summary>
 /// <param name="Depth16">How far under the lake's surface the dented land lies at the column, in sixteenths of a block (0 beyond the shore): the depth the four nodes round the column have, blended.</param>
@@ -63,6 +68,7 @@ internal sealed class DrainageNetwork
     private const byte SeaFlag = 4;
     private const byte OutsideFlag = 8;
     private const byte BuiltFlag = 16;
+    private const byte SmallFlag = 32; // the node drains into the sea (or the edge of what was read) through a river of less than half as much again as the source area: a small basin
 
     // A node is under a lake, and not just in a pit of the relief noise, where the flood stands this deep (sixteenths of a block) over the surface the water is routed over; and a lake is at least this many nodes
     // (a body of fewer is a puddle: it is left to the river that runs through it).
@@ -76,6 +82,17 @@ internal sealed class DrainageNetwork
     // one that passes within 64 blocks of a column has an end within about 72 blocks of it; the nodes within `_look` of a column's own node are at least `_look` x spacing less the jitter less the column's place in its cell (spacing less 1) from it on every side (4 for 32-block spacing: 89 blocks).
     private const int MaxRamp16 = 64 * 16;
 
+    /// <summary>The carve at the edge of the water, 0 to <see cref="IntMath.One"/>: a column of the channel has more, a column of the bank less (the weight is the bank's profile, and what the biome table reads of a river's distance).</summary>
+    public const int EdgeWeight = One * 88 / 100;
+
+    // G04: a bank is never narrower than this (the carve's weight changes by at most a third from one column to the next), and a stream's tip, where a spring begins, is this share of its width and grows to the whole over the first three tenths of its first reach.
+    private const int MinBank16 = 8 * 16;
+    private const int TipShare = One * 35 / 100;
+    private const int TipLength = One * 3 / 10;
+
+    // A stream holds water only where it is at least this wide (half a block each side of the line is a block of water): the thinner end of a fading creek is a dry groove, not a trickle of single columns.
+    private const int MinWater16 = 8;
+
     private readonly DrainageSpec _spec;
     private readonly IDrainageSurface _surface;
     private readonly ulong _seed;
@@ -88,6 +105,15 @@ internal sealed class DrainageNetwork
     private readonly int _look;
     private readonly int _minRamp16;
     private readonly int _maxRamp16;
+    private readonly int _springArea;
+    private readonly int _incise;
+    private readonly int _headWidth16;
+    private readonly int _channelMin16;
+    private readonly int _channelMax16;
+    private readonly int _headDepth16;
+    private readonly int _riverDepth16;
+    private readonly int _depthMax16;
+    private readonly int _waterStep;
 
     [ThreadStatic]
     private static CellCache? s_last;
@@ -101,7 +127,9 @@ internal sealed class DrainageNetwork
     /// <param name="seed">The world seed.</param>
     /// <param name="narrowest">The width of the narrowest river, in blocks (<see cref="RiverSpec.Width"/>).</param>
     /// <param name="surface">The land the water runs over.</param>
-    public DrainageNetwork(DrainageSpec spec, int seaLevel, ulong seed, int narrowest, IDrainageSurface surface)
+    /// <param name="narrowestDepth">The depth of the water in the middle of a river of <see cref="DrainageSpec.SourceArea"/> nodes, in blocks (<see cref="RiverSpec.Depth"/>).</param>
+    /// <param name="waterStep">The height of a step of a lake's surface above the sea, in blocks (<see cref="WaterSpec.Step"/>): the water below a lake is held to the lake's level as the surface is drawn at it.</param>
+    public DrainageNetwork(DrainageSpec spec, int seaLevel, ulong seed, int narrowest, IDrainageSurface surface, int narrowestDepth = 3, int waterStep = 3)
     {
         ArgumentNullException.ThrowIfNull(spec);
         ArgumentNullException.ThrowIfNull(surface);
@@ -116,7 +144,19 @@ internal sealed class DrainageNetwork
         _look = (int)((need + spec.Jitter + spec.Spacing - 1 + spec.Spacing - 1) / spec.Spacing);
         _minRamp16 = narrowest * 16;
         _maxRamp16 = spec.WidthMax * 16;
+        _springArea = Math.Max(1, (int)((long)spec.SourceArea * spec.SpringShare / 1000));
+        _incise = spec.SourceArea + (spec.SourceArea - _springArea);
+        _headWidth16 = spec.HeadWidth * 16;
+        _channelMin16 = spec.ChannelMin * 16;
+        _channelMax16 = spec.ChannelMax * 16;
+        _headDepth16 = spec.HeadDepth * 16;
+        _riverDepth16 = narrowestDepth * 16;
+        _depthMax16 = spec.DepthMax * 16;
+        _waterStep = Math.Max(1, waterStep);
     }
+
+    /// <summary>The nodes that must drain through a node for a stream to begin there (a spring): <see cref="DrainageSpec.SourceArea"/> by <see cref="DrainageSpec.SpringShare"/>.</summary>
+    public int SpringArea => _springArea;
 
     /// <summary>
     /// Makes the calling thread's <see cref="River"/> and <see cref="Lake"/> find nothing, and read no landmass, until the scope is disposed: a thread that must never wait for a landmass (the game loop's) asks for a column dry and has the landmass
@@ -242,16 +282,20 @@ internal sealed class DrainageNetwork
     /// <param name="z">The block's z.</param>
     public (int I, int J) NodeNear(int x, int z) => (IntMath.DivDown(x + (_spacing / 2), _spacing), IntMath.DivDown(z + (_spacing / 2), _spacing));
 
-    /// <summary>The river at a column: the nearest river line, how far the column is across it and the water's level there.</summary>
+    /// <summary>
+    /// The river at a column (G04): the nearest river line, and by the column's distance from it the carve's weight and, in the channel, the depth of the bed. The channel is where the column is no farther from the line than half the water's width, which grows
+    /// with the nodes that drain into the river, from <see cref="DrainageSpec.HeadWidth"/> at a spring (and a point at the tip of the first reach) to <see cref="DrainageSpec.ChannelMax"/> at <see cref="DrainageSpec.FullArea"/>; the bed's depth grows the same way and is
+    /// deepest on the line; the bank leads from the water's edge up over the rest of the river's reach. Every fade of the ground (the height, the sea, a crest, a region) narrows and shallows the whole, to nothing.
+    /// </summary>
     /// <param name="x">The block's x.</param>
     /// <param name="z">The block's z.</param>
-    /// <param name="extra16">How much wider the valley makes the river here, in sixteenths of a block.</param>
-    /// <param name="share">The share of the river's width the column keeps (<see cref="IntMath.One"/>: all; near a region, less).</param>
+    /// <param name="extra16">How much wider the valley makes the river's reach here, in sixteenths of a block.</param>
+    /// <param name="fade">How much of the river the column keeps (<see cref="IntMath.One"/>: all; on high ground, near the sea or near a region, less).</param>
     /// <param name="hit">The river, when there is one.</param>
-    public bool River(int x, int z, int extra16, int share, out RiverHit hit)
+    public bool River(int x, int z, int extra16, int fade, out RiverHit hit)
     {
         hit = default;
-        if (share <= 0 || s_noRead > 0)
+        if (fade <= 0 || s_noRead > 0)
         {
             return false;
         }
@@ -260,10 +304,13 @@ internal sealed class DrainageNetwork
         var nj = IntMath.DivDown(z, _spacing);
         var cx = x * 16L;
         var cz = z * 16L;
-        var reach = (long)((Math.Min(_maxRamp16 + extra16, MaxRamp16) * (long)share / One) + 1);
-        var bestCore = 0;
+        var reach = (long)((Math.Max(Math.Min(_maxRamp16 + extra16, MaxRamp16), _channelMax16 / 2) * (long)fade / One) + 1);
+        var bestWeight = 0;
         var bestLevel = 0;
-        var bestSize = 0;
+        var bestArea = 0;
+        var bestBed = 0;
+        var bestHalf = 0;
+        long bestPieceX = 0, bestPieceZ = 0;
         foreach (ref readonly var seg in Segments(ni, nj).AsSpan())
         {
             var (dx, dz) = (seg.Dx, seg.Dz);
@@ -273,37 +320,71 @@ internal sealed class DrainageNetwork
                 continue;
             }
 
-            var t = Nearest(cx, cz, ux, uz, dx, dz, seg.Curve, out var d2);
+            var t = Nearest(cx, cz, ux, uz, dx, dz, seg.Curve, out var d2, out var pieceX, out var pieceZ);
             if (d2 >= reach * reach)
             {
                 continue;
             }
 
             var area = Lerp(seg.AreaU, seg.AreaV, t);
-            var size = SizeOf(area);
-            var taper = IntMath.Ramp(area, _spec.SourceArea, _spec.SourceArea + (_spec.SourceArea / 2));
-            var wide = (int)((long)Math.Min(Lerp(_minRamp16, _maxRamp16, size) + extra16, MaxRamp16) * share / One);
-            if (wide <= 0)
+            var creek = IntMath.Ramp(area, _springArea, _spec.SourceArea); // 0 at a spring, whole at the source area
+            var keep = seg.Small ? (int)((long)fade * IntMath.Ramp(area, _spec.SourceArea, _spec.SourceArea + (_spec.SourceArea / 2)) / One) : fade; // the stream of a small basin is thin until half as much again as the source area (as the old rivers were)
+            if (keep <= 0)
             {
                 continue;
             }
 
-            var d = (int)IntMath.ISqrt(d2);
-            var core = (One - IntMath.Ramp(d, 0, wide)) * taper / One; // a stream is as wide as the narrowest river from its first node, and as deep only as the ground that drains into it allows
-            if (core > bestCore)
+            var size = SizeOf(area);
+            var tip = seg.Head ? Lerp(TipShare, One, IntMath.Ramp(t, 0, TipLength)) : One; // a spring's stream comes to a point
+            var half = (int)((long)Lerp(Lerp(_headWidth16, _channelMin16, creek), _channelMax16, size) / 2 * keep / One * tip / One);
+            var amp = IntMath.Ramp(half, 0, 16); // a stream thinner than a block carries no weight: it fades out, it does not stop
+            if (amp <= 0)
             {
-                bestCore = core;
+                continue;
+            }
+
+            var wide = Math.Min(Lerp(_minRamp16, _maxRamp16, size) + extra16, MaxRamp16);
+            wide = (int)((long)wide * Lerp(One / 2, One, creek) / One * keep / One);
+            var bank = Math.Max(wide - half, MinBank16);
+            var d = (int)IntMath.ISqrt(d2);
+            int weight;
+            var bed = 0;
+            if (d <= half && half >= MinWater16)
+            {
+                var q = (int)((long)d * d * One / ((long)half * half)); // the square of the way from the line to the edge: the bed is a trough
+                weight = (int)((long)amp * (One - ((One - EdgeWeight) * q / One)) / One);
+                var depth = (long)Lerp(Lerp(_headDepth16, _riverDepth16, creek * creek / One), _depthMax16, size) * keep / One * tip / One; // a creek deepens slowly at first: a stream of a spring's catchment is a block deep
+                bed = Math.Max(2, (int)(depth * ((One / 4) + ((One * 3 / 4) * (One - q) / One)) / One));
+            }
+            else if (d <= half)
+            {
+                weight = (int)((long)amp * EdgeWeight / One); // the groove of a stream too thin for water: the bank's edge on its line
+            }
+            else
+            {
+                var left = One - IntMath.Ramp(d, half, half + bank);
+                weight = (int)((long)amp * EdgeWeight / One * left / One * left / One);
+            }
+
+            weight = (int)((long)weight * keep / One); // the carve is no more than the share of the river the column keeps
+            if (weight > bestWeight)
+            {
+                bestWeight = weight;
                 bestLevel = Lerp(seg.LevelU, seg.LevelV, t);
-                bestSize = size;
+                bestArea = area;
+                bestBed = bed;
+                bestHalf = half;
+                (bestPieceX, bestPieceZ) = (pieceX, pieceZ);
             }
         }
 
-        if (bestCore == 0)
+        if (bestWeight == 0)
         {
             return false;
         }
 
-        hit = new RiverHit(bestCore, bestLevel, bestSize);
+        var length = IntMath.ISqrt((bestPieceX * bestPieceX) + (bestPieceZ * bestPieceZ));
+        hit = new RiverHit(bestWeight, bestLevel, bestArea, bestBed, bestHalf, length == 0 ? 0 : (int)(bestPieceX * 256 / length), length == 0 ? 0 : (int)(bestPieceZ * 256 / length));
         return true;
     }
 
@@ -342,7 +423,14 @@ internal sealed class DrainageNetwork
                 var (dx, dz) = ((long)vx - ux, (long)vz - uz);
                 var bow = (Math.Abs(dx) + Math.Abs(dz)) * _spec.Bow / 1000;
                 var sign = (Hash(i, j) & (1UL << 48)) == 0 ? 1 : -1;
-                list.Add(new RiverSegment(ux, uz, dx, dz, bow, sign * _spec.Bow, c.Area[n], vcell.Area[vk], c.Level16[n], vcell.Level16[vk]));
+                var head = true; // a spring: no river and no lake runs into the node
+                for (var e = 0; e < 8 && head; e++)
+                {
+                    var (mc, mk) = Locate(i + Dx[e], j + Dz[e]);
+                    head = (mc.Flags[mk] & (RiverFlag | LakeFlag)) == 0 || mc.Next[mk] != ((e + 4) & 7);
+                }
+
+                list.Add(new RiverSegment(ux, uz, dx, dz, bow, sign * _spec.Bow, c.Area[n], vcell.Area[vk], c.Level16[n], vcell.Level16[vk], head, (c.Flags[n] & SmallFlag) != 0));
             }
         }
 
@@ -416,13 +504,15 @@ internal sealed class DrainageNetwork
     }
 
     // The nearest point of the river's line between two nodes (a bowed arc of four straight pieces): the share of the way along it (0 to One) and the squared distance, in sixteenths squared.
-    private static int Nearest(long cx, long cz, long ux, long uz, long dx, long dz, long bow, out long distanceSquared)
+    private static int Nearest(long cx, long cz, long ux, long uz, long dx, long dz, long bow, out long distanceSquared, out long pieceX, out long pieceZ)
     {
         // The arc leaves the chord by bow thousandths of its length, sideways, 0.7 / 1 / 0.7 of it a quarter, half and three quarters of the way.
         ReadOnlySpan<int> shape = [0, 707, 1000, 707, 0];
         var best = long.MaxValue;
         var bestT = 0;
         long ax = 0, az = 0;
+        pieceX = dx;
+        pieceZ = dz;
         for (var p = 0; p <= 4; p++)
         {
             var bx = ux + (dx * p / 4) - (dz * bow * shape[p] / 1_000_000);
@@ -439,6 +529,7 @@ internal sealed class DrainageNetwork
                 {
                     best = d2;
                     bestT = (int)(((long)(p - 1) * One) + t) / 4;
+                    (pieceX, pieceZ) = (sx, sz); // the way the water runs along the piece the column is nearest: from the upstream node to the downstream one
                 }
             }
 
@@ -482,6 +573,15 @@ internal sealed class DrainageNetwork
         return (last.Cell, k);
     }
 
+    // The level a lake's surface is drawn at, in sixteenths of a block: the level in whole blocks, in steps above the sea (the height model's quantisation of a lake's level, which it applies to every body). The water that runs out of a lake is held to this,
+    // so a stream below the lake, whose surface may step by single blocks, never stands above it.
+    private int SurfaceOf(int level16)
+    {
+        var raw = IntMath.DivDown(level16, 16);
+        var sea = _sea16 / 16;
+        return raw <= sea ? _sea16 : (sea + (IntMath.DivDown(raw - sea, _waterStep) * _waterStep)) * 16;
+    }
+
     private static long Key(int ci, int cj) => ((long)ci << 32) ^ (uint)cj;
 
     // A node no one has read: the sea and the excluded places are known at once; land is the start of a landmass, which is read whole.
@@ -519,6 +619,7 @@ internal sealed class DrainageNetwork
         var kind = new List<byte>(); // 0 land, SeaFlag, OutsideFlag, or 32 for land the cap cut off (water runs out there)
         var level = new List<int>(); // the surface the water is routed over
         var water = new List<int>(); // the level the water would stand at
+        var creek = new List<int>(); // the level a spring's stream would stand at (G04)
         var near = new List<int>(); // eight neighbours of each node, or -1
 
         int Add(int i, int j, DrainageNode node, byte k)
@@ -530,6 +631,7 @@ internal sealed class DrainageNetwork
             kind.Add(k);
             level.Add(k == SeaFlag ? _sea16 : node.Route16);
             water.Add(k == SeaFlag ? _sea16 : node.Level16);
+            creek.Add(k == SeaFlag ? _sea16 : node.Creek16);
             for (var d = 0; d < 8; d++)
             {
                 near.Add(-1);
@@ -616,6 +718,41 @@ internal sealed class DrainageNetwork
             area[order[o]] = 1;
         }
 
+        for (var o = visited - 1; o >= 0; o--)
+        {
+            var n = order[o];
+            if (parent[n] >= 0)
+            {
+                area[near[(n * 8) + parent[n]]] += area[n];
+            }
+        }
+
+        // G04: the ground that drains into the sea (or the edge) through the node's river, at its mouth: a basin whose river stays small has no creek that begins early, so no thin stream crosses every shore.
+        var basin = new int[count];
+        for (var o = 0; o < visited; o++)
+        {
+            var n = order[o];
+            if (parent[n] < 0)
+            {
+                basin[n] = area[n];
+                continue;
+            }
+
+            var p = near[(n * 8) + parent[n]];
+            basin[n] = parent[p] < 0 ? area[n] : basin[p];
+        }
+
+        // G04: a stream's water stands just under the smooth ground at its spring and sinks to the level of its valley as the ground that drains into it grows (the level the node has from the source area up); the level still only falls
+        // downstream, because a node's level is never lower than the node it drains into (below).
+        var wet = water.ToArray();
+        for (var n = 0; n < count; n++)
+        {
+            if (kind[n] == 0 && seen[n] && creek[n] > water[n] && _incise > _springArea)
+            {
+                wet[n] = Lerp(creek[n], water[n], IntMath.Ramp(area[n], _springArea, _incise));
+            }
+        }
+
         // The nodes under a lake: flooded deep enough, in a body of at least LakeNodesMin nodes.
         var lake = new bool[count];
         for (var n = 0; n < count; n++)
@@ -695,7 +832,7 @@ internal sealed class DrainageNetwork
         for (var o = 0; o < visited; o++)
         {
             var n = order[o];
-            final[n] = lake[n] ? lakeLevel[n] : parent[n] >= 0 ? Math.Max(water[n], final[near[(n * 8) + parent[n]]]) : water[n];
+            final[n] = lake[n] ? lakeLevel[n] : parent[n] >= 0 ? Math.Max(wet[n], final[near[(n * 8) + parent[n]]]) : wet[n];
         }
 
         var limit = new int[count]; // the lowest level of a lake at or above a node, up the water's way
@@ -705,7 +842,7 @@ internal sealed class DrainageNetwork
             var n = order[o];
             if (lake[n])
             {
-                limit[n] = Math.Min(limit[n], lakeLevel[n]);
+                limit[n] = Math.Min(limit[n], SurfaceOf(lakeLevel[n]));
             }
 
             if (parent[n] >= 0)
@@ -721,15 +858,6 @@ internal sealed class DrainageNetwork
             if (!lake[n])
             {
                 final[n] = Math.Min(final[n], limit[n]);
-            }
-        }
-
-        for (var o = visited - 1; o >= 0; o--)
-        {
-            var n = order[o];
-            if (parent[n] >= 0)
-            {
-                area[near[(n * 8) + parent[n]]] += area[n];
             }
         }
 
@@ -767,11 +895,11 @@ internal sealed class DrainageNetwork
                 return; // another thread published this landmass from another of its nodes while this one was read
             }
 
-            Publish(count, ni, nj, kind, seen, area, lake, final, parent, Depth);
+            Publish(count, ni, nj, kind, seen, area, basin, lake, final, parent, Depth);
         }
     }
 
-    private void Publish(int count, List<int> ni, List<int> nj, List<byte> kind, bool[] seen, int[] area, bool[] lake, int[] final, sbyte[] parent, Func<int, short> depth)
+    private void Publish(int count, List<int> ni, List<int> nj, List<byte> kind, bool[] seen, int[] area, int[] basin, bool[] lake, int[] final, sbyte[] parent, Func<int, short> depth)
     {
         for (var n = 0; n < count; n++)
         {
@@ -792,9 +920,15 @@ internal sealed class DrainageNetwork
             else
             {
                 flags = 0;
-                if (area[n] >= _spec.SourceArea)
+                var small = basin[n] < _spec.SourceArea + (_spec.SourceArea / 2);
+                if (area[n] >= (small ? _spec.SourceArea : _springArea))
                 {
                     flags |= RiverFlag;
+                }
+
+                if (small)
+                {
+                    flags |= SmallFlag;
                 }
 
                 if (lake[n])
@@ -823,8 +957,8 @@ internal sealed class DrainageNetwork
     }
 }
 
-/// <summary>One reach of a river, with what a column's look-up needs of it (B27): the upstream node's place and the reach's chord in sixteenths of a block, the chord's bow, the bow's signed curve, and the area and level at each end.</summary>
-internal readonly record struct RiverSegment(long Ux, long Uz, long Dx, long Dz, long Bow, long Curve, int AreaU, int AreaV, int LevelU, int LevelV);
+/// <summary>One reach of a river, with what a column's look-up needs of it (B27): the upstream node's place and the reach's chord in sixteenths of a block, the chord's bow, the bow's signed curve, the area and level at each end, whether it is a spring's (G04: nothing runs into its upstream node) and whether it is of a small basin.</summary>
+internal readonly record struct RiverSegment(long Ux, long Uz, long Dx, long Dz, long Bow, long Curve, int AreaU, int AreaV, int LevelU, int LevelV, bool Head, bool Small);
 
 /// <summary>What the drainage network keeps of the nodes of one cell, row by row.</summary>
 internal sealed class DrainageCell

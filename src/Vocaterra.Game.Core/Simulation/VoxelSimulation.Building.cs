@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Building;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
@@ -33,7 +34,8 @@ public sealed partial class VoxelSimulation
     {
         if (Target is { } hit && hit.Adjacent == cell)
         {
-            return new Click(hit.Face, hit.HitY, hit.Block == cell, true);
+            // G01: a plant in the cell is not a surface: aiming at it is a click on the ground it stands on (the top of the block under it), so stairs, slabs and logs go in as they would on bare ground.
+            return BlockDefinition.IsPickable(hit.Id) ? new Click(BlockFace.Up, 0, false, true) : new Click(hit.Face, hit.HitY, hit.Block == cell, true);
         }
 
         foreach (var face in new[] { BlockFace.Down, BlockFace.North, BlockFace.East, BlockFace.South, BlockFace.West, BlockFace.Up })
@@ -146,6 +148,11 @@ public sealed partial class VoxelSimulation
         else if (!IsEmptyOrDecor(here))
         {
             RefuseBuild(PlaceRefusal.Occupied, cell, item);
+            return;
+        }
+        else if (BlockRequirements.For(placed).Check(Grid, cell) is { } unmet)
+        {
+            RefuseBuild(unmet, cell, item); // G01, G02: what the block needs where it stands (a plant: ground under it, and the right ground)
             return;
         }
         else if (!HasNeighbour(cell))

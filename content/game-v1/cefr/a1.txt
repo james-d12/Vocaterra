@@ -477,3 +477,7 @@ trampilla
 tabla
 # pablo: the shopkeeper's name, said in his own line «Me llamo Pablo.» when he meets the player (Z07, lesson 4); a first name, in neither of the core's lists.
 pablo
+# helecho: the fern, an undergrowth plant a player clears or places (G01), provisional until the language review (D-game-12); in neither of the core's lists.
+helecho
+# junco: the reeds, an undergrowth plant at the water's edge (G01), provisional until the language review (D-game-12); in neither of the core's lists.
+junco

@@ -144,6 +144,9 @@ public sealed class BandStreamer
     /// <summary>The radii.</summary>
     public BandStreamPolicy Policy => _policy;
 
+    /// <summary>The squared distance, in columns, within which a column's core reaches up to the layer above the player's (the player's column and the eight round it: everything within reach of a hand).</summary>
+    public const long HeadroomRadiusSquared = 2;
+
     /// <summary>The farthest column, in columns, whose band the plan reads: the keep radius, its one column of slack and one more for the neighbours' hull.</summary>
     public int BandReach => _policy.KeepRadius + 2;
 
@@ -165,7 +168,7 @@ public sealed class BandStreamer
         var near = underground ? _policy.UndergroundNearRadius : _policy.NearRadius;
         var nearSquared = (long)near * near;
 
-        // The core of each column: the band, and everything under it in the near zone.
+        // The core of each column: the band, everything under it in the near zone, and the layers up to the one above the player's round the player's column.
         var coreMin = new int[width * width];
         var coreMax = new int[width * width];
         for (var gz = 0; gz < width; gz++)
@@ -191,7 +194,10 @@ public sealed class BandStreamer
                 }
 
                 coreMin[i] = distance <= nearSquared ? _minLayer : Math.Max(band.MinLayer, _minLayer);
-                coreMax[i] = Math.Min(band.MaxLayer, _maxLayer);
+                // Round the player's own column the core also reaches up to the layer above the player's, so a block the player sets above the band (a tower, a pillar climbed in the air) lands in a chunk
+                // whose neighbours are all held, and the renderer meshes it.
+                var top = distance <= HeadroomRadiusSquared ? Math.Max(band.MaxLayer, player.Y + 1) : band.MaxLayer;
+                coreMax[i] = Math.Min(top, _maxLayer);
             }
         }
 
