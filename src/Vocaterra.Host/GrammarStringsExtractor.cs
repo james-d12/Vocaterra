@@ -50,8 +50,20 @@ public static class GrammarStringsExtractor
     /// </summary>
     public static IReadOnlyList<GrammarStringLine> Extract(GameData data, string bundleDirectory)
     {
-        ArgumentNullException.ThrowIfNull(data);
         ArgumentException.ThrowIfNullOrEmpty(bundleDirectory);
+        return Extract(data, GameContentPaths.PhrasesPath(bundleDirectory), GameContentPaths.SpeechIndexPath(bundleDirectory));
+    }
+
+    /// <summary>The same strings, with the phrase sheet and the speech index found through the opened content root (CL11).</summary>
+    public static IReadOnlyList<GrammarStringLine> Extract(GameData data, GameContentRoot content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return Extract(data, content.PhrasesPath, content.SpeechIndexPath);
+    }
+
+    private static IReadOnlyList<GrammarStringLine> Extract(GameData data, string phrasesPath, string speechIndexPath)
+    {
+        ArgumentNullException.ThrowIfNull(data);
         var bundle = data.Bundle;
 
         var lines = new List<GrammarStringLine>();
@@ -59,11 +71,11 @@ public static class GrammarStringsExtractor
         AddPrompts(lines, bundle);
         AddAnswerSets(lines, bundle);
         AddIntents(lines, bundle);
-        AddPhraseSheet(lines, GameContentPaths.PhrasesPath(bundleDirectory));
+        AddPhraseSheet(lines, phrasesPath);
         AddChecks(lines, data);
         AddWords(lines, data);
         AddNpcs(lines, data);
-        AddSpeechIndex(lines, GameContentPaths.SpeechIndexPath(bundleDirectory));
+        AddSpeechIndex(lines, speechIndexPath);
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var line in lines)
@@ -92,9 +104,15 @@ public static class GrammarStringsExtractor
     }
 
     /// <summary>Extracts the strings and writes them to <paramref name="outputPath"/> (UTF-8, no byte order mark). Returns the lines written.</summary>
-    public static IReadOnlyList<GrammarStringLine> Write(GameData data, string bundleDirectory, string outputPath)
+    public static IReadOnlyList<GrammarStringLine> Write(GameData data, string bundleDirectory, string outputPath) =>
+        WriteLines(Extract(data, bundleDirectory), outputPath);
+
+    /// <summary>Extracts the strings through the opened content root and writes them to <paramref name="outputPath"/>.</summary>
+    public static IReadOnlyList<GrammarStringLine> Write(GameData data, GameContentRoot content, string outputPath) =>
+        WriteLines(Extract(data, content), outputPath);
+
+    private static IReadOnlyList<GrammarStringLine> WriteLines(IReadOnlyList<GrammarStringLine> lines, string outputPath)
     {
-        var lines = Extract(data, bundleDirectory);
         var directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
         if (!string.IsNullOrEmpty(directory))
         {

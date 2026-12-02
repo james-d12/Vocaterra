@@ -21,4 +21,9 @@ BUNDLE="$CONTENT_BUNDLE_DIR"
 scripts/limited.sh scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 scripts/limited.sh scripts/content.sh validate "$BUNDLE"
 
-python3 -I -c 'import json, sys; print("bundle hash:", json.load(open(sys.argv[1], encoding="utf-8"))["bundleHash"])' "$BUNDLE/manifest.json"
+# The manifest is in the bundle folder, or where the layout file puts it (CL11; content.sh passes --layout itself when the content root has one).
+MANIFEST="$BUNDLE/manifest.json"
+if [ -n "$CONTENT_LAYOUT" ]; then
+  MANIFEST="$BUNDLE/$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("manifest", "manifest.json"))' "$CONTENT_LAYOUT")"
+fi
+python3 -I -c 'import json, sys; print("bundle hash:", json.load(open(sys.argv[1], encoding="utf-8"))["bundleHash"])' "$MANIFEST"

@@ -104,7 +104,23 @@ public sealed partial class IdIndex
     public static IdIndex Build(Workspace workspace)
     {
         ArgumentNullException.ThrowIfNull(workspace);
-        return Build(workspace.BundleDirectory, workspace.LocaleDirectory);
+        return Build(workspace.BundleSource, workspace.LocaleSource);
+    }
+
+    /// <summary>Reads the JSON files a bundle source and a locale source present (CL11: a folder or a layout, through the virtual paths).</summary>
+    /// <param name="bundle">The bundle's source.</param>
+    /// <param name="locale">The locale bundle's source, or <see langword="null"/> when there is none.</param>
+    public static IdIndex Build(IBundleSource bundle, IBundleSource? locale)
+    {
+        ArgumentNullException.ThrowIfNull(bundle);
+        var index = new IdIndex();
+        index.ReadFolder(bundle, string.Empty);
+        if (locale is not null)
+        {
+            index.ReadFolder(locale, GameContentPaths.LocaleFolderName + "/");
+        }
+
+        return index;
     }
 
     /// <summary>Reads the JSON files of a bundle folder and a locale folder.</summary>
@@ -114,14 +130,7 @@ public sealed partial class IdIndex
     {
         ArgumentNullException.ThrowIfNull(bundleDirectory);
         ArgumentNullException.ThrowIfNull(localeDirectory);
-        var index = new IdIndex();
-        index.ReadFolder(bundleDirectory, string.Empty);
-        if (Directory.Exists(localeDirectory))
-        {
-            index.ReadFolder(localeDirectory, GameContentPaths.LocaleFolderName + "/");
-        }
-
-        return index;
+        return Build(new DirectorySource(bundleDirectory), Directory.Exists(localeDirectory) ? new DirectorySource(localeDirectory) : null);
     }
 
     /// <summary>Where an id is defined and used.</summary>
@@ -202,19 +211,17 @@ public sealed partial class IdIndex
         return previous[b.Length];
     }
 
-    private void ReadFolder(string directory, string prefix)
+    private void ReadFolder(IBundleSource source, string prefix)
     {
-        var root = Path.GetFullPath(directory);
-        var files = Directory.EnumerateFiles(root, "*.json", SearchOption.AllDirectories)
-            .Select(path => Path.GetRelativePath(root, path).Replace(Path.DirectorySeparatorChar, '/'))
-            .Where(relative => !IsSkipped(relative))
+        var files = source.Paths
+            .Where(relative => relative.EndsWith(".json", StringComparison.Ordinal) && !IsSkipped(relative))
             .Order(StringComparer.Ordinal);
         foreach (var relative in files)
         {
             JsonDocument document;
             try
             {
-                document = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root, relative)), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+                document = JsonDocument.Parse(source.ReadBytes(relative), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
             }
             catch (JsonException)
             {

@@ -44,7 +44,6 @@ internal static class Program
     private const float SlowFactor = 0.8f;
 
     private const string DefaultBundle = GameContentPaths.RelativeBundleDirectory;
-    private static readonly string DefaultIndex = GameContentPaths.RelativeSpeechIndexPath;
     private const string DefaultChecklist = "docs/game/speech-checklist.md";
     private const string DefaultTrial = "docs/game/voice-trial";
     private const string TrialFileName = "trial.json";
@@ -90,8 +89,9 @@ internal static class Program
             return RenderTrial(Path.GetFullPath(trialFolder));
         }
 
-        var bundleDir = Path.GetFullPath(Option(args, "--bundle") ?? DefaultBundle);
-        var indexPath = Path.GetFullPath(Option(args, "--index") ?? DefaultIndex);
+        var bundleDir = Path.GetFullPath(Option(args, "--bundle") ?? GameContentPaths.LocateBundle() ?? DefaultBundle);
+        var content = GameContentPaths.Open(bundleDir);
+        var indexPath = Path.GetFullPath(Option(args, "--index") ?? content.SpeechIndexPath);
         var checklistPath = Path.GetFullPath(Option(args, "--checklist") ?? DefaultChecklist);
         var rate = int.TryParse(Option(args, "--rate") ?? NativeRate.ToString(CultureInfo.InvariantCulture), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedRate)
             ? parsedRate
@@ -104,8 +104,8 @@ internal static class Program
             return 2;
         }
 
-        var bundle = GameBundle.Load(bundleDir);
-        var data = GameData.Load(bundle, LocaleBundle.Load(LocaleBundle.DirectoryBeside(bundleDir)).Text(LocaleBundle.DefaultCode));
+        var bundle = GameLanguages.Load(content.Bundle);
+        var data = GameData.Load(bundle, LocaleBundle.Load(content.OpenLocale()).Text(LocaleBundle.DefaultCode));
         var lines = data.Speech;
         if (UnvoicedSpeaker(lines, data.Npcs) is { } unvoiced)
         {
@@ -113,7 +113,7 @@ internal static class Program
             return 2;
         }
 
-        var speechDir = Path.Combine(bundleDir, SpeechLines.FolderName);
+        var speechDir = content.PhysicalFolder(SpeechLines.FolderName + "/");
         Directory.CreateDirectory(speechDir);
 
         var index = LoadIndex(indexPath);
@@ -191,7 +191,7 @@ internal static class Program
 
         WriteIndex(indexPath, new IndexFile(1, SpeechEngine.KokoroModelId, kept));
         WriteChecklist(checklistPath, checklist, newRecordings, data.Npcs, LoadTrial(Path.GetFullPath(Option(args, "--trial-folder") ?? DefaultTrial)));
-        WriteProvenance(Path.Combine(bundleDir, "provenance.json"), kept);
+        WriteProvenance(content.Physical("provenance.json"), kept);
         Console.WriteLine($"speech folder: {speechDir} ({ReadableSize(FolderBytes(speechDir))})");
         return 0;
     }
