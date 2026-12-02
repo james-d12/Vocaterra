@@ -82,7 +82,7 @@ and its own owner decisions:
 The IDs in those documents are unchanged from the separate repositories.
 
 The shared content bundle, `content/game-v1`, is edited with `scripts/content.sh`. The scripts find it through
-`scripts/lib/content-paths.sh` and the game through `GameContentPaths`; `VOCATERRA_CONTENT_DIR` names another bundle folder for both:
+`scripts/lib/content-paths.sh` and the game through `GameContentPaths`; `VOCATERRA_CONTENT_DIR` names another content root (or, as before, a bundle folder) for both:
 
 ```bash
 scripts/content.sh validate

@@ -1,13 +1,13 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 21:24 UTC, resumed on the owner's "continue" after a pause.
-- **Running again** (the same agents, resumed with their context):
-  - CL06 being finished on `CL06-housekeeping` (from `cf29a611`), worktree `.claude/worktrees/cl06`;
-  - CL11 on `CL11-game-reads-source` (from `f86b8081`), worktree `.claude/worktrees/cl11`. Its committed diff was read before the
-    resume: in scope (game, tools, scripts, the seed property in the Spanish pack's csproj, the content-path variables in merge-gate.sh).
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 21:59 UTC, after the CL11 gate.
+- **Running:** CL06 being finished on `CL06-housekeeping`, worktree `.claude/worktrees/cl06` (resumed after the owner's pause). Gate it
+  when it reports; CL11 and CL06 both touched SpeechRender, so expect the gate's merge to need a hand: if it reports a merge failure, ask
+  the agent to merge `feature/content-layers` and rerun.
 - **Then:** gate each, one at a time. Everything left after them moves or rewrites content and waits for the Z series in `main`.
 - **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
-  (`028955aa`).
+  (`028955aa`), CL11 (`81d2cd91`).
+- **Before CL12:** a core change gives the content tool's `grammar` a `--layout` (found by CL11; see `docs/game/findings.md`).
 
 ## Where things stand
 
@@ -61,7 +61,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 21:24 UTC, resumed on the own
 
 ## Next steps
 
-1. **Gate CL06 and CL11** as they report, one at a time (see the top). After CL10, CL11 (the game reads through the
+1. **Gate CL06** when it reports (see the top). After CL10, CL11 (the game reads through the
    source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
