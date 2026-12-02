@@ -6573,14 +6573,11 @@
 {"id":"dialogue:guide.lesson.fisher.bread.1","stages":{"render":"ce64ff70abdc3bf1"}}
 {"id":"dialogue:guide.lesson.fisher.buy.1","stages":{"render":"085a466abedebd16"}}
 {"id":"dialogue:guide.lesson.fisher.day.1","stages":{"render":"ca859f8ad124e015"}}
-{"id":"dialogue:guide.lesson.fisher.end.1","stages":{"render":"3844929c80f22ecd"}}
 {"id":"dialogue:guide.lesson.fisher.going.1","stages":{"render":"93ff241bfb1f7b02"}}
 {"id":"dialogue:guide.lesson.fisher.hay.1","stages":{"render":"b93cd884ed5a0fc2"}}
-{"id":"dialogue:guide.lesson.fisher.hungry.1","stages":{"render":"8fd4b2a56e020c79"}}
 {"id":"dialogue:guide.lesson.fisher.left.1","stages":{"render":"35184b82412948f8"}}
 {"id":"dialogue:guide.lesson.fisher.luz_will.1","stages":{"render":"30400b9f9079cebc"}}
 {"id":"dialogue:guide.lesson.fisher.meet.1","stages":{"render":"5cf97abbe6c05282"}}
-{"id":"dialogue:guide.lesson.fisher.more.1","stages":{"render":"f35d2b94998bcf53"}}
 {"id":"dialogue:guide.lesson.fisher.near.1","stages":{"render":"6f4acf2ef0c18c2a"}}
 {"id":"dialogue:guide.lesson.fisher.offer.1","stages":{"render":"f61ff2da19d73401"}}
 {"id":"dialogue:guide.lesson.fisher.order.1","stages":{"render":"57770d2f8777c900"}}
@@ -6589,7 +6586,6 @@
 {"id":"dialogue:guide.lesson.fisher.seek.1","stages":{"render":"4ad1864fba91fbf3"}}
 {"id":"dialogue:guide.lesson.fisher.sold.1","stages":{"render":"d61885c40f7280b8"}}
 {"id":"dialogue:guide.lesson.fisher.tomorrow.1","stages":{"render":"550f8de552a0862a"}}
-{"id":"dialogue:guide.lesson.fisher.well.1","stages":{"render":"3118feac2a7033bc"}}
 {"id":"dialogue:guide.lesson.fisher.went.1","stages":{"render":"b10c6719166a0384"}}
 {"id":"dialogue:guide.lesson.guide.offer.1","stages":{"render":"f61ff2da19d73401"}}
 {"id":"dialogue:guide.lesson.have.1","stages":{"render":"974d06839392d52b"}}
