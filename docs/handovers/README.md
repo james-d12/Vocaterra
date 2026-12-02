@@ -31,7 +31,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-12-02-1357-content-layers](2026-12-02-1357-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | CL01 to CL05 and CL10 done; CL11 next; CL06 stopped by the owner; the content rewrites wait for the Z series |
+| [2026-12-02-1357-content-layers](2026-12-02-1357-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | CL01 to CL05 and CL10 done; CL06 being finished and CL11 running; the content rewrites wait for the Z series |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |
