@@ -3526,3 +3526,14 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `fuiste-a-la-panaderia`, `el-letrero`, `fui-a-la-panaderia`, the pools fisher.{near,hay,went} and villager.sign, the answer sets and
   prompts `lesson-far`, `lesson-hay`, `lesson-went-there` and the prompt `lesson-sign` (a cleanup milestone); «delivered before» still plays
   r5's thanks.
+- **Z08m, main merged into `feature/lessons` again (2026-12-02).** The owner: "we also need to merge from main at some point and fix any
+  conflicts". Merged `origin/main` (PRs #87 and #88: G01 plants, G02 grass and placement requirements, G03 speech models found by default,
+  G04 springs and rivers with a new generator version, settings and dialogue fixes) at `013397ca`. Main had added `LeafDecay` and
+  `GeneratorVersion` to the save at version 13; the merged save is version 14 with both sides' fields, main's generator check and
+  `ComputeSaveDigest`; `save-v13-generator5.json` became `save-v14-generator5.json`; `save-v14.json`'s stateDigest follows the merged world
+  (G04). `GameDataTests` 76 nouns; `cefr/a1.txt` a union; lesson 1's camp step names main's workbench key (C). Gated (merge `4bddf5e3`):
+  16,251 passed, 9 skipped; timing 24; no flaky; suite 999 s. Spot-check (the agent's runs, two screenshots looked at): no lesson place
+  moved under G04 (the valley is authored); lesson 1 from the title, Pablo's and Mar's classes to their ends, a strict save and load with
+  the name; r09, r20, r30 differ by the scene digest (G04) and the merged speech count only. The agent's first full run had one
+  `OutOfMemoryException` in `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (passed alone, under the memory cap while
+  other work ran): watch for it.

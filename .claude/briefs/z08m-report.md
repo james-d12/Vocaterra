@@ -19,3 +19,13 @@ scan PASSED.
 
 Not done: the runs in the game (lesson 1 from the title, sessions 2 and 4, save and load), screenshots, the lesson places under G04's land,
 the scripted runs before and after.
+
+## Follow-up (the agent, after the orchestrator's message)
+
+No lesson place moved (authored-valley sites; beacon coordinates identical before `fe89c8d3` and after): camp 176,42,186; well «pozo at
+296,37,229»; bakery «panadería at 282,37,204»; Mar's bridge (226,205)–(238,205) y 37; inn «posada at 280,37,229»; river «río at
+246,34,250», water in its channel. Runs (Release, all exit 0): lesson 1 from the title with the name "Zed" (15 steps, the arrow at step
+14), session 2 Pablo's class to its end, session 4 Mar's class to its end, a save at session 4 and a `--strict-save` load (name kept; no
+block edited). No cleared-grass screenshot (no scripted way found). Screenshots in the session scratchpad `places/`. Scripted runs r04,
+r05, r06, r10, r16 identical; r09, r20, r30 differ in pictures, saves and replay hashes: scene digest 3a82a01a… → c5b1faf2… (G04's
+generator version and `ComputeSaveDigest`), speech files 1948 → 1954; the r09 spawn view differs only in the clouds. Nothing re-baselined.
