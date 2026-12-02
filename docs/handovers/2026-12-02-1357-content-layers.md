@@ -1,9 +1,10 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 21:59 UTC, after the CL11 gate.
-- **Running:** CL06 being finished on `CL06-housekeeping`, worktree `.claude/worktrees/cl06` (resumed after the owner's pause). Gate it
-  when it reports; CL11 and CL06 both touched SpeechRender, so expect the gate's merge to need a hand: if it reports a merge failure, ask
-  the agent to merge `feature/content-layers` and rerun.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 22:12 UTC, after CL06's first gate.
+- **Running:** CL06's agent fixing one test, on `CL06-housekeeping`, worktree `.claude/worktrees/cl06`. CL06's gate failed one test (FAILED,
+  not flaky): CL10's `BundleSourceProofTests.AProblemWithALayeredFileNamesThePhysicalFile` damages `effects/effects.json`, which CL06
+  deleted. The failed merge (`8680fca4`, never pushed) was dropped from the local feature branch, which is back at `019df661` like the
+  remote. The agent merges `feature/content-layers`, points the test at another layered file and runs the full suite; then gate again.
 - **Then:** gate each, one at a time. Everything left after them moves or rewrites content and waits for the Z series in `main`.
 - **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
   (`028955aa`), CL11 (`81d2cd91`).
