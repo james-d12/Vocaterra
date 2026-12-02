@@ -561,6 +561,7 @@ A line a slot grammar understood never gets it, nor does one a keyword rule unde
 `communicated=false`: before M72 `la tienda está en el pueblo` at `farmer-open`, `tengo dos manzanas` at `fisher-open` and `me gusta el río` at `smith-open`
 were scored 0.4 for a `vocab.wrong` with an empty expected word. Such a line carries the intent it has elsewhere in the catalog, `Verdict.OffPromptIntent`
 (below), so a host can answer it. At a lesson step, a line that answers another question is still not communicated: the step's prompt does not take it.
+A line the catalog understands as another intent (`offPromptIntent` set) never gets the near-miss `vocab.wrong`, even if it is one pronoun or question word from an answer phrase (M108).
 
 **The near miss itself (M75, public additions).** `AnswerNearMisses.Find(text, set, difficulty, language, lexicon, rules, options = null)`
 (`Vocaterra.Nlp.Language.Matching`) returns the line's `AnswerNearMiss` (`Vocaterra.Nlp.Core.Stages`: `AnswerId`, `Phrase`, the normalized answer phrase,
