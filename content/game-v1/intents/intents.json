@@ -472,7 +472,7 @@
       "slotGrammars": [
         "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [PRON]? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item]",
         "(sí)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
-        "[PRON]? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
+        "(sí)? [PRON]? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?"
       ],
       "keywordRules": [
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
@@ -537,7 +537,17 @@
         {"text": "yo necesitas agua, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-need"},
         {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
         {"text": "yo quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "lesson-want"},
-        {"text": "yo quieres comprar pan, pero no tengo monedas", "errors": ["conj.person"], "prompt": "lesson-want"}
+        {"text": "yo quieres comprar pan, pero no tengo monedas", "errors": ["conj.person"], "prompt": "lesson-want"},
+        {"text": "necesito monedas, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito monedas pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesito monedas, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "necesito dinero, pero no tengo", "errors": [], "prompt": "lesson-need"},
+        {"text": "yo necesitas monedas, pero no tengo", "errors": ["conj.person"], "prompt": "lesson-need"},
+        {"text": "sí, quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "sí, yo quiero comprar pan", "errors": [], "prompt": "lesson-want"},
+        {"text": "yo quieres comprar pan", "errors": ["conj.person"], "prompt": "lesson-want"}
       ]
     },
     {
@@ -547,8 +557,8 @@
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:comer] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:comer] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:beber] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
-        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:ir] a [ART]? [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
-        "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [ART]? [NOUN:place] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:ir] a [ART]? [NOUN:place] ((del|en el) pueblo)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [ART]? [NOUN:place] ((del|en el) pueblo)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(sí)? (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (domingo|luz|mar|león)? [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
         "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? [VERB:ir] a [VERB:vender] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
@@ -661,6 +671,11 @@
         {"text": "yo voy a la panadería", "errors": [], "prompt": "lesson-going"},
         {"text": "hoy voy a la panadería", "errors": [], "prompt": "lesson-going"},
         {"text": "voy a la panadería hoy", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy a la panadería del pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "yo voy a la panadería del pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy a la panadería en el pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "voy al pueblo", "errors": [], "prompt": "lesson-going"},
+        {"text": "yo vas a la panadería del pueblo", "errors": ["conj.person"], "prompt": "lesson-going"},
         {"text": "voy a la herrería", "errors": [], "prompt": "lesson-going"},
         {"text": "yo vas a la panadería", "errors": ["conj.person"], "prompt": "lesson-going"},
         {"text": "voy a comprar pan", "errors": [], "prompt": "lesson-plan-there"},

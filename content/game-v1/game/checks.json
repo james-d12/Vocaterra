@@ -413,8 +413,8 @@
       "kind": "comprehension",
       "phrase": "que-buscas",
       "lesson": "el-pueblo",
-      "line": "fisher_greet.1",
-      "spanish": "¿Qué buscas?",
+      "line": "guide.lesson.fisher.seek.1",
+      "spanish": "Mucho gusto. ¿Qué buscas?",
       "options": [
         {},
         {},
@@ -437,12 +437,12 @@
       "correct": 0
     },
     {
-      "id": "hear.hay-tres-casas",
+      "id": "hear.adonde-vas",
       "kind": "comprehension",
-      "phrase": "hay-tres-casas",
+      "phrase": "adonde-vas",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.hay.1",
-      "spanish": "En el pueblo hay una tienda, una panadería y tres casas.",
+      "line": "guide.lesson.fisher.going.1",
+      "spanish": "Y con las monedas, ¿adónde vas?",
       "options": [
         {},
         {},
@@ -451,18 +451,12 @@
       "correct": 0
     },
     {
-      "id": "hear.fuiste-a-la-panaderia",
-      "kind": "comprehension",
-      "phrase": "fuiste-a-la-panaderia",
+      "id": "say.necesito-monedas-pero-no-tengo",
+      "kind": "production",
+      "phrase": "necesito-monedas-pero-no-tengo",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.went.1",
-      "spanish": "¿Fuiste a la panadería?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
+      "prompt": "lesson-need",
+      "intent": "state_want"
     },
     {
       "id": "say.donde-esta-la-panaderia",
@@ -473,12 +467,12 @@
       "intent": "ask_directions"
     },
     {
-      "id": "say.esta-lejos",
+      "id": "say.voy-a-la-panaderia-del-pueblo",
       "kind": "production",
-      "phrase": "esta-lejos",
+      "phrase": "voy-a-la-panaderia-del-pueblo",
       "lesson": "el-pueblo",
-      "prompt": "lesson-far",
-      "intent": "ask_far"
+      "prompt": "lesson-going",
+      "intent": "state_action"
     },
     {
       "id": "say.voy-a-comprar-pan",
@@ -486,14 +480,6 @@
       "phrase": "voy-a-comprar-pan",
       "lesson": "el-pueblo",
       "prompt": "lesson-plan-there",
-      "intent": "state_action"
-    },
-    {
-      "id": "say.fui-a-la-panaderia",
-      "kind": "production",
-      "phrase": "fui-a-la-panaderia",
-      "lesson": "el-pueblo",
-      "prompt": "lesson-went-there",
       "intent": "state_action"
     },
     {

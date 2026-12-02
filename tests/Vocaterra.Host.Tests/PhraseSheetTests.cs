@@ -43,6 +43,7 @@ public sealed class PhraseSheetTests
         "es-madera-said", "es-agua", "es-una-fruta", "si-quiero-agua", "si-quiero-madera-por-favor", "quiero-agua-por-favor", "quiero-madera-por-favor", "si-tengo-madera", "no-tengo-agua", "tengo-madera", "tengo-madera-y-fruta", // Z04: Luna's two classes
         "tengo-madera-pero-no-agua", "necesito-agua-pero-no-tengo", "tienes-agua-said", "hay-agua",
         "mucho-gusto-said", "quiero-comprar-pan-pero-no-tengo-monedas", // Z07: lesson 4, «En la tienda»
+        "necesito-monedas-pero-no-tengo", "si-quiero-comprar-pan", "voy-a-la-panaderia-del-pueblo", // Z08: lesson 5, «El pueblo»
     ];
 
     private static readonly Lazy<IReadOnlyList<PhraseRow>> LoadedRows = new(ReadRows);

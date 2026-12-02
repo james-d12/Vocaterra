@@ -162,7 +162,15 @@ public sealed class OrderOfferTests
     [Fact]
     public void AClassAtTheSameNpcIsOfferedOnceTheOrdersOfferIsAnsweredAndTheSameSiDoesNotTakeIt()
     {
-        var session = TestGame.NewSessionWithShippedLessons();
+        // Since Z08 Mar's class tells his order, so no shipped class sits beside an order of its own: the case is Mar's order with the class's step taken off it.
+        var book = TestGame.Data.Objectives;
+        var plain = ObjectiveBook.Parse(
+            "o.json",
+            """{ "schemaVersion": 1, "id": "fruit-for-mar", "session": 4, "deliverTo": "fisher", "deliver": [ { "item": "berry", "count": 3 } ], "handOver": { "nouns": ["fruta"] } }""",
+            "fruit-for-mar",
+            TestGame.Nouns);
+        var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(book.Objectives.Select(o => o.Id == "fruit-for-mar" ? plain : o).ToList(), book.ClosingPool, book.Grants, book.BeaconStart));
+        var session = new VoxelSession(data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route());
         SessionSkip.Apply(session, 4); // El pueblo, Mar's class, is open; his order is not its
         Stage.TeleportToNpc(session, "fisher");
 
@@ -249,13 +257,13 @@ public sealed class OrderOfferTests
     }
 
     [Fact]
-    public void TheShippedOrdersAreOfferedByTheirNpcsAndThreeAreToldByTheirClasses()
+    public void TheShippedOrdersAreOfferedByTheirNpcsAndAllFourAreToldByTheirClasses()
     {
         var orders = TestGame.Data.Objectives.Objectives.Where(static o => o.IsOrder).ToDictionary(static o => o.Id);
 
         Assert.Equal(["axe-handle", "fruit-for-mar", "oven-wood", "water-for-plants"], orders.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(
-            [("axe-handle", "gente-del-pueblo", "g4-offer"), ("fruit-for-mar", null, null), ("oven-wood", "numeros-y-pan", "n3-oven"), ("water-for-plants", "como-es", "c3-plan")],
+            [("axe-handle", "gente-del-pueblo", "g4-offer"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "n3-oven"), ("water-for-plants", "como-es", "c3-plan")],
             orders.Values.OrderBy(static o => o.Id, StringComparer.Ordinal).Select(static o => (o.Id, o.Lesson, o.LessonStep)));
         foreach (var npc in orders.Values.Select(static o => o.DeliverTo!))
         {

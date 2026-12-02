@@ -33,14 +33,14 @@ public sealed class CheckBankTests
         // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(103, bank.Count); // Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
-        Assert.Equal(44, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
+        Assert.Equal(102, bank.Count); // Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
+        Assert.Equal(43, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
             ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
                 "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
                 "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
                 "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
-                "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia",
+                "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan",
                 "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes",
                 "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha",
                 "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan",
@@ -54,7 +54,7 @@ public sealed class CheckBankTests
                 "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
                 "greet", "state_want", "state_want",
                 "state_want", "state_want", "state_action", "state_action",
-                "ask_directions", "ask_far", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
+                "state_want", "ask_directions", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",
                 "state_action", "state_action", "state_action", "state_action",
                 "offer_item", "ask_total", "describe", "ask_pay", "state_action",
@@ -90,7 +90,7 @@ public sealed class CheckBankTests
         Assert.Equal(["hear.que-quieren-ustedes", "say.ella-quiere-fruta", "say.necesitamos-agua"], bank.Where(static i => i.Lesson == "personas").Select(static i => i.Id));
         Assert.Equal(["hear.que-vas-a-comer", "hear.que-comiste-ayer", "say.voy-a-comer-pan", "say.ayer-comi-fruta"], bank.Where(static i => i.Lesson == "ayer-y-manana").Select(static i => i.Id));
         Assert.Equal(
-            ["hear.que-buscas", "hear.esta-a-la-izquierda", "hear.hay-tres-casas", "hear.fuiste-a-la-panaderia", "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia"],
+            ["hear.que-buscas", "hear.esta-a-la-izquierda", "hear.adonde-vas", "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan"],
             bank.Where(static i => i.Lesson == "el-pueblo").Select(static i => i.Id));
         Assert.Equal(
             ["hear.tengo-diez-panes", "hear.cuantos-panes", "hear.cuesta-dos-monedas", "hear.que-compraste", "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes"],

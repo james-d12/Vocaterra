@@ -55,6 +55,9 @@ public sealed class GrammarStringsExtractorTests
         ["tienes-agua-said"] = ["conj.person"],
         ["mucho-gusto-said"] = ["gender.agree"], // Z07: lesson 4
         ["quiero-comprar-pan-pero-no-tengo-monedas"] = ["conj.person"],
+        ["necesito-monedas-pero-no-tengo"] = ["conj.person"], // Z08: lesson 5 (the error example)
+        ["si-quiero-comprar-pan"] = ["conj.person"],
+        ["voy-a-la-panaderia-del-pueblo"] = ["conj.person"],
         ["quiero-madera"] = ["conj.person"],
         ["tengo-fruta"] = ["conj.irregular"],
         ["necesito-agua"] = ["conj.person"],

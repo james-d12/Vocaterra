@@ -858,7 +858,7 @@ public static class GameDataValidator
         CheckHandOver(data, objective, npc, machine, file, problems);
         CheckOrderOffer(data, npc, machine, file, problems);
 
-        // V13: the lesson an order names as the one that tells it keeps the order back until its step that waits for the delivery, so it must have that step.
+        // V13: the lesson an order names as the one that tells it keeps the order back until its step that waits for the delivery, so it must have that step (Z08: unless it names a lessonStep and only gives the order).
         if (objective.Lesson is { } lesson)
         {
             var told = data.Lessons.Find(lesson);
@@ -866,8 +866,8 @@ public static class GameDataValidator
             {
                 problems.Add($"{file}: the order names the lesson '{lesson}', which is not one of the lessons.");
             }
-            else if (!told.Steps.Any(step => step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered } trigger }
-                && string.Equals(trigger.Npc, npc, StringComparison.Ordinal) && string.Equals(trigger.Detail, objective.Id, StringComparison.Ordinal)))
+            else if (objective.LessonStep is null && !told.Steps.Any(step => step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered } trigger }
+                && string.Equals(trigger.Npc, npc, StringComparison.Ordinal) && string.Equals(trigger.Detail, objective.Id, StringComparison.Ordinal))) // Z08: a lesson that only gives the order (lessonStep) has no delivery step: the goods are far from its NPC (el-pueblo)
             {
                 problems.Add($"{file}: the order names the lesson '{lesson}', which has no do step that waits for its delivery (order_delivered at '{npc}' with the detail '{objective.Id}').");
             }

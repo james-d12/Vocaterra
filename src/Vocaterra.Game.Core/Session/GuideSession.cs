@@ -732,6 +732,14 @@ public abstract partial class GuideSession : IDisposable
     internal virtual bool OrderDelivered(string order) => false;
 
     /// <summary>
+    /// Whether the order a lesson's step gives (<c>lessonStep</c>, issue #54) is already the player's or done (Z08): taken from its NPC's own offer before the lesson was open, or delivered.
+    /// The step that would ask for it again is skipped, so a class never asks for an order the player has taken or finished. The 3D scene keeps the objectives.
+    /// </summary>
+    /// <param name="lesson">The lesson.</param>
+    /// <param name="step">The step.</param>
+    internal virtual bool OrderOfStepKnown(string lesson, string step) => false;
+
+    /// <summary>
     /// Whether the bag already holds what a lesson's <c>do</c> step waits for a pickup of (V23a): at least <paramref name="needed"/> of the noun's items, so a learner who
     /// gathered the wood before the lesson asked for it is not sent to gather it again. The 3D scene has the bag.
     /// </summary>

@@ -123,10 +123,10 @@ public sealed class VillageFocusTests
     [Fact]
     public void InALessonsStepThePlaceRuleDoesNotTakeTheStepsPhrase()
     {
-        // The lesson's step credits its own phrase, whatever the place (the rule is free talk's): El pueblo's "¿Dónde está la herrería?" step at the fisher's "¿Algo más?".
-        var session = VillageLessonTests.AtStep("v1-smithy");
+        // The lesson's step credits its own phrase, whatever the place (the rule is free talk's): El pueblo's "¿Dónde está la panadería?" step at the fisher's «Y hay pan en la panadería.».
+        var session = ElPuebloLessonTests.AtStep("r6-where");
         var use = Credit(session, "¿dónde está el pozo?");
-        Assert.Equal("donde-esta-la-herreria", use.PhraseId);
+        Assert.Equal("donde-esta-la-panaderia", use.PhraseId);
     }
 
     [Fact]
