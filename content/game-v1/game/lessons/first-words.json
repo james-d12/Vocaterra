@@ -93,7 +93,10 @@
     },
     {
       "id": "h14-camp",
-      "type": "explain"
+      "type": "explain",
+      "line": "guide.lesson.village.1",
+      "pointPlace": "well",
+      "pointWhile": "camp.water"
     },
     {
       "id": "h15-recap",

@@ -1,6 +1,7 @@
 {"id":"dialogue:answer_accepted.1","text":"¡Muy bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.2","text":"¡Bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.3","text":"¡Eso es!","kind":"npc"}
+{"id":"dialogue:baker_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:baker_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:baker_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:baker_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -17,7 +18,9 @@
 {"id":"dialogue:baker_hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:baker_help.1","text":"Puedes decir: «Quiero dos panes, por favor».","kind":"npc"}
 {"id":"dialogue:baker_helping.1","text":"Te ayudo.","kind":"npc"}
+{"id":"dialogue:baker_job.1","text":"Hago pan. Trabajo en la panadería.","kind":"npc"}
 {"id":"dialogue:baker_listen.1","text":"Escucha.","kind":"npc"}
+{"id":"dialogue:baker_name.1","text":"Me llamo Luz.","kind":"npc"}
 {"id":"dialogue:baker_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:baker_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
 {"id":"dialogue:baker_none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
@@ -25,27 +28,32 @@
 {"id":"dialogue:baker_offer_order.1","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
 {"id":"dialogue:baker_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:baker_order_yes.1","text":"¡Gracias! Hay árboles cerca del pueblo.","kind":"npc"}
+{"id":"dialogue:baker_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:baker_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:baker_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:baker_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:baker_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:baker_receive_help.1","text":"Puedes decir: «Aquí tienes cinco bloques de madera».","kind":"npc"}
 {"id":"dialogue:baker_sell.1","text":"Aquí tienes el pan. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:baker_sell.2","text":"Toma tu pan. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:baker_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:baker_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:baker_teach_go.1","text":"¡Vamos!","kind":"npc"}
 {"id":"dialogue:baker_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:baker_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:baker_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:baker_understood.1","text":"Te entiendo. ¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:baker_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:baker_wait.1","text":"Primero, la lección. Luego, las monedas.","kind":"npc"}
 {"id":"dialogue:baker_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:baker_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:baker_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:baker_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
 {"id":"dialogue:baker_wont_sell.1","text":"Solo vendo pan.","kind":"npc"}
 {"id":"dialogue:baker_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:farewell_reply.1","text":"¡Adiós, amigo! Hasta luego.","kind":"npc"}
 {"id":"dialogue:farewell_reply.2","text":"Hasta luego. ¡Buen día!","kind":"npc"}
 {"id":"dialogue:farewell_reply.3","text":"¡Nos vemos, amigo!","kind":"npc"}
+{"id":"dialogue:farmer_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:farmer_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:farmer_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:farmer_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -66,12 +74,15 @@
 {"id":"dialogue:farmer_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:farmer_order_yes.1","text":"¡Gracias! El río está cerca.","kind":"npc"}
 {"id":"dialogue:farmer_pay.1","text":"Aquí se paga con monedas. Pero yo te compro fruta.","kind":"npc"}
+{"id":"dialogue:farmer_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:farmer_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:farmer_price.1","text":"Una manzana cuesta una moneda.","kind":"npc"}
 {"id":"dialogue:farmer_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:farmer_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:farmer_receive_help.1","text":"Puedes decir: «Aquí tienes el agua».","kind":"npc"}
 {"id":"dialogue:farmer_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:farmer_sell.2","text":"Toma. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:farmer_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:farmer_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:farmer_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:farmer_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -79,8 +90,9 @@
 {"id":"dialogue:farmer_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:farmer_understood.1","text":"Te entiendo. ¿Quieres manzanas?","kind":"npc"}
 {"id":"dialogue:farmer_unit.1","text":"Una manzana, una moneda.","kind":"npc"}
+{"id":"dialogue:farmer_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:farmer_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:farmer_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:farmer_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:farmer_wont_buy.1","text":"No compro eso. Compro fruta del bosque.","kind":"npc"}
 {"id":"dialogue:farmer_wont_sell.1","text":"Solo vendo manzanas.","kind":"npc"}
 {"id":"dialogue:farmer_yes.1","text":"¡Sí!","kind":"npc"}
@@ -99,6 +111,7 @@
 {"id":"dialogue:feedback.recast.conj.person.2","text":"Mira, ¿{verb:conj(2,sg,pres)} {qty:words(item)} {item:plural-if(qty)}? Se dice «{verb:conj(1,sg,pres)} {qty:words(item)} {item:plural-if(qty)}».","kind":"template"}
 {"id":"dialogue:feedback.slow_repeat.1","text":"Di «ayuda» y te ayudo.","kind":"npc"}
 {"id":"dialogue:feedback.slow_repeat.2","text":"Si necesitas ayuda, di «ayuda».","kind":"npc"}
+{"id":"dialogue:fisher_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:fisher_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:fisher_bye.2","text":"Hasta luego.","kind":"npc"}
 {"id":"dialogue:fisher_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -108,6 +121,8 @@
 {"id":"dialogue:fisher_greet.1","text":"¿Qué buscas?","kind":"npc"}
 {"id":"dialogue:fisher_hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:fisher_help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
+{"id":"dialogue:fisher_job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
+{"id":"dialogue:fisher_name.1","text":"Me llamo Mar.","kind":"npc"}
 {"id":"dialogue:fisher_near.1","text":"No, está cerca.","kind":"npc"}
 {"id":"dialogue:fisher_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:fisher_offer_order.1","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
@@ -118,6 +133,7 @@
 {"id":"dialogue:fisher_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:fisher_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:fisher_receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
+{"id":"dialogue:fisher_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:fisher_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:fisher_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:fisher_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -125,7 +141,7 @@
 {"id":"dialogue:fisher_understood.1","text":"Te entiendo. ¿Buscas un lugar?","kind":"npc"}
 {"id":"dialogue:fisher_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:fisher_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:fisher_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:fisher_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:fisher_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:guide.camp.inn.1","text":"¡Muy bien! Ahora ve a la posada.","kind":"npc"}
 {"id":"dialogue:guide.craft.lack.many.1","text":"Te faltan {lack}.","kind":"template"}
@@ -277,6 +293,7 @@
 {"id":"dialogue:guide.lesson.tengo_madera.1","text":"Tengo madera.","kind":"npc"}
 {"id":"dialogue:guide.lesson.tienes_agua.1","text":"¿Tienes agua?","kind":"npc"}
 {"id":"dialogue:guide.lesson.tienes_madera.1","text":"¿Tienes madera?","kind":"npc"}
+{"id":"dialogue:guide.lesson.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.ate.1","text":"Por la tarde, Luz y Mar comieron pan en la plaza.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.axe.1","text":"Domingo te quiere hacer un hacha.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.be.1","text":"Tú y yo somos amigos.","kind":"npc"}
@@ -358,12 +375,14 @@
 {"id":"dialogue:guide_help.1","text":"¡Claro, te ayudo!","kind":"npc"}
 {"id":"dialogue:guide_help.2","text":"Sí, te ayudo.","kind":"npc"}
 {"id":"dialogue:guide_help.3","text":"Con gusto, te ayudo.","kind":"npc"}
+{"id":"dialogue:guide_job.1","text":"Soy la guía. Te ayudo.","kind":"npc"}
 {"id":"dialogue:guide_look.1","text":"Miro bien.","kind":"npc"}
 {"id":"dialogue:guide_look.2","text":"A ver qué es.","kind":"npc"}
 {"id":"dialogue:guide_look.3","text":"¡Mira, mira!","kind":"npc"}
 {"id":"dialogue:guide_name.1","text":"A ver si es eso.","kind":"npc"}
 {"id":"dialogue:guide_name.2","text":"Mira bien.","kind":"npc"}
 {"id":"dialogue:guide_name.3","text":"Vamos a ver.","kind":"npc"}
+{"id":"dialogue:guide_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:guide_offer.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide_offer_help.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
 {"id":"dialogue:guide_offer_no.1","text":"Está bien.","kind":"npc"}
@@ -382,8 +401,9 @@
 {"id":"dialogue:guide_thank.3","text":"¡De nada, amigo!","kind":"npc"}
 {"id":"dialogue:guide_understood.1","text":"Te entiendo. ¿Qué quieres aprender?","kind":"npc"}
 {"id":"dialogue:guide_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:guide_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:guide_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:guide_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:innkeeper_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:innkeeper_bye.1","text":"¡Hasta luego!","kind":"npc"}
 {"id":"dialogue:innkeeper_bye.2","text":"¡Nos vemos!","kind":"npc"}
 {"id":"dialogue:innkeeper_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -392,28 +412,35 @@
 {"id":"dialogue:innkeeper_give.1","text":"Está bien. La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_help.1","text":"Puedes decir: «Quiero una habitación, por favor».","kind":"npc"}
 {"id":"dialogue:innkeeper_help_given.1","text":"Puedes decir: «Buenas noches» o «Gracias».","kind":"npc"}
+{"id":"dialogue:innkeeper_job.1","text":"Trabajo en la posada.","kind":"npc"}
 {"id":"dialogue:innkeeper_meet.1","text":"¡Hola! Soy Rosa. ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:innkeeper_meet_go.1","text":"Bien. ¿Quieres una habitación?","kind":"npc"}
 {"id":"dialogue:innkeeper_meet_help.1","text":"Yo me llamo Rosa. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:innkeeper_met.1","text":"¡Mucho gusto! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_name.1","text":"Me llamo Rosa.","kind":"npc"}
 {"id":"dialogue:innkeeper_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:innkeeper_night.1","text":"Buenas noches. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_night.2","text":"¡Buenas noches!","kind":"npc"}
 {"id":"dialogue:innkeeper_no.1","text":"Está bien. La habitación es gratis.","kind":"npc"}
 {"id":"dialogue:innkeeper_no.2","text":"Bueno. La habitación es gratis.","kind":"npc"}
 {"id":"dialogue:innkeeper_offer.1","text":"¡Hola! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:innkeeper_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.1","text":"¡Claro! La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.2","text":"¡Muy bien! La habitación es gratis. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:innkeeper_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:innkeeper_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:innkeeper_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:innkeeper_understood.1","text":"Te entiendo. La habitación es gratis.","kind":"npc"}
+{"id":"dialogue:innkeeper_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:innkeeper_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:innkeeper_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:innkeeper_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:innkeeper_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:not_understood.1","text":"No te entendí. ¿Me lo dices otra vez?","kind":"npc"}
 {"id":"dialogue:not_understood.2","text":"Perdón, ¿qué dices?","kind":"npc"}
+{"id":"dialogue:shop_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:shop_buy.1","text":"¡Gracias! Aquí tienes.","kind":"npc"}
 {"id":"dialogue:shop_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:shop_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -433,6 +460,7 @@
 {"id":"dialogue:shop_hay.1","text":"Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
 {"id":"dialogue:shop_help_ask.1","text":"Puedes decir: «Quiero agua, por favor».","kind":"npc"}
 {"id":"dialogue:shop_help_offer.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
+{"id":"dialogue:shop_job.1","text":"Vendo cosas en la tienda.","kind":"npc"}
 {"id":"dialogue:shop_name.1","text":"Me llamo Pablo.","kind":"npc"}
 {"id":"dialogue:shop_need.1","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:shop_nice.1","text":"¡Qué bien!","kind":"npc"}
@@ -440,19 +468,24 @@
 {"id":"dialogue:shop_none_asked.1","text":"¿Cuánto quieres?","kind":"npc"}
 {"id":"dialogue:shop_none_offered.1","text":"¿Cuántos panes me vendes?","kind":"npc"}
 {"id":"dialogue:shop_offer.1","text":"¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:shop_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:shop_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:shop_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:shop_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:shop_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:shop_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:shop_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:shop_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:shop_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:shop_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:shop_understood.1","text":"Te entiendo. ¿Quieres comprar algo?","kind":"npc"}
+{"id":"dialogue:shop_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:shop_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:shop_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:shop_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:shop_wont_buy.1","text":"No, gracias. Solo compro pan.","kind":"npc"}
 {"id":"dialogue:shop_wont_sell.1","text":"No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
 {"id":"dialogue:shop_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:smith_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:smith_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:smith_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:smith_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -473,19 +506,24 @@
 {"id":"dialogue:smith_offer.1","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
 {"id":"dialogue:smith_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:smith_order_yes.1","text":"¡Muy bien! Te hago un hacha.","kind":"npc"}
+{"id":"dialogue:smith_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:smith_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:smith_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:smith_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:smith_receive_help.1","text":"Puedes decir: «Aquí tienes la madera y las monedas».","kind":"npc"}
 {"id":"dialogue:smith_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:smith_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:smith_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:smith_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:smith_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:smith_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:smith_understood.1","text":"Te entiendo. Yo hago hachas.","kind":"npc"}
+{"id":"dialogue:smith_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:smith_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:smith_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:smith_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:smith_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
 {"id":"dialogue:smith_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:villager_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:villager_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:villager_bye.2","text":"Hasta luego.","kind":"npc"}
 {"id":"dialogue:villager_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -496,6 +534,7 @@
 {"id":"dialogue:villager_greet.1","text":"¡Hola! ¿Qué buscas?","kind":"npc"}
 {"id":"dialogue:villager_hello.1","text":"Hola.","kind":"npc"}
 {"id":"dialogue:villager_help.1","text":"Puedes preguntar: «¿Dónde está el río?».","kind":"npc"}
+{"id":"dialogue:villager_job.1","text":"Soy el alcalde. Trabajo en el pueblo.","kind":"npc"}
 {"id":"dialogue:villager_land_cant_pay.1","text":"Necesitas diez monedas. Vende madera a Luz.","kind":"npc"}
 {"id":"dialogue:villager_land_help_sell.1","text":"Puedes decir: «Quiero un terreno, por favor».","kind":"npc"}
 {"id":"dialogue:villager_land_help_stake.1","text":"Puedes decir: «Sí, por favor».","kind":"npc"}
@@ -512,10 +551,12 @@
 {"id":"dialogue:villager_land_stake_given.1","text":"¡Muy bien! Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
 {"id":"dialogue:villager_land_stake_given.2","text":"¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.","kind":"npc"}
 {"id":"dialogue:villager_land_stake_offer.1","text":"Hola. ¿Quieres un terreno? Necesitas una estaca.","kind":"npc"}
+{"id":"dialogue:villager_name.1","text":"Me llamo Tomás.","kind":"npc"}
 {"id":"dialogue:villager_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:villager_point.1","text":"Mira, está allí.","kind":"npc"}
 {"id":"dialogue:villager_point.2","text":"Está allí, mira.","kind":"npc"}
 {"id":"dialogue:villager_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:villager_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:villager_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:villager_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:villager_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -698,6 +739,53 @@
 {"id":"answer-sets/inn-meet:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/inn-meet:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/inn-meet:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/inn-meet:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/inn-meet:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/inn-meet:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple","text":"la manzana es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias1","text":"es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias2","text":"sí es roja","kind":"learner"}
@@ -2086,6 +2174,43 @@
 {"id":"answer-sets/people-farmer:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/people-farmer:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/people-farmer:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/people-farmer:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/people-smith:name","text":"cómo te llamas","kind":"learner"}
 {"id":"answer-sets/people-smith:name.alias1","text":"cómo te llamas tú","kind":"learner"}
 {"id":"answer-sets/people-smith:name.alias2","text":"cómo se llama usted","kind":"learner"}
@@ -2179,6 +2304,43 @@
 {"id":"answer-sets/people-smith:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/people-smith:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/places-basic:tree","text":"árbol","kind":"learner"}
 {"id":"answer-sets/places-basic:tree.alias1","text":"el árbol","kind":"learner"}
 {"id":"answer-sets/places-basic:tree.alias2","text":"un árbol","kind":"learner"}
@@ -2303,6 +2465,30 @@
 {"id":"answer-sets/places-village:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/places-village:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/places-village:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/places-village:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/supplies:water","text":"quiero agua por favor","kind":"learner"}
 {"id":"answer-sets/supplies:water.alias1","text":"un agua por favor","kind":"learner"}
 {"id":"answer-sets/supplies:water.alias2","text":"quiero un agua","kind":"learner"}
@@ -2524,6 +2710,53 @@
 {"id":"answer-sets/supplies:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/supplies:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/supplies:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/supplies:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/supplies:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/supplies:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread","text":"quiero dos panes por favor","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread.alias1","text":"quiero dos panes","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread.alias2","text":"dos panes por favor","kind":"learner"}
@@ -2616,6 +2849,53 @@
 {"id":"answer-sets/supplies-bakery:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/yes-no:yes","text":"sí por favor","kind":"learner"}
 {"id":"answer-sets/yes-no:yes.alias1","text":"sí","kind":"learner"}
 {"id":"answer-sets/yes-no:yes.alias2","text":"si","kind":"learner"}
@@ -2652,6 +2932,53 @@
 {"id":"answer-sets/yes-no:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/yes-no:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/yes-no:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/yes-no:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/yes-no:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/yes-no:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"intents:ask_activity.ex0","text":"qué haces","kind":"learner","errors":[]}
 {"id":"intents:ask_activity.ex1","text":"qué haces tú","kind":"learner","errors":[]}
 {"id":"intents:ask_activity.ex2","text":"qué hace usted","kind":"learner","errors":[]}

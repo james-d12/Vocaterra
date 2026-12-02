@@ -716,8 +716,11 @@ public abstract partial class GuideSession : IDisposable
     {
     }
 
-    /// <summary>A lesson step sends the beacon to a named place of the scene (village-plan V02, a <c>do</c> step with a <c>pointPlace</c>). The 3D scene does it.</summary>
-    internal virtual void LessonPointAtPlace(string npc, string place)
+    /// <summary>
+    /// A lesson step sends the beacon to a named place of the scene (village-plan V02, a <c>do</c> or <c>model</c> step with a <c>pointPlace</c>). The 3D scene does it.
+    /// <paramref name="whileOpen"/> (Z06d, <c>pointWhile</c>) names an objective step, <c>objective.step</c>, that must still be open for it to do so.
+    /// </summary>
+    internal virtual void LessonPointAtPlace(string npc, string place, string? whileOpen = null)
     {
     }
 

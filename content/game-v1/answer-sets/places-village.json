@@ -156,6 +156,30 @@
       "canonical": "qué tal",
       "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "name",
+      "canonical": "cómo te llamas",
+      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "job",
+      "canonical": "qué haces",
+      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "again",
+      "canonical": "otra vez por favor",
+      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "slower",
+      "canonical": "más despacio por favor",
+      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
     }
   ]
 }

@@ -41,6 +41,11 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   plays it (the model step before it, the «otra vez» repeat) until the step is answered, so the quiz is not answered by the gloss
   (`LessonRunner.HoldsEnglishOf`, read by `GuideSession.SupportForNpcLine`). Used at `first-words` `h12-task` and `tengo-y-necesito`
   `t4-where`.
+- **Luna points down the road (Z06d).** Lesson 1's controls step (`h14-camp`) has Luna say «Hay agua en el pueblo.» (heard only,
+  `guide.lesson.village.1`, no phrase row) and point down the road: `pointPlace: well` with `pointWhile: camp.water` sends the arrow to the
+  village well while the camp's water is open; the camp done, `point-inn` takes over. An `explain` step may carry a `line`; `pointPlace`
+  also works on `model` and `explain` steps (`CampWaterPointerTests`). Lesson 3's «No, no tengo agua. Hay agua en el pueblo.» stays as the
+  callback.
 - **`lemma` and `alsoOn` (Z06b).** A `repeat`, `answer` or `review` step may carry `"lemma"` (`poder`, `ir`, `querer`): the lemma of
   the spine verb its line must use, checked against the core's finite verbs after `person` and `tense` and before the negation, so «Voy a
   comer pan» does not credit a `poder` step; a line with no finite verb, or with a `conj.*` error, is not judged by it; the retry is

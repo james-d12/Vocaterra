@@ -4,7 +4,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "guide",
     "slotGrammarIds": [],
     "text": "¿Quieres agua?"
@@ -14,7 +14,7 @@
     "mode": "Open",
     "difficulty": "Beginner",
     "answerSetId": "places-basic",
-    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name"],
+    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name", "ask_activity"],
     "agentId": "guide",
     "slotGrammarIds": [],
     "text": "¡Hola! Soy la guía. ¿En qué te ayudo?"
@@ -24,7 +24,7 @@
     "mode": "Open",
     "difficulty": "Beginner",
     "answerSetId": "places-basic",
-    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name"],
+    "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name", "ask_activity"],
     "agentId": "guide",
     "slotGrammarIds": [],
     "text": "¿Qué es esto?"
@@ -34,7 +34,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "supplies",
-    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_availability", "state_have", "state_action", "describe", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "ask_wellbeing", "greet", "state_wellbeing", "thank", "farewell", "ask_name", "deny"],
+    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_availability", "state_have", "state_action", "describe", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "ask_wellbeing", "greet", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower", "deny"],
     "agentId": "shopkeeper",
     "slotGrammarIds": [],
     "text": "¿Qué necesitas?"
@@ -44,7 +44,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "shopkeeper",
     "slotGrammarIds": [],
     "text": "¿Quieres pan?"
@@ -54,7 +54,7 @@
     "mode": "Open",
     "difficulty": "Beginner",
     "answerSetId": "places-basic",
-    "allowedIntentIds": ["ask_directions", "request_item", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "name_object", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["ask_directions", "request_item", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "name_object", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "Hola."
@@ -334,7 +334,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "places-village",
-    "allowedIntentIds": ["ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
     "agentId": "fisher",
     "slotGrammarIds": [],
     "text": "¿Qué buscas?"
@@ -414,7 +414,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "supplies-bakery",
-    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "baker",
     "slotGrammarIds": [],
     "text": "¿Qué quieres?"
@@ -424,7 +424,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "baker",
     "slotGrammarIds": [],
     "text": "¿Quieres hacer pan?"
@@ -474,7 +474,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "people-smith",
-    "allowedIntentIds": ["ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "smith",
     "slotGrammarIds": [],
     "text": "¡Hola! Esta es mi herrería."
@@ -484,7 +484,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "people-farmer",
-    "allowedIntentIds": ["ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "farmer",
     "slotGrammarIds": [],
     "text": "¡Hola! Este es mi campo."
@@ -834,7 +834,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
     "agentId": "fisher",
     "slotGrammarIds": [],
     "text": "Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas."
@@ -844,7 +844,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "baker",
     "slotGrammarIds": [],
     "text": "¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas."
@@ -854,7 +854,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "smith",
     "slotGrammarIds": [],
     "text": "¿Quieres un hacha? Necesito dos bloques de madera y dos monedas."
@@ -864,7 +864,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "farmer",
     "slotGrammarIds": [],
     "text": "Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas."
@@ -874,7 +874,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_availability", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_availability", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "innkeeper",
     "slotGrammarIds": [],
     "text": "¿Quieres una habitación?"
@@ -884,7 +884,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "inn-meet",
-    "allowedIntentIds": ["ask_name", "ask_help", "dont_know", "request_item", "ask_availability", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "allowedIntentIds": ["ask_name", "ask_help", "dont_know", "request_item", "ask_availability", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "innkeeper",
     "slotGrammarIds": [],
     "text": "¿Cómo te llamas?"
@@ -894,7 +894,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "request_item", "ask_availability", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "request_item", "ask_availability", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "innkeeper",
     "slotGrammarIds": [],
     "text": "Buenas noches."
@@ -904,7 +904,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "¿Quieres un terreno?"
@@ -914,7 +914,7 @@
     "mode": "Constrained",
     "difficulty": "Beginner",
     "answerSetId": "yes-no",
-    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell"],
+    "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "¿Quieres el terreno?"

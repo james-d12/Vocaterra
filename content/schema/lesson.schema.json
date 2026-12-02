@@ -208,7 +208,12 @@
         "pointPlace": {
           "type": "string",
           "minLength": 1,
-          "description": "do (VILLAGE_PLAN V02): a named place of the scene (a site, a point or a named prop: stall, river) the beacon points at when the step begins; a trigger { event: beacon_reached, detail: <the place> } ends the step on arrival. Not with point."
+          "description": "do, model or explain (VILLAGE_PLAN V02, Z06d): a named place of the scene (a site, a point or a named prop: stall, river) the beacon points at when the step begins; a trigger { event: beacon_reached, detail: <the place> } ends a do step on arrival. Not with point."
+        },
+        "pointWhile": {
+          "type": "string",
+          "pattern": "^[^.]+\\.[^.]+$",
+          "description": "With pointPlace (Z06d): an objective step as <objective>.<step> (camp.water); the beacon is pointed only while that step is not done."
         },
         "phrases": {
           "type": "array",
