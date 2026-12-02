@@ -46,6 +46,23 @@ internal sealed class TempBundle : IDisposable
 
     public string Directory { get; }
 
+    /// <summary>
+    /// Writes a file that the loader reads and gives it a hand-authored provenance item, as the core requires of every bundle file (M107: an
+    /// effects file is optional, but a present one needs its item). Use it for a file the test adds to the copy.
+    /// </summary>
+    public void WriteWithProvenance(string relative, string text)
+    {
+        Write(relative, text);
+        var provenance = PathOf("provenance.json");
+        var lines = File.ReadAllLines(provenance).ToList();
+        if (!lines.Any(line => line.Contains("\"path\": \"" + relative + "\"", StringComparison.Ordinal)))
+        {
+            var first = lines.FindIndex(line => line.TrimStart().StartsWith("{ \"path\"", StringComparison.Ordinal));
+            lines.Insert(first, $"    {{ \"path\": \"{relative}\", \"generatedBy\": \"hand-authored\", \"approvedBy\": null, \"approvedOn\": null }},");
+            File.WriteAllText(provenance, string.Join('\n', lines) + "\n", new UTF8Encoding(false));
+        }
+    }
+
     public string PathOf(string relative)
     {
         return Path.Combine(Directory, relative.Replace('/', Path.DirectorySeparatorChar));

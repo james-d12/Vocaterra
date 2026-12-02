@@ -171,7 +171,7 @@ public sealed class ContentMutationGen
     private static readonly Lazy<ContentMutationGen> WithEffectsLazy = new(() =>
     {
         var copy = new TempBundle(full: true);
-        copy.Write("effects/effects.json", PipelineHarness.EffectsJson);
+        copy.WriteWithProvenance("effects/effects.json", PipelineHarness.EffectsJson);
         copy.Rehash();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => copy.Dispose();
         return new ContentMutationGen(copy.Directory, PipelineHarness.Shared.Bundle.HostFilePaths);

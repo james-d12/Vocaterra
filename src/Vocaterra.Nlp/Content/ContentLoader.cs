@@ -211,7 +211,7 @@ public static class ContentLoader
             Dialogue = ParseRequired(files, ContentPaths.Dialogue, DialogueCatalog.FromJson, problems),
             FeedbackPolicy = ParseRequired(files, ContentPaths.FeedbackPolicy, FeedbackPolicy.FromJson, problems),
             EvaluationConfig = ParseRequired(files, ContentPaths.EvaluationConfig, ParseEvaluationConfig, problems),
-            Effects = ParseRequired(files, ContentPaths.Effects, EffectTable.FromJson, problems),
+            Effects = ParseOptional(files, ContentPaths.Effects, EffectTable.FromJson, problems) ?? new EffectTable([]),
         };
 
         parts.Lexicon = ParseLexicon(files, parts, options, language, problems);
@@ -498,6 +498,13 @@ public static class ContentLoader
         }
 
         return ParseText(files, path, parse, problems);
+    }
+
+    // An optional file (M107: effects/effects.json): absent is not a problem; a present file is parsed and validated like a required one.
+    private static T? ParseOptional<T>(BundleFiles files, string path, Func<string, T> parse, List<string> problems)
+        where T : class
+    {
+        return files.Contains(path) ? ParseText(files, path, parse, problems) : null;
     }
 
     private static T? ParseText<T>(BundleFiles files, string path, Func<string, T> parse, List<string> problems)
