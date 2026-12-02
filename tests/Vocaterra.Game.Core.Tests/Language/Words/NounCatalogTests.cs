@@ -115,12 +115,12 @@ public sealed class NounCatalogTests
     [Fact]
     public void TheCatalogueHoldsOnlyTheNounsOfThe3DWorld()
     {
-        // The 2D nouns (the ores, the tools, the furniture and the flowers) are gone with the 2D slice (S4); the axe came back as the smith's (V03).
-        foreach (var lemma in new[] { "carbón", "silla", "flor", "seta" }) // hierro came back as the smith's iron (I08a)
+        // The 2D nouns (the ores, the tools and the furniture) are gone with the 2D slice (S4); the axe came back as the smith's (V03) and the flowers as the undergrowth plants (G01).
+        foreach (var lemma in new[] { "carbón", "silla", "seta" }) // hierro came back as the smith's iron (I08a)
         {
             Assert.Null(TestGame.Nouns.ForLemma(lemma));
         }
 
-        Assert.Equal(73, TestGame.Nouns.Nouns.Count); // K05 tronco, escalera, losa, valla, portón and trampilla (the oak pieces; puerta was already there); I08b casco, coraza, greba, bota, anillo, pulsera, cinturón, collar, amuleto, escudo, farol, saco and mochila; I08a tela, cuero, hierro, sombrero, gorro, camisa, chaqueta, abrigo, pantalón and zapato (the materials and the clothes); I04b bolsa (the panel's title), ropa and apariencia (the doll's column headings; no item); I04 cabeza, cuerpo, pierna, pie, espalda, armadura and calor (the equipment panel's slot labels and stats, no item); Y12 campamento (the camp, a step of «Mi terreno», no item); Y11 terreno (the plot, no item) and equipo (the camp kit); W10 harina, bol, cuchara, masa, horno and mano (the bread, a fixture or a made thing each); N07 fuego; the 16 of S4, since S6 botella and pan, since S20 libro (the book item), Y10 estaca (the stake item), since V03 moneda, manzana and hacha
+        Assert.Equal(76, TestGame.Nouns.Nouns.Count); // G01 flor, helecho and junco (the undergrowth plants, back as nouns; hierba gained an item); K05 tronco, escalera, losa, valla, portón and trampilla (the oak pieces; puerta was already there); I08b casco, coraza, greba, bota, anillo, pulsera, cinturón, collar, amuleto, escudo, farol, saco and mochila; I08a tela, cuero, hierro, sombrero, gorro, camisa, chaqueta, abrigo, pantalón and zapato (the materials and the clothes); I04b bolsa (the panel's title), ropa and apariencia (the doll's column headings; no item); I04 cabeza, cuerpo, pierna, pie, espalda, armadura and calor (the equipment panel's slot labels and stats, no item); Y12 campamento (the camp, a step of «Mi terreno», no item); Y11 terreno (the plot, no item) and equipo (the camp kit); W10 harina, bol, cuchara, masa, horno and mano (the bread, a fixture or a made thing each); N07 fuego; the 16 of S4, since S6 botella and pan, since S20 libro (the book item), Y10 estaca (the stake item), since V03 moneda, manzana and hacha
     }
 }

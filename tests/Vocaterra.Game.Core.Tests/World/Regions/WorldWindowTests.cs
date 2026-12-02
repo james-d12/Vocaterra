@@ -49,7 +49,7 @@ public sealed class WorldWindowTests
         var scene = RegionTestWorld.StreamedScene();
         var limits = scene.Grid.Limits;
 
-        var top = WorldWindow.For(scene, 29_990, 315, -29_990);
+        var top = WorldWindow.For(scene, 29_990, 1019, -29_990);
         var bottom = WorldWindow.For(scene, -29_990, -60, 29_990);
 
         Assert.Equal(limits.EndX, top.EndX);

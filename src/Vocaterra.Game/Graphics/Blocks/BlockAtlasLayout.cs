@@ -633,6 +633,11 @@ public static class BlockAtlasLayout
         ["oak-door"] = BlockCell.IconOakDoor,
         ["oak-trapdoor"] = BlockCell.IconOakTrapdoor,
         ["table"] = BlockCell.IconTable,
+        ["tall-grass"] = BlockCell.TallGrass, // G01: the plant items draw their block's own texture
+        ["fern"] = BlockCell.Fern,
+        ["reeds"] = BlockCell.Reeds,
+        ["yellow-flower"] = BlockCell.YellowFlower,
+        ["white-flower"] = BlockCell.WhiteFlower,
         ["bowl"] = BlockCell.IconBowl,
         ["spoon"] = BlockCell.IconSpoon,
         ["oven"] = BlockCell.IconOven,

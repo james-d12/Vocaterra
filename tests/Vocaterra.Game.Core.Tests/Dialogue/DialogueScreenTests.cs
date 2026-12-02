@@ -54,6 +54,44 @@ public sealed class DialogueScreenTests
         Assert.Equal(string.Empty, dialogue.Entry.Text);
     }
 
+    [Fact]
+    public void Given_LinesSentInThisConversation_When_UpAndDownArePressedInTheTextBox_Then_TheyComeBackAndThenTheHalfTypedText()
+    {
+        var (screen, dialogue, _, _) = Make();
+        screen.Open("villager", 't');
+        foreach (var line in new[] { "hola", "quiero pan" })
+        {
+            dialogue.Entry.Replace(line);
+            Assert.Equal(line, dialogue.TakeLine());
+        }
+
+        dialogue.Entry.Replace("una");
+        screen.HandleInput(Pressed(GameKey.Up));
+        Assert.Equal("quiero pan", dialogue.Entry.Text);
+        Assert.Equal("quiero pan".Length, dialogue.Entry.Caret); // the caret at the end, ready to edit
+        screen.HandleInput(Pressed(GameKey.Up));
+        Assert.Equal("hola", dialogue.Entry.Text);
+        screen.HandleInput(Pressed(GameKey.Down));
+        screen.HandleInput(Pressed(GameKey.Down));
+        Assert.Equal("una", dialogue.Entry.Text);
+    }
+
+    [Fact]
+    public void Given_LinesSentInAnEarlierConversation_When_UpIsPressedInANewOne_Then_NothingComesBack()
+    {
+        var (screen, dialogue, _, _) = Make();
+        screen.Open("villager", 't');
+        dialogue.Entry.Replace("hola");
+        _ = dialogue.TakeLine();
+        dialogue.Close();
+
+        screen.Open("villager", 't');
+        screen.HandleInput(Pressed(GameKey.Up));
+
+        Assert.Equal(string.Empty, dialogue.Entry.Text); // the history belongs to one conversation
+        Assert.Empty(dialogue.Sent.Lines);
+    }
+
     private static (DialogueScreen Screen, DialogueModel Dialogue, VoxelSession Session, List<string> Lines) Make()
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns);

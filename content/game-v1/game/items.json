@@ -47,6 +47,11 @@
     { "name": "oak-door", "id": 128, "stack": 99, "icon": "oak-door", "tags": ["placeable"] },
     { "name": "oak-trapdoor", "id": 129, "stack": 99, "icon": "oak-trapdoor", "tags": ["placeable"] },
     { "name": "table", "id": 130, "stack": 99, "icon": "table", "tags": ["placeable"] },
-    { "name": "planks", "id": 131, "stack": 99, "icon": "planks", "tags": ["placeable"] }
+    { "name": "planks", "id": 131, "stack": 99, "icon": "planks", "tags": ["placeable"] },
+    { "name": "tall-grass", "id": 132, "stack": 99, "icon": "tall-grass", "tags": ["placeable"] },
+    { "name": "fern", "id": 133, "stack": 99, "icon": "fern", "tags": ["placeable"] },
+    { "name": "reeds", "id": 134, "stack": 99, "icon": "reeds", "tags": ["placeable"] },
+    { "name": "yellow-flower", "id": 135, "stack": 99, "icon": "yellow-flower", "tags": ["placeable"] },
+    { "name": "white-flower", "id": 136, "stack": 99, "icon": "white-flower", "tags": ["placeable"] }
   ]
 }

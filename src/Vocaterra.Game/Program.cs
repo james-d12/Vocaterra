@@ -6,6 +6,7 @@ using Vocaterra.Game.Core.World.Layout;
 using Vocaterra.Game.Core.Worlds;
 using Vocaterra.Game.Diagnostics;
 using Vocaterra.Game.Flow;
+using Vocaterra.Game.Models;
 using Vocaterra.Game.Startup;
 using Vocaterra.Nlp.Content;
 
@@ -89,7 +90,10 @@ if (SdlDisplays.IgnoreRandRChangesIfNeeded(options.IsScreenshotRun) && !options.
 
 // The one window of the run: the title screen, and the world of the run or of a choice made there, one after the other (a Main menu returns to the title; another world starts in the same window).
 // The turn worker is started by the game itself (it warms the guide up and loads Vosk behind the loading screen).
-using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null, setup.Data.TerrainOptions);
+// The speech models the player can download in the game (G03): none with --no-speech, and none in a scripted run, whose picture must not depend on what the machine has installed, unless the run
+// asks for the Speech tab (--settings-tab speech); the download starts only when the player asks.
+using var speechDownloads = options.NoSpeech || (options.IsScreenshotRun && options.SettingsTab != Vocaterra.Game.Core.Menu.SettingsTab.Speech) ? null : SpeechModelDownloader.Create(Console.WriteLine);
+using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null, setup.Data.TerrainOptions, speechDownloads);
 try
 {
     app.Run();

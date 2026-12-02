@@ -68,6 +68,9 @@
     "noun.losa": "slab",
     "noun.valla": "fence",
     "noun.portón": "fence gate",
-    "noun.trampilla": "trapdoor"
+    "noun.trampilla": "trapdoor",
+    "noun.flor": "flower",
+    "noun.helecho": "fern",
+    "noun.junco": "reeds"
   }
 }

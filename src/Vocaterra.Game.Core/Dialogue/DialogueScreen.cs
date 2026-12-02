@@ -237,6 +237,17 @@ public sealed class DialogueScreen : IScreen
             }
 
             var entry = _dialogue.Entry;
+
+            // Up and Down bring back the lines sent in this conversation, the newest first, as a terminal does; Down past the newest gives back the half-typed text.
+            if (input.Pressed(GameKey.Up) && _dialogue.Sent.Older(entry.Text) is { } older)
+            {
+                entry.Replace(older);
+            }
+            else if (input.Pressed(GameKey.Down) && _dialogue.Sent.Newer() is { } newer)
+            {
+                entry.Replace(newer);
+            }
+
             var edits = _textEdits.Step(input);
             if (edits.Backspace)
             {

@@ -118,7 +118,7 @@ public sealed class SparseVoxelGridTests
     [InlineData(-30_001, 0, 0)]
     [InlineData(30_000, 0, 0)]
     [InlineData(0, -65, 0)]
-    [InlineData(0, 320, 0)]
+    [InlineData(0, 1024, 0)]
     [InlineData(0, 0, -30_001)]
     [InlineData(0, 0, 30_000)]
     [InlineData(int.MinValue, 0, int.MaxValue)]
@@ -320,9 +320,9 @@ public sealed class SparseVoxelGridTests
         var limits = WorldLimits.Default;
 
         Assert.Equal((-30_000, -64, -30_000), (limits.MinX, limits.MinY, limits.MinZ));
-        Assert.Equal((30_000, 320, 30_000), (limits.EndX, limits.EndY, limits.EndZ));
+        Assert.Equal((30_000, 1024, 30_000), (limits.EndX, limits.EndY, limits.EndZ));
         Assert.Equal((-1875, -4, -1875), (limits.MinChunkX, limits.MinChunkY, limits.MinChunkZ));
-        Assert.Equal((1875, 20, 1875), (limits.EndChunkX, limits.EndChunkY, limits.EndChunkZ));
+        Assert.Equal((1875, 64, 1875), (limits.EndChunkX, limits.EndChunkY, limits.EndChunkZ));
         Assert.Equal(WorldLimits.Bounded(64, 32, 64), new VoxelGrid(64, 32, 64).Limits);
     }
 

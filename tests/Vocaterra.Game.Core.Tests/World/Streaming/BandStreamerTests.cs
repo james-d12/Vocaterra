@@ -141,7 +141,39 @@ public sealed class BandStreamerTests
         var plan = Streamer(load: 4).Plan(new VoxelChunkCoord(0, 4, 0), underground: false, static (x, z) => x == 0 && z == 0 ? new ColumnBand(3, 4) : ColumnBand.Empty);
 
         Assert.All(plan.Columns, c => Assert.True(Math.Abs(c.ChunkX) <= 1 && Math.Abs(c.ChunkZ) <= 1));
-        Assert.Equal(new WantedColumn(0, 0, Limits.MinChunkY, 5), plan.Columns[0]); // the near zone reaches the floor
+        Assert.Equal(new WantedColumn(0, 0, Limits.MinChunkY, 6), plan.Columns[0]); // the near zone reaches the floor, and the headroom one layer above the player's (padded)
+    }
+
+    [Fact]
+    public void Given_APlayerHighAboveTheBand_When_TheBandIsPlanned_Then_TheChunksWithinReachOfAHandHaveAllTheirNeighbours()
+    {
+        var player = new VoxelChunkCoord(0, 12, 0); // a pillar climbed far above the flat band (3 to 4)
+        var plan = Streamer(load: 9, near: 2).Plan(player, underground: false, Flat);
+        var wanted = plan.Wanted.ToHashSet();
+
+        // A block set within reach lands in the player's layer or the one above, in the player's column or one beside it: each such chunk is meshed only with all 26 neighbours held.
+        for (var cz = -1; cz <= 1; cz++)
+        {
+            for (var cx = -1; cx <= 1; cx++)
+            {
+                for (var layer = player.Y - 1; layer <= player.Y + 1; layer++)
+                {
+                    for (var dz = -1; dz <= 1; dz++)
+                    {
+                        for (var dy = -1; dy <= 1; dy++)
+                        {
+                            for (var dx = -1; dx <= 1; dx++)
+                            {
+                                Assert.Contains(new VoxelChunkCoord(cx + dx, layer + dy, cz + dz), wanted);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Assert.True(plan.TryGetLayers(5, 0, out _, out var farMax));
+        Assert.Equal(5, farMax); // beyond the hand's reach only the band and its padding: the sky is not held
     }
 
     [Fact]

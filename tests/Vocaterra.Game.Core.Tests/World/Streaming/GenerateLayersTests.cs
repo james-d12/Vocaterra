@@ -33,8 +33,8 @@ public sealed class GenerateLayersTests
         var world = RegionTestWorld.Composition().World;
 
         Assert.Equal(2, world.GenerateLayers(60, -20, -6, -3).Count); // layers -4 and -3
-        Assert.Equal(2, world.GenerateLayers(60, -20, 18, 25).Count); // layers 18 and 19
-        Assert.Empty(world.GenerateLayers(60, -20, 30, 40));
+        Assert.Equal(2, world.GenerateLayers(60, -20, 62, 69).Count); // layers 62 and 63
+        Assert.Empty(world.GenerateLayers(60, -20, 70, 80));
         Assert.Empty(world.GenerateLayers(60, -20, 5, 4));
     }
 }

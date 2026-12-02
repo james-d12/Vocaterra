@@ -142,7 +142,13 @@ public sealed record PeakVariationSpec(int Cell, int Octaves, int MinShare);
 /// <param name="Relief">How far, in blocks, a smooth noise of <paramref name="ReliefCell"/> blocks moves the surface the water is routed over (not the water's level): on a plain whose smooth ground has no valleys the water would run in parallel lines that never meet, and the relief gathers it into rivers that join.</param>
 /// <param name="ReliefCell">The relief noise's cell, in blocks.</param>
 /// <param name="RegionClearance">How far, in blocks, beyond a region's blend margin no river and no lake begins (the headwaters start outside it).</param>
-public sealed record DrainageSpec(int Spacing, int MaxNodes, int SourceArea, int FullArea, int WidthMax, int DepthMax, int Jitter, int Bow, int LakeBasin, int Relief, int ReliefCell, int RegionClearance);
+/// <param name="SpringShare">G04: the share of <paramref name="SourceArea"/>, in thousandths, that must drain through a node for a stream to begin there (a spring), where the stream is a tributary of a river that grows to half as much again as the source area or more (a basin that only a creek drains keeps the source area as its threshold, and its stream is thin until half as much again); between that and the source area the stream is a creek that grows from <paramref name="HeadWidth"/> and <paramref name="HeadDepth"/> to a river of <paramref name="ChannelMin"/> blocks and <see cref="RiverSpec.Depth"/>. 1000: no creek stage.</param>
+/// <param name="HeadWidth">G04: the width of the water at a spring, in blocks.</param>
+/// <param name="ChannelMin">G04: the width of the water of a river of <paramref name="SourceArea"/> nodes, in blocks.</param>
+/// <param name="ChannelMax">G04: the width of the water of the largest river (<paramref name="FullArea"/> nodes), in blocks.</param>
+/// <param name="HeadDepth">G04: how deep the water stands in the middle of a spring's stream, in blocks.</param>
+/// <param name="HeadUnder">G04: how far under the smooth ground a spring's water surface stands, in blocks; the surface sinks to the river's valley level between the spring and twice the source area.</param>
+public sealed record DrainageSpec(int Spacing, int MaxNodes, int SourceArea, int FullArea, int WidthMax, int DepthMax, int Jitter, int Bow, int LakeBasin, int Relief, int ReliefCell, int RegionClearance, int SpringShare = 1000, int HeadWidth = 3, int ChannelMin = 4, int ChannelMax = 20, int HeadDepth = 1, int HeadUnder = 1);
 
 /// <summary>The lakes: inland basins pulled down towards a shallow bed where the lake field is high, the land low and the erosion calm.</summary>
 /// <param name="Cell">The lake field's cell in blocks.</param>
@@ -337,11 +343,13 @@ public sealed record WorldGenData(VerticalRange Vertical, ClimateData Climate, H
                 ? new WaterSpec(Int(water, "step"), Int(water, "clearance"))
                 : null,
             height.TryGetProperty("drainage", out var drainage)
-                ? new DrainageSpec(Int(drainage, "spacing"), Int(drainage, "maxNodes"), Int(drainage, "sourceArea"), Int(drainage, "fullArea"), Int(drainage, "widthMax"), Int(drainage, "depthMax"), Int(drainage, "jitter"), Int(drainage, "bow"), Int(drainage, "lakeBasin"), Int(drainage, "relief"), Int(drainage, "reliefCell"), Int(drainage, "regionClearance"))
+                ? new DrainageSpec(Int(drainage, "spacing"), Int(drainage, "maxNodes"), Int(drainage, "sourceArea"), Int(drainage, "fullArea"), Int(drainage, "widthMax"), Int(drainage, "depthMax"), Int(drainage, "jitter"), Int(drainage, "bow"), Int(drainage, "lakeBasin"), Int(drainage, "relief"), Int(drainage, "reliefCell"), Int(drainage, "regionClearance"), OptionalInt(drainage, "springShare", 1000), OptionalInt(drainage, "headWidth", 3), OptionalInt(drainage, "channelMin", 4), OptionalInt(drainage, "channelMax", 20), OptionalInt(drainage, "headDepth", 1), OptionalInt(drainage, "headUnder", 1))
                 : null);
     }
 
     private static int Int(JsonElement owner, string name) => owner.GetProperty(name).GetInt32();
+
+    private static int OptionalInt(JsonElement owner, string name, int fallback) => owner.TryGetProperty(name, out var value) ? value.GetInt32() : fallback;
 
     private static NoiseSpec Noise(JsonElement owner, string name)
     {

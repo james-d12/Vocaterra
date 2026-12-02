@@ -171,7 +171,9 @@ public sealed class TurnWorker : IDisposable
     private readonly ContentBundle _bundle;
     private readonly Func<double>? _clock;
     private readonly bool _loadSpeech;
-    private readonly BlockingCollection<TurnRequest> _queue = [];
+    private readonly string? _defaultModelsFolder;
+    private readonly Func<string, string?>? _getVariable;
+    private readonly BlockingCollection<WorkItem> _queue = [];
     private readonly ConcurrentQueue<TurnOutcome> _outcomes = new();
     private readonly object _gate = new();
     private readonly List<TurnRequest> _open = [];
@@ -191,7 +193,9 @@ public sealed class TurnWorker : IDisposable
     /// <param name="clockMilliseconds">A clock for the timings only; <see langword="null"/> gives zeros.</param>
     /// <param name="loadSpeech">Whether to load the speech models (false for a typed-only worker: no models, no Vosk).</param>
     /// <param name="worldSeed">The world seed of the session, for the throwaway contexts of the check answers (S11).</param>
-    public TurnWorker(NpcService guide, ContentBundle bundle, Func<double>? clockMilliseconds = null, bool loadSpeech = true, ulong worldSeed = 0)
+    /// <param name="defaultModelsFolder">The game's own models folder, read when <c>VOCATERRA_MODELS_DIR</c> names none (G03), or <see langword="null"/> to read the variable only.</param>
+    /// <param name="getVariable">The variable reader the models folder is looked up with, or <see langword="null"/> for the process environment (a test passes its own).</param>
+    public TurnWorker(NpcService guide, ContentBundle bundle, Func<double>? clockMilliseconds = null, bool loadSpeech = true, ulong worldSeed = 0, string? defaultModelsFolder = null, Func<string, string?>? getVariable = null)
     {
         ArgumentNullException.ThrowIfNull(guide);
         ArgumentNullException.ThrowIfNull(bundle);
@@ -199,6 +203,8 @@ public sealed class TurnWorker : IDisposable
         _bundle = bundle;
         _clock = clockMilliseconds;
         _loadSpeech = loadSpeech;
+        _defaultModelsFolder = defaultModelsFolder;
+        _getVariable = getVariable;
         _checks = new CheckGrader(bundle, worldSeed);
         _thread = new Thread(Run) { Name = "Vocaterra turn worker", IsBackground = true };
     }
@@ -232,6 +238,26 @@ public sealed class TurnWorker : IDisposable
     /// <returns>Whether the worker is ready.</returns>
     public bool WaitUntilReady(int timeoutMilliseconds) => _ready.Wait(timeoutMilliseconds);
 
+    /// <summary>
+    /// Asks the worker to load the speech models again, after the requests already queued (G03: the player downloaded the Vosk model while the game was running).
+    /// The worker does it on its own thread, where the recognizer lives; <see cref="CanHear"/> turns true and <see cref="Load"/> loses its problem when it worked, and
+    /// the problem says why when it did not. It does nothing for a worker that already hears, that loads no speech, or that is stopped.
+    /// </summary>
+    public void ReloadSpeech()
+    {
+        if (_loadSpeech && _started && !_queue.IsAddingCompleted)
+        {
+            try
+            {
+                _queue.Add(default);
+            }
+            catch (InvalidOperationException)
+            {
+                // the worker was stopped between the check and the add: nothing to reload
+            }
+        }
+    }
+
     /// <summary>Queues a request; it runs after the ones before it.</summary>
     public void Submit(TurnRequest request)
     {
@@ -242,7 +268,7 @@ public sealed class TurnWorker : IDisposable
         }
 
         Interlocked.Increment(ref _submitted);
-        _queue.Add(request);
+        _queue.Add(new WorkItem(request));
     }
 
     /// <summary>
@@ -318,14 +344,47 @@ public sealed class TurnWorker : IDisposable
 
     private double Now() => _clock?.Invoke() ?? 0;
 
+    // One entry of the queue: a turn, or (no request) the order to load the speech models again.
+    private readonly record struct WorkItem(TurnRequest? Request);
+
+    // The reload, on the worker's thread: when the recognizer loads now, the NPCs get their spoken evaluator and the load report loses its problem.
+    private SpeechEngine? ReloadSpeechNow(SpeechEngine? engine)
+    {
+        if (_canHear || engine is not null)
+        {
+            return engine;
+        }
+
+        var begin = Now();
+        var fresh = SpeechEngine.TryCreate(out var problem, _clock, null, _defaultModelsFolder, _getVariable);
+        if (fresh is null)
+        {
+            _load = (_load ?? new SpeechLoad(0, 0, 0, 0, null, false)) with { Problem = problem };
+            return null;
+        }
+
+        _spoken = new SpokenUtteranceEvaluator(_bundle, fresh.Recognizer);
+        _guide.AttachSpeech(_spoken);
+        _guide.WarmUpSpeech();
+        _load = (_load ?? new SpeechLoad(0, 0, 0, 0, null, false)) with { Problem = null, SpeechMilliseconds = Now() - begin, CanSpeak = fresh.CanSpeak };
+        _canHear = true;
+        return fresh;
+    }
+
     private void Run()
     {
         SpeechEngine? engine = null;
         try
         {
             engine = LoadModels();
-            foreach (var request in _queue.GetConsumingEnumerable())
+            foreach (var item in _queue.GetConsumingEnumerable())
             {
+                if (item.Request is not { } request)
+                {
+                    engine = ReloadSpeechNow(engine); // a speech reload (G03): no turn, no outcome
+                    continue;
+                }
+
                 var outcome = Finish(request, engine);
                 _outcomes.Enqueue(outcome);
                 lock (_gate)
@@ -353,7 +412,7 @@ public sealed class TurnWorker : IDisposable
         if (_loadSpeech)
         {
             var speechStart = Now();
-            engine = SpeechEngine.TryCreate(out problem, _clock);
+            engine = SpeechEngine.TryCreate(out problem, _clock, null, _defaultModelsFolder, _getVariable);
             speechMs = Now() - speechStart;
             if (engine is not null)
             {

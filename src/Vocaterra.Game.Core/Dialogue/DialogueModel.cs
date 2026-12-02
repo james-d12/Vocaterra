@@ -81,6 +81,9 @@ public sealed class DialogueModel
     /// <summary>The text box.</summary>
     public TextEntry Entry { get; } = new();
 
+    /// <summary>The lines sent in this conversation, typed or spoken, that Up and Down bring back into the text box; emptied when the panel opens.</summary>
+    public SentLines Sent { get; } = new();
+
     /// <summary>The lines so far, oldest first.</summary>
     public IReadOnlyList<DialogueLine> Lines => _lines;
 
@@ -267,6 +270,7 @@ public sealed class DialogueModel
 
         SwitchTo(NpcService.GuideAgent, _npcs.TitleOf(NpcService.GuideAgent));
         IsOpen = true;
+        Sent.Clear(); // a new conversation: Up brings back only its own lines
         Mode = PanelMode.Buttons;
         _focus.TextEntryActive = true;
         if (_opened.Add(NpcService.GuideAgent))
@@ -300,6 +304,7 @@ public sealed class DialogueModel
 
         SwitchTo(opening.Npc, displayName);
         IsOpen = true;
+        Sent.Clear(); // a new conversation: Up brings back only its own lines
         Mode = PanelMode.Buttons;
         _focus.TextEntryActive = true;
         var first = _opened.Add(opening.Npc);
@@ -483,6 +488,7 @@ public sealed class DialogueModel
         }
 
         var line = Entry.Take();
+        Sent.Add(line);
         Add(DialogueSpeaker.Player, line);
         SpeechNotice = null;
         StartTurn();
@@ -623,6 +629,7 @@ public sealed class DialogueModel
 
         if (turn.Input == InputKind.Spoken)
         {
+            Sent.Add(turn.Line); // what was heard, for Up to bring back and correct
             Add(DialogueSpeaker.PlayerSpoken, turn.Line);
         }
 
@@ -655,6 +662,7 @@ public sealed class DialogueModel
         }
 
         var line = Entry.Take();
+        Sent.Add(line);
         Add(DialogueSpeaker.Player, line);
         var turn = say(line);
         Show(turn, elapsedMilliseconds?.Invoke() ?? 0);

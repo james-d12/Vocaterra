@@ -28,7 +28,7 @@ public sealed class Scene
         int plantCount = 0,
         IReadOnlyDictionary<string, string>? labels = null,
         IReadOnlyDictionary<string, IReadOnlyList<BlockPos>>? propCells = null,
-        RiverCurrents? currents = null,
+        IRiverCurrents? currents = null,
         int[]? groundHeights = null,
         TemplateBlockIndex? template = null)
     {
@@ -144,8 +144,8 @@ public sealed class Scene
     public Options.WorldOptions TerrainOptions { get; private init; } = Options.WorldOptions.Default;
 
     /// <summary>A scene like this one on another grid, with the world's place query, template digest and chunk source set (<see cref="WorldFactory"/>).</summary>
-    internal Scene WithWorld(VoxelGrid grid, IPlaceInfo places, byte[] templateDigest, IChunkSource? source, StreamedWorld? streaming = null, Options.WorldOptions? options = null) =>
-        new(this, grid) { Places = places, TemplateDigest = templateDigest, ChunkSource = source, Streaming = streaming, TerrainOptions = options ?? Options.WorldOptions.Default };
+    internal Scene WithWorld(VoxelGrid grid, IPlaceInfo places, byte[] templateDigest, IChunkSource? source, StreamedWorld? streaming = null, Options.WorldOptions? options = null, IRiverCurrents? procedural = null) =>
+        new(this, grid) { Places = places, TemplateDigest = templateDigest, ChunkSource = source, Streaming = streaming, TerrainOptions = options ?? Options.WorldOptions.Default, Currents = procedural is null ? Currents : new CompositeCurrents(Currents, procedural) };
 
     /// <summary>The layout's name.</summary>
     public string Name { get; }
@@ -189,7 +189,7 @@ public sealed class Scene
     public int PlantCount { get; }
 
     /// <summary>The river's current (water-plan 4.6): built with the scene from the layout, shared by clones, never saved.</summary>
-    public RiverCurrents Currents { get; }
+    public IRiverCurrents Currents { get; private init; }
 
     /// <summary>The y of the water surface block.</summary>
     public int WaterLevel { get; }

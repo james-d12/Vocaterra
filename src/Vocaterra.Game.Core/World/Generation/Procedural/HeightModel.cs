@@ -59,7 +59,7 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
         _relief = new NoiseStack(seed, "drainage/relief");
         _climate = climate ?? new ClimateSampler(world, seed);
         _excluded = excluded;
-        _network = _data.DrainageData is { } drainage ? new DrainageNetwork(drainage, _seaLevel, seed, _data.Rivers.Width, this) : null;
+        _network = _data.DrainageData is { } drainage ? new DrainageNetwork(drainage, _seaLevel, seed, _data.Rivers.Width, this, _data.Rivers.Depth, _data.Water.Step) : null;
     }
 
     /// <inheritdoc />
@@ -90,22 +90,20 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
         h16 = Math.Min(h16, (_data.Clamp * 16) + 15);
         var natural = h16;
 
-        // The water the drainage network gives the column (B02c): a river along its line, at the level of the river there, and a lake where a basin is filled, at its outlet's level.
+        // The water the drainage network gives the column (B02c, G04): a river along its line, at the level of the river there, and a lake where a basin is filled, at its outlet's level. A river's water is where the column is in its channel
+        // (the network says so by the depth of the bed there); the bank beside it is dry ground that leads up from the water's level to the land.
         var riverWeight = 0;
         var riverLevel = _seaLevel;
-        var riverDepth = _data.Rivers.Depth;
+        var bed16 = 0;
         var lakeWeight = 0;
         var lakeLevel = _seaLevel;
         if (_network is not null)
         {
-            if (_network.River(x, z, ValleyWidth16(smooth16), share, out var hit))
+            if (RiverAt(x, z, c, smooth16, g.Added16, share, out var hit))
             {
-                riverWeight = RiverWeight(hit.Core, c, smooth16, share, g.Added16); // by the ground without the hills: a shore and a bank do not follow every dip
-                if (riverWeight > 0)
-                {
-                    riverLevel = Quantize(hit.Level16);
-                    riverDepth = IntMath.Lerp(_data.Rivers.Depth, _data.DrainageData!.DepthMax, Math.Min(One, hit.Size));
-                }
+                riverWeight = hit.Weight;
+                riverLevel = Quantize(hit.Level16, hit.Area);
+                bed16 = hit.Bed16;
             }
 
             var basin = _data.DrainageData!.LakeBasin;
@@ -118,7 +116,8 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
         }
 
         var carve = Math.Max(riverWeight, lakeWeight);
-        var level = lakeWeight > riverWeight ? lakeLevel : riverLevel;
+        var riverLeads = riverWeight > 0 && riverWeight >= lakeWeight;
+        var level = riverLeads ? riverLevel : lakeWeight > 0 ? lakeLevel : _seaLevel;
         if (carve > 0)
         {
             h16 = IntMath.Lerp(h16, smooth16, Math.Min(One, carve * 3)); // the hills fade out where water lies (all gone by a third of the carve), so a shore does not follow every dip of the ground (no slivers, no puddles on a lake's fringe)
@@ -126,7 +125,16 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
 
         if (riverWeight > 0)
         {
-            h16 = IntMath.Lerp(h16, Math.Min(h16, (riverLevel - riverDepth) * 16), riverWeight);
+            if (bed16 > 0)
+            {
+                h16 = Math.Min(h16, (riverLevel * 16) - bed16); // the channel: the bed lies under the water's surface, wherever the ground stood
+            }
+            else if (riverLeads)
+            {
+                // The bank: from the water's own level at the edge of the channel it eases up to the land (RiverBankPass's profile, so near and far agree).
+                var bank = IntMath.DivDown(RiverBankPass.BankHeight(riverLevel, IntMath.DivDown(natural, 16) * 16, One - riverWeight), 16);
+                h16 = Math.Min(IntMath.DivDown(h16, 16), bank) * 16;
+            }
         }
 
         if (lakeWeight > 0)
@@ -134,10 +142,38 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
             h16 = IntMath.Lerp(h16, Math.Min(h16, (lakeLevel - _data.Lakes.Depth) * 16), lakeWeight);
         }
 
+        if (riverLeads && bed16 == 0 && riverLevel > _seaLevel)
+        {
+            h16 = Math.Max(h16, riverLevel * 16); // a bank never lies under the river's water: that would be a pit beside it (a puddle if it held water, a hole if not)
+        }
+
         var height = Math.Clamp(IntMath.DivDown(h16, 16), _minY + 1, _data.Clamp);
         var surface = carve > 0 ? level : _seaLevel; // the water of a river or a lake stands at its own level, any other at the sea's
-        var water = height < surface && (carve >= One / 4 || level <= _seaLevel || carve == 0); // on its fringe a river or a lake holds no water: a dip of the ground there would be a puddle
+        var water = height < surface && (carve == 0 || level <= _seaLevel || (riverLeads ? bed16 > 0 : carve >= One / 4)); // on its fringe a lake holds no water, nor does a river's bank: a dip of the ground there would be a puddle
         return new ColumnShape(height, Math.Max(IntMath.DivDown(natural, 16), height), water, water ? surface : -1, riverWeight, lakeWeight, surface);
+    }
+
+    // The river the drainage network gives a column, narrowed by the fades of the ground without the hills: a shore and a bank do not follow every dip.
+    private bool RiverAt(int x, int z, in ClimateSample c, int smooth16, int peaks16, int share, out RiverHit hit)
+    {
+        var fade = RiverFade(c, smooth16, peaks16, share);
+        if (fade > 0 && _network is { } network)
+        {
+            return network.River(x, z, ValleyWidth16(smooth16), fade, out hit);
+        }
+
+        hit = default;
+        return false;
+    }
+
+    /// <summary>The river at a column as the shape reads it (for the tests): its carve weight, its water's level (sixteenths), the nodes that drain into it, the depth of the bed where the column is in the channel (0 on the bank), half the water's width at the nearest point of its line (sixteenths) and the way the water runs there (a unit vector in 1/256, downstream).</summary>
+    /// <param name="x">The block's x.</param>
+    /// <param name="z">The block's z.</param>
+    /// <param name="c">The column's climate.</param>
+    internal (int Weight, int Level16, int Area, int Bed16, int Half16, int FlowX, int FlowZ)? RiverOf(int x, int z, in ClimateSample c)
+    {
+        var g = SmoothGround(x, z, c);
+        return RiverAt(x, z, c, g.Smooth16, g.Added16, One, out var hit) ? (hit.Weight, hit.Level16, hit.Area, hit.Bed16, hit.Half16, hit.FlowX, hit.FlowZ) : null;
     }
 
     // The ground before the hills, terraces and crags: the smooth ground (the splines of the fields plus the ranges' peaks), the hills' amplitude, what the peaks added and the erosion's factor.
@@ -175,7 +211,8 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
         var drainage = _data.DrainageData!;
         var dent = drainage.LakeBasin > 0 ? (int)((long)LakeWeight(x, z, c, g.Smooth16, One) * drainage.LakeBasin * 16 / One) : 0;
         var relief = drainage.Relief > 0 ? (int)((long)_relief.Fbm(x, z, drainage.ReliefCell, 2) * drainage.Relief * 16 / One) : 0;
-        return new DrainageNode(level, Math.Max(level + relief - dent, sea16), false, _excluded?.Invoke(x, z) ?? false);
+        var creek = Math.Min(g.Smooth16 - (drainage.HeadUnder * 16), (_data.Rivers.FadeToHeight * 16) - 16); // a spring's stream stands just under the smooth ground, and never where the rivers have faded out
+        return new DrainageNode(level, Math.Max(level + relief - dent, sea16), false, _excluded?.Invoke(x, z) ?? false, creek);
     }
 
     // The surface of the water a river or lake would have, in sixteenths of a block: the smooth ground less what the hills, the clearance and the valley take.
@@ -191,10 +228,16 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
     }
 
     // A water level in blocks: in steps above the sea, never under it.
-    private int Quantize(int level16)
+    private int Quantize(int level16) => QuantizeBy(level16, _data.Water.Step);
+
+    // The level of a river's water: in steps of a block while it is a creek (fewer nodes drain into it than the source area: its surface follows the ground closely), in the water's steps from there on, never under the sea.
+    // The coarser grid is a refinement's multiple, so the level still never rises downstream where the step changes.
+    private int Quantize(int level16, int area) => QuantizeBy(level16, area < _data.DrainageData!.SourceArea ? 1 : _data.Water.Step);
+
+    private int QuantizeBy(int level16, int step)
     {
         var raw = IntMath.DivDown(level16, 16);
-        return raw <= _seaLevel ? _seaLevel : _seaLevel + (IntMath.DivDown(raw - _seaLevel, _data.Water.Step) * _data.Water.Step);
+        return raw <= _seaLevel ? _seaLevel : _seaLevel + (IntMath.DivDown(raw - _seaLevel, step) * step);
     }
 
     // How much wider the valley makes a river on high ground, in sixteenths of a block.
@@ -248,16 +291,15 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
         return h16 + (int)(spike * weight / One);
     }
 
-    // 1 in the middle of a river, 0 beyond its width (the profile squared), faded out on high land and towards the sea. The profile across the river is the drainage network's.
-    // Near a region the river's width and its depth are scaled by the water's share: a narrow, shallow stream whose bed rises to the ground.
-    private int RiverWeight(int core, in ClimateSample c, int natural16, int water, int peaks16)
+    // How much of a river a column keeps, 1 to 0: faded out on high land, towards the sea and where the ranges' peaks add height (a river does not cross a crest), and by a region's share of the water (near a region a stream is narrow and shallow). The fades narrow and shallow
+    // the river (G04): it dwindles to a creek and ends at a spring, it does not stay a full channel with a weak carve.
+    private int RiverFade(in ClimateSample c, int natural16, int peaks16, int water)
     {
         var river = _data.Rivers;
-        core = core * core / One; // the square narrows the water and leaves the banks a long gentle shoulder
-        var weight = core * (One - IntMath.Ramp(natural16, river.FadeFromHeight * 16, river.FadeToHeight * 16)) / One;
-        weight = weight * IntMath.Ramp(c.Continentalness, FieldScale.FromThousandths(river.SeaFadeFrom), FieldScale.FromThousandths(river.SeaFadeTo)) / One;
-        weight = weight * (One - IntMath.Ramp(peaks16, river.PeakFadeFrom * 16, river.PeakFadeTo * 16)) / One; // a river does not cross a crest
-        return (int)((long)weight * water / One);
+        var fade = One - IntMath.Ramp(natural16, river.FadeFromHeight * 16, river.FadeToHeight * 16);
+        fade = fade * IntMath.Ramp(c.Continentalness, FieldScale.FromThousandths(river.SeaFadeFrom), FieldScale.FromThousandths(river.SeaFadeTo)) / One;
+        fade = fade * (One - IntMath.Ramp(peaks16, river.PeakFadeFrom * 16, river.PeakFadeTo * 16)) / One;
+        return (int)((long)fade * water / One);
     }
 
     // A lake where the lake field is high, the land inland, low and calm (the land as it was before the rivers).
@@ -410,7 +452,7 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
                 var (x0, z0) = net.Position(i, j);
                 var (x1, z1) = net.Position(i + Dx(info.Next), j + Dz(info.Next));
                 var to = net.Info(i + Dx(info.Next), j + Dz(info.Next));
-                reaches.Add(new RiverReach(x0, z0, x1, z1, info.Area, Quantize(info.Level16), Quantize(to.Level16), to.Lake, to.Sea));
+                reaches.Add(new RiverReach(x0, z0, x1, z1, info.Area, Quantize(info.Level16, info.Area), to.Lake ? Quantize(to.Level16) : Quantize(to.Level16, to.Area), to.Lake, to.Sea));
             }
         }
 
@@ -421,7 +463,7 @@ public sealed class HeightModel : IHeightModel, IHeadwaterHeightModel, IDrainage
     {
         var info = net.Info(i, j);
         var (x, z) = net.Position(i, j);
-        return new RiverPoint(x, z, Quantize(info.Level16), info.Area, info.Lake, info.Sea);
+        return new RiverPoint(x, z, info.Lake ? Quantize(info.Level16) : Quantize(info.Level16, info.Area), info.Area, info.Lake, info.Sea);
     }
 
     private static int Dx(int direction) => direction switch { 0 or 1 or 7 => 1, 3 or 4 or 5 => -1, _ => 0 };

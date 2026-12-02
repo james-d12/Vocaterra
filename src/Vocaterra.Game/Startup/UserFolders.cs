@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Language.Speech.Download;
 using Vocaterra.Game.Core.Save;
 
 namespace Vocaterra.Game.Startup;
@@ -17,6 +18,12 @@ public static class UserFolders
 
     /// <summary>The game's data folder: <c>~/.local/share/vocaterra</c>.</summary>
     public static string DataRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share", "vocaterra");
+
+    /// <summary>
+    /// The game's own speech models folder (G03): <c>~/.local/share/vocaterra/models</c>, beside the saves. The game reads it when <c>VOCATERRA_MODELS_DIR</c> names no other,
+    /// and downloads the speech models into it; <c>scripts/fetch-models.sh</c> uses the same folder.
+    /// </summary>
+    public static string Models => ModelsFolder.Default(DataRoot);
 
     /// <summary>The folder of the worlds for a run: <c>--saves-dir</c>, else <c>VOCATERRA_SAVES_DIR</c>, else <c>~/.local/share/vocaterra/saves</c>.</summary>
     /// <param name="options">The launch options.</param>

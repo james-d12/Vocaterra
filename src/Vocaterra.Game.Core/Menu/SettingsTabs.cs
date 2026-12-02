@@ -17,6 +17,7 @@ public static class SettingsTabs
         SettingsTab.Distance => "distance",
         SettingsTab.Interface => "interface",
         SettingsTab.Gameplay => "gameplay",
+        SettingsTab.Speech => "speech",
         _ => "testing",
     };
 

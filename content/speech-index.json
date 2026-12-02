@@ -3512,6 +3512,28 @@
       "Sha256": "57ae8b0bba01c7db4f9fc97a768daccc213bff5a902caa1f3e44d6abe54f5367",
       "Bytes": 44444
     },
+    "speech/cards/card.flor.slow.wav": {
+      "Text": "la flor",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "2d325d265d44aba3d21056b0a21b508c0898add8da225541c9430dd3f7890447",
+      "Bytes": 45644
+    },
+    "speech/cards/card.flor.wav": {
+      "Text": "la flor",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "9023939dba2d2c4efffd4a167bc96f0f8176d802dcf4295c4462d60b9c86d569",
+      "Bytes": 37244
+    },
     "speech/cards/card.fruta.slow.wav": {
       "Text": "la fruta",
       "Speaker": "guide",
@@ -3644,6 +3666,28 @@
       "Sha256": "32949eb93c11e8f5651292d7f5ebceb7ed072b19399da60c03c1dbce84bea322",
       "Bytes": 44444
     },
+    "speech/cards/card.helecho.slow.wav": {
+      "Text": "el helecho",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "55fcaf830267d6a6f8e48ced778cc38dc7c133ed52fcb52ed9f81fde9c32e32f",
+      "Bytes": 60044
+    },
+    "speech/cards/card.helecho.wav": {
+      "Text": "el helecho",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "b952d936cf9597406e05f2ddedea62be428b3dc9deb5cf65788ad0d394df15fd",
+      "Bytes": 48044
+    },
     "speech/cards/card.hierba.slow.wav": {
       "Text": "la hierba",
       "Speaker": "guide",
@@ -3709,6 +3753,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "a73a9fd081736d81e06ccc39b5465c8128916700f1427e36422014d286fd3747",
       "Bytes": 39644
+    },
+    "speech/cards/card.junco.slow.wav": {
+      "Text": "el junco",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "c1cabfe2f2f9cc96353800b3a7d1dade588e9b21e80292bcace8ee36dd432982",
+      "Bytes": 54044
+    },
+    "speech/cards/card.junco.wav": {
+      "Text": "el junco",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "57201d93db2016350f1d71621b7bb168ad0aa992387fc6cbf5c62a02e6d37b26",
+      "Bytes": 45644
     },
     "speech/cards/card.libro.slow.wav": {
       "Text": "el libro",

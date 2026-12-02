@@ -156,7 +156,13 @@
             "lakeBasin": { "type": "integer", "minimum": 0, "maximum": 64, "description": "How deep in blocks the lake field dents the land the drainage runs over; a dent the slope does not fill is a basin that fills to its outlet." },
             "relief": { "type": "integer", "minimum": 0, "maximum": 16, "description": "How far in blocks a smooth noise moves the surface the water is routed over (not the water's level), so water on a plain gathers into rivers that join instead of running in parallel lines." },
             "reliefCell": { "type": "integer", "minimum": 16, "maximum": 8192, "description": "The relief noise's cell in blocks." },
-            "regionClearance": { "type": "integer", "minimum": 0, "maximum": 4096, "description": "How far in blocks beyond a region's blend margin no river and no lake begins." }
+            "regionClearance": { "type": "integer", "minimum": 0, "maximum": 4096, "description": "How far in blocks beyond a region's blend margin no river and no lake begins." },
+            "springShare": { "type": "integer", "minimum": 1, "maximum": 1000, "description": "G04: the share of sourceArea, in thousandths, that must drain through a node for a stream to begin there (a spring). Between that and sourceArea the stream is a creek that grows from headWidth wide and headDepth deep to a river of channelMin blocks and rivers.depth. Optional (1000: no creek stage)." },
+            "headWidth": { "type": "integer", "minimum": 1, "maximum": 16, "description": "G04: the width of the water at a spring, in blocks. Optional (3)." },
+            "channelMin": { "type": "integer", "minimum": 1, "maximum": 32, "description": "G04: the width of the water of a river of sourceArea nodes, in blocks. Optional (4)." },
+            "channelMax": { "type": "integer", "minimum": 1, "maximum": 48, "description": "G04: the width of the water of the largest river (fullArea nodes), in blocks; at most twice widthMax. Optional (20)." },
+            "headDepth": { "type": "integer", "minimum": 1, "maximum": 32, "description": "G04: how deep the water stands in the middle of a spring's stream, in blocks; at most rivers.depth. Optional (1)." },
+            "headUnder": { "type": "integer", "minimum": 0, "maximum": 8, "description": "G04: how far under the smooth ground a spring's water surface stands, in blocks; the surface sinks to the river's valley level between the spring and twice sourceArea. Optional (1)." }
           }
         },
         "lakes": {

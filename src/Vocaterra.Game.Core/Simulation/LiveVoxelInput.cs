@@ -116,11 +116,12 @@ public sealed class LiveVoxelInput
     }
 
     /// <summary>
-    /// The block the interact button works on: the one under the crosshair when it can be gathered, or when it is water (S6: with a bottle in the
+    /// The block the interact button works on: the one under the crosshair when it can be gathered or is an undergrowth plant (G01: cleared or picked), or when it is water (S6: with a bottle in the
     /// inventory the simulation fills it, without one it only says so), or when it is planks or an oak piece (Y09, K06: the simulation takes them back on owned land and says why it cannot elsewhere), or when it is a block of the player's camp (Y12: holding on it packs the camp),
-    /// or, under the break-all cheat, when it is any block the cheat breaks (<see cref="VoxelSimulation.BreaksUnderCheat"/>), otherwise <see langword="null"/>.
+    /// or, under the break-all cheat, when it is any block the cheat breaks (<see cref="VoxelSimulation.BreaksUnderCheat"/>), or when a decorative tuft stands on it (G02: <paramref name="tuftCovers"/>, the simulation's
+    /// <see cref="VoxelSimulation.TuftCovers"/>; holding on the grass clears the tuft), otherwise <see langword="null"/>.
     /// </summary>
-    public static BlockPos? GatherFor(BlockRayHit? target, Land.IBuildRules? rules = null, bool breakAll = false) =>
-        target is { } hit && (BlockDefinition.Get(hit.Id).Gatherable || hit.Id is BlockId.Water or BlockId.Planks or BlockId.Table || BlockDefinition.IsOakPiece(hit.Id) || rules?.IsCampBlock(hit.Block) == true
-            || (breakAll && VoxelSimulation.BreaksUnderCheat(hit.Id))) ? hit.Block : null;
+    public static BlockPos? GatherFor(BlockRayHit? target, Land.IBuildRules? rules = null, bool breakAll = false, Func<BlockPos, bool>? tuftCovers = null) =>
+        target is { } hit && (BlockDefinition.Get(hit.Id).Gatherable || BlockDefinition.IsPickable(hit.Id) || hit.Id is BlockId.Water or BlockId.Planks or BlockId.Table || BlockDefinition.IsOakPiece(hit.Id) || rules?.IsCampBlock(hit.Block) == true
+            || (breakAll && VoxelSimulation.BreaksUnderCheat(hit.Id)) || tuftCovers?.Invoke(hit.Block) == true) ? hit.Block : null;
 }

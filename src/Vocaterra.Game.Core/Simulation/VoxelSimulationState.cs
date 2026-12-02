@@ -21,6 +21,7 @@ namespace Vocaterra.Game.Core.Simulation;
 /// <param name="Flow">The cells waiting for a flow update, in queue order (water-plan H06); optional, none when missing, so older saves load.</param>
 /// <param name="Atmosphere">The day clock's offset and held hour (E01) and the weather's state (E04); <see langword="null"/> is a new game's, so older saves load.</param>
 /// <param name="Worn">The worn items, one stack per slot in the data's order (I03a); <see langword="null"/> when nothing is worn. The save writes it by group, slot and item name (version 10, I03b).</param>
+/// <param name="LeafDecay">The leaves waiting to fall, in queue order (<see cref="Simulation.LeafDecay"/>); <see langword="null"/> when none wait, so older saves load.</param>
 public sealed record VoxelSimulationState(
     long Tick,
     int SelectedSlot,
@@ -33,5 +34,6 @@ public sealed record VoxelSimulationState(
     int Air = Water.Breath.MaxAir,
     IReadOnlyList<FlowEntry>? Flow = null,
     AtmosphereState? Atmosphere = null,
-    IReadOnlyList<ItemStack>? Worn = null);
+    IReadOnlyList<ItemStack>? Worn = null,
+    IReadOnlyList<FlowEntry>? LeafDecay = null);
 
