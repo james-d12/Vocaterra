@@ -3517,7 +3517,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
   `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
   machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
-- **CL06, housekeeping, with core M107 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on his word
+- **CL06, housekeeping, with core M107 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
   ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
   `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
   nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
