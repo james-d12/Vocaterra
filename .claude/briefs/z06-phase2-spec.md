@@ -36,7 +36,7 @@ más despacio, gracias. The owner then reviewed those lessons and found steps th
   player buys, makes and is asked for; search it), `content/game-v1/game/npcs.json` (or wherever the NPCs are; their opening events and
   prompts), `content/game-v1/game/objectives/`.
 - The core's reach: `content/game-v1/intents/intents.json` (the intents and their patterns: what the core can read), the prompts used by
-  lessons, and the core gaps listed in `docs/handovers/2026-11-30-1957-lessons.md` ("Core gaps found by Z03 and Z04").
+  lessons, and the core gaps listed in `docs/handovers/done/2026-11-30-1957-lessons.md` ("Core gaps found by Z03 and Z04").
 
 ## Design rules (from D-game-38, the plan and the owner's review)
 
