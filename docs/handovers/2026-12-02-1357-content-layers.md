@@ -1,12 +1,15 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:44 UTC.
-- **The owner's answers:** all four of the plan's section 5 questions are answered:
-  - `villager` renamed `mayor` (CL09);
-  - NPC names per course (CL14);
-  - `PHRASES.md` generated from the data (a new milestone, CL19);
-  - the recordings out of the bundle's hash (a new milestone, CL20).
-- **Nothing is running.** The owner picks the first milestone.
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:55 UTC.
+- **Running:** CL01 and CL02, launched on the owner's word ("proceed with CL01 and CL02, use high effort"):
+  - CL01, the content locator: Haiku 5.5 at high effort, branch `CL01-content-locator`, worktree `.claude/worktrees/cl01`;
+  - CL02 (M105), the agent shorthand: Sonnet 5.5 at high effort, branch `CL02-agent-shorthand`, worktree `.claude/worktrees/cl02`.
+  - Both were cut from `feature/content-layers` at `ae05186a`. Their briefs are `.claude/briefs/cl01-content-locator.md` and
+    `cl02-agent-shorthand.md`.
+- **When each reports:** verify the report, then gate it with `GATE_TARGET=feature/content-layers scripts/merge-gate.sh
+  "CL01:CL01-content-locator"` (or `"CL02:CL02-agent-shorthand"`) from the `feature/content-layers` checkout. Then record the
+  statuses and findings, push, and remove the worktree and branch.
+- **The owner's answers:** all four of the plan's section 5 questions are answered (see below).
 
 ## Where things stand
 
@@ -56,10 +59,8 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:44 UTC.
 
 ## Next steps
 
-1. **Wait for the owner** to pick the first milestone. Recommended, in parallel:
-   - CL01 (Haiku 5.5);
-   - CL02/M105 (Sonnet 5.5, high);
-   - CL05 once CL01 is in.
+1. **Gate CL01 and CL02** when their agents report (see the top). Then CL05 can start, since it builds on CL01; CL03 and CL04 can
+   start any time.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
