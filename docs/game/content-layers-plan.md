@@ -4,7 +4,8 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-02):** registered (D-game-41). Nothing is built. The owner picks the first milestone; until then no content or code
+**Status (2026-12-02):** registered (D-game-41), with CL19 and CL20 added the same day from the owner's answers (section 5). Nothing
+is built. The owner picks the first milestone; until then no content or code
 changes.
 - **Branch:** `feature/content-layers`, cut from `main` at `f2e4ad8a` (worktree `.claude/worktrees/content-layers`).
 - **Commit prefix:** `CL<nn>:`. The core's four milestones also carry their core id, for example `CL02 (M105):`.
@@ -52,8 +53,10 @@ content/
     lessons/<id>/{lesson.json, prompts.json, answers.json, lines.json}
     lines/                    shared pools (small talk, weather, feedback)
     intents/ answers/ phrases.json words.json nouns.json places.json checks.json
+    phrase-notes.json         learner errors, situations, review marks: outside the hash (CL19; working name)
+    PHRASES.md                the phrase sheet, generated from the data (CL19)
     reference/{lexicon/, cefr/, evaluation.json, feedback.json}
-    speech/ speech-index.json grammar/   generated, marked as such
+    speech/ speech-index.json grammar/   generated, outside the hash (the speech since CL20)
     support/<l1>/             the explanations of this course in that L1 (outside the hash)
   locales/<l1>/             interface strings: ui, controls, keys, tips, feedback; item words by neutral id
   schema/                   the game's schemas and the core's
@@ -78,7 +81,8 @@ content/
      (`game/npcs/baker/behaviour.json`).
    - **The manifest:** it keeps the virtual paths, so a move that leaves the bytes untouched also leaves the hash untouched.
    - **Errors:** they name the physical file.
-5. **Generated files stay apart from written ones,** and are marked as generated.
+5. **The hash covers what the core and the game's logic read.** Recordings, review notes and generated views (`PHRASES.md`, the speech
+   checklist) sit beside the bundle with checks of their own, and generated files say so (CL19, CL20).
 6. **Completeness both ways.** The course covers every id the game layer names, and each `support/<l1>/` covers every line, step,
    phrase and check of its course (CL14).
 7. **A rewrite is a command, never a hand edit.** Every content rewrite in this series is a re-runnable migration command, so a
@@ -105,7 +109,7 @@ content/
 | CL03 | Core (M106): defaults (`lineId` `<pool>.<n>`, `poolId` its key, `variantPoolId` the `dialogueIntent`, with an explicit `null` for none); dialects once per answer set; shared answer lists included by name; prompt defaults; several files per kind for intents, prompts and dialogue | none | M | Sonnet 5.5, medium | proposed |
 | CL04 | JSON schemas for the core's formats, the shorthand included, mapped to editors by glob (no `$schema` key is added to the core's files) | none | S | Haiku 5.5 | proposed |
 | CL05 | The authoring library (`tools/Vocaterra.Authoring`) and a read-only CLI: `check --watch`, `refs <id>`, `graph <npc>`, `talk <npc>`, `lesson <id>` | CL01 | M | Sonnet 5.5, medium | proposed |
-| CL06 | Housekeeping: the design prose moved out of hashed data; `effects.json` optional; one key style; a provenance rule for generated speech (core: M107); `PHRASES.md` generated from the data, if the owner agrees | none | M | Sonnet 5.5, medium | proposed |
+| CL06 | Housekeeping: the design prose moved out of hashed data; `effects.json` optional (core: M107); one key style | none | S | Haiku 5.5 | proposed |
 | CL07 | The agents migrated to behaviour modules by `content migrate agents` | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL08 | Dialogue, answer sets and prompts migrated to CL03's defaults by `content migrate defaults` | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
 | CL09 | Shared small talk with a per-NPC override; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); the speech files and glosses renamed, with no new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |
@@ -114,10 +118,12 @@ content/
 | CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` by `content migrate layout`, with every byte unchanged; scripts, CI, agent definitions, `CLAUDE.md` and documents updated; a README per layer | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
 | CL13 | Neutral world ids (T03 redone from `ff7f0fc9`): recipes, stations, objectives, lesson points, host events, actions and procedures by id; the course's `nouns.json` maps ids to lemmas, and lemmas map back to ids at the NLP boundary (slots, `slotReplies`) | CL12 | L | Sonnet 5.5, high | proposed |
 | CL14 | Per-NPC and per-lesson folders; the game and course split (the NPCs' names and labels set per course, the same in every course unless one changes them (owner, 2026-12-02); slot values and place labels to the course; `places.json`, `course.json`); the "ids only" guard; the completeness validators | CL13 | L | Sonnet 5.5, high | proposed |
-| CL15 | `--language` and `--locale` in the game, the host, the CLI and the scripts; save profiles per language (T04 redone from `0a15bee4`, fitted to Q01's world folders); voices and the speech table per course; the manifest's `language` written; the content gate per course; the toy course `languages/xx` and the pseudo-locale `locales/qps` | CL14 | L | Sonnet 5.5, high | proposed |
+| CL15 | `--language` and `--locale` in the game, the host, the CLI and the scripts; save profiles per language (T04 redone from `0a15bee4`, fitted to Q01's world folders); voices and the speech table per course; the manifest's `language` written; the content gate per course; the toy course `languages/xx` and the pseudo-locale `locales/qps` | CL14, CL20 | L | Sonnet 5.5, high | proposed |
 | CL16 | Spanish-shaped code into course data: the tenses per level and the ceiling (`LessonBook`) into `course.json`; the address-pronoun roles optional; the `Spanish*` names in the game renamed | CL15 | M | Sonnet 5.5, medium | proposed |
 | CL17 | The CLI's writing commands: `new npc`, `new lesson`, `new objective`, `new course`, `new locale`; `rename`; `fmt` and `fmt --check` in the gate; `coverage`; `strings export` and `strings import` (PO, XLIFF, CSV) | CL05, CL14 | L | Sonnet 5.5, high | proposed |
 | CL18 | The Studio re-planned: the 2026-11-04 plan (ST01 to ST08) reworked for the library and the new layout, with `fmt` in place of its byte-preserving writer; its milestones registered then | CL17 | L | Sonnet 5.5, high | proposed |
+| CL19 | The phrase sheet generated (owner, 2026-12-02; section 5.1): its four sheet-only columns (the learner error, the NPC and situation, the reviewer, the date) moved by a replayable migration into a course file outside the hash; `content phrases` writes `PHRASES.md` from the phrase data, that file and the support text, with a "generated, do not edit" header; `PhraseSheetTests` checks the committed sheet is current; the grammar check reads the learner errors from the data; D-game-10, `CLAUDE.md` and `content/README.md` amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
+| CL20 | The recordings out of the bundle's hash (owner, 2026-12-02; section 5.2): the WAVs (the noun cards included) and `speech-index.json` in `languages/es/speech/`, not mapped into the bundle, so the manifest and provenance lose their 1,758 speech entries (a declared hash change, once); the game and SpeechRender read and write there; a C# freshness test (every line and card has a recording made from its current text and its speaker's current voice; every file matches its checksum); the game logs a stale or missing recording; the index's hash in the session log and the playtest build; no rehash after a render | CL12 | M | Sonnet 5.5, medium | proposed |
 
 ### 4.1 Order and what can run alongside the Z series
 
@@ -126,14 +132,14 @@ content/
     owner's agent limit.
   - **CL06:** it edits only prose and metadata fields, by a command that can be replayed if the Z series lands first.
   - **How they are proved:** the core's three (CL02, CL03 and CL10) each prove that they change nothing for today's files.
-- **Wait for the Z series:** CL07 to CL09 and CL12 to CL14 rewrite content, so they wait until the Z series (Z07 to Z10 on
-  `feature/lessons`) is in `main`.
+- **Wait for the Z series:** CL07 to CL09, CL12 to CL14, CL19 and CL20 rewrite or move content, so they wait until the Z series (Z07
+  to Z10 on `feature/lessons`) is in `main`.
 - **CL09 comes first among the rewrites,** before the owner starts marking the speech checklist. Today none of the 1,758 files is
   marked, so a rename loses nothing.
 - **Phase by phase:**
   - A: CL01 to CL06;
-  - B: CL07 to CL09;
-  - C: CL10 to CL12;
+  - B: CL07 to CL09 and CL19;
+  - C: CL10 to CL12, then CL20;
   - D: CL13 and CL14;
   - E: CL15 and CL16;
   - F: CL17 and CL18.
@@ -158,7 +164,8 @@ On top of them, each milestone has its own guard:
   - **The goldens** are unchanged.
 - **CL04:** every core file validates against its schema, tested as `ContentSchemaTests` tests the game's.
 - **CL05:** golden tests of each command's output. `talk --script` replays a fixed transcript.
-- **CL06:** a test refuses long prose in hashed files. The goldens are unchanged apart from the hash.
+- **CL06:** a test refuses long prose in hashed files, and the bundle loads without `effects/effects.json`. The goldens are unchanged
+  apart from the hash.
 - **CL07 and CL08:** the expanded objects are identical. The commit is a rehash only.
 - **CL09:** a declared change.
   - **Commits:** the goldens are re-recorded in a commit of their own.
@@ -179,6 +186,14 @@ On top of them, each milestone has its own guard:
   - **Renames:** a rename and its reverse are byte-identical, and every reference, gloss and recording follows a rename.
   - **New files:** `new ...` followed by `check` is clean.
 - **CL18:** the re-plan is accepted by the owner.
+- **CL19:** nothing is lost.
+  - **Every cell:** each cell of today's sheet is found in the phrase data, the notes file or the support text.
+  - **The sheet:** the generated sheet matches today's row for row, apart from its header.
+  - **Unchanged:** the grammar check's strings file, and the bundle hash (the sheet and the notes are outside the bundle).
+- **CL20:** the recordings and the index move with their bytes unchanged.
+  - **The bundle:** the manifest and provenance lose exactly the speech entries; the hash changes once, as a declared change.
+  - **Freshness:** the new test passes on today's recordings, and fails on a fixture whose line was edited without a new recording.
+  - **The game:** a scripted run plays the same recordings, with no `voice: missing`.
 
 ### 4.3 Notes for the briefs
 
@@ -226,19 +241,19 @@ On top of them, each milestone has its own guard:
   only in tests. The pseudo-locale is generated from English (`strings pseudo`).
 - **Each milestone's brief** names the files it may touch and its guard. The core's milestones follow `docs/nlp/changing-the-core.md`.
 
-## 5. Questions for the owner
+## 5. The open questions and the owner's answers
 
-None of these blocks Phase A. The answers are D-game-41's later part.
+All four are answered (D-game-41's later part); none blocks Phase A.
 
 **Answered (owner, 2026-12-02):**
 - **`villager` is renamed `mayor`** in CL09. The shopkeeper's prefixes follow the convention (section 4.3).
 - **NPC names and labels are set per course** (CL14). Every course uses the same names unless it changes them.
 
-**Recommended, awaiting the owner's yes.** Both follow one principle:
+**Agreed (owner, 2026-12-02: "yes to both, add them to the milestones"): CL19 and CL20.** Both follow one principle (rule 5):
 - **The hash covers what the core and the game's logic read.**
 - **Everything else sits beside it, with checks of its own:** recordings, review notes and generated views.
 
-### 5.1 `PHRASES.md`: generate it from the data
+### 5.1 `PHRASES.md`: generated from the data (CL19)
 
 **What it is.** The phrase sheet: one row for each of the 184 phrases the learner says or hears. D-game-10 made it the hand-written
 source of truth, and D-game-12 records each row's review in it.
@@ -255,7 +270,7 @@ source of truth, and D-game-12 records each row's review in it.
   - the reviewer, which is `llm-opus (provisional)` for 155 rows and `pending` for 29;
   - the date.
 
-**Recommendation: keep the sheet as a view, and generate it.**
+**Decided: keep the sheet as a view, and generate it.**
 - **The cost today:** each fact is typed three times and held equal by a test.
 - **The cost later:** a hand-written Markdown table per course, with an English column, would put the L1 into the course and repeat
   the three-way copy for every language.
@@ -269,10 +284,10 @@ source of truth, and D-game-12 records each row's review in it.
 3. **Point the grammar check at the data:** the extractor reads the learner errors from the data.
 4. **Amend D-game-10:** the course's phrase data is the source of truth, and each course gets its own generated sheet.
 
-**When:** the lessons series still edits the sheet by hand. This part therefore leaves CL06 for Phase B, as a migration that can be
-replayed.
+**When:** CL19, in Phase B. The lessons series still edits the sheet by hand, so it waits for the Z series and runs as a migration
+that can be replayed.
 
-### 5.2 The generated speech: take it out of the bundle's hash
+### 5.2 The generated speech: out of the bundle's hash (CL20)
 
 **What it costs today.**
 - **Size:** the recordings are 1,758 of the manifest's 1,907 entries and of provenance's 1,906 items. Each `hash` run reads their
@@ -287,7 +302,7 @@ replayed.
   - **The checks that exist** cover something else: the game plays nothing for a missing file
     (`src/Vocaterra.Game.Core/Language/Speech/NpcVoice.cs`), and the renderer compares inputs only to decide what to record again.
 
-**Recommendation: pin the recordings with their own index, not the bundle's hash.** The index already records each file's text,
+**Decided: pin the recordings with their own index, not the bundle's hash.** The index already records each file's text,
 speaker, voice, speed, model and checksum.
 
 **The steps:**
@@ -301,10 +316,9 @@ speaker, voice, speed, model and checksum.
 **What it changes:**
 - **Saves and the hash:** re-recording no longer touches saves or the content hash.
 - **Size:** the manifest and provenance shrink by about 92 percent.
-- **M107:** it no longer needs its provenance rule, and keeps only the optional effects file.
+- **M107:** it drops its provenance rule and keeps only the optional effects file (the core plan's row, changed 2026-12-02).
 
-**When:** a milestone of its own after CL12, once the lessons series has added its recordings. The hash changes there once, as a
-declared change.
+**When:** CL20, after CL12, once the lessons series has added its recordings. The hash changes there once, as a declared change.
 
 ## 6. Progress
 

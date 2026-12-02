@@ -15,7 +15,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-6 | When a noun counts as known (drawn in colour), and what typed input earns | decided (owner, 2026-10-21); amended the same day: spaced uses with growing gaps, the guide prompts due words; amended again for the prototype brief: the world in full colour, the grey atlas behind `--greyscale` | nothing |
 | D-game-8 | The prototype brief adopted | decided (owner, 2026-10-21): 3D voxel, first person, MonoGame; the 2D slice parked (tag `2d-slice-p7`, removed at S4); Latin American neutral Spanish; nothing gated behind language or voice | nothing |
 | D-game-9 | Speech rules for the prototype | decided (owner, 2026-10-21, from the brief) | nothing |
-| D-game-10 | Learning measurement for the prototype | decided (owner, 2026-10-21, from the brief) | nothing |
+| D-game-10 | Learning measurement for the prototype | decided (owner, 2026-10-21, from the brief); to be amended by CL19 (D-game-41, 2026-12-02): the phrase data becomes the source of truth and `PHRASES.md` is generated from it | nothing |
 | D-game-11 | The Noun Town review data | decided (owner, 2026-10-21): raw review JSON never committed; summaries and fetch scripts in `docs/research/2026-10-21-noun-town/` | nothing |
 | D-game-12 | A competent Spanish reviewer for the phrase sheet and recordings | deferred by the owner (2026-10-21) with an interim workaround (provisional rows); the owner approved the LLM review pass (Opus) on 2026-10-21 | nothing; the playtest's content-trust gate stays provisional |
 | D-game-13 | English guidance for a player with no Spanish | decided (owner, 2026-10-22): on-screen English text only, fading per phrase; only Spanish is spoken | nothing |
@@ -41,7 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
-| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14) | CL01 to CL18, core M105 to M108 |
+| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14), the phrase sheet generated (CL19), the recordings out of the hash (CL20) | CL01 to CL20, core M105 to M108 |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -144,6 +144,9 @@ Lesson steps, reviews and the mic check decode once. The playtest counts `heard_
 2026-11-07.)
 
 ## D-game-10: learning measurement (decided, from the brief)
+
+*To be amended by CL19 (D-game-41, 2026-12-02). Once it lands, the course's phrase data is the source of truth and `content/PHRASES.md`
+is generated from it. The review marks are kept in a course file outside the hash.*
 
 A hand-authored phrase sheet (`content/PHRASES.md`) is the source of truth. Each phrase is tracked through shown-card, supported, unaided,
 choice-only (a recognition signal) and "no sé" uses. No automated CEFR placement or global score. A pre-check, a post-check and a later recall
@@ -1269,10 +1272,10 @@ The full request and the review are in `docs/research/2026-12-02-content-structu
    - then the sheet becomes a generated view that a test keeps current;
    - D-game-10's "source of truth" passes to the course's phrase data.
 
-   This is open until the owner agrees.
+   **Agreed** (owner, 2026-12-02: "yes to both, add them to the milestones"): milestone CL19.
 4. **The generated speech: the owner asked for a recommendation.** The recommendation (the plan's section 5) is to take the
    recordings out of the bundle's hash:
    - they are pinned instead by their own index;
    - a test checks every line has a recording made from its current text and voice.
 
-   This is open until the owner agrees.
+   **Agreed** in the same answer: milestone CL20. M107 keeps only the optional effects file.

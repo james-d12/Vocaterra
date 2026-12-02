@@ -1,9 +1,12 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:15 UTC.
-- **The owner's answers:** two of the plan's section 5 questions are answered (`villager` renamed `mayor`; NPC names per course).
-- **Recommendations:** two are recommended and await the owner's yes (`PHRASES.md` generated; the speech out of the hash).
-- **Nothing is running.**
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:44 UTC.
+- **The owner's answers:** all four of the plan's section 5 questions are answered:
+  - `villager` renamed `mayor` (CL09);
+  - NPC names per course (CL14);
+  - `PHRASES.md` generated from the data (a new milestone, CL19);
+  - the recordings out of the bundle's hash (a new milestone, CL20).
+- **Nothing is running.** The owner picks the first milestone.
 
 ## Where things stand
 
@@ -26,8 +29,9 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:15 UTC.
 - **Later the same day, the plan's section 5:**
   - `villager` is renamed `mayor` (the owner wrote "major"; the NPC's label is «Alcalde»), in CL09 with the naming convention;
   - NPC names and labels are set per course (CL14);
-  - for `PHRASES.md` and the generated speech, the owner asked for a recommendation. Both are written in the plan's sections 5.1 and
-    5.2, and await the owner's yes.
+  - `PHRASES.md` is generated from the data (CL19), and the recordings leave the bundle's hash (CL20). This was the owner's yes to
+    both recommendations: "yes to both, add them to the milestones".
+  - As a result, M107 keeps only the optional effects file, and CL06 shrinks to size S.
 
 ## Done
 
@@ -39,6 +43,11 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:15 UTC.
   - C10 marked as replaced by CL05 and CL17;
   - the index rows;
   - the stale "PR #51 open" rows corrected (it was closed unmerged on 2026-11-30).
+- **The owner's answers recorded:**
+  - D-game-41's later part;
+  - CL19 and CL20 registered, and CL15 now waits for CL20;
+  - M107 reduced;
+  - D-game-10 marked to be amended by CL19.
 
 ## Checks run
 
@@ -56,11 +65,10 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 14:15 UTC.
 2. **Before any rewrite** (CL07 to CL09, CL12 to CL14), check that the Z series (Z07 to Z10 on `feature/lessons`) is merged into
    `main`. Then bring `feature/content-layers` up to date with `main`.
 3. **Do CL09 before the owner starts marking the speech checklist.** Today 0 of 1,758 files are marked.
-4. **The two recommendations of the plan's section 5.** When the owner says yes:
-   - **The sheet:** move its part out of CL06 into Phase B.
-   - **The speech:** register the milestone that takes the speech out of the hash after CL12, and reduce M107 to the optional effects
-     file.
-   - **The record:** amend D-game-41, and D-game-10 for the sheet.
+4. **CL19 and CL20 wait for the Z series.**
+   - **CL19** also needs CL05, the CLI. When it lands, D-game-10, `CLAUDE.md` and `content/README.md` change, because
+     `PHRASES.md` stops being the source of truth.
+   - **CL20** comes after CL12, and CL15 waits for it.
 5. **Recheck ids before taking them.** The CL ids, D-game-41 and M105 to M108 were free on every branch on 2026-12-02; M102 to M104 are
    on `feature/lessons`.
 
