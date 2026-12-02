@@ -749,12 +749,12 @@ section 5), which replace M27b and M27c.
 | CL03 | Core M106: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M106) |
 | CL04 | JSON schemas for the core's formats, mapped to editors by glob | none | S | Haiku 5.5 | done 2026-12-02 (merge `1e8dbd38`; Haiku 5.5) |
 | CL05 | The authoring library and a read-only CLI: `check --watch`, `refs`, `graph`, `talk`, `lesson` | CL01 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `8a9283a2`; Sonnet 5.5, medium) |
-| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M107), one key style | none | S | Haiku 5.5 | in progress: stopped by the owner 2026-12-02, then "finish it": relaunched (Haiku 5.5) in `.claude/worktrees/cl06` |
+| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M107), one key style | none | S | Haiku 5.5 | paused 2026-12-02 by the owner while being finished; branch `CL06-housekeeping` at `cf29a611`, worktree `.claude/worktrees/cl06`, not gated |
 | CL07 | The agents migrated to behaviour modules (`content migrate agents`) | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL08 | Dialogue, answer sets and prompts migrated to the defaults (`content migrate defaults`) | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
 | CL09 | Shared small talk with per-NPC overrides; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); speech files and glosses renamed without new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |
 | CL10 | Core M108: the `IBundleSource` seam and the layout file; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M108, ADR 0013) |
-| CL11 | The game, host, speech renderer and scripts read through the source | CL01, CL10 | M | Sonnet 5.5, medium | in progress: launched 2026-12-02 (Sonnet 5.5, medium), worktree `.claude/worktrees/cl11` |
+| CL11 | The game, host, speech renderer and scripts read through the source | CL01, CL10 | M | Sonnet 5.5, medium | paused 2026-12-02 by the owner; branch `CL11-game-reads-source` at `f86b8081`, worktree `.claude/worktrees/cl11`, not gated |
 | CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` with every byte and the hash unchanged (`content migrate layout`) | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
 | CL13 | Neutral world ids (T03 redone); lemmas mapped to ids at the NLP boundary | CL12 | L | Sonnet 5.5, high | proposed |
 | CL14 | Per-NPC and per-lesson folders; the game and course split (NPC names and labels per course, owner 2026-12-02); the "ids only" guard; the completeness validators | CL13 | L | Sonnet 5.5, high | proposed |

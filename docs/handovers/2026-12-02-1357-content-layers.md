@@ -1,14 +1,16 @@
 # Handover: content in layers (the CL series)
 
-Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:40 UTC, after the owner's "cl06 finish it. and cl11 launch it".
-- **Running:**
-  - CL06 being finished: Haiku 5.5 in `.claude/worktrees/cl06` on `CL06-housekeeping`. It merges `feature/content-layers`, checks M107
-    against CL10's source and CL04's schemas, rehashes and runs the checks (brief `.claude/briefs/cl06-finish.md`).
-  - CL11, the game reads through the bundle source: Sonnet 5.5 at medium, branch `CL11-game-reads-source`, worktree
-    `.claude/worktrees/cl11`, cut at `7fe0294b` (brief `.claude/briefs/cl11-game-reads-source.md`).
-  - Gate each as it reports, one at a time. CL06 rehashes the bundle, so whichever is gated second re-runs on the new hash.
-- **After these:** everything left moves or rewrites content and waits for the Z series in `main` (CL07 to CL09, CL12 to CL14, CL19,
-  CL20).
+Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:57 UTC, paused by the owner ("pls pause"). Both agents were stopped; no build or test process is left.
+- **Paused, committed, not gated** (both worktrees clean):
+  - CL06 on `CL06-housekeeping` at `cf29a611`, worktree `.claude/worktrees/cl06`. The finishing agent had merged
+    `feature/content-layers` (`c039a61a`) and documented the optional effect table (`cf29a611`); it had not yet confirmed M107 against
+    CL10's source and CL04's schemas, rehashed or run the checks. To resume: relaunch with `.claude/briefs/cl06-finish.md`, telling the
+    agent where it stopped.
+  - CL11 on `CL11-game-reads-source` at `f86b8081`, worktree `.claude/worktrees/cl11`: the main change is committed (`7da3c43b`) and
+    `feature/content-layers` merged in; the agent was about to build, validate and record the demos. Its last output was not reviewed;
+    read the diff before relying on it. To resume: relaunch with `.claude/briefs/cl11-game-reads-source.md`, from the build and the
+    proof.
+- **Then:** gate each, one at a time. Everything left after them moves or rewrites content and waits for the Z series in `main`.
 - **Done:** CL01 (`8baac6ec`), CL02 / M105 (`60aa1a10`), CL05 (`8a9283a2`), CL03 / M106 (`eb66df64`), CL04 (`1e8dbd38`), CL10 / M108
   (`028955aa`).
 
@@ -64,7 +66,7 @@ Created: 2026-12-02 13:57 UTC. Updated: 2026-12-02 20:40 UTC, after the owner's 
 
 ## Next steps
 
-1. **Gate CL06 and CL11** as they report (see the top). After CL10, CL11 (the game reads through the
+1. **Resume CL06 and CL11 when the owner says** (see the top), then gate them. After CL10, CL11 (the game reads through the
    source) is the last Phase C step that moves no content.
 
    All Phase A milestones (CL01 to CL06), and CL10 after CL03, move no content and can run beside `feature/lessons`.
