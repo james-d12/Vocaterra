@@ -353,6 +353,23 @@
       "matches": []
     },
     {
+      "key": "06acb1481c3ec51970a22bb7738a681f87f0953e32bfe8fded030da941367fcf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quieres pan, por favor",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quieres».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
+    },
+    {
       "key": "06c354b78f586e865ac437e5dbe8616c6e9a20bf58a96732e8274a737c399569",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿En qué trabajas?",
@@ -427,6 +444,12 @@
       "key": "08778059012e91fe75443425c97ef6becdddea8996b7a8adef30391a11fd751a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da pan por favor",
+      "matches": []
+    },
+    {
+      "key": "087f85cd7db238936c5450ff83ec45c161d3347031023108f349ad15bb3771bd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo dos monedas",
       "matches": []
     },
     {
@@ -1070,6 +1093,12 @@
       "matches": []
     },
     {
+      "key": "15098ebb608722159a58ab21ef0d263d006170372f269b6ac0bb68e289de8bd8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo cuatro monedas.",
+      "matches": []
+    },
+    {
       "key": "1509d965bb22057d17f5fa827a62af7b6809fc5047d33d3d46b2b8c9eb1a31f9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está bien. Toma la estaca. Pon la estaca en el campo.",
@@ -1565,6 +1594,12 @@
       "matches": []
     },
     {
+      "key": "1c1951a63cbc07eda17a66ee7873ad5fff3913d72f9c9fb5ea7c276e11aaa948",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, puedo buscar madera.",
+      "matches": []
+    },
+    {
       "key": "1c4085df1094b704233946fc6452d4d054fff1a2984a99e69cf7cf9c8726e146",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda la herrería",
@@ -1658,6 +1693,12 @@
       "key": "1dbf3cf9bd183ef5a7b1ee4c5d11872ee5525555516062c8dc92e7dc27e68417",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quince manzanas, quince monedas.",
+      "matches": []
+    },
+    {
+      "key": "1de227d18a66d8e37950ff1b261d54f677c61441d3f06f776fb0416340590e9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes.",
       "matches": []
     },
     {
@@ -1802,6 +1843,12 @@
       "key": "220e04316a5976c0538ef71449548b7ce6e4aa9925010024b9875632d64d468d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tomás",
+      "matches": []
+    },
+    {
+      "key": "225faf65fcdeb74c4345feefbbc16e4443cbb7ac81a444d4d7e6843dda8574b1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí yo puedo buscar madera",
       "matches": []
     },
     {
@@ -2385,9 +2432,9 @@
       "matches": []
     },
     {
-      "key": "2bea1dde51edf6799dce720f43e6065c11fa527e5349245419514a88d49f0502",
+      "key": "2b9d113531137f826c68eb6591db7f2e9d0ab09dd9ff65b1553ea845dc837516",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Uno, dos, tres, cuatro, cinco.",
+      "text": "Sí puedo buscar madera",
       "matches": []
     },
     {
@@ -2596,6 +2643,12 @@
       "key": "301d92b3ce04e9e1e4e9f92fa03e653cc79dd8b65aa7ba717c0c00079230519c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Muy bien! Es una espada.",
+      "matches": []
+    },
+    {
+      "key": "302ef7d15b1c6599ac4de08b585db3a61c8dec5b806aca9f028d53a139e7820c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, puedo buscar madera",
       "matches": []
     },
     {
@@ -5038,6 +5091,12 @@
       "matches": []
     },
     {
+      "key": "5b9cdbe2252e0b791f2673083b6c06d59726ab014d68685c5e6d436e15b198d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No, no tengo cuatro monedas",
+      "matches": []
+    },
+    {
       "key": "5bb07aea142717c86d3e4654dada034d02f51ce3819ac0179c6f8f7cca423a17",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer luz hizo pan",
@@ -5399,6 +5458,12 @@
       ]
     },
     {
+      "key": "616f3930e861a1558beb7276cc72b781f5774a956b0732eab5505af4d106d6ec",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo monedas",
+      "matches": []
+    },
+    {
       "key": "61834aa789116f33783a26df19eb9825575e1a15d3619dfae9d29d2e520494c1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco la panadería",
@@ -5573,12 +5638,6 @@
       "matches": []
     },
     {
-      "key": "639870b930001d3f73da622521e4a16e2e76a6001a9bee0747a91a6362f21244",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo cuatro monedas.",
-      "matches": []
-    },
-    {
       "key": "63a1f5f02bcfaa455012603f46a10030544337c0818a4ba9356bb76a5744ebdd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está la casa por favor",
@@ -5722,6 +5781,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "66302bd0e59f321baf0af5f0008e5e0518ba2f0760be5a3dae4fd05d6db30894",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Muy bien! Ahora tienes dos panes.",
+      "matches": []
     },
     {
       "key": "66425907b65c9ae3809bc08f81a484ad1dcd9a4e92ad80e9373e85250eeb4e34",
@@ -6493,6 +6558,12 @@
       "matches": []
     },
     {
+      "key": "7438f8a6ba39c2115fb1d87171fb10a0b8fd4358ac3e15349a39e8833bf1679d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No puedo buscar madera",
+      "matches": []
+    },
+    {
       "key": "7441074caed1f0e9912bc0b6e696db0a1b7b7b9cf784ee9f0958419dd02abc12",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, me gustó el pan de Luz",
@@ -6770,12 +6841,6 @@
       ]
     },
     {
-      "key": "7836f5a30eaf5a06eca8ccab9e824ec6f17882e71a0c72e656ee7dfff3e72bc8",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo diez panes.",
-      "matches": []
-    },
-    {
       "key": "7836f896ede67d9215dae04cea2c15338fd3fdb73b126cd813e497ad6ebbb48f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "De dónde sale la madera",
@@ -6862,6 +6927,12 @@
       "key": "7a08b0d56f30fc7add7d7d0d4701679cc5c86a5f24d63d9a385a61adceef896d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tengo que ir al río",
+      "matches": []
+    },
+    {
+      "key": "7a41b1c09a4c40008075816d472255f3c1b29dd68626dcff35b3d4f93fc94791",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito madera para el horno. ¿Puedes buscar madera?",
       "matches": []
     },
     {
@@ -7048,6 +7119,12 @@
       "matches": []
     },
     {
+      "key": "7d29f586a304073d3d56ebe52dd6dad6ab4f8479ac225acc14c523ef96c8b8cd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo no tienes cuatro monedas",
+      "matches": []
+    },
+    {
       "key": "7d582e563b9fe17fa8d4daa06da6f23a306acd7ddff9009f7eb1f658ef1eed3b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un abrigo por favor",
@@ -7169,6 +7246,12 @@
       "key": "7f9d88eb6b5fc66964b1c7df4b8bafea2684e459b6272976d6d80ee91c9abc0c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí fui al río",
+      "matches": []
+    },
+    {
+      "key": "7fa4d1754bc196ae528f6c2051b1e7c67ed0971ae3301fcffb915cd03d8ac1d1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero panes por favor",
       "matches": []
     },
     {
@@ -7849,6 +7932,12 @@
       "matches": []
     },
     {
+      "key": "8ec7f094fbcfe312eede27573031483de0fc3fbde6e3c7f9cb789db753e4691a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias! ¿Qué vas a hacer ahora?",
+      "matches": []
+    },
+    {
       "key": "8ed19b871c9d8bf797cbb66a05c41424bed50c3e2930e6391c3105d128ee06e1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí me gusta mucho",
@@ -8117,6 +8206,12 @@
       "matches": []
     },
     {
+      "key": "942554453452498b9df632bef6de01a2b21e606f1a376c89b57f6856a3560b88",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tengo cuatro monedas",
+      "matches": []
+    },
+    {
       "key": "9431d3f911e1789c2cc6ab510ea961fc0b29dab82be0e2aaa8352b8eda700059",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira este pan. ¿Cómo es?",
@@ -8359,12 +8454,6 @@
       "matches": []
     },
     {
-      "key": "97ffe37b1c7e513385ea94e7111078f769a55702ca842e350b4aef132a314d08",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer compré fruta en la tienda.",
-      "matches": []
-    },
-    {
       "key": "98254206263a4bdba361c42471f1023da55e7ab1f7d8cc3b3f3fecb3357efc5e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un saco por favor",
@@ -8374,6 +8463,12 @@
       "key": "9855ede0015e172b4ca2581ce4089723030e548a7f3ca06e92e7f69df154c6ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí tengo cuatro monedas",
+      "matches": []
+    },
+    {
+      "key": "9859c5f5a788c2adcf8fa4cd5c580d4202d4f323a8a16924da0118dcf7efbb70",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo puedo buscar madera",
       "matches": []
     },
     {
@@ -9769,6 +9864,12 @@
       "matches": []
     },
     {
+      "key": "ae18c1c96804ef7172896dd7622a7ada8aab0d99522d983eee7059e3d784e4d5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero pan por favor",
+      "matches": []
+    },
+    {
       "key": "ae1d331ab8c70684542a25b78bee106bee02fcaf7de106d6b8923bc8626ff036",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco la herrería",
@@ -10022,6 +10123,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué haces?",
       "matches": []
+    },
+    {
+      "key": "b2336611b2324218b040b58917555501f2733d3abd10039a5540af430533bd41",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo puedes buscar madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «puedes».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "puedo"
+          ]
+        }
+      ]
     },
     {
       "key": "b241c461f2660664ee81b9e9f25ffda8027287223453a957bb781a4da4eb738c",
@@ -10288,6 +10406,12 @@
       "key": "b841d2b46684ad15d76986221b06b9b4a4fdf485e45fd980cfd45226bc3abbe6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Escribes?",
+      "matches": []
+    },
+    {
+      "key": "b881968ea7ca45a9f29912d9eb72aa31646b2400e81c598c1caff303161daf1b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, yo puedo buscar madera",
       "matches": []
     },
     {
@@ -10660,6 +10784,12 @@
       "matches": []
     },
     {
+      "key": "befbc9eb8bfbbf8a92f119ec6561bdb5114ef7a980cb2d881d8179fc6b9a10fa",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero pan, por favor.",
+      "matches": []
+    },
+    {
       "key": "bfaabb9674f4e5962748a814d375abad66239ad7577f465dd3384777f7b142d5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace espada.",
@@ -10806,6 +10936,12 @@
       "key": "c2af59d18ae4f72f4f262340ec2af20452b20bf93ab1dc1777453099991f2e7d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hizo pan",
+      "matches": []
+    },
+    {
+      "key": "c2d5f48df6b4a63c3bbc033a35fb6595f1b868d5fde2cea05f5aceb4a913dee9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo no tengo cuatro monedas",
       "matches": []
     },
     {
@@ -11944,6 +12080,12 @@
       "matches": []
     },
     {
+      "key": "d7cad533c188231a6f793a34bb2be6ec956f0228f454e0513d002ee4b7c5dd46",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Dos panes, cuatro monedas. ¿Tienes cuatro monedas?",
+      "matches": []
+    },
+    {
       "key": "d7ec0ce9f8b641ee0870130bf19dbd3a7491f8d2cdbfbf234b583b76d4c92c94",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "sueño",
@@ -12330,12 +12472,6 @@
       "matches": []
     },
     {
-      "key": "df083618dc44fccad201a75a524b34b5b1e66186fffbf34019525c9beb65d93d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Compré dos panes.",
-      "matches": []
-    },
-    {
       "key": "df1c7ee942c23532bb28268a92b99054345d233176797f1bb4bd73fccca95e2a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Él pescó en el río",
@@ -12490,12 +12626,6 @@
       "matches": []
     },
     {
-      "key": "e147ef3af5d09aa1ece94c7787d17246138dfb008b8330b30864c95b5dd00483",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Seis, siete, ocho, nueve, diez.",
-      "matches": []
-    },
-    {
       "key": "e14d3852f9d5f049caf0d1dae9a2c74b2fb9ab65339273294cdada0255722a9f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vale. Si quieres manzanas, aquí estoy.",
@@ -12606,12 +12736,6 @@
       "key": "e2d08de37587be4295cc4555df2e173038ea6005413784503e5e4673fa2f4aa9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay habitaciones",
-      "matches": []
-    },
-    {
-      "key": "e2d21fe473f7a990c1da71694be7b94664f7668faca098c4e2c702dffb0a9b61",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Compraste dos panes. ¡Muy bien!",
       "matches": []
     },
     {
@@ -12875,6 +12999,12 @@
       "matches": []
     },
     {
+      "key": "e79185bdd26fb0d58f1b0fd215fd67fe72917cdb8f163ddd69970aaa6649a36a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero pan, por favor",
+      "matches": []
+    },
+    {
       "key": "e7bdc9af9b84e4ce5c165be501983193f5dfb49c1a73c2fe70b4340c7e147eb6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros queremos pan",
@@ -12921,6 +13051,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "e87ab366e1c9e33bdb70e58ece787afb65d6c0eb5a8079a3c785e28d935c1e0a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?",
+      "matches": []
     },
     {
       "key": "e87f58c0f060bc0570d9c8f22b71aa2763522f24d242d1712c1ca5dfc0127d3c",
@@ -13159,6 +13295,12 @@
       "matches": []
     },
     {
+      "key": "ecea5eba006416c2ef9613dbe90c4ffef2e37106e7694321cff6b979cbfbb98c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No tienes cuatro monedas",
+      "matches": []
+    },
+    {
       "key": "ed230d3e84e589451668ecfb82d138c465183ba46ffad8e600296d12d294430e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero la harina",
@@ -13361,12 +13503,6 @@
       "key": "efe6c3e01a6a1384af1f3fb864deb8f1434996e59103b41b8ae76431e2763bc0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz hizo pan",
-      "matches": []
-    },
-    {
-      "key": "f003a5be5850de52809d8f8349b5d384d07c61f94fdeb49a2a6d47c4d87f1dda",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! ¿Qué compraste en la panadería?",
       "matches": []
     },
     {
@@ -13623,6 +13759,12 @@
       "matches": []
     },
     {
+      "key": "f451e6a993330216e7e93bbfbc83d74d6768d74331638e67e7b9b743f064e573",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí puedes buscar madera",
+      "matches": []
+    },
+    {
       "key": "f46255ba3175dabd4703954ef24ac6574fb3723ddedd4fc8d901db200df5e7ff",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?",
@@ -13667,6 +13809,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "f4a53407e397bb88ccb4a81be8a1a9529ab472b6c3ec1f2fbdde4a3abb537cd7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana hay más pan. ¿Qué vas a hacer?",
+      "matches": []
     },
     {
       "key": "f4a60c5049b052b17965bc2b2e57d6c8b19dbdeccec29694c8c3c5b4b85d0200",

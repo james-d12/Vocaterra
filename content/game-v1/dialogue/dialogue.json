@@ -1346,58 +1346,58 @@
         { "lineId": "guide.lesson.baker.plan.1", "text": "¡Hola! ¿Qué vas a hacer hoy?" }
       ]
     },
-    "guide.lesson.baker.five": {
-      "poolId": "guide.lesson.baker.five",
+    "guide.lesson.baker.how": {
+      "poolId": "guide.lesson.baker.how",
       "variants": [
-        { "lineId": "guide.lesson.baker.five.1", "text": "Uno, dos, tres, cuatro, cinco." }
+        { "lineId": "guide.lesson.baker.how.1", "text": "¡Hola! ¿Qué tal?" }
       ]
     },
-    "guide.lesson.baker.ten": {
-      "poolId": "guide.lesson.baker.ten",
+    "guide.lesson.baker.count": {
+      "poolId": "guide.lesson.baker.count",
       "variants": [
-        { "lineId": "guide.lesson.baker.ten.1", "text": "Seis, siete, ocho, nueve, diez." }
+        { "lineId": "guide.lesson.baker.count.1", "text": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes." }
       ]
     },
-    "guide.lesson.baker.loaves": {
-      "poolId": "guide.lesson.baker.loaves",
+    "guide.lesson.baker.total": {
+      "poolId": "guide.lesson.baker.total",
       "variants": [
-        { "lineId": "guide.lesson.baker.loaves.1", "text": "Tengo diez panes." }
+        { "lineId": "guide.lesson.baker.total.1", "text": "Dos panes, cuatro monedas. ¿Tienes cuatro monedas?" }
+      ]
+    },
+    "guide.lesson.baker.help": {
+      "poolId": "guide.lesson.baker.help",
+      "variants": [
+        { "lineId": "guide.lesson.baker.help.1", "text": "Necesito madera para el horno. ¿Puedes buscar madera?" }
+      ]
+    },
+    "guide.lesson.baker.order": {
+      "poolId": "guide.lesson.baker.order",
+      "variants": [
+        { "lineId": "guide.lesson.baker.order.1", "text": "Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?" }
+      ]
+    },
+    "guide.lesson.baker.go": {
+      "poolId": "guide.lesson.baker.go",
+      "variants": [
+        { "lineId": "guide.lesson.baker.go.1", "text": "¡Gracias! ¿Qué vas a hacer ahora?" }
+      ]
+    },
+    "guide.lesson.baker.got": {
+      "poolId": "guide.lesson.baker.got",
+      "variants": [
+        { "lineId": "guide.lesson.baker.got.1", "text": "¡Muy bien! Ahora tienes dos panes." }
+      ]
+    },
+    "guide.lesson.baker.next": {
+      "poolId": "guide.lesson.baker.next",
+      "variants": [
+        { "lineId": "guide.lesson.baker.next.1", "text": "Mañana hay más pan. ¿Qué vas a hacer?" }
       ]
     },
     "guide.lesson.baker.how_many": {
       "poolId": "guide.lesson.baker.how_many",
       "variants": [
         { "lineId": "guide.lesson.baker.how_many.1", "text": "¿Cuántos panes quieres?" }
-      ]
-    },
-    "guide.lesson.baker.oven": {
-      "poolId": "guide.lesson.baker.oven",
-      "variants": [
-        { "lineId": "guide.lesson.baker.oven.1", "text": "Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?" }
-      ]
-    },
-    "guide.lesson.baker.coins": {
-      "poolId": "guide.lesson.baker.coins",
-      "variants": [
-        { "lineId": "guide.lesson.baker.coins.1", "text": "¿Cuántas monedas tienes?" }
-      ]
-    },
-    "guide.lesson.baker.model": {
-      "poolId": "guide.lesson.baker.model",
-      "variants": [
-        { "lineId": "guide.lesson.baker.model.1", "text": "Ayer compré fruta en la tienda." }
-      ]
-    },
-    "guide.lesson.baker.bought": {
-      "poolId": "guide.lesson.baker.bought",
-      "variants": [
-        { "lineId": "guide.lesson.baker.bought.1", "text": "¿Qué compraste?" }
-      ]
-    },
-    "guide.lesson.baker.you": {
-      "poolId": "guide.lesson.baker.you",
-      "variants": [
-        { "lineId": "guide.lesson.baker.you.1", "text": "Compraste dos panes. ¡Muy bien!" }
       ]
     },
     "shop_price": {
@@ -1673,12 +1673,6 @@
       "poolId": "farmer_ok",
       "variants": [
         { "lineId": "farmer_ok.1", "text": "Está bien." }
-      ]
-    },
-    "guide.lesson.farmer.bought": {
-      "poolId": "guide.lesson.farmer.bought",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.bought.1", "text": "¡Hola! ¿Qué compraste en la panadería?" }
       ]
     },
     "guide.lesson.farmer.apples": {

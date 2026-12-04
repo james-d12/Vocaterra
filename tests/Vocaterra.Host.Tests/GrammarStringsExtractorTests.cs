@@ -82,8 +82,9 @@ public sealed class GrammarStringsExtractorTests
         ["quiero-dos-panes"] = ["noun.number"],
         ["cuanto-cuesta"] = ["conj.irregular"], // V15: the plan's ¿cuánto costa el pan?, graded since the core's M58
         ["voy-a-buscar-madera"] = ["conj.tense"],
-        ["tengo-cuatro-monedas"] = ["conj.person"],
-        ["compre-dos-panes"] = ["conj.tense"],
+        ["quiero-pan-por-favor"] = ["conj.person"],
+        ["no-tengo-cuatro-monedas"] = ["conj.person"],
+        ["si-puedo-buscar-madera"] = ["conj.person"],
         ["hay-pan"] = ["noun.number"],
         ["como-te-llamas"] = ["conj.person"],
         ["que-haces"] = ["conj.person"],

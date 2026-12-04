@@ -86,7 +86,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         // against the new future).
         Assert.Equal(["manana-comprare-pan", "buscare-madera", "ire-al-rio", "luz-hara-pan"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["compre-dos-panes", "hola"], ["luz-compro-pescado", "voy-a-comprar-pan"]],
+            [["hola"], ["luz-compro-pescado", "voy-a-comprar-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);
@@ -285,10 +285,10 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(9, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews: session 5's report, asked by Luz, and one of the past and the plan, asked by Mar.
+        // The reviews: since Z09 Luz's first (m0-review) has only «Hola» left (it was the report «Compré dos panes» before lesson 6 was re-cut) and the earlier lessons of these tests never
+        // said it, so nothing is due and it is skipped; Mar asks one of the past and the plan.
         var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal(("m0-review", "Compré dos panes", "baker", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
-        Assert.Equal(("m4-review", "fisher", true), (reviews[1].Id, reviews[1].Turn!.Npc, reviews[1].Turn!.Communicated));
+        Assert.Equal(("m4-review", "fisher", true), (reviews.Single().Id, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(["Mañana compraré pan", "Buscaré madera para Luz", "Iré al río", "Luz hará pan"], turns.Select(static d => d.Sent));

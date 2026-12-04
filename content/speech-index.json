@@ -1706,52 +1706,28 @@
       "Bytes": 70034,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.bought.1.slow.wav": {
-      "Text": "\u00BFQu\u00E9 compraste?",
+    "speech/baker/guide.lesson.baker.count.1.slow.wav": {
+      "Text": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes.",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "9d60742cbe09cf91f542825c528ea4221502d6edaf31b026bc8e9fd61fa32f68",
-      "Bytes": 78830,
+      "Sha256": "29e5c7c9edb67858a159d575a6d3935d169a388b92c33e85c6c3f958c281f007",
+      "Bytes": 216564,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.bought.1.wav": {
-      "Text": "\u00BFQu\u00E9 compraste?",
+    "speech/baker/guide.lesson.baker.count.1.wav": {
+      "Text": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes.",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "68fbf003f5e56ebd9725538535a61928d6bd20f5e90b5578818f801fb1fe274c",
-      "Bytes": 60128,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.coins.1.slow.wav": {
-      "Text": "\u00BFCu\u00E1ntas monedas tienes?",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "e6e80818a28963d444722786c9b06f9be918c5b460e201a65cc33e716ad4d01f",
-      "Bytes": 105892,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.coins.1.wav": {
-      "Text": "\u00BFCu\u00E1ntas monedas tienes?",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "ea501c0f91ef1411140d2b5231c59438474dd2ea7f1742734ce5632dcdbce971",
-      "Bytes": 80764,
+      "Sha256": "564031e355c12695eabf67fcc02b667c4e1f53c2887a851cb79839e389849c20",
+      "Bytes": 164748,
       "Gain": 0.32
     },
     "speech/baker/guide.lesson.baker.fifteen.1.slow.wav": {
@@ -1778,30 +1754,6 @@
       "Bytes": 113486,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.five.1.slow.wav": {
-      "Text": "Uno, dos, tres, cuatro, cinco.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "4e2a392f2b93c692da10886b75b08fa1e16a8b3784883c49331cbf4430ccc2ed",
-      "Bytes": 123026,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.five.1.wav": {
-      "Text": "Uno, dos, tres, cuatro, cinco.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "1b90eaf0bbde16cc38f0eeb39b60b5d8773ce4dd5bff6cfcbd9789eec29dbc09",
-      "Bytes": 94308,
-      "Gain": 0.32
-    },
     "speech/baker/guide.lesson.baker.fresh.1.slow.wav": {
       "Text": "\u00A1Qu\u00E9 bien! Ma\u00F1ana tendr\u00E9 pan fresco.",
       "Speaker": "baker",
@@ -1826,6 +1778,102 @@
       "Bytes": 130890,
       "Gain": 0.32
     },
+    "speech/baker/guide.lesson.baker.go.1.slow.wav": {
+      "Text": "\u00A1Gracias! \u00BFQu\u00E9 vas a hacer ahora?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "Sha256": "015d664bab193035165092c9b8a747c87b46644e7f8f1ecba246b8a54d65a2b6",
+      "Bytes": 151528,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.go.1.wav": {
+      "Text": "\u00A1Gracias! \u00BFQu\u00E9 vas a hacer ahora?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "Sha256": "ffb9b5fadb594447496c035b46c8ecbe0c1be40750f293d5d0d66abd44db1b8e",
+      "Bytes": 115894,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.got.1.slow.wav": {
+      "Text": "\u00A1Muy bien! Ahora tienes dos panes.",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "Sha256": "53dccaa08486876d3c25ff6970214f13d0d53f18b7e94000b1631172e849bec0",
+      "Bytes": 169748,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.got.1.wav": {
+      "Text": "\u00A1Muy bien! Ahora tienes dos panes.",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "Sha256": "53f214d410c4a90d3cc4b7443f58aac2d7bfc6e1d0f3a16c12882036c7fbc175",
+      "Bytes": 129320,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.help.1.slow.wav": {
+      "Text": "Necesito madera para el horno. \u00BFPuedes buscar madera?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "Sha256": "c70d6e6341c15ae1426ab1a41cb6c4dd311286d5890b72413bea9b1bb9885232",
+      "Bytes": 223774,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.help.1.wav": {
+      "Text": "Necesito madera para el horno. \u00BFPuedes buscar madera?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "Sha256": "76f0c46f2c28c650996ae6cb730fd6605c56892ba877d8b667cc9f3b55a42c92",
+      "Bytes": 172484,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.how.1.slow.wav": {
+      "Text": "\u00A1Hola! \u00BFQu\u00E9 tal?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "Sha256": "2ff19acc3d0bf5bf7167536e1c95ab72be29947dfe252158fabc258d3d54f8f3",
+      "Bytes": 70606,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.how.1.wav": {
+      "Text": "\u00A1Hola! \u00BFQu\u00E9 tal?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "Sha256": "345a1cb4a3458750b2f9982b6a9c0c969db51931a0742a25bfe628efdea4fa9e",
+      "Bytes": 55514,
+      "Gain": 0.32
+    },
     "speech/baker/guide.lesson.baker.how_many.1.slow.wav": {
       "Text": "\u00BFCu\u00E1ntos panes quieres?",
       "Speaker": "baker",
@@ -1848,30 +1896,6 @@
       "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
       "Sha256": "0d83a30dbad230790ecfc285160d330adb7c22aa1cc4baa18cb239720fde6245",
       "Bytes": 73336,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.loaves.1.slow.wav": {
-      "Text": "Tengo diez panes.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "a6637a1039ba8714d2df8697c6a15bd62cebe243c8e38dd93f33b2f1caeb4edb",
-      "Bytes": 88962,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.loaves.1.wav": {
-      "Text": "Tengo diez panes.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "4093678860b086c88f1f6ae767a208f0ff8293ef40585ccb94e3a60830d8b5b4",
-      "Bytes": 65686,
       "Gain": 0.32
     },
     "speech/baker/guide.lesson.baker.made.1.slow.wav": {
@@ -1946,28 +1970,28 @@
       "Bytes": 137382,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.model.1.slow.wav": {
-      "Text": "Ayer compr\u00E9 fruta en la tienda.",
+    "speech/baker/guide.lesson.baker.next.1.slow.wav": {
+      "Text": "Ma\u00F1ana hay m\u00E1s pan. \u00BFQu\u00E9 vas a hacer?",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "8839d9b8c3ba522d72a6f69def0c73a14b36b68da5dee5382c93d2874da1da99",
-      "Bytes": 125350,
+      "Sha256": "a842250edca49682666370998f972dbb50d145882cf0c845a243ceba4ae3fd51",
+      "Bytes": 171966,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.model.1.wav": {
-      "Text": "Ayer compr\u00E9 fruta en la tienda.",
+    "speech/baker/guide.lesson.baker.next.1.wav": {
+      "Text": "Ma\u00F1ana hay m\u00E1s pan. \u00BFQu\u00E9 vas a hacer?",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "03ddb9034a00e17962bde797840c2cf748bcb22d823cc0ad46db15c4d8590ef8",
-      "Bytes": 96866,
+      "Sha256": "f438c0c135685d299fef1bc44446e1ca7e0f08efdb9d9c8c433e27a2a52e2c60",
+      "Bytes": 133912,
       "Gain": 0.32
     },
     "speech/baker/guide.lesson.baker.not_yet.1.slow.wav": {
@@ -2018,28 +2042,28 @@
       "Bytes": 90222,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.oven.1.slow.wav": {
-      "Text": "Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. \u00BFQu\u00E9 vas a hacer?",
+    "speech/baker/guide.lesson.baker.order.1.slow.wav": {
+      "Text": "Cinco bloques de madera. Te doy cuatro monedas. \u00BFEst\u00E1 bien?",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "a3a58061913601b263b331a797f0c347bb678f3ceeb16d25f7098eb2cea5662c",
-      "Bytes": 361944,
+      "Sha256": "e87bd253fd37fa2ff92c3db3d79615aa1f53f5ae9bb69248233f20d0efe940c3",
+      "Bytes": 275398,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.oven.1.wav": {
-      "Text": "Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. \u00BFQu\u00E9 vas a hacer?",
+    "speech/baker/guide.lesson.baker.order.1.wav": {
+      "Text": "Cinco bloques de madera. Te doy cuatro monedas. \u00BFEst\u00E1 bien?",
       "Speaker": "baker",
       "SpeakerId": 35,
       "Voice": "if_sara",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "8ff15cb5c9ed7b0467028abd8c54b1e6751ba21831b30e64ce04d980453ce14f",
-      "Bytes": 276730,
+      "Sha256": "db65bd68359db0cccb9d98d6d04fe2cdec08bad4c83a4cd08b882d7cd4deaf3e",
+      "Bytes": 209370,
       "Gain": 0.32
     },
     "speech/baker/guide.lesson.baker.pay.1.slow.wav": {
@@ -2330,30 +2354,6 @@
       "Bytes": 157886,
       "Gain": 0.32
     },
-    "speech/baker/guide.lesson.baker.ten.1.slow.wav": {
-      "Text": "Seis, siete, ocho, nueve, diez.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "f3940481159bbd07f92dbb564516ee87d769d2f0f7b8a5b3246e8a89fdb376b0",
-      "Bytes": 124126,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.ten.1.wav": {
-      "Text": "Seis, siete, ocho, nueve, diez.",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "76239f8af4a583e81988ff8d4a990fbbe452a1cb2cdba631f58f141b873c5a91",
-      "Bytes": 96870,
-      "Gain": 0.32
-    },
     "speech/baker/guide.lesson.baker.tomorrow.1.slow.wav": {
       "Text": "\u00BFQu\u00E9 har\u00E1s ma\u00F1ana?",
       "Speaker": "baker",
@@ -2378,6 +2378,30 @@
       "Bytes": 65270,
       "Gain": 0.32
     },
+    "speech/baker/guide.lesson.baker.total.1.slow.wav": {
+      "Text": "Dos panes, cuatro monedas. \u00BFTienes cuatro monedas?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "Sha256": "8fa01c83cde0411f2b9a51a77b19b44b41df23c7e2dfbf1952b9c16df5dbb9d4",
+      "Bytes": 209366,
+      "Gain": 0.32
+    },
+    "speech/baker/guide.lesson.baker.total.1.wav": {
+      "Text": "Dos panes, cuatro monedas. \u00BFTienes cuatro monedas?",
+      "Speaker": "baker",
+      "SpeakerId": 35,
+      "Voice": "if_sara",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "Sha256": "871b2451185fce36fa8bb5e8fad335669245c1d5914dea0b3f5e5a57f6cc3f89",
+      "Bytes": 158582,
+      "Gain": 0.32
+    },
     "speech/baker/guide.lesson.baker.twenty.1.slow.wav": {
       "Text": "Diecis\u00E9is, diecisiete, dieciocho, diecinueve, veinte.",
       "Speaker": "baker",
@@ -2400,30 +2424,6 @@
       "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
       "Sha256": "9357ecc914817edc59c6b44106bd58e2d58b6b9ebc40ae8bdc72cfb942ecec6e",
       "Bytes": 154764,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.you.1.slow.wav": {
-      "Text": "Compraste dos panes. \u00A1Muy bien!",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
-      "Sha256": "1e67ad00bda54e28e7623b353c58216ce6c1b12342b53b216ed19544af850336",
-      "Bytes": 163392,
-      "Gain": 0.32
-    },
-    "speech/baker/guide.lesson.baker.you.1.wav": {
-      "Text": "Compraste dos panes. \u00A1Muy bien!",
-      "Speaker": "baker",
-      "SpeakerId": 35,
-      "Voice": "if_sara",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
-      "Sha256": "b0ad1c12103a8b8d2294ee49ef729feea937125f908f8d7254e6fdbe6f528cf6",
-      "Bytes": 125808,
       "Gain": 0.32
     },
     "speech/baker/guide.uncertain.1.baker.slow.wav": {
@@ -5957,28 +5957,6 @@
       "ModelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
       "Sha256": "5b9da2836e2a61dcd89a053b9486b5bbc64ae1cce236f6d45b163ec753776723",
       "Bytes": 162448
-    },
-    "speech/farmer/guide.lesson.farmer.bought.1.slow.wav": {
-      "Text": "\u00A1Hola! \u00BFQu\u00E9 compraste en la panader\u00EDa?",
-      "Speaker": "farmer",
-      "SpeakerId": 44,
-      "Voice": "pm_santa",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
-      "Sha256": "5857639a6b38dd1e8ec29b7e9c4e77ba1687efb6c314cf0f7d1e5a308e07f0e4",
-      "Bytes": 161514
-    },
-    "speech/farmer/guide.lesson.farmer.bought.1.wav": {
-      "Text": "\u00A1Hola! \u00BFQu\u00E9 compraste en la panader\u00EDa?",
-      "Speaker": "farmer",
-      "SpeakerId": 44,
-      "Voice": "pm_santa",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
-      "Sha256": "38bd87971db92e9555b2fd3e13218d4418a824909451a9db43bbd88d05d53d7a",
-      "Bytes": 129812
     },
     "speech/farmer/guide.lesson.farmer.cheaper.1.slow.wav": {
       "Text": "Una manzana cuesta una moneda, y un pan, dos. \u00BFQu\u00E9 es m\u00E1s barato?",
@@ -11634,28 +11612,6 @@
       "Sha256": "61c4cef60efd904a7666f932778de7f862e3de298560c67773a7774b8a219bb7",
       "Bytes": 64844
     },
-    "speech/guide/phrase.compre-dos-panes.slow.wav": {
-      "Text": "Compr\u00E9 dos panes.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "2986256627825f3445ea74abe32edf2c9952201077f1aed7ceb0002aa3bd5a57",
-      "Bytes": 90044
-    },
-    "speech/guide/phrase.compre-dos-panes.wav": {
-      "Text": "Compr\u00E9 dos panes.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "b5540f7b5f17d630aecae26b0e8c12b63ad501d33312fd2b22192b97e0ed8a6d",
-      "Bytes": 67244
-    },
     "speech/guide/phrase.compre-tres-manzanas.slow.wav": {
       "Text": "Compr\u00E9 tres manzanas.",
       "Speaker": "guide",
@@ -12734,6 +12690,28 @@
       "Sha256": "172afb8915027712f73c639883fe76aac3d9643682951c2ae0e31e477fcc1bdb",
       "Bytes": 63644
     },
+    "speech/guide/phrase.no-tengo-cuatro-monedas.slow.wav": {
+      "Text": "No tengo cuatro monedas.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "baf53be123c938b8c8ad0858ad2343995fad4cde4a2b83ca50a30eb12238ce3c",
+      "Bytes": 107252
+    },
+    "speech/guide/phrase.no-tengo-cuatro-monedas.wav": {
+      "Text": "No tengo cuatro monedas.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "6a8eb207ceffc48c099b6b2d1ec8ea0e492cffd7a040ca333f286f6579c6e99b",
+      "Bytes": 85244
+    },
     "speech/guide/phrase.no.slow.wav": {
       "Text": "No.",
       "Speaker": "guide",
@@ -13042,6 +13020,28 @@
       "Sha256": "f35deecb564b055e9d5cc1bdac5ea778199107d87fb6321ec933c76ec5642c6c",
       "Bytes": 56444
     },
+    "speech/guide/phrase.quiero-pan-por-favor.slow.wav": {
+      "Text": "Quiero pan, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "09da1552e547fe5212ee20f6f9c414ecb3bcfa33bdac87b73586304e47e4137f",
+      "Bytes": 99644
+    },
+    "speech/guide/phrase.quiero-pan-por-favor.wav": {
+      "Text": "Quiero pan, por favor.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "e52022c14e565762acd68cb0d9ff720aa13c48dc3dfe085f6736aa4f454812c9",
+      "Bytes": 80444
+    },
     "speech/guide/phrase.quiero-tres-manzanas-rojas.slow.wav": {
       "Text": "Quiero tres manzanas rojas.",
       "Speaker": "guide",
@@ -13151,6 +13151,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "c52b2d61f3a9fa7b2d317f869f7bc2454cb851e8e34115e4cad6ac86ced27670",
       "Bytes": 58844
+    },
+    "speech/guide/phrase.si-puedo-buscar-madera.slow.wav": {
+      "Text": "S\u00ED, puedo buscar madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "ada4d7af9ad3be9b77a8d082c25874bd611ee684cc199d92549d7282b4109391",
+      "Bytes": 95154
+    },
+    "speech/guide/phrase.si-puedo-buscar-madera.wav": {
+      "Text": "S\u00ED, puedo buscar madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "34ab73c374384fc7f66571036b72b2215efdd385c6a68acfa7ea44ba4e633441",
+      "Bytes": 87644
     },
     "speech/guide/phrase.si-quiero-agua.slow.wav": {
       "Text": "S\u00ED, quiero agua.",
@@ -13283,28 +13305,6 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "8ca473bd30c7bd75b7ea2656a74102936ad092f9e2457ac96a79a093b988b2a8",
       "Bytes": 62660
-    },
-    "speech/guide/phrase.tengo-cuatro-monedas.slow.wav": {
-      "Text": "Tengo cuatro monedas.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "87cee48b873aee7a15bc38225ed9f292d38802ccc6f824478a79e2d2956f512b",
-      "Bytes": 99644
-    },
-    "speech/guide/phrase.tengo-cuatro-monedas.wav": {
-      "Text": "Tengo cuatro monedas.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "7990e3af4371062a2208ecf086c6485869f4f3c49c4bd2df6fef19c2726572c7",
-      "Bytes": 67460
     },
     "speech/guide/phrase.tengo-fruta.slow.wav": {
       "Text": "Tengo una fruta.",
