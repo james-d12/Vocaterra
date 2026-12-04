@@ -157,6 +157,7 @@ public static class LessonLevels
 /// <param name="Build">For <c>repeat</c> and <c>answer</c> (Z02, the build step): while the step waits the strip shows its English and none of the phrase's Spanish; the help key, or a turn that did not work, shows it. Nothing else changes: grading, retries, fail-forward and the review spacing are as for any step.</param>
 /// <param name="NegationRetry">For <c>repeat</c> and <c>answer</c> (Z02c): the English line shown when the answer has the other negation than the phrase (the core reads <c>no</c> before the verb), or <see langword="null"/> for the step's retry line.</param>
 /// <param name="HoldEnglish">For <c>listen</c> (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line (an earlier model step's, the learner's «otra vez»), until the step is answered, so the quiz is not given away by the gloss.</param>
+/// <param name="HoldShop">For <c>answer</c> (Z10): the step's line is its answer and not a purchase: the NPC makes no sale and no purchase from it (its Sell and Buy host events are dropped, whatever the bag holds: Z10b), and says none of its shop answers (<c>cant_pay</c>, <c>wont_sell</c>). Lesson 6 asks «¿Cuántos panes quieres?» before it asks about the coins.</param>
 /// <param name="Lemma">For <c>repeat</c>, <c>answer</c> and <c>review</c> (Z06b, G3): the lemma of the spine verb the answer's finite verb must have (<c>poder</c>), so «voy a buscar madera» is no credit at a <c>poder</c> step; or <see langword="null"/> to judge nothing of it.</param>
 /// <param name="LemmaRetry">The English line shown when the answer's finite verb has another lemma than <see cref="Lemma"/>, or <see langword="null"/> for the step's retry line.</param>
 /// <param name="AlsoOn">For <c>do</c> (Z06b): further triggers that also complete the step (a way forward when <see cref="Trigger"/> cannot happen, such as a gift that is used up); empty for none.</param>
@@ -193,7 +194,8 @@ public sealed record LessonStep(
     string? Lemma = null,
     string? LemmaRetry = null,
     IReadOnlyList<Trigger>? AlsoOn = null,
-    string? PointWhile = null)
+    string? PointWhile = null,
+    bool HoldShop = false)
 {
     /// <summary>The attempts a step allows when the file says nothing: one try and one retry, then the lesson moves on.</summary>
     public const int DefaultAttempts = 2;
@@ -735,6 +737,16 @@ public sealed class LessonBook
             }
         }
 
+        var holdShop = false;
+        if (element.TryGetProperty("holdShop", out var shopElement))
+        {
+            holdShop = shopElement.ValueKind == JsonValueKind.True;
+            if (shopElement.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || (holdShop && type != LessonStepType.Answer))
+            {
+                throw Bad(lesson, $"step '{id}' has \"holdShop\": it is true or false, and true goes with an answer step");
+            }
+        }
+
         var lemma = Optional(element, "lemma");
         if (lemma is not null && type is not (LessonStepType.Repeat or LessonStepType.Answer or LessonStepType.Review))
         {
@@ -779,7 +791,7 @@ public sealed class LessonBook
             throw Bad(lesson, $"step '{id}' points the beacon at the noun '{point}' and at the place '{pointPlace}'; a do step points at one of them");
         }
 
-        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile);
+        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile, holdShop);
     }
 
     // The candidates of a review step (X06, R07): each names a phrase, the NPC's line that asks it (its meaning is the line's own, line.<id> in the locale) and

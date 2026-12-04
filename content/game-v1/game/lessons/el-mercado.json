@@ -15,12 +15,6 @@
       "tense": "pres"
     },
     {
-      "lemma": "poder",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
       "lemma": "pagar",
       "person": "1",
       "number": "sg",
@@ -211,11 +205,6 @@
       "type": "review",
       "npc": "shopkeeper",
       "candidates": [
-        {
-          "phrase": "hay-pan",
-          "prompt": "stall-need",
-          "line": "shop_need.1"
-        },
         {
           "phrase": "es-grande",
           "line": "guide.lesson.shop.big.1"

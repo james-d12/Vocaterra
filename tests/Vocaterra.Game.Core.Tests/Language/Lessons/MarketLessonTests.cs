@@ -110,7 +110,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             ["tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["hay-pan", "es-grande"]],
+            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["es-grande"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);
@@ -196,7 +196,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         // The lexicon has every one; compré and quiero belong to earlier lessons.
         var morphology = TestGame.Bundle.SpanishMorphology();
         Assert.Equal(
-            ["vendo", "puedo", "pago", "voy a vender", "venderé", "venderás"],
+            ["vendo", "pago", "voy a vender", "venderé", "venderás"],
             lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture)));
     }
 

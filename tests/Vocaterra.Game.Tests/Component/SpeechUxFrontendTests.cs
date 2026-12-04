@@ -360,8 +360,8 @@ public sealed class SpeechUxFrontendTests
             _ = stall.Await(1);
         }
 
-        // The core offers one canonical per answer in declared order (M29f): the water row has a sheet row, the bread and the fruit do not and get the core's text, capitalized.
-        Assert.Equal(["Quiero agua, por favor.", "Quiero pan por favor.", "Quiero fruta por favor."], stall.Dialogue.Choices.Select(static c => c.Label));
+        // The core offers one canonical per answer in declared order (M29f): the water and the bread (Z09) have a sheet row and get its text; the fruit has none and gets the core's text, capitalized.
+        Assert.Equal(["Quiero agua, por favor.", "Quiero pan, por favor.", "Quiero fruta por favor."], stall.Dialogue.Choices.Select(static c => c.Label));
 
         Assert.True(stall.Actions.Perform(SpeechAction.Choice1));
 

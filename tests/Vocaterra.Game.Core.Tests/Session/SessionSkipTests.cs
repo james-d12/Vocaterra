@@ -26,10 +26,11 @@ public sealed class SessionSkipTests
 
     public static TheoryData<int, string, string> Sessions => new()
     {
-        { 2, "en-la-tienda", "shopkeeper" }, // Z07: session 3 has no lesson until the book is renumbered (Z14); Personas shares 6 and Ayer y mañana 7 with the lesson of their session
-        { 4, "el-pueblo", "fisher" },
-        { 5, "numeros-y-pan", "baker" },
-        { 6, "gente-del-pueblo", "villager" },
+        { 2, "en-la-tienda", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
+        { 3, "el-pueblo", "fisher" },
+        { 4, "numeros-y-pan", "baker" },
+        { 5, "gente-del-pueblo", "villager" },
+        { 6, "personas", "villager" },
         { 7, "como-es", "farmer" },
         { 8, "ayer-en-el-pueblo", "villager" },
         { 9, "manana-en-el-pueblo", "baker" },
@@ -84,9 +85,9 @@ public sealed class SessionSkipTests
     {
         { 2, 0, 0, 0 },
         { 3, 0, 0, 0 },
-        { 4, 0, 0, 0 },
-        { 5, 2, 0, 0 },
-        { 6, 2, 2, 0 },
+        { 4, 2, 0, 0 }, // Z10: the fisher's order is session 3's, the baker's session 4's, the smith's session 5's (they were 4, 5 and 6)
+        { 5, 2, 2, 0 },
+        { 6, 0, 2, 1 },
         { 7, 0, 2, 1 },
         { 8, 0, 2, 1 },
         { 9, 0, 2, 1 }, // V17: session 8 has no order and no sale, so a learner arrives at session 9 as at session 8
@@ -121,14 +122,14 @@ public sealed class SessionSkipTests
     [Fact]
     public void TheOrdersAreDeliveredByTheNpcsOwnThanksAndTheBreadIsBoughtAtItsPrice()
     {
-        var session = SkippedTo(6);
+        var session = SkippedTo(5);
         var world = session.Events.OfType<WorldEvent>().ToList();
 
         Assert.Equal(["fruit-for-mar", "oven-wood"], world.Where(static e => e.Name == WorldEvents.OrderDelivered).Select(static e => e.Detail));
         Assert.Contains(world, static e => e.Name == WorldEvents.ItemGiven && e.Npc == "fisher" && e.Detail!.StartsWith("moneda", StringComparison.Ordinal));
         Assert.Contains(world, static e => e.Name == WorldEvents.ItemGiven && e.Npc == "baker" && e.Detail!.StartsWith("pan", StringComparison.Ordinal));
         Assert.Equal(WorldEvents.SessionSkipped, world.Last(static e => e.Name != WorldEvents.BeaconSet).Name);
-        Assert.Equal("skipped to play session 6 (sessions 1 to 5 counted as done; test aid)", world.Single(static e => e.Name == WorldEvents.SessionSkipped).Detail);
+        Assert.Equal("skipped to play session 5 (sessions 1 to 4 counted as done; test aid)", world.Single(static e => e.Name == WorldEvents.SessionSkipped).Detail);
 
         var purchases = session.Lessons.Book.Lessons.SelectMany(l => SessionSkip.Purchases(l, session.Data).Select(p => (l.Id, p))).ToList();
         // The two loaves of Números y pan, from its do step and its request "Quiero dos panes, por favor."; and El mercado's apples (V15), from its do step: no step of it
@@ -142,12 +143,12 @@ public sealed class SessionSkipTests
     public void AnOrdersCoinsArePaidFromTheBagAndAPathThatLeavesTooFewIsAnError()
     {
         // V13: coins are never gathered, only given by an NPC, so the skip pays an order's coins from what the earlier sessions left: the axe takes the two left after
-        // session 5, and session 7 starts with none (granting them with the wood had left two). The water of the farmer's order is the camp's bottle, not a second one.
+        // session 4, and session 6 starts with none (granting them with the wood had left two). The water of the farmer's order is the camp's bottle, not a second one.
         var seven = SkippedTo(7);
         Assert.Contains(seven.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ItemTaken && e.Npc == "smith" && e.Detail == "moneda, order");
         Assert.Equal(0, seven.Simulation.Inventory.Count(ItemId.Coin));
 
-        var six = SkippedTo(6);
+        var six = SkippedTo(5);
         Assert.Equal(2, six.Simulation.Inventory.Count(ItemId.Coin));
         var dearer = new Objective(TestGame.Data.Objectives.Find("axe-handle")! with { Deliver = [new OrderGoods(ItemId.Wood, 2), new OrderGoods(ItemId.Coin, 3)] });
         var error = Assert.Throws<InvalidOperationException>(() => six.SkipDeliver(dearer)); // the plan's first axe order: three coins, one more than the path leaves
@@ -162,11 +163,11 @@ public sealed class SessionSkipTests
     public void APurchaseTheSkipCannotMakeIsAnErrorAndChangesNothing()
     {
         // V19 (the review's risk): the skip's purchase returned quietly when the coins were too few or the bag full, and only a later coin order caught the shortfall.
-        var six = SkippedTo(6);
+        var six = SkippedTo(5);
         Assert.Equal(2, six.Simulation.Inventory.Count(ItemId.Coin));
 
         var dearer = Assert.Throws<InvalidOperationException>(() => six.SkipBuy(new SessionSkip.Purchase("baker", TestItems.Bread, 3, 2))); // six coins, four more than the path leaves
-        Assert.Equal("The skip cannot make session 6's purchase of 3 pan from baker: the sessions before leave 2 coins, and it costs 6.", dearer.Message);
+        Assert.Equal("The skip cannot make session 5's purchase of 3 pan from baker: the sessions before leave 2 coins, and it costs 6.", dearer.Message);
         Assert.Equal((2, 2), (six.Simulation.Inventory.Count(ItemId.Coin), six.Simulation.Inventory.Count(TestItems.Bread))); // nothing changed hands
 
         for (var slot = 0; slot < six.Simulation.Inventory.SlotCount; slot++)
@@ -178,7 +179,7 @@ public sealed class SessionSkipTests
         }
 
         var full = Assert.Throws<InvalidOperationException>(() => six.SkipBuy(new SessionSkip.Purchase("farmer", TestItems.Apple, 1, 1)));
-        Assert.Equal("The skip cannot make session 6's purchase of 1 manzana from farmer: the bag has no room for them.", full.Message);
+        Assert.Equal("The skip cannot make session 5's purchase of 1 manzana from farmer: the bag has no room for them.", full.Message);
         Assert.Equal((2, 0), (six.Simulation.Inventory.Count(ItemId.Coin), six.Simulation.Inventory.Count(TestItems.Apple)));
 
         six.SkipBuy(new SessionSkip.Purchase("baker", TestItems.Bread, 1, 2)); // the two coins pay for a loaf, and the bread's stack has room
@@ -189,7 +190,7 @@ public sealed class SessionSkipTests
     public void NoPracticeIsFakedTheWordAndPhraseRecordsStayANewGames()
     {
         var fresh = TestGame.NewSessionWithShippedLessons();
-        var session = SkippedTo(6);
+        var session = SkippedTo(5);
 
         Assert.Equal(fresh.Words.Records, session.Words.Records);
         Assert.Equal(fresh.PhraseProgress.Records, session.PhraseProgress.Records);

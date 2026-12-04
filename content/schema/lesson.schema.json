@@ -170,6 +170,10 @@
           "type": "boolean",
           "description": "listen (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line, until the step is answered, so the gloss does not give the quiz away."
         },
+        "holdShop": {
+          "type": "boolean",
+          "description": "answer (Z10): the step's line is its answer and not a purchase: the NPC makes no sale or purchase from it and says none of her shop answers (cant_pay, wont_sell) to it."
+        },
         "build": {
           "type": "boolean",
           "description": "repeat, answer (Z02, the build step): while the step waits the strip shows the step's English and none of the phrase's Spanish; H shows it, and so does a turn that did not work. Grading, retries, fail-forward and the review spacing are unchanged."

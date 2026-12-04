@@ -268,7 +268,8 @@
       "phrase": "si-quiero-agua",
       "lesson": "first-class",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.es-madera-said",
@@ -292,7 +293,8 @@
       "phrase": "necesito-agua",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-need",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.mas-despacio",
@@ -338,7 +340,8 @@
       "phrase": "necesito-pan",
       "lesson": "en-la-tienda",
       "prompt": "lesson-usted",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.quiero-comprar-pan-pero-no-tengo-monedas",
@@ -346,7 +349,8 @@
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
       "lesson": "en-la-tienda",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.ella-quiere-fruta",
@@ -354,7 +358,8 @@
       "phrase": "ella-quiere-fruta",
       "lesson": "personas",
       "prompt": "lesson-she",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.necesitamos-agua",
@@ -362,7 +367,8 @@
       "phrase": "necesitamos-agua",
       "lesson": "personas",
       "prompt": "lesson-we",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "hear.que-vas-a-comer",
@@ -398,7 +404,8 @@
       "phrase": "voy-a-comer-pan",
       "lesson": "ayer-y-manana",
       "prompt": "lesson-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.ayer-comi-fruta",
@@ -456,7 +463,8 @@
       "phrase": "necesito-monedas-pero-no-tengo",
       "lesson": "el-pueblo",
       "prompt": "lesson-need",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.donde-esta-la-panaderia",
@@ -472,7 +480,8 @@
       "phrase": "voy-a-la-panaderia-del-pueblo",
       "lesson": "el-pueblo",
       "prompt": "lesson-going",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.voy-a-comprar-pan",
@@ -480,15 +489,16 @@
       "phrase": "voy-a-comprar-pan",
       "lesson": "el-pueblo",
       "prompt": "lesson-plan-there",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
-      "id": "hear.tengo-diez-panes",
+      "id": "hear.tengo-cinco-panes",
       "kind": "comprehension",
-      "phrase": "tengo-diez-panes",
+      "phrase": "tengo-cinco-panes",
       "lesson": "numeros-y-pan",
-      "line": "guide.lesson.baker.loaves.1",
-      "spanish": "Tengo diez panes.",
+      "line": "guide.lesson.baker.count.1",
+      "spanish": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes.",
       "options": [
         {},
         {},
@@ -511,32 +521,13 @@
       "correct": 0
     },
     {
-      "id": "hear.cuesta-dos-monedas",
-      "kind": "comprehension",
-      "phrase": "cuesta-dos-monedas",
+      "id": "say.quiero-pan-por-favor",
+      "kind": "production",
+      "phrase": "quiero-pan-por-favor",
       "lesson": "numeros-y-pan",
-      "line": "baker_price.1",
-      "spanish": "El pan cuesta dos monedas.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.que-compraste",
-      "kind": "comprehension",
-      "phrase": "que-compraste",
-      "lesson": "numeros-y-pan",
-      "line": "guide.lesson.baker.bought.1",
-      "spanish": "¿Qué compraste?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
+      "prompt": "lesson-want",
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.quiero-dos-panes",
@@ -547,12 +538,21 @@
       "intent": "request_item"
     },
     {
-      "id": "say.cuanto-cuesta",
+      "id": "say.no-tengo-cuatro-monedas",
       "kind": "production",
-      "phrase": "cuanto-cuesta",
+      "phrase": "no-tengo-cuatro-monedas",
       "lesson": "numeros-y-pan",
-      "prompt": "baker-open",
-      "intent": "ask_price"
+      "prompt": "lesson-coins",
+      "intent": "state_have"
+    },
+    {
+      "id": "say.si-puedo-buscar-madera",
+      "kind": "production",
+      "phrase": "si-puedo-buscar-madera",
+      "lesson": "numeros-y-pan",
+      "prompt": "lesson-wood-plan",
+      "intent": "state_action",
+      "lemma": "poder"
     },
     {
       "id": "say.voy-a-buscar-madera",
@@ -560,65 +560,16 @@
       "phrase": "voy-a-buscar-madera",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-wood-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
-      "id": "say.compre-dos-panes",
-      "kind": "production",
-      "phrase": "compre-dos-panes",
-      "lesson": "numeros-y-pan",
-      "prompt": "lesson-bought",
-      "intent": "state_action"
-    },
-    {
-      "id": "hear.soy-el-herrero",
+      "id": "hear.necesito-dos-bloques",
       "kind": "comprehension",
-      "phrase": "soy-el-herrero",
+      "phrase": "necesito-dos-bloques",
       "lesson": "gente-del-pueblo",
-      "line": "smith_job.1",
-      "spanish": "Soy el herrero. Trabajo con fuego y madera.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.quieres-un-hacha",
-      "kind": "comprehension",
-      "phrase": "quieres-un-hacha",
-      "lesson": "gente-del-pueblo",
-      "line": "smith_offer.1",
-      "spanish": "¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.que-va-a-hacer-domingo",
-      "kind": "comprehension",
-      "phrase": "que-va-a-hacer-domingo",
-      "lesson": "gente-del-pueblo",
-      "line": "guide.lesson.villager.will_make.1",
-      "spanish": "¿Qué va a hacer Domingo?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.ayer-trabajo-mucho",
-      "kind": "comprehension",
-      "phrase": "ayer-trabajo-mucho",
-      "lesson": "gente-del-pueblo",
-      "line": "guide.lesson.villager.much.1",
-      "spanish": "Ayer Domingo trabajó mucho.",
+      "line": "guide.lesson.smith.order.1",
+      "spanish": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?",
       "options": [
         {},
         {},
@@ -635,28 +586,30 @@
       "intent": "ask_name"
     },
     {
-      "id": "say.que-haces",
+      "id": "say.es-el-herrero",
       "kind": "production",
-      "phrase": "que-haces",
+      "phrase": "es-el-herrero",
       "lesson": "gente-del-pueblo",
-      "prompt": "smith-open",
-      "intent": "ask_activity"
+      "prompt": "lesson-who",
+      "intent": "name_object"
     },
     {
-      "id": "say.va-a-hacer-un-hacha",
+      "id": "say.domingo-quiere-madera",
       "kind": "production",
-      "phrase": "va-a-hacer-un-hacha",
+      "phrase": "domingo-quiere-madera",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-will-make",
-      "intent": "state_action"
+      "prompt": "lesson-she",
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
-      "id": "say.hizo-un-hacha",
+      "id": "say.quiero-el-hacha-por-favor",
       "kind": "production",
-      "phrase": "hizo-un-hacha",
+      "phrase": "quiero-el-hacha-por-favor",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-made",
-      "intent": "state_action"
+      "prompt": "lesson-want",
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "hear.mis-manzanas-son-rojas",
@@ -1011,7 +964,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.proc_mezcla.1",
       "spanish": "Mezcla con la cuchara.",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1021,7 +978,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.proc_sacar.1",
       "spanish": "Saca el pan del horno.",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1031,7 +992,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.bake.1",
       "spanish": "Hoy vamos a hacer pan. ¿Me ayudas?",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1041,7 +1006,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.made.1",
       "spanish": "¿Qué hiciste?",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1050,7 +1019,8 @@
       "phrase": "voy-a-hacer-pan",
       "lesson": "en-la-panaderia",
       "prompt": "lesson-bake-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.hice-pan",

@@ -195,7 +195,8 @@ public sealed class TurnWorker : IDisposable
     /// <param name="worldSeed">The world seed of the session, for the throwaway contexts of the check answers (S11).</param>
     /// <param name="defaultModelsFolder">The game's own models folder, read when <c>VOCATERRA_MODELS_DIR</c> names none (G03), or <see langword="null"/> to read the variable only.</param>
     /// <param name="getVariable">The variable reader the models folder is looked up with, or <see langword="null"/> for the process environment (a test passes its own).</param>
-    public TurnWorker(NpcService guide, ContentBundle bundle, Func<double>? clockMilliseconds = null, bool loadSpeech = true, ulong worldSeed = 0, string? defaultModelsFolder = null, Func<string, string?>? getVariable = null)
+    /// <param name="phrases">The phrase sheet the check answers' negation is read from (Z10b), or <see langword="null"/> to compare none.</param>
+    public TurnWorker(NpcService guide, ContentBundle bundle, Func<double>? clockMilliseconds = null, bool loadSpeech = true, ulong worldSeed = 0, string? defaultModelsFolder = null, Func<string, string?>? getVariable = null, PhraseSheet? phrases = null)
     {
         ArgumentNullException.ThrowIfNull(guide);
         ArgumentNullException.ThrowIfNull(bundle);
@@ -205,7 +206,7 @@ public sealed class TurnWorker : IDisposable
         _loadSpeech = loadSpeech;
         _defaultModelsFolder = defaultModelsFolder;
         _getVariable = getVariable;
-        _checks = new CheckGrader(bundle, worldSeed);
+        _checks = new CheckGrader(bundle, worldSeed, phrases);
         _thread = new Thread(Run) { Name = "Vocaterra turn worker", IsBackground = true };
     }
 

@@ -4,7 +4,7 @@
     {
       "answerId": "want",
       "canonical": "quiero madera",
-      "aliases": ["quiero madera por favor", "necesito madera", "yo quiero madera", "quiero agua", "quiero fruta", "sí quiero agua", "sí quiero madera", "sí quiero madera por favor", "quiero agua por favor", "quiero fruta por favor", "quiero comprar pan", "quiero comprar pan pero no tengo monedas", "yo quiero comprar pan pero no tengo monedas"],
+      "aliases": ["quiero madera por favor", "quiero pan", "quiero pan por favor", "yo quiero pan por favor", "quiero un pan por favor", "quiero panes por favor", "necesito pan", "necesito madera", "yo quiero madera", "quiero agua", "quiero fruta", "sí quiero agua", "sí quiero madera", "sí quiero madera por favor", "quiero agua por favor", "quiero fruta por favor", "quiero comprar pan", "quiero comprar pan pero no tengo monedas", "yo quiero comprar pan pero no tengo monedas", "quiero el hacha", "quiero el hacha por favor", "quiero un hacha por favor"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

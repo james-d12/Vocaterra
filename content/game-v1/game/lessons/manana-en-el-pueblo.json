@@ -69,10 +69,6 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "compre-dos-panes",
-          "line": "guide.lesson.baker.bought.1"
-        },
-        {
           "phrase": "hola",
           "line": "baker_hello.1"
         }

@@ -80,6 +80,7 @@
         { "on": {"intent": "state_action", "negated": true, "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_refuse", "variantPoolId": "smith_refuse" }] },
         { "on": {"intent": "state_action", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_nice", "variantPoolId": "smith_nice" }] },
         { "on": {"intent": "state_obligation", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_ok", "variantPoolId": "smith_ok" }] },
+        { "on": {"intent": "confirm", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_ok", "variantPoolId": "smith_ok" }] },
         { "on": {"intent": "ask_help", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_help", "variantPoolId": "smith_help" }] },
         { "on": {"intent": "dont_know", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_help", "variantPoolId": "smith_help" }] },
         { "on": {"intent": "thank", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "smith_thank", "variantPoolId": "smith_thank" }] },

@@ -39,10 +39,6 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "compre-dos-panes",
-          "line": "guide.lesson.farmer.bought.1"
-        },
-        {
           "phrase": "hola",
           "line": "farmer_hello.1"
         }

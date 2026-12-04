@@ -1189,7 +1189,24 @@ one, and the stall keeps its once-a-day free loaf («Hoy el pan es para ti»). M
 
 **«Pueblo» said in lesson 5 (owner, 2026-12-02).** Told that saying «pueblo» needs «el» or «al», a sixth new item in lesson 5
 (the plan's 3.2 allows five), the owner said: "el or al is fine for lesson 5". So lesson 5 (`el-pueblo`, Z08) has the player say
-«pueblo» with «el» or «al», and its new-item limit is six (an exception like lesson 1's eight); the other lessons keep five.
+«pueblo» with «el» or «al», and its new-item limit is six (an exception like lesson 1's eight); the other lessons keep five, except lesson 7 below.
+
+**Lesson 7 says «Domingo quiere madera» (owner, 2026-12-04).** Asked whether lesson 7 (`gente-del-pueblo`, Z10) may keep six new items
+(cómo te llamas, Domingo, el, hacha, herrero, quiere) or say «Él quiere madera» to stay at five, the owner chose "Allow 6": the player
+says the smith's name, and lesson 7's new-item limit is six.
+
+**Lesson order and the small fixes (owner, 2026-12-04).** The next lesson waits for the one before it (asked whether Z11 could start
+beside Z10, the owner chose to wait). Z10 also takes lesson 6's `b4-two` fix ("go ahead with Z10 and include the Luz fix"), Luz's bake
+offer before a class and the session numbers 3, 4 and 5 of the rebuilt lessons ("Can you also fix the 2 smaller issues as well, the bake
+offer and session number").
+
+**Lesson 6's review step (owner, 2026-12-04).** Told that `b1-how` is skipped when lesson 6 is taken on time (neither of its phrases is
+due at session 4), the owner chose "Add a due phrase": the step gets a phrase that is due then; the spacing stays.
+
+**«Me gusta» one item; lessons 8 and 9 in their own pull request (owner, 2026-12-04).** Asked whether «me gusta» may count as one
+chunk (as «voy a» and «tengo que») to keep lesson 9 at five new items, the owner chose "Accept the chunk". Asked whether Z11 (lessons 8
+and 9) should join PR #90, the owner chose to hold it back until PR #90 (lessons 6 and 7, Z10b, M109) is merged, then open a new pull
+request.
 
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 

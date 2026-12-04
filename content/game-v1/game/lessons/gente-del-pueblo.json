@@ -6,7 +6,7 @@
   "level": "a1",
   "autoStart": false,
   "after": "numeros-y-pan",
-  "session": 6,
+  "session": 5,
   "verbs": [
     {
       "lemma": "llamar",
@@ -15,55 +15,7 @@
       "tense": "pres"
     },
     {
-      "lemma": "hacer",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "hacer",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "hacer",
-      "person": "3",
-      "number": "sg",
-      "tense": "ir-a"
-    },
-    {
-      "lemma": "hacer",
-      "person": "3",
-      "number": "sg",
-      "tense": "pret"
-    },
-    {
-      "lemma": "trabajar",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "trabajar",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "trabajar",
-      "person": "3",
-      "number": "sg",
-      "tense": "pret"
-    },
-    {
-      "lemma": "vivir",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "vivir",
+      "lemma": "querer",
       "person": "3",
       "number": "sg",
       "tense": "pres"
@@ -71,30 +23,35 @@
   ],
   "steps": [
     {
-      "id": "g0-review",
+      "id": "g1-name",
+      "type": "answer",
+      "phrase": "me-llamo-player",
+      "prompt": "lesson-my-name",
+      "line": "guide.lesson.villager.your_name.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "g1-today",
       "type": "review",
       "candidates": [
         {
-          "phrase": "voy-a-la-panaderia-del-pueblo",
-          "line": "guide.lesson.villager.going_bakery.1"
+          "phrase": "necesito-pan",
+          "line": "guide.lesson.villager.need.1"
         },
         {
-          "phrase": "hola",
-          "line": "villager_hello.1"
+          "phrase": "voy-a-comprar-pan",
+          "line": "guide.lesson.villager.today.1"
         }
       ]
     },
     {
-      "id": "g0-intro",
-      "type": "explain"
-    },
-    {
-      "id": "g1-smith",
+      "id": "g2-smith",
       "type": "model",
       "line": "guide.lesson.villager.smith.1"
     },
     {
-      "id": "g1-who",
+      "id": "g2-who",
       "type": "answer",
       "phrase": "es-el-herrero",
       "prompt": "lesson-who",
@@ -102,21 +59,21 @@
       "person": "3sg"
     },
     {
-      "id": "g1-axe",
+      "id": "g3-wants",
       "type": "model",
-      "line": "guide.lesson.villager.axe.1"
+      "line": "guide.lesson.villager.wants.1"
     },
     {
-      "id": "g1-plan",
+      "id": "g3-what",
       "type": "answer",
-      "phrase": "va-a-hacer-un-hacha",
-      "prompt": "lesson-will-make",
-      "line": "guide.lesson.villager.will_make.1",
-      "person": "3sg",
-      "tense": "ir-a"
+      "phrase": "domingo-quiere-madera",
+      "prompt": "lesson-she",
+      "line": "guide.lesson.villager.what.1",
+      "build": true,
+      "person": "3sg"
     },
     {
-      "id": "g2-walk",
+      "id": "g4-walk",
       "type": "do",
       "pointPlace": "npc.smith",
       "trigger": {
@@ -125,7 +82,7 @@
       }
     },
     {
-      "id": "g3-name",
+      "id": "g4-name",
       "type": "answer",
       "npc": "smith",
       "phrase": "como-te-llamas",
@@ -134,45 +91,45 @@
       "person": "2sg"
     },
     {
-      "id": "g3-llamo",
-      "type": "model",
-      "npc": "smith",
-      "line": "smith_name.1"
-    },
-    {
-      "id": "g3-job",
-      "type": "repeat",
-      "npc": "smith",
-      "phrase": "que-haces",
-      "prompt": "smith-open",
-      "person": "2sg"
-    },
-    {
-      "id": "g3-smith",
-      "type": "listen",
-      "npc": "smith",
-      "line": "smith_job.1",
-      "correct": 0
-    },
-    {
-      "id": "g3-lives",
+      "id": "g4-nice",
       "type": "answer",
       "npc": "smith",
-      "phrase": "vivo-en-el-campamento",
-      "prompt": "lesson-lives",
-      "line": "guide.lesson.smith.lives.1",
-      "person": "1sg",
-      "tense": "pres"
+      "phrase": "mucho-gusto-said",
+      "prompt": "lesson-hello",
+      "line": "smith_name.1",
+      "build": true
     },
     {
-      "id": "g4-offer",
-      "type": "listen",
+      "id": "g5-want",
+      "type": "answer",
       "npc": "smith",
-      "line": "smith_offer.1",
-      "correct": 0
+      "phrase": "quiero-el-hacha-por-favor",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.smith.want.1",
+      "person": "1sg",
+      "holdShop": true
     },
     {
-      "id": "g4-wood",
+      "id": "g5-order",
+      "type": "answer",
+      "npc": "smith",
+      "phrase": "si-por-favor",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.smith.order.1"
+    },
+    {
+      "id": "g5-plan",
+      "type": "answer",
+      "npc": "smith",
+      "phrase": "voy-a-buscar-madera",
+      "prompt": "lesson-wood-plan",
+      "line": "guide.lesson.smith.plan.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "ir-a"
+    },
+    {
+      "id": "g5-wood",
       "type": "do",
       "npc": "smith",
       "point": "árbol",
@@ -182,7 +139,7 @@
       }
     },
     {
-      "id": "g4-back",
+      "id": "g5-back",
       "type": "do",
       "npc": "smith",
       "trigger": {
@@ -192,98 +149,24 @@
       }
     },
     {
-      "id": "g4-axe",
-      "type": "model",
+      "id": "g6-thanks",
+      "type": "repeat",
       "npc": "smith",
-      "line": "smith_delivered.1"
+      "phrase": "gracias",
+      "prompt": "lesson-thanks"
     },
     {
-      "id": "g5-walk",
-      "type": "do",
+      "id": "g6-bye",
+      "type": "answer",
       "npc": "smith",
-      "pointPlace": "npc.farmer",
-      "trigger": {
-        "event": "talk_opened",
-        "npc": "farmer"
-      }
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "smith_bye.1"
     },
     {
-      "id": "g5-name",
-      "type": "answer",
-      "npc": "farmer",
-      "phrase": "como-te-llamas",
-      "prompt": "farmer-open",
-      "line": "farmer_greet.1",
-      "person": "2sg"
-    },
-    {
-      "id": "g5-llamo",
-      "type": "model",
-      "npc": "farmer",
-      "line": "farmer_name.1"
-    },
-    {
-      "id": "g5-job",
-      "type": "model",
-      "npc": "farmer",
-      "line": "farmer_job.1"
-    },
-    {
-      "id": "g6-walk",
-      "type": "do",
-      "npc": "farmer",
-      "trigger": {
-        "event": "talk_opened",
-        "npc": "villager"
-      }
-    },
-    {
-      "id": "g6-works",
-      "type": "answer",
-      "phrase": "trabaja-en-la-herreria",
-      "prompt": "lesson-works",
-      "line": "guide.lesson.villager.works.1",
-      "person": "3sg",
-      "tense": "pres"
-    },
-    {
-      "id": "g6-house",
-      "type": "listen",
-      "line": "guide.lesson.villager.house.1",
-      "correct": 0
-    },
-    {
-      "id": "g6-made",
-      "type": "answer",
-      "phrase": "hizo-un-hacha",
-      "prompt": "lesson-made",
-      "line": "guide.lesson.villager.made.1",
-      "person": "3sg",
-      "tense": "pret"
-    },
-    {
-      "id": "g6-much",
-      "type": "listen",
-      "line": "guide.lesson.villager.much.1",
-      "correct": 0
-    },
-    {
-      "id": "g7-review",
-      "type": "review",
-      "candidates": [
-        {
-          "phrase": "necesito-pan",
-          "line": "guide.lesson.villager.need.1"
-        }
-      ]
-    },
-    {
-      "id": "g7-table",
-      "type": "explain"
-    },
-    {
-      "id": "g7-recap",
-      "type": "recap"
+      "id": "g6-recap",
+      "type": "recap",
+      "npc": "smith"
     }
   ]
 }

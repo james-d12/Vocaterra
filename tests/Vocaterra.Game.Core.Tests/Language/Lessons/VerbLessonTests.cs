@@ -481,7 +481,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         // only the forms that are heard, said or named: él, ella, usted (3 sg); nosotros (1 pl); ustedes, ellos (3 pl). The conjugation of ir comes in session 3.
         Assert.Equal(
-            ["querer 3 sg", "querer 1 pl", "querer 3 pl", "tener 3 sg", "tener 1 pl", "tener 3 pl", "necesitar 3 sg", "necesitar 1 pl", "ser 3 sg", "ser 1 pl", "estar 3 sg", "ir 1 pl"],
+            ["querer 1 pl", "querer 3 pl", "tener 3 sg", "tener 1 pl", "tener 3 pl", "necesitar 3 sg", "necesitar 1 pl", "ser 3 sg", "ser 1 pl", "estar 3 sg", "ir 1 pl"],
             forms.Select(static f => $"{f.Lemma} {f.Person} {f.Number}"));
         Assert.All(forms, static f => Assert.Equal("pres", f.Tense));
 
@@ -510,7 +510,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 1, 2, 4, 5, 6, 6, 7, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session)); // Z07: the book's order; session 3 is empty until the renumbering (Z14)
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 7, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session)); // Z10: the rebuilt lessons are sessions 2 to 5, the rest keep theirs until Z14 renumbers them
     }
 
     [Fact]

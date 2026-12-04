@@ -53,6 +53,7 @@ public sealed record CheckOption(string Label, string? Icon = null);
 /// <param name="Prompt">The prompt a production item is graded at (<c>stall-need</c>); empty for comprehension.</param>
 /// <param name="Intent">The intent a production item must resolve to (<c>request_item</c>); empty for comprehension.</param>
 /// <param name="Lesson">The lesson the item belongs to (village-plan V07), or <see langword="null"/> for an item of no lesson (the free run's stall and villager).</param>
+/// <param name="Lemma">Z10b: for a production item whose phrase is told apart from another of the same intent by its verb (<c>puedo</c> from <c>voy a</c>), the lemma of the finite verb a right answer has, read as a lesson step's <c>lemma</c> is (<see cref="Lessons.AnswerReadings"/>); <see langword="null"/> for none.</param>
 public sealed record CheckItem(
     string Id,
     CheckItemKind Kind,
@@ -65,7 +66,8 @@ public sealed record CheckItem(
     string Situation,
     string Prompt,
     string Intent,
-    string? Lesson = null);
+    string? Lesson = null,
+    string? Lemma = null);
 
 /// <summary>
 /// The check battery's items, read from the bundle's host file <c>game/checks.json</c> (hashed, listed in <c>provenance.json</c>), in the file's order. Every
@@ -261,7 +263,15 @@ public sealed class CheckBank : IReadOnlyList<CheckItem>
                     throw new InvalidDataException($"checks.json: production item '{id}' names no prompt.");
                 }
 
-                return new CheckItem(id, CheckItemKind.Production, phrase, string.Empty, string.Empty, string.Empty, [], -1, situation, prompt, intent, lesson);
+                string? lemma = null;
+                if (element.TryGetProperty("lemma", out var lemmaElement))
+                {
+                    lemma = lemmaElement.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(lemmaElement.GetString())
+                        ? lemmaElement.GetString()
+                        : throw new InvalidDataException($"checks.json: production item '{id}' has a \"lemma\" that is not a word.");
+                }
+
+                return new CheckItem(id, CheckItemKind.Production, phrase, string.Empty, string.Empty, string.Empty, [], -1, situation, prompt, intent, lesson, lemma);
             default:
                 throw new InvalidDataException(string.Create(CultureInfo.InvariantCulture, $"checks.json: item '{id}' has the kind '{kind}', which is neither comprehension nor production."));
         }

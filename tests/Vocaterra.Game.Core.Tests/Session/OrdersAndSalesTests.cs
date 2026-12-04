@@ -47,7 +47,7 @@ public sealed class OrdersAndSalesTests
     public void TheBakersDataHoldsTogetherWithTheChecksOfOrdersAndSales()
     {
         var order = Baker.Objectives.Find("oven-wood")!;
-        Assert.Equal((5, "baker", true, false), (order.Session, order.DeliverTo, order.IsOrder, order.EndsSession));
+        Assert.Equal((4, "baker", true, false), (order.Session, order.DeliverTo, order.IsOrder, order.EndsSession));
         Assert.Equal([new OrderGoods(ItemId.Wood, 5)], order.Goods);
         var delivery = Assert.Single(order.Steps);
         Assert.Equal((ObjectiveBook.DeliveredStep, 1, new Trigger(WorldEvents.OrderDelivered, "baker", "oven-wood")), (delivery.Id, delivery.Target, delivery.Trigger));

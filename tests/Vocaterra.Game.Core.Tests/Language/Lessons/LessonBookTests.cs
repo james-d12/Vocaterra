@@ -105,6 +105,29 @@ public sealed class LessonBookTests
     }
 
     [Fact]
+    public void NoBuildStepOfAnyShippedLessonPrintsItsSpanishAnswerInItsEnglishCue()
+    {
+        // Z10b: a build step (Z02) gives the English cue alone until help or a miss; a line met for the first time is not a build step. Lessons 8 to 13 are held to it as they are rebuilt.
+        var book = RouteScene.DataOf(TestGame.Bundle).Lessons;
+        var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
+        var builds = 0;
+        foreach (var lesson in book.Lessons)
+        {
+            foreach (var step in lesson.Steps.Where(s => s.Build && s.Phrase is not null && sheet.Find(s.Phrase)!.Intent is not ("confirm" or "deny" or "dont_know"))) // an answer particle («No») is no spelling of an answer to give away
+            {
+                builds++;
+                foreach (var spanish in sheet.Find(step.Phrase!)!.Spanish.Split(',', StringSplitOptions.TrimEntries).Append(sheet.Find(step.Phrase!)!.Spanish))
+                {
+                    var target = spanish.TrimEnd('.', '!', '?').TrimStart('¿', '¡');
+                    Assert.False(target.Length > 0 && step.English.Contains(target, StringComparison.OrdinalIgnoreCase), $"{lesson.Id}/{step.Id}: the English cue prints «{target}»");
+                }
+            }
+        }
+
+        Assert.True(builds > 0);
+    }
+
+    [Fact]
     public void EveryLineOfEveryStepOfTheShippedLessonsHasItsFilesAndTheirEnglish()
     {
         var book = RouteScene.DataOf(TestGame.Bundle).Lessons;
@@ -172,11 +195,23 @@ public sealed class LessonBookTests
     [InlineData("{ \"id\": \"s\", \"type\": \"explain\", \"english\": \"x\", \"attempts\": 9 }", "1 to 5")]
     [InlineData("{ \"id\": \"s\", \"type\": \"explain\" }", "lesson.t.s.text")]
     [InlineData("{ \"id\": \"s\", \"type\": \"recap\", \"phrases\": [\"adios\"], \"english\": \"x\" }", "no repeat or answer step")]
+    [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"pedir-agua\", \"english\": \"x\", \"holdShop\": true }", "holdShop")] // Z10: only an answer step holds the shop
+    [InlineData("{ \"id\": \"s\", \"type\": \"explain\", \"english\": \"x\", \"holdShop\": \"yes\" }", "holdShop")]
     public void ALessonThatDoesNotHoldTogetherIsALoadError(string step, string problem)
     {
         var ex = Assert.Throws<InvalidDataException>(() => Book(Lesson(step)));
 
         Assert.Contains(problem, ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AnAnswerStepMayHoldTheShopAndNoOtherStepDoesByDefault()
+    {
+        var book = Book(Lesson(
+            "{ \"id\": \"a\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\", \"holdShop\": true },"
+            + "{ \"id\": \"b\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\" }"));
+
+        Assert.Equal([true, false], book.Lessons[0].Steps.Select(static s => s.HoldShop));
     }
 
     [Fact]

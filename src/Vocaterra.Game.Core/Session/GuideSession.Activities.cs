@@ -252,8 +252,10 @@ public abstract partial class GuideSession
             return null;
         }
 
-        if (!asked && (Procedures.Progress.RecordOf(procedure.Id).Completed > 0 || _offeredToday.Contains(npc) || !MayOfferClass(npc)))
+        if (!asked && (Procedures.Progress.RecordOf(procedure.Id).Completed > 0 || _offeredToday.Contains(npc) || !MayOfferClass(npc) || Lessons.ClassOfferedAt(npc) is not null || Lessons.OwnsConversation(npc)))
         {
+            // Z10: a class open at the teacher comes first. The bake offer is a yes-or-no of the NPC's own, and while it stands the class cannot be offered (MayOfferClass), so the opening
+            // showed «¿Quieres hacer pan?» before the class's first line; now the offer is not made at a talk where a class is on offer, and comes back at the next talk after it (or after a No).
             return null;
         }
 
