@@ -28,7 +28,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
     // so the water a learner carries from session 1 is granted when a test wants it.
     private static VoxelSession SessionSevenAtFarmer(int coins = 0, int water = 0)
     {
-        var session = PeopleLessonTests.AtStep("(after the last step)"); // no step has this id: Gente del pueblo runs to its end
+        var session = GenteDelPuebloLessonTests.AtStep("(after the last step)"); // no step has this id: Gente del pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("gente-del-pueblo"));
         session.Lessons.CountAsCompleted("personas", 6); // «¿Cómo es?» comes after «Personas» since Z07, which follows «Gente del pueblo»: counted done, not played
         session.EndTalk();
@@ -101,7 +101,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         Assert.Contains("León", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("¿Cómo es?", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("¿Cómo es?", lesson.ShortTitle);
-        Assert.Contains("field", Book.Find("gente-del-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and Gente del pueblo's recap names the field as what comes next
+        Assert.Contains("he, she, we and they", Book.Find("gente-del-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and Gente del pueblo's recap names the people lesson as what comes next (Z10: the farmer is no longer in lesson 7)
         Assert.Equal(["farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
         // Eight phrases the learner says, the ceiling of a lesson, and two review steps: session 5's report or the greeting at the start, a thanks or a goodbye at the end.
@@ -281,9 +281,9 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
 
         // The reviews, asked by León: since Z09 the first one (c0-review) has only «Hola» left to ask (it was session 5's report «Compré dos panes» before lesson 6 was re-cut), and the run
         // of the earlier lessons in these tests never said «Hola», so nothing is due there and the step is skipped; at the end a thanks of lesson 6 (said there) or a goodbye is due.
-        var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal("c7-review", reviews.Single().Id);
-        Assert.Contains(reviews[0].Sent, new[] { "Gracias", "Adiós" });
+        // Z10: lesson 7 now says «Gracias» and «Adiós» itself, one session before this one, so neither is due at the end either: that review step is skipped too (the run has no days between sessions).
+        Assert.DoesNotContain(done, static d => d.Type == "review");
+        Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "c7-review").Outcome);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(
@@ -489,7 +489,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         Assert.Equal("roja", Assert.Single(turn.Errors, static e => e.Tag == "gender.agree").Expected);
         Assert.Single(turn.Errors);
         Assert.True(turn.LessonHandled);
-        Assert.Contains("«la manzana es roja»", turn.Feedback, StringComparison.Ordinal);
+        Assert.Contains("«la manzana es roja»", turn.Feedback, StringComparison.OrdinalIgnoreCase); // the recast lines rotate (feedback.recast.1 to .3; .3 capitalises it), so the case follows the turns before
         Assert.Equal([turn.Feedback!], turn.GuideLines); // one correction line: the recast, nothing of the lesson's own check besides it
         Assert.Equal(attempts, slip.Lessons.Attempts); // no retry
         Assert.DoesNotContain(slip.Events.OfType<LessonEvent>(), static e => e.Kind == LessonEventKind.Retry && e.StepId == "c1-how");

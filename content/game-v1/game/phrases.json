@@ -79,7 +79,7 @@
     {"id": "me-llamo-domingo", "says": "hears", "spanish": "Me llamo Domingo.", "intent": null, "prompt": "smith-open", "variants": [], "audioLineIds": ["smith_name.1"]},
     {"id": "que-haces", "says": "says", "spanish": "¿Qué haces?", "intent": "ask_activity", "prompt": "smith-open", "variants": ["¿qué haces tú?", "¿en qué trabajas?", "¿dónde trabajas?"], "audioLineIds": ["farmer_help.1"]},
     {"id": "es-el-herrero", "says": "says", "spanish": "Es el herrero.", "intent": "name_object", "prompt": "lesson-who", "variants": ["domingo es el herrero", "él es el herrero"], "audioLineIds": []},
-    {"id": "domingo-quiere-madera", "says": "says", "spanish": "Domingo quiere madera.", "intent": "state_want", "prompt": "lesson-she", "variants": ["quiere madera", "él quiere madera", "domingo necesita madera"], "audioLineIds": []},
+    {"id": "domingo-quiere-madera", "says": "says", "spanish": "Domingo quiere madera.", "intent": "state_want", "prompt": "lesson-she", "variants": ["él quiere madera", "domingo necesita madera"], "audioLineIds": []},
     {"id": "quiero-el-hacha-por-favor", "says": "says", "spanish": "Quiero el hacha, por favor.", "intent": "state_want", "prompt": "lesson-want", "variants": ["quiero el hacha", "quiero un hacha, por favor", "yo quiero el hacha, por favor"], "audioLineIds": []},
     {"id": "necesito-dos-bloques", "says": "hears", "spanish": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?", "intent": null, "prompt": "smith-open", "variants": [], "audioLineIds": ["guide.lesson.smith.order.1"]},
     {"id": "toma-el-hacha", "says": "hears", "spanish": "¡Gracias! Toma el hacha.", "intent": null, "prompt": "smith-open", "variants": [], "audioLineIds": ["smith_delivered.1"]},
