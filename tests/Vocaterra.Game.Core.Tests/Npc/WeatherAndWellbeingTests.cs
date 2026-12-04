@@ -47,7 +47,7 @@ public sealed class WeatherAndWellbeingTests
     public void EveryNpcAnswersWhatTheWeatherIsAndHowTheyAre(string npc)
     {
         Assert.Equal(["Hoy hace sol."], Free(NewNpcs(), npc, "¿qué tiempo hace?").Replies); // a world with no weather (E07: no key in the scene) keeps the plain answer of the transition
-        Assert.Equal([npc == "villager" ? "Bien, gracias. ¿Y tú?" : "Bien, gracias."], Free(NewNpcs(), npc, "¿cómo estás?").Replies); // PR #48: the villager, whose prompt practises «Muy bien.», asks back
+        Assert.Equal(["Bien, gracias. ¿Y tú?"], Free(NewNpcs(), npc, "¿cómo estás?").Replies); // Z06d: every NPC asks back (before, only the villager did)
     }
 
     /// <summary>E07: the held weather, the hour that makes it day or night, and the line every NPC answers with (the first kind by day and its night key, then the other two).</summary>
@@ -113,7 +113,7 @@ public sealed class WeatherAndWellbeingTests
 
         Assert.Equal(["Sí, hace sol."], session.Say("hace sol").Replies); // the statement is echoed, not checked against the weather (state_weather stays as V29 made it)
         Assert.Equal(["¡Sí!"], session.Say("llueve").Replies);
-        Assert.Equal(["Bien, gracias."], session.Say("¿cómo estás?").Replies);
+        Assert.Equal(["Bien, gracias. ¿Y tú?"], session.Say("¿cómo estás?").Replies);
         Assert.Equal(["Hoy llueve."], session.Say("¿qué tiempo hace hoy?").Replies);
     }
 
@@ -124,7 +124,7 @@ public sealed class WeatherAndWellbeingTests
         var greeting = Free(NewNpcs(), npc, "hola");
         var weather = Free(NewNpcs(), npc, "hace frío");
 
-        Assert.NotEqual(["Bien, gracias."], greeting.Replies);
+        Assert.NotEqual(["Bien, gracias. ¿Y tú?"], greeting.Replies);
         Assert.Empty(weather.HostEvents);
         Assert.Null(weather.Feedback);
     }

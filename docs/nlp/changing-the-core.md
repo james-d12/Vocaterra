@@ -318,6 +318,8 @@ hash and gated in tests ([ADR 0004](adr/0004-model-pinning-and-gating.md)).
 
 ## Gotchas
 
+- A clause of a line is a finite verb (M103 negation). The agreement checker only sees one resolved sentence and no punctuation, so a rule that needs the typed
+  breaks or question marks (`NormalizedText.Breaks`, `.Questions`) lives in an `IAnalysisRules` method that gets them (`NegatedClauses`), not in the checker.
 - A bundle is read through an `IBundleSource` (ADR 0013, M112): `DirectorySource` for one folder, `LayoutSource` for a bundle in layers mapped by `layout.json`. Code in the loader, the
   manifest builder or the content tool reads files through the source, never with `Directory`/`File` on a bundle path, and names a file in a problem by the virtual path the loader
   already uses (the loader adds the physical name). A new catalog reader takes `BundleFiles`, not a folder. The manifest and the bundle hash speak virtual paths only: a change that

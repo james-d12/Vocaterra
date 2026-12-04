@@ -5,7 +5,7 @@
   "npc": "farmer",
   "level": "a2",
   "autoStart": false,
-  "after": "gente-del-pueblo",
+  "after": "personas",
   "session": 7,
   "verbs": [
     {

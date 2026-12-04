@@ -1,11 +1,14 @@
 using System.Globalization;
+using System.Text;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
+using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Nlp.Core.Verdicts;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
 
@@ -178,17 +181,22 @@ public sealed partial class LessonRunner
     private readonly GuideSession _session;
     private readonly LessonBook _book;
     private readonly LocaleText _locale;
+    private readonly TypedUtteranceEvaluator _reader;
     private readonly Dictionary<string, State> _states = new(StringComparer.Ordinal);
+
+    // Z02c: the negation each phrase expects at a prompt, read once from the phrase's own Spanish (null: not compared), per phrase and prompt.
+    private readonly Dictionary<(string Phrase, string Prompt), PhraseNegation?> _negations = new();
     private string? _activeId;
     private string? _replayId;
     private bool _engaged;
     private int _version;
 
-    internal LessonRunner(GuideSession session, LessonBook book, LocaleText english)
+    internal LessonRunner(GuideSession session, LessonBook book, LocaleText english, TypedUtteranceEvaluator reader)
     {
         _session = session;
         _book = book;
         _locale = english;
+        _reader = reader;
         foreach (var lesson in book.Lessons)
         {
             _states[lesson.Id] = new State();
@@ -464,7 +472,7 @@ public sealed partial class LessonRunner
 
             var state = _states[lesson.Id];
             var step = StepOf(lesson, state);
-            var spanish = step.Line?.Text ?? (step.Phrase is { } phrase ? _session.Phrases.Find(phrase)?.Spanish : null);
+            var spanish = step.Line?.Text ?? (step.Phrase is { } phrase && !HidesPhrase(step, state) ? _session.Phrases.Find(phrase)?.Spanish : null);
             var heading = _locale.Ui(step.Type switch
             {
                 LessonStepType.Explain => "stepExplain",
@@ -508,8 +516,11 @@ public sealed partial class LessonRunner
     /// </summary>
     public string? ActivePrompt => TurnStep()?.Prompt;
 
-    /// <summary>The phrase the step in progress has in play, for the support state: the card is up for a <c>repeat</c> step and down for an <c>answer</c> step, and a <c>review</c> step follows the phrase's rung.</summary>
-    public LessonFocus? Focus => TurnStep() is { Phrase: { } phrase } step ? new LessonFocus(phrase, step.Type == LessonStepType.Repeat, step.Type == LessonStepType.Review) : null;
+    /// <summary>The phrase the step in progress has in play, for the support state: the card is up for a <c>repeat</c> step (a build step, Z02, keeps it down until help) and down for an <c>answer</c> step, and a <c>review</c> step follows the phrase's rung.</summary>
+    public LessonFocus? Focus => TurnStep() is { Phrase: { } phrase } step ? new LessonFocus(phrase, step.Type == LessonStepType.Repeat && !step.Build, step.Type == LessonStepType.Review) : null;
+
+    // A build step (Z02) keeps the phrase's Spanish off the strip while it waits: until the help key, or a turn that did not work, shows it (an answer step shows its NPC's line, never the phrase).
+    private static bool HidesPhrase(LessonStep step, State state) => step.Build && !state.Helped && state.Attempts == 0;
 
     /// <summary>Whether the help and "no sé" buttons belong to the lesson now (a lesson is engaged and the panel is open on its NPC).</summary>
     public bool HandlesHelp => Engaged && CurrentNpc is { } npc && _session.TalkOpenOn(npc) && !_session.HandOverOpen; // a hand-over waiting (issue #42) takes them
@@ -524,6 +535,32 @@ public sealed partial class LessonRunner
             .SelectMany(static l => l.Steps)
             .FirstOrDefault(s => s.Line is not null && s.Translation is not null && string.Equals(PhraseSheet.Plain(s.Line.Text), plain, StringComparison.Ordinal))
             ?.Translation;
+    }
+
+    /// <summary>
+    /// Whether the English under an NPC's Spanish line is withheld now (Z04b): the engaged lesson has a <c>listen</c> step with <c>holdEnglish</c> that plays this line and is
+    /// not answered yet, so the gloss would answer the quiz before it is asked. It holds for the line wherever it was said (the model step before, the repeat after «otra vez»).
+    /// </summary>
+    /// <param name="spanish">The line's text.</param>
+    public bool HoldsEnglishOf(string spanish)
+    {
+        ArgumentNullException.ThrowIfNull(spanish);
+        if (!Engaged || Active is not { } lesson)
+        {
+            return false;
+        }
+
+        var state = _states[lesson.Id];
+        var plain = PhraseSheet.Plain(spanish);
+        for (var index = state.Step; index < lesson.Steps.Count; index++)
+        {
+            if (lesson.Steps[index] is { Type: LessonStepType.Listen, HoldEnglish: true, Line: { } line } && string.Equals(PhraseSheet.Plain(line.Text), plain, StringComparison.Ordinal))
+            {
+                return index > state.Step || state.Pending is null; // the quiz itself: held until it is picked
+            }
+        }
+
+        return false;
     }
 
     // The step in progress when it waits on a turn, the lesson is engaged and the panel is open on its NPC.
@@ -834,7 +871,7 @@ public sealed partial class LessonRunner
     // The reason and the retry line when the answer is the step's phrase with the wrong person or tense of verb, else null. Person first, then tense.
     private (string Reason, string? Retry)? FormMiss(LessonStep step, GuideTurn turn)
     {
-        if (step.Person is { } person && WrongPerson(turn, person) is { } said)
+        if (step.Person is { } person && WrongPerson(step, turn, person) is { } said)
         {
             return ($"wrong person: said {said}, expected {person}", step.PersonRetry);
         }
@@ -844,8 +881,77 @@ public sealed partial class LessonRunner
             return ($"wrong tense: said {saidTense}, expected {tense}", step.TenseRetry);
         }
 
+        // Z06b (G3): the spine verb. The finite verb's lemma is the core's reading («voy a buscar» reads ir, «puedo buscar» reads poder).
+        if (step.Lemma is { } lemma && WrongLemma(turn, lemma) is { } saidLemma)
+        {
+            return ($"wrong verb: said {saidLemma}, expected {lemma}", step.LemmaRetry);
+        }
+
+        // Z02c: the line with the other negation than the phrase («tengo agua» for «no tengo agua»). The phrase's own reading at the step's prompt is the reference.
+        if (step.Phrase is { } phrase && !NegationAgrees(turn, phrase, step.Prompt ?? turn.Prompt))
+        {
+            return ($"negation: said {(turn.Negated ? "negated" : "affirmative")}", step.NegationRetry);
+        }
+
         return null;
     }
+
+    /// <summary>
+    /// Whether the line has the negation the phrase expects (Z02c): the same <see cref="GuideTurn.Negated"/>, and, when the phrase has a clause list, the same
+    /// <see cref="GuideTurn.ClauseNegation"/>. A phrase with no expectation (its intent is <c>confirm</c>, <c>deny</c> or <c>dont_know</c>, an answer particle, or its
+    /// own reading does not communicate at the prompt) is not compared, so it agrees with any line.
+    /// </summary>
+    /// <param name="turn">The line as the core read it.</param>
+    /// <param name="phraseId">The phrase the line is credited as.</param>
+    /// <param name="promptId">The prompt the phrase is read at.</param>
+    internal bool NegationAgrees(GuideTurn turn, string phraseId, string promptId)
+    {
+        if (NegationOf(phraseId, promptId) is not { } expected)
+        {
+            return true;
+        }
+
+        if (turn.Negated != expected.Negated)
+        {
+            return false;
+        }
+
+        return expected.ClauseNegation is null || (turn.ClauseNegation is { } said && said.SequenceEqual(expected.ClauseNegation));
+    }
+
+    // The negation the phrase's Spanish has at the prompt, read once and kept (Z02c): the typed reading of the phrase's own text, with its player's name filled as the
+    // sheet holds it. Null when the phrase has no row, its intent is one of the answer particles or carries no negation to compare, or its reading does not communicate.
+    private PhraseNegation? NegationOf(string phraseId, string promptId)
+    {
+        var key = (phraseId, promptId);
+        if (_negations.TryGetValue(key, out var known))
+        {
+            return known;
+        }
+
+        PhraseNegation? expected = null;
+        if (_session.Phrases.Find(phraseId) is { Intent: { } intent } row
+            && !NegationFreeIntents.Contains(intent)
+            && _session.Bundle.Prompts.TryGetValue(promptId, out var prompt))
+        {
+            var verdict = _reader.Analyze(row.Spanish, prompt).Verdict;
+            if (verdict.Communicated)
+            {
+                expected = new PhraseNegation(verdict.Negated, verdict.ClauseNegation);
+            }
+        }
+
+        _negations[key] = expected;
+        return expected;
+    }
+
+    // The intents whose lines answer a question with a particle («No», «no quiero», «No sé»): the learner answers no whatever the negation of the phrase (Z02c).
+    private static readonly HashSet<string> NegationFreeIntents = new(StringComparer.Ordinal) { "confirm", "deny", "dont_know" };
+
+    /// <summary>The negation a phrase expects at a prompt (Z02c): what its own Spanish reads as.</summary>
+    /// <param name="Negated">Whether a clause of the phrase is negated.</param>
+    /// <param name="ClauseNegation">The clause list of a phrase of several clauses with one negated, or <see langword="null"/>.</param>
+    private sealed record PhraseNegation(bool Negated, IReadOnlyList<bool>? ClauseNegation);
 
     // "Ayuda" and "no sé" ask for help and are never an attempt, except in the step that teaches the phrase itself (S17: "No sé" is a lesson phrase).
     private static bool IsServiceIntent(string intent) =>
@@ -863,7 +969,7 @@ public sealed partial class LessonRunner
         var step = lesson.Steps[state.Step];
         // The step's trigger (C06): its event, and the NPC (S26: the walk from the villager to the stall ignores another NPC's panel) and the exact detail
         // when it names them.
-        if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || !trigger.Matches(world))
+        if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || (!trigger.Matches(world) && !(step.AlsoOn?.Any(also => also.Matches(world)) ?? false)))
         {
             return;
         }
@@ -977,8 +1083,9 @@ public sealed partial class LessonRunner
 
     // ---- Steps.
 
-    // A step begins: its state is fresh, its sounds are queued and the support state follows.
-    private void Enter(LessonDefinition lesson, State state)
+    // A step begins: its state is fresh, its sounds are queued and the support state follows. `advanced` is true when the learner reached the step from the one before it (not a lesson
+    // starting or taken up again after a pause or a load).
+    private void Enter(LessonDefinition lesson, State state, bool advanced = false)
     {
         var step = lesson.Steps[state.Step];
         state.Asked = null;
@@ -993,6 +1100,14 @@ public sealed partial class LessonRunner
             }
 
             step = state.Asked = step with { Phrase = chosen.Phrase, Prompt = chosen.Prompt, Line = chosen.Line, Translation = chosen.Translation };
+        }
+
+        if (advanced && step.Type is LessonStepType.Answer or LessonStepType.Repeat && _session.OrderOfStepKnown(lesson.Id, step.Id))
+        {
+            // Z08: the step is where its order is told and asked for (the objective's lessonStep), and the player took the order from its NPC's own offer before this class was open, or has
+            // done it: the NPC does not ask for it again. Skipped, not done: the learner said nothing.
+            Finish(lesson, state, StepOutcome.Skipped, "order known");
+            return;
         }
 
         if (step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.OrderDelivered, Detail: { } order } } && _session.OrderDelivered(order))
@@ -1027,7 +1142,7 @@ public sealed partial class LessonRunner
         }
         else if (step.PointPlace is { } place)
         {
-            _session.LessonPointAtPlace(lesson.NpcOf(step), place); // or to a place of the scene, whose arrival (beacon_reached) the step may wait for (village-plan V02)
+            _session.LessonPointAtPlace(lesson.NpcOf(step), place, step.PointWhile); // or to a place of the scene, whose arrival (beacon_reached) the step may wait for (village-plan V02)
         }
 
         _version++;
@@ -1084,7 +1199,7 @@ public sealed partial class LessonRunner
         if (state.Step + 1 < lesson.Steps.Count)
         {
             state.Step++;
-            Enter(lesson, state);
+            Enter(lesson, state, advanced: true);
             return;
         }
 
@@ -1101,19 +1216,162 @@ public sealed partial class LessonRunner
         _session.RefreshLessonSupport();
     }
 
-    // The person and number (1sg...) of the answer's finite verb when they are not the expected ones and the core found no error to flag, else null. A line with no finite verb
-    // is not judged. When the line has several verbs, one with the expected person is enough.
-    private string? WrongPerson(GuideTurn turn, string wanted)
+    // The person and number (1sg...) of the first finite verb that is not the expected one, else null (Z07c). Every finite verb of the line must have the step's person: the
+    // step knows its line is all one person, so «quieres comprar pan, pero no tengo monedas» is a miss at a 1sg step whether or not the core flags it (core M105 did; M107 does not).
+    // Not judged: a line with no finite verb; a verb in a clause the player ended with «?» while another verb stands outside one (the game reads it from the raw line, so a spoken
+    // line has none; a line that is only a question is judged whole: «¿cómo te llamas?» is not the answer); a line the core owns (see CoreOwnsPerson); and, when the step's own
+    // phrase has a verb of another person, the old rule, one verb of the wanted person is enough.
+    internal string? WrongPerson(LessonStep step, GuideTurn turn, string wanted)
+    {
+        if (turn.Words is not { } words || CoreOwnsPerson(turn, words, wanted))
+        {
+            return null;
+        }
+
+        var all = FiniteVerbs(words);
+        var questions = QuestionSpans(turn.Line, words);
+        var asserted = all.Where(w => !questions.Contains(w.Span)).ToList();
+        var verbs = (asserted.Count > 0 ? asserted : all).Select(PersonOf).ToList();
+        if (verbs.Count == 0)
+        {
+            return null;
+        }
+
+        if (PhrasePersons(step, turn).Any(person => !string.Equals(person, wanted, StringComparison.Ordinal)))
+        {
+            return verbs.Contains(wanted, StringComparer.Ordinal) ? null : verbs[0];
+        }
+
+        return verbs.FirstOrDefault(person => !string.Equals(person, wanted, StringComparison.Ordinal));
+    }
+
+    private static string PersonOf(GuideWord word) => word.Person is { Length: > 0 } person && word.Number is { Length: > 0 } number ? person[0] + (number[0] is 'p' or 'P' ? "pl" : "sg") : string.Empty;
+
+    // Whether the core's own error stands for the line's person: any conj.* other than conj.person (a tense next to a time word), or a conj.person that is not core M105's. M105's
+    // was a second-person verb after no subject pronoun (past at most adverbs) beside a first-person clause, so at a 1sg step such an error is the step's to judge (M107 removes the
+    // error, the outcome stays). Another conj.person (yo quieres, él trabajo, te llama, Luz y Mar comió, me gusta las manzanas) stays the core's slip.
+    private static bool CoreOwnsPerson(GuideTurn turn, IReadOnlyList<GuideWord> words, string wanted)
+    {
+        if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal) && e.Tag != "conj.person"))
+        {
+            return true;
+        }
+
+        foreach (var error in turn.Errors.Where(static e => e.Tag == "conj.person"))
+        {
+            var at = words.ToList().FindIndex(w => w.Span == error.Span);
+            if (at < 0 || !string.Equals(wanted, "1sg", StringComparison.Ordinal) || PersonOf(words[at]) is not "2sg" || !string.Equals(words[at].Pos, "verb", StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            var before = at - 1;
+            while (before >= 0 && string.Equals(words[before].Pos, "adv", StringComparison.Ordinal))
+            {
+                before--;
+            }
+
+            if (before >= 0 && string.Equals(words[before].Pos, "pron", StringComparison.Ordinal))
+            {
+                return true; // a pronoun subject the core flags (yo quieres): its slip, not the step's retry
+            }
+        }
+
+        return false;
+    }
+
+    // The persons the verbs of the step's own phrase (and its variants) have, read once and kept; empty when the step has no phrase row.
+    private HashSet<string> PhrasePersons(LessonStep step, GuideTurn turn)
+    {
+        var promptId = step.Prompt ?? turn.Prompt;
+        var key = (step.Phrase ?? string.Empty, promptId);
+        if (_phrasePersons.TryGetValue(key, out var known))
+        {
+            return known;
+        }
+
+        var persons = new HashSet<string>(StringComparer.Ordinal);
+        if (step.Phrase is { } phraseId && _session.Phrases.Find(phraseId) is { } row && _session.Bundle.Prompts.TryGetValue(promptId, out var prompt))
+        {
+            foreach (var text in row.Texts)
+            {
+                if (_reader.Analyze(text, prompt).Words is { } resolved)
+                {
+                    var words = GuideWord.From(resolved);
+                    var questions = QuestionSpans(text, words);
+                    persons.UnionWith(FiniteVerbs(words).Where(w => !questions.Contains(w.Span)).Select(PersonOf));
+                }
+            }
+        }
+
+        _phrasePersons[key] = persons;
+        return persons;
+    }
+
+    private readonly Dictionary<(string Phrase, string Prompt), HashSet<string>> _phrasePersons = new();
+
+    // The spans of the words in a clause the line ends with «?» (Z07c). The core keeps the question marks to itself (NormalizedText.Questions is not in the pipeline's result), so the game
+    // finds each normalized word in the raw line, in order, and looks at the mark that closes its clause. A word it cannot find (a number word) is not in a question.
+    private static HashSet<TextSpan> QuestionSpans(string line, IReadOnlyList<GuideWord> words)
+    {
+        var spans = new HashSet<TextSpan>();
+        if (!line.Contains('?', StringComparison.Ordinal) && !line.Contains('\uFF1F', StringComparison.Ordinal))
+        {
+            return spans;
+        }
+
+        var folded = Fold(line);
+        var cursor = 0;
+        foreach (var word in words)
+        {
+            var text = Fold(word.Text);
+            var at = IndexOfWord(folded, text, cursor);
+            if (at < 0)
+            {
+                continue;
+            }
+
+            cursor = at + text.Length;
+            var mark = folded.AsSpan(cursor).IndexOfAny(ClauseMarks);
+            if (mark >= 0 && folded[cursor + mark] is '?' or '\uFF1F')
+            {
+                spans.Add(word.Span);
+            }
+        }
+
+        return spans;
+    }
+
+    private static readonly char[] ClauseMarks = [',', '.', ';', ':', '!', '?', '\uFF1F', '\u00BF', '\u00A1'];
+
+    private static int IndexOfWord(string line, string word, int from)
+    {
+        for (var at = line.IndexOf(word, from, StringComparison.Ordinal); at >= 0; at = line.IndexOf(word, at + 1, StringComparison.Ordinal))
+        {
+            if ((at == 0 || !char.IsLetterOrDigit(line[at - 1])) && (at + word.Length == line.Length || !char.IsLetterOrDigit(line[at + word.Length])))
+            {
+                return at;
+            }
+        }
+
+        return -1;
+    }
+
+    // Lower case with the accents taken off, so «tú» and «tu», «compré» and «compre» compare equal.
+    private static string Fold(string text) =>
+        new([.. text.Normalize(NormalizationForm.FormD).Where(static c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).Select(char.ToLowerInvariant)]);
+
+    // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null. A line with no finite verb (or none with a lemma)
+    // is not judged; with several verbs one with the expected lemma is enough.
+    private string? WrongLemma(GuideTurn turn, string wanted)
     {
         if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal)) || turn.Words is not { } words)
         {
             return null;
         }
 
-        var verbs = FiniteVerbs(words)
-            .Select(static w => w.Person![0] + (w.Number![0] is 'p' or 'P' ? "pl" : "sg"))
-            .ToList();
-        return verbs.Count == 0 || verbs.Contains(wanted, StringComparer.Ordinal) ? null : verbs[0];
+        var lemmas = FiniteVerbs(words).Where(static w => !string.IsNullOrEmpty(w.Lemma)).Select(static w => w.Lemma!).ToList();
+        return lemmas.Count == 0 || lemmas.Contains(wanted, StringComparer.OrdinalIgnoreCase) ? null : lemmas[0];
     }
 
     // The finite verbs of an answer: those with a person and a number that are not infinitives. A verb inside a time word is not the answer's (V16: the viene of la

@@ -31,7 +31,7 @@ public sealed class WorldStoreTests : IDisposable
         Assert.Equal("my-first-world", made.Folder);
         Assert.Equal(Path.Combine(Path.GetFullPath(_folder), "my-first-world"), made.Directory);
         Assert.Equal(made.Folder, listed.Folder);
-        Assert.Equal(new WorldMeta(1, "My First World", 12345UL, WorldKind.Valley, 1_000_000, 1_000_000), listed.Meta);
+        Assert.Equal(new WorldMeta(2, "My First World", 12345UL, WorldKind.Valley, 1_000_000, 1_000_000, Player: "Sam"), listed.Meta);
         Assert.False(listed.HasSave);
         Assert.True(listed.Loadable);
         Assert.Equal(Path.Combine(made.Directory, "world.save"), listed.SavePath);
@@ -40,14 +40,14 @@ public sealed class WorldStoreTests : IDisposable
     }
 
     [Fact]
-    public void TheMetadataFileHoldsTheNameSeedTypeTimesAndSchemaAndNothingForTheTerrainYet()
+    public void TheMetadataFileHoldsTheNameSeedTypeTimesPlayerAndSchemaAndNothingForTheTerrainYet()
     {
         var store = Store();
         var made = store.Create("W", ulong.MaxValue, WorldKind.Streamed);
 
         var text = File.ReadAllText(made.MetaPath);
 
-        Assert.Equal("{\"schema\":1,\"name\":\"W\",\"seed\":18446744073709551615,\"world\":\"Streamed\",\"created\":1000000,\"lastPlayed\":1000000}", text);
+        Assert.Equal("{\"schema\":2,\"name\":\"W\",\"seed\":18446744073709551615,\"world\":\"Streamed\",\"created\":1000000,\"lastPlayed\":1000000,\"player\":\"Sam\"}", text);
     }
 
     [Fact]
@@ -258,5 +258,49 @@ public sealed class WorldStoreTests : IDisposable
 
         Assert.Equal(5UL, store.Find(made.Folder)!.Meta!.Seed);
         Assert.Null(store.Find("no-such"));
+    }
+
+    [Fact]
+    public void Given_APlayerName_When_AWorldIsMadeAndListed_Then_TheMetadataHoldsItCleanedAndLoadShowsIt()
+    {
+        var store = Store();
+
+        var made = store.Create("Hills", 7UL, WorldKind.Streamed, player: "  Siobhán   O'Brien ");
+        var listed = Assert.Single(store.List(probeSaves: true));
+
+        Assert.Equal("Siobhán O'Brien", made.Meta!.Player);
+        Assert.Equal("Siobhán O'Brien", listed.Meta!.Player);
+        Assert.Contains("\"player\":\"Siobhán O'Brien\"", File.ReadAllText(made.MetaPath), StringComparison.Ordinal);
+        Assert.True(listed.Loadable);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("R2D2")]
+    [InlineData("Abcdefghijklmnopqrstu")]
+    public void Given_AnInvalidPlayerName_When_AWorldIsMade_Then_ItIsRefusedAndNothingIsWritten(string player)
+    {
+        var store = Store();
+
+        var ex = Assert.Throws<ArgumentException>(() => store.Create("Hills", 7UL, WorldKind.Streamed, player: player));
+
+        Assert.Equal("player", ex.ParamName);
+        Assert.Empty(store.List());
+    }
+
+    [Fact]
+    public void Given_AMetadataFileOfTheOldSchemaOrWithoutAValidPlayer_When_ItIsListed_Then_TheWorldCannotBeLoaded()
+    {
+        var store = Store();
+        var made = store.Create("Old", 7UL, WorldKind.Streamed);
+        File.WriteAllText(made.MetaPath, "{\"schema\":1,\"name\":\"Old\",\"seed\":7,\"world\":\"Streamed\",\"created\":1,\"lastPlayed\":1}");
+        var old = Assert.Single(store.List());
+        File.WriteAllText(made.MetaPath, "{\"schema\":2,\"name\":\"Old\",\"seed\":7,\"world\":\"Streamed\",\"created\":1,\"lastPlayed\":1}");
+        var nameless = Assert.Single(store.List());
+
+        Assert.False(old.Loadable);
+        Assert.Contains("schema 1", old.Problem, StringComparison.Ordinal);
+        Assert.False(nameless.Loadable);
+        Assert.Contains("player name", nameless.Problem, StringComparison.Ordinal);
     }
 }

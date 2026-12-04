@@ -70,22 +70,21 @@ public sealed class TriggerTests
         // V11: Números y pan's wood (a pickup's noun), its order (the delivery's detail is the order's id) and its purchase (a gift's detail is the noun and how it came).
         // V12: Gente del pueblo's wood and its order, the same two kinds. V13: ¿Cómo es?'s walk to the river by the fisher (an arrival at his point) and its order.
         // V15: El mercado's wood (a pickup's noun) and its purchase of apples (a gift's detail).
-        var filters = TestGame.Data.Lessons.Lessons.SelectMany(static l => l.Steps).Where(static s => s.Type == LessonStepType.Do && s.Detail is not null).ToList();
+        var filters = TestGame.Data.Lessons.Lessons.Where(static l => l.Id != "en-la-tienda").SelectMany(static l => l.Steps).Where(static s => s.Type == LessonStepType.Do && s.Detail is not null).ToList();
 
-        Assert.Equal(13, filters.Count); // W10: the class's bake (procedure_done, pan)
-        Assert.Equal(new Trigger(WorldEvents.ItemPickedUp, Detail: "fruta"), filters[0].Trigger);
-        Assert.NotNull(TestGame.Nouns.ForLemma(filters[0].Detail!));
-        Assert.Equal([new Trigger(WorldEvents.BeaconReached, Detail: "bakery"), new Trigger(WorldEvents.BeaconReached, Detail: "smithy")], filters.Skip(1).Take(2).Select(static s => s.Trigger));
-        Assert.All(filters.Skip(1).Take(2), static s => Assert.Equal(s.Detail, s.PointPlace));
+        Assert.Equal(10, filters.Count); // W10: the class's bake (procedure_done, pan); Z04: the old first class's fruit pickup went; Z08: El pueblo's two walks (the bakery and the smithy) went with its old twenty-four steps
         Assert.Equal(
             [new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.OrderDelivered, "baker", "oven-wood"), new Trigger(WorldEvents.ItemGiven, "baker", "pan, request")],
-            filters.Skip(3).Take(3).Select(static s => s.Trigger));
-        Assert.Equal([new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.OrderDelivered, "smith", "axe-handle")], filters.Skip(6).Take(2).Select(static s => s.Trigger));
-        Assert.Equal([new Trigger(WorldEvents.BeaconReached, Detail: "npc.fisher"), new Trigger(WorldEvents.OrderDelivered, "farmer", "water-for-plants")], filters.Skip(8).Take(2).Select(static s => s.Trigger));
-        Assert.Equal([new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.ItemGiven, "farmer", "manzana, request")], filters.Skip(10).Take(2).Select(static s => s.Trigger));
-        Assert.Equal([new Trigger(WorldEvents.ProcedureDone, "baker", "pan")], filters.Skip(12).Select(static s => s.Trigger)); // W10: the bakery class waits for the bake
-        Assert.Equal("npc.fisher", filters[8].PointPlace);
-        Assert.NotNull(TestGame.Nouns.ForLemma(filters[3].Detail!));
+            filters.Take(3).Select(static s => s.Trigger));
+        Assert.Equal([new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.OrderDelivered, "smith", "axe-handle")], filters.Skip(3).Take(2).Select(static s => s.Trigger));
+        Assert.Equal([new Trigger(WorldEvents.BeaconReached, Detail: "npc.fisher"), new Trigger(WorldEvents.OrderDelivered, "farmer", "water-for-plants")], filters.Skip(5).Take(2).Select(static s => s.Trigger));
+        Assert.Equal([new Trigger(WorldEvents.ItemPickedUp, Detail: "madera"), new Trigger(WorldEvents.ItemGiven, "farmer", "manzana, request")], filters.Skip(7).Take(2).Select(static s => s.Trigger));
+        Assert.Equal([new Trigger(WorldEvents.ProcedureDone, "baker", "pan")], filters.Skip(9).Select(static s => s.Trigger)); // W10: the bakery class waits for the bake
+        Assert.Equal("npc.fisher", filters[5].PointPlace);
+        Assert.NotNull(TestGame.Nouns.ForLemma(filters[0].Detail!));
+        // Z07: the stall class's one do step waits for the loaf Pablo gives when asked (a gift's detail is the noun and how it came), the way Números y pan's purchase does.
+        var stall = Assert.Single(TestGame.Data.Lessons.Find("en-la-tienda")!.Steps, static s => s.Type == LessonStepType.Do);
+        Assert.Equal(new Trigger(WorldEvents.ItemGiven, "shopkeeper", "pan, request"), stall.Trigger);
     }
 
     [Fact]

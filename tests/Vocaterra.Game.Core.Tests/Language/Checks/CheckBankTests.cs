@@ -26,19 +26,21 @@ public sealed class CheckBankTests
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
     [Fact]
-    public void TheBundleHoldsFortySevenComprehensionItemsAndFortyEightProductionItems()
+    public void TheBundleHoldsFortyFourComprehensionItemsAndFiftyNineProductionItems()
     {
         // The pilot's 31 (sixteen heard, fifteen said) and, since village-plan V10, El pueblo's eight (four of each), since V11 Números y pan's eight, since V12 Gente
         // del pueblo's eight, since V13 ¿Cómo es?'s eight, since V14 Ayer en el pueblo's eight, since V17 Mañana en el pueblo's eight (four of
-        // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each).
+        // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(95, bank.Count);
-        Assert.Equal(47, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
+        Assert.Equal(102, bank.Count); // Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
+        Assert.Equal(43, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
-            ["say.pedir-agua", "say.si-por-favor", "say.no-gracias", "say.donde-esta-el-rio", "say.si", "say.no", "say.que-es-esto", "say.otra-vez", "say.mas-despacio",
-                "say.quiero-madera", "say.tengo-fruta", "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
-                "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia",
+            ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
+                "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
+                "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
+                "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
+                "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan",
                 "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes",
                 "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha",
                 "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan",
@@ -48,8 +50,11 @@ public sealed class CheckBankTests
                 "say.voy-a-hacer-pan", "say.hice-pan", "say.quiero-harina", "say.vendo-pan"],
             bank.Where(static i => i.Kind == CheckItemKind.Production).Select(static i => i.Id));
         Assert.Equal(
-            ["request_item", "confirm", "deny", "ask_directions", "confirm", "deny", "ask_what", "ask_repeat", "ask_slower", "state_want", "state_have", "state_want", "state_want", "state_action", "state_action",
-                "ask_directions", "ask_far", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
+            ["request_item", "deny", "ask_directions", "greet", "ask_name", "state_wellbeing", "ask_wellbeing", "ask_repeat", "farewell",
+                "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
+                "greet", "state_want", "state_want",
+                "state_want", "state_want", "state_action", "state_action",
+                "state_want", "ask_directions", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",
                 "state_action", "state_action", "state_action", "state_action",
                 "offer_item", "ask_total", "describe", "ask_pay", "state_action",
@@ -79,12 +84,13 @@ public sealed class CheckBankTests
         Assert.Equal(
             ["hear.que-necesitas", "hear.quieres-pan", "hear.pedir-agua", "hear.no-gracias", "hear.donde-esta-el-rio", "say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio"],
             bank.Where(static i => i.Lesson is null).Select(static i => i.Id));
-        Assert.Equal(8, bank.Count(static i => i.Lesson == "first-words"));
-        Assert.Equal(8, bank.Count(static i => i.Lesson == "first-class")); // L01: the items of units u4 and u4v went with them
+        Assert.Equal(["hear.necesitas-madera", "hear.me-llamo", "hear.mucho-gusto", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios"], bank.Where(static i => i.Lesson == "first-words").Select(static i => i.Id)); // «Hola» (Z03)
+        Assert.Equal(["hear.es-madera", "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said"], bank.Where(static i => i.Lesson == "first-class").Select(static i => i.Id)); // Luna's first class (Z04)
+        Assert.Equal(["say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera", "hear.hay-agua"], bank.Where(static i => i.Lesson == "tengo-y-necesito").Select(static i => i.Id)); // her second class (Z04)
         Assert.Equal(["hear.que-quieren-ustedes", "say.ella-quiere-fruta", "say.necesitamos-agua"], bank.Where(static i => i.Lesson == "personas").Select(static i => i.Id));
         Assert.Equal(["hear.que-vas-a-comer", "hear.que-comiste-ayer", "say.voy-a-comer-pan", "say.ayer-comi-fruta"], bank.Where(static i => i.Lesson == "ayer-y-manana").Select(static i => i.Id));
         Assert.Equal(
-            ["hear.que-buscas", "hear.esta-a-la-izquierda", "hear.hay-tres-casas", "hear.fuiste-a-la-panaderia", "say.donde-esta-la-panaderia", "say.esta-lejos", "say.voy-a-comprar-pan", "say.fui-a-la-panaderia"],
+            ["hear.que-buscas", "hear.esta-a-la-izquierda", "hear.adonde-vas", "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan"],
             bank.Where(static i => i.Lesson == "el-pueblo").Select(static i => i.Id));
         Assert.Equal(
             ["hear.tengo-diez-panes", "hear.cuantos-panes", "hear.cuesta-dos-monedas", "hear.que-compraste", "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes"],
@@ -126,7 +132,7 @@ public sealed class CheckBankTests
 
         var problems = Problems(Battery(Production.Replace("\"lesson\":null", "\"lesson\":\"no-such-lesson\"", StringComparison.Ordinal)));
 
-        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, personas, ayer-y-manana, el-pueblo, numeros-y-pan, gente-del-pueblo, como-es, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
+        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, tengo-y-necesito, en-la-tienda, el-pueblo, numeros-y-pan, gente-del-pueblo, personas, como-es, ayer-y-manana, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
     }
 
     [Fact]

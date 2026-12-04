@@ -90,6 +90,7 @@ internal static class WorldStart
         else
         {
             scene = buildFor(options.Seed);
+            data = data.ForPlayer(options.PlayerNameOrDefault); // Z02: the name fills {player} in the lessons' text; a save brings its own (SaveGame.Restore)
             session = new VoxelSession(data, options.Seed, GuideSession.DefaultStartedAt, scene, options.Credit);
         }
 

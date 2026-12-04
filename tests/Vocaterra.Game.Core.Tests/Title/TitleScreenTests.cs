@@ -83,6 +83,14 @@ public sealed class TitleScreenTests : IDisposable
         }
     }
 
+    // The New page with the player's name typed and the focus on the world's name, where the tests that predate Z02 expect to type.
+    private static void OpenNew(TitleScreen title, string player = "Sam")
+    {
+        title.Start(TitlePage.New);
+        title.Prefill(null, null, player);
+        Keys(title, GameKey.Down);
+    }
+
     private static void TypeText(TitleScreen title, string text)
     {
         foreach (var c in text)
@@ -166,7 +174,9 @@ public sealed class TitleScreenTests : IDisposable
         Assert.Equal("World 2", title.Name.Text); // the next free N
         Assert.Equal(string.Empty, title.Seed.Text);
         Assert.Equal(WorldKind.Streamed, title.WorldType);
-        Assert.Equal(TitleSlot.NameField, title.Selected);
+        Assert.Equal(TitleSlot.PlayerField, title.Selected); // the player's name comes first (Z02)
+        Assert.Equal(string.Empty, title.Player.Text);
+        Assert.Equal(PlayerNameProblem.Empty, title.PlayerIssue);
         Assert.True(title.TakesText);
         Assert.Equal(NameProblem.None, title.NameIssue);
 
@@ -178,7 +188,7 @@ public sealed class TitleScreenTests : IDisposable
     public void Given_TheNewPage_When_TheNameIsTypedOverTheDefault_Then_TheDefaultIsReplacedAndEditsWork()
     {
         var title = NewRig().Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
 
         TypeText(title, "Luna");
         Assert.Equal("Luna", title.Name.Text); // the first typing replaces the default "World 1"
@@ -197,7 +207,7 @@ public sealed class TitleScreenTests : IDisposable
     public void Given_TheDefaultNameAndABackspace_When_NothingElseWasTyped_Then_TheWholeDefaultGoes()
     {
         var title = NewRig().Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
 
         title.HandleInput(Press(GameKey.Back));
 
@@ -210,7 +220,7 @@ public sealed class TitleScreenTests : IDisposable
     {
         var rig = NewRig();
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
         title.Prefill("   ", null);
 
         Walk(title, TitleSlot.Create);
@@ -236,7 +246,7 @@ public sealed class TitleScreenTests : IDisposable
         var rig = NewRig();
         _ = rig.Store.Create("Mine", 1UL, WorldKind.Streamed);
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
 
         title.Prefill("mine", null);
         Assert.Equal(NameProblem.Taken, title.NameIssue); // shown as it is typed
@@ -253,7 +263,7 @@ public sealed class TitleScreenTests : IDisposable
     {
         var rig = NewRig();
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
         title.Prefill(new string('x', WorldNames.MaxLength), null);
         TypeText(title, "y"); // the field takes no more than the limit
 
@@ -266,7 +276,7 @@ public sealed class TitleScreenTests : IDisposable
     {
         var rig = NewRig();
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
         TypeText(title, "Luna");
         Keys(title, GameKey.Enter); // the name's Enter goes to the seed
         Assert.Equal(TitleSlot.SeedField, title.Selected);
@@ -281,7 +291,7 @@ public sealed class TitleScreenTests : IDisposable
 
         var choice = title.Choice!;
         Assert.Equal(TitleChoiceKind.NewWorld, choice.Kind);
-        Assert.Equal(new WorldMeta(1, "Luna", 1234UL, WorldKind.Valley, 1_000, 1_000), choice.World!.Meta);
+        Assert.Equal(new WorldMeta(2, "Luna", 1234UL, WorldKind.Valley, 1_000, 1_000, Player: "Sam"), choice.World!.Meta);
         Assert.Equal("luna", choice.World.Folder);
         Assert.True(File.Exists(choice.World.MetaPath));
         Assert.Equal(0, rig.Draws);
@@ -292,7 +302,7 @@ public sealed class TitleScreenTests : IDisposable
     {
         var rig = NewRig();
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
         Keys(title, GameKey.Down); // the seed field
         TypeText(title, "hola mundo");
 
@@ -308,7 +318,7 @@ public sealed class TitleScreenTests : IDisposable
         var rig = NewRig();
         rig.Draw = 424242UL;
         var title = rig.Make();
-        title.Start(TitlePage.New);
+        OpenNew(title);
 
         Keys(title, GameKey.Down, GameKey.Down, GameKey.Enter); // Seed -> Random, pressed
         Assert.Equal("424242", title.Seed.Text);
@@ -335,7 +345,7 @@ public sealed class TitleScreenTests : IDisposable
             seen.Add(title.Selected);
         }
 
-        Assert.Equal([0, 1, 2, 3, 4, 5, 0], seen);
+        Assert.Equal([TitleSlot.PlayerField, 0, 1, 2, 3, 4, 5, TitleSlot.PlayerField], seen);
         title.HandleInput(new TestInputFrame { Keys = new HashSet<GameKey> { GameKey.Tab, GameKey.LeftShift } });
         Assert.Equal(TitleSlot.NewBack, title.Selected); // Shift+Tab walks back
     }
@@ -350,7 +360,7 @@ public sealed class TitleScreenTests : IDisposable
 
         title.HandleInput(new TestInputFrame { PointerX = 900 }); // the first frame of the page only notes where the pointer stands
         title.HandleInput(new TestInputFrame { PointerX = TitleSlot.Create }); // the pointer moves over Create
-        Assert.Equal(TitleSlot.NameField, title.Selected); // the focus stays
+        Assert.Equal(TitleSlot.PlayerField, title.Selected); // the focus stays
         Assert.Equal(TitleSlot.Create, title.Hover);
 
         title.HandleInput(Click(TitleSlot.SeedField, 0));
@@ -664,5 +674,140 @@ public sealed class TitleScreenTests : IDisposable
         Assert.All(TitleText.UiKeys, static key => Assert.False(TestGame.Locale.Ui(key, ("name", "n"), ("why", "w"), ("seed", "1"), ("type", "t"), ("played", "p")).StartsWith('⟦'), key));
         Assert.Equal("titleNameEmpty", TitleText.KeyOf(NameProblem.Empty));
         Assert.Equal(string.Empty, TitleText.KeyOf(NameProblem.None));
+    }
+
+    // ---- The player's name (Z02).
+
+    [Fact]
+    public void Given_TheNewPage_When_Opened_Then_YourNameIsTheFirstFieldAndTheKeyboardWalksItBeforeTheWorldName()
+    {
+        var title = NewRig().Make();
+        title.Start(TitlePage.New);
+
+        Assert.Equal(TitleSlot.PlayerField, title.Selected);
+        Assert.Equal(TitleSlot.PlayerField, title.NewOrder[0]);
+        Assert.Equal(TitleSlot.NameField, title.NewOrder[1]);
+        TypeText(title, "Ana");
+        Assert.Equal("Ana", title.Player.Text);
+        Assert.Equal("World 1", title.Name.Text); // typing went to the player's name, not over the world's default
+        Keys(title, GameKey.Enter); // Enter in the player's name goes on to the world's
+        Assert.Equal(TitleSlot.NameField, title.Selected);
+        Keys(title, GameKey.Up);
+        Assert.Equal(TitleSlot.PlayerField, title.Selected);
+        Assert.Equal(PlayerNameProblem.None, title.PlayerIssue);
+    }
+
+    [Fact]
+    public void Given_ThePlayersName_When_EditedByKeys_Then_BackspaceDeleteAndTheCaretWork()
+    {
+        var title = NewRig().Make();
+        title.Start(TitlePage.New);
+        TypeText(title, "Anna");
+
+        title.HandleInput(Press(GameKey.Back));
+        title.HandleInput(new TestInputFrame());
+        title.HandleInput(Press(GameKey.Left));
+        title.HandleInput(new TestInputFrame());
+        TypeText(title, "-");
+
+        Assert.Equal("An-n", title.Player.Text);
+        TypeText(title, new string('x', 30));
+        Assert.Equal(PlayerNames.MaxLength, title.Player.Text.Length); // the field takes no more than the limit
+    }
+
+    [Fact]
+    public void Given_NoPlayerName_When_CreateIsChosen_Then_StartIsRefusedWithAShortMessageAndTheFieldHasTheFocus()
+    {
+        var rig = NewRig();
+        var title = rig.Make();
+        title.Start(TitlePage.New);
+        Walk(title, TitleSlot.Create);
+
+        Keys(title, GameKey.Enter);
+
+        Assert.Null(title.Choice);
+        Assert.Equal(new TitleNotice("titlePlayerEmpty", string.Empty), title.Notice);
+        Assert.Equal(TitleSlot.PlayerField, title.Selected);
+        Assert.Empty(rig.Store.List());
+    }
+
+    [Theory]
+    [InlineData("R2D2", "titlePlayerInvalid")]
+    [InlineData("Ana!", "titlePlayerInvalid")]
+    [InlineData("-", "titlePlayerInvalid")]
+    [InlineData("   ", "titlePlayerEmpty")]
+    public void Given_AnInvalidPlayerName_When_CreateIsChosen_Then_ItIsRefusedAndNoWorldIsMade(string name, string key)
+    {
+        var rig = NewRig();
+        var title = rig.Make();
+        title.Start(TitlePage.New);
+        title.Prefill(null, null, name);
+
+        Assert.True(title.Press(TitleAction.Create));
+
+        Assert.Null(title.Choice);
+        Assert.Equal(key, title.Notice!.Key);
+        Assert.Equal(TitleSlot.PlayerField, title.Selected);
+        Assert.Empty(rig.Store.List());
+    }
+
+    [Fact]
+    public void Given_APlayerNameWithAnAccentAHyphenAndAnApostrophe_When_CreateIsChosen_Then_TheWorldHoldsItCleaned()
+    {
+        var rig = NewRig();
+        var title = rig.Make();
+        title.Start(TitlePage.New);
+        title.Prefill(null, null, " Zoë  O'Brien-Núñez ");
+
+        Assert.True(title.Press(TitleAction.Create));
+
+        Assert.Equal("Zoë O'Brien-Núñez", title.Choice!.World!.Meta!.Player);
+        Assert.Equal("Zoë O'Brien-Núñez", Assert.Single(rig.Store.List()).Meta!.Player); // Load lists it
+        Assert.Equal(2, title.Choice.World.Meta.Schema);
+    }
+
+    [Fact]
+    public void Given_AWorldWithAPlayer_When_TheLoadPageOpens_Then_TheEntryCarriesTheName()
+    {
+        var rig = NewRig();
+        _ = rig.Store.Create("Hills", 3UL, WorldKind.Streamed, player: "Siobhán");
+        var title = rig.Make();
+
+        title.Start(TitlePage.Load);
+
+        Assert.Equal("Siobhán", title.Worlds.Single().Meta!.Player);
+    }
+
+    [Fact]
+    public void Given_TheNewPageWithMouse_When_YourNameIsClicked_Then_ItTakesTheFocusAndTheTyping()
+    {
+        var rig = NewRig();
+        rig.Metrics.Slot = static (page, _, _, x, _) => page == TitlePage.New ? x : null;
+        var title = rig.Make();
+        title.Start(TitlePage.New);
+        title.HandleInput(new TestInputFrame { PointerX = 900 });
+        title.HandleInput(Click(TitleSlot.NameField, 0));
+        Assert.Equal(TitleSlot.NameField, title.Selected);
+
+        title.HandleInput(new TestInputFrame { PointerX = TitleSlot.PlayerField });
+        title.HandleInput(Click(TitleSlot.PlayerField, 0));
+        TypeText(title, "Ana");
+
+        Assert.Equal(TitleSlot.PlayerField, title.Selected);
+        Assert.Equal("Ana", title.Player.Text);
+    }
+
+    [Fact]
+    public void Given_APlayerNameTyped_When_TheNewPageOpensAgain_Then_ItIsAskedAgain()
+    {
+        var title = NewRig().Make();
+        title.Start(TitlePage.New);
+        TypeText(title, "Ana");
+        Keys(title, GameKey.Escape);
+
+        Keys(title, GameKey.Enter);
+
+        Assert.Equal(TitlePage.New, title.Page);
+        Assert.Equal(string.Empty, title.Player.Text);
     }
 }

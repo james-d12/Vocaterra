@@ -5,193 +5,105 @@
   "npc": "fisher",
   "level": "a1",
   "autoStart": false,
-  "after": "ayer-y-manana",
+  "after": "en-la-tienda",
   "session": 4,
   "verbs": [
     {
-      "lemma": "buscar",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
       "lemma": "comprar",
       "person": "1",
-      "number": "sg",
-      "tense": "ir-a"
-    },
-    {
-      "lemma": "hacer",
-      "person": "2",
       "number": "sg",
       "tense": "ir-a"
     }
   ],
   "steps": [
     {
-      "id": "v0-hello",
-      "type": "review",
-      "candidates": [
-        {
-          "phrase": "hola",
-          "line": "fisher_hello.1"
-        }
-      ]
+      "id": "r1-meet",
+      "type": "answer",
+      "phrase": "me-llamo-player",
+      "prompt": "lesson-my-name",
+      "line": "guide.lesson.fisher.meet.1",
+      "build": true,
+      "person": "1sg"
     },
     {
-      "id": "v0-intro",
-      "type": "explain"
+      "id": "r2-seek",
+      "type": "answer",
+      "phrase": "necesito-monedas-pero-no-tengo",
+      "prompt": "lesson-need",
+      "line": "guide.lesson.fisher.seek.1",
+      "build": true,
+      "person": "1sg"
     },
     {
-      "id": "v1-bakery",
+      "id": "r3-buy",
+      "type": "answer",
+      "phrase": "si-quiero-comprar-pan",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.fisher.buy.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "r4-order",
+      "type": "answer",
+      "phrase": "si-por-favor",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.fisher.order.1"
+    },
+    {
+      "id": "r5-thanks",
+      "type": "model",
+      "line": "fisher_order_yes.1"
+    },
+    {
+      "id": "r6-where",
       "type": "answer",
       "phrase": "donde-esta-la-panaderia",
-      "prompt": "fisher-open",
-      "line": "fisher_greet.1"
+      "prompt": "lesson-place",
+      "line": "guide.lesson.fisher.bread.1"
     },
     {
-      "id": "v1-left",
+      "id": "r7-left",
       "type": "listen",
       "line": "guide.lesson.fisher.left.1",
-      "correct": 0
+      "correct": 0,
+      "holdEnglish": true
     },
     {
-      "id": "v1-smithy",
+      "id": "r8-right",
       "type": "answer",
-      "phrase": "donde-esta-la-herreria",
-      "prompt": "lesson-place",
-      "line": "guide.lesson.fisher.more.1"
-    },
-    {
-      "id": "v1-right",
-      "type": "model",
+      "phrase": "gracias",
+      "prompt": "lesson-thanks",
       "line": "guide.lesson.fisher.right.1"
     },
     {
-      "id": "v2-far",
-      "type": "repeat",
-      "phrase": "esta-lejos",
-      "prompt": "lesson-far"
-    },
-    {
-      "id": "v2-near",
-      "type": "listen",
-      "line": "guide.lesson.fisher.near.1",
-      "correct": 0
-    },
-    {
-      "id": "v3-houses",
-      "type": "listen",
-      "line": "guide.lesson.fisher.hay.1",
-      "correct": 0
-    },
-    {
-      "id": "v3-well",
-      "type": "repeat",
-      "phrase": "hay-un-pozo",
-      "prompt": "lesson-hay"
-    },
-    {
-      "id": "v3-yes",
-      "type": "model",
-      "line": "guide.lesson.fisher.well.1"
-    },
-    {
-      "id": "v4-going",
+      "id": "r9-going",
       "type": "answer",
-      "phrase": "voy-a-la-panaderia",
+      "phrase": "voy-a-la-panaderia-del-pueblo",
       "prompt": "lesson-going",
       "line": "guide.lesson.fisher.going.1",
-      "person": "1sg",
-      "tense": "pres"
+      "build": true,
+      "person": "1sg"
     },
     {
-      "id": "v4-plan",
+      "id": "r10-plan",
       "type": "answer",
       "phrase": "voy-a-comprar-pan",
       "prompt": "lesson-plan-there",
       "line": "guide.lesson.fisher.plan.1",
+      "build": true,
       "person": "1sg",
       "tense": "ir-a"
     },
     {
-      "id": "v5-bakery",
-      "type": "do",
-      "pointPlace": "bakery",
-      "trigger": {
-        "event": "beacon_reached",
-        "detail": "bakery"
-      }
-    },
-    {
-      "id": "v5-smithy",
-      "type": "do",
-      "pointPlace": "smithy",
-      "trigger": {
-        "event": "beacon_reached",
-        "detail": "smithy"
-      }
-    },
-    {
-      "id": "v5-villager",
-      "type": "do",
-      "trigger": {
-        "event": "talk_opened",
-        "npc": "villager"
-      }
-    },
-    {
-      "id": "v6-sign",
-      "type": "listen",
-      "npc": "villager",
-      "line": "guide.lesson.villager.sign.1",
-      "correct": 0
-    },
-    {
-      "id": "v6-back",
-      "type": "do",
-      "npc": "villager",
-      "pointPlace": "npc.fisher",
-      "trigger": {
-        "event": "talk_opened",
-        "npc": "fisher"
-      }
-    },
-    {
-      "id": "v7-went",
+      "id": "r11-bye",
       "type": "answer",
-      "phrase": "fui-a-la-panaderia",
-      "prompt": "lesson-went-there",
-      "line": "guide.lesson.fisher.went.1",
-      "person": "1sg",
-      "tense": "pret"
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "fisher_bye.1"
     },
     {
-      "id": "v7-hungry",
-      "type": "model",
-      "line": "guide.lesson.fisher.hungry.1"
-    },
-    {
-      "id": "v8-thanks",
-      "type": "review",
-      "candidates": [
-        {
-          "phrase": "gracias",
-          "line": "guide.lesson.fisher.end.1"
-        }
-      ]
-    },
-    {
-      "id": "v8-bye",
-      "type": "repeat",
-      "phrase": "adios"
-    },
-    {
-      "id": "v8-table",
-      "type": "explain"
-    },
-    {
-      "id": "v8-recap",
+      "id": "r12-recap",
       "type": "recap"
     }
   ]

@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "en-la-tienda",
+  "npc": "shopkeeper",
+  "level": "a1",
+  "autoStart": false,
+  "after": "tengo-y-necesito",
+  "session": 2,
+  "steps": [
+    {
+      "id": "s1-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "lesson-wellbeing",
+      "line": "guide.lesson.shop.how.1",
+      "build": true
+    },
+    {
+      "id": "s1-name",
+      "type": "answer",
+      "phrase": "me-llamo-player",
+      "prompt": "lesson-my-name",
+      "line": "guide.lesson.shop.name.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "s1-nice",
+      "type": "answer",
+      "phrase": "mucho-gusto-said",
+      "prompt": "lesson-hello",
+      "line": "guide.lesson.shop.nice.1"
+    },
+    {
+      "id": "s2-ask",
+      "type": "repeat",
+      "phrase": "tienes-agua-said",
+      "prompt": "lesson-have",
+      "person": "2sg"
+    },
+    {
+      "id": "s2-have",
+      "type": "model",
+      "line": "guide.lesson.shop.have.1"
+    },
+    {
+      "id": "s2-need",
+      "type": "answer",
+      "phrase": "necesito-pan",
+      "prompt": "lesson-need",
+      "line": "shop_need.1",
+      "person": "1sg"
+    },
+    {
+      "id": "s2-water",
+      "type": "answer",
+      "phrase": "quiero-agua-por-favor",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.shop.water.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "s2-price",
+      "type": "repeat",
+      "phrase": "cuanto-cuesta",
+      "prompt": "lesson-price"
+    },
+    {
+      "id": "s2-cost",
+      "type": "model",
+      "line": "shop_price.1"
+    },
+    {
+      "id": "s3-buy",
+      "type": "answer",
+      "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
+      "prompt": "lesson-want",
+      "line": "guide.lesson.shop.buy.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "s3-gift",
+      "type": "model",
+      "line": "guide.lesson.shop.gift.1"
+    },
+    {
+      "id": "s4-ask",
+      "type": "do",
+      "trigger": {
+        "event": "item_given",
+        "npc": "shopkeeper",
+        "detail": "pan, request"
+      }
+    },
+    {
+      "id": "s4-got",
+      "type": "model",
+      "line": "guide.lesson.shop.got.1"
+    },
+    {
+      "id": "s4-more",
+      "type": "answer",
+      "phrase": "no-gracias",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.shop.more.1",
+      "build": true
+    },
+    {
+      "id": "s5-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "shop_done.1"
+    },
+    {
+      "id": "s6-recap",
+      "type": "recap"
+    }
+  ]
+}

@@ -142,6 +142,11 @@ public sealed class AgentStateMachine
             return false;
         }
 
+        if (condition.Negated is { } negated && negated != verdict.Negated)
+        {
+            return false;
+        }
+
         if (condition.AnyErrorTag is { } any && !HasError(verdict, any))
         {
             return false;
@@ -233,6 +238,11 @@ public sealed class AgentStateMachine
                 if (transition.OnHostEvent is { Length: 0 })
                 {
                     throw Invalid($"a transition of state '{state.Id}' has an empty onHostEvent; omit the field instead.");
+                }
+
+                if (transition.OnHostEvent is not null && transition.On.Negated is not null)
+                {
+                    throw Invalid($"a host-event transition of state '{state.Id}' has a 'negated' condition; a host event has no verdict.");
                 }
 
                 ValidateCondition(state.Id, transition.On);

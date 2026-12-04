@@ -108,13 +108,13 @@ public sealed class SettingsFileTests : IDisposable
         Assert.DoesNotContain("\"settings\"", text, StringComparison.Ordinal);
         Assert.DoesNotContain("textScale", text, StringComparison.Ordinal);
         Assert.Equal(text, SaveGame.Save(session));
-        Assert.Equal(13, SaveGame.Parse(text).Version);
+        Assert.Equal(14, SaveGame.Parse(text).Version);
     }
 
     [Fact]
     public void Given_ASaveOfVersion11WithSettings_When_ItIsRead_Then_ItIsRefusedAsOlder()
     {
-        var text = SaveGame.Save(TestGame.NewSession()).Replace("\"version\":13,", "\"version\":11,", StringComparison.Ordinal);
+        var text = SaveGame.Save(TestGame.NewSession()).Replace("\"version\":14,", "\"version\":11,", StringComparison.Ordinal);
 
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse(text));
 

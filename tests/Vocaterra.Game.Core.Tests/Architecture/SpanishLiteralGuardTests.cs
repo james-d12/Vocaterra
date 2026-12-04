@@ -20,6 +20,7 @@ public sealed class SpanishLiteralGuardTests
     // other Spanish word the code tested into game/words.json; an entry added here needs a reason that is not a Spanish word the game tests.
     private static readonly Dictionary<(string File, string Literal), string> Allowed = new()
     {
+        [("Vocaterra.Game.Core/Language/Lessons/LessonMetrics.cs", "*")] = "the recycling check's measure: the fixed chunks and spine verb forms it counts are a developer's constants, not words the game says or tests (Z05)",
         [("Vocaterra.Game/Startup/LaunchOptions.cs", "*")] = "the launch options' usage text and examples: a developer's test aids, never a learner's words",
         [("Vocaterra.Game.Core/Content/GameDataValidator.cs", "*")] = "validator messages naming a file's problem (a developer's text, not learner-facing)",
         [("Vocaterra.Game.Core/Language/Checks/CheckBattery.cs", "*")] = "the check battery's console log line (the scripted runs compare the log; developer text)",

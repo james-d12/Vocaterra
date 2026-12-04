@@ -162,6 +162,7 @@ public sealed class MountainRemovedTests
         var session = TestGame.NewSession();
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.EndTalk();
 

@@ -30,6 +30,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
     {
         var session = PeopleLessonTests.AtStep("(after the last step)"); // no step has this id: Gente del pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("gente-del-pueblo"));
+        session.Lessons.CountAsCompleted("personas", 6); // «¿Cómo es?» comes after «Personas» since Z07, which follows «Gente del pueblo»: counted done, not played
         session.EndTalk();
         session.Day = 7;
         session.Sitting = 7;
@@ -94,7 +95,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("farmer", 7, false, "gente-del-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("farmer", 7, false, "personas", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 7", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("field", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the farmer at the field
         Assert.Contains("León", lesson.Objective, StringComparison.Ordinal);
@@ -203,7 +204,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         // The order's line says plantas and traes (planta and traer are A2 in the bundle's lists): the lesson is held to A2, and no lesson word is above it. The earlier
         // six stay a1.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
-        Assert.Equal([LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2], Book.Lessons.Take(8).Select(static l => l.Level));
+        Assert.Equal([LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2], Book.Lessons.Take(9).Select(static l => l.Level));
         Assert.True(TestGame.Bundle.Cefr["a2"].Contains("traer") && !TestGame.Bundle.Cefr["a1"].Contains("traer"));
         Assert.True(TestGame.Bundle.Cefr["a2"].Contains("planta") && !TestGame.Bundle.Cefr["a1"].Contains("planta"));
         Assert.Contains(Book.Find(LessonId)!.Steps, static s => s.Line is { } line && line.Text.Contains("traes", StringComparison.Ordinal));

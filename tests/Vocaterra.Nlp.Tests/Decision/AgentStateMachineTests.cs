@@ -133,6 +133,59 @@ public class AgentStateMachineTests
         Assert.Equal(new AgentAction("model_word", null, null), Assert.Single(result.Actions));
     }
 
+    private const string NegatedJson =
+        """
+        {
+          "agentId": "stall", "initialState": "need",
+          "variantPools": [],
+          "states": [
+            { "id": "need", "transitions": [
+              { "on": { "intent": "state_action", "negated": true }, "to": "need", "actions": [ { "dialogueIntent": "never_mind" } ] },
+              { "on": { "intent": "state_action" }, "to": "need", "actions": [ { "dialogueIntent": "nice" } ] },
+              { "on": { "intent": "state_want", "negated": false }, "to": "need", "actions": [ { "dialogueIntent": "plain_only" } ] }
+            ] }
+          ]
+        }
+        """;
+
+    [Fact]
+    public void NegatedPredicateTakesTheNegatedTransitionOnlyForANegatedLine()
+    {
+        var machine = AgentStateMachine.FromJson(NegatedJson);
+        var plain = TestVerdicts.Make("state_action", true, 1.0);
+
+        var negated = machine.Step(machine.InitialState(), plain with { Negated = true }, new SeededRng(1));
+        var normal = machine.Step(machine.InitialState(), plain, new SeededRng(1));
+
+        Assert.Equal("never_mind", Assert.Single(negated.Actions).DialogueIntent);
+        Assert.Equal("nice", Assert.Single(normal.Actions).DialogueIntent);
+    }
+
+    [Fact]
+    public void NegatedFalseMatchesOnlyAPlainLineAndAbsentMatchesBoth()
+    {
+        var machine = AgentStateMachine.FromJson(NegatedJson);
+        var want = TestVerdicts.Make("state_want", true, 1.0);
+
+        Assert.Equal("plain_only", Assert.Single(machine.Step(machine.InitialState(), want, new SeededRng(1)).Actions).DialogueIntent);
+        Assert.Empty(machine.Step(machine.InitialState(), want with { Negated = true }, new SeededRng(1)).Actions);
+    }
+
+    [Fact]
+    public void NegatedSurvivesTheJsonRoundTripAndIsOmittedWhenAbsent()
+    {
+        var json = CanonicalJson.Serialize(AgentStateMachine.FromJson(NegatedJson).Definition);
+
+        Assert.Equal(AgentStateMachine.FromJson(NegatedJson).Definition.States[0].Transitions[0].On, AgentStateMachine.FromJson(json).Definition.States[0].Transitions[0].On);
+        Assert.Equal(3, json.Split("\"negated\"").Length - 1);
+    }
+
+    [Fact]
+    public void NegatedOnAHostEventTransitionIsRejected()
+    {
+        Assert.Throws<InvalidDataException>(() => AgentStateMachine.FromJson("""{ "agentId": "n", "initialState": "a", "states": [ { "id": "a", "transitions": [ { "onHostEvent": "ping", "on": { "negated": true }, "to": "a", "actions": [] } ] } ] }"""));
+    }
+
     [Fact]
     public void CommunicatedPredicateMatchesFalse()
     {

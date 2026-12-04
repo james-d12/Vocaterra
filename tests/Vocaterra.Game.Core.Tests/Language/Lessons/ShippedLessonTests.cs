@@ -9,9 +9,9 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The guide's first lesson, <c>first-words</c> (S17, D-game-15), through the real core: the opening that holds no quiz, the six units in order with typed
-/// answers, the guide speaking for herself through the lesson (her ordinary replies are not shown), the repeat and the slow repeat that do what they say, "No sé"
-/// as a lesson phrase, the English that thins, the fail-forward paths and the phrases the lesson leaves on the support ladder.
+/// The guide's first lesson, <c>first-words</c> (S17, D-game-15; rebuilt as «Hola» by Z03, D-game-38), through the real core: the opening that holds no quiz, the sixteen steps in order with typed
+/// answers, the guide speaking for herself through the lesson (her ordinary replies are not shown), the repeat that does what it says, the help at the name step, the English that thins, the
+/// fail-forward paths and the phrases the lesson leaves on the support ladder. The steps themselves are in <see cref="HolaLessonTests"/>.
 /// </summary>
 public sealed class ShippedLessonTests(ITestOutputHelper output)
 {
@@ -58,7 +58,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
 
         Assert.Empty(opening.Lines); // no "¿En qué te ayudo?" before the first step
         Assert.True(session.Lessons.Engaged);
-        Assert.Equal("u1-welcome", session.Lessons.Current!.Id);
+        Assert.Equal("h1-welcome", session.Lessons.Current!.Id);
         Assert.True(session.GuideMet);
         Assert.Equal("camp", session.CurrentObjective?.Id);
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.GuideMet);
@@ -66,7 +66,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheWholeLessonRunsWithTypedAnswersInSixUnitsAndEveryStepEndsDone()
+    public void TheWholeLessonRunsWithTypedAnswersInSixteenStepsAndEveryStepEndsDone()
     {
         var session = AtGuide();
 
@@ -77,12 +77,10 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             output.WriteLine($"{step.Id,-14} {step.Type,-8} {step.Sent,-26} {step.Outcome,-8} {string.Join(" / ", step.Shown)}");
         }
 
-        Assert.Equal(25, steps.Count); // the introduction: u4 and u4v became Luna's first class (L01)
+        Assert.Equal(15, steps.Count); // the introduction, «Hola» (Z03, the plan's 3.4; Z04b cut the second «Me llamo»)
         Assert.All(steps, static s => Assert.Equal(StepOutcome.Done, s.Outcome));
-        var units = steps.Select(static s => s.Id[..2]).Distinct().ToList();
-        Assert.Equal(["u1", "u2", "u3", "u5", "u6"], units);
-        Assert.Equal(["u1-welcome", "u1-hello", "u1-say-hola", "u1-name"], steps.Take(4).Select(static s => s.Id));
-        Assert.Equal("u6-recap", steps[^1].Id);
+        Assert.Equal(["h1-welcome", "h2-hello", "h3-say-hello", "h4-her-name"], steps.Take(4).Select(static s => s.Id));
+        Assert.Equal("h15-recap", steps[^1].Id);
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("first-words"));
         Assert.Null(session.Lessons.Active);
         Assert.Equal("first-class", session.Lessons.OfferFor("guide")?.LessonId); // Luna's first class is offered, never started by itself
@@ -98,8 +96,8 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         var steps = LessonDriver.CompleteAll(session);
 
         // A turn the lesson took shows nothing of the guide's chatter ("¿Qué buscas?", "A ver qué es.", "¡Muy bien!"): the lesson's next step is what she says.
-        var turns = steps.Where(static s => s.Turn is not null && s.Id is not ("u5-again" or "u5-slow")).ToList();
-        Assert.True(turns.Count >= 7);
+        var turns = steps.Where(static s => s.Turn is not null && s.Id is not "h11-again").ToList();
+        Assert.True(turns.Count >= 5);
         Assert.All(turns, s =>
         {
             Assert.True(s.Turn!.LessonHandled, s.Id);
@@ -109,38 +107,33 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void OtraVezAndMasDespacioDoWhatTheySayTheGuideRepeatsHerLastLineTheSecondTimeSlowly()
+    public void OtraVezDoesWhatItSaysTheGuideRepeatsHerLastLineAndMasDespacioSaysItSlowly()
     {
         var session = AtGuide();
         LessonDriver.Done again = null!;
-        LessonDriver.Done slower = null!;
         while (session.Lessons.Current is { } step)
         {
             var done = LessonDriver.DoStep(session);
-            if (step.Id == "u5-again")
+            if (step.Id == "h11-again")
             {
                 again = done;
-            }
-            else if (step.Id == "u5-slow")
-            {
-                slower = done;
                 break;
             }
         }
 
-        const string Fast = "Mira. La madera es para la antorcha.";
+        const string Long = "Necesitas madera, frutas y agua."; // step h10's line, said at normal speed
         Assert.Equal("Otra vez, por favor", again.Sent);
         Assert.Equal("ask_repeat", again.Turn!.Intent);
-        Assert.Equal([Fast], again.Shown);
+        Assert.Equal([Long], again.Shown);
         Assert.False(again.Turn.SlowFollowUp);
-        Assert.Equal("Más despacio, por favor", slower.Sent);
-        Assert.Equal("ask_slower", slower.Turn!.Intent);
-        Assert.Equal([Fast], slower.Shown);
-        Assert.True(slower.Turn.SlowFollowUp);
         Assert.Contains(GuideEvents.Repeat, again.Turn.HostEvents);
-        Assert.Contains(GuideEvents.RepeatSlow, slower.Turn.HostEvents);
         Assert.Equal(StepOutcome.Done, again.Outcome);
-        Assert.Equal(StepOutcome.Done, slower.Outcome);
+
+        // «Más despacio, por favor» is no step of this lesson (Luna's class teaches it, Z04), but it works with her: the slow recording of the same line.
+        var slower = session.Say("más despacio, por favor");
+        Assert.Equal("ask_slower", slower.Intent);
+        Assert.True(slower.SlowFollowUp);
+        Assert.Contains(GuideEvents.RepeatSlow, slower.HostEvents);
     }
 
     [Fact]
@@ -165,35 +158,30 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void NoSeIsTheAnswerOfItsStepAndNeverAHelpRequestThereAndSaysTheGuidesAnswerNext()
+    public void NoSeAtTheNameStepIsNeverWrongAndShowsTheHelpNotARetry()
     {
         var session = AtGuide();
-        LessonDriver.Done quiz = null!;
-        while (session.Lessons.Current is { } step)
+        while (session.Lessons.Current is { } step && step.Id != "h5-your-name")
         {
-            var done = LessonDriver.DoStep(session);
-            if (step.Id == "u5-quiz")
-            {
-                quiz = done;
-                break;
-            }
+            _ = LessonDriver.DoStep(session);
         }
 
-        Assert.Equal(("No sé", "dont_know", StepOutcome.Done), (quiz.Sent, quiz.Turn!.Intent, quiz.Outcome));
-        Assert.Equal("u5-answer", session.Lessons.Current!.Id);
-        Assert.Equal("Esto es una piedra.", session.Lessons.Current.Line!.Text); // "No sé" is never wrong: she tells the answer
-        var use = session.Events.OfType<PhraseUse>().Last(static u => u.PhraseId == "no-se");
-        Assert.Equal(PhraseUseKind.DontKnow, use.Kind);
+        var turn = session.Say("no sé");
+
+        Assert.Equal("dont_know", turn.Intent);
+        Assert.Equal("h5-your-name", session.Lessons.Current!.Id); // not credited, and not a failed attempt
+        Assert.Equal("Say: Me llamo Sam. It means my name is Sam. Any name is fine.", session.Lessons.View!.Hint);
+        Assert.DoesNotContain(session.Events.OfType<PhraseUse>(), static u => !u.Correct);
     }
 
     [Fact]
     public void TheLessonLeavesItsPhrasesOnTheSupportLadderWithTheEnglishOffTheCardAfterTheFirstCorrectUse()
     {
-        var session = AtFirstClass();
+        var session = AtGuide();
 
-        _ = LessonDriver.CompleteAll(session, "first-class");
+        _ = LessonDriver.CompleteAll(session);
 
-        foreach (var id in new[] { "hola", "si", "que-es-esto", "si-por-favor", "otra-vez", "mas-despacio" })
+        foreach (var id in new[] { "hola", "otra-vez" })
         {
             var record = session.PhraseProgress.RecordOf(id);
             Assert.Equal(SupportLevel.CardAndAudio, record.Level); // the English rung went with the first correct use (S16); the next rungs need the spacing gaps
@@ -201,13 +189,13 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             Assert.True(record.CardShown >= 1, id);
         }
 
-        foreach (var id in new[] { "no", "gracias" })
+        foreach (var id in new[] { "bien-gracias", "que-tal", "adios" })
         {
             var record = session.PhraseProgress.RecordOf(id);
-            Assert.True(record.Unaided > 0, $"{id} was an answer step, unaided"); // no card was up: the explain step before it named the word
+            Assert.True(record.Unaided > 0, $"{id} was said with no card up"); // an answer step shows only Luna's line; the build step hides the phrase
         }
 
-        Assert.True(session.PhraseProgress.RecordOf("que-es-esto").Unaided > 0); // the second and third asks were answer steps
+        Assert.Equal(0, session.PhraseProgress.RecordOf("que-tal").Supported); // the build step: no help was pressed
     }
 
     [Fact]
@@ -261,27 +249,23 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheFruitStepWaitsForTheLearnerToPickAFruitAndPointsTheBeaconAtABush()
+    public void LunasTwoClassesFollowTheIntroductionOneAfterTheOtherAndNeitherStartsByItself()
     {
+        // Z04: the fruit step of the old class went (the camp task of «Hola» is the introduction's); the two classes are offered in turn and each ends with its recap.
         var session = AtFirstClass();
-        while (session.Lessons.Current is { } step && step.Id != "u4-pick")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
+        Assert.Equal("q0-how", session.Lessons.Current!.Id); // the first class opens with a warm-up of the introduction, no explanation
+        _ = LessonDriver.CompleteAll(session, "first-class");
+        Assert.False(session.Lessons.Engaged);
+        Assert.Equal("tengo-y-necesito", session.Lessons.OfferFor("guide")?.LessonId);
 
-        Assert.Equal("u4-pick", session.Lessons.Current!.Id);
-        Assert.Equal("fruta", session.Pointer!.Place); // the beacon is on the nearest berry bush
-        Assert.Contains("berry bush", session.Lessons.HudLine, StringComparison.Ordinal);
-        session.EndTalk(); // the player closes the panel to walk to the bush: a class at a do step stays engaged until the pickup (L01), and holds back nothing
-        Assert.True(session.Lessons.Engaged);
-        Assert.True(session.CanSave);
+        session.EndTalk();
+        _ = session.OpenTalkForClass("guide");
+        Assert.Equal("tengo-y-necesito", session.Lessons.Active?.Id);
+        _ = LessonDriver.CompleteAll(session, "tengo-y-necesito");
 
-        // A pickup of something else does not end the step; a fruit does.
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera"));
-        Assert.Equal("u4-pick", session.Lessons.Current!.Id);
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "fruta"));
-        Assert.Equal("u4-thanks", session.Lessons.Current!.Id);
-        Assert.Null(session.Lessons.HudLine);
+        Assert.Null(session.Lessons.OfferFor("guide"));
+        Assert.True(session.Lessons.IsDone("first-class"));
+        Assert.True(session.Lessons.IsDone("tengo-y-necesito"));
     }
 
     [Fact]
@@ -296,21 +280,24 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         var view = session.Lessons.View!;
 
         Assert.Equal(LessonStepType.Recap, view.Type);
-        Assert.Equal(7, view.RecapLines.Count);
+        Assert.Equal(6, view.RecapLines.Count);
         Assert.Contains("Hola. = Hello.", view.RecapLines);
-        Assert.Contains("Más despacio, por favor. = More slowly, please.", view.RecapLines);
-        Assert.Contains("¿Qué es esto? = What is this?", view.RecapLines);
+        Assert.Contains("Bien, gracias. = Fine, thank you.", view.RecapLines);
+        Assert.Contains("¿Qué tal? = How are you?", view.RecapLines);
+        Assert.Contains("Otra vez, por favor. = Again, please.", view.RecapLines);
+        Assert.Contains("Adiós. = Goodbye.", view.RecapLines);
     }
 
     [Fact]
-    public void TheGuideNeverAsksTheLearnerForTheirName()
+    public void TheLearnerSaysTheirOwnNameAndLunaSaysHers()
     {
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-words")!;
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
 
-        // "Me llamo Luna." is heard, not said (core finding M29d): no step has the learner say a name.
+        // «Me llamo Luna.» is heard (step h4) and the learner says «Me llamo {player}.» (step h5, D-game-38): the name is the player's own.
         Assert.Contains(lesson.Steps, static s => s.Line?.Text == "Me llamo Luna.");
-        Assert.DoesNotContain(lesson.Steps, s => s.Phrase is { } id && sheet.Find(id)!.Spanish.Contains("llamo", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(lesson.Steps, s => s.Phrase is { } id && sheet.Find(id)!.NamesPlayer && sheet.Find(id)!.Intent == "ask_name");
         Assert.False(sheet.Find("me-llamo")!.IsLearnerPhrase);
+        Assert.True(sheet.Find("me-llamo-player")!.IsLearnerPhrase);
     }
 }

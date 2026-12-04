@@ -1533,6 +1533,59 @@ this file. What is still open is collected in [open-items](../open-items.md).
   a lexicon noun (accents ignored) right before an adjective that belongs to no noun is re-rolled (the same skip reason); the oracle is unchanged. Regression: `NameReadAsNounTests` (the analyser's
   reading of «laná doloroso les», the failing recipe, 3 000 draws of the pattern analysed clean). Plan row text proposed: "M101 done: seed `3gcdMpDLcrQ4` fixed in the realiser (a name that is a noun
   once its accents are ignored is re-rolled before a loose adjective)."
+- **M102, the opening's Spanish for the game's Z series (2026-11-30; game Z01, D-game-38).** Readings in `content/game-v1/intents/intents.json` and one engine element.
+  *Article-less naming:* an optional article before any noun made `ella es alta`, `él es médico` and `luz es alta` read as `name_object` (many adjectives also have a noun reading; 12 line
+  tests broke), so the article-less alternatives take a literal list of mass nouns (agua, madera, fruta, pan, piedra, tierra, hierba, arena, hielo, carbón, cobre, cuero, harina, tela,
+  hierro, sal, carne, leche, comida); the articled grammars still take any noun, and a mass noun missing from the list stays unknown until a lesson adds it. `esto es madera` no longer
+  reads as `ask_what`; `eso es grande` and `esto es bueno` still do (the keyword rule on `esto`/`eso`, which `y esto` needs; not changed). *Negation:* the core has no polarity: `no es agua`
+  reads as `name_object` with the `no` ignored, as `no tengo pan` reads as `state_have`; M103 adds it. *Names:* `[NAME:slot]` takes only a word with no reading or noun-only readings, so `soy
+  james` and `soy siobhan` read as `ask_name` while `soy alto` stays `describe`; `soy el herrero` is unchanged; `soy maría` reads as `ask_name` (a noun-only reading counts as a name). The fuzz
+  suite's pattern parser reads `[NAME]`; no oracle changed. *Greetings:* `mucho gusto`, `encantado`, `encantada` (and with a name) read as `greet`, so an NPC answers «Hola» to «mucho gusto»;
+  a `nice_to_meet` intent is a one-intent change if the game wants another answer. `encantada de conocerte` stays unknown (`conocerte` is not in the lexicon). `y tú` and `y usted` read as
+  `ask_wellbeing`, with the harmless side effect that `yo y tú` does too. *Host phrases:* the pipeline's entry points take extra phrases for a constrained recognition's grammar (normalised and
+  merged with the answer set's, ignored in Open mode, not in the replay record; the repair step's retry grammar is the answer set's only, so the host passes them again on a retry).
+- **M103, negation in the verdict (2026-11-30; game Z01b, D-game-38).** A line is negated when a negation word stands right before a finite verb (clitics between), per clause:
+  `Negated` is "a clause is negated", and `ClauseNegation` lists the clauses of a line of several that has a negated one (`tengo madera pero no tengo agua`: false, true). A first
+  version listed every multi-clause line and moved lines with no negation (`como` is also a verb: `nosotros comemos como siempre` was `[false,false]`), so the list is kept only when a
+  clause denies. *Answer particles:* a bare `no` and `no gracias` have no verb and report nothing; `no sé` and `no entiendo` are the intent `dont_know`, which the catalog marks
+  `inherentNegation`, so they report no negation. *Speech and typing:* the pipeline passes the raw transcript, so typed commas reach the normalizer; `CaptureBreaks` records them, and a
+  break between `no` and its verb makes `no` an answer (`No, tengo madera.` is not negated). A spoken transcript has no punctuation, so `no tengo madera` is negated, the usual reading
+  without a pause. *Identity baseline:* re-recorded, 155 inputs, all negated lines. *Not read:* `nadie`, `nada`, `ni` (`no tengo ni pan ni agua` is one negated clause); a negation word
+  with an adverb before the verb (`no siempre tengo pan`); a question is read like a statement (`¿no tienes pan?` is negated). *Seen, not changed:* `guide-open` reads `no gracias` as `thank`.
+- **M106, negation an agent can answer (2026-12-02, for game Z07b).** A transition's condition may name `negated` (matched against
+  `Verdict.Negated`; on a host-event transition it is a load problem; a `negated: true` transition after a plain one for the same intent
+  is the lint warning `reach.transition`). Two causes of the stall's readings, fixed at the source: at a prompt allowing `deny`, a negated
+  verb clause read `unknown` because deny's bare `no` rule tied the verb's rule on lemma count and the rules rung skips ties (now the rule
+  that fills more slots wins, in a negated line only); «no quiero pan» read `unknown` at `stall-need` because the verb-first `request_item`
+  grammars had no place for `no` (five now begin with `(no)?`). Gated (merge `2cebd849`): 15,888 passed, 9 skipped; timing 24; no flaky.
+  Spot-check (CLI): «no quiero pan» at `stall-need` and `baker-open` is `request_item {pan}`, negated; greetings, «me llamo Ana» and «no» at
+  `lesson-yesno` unchanged. **Until game Z07b adds `negated: true` transitions, an NPC acts on a negated request as on a plain one: at
+  `baker-open` «no quiero pan» gets «Toma tu pan. ¡Gracias!»** (before M106 it was `unknown`). Z07b must land before `feature/lessons` goes
+  to a pull request.
+- **M105, the person of each clause (2026-12-02, for game Z07b).** The person check ran only on a subject pronoun before the verb
+  (`CheckSubjectVerb`), so a subjectless second-person verb beside a first-person clause was never checked («quieres comprar pan, pero no
+  tengo monedas», Z07). `SpanishClausePerson` (through `IAnalysisRules.ClausePersonErrors`) flags a 2sg declarative verb when a 1sg clause
+  is joined to it by a typed break or a conjunction; a clause ended by a typed `?`, with its own subject, a question word or an `o`
+  alternative is left alone (`NormalizedText.Questions`). Gated (merge `36f5663a`): 15,951 passed, 9 skipped; timing 24; no flaky; the
+  identity baseline did not move. Spot-check (CLI): «quieres comprar pan, pero no tengo monedas» at `lesson-want` quieres>quiero; the
+  correct line, «tengo pan, ¿tienes agua?», «bien, gracias, ¿y tú?», «buenos días, ¿cómo está usted?» clean. Known: spoken lines carry no
+  `?`, so a spoken «tienes agua y quiero pan» is flagged; 3sg and vosotros are not checked. Seen, already so before: «hola, me llamo Ana,
+  ¿y tú?» is `unknown` at `villager-open` (the kept gap «hola me llamo»).
+- **M107, the core stops flagging correct Spanish; the fuzz suite passes again (2026-12-02).** CI on PR #89 failed 6 fuzz tests after
+  M105 and M106 (the merge gate leaves the fuzz suite to CI). M105's clause-person error is removed: no rule on the line alone tells a
+  slip from an unstated «tú» («no necesito comprar … pero no tienes cantidad», «les cargo un bailarín y nos archivas unas penas»); only
+  pronoun subjects («yo quieres») are checked, and the game's lesson step judges the person (game Z07c). `NormalizedText.Questions` and
+  `TokenizedWord.EndsQuestion` stay. The decision fuzz's reference model now knows `negated` (the machine was right); the pipeline fuzz's
+  by-hand composition now passes `InherentNegation` (the pipeline was right: «no sabe por favor» reads `dont_know`, which carries its own
+  negation). Gated (merge `4dcd740b`): 16,278 passed, 9 skipped; timing 24; no flaky; the agent's fuzz run 143 passed in 2 m 30 s. Core
+  briefs now run the fuzz suite before reporting (`docs/process/milestone-briefs.md`).
+- **M108, «y tú» off the prompt is no near miss (2026-12-02).** CI's re-run after M107 (run 46955961356) failed one fuzz test (seed
+  `chQrXCoqiBH1`): at `lesson-what`, whose alias is «y esto», the correct «y tú» (M104's `ask_wellbeing`) was one pronoun from the alias, so
+  M75's near-miss rule derived `vocab.wrong` («tú», expected «esto»); «y usted» the same. `DeriveVocabWrong` now skips the near-miss branch
+  when the catalog reads the line as another intent; «cuál es esto» keeps its `vocab.wrong`. The agent's fuzz run found two more, fixed
+  without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
+  of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
+  word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
 - **M109, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
   goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
   `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`

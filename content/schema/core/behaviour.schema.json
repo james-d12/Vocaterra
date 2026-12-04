@@ -44,7 +44,8 @@
         "intent": { "type": "string", "minLength": 1, "description": "The verdict's intent must be this one." },
         "anyErrorTag": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The verdict has at least one of these error tags." },
         "noErrorTag": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The verdict has none of these error tags." },
-        "communicated": { "type": "boolean", "description": "Whether the verdict says the learner was understood." }
+        "communicated": { "type": "boolean", "description": "Whether the verdict says the learner was understood." },
+        "negated": { "type": "boolean", "description": "true takes only a negated line, false only a plain one; left out, either (M106)." }
       },
       "description": "The verdict condition. A predicate left out does not constrain the match, so {} matches every verdict."
     },

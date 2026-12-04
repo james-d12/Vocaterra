@@ -5,7 +5,8 @@
   "npc": "villager",
   "level": "a1",
   "autoStart": false,
-  "session": 2,
+  "after": "gente-del-pueblo",
+  "session": 6,
   "verbs": [
     {
       "lemma": "querer",
@@ -86,8 +87,9 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "hola",
-          "line": "villager_hello.1"
+          "phrase": "me-llamo-player",
+          "prompt": "lesson-my-name",
+          "line": "guide.lesson.villager.your_name.1"
         }
       ]
     },
@@ -213,7 +215,8 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "si-por-favor",
+          "phrase": "si",
+          "prompt": "stall-offer",
           "line": "shop_offer.1"
         },
         {

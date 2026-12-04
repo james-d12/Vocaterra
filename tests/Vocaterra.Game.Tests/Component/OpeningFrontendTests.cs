@@ -48,6 +48,7 @@ public sealed class OpeningFrontendTests
     {
         session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("innkeeper").Feet, session.Simulation.Player.FeetBlock)!.Value);
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
     }
 
@@ -255,7 +256,7 @@ public sealed class OpeningFrontendTests
         dialogue.Open(session.OpenTalk("guide"), "Guía");
         _ = session.Lessons.Continue();
         _ = session.Lessons.Continue();
-        Assert.Equal("u1-say-hola", session.Lessons.Current!.Id);
+        Assert.Equal("h3-say-hello", session.Lessons.Current!.Id);
         var before = dialogue.Lines.Count(static l => l.Speaker == DialogueSpeaker.Guide);
         _ = dialogue.Entry.Insert("hola");
 

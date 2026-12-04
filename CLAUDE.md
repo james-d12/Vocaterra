@@ -76,6 +76,10 @@ Facts every session needs:
   `Vocaterra.Game.Core/Atmosphere`, the drawing `Vocaterra.Game/Graphics/Sky` and `Graphics/Weather`. A weather kind is a row of data:
   consumers read the `AtmosphereSnapshot`'s channels, and no file under `src/` names a kind's id (two tests enforce it). `--time <hour>`
   and `--weather <id>` hold them for a run.
+- **Lessons that build (D-game-38):** `docs/game/curriculum-plan.md`, milestones Z01 to Z07 (prefix `Z<nn>:`), on `feature/lessons` in the
+  worktree `.claude/worktrees/lessons` (2026-11-30): the lessons rebuilt round a small spine of phrases, verbs and nouns reused throughout
+  (after Paul Noble's courses), the player's name picked on the New game page and said in the first lesson. Every rewritten lesson is held to
+  the plan's budgets (section 3.2) by the Z05 check.
 - **Content as data (D-game-21):** `docs/game/content-plan.md`, milestones C01 to C10 (prefix `C<nn>:`), all committed straight to
   `feature/content` (no milestone branches) and gated there: JSON Schemas, one `GameData` load, the L1 locale bundle `content/locale/` (outside game-v1's hash), objectives and NPCs as data.
   Closed on 2026-10-29: C01 to C08 are done (PR #16), C09 is assessed, and C10, the authoring CLI, is specified in the plan's section 3.8.

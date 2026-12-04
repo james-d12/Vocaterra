@@ -32,6 +32,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
 | [2026-12-04-1221-content-layers](2026-12-04-1221-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | CLm1 (renumber, merge main), then M113 and a draft PR; the content rewrites wait for Z10 in `main` |
+| [2026-11-30-1957-lessons](2026-11-30-1957-lessons.md) | Lessons that build on each other and the player's name (the Z series, D-game-38) on `feature/lessons` | Phase 1 done (Z01 to Z05); the owner's review of the Luna lessons, then Z06 (phase 2) with the owner |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |

@@ -166,10 +166,30 @@
           "minLength": 1,
           "description": "repeat, answer: the bundle prompt the answer is evaluated at (default: the row's)."
         },
+        "holdEnglish": {
+          "type": "boolean",
+          "description": "listen (Z04b): the English under the step's line is withheld on the panel, wherever the lesson plays that line, until the step is answered, so the gloss does not give the quiz away."
+        },
+        "build": {
+          "type": "boolean",
+          "description": "repeat, answer (Z02, the build step): while the step waits the strip shows the step's English and none of the phrase's Spanish; H shows it, and so does a turn that did not work. Grading, retries, fail-forward and the review spacing are unchanged."
+        },
         "person": {
           "type": "string",
           "pattern": "^[123](sg|pl)$",
           "description": "repeat, answer: the person of the verb the step expects (its retry line is the locale's lesson.<id>.<step>.personRetry)."
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1,
+          "description": "repeat, answer, review (Z06b): the lemma of the spine verb the answer's finite verb must have (poder, ir, querer; its retry line is the locale's lesson.<id>.<step>.lemmaRetry)."
+        },
+        "alsoOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/trigger"
+          },
+          "description": "do (Z06b): further world events that also complete the step, a way forward when its trigger cannot happen."
         },
         "tense": {
           "enum": [
@@ -188,7 +208,12 @@
         "pointPlace": {
           "type": "string",
           "minLength": 1,
-          "description": "do (VILLAGE_PLAN V02): a named place of the scene (a site, a point or a named prop: stall, river) the beacon points at when the step begins; a trigger { event: beacon_reached, detail: <the place> } ends the step on arrival. Not with point."
+          "description": "do, model or explain (VILLAGE_PLAN V02, Z06d): a named place of the scene (a site, a point or a named prop: stall, river) the beacon points at when the step begins; a trigger { event: beacon_reached, detail: <the place> } ends a do step on arrival. Not with point."
+        },
+        "pointWhile": {
+          "type": "string",
+          "pattern": "^[^.]+\\.[^.]+$",
+          "description": "With pointPlace (Z06d): an objective step as <objective>.<step> (camp.water); the beacon is pointed only while that step is not done."
         },
         "phrases": {
           "type": "array",

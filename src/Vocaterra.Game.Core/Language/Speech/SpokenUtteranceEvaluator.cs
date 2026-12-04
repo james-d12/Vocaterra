@@ -78,7 +78,13 @@ public sealed class SpokenUtteranceEvaluator
     /// Phase 1 of a spoken line (CR-017): the clip is recognized, once, and read. Complete the analysis with <see cref="CompleteTrace"/>; the
     /// recognizer is not called again.
     /// </summary>
-    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt) => Analyze(clip, prompt, false);
+    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt) => Analyze(clip, prompt, false, null);
+
+    /// <summary>Phase 1 of a spoken line with no host phrases (the overload below takes them).</summary>
+    /// <param name="clip">The clip.</param>
+    /// <param name="prompt">The prompt.</param>
+    /// <param name="freeTalk">Whether the turn is free talk (no lesson step, no review).</param>
+    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt, bool freeTalk) => Analyze(clip, prompt, freeTalk, null);
 
     /// <summary>
     /// Phase 1 of a spoken line (CR-017), with free talk told (V31): at one of the <see cref="FreeTalkPrompts"/> in free talk (<paramref name="freeTalk"/>) a line the
@@ -88,11 +94,34 @@ public sealed class SpokenUtteranceEvaluator
     /// <param name="clip">The clip.</param>
     /// <param name="prompt">The prompt.</param>
     /// <param name="freeTalk">Whether the turn is free talk (no lesson step, no review).</param>
-    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt, bool freeTalk)
+    /// <param name="hostPhrases">The host's phrases for the constrained grammar (Z02b: <see cref="HostPhrasesFor"/>), or null for none.</param>
+    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt, bool freeTalk, IReadOnlyList<string>? hostPhrases)
     {
         ArgumentNullException.ThrowIfNull(clip);
         ArgumentNullException.ThrowIfNull(prompt);
-        return (freeTalk && FreeTalkPrompts.Contains(prompt.PromptId) ? _freeTalk : _pipeline).Analyze(clip, prompt);
+        return (freeTalk && FreeTalkPrompts.Contains(prompt.PromptId) ? _freeTalk : _pipeline).Analyze(clip, prompt, hostPhrases);
+    }
+
+    /// <summary>The intent whose name the player says (Z02b): a prompt that allows it hears the player's name.</summary>
+    public const string AskNameIntent = "ask_name";
+
+    /// <summary>
+    /// The host phrases of a spoken turn at <paramref name="prompt"/> (Z02b): «me llamo {player}» and «soy {player}» at a prompt that allows
+    /// <see cref="AskNameIntent"/>, so the recognizer can hear the player's name when the model knows it; none at any other prompt. The one place
+    /// that builds the list: every spoken turn, and every retry of one, passes what this returns.
+    /// </summary>
+    /// <param name="prompt">The prompt of the turn.</param>
+    /// <param name="player">The player's name (<see cref="Worlds.PlayerNames"/>, already cleaned).</param>
+    public static IReadOnlyList<string> HostPhrasesFor(PromptSpec prompt, string player)
+    {
+        ArgumentNullException.ThrowIfNull(prompt);
+        ArgumentException.ThrowIfNullOrWhiteSpace(player);
+        if (!prompt.AllowedIntentIds.Contains(AskNameIntent, StringComparer.Ordinal))
+        {
+            return [];
+        }
+
+        return [$"me llamo {player}", $"soy {player}"];
     }
 
     /// <summary>
@@ -103,13 +132,14 @@ public sealed class SpokenUtteranceEvaluator
     /// <param name="recognition">The recognition to read.</param>
     /// <param name="clip">The clip it was made from.</param>
     /// <param name="prompt">The prompt.</param>
-    public UtteranceAnalysis AnalyzeRecognized(AsrResult recognition, PcmClip clip, PromptSpec prompt)
+    /// <param name="hostPhrases">The host phrases of the turn again (Z02b), as for <see cref="Analyze(PcmClip, PromptSpec, bool, IReadOnlyList{string})"/>.</param>
+    public UtteranceAnalysis AnalyzeRecognized(AsrResult recognition, PcmClip clip, PromptSpec prompt, IReadOnlyList<string>? hostPhrases = null)
     {
         ArgumentNullException.ThrowIfNull(recognition);
         ArgumentNullException.ThrowIfNull(clip);
         ArgumentNullException.ThrowIfNull(prompt);
         var services = new PipelineServices(new ScriptedWordRecognizer(recognition), null, new FakeEmbeddingModel(), new SilentSynthesizer(), _bundle);
-        return new UtterancePipeline(services, Options).Analyze(clip, prompt);
+        return new UtterancePipeline(services, Options).Analyze(clip, prompt, hostPhrases);
     }
 
     /// <summary>Phase 2 for an analysis made by <see cref="Analyze"/> or <see cref="AnalyzeRecognized"/>, in the context. Pure.</summary>

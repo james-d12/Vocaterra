@@ -68,23 +68,40 @@ public sealed class SoundEventMapperTests
         Assert.Empty(Mapper.ForSimulation(Sim(SimulationEventKind.WaterWithoutBottle), At)); // a hint, not a sound
     }
 
+    // Two units, as lessons carried them before the Z series: a step's unit is the "u<n>-" prefix of its id.
+    private const string TwoUnits = """
+        { "schemaVersion": 1, "lessons": [ { "id": "units", "npc": "guide", "level": "a1", "title": "Two units", "english": "Two units.", "autoStart": false, "steps": [
+          { "id": "u1-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say hello.", "help": "Say: Hola.", "retry": "Say: Hola." },
+          { "id": "u1-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course!", "english": "Thank her.", "help": "Say: Gracias.", "retry": "Say: Gracias." },
+          { "id": "u2-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say hello again.", "help": "Say: Hola.", "retry": "Say: Hola." },
+          { "id": "u2-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course!", "english": "Thank her again.", "help": "Say: Gracias.", "retry": "Say: Gracias." }
+        ] } ] }
+        """;
+
     [Fact]
     public void LessonStepsChimeSoftlyAUnitsLastStepChimesBrighterAndTheLessonEndsWithAFlourish()
     {
-        var lesson = Book.Value.Find("first-words")!;
+        // A unit is the "u<n>-" prefix of the step ids. No shipped lesson has one since the Z series (Hola's h1 to h16, Luna's classes' q0 to q7 and t0 to t6), so their steps all chime
+        // softly; a lesson that has them (here two units of two steps) chimes brighter at the end of each unit but the last.
+        var lesson = TestGame.Lessons(TwoUnits).Find("units")!;
+        var mapper = new SoundEventMapper(TestGame.Lessons(TwoUnits));
         LessonEvent Done(int step, StepOutcome outcome = StepOutcome.Done) => new(0, 0, LessonEventKind.StepDone, lesson.Id, step, lesson.Steps[step - 1].Id, "model", outcome);
 
-        // u1-welcome, u1-hello, u1-say-hola, u1-name | u2-intro ...
-        Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(1)));
-        Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(3)));
-        Assert.Equal([SoundCue.UnitDone], Mapper.ForGameEvent(Done(4)));
-        Assert.Equal([SoundCue.UnitDone], Mapper.ForGameEvent(Done(8))); // u2-no, the last of unit 2
-        Assert.Empty(Mapper.ForGameEvent(Done(lesson.Steps.Count))); // the last step: the lesson's own cue follows
-        Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(Done(1, StepOutcome.MovedOn))); // moving on is progress, not failure
-        Assert.Empty(Mapper.ForGameEvent(Done(1, StepOutcome.Skipped))); // a skip is the learner's choice: silence
-        Assert.Equal([SoundCue.LessonDone], Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.LessonCompleted, lesson.Id, 0, string.Empty, string.Empty)));
-        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepStarted, lesson.Id, 1, "u1-welcome", "explain")));
-        Assert.Empty(Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.Retry, lesson.Id, 1, "u1-welcome", "explain")));
+        Assert.Equal([SoundCue.StepDone], mapper.ForGameEvent(Done(1)));
+        Assert.Equal([SoundCue.UnitDone], mapper.ForGameEvent(Done(2)));
+        Assert.Equal([SoundCue.StepDone], mapper.ForGameEvent(Done(3)));
+        Assert.Empty(mapper.ForGameEvent(Done(lesson.Steps.Count))); // the last step: the lesson's own cue follows
+        foreach (var shipped in new[] { "first-words", "first-class", "tengo-y-necesito" })
+        {
+            var rewritten = Book.Value.Find(shipped)!;
+            Assert.All(Enumerable.Range(1, rewritten.Steps.Count - 1), i => Assert.Equal([SoundCue.StepDone], Mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepDone, rewritten.Id, i, rewritten.Steps[i - 1].Id, "model", StepOutcome.Done))));
+        }
+
+        Assert.Equal([SoundCue.StepDone], mapper.ForGameEvent(Done(1, StepOutcome.MovedOn))); // moving on is progress, not failure
+        Assert.Empty(mapper.ForGameEvent(Done(1, StepOutcome.Skipped))); // a skip is the learner's choice: silence
+        Assert.Equal([SoundCue.LessonDone], mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.LessonCompleted, lesson.Id, 0, string.Empty, string.Empty)));
+        Assert.Empty(mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.StepStarted, lesson.Id, 1, "u1-say-hola", "repeat")));
+        Assert.Empty(mapper.ForGameEvent(new LessonEvent(0, 0, LessonEventKind.Retry, lesson.Id, 1, "u1-say-hola", "repeat")));
     }
 
     [Fact]

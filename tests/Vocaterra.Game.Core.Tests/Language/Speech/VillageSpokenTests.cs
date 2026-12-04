@@ -15,13 +15,14 @@ public sealed class VillageSpokenTests(ITestOutputHelper output)
 {
     private static readonly (string Step, string Spoken, string Intent)[] Said =
     [
-        ("v1-bakery", "¿Dónde está la panadería?", "ask_directions"),
-        ("v1-smithy", "¿Dónde está la herrería?", "ask_directions"),
-        ("v2-far", "¿Está lejos?", "ask_far"),
-        ("v3-well", "¿Hay un pozo en el pueblo?", "ask_availability"),
-        ("v4-going", "Voy a la panadería.", "state_action"),
-        ("v4-plan", "Voy a comprar pan.", "state_action"),
-        ("v7-went", "Sí, fui a la panadería.", "state_action"),
+        ("r2-seek", "Necesito monedas, pero no tengo.", "state_want"),
+        ("r3-buy", "Sí, quiero comprar pan.", "state_want"),
+        ("r4-order", "Sí, por favor.", "confirm"),
+        ("r6-where", "¿Dónde está la panadería?", "ask_directions"),
+        ("r8-right", "Gracias.", "thank"),
+        ("r9-going", "Voy a la panadería del pueblo.", "state_action"),
+        ("r10-plan", "Voy a comprar pan.", "state_action"),
+        ("r11-bye", "Adiós.", "farewell"),
     ];
 
     [ModelFact(needsKokoro: true)]
@@ -30,7 +31,7 @@ public sealed class VillageSpokenTests(ITestOutputHelper output)
     {
         foreach (var (stepId, spoken, intent) in Said)
         {
-            using var session = VillageLessonTests.AtStep(stepId);
+            using var session = ElPuebloLessonTests.AtStep(stepId);
             Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
 
             _ = session.SubmitSpeak(spoken);

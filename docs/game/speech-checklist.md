@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1758 of the 1758 files have no mark (guide 584, baker 218, villager 218, farmer 176, shopkeeper 174, fisher 156, smith 136, innkeeper 96). Two files a line: the normal speed and the slow one.
+**To hear:** 1986 of the 1986 files have no mark (guide 670, baker 236, villager 232, shopkeeper 214, farmer 190, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -73,6 +73,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | answer_accepted.3.smith | speech/smith/answer_accepted.3.smith.wav | smith | 1.0 | ¡Eso es! |  |
 | answer_accepted.3.villager | speech/villager/answer_accepted.3.villager.slow.wav | villager | 0.8 | ¡Eso es! |  |
 | answer_accepted.3.villager | speech/villager/answer_accepted.3.villager.wav | villager | 1.0 | ¡Eso es! |  |
+| baker_again.1 | speech/baker/baker_again.1.slow.wav | baker | 0.8 | Claro. Otra vez. |  |
+| baker_again.1 | speech/baker/baker_again.1.wav | baker | 1.0 | Claro. Otra vez. |  |
 | baker_buy.1 | speech/baker/baker_buy.1.slow.wav | baker | 0.8 | ¡Gracias! Aquí tienes tus monedas. |  |
 | baker_buy.1 | speech/baker/baker_buy.1.wav | baker | 1.0 | ¡Gracias! Aquí tienes tus monedas. |  |
 | baker_bye.1 | speech/baker/baker_bye.1.slow.wav | baker | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -105,8 +107,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_help.1 | speech/baker/baker_help.1.wav | baker | 1.0 | Puedes decir: «Quiero dos panes, por favor». |  |
 | baker_helping.1 | speech/baker/baker_helping.1.slow.wav | baker | 0.8 | Te ayudo. |  |
 | baker_helping.1 | speech/baker/baker_helping.1.wav | baker | 1.0 | Te ayudo. |  |
+| baker_job.1 | speech/baker/baker_job.1.slow.wav | baker | 0.8 | Hago pan. Trabajo en la panadería. |  |
+| baker_job.1 | speech/baker/baker_job.1.wav | baker | 1.0 | Hago pan. Trabajo en la panadería. |  |
 | baker_listen.1 | speech/baker/baker_listen.1.slow.wav | baker | 0.8 | Escucha. |  |
 | baker_listen.1 | speech/baker/baker_listen.1.wav | baker | 1.0 | Escucha. |  |
+| baker_name.1 | speech/baker/baker_name.1.slow.wav | baker | 0.8 | Me llamo Luz. |  |
+| baker_name.1 | speech/baker/baker_name.1.wav | baker | 1.0 | Me llamo Luz. |  |
 | baker_nice.1 | speech/baker/baker_nice.1.slow.wav | baker | 0.8 | ¡Qué bien! |  |
 | baker_nice.1 | speech/baker/baker_nice.1.wav | baker | 1.0 | ¡Qué bien! |  |
 | baker_no_room.1 | speech/baker/baker_no_room.1.slow.wav | baker | 0.8 | Tu bolsa está llena. |  |
@@ -121,6 +127,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_ok.1 | speech/baker/baker_ok.1.wav | baker | 1.0 | Está bien. |  |
 | baker_order_yes.1 | speech/baker/baker_order_yes.1.slow.wav | baker | 0.8 | ¡Gracias! Hay árboles cerca del pueblo. |  |
 | baker_order_yes.1 | speech/baker/baker_order_yes.1.wav | baker | 1.0 | ¡Gracias! Hay árboles cerca del pueblo. |  |
+| baker_point.1 | speech/baker/baker_point.1.slow.wav | baker | 0.8 | Mira, está allí. |  |
+| baker_point.1 | speech/baker/baker_point.1.wav | baker | 1.0 | Mira, está allí. |  |
+| baker_point.2 | speech/baker/baker_point.2.slow.wav | baker | 0.8 | Está por allí, mira. |  |
+| baker_point.2 | speech/baker/baker_point.2.wav | baker | 1.0 | Está por allí, mira. |  |
 | baker_price.1 | speech/baker/baker_price.1.slow.wav | baker | 0.8 | El pan cuesta dos monedas. |  |
 | baker_price.1 | speech/baker/baker_price.1.wav | baker | 1.0 | El pan cuesta dos monedas. |  |
 | baker_rain.1 | speech/baker/baker_rain.1.slow.wav | baker | 0.8 | Hoy llueve. |  |
@@ -129,10 +139,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_receive.1 | speech/baker/baker_receive.1.wav | baker | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | baker_receive_help.1 | speech/baker/baker_receive_help.1.slow.wav | baker | 0.8 | Puedes decir: «Aquí tienes cinco bloques de madera». |  |
 | baker_receive_help.1 | speech/baker/baker_receive_help.1.wav | baker | 1.0 | Puedes decir: «Aquí tienes cinco bloques de madera». |  |
+| baker_refuse.1 | speech/baker/baker_refuse.1.slow.wav | baker | 0.8 | Vale. Si quieres pan, aquí estoy. |  |
+| baker_refuse.1 | speech/baker/baker_refuse.1.wav | baker | 1.0 | Vale. Si quieres pan, aquí estoy. |  |
+| baker_refuse.2 | speech/baker/baker_refuse.2.slow.wav | baker | 0.8 | Bueno. ¿Qué necesitas? |  |
+| baker_refuse.2 | speech/baker/baker_refuse.2.wav | baker | 1.0 | Bueno. ¿Qué necesitas? |  |
 | baker_sell.1 | speech/baker/baker_sell.1.slow.wav | baker | 0.8 | Aquí tienes el pan. ¡Gracias! |  |
 | baker_sell.1 | speech/baker/baker_sell.1.wav | baker | 1.0 | Aquí tienes el pan. ¡Gracias! |  |
 | baker_sell.2 | speech/baker/baker_sell.2.slow.wav | baker | 0.8 | Toma tu pan. ¡Gracias! |  |
 | baker_sell.2 | speech/baker/baker_sell.2.wav | baker | 1.0 | Toma tu pan. ¡Gracias! |  |
+| baker_slower.1 | speech/baker/baker_slower.1.slow.wav | baker | 0.8 | Claro. Más despacio. |  |
+| baker_slower.1 | speech/baker/baker_slower.1.wav | baker | 1.0 | Claro. Más despacio. |  |
 | baker_sun.1 | speech/baker/baker_sun.1.slow.wav | baker | 0.8 | Hoy hace sol. |  |
 | baker_sun.1 | speech/baker/baker_sun.1.wav | baker | 1.0 | Hoy hace sol. |  |
 | baker_teach_go.1 | speech/baker/baker_teach_go.1.slow.wav | baker | 0.8 | ¡Vamos! |  |
@@ -145,6 +161,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_true.1 | speech/baker/baker_true.1.wav | baker | 1.0 | Sí, es verdad. |  |
 | baker_understood.1 | speech/baker/baker_understood.1.slow.wav | baker | 0.8 | Te entiendo. ¿Quieres pan? |  |
 | baker_understood.1 | speech/baker/baker_understood.1.wav | baker | 1.0 | Te entiendo. ¿Quieres pan? |  |
+| baker_unknown_place.1 | speech/baker/baker_unknown_place.1.slow.wav | baker | 0.8 | No sé dónde está. |  |
+| baker_unknown_place.1 | speech/baker/baker_unknown_place.1.wav | baker | 1.0 | No sé dónde está. |  |
 | baker_wait.1 | speech/baker/baker_wait.1.slow.wav | baker | 0.8 | Primero, la lección. Luego, las monedas. |  |
 | baker_wait.1 | speech/baker/baker_wait.1.wav | baker | 1.0 | Primero, la lección. Luego, las monedas. |  |
 | baker_weather.1.buen-tiempo | speech/baker/baker_weather.1.buen-tiempo.slow.wav | baker | 0.8 | Sí, hace buen tiempo. |  |
@@ -169,8 +187,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | baker_weather.1.sol | speech/baker/baker_weather.1.sol.wav | baker | 1.0 | Sí, hace sol. |  |
 | baker_weather.1.viento | speech/baker/baker_weather.1.viento.slow.wav | baker | 0.8 | Sí, hace viento. |  |
 | baker_weather.1.viento | speech/baker/baker_weather.1.viento.wav | baker | 1.0 | Sí, hace viento. |  |
-| baker_well.1 | speech/baker/baker_well.1.slow.wav | baker | 0.8 | Bien, gracias. |  |
-| baker_well.1 | speech/baker/baker_well.1.wav | baker | 1.0 | Bien, gracias. |  |
+| baker_well.1 | speech/baker/baker_well.1.slow.wav | baker | 0.8 | Bien, gracias. ¿Y tú? |  |
+| baker_well.1 | speech/baker/baker_well.1.wav | baker | 1.0 | Bien, gracias. ¿Y tú? |  |
 | baker_wont_buy.1 | speech/baker/baker_wont_buy.1.slow.wav | baker | 0.8 | No, gracias. Solo compro madera. |  |
 | baker_wont_buy.1 | speech/baker/baker_wont_buy.1.wav | baker | 1.0 | No, gracias. Solo compro madera. |  |
 | baker_wont_sell.1 | speech/baker/baker_wont_sell.1.slow.wav | baker | 0.8 | Solo vendo pan. |  |
@@ -339,6 +357,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | farewell_reply.2 | speech/guide/farewell_reply.2.wav | guide | 1.0 | Hasta luego. ¡Buen día! |  |
 | farewell_reply.3 | speech/guide/farewell_reply.3.slow.wav | guide | 0.8 | ¡Nos vemos, amigo! |  |
 | farewell_reply.3 | speech/guide/farewell_reply.3.wav | guide | 1.0 | ¡Nos vemos, amigo! |  |
+| farmer_again.1 | speech/farmer/farmer_again.1.slow.wav | farmer | 0.8 | Claro. Otra vez. |  |
+| farmer_again.1 | speech/farmer/farmer_again.1.wav | farmer | 1.0 | Claro. Otra vez. |  |
 | farmer_buy.1 | speech/farmer/farmer_buy.1.slow.wav | farmer | 0.8 | ¡Gracias! Aquí tienes tus monedas. |  |
 | farmer_buy.1 | speech/farmer/farmer_buy.1.wav | farmer | 1.0 | ¡Gracias! Aquí tienes tus monedas. |  |
 | farmer_bye.1 | speech/farmer/farmer_bye.1.slow.wav | farmer | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -379,6 +399,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer_order_yes.1 | speech/farmer/farmer_order_yes.1.wav | farmer | 1.0 | ¡Gracias! El río está cerca. |  |
 | farmer_pay.1 | speech/farmer/farmer_pay.1.slow.wav | farmer | 0.8 | Aquí se paga con monedas. Pero yo te compro fruta. |  |
 | farmer_pay.1 | speech/farmer/farmer_pay.1.wav | farmer | 1.0 | Aquí se paga con monedas. Pero yo te compro fruta. |  |
+| farmer_point.1 | speech/farmer/farmer_point.1.slow.wav | farmer | 0.8 | Mira, está allí. |  |
+| farmer_point.1 | speech/farmer/farmer_point.1.wav | farmer | 1.0 | Mira, está allí. |  |
+| farmer_point.2 | speech/farmer/farmer_point.2.slow.wav | farmer | 0.8 | Está por allí, mira. |  |
+| farmer_point.2 | speech/farmer/farmer_point.2.wav | farmer | 1.0 | Está por allí, mira. |  |
 | farmer_price.1 | speech/farmer/farmer_price.1.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda. |  |
 | farmer_price.1 | speech/farmer/farmer_price.1.wav | farmer | 1.0 | Una manzana cuesta una moneda. |  |
 | farmer_rain.1 | speech/farmer/farmer_rain.1.slow.wav | farmer | 0.8 | Hoy llueve. |  |
@@ -387,10 +411,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer_receive.1 | speech/farmer/farmer_receive.1.wav | farmer | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | farmer_receive_help.1 | speech/farmer/farmer_receive_help.1.slow.wav | farmer | 0.8 | Puedes decir: «Aquí tienes el agua». |  |
 | farmer_receive_help.1 | speech/farmer/farmer_receive_help.1.wav | farmer | 1.0 | Puedes decir: «Aquí tienes el agua». |  |
+| farmer_refuse.1 | speech/farmer/farmer_refuse.1.slow.wav | farmer | 0.8 | Vale. Si quieres manzanas, aquí estoy. |  |
+| farmer_refuse.1 | speech/farmer/farmer_refuse.1.wav | farmer | 1.0 | Vale. Si quieres manzanas, aquí estoy. |  |
+| farmer_refuse.2 | speech/farmer/farmer_refuse.2.slow.wav | farmer | 0.8 | Bueno, está bien. |  |
+| farmer_refuse.2 | speech/farmer/farmer_refuse.2.wav | farmer | 1.0 | Bueno, está bien. |  |
 | farmer_sell.1 | speech/farmer/farmer_sell.1.slow.wav | farmer | 0.8 | Aquí tienes. ¡Gracias! |  |
 | farmer_sell.1 | speech/farmer/farmer_sell.1.wav | farmer | 1.0 | Aquí tienes. ¡Gracias! |  |
 | farmer_sell.2 | speech/farmer/farmer_sell.2.slow.wav | farmer | 0.8 | Toma. ¡Gracias! |  |
 | farmer_sell.2 | speech/farmer/farmer_sell.2.wav | farmer | 1.0 | Toma. ¡Gracias! |  |
+| farmer_slower.1 | speech/farmer/farmer_slower.1.slow.wav | farmer | 0.8 | Claro. Más despacio. |  |
+| farmer_slower.1 | speech/farmer/farmer_slower.1.wav | farmer | 1.0 | Claro. Más despacio. |  |
 | farmer_sun.1 | speech/farmer/farmer_sun.1.slow.wav | farmer | 0.8 | Hoy hace sol. |  |
 | farmer_sun.1 | speech/farmer/farmer_sun.1.wav | farmer | 1.0 | Hoy hace sol. |  |
 | farmer_thank.1 | speech/farmer/farmer_thank.1.slow.wav | farmer | 0.8 | De nada. |  |
@@ -405,6 +435,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer_understood.1 | speech/farmer/farmer_understood.1.wav | farmer | 1.0 | Te entiendo. ¿Quieres manzanas? |  |
 | farmer_unit.1 | speech/farmer/farmer_unit.1.slow.wav | farmer | 0.8 | Una manzana, una moneda. |  |
 | farmer_unit.1 | speech/farmer/farmer_unit.1.wav | farmer | 1.0 | Una manzana, una moneda. |  |
+| farmer_unknown_place.1 | speech/farmer/farmer_unknown_place.1.slow.wav | farmer | 0.8 | No sé dónde está. |  |
+| farmer_unknown_place.1 | speech/farmer/farmer_unknown_place.1.wav | farmer | 1.0 | No sé dónde está. |  |
 | farmer_weather.1.buen-tiempo | speech/farmer/farmer_weather.1.buen-tiempo.slow.wav | farmer | 0.8 | Sí, hace buen tiempo. |  |
 | farmer_weather.1.buen-tiempo | speech/farmer/farmer_weather.1.buen-tiempo.wav | farmer | 1.0 | Sí, hace buen tiempo. |  |
 | farmer_weather.1.calor | speech/farmer/farmer_weather.1.calor.slow.wav | farmer | 0.8 | Sí, hace calor. |  |
@@ -427,8 +459,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer_weather.1.sol | speech/farmer/farmer_weather.1.sol.wav | farmer | 1.0 | Sí, hace sol. |  |
 | farmer_weather.1.viento | speech/farmer/farmer_weather.1.viento.slow.wav | farmer | 0.8 | Sí, hace viento. |  |
 | farmer_weather.1.viento | speech/farmer/farmer_weather.1.viento.wav | farmer | 1.0 | Sí, hace viento. |  |
-| farmer_well.1 | speech/farmer/farmer_well.1.slow.wav | farmer | 0.8 | Bien, gracias. |  |
-| farmer_well.1 | speech/farmer/farmer_well.1.wav | farmer | 1.0 | Bien, gracias. |  |
+| farmer_well.1 | speech/farmer/farmer_well.1.slow.wav | farmer | 0.8 | Bien, gracias. ¿Y tú? |  |
+| farmer_well.1 | speech/farmer/farmer_well.1.wav | farmer | 1.0 | Bien, gracias. ¿Y tú? |  |
 | farmer_wont_buy.1 | speech/farmer/farmer_wont_buy.1.slow.wav | farmer | 0.8 | No compro eso. Compro fruta del bosque. |  |
 | farmer_wont_buy.1 | speech/farmer/farmer_wont_buy.1.wav | farmer | 1.0 | No compro eso. Compro fruta del bosque. |  |
 | farmer_wont_sell.1 | speech/farmer/farmer_wont_sell.1.slow.wav | farmer | 0.8 | Solo vendo manzanas. |  |
@@ -515,6 +547,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | feedback.slow_repeat.2.smith | speech/smith/feedback.slow_repeat.2.smith.wav | smith | 1.0 | Si necesitas ayuda, di «ayuda». |  |
 | feedback.slow_repeat.2.villager | speech/villager/feedback.slow_repeat.2.villager.slow.wav | villager | 0.8 | Si necesitas ayuda, di «ayuda». |  |
 | feedback.slow_repeat.2.villager | speech/villager/feedback.slow_repeat.2.villager.wav | villager | 1.0 | Si necesitas ayuda, di «ayuda». |  |
+| fisher_again.1 | speech/fisher/fisher_again.1.slow.wav | fisher | 0.72 | Claro. Otra vez. |  |
+| fisher_again.1 | speech/fisher/fisher_again.1.wav | fisher | 0.9 | Claro. Otra vez. |  |
 | fisher_bye.1 | speech/fisher/fisher_bye.1.slow.wav | fisher | 0.72 | ¡Adiós! Hasta luego. |  |
 | fisher_bye.1 | speech/fisher/fisher_bye.1.wav | fisher | 0.9 | ¡Adiós! Hasta luego. |  |
 | fisher_bye.2 | speech/fisher/fisher_bye.2.slow.wav | fisher | 0.72 | Hasta luego. |  |
@@ -533,6 +567,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher_hello.1 | speech/fisher/fisher_hello.1.wav | fisher | 0.9 | ¡Hola! |  |
 | fisher_help.1 | speech/fisher/fisher_help.1.slow.wav | fisher | 0.72 | Puedes preguntar: «¿Dónde está la panadería?». |  |
 | fisher_help.1 | speech/fisher/fisher_help.1.wav | fisher | 0.9 | Puedes preguntar: «¿Dónde está la panadería?». |  |
+| fisher_job.1 | speech/fisher/fisher_job.1.slow.wav | fisher | 0.72 | Soy el pescador. Pesco en el río. |  |
+| fisher_job.1 | speech/fisher/fisher_job.1.wav | fisher | 0.9 | Soy el pescador. Pesco en el río. |  |
+| fisher_name.1 | speech/fisher/fisher_name.1.slow.wav | fisher | 0.72 | Me llamo Mar. |  |
+| fisher_name.1 | speech/fisher/fisher_name.1.wav | fisher | 0.9 | Me llamo Mar. |  |
 | fisher_near.1 | speech/fisher/fisher_near.1.slow.wav | fisher | 0.72 | No, está cerca. |  |
 | fisher_near.1 | speech/fisher/fisher_near.1.wav | fisher | 0.9 | No, está cerca. |  |
 | fisher_nice.1 | speech/fisher/fisher_nice.1.slow.wav | fisher | 0.72 | ¡Qué bien! |  |
@@ -553,6 +591,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher_receive.1 | speech/fisher/fisher_receive.1.wav | fisher | 0.9 | ¡Hola! ¿Qué tienes para mí? |  |
 | fisher_receive_help.1 | speech/fisher/fisher_receive_help.1.slow.wav | fisher | 0.72 | Puedes decir: «Aquí tienes tres frutas». |  |
 | fisher_receive_help.1 | speech/fisher/fisher_receive_help.1.wav | fisher | 0.9 | Puedes decir: «Aquí tienes tres frutas». |  |
+| fisher_refuse.1 | speech/fisher/fisher_refuse.1.slow.wav | fisher | 0.72 | Vale. Aquí estoy. |  |
+| fisher_refuse.1 | speech/fisher/fisher_refuse.1.wav | fisher | 0.9 | Vale. Aquí estoy. |  |
+| fisher_refuse.2 | speech/fisher/fisher_refuse.2.slow.wav | fisher | 0.72 | Está bien. |  |
+| fisher_refuse.2 | speech/fisher/fisher_refuse.2.wav | fisher | 0.9 | Está bien. |  |
+| fisher_slower.1 | speech/fisher/fisher_slower.1.slow.wav | fisher | 0.72 | Claro. Más despacio. |  |
+| fisher_slower.1 | speech/fisher/fisher_slower.1.wav | fisher | 0.9 | Claro. Más despacio. |  |
 | fisher_sun.1 | speech/fisher/fisher_sun.1.slow.wav | fisher | 0.72 | Hoy hace sol. |  |
 | fisher_sun.1 | speech/fisher/fisher_sun.1.wav | fisher | 0.9 | Hoy hace sol. |  |
 | fisher_thank.1 | speech/fisher/fisher_thank.1.slow.wav | fisher | 0.72 | De nada. |  |
@@ -587,8 +631,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher_weather.1.sol | speech/fisher/fisher_weather.1.sol.wav | fisher | 0.9 | Sí, hace sol. |  |
 | fisher_weather.1.viento | speech/fisher/fisher_weather.1.viento.slow.wav | fisher | 0.72 | Sí, hace viento. |  |
 | fisher_weather.1.viento | speech/fisher/fisher_weather.1.viento.wav | fisher | 0.9 | Sí, hace viento. |  |
-| fisher_well.1 | speech/fisher/fisher_well.1.slow.wav | fisher | 0.72 | Bien, gracias. |  |
-| fisher_well.1 | speech/fisher/fisher_well.1.wav | fisher | 0.9 | Bien, gracias. |  |
+| fisher_well.1 | speech/fisher/fisher_well.1.slow.wav | fisher | 0.72 | Bien, gracias. ¿Y tú? |  |
+| fisher_well.1 | speech/fisher/fisher_well.1.wav | fisher | 0.9 | Bien, gracias. ¿Y tú? |  |
 | fisher_yes.1 | speech/fisher/fisher_yes.1.slow.wav | fisher | 0.72 | ¡Sí! |  |
 | fisher_yes.1 | speech/fisher/fisher_yes.1.wav | fisher | 0.9 | ¡Sí! |  |
 | guide.camp.inn.1 | speech/guide/guide.camp.inn.1.slow.wav | guide | 0.8 | ¡Muy bien! Ahora ve a la posada. |  |
@@ -675,6 +719,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.twenty.1 | speech/baker/guide.lesson.baker.twenty.1.wav | baker | 1.0 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
 | guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.slow.wav | baker | 0.8 | Compraste dos panes. ¡Muy bien! |  |
 | guide.lesson.baker.you.1 | speech/baker/guide.lesson.baker.you.1.wav | baker | 1.0 | Compraste dos panes. ¡Muy bien! |  |
+| guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
+| guide.lesson.bye.1 | speech/guide/guide.lesson.bye.1.wav | guide | 1.0 | ¡Hasta luego! |  |
+| guide.lesson.es_agua.1 | speech/guide/guide.lesson.es_agua.1.slow.wav | guide | 0.8 | Es agua. |  |
+| guide.lesson.es_agua.1 | speech/guide/guide.lesson.es_agua.1.wav | guide | 1.0 | Es agua. |  |
+| guide.lesson.es_fruta.1 | speech/guide/guide.lesson.es_fruta.1.slow.wav | guide | 0.8 | Es una fruta. |  |
+| guide.lesson.es_fruta.1 | speech/guide/guide.lesson.es_fruta.1.wav | guide | 1.0 | Es una fruta. |  |
+| guide.lesson.es_madera.1 | speech/guide/guide.lesson.es_madera.1.slow.wav | guide | 0.8 | Es madera. |  |
+| guide.lesson.es_madera.1 | speech/guide/guide.lesson.es_madera.1.wav | guide | 1.0 | Es madera. |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.slow.wav | farmer | 0.8 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.wav | farmer | 1.0 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.slow.wav | farmer | 0.8 | Mira mis manzanas. Son rojas y grandes. |  |
@@ -709,38 +761,42 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.will_sell.1 | speech/farmer/guide.lesson.farmer.will_sell.1.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.slow.wav | guide | 0.8 | Mira. La madera es para la antorcha. |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.wav | guide | 1.0 | Mira. La madera es para la antorcha. |  |
+| guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.slow.wav | guide | 0.8 | Muy bien, gracias. |  |
+| guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.wav | guide | 1.0 | Muy bien, gracias. |  |
 | guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
 | guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.wav | fisher | 0.9 | ¿Qué compró Luz ayer? |  |
+| guide.lesson.fisher.bread.1 | speech/fisher/guide.lesson.fisher.bread.1.slow.wav | fisher | 0.72 | Y hay pan en la panadería. |  |
+| guide.lesson.fisher.bread.1 | speech/fisher/guide.lesson.fisher.bread.1.wav | fisher | 0.9 | Y hay pan en la panadería. |  |
+| guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.slow.wav | fisher | 0.72 | ¿Quieres comprar algo? |  |
+| guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.wav | fisher | 0.9 | ¿Quieres comprar algo? |  |
 | guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
 | guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
-| guide.lesson.fisher.end.1 | speech/fisher/guide.lesson.fisher.end.1.slow.wav | fisher | 0.72 | ¡Muy bien! Ya conoces el pueblo. |  |
-| guide.lesson.fisher.end.1 | speech/fisher/guide.lesson.fisher.end.1.wav | fisher | 0.9 | ¡Muy bien! Ya conoces el pueblo. |  |
-| guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.slow.wav | fisher | 0.72 | ¿Adónde vas? |  |
-| guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.wav | fisher | 0.9 | ¿Adónde vas? |  |
+| guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.slow.wav | fisher | 0.72 | Y con las monedas, ¿adónde vas? |  |
+| guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.wav | fisher | 0.9 | Y con las monedas, ¿adónde vas? |  |
 | guide.lesson.fisher.hay.1 | speech/fisher/guide.lesson.fisher.hay.1.slow.wav | fisher | 0.72 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | guide.lesson.fisher.hay.1 | speech/fisher/guide.lesson.fisher.hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
-| guide.lesson.fisher.hungry.1 | speech/fisher/guide.lesson.fisher.hungry.1.slow.wav | fisher | 0.72 | Tengo hambre. ¿Tienes fruta? |  |
-| guide.lesson.fisher.hungry.1 | speech/fisher/guide.lesson.fisher.hungry.1.wav | fisher | 0.9 | Tengo hambre. ¿Tienes fruta? |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.slow.wav | fisher | 0.72 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.wav | fisher | 0.9 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
 | guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.slow.wav | fisher | 0.72 | ¿Qué hará Luz mañana? |  |
 | guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.wav | fisher | 0.9 | ¿Qué hará Luz mañana? |  |
-| guide.lesson.fisher.more.1 | speech/fisher/guide.lesson.fisher.more.1.slow.wav | fisher | 0.72 | ¿Algo más? |  |
-| guide.lesson.fisher.more.1 | speech/fisher/guide.lesson.fisher.more.1.wav | fisher | 0.9 | ¿Algo más? |  |
+| guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.slow.wav | fisher | 0.72 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
+| guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.wav | fisher | 0.9 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
 | guide.lesson.fisher.near.1 | speech/fisher/guide.lesson.fisher.near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
 | guide.lesson.fisher.near.1 | speech/fisher/guide.lesson.fisher.near.1.wav | fisher | 0.9 | No, está cerca. La montaña está lejos. |  |
 | guide.lesson.fisher.offer.1 | speech/fisher/guide.lesson.fisher.offer.1.slow.wav | fisher | 0.72 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.fisher.offer.1 | speech/fisher/guide.lesson.fisher.offer.1.wav | fisher | 0.9 | ¿Quieres una clase? ¿Sí o no? |  |
+| guide.lesson.fisher.order.1 | speech/fisher/guide.lesson.fisher.order.1.slow.wav | fisher | 0.72 | Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas. |  |
+| guide.lesson.fisher.order.1 | speech/fisher/guide.lesson.fisher.order.1.wav | fisher | 0.9 | Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas. |  |
 | guide.lesson.fisher.plan.1 | speech/fisher/guide.lesson.fisher.plan.1.slow.wav | fisher | 0.72 | ¿Qué vas a hacer allí? |  |
 | guide.lesson.fisher.plan.1 | speech/fisher/guide.lesson.fisher.plan.1.wav | fisher | 0.9 | ¿Qué vas a hacer allí? |  |
 | guide.lesson.fisher.right.1 | speech/fisher/guide.lesson.fisher.right.1.slow.wav | fisher | 0.72 | Y la herrería está a la derecha. |  |
 | guide.lesson.fisher.right.1 | speech/fisher/guide.lesson.fisher.right.1.wav | fisher | 0.9 | Y la herrería está a la derecha. |  |
+| guide.lesson.fisher.seek.1 | speech/fisher/guide.lesson.fisher.seek.1.slow.wav | fisher | 0.72 | Mucho gusto. ¿Qué buscas? |  |
+| guide.lesson.fisher.seek.1 | speech/fisher/guide.lesson.fisher.seek.1.wav | fisher | 0.9 | Mucho gusto. ¿Qué buscas? |  |
 | guide.lesson.fisher.sold.1 | speech/fisher/guide.lesson.fisher.sold.1.slow.wav | fisher | 0.72 | ¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más. |  |
 | guide.lesson.fisher.sold.1 | speech/fisher/guide.lesson.fisher.sold.1.wav | fisher | 0.9 | ¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más. |  |
 | guide.lesson.fisher.tomorrow.1 | speech/fisher/guide.lesson.fisher.tomorrow.1.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
 | guide.lesson.fisher.tomorrow.1 | speech/fisher/guide.lesson.fisher.tomorrow.1.wav | fisher | 0.9 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
-| guide.lesson.fisher.well.1 | speech/fisher/guide.lesson.fisher.well.1.slow.wav | fisher | 0.72 | Sí, hay un pozo. |  |
-| guide.lesson.fisher.well.1 | speech/fisher/guide.lesson.fisher.well.1.wav | fisher | 0.9 | Sí, hay un pozo. |  |
 | guide.lesson.fisher.went.1 | speech/fisher/guide.lesson.fisher.went.1.slow.wav | fisher | 0.72 | ¿Fuiste a la panadería? |  |
 | guide.lesson.fisher.went.1 | speech/fisher/guide.lesson.fisher.went.1.wav | fisher | 0.9 | ¿Fuiste a la panadería? |  |
 | guide.lesson.guide.offer.1 | speech/guide/guide.lesson.guide.offer.1.slow.wav | guide | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
@@ -749,6 +805,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.have.1 | speech/guide/guide.lesson.have.1.wav | guide | 1.0 | ¡Muy bien! Tienes una fruta. |  |
 | guide.lesson.have_fruit.1 | speech/guide/guide.lesson.have_fruit.1.slow.wav | guide | 0.8 | ¿Tienes una fruta? |  |
 | guide.lesson.have_fruit.1 | speech/guide/guide.lesson.have_fruit.1.wav | guide | 1.0 | ¿Tienes una fruta? |  |
+| guide.lesson.hay_agua.1 | speech/guide/guide.lesson.hay_agua.1.slow.wav | guide | 0.8 | No, no tengo agua. Hay agua en el pueblo. |  |
+| guide.lesson.hay_agua.1 | speech/guide/guide.lesson.hay_agua.1.wav | guide | 1.0 | No, no tengo agua. Hay agua en el pueblo. |  |
 | guide.lesson.hello.1 | speech/guide/guide.lesson.hello.1.slow.wav | guide | 0.8 | ¡Hola! |  |
 | guide.lesson.hello.1 | speech/guide/guide.lesson.hello.1.wav | guide | 1.0 | ¡Hola! |  |
 | guide.lesson.is_water.1 | speech/guide/guide.lesson.is_water.1.slow.wav | guide | 0.8 | ¿Es agua? |  |
@@ -773,10 +831,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.look.1 | speech/guide/guide.lesson.look.1.wav | guide | 1.0 | Mira. |  |
 | guide.lesson.name.1 | speech/guide/guide.lesson.name.1.slow.wav | guide | 0.8 | Me llamo Luna. |  |
 | guide.lesson.name.1 | speech/guide/guide.lesson.name.1.wav | guide | 1.0 | Me llamo Luna. |  |
+| guide.lesson.necesitas_madera.1 | speech/guide/guide.lesson.necesitas_madera.1.slow.wav | guide | 0.8 | ¿Necesitas madera? |  |
+| guide.lesson.necesitas_madera.1 | speech/guide/guide.lesson.necesitas_madera.1.wav | guide | 1.0 | ¿Necesitas madera? |  |
 | guide.lesson.need.1 | speech/guide/guide.lesson.need.1.slow.wav | guide | 0.8 | ¿Qué necesitas? |  |
 | guide.lesson.need.1 | speech/guide/guide.lesson.need.1.wav | guide | 1.0 | ¿Qué necesitas? |  |
+| guide.lesson.nice.1 | speech/guide/guide.lesson.nice.1.slow.wav | guide | 0.8 | ¡Mucho gusto! |  |
+| guide.lesson.nice.1 | speech/guide/guide.lesson.nice.1.wav | guide | 1.0 | ¡Mucho gusto! |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.slow.wav | guide | 0.8 | ¿Quieres fruta? |  |
 | guide.lesson.offer.1 | speech/guide/guide.lesson.offer.1.wav | guide | 1.0 | ¿Quieres fruta? |  |
+| guide.lesson.que_tienes.1 | speech/guide/guide.lesson.que_tienes.1.slow.wav | guide | 0.8 | ¿Qué tienes? |  |
+| guide.lesson.que_tienes.1 | speech/guide/guide.lesson.que_tienes.1.wav | guide | 1.0 | ¿Qué tienes? |  |
 | guide.lesson.shop.all.1 | speech/shopkeeper/guide.lesson.shop.all.1.slow.wav | shopkeeper | 0.8 | ¿Qué quieren ustedes? |  |
 | guide.lesson.shop.all.1 | speech/shopkeeper/guide.lesson.shop.all.1.wav | shopkeeper | 1.0 | ¿Qué quieren ustedes? |  |
 | guide.lesson.shop.ate.1 | speech/shopkeeper/guide.lesson.shop.ate.1.slow.wav | shopkeeper | 0.8 | ¿Qué comiste ayer? |  |
@@ -789,18 +853,38 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.bottle.1 | speech/shopkeeper/guide.lesson.shop.bottle.1.wav | shopkeeper | 1.0 | ¿Tiene usted una botella? |  |
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.slow.wav | shopkeeper | 0.8 | Sí, hay pan. Es pan de Luz. |  |
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.wav | shopkeeper | 1.0 | Sí, hay pan. Es pan de Luz. |  |
+| guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.slow.wav | shopkeeper | 0.8 | ¿Quieres comprar pan? |  |
+| guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.wav | shopkeeper | 1.0 | ¿Quieres comprar pan? |  |
+| guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav | shopkeeper | 0.8 | No hay problema. Hoy el pan es para ti. |  |
+| guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.wav | shopkeeper | 1.0 | No hay problema. Hoy el pan es para ti. |  |
+| guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.slow.wav | shopkeeper | 0.8 | Ahora tienes pan. |  |
+| guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.wav | shopkeeper | 1.0 | Ahora tienes pan. |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.slow.wav | shopkeeper | 0.8 | ¿Bebiste agua ayer? |  |
 | guide.lesson.shop.had.1 | speech/shopkeeper/guide.lesson.shop.had.1.wav | shopkeeper | 1.0 | ¿Bebiste agua ayer? |  |
+| guide.lesson.shop.have.1 | speech/shopkeeper/guide.lesson.shop.have.1.slow.wav | shopkeeper | 0.8 | Tengo agua y pan. |  |
+| guide.lesson.shop.have.1 | speech/shopkeeper/guide.lesson.shop.have.1.wav | shopkeeper | 1.0 | Tengo agua y pan. |  |
+| guide.lesson.shop.how.1 | speech/shopkeeper/guide.lesson.shop.how.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide.lesson.shop.how.1 | speech/shopkeeper/guide.lesson.shop.how.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué tal? |  |
 | guide.lesson.shop.luz.1 | speech/shopkeeper/guide.lesson.shop.luz.1.slow.wav | shopkeeper | 0.8 | El pan es de Luz, de la panadería. |  |
 | guide.lesson.shop.luz.1 | speech/shopkeeper/guide.lesson.shop.luz.1.wav | shopkeeper | 1.0 | El pan es de Luz, de la panadería. |  |
 | guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
+| guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.slow.wav | shopkeeper | 0.8 | ¿Algo más? |  |
+| guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.wav | shopkeeper | 1.0 | ¿Algo más? |  |
+| guide.lesson.shop.name.1 | speech/shopkeeper/guide.lesson.shop.name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. ¿Cómo te llamas? |  |
+| guide.lesson.shop.name.1 | speech/shopkeeper/guide.lesson.shop.name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. ¿Cómo te llamas? |  |
 | guide.lesson.shop.need.1 | speech/shopkeeper/guide.lesson.shop.need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesita usted? |  |
 | guide.lesson.shop.need.1 | speech/shopkeeper/guide.lesson.shop.need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
+| guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.slow.wav | shopkeeper | 0.8 | Mucho gusto. |  |
+| guide.lesson.shop.nice.1 | speech/shopkeeper/guide.lesson.shop.nice.1.wav | shopkeeper | 1.0 | Mucho gusto. |  |
+| guide.lesson.shop.offer.1 | speech/shopkeeper/guide.lesson.shop.offer.1.slow.wav | shopkeeper | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
+| guide.lesson.shop.offer.1 | speech/shopkeeper/guide.lesson.shop.offer.1.wav | shopkeeper | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.slow.wav | shopkeeper | 0.8 | Ellos quieren agua. |  |
 | guide.lesson.shop.they.1 | speech/shopkeeper/guide.lesson.shop.they.1.wav | shopkeeper | 1.0 | Ellos quieren agua. |  |
 | guide.lesson.shop.tomorrow.1 | speech/shopkeeper/guide.lesson.shop.tomorrow.1.slow.wav | shopkeeper | 0.8 | ¿Qué vas a hacer mañana? |  |
 | guide.lesson.shop.tomorrow.1 | speech/shopkeeper/guide.lesson.shop.tomorrow.1.wav | shopkeeper | 1.0 | ¿Qué vas a hacer mañana? |  |
+| guide.lesson.shop.water.1 | speech/shopkeeper/guide.lesson.shop.water.1.slow.wav | shopkeeper | 0.8 | ¿Quieres agua? |  |
+| guide.lesson.shop.water.1 | speech/shopkeeper/guide.lesson.shop.water.1.wav | shopkeeper | 1.0 | ¿Quieres agua? |  |
 | guide.lesson.shop.went.1 | speech/shopkeeper/guide.lesson.shop.went.1.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
 | guide.lesson.shop.went.1 | speech/shopkeeper/guide.lesson.shop.went.1.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | guide.lesson.shop.you.1 | speech/shopkeeper/guide.lesson.shop.you.1.slow.wav | shopkeeper | 0.8 | Ayer fuiste al río. |  |
@@ -817,8 +901,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.slow.wav | guide | 0.8 | Toma una fruta. |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.wav | guide | 1.0 | Toma una fruta. |  |
-| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.slow.wav | guide | 0.8 | Necesitas madera y frutas. |  |
-| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.wav | guide | 1.0 | Necesitas madera y frutas. |  |
+| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
+| guide.lesson.task.1 | speech/guide/guide.lesson.task.1.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
+| guide.lesson.tengo_madera.1 | speech/guide/guide.lesson.tengo_madera.1.slow.wav | guide | 0.8 | Tengo madera. |  |
+| guide.lesson.tengo_madera.1 | speech/guide/guide.lesson.tengo_madera.1.wav | guide | 1.0 | Tengo madera. |  |
+| guide.lesson.tienes_agua.1 | speech/guide/guide.lesson.tienes_agua.1.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
+| guide.lesson.tienes_agua.1 | speech/guide/guide.lesson.tienes_agua.1.wav | guide | 1.0 | ¿Tienes agua? |  |
+| guide.lesson.tienes_madera.1 | speech/guide/guide.lesson.tienes_madera.1.slow.wav | guide | 0.8 | ¿Tienes madera? |  |
+| guide.lesson.tienes_madera.1 | speech/guide/guide.lesson.tienes_madera.1.wav | guide | 1.0 | ¿Tienes madera? |  |
+| guide.lesson.village.1 | speech/guide/guide.lesson.village.1.slow.wav | guide | 0.8 | Hay agua en el pueblo. |  |
+| guide.lesson.village.1 | speech/guide/guide.lesson.village.1.wav | guide | 1.0 | Hay agua en el pueblo. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.slow.wav | villager | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.wav | villager | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
 | guide.lesson.villager.axe.1 | speech/villager/guide.lesson.villager.axe.1.slow.wav | villager | 0.8 | Domingo te quiere hacer un hacha. |  |
@@ -833,6 +925,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.go.1 | speech/villager/guide.lesson.villager.go.1.wav | villager | 1.0 | Vamos a la tienda. |  |
 | guide.lesson.villager.goes.1 | speech/villager/guide.lesson.villager.goes.1.slow.wav | villager | 0.8 | Hoy vas a la tienda. |  |
 | guide.lesson.villager.goes.1 | speech/villager/guide.lesson.villager.goes.1.wav | villager | 1.0 | Hoy vas a la tienda. |  |
+| guide.lesson.villager.going_bakery.1 | speech/villager/guide.lesson.villager.going_bakery.1.slow.wav | villager | 0.8 | ¡Hola! ¿Adónde vas? |  |
+| guide.lesson.villager.going_bakery.1 | speech/villager/guide.lesson.villager.going_bakery.1.wav | villager | 1.0 | ¡Hola! ¿Adónde vas? |  |
 | guide.lesson.villager.house.1 | speech/villager/guide.lesson.villager.house.1.slow.wav | villager | 0.8 | Domingo vive en una casa cerca de la herrería. |  |
 | guide.lesson.villager.house.1 | speech/villager/guide.lesson.villager.house.1.wav | villager | 1.0 | Domingo vive en una casa cerca de la herrería. |  |
 | guide.lesson.villager.luna.1 | speech/villager/guide.lesson.villager.luna.1.slow.wav | villager | 0.8 | ¿Qué quiere Luna? |  |
@@ -871,8 +965,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.want.1 | speech/villager/guide.lesson.villager.want.1.wav | villager | 1.0 | ¿Qué quieres? |  |
 | guide.lesson.villager.we.1 | speech/villager/guide.lesson.villager.we.1.slow.wav | villager | 0.8 | ¿Qué necesitamos? |  |
 | guide.lesson.villager.we.1 | speech/villager/guide.lesson.villager.we.1.wav | villager | 1.0 | ¿Qué necesitamos? |  |
-| guide.lesson.villager.went_bakery.1 | speech/villager/guide.lesson.villager.went_bakery.1.slow.wav | villager | 0.8 | ¡Hola! ¿Fuiste a la panadería? |  |
-| guide.lesson.villager.went_bakery.1 | speech/villager/guide.lesson.villager.went_bakery.1.wav | villager | 1.0 | ¡Hola! ¿Fuiste a la panadería? |  |
 | guide.lesson.villager.where.1 | speech/villager/guide.lesson.villager.where.1.slow.wav | villager | 0.8 | Ella está en el campamento. |  |
 | guide.lesson.villager.where.1 | speech/villager/guide.lesson.villager.where.1.wav | villager | 1.0 | Ella está en el campamento. |  |
 | guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
@@ -883,10 +975,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.will_make.1 | speech/villager/guide.lesson.villager.will_make.1.wav | villager | 1.0 | ¿Qué va a hacer Domingo? |  |
 | guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.slow.wav | villager | 0.8 | ¿Dónde trabaja Domingo? |  |
 | guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.wav | villager | 1.0 | ¿Dónde trabaja Domingo? |  |
+| guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.slow.wav | villager | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
+| guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.wav | villager | 1.0 | ¡Hola! ¿Cómo te llamas? |  |
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.slow.wav | guide | 0.8 | ¿Qué quieres? |  |
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.wav | guide | 1.0 | ¿Qué quieres? |  |
+| guide.lesson.want_wood.1 | speech/guide/guide.lesson.want_wood.1.slow.wav | guide | 0.8 | ¿Quieres madera? |  |
+| guide.lesson.want_wood.1 | speech/guide/guide.lesson.want_wood.1.wav | guide | 1.0 | ¿Quieres madera? |  |
 | guide.lesson.welcome.1 | speech/guide/guide.lesson.welcome.1.slow.wav | guide | 0.8 | De nada. |  |
 | guide.lesson.welcome.1 | speech/guide/guide.lesson.welcome.1.wav | guide | 1.0 | De nada. |  |
+| guide.lesson.your_name.1 | speech/guide/guide.lesson.your_name.1.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
+| guide.lesson.your_name.1 | speech/guide/guide.lesson.your_name.1.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | guide.name.none.1 | speech/guide/guide.name.none.1.slow.wav | guide | 0.8 | Mira una cosa y dime qué es. |  |
 | guide.name.none.1 | speech/guide/guide.name.none.1.wav | guide | 1.0 | Mira una cosa y dime qué es. |  |
 | guide.name.none.2 | speech/guide/guide.name.none.2.slow.wav | guide | 0.8 | No sé qué es. Mira algo. |  |
@@ -965,12 +1063,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_gift_used.1 | speech/guide/guide_gift_used.1.wav | guide | 1.0 | Hoy ya no tengo agua. |  |
 | guide_greet.1 | speech/guide/guide_greet.1.slow.wav | guide | 0.8 | ¡Hola! Soy la guía. |  |
 | guide_greet.1 | speech/guide/guide_greet.1.wav | guide | 1.0 | ¡Hola! Soy la guía. |  |
-| guide_greet.2 | speech/guide/guide_greet.2.slow.wav | guide | 0.8 | ¡Hola, amigo! ¿Qué buscas? |  |
-| guide_greet.2 | speech/guide/guide_greet.2.wav | guide | 1.0 | ¡Hola, amigo! ¿Qué buscas? |  |
-| guide_greet.3 | speech/guide/guide_greet.3.slow.wav | guide | 0.8 | Buenos días. ¿En qué te ayudo? |  |
-| guide_greet.3 | speech/guide/guide_greet.3.wav | guide | 1.0 | Buenos días. ¿En qué te ayudo? |  |
-| guide_greet_again.1 | speech/guide/guide_greet_again.1.slow.wav | guide | 0.8 | Hola otra vez. ¿Qué buscas? |  |
-| guide_greet_again.1 | speech/guide/guide_greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué buscas? |  |
+| guide_greet.2 | speech/guide/guide_greet.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide_greet.2 | speech/guide/guide_greet.2.wav | guide | 1.0 | ¡Hola! ¿Qué tal? |  |
+| guide_greet.3 | speech/guide/guide_greet.3.slow.wav | guide | 0.8 | Hola. ¿Quieres agua? |  |
+| guide_greet.3 | speech/guide/guide_greet.3.wav | guide | 1.0 | Hola. ¿Quieres agua? |  |
+| guide_greet_again.1 | speech/guide/guide_greet_again.1.slow.wav | guide | 0.8 | Hola otra vez. ¿Qué tal? |  |
+| guide_greet_again.1 | speech/guide/guide_greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué tal? |  |
 | guide_greet_again.2 | speech/guide/guide_greet_again.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué necesitas? |  |
 | guide_greet_again.2 | speech/guide/guide_greet_again.2.wav | guide | 1.0 | ¡Hola! ¿Qué necesitas? |  |
 | guide_help.1 | speech/guide/guide_help.1.slow.wav | guide | 0.8 | ¡Claro, te ayudo! |  |
@@ -979,6 +1077,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_help.2 | speech/guide/guide_help.2.wav | guide | 1.0 | Sí, te ayudo. |  |
 | guide_help.3 | speech/guide/guide_help.3.slow.wav | guide | 0.8 | Con gusto, te ayudo. |  |
 | guide_help.3 | speech/guide/guide_help.3.wav | guide | 1.0 | Con gusto, te ayudo. |  |
+| guide_job.1 | speech/guide/guide_job.1.slow.wav | guide | 0.8 | Soy la guía. Te ayudo. |  |
+| guide_job.1 | speech/guide/guide_job.1.wav | guide | 1.0 | Soy la guía. Te ayudo. |  |
 | guide_look.1 | speech/guide/guide_look.1.slow.wav | guide | 0.8 | Miro bien. |  |
 | guide_look.1 | speech/guide/guide_look.1.wav | guide | 1.0 | Miro bien. |  |
 | guide_look.2 | speech/guide/guide_look.2.slow.wav | guide | 0.8 | A ver qué es. |  |
@@ -991,6 +1091,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_name.2 | speech/guide/guide_name.2.wav | guide | 1.0 | Mira bien. |  |
 | guide_name.3 | speech/guide/guide_name.3.slow.wav | guide | 0.8 | Vamos a ver. |  |
 | guide_name.3 | speech/guide/guide_name.3.wav | guide | 1.0 | Vamos a ver. |  |
+| guide_nice.1 | speech/guide/guide_nice.1.slow.wav | guide | 0.8 | ¡Qué bien! |  |
+| guide_nice.1 | speech/guide/guide_nice.1.wav | guide | 1.0 | ¡Qué bien! |  |
 | guide_offer.1 | speech/guide/guide_offer.1.slow.wav | guide | 0.8 | ¿Quieres agua? |  |
 | guide_offer.1 | speech/guide/guide_offer.1.wav | guide | 1.0 | ¿Quieres agua? |  |
 | guide_offer_help.1 | speech/guide/guide_offer_help.1.slow.wav | guide | 0.8 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
@@ -1011,6 +1113,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_point.3 | speech/guide/guide_point.3.wav | guide | 1.0 | ¡Claro! Miro. |  |
 | guide_rain.1 | speech/guide/guide_rain.1.slow.wav | guide | 0.8 | Hoy llueve. |  |
 | guide_rain.1 | speech/guide/guide_rain.1.wav | guide | 1.0 | Hoy llueve. |  |
+| guide_refuse.1 | speech/guide/guide_refuse.1.slow.wav | guide | 0.8 | Vale. ¿Qué necesitas? |  |
+| guide_refuse.1 | speech/guide/guide_refuse.1.wav | guide | 1.0 | Vale. ¿Qué necesitas? |  |
+| guide_refuse.2 | speech/guide/guide_refuse.2.slow.wav | guide | 0.8 | Está bien. Aquí estoy. |  |
+| guide_refuse.2 | speech/guide/guide_refuse.2.wav | guide | 1.0 | Está bien. Aquí estoy. |  |
 | guide_slower.1 | speech/guide/guide_slower.1.slow.wav | guide | 0.8 | Claro. Más despacio. |  |
 | guide_slower.1 | speech/guide/guide_slower.1.wav | guide | 1.0 | Claro. Más despacio. |  |
 | guide_slower.2 | speech/guide/guide_slower.2.slow.wav | guide | 0.8 | ¡Claro! Te lo digo más despacio. |  |
@@ -1047,10 +1153,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide_weather.1.sol | speech/guide/guide_weather.1.sol.wav | guide | 1.0 | Sí, hace sol. |  |
 | guide_weather.1.viento | speech/guide/guide_weather.1.viento.slow.wav | guide | 0.8 | Sí, hace viento. |  |
 | guide_weather.1.viento | speech/guide/guide_weather.1.viento.wav | guide | 1.0 | Sí, hace viento. |  |
-| guide_well.1 | speech/guide/guide_well.1.slow.wav | guide | 0.8 | Bien, gracias. |  |
-| guide_well.1 | speech/guide/guide_well.1.wav | guide | 1.0 | Bien, gracias. |  |
+| guide_well.1 | speech/guide/guide_well.1.slow.wav | guide | 0.8 | Bien, gracias. ¿Y tú? |  |
+| guide_well.1 | speech/guide/guide_well.1.wav | guide | 1.0 | Bien, gracias. ¿Y tú? |  |
 | guide_yes.1 | speech/guide/guide_yes.1.slow.wav | guide | 0.8 | ¡Sí! |  |
 | guide_yes.1 | speech/guide/guide_yes.1.wav | guide | 1.0 | ¡Sí! |  |
+| innkeeper_again.1 | speech/innkeeper/innkeeper_again.1.slow.wav | innkeeper | 0.8 | Claro. Otra vez. |  |
+| innkeeper_again.1 | speech/innkeeper/innkeeper_again.1.wav | innkeeper | 1.0 | Claro. Otra vez. |  |
 | innkeeper_bye.1 | speech/innkeeper/innkeeper_bye.1.slow.wav | innkeeper | 0.8 | ¡Hasta luego! |  |
 | innkeeper_bye.1 | speech/innkeeper/innkeeper_bye.1.wav | innkeeper | 1.0 | ¡Hasta luego! |  |
 | innkeeper_bye.2 | speech/innkeeper/innkeeper_bye.2.slow.wav | innkeeper | 0.8 | ¡Nos vemos! |  |
@@ -1067,6 +1175,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_help.1 | speech/innkeeper/innkeeper_help.1.wav | innkeeper | 1.0 | Puedes decir: «Quiero una habitación, por favor». |  |
 | innkeeper_help_given.1 | speech/innkeeper/innkeeper_help_given.1.slow.wav | innkeeper | 0.8 | Puedes decir: «Buenas noches» o «Gracias». |  |
 | innkeeper_help_given.1 | speech/innkeeper/innkeeper_help_given.1.wav | innkeeper | 1.0 | Puedes decir: «Buenas noches» o «Gracias». |  |
+| innkeeper_job.1 | speech/innkeeper/innkeeper_job.1.slow.wav | innkeeper | 0.8 | Trabajo en la posada. |  |
+| innkeeper_job.1 | speech/innkeeper/innkeeper_job.1.wav | innkeeper | 1.0 | Trabajo en la posada. |  |
+| innkeeper_meet.1 | speech/innkeeper/innkeeper_meet.1.slow.wav | innkeeper | 0.8 | ¡Hola! Soy Rosa. ¿Cómo te llamas? |  |
+| innkeeper_meet.1 | speech/innkeeper/innkeeper_meet.1.wav | innkeeper | 1.0 | ¡Hola! Soy Rosa. ¿Cómo te llamas? |  |
+| innkeeper_meet_go.1 | speech/innkeeper/innkeeper_meet_go.1.slow.wav | innkeeper | 0.8 | Bien. ¿Quieres una habitación? |  |
+| innkeeper_meet_go.1 | speech/innkeeper/innkeeper_meet_go.1.wav | innkeeper | 1.0 | Bien. ¿Quieres una habitación? |  |
+| innkeeper_meet_help.1 | speech/innkeeper/innkeeper_meet_help.1.slow.wav | innkeeper | 0.8 | Yo me llamo Rosa. ¿Y tú? |  |
+| innkeeper_meet_help.1 | speech/innkeeper/innkeeper_meet_help.1.wav | innkeeper | 1.0 | Yo me llamo Rosa. ¿Y tú? |  |
+| innkeeper_met.1 | speech/innkeeper/innkeeper_met.1.slow.wav | innkeeper | 0.8 | ¡Mucho gusto! ¿Quieres una habitación? |  |
+| innkeeper_met.1 | speech/innkeeper/innkeeper_met.1.wav | innkeeper | 1.0 | ¡Mucho gusto! ¿Quieres una habitación? |  |
+| innkeeper_name.1 | speech/innkeeper/innkeeper_name.1.slow.wav | innkeeper | 0.8 | Me llamo Rosa. |  |
+| innkeeper_name.1 | speech/innkeeper/innkeeper_name.1.wav | innkeeper | 1.0 | Me llamo Rosa. |  |
 | innkeeper_nice.1 | speech/innkeeper/innkeeper_nice.1.slow.wav | innkeeper | 0.8 | ¡Qué bien! |  |
 | innkeeper_nice.1 | speech/innkeeper/innkeeper_nice.1.wav | innkeeper | 1.0 | ¡Qué bien! |  |
 | innkeeper_night.1 | speech/innkeeper/innkeeper_night.1.slow.wav | innkeeper | 0.8 | Buenas noches. Tu cama está allí. |  |
@@ -1079,12 +1199,22 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_no.2 | speech/innkeeper/innkeeper_no.2.wav | innkeeper | 1.0 | Bueno. La habitación es gratis. |  |
 | innkeeper_offer.1 | speech/innkeeper/innkeeper_offer.1.slow.wav | innkeeper | 0.8 | ¡Hola! ¿Quieres una habitación? |  |
 | innkeeper_offer.1 | speech/innkeeper/innkeeper_offer.1.wav | innkeeper | 1.0 | ¡Hola! ¿Quieres una habitación? |  |
+| innkeeper_point.1 | speech/innkeeper/innkeeper_point.1.slow.wav | innkeeper | 0.8 | Mira, está allí. |  |
+| innkeeper_point.1 | speech/innkeeper/innkeeper_point.1.wav | innkeeper | 1.0 | Mira, está allí. |  |
+| innkeeper_point.2 | speech/innkeeper/innkeeper_point.2.slow.wav | innkeeper | 0.8 | Está por allí, mira. |  |
+| innkeeper_point.2 | speech/innkeeper/innkeeper_point.2.wav | innkeeper | 1.0 | Está por allí, mira. |  |
 | innkeeper_rain.1 | speech/innkeeper/innkeeper_rain.1.slow.wav | innkeeper | 0.8 | Hoy llueve. |  |
 | innkeeper_rain.1 | speech/innkeeper/innkeeper_rain.1.wav | innkeeper | 1.0 | Hoy llueve. |  |
+| innkeeper_refuse.1 | speech/innkeeper/innkeeper_refuse.1.slow.wav | innkeeper | 0.8 | Vale. Si quieres una habitación, aquí estoy. |  |
+| innkeeper_refuse.1 | speech/innkeeper/innkeeper_refuse.1.wav | innkeeper | 1.0 | Vale. Si quieres una habitación, aquí estoy. |  |
+| innkeeper_refuse.2 | speech/innkeeper/innkeeper_refuse.2.slow.wav | innkeeper | 0.8 | Está bien. |  |
+| innkeeper_refuse.2 | speech/innkeeper/innkeeper_refuse.2.wav | innkeeper | 1.0 | Está bien. |  |
 | innkeeper_room.1 | speech/innkeeper/innkeeper_room.1.slow.wav | innkeeper | 0.8 | ¡Claro! La habitación es gratis. Tu cama está allí. |  |
 | innkeeper_room.1 | speech/innkeeper/innkeeper_room.1.wav | innkeeper | 1.0 | ¡Claro! La habitación es gratis. Tu cama está allí. |  |
 | innkeeper_room.2 | speech/innkeeper/innkeeper_room.2.slow.wav | innkeeper | 0.8 | ¡Muy bien! La habitación es gratis. Tu cama está allí. |  |
 | innkeeper_room.2 | speech/innkeeper/innkeeper_room.2.wav | innkeeper | 1.0 | ¡Muy bien! La habitación es gratis. Tu cama está allí. |  |
+| innkeeper_slower.1 | speech/innkeeper/innkeeper_slower.1.slow.wav | innkeeper | 0.8 | Claro. Más despacio. |  |
+| innkeeper_slower.1 | speech/innkeeper/innkeeper_slower.1.wav | innkeeper | 1.0 | Claro. Más despacio. |  |
 | innkeeper_sun.1 | speech/innkeeper/innkeeper_sun.1.slow.wav | innkeeper | 0.8 | Hoy hace sol. |  |
 | innkeeper_sun.1 | speech/innkeeper/innkeeper_sun.1.wav | innkeeper | 1.0 | Hoy hace sol. |  |
 | innkeeper_thank.1 | speech/innkeeper/innkeeper_thank.1.slow.wav | innkeeper | 0.8 | De nada. |  |
@@ -1093,6 +1223,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_thank.2 | speech/innkeeper/innkeeper_thank.2.wav | innkeeper | 1.0 | ¡Con gusto! |  |
 | innkeeper_understood.1 | speech/innkeeper/innkeeper_understood.1.slow.wav | innkeeper | 0.8 | Te entiendo. La habitación es gratis. |  |
 | innkeeper_understood.1 | speech/innkeeper/innkeeper_understood.1.wav | innkeeper | 1.0 | Te entiendo. La habitación es gratis. |  |
+| innkeeper_unknown_place.1 | speech/innkeeper/innkeeper_unknown_place.1.slow.wav | innkeeper | 0.8 | No sé dónde está. |  |
+| innkeeper_unknown_place.1 | speech/innkeeper/innkeeper_unknown_place.1.wav | innkeeper | 1.0 | No sé dónde está. |  |
 | innkeeper_weather.1.buen-tiempo | speech/innkeeper/innkeeper_weather.1.buen-tiempo.slow.wav | innkeeper | 0.8 | Sí, hace buen tiempo. |  |
 | innkeeper_weather.1.buen-tiempo | speech/innkeeper/innkeeper_weather.1.buen-tiempo.wav | innkeeper | 1.0 | Sí, hace buen tiempo. |  |
 | innkeeper_weather.1.calor | speech/innkeeper/innkeeper_weather.1.calor.slow.wav | innkeeper | 0.8 | Sí, hace calor. |  |
@@ -1115,8 +1247,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper_weather.1.sol | speech/innkeeper/innkeeper_weather.1.sol.wav | innkeeper | 1.0 | Sí, hace sol. |  |
 | innkeeper_weather.1.viento | speech/innkeeper/innkeeper_weather.1.viento.slow.wav | innkeeper | 0.8 | Sí, hace viento. |  |
 | innkeeper_weather.1.viento | speech/innkeeper/innkeeper_weather.1.viento.wav | innkeeper | 1.0 | Sí, hace viento. |  |
-| innkeeper_well.1 | speech/innkeeper/innkeeper_well.1.slow.wav | innkeeper | 0.8 | Bien, gracias. |  |
-| innkeeper_well.1 | speech/innkeeper/innkeeper_well.1.wav | innkeeper | 1.0 | Bien, gracias. |  |
+| innkeeper_well.1 | speech/innkeeper/innkeeper_well.1.slow.wav | innkeeper | 0.8 | Bien, gracias. ¿Y tú? |  |
+| innkeeper_well.1 | speech/innkeeper/innkeeper_well.1.wav | innkeeper | 1.0 | Bien, gracias. ¿Y tú? |  |
 | innkeeper_yes.1 | speech/innkeeper/innkeeper_yes.1.slow.wav | innkeeper | 0.8 | ¡Sí! |  |
 | innkeeper_yes.1 | speech/innkeeper/innkeeper_yes.1.wav | innkeeper | 1.0 | ¡Sí! |  |
 | not_understood.1 | speech/guide/not_understood.1.slow.wav | guide | 0.8 | No te entendí. ¿Me lo dices otra vez? |  |
@@ -1169,6 +1301,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.wav | guide | 1.0 | Ayer fui al río. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.slow.wav | guide | 0.8 | Ayuda. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
+| phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera para Luz. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
@@ -1193,12 +1327,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ella-quiere-fruta | speech/guide/phrase.ella-quiere-fruta.wav | guide | 1.0 | Ella quiere fruta. |  |
 | phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.slow.wav | guide | 0.8 | Ellos comieron pan. |  |
 | phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.wav | guide | 1.0 | Ellos comieron pan. |  |
+| phrase.es-agua | speech/guide/phrase.es-agua.slow.wav | guide | 0.8 | Es agua. |  |
+| phrase.es-agua | speech/guide/phrase.es-agua.wav | guide | 1.0 | Es agua. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.wav | guide | 1.0 | Es el herrero. |  |
 | phrase.es-grande | speech/guide/phrase.es-grande.slow.wav | guide | 0.8 | Es grande. |  |
 | phrase.es-grande | speech/guide/phrase.es-grande.wav | guide | 1.0 | Es grande. |  |
+| phrase.es-madera-said | speech/guide/phrase.es-madera-said.slow.wav | guide | 0.8 | Es madera. |  |
+| phrase.es-madera-said | speech/guide/phrase.es-madera-said.wav | guide | 1.0 | Es madera. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.slow.wav | guide | 0.8 | Es muy caro. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.wav | guide | 1.0 | Es muy caro. |  |
+| phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.slow.wav | guide | 0.8 | Es una fruta. |  |
+| phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.wav | guide | 1.0 | Es una fruta. |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.slow.wav | guide | 0.8 | ¿Está lejos? |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.wav | guide | 1.0 | ¿Está lejos? |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
@@ -1247,12 +1387,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.me-gustan-las-manzanas | speech/guide/phrase.me-gustan-las-manzanas.wav | guide | 1.0 | Sí, me gustan las manzanas. |  |
 | phrase.me-gusto-el-pan | speech/guide/phrase.me-gusto-el-pan.slow.wav | guide | 0.8 | Sí, me gustó el pan de Luz. |  |
 | phrase.me-gusto-el-pan | speech/guide/phrase.me-gusto-el-pan.wav | guide | 1.0 | Sí, me gustó el pan de Luz. |  |
+| phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.slow.wav | guide | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.wav | guide | 1.0 | Mucho gusto. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.slow.wav | guide | 0.8 | Muy bien. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.wav | guide | 1.0 | Muy bien. |  |
 | phrase.necesitamos-agua | speech/guide/phrase.necesitamos-agua.slow.wav | guide | 0.8 | Necesitamos agua. |  |
 | phrase.necesitamos-agua | speech/guide/phrase.necesitamos-agua.wav | guide | 1.0 | Necesitamos agua. |  |
 | phrase.necesito-agua | speech/guide/phrase.necesito-agua.slow.wav | guide | 0.8 | Necesito agua. |  |
 | phrase.necesito-agua | speech/guide/phrase.necesito-agua.wav | guide | 1.0 | Necesito agua. |  |
+| phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.slow.wav | guide | 0.8 | Necesito agua, pero no tengo agua. |  |
+| phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.wav | guide | 1.0 | Necesito agua, pero no tengo agua. |  |
+| phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.slow.wav | guide | 0.8 | Necesito monedas, pero no tengo. |  |
+| phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.wav | guide | 1.0 | Necesito monedas, pero no tengo. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.slow.wav | guide | 0.8 | Necesito pan. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.wav | guide | 1.0 | Necesito pan. |  |
 | phrase.no | speech/guide/phrase.no.slow.wav | guide | 0.8 | No. |  |
@@ -1261,6 +1407,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.no-gracias | speech/guide/phrase.no-gracias.wav | guide | 1.0 | No, gracias. |  |
 | phrase.no-se | speech/guide/phrase.no-se.slow.wav | guide | 0.8 | No sé. |  |
 | phrase.no-se | speech/guide/phrase.no-se.wav | guide | 1.0 | No sé. |  |
+| phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.slow.wav | guide | 0.8 | No tengo agua. |  |
+| phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.wav | guide | 1.0 | No tengo agua. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.slow.wav | guide | 0.8 | Otra vez, por favor. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.wav | guide | 1.0 | Otra vez, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
@@ -1275,12 +1423,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.que-tal | speech/guide/phrase.que-tal.wav | guide | 1.0 | ¿Qué tal? |  |
 | phrase.queremos-pan | speech/guide/phrase.queremos-pan.slow.wav | guide | 0.8 | Queremos pan. |  |
 | phrase.queremos-pan | speech/guide/phrase.queremos-pan.wav | guide | 1.0 | Queremos pan. |  |
+| phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.wav | guide | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.slow.wav | guide | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.wav | guide | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.slow.wav | guide | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.wav | guide | 1.0 | Quiero dos panes, por favor. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.slow.wav | guide | 0.8 | Quiero harina. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.wav | guide | 1.0 | Quiero harina. |  |
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.slow.wav | guide | 0.8 | Quiero madera. |  |
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.wav | guide | 1.0 | Quiero madera. |  |
+| phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.slow.wav | guide | 0.8 | Quiero madera, por favor. |  |
+| phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.wav | guide | 1.0 | Quiero madera, por favor. |  |
 | phrase.quiero-tres-manzanas-rojas | speech/guide/phrase.quiero-tres-manzanas-rojas.slow.wav | guide | 0.8 | Quiero tres manzanas rojas. |  |
 | phrase.quiero-tres-manzanas-rojas | speech/guide/phrase.quiero-tres-manzanas-rojas.wav | guide | 1.0 | Quiero tres manzanas rojas. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.slow.wav | guide | 0.8 | Quiero un terreno, por favor. |  |
@@ -1293,14 +1447,30 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.si | speech/guide/phrase.si.wav | guide | 1.0 | Sí. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.slow.wav | guide | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.wav | guide | 1.0 | Sí, por favor. |  |
+| phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.slow.wav | guide | 0.8 | Sí, quiero agua. |  |
+| phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.wav | guide | 1.0 | Sí, quiero agua. |  |
+| phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.slow.wav | guide | 0.8 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.wav | guide | 1.0 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.slow.wav | guide | 0.8 | Sí, quiero madera, por favor. |  |
+| phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.wav | guide | 1.0 | Sí, quiero madera, por favor. |  |
+| phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.slow.wav | guide | 0.8 | Sí, tengo madera. |  |
+| phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.wav | guide | 1.0 | Sí, tengo madera. |  |
 | phrase.tengo-botella | speech/guide/phrase.tengo-botella.slow.wav | guide | 0.8 | Tengo una botella. |  |
 | phrase.tengo-botella | speech/guide/phrase.tengo-botella.wav | guide | 1.0 | Tengo una botella. |  |
 | phrase.tengo-cuatro-monedas | speech/guide/phrase.tengo-cuatro-monedas.slow.wav | guide | 0.8 | Tengo cuatro monedas. |  |
 | phrase.tengo-cuatro-monedas | speech/guide/phrase.tengo-cuatro-monedas.wav | guide | 1.0 | Tengo cuatro monedas. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.slow.wav | guide | 0.8 | Tengo una fruta. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.wav | guide | 1.0 | Tengo una fruta. |  |
+| phrase.tengo-madera | speech/guide/phrase.tengo-madera.slow.wav | guide | 0.8 | Tengo madera. |  |
+| phrase.tengo-madera | speech/guide/phrase.tengo-madera.wav | guide | 1.0 | Tengo madera. |  |
+| phrase.tengo-madera-pero-no-agua | speech/guide/phrase.tengo-madera-pero-no-agua.slow.wav | guide | 0.8 | Tengo madera y fruta, pero no tengo agua. |  |
+| phrase.tengo-madera-pero-no-agua | speech/guide/phrase.tengo-madera-pero-no-agua.wav | guide | 1.0 | Tengo madera y fruta, pero no tengo agua. |  |
+| phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.slow.wav | guide | 0.8 | Tengo madera y fruta. |  |
+| phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.wav | guide | 1.0 | Tengo madera y fruta. |  |
 | phrase.tengo-que-ir | speech/guide/phrase.tengo-que-ir.slow.wav | guide | 0.8 | Tengo que ir al río. |  |
 | phrase.tengo-que-ir | speech/guide/phrase.tengo-que-ir.wav | guide | 1.0 | Tengo que ir al río. |  |
+| phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
+| phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.slow.wav | guide | 0.8 | Tienes veinte panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.wav | guide | 1.0 | Tienes veinte panes. |  |
 | phrase.trabaja-en-la-herreria | speech/guide/phrase.trabaja-en-la-herreria.slow.wav | guide | 0.8 | Domingo trabaja en la herrería. |  |
@@ -1329,6 +1499,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.voy-a-ir-al-rio | speech/guide/phrase.voy-a-ir-al-rio.wav | guide | 1.0 | Mañana voy a ir al río. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.slow.wav | guide | 0.8 | Voy a la panadería. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.wav | guide | 1.0 | Voy a la panadería. |  |
+| phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.slow.wav | guide | 0.8 | Voy a la panadería del pueblo. |  |
+| phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.wav | guide | 1.0 | Voy a la panadería del pueblo. |  |
 | prompt.baker-offer | speech/baker/prompt.baker-offer.slow.wav | baker | 0.8 | ¿Quieres hacer pan? |  |
 | prompt.baker-offer | speech/baker/prompt.baker-offer.wav | baker | 1.0 | ¿Quieres hacer pan? |  |
 | prompt.baker-open | speech/baker/prompt.baker-open.slow.wav | baker | 0.8 | ¿Qué quieres? |  |
@@ -1359,6 +1531,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.guide-review | speech/guide/prompt.guide-review.wav | guide | 1.0 | ¿Qué es esto? |  |
 | prompt.inn-given | speech/innkeeper/prompt.inn-given.slow.wav | innkeeper | 0.8 | Buenas noches. |  |
 | prompt.inn-given | speech/innkeeper/prompt.inn-given.wav | innkeeper | 1.0 | Buenas noches. |  |
+| prompt.inn-meet | speech/innkeeper/prompt.inn-meet.slow.wav | innkeeper | 0.8 | ¿Cómo te llamas? |  |
+| prompt.inn-meet | speech/innkeeper/prompt.inn-meet.wav | innkeeper | 1.0 | ¿Cómo te llamas? |  |
 | prompt.inn-offer | speech/innkeeper/prompt.inn-offer.slow.wav | innkeeper | 0.8 | ¿Quieres una habitación? |  |
 | prompt.inn-offer | speech/innkeeper/prompt.inn-offer.wav | innkeeper | 1.0 | ¿Quieres una habitación? |  |
 | prompt.lesson-apple | speech/farmer/prompt.lesson-apple.slow.wav | farmer | 0.8 | ¿Cómo es la manzana? |  |
@@ -1373,6 +1547,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-bottle | speech/shopkeeper/prompt.lesson-bottle.wav | shopkeeper | 1.0 | ¿Tiene usted una botella? |  |
 | prompt.lesson-bought | speech/baker/prompt.lesson-bought.slow.wav | baker | 0.8 | ¿Qué compraste? |  |
 | prompt.lesson-bought | speech/baker/prompt.lesson-bought.wav | baker | 1.0 | ¿Qué compraste? |  |
+| prompt.lesson-bye | speech/guide/prompt.lesson-bye.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
+| prompt.lesson-bye | speech/guide/prompt.lesson-bye.wav | guide | 1.0 | ¡Hasta luego! |  |
 | prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.lesson-coins | speech/baker/prompt.lesson-coins.slow.wav | baker | 0.8 | ¿Cuántas monedas tienes? |  |
@@ -1417,8 +1593,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-market | speech/shopkeeper/prompt.lesson-market.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | prompt.lesson-must-go | speech/smith/prompt.lesson-must-go.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
 | prompt.lesson-must-go | speech/smith/prompt.lesson-must-go.wav | smith | 1.0 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
+| prompt.lesson-my-name | speech/guide/prompt.lesson-my-name.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
+| prompt.lesson-my-name | speech/guide/prompt.lesson-my-name.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | prompt.lesson-name | speech/guide/prompt.lesson-name.slow.wav | guide | 0.8 | Me llamo Luna. |  |
 | prompt.lesson-name | speech/guide/prompt.lesson-name.wav | guide | 1.0 | Me llamo Luna. |  |
+| prompt.lesson-name-it | speech/guide/prompt.lesson-name-it.slow.wav | guide | 0.8 | ¿Qué es esto? |  |
+| prompt.lesson-name-it | speech/guide/prompt.lesson-name-it.wav | guide | 1.0 | ¿Qué es esto? |  |
 | prompt.lesson-need | speech/guide/prompt.lesson-need.slow.wav | guide | 0.8 | ¿Qué necesitas? |  |
 | prompt.lesson-need | speech/guide/prompt.lesson-need.wav | guide | 1.0 | ¿Qué necesitas? |  |
 | prompt.lesson-offer | speech/guide/prompt.lesson-offer.slow.wav | guide | 0.8 | ¿Quieres fruta? |  |
@@ -1431,14 +1611,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-plan-there | speech/fisher/prompt.lesson-plan-there.wav | fisher | 0.9 | ¿Qué vas a hacer allí? |  |
 | prompt.lesson-plan-we | speech/villager/prompt.lesson-plan-we.slow.wav | villager | 0.8 | ¿Qué vamos a comer? |  |
 | prompt.lesson-plan-we | speech/villager/prompt.lesson-plan-we.wav | villager | 1.0 | ¿Qué vamos a comer? |  |
+| prompt.lesson-price | speech/shopkeeper/prompt.lesson-price.slow.wav | shopkeeper | 0.8 | Tengo agua y pan. |  |
+| prompt.lesson-price | speech/shopkeeper/prompt.lesson-price.wav | shopkeeper | 1.0 | Tengo agua y pan. |  |
 | prompt.lesson-sell | speech/baker/prompt.lesson-sell.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | prompt.lesson-sell | speech/baker/prompt.lesson-sell.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | prompt.lesson-she | speech/villager/prompt.lesson-she.slow.wav | villager | 0.8 | ¿Qué quiere Luna? |  |
 | prompt.lesson-she | speech/villager/prompt.lesson-she.wav | villager | 1.0 | ¿Qué quiere Luna? |  |
 | prompt.lesson-sign | speech/villager/prompt.lesson-sign.slow.wav | villager | 0.8 | El letrero dice: tienda, río, montaña. |  |
 | prompt.lesson-sign | speech/villager/prompt.lesson-sign.wav | villager | 1.0 | El letrero dice: tienda, río, montaña. |  |
-| prompt.lesson-task | speech/guide/prompt.lesson-task.slow.wav | guide | 0.8 | Necesitas madera y frutas. |  |
-| prompt.lesson-task | speech/guide/prompt.lesson-task.wav | guide | 1.0 | Necesitas madera y frutas. |  |
+| prompt.lesson-task | speech/guide/prompt.lesson-task.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
+| prompt.lesson-task | speech/guide/prompt.lesson-task.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
 | prompt.lesson-thanks | speech/guide/prompt.lesson-thanks.slow.wav | guide | 0.8 | ¡Muy bien! Tienes una fruta. |  |
 | prompt.lesson-thanks | speech/guide/prompt.lesson-thanks.wav | guide | 1.0 | ¡Muy bien! Tienes una fruta. |  |
 | prompt.lesson-they-ate | speech/smith/prompt.lesson-they-ate.slow.wav | smith | 0.8 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
@@ -1461,6 +1643,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-we | speech/villager/prompt.lesson-we.wav | villager | 1.0 | ¿Qué necesitamos? |  |
 | prompt.lesson-we-went | speech/villager/prompt.lesson-we-went.slow.wav | villager | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
 | prompt.lesson-we-went | speech/villager/prompt.lesson-we-went.wav | villager | 1.0 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
+| prompt.lesson-wellbeing | speech/guide/prompt.lesson-wellbeing.slow.wav | guide | 0.8 | ¿Qué tal? |  |
+| prompt.lesson-wellbeing | speech/guide/prompt.lesson-wellbeing.wav | guide | 1.0 | ¿Qué tal? |  |
 | prompt.lesson-went | speech/shopkeeper/prompt.lesson-went.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
 | prompt.lesson-went | speech/shopkeeper/prompt.lesson-went.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | prompt.lesson-went-there | speech/fisher/prompt.lesson-went-there.slow.wav | fisher | 0.72 | ¿Fuiste a la panadería? |  |
@@ -1501,6 +1685,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.stall-offer | speech/shopkeeper/prompt.stall-offer.wav | shopkeeper | 1.0 | ¿Quieres pan? |  |
 | prompt.villager-open | speech/villager/prompt.villager-open.slow.wav | villager | 0.8 | Hola. |  |
 | prompt.villager-open | speech/villager/prompt.villager-open.wav | villager | 1.0 | Hola. |  |
+| shop_again.1 | speech/shopkeeper/shop_again.1.slow.wav | shopkeeper | 0.8 | Claro. Otra vez. |  |
+| shop_again.1 | speech/shopkeeper/shop_again.1.wav | shopkeeper | 1.0 | Claro. Otra vez. |  |
 | shop_buy.1 | speech/shopkeeper/shop_buy.1.slow.wav | shopkeeper | 0.8 | ¡Gracias! Aquí tienes. |  |
 | shop_buy.1 | speech/shopkeeper/shop_buy.1.wav | shopkeeper | 1.0 | ¡Gracias! Aquí tienes. |  |
 | shop_bye.1 | speech/shopkeeper/shop_bye.1.slow.wav | shopkeeper | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -1539,6 +1725,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_help_ask.1 | speech/shopkeeper/shop_help_ask.1.wav | shopkeeper | 1.0 | Puedes decir: «Quiero agua, por favor». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.slow.wav | shopkeeper | 0.8 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
 | shop_help_offer.1 | speech/shopkeeper/shop_help_offer.1.wav | shopkeeper | 1.0 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
+| shop_job.1 | speech/shopkeeper/shop_job.1.slow.wav | shopkeeper | 0.8 | Vendo cosas en la tienda. |  |
+| shop_job.1 | speech/shopkeeper/shop_job.1.wav | shopkeeper | 1.0 | Vendo cosas en la tienda. |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. |  |
+| shop_name.1 | speech/shopkeeper/shop_name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesitas? |  |
 | shop_need.1 | speech/shopkeeper/shop_need.1.wav | shopkeeper | 1.0 | ¿Qué necesitas? |  |
 | shop_nice.1 | speech/shopkeeper/shop_nice.1.slow.wav | shopkeeper | 0.8 | ¡Qué bien! |  |
@@ -1551,12 +1741,22 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_none_offered.1 | speech/shopkeeper/shop_none_offered.1.wav | shopkeeper | 1.0 | ¿Cuántos panes me vendes? |  |
 | shop_offer.1 | speech/shopkeeper/shop_offer.1.slow.wav | shopkeeper | 0.8 | ¿Quieres pan? |  |
 | shop_offer.1 | speech/shopkeeper/shop_offer.1.wav | shopkeeper | 1.0 | ¿Quieres pan? |  |
+| shop_point.1 | speech/shopkeeper/shop_point.1.slow.wav | shopkeeper | 0.8 | Mira, está allí. |  |
+| shop_point.1 | speech/shopkeeper/shop_point.1.wav | shopkeeper | 1.0 | Mira, está allí. |  |
+| shop_point.2 | speech/shopkeeper/shop_point.2.slow.wav | shopkeeper | 0.8 | Está por allí, mira. |  |
+| shop_point.2 | speech/shopkeeper/shop_point.2.wav | shopkeeper | 1.0 | Está por allí, mira. |  |
 | shop_price.1 | speech/shopkeeper/shop_price.1.slow.wav | shopkeeper | 0.8 | El pan cuesta dos monedas. |  |
 | shop_price.1 | speech/shopkeeper/shop_price.1.wav | shopkeeper | 1.0 | El pan cuesta dos monedas. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.slow.wav | shopkeeper | 0.8 | Hoy llueve. |  |
 | shop_rain.1 | speech/shopkeeper/shop_rain.1.wav | shopkeeper | 1.0 | Hoy llueve. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.slow.wav | shopkeeper | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.1 | speech/shopkeeper/shop_refuse.1.wav | shopkeeper | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.slow.wav | shopkeeper | 0.8 | Bueno. ¿Qué necesitas? |  |
+| shop_refuse.2 | speech/shopkeeper/shop_refuse.2.wav | shopkeeper | 1.0 | Bueno. ¿Qué necesitas? |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.slow.wav | shopkeeper | 0.8 | Aquí tienes. ¡Gracias! |  |
 | shop_sell.1 | speech/shopkeeper/shop_sell.1.wav | shopkeeper | 1.0 | Aquí tienes. ¡Gracias! |  |
+| shop_slower.1 | speech/shopkeeper/shop_slower.1.slow.wav | shopkeeper | 0.8 | Claro. Más despacio. |  |
+| shop_slower.1 | speech/shopkeeper/shop_slower.1.wav | shopkeeper | 1.0 | Claro. Más despacio. |  |
 | shop_sun.1 | speech/shopkeeper/shop_sun.1.slow.wav | shopkeeper | 0.8 | Hoy hace sol. |  |
 | shop_sun.1 | speech/shopkeeper/shop_sun.1.wav | shopkeeper | 1.0 | Hoy hace sol. |  |
 | shop_thank.1 | speech/shopkeeper/shop_thank.1.slow.wav | shopkeeper | 0.8 | De nada. |  |
@@ -1567,6 +1767,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_true.1 | speech/shopkeeper/shop_true.1.wav | shopkeeper | 1.0 | Sí, es verdad. |  |
 | shop_understood.1 | speech/shopkeeper/shop_understood.1.slow.wav | shopkeeper | 0.8 | Te entiendo. ¿Quieres comprar algo? |  |
 | shop_understood.1 | speech/shopkeeper/shop_understood.1.wav | shopkeeper | 1.0 | Te entiendo. ¿Quieres comprar algo? |  |
+| shop_unknown_place.1 | speech/shopkeeper/shop_unknown_place.1.slow.wav | shopkeeper | 0.8 | No sé dónde está. |  |
+| shop_unknown_place.1 | speech/shopkeeper/shop_unknown_place.1.wav | shopkeeper | 1.0 | No sé dónde está. |  |
 | shop_weather.1.buen-tiempo | speech/shopkeeper/shop_weather.1.buen-tiempo.slow.wav | shopkeeper | 0.8 | Sí, hace buen tiempo. |  |
 | shop_weather.1.buen-tiempo | speech/shopkeeper/shop_weather.1.buen-tiempo.wav | shopkeeper | 1.0 | Sí, hace buen tiempo. |  |
 | shop_weather.1.calor | speech/shopkeeper/shop_weather.1.calor.slow.wav | shopkeeper | 0.8 | Sí, hace calor. |  |
@@ -1589,14 +1791,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | shop_weather.1.sol | speech/shopkeeper/shop_weather.1.sol.wav | shopkeeper | 1.0 | Sí, hace sol. |  |
 | shop_weather.1.viento | speech/shopkeeper/shop_weather.1.viento.slow.wav | shopkeeper | 0.8 | Sí, hace viento. |  |
 | shop_weather.1.viento | speech/shopkeeper/shop_weather.1.viento.wav | shopkeeper | 1.0 | Sí, hace viento. |  |
-| shop_well.1 | speech/shopkeeper/shop_well.1.slow.wav | shopkeeper | 0.8 | Bien, gracias. |  |
-| shop_well.1 | speech/shopkeeper/shop_well.1.wav | shopkeeper | 1.0 | Bien, gracias. |  |
+| shop_well.1 | speech/shopkeeper/shop_well.1.slow.wav | shopkeeper | 0.8 | Bien, gracias. ¿Y tú? |  |
+| shop_well.1 | speech/shopkeeper/shop_well.1.wav | shopkeeper | 1.0 | Bien, gracias. ¿Y tú? |  |
 | shop_wont_buy.1 | speech/shopkeeper/shop_wont_buy.1.slow.wav | shopkeeper | 0.8 | No, gracias. Solo compro pan. |  |
 | shop_wont_buy.1 | speech/shopkeeper/shop_wont_buy.1.wav | shopkeeper | 1.0 | No, gracias. Solo compro pan. |  |
 | shop_wont_sell.1 | speech/shopkeeper/shop_wont_sell.1.slow.wav | shopkeeper | 0.8 | No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares. |  |
 | shop_wont_sell.1 | speech/shopkeeper/shop_wont_sell.1.wav | shopkeeper | 1.0 | No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares. |  |
 | shop_yes.1 | speech/shopkeeper/shop_yes.1.slow.wav | shopkeeper | 0.8 | ¡Sí! |  |
 | shop_yes.1 | speech/shopkeeper/shop_yes.1.wav | shopkeeper | 1.0 | ¡Sí! |  |
+| smith_again.1 | speech/smith/smith_again.1.slow.wav | smith | 0.8 | Claro. Otra vez. |  |
+| smith_again.1 | speech/smith/smith_again.1.wav | smith | 1.0 | Claro. Otra vez. |  |
 | smith_buy.1 | speech/smith/smith_buy.1.slow.wav | smith | 0.8 | ¡Gracias! Aquí tienes tus monedas. |  |
 | smith_buy.1 | speech/smith/smith_buy.1.wav | smith | 1.0 | ¡Gracias! Aquí tienes tus monedas. |  |
 | smith_bye.1 | speech/smith/smith_bye.1.slow.wav | smith | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -1637,14 +1841,24 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith_ok.1 | speech/smith/smith_ok.1.wav | smith | 1.0 | Está bien. |  |
 | smith_order_yes.1 | speech/smith/smith_order_yes.1.slow.wav | smith | 0.8 | ¡Muy bien! Te hago un hacha. |  |
 | smith_order_yes.1 | speech/smith/smith_order_yes.1.wav | smith | 1.0 | ¡Muy bien! Te hago un hacha. |  |
+| smith_point.1 | speech/smith/smith_point.1.slow.wav | smith | 0.8 | Mira, está allí. |  |
+| smith_point.1 | speech/smith/smith_point.1.wav | smith | 1.0 | Mira, está allí. |  |
+| smith_point.2 | speech/smith/smith_point.2.slow.wav | smith | 0.8 | Está por allí, mira. |  |
+| smith_point.2 | speech/smith/smith_point.2.wav | smith | 1.0 | Está por allí, mira. |  |
 | smith_rain.1 | speech/smith/smith_rain.1.slow.wav | smith | 0.8 | Hoy llueve. |  |
 | smith_rain.1 | speech/smith/smith_rain.1.wav | smith | 1.0 | Hoy llueve. |  |
 | smith_receive.1 | speech/smith/smith_receive.1.slow.wav | smith | 0.8 | ¡Hola! ¿Qué tienes para mí? |  |
 | smith_receive.1 | speech/smith/smith_receive.1.wav | smith | 1.0 | ¡Hola! ¿Qué tienes para mí? |  |
 | smith_receive_help.1 | speech/smith/smith_receive_help.1.slow.wav | smith | 0.8 | Puedes decir: «Aquí tienes la madera y las monedas». |  |
 | smith_receive_help.1 | speech/smith/smith_receive_help.1.wav | smith | 1.0 | Puedes decir: «Aquí tienes la madera y las monedas». |  |
+| smith_refuse.1 | speech/smith/smith_refuse.1.slow.wav | smith | 0.8 | Vale. Si quieres algo, aquí estoy. |  |
+| smith_refuse.1 | speech/smith/smith_refuse.1.wav | smith | 1.0 | Vale. Si quieres algo, aquí estoy. |  |
+| smith_refuse.2 | speech/smith/smith_refuse.2.slow.wav | smith | 0.8 | Está bien. |  |
+| smith_refuse.2 | speech/smith/smith_refuse.2.wav | smith | 1.0 | Está bien. |  |
 | smith_sell.1 | speech/smith/smith_sell.1.slow.wav | smith | 0.8 | Aquí tienes. ¡Gracias! |  |
 | smith_sell.1 | speech/smith/smith_sell.1.wav | smith | 1.0 | Aquí tienes. ¡Gracias! |  |
+| smith_slower.1 | speech/smith/smith_slower.1.slow.wav | smith | 0.8 | Claro. Más despacio. |  |
+| smith_slower.1 | speech/smith/smith_slower.1.wav | smith | 1.0 | Claro. Más despacio. |  |
 | smith_sun.1 | speech/smith/smith_sun.1.slow.wav | smith | 0.8 | Hoy hace sol. |  |
 | smith_sun.1 | speech/smith/smith_sun.1.wav | smith | 1.0 | Hoy hace sol. |  |
 | smith_thank.1 | speech/smith/smith_thank.1.slow.wav | smith | 0.8 | De nada. |  |
@@ -1655,6 +1869,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith_true.1 | speech/smith/smith_true.1.wav | smith | 1.0 | Sí, es verdad. |  |
 | smith_understood.1 | speech/smith/smith_understood.1.slow.wav | smith | 0.8 | Te entiendo. Yo hago hachas. |  |
 | smith_understood.1 | speech/smith/smith_understood.1.wav | smith | 1.0 | Te entiendo. Yo hago hachas. |  |
+| smith_unknown_place.1 | speech/smith/smith_unknown_place.1.slow.wav | smith | 0.8 | No sé dónde está. |  |
+| smith_unknown_place.1 | speech/smith/smith_unknown_place.1.wav | smith | 1.0 | No sé dónde está. |  |
 | smith_weather.1.buen-tiempo | speech/smith/smith_weather.1.buen-tiempo.slow.wav | smith | 0.8 | Sí, hace buen tiempo. |  |
 | smith_weather.1.buen-tiempo | speech/smith/smith_weather.1.buen-tiempo.wav | smith | 1.0 | Sí, hace buen tiempo. |  |
 | smith_weather.1.calor | speech/smith/smith_weather.1.calor.slow.wav | smith | 0.8 | Sí, hace calor. |  |
@@ -1677,12 +1893,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | smith_weather.1.sol | speech/smith/smith_weather.1.sol.wav | smith | 1.0 | Sí, hace sol. |  |
 | smith_weather.1.viento | speech/smith/smith_weather.1.viento.slow.wav | smith | 0.8 | Sí, hace viento. |  |
 | smith_weather.1.viento | speech/smith/smith_weather.1.viento.wav | smith | 1.0 | Sí, hace viento. |  |
-| smith_well.1 | speech/smith/smith_well.1.slow.wav | smith | 0.8 | Bien, gracias. |  |
-| smith_well.1 | speech/smith/smith_well.1.wav | smith | 1.0 | Bien, gracias. |  |
+| smith_well.1 | speech/smith/smith_well.1.slow.wav | smith | 0.8 | Bien, gracias. ¿Y tú? |  |
+| smith_well.1 | speech/smith/smith_well.1.wav | smith | 1.0 | Bien, gracias. ¿Y tú? |  |
 | smith_wont_buy.1 | speech/smith/smith_wont_buy.1.slow.wav | smith | 0.8 | No, gracias. Solo compro madera. |  |
 | smith_wont_buy.1 | speech/smith/smith_wont_buy.1.wav | smith | 1.0 | No, gracias. Solo compro madera. |  |
 | smith_yes.1 | speech/smith/smith_yes.1.slow.wav | smith | 0.8 | ¡Sí! |  |
 | smith_yes.1 | speech/smith/smith_yes.1.wav | smith | 1.0 | ¡Sí! |  |
+| villager_again.1 | speech/villager/villager_again.1.slow.wav | villager | 0.8 | Claro. Otra vez. |  |
+| villager_again.1 | speech/villager/villager_again.1.wav | villager | 1.0 | Claro. Otra vez. |  |
 | villager_bye.1 | speech/villager/villager_bye.1.slow.wav | villager | 0.8 | ¡Adiós! Hasta luego. |  |
 | villager_bye.1 | speech/villager/villager_bye.1.wav | villager | 1.0 | ¡Adiós! Hasta luego. |  |
 | villager_bye.2 | speech/villager/villager_bye.2.slow.wav | villager | 0.8 | Hasta luego. |  |
@@ -1703,6 +1921,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | villager_hello.1 | speech/villager/villager_hello.1.wav | villager | 1.0 | Hola. |  |
 | villager_help.1 | speech/villager/villager_help.1.slow.wav | villager | 0.8 | Puedes preguntar: «¿Dónde está el río?». |  |
 | villager_help.1 | speech/villager/villager_help.1.wav | villager | 1.0 | Puedes preguntar: «¿Dónde está el río?». |  |
+| villager_job.1 | speech/villager/villager_job.1.slow.wav | villager | 0.8 | Soy el alcalde. Trabajo en el pueblo. |  |
+| villager_job.1 | speech/villager/villager_job.1.wav | villager | 1.0 | Soy el alcalde. Trabajo en el pueblo. |  |
 | villager_land_cant_pay.1 | speech/villager/villager_land_cant_pay.1.slow.wav | villager | 0.8 | Necesitas diez monedas. Vende madera a Luz. |  |
 | villager_land_cant_pay.1 | speech/villager/villager_land_cant_pay.1.wav | villager | 1.0 | Necesitas diez monedas. Vende madera a Luz. |  |
 | villager_land_help_sell.1 | speech/villager/villager_land_help_sell.1.slow.wav | villager | 0.8 | Puedes decir: «Quiero un terreno, por favor». |  |
@@ -1735,6 +1955,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | villager_land_stake_given.2 | speech/villager/villager_land_stake_given.2.wav | villager | 1.0 | ¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo. |  |
 | villager_land_stake_offer.1 | speech/villager/villager_land_stake_offer.1.slow.wav | villager | 0.8 | Hola. ¿Quieres un terreno? Necesitas una estaca. |  |
 | villager_land_stake_offer.1 | speech/villager/villager_land_stake_offer.1.wav | villager | 1.0 | Hola. ¿Quieres un terreno? Necesitas una estaca. |  |
+| villager_name.1 | speech/villager/villager_name.1.slow.wav | villager | 0.8 | Me llamo Tomás. |  |
+| villager_name.1 | speech/villager/villager_name.1.wav | villager | 1.0 | Me llamo Tomás. |  |
 | villager_nice.1 | speech/villager/villager_nice.1.slow.wav | villager | 0.8 | ¡Qué bien! |  |
 | villager_nice.1 | speech/villager/villager_nice.1.wav | villager | 1.0 | ¡Qué bien! |  |
 | villager_point.1 | speech/villager/villager_point.1.slow.wav | villager | 0.8 | Mira, está allí. |  |
@@ -1743,6 +1965,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | villager_point.2 | speech/villager/villager_point.2.wav | villager | 1.0 | Está allí, mira. |  |
 | villager_rain.1 | speech/villager/villager_rain.1.slow.wav | villager | 0.8 | Hoy llueve. |  |
 | villager_rain.1 | speech/villager/villager_rain.1.wav | villager | 1.0 | Hoy llueve. |  |
+| villager_refuse.1 | speech/villager/villager_refuse.1.slow.wav | villager | 0.8 | Vale. ¿Qué necesitas? |  |
+| villager_refuse.1 | speech/villager/villager_refuse.1.wav | villager | 1.0 | Vale. ¿Qué necesitas? |  |
+| villager_refuse.2 | speech/villager/villager_refuse.2.slow.wav | villager | 0.8 | Está bien. |  |
+| villager_refuse.2 | speech/villager/villager_refuse.2.wav | villager | 1.0 | Está bien. |  |
+| villager_slower.1 | speech/villager/villager_slower.1.slow.wav | villager | 0.8 | Claro. Más despacio. |  |
+| villager_slower.1 | speech/villager/villager_slower.1.wav | villager | 1.0 | Claro. Más despacio. |  |
 | villager_sun.1 | speech/villager/villager_sun.1.slow.wav | villager | 0.8 | Hoy hace sol. |  |
 | villager_sun.1 | speech/villager/villager_sun.1.wav | villager | 1.0 | Hoy hace sol. |  |
 | villager_thank.1 | speech/villager/villager_thank.1.slow.wav | villager | 0.8 | De nada. |  |

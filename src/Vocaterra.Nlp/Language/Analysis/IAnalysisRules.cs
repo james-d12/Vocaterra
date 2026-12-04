@@ -161,6 +161,17 @@ public interface IAnalysisRules
     /// <param name="slip">The readings of the slip: the verb form the learner meant.</param>
     bool CallsForSlip(IReadOnlyList<AnalyzedToken> tokens, int index, IReadOnlyList<LexicalFeatures> slip) => false;
 
+    /// <summary>
+    /// Whether each clause of the line is negated, in line order (Z01b, M103): one entry per finite verb of the resolved line (Spanish: a verb form with a person, the
+    /// copula included; an infinitive, participle or gerund is no clause of its own, so <c>no voy a comprar pan</c> is one clause), true when a negation word (<c>no</c>,
+    /// <c>nunca</c>, <c>tampoco</c>) stands right before the verb with only clitic pronouns between, and none of the <paramref name="breaks"/> falls between them (typed
+    /// «No, tengo madera»: the <c>no</c> is an answer particle). A line with no finite verb (a bare <c>no</c>, <c>no gracias</c>) has no clause. The default is none, for a
+    /// language whose pack reads no negation.
+    /// </summary>
+    /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
+    /// <param name="breaks">The indexes of the tokens that follow a clause mark of the source text (<see cref="NormalizedText.Breaks"/>); empty when none was captured.</param>
+    IReadOnlyList<bool> NegatedClauses(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<int> breaks) => [];
+
     /// <summary>Creates the agreement checker (subject-verb, tense, copula, noun phrase agreement and word order) for one resolved sentence.</summary>
     /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
     /// <param name="errors">The list the checker adds its errors to.</param>
