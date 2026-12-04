@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-04 12:21 UTC (CLm1 being launched)
+Updated: 2026-12-04 12:22 UTC (CLm1 launched from `3a11fee0`)
 Workstream: content in layers, the CL series (D-game-41), with core M109 to M113
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
