@@ -42,7 +42,7 @@ public sealed class CheckBankTests
                 "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
                 "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan",
                 "say.quiero-pan-por-favor", "say.quiero-dos-panes", "say.no-tengo-cuatro-monedas", "say.si-puedo-buscar-madera", "say.voy-a-buscar-madera",
-                "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha",
+                "say.como-te-llamas", "say.es-el-herrero", "say.domingo-quiere-madera", "say.quiero-el-hacha-por-favor",
                 "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan",
                 "say.luz-hizo-pan", "say.fuimos-al-rio", "say.ellos-comieron-pan", "say.tengo-que-ir",
                 "say.manana-comprare-pan", "say.buscare-madera", "say.ire-al-rio", "say.luz-hara-pan",
