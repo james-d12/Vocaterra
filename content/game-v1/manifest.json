@@ -96,7 +96,7 @@
 {"path":"feedback/feedback-policy.json","sha256":"63e3ac7e5a4e7c95ca2d26212ae2536622e606be07cc2117f89cdb34f4da9dcf","bytes":492},
 {"path":"game/actions.json","sha256":"c61e638e2c2f4bf3c137786950668ffdc22526cc9ccccb32d1ef1100213f198d","bytes":728},
 {"path":"game/biomes.json","sha256":"673ef6b6e55be12876413c6617f639fec2b97c61a65adc5d549be8c129ceb94b","bytes":5763},
-{"path":"game/checks.json","sha256":"e38c3c942717c9f10691b7418e70290e95b47e5718c3b1e49953e620fc389950","bytes":25868},
+{"path":"game/checks.json","sha256":"489d4bbe01b9ac3536d9cb6046cf1142a6c58bc08eba4ab9b888aac92e9788d6","bytes":26231},
 {"path":"game/controls.json","sha256":"c2e01ce1c3b53fa3c6fd971f5e54f20c7cf9702eee5c9c932ae3fd18ed31800b","bytes":1040},
 {"path":"game/damage.json","sha256":"895753cd09a261894cd2f2a0e3bb8fb37c86eb0407f8f4b5251281ac33f1d45a","bytes":702},
 {"path":"game/day.json","sha256":"7b21f1b9cd2460c5cf9f3e029d0c826f88b883ab5ce34fd0a8cd94f983bc5508","bytes":830},
@@ -114,7 +114,7 @@
 {"path":"game/lessons/en-la-tienda.json","sha256":"444fb14725d4153de4b5cb9738c20ff80d0f69c4fc75285ac12b90a60304ec10","bytes":2643},
 {"path":"game/lessons/first-class.json","sha256":"587f58f66d87fc97c30a9580ce00e9eb1b8aceab925a1ac9df820f9f71e017f3","bytes":2998},
 {"path":"game/lessons/first-words.json","sha256":"89ae4d058fd04ae1e9db8704fed7cd20f45087b66d6c92eb7869c5eb0f008823","bytes":2115},
-{"path":"game/lessons/gente-del-pueblo.json","sha256":"d2583bbb9583e03fc275e22bbdd73ac52d603c85e64d32189b60fa6eb2d76013","bytes":3670},
+{"path":"game/lessons/gente-del-pueblo.json","sha256":"0199f42c1b86c9b6d148ab82aca058862a1c2263fafcc57f052aee8e069ce009","bytes":3649},
 {"path":"game/lessons/manana-en-el-pueblo.json","sha256":"70437b2bb2787012f0f781b5e67e65af2be0fc1502103dd4fcb77f781434061a","bytes":3509},
 {"path":"game/lessons/numeros-y-pan.json","sha256":"aa5af51d4e1969fe0971eeefd851f4f587a1c2045289d2207c672fe7188d56ec","bytes":3350},
 {"path":"game/lessons/personas.json","sha256":"01a4f9975ed236ab2ec1500720e703564cd889974858dcd39ccd176dc722973b","bytes":3007},
@@ -2140,4 +2140,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"409d3845155308224d15700934bfbdf6a0339d487afba0623acc5a0644412264"}
+],"bundleHash":"fbb3b3a50f82944dc75425219c7e4fc95867dcb8ba9eca61a797a1a73ce0e51f"}

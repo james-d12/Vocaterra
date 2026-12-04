@@ -109,6 +109,11 @@
           "type": "string",
           "minLength": 1,
           "description": "production: the intent a right answer has."
+        },
+        "lemma": {
+          "type": "string",
+          "minLength": 1,
+          "description": "production (Z10b): the lemma of the finite verb a right answer has, read as a lesson step's lemma is, for a phrase told apart from another of the same intent by its verb (puedo from voy a). The negation is not data: the answer must have the negation the phrase's own reading has, as a lesson step's negationRetry reads it."
         }
       },
       "allOf": [

@@ -755,6 +755,12 @@ public sealed partial class NpcService
         var followUp = new List<string>();
         var countedSlots = NpcEffect.CountedSlots(verdict.Slots, line, _words);
         var unsaid = AnswerMisses(agent, result, countedSlots, scene, scene.Facts ?? _worldFacts, now, hostStateHash, hostEvents, followUp);
+        if (scene.LessonHolds)
+        {
+            // Z10b: the one holdShop rule: a step that holds the shop takes the line as its answer, so no sale and no purchase of this NPC is made from it (its shop answers are not said either, AnswerMisses).
+            hostEvents.RemoveAll(hostEvent => _hostEvents.Of(agent.Id, hostEvent).Kind is NpcEffectKind.Sell or NpcEffectKind.Buy);
+        }
+
         Note(agent, string.Empty, hostEvents); // after the misses: a gift the NPC refused (V21) is not an event of the turn
         var understood = verdict.Communicated && !string.Equals(verdict.Intent.Value, "unknown", StringComparison.Ordinal);
         var composed = NpcTurnRules.Compose(

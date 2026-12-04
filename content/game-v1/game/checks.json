@@ -254,7 +254,8 @@
       "phrase": "si-quiero-agua",
       "lesson": "first-class",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.es-madera-said",
@@ -278,7 +279,8 @@
       "phrase": "necesito-agua",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-need",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.mas-despacio",
@@ -324,7 +326,8 @@
       "phrase": "necesito-pan",
       "lesson": "en-la-tienda",
       "prompt": "lesson-usted",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.quiero-comprar-pan-pero-no-tengo-monedas",
@@ -332,7 +335,8 @@
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
       "lesson": "en-la-tienda",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.queremos-pan-y-agua",
@@ -340,7 +344,8 @@
       "phrase": "queremos-pan-y-agua",
       "lesson": "personas",
       "prompt": "lesson-we-have",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.tengo-que-comprar-pan",
@@ -398,7 +403,8 @@
       "phrase": "voy-a-comer-pan",
       "lesson": "ayer-y-manana",
       "prompt": "lesson-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.ayer-comi-fruta",
@@ -456,7 +462,8 @@
       "phrase": "necesito-monedas-pero-no-tengo",
       "lesson": "el-pueblo",
       "prompt": "lesson-need",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "necesitar"
     },
     {
       "id": "say.donde-esta-la-panaderia",
@@ -472,7 +479,8 @@
       "phrase": "voy-a-la-panaderia-del-pueblo",
       "lesson": "el-pueblo",
       "prompt": "lesson-going",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.voy-a-comprar-pan",
@@ -480,7 +488,8 @@
       "phrase": "voy-a-comprar-pan",
       "lesson": "el-pueblo",
       "prompt": "lesson-plan-there",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "hear.tengo-cinco-panes",
@@ -516,7 +525,8 @@
       "phrase": "quiero-pan-por-favor",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.quiero-dos-panes",
@@ -540,7 +550,8 @@
       "phrase": "si-puedo-buscar-madera",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-wood-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "poder"
     },
     {
       "id": "say.voy-a-buscar-madera",
@@ -548,7 +559,8 @@
       "phrase": "voy-a-buscar-madera",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-wood-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "hear.necesito-dos-bloques",
@@ -586,7 +598,8 @@
       "phrase": "domingo-quiere-madera",
       "lesson": "gente-del-pueblo",
       "prompt": "lesson-she",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "say.quiero-el-hacha-por-favor",
@@ -594,7 +607,8 @@
       "phrase": "quiero-el-hacha-por-favor",
       "lesson": "gente-del-pueblo",
       "prompt": "lesson-want",
-      "intent": "state_want"
+      "intent": "state_want",
+      "lemma": "querer"
     },
     {
       "id": "hear.mis-manzanas-son-rojas",
@@ -968,7 +982,8 @@
       "phrase": "voy-a-hacer-pan",
       "lesson": "en-la-panaderia",
       "prompt": "lesson-bake-plan",
-      "intent": "state_action"
+      "intent": "state_action",
+      "lemma": "ir"
     },
     {
       "id": "say.hice-pan",

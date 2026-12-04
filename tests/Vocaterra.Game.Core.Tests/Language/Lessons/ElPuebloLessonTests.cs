@@ -27,13 +27,13 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
     // Luna's three lessons and «En la tienda» done, then session 4 at Mar's: his class is offered and taken (it tells his order, so the order is not offered on its own).
-    private static VoxelSession SessionFourAtFisher(string player = "Mateo")
+    private static VoxelSession SessionThreeAtFisher(string player = "Mateo")
     {
         var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         Stage.CountLunasClassesDone(session);
         session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Day = 4;
-        session.Sitting = 4;
+        session.Day = 3; // Z10b: the lesson's session (its json says 3), so the next lesson (session 4) is a session later
+        session.Sitting = 3;
         Stage.TeleportToNpc(session, "fisher");
         _ = session.OpenTalkForClass("fisher");
         Assert.Equal(LessonId, session.Lessons.Active?.Id);
@@ -43,7 +43,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     // The lesson as a learner who gets everything right does it, up to (not including) the step with this id.
     internal static VoxelSession AtStep(string stepId, string player = "Mateo")
     {
-        var session = SessionFourAtFisher(player);
+        var session = SessionThreeAtFisher(player);
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             _ = LessonDriver.DoStep(session);
@@ -108,7 +108,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void ThePlayerWalksTheWholeClassWithTypedAnswersAndEveryStepEndsDone()
     {
-        var session = SessionFourAtFisher();
+        var session = SessionThreeAtFisher();
         Assert.Equal("r1-meet", session.Lessons.Current!.Id);
 
         var done = new List<LessonDriver.Done>();
@@ -128,7 +128,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
 
         Assert.Equal(StepIds, done.Select(static d => d.Id));
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
-        Assert.Equal(4, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(3, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         var turns = done.Where(static d => d.Turn is not null).ToList();
         Assert.Equal(
             [
@@ -163,7 +163,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.Null(skipped.Lessons.OfferFor("fisher"));
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
-        var session = SessionFourAtFisher();
+        var session = SessionThreeAtFisher();
         Assert.True(session.Lessons.Engaged);
     }
 
@@ -511,7 +511,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void AfterTheClassTheBeaconStandsOnTheBakeryAndTheObjectiveLineIsTheFruitForCoins()
     {
-        var session = SessionFourAtFisher();
+        var session = SessionThreeAtFisher();
         while (session.Lessons.StatusOf(LessonId) == LessonStatus.InProgress)
         {
             _ = LessonDriver.DoStep(session);
