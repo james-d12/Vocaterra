@@ -13,7 +13,7 @@ public sealed class LessonBudgetTests(ITestOutputHelper output)
 
     // Lesson 5 carries six new items (the brief of Z08: dónde está, la, panadería, voy a, del, pueblo); the budget of its place allows five, the rest is unchanged.
     // Lesson 7 carries six (Z10: cómo te llamas, Domingo, el, hacha, herrero, quiere): the owner's draft had eight; the sixth is the name Domingo in «Domingo quiere madera», which the third
-    // person with a named subject needs (the orchestrator decides if it stays).
+    // person with a named subject needs (the owner allowed the sixth, 2026-12-04).
     private static LessonBudget BudgetOf(LessonMeasure row) => row.Id is "el-pueblo" or "gente-del-pueblo" ? LessonBudget.For(row.Position) with { MaxNewItems = 6 } : LessonBudget.For(row.Position);
 
     [Fact]
