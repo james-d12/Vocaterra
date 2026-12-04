@@ -173,7 +173,7 @@
       "intentId": "request_item",
       "requiredSlots": ["item"],
       "slotGrammars": [
-        "(no)? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
+        "(no)? (luz|domingo|mar|león|luna|rosa|tomás)? [VERB:querer] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (de (luz|domingo|mar|león))? (por favor)?",
         "(no)? [VERB:necesitar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)?",
         "(no)? [VERB:querer] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",
         "(no)? [VERB:necesitar] [VERB:comprar] [ART]? [NUM:qty]? [NOUN:item] [ADJ]? (por favor)? (pero no [VERB:tener] ([ART]? [NUM]? [NOUN])?)?",

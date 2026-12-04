@@ -54,7 +54,7 @@
     "mode": "Open",
     "difficulty": "Beginner",
     "answerSetId": "places-basic",
-    "allowedIntentIds": ["ask_directions", "request_item", "state_want", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "name_object", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
+    "allowedIntentIds": ["ask_directions", "request_item", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "name_object", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "Hola."
