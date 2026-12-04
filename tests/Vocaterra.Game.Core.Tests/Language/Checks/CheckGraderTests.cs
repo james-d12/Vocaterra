@@ -13,7 +13,50 @@ public sealed class CheckGraderTests
 
     private static CheckGrader Grader => new(TestGame.Bundle, TestGame.Seed);
 
+    private static CheckGrader GraderWithPhrases => new(TestGame.Bundle, TestGame.Seed, TestGame.Data.Phrases); // the session's: the answer's negation is the phrase's (Z10b)
+
     private static CheckItem Item(string id) => RouteScene.DataOf(TestGame.Bundle).Checks.Single(i => i.Id == id);
+
+    [Theory]
+    [InlineData("say.no-tengo-cuatro-monedas", "No tengo cuatro monedas.", true)]
+    [InlineData("say.no-tengo-cuatro-monedas", "Tengo cuatro monedas.", false)]
+    [InlineData("say.no-tengo-agua", "Tengo agua.", false)]
+    [InlineData("say.si-tengo-madera", "No tengo madera.", false)]
+    [InlineData("say.si-tengo-madera", "Sí, tengo madera.", true)]
+    [InlineData("say.si-quiero-agua", "No quiero agua.", false)]
+    [InlineData("say.si-puedo-buscar-madera", "Sí, puedo buscar madera.", true)]
+    [InlineData("say.si-puedo-buscar-madera", "Voy a buscar madera.", false)]
+    [InlineData("say.voy-a-buscar-madera", "Voy a buscar madera.", true)]
+    [InlineData("say.voy-a-buscar-madera", "Sí, puedo buscar madera.", false)]
+    [InlineData("say.necesito-agua", "Quiero agua.", false)]
+    [InlineData("say.quiero-pan-por-favor", "Necesito pan.", false)]
+    public void ACheckToldApartByItsNegationOrVerbGradesTheRightAnswerCorrectAndTheOtherWrong(string id, string said, bool correct)
+    {
+        // Z10b: the intent alone could not tell «tengo» from «no tengo» or «puedo» from «voy a»: the answer has the negation of the phrase's own reading and, where the item names one, its verb's lemma.
+        var grade = GraderWithPhrases.GradeTyped(Item(id), said, InputKind.Typed, Now, "hash");
+
+        Assert.True(grade.Communicated, said);
+        Assert.Equal(correct, grade.Correct);
+    }
+
+    [Fact]
+    public void EveryProductionCheckGradesItsOwnPhraseCorrectAndNoItemOfALessonStepWithoutItsFormGradesTheWrongNegation()
+    {
+        // The rule must never fail the phrase it is the answer of (a wrong lemma on an item, a negation read otherwise), over the whole bank.
+        var failed = new List<string>();
+        foreach (var item in RouteScene.DataOf(TestGame.Bundle).Checks.Where(static i => i.Kind == CheckItemKind.Production))
+        {
+            var phrase = TestGame.Data.Phrases.Find(item.Phrase)!;
+            var grade = GraderWithPhrases.GradeTyped(item, phrase.Spanish.Replace("{player}", "Mateo", StringComparison.Ordinal), InputKind.Typed, Now, "hash");
+            var plain = Grader.GradeTyped(item, phrase.Spanish.Replace("{player}", "Mateo", StringComparison.Ordinal), InputKind.Typed, Now, "hash");
+            if (grade.Correct != plain.Correct)
+            {
+                failed.Add($"{item.Id}: {plain.Correct} by intent, {grade.Correct} by form");
+            }
+        }
+
+        Assert.Empty(failed);
+    }
 
     [Fact]
     public void ACorrectTypedAnswerIsCorrectAtTheRowsPrompt()

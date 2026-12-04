@@ -9,6 +9,7 @@ using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Nlp.Core.Verdicts;
+using PhraseNegation = Vocaterra.Game.Core.Language.Lessons.AnswerReadings.PhraseNegation;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
 
@@ -915,12 +916,7 @@ public sealed partial class LessonRunner
             return true;
         }
 
-        if (turn.Negated != expected.Negated)
-        {
-            return false;
-        }
-
-        return expected.ClauseNegation is null || (turn.ClauseNegation is { } said && said.SequenceEqual(expected.ClauseNegation));
+        return expected.Agrees(turn.Negated, turn.ClauseNegation);
     }
 
     // The negation the phrase's Spanish has at the prompt, read once and kept (Z02c): the typed reading of the phrase's own text, with its player's name filled as the
@@ -935,27 +931,15 @@ public sealed partial class LessonRunner
 
         PhraseNegation? expected = null;
         if (_session.Phrases.Find(phraseId) is { Intent: { } intent } row
-            && !NegationFreeIntents.Contains(intent)
             && _session.Bundle.Prompts.TryGetValue(promptId, out var prompt))
         {
-            var verdict = _reader.Analyze(row.Spanish, prompt).Verdict;
-            if (verdict.Communicated)
-            {
-                expected = new PhraseNegation(verdict.Negated, verdict.ClauseNegation);
-            }
+            expected = PhraseNegation.Of(intent, _reader.Analyze(row.Spanish, prompt).Verdict);
         }
 
         _negations[key] = expected;
         return expected;
     }
 
-    // The intents whose lines answer a question with a particle («No», «no quiero», «No sé»): the learner answers no whatever the negation of the phrase (Z02c).
-    private static readonly HashSet<string> NegationFreeIntents = new(StringComparer.Ordinal) { "confirm", "deny", "dont_know" };
-
-    /// <summary>The negation a phrase expects at a prompt (Z02c): what its own Spanish reads as.</summary>
-    /// <param name="Negated">Whether a clause of the phrase is negated.</param>
-    /// <param name="ClauseNegation">The clause list of a phrase of several clauses with one negated, or <see langword="null"/>.</param>
-    private sealed record PhraseNegation(bool Negated, IReadOnlyList<bool>? ClauseNegation);
 
     // "Ayuda" and "no sé" ask for help and are never an attempt, except in the step that teaches the phrase itself (S17: "No sé" is a lesson phrase).
     private static bool IsServiceIntent(string intent) =>
@@ -1365,27 +1349,12 @@ public sealed partial class LessonRunner
     private static string Fold(string text) =>
         new([.. text.Normalize(NormalizationForm.FormD).Where(static c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).Select(char.ToLowerInvariant)]);
 
-    // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null. A line with no finite verb (or none with a lemma)
-    // is not judged; with several verbs one with the expected lemma is enough.
-    private string? WrongLemma(GuideTurn turn, string wanted)
-    {
-        if (turn.Errors.Any(static e => e.Tag.StartsWith("conj.", StringComparison.Ordinal)) || turn.Words is not { } words)
-        {
-            return null;
-        }
-
-        var lemmas = FiniteVerbs(words).Where(static w => !string.IsNullOrEmpty(w.Lemma)).Select(static w => w.Lemma!).ToList();
-        return lemmas.Count == 0 || lemmas.Contains(wanted, StringComparer.OrdinalIgnoreCase) ? null : lemmas[0];
-    }
+    // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null (AnswerReadings, shared with the checks' grader).
+    private string? WrongLemma(GuideTurn turn, string wanted) => AnswerReadings.WrongLemma(turn.Errors, turn.Words, wanted, _session.Data.Words.NearFuture.Mark);
 
     // The finite verbs of an answer: those with a person and a number that are not infinitives. A verb inside a time word is not the answer's (V16: the viene of la
     // semana que viene, game/words.json's nearFuture.timeWords).
-    private List<GuideWord> FiniteVerbs(IReadOnlyList<GuideWord> words)
-    {
-        var time = TimeWordsOf(words);
-        return words.Where((w, i) => !time[i] && string.Equals(w.Pos, "verb", StringComparison.Ordinal) && w.Person is { Length: > 0 } && w.Number is { Length: > 0 }
-            && !string.Equals(w.Mood, "inf", StringComparison.OrdinalIgnoreCase) && !string.Equals(w.Mood, "infinitive", StringComparison.OrdinalIgnoreCase)).ToList();
-    }
+    private List<GuideWord> FiniteVerbs(IReadOnlyList<GuideWord> words) => AnswerReadings.FiniteVerbs(words, TimeWordsOf(words));
 
     // Which words of an answer belong to a future-time word (S27, V16): mañana, luego, la semana que viene (a time word of several words is matched as a whole).
     private bool[] TimeWordsOf(IReadOnlyList<GuideWord> words) => _session.Data.Words.NearFuture.Mark(words.Select(static w => w.Text).ToList());
