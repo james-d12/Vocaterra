@@ -12,8 +12,9 @@ namespace Vocaterra.Nlp.Content;
 /// <list type="bullet">
 /// <item>A transitions list (of a state, of <c>anyState</c>, of a module) may hold <c>{ "include": "&lt;moduleId&gt;", "with": { "name": "value" } }</c>
 /// where a transition may stand. It expands, in place and in order, to the transitions of the module <c>behaviours/&lt;moduleId&gt;.json</c> with every
-/// <c>{name}</c> in their string values replaced. <c>{npc}</c> is the include's <c>npc</c> value, by default the enclosing include's (the agent's id at the top);
-/// <c>{agent}</c> is always the agent's id.</item>
+/// <c>{name}</c> in their string values replaced. <c>{npc}</c> is the include's <c>npc</c> value: a <c>with</c> may give it only when the module uses
+/// <c>{npc}</c> or includes other modules, and otherwise it is the enclosing include's (the agent's id at the top). <c>{agent}</c> is always the agent's id,
+/// and a <c>with</c> key that the module never uses is refused.</item>
 /// <item><c>"anyState": { "start": [...], "end": [...], "except": ["stateId"] }</c> puts the <c>start</c> elements before and the <c>end</c> elements after the
 /// transitions of every state but the listed ones.</item>
 /// <item>An action may be a string, a pool id: <c>"baker_thank"</c> is <c>{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }</c>.</item>

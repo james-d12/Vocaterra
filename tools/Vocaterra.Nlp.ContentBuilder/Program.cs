@@ -36,7 +36,7 @@ public static class Program
                                                              bundle hash; nothing is written for an invalid bundle
           (--layout <file> reads the bundle through a layout file (ADR 0013) instead of as one folder: <bundleDir> is then the content root the
            layout's physical paths are relative to, the manifest keeps the virtual paths, and a problem names the physical file. validate, hash,
-           pack, lint and cefr-check take it; without it every command behaves as before.)
+           pack, lint, cefr-check and grammar take it; without it every command behaves as before.)
           verify-pack <zip>                                  extract the archive to a temporary folder, validate it there and compare its
                                                              bundle hash with <zip>.sha256
           cefr-check <bundleDir> --level a1|a2 [--layout <file>]
@@ -50,13 +50,15 @@ public static class Program
                                                              --prompts measures reachability from those prompts only; --host-pools names
                                                              pools the host voices itself (exact ids, or a prefix ending in *); hashes are
                                                              not verified, so run it before hash
-          grammar <bundleDir> [--strings <jsonl> [--strings-only]] [--server URL] [--offline] [--cache FILE] [--waivers FILE]
+          grammar <bundleDir> [--layout <file>] [--strings <jsonl> [--strings-only]] [--server URL] [--offline] [--cache FILE] [--waivers FILE]
                   [--level picky|default] [--format text|json] [--strict] [--prune]
                                                              check the Spanish strings (dialogue lines, prompts, answer sets, intent examples,
                                                              slot templates rendered from sampled fillings, and the host's JSONL strings) with a
                                                              local LanguageTool server (default http://localhost:8081, plain 'es'); results are
                                                              cached in <bundle's folder>/grammar/<name>-cache.json and waivers are read from
-                                                             <name>-waivers.json beside it; --offline replays the cache only (a missing entry is an
+                                                             <name>-waivers.json beside it; with --layout the bundle dir is the content root, and
+                                                             the folder is still the one beside it (the same files as the folder form); a finding
+                                                             names a layered file as 'physical (as virtual)'; --offline replays the cache only (a missing entry is an
                                                              error); learner examples with expected error tags are graded as an oracle; findings
                                                              print like lint; exit 1 on errors (and warnings with --strict), 3 when no server
                                                              answers in online mode (skipped, not passed); online runs keep the cache's other
@@ -118,7 +120,7 @@ public static class Program
                 "lint" => Lint(new ArgumentList(args, 1, ["--level", "--prompts", "--host-pools", "--layout"], ["--strict", "--fail-on-level", "--json"]), output, error),
                 "cefr-check" => CefrCheck(new ArgumentList(args, 1, ["--level", "--layout"]), output, error),
                 "grammar" => GrammarCommand.Run(
-                    new ArgumentList(args, 1, ["--strings", "--server", "--cache", "--waivers", "--level", "--format"], ["--offline", "--strict", "--strings-only", "--prune"]),
+                    new ArgumentList(args, 1, ["--layout", "--strings", "--server", "--cache", "--waivers", "--level", "--format"], ["--offline", "--strict", "--strings-only", "--prune"]),
                     output,
                     error,
                     httpHandler),

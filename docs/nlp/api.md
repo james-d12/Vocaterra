@@ -431,8 +431,8 @@ A directory source's problems are unchanged.
 `promptId` that another file defines, before that file's `defaults` apply: the structure in the game layer, the text in the course. It takes no `defaults`; a member given in both files, a
 prompt overlaid twice and an overlay whose prompt no file defines are refused, naming the files. Each file is hashed under its own virtual path; the composed prompt has no hash of its own.
 
-**The content tool.** `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout <file>` beside `<bundle dir>`, which then names the content root:
-`scripts/content.sh hash content --layout content/layout.json`. The manifest is written with virtual paths; `pack` writes the virtual tree and the manifest. Without the option nothing changes.
+**The content tool.** `validate`, `hash`, `pack`, `lint`, `cefr-check` and `grammar` take `--layout <file>` beside `<bundle dir>`, which then names the content root:
+`scripts/content.sh hash content --layout content/layout.json`. The manifest is written with virtual paths; `pack` writes the virtual tree and the manifest. `grammar` reads the layers; its cache and waivers stay in the folder beside the content root (the folder the directory form uses for the same content), and a finding names a layered file as `physical (as virtual)`. Without the option nothing changes.
 
 ### Lint a bundle (M27a)
 

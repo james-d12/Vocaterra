@@ -62,10 +62,21 @@ internal static class GrammarCommand
         var settings = LanguageToolClient.SettingsFor(level);
 
         ContentBundle bundle;
+        IBundleSource? layered = null;
         try
         {
             // Hashes are not verified, so the check runs while content is being edited; run validate before shipping.
-            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false });
+            var options = new ContentLoadOptions { VerifyHashes = false };
+            if (arguments.Option("--layout") is { } layout)
+            {
+                // With a layout the folder is the content root (ADR 0013); the cache and waivers stay where the folder form keeps them.
+                layered = LayoutSource.Open(layout, dir);
+                bundle = SpanishContent.Load(layered, options);
+            }
+            else
+            {
+                bundle = SpanishContent.Load(dir, options);
+            }
         }
         catch (ContentValidationException ex)
         {
@@ -92,7 +103,7 @@ internal static class GrammarCommand
                 }
             }
 
-            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath));
+            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath), layered);
             return Report(findings, format, arguments.Flag("--strict"), output);
         }
         catch (GrammarInputException ex)
@@ -228,7 +239,11 @@ internal static class GrammarCommand
         return match.IssueType is "style" or "typographical" or "whitespace" ? LintSeverity.Info : LintSeverity.Warning;
     }
 
-    private static List<LintFinding> BuildFindings(List<(GrammarItem Item, IReadOnlyList<LtMatch>? Matches)> results, GrammarWaivers waivers, string waiversName)
+    private static List<LintFinding> BuildFindings(
+        List<(GrammarItem Item, IReadOnlyList<LtMatch>? Matches)> results,
+        GrammarWaivers waivers,
+        string waiversName,
+        IBundleSource? layered)
     {
         var pending = new List<Pending>();
         foreach (var (item, matches) in results)
@@ -289,12 +304,27 @@ internal static class GrammarCommand
                 $"the waiver for {waiver.Describe()} matches no finding; remove it or fix its id or text"));
         }
 
+        // The order is the virtual order (a layout gives the same report as the folder); only the text names the physical file.
         return [.. findings
             .OrderBy(static f => f.Path, StringComparer.Ordinal)
             .ThenBy(static f => f.CheckId, StringComparer.Ordinal)
             .ThenBy(static f => string.Join("\u001f", f.Ids), StringComparer.Ordinal)
             .ThenBy(static f => f.Message, StringComparer.Ordinal)
-            .ThenBy(static f => f.Severity)];
+            .ThenBy(static f => f.Severity)
+            .Select(finding => layered is null ? finding : finding with { Path = PhysicalLabel(layered, finding.Path) })];
+    }
+
+    // A virtual path of the layout is written as 'physical/path.json (as virtual/path.json)' (ADR 0013, point 4); any other path (the waivers file, a JSONL
+    // file) is written as it is.
+    private static string PhysicalLabel(IBundleSource source, string path)
+    {
+        if (!source.Paths.Contains(path, StringComparer.Ordinal))
+        {
+            return path;
+        }
+
+        var physical = source.PhysicalName(path);
+        return string.Equals(physical, path, StringComparison.Ordinal) ? path : $"{physical} (as {path})";
     }
 
     /// <summary>
