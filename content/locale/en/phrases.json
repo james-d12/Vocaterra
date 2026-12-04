@@ -354,7 +354,7 @@
     "phrase.quieres-un-hacha.explain": "Domingo will make you an axe for two wood and two coins.",
     "phrase.quieres-un-hacha.meaning": "Do you want an axe? I need two blocks of wood and two coins.",
     "phrase.quiero-dos-panes.card": "Quiero dos panes, por favor. = I want two loaves, please. · dos panes = two loaves",
-    "phrase.quiero-dos-panes.explain": "Ask for a number of loaves: quiero, the number and the plural, panes. Pan, panes: a word that ends in a consonant takes -es. At the bakery it is a purchase: a loaf costs two coins.",
+    "phrase.quiero-dos-panes.explain": "Ask for a number of loaves: quiero, the number and the plural, panes (pan ends in a consonant, so -es). At the bakery it is a purchase: a loaf costs two coins.",
     "phrase.quiero-dos-panes.meaning": "I want two loaves, please.",
     "phrase.quiero-madera.card": "Quiero madera. = I want wood. · quiero = I want · madera = wood",
     "phrase.quiero-madera.explain": "Say what you want. “Quiero” means “I want”: the ending -o is for “I” (yo).",
