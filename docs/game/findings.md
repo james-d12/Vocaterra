@@ -3577,3 +3577,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   subject with a 2sg verb («Domingo quieres madera»; the lesson's person rule does); «es herrero» without the article reads `unknown` (the
   step hints); the Lessons page still says to meet León first for `como-es` (Z11); stale session text in `como-es` and
   `ayer-en-el-pueblo` (Z14).
+- **Z10b, the review of PR #90 (2026-12-04).** The owner's review found four faults in Z09 and Z10, all confirmed and fixed (merge
+  `565e0ef7`: 16,442 passed, timing 24, no flaky): `holdShop` silenced the shop's miss answer but still made the sale (a learner with two
+  coins bought a loaf at `b4-two` and lost the axe's coins); four of lesson 7's build steps printed the answer in the English cue (now
+  caught for every lesson by a test); the bake offer was made, and the day's offer spent, on a replay of lesson 6; checks graded
+  «Tengo cuatro monedas» right for «No tengo cuatro monedas» and «voy a» for «puedo» (negation and `lemma` now graded). Found on the way:
+  lesson 5's and 6's tests had run a session late, which hid that lesson 6's review `b1-how` is not due when the class is taken on time
+  (the owner, 2026-12-04: give it a phrase that is due). Open: person and tense in checks.

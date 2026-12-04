@@ -485,8 +485,16 @@ or «Domingo quieres madera» there is retried.
 («Necesitas más monedas.») are not said. Set on lesson 6's `b4-two` and lesson 7's `g5-want`. It is opt-in because `como-es` `c3-want` and
 `el-mercado` `k2-sell` teach the miss answer.
 
+**Since Z10b:** a step with `holdShop` makes no sale or purchase from the line and says no shop answer; the line is only the step's
+answer (the held NPC's Sell and Buy events are dropped in `NpcService`). Lesson 7's build steps are `g1-name`, `g3-what`, `g4-nice` and
+`g5-plan`; `g4-name` and `g5-want` show their Spanish (met for the first time). No `build: true` step of any lesson may print its Spanish
+answer in its English cue (`LessonBookTests`). Inside `b7-order` and `g5-order` the order is given when the step begins, and a «no» there
+retries the step with the order kept; only a «no» to the NPC's free-talk offer puts the order off. Checks now grade the negation (read
+from the check's phrase, as `negationRetry`) and an optional `lemma` per item (16 items), with the code shared with the lesson runner
+(`AnswerReadings`); person and tense are not checked yet.
+
 **The class before an offer (Z10).** An NPC at whom a class is offered does not make its bake offer at that talk; the class's first line
-comes first and the offer comes back in a later talk.
+comes first and the offer comes back in a later talk. Nor is it made while a replay of that NPC's class owns the talk (Z10b).
 
 **`session` is read by more than the Lessons page:** `SessionSkip` (`--skip-to-session`), the runner's order and `LessonWait`, and
 `CheckBank.AskedIn` (the check battery's pilot sessions). Moving `el-pueblo` to session 3 put its 7 items into the pilot battery (32 to

@@ -1200,6 +1200,9 @@ beside Z10, the owner chose to wait). Z10 also takes lesson 6's `b4-two` fix ("g
 offer before a class and the session numbers 3, 4 and 5 of the rebuilt lessons ("Can you also fix the 2 smaller issues as well, the bake
 offer and session number").
 
+**Lesson 6's review step (owner, 2026-12-04).** Told that `b1-how` is skipped when lesson 6 is taken on time (neither of its phrases is
+due at session 4), the owner chose "Add a due phrase": the step gets a phrase that is due then; the spacing stays.
+
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
 *Numbered D-game-39 because `feature/lessons` holds D-game-38.*
