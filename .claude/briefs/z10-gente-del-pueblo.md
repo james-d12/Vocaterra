@@ -153,3 +153,16 @@ touched; the rows and lines added and removed; the CLI results for each said phr
 routes, the screenshots' paths and the time estimate; test counts from the full run, with and without models; goldens re-recorded or not,
 and why; bugs found and fixed; core gaps found; known-not-fixed; the text for `docs/game/lessons.md`, `docs/game/curriculum-plan.md` and
 `docs/game/findings.md`.
+
+## Addendum (the owner, 2026-12-04: "Can you also fix the 2 smaller issues as well, the bake offer and session number")
+
+5. **Luz's bake offer before the class.** In Z09's routes, talking to Luz when lesson 6 is offered shows her W10 offer «¿Quieres hacer
+   pan?» before the class's first line (with the [L] start-the-lesson button). Fix it so that when a class is offered or started at an NPC,
+   the NPC's own opening offer (Luz's bake offer; check Domingo's `smith_offer` and any other NPC whose opening asks a yes-or-no offer) is
+   not spoken before the class: the class's first line comes first, and the offer comes back in a later talk (after the class, or when no
+   class is offered). Say the cause and the rule; a C# test for Luz with lesson 6 offered and with no class offered.
+6. **Session numbers of the rebuilt lessons.** The draft (section 1 and the lesson headers) numbers them `en-la-tienda` 2, `el-pueblo` 3,
+   `numeros-y-pan` 4, so set `el-pueblo` to 3, `numeros-y-pan` to 4 and your `gente-del-pueblo` to 5 (it overrides the brief's "keep
+   today's `session` value"). The lessons not yet rebuilt keep theirs until Z14. `session` orders the Lessons page only (`lessons.md`);
+   check nothing else reads it (orders, `--skip-to-session`, the book, the check plan, scripted runs) and follow any test or run that named
+   the old numbers.
