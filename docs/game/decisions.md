@@ -1189,7 +1189,16 @@ one, and the stall keeps its once-a-day free loaf («Hoy el pan es para ti»). M
 
 **«Pueblo» said in lesson 5 (owner, 2026-12-02).** Told that saying «pueblo» needs «el» or «al», a sixth new item in lesson 5
 (the plan's 3.2 allows five), the owner said: "el or al is fine for lesson 5". So lesson 5 (`el-pueblo`, Z08) has the player say
-«pueblo» with «el» or «al», and its new-item limit is six (an exception like lesson 1's eight); the other lessons keep five.
+«pueblo» with «el» or «al», and its new-item limit is six (an exception like lesson 1's eight); the other lessons keep five, except lesson 7 below.
+
+**Lesson 7 says «Domingo quiere madera» (owner, 2026-12-04).** Asked whether lesson 7 (`gente-del-pueblo`, Z10) may keep six new items
+(cómo te llamas, Domingo, el, hacha, herrero, quiere) or say «Él quiere madera» to stay at five, the owner chose "Allow 6": the player
+says the smith's name, and lesson 7's new-item limit is six.
+
+**Lesson order and the small fixes (owner, 2026-12-04).** The next lesson waits for the one before it (asked whether Z11 could start
+beside Z10, the owner chose to wait). Z10 also takes lesson 6's `b4-two` fix ("go ahead with Z10 and include the Luz fix"), Luz's bake
+offer before a class and the session numbers 3, 4 and 5 of the rebuilt lessons ("Can you also fix the 2 smaller issues as well, the bake
+offer and session number").
 
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
