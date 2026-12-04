@@ -6,24 +6,25 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Speech;
 
 /// <summary>
-/// The phrases Gente del pueblo asks the learner to say (village-plan V12), spoken: Kokoro says each at its step and Vosk hears it through the worker at the step's prompt
-/// (the round trip every content milestone runs once, village-plan section 4). The lesson's new words must be heard: llamas, haces, herrería, hacha, campamento, and the
-/// name Domingo at the start of a line. A word the recognizer cannot hear would fail here; it would go to the learner's hearing side or to a typed-only variant. Skipped
-/// without the models.
+/// The phrases Gente del pueblo asks the learner to say (Z10, lesson 7), spoken: Kokoro says each at its step and Vosk hears it through the worker at the step's prompt (the round trip every
+/// content milestone runs once). The new words must be heard: llamo, herrero, quiere (the third person next to quiero), llamas, hacha. A word the recognizer cannot hear would fail here; it would
+/// go to the learner's hearing side or to a typed-only variant. Skipped without the models.
 /// </summary>
 [Collection("speech models")]
-public sealed class PeopleSpokenTests(ITestOutputHelper output)
+public sealed class GenteDelPuebloSpokenTests(ITestOutputHelper output)
 {
     private static readonly (string Step, string Spoken, string Intent, string MustHear)[] Said =
     [
-        ("g1-who", "Es el herrero.", "name_object", "herrero"),
-        ("g1-plan", "Va a hacer un hacha.", "state_action", "hacha"),
-        ("g3-name", "¿Cómo te llamas?", "ask_name", "llamas"),
-        ("g3-job", "¿Qué haces?", "ask_activity", "haces"),
-        ("g3-lives", "Vivo en el campamento.", "state_action", "campamento"),
-        ("g5-name", "¿Cómo te llamas?", "ask_name", "llamas"),
-        ("g6-works", "Domingo trabaja en la herrería.", "state_action", "herrería"),
-        ("g6-made", "Domingo hizo un hacha.", "state_action", "domingo"),
+        ("g1-name", "Me llamo Mateo.", "ask_name", "llamo"),
+        ("g2-who", "Es el herrero.", "name_object", "herrero"),
+        ("g3-what", "Domingo quiere madera.", "state_want", "quiere"),
+        ("g4-name", "¿Cómo te llamas?", "ask_name", "llamas"),
+        ("g4-nice", "Mucho gusto.", "greet", "gusto"),
+        ("g5-want", "Quiero el hacha, por favor.", "state_want", "hacha"),
+        ("g5-order", "Sí, por favor.", "confirm", "favor"),
+        ("g5-plan", "Voy a buscar madera.", "state_action", "madera"),
+        ("g6-thanks", "Gracias.", "thank", "gracias"),
+        ("g6-bye", "Adiós.", "farewell", "adiós"),
     ];
 
     [ModelFact(needsKokoro: true)]
@@ -32,7 +33,7 @@ public sealed class PeopleSpokenTests(ITestOutputHelper output)
     {
         foreach (var (stepId, spoken, intent, mustHear) in Said)
         {
-            using var session = PeopleLessonTests.AtStep(stepId);
+            using var session = GenteDelPuebloLessonTests.AtStep(stepId);
             Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
 
             _ = session.SubmitSpeak(spoken);

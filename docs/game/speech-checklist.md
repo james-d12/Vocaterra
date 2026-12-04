@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1986 of the 1986 files have no mark (guide 672, baker 236, villager 232, shopkeeper 214, farmer 188, fisher 170, smith 150, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1978 of the 1978 files have no mark (guide 668, baker 236, villager 224, shopkeeper 214, farmer 188, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -891,10 +891,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.wav | smith | 1.0 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
 | guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
 | guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.wav | smith | 1.0 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| guide.lesson.smith.lives.1 | speech/smith/guide.lesson.smith.lives.1.slow.wav | smith | 0.8 | ¿Dónde vives? |  |
-| guide.lesson.smith.lives.1 | speech/smith/guide.lesson.smith.lives.1.wav | smith | 1.0 | ¿Dónde vives? |  |
 | guide.lesson.smith.must.1 | speech/smith/guide.lesson.smith.must.1.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
 | guide.lesson.smith.must.1 | speech/smith/guide.lesson.smith.must.1.wav | smith | 1.0 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
+| guide.lesson.smith.order.1 | speech/smith/guide.lesson.smith.order.1.slow.wav | smith | 0.8 | ¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien? |  |
+| guide.lesson.smith.order.1 | speech/smith/guide.lesson.smith.order.1.wav | smith | 1.0 | ¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien? |  |
+| guide.lesson.smith.plan.1 | speech/smith/guide.lesson.smith.plan.1.slow.wav | smith | 0.8 | ¡Muy bien! ¿Qué vas a hacer ahora? |  |
+| guide.lesson.smith.plan.1 | speech/smith/guide.lesson.smith.plan.1.wav | smith | 1.0 | ¡Muy bien! ¿Qué vas a hacer ahora? |  |
+| guide.lesson.smith.want.1 | speech/smith/guide.lesson.smith.want.1.slow.wav | smith | 0.8 | ¿Qué quieres? |  |
+| guide.lesson.smith.want.1 | speech/smith/guide.lesson.smith.want.1.wav | smith | 1.0 | ¿Qué quieres? |  |
 | guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
 | guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.slow.wav | guide | 0.8 | Toma una fruta. |  |
@@ -911,8 +915,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.village.1 | speech/guide/guide.lesson.village.1.wav | guide | 1.0 | Hay agua en el pueblo. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.slow.wav | villager | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.wav | villager | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
-| guide.lesson.villager.axe.1 | speech/villager/guide.lesson.villager.axe.1.slow.wav | villager | 0.8 | Domingo te quiere hacer un hacha. |  |
-| guide.lesson.villager.axe.1 | speech/villager/guide.lesson.villager.axe.1.wav | villager | 1.0 | Domingo te quiere hacer un hacha. |  |
 | guide.lesson.villager.be.1 | speech/villager/guide.lesson.villager.be.1.slow.wav | villager | 0.8 | Tú y yo somos amigos. |  |
 | guide.lesson.villager.be.1 | speech/villager/guide.lesson.villager.be.1.wav | villager | 1.0 | Tú y yo somos amigos. |  |
 | guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.slow.wav | villager | 0.8 | Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río. |  |
@@ -923,22 +925,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.go.1 | speech/villager/guide.lesson.villager.go.1.wav | villager | 1.0 | Vamos a la tienda. |  |
 | guide.lesson.villager.goes.1 | speech/villager/guide.lesson.villager.goes.1.slow.wav | villager | 0.8 | Hoy vas a la tienda. |  |
 | guide.lesson.villager.goes.1 | speech/villager/guide.lesson.villager.goes.1.wav | villager | 1.0 | Hoy vas a la tienda. |  |
-| guide.lesson.villager.going_bakery.1 | speech/villager/guide.lesson.villager.going_bakery.1.slow.wav | villager | 0.8 | ¡Hola! ¿Adónde vas? |  |
-| guide.lesson.villager.going_bakery.1 | speech/villager/guide.lesson.villager.going_bakery.1.wav | villager | 1.0 | ¡Hola! ¿Adónde vas? |  |
-| guide.lesson.villager.house.1 | speech/villager/guide.lesson.villager.house.1.slow.wav | villager | 0.8 | Domingo vive en una casa cerca de la herrería. |  |
-| guide.lesson.villager.house.1 | speech/villager/guide.lesson.villager.house.1.wav | villager | 1.0 | Domingo vive en una casa cerca de la herrería. |  |
 | guide.lesson.villager.luna.1 | speech/villager/guide.lesson.villager.luna.1.slow.wav | villager | 0.8 | ¿Qué quiere Luna? |  |
 | guide.lesson.villager.luna.1 | speech/villager/guide.lesson.villager.luna.1.wav | villager | 1.0 | ¿Qué quiere Luna? |  |
 | guide.lesson.villager.luz.1 | speech/villager/guide.lesson.villager.luz.1.slow.wav | villager | 0.8 | ¿Qué hizo Luz ayer? |  |
 | guide.lesson.villager.luz.1 | speech/villager/guide.lesson.villager.luz.1.wav | villager | 1.0 | ¿Qué hizo Luz ayer? |  |
-| guide.lesson.villager.made.1 | speech/villager/guide.lesson.villager.made.1.slow.wav | villager | 0.8 | ¿Qué hizo Domingo? |  |
-| guide.lesson.villager.made.1 | speech/villager/guide.lesson.villager.made.1.wav | villager | 1.0 | ¿Qué hizo Domingo? |  |
 | guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.slow.wav | villager | 0.8 | ¿Y qué hizo Mar? |  |
 | guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.wav | villager | 1.0 | ¿Y qué hizo Mar? |  |
 | guide.lesson.villager.morning.1 | speech/villager/guide.lesson.villager.morning.1.slow.wav | villager | 0.8 | Por la mañana, Luz y yo fuimos a la tienda. |  |
 | guide.lesson.villager.morning.1 | speech/villager/guide.lesson.villager.morning.1.wav | villager | 1.0 | Por la mañana, Luz y yo fuimos a la tienda. |  |
-| guide.lesson.villager.much.1 | speech/villager/guide.lesson.villager.much.1.slow.wav | villager | 0.8 | Ayer Domingo trabajó mucho. |  |
-| guide.lesson.villager.much.1 | speech/villager/guide.lesson.villager.much.1.wav | villager | 1.0 | Ayer Domingo trabajó mucho. |  |
 | guide.lesson.villager.need.1 | speech/villager/guide.lesson.villager.need.1.slow.wav | villager | 0.8 | ¿Qué necesitas ahora? |  |
 | guide.lesson.villager.need.1 | speech/villager/guide.lesson.villager.need.1.wav | villager | 1.0 | ¿Qué necesitas ahora? |  |
 | guide.lesson.villager.offer.1 | speech/villager/guide.lesson.villager.offer.1.slow.wav | villager | 0.8 | ¿Una clase hoy? ¿Sí o no? |  |
@@ -953,26 +947,28 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.she.1 | speech/villager/guide.lesson.villager.she.1.wav | villager | 1.0 | Luna es la guía. Ella es mi amiga. |  |
 | guide.lesson.villager.sign.1 | speech/villager/guide.lesson.villager.sign.1.slow.wav | villager | 0.8 | El letrero dice: tienda, río, montaña. |  |
 | guide.lesson.villager.sign.1 | speech/villager/guide.lesson.villager.sign.1.wav | villager | 1.0 | El letrero dice: tienda, río, montaña. |  |
-| guide.lesson.villager.smith.1 | speech/villager/guide.lesson.villager.smith.1.slow.wav | villager | 0.8 | Mira, allí está Domingo. Es el herrero. |  |
-| guide.lesson.villager.smith.1 | speech/villager/guide.lesson.villager.smith.1.wav | villager | 1.0 | Mira, allí está Domingo. Es el herrero. |  |
+| guide.lesson.villager.smith.1 | speech/villager/guide.lesson.villager.smith.1.slow.wav | villager | 0.8 | Mira, allí está Domingo, en la herrería. |  |
+| guide.lesson.villager.smith.1 | speech/villager/guide.lesson.villager.smith.1.wav | villager | 1.0 | Mira, allí está Domingo, en la herrería. |  |
 | guide.lesson.villager.smith_waits.1 | speech/villager/guide.lesson.villager.smith_waits.1.slow.wav | villager | 0.8 | Domingo te busca. Está en la herrería. |  |
 | guide.lesson.villager.smith_waits.1 | speech/villager/guide.lesson.villager.smith_waits.1.wav | villager | 1.0 | Domingo te busca. Está en la herrería. |  |
 | guide.lesson.villager.they.1 | speech/villager/guide.lesson.villager.they.1.slow.wav | villager | 0.8 | Ellos tienen pan. |  |
 | guide.lesson.villager.they.1 | speech/villager/guide.lesson.villager.they.1.wav | villager | 1.0 | Ellos tienen pan. |  |
+| guide.lesson.villager.today.1 | speech/villager/guide.lesson.villager.today.1.slow.wav | villager | 0.8 | ¿Y qué vas a hacer hoy? |  |
+| guide.lesson.villager.today.1 | speech/villager/guide.lesson.villager.today.1.wav | villager | 1.0 | ¿Y qué vas a hacer hoy? |  |
 | guide.lesson.villager.want.1 | speech/villager/guide.lesson.villager.want.1.slow.wav | villager | 0.8 | ¿Qué quieres? |  |
 | guide.lesson.villager.want.1 | speech/villager/guide.lesson.villager.want.1.wav | villager | 1.0 | ¿Qué quieres? |  |
+| guide.lesson.villager.wants.1 | speech/villager/guide.lesson.villager.wants.1.slow.wav | villager | 0.8 | Domingo hace hachas. Necesita madera. |  |
+| guide.lesson.villager.wants.1 | speech/villager/guide.lesson.villager.wants.1.wav | villager | 1.0 | Domingo hace hachas. Necesita madera. |  |
 | guide.lesson.villager.we.1 | speech/villager/guide.lesson.villager.we.1.slow.wav | villager | 0.8 | ¿Qué necesitamos? |  |
 | guide.lesson.villager.we.1 | speech/villager/guide.lesson.villager.we.1.wav | villager | 1.0 | ¿Qué necesitamos? |  |
+| guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.slow.wav | villager | 0.8 | ¿Qué quiere Domingo? |  |
+| guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.wav | villager | 1.0 | ¿Qué quiere Domingo? |  |
 | guide.lesson.villager.where.1 | speech/villager/guide.lesson.villager.where.1.slow.wav | villager | 0.8 | Ella está en el campamento. |  |
 | guide.lesson.villager.where.1 | speech/villager/guide.lesson.villager.where.1.wav | villager | 1.0 | Ella está en el campamento. |  |
 | guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
 | guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.wav | villager | 1.0 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.slow.wav | villager | 0.8 | ¿Quién es Domingo? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.wav | villager | 1.0 | ¿Quién es Domingo? |  |
-| guide.lesson.villager.will_make.1 | speech/villager/guide.lesson.villager.will_make.1.slow.wav | villager | 0.8 | ¿Qué va a hacer Domingo? |  |
-| guide.lesson.villager.will_make.1 | speech/villager/guide.lesson.villager.will_make.1.wav | villager | 1.0 | ¿Qué va a hacer Domingo? |  |
-| guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.slow.wav | villager | 0.8 | ¿Dónde trabaja Domingo? |  |
-| guide.lesson.villager.works.1 | speech/villager/guide.lesson.villager.works.1.wav | villager | 1.0 | ¿Dónde trabaja Domingo? |  |
 | guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.slow.wav | villager | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
 | guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.wav | villager | 1.0 | ¡Hola! ¿Cómo te llamas? |  |
 | guide.lesson.want.1 | speech/guide/guide.lesson.want.1.slow.wav | guide | 0.8 | ¿Qué quieres? |  |
@@ -1313,6 +1309,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.cuanto-cuesta-el-terreno | speech/guide/phrase.cuanto-cuesta-el-terreno.wav | guide | 1.0 | ¿Cuánto cuesta el terreno? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.slow.wav | guide | 0.8 | ¿Cuánto es todo? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.wav | guide | 1.0 | ¿Cuánto es todo? |  |
+| phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.slow.wav | guide | 0.8 | Domingo quiere madera. |  |
+| phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.wav | guide | 1.0 | Domingo quiere madera. |  |
 | phrase.donde-esta-el-rio | speech/guide/phrase.donde-esta-el-rio.slow.wav | guide | 0.8 | ¿Dónde está el río? |  |
 | phrase.donde-esta-el-rio | speech/guide/phrase.donde-esta-el-rio.wav | guide | 1.0 | ¿Dónde está el río? |  |
 | phrase.donde-esta-la-herreria | speech/guide/phrase.donde-esta-la-herreria.slow.wav | guide | 0.8 | ¿Dónde está la herrería? |  |
@@ -1353,8 +1351,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hay-una-habitacion | speech/guide/phrase.hay-una-habitacion.wav | guide | 1.0 | ¿Hay una habitación? |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.slow.wav | guide | 0.8 | Hice pan. |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.wav | guide | 1.0 | Hice pan. |  |
-| phrase.hizo-un-hacha | speech/guide/phrase.hizo-un-hacha.slow.wav | guide | 0.8 | Domingo hizo un hacha. |  |
-| phrase.hizo-un-hacha | speech/guide/phrase.hizo-un-hacha.wav | guide | 1.0 | Domingo hizo un hacha. |  |
 | phrase.hola | speech/guide/phrase.hola.slow.wav | guide | 0.8 | Hola. |  |
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
 | phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.slow.wav | guide | 0.8 | Iré al río. |  |
@@ -1427,6 +1423,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.wav | guide | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.slow.wav | guide | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.wav | guide | 1.0 | Quiero dos panes, por favor. |  |
+| phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.slow.wav | guide | 0.8 | Quiero el hacha, por favor. |  |
+| phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.wav | guide | 1.0 | Quiero el hacha, por favor. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.slow.wav | guide | 0.8 | Quiero harina. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.wav | guide | 1.0 | Quiero harina. |  |
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.slow.wav | guide | 0.8 | Quiero madera. |  |
@@ -1473,18 +1471,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.slow.wav | guide | 0.8 | Tienes veinte panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.wav | guide | 1.0 | Tienes veinte panes. |  |
-| phrase.trabaja-en-la-herreria | speech/guide/phrase.trabaja-en-la-herreria.slow.wav | guide | 0.8 | Domingo trabaja en la herrería. |  |
-| phrase.trabaja-en-la-herreria | speech/guide/phrase.trabaja-en-la-herreria.wav | guide | 1.0 | Domingo trabaja en la herrería. |  |
-| phrase.va-a-hacer-un-hacha | speech/guide/phrase.va-a-hacer-un-hacha.slow.wav | guide | 0.8 | Va a hacer un hacha. |  |
-| phrase.va-a-hacer-un-hacha | speech/guide/phrase.va-a-hacer-un-hacha.wav | guide | 1.0 | Va a hacer un hacha. |  |
 | phrase.vamos-a-comer-fruta | speech/guide/phrase.vamos-a-comer-fruta.slow.wav | guide | 0.8 | Vamos a comer fruta. |  |
 | phrase.vamos-a-comer-fruta | speech/guide/phrase.vamos-a-comer-fruta.wav | guide | 1.0 | Vamos a comer fruta. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.slow.wav | guide | 0.8 | Vendo madera. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.wav | guide | 1.0 | Vendo madera. |  |
 | phrase.vendo-pan | speech/guide/phrase.vendo-pan.slow.wav | guide | 0.8 | Vendo pan. |  |
 | phrase.vendo-pan | speech/guide/phrase.vendo-pan.wav | guide | 1.0 | Vendo pan. |  |
-| phrase.vivo-en-el-campamento | speech/guide/phrase.vivo-en-el-campamento.slow.wav | guide | 0.8 | Vivo en el campamento. |  |
-| phrase.vivo-en-el-campamento | speech/guide/phrase.vivo-en-el-campamento.wav | guide | 1.0 | Vivo en el campamento. |  |
 | phrase.voy-a-buscar-agua | speech/guide/phrase.voy-a-buscar-agua.slow.wav | guide | 0.8 | Voy a buscar agua. |  |
 | phrase.voy-a-buscar-agua | speech/guide/phrase.voy-a-buscar-agua.wav | guide | 1.0 | Voy a buscar agua. |  |
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.slow.wav | guide | 0.8 | Voy a buscar madera. |  |

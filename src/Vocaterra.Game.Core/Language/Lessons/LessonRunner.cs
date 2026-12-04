@@ -723,6 +723,10 @@ public sealed partial class LessonRunner
             ? $"{lesson.Id}/{step.Id}"
             : null;
 
+    // Whether the step that waits on a line at this NPC holds the shop (Z10, "holdShop"): her sale or purchase answers are not made or said for the line.
+    internal bool ShopHeldAt(string npc) =>
+        Engaged && Active is { } lesson && Current is { WaitsOnTurn: true, HoldShop: true } step && string.Equals(lesson.NpcOf(step), npc, StringComparison.Ordinal);
+
     // The learner asked the lesson's NPC to say her last line again, while the lesson has her conversation (S19's repeats).
     internal void NoteRepeat(string npc)
     {

@@ -166,12 +166,12 @@ public sealed class OrderOfferTests
         var book = TestGame.Data.Objectives;
         var plain = ObjectiveBook.Parse(
             "o.json",
-            """{ "schemaVersion": 1, "id": "fruit-for-mar", "session": 4, "deliverTo": "fisher", "deliver": [ { "item": "berry", "count": 3 } ], "handOver": { "nouns": ["fruta"] } }""",
+            """{ "schemaVersion": 1, "id": "fruit-for-mar", "session": 3, "deliverTo": "fisher", "deliver": [ { "item": "berry", "count": 3 } ], "handOver": { "nouns": ["fruta"] } }""",
             "fruit-for-mar",
             TestGame.Nouns);
         var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(book.Objectives.Select(o => o.Id == "fruit-for-mar" ? plain : o).ToList(), book.ClosingPool, book.Grants, book.BeaconStart));
         var session = new VoxelSession(data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route());
-        SessionSkip.Apply(session, 4); // El pueblo, Mar's class, is open; his order is not its
+        SessionSkip.Apply(session, 3); // El pueblo, Mar's class, is open; his order is not its
         Stage.TeleportToNpc(session, "fisher");
 
         Assert.Equal([MarOffers], session.OpenTalk("fisher").Lines);
@@ -193,7 +193,7 @@ public sealed class OrderOfferTests
     public void AClassThatTellsTheOrderIsOfferedInItsPlaceAndANoToTheClassLetsTheOrderBeOfferedNext()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(session, 5); // Números y pan, Luz's class, is open, and it tells her order (lessonStep b7-order)
+        SessionSkip.Apply(session, 4); // Números y pan, Luz's class, is open, and it tells her order (lessonStep b7-order)
         Stage.TeleportToNpc(session, "baker");
 
         var opening = session.OpenTalk("baker");
@@ -248,7 +248,7 @@ public sealed class OrderOfferTests
     {
         var session = TestGame.NewSessionWithShippedLessons();
 
-        SessionSkip.Apply(session, 5);
+        SessionSkip.Apply(session, 4);
 
         Assert.True(session.HasOrder("fruit-for-mar"));
         Assert.True(Order(session, "fruit-for-mar").Complete);
@@ -263,7 +263,7 @@ public sealed class OrderOfferTests
 
         Assert.Equal(["axe-handle", "fruit-for-mar", "oven-wood", "water-for-plants"], orders.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(
-            [("axe-handle", "gente-del-pueblo", "g4-offer"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "b7-order"), ("water-for-plants", "como-es", "c3-plan")],
+            [("axe-handle", "gente-del-pueblo", "g5-order"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "b7-order"), ("water-for-plants", "como-es", "c3-plan")],
             orders.Values.OrderBy(static o => o.Id, StringComparer.Ordinal).Select(static o => (o.Id, o.Lesson, o.LessonStep)));
         foreach (var npc in orders.Values.Select(static o => o.DeliverTo!))
         {

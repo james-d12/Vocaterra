@@ -551,54 +551,12 @@
       "intent": "state_action"
     },
     {
-      "id": "hear.soy-el-herrero",
+      "id": "hear.necesito-dos-bloques",
       "kind": "comprehension",
-      "phrase": "soy-el-herrero",
+      "phrase": "necesito-dos-bloques",
       "lesson": "gente-del-pueblo",
-      "line": "smith_job.1",
-      "spanish": "Soy el herrero. Trabajo con fuego y madera.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.quieres-un-hacha",
-      "kind": "comprehension",
-      "phrase": "quieres-un-hacha",
-      "lesson": "gente-del-pueblo",
-      "line": "smith_offer.1",
-      "spanish": "¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.que-va-a-hacer-domingo",
-      "kind": "comprehension",
-      "phrase": "que-va-a-hacer-domingo",
-      "lesson": "gente-del-pueblo",
-      "line": "guide.lesson.villager.will_make.1",
-      "spanish": "¿Qué va a hacer Domingo?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.ayer-trabajo-mucho",
-      "kind": "comprehension",
-      "phrase": "ayer-trabajo-mucho",
-      "lesson": "gente-del-pueblo",
-      "line": "guide.lesson.villager.much.1",
-      "spanish": "Ayer Domingo trabajó mucho.",
+      "line": "guide.lesson.smith.order.1",
+      "spanish": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?",
       "options": [
         {},
         {},
@@ -615,28 +573,28 @@
       "intent": "ask_name"
     },
     {
-      "id": "say.que-haces",
+      "id": "say.es-el-herrero",
       "kind": "production",
-      "phrase": "que-haces",
+      "phrase": "es-el-herrero",
       "lesson": "gente-del-pueblo",
-      "prompt": "smith-open",
-      "intent": "ask_activity"
+      "prompt": "lesson-who",
+      "intent": "name_object"
     },
     {
-      "id": "say.va-a-hacer-un-hacha",
+      "id": "say.domingo-quiere-madera",
       "kind": "production",
-      "phrase": "va-a-hacer-un-hacha",
+      "phrase": "domingo-quiere-madera",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-will-make",
-      "intent": "state_action"
+      "prompt": "lesson-she",
+      "intent": "state_want"
     },
     {
-      "id": "say.hizo-un-hacha",
+      "id": "say.quiero-el-hacha-por-favor",
       "kind": "production",
-      "phrase": "hizo-un-hacha",
+      "phrase": "quiero-el-hacha-por-favor",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-made",
-      "intent": "state_action"
+      "prompt": "lesson-want",
+      "intent": "state_want"
     },
     {
       "id": "hear.mis-manzanas-son-rojas",
@@ -991,7 +949,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.proc_mezcla.1",
       "spanish": "Mezcla con la cuchara.",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1001,7 +963,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.proc_sacar.1",
       "spanish": "Saca el pan del horno.",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1011,7 +977,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.bake.1",
       "spanish": "Hoy vamos a hacer pan. ¿Me ayudas?",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {
@@ -1021,7 +991,11 @@
       "lesson": "en-la-panaderia",
       "line": "guide.lesson.baker.made.1",
       "spanish": "¿Qué hiciste?",
-      "options": [{}, {}, {}],
+      "options": [
+        {},
+        {},
+        {}
+      ],
       "correct": 0
     },
     {

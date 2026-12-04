@@ -6,7 +6,7 @@
   "level": "a1",
   "autoStart": false,
   "after": "el-pueblo",
-  "session": 5,
+  "session": 4,
   "verbs": [
     {
       "lemma": "poder",
@@ -58,7 +58,8 @@
       "phrase": "quiero-dos-panes",
       "prompt": "baker-open",
       "line": "guide.lesson.baker.how_many.1",
-      "person": "1sg"
+      "person": "1sg",
+      "holdShop": true
     },
     {
       "id": "b5-coins",

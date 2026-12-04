@@ -100,8 +100,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("baker", 5, false, "el-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 5", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("baker", 4, false, "el-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 4", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the bakery
         Assert.Contains("Números y pan", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", Book.Find("el-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and El pueblo's recap names it as the next place
@@ -178,8 +178,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
 
             if (step.Id == "b4-two")
             {
-                // Asked before the order, the learner cannot pay four coins: nothing changes hands, and Luz says so after the lesson's own line.
-                Assert.Contains("Necesitas más monedas.", done[^1].Shown);
+                // Z10: the request is the step's answer: nothing changes hands and Luz's shop answer does not come before the step that asks about the coins.
+                Assert.DoesNotContain("Necesitas más monedas.", done[^1].Shown);
                 Assert.Equal((coins, 0), (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(TestItems.Bread)));
                 Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven && e.Npc == "baker");
             }
@@ -239,13 +239,13 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void TheLessonIsNotOfferedBeforeElPuebloIsDoneNorBeforeSessionFive()
     {
         var early = TestGame.NewSessionWithShippedLessons();
-        early.Day = 4;
-        early.Sitting = 4;
+        early.Day = 3;
+        early.Sitting = 3;
         Assert.Null(early.Lessons.OfferFor("baker"));
 
         var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 5; // session 5 reached without session 4's lesson: Números y pan waits for it (after)
-        skipped.Sitting = 5;
+        skipped.Day = 4; // session 4 reached without session 3's lesson: Números y pan waits for it (after)
+        skipped.Sitting = 4;
         Assert.Null(skipped.Lessons.OfferFor("baker"));
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
@@ -328,6 +328,74 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         Assert.True(turn.Negated);
         Assert.Equal("b6-help", session.Lessons.Current!.Id);
         Assert.Equal(coins, session.Simulation.Inventory.Count(ItemId.Coin));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void TheRequestAtB4IsTheStepsAnswerAndLuzSaysNothingOfCoinsBeforeB5AsksAndTheLoavesAreStillBoughtAtB12(int coins)
+    {
+        // Z10: a lesson step that waits for the learner's line takes the line as its answer (GuideScene.LessonHolds): «Quiero dos panes» at «¿Cuántos panes quieres?» is no purchase, so there is no
+        // «Necesitas más monedas.» (baker.cant_pay) before b5 asks about the coins; what the bag cannot pay is not sold, as before. The do step b12-buy is the class's own purchase.
+        var session = AtStep("b4-two", coins);
+        var events = session.Events.Count;
+
+        var turn = session.Say("Quiero dos panes, por favor");
+
+        Assert.Equal("request_item", turn.Intent);
+        Assert.True(turn.LessonHandled);
+        Assert.Equal("b5-coins", session.Lessons.Current!.Id);
+        Assert.DoesNotContain("Necesitas más monedas.", turn.GuideLines); // Luz's shop answer
+        Assert.DoesNotContain("baker.cant_pay", turn.HostEvents);
+        Assert.DoesNotContain(session.Events.Skip(events).OfType<WorldEvent>(), static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven);
+        Assert.Equal((coins, 0), (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(TestItems.Bread)));
+
+        // At b12 the purchase is the class's own and Luz sells (four coins in the bag by then: the order paid them).
+        var at12 = AtStep("b12-buy", coins);
+        Assert.Equal(coins + 4, at12.Simulation.Inventory.Count(ItemId.Coin));
+        var bought = at12.Say("Quiero dos panes, por favor");
+        Assert.Contains(bought.GuideLines, static l => l.EndsWith("¡Gracias!", StringComparison.Ordinal));
+        Assert.Equal((coins, 2), (at12.Simulation.Inventory.Count(ItemId.Coin), at12.Simulation.Inventory.Count(TestItems.Bread)));
+    }
+
+    [Fact]
+    public void LuzsBakeOfferComesAfterTheClassWhenAClassIsOfferedAndAtOnceWhenNoClassIs()
+    {
+        // Z10 (the owner's item 5): «¿Quieres hacer pan?» (baker.offer_bake, W10) opened the talk before the class's first line, because the opening runs before the class is offered and the offer
+        // is a yes-or-no that keeps the class from being offered at all. A class open at Luz is now first; the offer is made at a talk with no class on offer.
+        const string BakeOffer = "¿Quieres hacer pan?";
+        var offered = SessionFiveAtBakerWithoutTalk(Bakery());
+        var opening = offered.OpenTalk("baker");
+        Assert.DoesNotContain(BakeOffer, opening.Lines);
+        Assert.Equal(LessonId, offered.Lessons.OfferStandingAt("baker")); // the class is the one offer of this talk
+        _ = offered.Say("No, gracias."); // put off today
+        offered.EndTalk();
+        Stage.TeleportToNpc(offered, "baker");
+        Assert.Null(offered.Lessons.ClassOfferedAt("baker")); // a No ends the class offer for the day
+        Assert.Contains(BakeOffer, offered.OpenTalk("baker").Lines); // the offer is Luz's again
+
+        var none = Bakery();
+        _ = none.TakeOrders();
+        none.Day = 3;
+        none.Sitting = 3; // lesson 6 is not open: it waits for El pueblo
+        Stage.TeleportToNpc(none, "baker");
+        Assert.Contains(BakeOffer, none.OpenTalk("baker").Lines);
+    }
+
+    // The session five of the class tests, at the baker with no talk opened yet.
+    private static VoxelSession Bakery() => new(ProcedureRig.Data(), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped); // the bundle's lessons with the test oven (the shipped data has no station in a test)
+
+    private static VoxelSession SessionFiveAtBakerWithoutTalk(VoxelSession session)
+    {
+        Stage.CountLunasClassesDone(session);
+        _ = session.TakeOrders(); // not about the orders' offers (issue #54): Luz's oven order is taken, so her opening offers the bake or the class
+        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        session.Lessons.CountAsCompleted("el-pueblo", 4);
+        session.Day = 5;
+        session.Sitting = 5;
+        Stage.TeleportToNpc(session, "baker");
+        return session;
     }
 
     [Theory]
@@ -756,8 +824,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void TheOrderOfWoodIsOfferedByLuzAndBringingFiveWoodPaysFourCoins()
     {
         var early = TestGame.NewSessionWithShippedLessons();
-        early.Day = 4;
-        early.Sitting = 4;
+        early.Day = 3;
+        early.Sitting = 3;
         _ = early.Simulation.GrantItems(ItemId.Wood, 5);
         Stage.TeleportToNpc(early, "baker");
         Assert.Equal([LuzOffers], early.OpenTalk("baker").Lines); // issue #54: with no class of hers open, Luz offers the order, whatever the day

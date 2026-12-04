@@ -620,6 +620,23 @@
       "matches": []
     },
     {
+      "key": "0be22f8a6c6cb148f7ee7ab35d0c0891b24883b82d13f9fed4cafa0df87ce87b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mira, allí está Domingo, en la herrería.",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 16,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "0be6757736adde6b8833055653c7bbd60cc35fdfcf6e97f940b971b4974de509",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto cuesta el pan?",
@@ -1181,6 +1198,12 @@
       "key": "1633b44e729bab45f2e2fb11cbe075ba64a5bd998a514ea60d915b491ad8e30f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "nosotros",
+      "matches": []
+    },
+    {
+      "key": "1655c16ecf765c97c3347d007e40a6852782d2c134cda1234139076c6034ee4d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo necesita madera",
       "matches": []
     },
     {
@@ -2459,12 +2482,6 @@
       "key": "2c677e1ef3e3ad366c5f4cacb4b749cb562cff1485d3f62c308fe9528f5e2cd6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero dos panes de luz",
-      "matches": []
-    },
-    {
-      "key": "2ca6f34823da7093031f9a7302a7350fcda142e071f48a7ef7fe3ad7d1d4e01d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Domingo trabajó mucho.",
       "matches": []
     },
     {
@@ -3755,6 +3772,12 @@
       "matches": []
     },
     {
+      "key": "44ce235cf01daa3a6e6201ff8ce36e26e8aeba1a4176e3b7ff7d21811cff5673",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero un hacha por favor",
+      "matches": []
+    },
+    {
       "key": "44efd4b5a6eb72309cabdb1b2c804ecb9588559eb0fa746ad2b82a2f5bf885dc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco el río",
@@ -4036,6 +4059,23 @@
       ]
     },
     {
+      "key": "49383f32fc6fd705f24b5eea766f616c890e87d18f1801bf751c13314da13157",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué quiere Domingo?",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 12,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "494eaf8fa661de4a73e32b404632c7d2d68549b2479f93211ebe817295324d44",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el anillo",
@@ -4209,12 +4249,6 @@
       "matches": []
     },
     {
-      "key": "4c430a845236f11c5651c349917c47535ab0ef08924f08f6258b97eda102a458",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Domingo te quiere hacer un hacha.",
-      "matches": []
-    },
-    {
       "key": "4c471a6ce94e48e612062dd6ff5bf9433715463dbdd9bdd84d5b7a6c525dfc84",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hará pan",
@@ -4343,12 +4377,6 @@
       "key": "4ea83f4913211b0e49e2e0200d667a5517ba041b5269bfd260d208d0ef0ccc0c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Son demasiados.",
-      "matches": []
-    },
-    {
-      "key": "4ea956d4cd2797762ef26cff8a786225cd2f53bb99874761dd5704126c635237",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Domingo vive en una casa cerca de la herrería.",
       "matches": []
     },
     {
@@ -5747,6 +5775,12 @@
       "matches": []
     },
     {
+      "key": "65e36995a2be30599a4e0371e0bee2daf686a9fa41f02acc2cd4bf54b47c4b0f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero el hacha, por favor.",
+      "matches": []
+    },
+    {
       "key": "65fe6a26e51be9e21b11e10b0952b30b722bec56fbdffc876c447c2b76ddaf91",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es un madera",
@@ -5971,6 +6005,12 @@
       "matches": []
     },
     {
+      "key": "693425dcfada4c90587a7d6dee674b56892335e0057f62531676601639e199f9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero el hacha, por favor",
+      "matches": []
+    },
+    {
       "key": "69500d58e2e83503cb336dc29954e8e38598d52687586193fdff9766759df03c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a compro pan",
@@ -6142,15 +6182,15 @@
       "matches": []
     },
     {
-      "key": "6cf969658ce846a25263385f09848e9cd262d6dd33fe492140f537ada2aaddb3",
+      "key": "6cf30ccb286ce4d8e59fe9c036870b31997748e5de103381f8273eea16e328c3",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "En qué trabaja usted",
+      "text": "¡Muy bien! ¿Qué vas a hacer ahora?",
       "matches": []
     },
     {
-      "key": "6d0a765875d28e95482460e367871f88ba63b9b65ce30857a386b807bb57e6a5",
+      "key": "6cf969658ce846a25263385f09848e9cd262d6dd33fe492140f537ada2aaddb3",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Domingo trabaja en la herrería.",
+      "text": "En qué trabaja usted",
       "matches": []
     },
     {
@@ -7351,12 +7391,6 @@
       "matches": []
     },
     {
-      "key": "820e5238e95e8858d19d668186fc3493b6f4928991a45eb3879af90082b04e16",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! ¿Adónde vas?",
-      "matches": []
-    },
-    {
       "key": "821afca03fff51482bc135cdf2744ff220d071b7212edb3918d433ea28e75cee",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo se llama él",
@@ -7757,6 +7791,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy",
       "matches": []
+    },
+    {
+      "key": "8b03ff431f48e5429a072f842d405ab16b8d5beb13715fc0f9523fab046209ab",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiere madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quiere».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
     },
     {
       "key": "8b11bed4125eb059a809a6a5a6799ffa6ea4b6060ea954eda2b02e765d9f1af5",
@@ -8803,6 +8854,12 @@
       "matches": []
     },
     {
+      "key": "9d03240750f8da5bffa76fd7dabcd6f31a9034a2535a051d2c6f903197acd68c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo quiere madera.",
+      "matches": []
+    },
+    {
       "key": "9d03cf861bf71c8ae9d7e327624afe6094dc8538cb2e53d7aa095ab0da08d554",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes una espada.",
@@ -9206,6 +9263,12 @@
       "key": "a2a315bed6839655c751e980ed3c94bafe17bde150c098a994d915e99d0e2fbf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer comí pan.",
+      "matches": []
+    },
+    {
+      "key": "a2a498e654431c65ea69363e1f1e83e7604b568b51b5414e4ceadbeb70a28135",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero un hacha, por favor",
       "matches": []
     },
     {
@@ -9885,6 +9948,12 @@
       "key": "ae571b6eba2e19bc5c3424654adf2cedd903474d356a78524f863283ade15568",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a comer fruta",
+      "matches": []
+    },
+    {
+      "key": "aeb0dc6e225b02219d5332c32697fa05e276ba1f36289a0e5581d94593a55e96",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?",
       "matches": []
     },
     {
@@ -11544,6 +11613,12 @@
       "matches": []
     },
     {
+      "key": "cd664a83cacb79d9ccc3209dfef7c288458d746af235dafaf8c7a5220c1418ad",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero el hacha por favor",
+      "matches": []
+    },
+    {
       "key": "cdfcc1f2c6e917781a323d04ed92cd8c1748f8422b3383837d64584a4ae66b8a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí me gustó el pan de luz",
@@ -11614,6 +11689,23 @@
       "matches": []
     },
     {
+      "key": "cf3f9d598a4c3067b0872ef1ec41e493ffc5aef78b67959422834c39b90b3832",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quieres el hacha, por favor",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «quieres».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "quiero"
+          ]
+        }
+      ]
+    },
+    {
       "key": "cf75ffa60441a428035c0811b7cc88f4b35b2b14ec15eed4d235b52c12e8fec2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy domingo trabaja en la herrería",
@@ -11682,6 +11774,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "d00d8812a94e62079539fddb8e52e7999dae56553e038298c54e0dcfed31754c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Él quiere madera",
+      "matches": []
     },
     {
       "key": "d022f91d788f3584b25b4c1a9689b4b39d7acdedef8c8d6b5807735e18f2a6f9",
@@ -11812,12 +11910,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "d27bbb7d3a0b291c9e2ecd710c18b4605bdea11bfdac18be35cfb315177a0856",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Vivo en el campamento.",
-      "matches": []
     },
     {
       "key": "d2907489bad18d230d113718aea6ff781bd32364f277baa2caf85d9065bbdd88",
@@ -11963,23 +12055,6 @@
           "length": 3,
           "replacements": [
             "Año"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "d4ef91444750c53e428c84c08cf8edddcb9d8449916ee5b606a867164a090e67",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mira, allí está Domingo. Es el herrero.",
-      "matches": [
-        {
-          "rule": "MIN_DIAS_SEMANA",
-          "issueType": "typographical",
-          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
-          "offset": 16,
-          "length": 7,
-          "replacements": [
-            "domingo"
           ]
         }
       ]
@@ -12223,12 +12298,6 @@
       "matches": []
     },
     {
-      "key": "da644d2b2e036f1c8a1b875e4408ac477d6cf1057c37d20bb1784c876e12713e",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Domingo hizo un hacha.",
-      "matches": []
-    },
-    {
       "key": "da862dbb14b4119bd965eb5c39be1eebfe5badfda531835c614ef8567a75f0d5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Haz el pan en el horno.",
@@ -12411,6 +12480,12 @@
       "key": "de5bbd053297cdc419fabe6f4fd5719357a0f499810586c54a835916a9ace019",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el pueblo",
+      "matches": []
+    },
+    {
+      "key": "de601f386c4049e9080c4ef3f4b2a5d16a6b645bc5acff0c2244b1183c2ddb88",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero el hacha, por favor",
       "matches": []
     },
     {
@@ -12638,6 +12713,12 @@
       "matches": []
     },
     {
+      "key": "e15aec20e6a8ff8b9a452ea68925c7092c72b651b7060fe168e5c5e56b439b09",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiere madera",
+      "matches": []
+    },
+    {
       "key": "e17d5901bc2d2c1f4e133a9e984044d8a40b74ccb2099e1cfa212b291132ab4a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vale. Si quieres una habitación, aquí estoy.",
@@ -12689,6 +12770,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "e26aadce71bafec048eaca4bb4b997fdc2cff8a9fb59b3b06a15a2e5747530e5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo hace hachas. Necesita madera.",
+      "matches": []
     },
     {
       "key": "e285e9d274ebb2ec60f22fa71d8de8c1aeb76038caad3a724f25a6c772c316d6",
@@ -12892,6 +12979,12 @@
       "matches": []
     },
     {
+      "key": "e59149f2a79b233efaa4faf779f372f6f48d4ac3507188cfdddb7aa2592e3e50",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y qué vas a hacer hoy?",
+      "matches": []
+    },
+    {
       "key": "e5a415082c3a95bd9a615384a92888ed3f129e784777718790085cde123cbc3f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "adelante",
@@ -13014,12 +13107,6 @@
       "key": "e7bfa21ad0d2dba2c61c26ef8f6b346ed71b2b2f6295063e5bfc29062c5af61b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Quieres pan?",
-      "matches": []
-    },
-    {
-      "key": "e7ca86f2802b73993e0fb392feee5126483e6fc803ac037521c8cd8281342d1f",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Va a hacer un hacha.",
       "matches": []
     },
     {
@@ -14055,6 +14142,12 @@
       "key": "f8ba80f9477df99aaf45f1c35201d22ca6181d8d70ad1ca082bac4f1d211ebab",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí me gustó",
+      "matches": []
+    },
+    {
+      "key": "f8d7be2b1f7d92a0bffedd5641721d34d0999cbe86a1917a4710b389f42cff49",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero el hacha",
       "matches": []
     },
     {

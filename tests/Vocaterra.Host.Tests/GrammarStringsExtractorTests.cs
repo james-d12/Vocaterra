@@ -89,10 +89,8 @@ public sealed class GrammarStringsExtractorTests
         ["como-te-llamas"] = ["conj.person"],
         ["que-haces"] = ["conj.person"],
         ["es-el-herrero"] = ["gender.agree"],
-        ["va-a-hacer-un-hacha"] = ["conj.person"],
-        ["vivo-en-el-campamento"] = ["gender.agree"],
-        ["trabaja-en-la-herreria"] = ["conj.person"],
-        ["hizo-un-hacha"] = ["conj.tense"],
+        ["domingo-quiere-madera"] = ["conj.person"], // Z10
+        ["quiero-el-hacha-por-favor"] = ["conj.person"],
         ["la-manzana-es-roja"] = ["gender.agree"], // V15: la manzana es rojo, graded since M62
         ["me-gusta-el-pan"] = ["conj.person"],
         ["me-gustan-las-manzanas"] = ["conj.person"],
