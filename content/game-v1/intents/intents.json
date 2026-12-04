@@ -420,6 +420,7 @@
         { "lemmas": ["tener"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
       "examples": [
+        {"text": "tenemos frutas", "errors": [], "prompt": "lesson-we-have"},
         {"text": "tenemos fruta", "errors": [], "prompt": "lesson-we-have"},
         {"text": "nosotros tenemos fruta", "errors": [], "prompt": "lesson-we-have"},
         {"text": "tenemos una fruta", "errors": [], "prompt": "lesson-we-have"},

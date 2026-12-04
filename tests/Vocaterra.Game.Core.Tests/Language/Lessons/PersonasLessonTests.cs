@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Xunit.Abstractions;
@@ -23,12 +22,13 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Lessons 1 to 7 counted done (Gente del pueblo shares session 6 since Z07's chain), then the talk with the villager: his lesson starts by itself.
+    // Gente del pueblo done in session 6 (Personas comes after it), then the talk with the villager: his lesson starts by itself. The run of the earlier lessons is played, so the learner carries what
+    // they leave: no coins (the two went on the axe), two loaves and the axe.
     private static VoxelSession SessionSixAtVillager(string player = "Mateo")
     {
-        var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
-        Stage.CountBookBefore(session, LessonId);
-
+        var session = GenteDelPuebloLessonTests.AtStep("(after the last step)", player: player); // no step has this id: Gente del pueblo runs to its end
+        Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("gente-del-pueblo"));
+        session.EndTalk();
         session.Day = 6;
         session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");

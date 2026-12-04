@@ -3823,63 +3823,64 @@
 {"id":"intents:state_action.ex245","text":"hoy hice pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex246","text":"ayer hice pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex247","text":"hice pan hoy","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex0","text":"tenemos fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex1","text":"nosotros tenemos fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex2","text":"tenemos una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex3","text":"nosotros tiene fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex4","text":"domingo tiene madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex5","text":"mar tiene fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex6","text":"tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex7","text":"tú tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex8","text":"sí, tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex9","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex10","text":"tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex11","text":"sí, tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex12","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex13","text":"yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex14","text":"tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex15","text":"sí, tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex16","text":"sí, tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex17","text":"tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex18","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex19","text":"yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex20","text":"sí, tengo la botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex21","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex22","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex23","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex24","text":"tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex25","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex26","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex27","text":"tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex28","text":"tengo seis monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex29","text":"no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex30","text":"yo no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex31","text":"no, no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex32","text":"no tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex33","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex34","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex35","text":"ella tiene madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex36","text":"nosotros tenemos agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex37","text":"ellos tienen pan","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex38","text":"sí, tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex39","text":"tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex40","text":"sí, yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex41","text":"yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex42","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex43","text":"no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex44","text":"no, no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex45","text":"yo no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex46","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex47","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex48","text":"tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex49","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex50","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex51","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex52","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex53","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex54","text":"tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex55","text":"tú tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex56","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex0","text":"tenemos frutas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex1","text":"tenemos fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex2","text":"nosotros tenemos fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex3","text":"tenemos una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex4","text":"nosotros tiene fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex5","text":"domingo tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex6","text":"mar tiene fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex7","text":"tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex8","text":"tú tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex9","text":"sí, tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex10","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex11","text":"tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex12","text":"sí, tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex13","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex14","text":"yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex15","text":"tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex16","text":"sí, tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex17","text":"sí, tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex18","text":"tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex19","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex20","text":"yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex21","text":"sí, tengo la botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex22","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex23","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex24","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex25","text":"tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex26","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex27","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex28","text":"tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex29","text":"tengo seis monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex30","text":"no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex31","text":"yo no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex32","text":"no, no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex33","text":"no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex34","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex35","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex36","text":"ella tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex37","text":"nosotros tenemos agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex38","text":"ellos tienen pan","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex39","text":"sí, tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex40","text":"tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex41","text":"sí, yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex42","text":"yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex43","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex44","text":"no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex45","text":"no, no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex46","text":"yo no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex47","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex48","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex49","text":"tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex50","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex51","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex52","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex53","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex54","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex55","text":"tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex56","text":"tú tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex57","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_like.ex0","text":"sí, me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex1","text":"me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex2","text":"sí, me gusta","kind":"learner","errors":[]}
@@ -4352,7 +4353,6 @@
 {"id":"PHRASES.md:me-gusta-mucho.text","text":"Me gusta mucho.","kind":"learner"}
 {"id":"PHRASES.md:me-gusta-mucho.variant1","text":"sí, me gusta mucho","kind":"learner"}
 {"id":"PHRASES.md:me-gusta-mucho.variant2","text":"me gusta mucho la manzana","kind":"learner"}
-{"id":"PHRASES.md:me-gusta-mucho.error","text":"me gustan mucho","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:la-manzana-es-grande.text","text":"La manzana es grande.","kind":"learner"}
 {"id":"PHRASES.md:la-manzana-es-grande.variant1","text":"es grande","kind":"learner"}
 {"id":"PHRASES.md:la-manzana-es-grande.variant2","text":"sí, es grande","kind":"learner"}

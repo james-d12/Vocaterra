@@ -1,5 +1,5 @@
 {"schemaVersion":1,"bundleId":"locale","contentVersion":"1.0.0","files":[
-{"path":"en/checks.json","sha256":"f72cfa1c189c6829889d88ef9174adf3696c36fc3f151e85d1dc6832a0d6d9bc","bytes":18784},
+{"path":"en/checks.json","sha256":"39b51abd19bd182830ff97a90cfa907a4e6c15b0b8faea669b6207e67d0a86ca","bytes":18752},
 {"path":"en/controls.json","sha256":"c9e4b2b18851d162765b754713519fc670c99aa5bdcdbb100ec2ec66776e3d6d","bytes":3328},
 {"path":"en/feedback.json","sha256":"63f09f143c1f5bafa929f1032bd6cae3a6b2909d9e155b46a7b193dcab300d27","bytes":3084},
 {"path":"en/keys.json","sha256":"5ac33d786c65aa423335074d8c1ba954f44645714953a658156a6830fb35ae91","bytes":1249},
@@ -11,4 +11,4 @@
 {"path":"en/ui.json","sha256":"7f88ba105774d377cf3a450f3bfbcb1e9eb33838f9e2c7374365641674756754","bytes":38361},
 {"path":"en/verbs.json","sha256":"f6f7f20c7f21cceb323c8c9bc92e9def0c88980ae3f8382c7a2e1f20233b4158","bytes":5034},
 {"path":"locales.json","sha256":"009b08490bd45e1514538fd17ffc2b3e222b4fdc569182220ad6278fed2fd8ff","bytes":304}
-],"bundleHash":"634dc3824998e2351501701c7e1f7283349832be8c1e31e08ec6bb7e43b3f445"}
+],"bundleHash":"d2a4b0562602399d5bcf8562183e24a9ad2d337cd4038eedba7e1ce71a9f1e4f"}

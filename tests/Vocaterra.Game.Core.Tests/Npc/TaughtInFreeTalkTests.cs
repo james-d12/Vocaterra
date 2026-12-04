@@ -65,7 +65,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(37, phaseB); // phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7)
+        Assert.Equal(36, phaseB); // phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7; Z11: the ¿Cómo es? re-cut says one row fewer)
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 

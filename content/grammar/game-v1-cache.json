@@ -9454,23 +9454,6 @@
       ]
     },
     {
-      "key": "a24ddcedd08adcabe3abc5801d524b967d648f8f9091286417790b4059c82240",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Me gustan mucho",
-      "matches": [
-        {
-          "rule": "AGREEMENT_GUSTAR",
-          "issueType": "inconsistency",
-          "message": "Posible error de concordancia.",
-          "offset": 3,
-          "length": 6,
-          "replacements": [
-            "gusta"
-          ]
-        }
-      ]
-    },
-    {
       "key": "a2863b380cd0ace69adf54e74baf9daf2985f92fb8ae7b7d8c07b14b7ef7a72a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Estoy muy bien gracias",

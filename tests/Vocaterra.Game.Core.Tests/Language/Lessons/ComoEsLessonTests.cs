@@ -4,7 +4,6 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Xunit.Abstractions;
@@ -30,11 +29,16 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Lessons 1 to 8 counted done, session 7, the player at León's field. With `met`, a first talk was had before the class (he was only said hello to), so the class opens on a talk that is not
-    // the first; the learner who never talked to him gets the class in the first talk. A learner who followed sessions 4 to 8 has no coins; the water a learner carries from session 1 is granted when a test wants it.
+    // Personas done in session 6 (¿Cómo es? comes after it), then session 7 at León's field. The run of the earlier lessons is played, so a learner who followed sessions 4 to 8 has no coins (the
+    // two went on the axe) and the bread and the axe; the water a learner carries from session 1 is granted when a test wants it. With `met`, a first talk was had before the class (he was only
+    // said hello to and his order put off), so the class opens on a talk that is not the first; the learner who never talked to him gets the class in the first talk.
     private static VoxelSession SessionSevenAtFarmer(bool met = false, int coins = 0, int water = 0, string player = "Mateo", string? due = null)
     {
-        var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
+        var session = PersonasLessonTests.AtStep("(after the last step)", player); // no step has this id: Personas runs to its end
+        Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("personas"));
+        session.EndTalk();
+        session.Day = 7;
+        session.Sitting = 7;
         if (met)
         {
             Stage.TeleportToNpc(session, "farmer");
@@ -43,15 +47,12 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
             session.EndTalk();
         }
 
-        Stage.CountBookBefore(session, LessonId);
         if (due is not null)
         {
             // The phrase was credited in an earlier play session, so its review is due: the review step asks it (a review with nothing due is skipped).
             session.PhraseProgress.Restore([new PhraseRecord(due, SupportLevel.CardAndAudio, CreditedUses: 1, LastCreditedAt: 1, LastCreditedSession: 0)]);
         }
 
-        session.Day = 7;
-        session.Sitting = 7;
         GrantAll(session, coins, water);
         Stage.TeleportToNpc(session, "farmer");
         _ = session.OpenTalkForClass("farmer");
