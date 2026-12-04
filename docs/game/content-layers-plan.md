@@ -127,6 +127,7 @@ content/
 | CLm1 | The core milestones renumbered M105 to M108 → M109 to M112 (owner, 2026-12-04; `main` took M105 to M108 for the Z series), then `origin/main` (PRs #87 to #89, Z01 to Z08) merged in: conflicts resolved, CL06's prose move and key style applied to the new content, the bundle rehashed, the content loop run | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`, 16,830 passed; brief `.claude/briefs/clm1-main-merge.md`) |
 | CLm1b | CI's fuzz suite after CLm1 (run 47340229366): the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null`, since CL03's default gives it an undefined pool | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`, 16,830 passed; fuzz suite 145/145) |
 | CL21 | Core (M113): the content tool's `grammar` command takes `--layout`, as `validate` and `hash` do (found by CL11; owner, 2026-12-04) | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`, 16,833 passed; core M113) |
+| CLm2 | The core milestones renumbered M109 to M113 → M120 to M124, with M120 to M139 reserved (owner, 2026-12-04; `main` took M109 and M110), then `origin/main` (PR #90: Z09 to Z11) merged in, as CLm1 | CL21 | M | Sonnet 5.5, medium | in progress 2026-12-04 (brief `.claude/briefs/clm2-main-merge.md`) |
 
 ### 4.1 Order and what can run alongside the Z series
 

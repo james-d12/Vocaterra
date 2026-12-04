@@ -1,8 +1,8 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-04 18:08 UTC (CLm1b and CL21 gated and merged; waiting for the owner to merge PR #90)
-Workstream: content in layers, the CL series (D-game-41), with core M109 to M113
+Updated: 2026-12-04 23:08 UTC (PR #90 merged by the owner; CLm2 launched)
+Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
 Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content-layers.md) (CL01 to CL06, CL10 and CL11, all done)
@@ -21,8 +21,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   `docs/game/findings.md`; its worktree and branch are removed. The content hash is `dd996bc1…`.
 - **CLm1b and CL21 / M113 are done:** gated and merged at `392543d5` and `dcd371a0` (16,833 passed), recorded; worktrees and
   branches removed. **No agent or gate of this workstream is running.**
+- **CLm2 running** (Sonnet 5.5, medium): the second renumber (M109 to M113 → M120 to M124, the owner's block M120 to M139) and the
+  merge of `origin/main` at `11fc67d2` (PR #90). Worktree `.claude/worktrees/clm2`, branch `CLm2-main-merge`, brief
+  `.claude/briefs/clm2-main-merge.md`. If its report is lost: inspect `git log` in the worktree and relaunch with the brief plus a note.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
-  (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; the run on the record push is the next to read.
+  (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
   (`Z09-numeros-y-pan`, Z09 in progress), `.claude/worktrees/ui-overhaul`. The main checkout has another session's uncommitted
   handover moves.
@@ -46,8 +49,14 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   later merge.
 - CL21 / M113 launched now.
 
+## Owner, evening of 2026-12-04
+
+- PR #90 is merged into `main` (`11fc67d2`: Z09, Z10, Z11's lessons and core M109, M110).
+- `main`'s M109 and M110 clashed with the series again: the series moves to M120 to M124 and keeps M120 to M139 (D-game-41, last
+  paragraph). Add a note of the block to the core plan when recording CLm2, so other series see it.
+
 ## Next steps
 
-1. Read CI on PR #91 for the push after CLm1b and CL21 (`gh run list --branch feature/content-layers`); a failure becomes a milestone.
-2. When the owner says PR #90 is merged: merge `main` in (CLm2, like CLm1's brief), then CL07 and CL08 (they can run together), then
-   CL09.
+1. When CLm2 reports: verify, gate, spot-check, record (with the block note in `docs/nlp/implementation-plan.md`), push; read CI.
+2. Brief CL07 and CL08 (they can run together; take their briefs' form from `.claude/briefs/cl02-agent-shorthand.md` and
+   `cl03-answer-defaults.md`, and the four tests named in CL03's findings for CL08), then CL09.
