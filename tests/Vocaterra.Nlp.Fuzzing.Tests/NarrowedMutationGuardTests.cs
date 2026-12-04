@@ -3,6 +3,7 @@ using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Taxonomy;
 using Vocaterra.Nlp.Fuzzing.Tests.Generation;
 using Vocaterra.Nlp.Fuzzing.Tests.Oracles;
+using Vocaterra.Nlp.Language.Lexicon;
 using SlotGrammarType = Vocaterra.Nlp.Language.SlotGrammar.SlotGrammar;
 
 namespace Vocaterra.Nlp.Fuzzing.Tests;
@@ -106,6 +107,39 @@ public sealed class NarrowedMutationGuardTests
         Assert.True(MutatedAndFlagged("[ART] [ART]? [VERB]? [ART]? aunque?", MutationKind.ConjTense, TenseOptions) > 0, "The neighbour with aunque was never mutated.");
         var halfOptional = TenseOptions with { OptionalProbability = 0.5 };
         Assert.True(MutatedAndFlagged("[ADV]? [ART] [ART]? [VERB]? [ART]? porque?", MutationKind.ConjTense, halfOptional) > 0, "The neighbour that takes ayer was never mutated.");
+    }
+
+    // M109, seed 61TTfeS9PpZ1: me gustó el martillo de león hoy made me gustamos ..., a form that is also the present first person plural, so the analyzer rightly
+    // named gusta (no time word; after ayer it names gustó). The postverbal person mutation makes only a form of the verb's own tense, for every experiencer verb and
+    // both tenses: never a homograph of the other tense (gustamos, encantamos, interesamos ...), and each mutation made is flagged as named.
+    [Fact]
+    public void M109_ThePostverbalPersonMutationNeverBuildsAFormOfAnotherTense()
+    {
+        var preterite = PersonOptions with { PreteriteProbability = 1.0 };
+        var total = 0;
+        foreach (var lemma in LexiconCatalog.ExperiencerVerbs)
+        {
+            var pattern = $"me [VERB:{lemma}] [ART] [NOUN:item]";
+            foreach (var options in new[] { PersonOptions, preterite })
+            {
+                foreach (var sentence in Realised(pattern, options))
+                {
+                    var mutation = MutationGen.TryMutate(Harness, sentence, MutationKind.ConjPerson, new SeededRng(1));
+                    if (mutation is null)
+                    {
+                        continue;
+                    }
+
+                    var verb = sentence.Tokens.First(static t => t.Role == TokenRole.Verb);
+                    Assert.DoesNotContain(Harness.Words.Lexicon.Lookup(mutation.Errors[0].Actual), r => r.Pos == LexiconSchema.Verb && r.Tense != verb.Tense);
+                    total++;
+                }
+
+                _ = MutatedAndFlagged(pattern, MutationKind.ConjPerson, options);
+            }
+        }
+
+        Assert.True(total > 0, "No experiencer verb was ever mutated.");
     }
 
     private static IEnumerable<GeneratedSentence> Realised(string pattern, SentenceOptions options)

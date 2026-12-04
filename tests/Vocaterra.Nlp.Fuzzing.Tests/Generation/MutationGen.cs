@@ -395,6 +395,8 @@ public static class MutationGen
                 return null;
             }
 
+            // M109: the new form must be a form of this tense only. gustamos is the present and the preterite first person plural of an -ar verb, so a mutation of a
+            // preterite gustó into it has no single correction (the analyzer rightly names gusta without a time word, gustó after ayer; seed 61TTfeS9PpZ1).
             // M70 (a widening): gustar and encantar behind their dative pronoun agree with the thing liked, so a form of the first or second person is the slip too (me
             // gusto el pan, gusta); half the cases of those verbs try such a form first, the other half the third person of the other number, as before.
             var cells = new List<(string Person, string Number)> { ("3", verb.Number == LexiconSchema.Singular ? LexiconSchema.Plural : LexiconSchema.Singular) };
@@ -416,6 +418,7 @@ public static class MutationGen
                 var readingsOfForm = _words.Lexicon.Lookup(form);
                 if (readingsOfForm.Count == 0
                     || readingsOfForm.Any(r => r.Pos != LexiconSchema.Verb || r.Person is null || r.Lemma != verb.Lemma)
+                    || readingsOfForm.Any(r => r.Tense != verb.Tense)
                     || readingsOfForm.Any(r => r.Person == "3" && r.Number == verb.Number && r.Tense == verb.Tense))
                 {
                     continue;
