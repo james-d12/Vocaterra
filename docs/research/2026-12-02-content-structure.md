@@ -348,14 +348,14 @@ in progress.
 ## 10. Recommendation: the CL series
 
 Eighteen milestones in six phases. The ids, dependencies, sizes, models and guards are kept in the
-[content-layers plan](../game/content-layers-plan.md), which is the living version. The core's four milestones are M109 to M112 in
+[content-layers plan](../game/content-layers-plan.md), which is the living version. The core's four milestones are M120 to M123 in
 [the core plan](../nlp/implementation-plan.md), and they replace M27b and M27c.
 
 | Phase | Milestones | What it gives | Moves content |
 | --- | --- | --- | --- |
-| A, now | CL01 locator; CL02 agent shorthand (M109); CL03 defaults and several files per kind (M110); CL04 core schemas; CL05 library and read-only CLI; CL06 housekeeping (M111) | Shorter files possible; the dialogue and lesson tools; the prose out of the hash | No (CL06 a little) |
+| A, now | CL01 locator; CL02 agent shorthand (M120); CL03 defaults and several files per kind (M121); CL04 core schemas; CL05 library and read-only CLI; CL06 housekeeping (M122) | Shorter files possible; the dialogue and lesson tools; the prose out of the hash | No (CL06 a little) |
 | B, after the Z series | CL07 agents to modules; CL08 defaults applied; CL09 shared small talk and one naming convention | The duplication gone; one name per thing | Yes, by migration |
-| C | CL10 the seam and the layout file (M112, ADR 0013); CL11 the game reads through it; CL12 the move to `game/`, `languages/es/`, `locales/en/`, `support/en/` | The layers, with the hash unchanged | Moved, bytes unchanged |
+| C | CL10 the seam and the layout file (M123, ADR 0013); CL11 the game reads through it; CL12 the move to `game/`, `languages/es/`, `locales/en/`, `support/en/` | The layers, with the hash unchanged | Moved, bytes unchanged |
 | D | CL13 neutral world ids; CL14 per-NPC and per-lesson folders, the game and course split, the guard, the completeness checks | The game layer free of Spanish | Yes |
 | E | CL15 `--language` and `--locale`, save profiles, the toy course and the pseudo-locale; CL16 Spanish-shaped code to course data | Pluggable, proved | Yes |
 | F | CL17 the CLI's writing commands; CL18 the Studio | Authoring by people | No |

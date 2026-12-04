@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// A transition module: a named list of agent transitions that an agent includes by name (<c>behaviours/&lt;moduleId&gt;.json</c>, M109). The transitions are
+/// A transition module: a named list of agent transitions that an agent includes by name (<c>behaviours/&lt;moduleId&gt;.json</c>, M120). The transitions are
 /// kept as JSON, because their string values may hold <c>{name}</c> placeholders that an include fills in; see <see cref="AgentShorthand"/>.
 /// </summary>
 public sealed class BehaviourModule

@@ -8,7 +8,7 @@ plan: the target layout, the rules, the milestones and their progress.
 is built. The owner picks the first milestone; until then no content or code
 changes.
 - **Branch:** `feature/content-layers`, cut from `main` at `f2e4ad8a` (worktree `.claude/worktrees/content-layers`).
-- **Commit prefix:** `CL<nn>:`. The core's four milestones also carry their core id, for example `CL02 (M109):`.
+- **Commit prefix:** `CL<nn>:`. The core's four milestones also carry their core id, for example `CL02 (M120):`.
 - **Not `main`:** as with every feature branch, nothing is pushed to `main`; the owner merges by pull request.
 
 ## 1. The goal
@@ -103,17 +103,17 @@ content/
 
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| CL00 | The series registered: the review, this plan, D-game-41, the core rows M109 to M112, the index rows, the handover | none | S | orchestrator | done 2026-12-02 |
+| CL00 | The series registered: the review, this plan, D-game-41, the core rows M120 to M123, the index rows, the handover | none | S | orchestrator | done 2026-12-02 |
 | CL01 | One content locator: the content root resolved in one place (`VOCATERRA_CONTENT_DIR`, else the repository's `content/`), used by the tests and the scripts; the game's host-file paths in one table. No file moves | none | S | Haiku 5.5 | done 2026-12-02 (merge `8baac6ec`; Haiku 5.5, high effort) |
-| CL02 | Core (M109): the agent shorthand: a positional `include` of a module from `behaviours/` with an `{npc}` parameter, `anyState` as sugar for an include in every state, an action as a bare pool id, `variantPools` derived from the dialogue (an explicit count must agree); the converter CL07 uses | none | M | Sonnet 5.5, high | done 2026-12-02 (merge `60aa1a10`; Sonnet 5.5, high effort; core M109) |
-| CL03 | Core (M110): defaults (`lineId` `<pool>.<n>`, `poolId` its key, `variantPoolId` the `dialogueIntent`, with an explicit `null` for none); dialects once per answer set; shared answer lists included by name; prompt defaults; several files per kind for intents, prompts and dialogue | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M110) |
+| CL02 | Core (M120): the agent shorthand: a positional `include` of a module from `behaviours/` with an `{npc}` parameter, `anyState` as sugar for an include in every state, an action as a bare pool id, `variantPools` derived from the dialogue (an explicit count must agree); the converter CL07 uses | none | M | Sonnet 5.5, high | done 2026-12-02 (merge `60aa1a10`; Sonnet 5.5, high effort; core M120) |
+| CL03 | Core (M121): defaults (`lineId` `<pool>.<n>`, `poolId` its key, `variantPoolId` the `dialogueIntent`, with an explicit `null` for none); dialects once per answer set; shared answer lists included by name; prompt defaults; several files per kind for intents, prompts and dialogue | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M121) |
 | CL04 | JSON schemas for the core's formats, the shorthand included, mapped to editors by glob (no `$schema` key is added to the core's files) | none | S | Haiku 5.5 | done 2026-12-02 (merge `1e8dbd38`; Haiku 5.5) |
 | CL05 | The authoring library (`tools/Vocaterra.Authoring`) and a read-only CLI: `check --watch`, `refs <id>`, `graph <npc>`, `talk <npc>`, `lesson <id>` | CL01 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `8a9283a2`; Sonnet 5.5, medium) |
-| CL06 | Housekeeping: the design prose moved out of hashed data; `effects.json` optional (core: M111); one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M111; stopped and resumed by the owner) |
+| CL06 | Housekeeping: the design prose moved out of hashed data; `effects.json` optional (core: M122); one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M122; stopped and resumed by the owner) |
 | CL07 | The agents migrated to behaviour modules by `content migrate agents` | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL08 | Dialogue, answer sets and prompts migrated to CL03's defaults by `content migrate defaults` | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
 | CL09 | Shared small talk with a per-NPC override; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); the speech files and glosses renamed, with no new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |
-| CL10 | Core (M112): an `IBundleSource` seam with a directory source (today) and a layout source (`layout.json`); ContentBuilder takes the layout; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M112, ADR 0013) |
+| CL10 | Core (M123): an `IBundleSource` seam with a directory source (today) and a layout source (`layout.json`); ContentBuilder takes the layout; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M123, ADR 0013) |
 | CL11 | The game, host, speech renderer and scripts read through the source; the content root replaces "the bundle directory"; the locale found through the root; the Spanish pack's embedded seed path in one MSBuild property | CL01, CL10 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `81d2cd91`; Sonnet 5.5, medium) |
 | CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` by `content migrate layout`, with every byte unchanged; scripts, CI, agent definitions, `CLAUDE.md` and documents updated; a README per layer | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
 | CL13 | Neutral world ids (T03 redone from `ff7f0fc9`): recipes, stations, objectives, lesson points, host events, actions and procedures by id; the course's `nouns.json` maps ids to lemmas, and lemmas map back to ids at the NLP boundary (slots, `slotReplies`) | CL12 | L | Sonnet 5.5, high | proposed |
@@ -124,9 +124,9 @@ content/
 | CL18 | The Studio re-planned: the 2026-11-04 plan (ST01 to ST08) reworked for the library and the new layout, with `fmt` in place of its byte-preserving writer; its milestones registered then | CL17 | L | Sonnet 5.5, high | proposed |
 | CL19 | The phrase sheet generated (owner, 2026-12-02; section 5.1): its four sheet-only columns (the learner error, the NPC and situation, the reviewer, the date) moved by a replayable migration into a course file outside the hash; `content phrases` writes `PHRASES.md` from the phrase data, that file and the support text, with a "generated, do not edit" header; `PhraseSheetTests` checks the committed sheet is current; the grammar check reads the learner errors from the data; D-game-10, `CLAUDE.md` and `content/README.md` amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL20 | The recordings out of the bundle's hash (owner, 2026-12-02; section 5.2): the WAVs (the noun cards included) and `speech-index.json` in `languages/es/speech/`, not mapped into the bundle, so the manifest and provenance lose their 1,758 speech entries (a declared hash change, once); the game and SpeechRender read and write there; a C# freshness test (every line and card has a recording made from its current text and its speaker's current voice; every file matches its checksum); the game logs a stale or missing recording; the index's hash in the session log and the playtest build; no rehash after a render | CL12 | M | Sonnet 5.5, medium | proposed |
-| CLm1 | The core milestones renumbered M105 to M108 → M109 to M112 (owner, 2026-12-04; `main` took M105 to M108 for the Z series), then `origin/main` (PRs #87 to #89, Z01 to Z08) merged in: conflicts resolved, CL06's prose move and key style applied to the new content, the bundle rehashed, the content loop run | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`, 16,830 passed; brief `.claude/briefs/clm1-main-merge.md`) |
+| CLm1 | The core milestones renumbered M105 to M108 → M109 to M112 (now M120 to M123) (owner, 2026-12-04; `main` took M105 to M108 for the Z series), then `origin/main` (PRs #87 to #89, Z01 to Z08) merged in: conflicts resolved, CL06's prose move and key style applied to the new content, the bundle rehashed, the content loop run | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`, 16,830 passed; brief `.claude/briefs/clm1-main-merge.md`) |
 | CLm1b | CI's fuzz suite after CLm1 (run 47340229366): the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null`, since CL03's default gives it an undefined pool | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`, 16,830 passed; fuzz suite 145/145) |
-| CL21 | Core (M113): the content tool's `grammar` command takes `--layout`, as `validate` and `hash` do (found by CL11; owner, 2026-12-04) | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`, 16,833 passed; core M113) |
+| CL21 | Core (M124): the content tool's `grammar` command takes `--layout`, as `validate` and `hash` do (found by CL11; owner, 2026-12-04) | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`, 16,833 passed; core M124) |
 | CLm2 | The core milestones renumbered M109 to M113 → M120 to M124, with M120 to M139 reserved (owner, 2026-12-04; `main` took M109 and M110), then `origin/main` (PR #90: Z09 to Z11) merged in, as CLm1 | CL21 | M | Sonnet 5.5, medium | in progress 2026-12-04 (brief `.claude/briefs/clm2-main-merge.md`) |
 
 ### 4.1 Order and what can run alongside the Z series
@@ -320,7 +320,7 @@ speaker, voice, speed, model and checksum.
 **What it changes:**
 - **Saves and the hash:** re-recording no longer touches saves or the content hash.
 - **Size:** the manifest and provenance shrink by about 92 percent.
-- **M111:** it drops its provenance rule and keeps only the optional effects file (the core plan's row, changed 2026-12-02).
+- **M122:** it drops its provenance rule and keeps only the optional effects file (the core plan's row, changed 2026-12-02).
 
 **When:** CL20, after CL12, once the lessons series has added its recordings. The hash changes there once, as a declared change.
 

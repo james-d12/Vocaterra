@@ -100,7 +100,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
     }
 
-    // M109: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
+    // M120: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
     // below it are not on the tolerance list, and these are checked on their own.
     [Theory]
     [InlineData("baker")]

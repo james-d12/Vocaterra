@@ -5,7 +5,7 @@ using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>M109: the converter from the long form to the shorthand (<see cref="AgentShorthand.Convert"/>), on small agents.</summary>
+/// <summary>M120: the converter from the long form to the shorthand (<see cref="AgentShorthand.Convert"/>), on small agents.</summary>
 public class AgentShorthandConvertTests
 {
     private static readonly DialogueCatalog Dialogue = DialogueCatalog.FromJson(

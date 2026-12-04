@@ -117,7 +117,7 @@ public sealed record ContentManifest(
     }
 
     /// <summary>
-    /// Builds a manifest from the files a source presents, under their virtual paths (CL10, M112): the same manifest the files would have if they lay in one
+    /// Builds a manifest from the files a source presents, under their virtual paths (CL10, M123): the same manifest the files would have if they lay in one
     /// folder at those paths. The identity fields come from the arguments, else from the source's existing manifest when it parses, else <paramref name="fallbackId"/>.
     /// </summary>
     public static ContentManifest Compute(IBundleSource source, string? bundleId = null, string? contentVersion = null, string? language = null, string? supportLanguage = null, string? fallbackId = null)

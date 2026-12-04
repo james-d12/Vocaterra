@@ -4,7 +4,7 @@ using Vocaterra.Nlp.Decision.ConversationAgents;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>M109: the loader reads <c>behaviours/</c>, expands the shorthand of the agent files and checks the variant pool sizes; a copy of the real bundle is edited.</summary>
+/// <summary>M120: the loader reads <c>behaviours/</c>, expands the shorthand of the agent files and checks the variant pool sizes; a copy of the real bundle is edited.</summary>
 public class AgentShorthandLoaderTests
 {
     private const string Thanks = """{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""";

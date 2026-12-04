@@ -8,7 +8,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>
-/// CL10's proof (M112, ADR 0013). Over the real bundle <c>content/game-v1</c>, read-only: a directory source and an identity layout (every file mapped to itself,
+/// CL10's proof (M123, ADR 0013). Over the real bundle <c>content/game-v1</c>, read-only: a directory source and an identity layout (every file mapped to itself,
 /// and again as one folder mapping per folder) give the same file list, the same bytes, the same content hash and the same loaded catalogs. Over a temporary
 /// copy that moves the files into a layered tree (agents to <c>game/npcs/&lt;id&gt;/behaviour.json</c>, the rest under <c>languages/es</c>, dialogue split by NPC
 /// into <c>languages/es/npcs/&lt;id&gt;/lines.json</c>): the same hash where the bytes are unchanged, the same catalogs, and every problem names the physical file.

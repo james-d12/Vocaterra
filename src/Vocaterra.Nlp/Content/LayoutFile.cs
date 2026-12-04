@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// One mapping of a layout file (CL10, M112, ADR 0013): the virtual path or paths the core sees, and the physical file or files they are read from.
+/// One mapping of a layout file (CL10, M123, ADR 0013): the virtual path or paths the core sees, and the physical file or files they are read from.
 /// </summary>
 /// <remarks>
 /// Three forms, told apart by their text, each side written like the other:
