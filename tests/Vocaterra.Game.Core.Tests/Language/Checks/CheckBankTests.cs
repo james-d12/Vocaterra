@@ -54,7 +54,7 @@ public sealed class CheckBankTests
                 "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
                 "greet", "state_want", "state_want",
                 "state_want", "state_want", "state_action", "state_action",
-                "state_want", "ask_directions", "state_action", "state_action", "state_want", "request_item", "state_have", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
+                "state_want", "ask_directions", "state_action", "state_action", "state_want", "request_item", "state_have", "state_action", "state_action", "ask_name", "name_object", "state_want", "state_want",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",
                 "state_action", "state_action", "state_action", "state_action",
                 "offer_item", "ask_total", "describe", "ask_pay", "state_action",
