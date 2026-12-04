@@ -3,8 +3,8 @@
   "answers": [
     {
       "answerId": "apple",
-      "canonical": "la manzana es roja",
-      "aliases": ["es roja", "sí es roja", "la manzana es roja y grande", "la manzana es muy roja"],
+      "canonical": "la manzana es grande",
+      "aliases": ["es grande", "sí es grande", "la manzana es roja y grande", "la manzana es muy grande"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

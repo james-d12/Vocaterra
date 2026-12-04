@@ -15,61 +15,13 @@
       "tense": "pres"
     },
     {
-      "lemma": "querer",
-      "person": "3",
-      "number": "pl",
-      "tense": "pres"
-    },
-    {
-      "lemma": "tener",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
       "lemma": "tener",
       "person": "1",
-      "number": "pl",
-      "tense": "pres"
-    },
-    {
-      "lemma": "tener",
-      "person": "3",
       "number": "pl",
       "tense": "pres"
     },
     {
       "lemma": "necesitar",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "necesitar",
-      "person": "1",
-      "number": "pl",
-      "tense": "pres"
-    },
-    {
-      "lemma": "ser",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "ser",
-      "person": "1",
-      "number": "pl",
-      "tense": "pres"
-    },
-    {
-      "lemma": "estar",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "ir",
       "person": "1",
       "number": "pl",
       "tense": "pres"
@@ -77,155 +29,111 @@
   ],
   "steps": [
     {
-      "id": "p0-hello",
-      "type": "review",
-      "candidates": [
-        {
-          "phrase": "me-llamo-player",
-          "prompt": "lesson-my-name",
-          "line": "guide.lesson.villager.your_name.1"
-        }
-      ]
-    },
-    {
-      "id": "p1-intro",
-      "type": "explain"
-    },
-    {
-      "id": "p1-recall",
+      "id": "p1-want",
       "type": "answer",
-      "phrase": "quiero-madera",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.villager.want.1",
-      "person": "1sg"
-    },
-    {
-      "id": "p1-she-is",
-      "type": "model",
-      "line": "guide.lesson.villager.she.1"
-    },
-    {
-      "id": "p1-ask-luna",
-      "type": "model",
-      "line": "guide.lesson.villager.luna.1"
-    },
-    {
-      "id": "p1-say-she",
-      "type": "repeat",
-      "phrase": "ella-quiere-fruta",
-      "prompt": "lesson-she",
-      "person": "3sg"
-    },
-    {
-      "id": "p2-intro",
-      "type": "explain"
-    },
-    {
-      "id": "p2-go",
-      "type": "model",
-      "line": "guide.lesson.villager.go.1"
-    },
-    {
-      "id": "p2-ask-we",
-      "type": "answer",
-      "phrase": "necesitamos-agua",
-      "prompt": "lesson-we",
-      "line": "guide.lesson.villager.we.1",
+      "phrase": "queremos-pan-y-agua",
+      "prompt": "lesson-we-have",
+      "line": "guide.lesson.villager.eat_we.1",
       "person": "1pl"
     },
     {
-      "id": "p2-they",
-      "type": "listen",
-      "line": "guide.lesson.villager.they.1",
-      "correct": 0
+      "id": "p1-have",
+      "type": "answer",
+      "phrase": "tenemos-fruta",
+      "prompt": "lesson-we-have",
+      "line": "guide.lesson.villager.home.1",
+      "person": "1pl"
     },
     {
-      "id": "p2-be",
+      "id": "p2-need",
+      "type": "answer",
+      "phrase": "necesitamos-monedas",
+      "prompt": "lesson-we-have",
+      "line": "guide.lesson.villager.coins.1",
+      "person": "1pl"
+    },
+    {
+      "id": "p2-must",
+      "type": "answer",
+      "phrase": "tengo-que-comprar-pan",
+      "prompt": "lesson-must-buy",
+      "line": "guide.lesson.villager.must.1",
+      "build": true,
+      "person": "1sg"
+    },
+    {
+      "id": "p3-go",
       "type": "model",
-      "line": "guide.lesson.villager.be.1"
+      "line": "guide.lesson.villager.shop.1"
     },
     {
-      "id": "p2-where",
-      "type": "listen",
-      "line": "guide.lesson.villager.where.1",
-      "correct": 0
-    },
-    {
-      "id": "p2-walk",
+      "id": "p3-walk",
       "type": "do",
+      "pointPlace": "stall",
       "trigger": {
         "event": "talk_opened",
         "npc": "shopkeeper"
-      },
-      "point": "tienda"
+      }
     },
     {
-      "id": "p3-intro",
-      "type": "explain",
-      "npc": "shopkeeper"
-    },
-    {
-      "id": "p3-need",
+      "id": "p4-how",
       "type": "answer",
       "npc": "shopkeeper",
-      "phrase": "necesito-pan",
-      "prompt": "lesson-usted",
-      "line": "guide.lesson.shop.need.1",
-      "person": "1sg"
+      "phrase": "bien-gracias",
+      "prompt": "lesson-wellbeing",
+      "line": "guide.lesson.shop.how.1",
+      "build": true
     },
     {
-      "id": "p3-bottle",
+      "id": "p4-hay",
       "type": "answer",
       "npc": "shopkeeper",
-      "phrase": "tengo-botella",
-      "prompt": "lesson-bottle",
-      "line": "guide.lesson.shop.bottle.1",
-      "person": "1sg"
+      "phrase": "hay-pan",
+      "prompt": "lesson-hay-pan",
+      "line": "guide.lesson.shop.look.1",
+      "holdShop": true
     },
     {
-      "id": "p4-all",
+      "id": "p4-bread",
       "type": "model",
       "npc": "shopkeeper",
-      "line": "guide.lesson.shop.all.1"
+      "line": "guide.lesson.shop.bread.1"
     },
     {
-      "id": "p4-say-we",
-      "type": "repeat",
-      "npc": "shopkeeper",
-      "phrase": "queremos-pan",
-      "prompt": "lesson-ustedes",
-      "person": "1pl"
-    },
-    {
-      "id": "p4-they",
-      "type": "listen",
-      "npc": "shopkeeper",
-      "line": "guide.lesson.shop.they.1",
-      "correct": 0
-    },
-    {
-      "id": "p4-review",
+      "id": "p4-need",
       "type": "review",
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "si",
-          "prompt": "stall-offer",
-          "line": "shop_offer.1"
+          "phrase": "necesito-pan",
+          "line": "shop_need.1"
         },
         {
-          "phrase": "necesito-agua",
-          "line": "shop_need.1"
+          "phrase": "quiero-agua-por-favor",
+          "line": "guide.lesson.shop.water.1"
         }
       ]
     },
     {
-      "id": "p4-table",
-      "type": "explain",
-      "npc": "shopkeeper"
+      "id": "p4-more",
+      "type": "answer",
+      "npc": "shopkeeper",
+      "phrase": "no-gracias",
+      "prompt": "lesson-offer",
+      "line": "guide.lesson.shop.more.1",
+      "build": true
     },
     {
-      "id": "p4-recap",
+      "id": "p5-bye",
+      "type": "answer",
+      "npc": "shopkeeper",
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "shop_done.1",
+      "build": true
+    },
+    {
+      "id": "p5-recap",
       "type": "recap",
       "npc": "shopkeeper"
     }
