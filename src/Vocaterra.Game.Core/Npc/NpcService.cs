@@ -871,7 +871,7 @@ public sealed partial class NpcService
             now,
             hostStateHash,
             scene.OrderHeld,
-            effect => Miss(agent.Id, effect, slots, scene, facts),
+            effect => scene.LessonHolds && effect.Kind is NpcEffectKind.Sell or NpcEffectKind.Buy ? null : Miss(agent.Id, effect, slots, scene, facts), // Z10: a lesson step holding the turn takes the line as its answer: the shop's answers to a purchase it cannot make (cant_pay, wont_sell) are not said
             hostEvents,
             (miss, turn, before) =>
             {
