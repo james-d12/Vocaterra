@@ -1,11 +1,13 @@
-first-words  a1  guide  session 1  25 steps  Welcome: first words with Luna
-first-class  a1  guide  session 1  12 steps  Luna's first class: please, thanks and I want
-personas  a1  villager  session 2  22 steps  Personas: he, she, we, they
-ayer-y-manana  a1  villager  session 3  21 steps  Ayer y mañana: yesterday and tomorrow
-el-pueblo  a1  fisher  session 4  24 steps  El pueblo: the village
+first-words  a1  guide  session 1  15 steps  Hola: your first words with Luna
+first-class  a1  guide  session 1  18 steps  ¿Qué es esto?: Luna's first class
+tengo-y-necesito  a1  guide  session 1  17 steps  Tengo y necesito: Luna's second class
+en-la-tienda  a1  shopkeeper  session 2  16 steps  En la tienda: at the stall
+el-pueblo  a1  fisher  session 4  12 steps  El pueblo: the village
 numeros-y-pan  a1  baker  session 5  23 steps  Números y pan: numbers and bread
 gente-del-pueblo  a1  villager  session 6  28 steps  Gente del pueblo: the people of the village
+personas  a1  villager  session 6  22 steps  Personas: he, she, we, they
 como-es  a2  farmer  session 7  20 steps  ¿Cómo es?: what things are like
+ayer-y-manana  a1  villager  session 7  21 steps  Ayer y mañana: yesterday and tomorrow
 ayer-en-el-pueblo  a2  villager  session 8  18 steps  Ayer en el pueblo: yesterday in the village
 manana-en-el-pueblo  a2  baker  session 9  14 steps  Mañana en el pueblo: tomorrow in the village
 el-mercado  a2  baker  session 10  22 steps  El mercado: the market
