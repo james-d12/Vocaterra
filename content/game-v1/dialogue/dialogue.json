@@ -1566,16 +1566,10 @@
         { "lineId": "farmer_bye.2", "text": "Hasta luego." }
       ]
     },
-    "guide.lesson.villager.going_bakery": {
-      "poolId": "guide.lesson.villager.going_bakery",
-      "variants": [
-        { "lineId": "guide.lesson.villager.going_bakery.1", "text": "¡Hola! ¿Adónde vas?" }
-      ]
-    },
     "guide.lesson.villager.smith": {
       "poolId": "guide.lesson.villager.smith",
       "variants": [
-        { "lineId": "guide.lesson.villager.smith.1", "text": "Mira, allí está Domingo. Es el herrero." }
+        { "lineId": "guide.lesson.villager.smith.1", "text": "Mira, allí está Domingo, en la herrería." }
       ]
     },
     "guide.lesson.villager.who": {
@@ -1584,52 +1578,46 @@
         { "lineId": "guide.lesson.villager.who.1", "text": "¿Quién es Domingo?" }
       ]
     },
-    "guide.lesson.villager.axe": {
-      "poolId": "guide.lesson.villager.axe",
+    "guide.lesson.villager.wants": {
+      "poolId": "guide.lesson.villager.wants",
       "variants": [
-        { "lineId": "guide.lesson.villager.axe.1", "text": "Domingo te quiere hacer un hacha." }
+        { "lineId": "guide.lesson.villager.wants.1", "text": "Domingo hace hachas. Necesita madera." }
       ]
     },
-    "guide.lesson.villager.will_make": {
-      "poolId": "guide.lesson.villager.will_make",
+    "guide.lesson.villager.what": {
+      "poolId": "guide.lesson.villager.what",
       "variants": [
-        { "lineId": "guide.lesson.villager.will_make.1", "text": "¿Qué va a hacer Domingo?" }
+        { "lineId": "guide.lesson.villager.what.1", "text": "¿Qué quiere Domingo?" }
       ]
     },
-    "guide.lesson.villager.works": {
-      "poolId": "guide.lesson.villager.works",
+    "guide.lesson.villager.today": {
+      "poolId": "guide.lesson.villager.today",
       "variants": [
-        { "lineId": "guide.lesson.villager.works.1", "text": "¿Dónde trabaja Domingo?" }
+        { "lineId": "guide.lesson.villager.today.1", "text": "¿Y qué vas a hacer hoy?" }
       ]
     },
-    "guide.lesson.villager.house": {
-      "poolId": "guide.lesson.villager.house",
+    "guide.lesson.smith.want": {
+      "poolId": "guide.lesson.smith.want",
       "variants": [
-        { "lineId": "guide.lesson.villager.house.1", "text": "Domingo vive en una casa cerca de la herrería." }
+        { "lineId": "guide.lesson.smith.want.1", "text": "¿Qué quieres?" }
       ]
     },
-    "guide.lesson.villager.made": {
-      "poolId": "guide.lesson.villager.made",
+    "guide.lesson.smith.order": {
+      "poolId": "guide.lesson.smith.order",
       "variants": [
-        { "lineId": "guide.lesson.villager.made.1", "text": "¿Qué hizo Domingo?" }
+        { "lineId": "guide.lesson.smith.order.1", "text": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?" }
       ]
     },
-    "guide.lesson.villager.much": {
-      "poolId": "guide.lesson.villager.much",
+    "guide.lesson.smith.plan": {
+      "poolId": "guide.lesson.smith.plan",
       "variants": [
-        { "lineId": "guide.lesson.villager.much.1", "text": "Ayer Domingo trabajó mucho." }
+        { "lineId": "guide.lesson.smith.plan.1", "text": "¡Muy bien! ¿Qué vas a hacer ahora?" }
       ]
     },
     "guide.lesson.villager.need": {
       "poolId": "guide.lesson.villager.need",
       "variants": [
         { "lineId": "guide.lesson.villager.need.1", "text": "¿Qué necesitas ahora?" }
-      ]
-    },
-    "guide.lesson.smith.lives": {
-      "poolId": "guide.lesson.smith.lives",
-      "variants": [
-        { "lineId": "guide.lesson.smith.lives.1", "text": "¿Dónde vives?" }
       ]
     },
     "farmer_sell": {
