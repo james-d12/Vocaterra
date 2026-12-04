@@ -3644,3 +3644,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   classes the milestone did not touch, above all `OpenFallbackMeasurementTests` (231 s to 373 s) and `ProceduralCurrentsTests`, and each
   time while another full suite shared the machine (load 10 to 17). The gate compares against the previous gate whatever the load; read the
   warning with the load beside it.
+- **CLm1, the series renumbered and `main` merged in (2026-12-04, D-game-41).** The series' core milestones are M109 to M112 now
+  (were M105 to M108, which `main` gave the Z series): 41 files, every hit a CL one; commits before 2026-12-04 keep the old numbers.
+  Then `origin/main` at `46570ab2` (PRs #87 to #89: Z01 to Z08 with core M102 to M108, G01 to G04) merged, 13 files in conflict. What
+  the text merge missed: `AgentShorthand.Convert` dropped main's new `negated` condition (fixed); the agent and behaviour schemas lacked
+  `negated` and the intents schema main's `inherentNegation` (added); main's new code used `LessonBook`'s removed `RelativePath`
+  constant, which broke the build (now `GameFiles.Lessons` and `GameFiles.Phrases`). CL06's prose move ran on main's new `about` lines,
+  and main's `speech-index.json` took CL06's camelCase keys (`prerender-speech.sh --check`: 993 lines, nothing to render). Main renamed
+  the save fixture to `save-v14.json`; its `stateDigest` moved by CL06's key style, as v13's did. Four of CL05's authoring expected
+  outputs moved by main's content and were re-recorded; the goldens did not move. The content hash is `dd996bc1…`. Gated (merge
+  `371b74fd`): 16,830 passed, 9 skipped; timing 24; no flaky; the suite took 1,024 s against 932 s (more tests, no warning).

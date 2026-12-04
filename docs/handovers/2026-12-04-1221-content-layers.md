@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-04 12:22 UTC (CLm1 launched from `3a11fee0`)
+Updated: 2026-12-04 13:04 UTC (CLm1 gated and merged; draft PR opened)
 Workstream: content in layers, the CL series (D-game-41), with core M109 to M113
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -12,16 +12,16 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 1. The series' core milestones are renumbered M105 to M108 → M109 to M112, because PR #89 (the Z series) reached `main` with its own
    M105 to M108. Commits before today keep the old numbers.
 2. `origin/main` (PRs #87 to #89: Z01 to Z08, G01 to G04) is merged in now: milestone **CLm1**, which does the renumber first.
-3. After the merge, the content tool's `grammar` command gets `--layout`: core **M113** (not yet in the core plan; add its row and a CL
-   row when CLm1 is recorded).
-4. A **draft pull request** for `feature/content-layers` is opened, so CI checks every push. Not opened yet: open it after CLm1 is
-   gated and pushed (CI on today's branch would only test the pre-merge state).
+3. After the merge, the content tool's `grammar` command gets `--layout`: core **M113**, the game's **CL21** (both registered, planned).
+4. A **draft pull request** for `feature/content-layers` is opened, so CI checks every push: opened after CLm1 (see "Running work").
 
 ## Running work
 
-- **CLm1** (Sonnet 5.5, medium): worktree `.claude/worktrees/clm1`, branch `CLm1-main-merge` (local only), brief
-  [`.claude/briefs/clm1-main-merge.md`](../../.claude/briefs/clm1-main-merge.md). If its report is lost: inspect `git log` and
-  `git status` in the worktree; relaunch with the same brief plus a note naming the commits already made.
+- **CLm1 is done:** gated and merged at `371b74fd` (16,830 passed, timing 24, no flaky), recorded in the plans and
+  `docs/game/findings.md`; its worktree and branch are removed. The content hash is `dd996bc1…`.
+- **No agent or gate of this workstream is running.**
+- **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); its CI run on
+  the pushed record commit is the first to check; nothing read yet.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
   (`Z09-numeros-y-pan`, Z09 in progress), `.claude/worktrees/ui-overhaul`. The main checkout has another session's uncommitted
   handover moves.
@@ -39,8 +39,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. When CLm1 reports: verify, gate (`GATE_TARGET=feature/content-layers scripts/merge-gate.sh "CLm1:CLm1-main-merge"`), spot-check
-   the core demo line and a host command, record, push.
-2. Open the draft pull request; read CI after each push (`gh run list --branch feature/content-layers`).
-3. Register M113 (core plan) and its CL row; brief it (Haiku 5.5, size S) and launch.
-4. When Z10 is in `main`: merge `main` again, then CL07 and CL08, then CL09.
+1. Read CI on the draft pull request (`gh run list --branch feature/content-layers`, `gh run view <id> --log-failed`); a failure becomes
+   a milestone. The fuzz suite runs only there: main's M105 to M108 meet this branch's shorthand for the first time in it.
+2. Brief CL21 / M113 (`grammar --layout`, Haiku 5.5, size S, rows in both plans) and launch it when the owner says go.
+3. When Z10 is in `main`: merge `main` again, then CL07 and CL08, then CL09.
