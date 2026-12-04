@@ -37,16 +37,16 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         var session = PersonasLessonTests.AtStep("(after the last step)", player); // no step has this id: Personas runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("personas"));
         session.EndTalk();
-        session.Day = 7;
-        session.Sitting = 7;
         if (met)
         {
+            // The learner said hello to León in an earlier session (the class is not on offer before session 7), so the class opens on a talk that is not the first.
             Stage.TeleportToNpc(session, "farmer");
-            _ = session.OpenTalk("farmer").Lines;
-            _ = session.Say("No."); // the order offered at that talk is put off (the case below); the class is not open yet
+            _ = session.OpenTalk("farmer");
             session.EndTalk();
         }
 
+        session.Day = 7;
+        session.Sitting = 7;
         if (due is not null)
         {
             // The phrase was credited in an earlier play session, so its review is due: the review step asks it (a review with nothing due is skipped).
@@ -403,6 +403,11 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         foreach (var d in done)
         {
             output.WriteLine($"{d.Id,-10} {d.Type,-8} {d.Sent,-36} {d.Turn?.Intent,-16} {d.Outcome}");
+        }
+
+        foreach (var e in session.Events.OfType<LessonEvent>().Where(static e => e.StepId is "c4-plan" or "c5-back"))
+        {
+            output.WriteLine($"{e.StepId} {e.Kind} {e.Detail}");
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));

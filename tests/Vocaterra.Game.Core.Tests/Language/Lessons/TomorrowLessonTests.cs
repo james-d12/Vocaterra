@@ -448,7 +448,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("comprarás", CellState.Taught, 0), At(comprar, "2", "sg"));
         Assert.Equal(new ConjugationCell("comprará", CellState.Taught, 0), At(comprar, "3", "sg"));
         Assert.Equal(new ConjugationCell(null, CellState.Locked, 0), At(comprar, "1", "pl"));
-        Assert.Equal("future", TestGame.Data.Locale.Ui(comprar.Columns[^1].TitleId));
+        Assert.Equal("future", TestGame.Data.Locale.Ui(comprar.Columns.Single(static c => c.Tense == TaughtVerbForm.SimpleFuture).TitleId));
 
         Assert.Equal(new ConjugationCell("iré", CellState.Used, 1), At(BookPages.VerbTable(session, "ir")!, "1", "sg"));
         Assert.Equal(new ConjugationCell("buscaré", CellState.Used, 1), At(BookPages.VerbTable(session, "buscar")!, "1", "sg"));

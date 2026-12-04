@@ -92,6 +92,7 @@ public sealed class GrammarStringsExtractorTests
         ["domingo-quiere-madera"] = ["conj.person"], // Z10
         ["quiero-el-hacha-por-favor"] = ["conj.person"],
         ["me-gusta-la-manzana"] = ["conj.person"], // Z11: lesson 9
+        ["me-gusta-mucho"] = ["conj.person"],
         ["la-manzana-es-grande"] = ["conj.person"],
         ["quiero-una-manzana-roja-por-favor"] = ["gender.agree"],
         ["voy-a-buscar-agua"] = ["conj.tense"],

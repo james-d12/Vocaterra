@@ -28,7 +28,15 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
     // Core gaps, reported and not patched in the game (Z10): a named third-person subject at an open prompt. «Domingo quiere madera.» is graded at the lesson's own prompt (lesson-she,
     // state_want), but at the villager's open prompt it reads unknown, because the name before the verb is not read as the subject there. The row's turn is pinned to today's reading below,
     // so a core change that fixes it shows here; the lesson step needs no fix.
-    private static readonly HashSet<string> CoreGaps = new(StringComparer.Ordinal) { "gente-del-pueblo/g3-what" };
+    // Z11: the we-forms at the villager's open prompt: «Queremos pan y agua» and «Tenemos fruta» read unknown there (the lesson prompt lesson-we-have takes them), and «Tengo que comprar pan»
+    // reads state_action, not state_obligation. Each gap is pinned to today's reading: (intent, communicated).
+    private static readonly Dictionary<string, (string Intent, bool Communicated)> CoreGaps = new(StringComparer.Ordinal)
+    {
+        ["gente-del-pueblo/g3-what"] = ("unknown", false),
+        ["personas/p1-want"] = ("unknown", false),
+        ["personas/p1-have"] = ("unknown", false),
+        ["personas/p2-must"] = ("state_action", true),
+    };
 
     private static bool Takes(string intent, string? row) =>
         string.Equals(intent, row, StringComparison.Ordinal) || (row == "state_want" && intent == "request_item");
@@ -53,9 +61,9 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             var answer = turn.Replies.Concat(turn.FollowUp ?? []).ToList(); // a miss of the world (no place here, no coin) is answered after the turn (AnswerMisses)
             phaseB += lesson.Session >= 7 ? 1 : 0;
             output.WriteLine($"{lesson.Session,2} | {row.Spanish} | {npc} | {turn.Prompt} | {turn.Intent} | {turn.Communicated} | {turn.Feedback} | {string.Join(" ", answer)}");
-            if (CoreGaps.Contains($"{lesson.Id}/{step.Id}"))
+            if (CoreGaps.TryGetValue($"{lesson.Id}/{step.Id}", out var gap))
             {
-                Assert.Equal(("unknown", false), (turn.Intent, turn.Communicated)); // today's reading: a core gap, not a lesson fault (see CoreGaps)
+                Assert.Equal(gap, (turn.Intent, turn.Communicated)); // today's reading: a core gap, not a lesson fault (see CoreGaps)
                 continue;
             }
 

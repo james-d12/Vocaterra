@@ -14763,6 +14763,23 @@
       "matches": []
     },
     {
+      "key": "ff33e28491e0b6a10009f32290b18e1790b963b442f64af0d7856691ec9cae8e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gustan mucho la manzana",
+      "matches": [
+        {
+          "rule": "AGREEMENT_GUSTAR",
+          "issueType": "inconsistency",
+          "message": "Posible error de concordancia.",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "gusta"
+          ]
+        }
+      ]
+    },
+    {
       "key": "ff4dae364e391bb9e59e8bd5f59150a1f60798c00e197c5dc6cb98a1b44065da",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo",

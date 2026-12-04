@@ -183,6 +183,7 @@
       ],
       "lint": {"allowOverlap": ["ask_help"]},
       "examples": [
+        {"text": "quiero una manzana, por favor", "errors": [], "prompt": "lesson-apple-want"},
         {"text": "quiero una manzana roja, por favor", "errors": [], "prompt": "lesson-apple-want"},
         {"text": "quiero una manzana roja", "errors": [], "prompt": "lesson-apple-want"},
         {"text": "una manzana roja, por favor", "errors": [], "prompt": "lesson-apple-want"},
