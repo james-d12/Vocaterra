@@ -1505,6 +1505,9 @@
 {"id":"answer-sets/lesson-she:she.alias5","text":"ella quiere agua","kind":"learner"}
 {"id":"answer-sets/lesson-she:she.alias6","text":"luna quiere fruta","kind":"learner"}
 {"id":"answer-sets/lesson-she:she.alias7","text":"ella quiere frutas","kind":"learner"}
+{"id":"answer-sets/lesson-she:she.alias8","text":"domingo quiere madera","kind":"learner"}
+{"id":"answer-sets/lesson-she:she.alias9","text":"él quiere madera","kind":"learner"}
+{"id":"answer-sets/lesson-she:she.alias10","text":"domingo necesita madera","kind":"learner"}
 {"id":"answer-sets/lesson-she:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-she:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-she:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -1642,6 +1645,9 @@
 {"id":"answer-sets/lesson-want:want.alias17","text":"quiero comprar pan","kind":"learner"}
 {"id":"answer-sets/lesson-want:want.alias18","text":"quiero comprar pan pero no tengo monedas","kind":"learner"}
 {"id":"answer-sets/lesson-want:want.alias19","text":"yo quiero comprar pan pero no tengo monedas","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias20","text":"quiero el hacha","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias21","text":"quiero el hacha por favor","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias22","text":"quiero un hacha por favor","kind":"learner"}
 {"id":"answer-sets/lesson-want:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-want:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-want:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -4125,9 +4131,8 @@
 {"id":"PHRASES.md:es-el-herrero.variant2","text":"él es el herrero","kind":"learner"}
 {"id":"PHRASES.md:es-el-herrero.error","text":"es la herrero","kind":"learner","errors":["gender.agree"]}
 {"id":"PHRASES.md:domingo-quiere-madera.text","text":"Domingo quiere madera.","kind":"learner"}
-{"id":"PHRASES.md:domingo-quiere-madera.variant1","text":"quiere madera","kind":"learner"}
-{"id":"PHRASES.md:domingo-quiere-madera.variant2","text":"él quiere madera","kind":"learner"}
-{"id":"PHRASES.md:domingo-quiere-madera.variant3","text":"domingo necesita madera","kind":"learner"}
+{"id":"PHRASES.md:domingo-quiere-madera.variant1","text":"él quiere madera","kind":"learner"}
+{"id":"PHRASES.md:domingo-quiere-madera.variant2","text":"domingo necesita madera","kind":"learner"}
 {"id":"PHRASES.md:domingo-quiere-madera.error","text":"yo quiere madera","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:quiero-el-hacha-por-favor.text","text":"Quiero el hacha, por favor.","kind":"learner"}
 {"id":"PHRASES.md:quiero-el-hacha-por-favor.variant1","text":"quiero el hacha","kind":"learner"}

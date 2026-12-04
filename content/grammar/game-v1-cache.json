@@ -3772,6 +3772,12 @@
       "matches": []
     },
     {
+      "key": "44ce235cf01daa3a6e6201ff8ce36e26e8aeba1a4176e3b7ff7d21811cff5673",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero un hacha por favor",
+      "matches": []
+    },
+    {
       "key": "44efd4b5a6eb72309cabdb1b2c804ecb9588559eb0fa746ad2b82a2f5bf885dc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco el río",
@@ -11604,6 +11610,12 @@
       "key": "cd40e3f1d4e725b5965b973627198d776a2f6f9aec5497e166b4ddf80ca660a8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das agua, por favor",
+      "matches": []
+    },
+    {
+      "key": "cd664a83cacb79d9ccc3209dfef7c288458d746af235dafaf8c7a5220c1418ad",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero el hacha por favor",
       "matches": []
     },
     {
