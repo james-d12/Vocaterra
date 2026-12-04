@@ -9,7 +9,7 @@ lesson en-la-panaderia: En la panadería: at the bakery
    baker says: ¿Qué quieres?  (What do you want?)
    prompt: baker-open
    phrase: quiero-dos-panes
-   accepted: Quiero dos panes, por favor. | quiero dos panes | dos panes, por favor | me da dos panes, por favor | quiero un pan, por favor
+   accepted: Quiero dos panes, por favor. | quiero dos panes | dos panes, por favor | quiero un pan, por favor
    may ask: quiero-dos-panes at baker-open, after baker says: ¿Qué quieres?
    may ask: vendo-madera at baker-open, after baker says: ¿Qué quieres?
    notes: attempts 2
@@ -101,11 +101,10 @@ lesson en-la-panaderia: En la panadería: at the bakery
 
 13. k6-review [review] at shopkeeper
    text: He asks something you have answered before. Answer him.
-   shopkeeper says: ¿Qué necesitas?  (What do you need?)
-   prompt: stall-need
-   phrase: hay-pan
-   accepted: ¿Hay pan? | ¿hay pan aquí? | ¿hay panes?
-   may ask: hay-pan at stall-need, after shopkeeper says: ¿Qué necesitas?
+   shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?  (Hello! What did you buy at the market?)
+   prompt: lesson-market
+   phrase: compre-tres-manzanas
+   accepted: Compré tres manzanas. | yo compré tres manzanas | hoy compré tres manzanas | compré manzanas
    may ask: compre-tres-manzanas at lesson-market, after shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?
    notes: attempts 2
 
