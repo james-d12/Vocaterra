@@ -84,7 +84,7 @@ public sealed class CoreSchemaTests
     [Fact]
     public async Task TheShorthandsOfTheAgentFormValidate()
     {
-        // CL02 (M105): includes with and without placeholders, anyState, bare pool ids as actions, a host-event transition, a null pool.
+        // CL02 (M109): includes with and without placeholders, anyState, bare pool ids as actions, a host-event transition, a null pool.
         Assert.Empty(await Problems("agent.schema.json", """
             { "agentId": "baker", "initialState": "idle",
               "anyState": { "start": [ { "include": "smalltalk" } ], "end": [], "except": ["talking"] },
@@ -171,7 +171,7 @@ public sealed class CoreSchemaTests
     [Fact]
     public async Task ThePromptsFileValidatesTheOverlayForm_AndRefusesWhatTheReaderRefuses()
     {
-        // CL10 (M108): a file with "overlay": true adds members to prompts another file defines; PromptShorthand.Read is what it matches.
+        // CL10 (M112): a file with "overlay": true adds members to prompts another file defines; PromptShorthand.Read is what it matches.
         Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "text": "¡Buenos días!" } ] }"""));
         Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "agentId": "baker", "slotGrammarIds": [], "text": "Hola" }, { "promptId": "baker-free", "mode": "Open" } ] }"""));
         Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [] }"""));

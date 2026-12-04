@@ -41,8 +41,10 @@ public static class Program
           eval --prompt <id> --content <dir> (--transcript "<text>" | --wav <file> --models <dir>)
                [--wav <file>] [--models <dir>] [--replay-out <file>]
                [--seed <n>] [--now <unixSeconds>] [--agent-state <id>] [--counter <n>] [--repeat <tag>=<n>]...
-               [--host-slot <name>=<value>]... [--host-skill <id>]...
+               [--host-slot <name>=<value>]... [--host-skill <id>]... [--host-phrase <text>]...
               Evaluates one utterance. Without --models the word recognizer is scripted from --transcript, so no model is needed.
+              --host-phrase adds a phrase to the grammar of a constrained recognition (the player's name: "me llamo Sam"); with the scripted
+              recognizer the grammar is not used, so it matters with --models and --wav.
               Prints the verdict JSON on the first line, then the agent lines, effects and repair step.
           replay <envelope.jsonl> --content <dir>
               Re-evaluates every logged utterance from its recorded recognizer output; prints OK, or the differing JSON paths and exits 1.
@@ -108,7 +110,7 @@ public static class Program
 
     private static readonly string[] EvalOptions =
     [
-        "--wav", "--transcript", "--prompt", "--content", "--models", "--replay-out", "--seed", "--now", "--agent-state", "--counter", "--repeat", "--host-slot", "--host-skill",
+        "--wav", "--transcript", "--prompt", "--content", "--models", "--replay-out", "--seed", "--now", "--agent-state", "--counter", "--repeat", "--host-slot", "--host-skill", "--host-phrase",
     ];
 
     private static int Eval(CommandLine line, TextWriter output, TextWriter error)
@@ -137,6 +139,9 @@ public static class Program
         // Host facts for the reply and feedback templates and host-named skills for the learner update (ConversationContext.HostSlots, ExtraSkills).
         var hostSlots = ParseHostSlots(line.Values("--host-slot"));
         var hostSkills = line.Values("--host-skill");
+
+        // Z01: phrases a constrained recognition adds to its grammar, as the game adds «me llamo <player>».
+        var hostPhrases = line.Values("--host-phrase");
 
         var bundle = SpanishContent.Load(contentDir);
         if (!bundle.Prompts.TryGetValue(promptId, out var prompt))
@@ -168,7 +173,7 @@ public static class Program
         var context = ConversationContext.Create(seed, agentId, agentState, new StoredTimestamp(now), LearnerModel.New(), repeats, hostSlots, ValidSkills(hostSkills));
 
         var pipeline = new UtterancePipeline(new PipelineServices(words, phonemes, null, null, bundle));
-        var trace = pipeline.Trace(clip, prompt, context);
+        var trace = pipeline.Trace(clip, prompt, context, hostPhrases);
         Print(trace.Result, bundle.Language.Orthography, output);
 
         if (line.Value("--replay-out") is { } replayPath)

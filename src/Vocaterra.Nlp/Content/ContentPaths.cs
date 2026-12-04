@@ -37,7 +37,7 @@ public static class ContentPaths
     public const string AgentFolder = "agents/";
 
     /// <summary>
-    /// Folder of behaviour modules (one <c>&lt;moduleId&gt;.json</c> per module, M105): transitions that agents include by name (see <see cref="AgentShorthand"/>).
+    /// Folder of behaviour modules (one <c>&lt;moduleId&gt;.json</c> per module, M109): transitions that agents include by name (see <see cref="AgentShorthand"/>).
     /// It is not under <see cref="AgentFolder"/>, which the loader reads at any depth as agents.
     /// </summary>
     public const string BehaviourFolder = "behaviours/";

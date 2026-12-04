@@ -8,5 +8,7 @@
   "deliver": [
     { "item": "berry", "count": 3 }
   ],
-  "handOver": { "nouns": ["fruta"] }
+  "handOver": { "nouns": ["fruta"] },
+  "lesson": "el-pueblo",
+  "lessonStep": "r4-order"
 }

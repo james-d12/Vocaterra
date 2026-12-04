@@ -5,6 +5,46 @@
   "events": [
     {
       "npc": "shopkeeper",
+      "event": "shopkeeper.point",
+      "action": {
+        "kind": "point_at_slot",
+        "slot": "place"
+      }
+    },
+    {
+      "npc": "baker",
+      "event": "baker.point",
+      "action": {
+        "kind": "point_at_slot",
+        "slot": "place"
+      }
+    },
+    {
+      "npc": "farmer",
+      "event": "farmer.point",
+      "action": {
+        "kind": "point_at_slot",
+        "slot": "place"
+      }
+    },
+    {
+      "npc": "innkeeper",
+      "event": "innkeeper.point",
+      "action": {
+        "kind": "point_at_slot",
+        "slot": "place"
+      }
+    },
+    {
+      "npc": "smith",
+      "event": "smith.point",
+      "action": {
+        "kind": "point_at_slot",
+        "slot": "place"
+      }
+    },
+    {
+      "npc": "shopkeeper",
       "event": "stall.give_water",
       "action": {
         "kind": "give_item",

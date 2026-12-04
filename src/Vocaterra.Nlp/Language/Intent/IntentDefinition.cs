@@ -27,8 +27,10 @@ public sealed class IntentDefinition
         IReadOnlyList<KeywordRule> keywordRules,
         IReadOnlyList<IntentExample> exampleSpecs,
         IReadOnlyList<DeclaredSlot> declaredSlots,
-        IntentLintWaivers? lint = null)
+        IntentLintWaivers? lint = null,
+        bool inherentNegation = false)
     {
+        InherentNegation = inherentNegation;
         Id = id;
         RequiredSlots = requiredSlots;
         Grammars = grammars;
@@ -56,6 +58,12 @@ public sealed class IntentDefinition
 
     /// <summary>The examples with their optional expectations, in authoring order; <see cref="Examples"/> holds the same texts.</summary>
     public IReadOnlyList<IntentExample> ExampleSpecs { get; }
+
+    /// <summary>
+    /// True when the intent carries its own negation (Z01b, M103: <c>dont_know</c>, whose <c>no sé</c> is the intent and not a negated <c>saber</c>), so that a verdict of this
+    /// intent reports no negation. The catalog's <c>inherentNegation</c>; false when it is not set. Neither the resolver nor the lint reads it.
+    /// </summary>
+    public bool InherentNegation { get; }
 
     /// <summary>The lint waivers the intent declares; <see cref="IntentLintWaivers.None"/> when it has none. The resolver ignores them.</summary>
     public IntentLintWaivers Lint { get; }

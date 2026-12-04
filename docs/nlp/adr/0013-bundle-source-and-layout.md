@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-12-02
-- Deciders: repository owner (2026-12-02, D-game-41: content in layers, "the core sees one bundle"); the milestone is M108 in
+- Deciders: repository owner (2026-12-02, D-game-41: content in layers, "the core sees one bundle"); the milestone is M112 in
   [implementation-plan.md](../implementation-plan.md), the game's CL10 in [content-layers-plan.md](../../game/content-layers-plan.md)
 - Builds on: [ADR 0009](0009-core-and-game-boundary.md) (one bundle, the game's words stay in the game), [ADR 0011](0011-target-language-as-a-bundle-property.md)
   (one bundle has one language)

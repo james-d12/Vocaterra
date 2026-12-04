@@ -235,7 +235,7 @@ A host file that a model rendered (pre-rendered speech, for example) is listed w
   "model": "kokoro-multi-lang-v1_0", "voice": "af_bella", "speaker": "3", "source": "shop_need.1" }
 ```
 
-### The agent shorthand (M105)
+### The agent shorthand (M109)
 
 An agent file may be written shorter. The shorthand is additive: today's long form stays valid and loads unchanged, and a file may mix the two. Whatever is
 written, the loader hands the host the same `AgentDefinition` objects (`bundle.Agents`), so a host that reads agents only through the bundle (as the game does)
@@ -272,7 +272,7 @@ before every state's own transitions and the `end` elements after them, in each 
 
 **A bare pool id as an action.** An action may be a string: `"baker_thank"` means `{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }`.
 
-**The action default (CL03, M106).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
+**The action default (CL03, M110).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
 id, and none when it has not. `"variantPoolId": null` says none whatever the dialogue has, and a given id is kept. This is for the author who writes
 `{ "dialogueIntent": "baker_thank", "hostEvent": "wave" }`; an action that names no pool must be written with an explicit `null` where the dialogue has the
 pool, because a pool adds a draw and moves every later variant. (Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
@@ -281,7 +281,7 @@ pool, because a pool adds a draw and moves every later variant. (Before CL03 a m
 **`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
 the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).
 A pool named by actions whose dialogue pools differ in size cannot be derived and is refused (list `variantPools`). When `variantPools` is given, each count must
-equal the size of its dialogue pool (before M105 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
+equal the size of its dialogue pool (before M109 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
 the sizes it saw before.
 
 **The converter.** `AgentShorthand` (`Vocaterra.Nlp.Content`) holds the expansion and its inverse:
@@ -304,7 +304,7 @@ agent's `AgentDefinition` (compared as canonical JSON, with the pool lists sorte
 var module = BehaviourModule.FromJson("""{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""");
 ```
 
-### The catalog shorthand (CL03, M106)
+### The catalog shorthand (CL03, M110)
 
 The dialogue, answer-set and prompt files may leave out what repeats, and the intent, prompt and dialogue catalogs may be spread over several files. All of it is
 additive: today's files stay valid and load unchanged, a file may mix the two forms, and the loader hands the host the same objects (`bundle.Dialogue`,
@@ -353,7 +353,7 @@ How a prompt combines with it:
 
 **Several files per kind.** Every `*.json` file under `intents/`, `prompts/` and `dialogue/` is read (at any depth), in ordinal path order, and the entries of each in file
 order: the intents of all intent files are one catalog (each file `{ "schemaVersion": 1, "intents": [ ... ] }`), the prompts of all prompt files one list, the pools of all
-dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M107): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
+dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M111): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
 (an intent id, a prompt id, a pool key, and across dialogue files a pool id or a line id) is refused naming both files: `dialogue/b.json: pool 'x' is already defined in
 dialogue/a.json.` The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
 is named in the problem; a fault that only the files together have is named with the folder. The path constants are `ContentPaths.IntentFolder`, `PromptFolder`,
@@ -388,7 +388,7 @@ written as it is (the expansion adds nothing), and a prompt whose list lacks an 
 with nothing shared and with a shared list and prompt defaults built in the test, and loads the real files split into several files per kind in a temporary copy to the same
 catalogs.
 
-### The bundle source and the layout file (CL10, M108, ADR 0013)
+### The bundle source and the layout file (CL10, M112, ADR 0013)
 
 A bundle is read through an `IBundleSource`: the virtual paths of its files (ordinal order, never the manifest), each file's bytes, the manifest's bytes and the full path the
 manifest is written to, and `PhysicalName(path)`, the file behind a virtual path. `ContentLoader.Load(string dir, ...)` and `ContentManifest.Compute(string dir, ...)` mean a
@@ -606,6 +606,27 @@ remain are lines no intent takes (the free reading is not taken) or heard under 
 shopkeeper, `me gusta el río` at the shopkeeper). The extra free decode took a median 199 ms (95th percentile 365 ms) on the 680 taken readings that fired (45% of the
 taken readings of this corpus, which is mostly off-prompt lines; an answer row fires in 4%), against 24 ms for a constrained decode.
 
+### Host phrases for a constrained recognition (Z01, M102)
+
+A constrained prompt's grammar is its answer set's phrase list (`GrammarBuilder.BuildList(answerSet.GrammarPhrases(language))`, then `[unk]`). A phrase the answer
+set cannot hold, because it is only known at run time, is added by the host with the optional `hostPhrases` argument of `Analyze`, `Trace` and `Evaluate`; the game
+passes the player's chosen name this way, `me llamo Sam` and `soy Sam`, so the recognizer can hear a name that the model knows:
+
+```csharp
+IReadOnlyList<string> hostPhrases = ["me llamo Sam", "soy Sam"];
+UtteranceAnalysis analysis = pipeline.Analyze(clip, prompt, hostPhrases);               // phase 1: the recognizer's grammar holds them
+PipelineResult result = pipeline.Evaluate(clip, prompt, context, hostPhrases);          // the same for the one-call form
+PipelineTrace trace = pipeline.Trace(clip, prompt, context, hostPhrases);
+```
+
+The phrases are merged with the answer set's before `GrammarBuilder.BuildList`, so they are normalized (lower case, NFC, letters, digits and apostrophes only,
+white space collapsed), de-duplicated and ordinal-sorted with the rest, and the same request gives the same grammar whatever the order of the phrases. A phrase empty after
+normalization, or `[unk]`, is dropped; a null phrase throws `ArgumentNullException`. An open recognition has no grammar and ignores them (a prompt in `Open` mode, and the
+free second pass of M80). They only widen what the recognizer may hear: the answer match, the stages and the verdict read the recognized line exactly as for a line without
+host phrases, and a replay re-reads the recorded recognition, so the phrases are not part of the replay record. The retry grammar of a repair step (`PipelineResult.Repair`)
+is the answer set's alone; a host that runs the retry passes its host phrases again. The command line takes them as `--host-phrase <text>`, repeatable; the scripted
+recognizer (`--transcript`) does not use a grammar, so the option matters with `--models` and `--wav`.
+
 ## 4. Build a conversation context (D0)
 
 ```csharp
@@ -739,6 +760,7 @@ A line a slot grammar understood never gets it, nor does one a keyword rule unde
 `communicated=false`: before M72 `la tienda está en el pueblo` at `farmer-open`, `tengo dos manzanas` at `fisher-open` and `me gusta el río` at `smith-open`
 were scored 0.4 for a `vocab.wrong` with an empty expected word. Such a line carries the intent it has elsewhere in the catalog, `Verdict.OffPromptIntent`
 (below), so a host can answer it. At a lesson step, a line that answers another question is still not communicated: the step's prompt does not take it.
+A line the catalog understands as another intent (`offPromptIntent` set) never gets the near-miss `vocab.wrong`, even if it is one pronoun or question word from an answer phrase (M108).
 
 **The near miss itself (M75, public additions).** `AnswerNearMisses.Find(text, set, difficulty, language, lexicon, rules, options = null)`
 (`Vocaterra.Nlp.Language.Matching`) returns the line's `AnswerNearMiss` (`Vocaterra.Nlp.Core.Stages`: `AnswerId`, `Phrase`, the normalized answer phrase,
@@ -793,6 +815,87 @@ if (result.Verdict.OffPromptIntent is { } offPrompt)
     Console.WriteLine($"understood as {offPrompt.Value}, which this prompt does not take");
 }
 ```
+
+### Negation: `Verdict.Negated` and `Verdict.ClauseNegation` (Z01b, M103)
+
+The game's lessons say a sentence again and again with something added («Tengo agua», «No tengo agua», «Tengo madera, pero no tengo agua»), and the game must not parse
+Spanish itself, so the verdict says whether the line is negated. Before M103 `no tengo pan` read as `state_have` with the `no` ignored.
+
+| Member | Type | Meaning |
+|---|---|---|
+| `Verdict.Negated` | `bool` | At least one clause of the line is negated. False for an affirmative line, for a bare answer particle and for an intent that carries its own negation. |
+| `Verdict.ClauseNegation` | `IReadOnlyList<bool>?` | For a line of two or more clauses of which at least one is negated, whether each is negated, in line order. Null for a line of one clause or none, and for a line with no negated clause. |
+
+Both are the last members of `Verdict` (and of `AnalysisResult`, which the verdict copies them from), default to false and null, are left out of the canonical JSON
+while false or null (a verdict of an affirmative line serializes as before M103: `"negated":true` appears only on a negated line, `"clauseNegation":[false,true]` only
+on a line of several clauses) and take part in the equality and hash. Nothing else moves: the intent, the slots, the errors, the correctness and `Communicated` of a line are
+those it had before. The demo CLI prints them as part of the verdict's JSON.
+
+**What is a clause, and what negates it.** A clause is a finite verb of the resolved line (a verb form with a person, the copula included; an infinitive, participle or
+gerund is no clause of its own). It is negated when a negation word (`no`, `nunca`, `jamás`, `tampoco`) stands right before the verb, with only clitic pronouns between
+(`no tengo`, `no me gusta`, `no te llamas`, `no lo sé`, `yo nunca voy`, `la manzana no es roja`). The Spanish rule is `IAnalysisRules.NegatedClauses` (a default member:
+a pack with no negation reads none), so the engine names no word.
+
+| Line | `Negated` | `ClauseNegation` | Note |
+|---|---|---|---|
+| `no tengo pan`, `no quiero agua`, `no necesito madera`, `no es agua`, `no me gusta el pan`, `no puedo ir`, `no voy a comprar pan`, `no tengo que ir` | true | null | one clause: `voy a comprar` and `tengo que ir` have one finite verb |
+| `no, no tengo agua`, `no no tengo agua`, `No, no tengo agua.` | true | null | the first `no` is the answer, the second negates `tengo` |
+| `tengo madera pero no tengo agua` | true | `[false, true]` | the first clause is affirmative, the second negated |
+| `no tengo madera pero tengo agua` | true | `[true, false]` | |
+| `tengo madera y tengo agua` | false | null | two clauses, none negated: no list |
+| `tengo pan`, `quiero agua`, `es agua`, `me gusta el pan`, `voy a comprar pan` | false | null | |
+| `no`, `no gracias`, `no, gracias`, `gracias, no` (`deny`) | false | null | answer particles: no finite verb, so no clause |
+| `no sé`, `no lo sé`, `no entiendo`, `yo no sé` (`dont_know`) | false | null | a fixed phrase; see below |
+
+**Two clauses.** `Negated` is "a clause of the line is negated", and `ClauseNegation` says which, so a lesson that expects the second clause negated and the first not
+compares the list (`[false, true]`), and one that only needs to know that the line denies something reads `Negated`. A subordinate clause counts like any other
+(`creo que no tengo pan`: `[false, true]`). A line with one clause, and a line none of whose clauses is negated, carries no list (a verb the lexicon also reads as a word of another class, `como`, would otherwise give most affirmative lines two clauses): `Negated` is the reading.
+
+**An intent that carries its own negation.** `no sé` is the intent `dont_know`, not a negated `saber`: the catalog marks the intent `"inherentNegation": true` in
+`intents.json` (`IntentDefinition.InherentNegation`, `IntentCatalog.CarriesNegation`; the member is optional and a catalog that does not use it serializes as before),
+and a verdict of that intent, or an off-prompt reading of it, reports `Negated` false and no clause list. Any other intent reports what the words say: `no quiero` read as `deny`
+is negated (`querer` has a negation word before it), a bare `no` is not.
+
+**The ambiguity in speech.** A recogniser's transcript has no punctuation, so the spoken `no tengo madera` and «No, tengo madera» («No. I have wood») are one line. The core
+reads it the way it is usually said, without a pause: **negated**. The reading is not a guess made per line; a spoken line never reports an answer particle followed by an
+affirmative clause. A lesson that must tell the two apart in speech has to ask for something other than that pair (its expected line should not depend on a comma).
+
+**Typed input.** The typed path keeps the punctuation as far as the normalizer: `NormalizationOptions.CaptureBreaks` (off by default, on in `UtterancePipeline` and
+`TextGrader`) records in `NormalizedText.Breaks` the indexes of the tokens that follow a comma, semicolon, colon, full stop, question or exclamation mark, ellipsis or dash
+(null when there is none, omitted from JSON, part of the text's equality). A break between the negation word and its verb makes the negation word an answer particle:
+«No, tengo madera.», `no, tengo madera` and «No. Tengo madera.» read as not negated (and as `state_have` as before); «No tengo madera.» and «No, no tengo agua.» stay negated,
+and «No tengo madera, tengo agua.» is `[true, false]`. The host passes the text as typed; a host that strips the punctuation before the call gets the spoken reading.
+
+Not read: `nadie`, `nada` and `ni` (`no tengo ni pan ni agua` is one negated clause), a negation word with an adverb between it and the verb (`no siempre tengo pan`: not
+negated), and the negation of a clause without a finite verb. A question is read like a statement (`¿no tienes pan?` is negated).
+
+```csharp
+var verdict = result.Verdict;
+if (verdict.Negated)
+{
+    // verdict.ClauseNegation is [false, true] for «tengo madera pero no tengo agua», null for «no tengo agua»
+}
+```
+
+**An agent answers a negated line (M106).** A transition's condition (`AgentCondition`, the `on` member of an agent file's transition) has an optional `negated`
+beside `intent` and `communicated`: `true` takes only a line whose verdict has `Negated` true, `false` only one with it false, and absent takes either, so every
+existing agent file behaves as it did. The first matching transition in the listed order wins, as for the other predicates, so the negated one goes first:
+
+```json
+{ "on": { "intent": "request_item", "negated": true }, "to": "need", "actions": [ { "dialogueIntent": "never_mind" } ] },
+{ "on": { "intent": "request_item" }, "to": "need", "actions": [ { "dialogueIntent": "sell" } ] }
+```
+
+The loader refuses a `negated` on a host-event transition (it has no verdict); the lint (`reach.transition`, a warning) reports a `negated: true` transition that
+comes after a plain one for the same intent in the same state, which takes the line first. The members are `AgentCondition.Negated` (`bool?`, the last parameter,
+omitted from the canonical JSON while null); `AgentTransition`, `AgentDefinition` and the boundary's list of public types are otherwise unchanged.
+
+**Readings of a negated line with `deny` allowed (M106).** A negated clause with a verb reads its verb's intent with `Negated` true, and `deny` keeps the bare
+answers: at a prompt allowing `deny` beside `request_item`, `state_want`, `state_action` and `state_have`, `no quiero pan`, `no quiero comprar pan` and `no necesito pan`
+read `request_item` (the `item` slot is `pan`), `no tengo monedas` reads `state_have`, `no`, `no gracias` and `no, gracias` read `deny`. Two causes were fixed: the
+rules rung treated `deny`'s bare `no` rule as a tie with the verb's rule (one lemma each), and the rung is skipped on a tie; in a line with a negated clause a
+tie on the lemma count now goes to the rule that fills more slots. And the verb-first `request_item` grammars had no place for the `no` (`state_have` and
+`state_want` read it through their keyword rules), so they begin with `(no)?`.
 
 ### The weather and `¿cómo estás?` (M74)
 
@@ -906,6 +1009,11 @@ The checks work on the whole utterance, not on clauses, and on the verb forms th
 
 `conj.person` is reported on the verb token, with `expected` the form of the verb for the person and number of its subject and `actual` the form said:
 
+- **The person of each clause (M105, removed by M107):** M105 flagged a second-person verb with no subject beside a first-person clause (`quieres comprar pan, pero no tengo
+  monedas`). The rule is gone: «no necesito comprar las veintidós prácticas pero no tienes cantidad» is grammatical (an unstated «tú»), and no rule on the line alone tells a slip
+  from a real «tú». A line of several clauses gets no `conj.person` from the clause's person; a pronoun subject (`yo quieres pan`) still does, as before M105. The game's lesson
+  step checks the person itself. `IAnalysisRules.ClausePersonErrors` no longer exists. Kept: `NormalizedText.Questions` (the indexes of the tokens a `?` follows; captured with
+  `CaptureBreaks`, null when none, omitted from JSON, part of equality) and `TokenizedWord.EndsQuestion`, which a host may read.
 - **A subject pronoun before its verb:** the verb after a subject pronoun, past at most two adverbs or clitics, agrees with it (`yo quiere` gives
   `quiero`; a bare infinitive, `yo comprar`, gives `compro`). A pronoun after a preposition is no subject (M56: `a ella le gustan las manzanas` is clean).
   **A pronoun right after a finite verb (M66)** is that verb's subject, as a question puts it, so the word after the pronoun is not its verb: `¿puede usted vender

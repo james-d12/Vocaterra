@@ -333,10 +333,10 @@ public sealed class LearnerRecordTests
         Assert.Equal(LessonStatus.NotStarted, TestGame.NewSessionWithShippedLessons().Lessons.Record.Single(static r => r.LessonId == "first-words").Status);
         var session = AtGuide();
 
-        // One unit (u1): a help use on the first step, then every step of the unit done with typed answers.
+        // The first four steps: a help use on the first, then every step done with typed answers.
         session.Lessons.Help();
         var unit = new List<LessonDriver.Done>();
-        while (session.Lessons.Current is { } step && step.Id.StartsWith("u1", StringComparison.Ordinal))
+        while (session.Lessons.Current is { } step && step.Id != "h5-your-name")
         {
             unit.Add(LessonDriver.DoStep(session));
         }
@@ -360,7 +360,7 @@ public sealed class LearnerRecordTests
         var whole = resumed.Lessons.Record.Single(static r => r.LessonId == "first-words");
         Assert.Equal(LessonStatus.Completed, whole.Status);
         Assert.Equal(1, whole.CompletedSession); // the day, which a load keeps (V25)
-        Assert.Equal(25, whole.Units.Count); // the introduction (L01)
+        Assert.Equal(15, whole.Units.Count); // the introduction, «Hola» (Z03)
         Assert.Equal(unit.Count(static s => s.Sent is not null) + rest.Count(static s => s.Sent is not null), whole.Turns);
         Assert.Equal(1, whole.HelpUses);
     }
@@ -376,11 +376,11 @@ public sealed class LearnerRecordTests
         Assert.Equal(LessonStatus.Completed, row.Status);
         Assert.Equal(1, row.CompletedSession);
         Assert.Equal(steps.Count, row.Units.Count);
-        Assert.Equal(5, steps.Select(static s => s.Id[..2]).Distinct().Count()); // u4 is Luna's first class (L01)
+        Assert.Equal(15, steps.Count); // «Hola» (Z03)
         Assert.Equal(steps.Count(static s => s.Sent is not null), row.Turns);
         Assert.Equal(0, row.HelpUses); // the lesson never needed its help path
-        Assert.Equal(1, row.DontKnowUses); // "No sé" is the answer of u5-quiz
-        Assert.Equal(2, row.RepeatUses); // "Otra vez, por favor" and "Más despacio, por favor" (u5-again, u5-slow)
+        Assert.Equal(0, row.DontKnowUses); // no step asks for "No sé" any more (Luna's class does, Z04)
+        Assert.Equal(1, row.RepeatUses); // "Otra vez, por favor" (h11-again)
         Assert.Equal(row.Units.Count, row.Units.Count(static u => u.Outcome == StepOutcome.Done));
     }
 
@@ -407,7 +407,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(session.Lessons.Book.Lessons.Select(static l => l.Id), session.Lessons.Record.Select(static r => r.LessonId));
         var row = session.Lessons.Record.Single(static r => r.LessonId == "first-words");
         Assert.Equal(LessonStatus.NotStarted, row.Status);
-        Assert.Equal(25, row.StepCount);
+        Assert.Equal(15, row.StepCount);
         Assert.Empty(row.Units);
         Assert.Equal(session.Lessons.Book.Lessons.Single(static l => l.Id == "first-words").TaughtPhrases, row.Phrases);
     }

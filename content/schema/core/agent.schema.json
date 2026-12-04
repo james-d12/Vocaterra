@@ -192,6 +192,10 @@
         "communicated": {
           "type": "boolean",
           "description": "Whether the verdict says the learner was understood."
+        },
+        "negated": {
+          "type": "boolean",
+          "description": "true takes only a negated line, false only a plain one; left out, either (M106)."
         }
       },
       "description": "The verdict condition. A predicate left out does not constrain the match, so {} matches every verdict."

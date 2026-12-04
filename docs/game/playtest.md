@@ -95,8 +95,8 @@ difference is the S15 to S21 content and the 74 further speech WAVs). Its F8 rep
 
 ## 4. The session
 
-Plan 45 to 55 minutes in total: consent (3), the mic check (1), the pre-check (about 7, 31 items), the run (about 15 to 25, the guide's lesson
-included), the post-check (about 7, 31 items), the thank-you and the debrief (10). These hold for a pilot that plays the first session after the
+Plan 45 to 55 minutes in total: consent (3), the mic check (1), the pre-check (about 7, 36 items), the run (about 15 to 25, the guide's lesson
+included), the post-check (about 7, 36 items), the thank-you and the debrief (10). These hold for a pilot that plays the first session after the
 village grew (village-plan phase A): the first session's lesson and route are unchanged, and the scripted playtest (`docs/game/scripted-runs.md`, r10)
 took the same ticks and asked the same 31 items before and after it (V09).
 
@@ -105,11 +105,11 @@ took the same ticks and asked the same 31 items before and after it (V09).
    feature; Esc cancels and keeps nothing."
 2. **Mic check** (shown first). The tester says "hola" when asked. If it does not pass, the tester may retry or skip (Esc). Skipping is fine;
    note it. The mic check never blocks the game.
-3. **Pre-check** (automatic after the mic check; "Check: before the game"). **Thirty-one items**: sixteen hear a Spanish line and choose one of three
-   English meanings (1, 2, 3; R hears it again); fifteen say a Spanish phrase for an English situation (type with W, or hold V to speak, Enter
-   sends, N means "no sé"). The bank has 87 items since the village lessons came (eight for each of sessions 4 to 10, village-plan V10 to V15), but a battery asks only the items of the
+3. **Pre-check** (automatic after the mic check; "Check: before the game"). **Thirty-six items**: thirteen hear a Spanish line and choose one of three
+   English meanings (1, 2, 3; R hears it again); twenty-three say a Spanish phrase for an English situation (type with W, or hold V to speak, Enter
+   sends, N means "no sé"). The bank has 100 items since the village lessons came (eight for each of sessions 4 to 10, village-plan V10 to V15), but a battery asks only the items of the
    lessons its play session has unlocked, and always those of sessions 1 to 3 (`coreSessions: 3` in `game/checks.json`, V07): the pre-check, the
-   post-check and the next-day recall of a pilot (play sessions 1 and 2) are the same 31 items as before. The 56 items of sessions 4 to 10 (24 of phase A, 32 of phase B) are not in them. Say before it starts: "Some items are hard on purpose. Guess, or say 'no sé'. There is no score for you." Do not
+   post-check and the next-day recall of a pilot (play sessions 1 and 2) are the 36 items of sessions 1 to 3 (Luna's two classes, Z04, brought 12 of them in place of the 8 of the old first class). The 64 items of sessions 4 to 11 (24 of phase A, 32 of phase B, 8 of the bread lesson) are not in them. Say before it starts: "Some items are hard on purpose. Guess, or say 'no sé'. There is no score for you." Do not
    help with an item. Esc ends the check (the rest is skipped; note it).
 4. **The opening, on the mountain ledge.** The tester wakes alone there (Y08: a bare ledge, no tent); no quiz. The English tips come one at a time: look,
    walk, jump, a note on the ledge (its one Spanish word, `camino`, says the guide's camp is down the trail), collecting and the inventory. The
@@ -137,7 +137,7 @@ took the same ticks and asked the same 31 items before and after it (V09).
    evidence, and the report counts it only in your notes.
 8. **The post-check.** It starts by itself once the camp is complete and the guide has made her offer ("¿Quieres agua?"), and the tester has
    closed her panel. If the tester never gets there and the time is up, press **F10** ("end the run (facilitator)", top left, clear of the dialogue). Write
-   `F10` in the notes with the time. The post-check is **thirty-one items** of the same kinds as the pre-check (sixteen and fifteen), in another order.
+   `F10` in the notes with the time. The post-check is **thirty-six items** of the same kinds as the pre-check (thirteen and twenty-three), in another order.
 9. **Save and thank-you.** The post-check ends with "Thank you for playing", the line "Saved: playtest.save in the session folder ...", and
    "Esc: close the game". The tester presses Esc. The game is then closed, and the folder holds `session.jsonl`, `replay.jsonl` and
    `playtest.save`, and `reports/` when the tester pressed F8 (each report is a `report-s<session>-t<tick>-<bug|feature>.md` with its
@@ -190,7 +190,7 @@ Tester code: P__        Date: ____        Session folder: ____________________
 Bundle hash (frozen):   393548666329...   Build commit: ____ (arm A colour / arm B --greyscale)
 Consent (yes/no, time): ____            Beginner screener (answer, no names): ____________
 Microphone: works / no mic (typed)   Mic check: passed / retried / skipped
-Pre-check (31 items): done / Esc at item __   Post-check (31 items): automatic / F10 at minute __
+Pre-check (36 items): done / Esc at item __   Post-check (36 items): automatic / F10 at minute __
 Opening: tips read yes/no; lesson started at minute __, ended at minute __ (walk included)
 Camp complete: yes/no, at minute __     Rescues: __ (minute, what was given)
 Stuck (more than 5 min on one step): ____________________________
@@ -212,7 +212,7 @@ Run it the next day, or later, on the same build:
 
     ./playtest.sh --load <session folder>/playtest.save
 
-The playtest profile implies `--check recall` on a load: the mic check (skip if you wish), the recall battery (thirty-one items, the same kinds as
+The playtest profile implies `--check recall` on a load: the mic check (skip if you wish), the recall battery (thirty-six items, the same kinds as
 the pre- and post-checks, another order), then the thank-you screen, and the game ends on Esc. It saves nothing. Its log goes into a new
 session folder (`~/.local/share/vocaterra/sessions/...`). Use the same build folder and the same bundle: a save made against another bundle
 is refused (the playtest is strict, X01; a plain `--load` would migrate it instead, and a migrated save is not a recall of what the tester learned).
@@ -284,9 +284,9 @@ a fun game with weak recall means change how the practice is built into the obje
 Before any tester (the owner, once, end to end):
 
 1. Build the folder with `scripts/playtest-build.sh`; keep the output; it must end with `all checks passed`.
-2. Play one full session in the build folder as a beginner would: `./playtest.sh`, the mic check (or skip), the pre-check (31 items), the
+2. Play one full session in the build folder as a beginner would: `./playtest.sh`, the mic check (or skip), the pre-check (36 items), the
    opening at the cliff camp, the guide's lesson (about 5 to 8.5 minutes), the camp, the stall, the villager, the river, the guide's offer, the
-   ending (the room at the inn), the post-check (31 items, or F10), the thank-you (Esc). Also press J (the book), F5 (the view),
+   ending (the room at the inn), the post-check (36 items, or F10), the thank-you (Esc). Also press J (the book), F5 (the view),
    F6 (save) and F8 (a report, Ctrl+Enter to save). Note any control you had to guess. The game measures the time of each part; do not time
    it by hand: `scripts/playtest-report.sh <folder>` prints, under "Durations", the whole session, the lesson, the walk (from the end of the
    lesson to the camp's completion) and each check, from the wall-clock times of the session log (the `lesson_started`, `lesson_completed`,
@@ -339,8 +339,8 @@ Not planned: written at V09 after phase B of the village plan and checked at V24
   step.
 - **Testers who know A1.** The four lessons are `a2` and build on sessions 1 to 6 (numbers, prices, the three times, the people and their names). Recruit
   testers who have A1 Spanish, or have them play sessions 4 to 6 first.
-- **The battery.** A battery asks 63 items in session 7 and 87 in session 10 (section 4, step 3): about 14 and 20 minutes at the pilot's pace (31 items in
-  about 7). That is too long beside the lessons. The 32 items of phase B (eight a lesson, by `lesson` in `game/checks.json`) need a battery of their own, or a
+- **The battery.** A battery asks 68 items in session 7 and 92 in session 10 (section 4, step 3): about 14 and 20 minutes at the pilot's pace (36 items in
+  about 8). That is too long beside the lessons. The 32 items of phase B (eight a lesson, by `lesson` in `game/checks.json`) need a battery of their own, or a
   smaller fixed core than `coreSessions: 3`, decided before the bundle is frozen.
 - **The time.** A lesson takes about 6 to 10 minutes (the milestones' estimates: session 7 and 8 about 7 to 9, session 9 about 6 to 7, session 10 about 9 to
   10), plus the walks and the free talk: about 40 minutes for the four, before any check.

@@ -145,6 +145,9 @@ public static class TitleSlot
     /// <summary>The New page's Defaults button (Q03: it puts every terrain slider back to its default).</summary>
     public const int Defaults = 6;
 
+    /// <summary>The New page's Your name field (Z02), the player's name: the first row the keyboard walks.</summary>
+    public const int PlayerField = 7;
+
     /// <summary>The slot of the first terrain slider (Q03); the slider of row N is <c>TerrainFirst + N</c>.</summary>
     public const int TerrainFirst = 100;
 
@@ -246,6 +249,6 @@ public static class TitleText
         "titleName", "titleMaking", "titleDefaultName", "titleNew", "titleLoad", "titleSettings", "titleQuit", "titleHint", "titleNewHint", "titleLoadHint", "titleConfirmHint",
         "titleNewHeading", "titleLoadHeading", "titleDeleteHeading", "titleNameLabel", "titleSeedLabel", "titleSeedRandom", "titleSeedBlank", "titleTypeLabel",
         "titleTypeStreamed", "titleTypeValley", "titleTerrainHeading", "titleTerrainIntro", "titleTerrainDefaults", "titleTerrainDefaultIs", "titleTerrainDefaultTerrain", "titleTerrainValleyNote", "titleCreate", "titleLoadButton", "titleDeleteButton", "titleKeepButton", "titleConfirmDelete", "titleNoWorlds", "titleNoSave",
-        "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
+        "titlePlayerLabel", "titlePlayerEmpty", "titlePlayerLong", "titlePlayerInvalid", "titleNameEmpty", "titleNameLong", "titleNameTaken", "titleCannotLoad", "titleLoadFailed", "titleDeleted", "titleDeleteFailed", "titleCreateFailed", "titleWorldLine",
     ];
 }

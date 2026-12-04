@@ -498,6 +498,12 @@ public static class NpcHostEvents
     public const string PlotOfferState = "offering_plot";
 
     /// <summary>
+    /// What an NPC is asked to say when the player opens a talk with it for the first time (Z06c, <see cref="Session.GuideSession.HasMet"/> false): <c>&lt;npc&gt;.meet</c>, tried before the
+    /// NPC's other openings and raised once an NPC. An agent whose state has no transition for it opens as usual.
+    /// </summary>
+    public const string Meet = "meet";
+
+    /// <summary>
     /// What an NPC is asked to say when the learner brings the goods of its order (village-plan V03, an objective with <c>deliverTo</c>): <c>&lt;npc&gt;.delivered</c>,
     /// raised as the opening of the talk; its thanks are the NPC's own line and its reward is that line's host event (a <c>give_item</c>).
     /// </summary>

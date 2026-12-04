@@ -412,10 +412,10 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         session.Lessons.CountAsCompleted("en-la-panaderia", 11); // W10: the optional bakery class, counted as done too, so that every lesson is
         // Every lesson is done: the page says so first, and no lesson says next: to a lesson that does not exist.
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
-        Assert.Equal("Every lesson of the village is done, all 12: the series ends here. Practise any of them again with its button below.", lines[0].Text);
+        Assert.Equal("Every lesson of the village is done, all 14: the series ends here. Practise any of them again with its button below.", lines[0].Text);
         Assert.Equal(BookTone.Gold, lines[0].Tone);
         Assert.DoesNotContain(lines, static l => l.Text.StartsWith("next:", StringComparison.Ordinal) || l.Text.StartsWith("open:", StringComparison.Ordinal));
-        Assert.Equal(12, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
+        Assert.Equal(14, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
     }
 
     private static ConjugationCell At(ConjugationTable table, string tense, string person, string number)

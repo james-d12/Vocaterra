@@ -97,7 +97,7 @@ public class ContentLoaderTests
     [Fact]
     public void TheBundleLoadsWithoutAnEffectsFile()
     {
-        // M107: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
+        // M111: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
         Assert.False(File.Exists(Path.Combine(TestSupport.BundleDir, "effects", "effects.json")));
 
         var loaded = SpanishContent.Load(TestSupport.BundleDir, new ContentLoadOptions { VerifyHashes = true });
@@ -313,6 +313,7 @@ public class ContentLoaderTests
             { "template-unknown-slot", "line 'villager_thank.1' of 'villager_thank' does not render" },
             { "variant-pool-too-big", "variant pool 'farewell_reply' has 9 variants but dialogue intent 'farewell_reply' only has 3" },
             { "transition-to-undefined-state", "undefined state 'nowhere'" },
+            { "negated-on-host-event", "host-event transition of state" },
             { "effect-unknown-intent", "effect 'fx_effect' references unknown intent 'gone'" },
             { "invalid-slot-grammar", "intents/intents.json: Invalid slot grammar" },
             { "negative-epsilon", "evaluation/evaluation-config.json: " },
@@ -363,6 +364,11 @@ public class ContentLoaderTests
                 break;
             case "transition-to-undefined-state":
                 bundle.EditJson("agents/villager.json", root => root["states"]![0]!["transitions"]!.AsArray().First(t => t!["to"] is not null)!["to"] = "nowhere");
+                break;
+            case "negated-on-host-event":
+                bundle.EditJson(
+                    "agents/villager.json",
+                    root => root["states"]![0]!["transitions"]!.AsArray().Add(JsonNode.Parse("{\"onHostEvent\":\"fx_ping\",\"on\":{\"negated\":true},\"to\":\"idle\",\"actions\":[]}")));
                 break;
             case "effect-unknown-intent":
                 bundle.WriteWithProvenance(

@@ -1,3 +1,5 @@
+using Vocaterra.Nlp.Core.Verdicts;
+
 namespace Vocaterra.Nlp.Decision.ConversationAgents;
 
 /// <summary>The JSON definition of one agent: its states, the initial state and the sizes of its variant pools.</summary>
@@ -33,12 +35,16 @@ public sealed record AgentTransition(
     public AgentCondition On { get; init; } = On ?? (OnHostEvent is not null ? new AgentCondition() : null!);
 }
 
-/// <summary>Conjunction of verdict predicates; an omitted predicate does not constrain the match, so <c>{}</c> matches every verdict.</summary>
+/// <summary>
+/// Conjunction of verdict predicates; an omitted predicate does not constrain the match, so <c>{}</c> matches every verdict.
+/// <paramref name="Negated"/> (M106) is matched against <see cref="Verdict.Negated"/>: true takes only a negated line, false only a plain one, absent either.
+/// </summary>
 public sealed record AgentCondition(
     string? Intent = null,
     IReadOnlyList<string>? AnyErrorTag = null,
     IReadOnlyList<string>? NoErrorTag = null,
-    bool? Communicated = null);
+    bool? Communicated = null,
+    bool? Negated = null);
 
 /// <summary>What the agent does in a transition: a dialogue intent, an optional host event and an optional variant pool to draw from.</summary>
 public sealed record AgentActionDefinition(

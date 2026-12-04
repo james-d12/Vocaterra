@@ -8,7 +8,9 @@ namespace Vocaterra.Nlp.Language.Normalization;
 /// <summary>One word of a text as the tokenizer splits it: the lower-cased <paramref name="Text"/> and the NFC <paramref name="Original"/> spelling it came from.</summary>
 /// <param name="Text">The word as the token text: NFC, invariant lower case, hyphen variants unified to <c>-</c>.</param>
 /// <param name="Original">The NFC form of the source substring.</param>
-public readonly record struct TokenizedWord(string Text, string Original);
+/// <param name="AfterMark">True when a clause mark (see <see cref="TextTokenizer.IsClauseMark"/>) stands between this word and the one before it in the source (Z01b).</param>
+/// <param name="EndsQuestion">True when a question mark stands between this word and the one after it, or after it at the end of the source (M105).</param>
+public readonly record struct TokenizedWord(string Text, string Original, bool AfterMark = false, bool EndsQuestion = false);
 
 /// <summary>
 /// The language-neutral part of text normalization (M53): NFC, invariant lower case, punctuation dropped, white space collapsed, and the final
@@ -25,13 +27,13 @@ public static class TextTokenizer
 {
     /// <summary>Normalizes text without any language rule: split into words, no number conversion, no contraction expansion.</summary>
     /// <param name="input">The raw text.</param>
-    /// <param name="options">Only <see cref="NormalizationOptions.CaptureFinalMark"/> is read; the other switches are language rules and are ignored here.</param>
+    /// <param name="options">Only <see cref="NormalizationOptions.CaptureFinalMark"/> and <see cref="NormalizationOptions.CaptureBreaks"/> are read; the other switches are language rules and are ignored here.</param>
     public static NormalizedText Tokenize(string input, NormalizationOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(input);
         options ??= NormalizationOptions.Default;
         var clean = Clean(input);
-        var built = Build(Split(clean));
+        var built = Build(Split(clean), options.CaptureBreaks);
         return options.CaptureFinalMark ? built with { FinalMark = FinalMarkOf(clean) } : built;
     }
 
@@ -72,10 +74,17 @@ public static class TextTokenizer
     {
         var words = new List<TokenizedWord>();
         var i = 0;
+        var mark = false;
         while (i < input.Length)
         {
             if (!char.IsLetterOrDigit(input[i]))
             {
+                mark |= IsClauseMark(input[i]);
+                if (input[i] is '?' or '\uFF1F' && words.Count > 0 && !words[^1].EndsQuestion)
+                {
+                    words[^1] = words[^1] with { EndsQuestion = true };
+                }
+
                 i++;
                 continue;
             }
@@ -101,10 +110,21 @@ public static class TextTokenizer
 
             var original = input.Substring(start, i - start).Normalize(NormalizationForm.FormC);
             var text = Lower(original);
-            words.Add(new TokenizedWord(text, original));
+            words.Add(new TokenizedWord(text, original, mark && words.Count > 0));
+            mark = false;
         }
 
         return words;
+    }
+
+    /// <summary>
+    /// True for a character that marks a break between clauses or phrases when it stands between two words: a comma, semicolon, colon, full stop, question or
+    /// exclamation mark, ellipsis or dash (also the full-width forms). Quotes, brackets, hyphens joining a word and the inverted marks are not breaks.
+    /// </summary>
+    /// <param name="c">The character.</param>
+    public static bool IsClauseMark(char c)
+    {
+        return c is ',' or ';' or ':' or '.' or '?' or '!' or '\u2026' or '\u2013' or '\u2014' or '\uFF0C' or '\uFF1B' or '\uFF1A' or '\u3002' or '\uFF1F' or '\uFF01';
     }
 
     private static string Lower(string nfc)
@@ -130,22 +150,34 @@ public static class TextTokenizer
 
     /// <summary>Joins words with single spaces into <see cref="NormalizedText"/>, with one token per word.</summary>
     /// <param name="words">The words, in order.</param>
-    public static NormalizedText Build(IReadOnlyList<TokenizedWord> words)
+    /// <param name="captureBreaks">Record the words that follow a clause mark in <see cref="NormalizedText.Breaks"/> (Z01b) and the words a question mark follows in <see cref="NormalizedText.Questions"/> (M105); each is null for text with none.</param>
+    public static NormalizedText Build(IReadOnlyList<TokenizedWord> words, bool captureBreaks = false)
     {
         var text = new StringBuilder();
         var tokens = new Token[words.Count];
+        List<int>? breaks = null;
+        List<int>? questions = null;
         for (var i = 0; i < tokens.Length; i++)
         {
             if (i > 0)
             {
                 text.Append(' ');
+                if (captureBreaks && words[i].AfterMark)
+                {
+                    (breaks ??= []).Add(i);
+                }
             }
 
             var word = words[i];
+            if (captureBreaks && word.EndsQuestion)
+            {
+                (questions ??= []).Add(i);
+            }
+
             tokens[i] = new Token(word.Text, new TextSpan(text.Length, word.Text.Length), word.Original);
             text.Append(word.Text);
         }
 
-        return new NormalizedText(text.ToString(), tokens);
+        return new NormalizedText(text.ToString(), tokens) { Breaks = breaks, Questions = questions };
     }
 }

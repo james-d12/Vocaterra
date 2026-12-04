@@ -329,6 +329,11 @@ public static partial class AgentShorthand
                 on["communicated"] = communicated;
             }
 
+            if (condition.Negated is { } negated)
+            {
+                on["negated"] = negated;
+            }
+
             node["on"] = on;
         }
 

@@ -6,7 +6,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>
-/// M105's proof, read-only over the real bundle <c>content/game-v1</c>: for each of its agents, <c>Expand(Convert(agent, modules))</c> is the
+/// M109's proof, read-only over the real bundle <c>content/game-v1</c>: for each of its agents, <c>Expand(Convert(agent, modules))</c> is the
 /// <see cref="AgentDefinition"/> the loader gives today, as canonical JSON. (a) With no modules the shorthand is the bare-action and derived-pool forms alone.
 /// (b) With modules built here from transitions that the agents share, the include path runs on real data.
 /// The order of an agent's <c>variantPools</c> list does not reach any behaviour (the machine only looks pools up by id), and the long form's order is

@@ -3,18 +3,18 @@ defined:
   lesson: game/lessons/en-la-panaderia.json  $.id
 used (64):
   checks (8)
-    game/checks.json  $.items[87].lesson
-    game/checks.json  $.items[88].lesson
-    game/checks.json  $.items[89].lesson
-    game/checks.json  $.items[90].lesson
-    game/checks.json  $.items[91].lesson
-    game/checks.json  $.items[92].lesson
-    game/checks.json  $.items[93].lesson
     game/checks.json  $.items[94].lesson
+    game/checks.json  $.items[95].lesson
+    game/checks.json  $.items[96].lesson
+    game/checks.json  $.items[97].lesson
+    game/checks.json  $.items[98].lesson
+    game/checks.json  $.items[99].lesson
+    game/checks.json  $.items[100].lesson
+    game/checks.json  $.items[101].lesson
   lesson index (1)
-    game/lessons.json  $.lessons[11]
+    game/lessons.json  $.lessons[13]
   world (1)
-    game/world.json  $.pass.requiredLessons[11]
+    game/world.json  $.pass.requiredLessons[13]
   locale (54)
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.title']
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.text']

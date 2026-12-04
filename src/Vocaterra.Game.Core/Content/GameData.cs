@@ -337,6 +337,25 @@ public sealed class GameData
         return null;
     }
 
+    /// <summary>
+    /// This content for one player (Z02): the locale with the player's name set, and the files whose text the locale resolves when they are read (the phrases, the lessons, the tips, the controls and the checks) read again with it, so
+    /// <c>{player}</c> is the name wherever a lesson, a translation, a help or retry line, the recap, the summary card or the book shows it, and a phrase that carries it in its Spanish says it. The rest is shared. A world takes
+    /// this once, when it starts (<see cref="Session.VoxelSession.PlayerName"/>); the core is never given the placeholder, since grading uses what the player said.
+    /// </summary>
+    /// <param name="player">The player's name, which <see cref="Worlds.PlayerNames.Check"/> must accept.</param>
+    /// <exception cref="ArgumentException">The name is refused.</exception>
+    public GameData ForPlayer(string player)
+    {
+        var locale = Locale.WithPlayer(player);
+        if (string.Equals(locale.Player, Locale.Player, StringComparison.Ordinal))
+        {
+            return this;
+        }
+
+        var phrases = PhraseSheet.Load(Bundle, locale, Npcs, Nouns);
+        return new GameData(Bundle, locale, Items, Nouns, Recipes, phrases, TipBook.LoadTips(Bundle, locale), TipBook.LoadControls(Bundle, locale), Speech, LessonBook.Load(Bundle, phrases, Speech, locale, Npcs.Ids), CheckBank.Load(Bundle, locale), Scene, Words, Npcs, HostEvents, Objectives, Needs, Day, Weather, Procedures, Stations, Actions, Land, Temperature, Equipment, Damage, WorldGen, Biomes, Underground);
+    }
+
     /// <summary>The same parts with another item catalogue (a test's own: the shipped rows and some of its own).</summary>
     /// <param name="items">The catalogue.</param>
     internal GameData WithItems(IItemCatalogue items) => new(Bundle, Locale, items, Nouns, Recipes, Phrases, Tips, Controls, Speech, Lessons, Checks, Scene, Words, Npcs, HostEvents, Objectives, Needs, Day, Weather, Procedures, Stations, Actions, Land, Temperature, Equipment, Damage, WorldGen, Biomes, Underground);

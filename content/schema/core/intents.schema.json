@@ -90,6 +90,10 @@
         },
         "lint": {
           "$ref": "#/definitions/lintWaivers"
+        },
+        "inherentNegation": {
+          "type": "boolean",
+          "description": "true when the intent carries its own negation (dont_know: no sé is the intent, not a negated saber), so a verdict of this intent reports no negation. Left out, false (M103)."
         }
       }
     },

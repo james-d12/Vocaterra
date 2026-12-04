@@ -42,6 +42,12 @@ like `--terrain`; not a start flag).
 **The title on every launch (Q05).** The game opens on the title screen on every normal launch, including `scripts/playtest/playtest.sh` and any run with `--seed`, `--world`, `--terrain`, `--load`, `--save`, `--playtest`, `--dev`, `--no-autosave` or a settings flag.
 `--seed`, `--world` and `--terrain` fill in the first New game page, so Create makes the world they name. `--load <path>` opens the Load page. `--playtest` keeps its effects once a world starts: the mic check, the strict save, and the pre-check or recall check. Only automation skips the title: a scripted run (`--screenshot`, with its title script flags), `--session`, `--skip-to-session`, `--check`, `--pregen`, `--session-dir`, `--debug-crash-after`, and `--no-title`, which builds the world from the other flags and opens in it.
 
+**The player's name (Z02, D-game-38).** New game asks the name first: Start is refused while it is empty or invalid (1 to 20 letters
+of any script, spaces, apostrophes and hyphens; trimmed, inner spaces collapsed). `--name <text>` sets it for a run; a bad name is refused
+with a message. It fills `{player}` in the lessons' text and is kept in the world's `world.json` and save. A run that skips the title
+(`--no-title`, `--seed`, `--world`, `--playtest`, a scripted run) uses `Sam` without it. On the title it fills the New game page's Your
+name field. `--load` refuses it, since the save holds the name. `--title-player <text>` types a name in that field (an empty one pictures
+the refusal); a scripted title run starts with `Sam` there unless `--name` or `--title-player` says otherwise.
 ## Craft anything (J01, D-game-40)
 
 Gameplay tab, Cheats: **Craft anything** (off by default, kept in the settings file as `craftAnythingCheat`). While it is on and no other
@@ -373,8 +379,8 @@ dotnet run --project src/Vocaterra.Game -- --load /tmp/s10.save --seed 7
 items are `content/game-v1/game/checks.json`): items that play a Spanish line and offer three meanings (keys **1**, **2**, **3**; **R**
 plays it again), and items that ask the learner to say a phrase in Spanish for an English situation (hold **V** to speak, **W** to type and
 **Enter** to send, **N** for "no sé"). S11 had ten; since village-plan V07 a battery asks the items of the lessons its play session has unlocked and
-always those of the first three sessions (`coreSessions: 3`): 31 items up to session 3 (16 heard, 15 said; the pilot's battery), then eight more with each
-village lesson, 39 in session 4 to 79 in session 9, and all 87 of the bank in session 10. The order and the options' order come from the world seed and the kind, so a pre-check and a post-check
+always those of the first three sessions (`coreSessions: 3`): 36 items up to session 3 (the pilot's battery; Z04, 2026-12-01), then eight more with each
+village lesson, 44 in session 4 to 92 in session 10, and all 100 of the bank in session 11. The order and the options' order come from the world seed and the kind, so a pre-check and a post-check
 hold the same items in other orders. **Esc** ends the battery (the rest is skipped). `pre` is followed by the world; `post` and `recall` end the
 run after the battery. A check never changes the learner model, the phrase progress, the conversations or the world. The answers go to the
 session log: **`--session-dir <dir>`** names the folder (default: a new folder named by the local date and time and the session number, under
@@ -482,7 +488,7 @@ dotnet run --project src/Vocaterra.Game -- --playtest --greyscale           # ar
 # the next-day recall of a playtest's save: the recall check, then the thank-you; nothing is saved
 dotnet run --project src/Vocaterra.Game -- --playtest --load ~/.local/share/vocaterra/sessions/<folder>/playtest.save
 # the same run, scripted (a screenshot needs a display; the pre-check's answers are --pick and --say; the post-check's answers come after the
-# transfer's --leave and the room at the inn (the playtest ends with it), in the order the console prints as "check order:" (both lists below are for seed 42 and the 31 items of the first session's battery; when they change, run once and read both orders from the console);
+# transfer's --leave and the room at the inn (the playtest ends with it), in the order the console prints as "check order:" (both lists below are for seed 42 and the 36 items of the first session's battery; when they change, run once and read both orders from the console);
 # see the S11 lines above for the shape of a check's answers)
 DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --playtest --seed 42 --session-dir /tmp/playtest1 \
   --pick 1 --say "¿Qué es esto?" --say "Sí." --pick 3 --say "No, gracias." --pick 2 --say "Necesitamos agua." --say "¿Dónde está el río?" --say "No." --say "Más despacio, por favor." --say "Otra vez, por favor." --say "Ella quiere fruta." --say "Tengo una fruta." --pick 2 --pick 3 --pick 3 --say "Ayer comí fruta." --pick 3 --pick 2 --pick 3 --pick 3 --pick 2 --pick 1 --say "Sí, por favor." --pick 3 --pick 3 --pick 2 --pick 2 --say "Voy a comer pan." --say "Quiero madera." --say "Quiero agua, por favor." \

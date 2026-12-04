@@ -87,9 +87,10 @@ public sealed class WorldStore
     /// <param name="seed">The world seed.</param>
     /// <param name="kind">The world's type.</param>
     /// <param name="terrain">The terrain options (Q03), or <see langword="null"/> for the defaults.</param>
+    /// <param name="player">The player's name (Z02; cleaned here); <see cref="PlayerNames.Check"/> must accept it.</param>
     /// <exception cref="ArgumentException">The name is refused.</exception>
     /// <exception cref="IOException">The folder or the file could not be made.</exception>
-    public WorldEntry Create(string name, ulong seed, WorldKind kind, IReadOnlyDictionary<string, int>? terrain = null)
+    public WorldEntry Create(string name, ulong seed, WorldKind kind, IReadOnlyDictionary<string, int>? terrain = null, string player = PlayerNames.Default)
     {
         var clean = WorldNames.Clean(name);
         var problem = WorldNames.Check(clean, Names());
@@ -98,13 +99,19 @@ public sealed class WorldStore
             throw new ArgumentException($"The name '{name}' is refused: {problem}.", nameof(name));
         }
 
+        var playerClean = PlayerNames.Clean(player);
+        if (PlayerNames.Check(playerClean) != PlayerNameProblem.None)
+        {
+            throw new ArgumentException($"The player name '{player}' is refused: {PlayerNames.Check(playerClean)}.", nameof(player));
+        }
+
         _ = Directory.CreateDirectory(_base);
         var existing = Directory.EnumerateDirectories(_base).Select(static d => Path.GetFileName(d)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var folder = WorldNames.UniqueFolder(clean, existing.Contains);
         var directory = Path.Combine(_base, folder);
         _ = Directory.CreateDirectory(directory);
         var now = _now();
-        var meta = new WorldMeta(WorldMeta.CurrentSchema, clean, seed, kind, now, now, terrain is { Count: > 0 } ? terrain : null);
+        var meta = new WorldMeta(WorldMeta.CurrentSchema, clean, seed, kind, now, now, terrain is { Count: > 0 } ? terrain : null, playerClean);
         SaveFile.Write(Path.Combine(directory, WorldFiles.MetaFileName), meta.Serialize());
         return new WorldEntry(folder, directory, meta, HasSave: false, Problem: null);
     }

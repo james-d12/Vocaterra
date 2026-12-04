@@ -65,6 +65,7 @@ namespace Vocaterra.Game.Core.Save;
 /// <param name="GivenOrders">The orders the player has taken on (issue #54: a «sí» to the NPC's offer, or the step of the lesson that tells it), ordinal. <see langword="null"/>, and left out of the file, while none is; a save without it has none, and the NPCs offer them again. Optional, so it needs no save version.</param>
 /// <param name="PassOpen">True once the pass through the east ring has opened (B08b: every required lesson complete, or the cheat setting); it never closes again. Written only when true; the rockfall's removal is in the world's changed chunks. Optional, so it needs no save version.</param>
 /// <param name="Terrain">The terrain options the world was made with (version 12, Q02), each by option id and value, for the options off their defaults; <see langword="null"/>, and left out of the file, at the defaults. A load builds the world from the seed and these.</param>
+/// <param name="PlayerName">The player's name (version 14, Z02; <see cref="Worlds.PlayerNames"/>): it fills <c>{player}</c> in the lessons' text. A save without a valid one is refused.</param>
 /// <param name="LeafDecay">The leaves waiting to fall now that their tree is gone, in queue order (<see cref="Simulation.LeafDecay"/>); <see langword="null"/>, and left out of the file, while none wait. Optional, so it needs no save version.</param>
 /// <param name="GeneratorVersion">The <see cref="World.Generation.ProceduralGenerator.Version"/> the world was generated with (G04); <see langword="null"/> in a save from before it was written, which counts as an older generator. A save of another generator than this build's is migrated, as one of another bundle is (the world's edits are applied by position and its digest is only reported), and refused in strict mode. Optional, so it needs no save version.</param>
 public sealed record SaveDocument(
@@ -112,6 +113,7 @@ public sealed record SaveDocument(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<WornSave>? Worn = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool PassOpen = false,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<TerrainOptionSave>? Terrain = null,
+    string PlayerName = "",
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<FlowEntry>? LeafDecay = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? GeneratorVersion = null);
 

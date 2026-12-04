@@ -279,6 +279,8 @@ internal sealed class SentenceRealizer
     }
 
     // A name is drawn from the seeded generator: two or three invented syllables, written with a capital and normalized in lower case.
+    // M108: a [NAME] reads only a word with no reading or only noun readings (TypedMatching.CanBeProperName), so a drawn name that is a verb, adjective or other word of the
+    // lexicon (désé, a form of dar) is drawn again: the grammar is right to refuse it, and the generator draws invented names.
     // A name whose spelling is a closed-class word of the lexicon once its accents are ignored (nadá folds to nada) cannot be bound by [WORD] (M19f), so another is drawn.
     private Item FromWord(WordPattern word)
     {
@@ -288,7 +290,7 @@ internal sealed class SentenceRealizer
         {
             norm = DrawName();
         }
-        while (++attempts < MaxAttempts && IsClosedClassOnly(norm));
+        while (++attempts < MaxAttempts && (IsClosedClassOnly(norm) || (word.NamesOnly && HasANonNounReading(norm))));
 
         var surface = char.ToUpperInvariant(norm[0]) + norm[1..];
         return new Item(Kind.Word) { Slot = word.Slot, PatternTag = "WORD", Surface = surface, Norm = norm };
@@ -305,6 +307,11 @@ internal sealed class SentenceRealizer
         }
 
         return string.Concat(parts);
+    }
+
+    private bool HasANonNounReading(string form)
+    {
+        return _words.Lexicon.Lookup(form).Any(static r => r.Pos != LexiconSchema.Noun);
     }
 
     private bool IsClosedClassOnly(string form)

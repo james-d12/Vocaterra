@@ -121,6 +121,11 @@ public sealed class TitleMenuFixesLayoutTests
         var (width, height) = UiScale.Canvas(scale, windowWidth, windowHeight);
         var layout = new TitleLayout(width, height, TitlePage.New, Rows);
         var box = layout.TerrainHint;
+        if (layout.TerrainCapacity == 0)
+        {
+            Assert.Equal(0, layout.TerrainHintLines); // a canvas too short for the group (800 x 600 at 150 percent) leaves it, and its hint, off the page
+            return;
+        }
 
         foreach (var option in TestGame.Data.TerrainOptions.Options)
         {

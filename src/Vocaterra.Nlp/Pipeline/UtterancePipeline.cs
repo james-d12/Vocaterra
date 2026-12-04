@@ -33,7 +33,7 @@ namespace Vocaterra.Nlp.Pipeline;
 /// </remarks>
 public sealed partial class UtterancePipeline
 {
-    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
 
     // What the intent stage reports for a prompt that does not ask for an intent.
     private static readonly IntentResolution NoIntent = new(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0);
@@ -77,17 +77,25 @@ public sealed partial class UtterancePipeline
     public PipelineOptions Options => _options;
 
     /// <summary>Evaluates one utterance; see <see cref="Trace"/> for the variant that also returns the recognizer outputs.</summary>
-    public PipelineResult Evaluate(PcmClip clip, PromptSpec prompt, ConversationContext context)
+    /// <param name="clip">The recorded utterance.</param>
+    /// <param name="prompt">The prompt it answers.</param>
+    /// <param name="context">The conversation context.</param>
+    /// <param name="hostPhrases">Extra phrases for a constrained recognition's grammar (Z01), or null; see <see cref="Analyze"/>.</param>
+    public PipelineResult Evaluate(PcmClip clip, PromptSpec prompt, ConversationContext context, IReadOnlyList<string>? hostPhrases = null)
     {
-        return Trace(clip, prompt, context).Result;
+        return Trace(clip, prompt, context, hostPhrases).Result;
     }
 
     /// <summary>Evaluates one utterance and also returns the recognizer outputs, which is what a replay log needs.</summary>
+    /// <param name="clip">The recorded utterance.</param>
+    /// <param name="prompt">The prompt it answers.</param>
+    /// <param name="context">The conversation context.</param>
+    /// <param name="hostPhrases">Extra phrases for a constrained recognition's grammar (Z01), or null; see <see cref="Analyze"/>.</param>
     /// <exception cref="ArgumentException">The prompt names an answer set the bundle does not have, or the agent state belongs to another agent.</exception>
-    public PipelineTrace Trace(PcmClip clip, PromptSpec prompt, ConversationContext context)
+    public PipelineTrace Trace(PcmClip clip, PromptSpec prompt, ConversationContext context, IReadOnlyList<string>? hostPhrases = null)
     {
         ArgumentNullException.ThrowIfNull(context);
-        return CompleteTrace(Analyze(clip, prompt), context);
+        return CompleteTrace(Analyze(clip, prompt, hostPhrases), context);
     }
 
     /// <summary>
@@ -96,14 +104,23 @@ public sealed partial class UtterancePipeline
     /// (the noun the player named, say) to compute host slots and extra skills before phase 2 (<see cref="Complete(UtteranceAnalysis, ConversationContext)"/>).
     /// The recognizers run here, once; completing the analysis never runs them again.
     /// </summary>
+    /// <param name="clip">The recorded utterance.</param>
+    /// <param name="prompt">The prompt it answers.</param>
+    /// <param name="hostPhrases">
+    /// Host phrases (Z01): extra phrases that a constrained recognition adds to its answer set's grammar, for words the answer set cannot hold (the player's chosen name:
+    /// <c>me llamo Sam</c>, <c>soy Sam</c>). They are merged with the answer set's phrases before <see cref="GrammarBuilder.BuildList"/>, so they are normalized, de-duplicated and
+    /// sorted like the rest, and the same request gives the same grammar. They only widen what the recognizer may hear: the answer match, the stages and the verdict read the
+    /// recognized line as before. An open recognition (an open prompt, or the free second pass of M80) has no grammar and ignores them. Null or empty adds nothing.
+    /// </param>
     /// <exception cref="ArgumentException">The prompt names an answer set the bundle does not have.</exception>
-    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt)
+    /// <exception cref="ArgumentNullException">A host phrase is null.</exception>
+    public UtteranceAnalysis Analyze(PcmClip clip, PromptSpec prompt, IReadOnlyList<string>? hostPhrases = null)
     {
         ArgumentNullException.ThrowIfNull(clip);
         ArgumentNullException.ThrowIfNull(prompt);
 
         var answerSet = AnswerSetFor(prompt);
-        var request = BuildRequest(prompt, answerSet);
+        var request = BuildRequest(prompt, answerSet, hostPhrases);
         var (asr, posteriors) = Recognize(clip, request);
         var first = Read(clip, prompt, answerSet, asr, posteriors, null);
         var firstTaken = IsTaken(first.Verdict);
@@ -152,7 +169,8 @@ public sealed partial class UtterancePipeline
             _services.Versions,
             CanonicalAnswersOf(answerSet),
             content.Language.ErrorTags,
-            NearMissOf(normalized, match, answerSet, prompt)));
+            NearMissOf(normalized, match, answerSet, prompt),
+            content.Intents.CarriesNegation(intent)));
         var notes = AccentNotes.Merge(analysis.Notes, AccentNotes.FromAnswer(normalized, analysis, match, answerSet, content.Lexicon, language, Normalization));
         return new UtteranceAnalysis(clip.ClipHash, prompt, asr, posteriors, normalized, analysis, match, answerSet, verdict, notes, otherPass);
     }
@@ -301,11 +319,21 @@ public sealed partial class UtterancePipeline
             : throw new ArgumentException($"Prompt '{prompt.PromptId}' names unknown answer set '{prompt.AnswerSetId}'.", nameof(prompt));
     }
 
-    private RecognitionRequest BuildRequest(PromptSpec prompt, AnswerSet answerSet)
+    private RecognitionRequest BuildRequest(PromptSpec prompt, AnswerSet answerSet, IReadOnlyList<string>? hostPhrases)
     {
-        return prompt.Mode == RecognitionMode.Constrained
-            ? RecognitionRequest.Constrained(GrammarBuilder.BuildList(answerSet.GrammarPhrases(_services.Content.Language)), _options.MaxAlternatives)
-            : RecognitionRequest.Open(_options.MaxAlternatives);
+        if (prompt.Mode != RecognitionMode.Constrained)
+        {
+            return RecognitionRequest.Open(_options.MaxAlternatives);
+        }
+
+        // Z01: the host's phrases join the answer set's before the grammar is built, so they are normalized, de-duplicated and sorted with them.
+        var phrases = answerSet.GrammarPhrases(_services.Content.Language);
+        if (hostPhrases is { Count: > 0 })
+        {
+            phrases = [.. phrases, .. hostPhrases];
+        }
+
+        return RecognitionRequest.Constrained(GrammarBuilder.BuildList(phrases), _options.MaxAlternatives);
     }
 
     // A prompt that allows no intent (a quiz) only asks for an answer: the answer match is its resolution, so no intent grammar may claim the

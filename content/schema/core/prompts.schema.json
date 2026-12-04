@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "prompts/*.json",
-  "description": "The prompts (PromptSpec, PromptShorthand, CL03): what the game asks the learner to say, the answer set it is checked against, the intents it allows and the agent it belongs to. A prompts file is today's array of prompts, or an object { \"defaults\", \"prompts\" } whose defaults apply to the prompts of that file, or an overlay object { \"overlay\": true, \"prompts\" } that adds members (the text, in a course) to prompts another file defines (CL10, M108). Every .json file under prompts/ (any depth) is read and the prompts of all files form one list (prompts/prompts.json is the usual single file).",
+  "description": "The prompts (PromptSpec, PromptShorthand, CL03): what the game asks the learner to say, the answer set it is checked against, the intents it allows and the agent it belongs to. A prompts file is today's array of prompts, or an object { \"defaults\", \"prompts\" } whose defaults apply to the prompts of that file, or an overlay object { \"overlay\": true, \"prompts\" } that adds members (the text, in a course) to prompts another file defines (CL10, M112). Every .json file under prompts/ (any depth) is read and the prompts of all files form one list (prompts/prompts.json is the usual single file).",
   "oneOf": [
     {
       "type": "array",
@@ -43,7 +43,7 @@
         "prompts"
       ],
       "additionalProperties": false,
-      "description": "The overlay form (CL10, M108): a file that defines no prompt of its own and adds members, usually the text, to the prompt of the same promptId that another file defines, before that file's defaults apply (a game layer holds a prompt's structure, a course its text). It takes no defaults. The loader refuses a member given in both files, a prompt overlaid twice and an entry whose prompt no other file defines.",
+      "description": "The overlay form (CL10, M112): a file that defines no prompt of its own and adds members, usually the text, to the prompt of the same promptId that another file defines, before that file's defaults apply (a game layer holds a prompt's structure, a course its text). It takes no defaults. The loader refuses a member given in both files, a prompt overlaid twice and an entry whose prompt no other file defines.",
       "properties": {
         "overlay": {
           "enum": [

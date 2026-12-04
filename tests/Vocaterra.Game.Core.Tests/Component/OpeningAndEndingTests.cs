@@ -25,6 +25,7 @@ public sealed class OpeningAndEndingTests
     {
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.EndTalk();
         session.Step([]);
@@ -94,17 +95,17 @@ public sealed class OpeningAndEndingTests
     public void ADoStepOfTheLessonPutsItsShortLineInTheObjectiveAreaWhileItWaits()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        Stage.TeleportToNpc(session, "guide");
-        _ = session.OpenTalk("guide");
-        _ = LessonDriver.CompleteAll(session); // the introduction, then Luna's first class (L01), whose fruit step this is
-        session.EndTalk();
-        _ = session.OpenTalkForClass("guide");
-        while (session.Lessons.Current is { Id: not "u4-pick" })
+        Stage.CountBookBefore(session, "personas"); // Luna's classes have no do step since Z04: the walk to the stall of «Personas» is the one (the chain before it counted done, Z07)
+        session.Day = 6;
+        session.Sitting = 6;
+        Stage.TeleportToNpc(session, "villager");
+        _ = session.OpenTalkForClass("villager");
+        while (session.Lessons.Current is { Id: not "p2-walk" })
         {
             _ = LessonDriver.DoStep(session);
         }
 
-        Assert.Equal("Pick a fruit from a berry bush, then go back to Luna", Hud(session));
+        Assert.Equal("Walk to the stall and talk to the shopkeeper", Hud(session));
     }
 
     [Fact]
@@ -149,6 +150,7 @@ public sealed class OpeningAndEndingTests
 
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.Step([]);
 
@@ -173,6 +175,7 @@ public sealed class OpeningAndEndingTests
         var ending = new SessionEnding();
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.Step([]);
 

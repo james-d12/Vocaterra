@@ -8,7 +8,7 @@ using Vocaterra.Nlp.Response.Templates;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// The agent shorthand (M105): a way to write an agent file shorter that loads to exactly the objects the long form loads to. Today's long form stays valid.
+/// The agent shorthand (M109): a way to write an agent file shorter that loads to exactly the objects the long form loads to. Today's long form stays valid.
 /// <list type="bullet">
 /// <item>A transitions list (of a state, of <c>anyState</c>, of a module) may hold <c>{ "include": "&lt;moduleId&gt;", "with": { "name": "value" } }</c>
 /// where a transition may stand. It expands, in place and in order, to the transitions of the module <c>behaviours/&lt;moduleId&gt;.json</c> with every
@@ -18,7 +18,7 @@ namespace Vocaterra.Nlp.Content;
 /// transitions of every state but the listed ones.</item>
 /// <item>An action may be a string, a pool id: <c>"baker_thank"</c> is <c>{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }</c>.</item>
 /// <item>An object action may leave out <c>variantPoolId</c>: it is then the <c>dialogueIntent</c> when the dialogue has a pool of that id, and none when it has not;
-/// <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M106).</item>
+/// <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M110).</item>
 /// <item><c>variantPools</c> may be left out: the pools are the ones the actions name, each as large as the dialogue pool of its action, in ordinal order.</item>
 /// </list>
 /// Expansion is pure: the same text, modules and dialogue always give the same definition.

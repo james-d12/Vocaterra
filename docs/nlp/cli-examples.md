@@ -430,7 +430,7 @@ agent: ¡Adiós! Hasta luego.
 ```
 
 The core can also bind a name the learner says (the `[WORD:name]` token of the slot-grammar DSL: the slot is the name as written, in lower case, and the name needs
-no lexicon entry), but no intent of the game does. The tests keep that coverage on a bundle with one extra intent, built in the test (`TestSupport.NameBundle`
+no lexicon entry), and the game's `ask_name` does: `me llamo <name>` since M70, and `soy <name>` since M102 through the `[NAME]` token (a word with no reading or noun-only readings). The tests keep that coverage on a bundle with one extra intent, built in the test (`TestSupport.NameBundle`
 in the pipeline tests).
 
 ## Answers of a constrained prompt

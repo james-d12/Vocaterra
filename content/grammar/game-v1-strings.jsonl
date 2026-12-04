@@ -1,6 +1,7 @@
 {"id":"dialogue:answer_accepted.1","text":"¡Muy bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.2","text":"¡Bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.3","text":"¡Eso es!","kind":"npc"}
+{"id":"dialogue:baker_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:baker_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:baker_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:baker_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -17,7 +18,9 @@
 {"id":"dialogue:baker_hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:baker_help.1","text":"Puedes decir: «Quiero dos panes, por favor».","kind":"npc"}
 {"id":"dialogue:baker_helping.1","text":"Te ayudo.","kind":"npc"}
+{"id":"dialogue:baker_job.1","text":"Hago pan. Trabajo en la panadería.","kind":"npc"}
 {"id":"dialogue:baker_listen.1","text":"Escucha.","kind":"npc"}
+{"id":"dialogue:baker_name.1","text":"Me llamo Luz.","kind":"npc"}
 {"id":"dialogue:baker_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:baker_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
 {"id":"dialogue:baker_none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
@@ -25,27 +28,34 @@
 {"id":"dialogue:baker_offer_order.1","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
 {"id":"dialogue:baker_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:baker_order_yes.1","text":"¡Gracias! Hay árboles cerca del pueblo.","kind":"npc"}
+{"id":"dialogue:baker_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:baker_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:baker_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:baker_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:baker_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:baker_receive_help.1","text":"Puedes decir: «Aquí tienes cinco bloques de madera».","kind":"npc"}
+{"id":"dialogue:baker_refuse.1","text":"Vale. Si quieres pan, aquí estoy.","kind":"npc"}
+{"id":"dialogue:baker_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:baker_sell.1","text":"Aquí tienes el pan. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:baker_sell.2","text":"Toma tu pan. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:baker_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:baker_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:baker_teach_go.1","text":"¡Vamos!","kind":"npc"}
 {"id":"dialogue:baker_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:baker_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:baker_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:baker_understood.1","text":"Te entiendo. ¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:baker_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:baker_wait.1","text":"Primero, la lección. Luego, las monedas.","kind":"npc"}
 {"id":"dialogue:baker_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:baker_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:baker_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:baker_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
 {"id":"dialogue:baker_wont_sell.1","text":"Solo vendo pan.","kind":"npc"}
 {"id":"dialogue:baker_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:farewell_reply.1","text":"¡Adiós, amigo! Hasta luego.","kind":"npc"}
 {"id":"dialogue:farewell_reply.2","text":"Hasta luego. ¡Buen día!","kind":"npc"}
 {"id":"dialogue:farewell_reply.3","text":"¡Nos vemos, amigo!","kind":"npc"}
+{"id":"dialogue:farmer_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:farmer_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:farmer_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:farmer_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -66,12 +76,17 @@
 {"id":"dialogue:farmer_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:farmer_order_yes.1","text":"¡Gracias! El río está cerca.","kind":"npc"}
 {"id":"dialogue:farmer_pay.1","text":"Aquí se paga con monedas. Pero yo te compro fruta.","kind":"npc"}
+{"id":"dialogue:farmer_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:farmer_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:farmer_price.1","text":"Una manzana cuesta una moneda.","kind":"npc"}
 {"id":"dialogue:farmer_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:farmer_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:farmer_receive_help.1","text":"Puedes decir: «Aquí tienes el agua».","kind":"npc"}
+{"id":"dialogue:farmer_refuse.1","text":"Vale. Si quieres manzanas, aquí estoy.","kind":"npc"}
+{"id":"dialogue:farmer_refuse.2","text":"Bueno, está bien.","kind":"npc"}
 {"id":"dialogue:farmer_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
 {"id":"dialogue:farmer_sell.2","text":"Toma. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:farmer_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:farmer_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:farmer_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:farmer_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -79,8 +94,9 @@
 {"id":"dialogue:farmer_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:farmer_understood.1","text":"Te entiendo. ¿Quieres manzanas?","kind":"npc"}
 {"id":"dialogue:farmer_unit.1","text":"Una manzana, una moneda.","kind":"npc"}
+{"id":"dialogue:farmer_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:farmer_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:farmer_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:farmer_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:farmer_wont_buy.1","text":"No compro eso. Compro fruta del bosque.","kind":"npc"}
 {"id":"dialogue:farmer_wont_sell.1","text":"Solo vendo manzanas.","kind":"npc"}
 {"id":"dialogue:farmer_yes.1","text":"¡Sí!","kind":"npc"}
@@ -99,6 +115,7 @@
 {"id":"dialogue:feedback.recast.conj.person.2","text":"Mira, ¿{verb:conj(2,sg,pres)} {qty:words(item)} {item:plural-if(qty)}? Se dice «{verb:conj(1,sg,pres)} {qty:words(item)} {item:plural-if(qty)}».","kind":"template"}
 {"id":"dialogue:feedback.slow_repeat.1","text":"Di «ayuda» y te ayudo.","kind":"npc"}
 {"id":"dialogue:feedback.slow_repeat.2","text":"Si necesitas ayuda, di «ayuda».","kind":"npc"}
+{"id":"dialogue:fisher_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:fisher_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:fisher_bye.2","text":"Hasta luego.","kind":"npc"}
 {"id":"dialogue:fisher_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -108,6 +125,8 @@
 {"id":"dialogue:fisher_greet.1","text":"¿Qué buscas?","kind":"npc"}
 {"id":"dialogue:fisher_hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:fisher_help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
+{"id":"dialogue:fisher_job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
+{"id":"dialogue:fisher_name.1","text":"Me llamo Mar.","kind":"npc"}
 {"id":"dialogue:fisher_near.1","text":"No, está cerca.","kind":"npc"}
 {"id":"dialogue:fisher_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:fisher_offer_order.1","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
@@ -118,6 +137,9 @@
 {"id":"dialogue:fisher_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:fisher_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:fisher_receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
+{"id":"dialogue:fisher_refuse.1","text":"Vale. Aquí estoy.","kind":"npc"}
+{"id":"dialogue:fisher_refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:fisher_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:fisher_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:fisher_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:fisher_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -125,7 +147,7 @@
 {"id":"dialogue:fisher_understood.1","text":"Te entiendo. ¿Buscas un lugar?","kind":"npc"}
 {"id":"dialogue:fisher_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:fisher_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:fisher_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:fisher_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:fisher_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:guide.camp.inn.1","text":"¡Muy bien! Ahora ve a la posada.","kind":"npc"}
 {"id":"dialogue:guide.craft.lack.many.1","text":"Te faltan {lack}.","kind":"template"}
@@ -182,6 +204,10 @@
 {"id":"dialogue:guide.lesson.baker.tomorrow.1","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.twenty.1","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.you.1","text":"Compraste dos panes. ¡Muy bien!","kind":"npc"}
+{"id":"dialogue:guide.lesson.bye.1","text":"¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:guide.lesson.es_agua.1","text":"Es agua.","kind":"npc"}
+{"id":"dialogue:guide.lesson.es_fruta.1","text":"Es una fruta.","kind":"npc"}
+{"id":"dialogue:guide.lesson.es_madera.1","text":"Es madera.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apple.1","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apples.1","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.ate.1","text":"Ayer comí pan de Luz. ¡Me gustó mucho!","kind":"npc"}
@@ -199,26 +225,29 @@
 {"id":"dialogue:guide.lesson.farmer.went.1","text":"¿Fuiste al río?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.will_sell.1","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
+{"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.bought.1","text":"¿Qué compró Luz ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.buy.1","text":"¿Quieres comprar algo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.end.1","text":"¡Muy bien! Ya conoces el pueblo.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.going.1","text":"¿Adónde vas?","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.going.1","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.hungry.1","text":"Tengo hambre. ¿Tienes fruta?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.left.1","text":"En el pueblo, mira la torre. La panadería está a la izquierda.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.luz_will.1","text":"¿Qué hará Luz mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.more.1","text":"¿Algo más?","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.meet.1","text":"¡Hola! Me llamo Mar. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.order.1","text":"Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.plan.1","text":"¿Qué vas a hacer allí?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.right.1","text":"Y la herrería está a la derecha.","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.seek.1","text":"Mucho gusto. ¿Qué buscas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.sold.1","text":"¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.tomorrow.1","text":"¿Y tú? ¿Qué vas a hacer mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.well.1","text":"Sí, hay un pozo.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.went.1","text":"¿Fuiste a la panadería?","kind":"npc"}
 {"id":"dialogue:guide.lesson.guide.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
 {"id":"dialogue:guide.lesson.have.1","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
 {"id":"dialogue:guide.lesson.have_fruit.1","text":"¿Tienes una fruta?","kind":"npc"}
+{"id":"dialogue:guide.lesson.hay_agua.1","text":"No, no tengo agua. Hay agua en el pueblo.","kind":"npc"}
 {"id":"dialogue:guide.lesson.hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:guide.lesson.is_water.1","text":"¿Es agua?","kind":"npc"}
 {"id":"dialogue:guide.lesson.is_wood.1","text":"¿Es madera?","kind":"npc"}
@@ -231,20 +260,33 @@
 {"id":"dialogue:guide.lesson.it_is.7","text":"Esto es una piedra.","kind":"npc"}
 {"id":"dialogue:guide.lesson.look.1","text":"Mira.","kind":"npc"}
 {"id":"dialogue:guide.lesson.name.1","text":"Me llamo Luna.","kind":"npc"}
+{"id":"dialogue:guide.lesson.necesitas_madera.1","text":"¿Necesitas madera?","kind":"npc"}
 {"id":"dialogue:guide.lesson.need.1","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide.lesson.nice.1","text":"¡Mucho gusto!","kind":"npc"}
 {"id":"dialogue:guide.lesson.offer.1","text":"¿Quieres fruta?","kind":"npc"}
+{"id":"dialogue:guide.lesson.que_tienes.1","text":"¿Qué tienes?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.all.1","text":"¿Qué quieren ustedes?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.ate.1","text":"¿Qué comiste ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.ayer.1","text":"Ayer comí pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.big.1","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.bottle.1","text":"¿Tiene usted una botella?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.bread.1","text":"Sí, hay pan. Es pan de Luz.","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.buy.1","text":"¿Quieres comprar pan?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.gift.1","text":"No hay problema. Hoy el pan es para ti.","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.got.1","text":"Ahora tienes pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.had.1","text":"¿Bebiste agua ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.have.1","text":"Tengo agua y pan.","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.luz.1","text":"El pan es de Luz, de la panadería.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.market.1","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.more.1","text":"¿Algo más?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.name.1","text":"Me llamo Pablo. ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.need.1","text":"¿Qué necesita usted?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.nice.1","text":"Mucho gusto.","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.they.1","text":"Ellos quieren agua.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.tomorrow.1","text":"¿Qué vas a hacer mañana?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.water.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.went.1","text":"¿Fuiste al río ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.you.1","text":"Ayer fuiste al río.","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.ate.1","text":"¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?","kind":"npc"}
@@ -253,7 +295,11 @@
 {"id":"dialogue:guide.lesson.smith.must.1","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.wood.1","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás?","kind":"npc"}
 {"id":"dialogue:guide.lesson.take.1","text":"Toma una fruta.","kind":"npc"}
-{"id":"dialogue:guide.lesson.task.1","text":"Necesitas madera y frutas.","kind":"npc"}
+{"id":"dialogue:guide.lesson.task.1","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"dialogue:guide.lesson.tengo_madera.1","text":"Tengo madera.","kind":"npc"}
+{"id":"dialogue:guide.lesson.tienes_agua.1","text":"¿Tienes agua?","kind":"npc"}
+{"id":"dialogue:guide.lesson.tienes_madera.1","text":"¿Tienes madera?","kind":"npc"}
+{"id":"dialogue:guide.lesson.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.ate.1","text":"Por la tarde, Luz y Mar comieron pan en la plaza.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.axe.1","text":"Domingo te quiere hacer un hacha.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.be.1","text":"Tú y yo somos amigos.","kind":"npc"}
@@ -261,6 +307,7 @@
 {"id":"dialogue:guide.lesson.villager.eat.1","text":"Ellos van a comer pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.go.1","text":"Vamos a la tienda.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.goes.1","text":"Hoy vas a la tienda.","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.going_bakery.1","text":"¡Hola! ¿Adónde vas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.house.1","text":"Domingo vive en una casa cerca de la herrería.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.luna.1","text":"¿Qué quiere Luna?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.luz.1","text":"¿Qué hizo Luz ayer?","kind":"npc"}
@@ -280,14 +327,16 @@
 {"id":"dialogue:guide.lesson.villager.they.1","text":"Ellos tienen pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.want.1","text":"¿Qué quieres?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.we.1","text":"¿Qué necesitamos?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.went_bakery.1","text":"¡Hola! ¿Fuiste a la panadería?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.where.1","text":"Ella está en el campamento.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.where_went.1","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.who.1","text":"¿Quién es Domingo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.will_make.1","text":"¿Qué va a hacer Domingo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.works.1","text":"¿Dónde trabaja Domingo?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.your_name.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.want.1","text":"¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:guide.lesson.want_wood.1","text":"¿Quieres madera?","kind":"npc"}
 {"id":"dialogue:guide.lesson.welcome.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:guide.lesson.your_name.1","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.name.correct.1","text":"¡Eso es! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.correct.2","text":"¡Muy bien! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.none.1","text":"Mira una cosa y dime qué es.","kind":"npc"}
@@ -325,19 +374,21 @@
 {"id":"dialogue:guide_find.3","text":"Un minuto, busco.","kind":"npc"}
 {"id":"dialogue:guide_gift_used.1","text":"Hoy ya no tengo agua.","kind":"npc"}
 {"id":"dialogue:guide_greet.1","text":"¡Hola! Soy la guía.","kind":"npc"}
-{"id":"dialogue:guide_greet.2","text":"¡Hola, amigo! ¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:guide_greet.3","text":"Buenos días. ¿En qué te ayudo?","kind":"npc"}
-{"id":"dialogue:guide_greet_again.1","text":"Hola otra vez. ¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:guide_greet.2","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:guide_greet.3","text":"Hola. ¿Quieres agua?","kind":"npc"}
+{"id":"dialogue:guide_greet_again.1","text":"Hola otra vez. ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:guide_greet_again.2","text":"¡Hola! ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:guide_help.1","text":"¡Claro, te ayudo!","kind":"npc"}
 {"id":"dialogue:guide_help.2","text":"Sí, te ayudo.","kind":"npc"}
 {"id":"dialogue:guide_help.3","text":"Con gusto, te ayudo.","kind":"npc"}
+{"id":"dialogue:guide_job.1","text":"Soy la guía. Te ayudo.","kind":"npc"}
 {"id":"dialogue:guide_look.1","text":"Miro bien.","kind":"npc"}
 {"id":"dialogue:guide_look.2","text":"A ver qué es.","kind":"npc"}
 {"id":"dialogue:guide_look.3","text":"¡Mira, mira!","kind":"npc"}
 {"id":"dialogue:guide_name.1","text":"A ver si es eso.","kind":"npc"}
 {"id":"dialogue:guide_name.2","text":"Mira bien.","kind":"npc"}
 {"id":"dialogue:guide_name.3","text":"Vamos a ver.","kind":"npc"}
+{"id":"dialogue:guide_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:guide_offer.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide_offer_help.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
 {"id":"dialogue:guide_offer_no.1","text":"Está bien.","kind":"npc"}
@@ -348,6 +399,8 @@
 {"id":"dialogue:guide_point.2","text":"Un minuto, miro.","kind":"npc"}
 {"id":"dialogue:guide_point.3","text":"¡Claro! Miro.","kind":"npc"}
 {"id":"dialogue:guide_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:guide_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide_refuse.2","text":"Está bien. Aquí estoy.","kind":"npc"}
 {"id":"dialogue:guide_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:guide_slower.2","text":"¡Claro! Te lo digo más despacio.","kind":"npc"}
 {"id":"dialogue:guide_sun.1","text":"Hoy hace sol.","kind":"npc"}
@@ -356,8 +409,9 @@
 {"id":"dialogue:guide_thank.3","text":"¡De nada, amigo!","kind":"npc"}
 {"id":"dialogue:guide_understood.1","text":"Te entiendo. ¿Qué quieres aprender?","kind":"npc"}
 {"id":"dialogue:guide_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:guide_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:guide_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:guide_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:innkeeper_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:innkeeper_bye.1","text":"¡Hasta luego!","kind":"npc"}
 {"id":"dialogue:innkeeper_bye.2","text":"¡Nos vemos!","kind":"npc"}
 {"id":"dialogue:innkeeper_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -366,24 +420,37 @@
 {"id":"dialogue:innkeeper_give.1","text":"Está bien. La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_help.1","text":"Puedes decir: «Quiero una habitación, por favor».","kind":"npc"}
 {"id":"dialogue:innkeeper_help_given.1","text":"Puedes decir: «Buenas noches» o «Gracias».","kind":"npc"}
+{"id":"dialogue:innkeeper_job.1","text":"Trabajo en la posada.","kind":"npc"}
+{"id":"dialogue:innkeeper_meet.1","text":"¡Hola! Soy Rosa. ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:innkeeper_meet_go.1","text":"Bien. ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_meet_help.1","text":"Yo me llamo Rosa. ¿Y tú?","kind":"npc"}
+{"id":"dialogue:innkeeper_met.1","text":"¡Mucho gusto! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_name.1","text":"Me llamo Rosa.","kind":"npc"}
 {"id":"dialogue:innkeeper_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:innkeeper_night.1","text":"Buenas noches. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_night.2","text":"¡Buenas noches!","kind":"npc"}
 {"id":"dialogue:innkeeper_no.1","text":"Está bien. La habitación es gratis.","kind":"npc"}
 {"id":"dialogue:innkeeper_no.2","text":"Bueno. La habitación es gratis.","kind":"npc"}
 {"id":"dialogue:innkeeper_offer.1","text":"¡Hola! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:innkeeper_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:innkeeper_refuse.1","text":"Vale. Si quieres una habitación, aquí estoy.","kind":"npc"}
+{"id":"dialogue:innkeeper_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.1","text":"¡Claro! La habitación es gratis. Tu cama está allí.","kind":"npc"}
 {"id":"dialogue:innkeeper_room.2","text":"¡Muy bien! La habitación es gratis. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:innkeeper_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:innkeeper_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:innkeeper_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:innkeeper_understood.1","text":"Te entiendo. La habitación es gratis.","kind":"npc"}
+{"id":"dialogue:innkeeper_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:innkeeper_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:innkeeper_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:innkeeper_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:innkeeper_yes.1","text":"¡Sí!","kind":"npc"}
 {"id":"dialogue:not_understood.1","text":"No te entendí. ¿Me lo dices otra vez?","kind":"npc"}
 {"id":"dialogue:not_understood.2","text":"Perdón, ¿qué dices?","kind":"npc"}
+{"id":"dialogue:shop_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:shop_buy.1","text":"¡Gracias! Aquí tienes.","kind":"npc"}
 {"id":"dialogue:shop_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:shop_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -403,25 +470,34 @@
 {"id":"dialogue:shop_hay.1","text":"Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
 {"id":"dialogue:shop_help_ask.1","text":"Puedes decir: «Quiero agua, por favor».","kind":"npc"}
 {"id":"dialogue:shop_help_offer.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
+{"id":"dialogue:shop_job.1","text":"Vendo cosas en la tienda.","kind":"npc"}
+{"id":"dialogue:shop_name.1","text":"Me llamo Pablo.","kind":"npc"}
 {"id":"dialogue:shop_need.1","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:shop_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:shop_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
 {"id":"dialogue:shop_none_asked.1","text":"¿Cuánto quieres?","kind":"npc"}
 {"id":"dialogue:shop_none_offered.1","text":"¿Cuántos panes me vendes?","kind":"npc"}
 {"id":"dialogue:shop_offer.1","text":"¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:shop_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:shop_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:shop_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:shop_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:shop_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:shop_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:shop_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:shop_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:shop_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:shop_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:shop_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:shop_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:shop_understood.1","text":"Te entiendo. ¿Quieres comprar algo?","kind":"npc"}
+{"id":"dialogue:shop_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:shop_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:shop_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:shop_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:shop_wont_buy.1","text":"No, gracias. Solo compro pan.","kind":"npc"}
 {"id":"dialogue:shop_wont_sell.1","text":"No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
 {"id":"dialogue:shop_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:smith_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:smith_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
 {"id":"dialogue:smith_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:smith_bye.2","text":"Hasta luego.","kind":"npc"}
@@ -442,19 +518,26 @@
 {"id":"dialogue:smith_offer.1","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
 {"id":"dialogue:smith_ok.1","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:smith_order_yes.1","text":"¡Muy bien! Te hago un hacha.","kind":"npc"}
+{"id":"dialogue:smith_point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:smith_point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:smith_rain.1","text":"Hoy llueve.","kind":"npc"}
 {"id":"dialogue:smith_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
 {"id":"dialogue:smith_receive_help.1","text":"Puedes decir: «Aquí tienes la madera y las monedas».","kind":"npc"}
+{"id":"dialogue:smith_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:smith_refuse.2","text":"Está bien.","kind":"npc"}
 {"id":"dialogue:smith_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:smith_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:smith_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:smith_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:smith_thank.2","text":"¡Con gusto!","kind":"npc"}
 {"id":"dialogue:smith_true.1","text":"Sí, es verdad.","kind":"npc"}
 {"id":"dialogue:smith_understood.1","text":"Te entiendo. Yo hago hachas.","kind":"npc"}
+{"id":"dialogue:smith_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
 {"id":"dialogue:smith_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:smith_well.1","text":"Bien, gracias.","kind":"npc"}
+{"id":"dialogue:smith_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:smith_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
 {"id":"dialogue:smith_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:villager_again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:villager_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
 {"id":"dialogue:villager_bye.2","text":"Hasta luego.","kind":"npc"}
 {"id":"dialogue:villager_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
@@ -465,6 +548,7 @@
 {"id":"dialogue:villager_greet.1","text":"¡Hola! ¿Qué buscas?","kind":"npc"}
 {"id":"dialogue:villager_hello.1","text":"Hola.","kind":"npc"}
 {"id":"dialogue:villager_help.1","text":"Puedes preguntar: «¿Dónde está el río?».","kind":"npc"}
+{"id":"dialogue:villager_job.1","text":"Soy el alcalde. Trabajo en el pueblo.","kind":"npc"}
 {"id":"dialogue:villager_land_cant_pay.1","text":"Necesitas diez monedas. Vende madera a Luz.","kind":"npc"}
 {"id":"dialogue:villager_land_help_sell.1","text":"Puedes decir: «Quiero un terreno, por favor».","kind":"npc"}
 {"id":"dialogue:villager_land_help_stake.1","text":"Puedes decir: «Sí, por favor».","kind":"npc"}
@@ -481,10 +565,14 @@
 {"id":"dialogue:villager_land_stake_given.1","text":"¡Muy bien! Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
 {"id":"dialogue:villager_land_stake_given.2","text":"¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.","kind":"npc"}
 {"id":"dialogue:villager_land_stake_offer.1","text":"Hola. ¿Quieres un terreno? Necesitas una estaca.","kind":"npc"}
+{"id":"dialogue:villager_name.1","text":"Me llamo Tomás.","kind":"npc"}
 {"id":"dialogue:villager_nice.1","text":"¡Qué bien!","kind":"npc"}
 {"id":"dialogue:villager_point.1","text":"Mira, está allí.","kind":"npc"}
 {"id":"dialogue:villager_point.2","text":"Está allí, mira.","kind":"npc"}
 {"id":"dialogue:villager_rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:villager_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:villager_refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:villager_slower.1","text":"Claro. Más despacio.","kind":"npc"}
 {"id":"dialogue:villager_sun.1","text":"Hoy hace sol.","kind":"npc"}
 {"id":"dialogue:villager_thank.1","text":"De nada.","kind":"npc"}
 {"id":"dialogue:villager_thank.2","text":"¡Con gusto!","kind":"npc"}
@@ -510,6 +598,7 @@
 {"id":"prompts:guide-open","text":"¡Hola! Soy la guía. ¿En qué te ayudo?","kind":"npc"}
 {"id":"prompts:guide-review","text":"¿Qué es esto?","kind":"npc"}
 {"id":"prompts:inn-given","text":"Buenas noches.","kind":"npc"}
+{"id":"prompts:inn-meet","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"prompts:inn-offer","text":"¿Quieres una habitación?","kind":"npc"}
 {"id":"prompts:lesson-apple","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"prompts:lesson-ate","text":"¿Qué comiste ayer?","kind":"npc"}
@@ -517,6 +606,7 @@
 {"id":"prompts:lesson-big","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
 {"id":"prompts:lesson-bottle","text":"¿Tiene usted una botella?","kind":"npc"}
 {"id":"prompts:lesson-bought","text":"¿Qué compraste?","kind":"npc"}
+{"id":"prompts:lesson-bye","text":"¡Hasta luego!","kind":"npc"}
 {"id":"prompts:lesson-cheaper","text":"Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?","kind":"npc"}
 {"id":"prompts:lesson-coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
 {"id":"prompts:lesson-dear","text":"¿Es caro o es barato?","kind":"npc"}
@@ -539,17 +629,20 @@
 {"id":"prompts:lesson-mar-fished","text":"¿Y qué hizo Mar?","kind":"npc"}
 {"id":"prompts:lesson-market","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
 {"id":"prompts:lesson-must-go","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
+{"id":"prompts:lesson-my-name","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"prompts:lesson-name","text":"Me llamo Luna.","kind":"npc"}
+{"id":"prompts:lesson-name-it","text":"¿Qué es esto?","kind":"npc"}
 {"id":"prompts:lesson-need","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"prompts:lesson-offer","text":"¿Quieres fruta?","kind":"npc"}
 {"id":"prompts:lesson-place","text":"¿Algo más?","kind":"npc"}
 {"id":"prompts:lesson-plan","text":"¿Qué vas a comer mañana?","kind":"npc"}
 {"id":"prompts:lesson-plan-there","text":"¿Qué vas a hacer allí?","kind":"npc"}
 {"id":"prompts:lesson-plan-we","text":"¿Qué vamos a comer?","kind":"npc"}
+{"id":"prompts:lesson-price","text":"Tengo agua y pan.","kind":"npc"}
 {"id":"prompts:lesson-sell","text":"Necesito madera para el horno. ¿Qué quieres hacer?","kind":"npc"}
 {"id":"prompts:lesson-she","text":"¿Qué quiere Luna?","kind":"npc"}
 {"id":"prompts:lesson-sign","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
-{"id":"prompts:lesson-task","text":"Necesitas madera y frutas.","kind":"npc"}
+{"id":"prompts:lesson-task","text":"Necesitas madera, frutas y agua.","kind":"npc"}
 {"id":"prompts:lesson-thanks","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
 {"id":"prompts:lesson-they-ate","text":"¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?","kind":"npc"}
 {"id":"prompts:lesson-tomorrow","text":"¿Qué vas a hacer mañana?","kind":"npc"}
@@ -561,6 +654,7 @@
 {"id":"prompts:lesson-water-went","text":"¿Fuiste al río?","kind":"npc"}
 {"id":"prompts:lesson-we","text":"¿Qué necesitamos?","kind":"npc"}
 {"id":"prompts:lesson-we-went","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}
+{"id":"prompts:lesson-wellbeing","text":"¿Qué tal?","kind":"npc"}
 {"id":"prompts:lesson-went","text":"¿Fuiste al río ayer?","kind":"npc"}
 {"id":"prompts:lesson-went-there","text":"¿Fuiste a la panadería?","kind":"npc"}
 {"id":"prompts:lesson-what","text":"Mira.","kind":"npc"}
@@ -628,6 +722,86 @@
 {"id":"answer-sets/baker-proc:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/baker-proc:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/baker-proc:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name","text":"me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias1","text":"yo me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias2","text":"soy","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias3","text":"hola me llamo","kind":"learner"}
+{"id":"answer-sets/inn-meet:my-name.alias4","text":"hola soy","kind":"learner"}
+{"id":"answer-sets/inn-meet:room","text":"quiero una habitación por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias1","text":"una habitación por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias2","text":"quiero una habitación","kind":"learner"}
+{"id":"answer-sets/inn-meet:room.alias3","text":"hay una habitación","kind":"learner"}
+{"id":"answer-sets/inn-meet:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/inn-meet:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/inn-meet:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello","text":"hola","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias1","text":"hola rosa","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias2","text":"buenos días","kind":"learner"}
+{"id":"answer-sets/inn-meet:hello.alias3","text":"buenas tardes","kind":"learner"}
+{"id":"answer-sets/inn-meet:thanks","text":"gracias","kind":"learner"}
+{"id":"answer-sets/inn-meet:thanks.alias1","text":"muchas gracias","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye","text":"adiós","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias1","text":"hasta luego","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias2","text":"nos vemos","kind":"learner"}
+{"id":"answer-sets/inn-meet:bye.alias3","text":"hasta mañana","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing","text":"qué tal","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias1","text":"cómo estás","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
+{"id":"answer-sets/inn-meet:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/inn-meet:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/inn-meet:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/inn-meet:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/inn-meet:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/inn-meet:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/inn-meet:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/inn-meet:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple","text":"la manzana es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias1","text":"es roja","kind":"learner"}
 {"id":"answer-sets/lesson-apple:apple.alias2","text":"sí es roja","kind":"learner"}
@@ -719,6 +893,33 @@
 {"id":"answer-sets/lesson-bought:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-bought:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-bought:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye","text":"adiós","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias1","text":"hasta luego","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias2","text":"hasta mañana","kind":"learner"}
+{"id":"answer-sets/lesson-bye:bye.alias3","text":"nos vemos","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-bye:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-bye:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-bye:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-bye:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper","text":"la manzana es más barata que el pan","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper.alias1","text":"la manzana es más barata","kind":"learner"}
 {"id":"answer-sets/lesson-cheaper:cheaper.alias2","text":"es más barata que el pan","kind":"learner"}
@@ -800,6 +1001,8 @@
 {"id":"answer-sets/lesson-greet:hello.alias3","text":"buenas tardes","kind":"learner"}
 {"id":"answer-sets/lesson-greet:hello.alias4","text":"buenas noches","kind":"learner"}
 {"id":"answer-sets/lesson-greet:hello.alias5","text":"hola luna","kind":"learner"}
+{"id":"answer-sets/lesson-greet:hello.alias6","text":"mucho gusto","kind":"learner"}
+{"id":"answer-sets/lesson-greet:hello.alias7","text":"mucho gusto pablo","kind":"learner"}
 {"id":"answer-sets/lesson-greet:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-greet:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-greet:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -847,6 +1050,21 @@
 {"id":"answer-sets/lesson-have:have.alias6","text":"sí tengo una","kind":"learner"}
 {"id":"answer-sets/lesson-have:have.alias7","text":"sí tengo","kind":"learner"}
 {"id":"answer-sets/lesson-have:have.alias8","text":"tengo","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood","text":"sí tengo madera","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood.alias1","text":"tengo madera","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood.alias2","text":"sí yo tengo madera","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood.alias3","text":"yo tengo madera","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood.alias4","text":"tengo madera y fruta","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-wood.alias5","text":"yo tengo madera y fruta","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not","text":"no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not.alias1","text":"no no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not.alias2","text":"no tengo madera","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not.alias3","text":"tengo madera y fruta pero no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not.alias4","text":"tengo madera pero no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:have-not.alias5","text":"yo no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:you-have","text":"tienes agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:you-have.alias1","text":"tú tienes agua","kind":"learner"}
+{"id":"answer-sets/lesson-have:you-have.alias2","text":"tienes madera","kind":"learner"}
 {"id":"answer-sets/lesson-have:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-have:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-have:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -1066,6 +1284,66 @@
 {"id":"answer-sets/lesson-must-go:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-must-go:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-must-go:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name","text":"me llamo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias1","text":"yo me llamo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:my-name.alias2","text":"soy","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello","text":"hola","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello.alias1","text":"hola luna","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:hello.alias2","text":"buenos días","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-my-name:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name","text":"es madera","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias1","text":"esto es madera","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias2","text":"es agua","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias3","text":"esto es agua","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias4","text":"es una fruta","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias5","text":"esto es una fruta","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias6","text":"es fruta","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:name.alias7","text":"esto es fruta","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-name-it:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need","text":"necesito agua","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias1","text":"necesito agua por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias2","text":"yo necesito agua","kind":"learner"}
@@ -1073,6 +1351,11 @@
 {"id":"answer-sets/lesson-need:need.alias4","text":"quiero agua por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias5","text":"necesito madera","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias6","text":"necesito un poco de agua","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias7","text":"necesito agua pero no tengo agua","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias8","text":"necesito agua pero no tengo","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias9","text":"necesito pan","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias10","text":"necesito pan por favor","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias11","text":"yo necesito pan","kind":"learner"}
 {"id":"answer-sets/lesson-need:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -1167,6 +1450,34 @@
 {"id":"answer-sets/lesson-plan-we:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-plan-we:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-plan-we:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-price:price","text":"cuánto cuesta","kind":"learner"}
+{"id":"answer-sets/lesson-price:price.alias1","text":"cuánto cuesta el pan","kind":"learner"}
+{"id":"answer-sets/lesson-price:price.alias2","text":"cuánto es","kind":"learner"}
+{"id":"answer-sets/lesson-price:price.alias3","text":"cuánto cuesta el pan por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:price.alias4","text":"cuánto cuestan los panes","kind":"learner"}
+{"id":"answer-sets/lesson-price:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-price:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-price:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-price:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-price:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-price:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-price:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-price:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-price:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-price:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-price:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-price:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-price:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-sell:sell","text":"quiero vender madera","kind":"learner"}
 {"id":"answer-sets/lesson-sell:sell.alias1","text":"yo quiero vender madera","kind":"learner"}
 {"id":"answer-sets/lesson-sell:sell.alias2","text":"quiero vender la madera","kind":"learner"}
@@ -1315,6 +1626,14 @@
 {"id":"answer-sets/lesson-want:want.alias3","text":"yo quiero madera","kind":"learner"}
 {"id":"answer-sets/lesson-want:want.alias4","text":"quiero agua","kind":"learner"}
 {"id":"answer-sets/lesson-want:want.alias5","text":"quiero fruta","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias6","text":"sí quiero agua","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias7","text":"sí quiero madera","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias8","text":"sí quiero madera por favor","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias9","text":"quiero agua por favor","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias10","text":"quiero fruta por favor","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias11","text":"quiero comprar pan","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias12","text":"quiero comprar pan pero no tengo monedas","kind":"learner"}
+{"id":"answer-sets/lesson-want:want.alias13","text":"yo quiero comprar pan pero no tengo monedas","kind":"learner"}
 {"id":"answer-sets/lesson-want:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-want:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-want:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -1406,6 +1725,40 @@
 {"id":"answer-sets/lesson-we-went:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-we-went:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-we-went:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well","text":"bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias1","text":"muy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias2","text":"muy bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias3","text":"bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias4","text":"estoy bien","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias5","text":"estoy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:well.alias6","text":"estoy muy bien gracias","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how","text":"qué tal","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias1","text":"cómo estás","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias2","text":"y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias3","text":"bien gracias y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-went:went","text":"ayer fui al río","kind":"learner"}
 {"id":"answer-sets/lesson-went:went.alias1","text":"fui al río","kind":"learner"}
 {"id":"answer-sets/lesson-went:went.alias2","text":"sí, fui al río","kind":"learner"}
@@ -1834,6 +2187,43 @@
 {"id":"answer-sets/people-farmer:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/people-farmer:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/people-farmer:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/people-farmer:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/people-farmer:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/people-farmer:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/people-farmer:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/people-smith:name","text":"cómo te llamas","kind":"learner"}
 {"id":"answer-sets/people-smith:name.alias1","text":"cómo te llamas tú","kind":"learner"}
 {"id":"answer-sets/people-smith:name.alias2","text":"cómo se llama usted","kind":"learner"}
@@ -1927,6 +2317,43 @@
 {"id":"answer-sets/people-smith:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/people-smith:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/people-smith:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/people-smith:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/people-smith:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/people-smith:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/places-basic:tree","text":"árbol","kind":"learner"}
 {"id":"answer-sets/places-basic:tree.alias1","text":"el árbol","kind":"learner"}
 {"id":"answer-sets/places-basic:tree.alias2","text":"un árbol","kind":"learner"}
@@ -2051,6 +2478,39 @@
 {"id":"answer-sets/places-village:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/places-village:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/places-village:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/places-village:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/places-village:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/places-village:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/places-village:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/places-village:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/places-village:necesito-monedas-pero-no-tengo","text":"necesito monedas pero no tengo","kind":"learner"}
+{"id":"answer-sets/places-village:necesito-monedas-pero-no-tengo.alias1","text":"yo necesito monedas pero no tengo","kind":"learner"}
+{"id":"answer-sets/places-village:necesito-monedas-pero-no-tengo.alias2","text":"necesito dinero pero no tengo","kind":"learner"}
+{"id":"answer-sets/places-village:si-quiero-comprar-pan","text":"sí quiero comprar pan","kind":"learner"}
+{"id":"answer-sets/places-village:si-quiero-comprar-pan.alias1","text":"quiero comprar pan","kind":"learner"}
+{"id":"answer-sets/places-village:si-quiero-comprar-pan.alias2","text":"yo quiero comprar pan","kind":"learner"}
+{"id":"answer-sets/places-village:voy-a-la-panaderia-del-pueblo","text":"voy a la panadería del pueblo","kind":"learner"}
+{"id":"answer-sets/places-village:voy-a-la-panaderia-del-pueblo.alias1","text":"yo voy a la panadería del pueblo","kind":"learner"}
+{"id":"answer-sets/places-village:voy-a-la-panaderia-del-pueblo.alias2","text":"voy al pueblo","kind":"learner"}
 {"id":"answer-sets/supplies:water","text":"quiero agua por favor","kind":"learner"}
 {"id":"answer-sets/supplies:water.alias1","text":"un agua por favor","kind":"learner"}
 {"id":"answer-sets/supplies:water.alias2","text":"quiero un agua","kind":"learner"}
@@ -2073,6 +2533,9 @@
 {"id":"answer-sets/supplies:bread.alias8","text":"me da pan por favor","kind":"learner"}
 {"id":"answer-sets/supplies:bread.alias9","text":"me das pan","kind":"learner"}
 {"id":"answer-sets/supplies:bread.alias10","text":"me das pan por favor","kind":"learner"}
+{"id":"answer-sets/supplies:bread.alias11","text":"quiero comprar pan","kind":"learner"}
+{"id":"answer-sets/supplies:bread.alias12","text":"quiero comprar pan pero no tengo monedas","kind":"learner"}
+{"id":"answer-sets/supplies:bread.alias13","text":"yo quiero comprar pan pero no tengo monedas","kind":"learner"}
 {"id":"answer-sets/supplies:fruit","text":"quiero fruta por favor","kind":"learner"}
 {"id":"answer-sets/supplies:fruit.alias1","text":"una fruta por favor","kind":"learner"}
 {"id":"answer-sets/supplies:fruit.alias2","text":"quiero una fruta","kind":"learner"}
@@ -2269,6 +2732,53 @@
 {"id":"answer-sets/supplies:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/supplies:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/supplies:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/supplies:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/supplies:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/supplies:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/supplies:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/supplies:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/supplies:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/supplies:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/supplies:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/supplies:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/supplies:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/supplies:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread","text":"quiero dos panes por favor","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread.alias1","text":"quiero dos panes","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:bread.alias2","text":"dos panes por favor","kind":"learner"}
@@ -2361,6 +2871,53 @@
 {"id":"answer-sets/supplies-bakery:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/supplies-bakery:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/supplies-bakery:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"answer-sets/yes-no:yes","text":"sí por favor","kind":"learner"}
 {"id":"answer-sets/yes-no:yes.alias1","text":"sí","kind":"learner"}
 {"id":"answer-sets/yes-no:yes.alias2","text":"si","kind":"learner"}
@@ -2397,6 +2954,53 @@
 {"id":"answer-sets/yes-no:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
 {"id":"answer-sets/yes-no:wellbeing.alias3","text":"hola, ¿qué tal?","kind":"learner"}
 {"id":"answer-sets/yes-no:wellbeing.alias4","text":"hola, ¿cómo estás?","kind":"learner"}
+{"id":"answer-sets/yes-no:name","text":"cómo te llamas","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias1","text":"cómo te llamas tú","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias2","text":"cómo se llama usted","kind":"learner"}
+{"id":"answer-sets/yes-no:name.alias3","text":"cómo tú te llamas","kind":"learner"}
+{"id":"answer-sets/yes-no:job","text":"qué haces","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias1","text":"qué haces tú","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias2","text":"qué hace usted","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias3","text":"qué tú haces","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias4","text":"en qué trabajas","kind":"learner"}
+{"id":"answer-sets/yes-no:job.alias5","text":"dónde trabajas","kind":"learner"}
+{"id":"answer-sets/yes-no:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/yes-no:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/yes-no:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery","text":"dónde está la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias1","text":"dónde está la panadería por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias2","text":"dónde queda la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-bakery.alias3","text":"busco la panadería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy","text":"dónde está la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias1","text":"dónde está la herrería por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias2","text":"dónde queda la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-smithy.alias3","text":"busco la herrería","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well","text":"dónde está el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias1","text":"dónde está el pozo por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias2","text":"dónde queda el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias3","text":"busco el pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias4","text":"hay un pozo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias5","text":"hay un pozo en el pueblo","kind":"learner"}
+{"id":"answer-sets/yes-no:where-well.alias6","text":"hay un pozo aquí","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop","text":"dónde está la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias1","text":"dónde está la tienda por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias2","text":"dónde queda la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-shop.alias3","text":"busco la tienda","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river","text":"dónde está el río","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias1","text":"dónde está el río por favor","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias2","text":"dónde queda el río","kind":"learner"}
+{"id":"answer-sets/yes-no:where-river.alias3","text":"busco el río","kind":"learner"}
 {"id":"intents:ask_activity.ex0","text":"qué haces","kind":"learner","errors":[]}
 {"id":"intents:ask_activity.ex1","text":"qué haces tú","kind":"learner","errors":[]}
 {"id":"intents:ask_activity.ex2","text":"qué hace usted","kind":"learner","errors":[]}
@@ -2487,7 +3091,11 @@
 {"id":"intents:ask_name.ex5","text":"cómo se llama él","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex6","text":"me llamo domingo","kind":"learner","errors":[]}
 {"id":"intents:ask_name.ex7","text":"me llamo luz","kind":"learner","errors":[]}
-{"id":"intents:ask_name.ex8","text":"cómo se llama ella","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex8","text":"soy luz","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex9","text":"yo soy domingo","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex10","text":"yo me llamo luz","kind":"learner","errors":[]}
+{"id":"intents:ask_name.ex11","text":"yo me llama luz","kind":"learner","errors":["conj.person"]}
+{"id":"intents:ask_name.ex12","text":"cómo se llama ella","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex0","text":"puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex1","text":"yo puedo pagar con fruta","kind":"learner","errors":[]}
 {"id":"intents:ask_pay.ex2","text":"se puede pagar con fruta","kind":"learner","errors":[]}
@@ -2542,6 +3150,9 @@
 {"id":"intents:ask_wellbeing.ex9","text":"bien, ¿y tú?","kind":"learner","errors":[]}
 {"id":"intents:ask_wellbeing.ex10","text":"muy bien, gracias, ¿y usted?","kind":"learner","errors":[]}
 {"id":"intents:ask_wellbeing.ex11","text":"cómo estás usted","kind":"learner","errors":["conj.person"]}
+{"id":"intents:ask_wellbeing.ex12","text":"y tú","kind":"learner","errors":[]}
+{"id":"intents:ask_wellbeing.ex13","text":"¿y tú?","kind":"learner","errors":[]}
+{"id":"intents:ask_wellbeing.ex14","text":"y usted","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex0","text":"qué es esto","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex1","text":"qué es eso","kind":"learner","errors":[]}
 {"id":"intents:ask_what.ex2","text":"cómo se llama esto","kind":"learner","errors":[]}
@@ -2614,6 +3225,12 @@
 {"id":"intents:greet.ex5","text":"hola, Luna","kind":"learner","errors":[]}
 {"id":"intents:greet.ex6","text":"buenos día","kind":"learner","errors":["noun.number"]}
 {"id":"intents:greet.ex7","text":"hola amigo","kind":"learner","errors":[]}
+{"id":"intents:greet.ex8","text":"mucho gusto","kind":"learner","errors":[]}
+{"id":"intents:greet.ex9","text":"encantado","kind":"learner","errors":[]}
+{"id":"intents:greet.ex10","text":"encantada","kind":"learner","errors":[]}
+{"id":"intents:greet.ex11","text":"mucho gusto, Luna","kind":"learner","errors":[]}
+{"id":"intents:greet.ex12","text":"mucho gusto, Pablo","kind":"learner","errors":[]}
+{"id":"intents:greet.ex13","text":"encantado, Luna","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex0","text":"aquí tienes la madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex1","text":"aquí tienes cinco bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex2","text":"sí, aquí tienes la madera","kind":"learner","errors":[]}
@@ -2641,15 +3258,27 @@
 {"id":"intents:hand_over.ex24","text":"te doy el agua","kind":"learner","errors":[]}
 {"id":"intents:name_object.ex0","text":"es un árbol","kind":"learner","errors":[]}
 {"id":"intents:name_object.ex1","text":"es una piedra","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex2","text":"eso es un árbol","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex3","text":"esto es una piedra","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex4","text":"es una hierba","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex5","text":"es la tierra","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex6","text":"es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex7","text":"domingo es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex8","text":"él es el herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex9","text":"es un herrero","kind":"learner","errors":[]}
-{"id":"intents:name_object.ex10","text":"es la herrero","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:name_object.ex2","text":"es una fruta","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex3","text":"eso es un árbol","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex4","text":"esto es una piedra","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex5","text":"es una hierba","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex6","text":"es la tierra","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex7","text":"es madera","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex8","text":"es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex9","text":"esto es madera","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex10","text":"eso es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex11","text":"no es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex12","text":"no es una fruta","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex13","text":"es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex14","text":"domingo es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex15","text":"él es el herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex16","text":"es un herrero","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex17","text":"es la herrero","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:name_object.ex18","text":"esto es agua","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex19","text":"es un madera","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:name_object.ex20","text":"es una agua","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:name_object.ex21","text":"esto es una fruta","kind":"learner","errors":[]}
+{"id":"intents:name_object.ex22","text":"es un fruta","kind":"learner","errors":["gender.agree"]}
 {"id":"intents:offer_item.ex0","text":"vendo tres bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex1","text":"te vendo tres bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex2","text":"vendo un bloque de madera","kind":"learner","errors":[]}
@@ -2677,326 +3306,364 @@
 {"id":"intents:offer_item.ex24","text":"vendo un pan","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex25","text":"vendo dos panes","kind":"learner","errors":[]}
 {"id":"intents:offer_item.ex26","text":"vendo la pan","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:request_item.ex0","text":"quiero el pan de luz","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex1","text":"quiero dos panes de luz","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex2","text":"quiero agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex3","text":"agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex4","text":"quiero agua","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex5","text":"necesito agua","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex6","text":"necesito agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex7","text":"me da agua","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex8","text":"me da agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex9","text":"me das agua","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex10","text":"me das agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex11","text":"un agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex12","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
-{"id":"intents:request_item.ex13","text":"quiero dos agua, por favor","kind":"learner","errors":["noun.number"]}
-{"id":"intents:request_item.ex14","text":"quiero pan, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex15","text":"pan, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex16","text":"necesito pan","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex17","text":"me da pan","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex18","text":"me das pan","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex19","text":"quiero dos panes, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex20","text":"quiero dos panes","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex21","text":"dos panes, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex22","text":"me da dos panes","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex23","text":"me da dos panes, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex24","text":"me das dos panes, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex25","text":"quiero un pan, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex26","text":"quiero pan","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex27","text":"quiero tres panes","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex28","text":"quiero dos pan","kind":"learner","errors":["noun.number"]}
-{"id":"intents:request_item.ex29","text":"yo quieres dos panes","kind":"learner","errors":["conj.person"]}
-{"id":"intents:request_item.ex30","text":"quiero tres manzanas rojas","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex31","text":"quiero tres manzanas","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex32","text":"quiero tres manzanas rojas, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex33","text":"tres manzanas rojas, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex34","text":"quiero una manzana roja","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex35","text":"quiero tres manzanas rojos","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:request_item.ex36","text":"quiero tres manzana rojas","kind":"learner","errors":["noun.number"]}
-{"id":"intents:request_item.ex37","text":"quiero harina","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex38","text":"quiero la harina","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex39","text":"necesito harina","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex40","text":"quiero harina, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex41","text":"harina, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex42","text":"me das harina","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex43","text":"me da harina","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex44","text":"quiero el harina","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:request_item.ex45","text":"quiero una habitación, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex46","text":"una habitación, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex47","text":"quiero una habitación","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex48","text":"quiero una cama, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex49","text":"quiero una cama","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex50","text":"quiero un habitación, por favor","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:request_item.ex51","text":"quiero un terreno, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex52","text":"un terreno, por favor","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex53","text":"quiero un terreno","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex54","text":"quiero el terreno","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex55","text":"quiero la tierra","kind":"learner","errors":[]}
-{"id":"intents:request_item.ex56","text":"quiero una terreno, por favor","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:state_action.ex0","text":"mañana venderé fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex1","text":"venderé fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex2","text":"yo venderé fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex3","text":"venderé fruta mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex4","text":"mañana voy a vender fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex5","text":"mañana vendí fruta","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex6","text":"yo venderás fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex7","text":"compré tres manzanas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex8","text":"yo compré tres manzanas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex9","text":"hoy compré tres manzanas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex10","text":"compré manzanas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex11","text":"compré tres manzana","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_action.ex12","text":"ayer compro tres manzanas","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex13","text":"voy a comer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex14","text":"mañana voy a comer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex15","text":"yo voy a comer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex16","text":"voy a comer fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex17","text":"voy a comer el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex18","text":"voy a comer pan mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex19","text":"voy a comer una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex20","text":"mañana como pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex21","text":"mañana comí pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex22","text":"voy a como pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex23","text":"yo va a comer pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex24","text":"vamos a comer fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex25","text":"nosotros vamos a comer fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex26","text":"mañana vamos a comer fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex27","text":"vamos a comer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex28","text":"vamos a comer frutas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex29","text":"vamos a comer fruta mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex30","text":"vamos a comer una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex31","text":"mañana comimos fruta","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex32","text":"vamos a comemos fruta","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex33","text":"nosotros va a comer fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex34","text":"ayer comí fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex35","text":"comí fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex36","text":"yo comí fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex37","text":"ayer comí pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex38","text":"comí pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex39","text":"comí fruta ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex40","text":"ayer comí una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex41","text":"ayer comí frutas","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex42","text":"ayer como fruta","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex43","text":"yo comiste fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex44","text":"yo comió fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex45","text":"ayer voy a comer fruta","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex46","text":"ayer fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex47","text":"fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex48","text":"sí, fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex49","text":"yo fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex50","text":"ayer fui a la tienda","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex51","text":"sí, ayer fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex52","text":"fui al río ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex53","text":"sí, fui al río ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex54","text":"ayer voy al río","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex55","text":"yo fuiste al río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex56","text":"yo fue al río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex57","text":"ayer bebí agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex58","text":"bebí agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex59","text":"sí, bebí agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex60","text":"sí, ayer bebí agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex61","text":"yo bebí agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex62","text":"bebí agua ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex63","text":"ayer bebo agua","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex64","text":"yo bebiste agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex65","text":"mañana voy a ir al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex66","text":"voy a ir al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex67","text":"yo voy a ir al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex68","text":"mañana voy a ir a la tienda","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex69","text":"voy a ir al río mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex70","text":"mañana voy al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex71","text":"mañana fui al río","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex72","text":"voy a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex73","text":"yo voy a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex74","text":"hoy voy a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex75","text":"voy a la panadería hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex76","text":"voy a la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex77","text":"yo vas a la panadería","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex78","text":"voy a comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex79","text":"yo voy a comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex80","text":"voy a comprar el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex81","text":"mañana voy a comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex82","text":"luego voy a comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex83","text":"voy a comprar pan mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex84","text":"luego compro pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex85","text":"después compro pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex86","text":"mañana compro pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex87","text":"voy a compro pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex88","text":"mañana compré pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex89","text":"sí, fui a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex90","text":"fui a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex91","text":"yo fui a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex92","text":"hoy fui a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex93","text":"ayer voy a la panadería","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex94","text":"yo fuiste a la panadería","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex95","text":"voy a buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex96","text":"yo voy a buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex97","text":"voy a buscar la madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex98","text":"luego voy a buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex99","text":"voy a buscar madera luego","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex100","text":"después voy a buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex101","text":"luego busco madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex102","text":"después busco madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex103","text":"voy a busco madera","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex104","text":"yo vas a buscar madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex105","text":"compré dos panes","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex106","text":"yo compré dos panes","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex107","text":"hoy compré dos panes","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex108","text":"compré dos panes hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex109","text":"compré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex110","text":"compré un pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex111","text":"ayer compro dos panes","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex112","text":"yo compraste dos panes","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex113","text":"va a hacer un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex114","text":"domingo va a hacer un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex115","text":"él va a hacer un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex116","text":"va a hacer un hacha hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex117","text":"mañana va a hacer un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex118","text":"luego domingo hace un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex119","text":"domingo va a hizo un hacha","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex120","text":"él voy a hacer un hacha","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex121","text":"domingo trabaja en la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex122","text":"trabaja en la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex123","text":"él trabaja en la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex124","text":"hoy domingo trabaja en la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex125","text":"él trabajo en la herrería","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex126","text":"domingo trabaja en el herrería","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:state_action.ex127","text":"vivo en el campamento","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex128","text":"yo vivo en el campamento","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex129","text":"vivo en la casa","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex130","text":"vivo en la campamento","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:state_action.ex131","text":"yo vives en el campamento","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex132","text":"domingo hizo un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex133","text":"hizo un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex134","text":"él hizo un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex135","text":"hoy domingo hizo un hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex136","text":"domingo hizo el hacha","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex137","text":"ayer domingo hace un hacha","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex138","text":"él hice un hacha","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex139","text":"voy a buscar agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex140","text":"yo voy a buscar agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex141","text":"voy a buscar el agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex142","text":"luego voy a buscar agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex143","text":"voy a buscar agua luego","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex144","text":"luego busco agua","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex145","text":"voy a busco agua","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex146","text":"yo vas a buscar agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex147","text":"hoy fui al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex148","text":"luz hizo pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex149","text":"ayer luz hizo pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex150","text":"hizo pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex151","text":"ella hizo pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex152","text":"luz hizo pan ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex153","text":"ayer luz hace pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex154","text":"ella hice pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex155","text":"mar pescó en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex156","text":"pescó en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex157","text":"él pescó en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex158","text":"ayer mar pescó en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex159","text":"mar pescó en el río ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex160","text":"ayer mar pesca en el río","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex161","text":"él pesqué en el río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex162","text":"fuimos al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex163","text":"nosotros fuimos al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex164","text":"ayer fuimos al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex165","text":"fuimos al río ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex166","text":"sí, fuimos al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex167","text":"nosotros fue al río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex168","text":"ayer vamos al río","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex169","text":"ellos comieron pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex170","text":"comieron pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex171","text":"luz y mar comieron pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex172","text":"ayer comieron pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex173","text":"ellos comieron pan ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex174","text":"ellos comió pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex175","text":"luz y mar comió pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex176","text":"luz compró pescado","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex177","text":"compró pescado","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex178","text":"ella compró pescado","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex179","text":"ayer luz compró pescado","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex180","text":"luz compró pescado ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex181","text":"ayer luz compra pescado","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex182","text":"ella compré pescado","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex183","text":"mañana compraré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex184","text":"compraré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex185","text":"yo compraré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex186","text":"compraré pan mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex187","text":"mañana compraré dos panes","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex188","text":"la semana que viene compraré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex189","text":"pasado mañana compraré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex190","text":"la semana que viene compré pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex191","text":"ayer compraré pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex192","text":"yo comprarás pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex193","text":"buscaré madera para luz","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex194","text":"buscaré madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex195","text":"yo buscaré madera para luz","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex196","text":"mañana buscaré madera para luz","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex197","text":"buscaré madera para luz mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex198","text":"voy a buscar madera para luz","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex199","text":"yo buscará madera para luz","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex200","text":"iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex201","text":"yo iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex202","text":"sí, iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex203","text":"mañana iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex204","text":"la semana que viene iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex205","text":"pasado mañana iré al río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex206","text":"yo irá al río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex207","text":"luz hará pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex208","text":"mañana luz hará pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex209","text":"hará pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex210","text":"ella hará pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex211","text":"luz hará pan mañana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex212","text":"luz va a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex213","text":"mañana luz hizo pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex214","text":"ella harás pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex215","text":"busqué madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex216","text":"león trabaja en el campo","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex217","text":"luz vive en la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex218","text":"mar va a trabajar en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex219","text":"tú pescas mucho","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex220","text":"usted trabaja mucho","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex221","text":"voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex222","text":"yo voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex223","text":"voy a hacer el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex224","text":"hoy voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex225","text":"voy a hacer pan hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex226","text":"mañana voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex227","text":"voy a hago pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex228","text":"ayer hago pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex229","text":"hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex230","text":"yo hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex231","text":"hice el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex232","text":"hoy hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex233","text":"ayer hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex234","text":"hice pan hoy","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex0","text":"tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex1","text":"tú tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex2","text":"sí, tienes veinte panes","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex3","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex4","text":"tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex5","text":"sí, tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex6","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex7","text":"yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex8","text":"tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex9","text":"sí, tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex10","text":"sí, tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex11","text":"tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex12","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex13","text":"yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex14","text":"sí, tengo la botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex15","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex16","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex17","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex18","text":"tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex19","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex20","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex21","text":"tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex22","text":"tengo seis monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex23","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex24","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex25","text":"ella tiene madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex26","text":"nosotros tenemos agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex27","text":"ellos tienen pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex0","text":"quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex1","text":"quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex2","text":"necesito comprar pan pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex3","text":"necesito comprar pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex4","text":"puedo comprar pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex5","text":"quiero comprar dos panes, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex6","text":"necesito comprar el pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex7","text":"quiero el pan de luz","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex8","text":"quiero dos panes de luz","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex9","text":"quiero agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex10","text":"agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex11","text":"quiero agua","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex12","text":"necesito agua","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex13","text":"necesito agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex14","text":"me da agua","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex15","text":"me da agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex16","text":"me das agua","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex17","text":"me das agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex18","text":"un agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex19","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:request_item.ex20","text":"quiero dos agua, por favor","kind":"learner","errors":["noun.number"]}
+{"id":"intents:request_item.ex21","text":"quiero pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex22","text":"pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex23","text":"necesito pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex24","text":"me da pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex25","text":"me das pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex26","text":"quiero dos panes, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex27","text":"quiero dos panes","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex28","text":"dos panes, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex29","text":"me da dos panes","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex30","text":"me da dos panes, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex31","text":"me das dos panes, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex32","text":"quiero un pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex33","text":"quiero pan","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex34","text":"quiero tres panes","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex35","text":"quiero dos pan","kind":"learner","errors":["noun.number"]}
+{"id":"intents:request_item.ex36","text":"yo quieres dos panes","kind":"learner","errors":["conj.person"]}
+{"id":"intents:request_item.ex37","text":"quiero tres manzanas rojas","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex38","text":"quiero tres manzanas","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex39","text":"quiero tres manzanas rojas, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex40","text":"tres manzanas rojas, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex41","text":"quiero una manzana roja","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex42","text":"quiero tres manzanas rojos","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:request_item.ex43","text":"quiero tres manzana rojas","kind":"learner","errors":["noun.number"]}
+{"id":"intents:request_item.ex44","text":"quiero harina","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex45","text":"quiero la harina","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex46","text":"necesito harina","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex47","text":"quiero harina, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex48","text":"harina, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex49","text":"me das harina","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex50","text":"me da harina","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex51","text":"quiero el harina","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:request_item.ex52","text":"quiero una habitación, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex53","text":"una habitación, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex54","text":"quiero una habitación","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex55","text":"quiero una cama, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex56","text":"quiero una cama","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex57","text":"quiero un habitación, por favor","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:request_item.ex58","text":"quiero un terreno, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex59","text":"un terreno, por favor","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex60","text":"quiero un terreno","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex61","text":"quiero el terreno","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex62","text":"quiero la tierra","kind":"learner","errors":[]}
+{"id":"intents:request_item.ex63","text":"quiero una terreno, por favor","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:state_action.ex0","text":"puedo buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex1","text":"quiero buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex2","text":"necesito buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex3","text":"puedo hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex4","text":"puedo vender fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex5","text":"mañana venderé fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex6","text":"venderé fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex7","text":"yo venderé fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex8","text":"venderé fruta mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex9","text":"mañana voy a vender fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex10","text":"mañana vendí fruta","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex11","text":"yo venderás fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex12","text":"compré tres manzanas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex13","text":"yo compré tres manzanas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex14","text":"hoy compré tres manzanas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex15","text":"compré manzanas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex16","text":"compré tres manzana","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_action.ex17","text":"ayer compro tres manzanas","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex18","text":"voy a comer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex19","text":"mañana voy a comer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex20","text":"yo voy a comer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex21","text":"voy a comer fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex22","text":"voy a comer el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex23","text":"voy a comer pan mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex24","text":"voy a comer una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex25","text":"mañana como pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex26","text":"mañana comí pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex27","text":"voy a como pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex28","text":"yo va a comer pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex29","text":"vamos a comer fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex30","text":"nosotros vamos a comer fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex31","text":"mañana vamos a comer fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex32","text":"vamos a comer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex33","text":"vamos a comer frutas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex34","text":"vamos a comer fruta mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex35","text":"vamos a comer una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex36","text":"mañana comimos fruta","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex37","text":"vamos a comemos fruta","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex38","text":"nosotros va a comer fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex39","text":"ayer comí fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex40","text":"comí fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex41","text":"yo comí fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex42","text":"ayer comí pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex43","text":"comí pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex44","text":"comí fruta ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex45","text":"ayer comí una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex46","text":"ayer comí frutas","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex47","text":"ayer como fruta","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex48","text":"yo comiste fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex49","text":"yo comió fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex50","text":"ayer voy a comer fruta","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex51","text":"ayer fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex52","text":"fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex53","text":"sí, fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex54","text":"yo fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex55","text":"ayer fui a la tienda","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex56","text":"sí, ayer fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex57","text":"fui al río ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex58","text":"sí, fui al río ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex59","text":"ayer voy al río","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex60","text":"yo fuiste al río","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex61","text":"yo fue al río","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex62","text":"ayer bebí agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex63","text":"bebí agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex64","text":"sí, bebí agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex65","text":"sí, ayer bebí agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex66","text":"yo bebí agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex67","text":"bebí agua ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex68","text":"ayer bebo agua","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex69","text":"yo bebiste agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex70","text":"mañana voy a ir al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex71","text":"voy a ir al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex72","text":"yo voy a ir al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex73","text":"mañana voy a ir a la tienda","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex74","text":"voy a ir al río mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex75","text":"mañana voy al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex76","text":"mañana fui al río","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex77","text":"voy a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex78","text":"yo voy a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex79","text":"hoy voy a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex80","text":"voy a la panadería hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex81","text":"voy a la panadería del pueblo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex82","text":"yo voy a la panadería del pueblo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex83","text":"voy a la panadería en el pueblo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex84","text":"voy al pueblo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex85","text":"yo vas a la panadería del pueblo","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex86","text":"voy a la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex87","text":"yo vas a la panadería","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex88","text":"voy a comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex89","text":"yo voy a comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex90","text":"voy a comprar el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex91","text":"mañana voy a comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex92","text":"luego voy a comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex93","text":"voy a comprar pan mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex94","text":"luego compro pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex95","text":"después compro pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex96","text":"mañana compro pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex97","text":"voy a compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex98","text":"mañana compré pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex99","text":"sí, fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex100","text":"fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex101","text":"yo fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex102","text":"hoy fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex103","text":"ayer voy a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex104","text":"yo fuiste a la panadería","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex105","text":"voy a buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex106","text":"yo voy a buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex107","text":"voy a buscar la madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex108","text":"luego voy a buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex109","text":"voy a buscar madera luego","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex110","text":"después voy a buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex111","text":"luego busco madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex112","text":"después busco madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex113","text":"voy a busco madera","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex114","text":"yo vas a buscar madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex115","text":"compré dos panes","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex116","text":"yo compré dos panes","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex117","text":"hoy compré dos panes","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex118","text":"compré dos panes hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex119","text":"compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex120","text":"compré un pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex121","text":"ayer compro dos panes","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex122","text":"yo compraste dos panes","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex123","text":"va a hacer un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex124","text":"domingo va a hacer un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex125","text":"él va a hacer un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex126","text":"va a hacer un hacha hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex127","text":"mañana va a hacer un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex128","text":"luego domingo hace un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex129","text":"domingo va a hizo un hacha","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex130","text":"él voy a hacer un hacha","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex131","text":"domingo trabaja en la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex132","text":"trabaja en la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex133","text":"él trabaja en la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex134","text":"hoy domingo trabaja en la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex135","text":"él trabajo en la herrería","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex136","text":"domingo trabaja en el herrería","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:state_action.ex137","text":"vivo en el campamento","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex138","text":"yo vivo en el campamento","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex139","text":"vivo en la casa","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex140","text":"vivo en la campamento","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:state_action.ex141","text":"yo vives en el campamento","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex142","text":"domingo hizo un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex143","text":"hizo un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex144","text":"él hizo un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex145","text":"hoy domingo hizo un hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex146","text":"domingo hizo el hacha","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex147","text":"ayer domingo hace un hacha","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex148","text":"él hice un hacha","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex149","text":"voy a buscar agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex150","text":"yo voy a buscar agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex151","text":"voy a buscar el agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex152","text":"luego voy a buscar agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex153","text":"voy a buscar agua luego","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex154","text":"luego busco agua","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex155","text":"voy a busco agua","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex156","text":"yo vas a buscar agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex157","text":"hoy fui al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex158","text":"luz hizo pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex159","text":"ayer luz hizo pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex160","text":"hizo pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex161","text":"ella hizo pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex162","text":"luz hizo pan ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex163","text":"ayer luz hace pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex164","text":"ella hice pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex165","text":"mar pescó en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex166","text":"pescó en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex167","text":"él pescó en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex168","text":"ayer mar pescó en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex169","text":"mar pescó en el río ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex170","text":"ayer mar pesca en el río","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex171","text":"él pesqué en el río","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex172","text":"fuimos al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex173","text":"nosotros fuimos al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex174","text":"ayer fuimos al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex175","text":"fuimos al río ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex176","text":"sí, fuimos al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex177","text":"nosotros fue al río","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex178","text":"ayer vamos al río","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex179","text":"ellos comieron pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex180","text":"comieron pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex181","text":"luz y mar comieron pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex182","text":"ayer comieron pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex183","text":"ellos comieron pan ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex184","text":"ellos comió pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex185","text":"luz y mar comió pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex186","text":"luz compró pescado","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex187","text":"compró pescado","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex188","text":"ella compró pescado","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex189","text":"ayer luz compró pescado","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex190","text":"luz compró pescado ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex191","text":"ayer luz compra pescado","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex192","text":"ella compré pescado","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex193","text":"mañana compraré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex194","text":"compraré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex195","text":"yo compraré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex196","text":"compraré pan mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex197","text":"mañana compraré dos panes","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex198","text":"la semana que viene compraré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex199","text":"pasado mañana compraré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex200","text":"la semana que viene compré pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex201","text":"ayer compraré pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex202","text":"yo comprarás pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex203","text":"buscaré madera para luz","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex204","text":"buscaré madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex205","text":"yo buscaré madera para luz","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex206","text":"mañana buscaré madera para luz","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex207","text":"buscaré madera para luz mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex208","text":"voy a buscar madera para luz","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex209","text":"yo buscará madera para luz","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex210","text":"iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex211","text":"yo iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex212","text":"sí, iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex213","text":"mañana iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex214","text":"la semana que viene iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex215","text":"pasado mañana iré al río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex216","text":"yo irá al río","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex217","text":"luz hará pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex218","text":"mañana luz hará pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex219","text":"hará pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex220","text":"ella hará pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex221","text":"luz hará pan mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex222","text":"luz va a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex223","text":"mañana luz hizo pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex224","text":"ella harás pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex225","text":"busqué madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex226","text":"león trabaja en el campo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex227","text":"luz vive en la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex228","text":"mar va a trabajar en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex229","text":"tú pescas mucho","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex230","text":"usted trabaja mucho","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex231","text":"voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex232","text":"yo voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex233","text":"voy a hacer el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex234","text":"hoy voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex235","text":"voy a hacer pan hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex236","text":"mañana voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex237","text":"voy a hago pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex238","text":"ayer hago pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex239","text":"hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex240","text":"yo hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex241","text":"hice el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex242","text":"hoy hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex243","text":"ayer hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex244","text":"hice pan hoy","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex0","text":"domingo tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex1","text":"mar tiene fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex2","text":"tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex3","text":"tú tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex4","text":"sí, tienes veinte panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex5","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex6","text":"tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex7","text":"sí, tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex8","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex9","text":"yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex10","text":"tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex11","text":"sí, tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex12","text":"sí, tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex13","text":"tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex14","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex15","text":"yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex16","text":"sí, tengo la botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex17","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex18","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex19","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex20","text":"tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex21","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex22","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex23","text":"tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex24","text":"tengo seis monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex25","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex26","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex27","text":"ella tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex28","text":"nosotros tenemos agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex29","text":"ellos tienen pan","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex30","text":"sí, tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex31","text":"tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex32","text":"sí, yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex33","text":"yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex34","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex35","text":"no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex36","text":"no, no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex37","text":"yo no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex38","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex39","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex40","text":"tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex41","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex42","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex43","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex44","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex45","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex46","text":"tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex47","text":"tú tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex48","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_like.ex0","text":"sí, me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex1","text":"me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex2","text":"sí, me gusta","kind":"learner","errors":[]}
@@ -3031,43 +3698,74 @@
 {"id":"intents:state_obligation.ex9","text":"tengo que comprar pan","kind":"learner","errors":[]}
 {"id":"intents:state_obligation.ex10","text":"tengo que buscar madera","kind":"learner","errors":[]}
 {"id":"intents:state_obligation.ex11","text":"tienes que ir al río","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex0","text":"ella quiere fruta","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex1","text":"luna quiere fruta","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex2","text":"ella quiere frutas","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex3","text":"quiere fruta","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex4","text":"ella quiere una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex5","text":"ella necesita fruta","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex6","text":"necesitamos agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex7","text":"nosotros necesitamos agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex8","text":"queremos agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex9","text":"nosotros queremos agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex10","text":"necesito pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex11","text":"yo necesito pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex12","text":"necesito pan, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex13","text":"quiero pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex14","text":"queremos pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex15","text":"nosotros queremos pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex16","text":"queremos pan, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex17","text":"necesitamos pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex18","text":"ella quiero fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex19","text":"nosotros necesita agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex20","text":"yo necesita pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex21","text":"nosotros quieren pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex22","text":"quiero madera","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex23","text":"quiero madera, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex24","text":"necesito madera","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex25","text":"yo quiero madera","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex26","text":"yo quieres madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex27","text":"yo quero madera","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_want.ex28","text":"necesito agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex29","text":"necesito agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex30","text":"quiero agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex31","text":"yo necesito agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex32","text":"necesito un poco de agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex33","text":"yo necesitas agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex34","text":"ella quere fruta","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_want.ex35","text":"ellos quieren agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex36","text":"usted necesita pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex0","text":"domingo quiere madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex1","text":"luz necesita pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex2","text":"ella quiere fruta","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex3","text":"luna quiere fruta","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex4","text":"ella quiere frutas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex5","text":"quiere fruta","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex6","text":"ella quiere una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex7","text":"ella necesita fruta","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex8","text":"necesitamos agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex9","text":"nosotros necesitamos agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex10","text":"queremos agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex11","text":"nosotros queremos agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex12","text":"necesito pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex13","text":"yo necesito pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex14","text":"necesito pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex15","text":"quiero pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex16","text":"queremos pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex17","text":"nosotros queremos pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex18","text":"queremos pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex19","text":"necesitamos pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex20","text":"ella quiero fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex21","text":"nosotros necesita agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex22","text":"yo necesita pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex23","text":"nosotros quieren pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex24","text":"quiero madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex25","text":"quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex26","text":"necesito madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex27","text":"yo quiero madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex28","text":"yo quieres madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex29","text":"yo quero madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_want.ex30","text":"necesito agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex31","text":"necesito agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex32","text":"quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex33","text":"yo necesito agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex34","text":"necesito un poco de agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex35","text":"yo necesitas agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex36","text":"ella quere fruta","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_want.ex37","text":"ellos quieren agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex38","text":"usted necesita pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex39","text":"sí, quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex40","text":"sí, yo quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex41","text":"yo quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex42","text":"sí, yo quieres agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex43","text":"sí, quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex44","text":"sí, quiero madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex45","text":"sí, yo quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex46","text":"sí, yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex47","text":"quiero agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex48","text":"yo quiero agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex49","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex50","text":"yo quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex51","text":"yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex52","text":"necesito agua, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex53","text":"necesito agua, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex54","text":"yo necesitas agua, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex55","text":"quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex56","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex57","text":"yo quieres comprar pan, pero no tengo monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex58","text":"necesito monedas, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex59","text":"necesito monedas pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex60","text":"yo necesito monedas, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex61","text":"necesito dinero, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex62","text":"yo necesitas monedas, pero no tengo","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex63","text":"sí, quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex64","text":"quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex65","text":"yo quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex66","text":"sí, yo quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex67","text":"yo quieres comprar pan","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_weather.ex0","text":"hace frío","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex1","text":"hace calor","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex2","text":"hace sol","kind":"learner","errors":[]}
@@ -3088,6 +3786,8 @@
 {"id":"intents:state_wellbeing.ex4","text":"estoy muy bien, gracias","kind":"learner","errors":[]}
 {"id":"intents:state_wellbeing.ex5","text":"yo estoy bien","kind":"learner","errors":[]}
 {"id":"intents:state_wellbeing.ex6","text":"yo está muy bien","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_wellbeing.ex7","text":"bien","kind":"learner","errors":[]}
+{"id":"intents:state_wellbeing.ex8","text":"yo está bien gracias","kind":"learner","errors":["conj.person"]}
 {"id":"intents:thank.ex0","text":"gracias","kind":"learner","errors":[]}
 {"id":"intents:thank.ex1","text":"muchas gracias","kind":"learner","errors":[]}
 {"id":"intents:thank.ex2","text":"mucho gracias","kind":"learner","errors":["gender.agree","noun.number"]}
@@ -3191,7 +3891,7 @@
 {"id":"PHRASES.md:mas-despacio.variant4","text":"más lento","kind":"learner"}
 {"id":"PHRASES.md:mas-despacio.variant5","text":"más lento, por favor","kind":"learner"}
 {"id":"PHRASES.md:mas-despacio.error","text":"más despasio, por favor","kind":"learner","errors":["vocab.unknown"]}
-{"id":"PHRASES.md:necesitas-madera.text","text":"Necesitas madera y frutas.","kind":"npc"}
+{"id":"PHRASES.md:necesitas-madera.text","text":"Necesitas madera, frutas y agua.","kind":"npc"}
 {"id":"PHRASES.md:que-quieres.text","text":"¿Qué quieres?","kind":"npc"}
 {"id":"PHRASES.md:quiero-madera.text","text":"Quiero madera.","kind":"learner"}
 {"id":"PHRASES.md:quiero-madera.variant1","text":"quiero madera, por favor","kind":"learner"}
@@ -3319,7 +4019,7 @@
 {"id":"PHRASES.md:hay-un-pozo.variant1","text":"hay un pozo","kind":"learner"}
 {"id":"PHRASES.md:hay-un-pozo.variant2","text":"¿hay un pozo aquí?","kind":"learner"}
 {"id":"PHRASES.md:hay-un-pozo.error","text":"hay una pozo en el pueblo","kind":"learner","errors":["gender.agree"]}
-{"id":"PHRASES.md:adonde-vas.text","text":"¿Adónde vas?","kind":"npc"}
+{"id":"PHRASES.md:adonde-vas.text","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
 {"id":"PHRASES.md:voy-a-la-panaderia.text","text":"Voy a la panadería.","kind":"learner"}
 {"id":"PHRASES.md:voy-a-la-panaderia.variant1","text":"yo voy a la panadería","kind":"learner"}
 {"id":"PHRASES.md:voy-a-la-panaderia.variant2","text":"hoy voy a la panadería","kind":"learner"}
@@ -3694,26 +4394,110 @@
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.variant1","text":"¿cuánto cuesta un terreno?","kind":"learner"}
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.variant2","text":"¿cuánto es el terreno?","kind":"learner"}
 {"id":"PHRASES.md:cuanto-cuesta-el-terreno.error","text":"cuánto cuestan el terreno","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:me-llamo-player.text","text":"Me llamo {player}.","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.variant1","text":"soy {player}","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.variant2","text":"yo me llamo {player}","kind":"template"}
+{"id":"PHRASES.md:me-llamo-player.error","text":"yo me llama {player}","kind":"template","errors":["conj.person"]}
+{"id":"PHRASES.md:bien-gracias.text","text":"Bien, gracias.","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant1","text":"muy bien, gracias","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant2","text":"bien","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.variant3","text":"estoy bien","kind":"learner"}
+{"id":"PHRASES.md:bien-gracias.error","text":"yo está bien, gracias","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:hola-me-llamo-player.text","text":"Hola, me llamo {player}.","kind":"template"}
+{"id":"PHRASES.md:hola-me-llamo-player.variant1","text":"hola, soy {player}","kind":"template"}
+{"id":"PHRASES.md:hola-me-llamo-player.error","text":"hola, yo me llama {player}","kind":"template","errors":["conj.person"]}
+{"id":"PHRASES.md:mucho-gusto.text","text":"¡Mucho gusto!","kind":"npc"}
+{"id":"PHRASES.md:muy-bien-gracias.text","text":"Muy bien, gracias.","kind":"npc"}
+{"id":"PHRASES.md:hasta-luego.text","text":"¡Hasta luego!","kind":"npc"}
+{"id":"PHRASES.md:es-madera-said.text","text":"Es madera.","kind":"learner"}
+{"id":"PHRASES.md:es-madera-said.variant1","text":"esto es madera","kind":"learner"}
+{"id":"PHRASES.md:es-madera-said.error","text":"es un madera","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:es-agua.text","text":"Es agua.","kind":"learner"}
+{"id":"PHRASES.md:es-agua.variant1","text":"esto es agua","kind":"learner"}
+{"id":"PHRASES.md:es-agua.error","text":"es una agua","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:es-una-fruta.text","text":"Es una fruta.","kind":"learner"}
+{"id":"PHRASES.md:es-una-fruta.variant1","text":"esto es una fruta","kind":"learner"}
+{"id":"PHRASES.md:es-una-fruta.error","text":"es un fruta","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:si-quiero-agua.text","text":"Sí, quiero agua.","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-agua.variant1","text":"quiero agua","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-agua.variant2","text":"sí, yo quiero agua","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-agua.variant3","text":"yo quiero agua","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-agua.error","text":"sí, yo quieres agua","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:si-quiero-madera-por-favor.text","text":"Sí, quiero madera, por favor.","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-madera-por-favor.variant1","text":"quiero madera, por favor","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-madera-por-favor.variant2","text":"sí, quiero madera","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-madera-por-favor.variant3","text":"sí, yo quiero madera, por favor","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-madera-por-favor.error","text":"sí, yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:quiero-agua-por-favor.text","text":"Quiero agua, por favor.","kind":"learner"}
+{"id":"PHRASES.md:quiero-agua-por-favor.variant1","text":"quiero agua","kind":"learner"}
+{"id":"PHRASES.md:quiero-agua-por-favor.variant2","text":"yo quiero agua, por favor","kind":"learner"}
+{"id":"PHRASES.md:quiero-agua-por-favor.error","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:quiero-madera-por-favor.text","text":"Quiero madera, por favor.","kind":"learner"}
+{"id":"PHRASES.md:quiero-madera-por-favor.variant1","text":"quiero madera","kind":"learner"}
+{"id":"PHRASES.md:quiero-madera-por-favor.variant2","text":"yo quiero madera, por favor","kind":"learner"}
+{"id":"PHRASES.md:quiero-madera-por-favor.error","text":"yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:si-tengo-madera.text","text":"Sí, tengo madera.","kind":"learner"}
+{"id":"PHRASES.md:si-tengo-madera.variant1","text":"tengo madera","kind":"learner"}
+{"id":"PHRASES.md:si-tengo-madera.variant2","text":"sí, yo tengo madera","kind":"learner"}
+{"id":"PHRASES.md:si-tengo-madera.variant3","text":"yo tengo madera","kind":"learner"}
+{"id":"PHRASES.md:si-tengo-madera.error","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"PHRASES.md:no-tengo-agua.text","text":"No tengo agua.","kind":"learner"}
+{"id":"PHRASES.md:no-tengo-agua.variant1","text":"no, no tengo agua","kind":"learner"}
+{"id":"PHRASES.md:no-tengo-agua.variant2","text":"yo no tengo agua","kind":"learner"}
+{"id":"PHRASES.md:no-tengo-agua.error","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:tengo-madera.text","text":"Tengo madera.","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera.variant1","text":"yo tengo madera","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera.error","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:tengo-madera-y-fruta.text","text":"Tengo madera y fruta.","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera-y-fruta.variant1","text":"yo tengo madera y fruta","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera-y-fruta.error","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:tengo-madera-pero-no-agua.text","text":"Tengo madera y fruta, pero no tengo agua.","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera-pero-no-agua.variant1","text":"tengo madera, pero no tengo agua","kind":"learner"}
+{"id":"PHRASES.md:tengo-madera-pero-no-agua.error","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:necesito-agua-pero-no-tengo.text","text":"Necesito agua, pero no tengo agua.","kind":"learner"}
+{"id":"PHRASES.md:necesito-agua-pero-no-tengo.variant1","text":"necesito agua, pero no tengo","kind":"learner"}
+{"id":"PHRASES.md:necesito-agua-pero-no-tengo.error","text":"yo necesitas agua, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:tienes-agua-said.text","text":"¿Tienes agua?","kind":"learner"}
+{"id":"PHRASES.md:tienes-agua-said.variant1","text":"tú tienes agua","kind":"learner"}
+{"id":"PHRASES.md:tienes-agua-said.error","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:hay-agua.text","text":"No, no tengo agua. Hay agua en el pueblo.","kind":"npc"}
+{"id":"PHRASES.md:mucho-gusto-said.text","text":"Mucho gusto.","kind":"learner"}
+{"id":"PHRASES.md:mucho-gusto-said.variant1","text":"mucho gusto, Pablo","kind":"learner"}
+{"id":"PHRASES.md:mucho-gusto-said.error","text":"mucha gusto","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.text","text":"Quiero comprar pan, pero no tengo monedas.","kind":"learner"}
+{"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.variant1","text":"quiero comprar pan pero no tengo monedas","kind":"learner"}
+{"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.variant2","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner"}
+{"id":"PHRASES.md:quiero-comprar-pan-pero-no-tengo-monedas.error","text":"yo quieres comprar pan, pero no tengo monedas","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:necesito-monedas-pero-no-tengo.text","text":"Necesito monedas, pero no tengo.","kind":"learner"}
+{"id":"PHRASES.md:necesito-monedas-pero-no-tengo.variant1","text":"necesito monedas pero no tengo","kind":"learner"}
+{"id":"PHRASES.md:necesito-monedas-pero-no-tengo.variant2","text":"yo necesito monedas, pero no tengo","kind":"learner"}
+{"id":"PHRASES.md:necesito-monedas-pero-no-tengo.variant3","text":"necesito dinero, pero no tengo","kind":"learner"}
+{"id":"PHRASES.md:necesito-monedas-pero-no-tengo.error","text":"yo necesitas monedas, pero no tengo","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:si-quiero-comprar-pan.text","text":"Sí, quiero comprar pan.","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-comprar-pan.variant1","text":"quiero comprar pan","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-comprar-pan.variant2","text":"yo quiero comprar pan","kind":"learner"}
+{"id":"PHRASES.md:si-quiero-comprar-pan.error","text":"yo quieres comprar pan","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:voy-a-la-panaderia-del-pueblo.text","text":"Voy a la panadería del pueblo.","kind":"learner"}
+{"id":"PHRASES.md:voy-a-la-panaderia-del-pueblo.variant1","text":"yo voy a la panadería del pueblo","kind":"learner"}
+{"id":"PHRASES.md:voy-a-la-panaderia-del-pueblo.variant2","text":"voy a la panadería en el pueblo","kind":"learner"}
+{"id":"PHRASES.md:voy-a-la-panaderia-del-pueblo.variant3","text":"voy al pueblo","kind":"learner"}
+{"id":"PHRASES.md:voy-a-la-panaderia-del-pueblo.error","text":"yo vas a la panadería del pueblo","kind":"learner","errors":["conj.person"]}
 {"id":"checks.json:hear.que-necesitas","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"checks.json:hear.quieres-pan","text":"¿Quieres pan?","kind":"npc"}
 {"id":"checks.json:hear.pedir-agua","text":"Quiero agua, por favor.","kind":"npc"}
-{"id":"checks.json:hear.si-por-favor","text":"Sí, por favor.","kind":"npc"}
 {"id":"checks.json:hear.no-gracias","text":"No, gracias.","kind":"npc"}
 {"id":"checks.json:hear.donde-esta-el-rio","text":"¿Dónde está el río?","kind":"npc"}
-{"id":"checks.json:hear.quieres-fruta","text":"¿Quieres fruta?","kind":"npc"}
-{"id":"checks.json:hear.necesitas-madera","text":"Necesitas madera y frutas.","kind":"npc"}
+{"id":"checks.json:hear.necesitas-madera","text":"Necesitas madera, frutas y agua.","kind":"npc"}
 {"id":"checks.json:hear.me-llamo","text":"Me llamo Luna.","kind":"npc"}
-{"id":"checks.json:hear.es-madera","text":"¿Es madera?","kind":"npc"}
-{"id":"checks.json:hear.de-nada","text":"De nada.","kind":"npc"}
-{"id":"checks.json:hear.que-quieres","text":"¿Qué quieres?","kind":"npc"}
-{"id":"checks.json:hear.tienes-fruta","text":"¿Tienes una fruta?","kind":"npc"}
+{"id":"checks.json:hear.mucho-gusto","text":"¡Mucho gusto!","kind":"npc"}
 {"id":"checks.json:hear.que-quieren-ustedes","text":"¿Qué quieren ustedes?","kind":"npc"}
+{"id":"checks.json:hear.es-madera","text":"¿Es madera?","kind":"npc"}
+{"id":"checks.json:hear.hay-agua","text":"No, no tengo agua. Hay agua en el pueblo.","kind":"npc"}
 {"id":"checks.json:hear.que-vas-a-comer","text":"¿Qué vas a comer mañana?","kind":"npc"}
 {"id":"checks.json:hear.que-comiste-ayer","text":"¿Qué comiste ayer?","kind":"npc"}
-{"id":"checks.json:hear.que-buscas","text":"¿Qué buscas?","kind":"npc"}
+{"id":"checks.json:hear.que-buscas","text":"Mucho gusto. ¿Qué buscas?","kind":"npc"}
 {"id":"checks.json:hear.esta-a-la-izquierda","text":"En el pueblo, mira la torre. La panadería está a la izquierda.","kind":"npc"}
-{"id":"checks.json:hear.hay-tres-casas","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
-{"id":"checks.json:hear.fuiste-a-la-panaderia","text":"¿Fuiste a la panadería?","kind":"npc"}
+{"id":"checks.json:hear.adonde-vas","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
 {"id":"checks.json:hear.tengo-diez-panes","text":"Tengo diez panes.","kind":"npc"}
 {"id":"checks.json:hear.cuantos-panes","text":"¿Cuántos panes quieres?","kind":"npc"}
 {"id":"checks.json:hear.cuesta-dos-monedas","text":"El pan cuesta dos monedas.","kind":"npc"}

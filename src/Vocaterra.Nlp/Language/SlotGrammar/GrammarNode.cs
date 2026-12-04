@@ -12,8 +12,10 @@ internal sealed record TypedNode(string Tag, string Pos, string? Lemma, string? 
 /// <summary>
 /// A <c>[WORD]</c> or <c>[WORD:slot]</c> token: exactly one token made of letters that is not only closed-class words (a name; an adverb or pronoun is not one). The slot, when named, takes the token
 /// as written in the normalized text. The analyzer does not report such a token as unknown, and the reading resolver gives it no word class for the checks.
+/// A <c>[NAME]</c> or <c>[NAME:slot]</c> token (<see cref="NamesOnly"/>, Z01) is the stricter form for a place where a word that is a common adjective or verb must not pass
+/// for a name (<c>soy james</c> but not <c>soy alto</c>): the token has no reading at all, or only noun readings (<c>maría</c>, <c>luz</c>).
 /// </summary>
-internal sealed record WordNode(string? Slot) : GrammarNode;
+internal sealed record WordNode(string? Slot, bool NamesOnly = false) : GrammarNode;
 
 /// <summary>
 /// A parenthesized choice between sequences, such as <c>(quiero|necesito)</c>. With a slot name (<c>(frío|calor|buen tiempo):weather</c>, M74) the group fills the

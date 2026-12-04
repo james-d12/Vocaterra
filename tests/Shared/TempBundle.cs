@@ -47,7 +47,7 @@ internal sealed class TempBundle : IDisposable
     public string Directory { get; }
 
     /// <summary>
-    /// Writes a file that the loader reads and gives it a hand-authored provenance item, as the core requires of every bundle file (M107: an
+    /// Writes a file that the loader reads and gives it a hand-authored provenance item, as the core requires of every bundle file (M111: an
     /// effects file is optional, but a present one needs its item). Use it for a file the test adds to the copy.
     /// </summary>
     public void WriteWithProvenance(string relative, string text)

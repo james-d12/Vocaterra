@@ -29,6 +29,7 @@ public sealed class LodgingTests
     private static void Grant(VoxelSession session)
     {
         _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam"); // Z06c: Rosa asks the name first
         _ = session.Say("sí");
         session.EndTalk();
     }

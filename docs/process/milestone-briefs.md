@@ -44,7 +44,9 @@ docs/game/architecture.md (the orchestrator does: give the text for them in your
 src/Vocaterra.Game (D-game-1); assets CC0 only (D-game-5); no System.Random and no clock in the evaluation path.
 <For a content milestone: the block "What a content milestone adds" below.>
 <For a core milestone: before reporting, run the CLI on a few natural, correct lines at the NPCs' prompts (names, greetings,
-usted/ustedes), not only the brief's lines.>
+usted/ustedes), not only the brief's lines; and run the fuzz suite once (`scripts/limited.sh dotnet test
+tests/Vocaterra.Nlp.Fuzzing.Tests -c Release -m:2`): the merge gate leaves it to CI, which found M105 flagging correct Spanish only
+after four gates (2026-12-02).>
 Deliverables: <numbered list>.
 Gate (from the repository root): scripts/limited.sh dotnet build Vocaterra.sln -warnaserror -m:4 (0 warnings); scripts/test.sh full
 (<current count> passed); scripts/limited.sh dotnet format Vocaterra.sln --verify-no-changes clean; scripts/limited.sh scripts/content.sh

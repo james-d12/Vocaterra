@@ -7,7 +7,7 @@ using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>CL03 (M106): the defaults and includes of the dialogue, answer-set and prompt files and their converters, on small files.</summary>
+/// <summary>CL03 (M110): the defaults and includes of the dialogue, answer-set and prompt files and their converters, on small files.</summary>
 public class CatalogShorthandTests
 {
     private static string Canon(DialogueCatalog catalog)
