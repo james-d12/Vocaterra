@@ -31,7 +31,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-12-02-1357-content-layers](2026-12-02-1357-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | Stopped for the day: CL01 to CL06, CL10 and CL11 done; the owner's word on the `grammar --layout` change and a pull request; the content rewrites wait for the Z series |
+| [2026-12-04-1221-content-layers](2026-12-04-1221-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | CLm1 (renumber, merge main), then M113 and a draft PR; the content rewrites wait for Z10 in `main` |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |
@@ -44,6 +44,7 @@ Pull request #51 (`feature/german`) was closed unmerged on 2026-11-30. Its T03 a
 
 | Handover | Workstream | Closed |
 | --- | --- | --- |
+| [2026-12-02-1357-content-layers](done/2026-12-02-1357-content-layers.md) | Content in layers (the CL series): CL01 to CL06, CL10 and CL11 | Replaced by [2026-12-04-1221-content-layers](2026-12-04-1221-content-layers.md) |
 | [2026-11-27-2221-main-menu](done/2026-11-27-2221-main-menu.md) | The main menu and new worlds (the Q series, Q01 to Q05, D-game-37) on `feature/main-menu` | Merged by PR #83, 2026-11-28 |
 | [2026-11-15-1436-inventory](done/2026-11-15-1436-inventory.md) | The I series (inventory and equipment, D-game-35) | Finished: PR #71 merged into main, 2026-11-19 |
 | [2026-11-18-1812-world-next](done/2026-11-18-1812-world-next.md) | The chunk-speed series B35 to B48 on `feature/world-next` | PR #72 ready to merge (2026-11-19); next: [2026-11-19-2035-lod-lifecycle](2026-11-19-2035-lod-lifecycle.md) |

@@ -29,7 +29,7 @@ All of these were gated on `feature/content-layers` with the merge gate, and the
 
 | Milestone | Merge | What it is | Gate |
 | --- | --- | --- | --- |
-| CL00 | (documents) | The review ([content structure report](../research/2026-12-02-content-structure.md)), the [plan](../game/content-layers-plan.md), D-game-41, the CL rows and M105 to M108 registered, and the owner's answers | links |
+| CL00 | (documents) | The review ([content structure report](../../research/2026-12-02-content-structure.md)), the [plan](../../game/content-layers-plan.md), D-game-41, the CL rows and M105 to M108 registered, and the owner's answers | links |
 | CL01 | `8baac6ec` | One content locator (`GameContentPaths`, `GameFiles`, `scripts/lib/content-paths.sh`), and a guard against literal bundle paths | 15,318 passed |
 | CL02 / M105 | `60aa1a10` | The agent shorthand (`behaviours/` modules, `include`, `anyState`, bare pool actions, derived `variantPools`) and `AgentShorthand.Convert` | 15,385 (re-run after a memory-cap kill) |
 | CL05 | `8a9283a2` | The authoring library and its read-only CLI (`scripts/content.sh author check, refs, graph, talk, lesson`) | 15,404 |
@@ -39,7 +39,7 @@ All of these were gated on `feature/content-layers` with the merge gate, and the
 | CL11 | `81d2cd91` | The game reads through the source (`GameContentPaths.Open`, `GameContentRoot`, `locale-layout.json`, the `VocaterraLexiconSeed` property) | 15,695 |
 | CL06 / M107 | `97b999ed` | The prose moved to `content/notes/`, an optional effects file, and one key style. The content hash is now `9ad3d227…` | 15,842 (the first gate FAILED on a clash with a CL10 test, which was fixed) |
 
-The owner's answers are in [D-game-41](../game/decisions.md) and in the [plan](../game/content-layers-plan.md)'s section 5:
+The owner's answers are in [D-game-41](../../game/decisions.md) and in the [plan](../../game/content-layers-plan.md)'s section 5:
 - the layout by layer;
 - an authoring CLI first, the Studio after;
 - pluggable only (a toy course and a pseudo-locale; German later);

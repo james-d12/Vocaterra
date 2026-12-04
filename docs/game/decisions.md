@@ -41,7 +41,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-37 | The main menu and new worlds (the Q series, `docs/game/implementation-plan.md` section 4.17) | decided (owner, 2026-11-27): a main menu with Load game, New game, Settings and Quit; New game shows the world generation options: name, seed, world type and terrain sliders; saves kept one folder per world | Q01 to Q04 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
-| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14), the phrase sheet generated (CL19), the recordings out of the hash (CL20) | CL01 to CL20, core M105 to M108 |
+| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14), the phrase sheet generated (CL19), the recordings out of the hash (CL20); 2026-12-04: the core milestones renumbered, `main` merged in, the `grammar --layout` change (M113) and a draft pull request | CL01 to CL20, core M109 to M112 (renumbered from M105 to M108 on 2026-12-04) |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1247,7 +1247,7 @@ The full request and the review are in `docs/research/2026-12-02-content-structu
    - **Settled here:** the bundle shape (decision 2), as layers, and the saves (decision 3), as one save profile per language (CL15).
    - **Still open:** decisions 1 and 4 to 7.
 4. **The scope now: write up and register.**
-   - **Registered:** the review, the plan and the milestones (CL00 to CL18, with core M105 to M108 replacing M27b and M27c).
+   - **Registered:** the review, the plan and the milestones (CL00 to CL18, with core M105 to M108, renumbered M109 to M112 on 2026-12-04 replacing M27b and M27c).
    - **Not yet:** nothing in the content or code changes until the owner picks a milestone.
 
 **Rules the series follows.**
@@ -1278,4 +1278,13 @@ The full request and the review are in `docs/research/2026-12-02-content-structu
    - they are pinned instead by their own index;
    - a test checks every line has a recording made from its current text and voice.
 
-   **Agreed** in the same answer: milestone CL20. M107 keeps only the optional effects file.
+   **Agreed** in the same answer: milestone CL20. M107 (now M111) keeps only the optional effects file.
+
+**Owner, 2026-12-04: four answers.**
+
+1. **The core milestones are renumbered.** PR #89 (the Z series) reached `main` with its own M105 to M108. This series' core milestones
+   become M109 (was M105, the agent shorthand, CL02), M110 (was M106, the defaults, CL03), M111 (was M107, the optional effects file,
+   CL06) and M112 (was M108, the bundle source, CL10). Commit messages before 2026-12-04 keep the old numbers.
+2. **`main` is merged into `feature/content-layers` now**, after the renumbering, rather than once after Z10.
+3. **The content tool's `grammar` command gets a `--layout`** (core M113, found by CL11, needed by CL12), after the merge.
+4. **A draft pull request is opened** for `feature/content-layers`, so CI checks every push.
