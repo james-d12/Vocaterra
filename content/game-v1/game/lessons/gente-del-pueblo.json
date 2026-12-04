@@ -88,7 +88,6 @@
       "phrase": "como-te-llamas",
       "prompt": "smith-open",
       "line": "smith_greet.1",
-      "build": true,
       "person": "2sg"
     },
     {
@@ -97,7 +96,8 @@
       "npc": "smith",
       "phrase": "mucho-gusto-said",
       "prompt": "lesson-hello",
-      "line": "smith_name.1"
+      "line": "smith_name.1",
+      "build": true
     },
     {
       "id": "g5-want",
@@ -106,7 +106,6 @@
       "phrase": "quiero-el-hacha-por-favor",
       "prompt": "lesson-want",
       "line": "guide.lesson.smith.want.1",
-      "build": true,
       "person": "1sg",
       "holdShop": true
     },

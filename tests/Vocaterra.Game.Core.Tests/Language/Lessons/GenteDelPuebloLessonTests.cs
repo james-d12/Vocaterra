@@ -34,7 +34,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     // the two coins are granted. With goods, the learner also carries the order's wood.
     private static VoxelSession SessionFiveAtVillager(int coins = 2, int wood = 0, string player = "Mateo")
     {
-        var session = NumerosYPanLessonTests.AtStep("(after the last step)", player: player); // no step has this id: Números y pan runs to its end
+        var session = NumerosYPanLessonTests.AtStep("(after the last step)", player: player, day: 5); // no step has this id: Números y pan runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("numeros-y-pan"));
         session.EndTalk();
         session.Day = 6;
@@ -121,7 +121,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         Assert.Equal(["villager", "smith"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // the villager, then Domingo: no walk to the farmer
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.Equal(11, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer or LessonStepType.Review));
-        Assert.Equal(["g1-name", "g3-what", "g4-name", "g5-want", "g5-plan"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
+        Assert.Equal(["g1-name", "g3-what", "g4-nice", "g5-plan"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal(["g5-want"], lesson.Steps.Where(static s => s.HoldShop).Select(static s => s.Id)); // the one step whose line is a request for goods that is not a purchase
         Assert.Equal(
             ["me-llamo-player", "es-el-herrero", "domingo-quiere-madera", "como-te-llamas", "mucho-gusto-said", "quiero-el-hacha-por-favor", "si-por-favor", "voy-a-buscar-madera", "gracias", "adios"],
@@ -476,8 +476,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     [Theory]
     [InlineData("g1-name", "Me llamo {player}.")]
     [InlineData("g3-what", "Domingo quiere madera.")]
-    [InlineData("g4-name", "¿Cómo te llamas?")]
-    [InlineData("g5-want", "Quiero el hacha, por favor.")]
+    [InlineData("g4-nice", "Mucho gusto.")]
     [InlineData("g5-plan", "Voy a buscar madera.")]
     public void ABuildStepShowsOnlyTheEnglishCueUntilHelp(string stepId, string spanish)
     {
@@ -489,6 +488,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var step = session.Lessons.Current!;
         Assert.False(string.IsNullOrWhiteSpace(view.English));
         Assert.Null(view.Hint);
+        Assert.DoesNotContain(spanish.TrimEnd('.', '!', '?').TrimStart('¿', '¡'), view.English, StringComparison.OrdinalIgnoreCase); // Z10b: the English cue does not give the answer away
         Assert.Equal(step.Line!.Text, view.Spanish); // the NPC's line is all the Spanish an answer step shows; the answer is the learner's to build
         Assert.NotEqual(spanish, view.Spanish);
         Assert.False(session.Lessons.Focus!.Card);
@@ -503,6 +503,10 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         Assert.Contains("quiere", AtStep("g3-what").Lessons.View!.English, StringComparison.Ordinal);
         Assert.Contains("“Sí, por favor”", AtStep("g5-order").Lessons.View!.English, StringComparison.Ordinal);
         Assert.False(AtStep("g2-who").Lessons.Current!.Build); // es el herrero is new: the step shows it
+        Assert.Contains("“¿Cómo te llamas?”", AtStep("g4-name").Lessons.View!.English, StringComparison.Ordinal); // Z10b: asked for the first time, so not a build step
+        Assert.Contains("“Quiero el hacha, por favor”", AtStep("g5-want").Lessons.View!.English, StringComparison.Ordinal);
+        Assert.All(new[] { "g4-name", "g5-want" }, id => Assert.False(Book.Find(LessonId)!.Steps.Single(s => s.Id == id).Build));
+        Assert.Equal(["g1-name", "g3-what", "g4-nice", "g5-plan"], Book.Find(LessonId)!.Steps.Where(static s => s.Build).Select(static s => s.Id)); // four build steps since Z10b (five before; g4-name and g5-want are met for the first time, g4-nice is a build step instead)
     }
 
     // ---- The shop is held at the step that asks for the axe (Z10: item 2's rule, the flag holdShop).
@@ -532,6 +536,27 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         Assert.DoesNotContain("smith.cant_pay", turn.HostEvents);
         Assert.DoesNotContain(session.Events.Skip(events).OfType<WorldEvent>(), static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven);
         Assert.Equal((coins, wood, 0), (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(ItemId.Wood), session.Simulation.Inventory.Count(TestItems.Axe)));
+    }
+
+    [Theory]
+    [InlineData("Quiero hierro, por favor")]
+    [InlineData("Quiero una antorcha")]
+    [InlineData("Vendo madera")]
+    [InlineData("Tengo madera, por favor")]
+    public void NoTradeIsMadeAtG5WantWhateverTheLearnerAsksForOrOffers(string line)
+    {
+        // Z10b: Domingo sells iron and torches and buys wood, and the step holds the shop: whatever the line, the coins and the wood are as they were.
+        var session = AtStep("g5-want", 5);
+        Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 3));
+        var before = (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(ItemId.Wood));
+        var events = session.Events.Count;
+
+        var turn = session.Say(line);
+
+        Assert.DoesNotContain("smith.sell_goods", turn.HostEvents);
+        Assert.DoesNotContain("smith.buy_wood", turn.HostEvents);
+        Assert.DoesNotContain(session.Events.Skip(events).OfType<WorldEvent>(), static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven);
+        Assert.Equal(before, (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(ItemId.Wood)));
     }
 
     // ---- The order the class gives (axe-handle, lessonStep g5-order), the coins either way, and the cases the free talk allows before the class.

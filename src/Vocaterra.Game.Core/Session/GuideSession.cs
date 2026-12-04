@@ -1026,7 +1026,7 @@ public abstract partial class GuideSession : IDisposable
             throw new InvalidOperationException("The turn worker is already started.");
         }
 
-        _worker = new TurnWorker(_npcs, Bundle, clockMilliseconds, loadSpeech, WorldSeed, defaultModelsFolder);
+        _worker = new TurnWorker(_npcs, Bundle, clockMilliseconds, loadSpeech, WorldSeed, defaultModelsFolder, phrases: Phrases);
         _worker.Start();
         return _worker;
     }
