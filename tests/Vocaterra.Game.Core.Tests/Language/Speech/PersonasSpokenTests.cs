@@ -13,9 +13,9 @@ namespace Vocaterra.Game.Core.Tests.Language.Speech;
 [Collection("speech models")]
 public sealed class PersonasSpokenTests(ITestOutputHelper output)
 {
-        private static readonly (string Step, string Spoken, string Intent, string MustHear)[] Said =
-    [
-        ("p1-want", "Queremos pan y agua.", "state_want", "queremos"),
+    private static readonly (string Step, string Spoken, string Intent, string MustHear)[] Said =
+[
+    ("p1-want", "Queremos pan y agua.", "state_want", "queremos"),
         ("p1-have", "Tenemos fruta.", "state_have", "tenemos"),
         ("p2-need", "Necesitamos monedas.", "state_want", "necesitamos"),
         ("p2-must", "Tengo que comprar pan.", "state_obligation", "comprar"),

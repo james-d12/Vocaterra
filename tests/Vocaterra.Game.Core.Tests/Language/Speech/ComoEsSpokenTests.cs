@@ -13,9 +13,9 @@ namespace Vocaterra.Game.Core.Tests.Language.Speech;
 [Collection("speech models")]
 public sealed class ComoEsSpokenTests(ITestOutputHelper output)
 {
-        private static readonly (string Step, string Spoken, string Intent, string MustHear)[] Said =
-    [
-        ("c2-like", "Me gusta la manzana.", "state_like", "gusta"),
+    private static readonly (string Step, string Spoken, string Intent, string MustHear)[] Said =
+[
+    ("c2-like", "Me gusta la manzana.", "state_like", "gusta"),
         ("c2-much", "Me gusta mucho.", "state_like", "mucho"),
         ("c3-big", "La manzana es grande.", "describe", "grande"),
         ("c3-want", "Quiero una manzana roja, por favor.", "request_item", "roja"),
