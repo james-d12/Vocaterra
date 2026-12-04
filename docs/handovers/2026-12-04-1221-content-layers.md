@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-04 13:04 UTC (CLm1 gated and merged; draft PR opened)
+Updated: 2026-12-04 17:33 UTC (CLm1b and CL21 running; waiting for the owner to merge PR #90)
 Workstream: content in layers, the CL series (D-game-41), with core M109 to M113
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -19,9 +19,14 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 - **CLm1 is done:** gated and merged at `371b74fd` (16,830 passed, timing 24, no flaky), recorded in the plans and
   `docs/game/findings.md`; its worktree and branch are removed. The content hash is `dd996bc1…`.
-- **No agent or gate of this workstream is running.**
-- **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); its CI run on
-  the pushed record commit is the first to check; nothing read yet.
+- **Agents running** (Haiku 5.5, both from `10136d9d`; if a report is lost, inspect the worktree's `git log` and relaunch with the
+  same brief plus a note of the commits made):
+  - **CLm1b**, the fix for CI's fuzz failure (run 47340229366: the harness's `fuzz_plain` action gets an undefined pool by CL03's
+    default): worktree `.claude/worktrees/clm1b`, branch `CLm1b-fuzz-plain`, brief `.claude/briefs/clm1b-fuzz-plain.md`.
+  - **CL21 / M113**, `grammar --layout`: worktree `.claude/worktrees/cl21`, branch `CL21-grammar-layout`, brief
+    `.claude/briefs/cl21-grammar-layout.md`.
+- **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
+  (47340229366) failed only in the fuzz suite (2 of 145): CLm1b fixes it.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
   (`Z09-numeros-y-pan`, Z09 in progress), `.claude/worktrees/ui-overhaul`. The main checkout has another session's uncommitted
   handover moves.
@@ -37,9 +42,17 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **To watch:** the gate's test-time warning under shared load; one solution-wide run rejected `Vocaterra.Authoring.Tests.dll`;
   `AgentShorthand.cs`'s summary names an `npc` key the loader refuses (fix with M113 or the next core change there).
 
+## Owner, later on 2026-12-04
+
+- Z10 is done on `feature/lessons` (PR #90, draft, CI green) but not in `main`. The owner will merge PR #90 and say so; then merge
+  `main` into this branch (no direct merge of `feature/lessons`).
+- The rewrites start after Z10 even though Z11 to Z14 keep editing content: CL07 and CL08 are re-runnable migrations, re-run at each
+  later merge.
+- CL21 / M113 launched now.
+
 ## Next steps
 
-1. Read CI on the draft pull request (`gh run list --branch feature/content-layers`, `gh run view <id> --log-failed`); a failure becomes
-   a milestone. The fuzz suite runs only there: main's M105 to M108 meet this branch's shorthand for the first time in it.
-2. Brief CL21 / M113 (`grammar --layout`, Haiku 5.5, size S, rows in both plans) and launch it when the owner says go.
-3. When Z10 is in `main`: merge `main` again, then CL07 and CL08, then CL09.
+1. Gate CLm1b and CL21 as they report (one at a time, `GATE_TARGET=feature/content-layers scripts/merge-gate.sh "<id>:<branch>"`),
+   spot-check, record, push; read CI on PR #91.
+2. When the owner says PR #90 is merged: merge `main` in (a CLm2 milestone like CLm1), then CL07 and CL08 (they can run together),
+   then CL09.
