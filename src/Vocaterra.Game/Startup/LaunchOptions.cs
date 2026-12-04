@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Words;
@@ -45,7 +46,7 @@ public sealed record LaunchOptions
         + "                          game/world-options.json (mountains, hills, ocean, continents, rivers; each row has its min, max, step and default); an unknown id or a value off the grid is refused, and the\n"
         + "                          message lists the ids or the grid. The same seed with other options is another world (its own far-view cache); a save keeps its options and --load restores them\n"
         + "                          (--terrain with --load must name the save's own)\n"
-        + "  --content <dir>         the content bundle folder (default: content/game-v1 found above the executable or the current directory)\n"
+        + "  --content <dir>         the content bundle folder (default: " + GameContentPaths.RelativeBundleDirectory + " found above the executable or the current directory)\n"
         + "  --locale <code>         the learner's support language, a locale of content/locale (default: the bundle's supportLanguage, en)\n"
         + "  --scene <file>          the scene layout (default: game/scene.json in the bundle; a file of its own skips the bundle's hash check)\n"
         + "  --screenshot <path>     run on a fixed clock, run the steps below in order, save the back buffer as a PNG and exit\n"

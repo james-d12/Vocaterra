@@ -38,7 +38,7 @@ public sealed class NegationStepTests
     private static VoxelSession Session(string lesson, string? negationRetry = NegationRetry)
     {
         var strings = new Dictionary<string, string>(StringComparer.Ordinal);
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!;
         var rows = root["phrases"]!.AsArray();
         foreach (var (id, spanish) in Extra)
         {

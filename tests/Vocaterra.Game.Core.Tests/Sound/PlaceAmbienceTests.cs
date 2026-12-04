@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Atmosphere;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Sound;
@@ -160,7 +161,7 @@ public sealed class PlaceAmbienceTests
     {
         var composition = RegionTestWorld.Composition();
         var camp = new Listener(155.5, 72, 115.5, 0); // the mountain ledge
-        var places = AmbientPlaces.From(Vocaterra.Game.Core.World.Layout.SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json")));
+        var places = AmbientPlaces.From(Vocaterra.Game.Core.World.Layout.SceneLayout.Load(Repo.Bundle(GameFiles.Scene)));
 
         var before = AmbientBeds.At(places, camp, Noon, fireLit: false);
         var after = AmbientBeds.At(places, camp, Noon, fireLit: false, place: PlaceAmbience.At(composition.Places, camp.X, camp.Y, camp.Z));

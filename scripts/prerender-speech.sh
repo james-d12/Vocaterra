@@ -27,9 +27,11 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# The content paths (CL01, CL11): the bundle folder, or the content root with its layout.json (content.sh and the renderer both read it).
+source "$ROOT/scripts/lib/content-paths.sh"
 export VOCATERRA_MODELS_DIR="${VOCATERRA_MODELS_DIR:-$HOME/.local/share/vocaterra/models}"
 
-BUNDLE="content/game-v1"
+BUNDLE="$CONTENT_BUNDLE_DIR"
 TOOL="$ROOT/tools/Vocaterra.SpeechRender"
 
 # A check writes nothing, so the bundle is not re-hashed.
@@ -40,10 +42,10 @@ for arg in "$@"; do
 done
 
 # 1. The renderer loads the bundle and checks its hashes, so the manifest must match the files on disk first.
-scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
+scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 # 2. Render (the speech folder is written, the index and the checklist are rewritten, provenance gets the speech items).
 dotnet run --project "$TOOL" -- --bundle "$BUNDLE" "$@"
 # 3. Hash the bundle with the new files, then validate it.
-scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
+scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 scripts/content.sh validate "$BUNDLE"
 echo "speech: done; the listening table is docs/game/speech-checklist.md"

@@ -28,9 +28,23 @@ public static class BundlePack
         ArgumentException.ThrowIfNullOrEmpty(bundleDir);
         ArgumentException.ThrowIfNullOrEmpty(archivePath);
         var bundle = SpanishContent.Load(bundleDir);
-        var entries = BundleEntries(bundleDir);
-        var root = Path.GetFullPath(bundleDir);
+        return Write(new DirectorySource(bundleDir), bundle, archivePath);
+    }
 
+    /// <summary>
+    /// Like <see cref="Pack(string, string)"/> for a bundle a source presents (CL10, M112): the archive holds the virtual tree and the manifest, as the
+    /// extracted folder a host ships, whatever the physical layout was. An invalid bundle throws and writes nothing.
+    /// </summary>
+    public static (string BundleHash, int Files) Pack(IBundleSource source, string archivePath)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentException.ThrowIfNullOrEmpty(archivePath);
+        return Write(source, SpanishContent.Load(source), archivePath);
+    }
+
+    private static (string BundleHash, int Files) Write(IBundleSource source, ContentBundle bundle, string archivePath)
+    {
+        var entries = BundleEntries(source);
         using (var output = File.Create(archivePath))
         using (var archive = new ZipArchive(output, ZipArchiveMode.Create))
         {
@@ -38,9 +52,9 @@ public static class BundlePack
             {
                 var entry = archive.CreateEntry(relative, CompressionLevel.Optimal);
                 entry.LastWriteTime = FixedEntryTime;
-                using var source = File.OpenRead(Path.Combine(root, relative));
                 using var target = entry.Open();
-                source.CopyTo(target);
+                var bytes = string.Equals(relative, ContentPaths.Manifest, StringComparison.Ordinal) ? source.ReadManifest()! : source.ReadBytes(relative);
+                target.Write(bytes);
             }
         }
 
@@ -93,20 +107,13 @@ public static class BundlePack
         }
     }
 
-    // The bundle's files: every file under the directory whose path has no dot-segment, relative with '/' separators in ordinal order.
-    private static List<string> BundleEntries(string bundleDir)
+    // The bundle's files: every virtual path the source presents and the manifest, in ordinal order.
+    private static List<string> BundleEntries(IBundleSource source)
     {
-        var root = Path.GetFullPath(bundleDir);
-        var entries = new List<string>();
-        foreach (var file in Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories))
+        var entries = new List<string>(source.Paths);
+        if (source.ReadManifest() is not null)
         {
-            var relative = Path.GetRelativePath(root, file).Replace('\\', '/');
-            if (relative.Split('/').Any(static segment => segment.StartsWith('.')))
-            {
-                continue;
-            }
-
-            entries.Add(relative);
+            entries.Add(ContentPaths.Manifest);
         }
 
         entries.Sort(StringComparer.Ordinal);

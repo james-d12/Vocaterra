@@ -66,7 +66,7 @@ public sealed class FontTests
         strings.AddRange(RouteScene.Shipped.Npcs.All.SelectMany(static npc => new[] { npc.Label, npc.Called, npc.Title }));
 
         // Every template and prompt of the bundle, as written (the slot words are plain nouns the font covers as letters).
-        var bundle = Repo.Path("content", "game-v1");
+        var bundle = Repo.Bundle();
         using (var dialogue = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(bundle, "dialogue", "dialogue.json"))))
         {
             foreach (var pool in dialogue.RootElement.GetProperty("pools").EnumerateObject())
@@ -102,7 +102,7 @@ public sealed class FontTests
         // content-plan 3.2 (C04): the support language's strings are data, so the font check reads them all, as they are drawn ({npc:…} and {key:…} filled).
         // locales.json lists each locale's characters beyond printable ASCII, the set a font for it must draw.
         var cmap = TrueTypeCmap.Load(CommittedFonts[face]);
-        var bundle = LocaleBundle.Load(Repo.Path("content", "locale"));
+        var bundle = LocaleBundle.Load(Repo.Locale());
         foreach (var info in bundle.Locales)
         {
             var locale = RouteScene.Shipped.Locale.Code == info.Code ? RouteScene.Shipped.Locale : bundle.Text(info.Code);

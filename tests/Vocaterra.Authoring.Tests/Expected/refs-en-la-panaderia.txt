@@ -1,0 +1,39 @@
+en-la-panaderia
+defined:
+  lesson: game/lessons/en-la-panaderia.json  $.id
+used (64):
+  checks (8)
+    game/checks.json  $.items[94].lesson
+    game/checks.json  $.items[95].lesson
+    game/checks.json  $.items[96].lesson
+    game/checks.json  $.items[97].lesson
+    game/checks.json  $.items[98].lesson
+    game/checks.json  $.items[99].lesson
+    game/checks.json  $.items[100].lesson
+    game/checks.json  $.items[101].lesson
+  lesson index (1)
+    game/lessons.json  $.lessons[13]
+  world (1)
+    game/world.json  $.pass.requiredLessons[13]
+  locale (54)
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.title']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.summary']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.objective']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k0-review.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k0-intro.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-plan.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-plan.translation']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.translation']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.help']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.retry']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.personRetry']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.tenseRetry']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k1-answer.presentNote']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.text']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.translation']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.help']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.retry']
+    locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.option.1']
+    ... and 34 more (--all lists them)

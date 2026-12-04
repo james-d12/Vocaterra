@@ -12,6 +12,17 @@ memory is short, and runs it in a systemd user scope with a 6 GB memory cap, no 
 killed the command. Use `-m:4` for builds and `-m:2` for tests. It sets `VOCATERRA_LIMITED=1` for its command, so a script that calls
 `limited.sh` itself (`content-loop.sh`) can refuse to run under it instead of waiting for ever on the lock.
 
+## lib/content-paths.sh
+
+`scripts/lib/content-paths.sh` is sourced by the scripts that read the game's content (`content.sh`, `content-loop.sh`, `rehash-bundle.sh`,
+`prerender-speech.sh`, `playtest-build.sh`, `merge-gate.sh`); it is never run. It is the shell's copy of the game's content locator (CL01,
+`GameContentPaths` in `Vocaterra.Game.Core`): the layout's names (`content`, `content/game-v1`, `content/locale`, `content/grammar`,
+`content/schema`, `content/PHRASES.md`, `content/speech-index.json`) are written there and nowhere else in the scripts. It sets two families of
+variables. The `_REL` ones are repository-relative and fixed (`CONTENT_BUNDLE_REL`, `CONTENT_LOCALE_REL`, `CONTENT_GRAMMAR_STRINGS_REL`, and
+so on); the merge gate uses only these, so it never follows an environment variable. `CONTENT_BUNDLE_DIR` is the bundle the scripts work on: the
+folder named by `VOCATERRA_CONTENT_DIR` when it is set (the variable the game's search honours), else `content/game-v1`; `CONTENT_LOCALE_DIR`,
+`CONTENT_GRAMMAR_DIR`, `CONTENT_PHRASES_PATH` and the others sit beside that folder. A layout move (CL12) changes this file.
+
 ## test.sh
 
 Runs the test suite, or a tier of it, as the gate does (the build with `-m:4`, the tests with `-m:2`, both through `limited.sh`):
@@ -53,7 +64,15 @@ Runs the language core's content tool on a game content bundle (default `content
   `cefr-check --level a1` is a report of what is above A1 and never fails. Each lesson's own level is the host's `--validate-content`.
   `content-loop.sh` (below) runs it as its first step.
 
-The tool is the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
+- `author <command> [options]` runs the authoring CLI (CL05, `tools/Vocaterra.Authoring.Cli`, on the library `tools/Vocaterra.Authoring`), the
+  game's read-only tool for authors; every other verb above still goes to the core's tool. Commands: `check [--watch]` (the core's load and the
+  game's validator, problems as `file: message`; `--watch` runs it again on a change and leaves on Ctrl+C), `refs <id>` (where an id is defined
+  and used, by kind of file, with the JSON path; close matches for an unknown id), `graph <npc> [--format mermaid|text]` (the agent's states and
+  transitions), `talk <npc> [--script <file>]` (a talk on `NpcService` with the fixed seed and time of a `--transcript` run; `/event <name>`,
+  `/state`, `/quit`) and `lesson [<id>]` (a lesson as a script to review). `author help` prints the usage. Run it through `limited.sh` like
+  the rest (`scripts/limited.sh scripts/content.sh author check`); `--content <folder>` names another bundle.
+
+The core's verbs run the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
 current commit. Needs bash and the .NET SDK (`~/.dotnet` is used when present).
 
 ## content-loop.sh

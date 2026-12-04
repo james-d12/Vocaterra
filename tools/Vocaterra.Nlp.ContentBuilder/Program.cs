@@ -27,17 +27,21 @@ public static class Program
         Vocaterra.Nlp.ContentBuilder - build-time content pipeline
 
         Usage:
-          validate <bundleDir> [--strict]                    verify hashes and cross-references; exit 1 with the problem list; then run
+          validate <bundleDir> [--strict] [--layout <file>]  verify hashes and cross-references; exit 1 with the problem list; then run
                                                              the lint and print its errors and warnings (they fail the command only
                                                              with --strict)
-          hash <bundleDir> [--bundle-id ID] [--content-version V] [--language TAG] [--support-language TAG]
+          hash <bundleDir> [--bundle-id ID] [--content-version V] [--language TAG] [--support-language TAG] [--layout <file>]
                                                              rewrite manifest.json from the files on disk
-          pack <bundleDir> <out.zip>                         validate the bundle, then write it as a zip and <out.zip>.sha256 holding the
+          pack <bundleDir> <out.zip> [--layout <file>]       validate the bundle, then write it as a zip and <out.zip>.sha256 holding the
                                                              bundle hash; nothing is written for an invalid bundle
+          (--layout <file> reads the bundle through a layout file (ADR 0013) instead of as one folder: <bundleDir> is then the content root the
+           layout's physical paths are relative to, the manifest keeps the virtual paths, and a problem names the physical file. validate, hash,
+           pack, lint, cefr-check and grammar take it; without it every command behaves as before.)
           verify-pack <zip>                                  extract the archive to a temporary folder, validate it there and compare its
                                                              bundle hash with <zip>.sha256
-          cefr-check <bundleDir> --level a1|a2               list dialogue-template lemmas missing from the CEFR list
-          lint <bundleDir> [--strict] [--level a1|a2] [--fail-on-level] [--json] [--prompts a,b] [--host-pools p*,q]
+          cefr-check <bundleDir> --level a1|a2 [--layout <file>]
+                                                             list dialogue-template lemmas missing from the CEFR list
+          lint <bundleDir> [--layout <file>] [--strict] [--level a1|a2] [--fail-on-level] [--json] [--prompts a,b] [--host-pools p*,q]
                                                              check the content for mistakes the validator cannot see: example coverage,
                                                              confusion between intents, grammar hazards, unreachable content, CEFR level
                                                              (with --level), example error expectations; one finding per line, then a
@@ -46,13 +50,15 @@ public static class Program
                                                              --prompts measures reachability from those prompts only; --host-pools names
                                                              pools the host voices itself (exact ids, or a prefix ending in *); hashes are
                                                              not verified, so run it before hash
-          grammar <bundleDir> [--strings <jsonl> [--strings-only]] [--server URL] [--offline] [--cache FILE] [--waivers FILE]
+          grammar <bundleDir> [--layout <file>] [--strings <jsonl> [--strings-only]] [--server URL] [--offline] [--cache FILE] [--waivers FILE]
                   [--level picky|default] [--format text|json] [--strict] [--prune]
                                                              check the Spanish strings (dialogue lines, prompts, answer sets, intent examples,
                                                              slot templates rendered from sampled fillings, and the host's JSONL strings) with a
                                                              local LanguageTool server (default http://localhost:8081, plain 'es'); results are
                                                              cached in <bundle's folder>/grammar/<name>-cache.json and waivers are read from
-                                                             <name>-waivers.json beside it; --offline replays the cache only (a missing entry is an
+                                                             <name>-waivers.json beside it; with --layout the bundle dir is the content root, and
+                                                             the folder is still the one beside it (the same files as the folder form); a finding
+                                                             names a layered file as 'physical (as virtual)'; --offline replays the cache only (a missing entry is an
                                                              error); learner examples with expected error tags are graded as an oracle; findings
                                                              print like lint; exit 1 on errors (and warnings with --strict), 3 when no server
                                                              answers in online mode (skipped, not passed); online runs keep the cache's other
@@ -107,14 +113,14 @@ public static class Program
         {
             return command switch
             {
-                "validate" => Validate(new ArgumentList(args, 1, [], ["--strict"]), output, error),
-                "hash" => Hash(new ArgumentList(args, 1, ["--bundle-id", "--content-version", "--language", "--support-language"]), output, error),
-                "pack" => Pack(new ArgumentList(args, 1, []), output, error),
+                "validate" => Validate(new ArgumentList(args, 1, ["--layout"], ["--strict"]), output, error),
+                "hash" => Hash(new ArgumentList(args, 1, ["--bundle-id", "--content-version", "--language", "--support-language", "--layout"]), output, error),
+                "pack" => Pack(new ArgumentList(args, 1, ["--layout"]), output, error),
                 "verify-pack" => VerifyPack(new ArgumentList(args, 1, []), output, error),
-                "lint" => Lint(new ArgumentList(args, 1, ["--level", "--prompts", "--host-pools"], ["--strict", "--fail-on-level", "--json"]), output, error),
-                "cefr-check" => CefrCheck(new ArgumentList(args, 1, ["--level"]), output, error),
+                "lint" => Lint(new ArgumentList(args, 1, ["--level", "--prompts", "--host-pools", "--layout"], ["--strict", "--fail-on-level", "--json"]), output, error),
+                "cefr-check" => CefrCheck(new ArgumentList(args, 1, ["--level", "--layout"]), output, error),
                 "grammar" => GrammarCommand.Run(
-                    new ArgumentList(args, 1, ["--strings", "--server", "--cache", "--waivers", "--level", "--format"], ["--offline", "--strict", "--strings-only", "--prune"]),
+                    new ArgumentList(args, 1, ["--layout", "--strings", "--server", "--cache", "--waivers", "--level", "--format"], ["--offline", "--strict", "--strings-only", "--prune"]),
                     output,
                     error,
                     httpHandler),
@@ -141,7 +147,7 @@ public static class Program
         var dir = arguments.Positional(0, "bundleDir", exactly: 1);
         try
         {
-            var bundle = SpanishContent.Load(dir);
+            var bundle = LoadBundle(arguments, dir, options: null);
             output.WriteLine(string.Create(
                 CultureInfo.InvariantCulture,
                 $"OK: bundle '{bundle.Manifest.BundleId}' {bundle.Manifest.ContentVersion}, {bundle.Manifest.Files.Count} files, hash {bundle.ContentHash}"));
@@ -181,7 +187,7 @@ public static class Program
         try
         {
             // Hashes are not verified so the lint can run while content is being edited, before hash; run validate before shipping.
-            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false });
+            bundle = LoadBundle(arguments, dir, new ContentLoadOptions { VerifyHashes = false });
         }
         catch (ContentValidationException ex)
         {
@@ -225,12 +231,48 @@ public static class Program
             return ExitInvalid;
         }
 
-        var manifest = ContentManifest.Compute(dir, arguments.Option("--bundle-id"), arguments.Option("--content-version"), language, arguments.Option("--support-language"));
-        File.WriteAllText(Path.Combine(dir, ContentPaths.Manifest), manifest.ToJson(), new UTF8Encoding(false));
+        string manifestFile;
+        ContentManifest manifest;
+        try
+        {
+            if (arguments.Option("--layout") is { } layout)
+            {
+                var source = LayoutSource.Open(layout, dir);
+                manifest = ContentManifest.Compute(
+                    source,
+                    arguments.Option("--bundle-id"),
+                    arguments.Option("--content-version"),
+                    language,
+                    arguments.Option("--support-language"),
+                    new DirectoryInfo(Path.GetFullPath(dir)).Name);
+                manifestFile = source.ManifestFile;
+            }
+            else
+            {
+                manifest = ContentManifest.Compute(dir, arguments.Option("--bundle-id"), arguments.Option("--content-version"), language, arguments.Option("--support-language"));
+                manifestFile = Path.Combine(dir, ContentPaths.Manifest);
+            }
+        }
+        catch (ContentValidationException ex)
+        {
+            error.WriteLine(ex.Message);
+            return ExitInvalid;
+        }
+
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(manifestFile))!);
+        File.WriteAllText(manifestFile, manifest.ToJson(), new UTF8Encoding(false));
         output.WriteLine(string.Create(
             CultureInfo.InvariantCulture,
             $"wrote {ContentPaths.Manifest}: {manifest.Files.Count} files, hash {manifest.BundleHash}"));
         return ExitOk;
+    }
+
+    // The bundle a command reads: the folder, or with --layout the layout over it (the folder is then the content root).
+    private static ContentBundle LoadBundle(ArgumentList arguments, string dir, ContentLoadOptions? options)
+    {
+        return arguments.Option("--layout") is { } layout
+            ? SpanishContent.Load(LayoutSource.Open(layout, dir), options)
+            : SpanishContent.Load(dir, options);
     }
 
     private static int Pack(ArgumentList arguments, TextWriter output, TextWriter error)
@@ -239,7 +281,9 @@ public static class Program
         var archive = arguments.Positional(1, "out.zip", exactly: 2);
         try
         {
-            var (hash, files) = BundlePack.Pack(dir, archive);
+            var (hash, files) = arguments.Option("--layout") is { } layout
+                ? BundlePack.Pack(LayoutSource.Open(layout, dir), archive)
+                : BundlePack.Pack(dir, archive);
             output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"packed {files} files into {archive}, bundle hash {hash}"));
             output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"wrote {archive}{BundlePack.SidecarSuffix}"));
             return ExitOk;
@@ -280,7 +324,7 @@ public static class Program
         try
         {
             // Hashes are not verified so the check can run while content is being edited; run validate before shipping.
-            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false });
+            bundle = LoadBundle(arguments, dir, new ContentLoadOptions { VerifyHashes = false });
         }
         catch (ContentValidationException ex)
         {

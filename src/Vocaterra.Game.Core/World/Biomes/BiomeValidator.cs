@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World.Generation.Procedural;
 using Vocaterra.Game.Core.World.Layout;
@@ -12,7 +13,7 @@ namespace Vocaterra.Game.Core.World.Biomes;
 /// </summary>
 internal static partial class BiomeValidator
 {
-    private const string File = BiomeData.RelativePath;
+    private const string File = GameFiles.Biomes;
 
     /// <summary>Every problem of the biomes, in a fixed order; empty when the values hold together.</summary>
     /// <param name="biomes">The biomes.</param>

@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 
 namespace Vocaterra.Game.Core.Tests.TestSupport;
@@ -8,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.TestSupport;
 /// </summary>
 internal static class TestItems
 {
-    private static readonly Lazy<IItemCatalogue> Shipped = new(() => ItemCatalogue.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "items.json"))));
+    private static readonly Lazy<IItemCatalogue> Shipped = new(() => ItemCatalogue.Parse(File.ReadAllText(Repo.Bundle(GameFiles.Items))));
 
     /// <summary>The bread (<c>pan</c>), a data row only.</summary>
     public const ItemId Bread = (ItemId)28;

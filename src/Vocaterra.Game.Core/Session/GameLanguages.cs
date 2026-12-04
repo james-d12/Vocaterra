@@ -19,4 +19,8 @@ public static class GameLanguages
     /// <summary>Loads the bundle in <paramref name="bundleDirectory"/> with the pack its manifest names.</summary>
     public static ContentBundle Load(string bundleDirectory, ContentLoadOptions? options = null) =>
         ContentLoader.Load(bundleDirectory, options is null ? LoadOptions : options with { LanguagePacks = Packs });
+
+    /// <summary>Loads the bundle a source presents (a folder or a layout, <c>GameContentPaths.Open</c>) with the pack its manifest names.</summary>
+    public static ContentBundle Load(IBundleSource source, ContentLoadOptions? options = null) =>
+        ContentLoader.Load(source, options is null ? LoadOptions : options with { LanguagePacks = Packs });
 }

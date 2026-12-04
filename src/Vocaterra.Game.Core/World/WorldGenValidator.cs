@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.World.Noise;
 
 namespace Vocaterra.Game.Core.World;
@@ -9,7 +10,7 @@ namespace Vocaterra.Game.Core.World;
 /// </summary>
 internal static class WorldGenValidator
 {
-    private const string File = WorldGenData.RelativePath;
+    private const string File = GameFiles.World;
 
     /// <summary>Every problem of the world's numbers, in a fixed order; empty when the values hold together.</summary>
     /// <param name="world">The world's numbers.</param>

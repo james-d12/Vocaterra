@@ -28,13 +28,11 @@ Last checked against `main`: 2026-11-15 (after pull requests #64, #65 and #66). 
 | D-game-26 | Should a dammed river drain? (Sources never drain today.) Not yet recorded as a decision | Nothing | [water plan](game/water-plan.md) section 8 |
 | D-game-30 | Orders are offered and taken on (issue #54, PR #57, proposed): confirm the design, the wording of the eight new lines, and whether a declined order returns the next day (built) or at the next talk | Nothing; built on `fix/quest-giving` | [game/decisions](game/decisions.md) |
 | Backlog | R05, R11, R12, R14, R15, R18: the pre-check stopping early, a title screen (now Q01, D-game-37), adaptive pacing, a numbers lesson, more NPCs, an orders loop; before or after the first pilot | The X series' follow-ups | [improvement backlog](research/2026-10-23-improvement-backlog.md) section 5 |
-| Studio | Accept or reject the Vocaterra Studio plan (ST01 to ST08; it would replace C10); five questions | Content tooling | [studio plan](research/2026-11-04-vocaterra-studio-plan.md) |
-| German | Seven decisions: bundle shape, saves, register, voices, scope | T01 to T10 (part 1 is pull request #51) | [German in the game](research/2026-11-04-german-in-the-game.md) |
+| German | Whether to add German as a course, and the German report's decisions 1 and 4 to 7 (variety and register, content trust, voices, scope); decisions 2 (bundle shape) and 3 (saves) are settled by D-game-41 | A German course, after CL15 | [German in the game](research/2026-11-04-german-in-the-game.md) section 8, [content-layers plan](game/content-layers-plan.md) |
 | Mobile | Six questions, in no decision register | Nothing planned | [mobile feasibility](research/2026-10-30-mobile-feasibility.md) section 6 |
 | Core systems | Items as data, instructions as content, the learner signal; the cast's size; specialist words against the A2 gate | W12 onward | [core systems review](research/2026-11-01-core-systems-review.md) section 5 |
 | Settlement, after the first slice | The larger village with more interiors (the proposal's phase 6): register it or not, after a playtest of the first slice. Phase 7, the larger valley, is taken over by the B series (D-game-34). The first slice's own choices were answered on 2026-11-10 (D-game-32) | Those phases' milestones | [settlement plan](game/settlement-plan.md) sections 7 and 8.6 |
 | Playtest | Sessions 7 to 10: a late-start profile, the battery's size, testers with A1 Spanish | "Not planned" | [playtest](game/playtest.md) section 14 |
-| Content | Should `content/PHRASES.md` be generated from data? | Nothing | [content plan](game/content-plan.md) |
 
 Deferred by the owner and not to be raised: core D1's remainder and D4, and D-game-12 (a competent Spanish reviewer).
 
@@ -42,7 +40,8 @@ Deferred by the owner and not to be raised: core D1's remainder and D4, and D-ga
 
 | Item | What | Detail |
 | --- | --- | --- |
-| Pull requests | #51 (`feature/german`) is open | GitHub |
+| Pull requests | None open on 2026-12-02; #51 (`feature/german`) was closed unmerged on 2026-11-30 | GitHub |
+| Content layers | CL01 to CL06, CL10 and CL11 done (2026-12-02); the rest moves content and waits for the Z series in `main` | [content-layers plan](game/content-layers-plan.md) section 4 |
 | Listening | Every speech file, none marked (the count is the checklist's "To hear" line) | [speech checklist](game/speech-checklist.md) |
 | Pre-flight | The owner's pre-flight, steps 1 to 7; the next-day recall has never been run | [playtest](game/playtest.md) section 12 |
 | W11 | The bread pilot: three tester sittings, delayed recall, the go or no-go | [activities plan](game/activities-plan.md) |
@@ -56,18 +55,19 @@ Deferred by the owner and not to be raised: core D1's remainder and D4, and D-ga
 | --- | --- | --- | --- |
 | After the B series | On `feature/world-next` (cut from `main` 2026-11-18, D-game-34 item 61): the chunk-speed series B35 to B40 first, then B32 to B34, B23 (propagated light), B16 (regions), B19 (documented only; the owner's go), the caching ideas, and the open findings (cave mouths rare near the start, far-view seams on water, spruce leaf seams, the taiga's trees, and more) | after PR #72 | [handover](handovers/2026-11-19-2035-lod-lifecycle.md) |
 | Core | M86, O9's double silent h (fuzz seed `8HYgz_I9Ysn1`; a silent-h failure of `PronunciationFuzzTests` on "oh hundan", seed `9MOxzRBVGLK4`, was seen once on 2026-11-10 and may be the same family; the same day `PipelineFuzzTests.OpenFallback...` once had `fallback:second-chosen` at 4 against its minimum of 5, a thin margin) | open: launched 2026-11-08, nothing landed | [core plan](nlp/implementation-plan.md) §5 |
-| Core | M27b, M27c: content layering, format de-duplication | todo | [core plan](nlp/implementation-plan.md) §10 |
+| Core | M109 to M112: the CL series' core part (the agent shorthand, defaults and several files per kind, housekeeping, the layout file); they replace M27b and M27c | proposed 2026-12-02 (D-game-41) | [core plan](nlp/implementation-plan.md) §5 |
 | Core | M27a2, M28b, M28c, M28d, M29a, M29b, M29d, M29i | proposed | [core plan](nlp/implementation-plan.md) §5 |
 | Core | M20 to M25: tagger, LLM drafting, oracles, intent classifier, speech check, tutor | unscheduled, behind D8 to D13 | [core plan](nlp/implementation-plan.md) §9 |
-| Core | M36 to M48, German | recorded only on `main`; in progress on `feature/german` | [core plan](nlp/implementation-plan.md) §11 |
+| Core | M36 to M48, German | recorded on `main`; M36 to M39 and M43 begun on `feature/german`, whose PR #51 was closed unmerged on 2026-11-30 | [core plan](nlp/implementation-plan.md) §11 |
 | Core | M68, CI timing budgets | only if a timed test fails on CI | [core plan](nlp/implementation-plan.md) §5 |
 | Game W | W12 to W21: items as data, durability, the axe handle, dishes, the beacon, farming, the notice board, prices | planned | [activities plan](game/activities-plan.md) |
 | Game W | W22 to W29 | held until the pilot's data; the first bought plot and the stake moved to the Y series (D-game-32) | [activities plan](game/activities-plan.md) |
 | Game B | B00 to B16: a tall procedural world round hand-crafted regions (biomes, ranges, rivers, lakes and sea; caves, lava, rock layers and ores; the pass out of the valley, opened by the lessons) | registered 2026-11-15 (D-game-34); in progress on `feature/biomes` | [biomes plan](game/biomes-plan.md) section 4 |
 | Game I | I00 to I10: items as data, the bag and its backpack slot, clothing, armour, cosmetic, accessory and off-hand slots, temperature and warmth, gear on the player, durability, sort and trash | accepted 2026-11-15 (D-game-35); I00 done 2026-11-15 (section 4.15 of the game plan); I01 and I06 wait for the owner's word; overlaps the biomes series on temperature (both describe `PlaceTemperature`) | [inventory plan](game/inventory-plan.md) |
 | Game K | K01 to K08: building, the oak set (log, planks, stairs, slab, fence, gate, door, trapdoor), a per-cell state byte, shaped collision and drawing, half-block steps; the land rules in the valley only | decided 2026-11-27 (D-game-36); K00 to K07 done; K08 done (2026-11-29); K09 (a table the player can make) done (2026-11-29); QA world (2026-11-30) found two bugs, fixed by K11 and K12, and K10 fixed a CI flake (2026-11-30); QA ui (2026-11-30) found three, fixed by K13 and K14 (2026-12-01); K15 (wood places as a log, planks crafted; 2026-12-01); PR #82 ready for review | [building plan](game/building-plan.md) |
+| Game C | C09 (assessed); C10, the authoring CLI, is replaced by CL05 and CL17 (D-game-41) | C09 not to start unless the owner asks | [content plan](game/content-plan.md) |
+| Game CL | CL01 to CL20: content in layers (the game, a course per language learnt, a locale per interface language); shorthand without copies; one naming convention; the languages pluggable, proved with a toy course and a pseudo-locale; the phrase sheet generated and the recordings out of the hash (CL19, CL20); the authoring CLI, then the Studio | registered 2026-12-02 (D-game-41); nothing built; the content rewrites wait for the Z series | [content-layers plan](game/content-layers-plan.md) section 4 |
 | Game Z | Z01 to Z07: lessons that build on each other (a recycled spine, after Paul Noble's courses), the player's name, the new first lesson and Luna's classes, then the village lessons re-cut; the core's M102 for the opening | in progress (D-game-38): phase 1 done 2026-12-01 (Z01 to Z05: the name, negation, the three Luna lessons, the recycling check); phase 2 next, specified by Z06 with the owner | [curriculum plan](game/curriculum-plan.md) |
-| Game C | C09 (assessed), C10 the authoring CLI (specified) | not to start unless the owner asks | [content plan](game/content-plan.md) |
 | Game X | X07 the owner's tools, X09 playtest tooling | planned | [game plan](game/implementation-plan.md) section 4.5 |
 | Game P | P10, the Godot spike | optional | [game plan](game/implementation-plan.md) section 4 |
 | Game U | U03, U04; any visual redesign | after the pilot; a redesign is not planned | [game plan](game/implementation-plan.md) section 4.9 |

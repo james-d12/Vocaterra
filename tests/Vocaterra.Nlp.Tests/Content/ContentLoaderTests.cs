@@ -78,13 +78,13 @@ public class ContentLoaderTests
     {
         using var bundle = new TempBundle();
         bundle.Touch("prompts/prompts.json");
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
         bundle.Delete("answer-sets/places-basic.json");
 
         var exception = LoadFails(bundle.Directory);
 
         Assert.Contains(exception.Problems, p => p.StartsWith("prompts/prompts.json: hash mismatch", StringComparison.Ordinal));
-        Assert.Contains(exception.Problems, p => p.StartsWith("effects/effects.json: hash mismatch", StringComparison.Ordinal));
+        Assert.Contains(exception.Problems, p => p.StartsWith("evaluation/evaluation-config.json: hash mismatch", StringComparison.Ordinal));
         Assert.Contains(exception.Problems, p => p.StartsWith("answer-sets/places-basic.json: file is missing", StringComparison.Ordinal));
         foreach (var problem in exception.Problems)
         {
@@ -92,6 +92,29 @@ public class ContentLoaderTests
         }
 
         Assert.StartsWith("Content bundle is invalid (", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheBundleLoadsWithoutAnEffectsFile()
+    {
+        // M111: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
+        Assert.False(File.Exists(Path.Combine(TestSupport.BundleDir, "effects", "effects.json")));
+
+        var loaded = SpanishContent.Load(TestSupport.BundleDir, new ContentLoadOptions { VerifyHashes = true });
+
+        Assert.Empty(loaded.Effects.Effects);
+    }
+
+    [Fact]
+    public void APresentEffectsFileIsValidatedAsBefore()
+    {
+        using var bundle = new TempBundle();
+        bundle.WriteWithProvenance("effects/effects.json", """{ "effects": [ { "effectId": "e1", "intent": "no_such_intent", "kind": "trade_price", "curve": [ { "correctness": 0, "value": 1 }, { "correctness": 1, "value": 2 } ] } ] }""");
+        bundle.Rehash();
+
+        var problems = LoadFails(bundle.Directory).Problems;
+
+        Assert.Contains(problems, p => p.StartsWith("effects/effects.json: effect 'e1' references unknown intent 'no_such_intent'", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -264,12 +287,12 @@ public class ContentLoaderTests
     public void ABomAtTheStartOfAFileIsTolerated()
     {
         using var bundle = new TempBundle();
-        var text = bundle.Read("effects/effects.json");
-        File.WriteAllBytes(bundle.PathOf("effects/effects.json"), [.. new byte[] { 0xEF, 0xBB, 0xBF }, .. Encoding.UTF8.GetBytes(text)]);
+        var text = bundle.Read("evaluation/evaluation-config.json");
+        File.WriteAllBytes(bundle.PathOf("evaluation/evaluation-config.json"), [.. new byte[] { 0xEF, 0xBB, 0xBF }, .. Encoding.UTF8.GetBytes(text)]);
 
         var loaded = SpanishContent.Load(bundle.Directory);
 
-        Assert.Equal(TestSupport.Bundle.Effects, loaded.Effects);
+        Assert.Equal(TestSupport.Bundle.EvaluationConfig, loaded.EvaluationConfig);
     }
 
     public static TheoryData<string, string> Damages()
@@ -348,7 +371,7 @@ public class ContentLoaderTests
                     root => root["states"]![0]!["transitions"]!.AsArray().Add(JsonNode.Parse("{\"onHostEvent\":\"fx_ping\",\"on\":{\"negated\":true},\"to\":\"idle\",\"actions\":[]}")));
                 break;
             case "effect-unknown-intent":
-                bundle.Write(
+                bundle.WriteWithProvenance(
                     "effects/effects.json",
                     "{\"effects\":[{\"effectId\":\"fx_effect\",\"intent\":\"gone\",\"kind\":\"k\",\"curve\":[{\"correctness\":0,\"value\":0},{\"correctness\":1,\"value\":1}],\"requiresCommunicated\":true}]}");
                 break;

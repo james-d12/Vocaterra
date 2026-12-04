@@ -14,8 +14,6 @@ namespace Vocaterra.Game.Core.Npc;
 /// </summary>
 public sealed class HostEventTable
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/host-events.json";
 
     /// <summary>The file's format: 2 since village-plan V02 (a count on <c>give_item</c>, <c>point_at_place</c>, <c>point_at_slot</c>).</summary>
     public const int SchemaVersion = 2;
@@ -31,7 +29,7 @@ public sealed class HostEventTable
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <param name="items">The item catalogue the actions' item names are looked up in.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static HostEventTable Load(ContentBundle bundle, IItemCatalogue items) => Parse(GameData.HostText(bundle, RelativePath), items);
+    public static HostEventTable Load(ContentBundle bundle, IItemCatalogue items) => Parse(GameData.HostText(bundle, GameFiles.HostEvents), items);
 
     /// <summary>
     /// Builds the table from the file's text: <c>{ "schemaVersion": 2, "events": [ { "npc", "event", "action": { "kind": "give_item", "item", "count"? } | { "kind":
@@ -52,7 +50,7 @@ public sealed class HostEventTable
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.HostEvents} must have schemaVersion {SchemaVersion}.");
             }
 
             var table = new Dictionary<(string, string), NpcEffect>();
@@ -78,11 +76,11 @@ public sealed class HostEventTable
                     "sell_plot" => new NpcEffect(NpcEffectKind.SellPlot, ItemNamed(items, Text(action, "item"))),
                     "teach_recipe" => new NpcEffect(NpcEffectKind.TeachRecipe, Procedure: OptionalText(action, "procedure")),
                     "start_procedure" => new NpcEffect(NpcEffectKind.StartProcedure, Procedure: OptionalText(action, "procedure")),
-                    var kind => throw new InvalidDataException($"{RelativePath}: the action '{kind}' of {npc}'s '{name}' is not one of {string.Join(", ", Kinds)}."),
+                    var kind => throw new InvalidDataException($"{GameFiles.HostEvents}: the action '{kind}' of {npc}'s '{name}' is not one of {string.Join(", ", Kinds)}."),
                 };
                 if (!table.TryAdd((npc, name), effect))
                 {
-                    throw new InvalidDataException($"{RelativePath}: {npc}'s '{name}' is given twice.");
+                    throw new InvalidDataException($"{GameFiles.HostEvents}: {npc}'s '{name}' is given twice.");
                 }
             }
 
@@ -90,7 +88,7 @@ public sealed class HostEventTable
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.HostEvents} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -128,7 +126,7 @@ public sealed class HostEventTable
 
         return count.ValueKind == JsonValueKind.Number && count.TryGetInt32(out var number) && number >= 1 && number <= items.Get(effect.Item).MaxStack
             ? effect with { Count = number }
-            : throw new InvalidDataException($"{RelativePath}: the count of {npc}'s '{name}' must be \"{NpcEffect.QuantitySlot}\" or a number from 1 to the item's stack.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the count of {npc}'s '{name}' must be \"{NpcEffect.QuantitySlot}\" or a number from 1 to the item's stack.");
     }
 
     // The nouns whose request a gift answers (V21, "asked"): a list of catalogue lemmas, or none when the gift does not depend on the request.
@@ -142,7 +140,7 @@ public sealed class HostEventTable
         var nouns = asked.ValueKind == JsonValueKind.Array ? asked.EnumerateArray().Select(static n => n.ValueKind == JsonValueKind.String ? n.GetString() ?? string.Empty : string.Empty).ToList() : [];
         return nouns.Count > 0 && nouns.All(static n => !string.IsNullOrWhiteSpace(n))
             ? nouns
-            : throw new InvalidDataException($"{RelativePath}: the 'asked' of {npc}'s '{name}' must be a list of nouns.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the 'asked' of {npc}'s '{name}' must be a list of nouns.");
     }
 
     // The nouns a gift answers with another NPC event (V21b, "instead"): a map of catalogue lemma to the suffix of the host event the NPC answers (pan: give_bread).
@@ -158,14 +156,14 @@ public sealed class HostEventTable
             : [];
         return map.Count > 0 && map.All(static p => !string.IsNullOrWhiteSpace(p.Key) && !string.IsNullOrWhiteSpace(p.Value)) && action.TryGetProperty("asked", out _)
             ? map
-            : throw new InvalidDataException($"{RelativePath}: the 'instead' of {npc}'s '{name}' must map nouns to event names, and the gift must have 'asked'.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the 'instead' of {npc}'s '{name}' must map nouns to event names, and the gift must have 'asked'.");
     }
 
     // The price of a sale: a number of coins from 1.
     private static int Price(JsonElement action, string npc, string name) =>
         action.TryGetProperty("price", out var price) && price.ValueKind == JsonValueKind.Number && price.TryGetInt32(out var coins) && coins >= 1
             ? coins
-            : throw new InvalidDataException($"{RelativePath}: the price of {npc}'s '{name}' must be a number of coins from 1.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the price of {npc}'s '{name}' must be a number of coins from 1.");
 
     // The price list of a sale or a purchase by name (W04): "slot": "item" (the only slot a sale reads) and "prices", a map of catalogue noun to a number of coins from 1, and
     // neither "item" nor "price". Whether each noun is in the catalogue is the validator's.
@@ -173,23 +171,23 @@ public sealed class HostEventTable
     {
         if (action.TryGetProperty("item", out _) || action.TryGetProperty("price", out _))
         {
-            throw new InvalidDataException($"{RelativePath}: {npc}'s '{name}' has either 'item' and 'price' or 'slot' and 'prices', not both.");
+            throw new InvalidDataException($"{GameFiles.HostEvents}: {npc}'s '{name}' has either 'item' and 'price' or 'slot' and 'prices', not both.");
         }
 
         if (!string.Equals(Text(action, "slot"), NpcEffect.ItemSlot, StringComparison.Ordinal))
         {
-            throw new InvalidDataException($"{RelativePath}: the slot of {npc}'s '{name}' must be \"{NpcEffect.ItemSlot}\".");
+            throw new InvalidDataException($"{GameFiles.HostEvents}: the slot of {npc}'s '{name}' must be \"{NpcEffect.ItemSlot}\".");
         }
 
         var prices = action.TryGetProperty("prices", out var list) && list.ValueKind == JsonValueKind.Object ? list.EnumerateObject().ToList() : [];
         return prices.Count > 0 && prices.All(static p => p.Value.ValueKind == JsonValueKind.Number && p.Value.TryGetInt32(out var coins) && coins >= 1)
             ? prices.ToDictionary(static p => p.Name, static p => p.Value.GetInt32(), StringComparer.Ordinal)
-            : throw new InvalidDataException($"{RelativePath}: the prices of {npc}'s '{name}' must map at least one noun to a number of coins from 1.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the prices of {npc}'s '{name}' must map at least one noun to a number of coins from 1.");
     }
 
     private static ItemId ItemNamed(IItemCatalogue items, string name) =>
         items.Find(name)?.Id
-        ?? throw new InvalidDataException($"{RelativePath} names an unknown item '{name}'.");
+        ?? throw new InvalidDataException($"{GameFiles.HostEvents} names an unknown item '{name}'.");
 
     // A text that may be left out (empty then): the procedure of teach_recipe and start_procedure, which is the NPC's own when it is not named (W08).
     private static string OptionalText(JsonElement element, string name) =>
@@ -198,5 +196,5 @@ public sealed class HostEventTable
     private static string Text(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(value.GetString())
             ? value.GetString()!
-            : throw new InvalidDataException($"{RelativePath}: the text '{name}' is missing or empty.");
+            : throw new InvalidDataException($"{GameFiles.HostEvents}: the text '{name}' is missing or empty.");
 }

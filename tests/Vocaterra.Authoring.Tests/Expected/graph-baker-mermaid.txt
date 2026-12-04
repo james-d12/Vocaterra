@@ -1,0 +1,165 @@
+stateDiagram-v2
+    [*] --> idle
+    idle --> idle: intent ask_wellbeing, communicated / baker_well
+    idle --> idle: intent ask_weather, communicated / baker_sun
+    idle --> idle: intent ask_activity, communicated / baker_job
+    idle --> idle: intent ask_name, communicated / baker_name
+    idle --> idle: intent ask_directions, communicated / baker_point, raises baker.point
+    idle --> idle: host event baker.unknown_place / baker_unknown_place
+    idle --> idle: intent ask_repeat, communicated / baker_again, raises guide.repeat
+    idle --> idle: intent ask_slower, communicated / baker_slower, raises guide.repeat_slow
+    idle --> idle: intent state_weather, communicated / baker_yes
+    idle --> idle: host event baker.weather / baker_weather
+    idle --> idle: host event baker.sun / baker_sun
+    idle --> idle: host event baker.cloudy / baker_cloudy
+    idle --> idle: host event baker.rain / baker_rain
+    idle --> idle: host event baker.fair / baker_fair
+    idle --> idle: host event baker.understood / baker_understood
+    idle --> idle: host event baker.true / baker_true
+    idle --> idle: host event baker.greet / baker_hello
+    idle --> idle: host event baker.delivered / baker_delivered, raises baker.pay
+    idle --> receiving: host event baker.order_ready / baker_receive
+    idle --> offering_order: host event baker.offer_order / baker_offer_order
+    idle --> idle: host event baker.cant_pay / baker_cant_pay
+    idle --> idle: host event baker.cant_pay_wait / baker_wait
+    idle --> idle: host event baker.wont_sell / baker_wont_sell
+    idle --> idle: host event baker.cant_sell / baker_cant_sell
+    idle --> idle: host event baker.wont_buy / baker_wont_buy
+    idle --> idle: host event baker.none_asked / baker_hay
+    idle --> idle: host event baker.none_offered / baker_none_offered
+    idle --> idle: host event baker.no_room / baker_no_room
+    idle --> offering_bake: host event baker.offer_bake / baker_offer_bake
+    idle --> offering_bake: host event baker.offer_craft / baker_offer_bake, raises baker.teach_recipe
+    idle --> teaching: host event baker.teach_start / baker_nice
+    idle --> idle: intent greet, communicated / baker_greet
+    idle --> idle: intent request_item, communicated / baker_refuse
+    idle --> idle: intent request_item, communicated / baker_sell, raises baker.sell_bread
+    idle --> idle: intent offer_item, communicated / baker_buy, raises baker.buy_wood
+    idle --> idle: intent ask_price, communicated / baker_price
+    idle --> idle: intent ask_total, communicated / baker_price
+    idle --> idle: intent ask_availability, communicated / baker_hay
+    idle --> idle: intent ask_help, communicated / baker_help
+    idle --> idle: intent dont_know, communicated / baker_help
+    idle --> idle: intent state_have, communicated / baker_refuse
+    idle --> idle: intent state_have, communicated / baker_nice
+    idle --> idle: intent state_action, communicated / baker_refuse
+    idle --> idle: intent state_action, communicated / baker_nice
+    idle --> idle: intent thank, communicated / baker_thank
+    idle --> idle: intent farewell, communicated / baker_bye
+    idle --> idle: intent state_wellbeing, communicated / baker_nice
+    idle --> idle: any intent, not communicated / not_understood
+    idle --> idle: fallback / not_understood
+    offering_bake --> idle: intent confirm, communicated / baker_teach_go, raises baker.start_bake
+    offering_bake --> idle: intent deny, communicated / baker_greet
+    offering_bake --> offering_bake: intent ask_help, communicated / baker_offer_bake
+    offering_bake --> offering_bake: intent dont_know, communicated / baker_offer_bake
+    offering_bake --> idle: intent ask_wellbeing, communicated / baker_well
+    offering_bake --> idle: intent ask_weather, communicated / baker_sun
+    offering_bake --> idle: intent ask_activity, communicated / baker_job
+    offering_bake --> idle: intent ask_name, communicated / baker_name
+    offering_bake --> idle: intent ask_directions, communicated / baker_point, raises baker.point
+    offering_bake --> offering_bake: host event baker.unknown_place / baker_unknown_place
+    offering_bake --> offering_bake: intent ask_repeat, communicated / baker_again, raises guide.repeat
+    offering_bake --> offering_bake: intent ask_slower, communicated / baker_slower, raises guide.repeat_slow
+    offering_bake --> idle: intent state_weather, communicated / baker_yes
+    offering_bake --> idle: intent greet, communicated / baker_greet
+    offering_bake --> offering_bake: intent request_item, communicated / baker_refuse
+    offering_bake --> idle: intent request_item, communicated / baker_sell, raises baker.sell_bread
+    offering_bake --> idle: intent offer_item, communicated / baker_buy, raises baker.buy_wood
+    offering_bake --> idle: intent ask_price, communicated / baker_price
+    offering_bake --> idle: intent ask_total, communicated / baker_price
+    offering_bake --> idle: intent ask_availability, communicated / baker_hay
+    offering_bake --> offering_bake: intent state_have, communicated / baker_refuse
+    offering_bake --> idle: intent state_have, communicated / baker_nice
+    offering_bake --> offering_bake: intent state_action, communicated / baker_refuse
+    offering_bake --> idle: intent state_action, communicated / baker_nice
+    offering_bake --> idle: intent thank, communicated / baker_thank
+    offering_bake --> idle: intent farewell, communicated / baker_bye
+    offering_bake --> teaching: host event baker.teach_start / baker_nice
+    offering_bake --> idle: host event baker.delivered / baker_delivered, raises baker.pay
+    offering_bake --> offering_bake: intent state_wellbeing, communicated / baker_nice
+    offering_bake --> receiving: host event baker.order_ready / baker_receive
+    offering_bake --> offering_order: host event baker.offer_order / baker_offer_order
+    offering_bake --> offering_bake: any intent, not communicated / not_understood
+    offering_bake --> offering_bake: fallback / not_understood
+    teaching --> teaching: intent ask_repeat, communicated / baker_listen, raises baker.proc_repeat
+    teaching --> teaching: intent ask_slower, communicated / baker_listen, raises baker.proc_slower
+    teaching --> teaching: intent ask_help, communicated / baker_helping, raises baker.proc_help
+    teaching --> teaching: intent dont_know, communicated / baker_helping, raises baker.proc_help
+    teaching --> teaching: intent ask_availability, communicated / baker_give_missing, raises baker.give_missing
+    teaching --> teaching: intent request_item, communicated / baker_refuse
+    teaching --> teaching: intent request_item, communicated / baker_give_missing, raises baker.give_missing
+    teaching --> teaching: intent thank, communicated / baker_thank
+    teaching --> teaching: host event baker.nothing_missing / baker_has_all
+    teaching --> teaching: host event baker.gift_used / baker_gift_used
+    teaching --> teaching: host event baker.no_room / baker_no_room
+    teaching --> teaching: host event baker.teach_start / baker_nice
+    teaching --> idle: host event baker.teach_end / baker_nice
+    teaching --> idle: host event baker.delivered / baker_delivered, raises baker.pay
+    teaching --> teaching: intent greet, communicated / baker_hello
+    teaching --> teaching: intent ask_wellbeing, communicated / baker_well
+    teaching --> teaching: intent state_wellbeing, communicated / baker_nice
+    teaching --> teaching: intent farewell, communicated / baker_bye
+    teaching --> receiving: host event baker.order_ready / baker_receive
+    teaching --> teaching: any intent, not communicated / not_understood
+    teaching --> teaching: fallback / not_understood
+    receiving --> receiving: intent hand_over, communicated / answer_accepted, raises baker.hand_over
+    receiving --> receiving: intent ask_help, communicated / baker_receive_help
+    receiving --> receiving: intent dont_know, communicated / baker_receive_help
+    receiving --> receiving: host event baker.order_ready / baker_receive
+    receiving --> idle: host event baker.order_gone / baker_hello
+    receiving --> idle: host event baker.delivered / baker_delivered, raises baker.pay
+    receiving --> receiving: intent greet, communicated / baker_hello
+    receiving --> receiving: intent ask_wellbeing, communicated / baker_well
+    receiving --> receiving: intent state_wellbeing, communicated / baker_nice
+    receiving --> receiving: intent thank, communicated / baker_thank
+    receiving --> receiving: intent farewell, communicated / baker_bye
+    receiving --> receiving: any intent, not communicated / not_understood
+    receiving --> receiving: fallback / not_understood
+    offering_order --> idle: intent confirm, communicated / baker_order_yes, raises baker.accept_order
+    offering_order --> idle: intent deny, communicated / baker_ok, raises baker.decline_order
+    offering_order --> offering_order: intent ask_help, communicated / baker_offer_order
+    offering_order --> offering_order: intent dont_know, communicated / baker_offer_order
+    offering_order --> offering_order: host event baker.offer_order / baker_offer_order
+    offering_order --> idle: host event baker.offer_gone / baker_hello
+    offering_order --> idle: intent ask_wellbeing, communicated / baker_well
+    offering_order --> idle: intent ask_weather, communicated / baker_sun
+    offering_order --> idle: intent ask_activity, communicated / baker_job
+    offering_order --> idle: intent ask_name, communicated / baker_name
+    offering_order --> idle: intent ask_directions, communicated / baker_point, raises baker.point
+    offering_order --> offering_order: host event baker.unknown_place / baker_unknown_place
+    offering_order --> offering_order: intent ask_repeat, communicated / baker_again, raises guide.repeat
+    offering_order --> offering_order: intent ask_slower, communicated / baker_slower, raises guide.repeat_slow
+    offering_order --> idle: intent state_weather, communicated / baker_yes
+    offering_order --> idle: host event baker.weather / baker_weather
+    offering_order --> idle: host event baker.understood / baker_understood
+    offering_order --> idle: host event baker.true / baker_true
+    offering_order --> idle: host event baker.delivered / baker_delivered, raises baker.pay
+    offering_order --> receiving: host event baker.order_ready / baker_receive
+    offering_order --> idle: host event baker.cant_pay / baker_cant_pay
+    offering_order --> idle: host event baker.cant_pay_wait / baker_wait
+    offering_order --> idle: host event baker.wont_sell / baker_wont_sell
+    offering_order --> idle: host event baker.cant_sell / baker_cant_sell
+    offering_order --> idle: host event baker.wont_buy / baker_wont_buy
+    offering_order --> idle: host event baker.none_asked / baker_hay
+    offering_order --> idle: host event baker.none_offered / baker_none_offered
+    offering_order --> idle: host event baker.no_room / baker_no_room
+    offering_order --> offering_bake: host event baker.offer_bake / baker_offer_bake
+    offering_order --> offering_bake: host event baker.offer_craft / baker_offer_bake, raises baker.teach_recipe
+    offering_order --> teaching: host event baker.teach_start / baker_nice
+    offering_order --> idle: intent greet, communicated / baker_greet
+    offering_order --> offering_order: intent request_item, communicated / baker_refuse
+    offering_order --> idle: intent request_item, communicated / baker_sell, raises baker.sell_bread
+    offering_order --> idle: intent offer_item, communicated / baker_buy, raises baker.buy_wood
+    offering_order --> idle: intent ask_price, communicated / baker_price
+    offering_order --> idle: intent ask_total, communicated / baker_price
+    offering_order --> idle: intent ask_availability, communicated / baker_hay
+    offering_order --> offering_order: intent state_have, communicated / baker_refuse
+    offering_order --> idle: intent state_have, communicated / baker_nice
+    offering_order --> offering_order: intent state_action, communicated / baker_refuse
+    offering_order --> idle: intent state_action, communicated / baker_nice
+    offering_order --> idle: intent state_wellbeing, communicated / baker_nice
+    offering_order --> idle: intent thank, communicated / baker_thank
+    offering_order --> idle: intent farewell, communicated / baker_bye
+    offering_order --> offering_order: any intent, not communicated / not_understood
+    offering_order --> offering_order: fallback / not_understood

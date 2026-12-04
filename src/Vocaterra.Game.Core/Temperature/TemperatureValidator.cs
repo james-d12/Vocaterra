@@ -1,3 +1,5 @@
+using Vocaterra.Game.Core.Content;
+
 namespace Vocaterra.Game.Core.Temperature;
 
 /// <summary>
@@ -7,7 +9,7 @@ namespace Vocaterra.Game.Core.Temperature;
 /// </summary>
 internal static class TemperatureValidator
 {
-    private const string File = TemperatureData.RelativePath;
+    private const string File = GameFiles.Temperature;
     private const int Limit = 2000; // tenths: 200 degrees, far outside any real number and small enough that no sum overflows
 
     /// <summary>Every problem of the numbers and the bands, in a fixed order; empty when they hold together.</summary>

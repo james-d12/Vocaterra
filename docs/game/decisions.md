@@ -15,7 +15,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-6 | When a noun counts as known (drawn in colour), and what typed input earns | decided (owner, 2026-10-21); amended the same day: spaced uses with growing gaps, the guide prompts due words; amended again for the prototype brief: the world in full colour, the grey atlas behind `--greyscale` | nothing |
 | D-game-8 | The prototype brief adopted | decided (owner, 2026-10-21): 3D voxel, first person, MonoGame; the 2D slice parked (tag `2d-slice-p7`, removed at S4); Latin American neutral Spanish; nothing gated behind language or voice | nothing |
 | D-game-9 | Speech rules for the prototype | decided (owner, 2026-10-21, from the brief) | nothing |
-| D-game-10 | Learning measurement for the prototype | decided (owner, 2026-10-21, from the brief) | nothing |
+| D-game-10 | Learning measurement for the prototype | decided (owner, 2026-10-21, from the brief); to be amended by CL19 (D-game-41, 2026-12-02): the phrase data becomes the source of truth and `PHRASES.md` is generated from it | nothing |
 | D-game-11 | The Noun Town review data | decided (owner, 2026-10-21): raw review JSON never committed; summaries and fetch scripts in `docs/research/2026-10-21-noun-town/` | nothing |
 | D-game-12 | A competent Spanish reviewer for the phrase sheet and recordings | deferred by the owner (2026-10-21) with an interim workaround (provisional rows); the owner approved the LLM review pass (Opus) on 2026-10-21 | nothing; the playtest's content-trust gate stays provisional |
 | D-game-13 | English guidance for a player with no Spanish | decided (owner, 2026-10-22): on-screen English text only, fading per phrase; only Spanish is spoken | nothing |
@@ -42,6 +42,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-38 | Lessons that build on each other, and the player's name (the Z series, `docs/game/curriculum-plan.md`) | decided (owner, 2026-11-30): the lessons are rebuilt round a small spine of useful phrases, verbs and nouns that build up and come back throughout, after Paul Noble's courses; the first lesson teaches core Spanish, «me llamo» among it; the player picks a name at the start; amends D-game-15, D-game-25 item 1 (the introduction's content), D-game-37 item 1 (the New game page gains the name) and village-plan 3.5 for the lessons it rewrites | Z01 to Z07 |
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
+| D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14), the phrase sheet generated (CL19), the recordings out of the hash (CL20); 2026-12-04: the core milestones renumbered, `main` merged in, the `grammar --layout` change (M113) and a draft pull request | CL01 to CL20, core M109 to M112 (renumbered from M105 to M108 on 2026-12-04) |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -144,6 +145,9 @@ Lesson steps, reviews and the mic check decode once. The playtest counts `heard_
 2026-11-07.)
 
 ## D-game-10: learning measurement (decided, from the brief)
+
+*To be amended by CL19 (D-game-41, 2026-12-02). Once it lands, the course's phrase data is the source of truth and `content/PHRASES.md`
+is generated from it. The review marks are kept in a course file outside the hash.*
 
 A hand-authored phrase sheet (`content/PHRASES.md`) is the source of truth. Each phrase is tracked through shown-card, supported, unaided,
 choice-only (a recognition signal) and "no sé" uses. No automated CEFR placement or global score. A pre-check, a post-check and a later recall
@@ -1243,3 +1247,81 @@ owner chose **its own screen, its own key**.
    stream, like a craft, so a run stays deterministic; what does not fit is not given.
 4. **No learning effect.** Opening the screen marks no word as read; it is a test aid, not a lesson.
 
+## D-game-41: content in layers, the languages pluggable, an authoring CLI first (decided, 2026-12-02)
+
+*Numbered D-game-41 because D-game-40 is the highest on every branch on 2026-12-02.*
+
+**The ask.** A review of `content/` "to identify anywhere we can improve in how we are separating content":
+- reducing duplication, "e.g. duplicated dialogue options across npcs";
+- inconsistent naming ("`agents/` but they should really be called npcs");
+- "a clearer separation between game content, and language content";
+- "both the target language (language we are learning), and the lagnuage the game is in (locale) to be modular so we can slot in new
+  languages. E.g. I want English Locale, so I can learn German, instead of Spanish";
+- "supporting tools we could have to make managing the content easier, especiially around dialogue, lessons", with the 2026-11-04 Studio
+  plan as a source of ideas.
+
+The full request and the review are in `docs/research/2026-12-02-content-structure.md`.
+
+**Owner, 2026-12-02.** Asked four questions after the review, the owner took the recommendation each time.
+
+1. **The layout: by layer.**
+   - `content/game/` holds ids, numbers and rules, and no word the learner reads.
+   - `content/languages/<l2>/` holds a course: everything for learning one language, with its support text for each L1 in
+     `support/<l1>/`.
+   - `content/locales/<l1>/` holds the interface.
+
+   Inside each layer, every NPC and every lesson has a folder of its own. The core still sees one bundle with one language
+   (ADR 0011), through a layout file.
+2. **The tools: an authoring CLI first, the Studio after,** both on one library.
+   - **First:** the read-only commands (`check`, `refs`, `graph`, `talk`, `lesson`).
+   - **After the new layout:** the writing commands (`new`, `rename`, `fmt`, `coverage`, `strings`).
+   - **Last:** the Studio, planned again on the library.
+
+   C10 is replaced by CL05 and CL17. The Studio plan of 2026-11-04 is answered: it is planned again as CL18.
+3. **German: pluggable only.** The series makes the language learnt and the interface language pluggable. It proves this with a toy
+   course (`languages/xx`, on the core's test pack `Xx`) and a pseudo-locale (`locales/qps`). Adding German is a separate decision for
+   later. Of the seven decisions in the German report (2026-11-04):
+   - **Settled here:** the bundle shape (decision 2), as layers, and the saves (decision 3), as one save profile per language (CL15).
+   - **Still open:** decisions 1 and 4 to 7.
+4. **The scope now: write up and register.**
+   - **Registered:** the review, the plan and the milestones (CL00 to CL18, with core M105 to M108, renumbered M109 to M112 on 2026-12-04 replacing M27b and M27c).
+   - **Not yet:** nothing in the content or code changes until the owner picks a milestone.
+
+**Rules the series follows.**
+- **Rewrites:** each content rewrite is a re-runnable migration command, and it waits for the Z series to be in `main`.
+- **No save backward compatibility:** a changed save format raises the version and refuses older saves.
+- **Shorthand apart from behaviour changes:** shorthand that loads to the same objects is kept apart from changes of behaviour, whose
+  goldens are re-recorded in a commit of their own.
+
+**Owner, later on 2026-12-02: the plan's section 5.**
+
+1. **`villager` is renamed `mayor`.**
+   - **The owner's words:** "rename villager to major", read as `mayor`, because the NPC's label is «Alcalde» and its prompts are
+     already `mayor-*`.
+   - **When:** in CL09, in the same migration as the naming convention, so that each line and recording is renamed once.
+   - **Old saves:** an old save loses the villager's conversation state at a non-strict load (X01).
+   - **The shopkeeper:** its `shop_` and `stall-` prefixes follow the convention.
+2. **NPC names and labels are set per course** (CL14). Every course uses the same names unless it changes them.
+3. **`PHRASES.md`: the owner asked what it is for and what is recommended.** The recommendation (the plan's section 5) is to generate
+   it from the data:
+   - first, its four sheet-only columns (the learner error, the NPC and situation, the reviewer and the date) move into course data
+     outside the hash;
+   - then the sheet becomes a generated view that a test keeps current;
+   - D-game-10's "source of truth" passes to the course's phrase data.
+
+   **Agreed** (owner, 2026-12-02: "yes to both, add them to the milestones"): milestone CL19.
+4. **The generated speech: the owner asked for a recommendation.** The recommendation (the plan's section 5) is to take the
+   recordings out of the bundle's hash:
+   - they are pinned instead by their own index;
+   - a test checks every line has a recording made from its current text and voice.
+
+   **Agreed** in the same answer: milestone CL20. M107 (now M111) keeps only the optional effects file.
+
+**Owner, 2026-12-04: four answers.**
+
+1. **The core milestones are renumbered.** PR #89 (the Z series) reached `main` with its own M105 to M108. This series' core milestones
+   become M109 (was M105, the agent shorthand, CL02), M110 (was M106, the defaults, CL03), M111 (was M107, the optional effects file,
+   CL06) and M112 (was M108, the bundle source, CL10). Commit messages before 2026-12-04 keep the old numbers.
+2. **`main` is merged into `feature/content-layers` now**, after the renumbering, rather than once after Z10.
+3. **The content tool's `grammar` command gets a `--layout`** (core M113, found by CL11, needed by CL12), after the merge.
+4. **A draft pull request is opened** for `feature/content-layers`, so CI checks every push.

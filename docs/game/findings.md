@@ -3560,3 +3560,107 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   Z07c; for Z10, which re-cuts that lesson).
 - **CI on PR #89 green (2026-12-02, run 46965826329)** after Z07c, M107 and M108: `build-and-test` (with the fuzz suite) and
   `languagetool` passed. The run before (46955961356) had one fuzz failure left, fixed by M108.
+- **CL01, one content locator (2026-12-02, D-game-41).** The game finds its bundle through `GameContentPaths`
+  (`Vocaterra.Game.Core/Content`: `VOCATERRA_CONTENT_DIR` first, then the folders above the executable and the current directory, as
+  `GameBundle.Locate` did) and names its host files once, in `GameFiles` (33 entries; the 23 loaders' own `RelativePath` constants are
+  gone). The core's tests' `tests/Shared/GameBundleLocator.cs` now reads `VOCATERRA_CONTENT_DIR` first too (it ignored it). About 35 test
+  files and six scripts stopped spelling the path; the scripts source `scripts/lib/content-paths.sh`. The merge gate uses its
+  repository-relative names, so an environment variable never changes what the gate checks. Guards: `ContentPathGuardTests` (the bundle path
+  in a string literal only in the two locators, the guard itself and the core CLI's usage text) and `GameFilesTests` (every entry exists,
+  every JSON file under `game/` is listed). Still spelling the path, on purpose: `.github/workflows/ci.yml` and some docs (CL12 updates them).
+  The agent's full run failed one rule test (`ArchitectureRulesTests`' Environment allow-list named the old file), fixed and re-run alone.
+  Before and after identical: `prerender-speech.sh --check` (1,758 unchanged) and two host demos byte for byte; no file under `content/`.
+  Gated (merge `8baac6ec`): 15,318 passed, 9 skipped; timing 24; no flaky.
+- **CL02 (core M109), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
+  rules read the loaded `AgentDefinition` (no raw agent JSON in the game), so they see the expanded agents. The first gate was killed at the
+  shared 16 GB memory cap (exit 143) while another session's full test run was going; it was re-run once that run ended, as the
+  machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
+  percent longer (1,027 s to 1,230 s). The growth was in classes the milestone did not touch (`ProceduralCurrentsTests` 253 s to 345 s,
+  `OpenFallbackMeasurementTests` 231 s to 340 s), under a load average near 30, so it is load, not the change.
+- **CL05, the authoring library and read-only CLI (2026-12-02, D-game-41).** `tools/Vocaterra.Authoring` (the library: `Workspace`,
+  `IdIndex`, `NpcGraph`, `LessonScript`, `TalkSession`; references Vocaterra.Game.Core only, no package) and `tools/Vocaterra.Authoring.Cli`
+  (`check [--watch]`, `refs <id>`, `graph <npc>` in Mermaid or text, `talk <npc> [--script]` on `NpcService` with the `--transcript` seed
+  and time, `lesson <id>`), run by `scripts/content.sh author <command>`; `content/README.md` has a "Tools" section. One line outside the
+  tools: `InternalsVisibleTo Vocaterra.Authoring` in Vocaterra.Game.Core, so `Workspace` lists every validator problem rather than the
+  load's first throw. Known limits: `refs` matches exact ids, keys and locale-key segments, not prose; `manifest.json`, `provenance.json`,
+  `speech/` and the imported lexicon are not indexed; `talk` runs in an empty world (a purchase answers "you need more coins"). The
+  expected outputs (`tests/Vocaterra.Authoring.Tests/Expected/`, re-recorded with `VOCATERRA_RECORD_GOLDEN=1`) move with CL07, CL09 and
+  CL12. The gate's licence scan does not cover the new projects (no packages beyond the test ones). Gated (merge `8a9283a2`): 15,404
+  passed, 9 skipped; timing 24; no flaky.
+- **CL03 (core M110), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
+  dialogue, prompt or answer-set files directly and will break when CL08 shortens or splits them (`FontTests` lines 70 and 81,
+  `FourthNpcTests` 132 to 137, `WeatherAnswerBundleTests` 92, `GrammarStringsExtractorTests` 156); its brief must name them. Gated (merge
+  `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
+  `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
+  machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
+- **CL06, housekeeping, with core M111 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
+  ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
+  `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
+  nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
+  or over 160 characters fails, naming the file and path. M111: the core reads `effects/effects.json` through the source when present,
+  else an empty table; the file and its provenance item are deleted; no fuzz tolerance was needed. One key style: `generatedBy` in the
+  game's 14 files and schemas; camelCase keys in `content/speech-index.json` (SpeechRender, `GrammarStringsExtractor`); the core's lexicon
+  `generated_by` and `provenance.json` left as they are. The content hash is now `9ad3d227…` (was `b1cbcda4…`); the goldens did not
+  move; the save fixture's `stateDigest` moved once, since it hashes the raw bytes of `world.json`, `biomes.json` and `underground.json`.
+  `prerender-speech.sh --check`: 1,758 unchanged. *First gate FAILED* (one test, not flaky): CL10's
+  `BundleSourceProofTests.AProblemWithALayeredFileNamesThePhysicalFile` damaged `effects/effects.json`, which CL06 deleted: each branch
+  passed alone, the merge did not. The failed merge was dropped from the local feature branch (never pushed); the test now damages
+  `game/items.json`; no other test assumed the effects file. Once, a solution-wide run rejected `Vocaterra.Authoring.Tests.dll` as an
+  invalid argument; it passed alone and in the next runs (watch for it). Gated (merge `97b999ed`): 15,842 passed, 9 skipped; timing 24;
+  no flaky.
+- **CL04, JSON schemas for the core's formats (2026-12-02, D-game-41).** 14 draft-07 schemas in `content/schema/core/` (agent, behaviour,
+  intents, prompts, dialogue, answer set, shared answers, feedback policy, evaluation config, effects, lexicon, lexicon source sidecar,
+  provenance, manifest), each accepting the long form and the CL02 and CL03 shorthand, strict where the loader refuses unknown keys and open
+  where it ignores them, every property described. `mappings.json` maps globs to schemas (first match wins; no `$schema` key in the hashed
+  core files); `content/schema/README.md` gives the VS Code and JetBrains snippets (`.vscode/` is ignored by git). Guard `CoreSchemaTests`
+  (Game.Core.Tests, NJsonSchema): all 88 core JSON files of the bundle, the 4.7 MB Wiktionary lexicon included, validate in about 4 s,
+  plus valid and invalid fixtures for every shorthand form and loader refusal. *Found:* `AgentShorthand.cs`'s class summary names an `npc`
+  key on an include, which the loader refuses (`npc` goes in `with`): the comment is wrong; the prompts' `mode` and `difficulty` are
+  optional in the loader (the enum's first value), which the core's docs do not say; the lexicon's `case`, `verbForm`, `declension`,
+  `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
+  (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
+  (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
+- **CL10 (core M112), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
+  seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
+  overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
+  `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.
+- **CL11, the game reads through the bundle source (2026-12-02, D-game-41).** `GameContentPaths.Open(path?)` is the one place that opens
+  the content: it returns a `GameContentRoot` (the root, the bundle source, the locale source, `Physical` and `PhysicalFolder` for tools
+  that write, the grammar, schema, phrases and speech-index paths). A root with `layout.json` opens as a `LayoutSource`; any other folder
+  is a bundle folder (`DirectorySource`) whose parent is the root. `VOCATERRA_CONTENT_DIR` now names the content root, and a bundle folder
+  still works. The host files were already read from the loaded bundle's verified bytes, so they follow the layout by virtual path. The
+  locale is a bundle of its own (its own manifest and hash), so it has its own optional `locale-layout.json` at the root, else
+  `content/locale`. `GameLanguages`, `LocaleBundle`, the host, `GameSetup`, `SceneLocator`, SpeechRender, the authoring tools and the world
+  preview take the source. The Spanish pack's seed is one MSBuild property, `VocaterraLexiconSeed`. The scripts pass `--layout` when a
+  layout exists; `merge-gate.sh` uses two fixed, repository-relative values (`CONTENT_GATE_BUNDLE_ARG`, `CONTENT_GATE_LAYOUT_ARGS`) that equal
+  the old arguments while no layout is committed. Guards: `GameContentSourceTests` (the real content, an identity layout and a layered copy
+  load the same hashes, core catalogs, host-file bytes and about 20 `GameData` catalogs) and `OnlyTheLocatorDecidesBetweenALayoutAndAFolder`.
+  Before and after identical: the host demos (two stall-need and one villager-open transcript, `--validate-content`, `--help`, the
+  3,920-line `--grammar-strings` output) and `prerender-speech.sh --check` (1,758 unchanged). **For CL12:** the content tool's `grammar`
+  takes no `--layout` (a core change before the move); `NpcVoice` and `SpeechStore` read WAVs from a folder, so a layout must map `speech/`
+  whole; `tests/Shared/GameBundleLocator.cs`, `Repo.cs` and `TempBundle` read files from disk and must follow; the `--content` help texts
+  still say "bundle folder". Gated (merge `81d2cd91`): 15,695 passed, 9 skipped; timing 24; no flaky.
+- **A recurring test-time warning (2026-12-02).** Three gates of the CL series warned that the suite grew 16 to 29 percent, each time in
+  classes the milestone did not touch, above all `OpenFallbackMeasurementTests` (231 s to 373 s) and `ProceduralCurrentsTests`, and each
+  time while another full suite shared the machine (load 10 to 17). The gate compares against the previous gate whatever the load; read the
+  warning with the load beside it.
+- **CLm1, the series renumbered and `main` merged in (2026-12-04, D-game-41).** The series' core milestones are M109 to M112 now
+  (were M105 to M108, which `main` gave the Z series): 41 files, every hit a CL one; commits before 2026-12-04 keep the old numbers.
+  Then `origin/main` at `46570ab2` (PRs #87 to #89: Z01 to Z08 with core M102 to M108, G01 to G04) merged, 13 files in conflict. What
+  the text merge missed: `AgentShorthand.Convert` dropped main's new `negated` condition (fixed); the agent and behaviour schemas lacked
+  `negated` and the intents schema main's `inherentNegation` (added); main's new code used `LessonBook`'s removed `RelativePath`
+  constant, which broke the build (now `GameFiles.Lessons` and `GameFiles.Phrases`). CL06's prose move ran on main's new `about` lines,
+  and main's `speech-index.json` took CL06's camelCase keys (`prerender-speech.sh --check`: 993 lines, nothing to render). Main renamed
+  the save fixture to `save-v14.json`; its `stateDigest` moved by CL06's key style, as v13's did. Four of CL05's authoring expected
+  outputs moved by main's content and were re-recorded; the goldens did not move. The content hash is `dd996bc1…`. Gated (merge
+  `371b74fd`): 16,830 passed, 9 skipped; timing 24; no flaky; the suite took 1,024 s against 932 s (more tests, no warning).
+- **CLm1b, CI's fuzz suite after CLm1 (2026-12-04).** PR #91's first CI run (47340229366) failed 2 of 145 fuzz tests
+  (`PipelineFuzzTests`, seeds `66FnNCjuBkt5` and `fI9t_HQUAFt5`): the fuzz bundle did not load ("state 'idle' uses undefined variant
+  pool 'fuzz_plain'" in every agent). A CL03 regression, not the merge's: since M110 an action's `variantPoolId` defaults to its
+  `dialogueIntent` when the dialogue has a pool of that name, and the harness's `{"dialogueIntent":"fuzz_plain"}`, meant to have no
+  pool, got one the agent does not list. The loader behaves as documented; the harness now writes `"variantPoolId": null`. The gates
+  never run the fuzz suite (D-game-34 item 58), so CL03's gate could not see it; this is the first CI run of the series. Gated (merge
+  `392543d5`): 16,830 passed; timing 24; fuzz suite 145/145 in the agent's run; the test-time warning (16 percent) came from CL21's
+  suite sharing the machine.
+- **CL21 (core M113), `grammar --layout` (2026-12-04).** Closes CL11's finding that `grammar` took no layout. The core's finding is in
+  `docs/nlp/findings.md`. Gated (merge `dcd371a0`): 16,833 passed; timing 24; no flaky.

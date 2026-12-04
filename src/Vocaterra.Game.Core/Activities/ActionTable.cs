@@ -16,8 +16,6 @@ public sealed record ActionRule(string Use, string On, IReadOnlyList<string> Ver
 /// </summary>
 public sealed class ActionTable
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/actions.json";
 
     /// <summary>The schema version of the file.</summary>
     public const int SchemaVersion = 1;
@@ -59,7 +57,7 @@ public sealed class ActionTable
     public static ActionTable Load(ContentBundle bundle)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        return Parse(GameData.HostText(bundle, RelativePath));
+        return Parse(GameData.HostText(bundle, GameFiles.Actions));
     }
 
     /// <summary>Builds the table from the file's text.</summary>
@@ -74,7 +72,7 @@ public sealed class ActionTable
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Actions} must have schemaVersion {SchemaVersion}.");
             }
 
             var rules = new List<ActionRule>();
@@ -85,13 +83,13 @@ public sealed class ActionTable
                 var on = element.GetProperty("on").GetString()!;
                 if (!pairs.Add((use, on)))
                 {
-                    throw new InvalidDataException($"{RelativePath}: the pair '{use}' on '{on}' is listed twice.");
+                    throw new InvalidDataException($"{GameFiles.Actions}: the pair '{use}' on '{on}' is listed twice.");
                 }
 
                 var verbs = element.GetProperty("verbs").EnumerateArray().Select(static v => v.GetString()!).ToList();
                 if (verbs.Distinct(StringComparer.Ordinal).Count() != verbs.Count)
                 {
-                    throw new InvalidDataException($"{RelativePath}: the pair '{use}' on '{on}' lists a verb twice.");
+                    throw new InvalidDataException($"{GameFiles.Actions}: the pair '{use}' on '{on}' lists a verb twice.");
                 }
 
                 rules.Add(new ActionRule(use, on, verbs));
@@ -101,7 +99,7 @@ public sealed class ActionTable
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Actions} is malformed: {ex.Message}", ex);
         }
     }
 }

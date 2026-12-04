@@ -128,7 +128,7 @@ public sealed class FourthNpcTests
 
             File.WriteAllText(Path.Combine(copy, "agents", "miller.json"), MillerAgent);
             File.WriteAllText(Path.Combine(copy, "game", "npcs", "miller.json"), MillerFile);
-            Edit(copy, "game/npcs.json", root => root["npcs"]!.AsArray().Add("miller"));
+            Edit(copy, GameFiles.Npcs, root => root["npcs"]!.AsArray().Add("miller"));
             Edit(copy, "prompts/prompts.json", root =>
             {
                 root.AsArray().Add(Prompt("miller-open", "¿Qué buscas?"));

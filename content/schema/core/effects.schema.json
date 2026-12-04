@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "effects/effects.json",
+  "description": "The effect table (EffectTable, Vocaterra.Nlp.Response.Effects): for each intent, the outcome the host applies (a price, a spell's power ...), as a piecewise-linear curve from the verdict's correctness to a value. The kind is an opaque string the host interprets. The effects are sorted by effectId, and an id may be defined once.",
+  "type": "object",
+  "required": ["effects"],
+  "additionalProperties": true,
+  "properties": {
+    "effects": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/effect" },
+      "description": "The effects. An empty list is a valid table (game-v1 has none yet)."
+    }
+  },
+  "definitions": {
+    "effect": {
+      "type": "object",
+      "required": ["effectId", "intent", "kind", "curve"],
+      "additionalProperties": true,
+      "properties": {
+        "effectId": { "type": "string", "minLength": 1, "description": "The effect's id, unique in the table." },
+        "intent": { "type": "string", "minLength": 1, "description": "The intent of the verdicts this effect applies to." },
+        "kind": { "type": "string", "minLength": 1, "description": "The outcome kind: an opaque string the host interprets (trade_price, spell_power in the sample bundle). The core does not read it." },
+        "curve": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/curvePoint" },
+          "description": "The curve's points, strictly ascending in correctness; the value between two points is interpolated linearly."
+        },
+        "requiresCommunicated": { "type": "boolean", "description": "true (the default) applies the effect only to verdicts in which the learner was understood." }
+      }
+    },
+    "curvePoint": {
+      "type": "object",
+      "required": ["correctness", "value"],
+      "additionalProperties": true,
+      "properties": {
+        "correctness": { "type": "number", "description": "The verdict's correctness at this point (normally 0 to 1)." },
+        "value": { "type": "number", "description": "The effect's value at that correctness." }
+      }
+    }
+  }
+}

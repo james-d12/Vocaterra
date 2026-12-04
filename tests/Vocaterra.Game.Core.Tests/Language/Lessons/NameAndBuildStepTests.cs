@@ -36,7 +36,7 @@ public sealed class NameAndBuildStepTests
             ["phrase.hola-me-llamo-player.card"] = "hola = hello · me llamo = I am called",
         };
         var locale = TestGame.Locale.With(strings).WithPlayer(player);
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!;
         // «Me llamo {player}.» and «Hola, me llamo {player}.» are rows of the shipped sheet since Z03; the fixture lessons say them at the smith's prompt.
         var sheet = PhraseSheet.Parse(root.ToJsonString(), locale);
         var data = TestGame.Data.WithLocale(locale).WithPhrases(sheet);

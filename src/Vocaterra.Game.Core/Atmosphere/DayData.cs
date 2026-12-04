@@ -18,8 +18,6 @@ namespace Vocaterra.Game.Core.Atmosphere;
 /// <param name="WakeHour">The hour a sleep (or a collapse) wakes at.</param>
 public sealed record DayData(double CycleSeconds, double DawnHour, double DayHour, double DuskHour, double NightHour, double StartHour, double WakeHour)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/day.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -33,7 +31,7 @@ public sealed record DayData(double CycleSeconds, double DawnHour, double DayHou
     /// <summary>Reads the cycle from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static DayData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static DayData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Day));
 
     /// <summary>Builds the cycle from the file's text. The shape is checked here; the values are <see cref="DayValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/day.json</c>.</param>
@@ -47,7 +45,7 @@ public sealed record DayData(double CycleSeconds, double DawnHour, double DayHou
             var root = document.RootElement;
             if (Number(root, "schemaVersion") != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Day} must have schemaVersion {SchemaVersion}.");
             }
 
             return new DayData(
@@ -61,7 +59,7 @@ public sealed record DayData(double CycleSeconds, double DawnHour, double DayHou
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Day} is malformed: {ex.Message}", ex);
         }
     }
 

@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Simulation;
@@ -441,11 +442,11 @@ public sealed class VoxelFrontendTests
     [Fact]
     public void TheSceneLocatorPrefersTheNamedFileThenTheBundlesOwnScene()
     {
-        var bundle = Repo.Path("content", "game-v1");
+        var bundle = Repo.Bundle();
         var resolved = SceneLocator.Resolve(null, bundle);
         Assert.True(File.Exists(resolved));
-        Assert.EndsWith("game/scene.json", resolved.Replace('\\', '/'), StringComparison.Ordinal); // the bundle's own scene (S3)
-        var explicitFile = Repo.Path("content", "game-v1", "game", "scene.json");
+        Assert.EndsWith(GameFiles.Scene, resolved.Replace('\\', '/'), StringComparison.Ordinal); // the bundle's own scene (S3)
+        var explicitFile = Repo.Bundle(GameFiles.Scene);
         Assert.Equal(explicitFile, SceneLocator.Resolve(explicitFile, bundle));
         Assert.Throws<FileNotFoundException>(() => SceneLocator.Resolve(Repo.Path("content", "no-such-scene.json"), bundle));
         Assert.Throws<FileNotFoundException>(() => SceneLocator.Resolve(null, Path.Combine(Path.GetTempPath(), "vocaterra-no-bundle")));

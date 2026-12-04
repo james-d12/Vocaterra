@@ -8,8 +8,8 @@
   "properties": {
     "$schema": { "type": "string" },
     "schemaVersion": { "enum": [1] },
-    "generated_by": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
-    "about": { "type": "string" },
+    "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "about": { "type": "string", "maxLength": 160 },
     "protectedSites": {
       "type": "array",
       "description": "Discs round scene sites where placing is refused (the village, Luna's camp).",

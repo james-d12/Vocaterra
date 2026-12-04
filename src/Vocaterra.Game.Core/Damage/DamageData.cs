@@ -11,8 +11,6 @@ namespace Vocaterra.Game.Core.Damage;
 /// <param name="Causes">The causes, in file order.</param>
 public sealed record DamageData(IReadOnlyList<DamageCauseRule> Causes)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/damage.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -24,7 +22,7 @@ public sealed record DamageData(IReadOnlyList<DamageCauseRule> Causes)
     /// <summary>Reads the damage data from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static DamageData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static DamageData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Damage));
 
     /// <summary>Builds the data from the file's text. The shape is checked here; the ids are <see cref="DamageValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/damage.json</c>.</param>
@@ -38,7 +36,7 @@ public sealed record DamageData(IReadOnlyList<DamageCauseRule> Causes)
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Damage} must have schemaVersion {SchemaVersion}.");
             }
 
             return new DamageData([.. root.GetProperty("causes").EnumerateArray().Select(static row => new DamageCauseRule(
@@ -47,7 +45,7 @@ public sealed record DamageData(IReadOnlyList<DamageCauseRule> Causes)
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Damage} is malformed: {ex.Message}", ex);
         }
     }
 }

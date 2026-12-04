@@ -1586,3 +1586,60 @@ this file. What is still open is collected in [open-items](../open-items.md).
   without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
   of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
   word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
+- **M109, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
+  goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
+  `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`
+  (always the agent's id, not settable), `anyState` (`start`, `end`, `except`), an action written as a bare pool id, and `variantPools`
+  derived from the dialogue when left out. `AgentShorthand.Convert`, `Expand` and `CheckModules` are public (`docs/nlp/api.md`); CL07
+  calls `Convert`. Proof (`AgentShorthandProofTests`): for all 8 agents `Expand(Convert(agent, modules))` equals the loaded definition as
+  canonical JSON, with no modules and with `weather`, `thanks` and `not-understood` modules built from the baker's transitions (130 to 123
+  for the baker, 7 fewer for each agent, since only the weather run collapses). *Findings:* (1) the long form's `variantPools` order is
+  neither first use nor sorted; the derived list is ordinal and the proof compares the lists sorted; the machine looks pools up by id, so
+  the order reaches no behaviour. (2) The shopkeeper's pools are `shop_*` but its host events are `shopkeeper.*`, hence `{agent}`. (3) A
+  given `variantPools` count must now equal its dialogue pool's size; a smaller count used to pass (none in the bundle). (4) The 270
+  repeats within agents are left for CL07 (`anyState` and larger modules). The fuzz tolerance is one entry, `agents/` `variantPools`
+  optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
+  `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
+  tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
+- **M110, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+  unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
+  `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
+  `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
+  added to (own entries first), `"defaults": false` to opt out. Every `*.json` under `intents/`, `prompts/` and `dialogue/` is read in ordinal
+  path order; a duplicate id across files is refused naming both files; the catalogs are keyed by id, so file order reaches only the order
+  of reported problems. Converters `DialogueShorthand`, `AnswerSetShorthand` and `PromptShorthand` (`docs/nlp/api.md`). Proof
+  (`CatalogProofTests`): canonical equality after `Convert` and expansion, with nothing shared and with a shared «ayuda»/«no sé» list and
+  prompt defaults: 497 `lineId`, 413 `poolId`, 64 includes (128 answers written once), 294 dialect lists, and 86 `difficulty`, 83 `mode`, 86
+  `slotGrammarIds` and 100 intent entries saved; a split copy (3 dialogue, 2 prompt, 3 intent files) loads to the same catalogs. *Findings:*
+  (1) only 50 of 86 prompts end their intent list with `ask_help, dont_know`; the rest hold them mid-list, so CL08 drops the pair from all
+  of them only by reordering, which canonical equality counts. (2) An absent `variantPoolId` used to mean no pool; it now means the
+  intent's pool when one exists. One `HostTurnTests` fixture and two shorthand tests relied on the old meaning (fixed with an explicit
+  `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
+  name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
+  optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
+- **M112, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
+  the manifest, the physical name of a file) with `DirectorySource` (today's behaviour exactly) and `LayoutSource` (`layout.json`: file,
+  folder and `{name}` pattern mappings, `optional` ones). `ContentLoader.Load`, `ContentManifest.Compute` and `SpanishContent.Load` take a
+  source, the string overloads meaning a directory; ContentBuilder's `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout`.
+  A prompts file may be an overlay (`"overlay": true`), merged by `promptId` in the catalog reader; a member given twice is refused.
+  *Decisions (ADR 0013):* the layout sits at the content root outside the virtual tree and is not hashed (a move changes the layout, never
+  the hash; a wrong layout fails as a manifest or file-hash mismatch); the manifest keeps virtual paths; problems read `physical (as
+  virtual)`; a composed prompt is hashed as its parts, so a pure move changes no hash and a split (CL14) changes it once. Proof: identity
+  layouts (one mapping per file, and one per folder) over game-v1 give the same files, bytes, manifest, hash and catalogs; a layered copy
+  keeps the hash; a dialogue split by NPC keeps the catalogs; split prompts compose to identical prompts; `hash --layout` reproduces the
+  manifest byte for byte. *Fixed in the milestone:* `LeavesRoot` threw on a missing folder (an optional mapping); a link problem was also
+  reported as "matches no file". Not done: `grammar` and `lexicon-report` take no `--layout` (they write a cache beside the bundle); the
+  link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
+  fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
+  in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.
+- **M111, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
+  when present and otherwise uses an empty effect table; a present file is validated as before. game-v1's empty file and its provenance
+  item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
+  tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge
+  `97b999ed`): 15,842 passed.
+- **M113, `grammar --layout` (2026-12-04; the game's CL21, D-game-41).** `grammar <dir> --layout <file>` opens a `LayoutSource` and
+  loads through it, as `validate` and `hash` do; without `--layout` the old path runs. The cache and waivers stay in `<parent of
+  dir>/grammar/`, so a layout over the same content finds the same files. Findings keep the virtual order and name a layered file as
+  `physical (as virtual)` (ADR 0013). On `content/game-v1` with and without a layout that maps it whole, the offline reports are byte
+  for byte the same. Three new `GrammarTests`. `AgentShorthand`'s class summary now says when a `with` may give `npc` (only for a module
+  that uses `{npc}` or nests includes) and that an unused `with` key is refused. Gated (merge `dcd371a0`): 16,833 passed; timing 24.

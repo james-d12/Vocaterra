@@ -185,7 +185,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         // The shipped book with this lesson's level changed (its reviews and its after need the lessons before it).
         var files = Book.Lessons.Select(l =>
         {
-            var file = JsonNode.Parse(GameData.HostText(TestGame.Bundle, $"game/lessons/{l.Id}.json"))!;
+            var file = JsonNode.Parse(GameData.HostText(TestGame.Bundle, $"{GameFiles.LessonsFolder}{l.Id}.json"))!;
             if (l.Id == LessonId)
             {
                 file["level"] = LessonLevels.A1;
@@ -194,14 +194,14 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
             return file.ToJsonString();
         });
         var copy = TestGame.Lessons("{ \"schemaVersion\": 1, \"lessons\": [ " + string.Join(", ", files) + " ] }");
-        var problems = GameDataValidator.Validate(TestGame.Data.WithLessons(copy)).Where(static p => p.StartsWith($"game/lessons/{LessonId}.json:", StringComparison.Ordinal)).ToList();
+        var problems = GameDataValidator.Validate(TestGame.Data.WithLessons(copy)).Where(static p => p.StartsWith($"{GameFiles.LessonsFolder}{LessonId}.json:", StringComparison.Ordinal)).ToList();
 
         foreach (var step in new[] { "m1-buy", "m2-wood", "m2-go", "m3-luz" })
         {
-            Assert.Contains($"game/lessons/{LessonId}.json: the a1 lesson's step '{step}' expects the tense fut; an a1 lesson teaches pres, pret, ir-a.", problems);
+            Assert.Contains($"{GameFiles.LessonsFolder}{LessonId}.json: the a1 lesson's step '{step}' expects the tense fut; an a1 lesson teaches pres, pret, ir-a.", problems);
         }
 
-        Assert.Contains($"game/lessons/{LessonId}.json: the a1 lesson declares the verb form comprar 1 sg fut; an a1 lesson teaches pres, pret, ir-a.", problems);
+        Assert.Contains($"{GameFiles.LessonsFolder}{LessonId}.json: the a1 lesson declares the verb form comprar 1 sg fut; an a1 lesson teaches pres, pret, ir-a.", problems);
         Assert.Contains(problems, static p => p.Contains("fresco", StringComparison.Ordinal)); // and its A2 word
     }
 

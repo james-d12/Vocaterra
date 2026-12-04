@@ -221,7 +221,7 @@ public class LexiconLoadingTests
         var options = new ContentLoadOptions { LexiconCache = new LexiconCache() };
 
         var first = SpanishContent.Load(bundle.Directory, options);
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
         bundle.Rehash();
         var second = SpanishContent.Load(bundle.Directory, options);
 

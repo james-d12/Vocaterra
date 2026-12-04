@@ -9,7 +9,7 @@ Everything the game says, shows and builds its world from, outside the code. The
 | --- | --- | --- |
 | `game-v1/` | The content bundle: the core's files and the game's files, in the target language (Spanish), with ids for everything the learner reads in their own language. Its `manifest.json` pins the sha256 of every file; a save records the bundle's hash. | yes, by its manifest |
 | `locale/` | The learner's support language (L1): `locales.json` and one folder per locale (`en/` only), every string by its id. Outside game-v1's hash, so an edit here touches no save, fixture or golden; game-v1's `supportLanguage` names the default locale. | yes, by its own manifest |
-| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. | no |
+| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. The core's formats are in `schema/core/` (CL04: one schema per format, mapped to editors by glob in `core/mappings.json`; see `schema/README.md`). | no |
 | `grammar/` | The grammar check's strings, its committed LanguageTool cache and its waivers (`docs/game/content.md`). | no |
 | `PHRASES.md` | The phrase sheet's source of truth (D-game-10); `PhraseSheetTests` keeps `game-v1/game/phrases.json` in step with it. | no |
 | `speech-index.json` | What each pre-rendered WAV of `game-v1/speech/<speaker>/` (the word cards in `speech/cards/`) says, and how it was rendered. | no |
@@ -98,6 +98,13 @@ Everything the game says, shows and builds its world from, outside the code. The
 - **Changing a format.** Change the loader, the schema and the files together. A field the loader reads but the schema lacks fails the test
   for the file that uses it.
 
+## Design prose: `notes/` (CL06)
+
+A design text longer than one line of 160 characters (an `about`, `notes` or `description` in `game-v1/`) does not stay in the hashed data:
+its prose lives in `content/notes/<the data file's path>.md`, listed in `content/notes/README.md`, and the data file keeps one short line that
+points there. Edit the prose in the note; the bundle hash does not move. `ProseLengthTests` refuses a longer string in the bundle, and
+`python3 -I scripts/migrations/cl06-prose-out.py` makes the move again (it is idempotent).
+
 ## The edit loop
 
 1. Edit the files (the schema checks them in the editor).
@@ -142,6 +149,24 @@ Everything the game says, shows and builds its world from, outside the code. The
    or the loop with `--tier full`) before the milestone ends. The core's tests run on `game-v1` too (R02), so a failing core test is the signal
    that the edit broke something the core relies on.
 
+## Tools
+
+`scripts/content.sh author <command>` runs the authoring CLI (CL05; read-only: it never writes a content file). Run it through
+`scripts/limited.sh` like the other verbs; `author help` prints the usage.
+
+- `check [--watch]`: the core's load and the game's validator, problems as `file: message`. `--watch` runs it again whenever a file under
+  `game-v1/` or `locale/` changes, and leaves on Ctrl+C. It is the quick check while editing; `scripts/content.sh refresh` is still the step
+  that rewrites the manifests.
+- `refs <id>`: where an id is defined (file and JSON path) and every use, grouped by kind of file. Use it before a rename or a removal: it
+  reads the JSON itself, so it also works on a bundle that does not load. An unknown id lists the ids it looks like.
+- `graph <npc> [--format mermaid|text]`: the NPC's agent, its states and transitions, each with what triggers it (an intent or a host event)
+  and the pools it says. Mermaid by default: paste it in a `mermaid` code block and GitHub draws it.
+- `talk <npc> [--script <file>]`: a conversation with the NPC on the game's own `NpcService`, with the seed and the stored time of a host
+  `--transcript` run. Each line typed prints the verdict, the NPC's reply with its English gloss and the state change; `/event <name>` raises
+  a host event (`/event baker.delivered`), `/state` shows the state, `/quit` leaves. `--script` reads the lines from a file.
+- `lesson [<id>]`: a lesson as a script a person can review (each step, its prompt, the accepted answers, the lines spoken, the English text);
+  with no id, the list of lessons.
+
 ## Items (I01)
 
 `game/items.json` holds one row per item the player can hold, and nothing in code lists items: `GameData.Items` (an `IItemCatalogue`) is read once and passed to what needs an item's name, stack limit,
@@ -159,8 +184,9 @@ side and running it, since the hash is computed from the files.
 
 ## Adding things
 
-These steps are by hand. An authoring CLI that does them (`new npc|objective|lesson`, `refs <id>` to find an id's uses, and `check`) is
-specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not built.
+These steps are by hand. No authoring CLI is built yet. The planned one (`check`, `refs <id>`, `talk <npc>`, `lesson <id>`, then
+`new npc|objective|lesson` and `rename`) is part of the CL series, which also moves this folder into layers: `game/`, `languages/<l2>/` and
+`locales/<l1>/` (D-game-41, [the content-layers plan](../docs/game/content-layers-plan.md)). It replaces C10.
 
 - **A trigger.** A tip, a lesson's `do` step and an objective's step wait for a trigger: `{ "event": "<world event>", "npc": "<agent>", "detail":
   "<exact detail>" }` (only `event` is required; a tip may also wait for `start` or `aimed_npc`). The events are `WorldEvents` (`Event/WorldEvent.cs`), and the

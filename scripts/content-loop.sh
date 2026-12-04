@@ -46,12 +46,14 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
 L="$ROOT/scripts/limited.sh"
 LOCK="${XDG_RUNTIME_DIR:-/tmp}/vocaterra-heavy.lock"   # the lock limited.sh holds (keep in step with it)
-GAME=content/game-v1
-STRINGS=content/grammar/game-v1-strings.jsonl
-CACHE=content/grammar/game-v1-cache.json
-WAIVERS=content/grammar/game-v1-waivers.json
+GAME="$CONTENT_BUNDLE_DIR"
+STRINGS="$CONTENT_GRAMMAR_STRINGS_PATH"
+CACHE="$CONTENT_GRAMMAR_CACHE_PATH"
+WAIVERS="$CONTENT_GRAMMAR_WAIVERS_PATH"
 GOLDEN_DATA=tests/Vocaterra.Nlp.Golden.Tests/Data
 GOLDEN_PROJECT=tests/Vocaterra.Nlp.Golden.Tests/Vocaterra.Nlp.Golden.Tests.csproj
 STREAM_TEST=tests/Vocaterra.Nlp.Fuzzing.Tests/FuzzLanguageStreamTests.cs
@@ -369,7 +371,7 @@ step_speech() {
   files="$(sed -E 's/.* ([0-9]+) files;.*/\1/' <<<"$line")"
   would="$(sed -E 's/.*; ([0-9]+) would be rendered.*/\1/' <<<"$line")"
   # --check does not count the WAVs of lines that are gone; a render deletes them.
-  wavs="$(find "$GAME/speech" -name '*.wav' | wc -l)"
+  wavs="$(find "$GAME" -path '*/speech/*' -name '*.wav' | wc -l)"
   stale=$((wavs > files ? wavs - files : 0))
   checked="check: $would of $files files to render"
   [ "$stale" -gt 0 ] && checked="$checked, $stale stale WAVs to delete"

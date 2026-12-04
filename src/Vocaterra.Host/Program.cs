@@ -43,6 +43,7 @@ if (options.ShowHelp)
 }
 
 ContentBundle bundle;
+GameContentRoot content;
 // The default is relative to the current directory; when it is not there (the host is run from the repository root, say), the game's
 // bundle is searched for above the executable and the current directory, as the front-end does.
 var contentDirectory = options.ContentDirectory;
@@ -53,7 +54,9 @@ if (contentDirectory == HostOptions.DefaultContentDirectory && !Directory.Exists
 
 try
 {
-    bundle = GameLanguages.Load(contentDirectory);
+    // CL11: the content is opened once (a layout file at the root, or the bundle folder) and read through its source.
+    content = GameContentPaths.Open(contentDirectory);
+    bundle = GameLanguages.Load(content.Bundle);
 }
 catch (Exception ex) when (ex is ContentValidationException or IOException or UnauthorizedAccessException or JsonException)
 {
@@ -70,7 +73,7 @@ if (options.ValidateContent || options.GrammarStringsOut is not null)
     try
     {
         // The support language comes from the locale bundle beside the game's (content-plan C03); every shipped locale is checked, the default one loaded.
-        locales = LocaleBundle.Load(LocaleBundle.DirectoryBeside(contentDirectory));
+        locales = LocaleBundle.Load(content.OpenLocale());
         data = GameData.Load(bundle, locales.Text(LocaleBundle.ChooseCode(null, bundle)));
         foreach (var other in locales.Locales.Where(locale => !string.Equals(locale.Code, data.Locale.Code, StringComparison.Ordinal)))
         {
@@ -86,7 +89,7 @@ if (options.ValidateContent || options.GrammarStringsOut is not null)
     if (options.GrammarStringsOut is { } stringsOut)
     {
         // The grammar check's strings (scripts/content.sh grammar): written from the bundle and the game's files, then the host exits.
-        var written = GrammarStringsExtractor.Write(data, contentDirectory, stringsOut);
+        var written = GrammarStringsExtractor.Write(data, content, stringsOut);
         Console.WriteLine(string.Create(
             CultureInfo.InvariantCulture,
             $"grammar strings: {written.Count} written to {stringsOut} ({string.Join(", ", written.GroupBy(static line => line.Kind).OrderBy(static group => group.Key, StringComparer.Ordinal).Select(static group => group.Key + " " + group.Count()))})"));

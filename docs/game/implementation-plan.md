@@ -752,6 +752,56 @@ creative mode: a JEI-like screen to search for any item and get it (D-game-40).
 | --- | --- | --- | --- | --- | --- |
 | J01 | Craft anything: the cheat toggle (Gameplay, Cheats, after Break all; settings file); its own screen on G while the cheat is on, with a search box (Spanish noun, English word, item key; case and accents ignored), a grid of every catalogue item, a hover pane with the item's labels and its recipes (JEI); click gives one, Shift and click a full stack, free, through a simulation give command refused while the cheat is off; no word marked read; a launch flag and a scripted open for pictures; tests and screenshots at 800 x 600 and 1920 x 1080 | none | M/L | Sonnet 5.5, high | done 2026-12-01 (merge `0da6c286`, gated: 14,587 passed, 23 timing, no flaky test); a give raises `ItemGiven` and teaches nothing; Shift+G types a g |
 
+### 4.20 Content in layers (the CL series; owner, 2026-12-02, D-game-41)
+
+Branch `feature/content-layers` (cut from `main` at `f2e4ad8a`; worktree `.claude/worktrees/content-layers`), commit prefix `CL<nn>:`.
+
+**What the series does:**
+- `content/` is split into layers: `game/` holds ids, numbers and rules; `languages/<l2>/` holds a course per language learnt;
+  `locales/<l1>/` holds the interface.
+- The copies go, through shorthand that loads to the same objects.
+- One naming convention is adopted.
+- The language learnt and the interface language become pluggable, proved with a toy course and a pseudo-locale.
+- An authoring CLI is built, and the Studio after it.
+
+**Where the detail is:** the design, the guards and the notes for the briefs are in [the content-layers plan](content-layers-plan.md),
+and the review behind it in [the research report](../research/2026-12-02-content-structure.md). The statuses below follow the plan's
+section 4.
+
+**The core's part:** CL02, CL03, CL06 and CL10 carry core milestones M109 to M112 ([the core plan](../nlp/implementation-plan.md)
+section 5), which replace M27b and M27c.
+
+**When each part can run:**
+- Phase A (CL01 to CL06) and CL10 move no content and can run now.
+- The content rewrites and moves (CL07 to CL09, CL12 to CL14, CL19, CL20) wait for the Z series to be in `main`.
+
+| ID | What | Depends on | Size | Model | Status |
+| --- | --- | --- | --- | --- | --- |
+| CL00 | The series registered: the review, the plan, D-game-41, the core rows, the index rows, the handover | none | S | orchestrator | done 2026-12-02 |
+| CL01 | One content locator for the tests and the scripts; the game's host-file paths in one table; no file moves | none | S | Haiku 5.5 | done 2026-12-02 (merge `8baac6ec`; Haiku 5.5, high effort) |
+| CL02 | Core M109: the agent shorthand (positional `include` of modules with `{npc}`, `anyState`, bare pool ids, derived `variantPools`) and a converter; proved on all 8 agents | none | M | Sonnet 5.5, high | done 2026-12-02 (merge `60aa1a10`; Sonnet 5.5, high effort; core M109) |
+| CL03 | Core M110: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M110) |
+| CL04 | JSON schemas for the core's formats, mapped to editors by glob | none | S | Haiku 5.5 | done 2026-12-02 (merge `1e8dbd38`; Haiku 5.5) |
+| CL05 | The authoring library and a read-only CLI: `check --watch`, `refs`, `graph`, `talk`, `lesson` | CL01 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `8a9283a2`; Sonnet 5.5, medium) |
+| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M111), one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M111; stopped and resumed by the owner) |
+| CL07 | The agents migrated to behaviour modules (`content migrate agents`) | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
+| CL08 | Dialogue, answer sets and prompts migrated to the defaults (`content migrate defaults`) | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
+| CL09 | Shared small talk with per-NPC overrides; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); speech files and glosses renamed without new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |
+| CL10 | Core M112: the `IBundleSource` seam and the layout file; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M112, ADR 0013) |
+| CL11 | The game, host, speech renderer and scripts read through the source | CL01, CL10 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `81d2cd91`; Sonnet 5.5, medium) |
+| CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` with every byte and the hash unchanged (`content migrate layout`) | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
+| CL13 | Neutral world ids (T03 redone); lemmas mapped to ids at the NLP boundary | CL12 | L | Sonnet 5.5, high | proposed |
+| CL14 | Per-NPC and per-lesson folders; the game and course split (NPC names and labels per course, owner 2026-12-02); the "ids only" guard; the completeness validators | CL13 | L | Sonnet 5.5, high | proposed |
+| CL15 | `--language` and `--locale`; save profiles per language (T04 redone); speech per course; the toy course `xx` and the pseudo-locale `qps` | CL14, CL20 | L | Sonnet 5.5, high | proposed |
+| CL16 | Spanish-shaped code into course data (`LessonBook`'s tenses and ceiling, the address roles, the `Spanish*` names) | CL15 | M | Sonnet 5.5, medium | proposed |
+| CL17 | The CLI's writing commands: `new`, `rename`, `fmt` (with `fmt --check` in the gate), `coverage`, `strings export` and `strings import` | CL05, CL14 | L | Sonnet 5.5, high | proposed |
+| CL18 | The Studio re-planned on the library and the new layout | CL17 | L | Sonnet 5.5, high | proposed |
+| CL19 | The phrase sheet generated from the data (owner, 2026-12-02): its sheet-only columns into a course file outside the hash; `PHRASES.md` written by `content phrases` and checked current; D-game-10 amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
+| CL20 | The recordings out of the bundle's hash (owner, 2026-12-02): pinned by their own index, with a freshness test; the manifest and provenance lose the 1,758 speech entries | CL12 | M | Sonnet 5.5, medium | proposed |
+| CLm1 | The series' core milestones renumbered M109 to M112; `origin/main` (PRs #87 to #89) merged in | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`) |
+| CLm1b | CI's fuzz suite after CLm1: the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null` | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`) |
+| CL21 | Core M113: `grammar --layout` | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`) |
+
 ## 5. Findings log
 
 The findings log is in [findings.md](findings.md) (moved out on 2026-11-09; "section 5" in other documents means that file). Record a

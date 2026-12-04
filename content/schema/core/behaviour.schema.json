@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "behaviours/<moduleId>.json",
+  "description": "A behaviour module (BehaviourModule, CL02/M109): transitions that agents include by name, so a conversation pattern several agents share (small talk, the weather, hand-over) is written once. The file is behaviours/<moduleId>.json and its moduleId is its file name. It is not under agents/, which the loader reads as agents. A module may include other modules, with placeholders in their 'with' values.",
+  "type": "object",
+  "required": ["moduleId", "transitions"],
+  "additionalProperties": false,
+  "properties": {
+    "moduleId": { "type": "string", "minLength": 1, "description": "The module's id; it must equal the file name. The loader refuses a module file whose moduleId is not its file name." },
+    "transitions": { "type": "array", "items": { "$ref": "#/definitions/transitionOrInclude" }, "description": "The module's transitions. A placeholder {npc} stands for the including agent's id (or the include's npc), {agent} is always the agent's id, and any other {name} takes its value from the include's 'with'." }
+  },
+  "definitions": {
+    "transitionOrInclude": {
+      "description": "A transition, or an include of another module that expands in place.",
+      "anyOf": [ { "$ref": "#/definitions/include" }, { "$ref": "#/definitions/transition" } ]
+    },
+    "include": {
+      "type": "object",
+      "required": ["include"],
+      "additionalProperties": false,
+      "properties": {
+        "include": { "type": "string", "minLength": 1, "description": "The id of another behaviour module. The loader refuses an unknown module and an include cycle, also when no agent uses the module." },
+        "with": { "type": "object", "additionalProperties": { "type": "string" }, "description": "The values of the module's placeholders, each a string: { \"npc\": \"shop\" } gives {npc} the value shop (shop_thank for the agent shopkeeper's pools). The loader refuses a placeholder with no value and a 'with' key the module never uses; {agent} may not be set." }
+      },
+      "description": "An include. The loader refuses a key other than include and with."
+    },
+    "transition": {
+      "type": "object",
+      "required": ["to", "actions"],
+      "anyOf": [ { "required": ["on"] }, { "required": ["onHostEvent"] } ],
+      "additionalProperties": true,
+      "properties": {
+        "on": { "$ref": "#/definitions/condition" },
+        "onHostEvent": { "type": "string", "minLength": 1, "description": "The host event that takes this transition, named <agentId>.<name> ({agent} is the agent's id)." },
+        "to": { "type": "string", "minLength": 1, "description": "The state the transition moves to." },
+        "actions": { "type": "array", "items": { "$ref": "#/definitions/action" }, "description": "What the agent does when the transition is taken, in order." }
+      },
+      "description": "A transition: when its condition matches the verdict (on) or the host raises its event (onHostEvent), move to a state and do its actions. A key the loader does not know is ignored and does not constrain the match."
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "intent": { "type": "string", "minLength": 1, "description": "The verdict's intent must be this one." },
+        "anyErrorTag": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The verdict has at least one of these error tags." },
+        "noErrorTag": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The verdict has none of these error tags." },
+        "communicated": { "type": "boolean", "description": "Whether the verdict says the learner was understood." },
+        "negated": { "type": "boolean", "description": "true takes only a negated line, false only a plain one; left out, either (M106)." }
+      },
+      "description": "The verdict condition. A predicate left out does not constrain the match, so {} matches every verdict."
+    },
+    "action": {
+      "description": "What the agent does: a dialogue intent (a pool of the dialogue catalog), an optional host event and an optional variant pool. A bare string is a pool id: \"baker_thank\" means { \"dialogueIntent\": \"baker_thank\", \"variantPoolId\": \"baker_thank\" }.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "description": "A dialogue pool id: the dialogue intent and the variant pool both." },
+        {
+          "type": "object",
+          "required": ["dialogueIntent"],
+          "additionalProperties": true,
+          "properties": {
+            "dialogueIntent": { "type": "string", "minLength": 1, "description": "The dialogue pool the line is drawn from." },
+            "hostEvent": { "type": "string", "minLength": 1, "description": "A host event the action raises, for the host to act on." },
+            "variantPoolId": { "type": ["string", "null"], "description": "The variant pool the draw uses. Left out, it is dialogueIntent when the dialogue has a pool of that id, and none when it has not. null says none whatever the dialogue has." }
+          }
+        }
+      ]
+    }
+  }
+}

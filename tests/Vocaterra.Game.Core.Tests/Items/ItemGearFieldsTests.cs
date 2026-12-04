@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Tests.TestSupport;
 
@@ -9,7 +10,7 @@ public sealed class ItemGearFieldsTests
     private static ItemCatalogue Parse(string row)
     {
         // The shipped rows with one more of the test's own: the catalogue needs every row the code names.
-        var shipped = File.ReadAllText(Repo.Path("content", "game-v1", "game", "items.json"));
+        var shipped = File.ReadAllText(Repo.Bundle(GameFiles.Items));
         var at = shipped.LastIndexOf(']');
         return ItemCatalogue.Parse(shipped[..at].TrimEnd() + "," + row + "\n  ]\n}");
     }

@@ -10,8 +10,6 @@ namespace Vocaterra.Game.Core.Items.Gear;
 /// </summary>
 public sealed class EquipmentData
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/equipment.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -107,7 +105,7 @@ public sealed class EquipmentData
     /// <summary>Reads the data from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static EquipmentData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static EquipmentData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Equipment));
 
     /// <summary>Builds the data from the file's text. The shape is checked here; the values are <see cref="EquipmentValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/equipment.json</c>.</param>
@@ -121,7 +119,7 @@ public sealed class EquipmentData
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Equipment} must have schemaVersion {SchemaVersion}.");
             }
 
             return new EquipmentData(
@@ -130,7 +128,7 @@ public sealed class EquipmentData
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Equipment} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -141,7 +139,7 @@ public sealed class EquipmentData
         var hasCount = row.TryGetProperty("count", out var count);
         if (hasSlots == hasCount)
         {
-            throw new InvalidDataException($"{RelativePath}: the group '{id}' needs either 'slots' (names) or 'count' (with 'wear'), not both and not neither.");
+            throw new InvalidDataException($"{GameFiles.Equipment}: the group '{id}' needs either 'slots' (names) or 'count' (with 'wear'), not both and not neither.");
         }
 
         var slots = new List<EquipmentSlotSpec>();
@@ -158,7 +156,7 @@ public sealed class EquipmentData
             var unknown = labels.Keys.FirstOrDefault(key => slots.TrueForAll(s => !string.Equals(s.Name, key, StringComparison.Ordinal)));
             if (unknown is not null)
             {
-                throw new InvalidDataException($"{RelativePath}: the group '{id}' labels the slot '{unknown}', which it does not have.");
+                throw new InvalidDataException($"{GameFiles.Equipment}: the group '{id}' labels the slot '{unknown}', which it does not have.");
             }
         }
         else

@@ -681,7 +681,7 @@ public sealed class LessonFrontendTests
             DialoguePanel.SupportPrefix(RouteScene.Shipped.Locale), SupportLayer.EnglishOnHelp(RouteScene.Shipped.Locale), RouteScene.Shipped.Locale.Ui("phraseHelpEnglishAndCard"), "Lesson · A first hello · step 1 of 2 · Say it", "[Enter] [K] [L] [H] [1] [2] [3] [4]",
         };
         // The support language's strings (the locale, C03) and the lessons' own file (its Spanish).
-        foreach (var file in Directory.GetFiles(Repo.Path("content", "locale", "en"), "*.json").Append(Repo.Path("content", "game-v1", "game", "lessons.json")))
+        foreach (var file in Directory.GetFiles(Repo.Locale("en"), "*.json").Append(Repo.Bundle(GameFiles.Lessons)))
         {
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             CollectStrings(document.RootElement, strings);

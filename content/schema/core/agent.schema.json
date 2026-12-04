@@ -1,0 +1,290 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "agents/<agentId>.json",
+  "description": "A conversation agent (Vocaterra.Nlp, ConversationAgents): its states and the transitions between them, each state's fallback, and the sizes of its variant pools. The loader reads every .json file under agents/ at any depth as an agent (AgentShorthand.Expand, ContentLoader). It takes the long form, and the shorthand of CL02 (includes, anyState, bare pool ids as actions, derived variantPools). The loader expands the shorthand before it reads the agent, so the expanded form is the one it checks.",
+  "type": "object",
+  "required": [
+    "agentId",
+    "initialState",
+    "states"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "agentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The agent's id; it must equal the file name (agents/<agentId>.json). Its host events are named <agentId>.<name> whatever the pool prefix is (AgentShorthand)."
+    },
+    "initialState": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The state the agent starts in; it must be one of the states."
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/state"
+      },
+      "description": "The states, each with its ordered transitions. The first transition of a state whose condition matches is taken."
+    },
+    "variantPools": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/variantPool"
+      },
+      "description": "The variant pools the actions draw from, with the size of each. Optional: the loader derives them from the actions (each pool's size is its dialogue pool's variant count); give them when a pool's size must be stated, and each count must equal its dialogue pool."
+    },
+    "anyState": {
+      "$ref": "#/definitions/anyState"
+    }
+  },
+  "definitions": {
+    "state": {
+      "type": "object",
+      "required": [
+        "id",
+        "transitions"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state's id, unique within the agent."
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/transitionOrInclude"
+          },
+          "description": "The state's transitions in the order they are tried. An element is a transition or an include of a behaviour module (behaviours/<moduleId>.json), which expands in place."
+        },
+        "fallback": {
+          "$ref": "#/definitions/fallback"
+        }
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "required": [
+        "actions"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/action"
+          },
+          "description": "What the agent does when no transition of the state matches."
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state the fallback moves to; omitted, the agent stays in the current state."
+        }
+      },
+      "description": "The branch taken when no transition of the state matches (AgentFallback). Its actions run and, when to is given, the agent moves there."
+    },
+    "transitionOrInclude": {
+      "description": "A transition, or an include that expands in place to a behaviour module's transitions.",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/include"
+        },
+        {
+          "$ref": "#/definitions/transition"
+        }
+      ]
+    },
+    "include": {
+      "type": "object",
+      "required": [
+        "include"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id of a behaviour module (behaviours/<id>.json). The loader refuses an unknown module and an include cycle."
+        },
+        "with": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The values of the module's placeholders, each a string: { \"npc\": \"shop\" } gives {npc} the value shop (shop_thank for the agent shopkeeper's pools). {npc} is the agent's id when the include gives none; {agent} may not be set."
+        }
+      },
+      "description": "An include. The loader refuses a key other than include and with."
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "to",
+        "actions"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "on"
+          ]
+        },
+        {
+          "required": [
+            "onHostEvent"
+          ]
+        }
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "on": {
+          "$ref": "#/definitions/condition"
+        },
+        "onHostEvent": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The host event that takes this transition (a host-initiated turn, with no player utterance). The event is named <agentId>.<name>. A host-event transition needs no on."
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The state the transition moves to."
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/action"
+          },
+          "description": "What the agent does when the transition is taken, in order."
+        }
+      },
+      "description": "A transition: when its condition matches the verdict (on) or the host raises its event (onHostEvent), move to a state and do its actions. A key the loader does not know is ignored and does not constrain the match."
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The verdict's intent must be this one."
+        },
+        "anyErrorTag": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The verdict has at least one of these error tags."
+        },
+        "noErrorTag": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The verdict has none of these error tags."
+        },
+        "communicated": {
+          "type": "boolean",
+          "description": "Whether the verdict says the learner was understood."
+        },
+        "negated": {
+          "type": "boolean",
+          "description": "true takes only a negated line, false only a plain one; left out, either (M106)."
+        }
+      },
+      "description": "The verdict condition. A predicate left out does not constrain the match, so {} matches every verdict."
+    },
+    "action": {
+      "description": "What the agent does: a dialogue intent (a pool of the dialogue catalog), an optional host event and an optional variant pool. A bare string is a pool id: \"baker_thank\" means { \"dialogueIntent\": \"baker_thank\", \"variantPoolId\": \"baker_thank\" }.",
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "description": "A dialogue pool id: the dialogue intent and the variant pool both."
+        },
+        {
+          "type": "object",
+          "required": [
+            "dialogueIntent"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "dialogueIntent": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The dialogue pool the line is drawn from."
+            },
+            "hostEvent": {
+              "type": "string",
+              "minLength": 1,
+              "description": "A host event the action raises, named <agentId>.<name>, for the host to act on (give an item, point the beacon)."
+            },
+            "variantPoolId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "description": "The variant pool the draw uses. Left out, it is dialogueIntent when the dialogue has a pool of that id, and none when it has not. null says none whatever the dialogue has (a pool adds a draw, so an action with no pool is written null where the dialogue has one)."
+            }
+          }
+        }
+      ]
+    },
+    "variantPool": {
+      "type": "object",
+      "required": [
+        "id",
+        "count"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The variant pool's id: the id of a dialogue pool."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The number of variants; it must equal the size of the dialogue pool."
+        }
+      }
+    },
+    "anyState": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Transitions every state has, without writing them in each: the start elements go before each state's own transitions, the end elements after them, in each state but the listed ones. The loader refuses any other key and an except state that does not exist.",
+      "properties": {
+        "start": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/transitionOrInclude"
+          },
+          "description": "Transitions tried before each state's own transitions."
+        },
+        "end": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/transitionOrInclude"
+          },
+          "description": "Transitions tried after each state's own transitions."
+        },
+        "except": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "States that do not get the start and end elements."
+        }
+      }
+    }
+  }
+}

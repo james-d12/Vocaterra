@@ -343,7 +343,7 @@ public sealed class RenewalTests
     [Fact]
     public void TheRulesAreOptionalInTheFile()
     {
-        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, NeedsData.RelativePath))!.AsObject();
+        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Needs))!.AsObject();
         _ = json.Remove("regrowth");
         _ = json.Remove("gifts");
 

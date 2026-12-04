@@ -68,8 +68,6 @@ public sealed record PhraseRow(
 /// </remarks>
 public sealed class PhraseSheet
 {
-    /// <summary>The sheet's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/phrases.json";
 
     private readonly List<PhraseRow> _rows;
     private readonly IReadOnlyDictionary<string, string> _answeredAs;
@@ -96,9 +94,9 @@ public sealed class PhraseSheet
         ArgumentNullException.ThrowIfNull(bundle);
         ArgumentNullException.ThrowIfNull(npcs);
         ArgumentNullException.ThrowIfNull(nouns);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Phrases, out var bytes))
         {
-            throw new InvalidDataException($"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+            throw new InvalidDataException($"The bundle has no host file {GameFiles.Phrases}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         var rows = Parse(Encoding.UTF8.GetString(bytes.Span), locale)._rows;
@@ -124,7 +122,7 @@ public sealed class PhraseSheet
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != 1)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion 1.");
+                throw new InvalidDataException($"{GameFiles.Phrases} must have schemaVersion 1.");
             }
 
             var rows = new List<PhraseRow>();
@@ -147,7 +145,7 @@ public sealed class PhraseSheet
                     spanish.Contains(LocaleText.PlayerPlaceholder, StringComparison.Ordinal));
                 if (!ids.Add(row.Id))
                 {
-                    throw new InvalidDataException($"{RelativePath}: the phrase id '{row.Id}' appears twice.");
+                    throw new InvalidDataException($"{GameFiles.Phrases}: the phrase id '{row.Id}' appears twice.");
                 }
 
                 rows.Add(row);
@@ -157,7 +155,7 @@ public sealed class PhraseSheet
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Phrases} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -485,7 +483,7 @@ public sealed class PhraseSheet
         phrase.Length == 0 ? phrase : string.Create(CultureInfo.InvariantCulture, $"{char.ToUpperInvariant(phrase[0])}{phrase[1..]}.");
 
     private static string Required(LocaleText locale, string id, string field) =>
-        locale.Find(LocaleId(id, field)) ?? throw new InvalidDataException($"{RelativePath}: the phrase '{id}' has no {field} in the locale {locale.Code} ({LocaleId(id, field)}).");
+        locale.Find(LocaleId(id, field)) ?? throw new InvalidDataException($"{GameFiles.Phrases}: the phrase '{id}' has no {field} in the locale {locale.Code} ({LocaleId(id, field)}).");
 
     private static string? Optional(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;

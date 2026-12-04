@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Session;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Es;
 
@@ -17,18 +18,6 @@ internal static class GameContent
     /// <summary>The game's content of the bundle (every game file, loaded and checked once).</summary>
     public static GameData Data => LoadedData.Value;
 
-    /// <summary>The folder <c>content/game-v1</c> of the game, found by walking up from the test assembly.</summary>
-    public static string BundleDirectory()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            var candidate = Path.Combine(directory.FullName, "content", "game-v1");
-            if (File.Exists(Path.Combine(candidate, "manifest.json")))
-            {
-                return candidate;
-            }
-        }
-
-        throw new InvalidOperationException("content/game-v1 was not found above the test assembly.");
-    }
+    /// <summary>The folder of the game's bundle, found by the game's own locator (<see cref="GameBundle.ResolveDirectory"/>).</summary>
+    public static string BundleDirectory() => GameBundle.ResolveDirectory();
 }

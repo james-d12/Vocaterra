@@ -1,0 +1,1 @@
+Before the guide is met the HUD sends the player down the trail (objective.meet-guide.hud). The guide is met when the panel opens on her, or once the camp checklist has moved (alsoDoneBy); a loaded game has met her if a lesson was begun.

@@ -294,10 +294,12 @@ internal static class ContentValidator
 
             if (action.VariantPoolId is { } poolId
                 && poolSizes.TryGetValue(poolId, out var count)
-                && count > pool.Variants.Count)
+                && count != pool.Variants.Count)
             {
-                problems.Add(
-                    $"{where}: variant pool '{poolId}' has {count} variants but dialogue intent '{action.DialogueIntent}' only has {pool.Variants.Count}.");
+                var size = pool.Variants.Count;
+                problems.Add(count > size
+                    ? $"{where}: variant pool '{poolId}' has {count} variants but dialogue intent '{action.DialogueIntent}' only has {size}."
+                    : $"{where}: variant pool '{poolId}' has {count} variants but dialogue intent '{action.DialogueIntent}' has {size}; the count must equal the dialogue pool's size (or variantPools is left out and the loader derives it).");
             }
         }
     }

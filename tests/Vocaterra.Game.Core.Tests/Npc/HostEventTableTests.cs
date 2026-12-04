@@ -95,7 +95,7 @@ public sealed class HostEventTableTests
     [Fact]
     public void APlaceTheSceneDoesNotHaveOrAnNpcThatCannotSayItDoesNotKnowOneOrCannotBePaidIsAProblem()
     {
-        var root = JsonNode.Parse(System.IO.File.ReadAllText(Repo.Path("content", "game-v1", "game", "host-events.json")))!;
+        var root = JsonNode.Parse(System.IO.File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
         var events = root["events"]!.AsArray();
         events.Add(Event("villager", "villager.go", new JsonObject { ["kind"] = "point_at_place", ["place"] = "mill" }));
         events.Add(Event("villager", "villager.show", new JsonObject { ["kind"] = "point_at_place", ["place"] = "signpost" }));
@@ -123,7 +123,7 @@ public sealed class HostEventTableTests
     [Fact]
     public void AnInsteadThatNoStateTakesOrANounOffTheCatalogueIsAProblem()
     {
-        var root = JsonNode.Parse(System.IO.File.ReadAllText(Repo.Path("content", "game-v1", "game", "host-events.json")))!;
+        var root = JsonNode.Parse(System.IO.File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
         var gift = root["events"]!.AsArray().First(static e => e!["event"]!.GetValue<string>() == "stall.give_water")!["action"]!;
         gift["instead"] = new JsonObject { ["pan"] = "give_bred" }; // V30: a typo in the event's name
         gift["asked"] = new JsonArray("agua", "botela"); // and in a noun

@@ -232,7 +232,7 @@ public sealed class LocaleTextTests
     [Fact]
     public void AnUnknownTipTriggerAndAMissingTipTextAreRefused()
     {
-        var tips = File.ReadAllText(Repo.Path("content", "game-v1", "game", "tips.json"));
+        var tips = File.ReadAllText(Repo.Bundle(GameFiles.Tips));
 
         Assert.Throws<InvalidDataException>(() => TipBook.ParseTips(tips.Replace("\"event\": \"start\"", "\"event\": \"never_happens\"", StringComparison.Ordinal), English));
         Assert.Throws<InvalidDataException>(() => TipBook.ParseTips(tips.Replace("\"id\": \"look\"", "\"id\": \"look-x\"", StringComparison.Ordinal), English));
@@ -289,7 +289,7 @@ public sealed class LocaleTextTests
         var copy = Path.Combine(Path.GetTempPath(), "vocaterra-locale-" + Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "-" + nameof(TheLocaleBundleRefusesAFileThatDiffersFromItsManifest));
         try
         {
-            CopyDirectory(Repo.Path("content", "locale"), copy);
+            CopyDirectory(Repo.Locale(), copy);
             Assert.Equal(TestGame.Locale.BundleHash, LocaleBundle.Load(copy).BundleHash);
 
             File.AppendAllText(Path.Combine(copy, "en", "ui.json"), " ");
@@ -312,7 +312,7 @@ public sealed class LocaleTextTests
     [Fact]
     public void TheShippedLocalesAreTheDefaultOneAndItIsGameV1sSupportLanguage()
     {
-        var locales = LocaleBundle.Load(Repo.Path("content", "locale"));
+        var locales = LocaleBundle.Load(Repo.Locale());
 
         Assert.Equal(["en"], locales.Locales.Select(static l => l.Code));
         Assert.Equal("en", TestGame.Bundle.Manifest.SupportLanguage);
@@ -327,7 +327,7 @@ public sealed class LocaleTextTests
         var withOrphan = TestGame.Locale.With(new Dictionary<string, string>(StringComparer.Ordinal) { ["lesson.first-words.no-such-step.text"] = "Orphan." });
         Assert.Contains("locale en: the string 'lesson.first-words.no-such-step.text' is asked for by no content or code (an orphan).", GameDataValidator.Validate(TestGame.Data.WithLocale(withOrphan)));
 
-        var strings = Repo.Path("content", "locale", "en");
+        var strings = Repo.Locale("en");
         var files = Directory.GetFiles(strings, "*.json").Order(StringComparer.Ordinal)
             .Select(static f => (Path.GetFileName(f), File.ReadAllText(f).Replace("\"line.prompt.stall-need\":", "\"line.prompt.stall-need-x\":", StringComparison.Ordinal)));
         var renamed = LocaleText.Parse("en", "h", files);

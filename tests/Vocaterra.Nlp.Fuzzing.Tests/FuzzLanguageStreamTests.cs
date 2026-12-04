@@ -85,7 +85,7 @@ public sealed class FuzzLanguageStreamTests
         Assert.Equal(1299, frozen.Lexicon.Entries.Count);
         Assert.Equal(92, frozen.GrammarCount);
         Assert.NotSame(PipelineHarness.Shared.Lexicon, frozen.Lexicon);
-        Assert.DoesNotContain(Path.Combine("content", "game-v1"), frozen.Directory, StringComparison.Ordinal);
+        Assert.DoesNotContain(GameBundleLocator.Directory, frozen.Directory, StringComparison.Ordinal);
         var realised = 0;
         for (var i = 0; i < Seeds; i++)
         {

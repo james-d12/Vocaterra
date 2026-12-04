@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.World;
 using Vocaterra.Game.Core.World.Regions;
@@ -29,7 +30,7 @@ public sealed class RegionBlendDataTests
     [Fact]
     public void Given_AWorldFileWithoutTheSection_When_ItIsParsed_Then_TheDefaultBlendWithNoCorridorIsUsed()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "world.json"));
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.World));
         var cut = json.IndexOf(",\n  \"regionBlend\"", StringComparison.Ordinal);
         Assert.True(cut > 0);
 
@@ -43,7 +44,7 @@ public sealed class RegionBlendDataTests
     [Fact]
     public void Given_ASectionWithAPartMissing_When_ItIsParsed_Then_ItIsRefused()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "world.json")).Replace("\"treeClearance\": 3,", string.Empty, StringComparison.Ordinal);
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.World)).Replace("\"treeClearance\": 3,", string.Empty, StringComparison.Ordinal);
 
         Assert.Throws<InvalidDataException>(() => WorldGenData.Parse(json));
     }
@@ -87,7 +88,7 @@ public sealed class RegionBlendDataTests
     [Fact]
     public void Given_ASectionWithNoHeadwaterPart_When_ItIsParsed_Then_TheDefaultHeadwaterIsUsed()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "world.json")).Replace("\"headwater\": { \"distance\": 320 },", string.Empty, StringComparison.Ordinal);
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.World)).Replace("\"headwater\": { \"distance\": 320 },", string.Empty, StringComparison.Ordinal);
 
         var world = WorldGenData.Parse(json);
 
