@@ -462,6 +462,17 @@ skips it (outcome Skipped, «order known»; `GuideSession.OrderOfStepKnown`, ove
 An objective with a `lessonStep` no longer needs a delivery `do` step. `r6-where` sets the beacon to the bakery. Known: when the order was
 delivered before the lesson, `r5-thanks` («¡Gracias! Hay fruta en el campamento de Luna.») still plays.
 
+## Lesson 6, «Números y pan» (Z09, D-game-38 phase 2)
+
+`numeros-y-pan` (the baker Luz, `after: el-pueblo`, session 5, level a1) replaces the old 23-step lesson with 16 steps at the bakery; its
+steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 6 as built"). The oven order `oven-wood` is given inside
+the lesson (`lessonStep: b7-order`) as Z08's fruit order is: skipped when advancing if already taken or delivered, not on resume or load;
+a «no» there leaves the order as it was and the class asks again. The step waiting for the wood is not done while the bag holds fewer than
+five. `b6-help` carries `lemma: poder` and `b8-plan` `lemma: ir`, and each refuses the other's verb. The `poder buscar` grammar in
+`intents.json` takes «sí» but no article, so «puedo buscar el río» still reads as `ask_directions` (core `SpineReadingsTests`). Known: at
+`b4-two`, «Quiero dos panes» with fewer than four coins draws Luz's «Necesitas más monedas.» before `b5-coins` asks about the coins; Luz's
+bake offer «¿Quieres hacer pan?» shows before the class's first line (older than Z09).
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error

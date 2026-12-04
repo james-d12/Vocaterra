@@ -3560,3 +3560,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   Z07c; for Z10, which re-cuts that lesson).
 - **CI on PR #89 green (2026-12-02, run 46965826329)** after Z07c, M107 and M108: `build-and-test` (with the fuzz suite) and
   `languagetool` passed. The run before (46955961356) had one fuzz failure left, fixed by M108.
+- **Z09, lesson 6 «Números y pan» (2026-12-04).** Resumed from its 2026-12-02 WIP; the resumed branch had 3 failing fast tests (missing
+  intent examples, the v14 save fixture's phrase records, a count), fixed by the agent. Gated (merge `4d8c3dc8`): 16,351 passed, 9
+  skipped; timing 24; no flaky; without models 16,300 passed. CLI: 39 said phrases and variants correct at their prompts, no core gap.
+  Found: the `poder buscar` grammar's `[ART]?` made «puedo buscar el río» read as `state_action` (removed; aliases «puedo buscar la madera»
+  dropped). Open (small): at `b4-two` with fewer than four coins Luz answers «Necesitas más monedas.» (the shop's `baker_cant_pay`) before
+  `b5-coins` asks «¿Tienes cuatro monedas?», which says the answer before the question; Luz's bake offer shows before the class's first
+  line (older).

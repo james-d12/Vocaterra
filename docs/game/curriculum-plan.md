@@ -337,6 +337,16 @@ D-game-38 (2026-11-30): the three statements of section 1. The orchestrator's ch
 of 3.1, the budgets of 3.2, the name rules of 3.3 (required, per world, any name credited), the lesson ids kept, «Mucho gusto» heard in
 lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to lesson 10).
 
+**Lesson 6 as built (Z09, 2026-12-04).** `numeros-y-pan`, Luz at the bakery, `after: el-pueblo`, session 5 (renumbering is Z14), 16 steps
+(was 23): `b1-how` (review, skipped when nothing is due), «Quiero pan, por favor.», the count heard (`holdEnglish`: «Uno, dos, tres,
+cuatro, cinco. Tengo cinco panes.»), «Quiero dos panes, por favor.», «Dos panes, cuatro monedas. ¿Tienes cuatro monedas?» / «No tengo cuatro
+monedas.» (true with zero or two coins; a «tengo» is retried, `negationRetry`), «¿Puedes buscar madera?» / «Sí, puedo buscar madera.»
+(`lemma: poder`), the oven order inside the lesson at `b7-order` («Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?» / «Sí, por
+favor.»), «Voy a buscar madera.» (`lemma: ir`), the wood gathered and delivered (`do`), «Gracias.», two loaves bought (`do`), «Mañana hay más
+pan. ¿Qué vas a hacer?» / «Voy a comprar pan.», «Adiós.», the recap. Two loaves cost four coins; the oven order pays four. Build steps b2,
+b5, b8, b13. Metrics within the budget (`LessonBudgetTests`: at most 5 new items). Rows added: `tengo-cinco-panes`,
+`quiero-pan-por-favor`, `no-tengo-cuatro-monedas`, `si-puedo-buscar-madera`; eleven rows nothing used removed.
+
 ## 7. Progress
 
 | Date | What |
@@ -354,3 +364,4 @@ lesson 1 and said from lesson 4, and the phase 2 order of 3.7 (the past moved to
 | 2026-12-02 | Z06d gated and merged (`a29a37e8`, 15,797 passed, timing 24, no flaky): all eight NPCs answer «¿Qué tal?» with «Bien, gracias. ¿Y tú?», and «¿Qué haces?», «¿Cómo te llamas?», «¿Dónde está…?», «otra vez» and «más despacio»; Luna's «Hay agua en el pueblo.» in lesson 1's controls step; the arrow to the well while the camp's water is open. |
 | 2026-12-02 | Z07 gated and merged (`551836ac`, 15,864 passed, timing 24, no flaky): lesson 4 «En la tienda», 16 steps (steps listed in 3.7). The owner decided «pueblo» is said in lesson 5 with «el»/«al» (its new-item limit six). Z08 launched. |
 | 2026-12-02 | M106 (`2cebd849`) and M105 (`36f5663a`) gated: a transition's `negated` condition and the person of each clause (the owner: "yes fix the gaps"; Z07b uses them). Z08 gated and merged (`c243dda2`, 16,010 passed): lesson 5 «El pueblo», 12 steps at Mar's bridge (3.7). Z08m (merge main) next, then Z07b. |
+| 2026-12-04 | Z09 resumed, gated and merged (`4d8c3dc8`, 16,351 passed, timing 24, no flaky): lesson 6 «Números y pan», 16 steps (3.7, "Lesson 6 as built"); without models 16,300 passed. |
