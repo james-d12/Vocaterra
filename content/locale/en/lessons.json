@@ -595,7 +595,7 @@
     "lesson.gente-del-pueblo.g6-bye.translation": "Goodbye! See you later.",
     "lesson.gente-del-pueblo.g6-bye.help": "Say: Adiós. It means goodbye. Hasta luego works too.",
     "lesson.gente-del-pueblo.g6-bye.retry": "Not quite. Say: Adiós.",
-    "lesson.gente-del-pueblo.g6-recap.text": "Well done, {player}. You can say who someone is (es el herrero), say what someone else wants (quiere, next to your quiero), ask a name (¿Cómo te llamas?) and ask for what you want (quiero el hacha). Next session: the villager in the square shows you more ways to talk about people: he, she, we and they.",
+    "lesson.gente-del-pueblo.g6-recap.text": "Well done, {player}. You can say who someone is (es el herrero), what he wants (quiere, next to your quiero), ask a name and ask for what you want. Next session: the villager in the square shows you more ways to talk about people.",
     "lesson.como-es.title": "¿Cómo es?: what things are like",
     "lesson.como-es.text": "Session 7: what things are like and what you like, with {npc:farmer} the farmer and the shopkeeper: la manzana es roja (the adjective after the noun, agreeing with it), me gusta and me gustan, me gustó in the past, and the water {npc:farmer} needs for his plants, told before you fetch it and after.",
     "lesson.como-es.summary": "You can say what something is like (la manzana es roja, es grande), ask for things with an adjective (tres manzanas rojas), and say what you like (me gusta, me gustan) and what you liked (me gustó).",

@@ -6,7 +6,7 @@
 {"path":"agents/guide.json","sha256":"edb6cf1fa15228ff1711628b6a777e4a92f66bbd79e221920b9b05c6accd3ea6","bytes":22815},
 {"path":"agents/innkeeper.json","sha256":"f0f5fc4371d80e2f11514e219388d528a7152b1245b37c17e1ece789051e6a70","bytes":16152},
 {"path":"agents/shopkeeper.json","sha256":"988b0da8df8f0966e09e969c2e2d06c1077431620e1de8d48c4d629b83de326f","bytes":27491},
-{"path":"agents/smith.json","sha256":"6d748081c6c4a62aa970daba00ea8db8c013cb0b5095dd89b19a96895b381851","bytes":17257},
+{"path":"agents/smith.json","sha256":"60b8c6d32d2f80a955c51e1d7209be5e7f489bc58bc0d7321ca4368c6d557026","bytes":17410},
 {"path":"agents/villager.json","sha256":"07706e1f4bde51d178cd51d9b39d2b0815a245b8365ae162fd06ad01e1c6048f","bytes":31324},
 {"path":"answer-sets/baker-proc.json","sha256":"3e9fc0e226d9c401ddd999aaa1393d7d7d76f2bba727f853491197ccef96d530","bytes":1979},
 {"path":"answer-sets/inn-meet.json","sha256":"5777ebdb2d457f54c31711171cc7a9c0b5aa3f5320a6a00de98cc716ef284203","bytes":3824},
@@ -154,7 +154,7 @@
 {"path":"lexicon/wiktionary-es.json","sha256":"83da218f083f8b8f73262dc4c275e6418a1a8e7aa53c1de72dcb62bf16372f2f","bytes":4718227},
 {"path":"lexicon/wiktionary-es.source.json","sha256":"9cecd4bd49f21bfb153b69aeaaa1118740e8649ba5dce61a9dc925e557134b70","bytes":3640},
 {"path":"lexicon/world.json","sha256":"9316fc729d30bd9e12bc1e0504622d77baaf32289715249328f23c43308362f7","bytes":4406},
-{"path":"prompts/prompts.json","sha256":"6af02033212393d7577ca5404f01e0de51754af2486c4d67a4da8057b54f90d8","bytes":32631},
+{"path":"prompts/prompts.json","sha256":"17730bb54ac1e3500746f256e81d18d7f89f0febec6f59cd7b0b28b894674db4","bytes":32645},
 {"path":"provenance.json","sha256":"a3443e092ae1c0c119a6cca8d2b65e68a04474c31327812260d82a27a7be327e","bytes":512452},
 {"path":"speech/baker/answer_accepted.1.baker.slow.wav","sha256":"ea4af283a300bf19b7b7acc8512f32fe1bb73268c908a1aef0be504427af4faf","bytes":63180},
 {"path":"speech/baker/answer_accepted.1.baker.wav","sha256":"8a1e80ac640c161ac21805c915d8ffadcd40396583b053d8729f647df4f22adc","bytes":48972},
@@ -2134,4 +2134,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"7feb35567f25a5610f81f5c4b0cc7b555bc7a00cd2f3b13fba2ad7e6630247eb"}
+],"bundleHash":"6b2280233a00f077f51df648584259be1e912cb48cc61cec5351df06ca410ca5"}

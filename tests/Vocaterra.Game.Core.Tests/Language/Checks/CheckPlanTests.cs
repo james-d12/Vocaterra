@@ -80,22 +80,23 @@ public sealed class CheckPlanTests
         "hear.es-madera", "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said",
         "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera", "hear.hay-agua",
         "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
+        "hear.que-buscas", "hear.esta-a-la-izquierda", "hear.adonde-vas", "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan", // Z10 (item 6): El pueblo is session 3, so its seven items are the pilot's too
     ];
 
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
-    public void ThePilotsSessionsAskTheWholeBatteryOfThirtyTwo(int playSession)
+    public void ThePilotsSessionsAskTheWholeBatteryOfThirtyNine(int playSession)
     {
         // village-plan V07: a battery asks the items of the lessons its play session has unlocked, and the lessons of the first three sessions are the pilot's,
-        // asked from the first session on (coreSessions). So the pilot's batteries are the 32 items, in the same order (the bank's), as the bundle holds them.
+        // asked from the first session on (coreSessions). So the pilot's batteries are the 39 items, in the same order (the bank's), as the bundle holds them.
         var data = RouteScene.DataOf(TestGame.Bundle);
         Assert.Equal(PilotBattery, data.Checks.AskedIn(playSession, data.Lessons).Select(static i => i.Id));
         foreach (var kind in new[] { CheckKind.Pre, CheckKind.Post, CheckKind.Recall })
         {
             var plan = CheckPlan.For(data.Checks, data.Lessons, playSession, kind, TestGame.Seed);
-            Assert.Equal(32, plan.Count);
+            Assert.Equal(39, plan.Count); // 32 until Z10 moved El pueblo to session 3 (its seven items join the first three sessions)
             Assert.Equal(Describe(CheckPlan.For(Bank.Where(static i => PilotBattery.Contains(i.Id)).ToList(), kind, TestGame.Seed)), Describe(plan)); // the bank as it was before V10
         }
     }

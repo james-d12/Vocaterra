@@ -481,7 +481,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         // only the forms that are heard, said or named: él, ella, usted (3 sg); nosotros (1 pl); ustedes, ellos (3 pl). The conjugation of ir comes in session 3.
         Assert.Equal(
-            ["querer 3 sg", "querer 1 pl", "querer 3 pl", "tener 3 sg", "tener 1 pl", "tener 3 pl", "necesitar 3 sg", "necesitar 1 pl", "ser 3 sg", "ser 1 pl", "estar 3 sg", "ir 1 pl"],
+            ["querer 1 pl", "querer 3 pl", "tener 3 sg", "tener 1 pl", "tener 3 pl", "necesitar 3 sg", "necesitar 1 pl", "ser 3 sg", "ser 1 pl", "estar 3 sg", "ir 1 pl"],
             forms.Select(static f => $"{f.Lemma} {f.Person} {f.Number}"));
         Assert.All(forms, static f => Assert.Equal("pres", f.Tense));
 

@@ -26,15 +26,15 @@ public sealed class CheckBankTests
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
     [Fact]
-    public void TheBundleHoldsFortyOneComprehensionItemsAndSixtyProductionItems()
+    public void TheBundleHoldsThirtyEightComprehensionItemsAndSixtyProductionItems()
     {
         // The pilot's 31 (sixteen heard, fifteen said) and, since village-plan V10, El pueblo's eight (four of each), since V11 Números y pan's eight, since V12 Gente
         // del pueblo's eight, since V13 ¿Cómo es?'s eight, since V14 Ayer en el pueblo's eight, since V17 Mañana en el pueblo's eight (four of
         // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(101, bank.Count); // Z09 Números y pan's eight items became seven (two heard dropped with their steps, the price and the past report dropped, three said added); Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
-        Assert.Equal(41, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
+        Assert.Equal(98, bank.Count); // Z10 Gente del pueblo's eight items became five (two heard dropped with their steps, one heard added for the price of the axe, three said added, three said dropped); before: Z09 Números y pan's eight items became seven (two heard dropped with their steps, the price and the past report dropped, three said added); Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
+        Assert.Equal(38, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
             ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
                 "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
@@ -96,7 +96,7 @@ public sealed class CheckBankTests
             ["hear.tengo-cinco-panes", "hear.cuantos-panes", "say.quiero-pan-por-favor", "say.quiero-dos-panes", "say.no-tengo-cuatro-monedas", "say.si-puedo-buscar-madera", "say.voy-a-buscar-madera"],
             bank.Where(static i => i.Lesson == "numeros-y-pan").Select(static i => i.Id));
         Assert.Equal(
-            ["hear.soy-el-herrero", "hear.quieres-un-hacha", "hear.que-va-a-hacer-domingo", "hear.ayer-trabajo-mucho", "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha"],
+            ["hear.necesito-dos-bloques", "say.como-te-llamas", "say.es-el-herrero", "say.domingo-quiere-madera", "say.quiero-el-hacha-por-favor"],
             bank.Where(static i => i.Lesson == "gente-del-pueblo").Select(static i => i.Id));
         Assert.Equal(
             ["hear.mis-manzanas-son-rojas", "hear.te-gusta-el-pan", "hear.mis-plantas-necesitan-agua", "hear.el-pan-es-de-luz", "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan"],

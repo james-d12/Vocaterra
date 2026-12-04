@@ -454,7 +454,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("buscaré", CellState.Used, 1), At(BookPages.VerbTable(session, "buscar")!, "1", "sg"));
         Assert.Equal(new ConjugationCell("hará", CellState.Used, 1), At(BookPages.VerbTable(session, "hacer")!, "3", "sg"));
         Assert.Equal(new ConjugationCell("tendré", CellState.Taught, 0), At(BookPages.VerbTable(session, "tener")!, "1", "sg"));
-        Assert.Equal(new ConjugationCell("trabajará", CellState.Taught, 0), At(BookPages.VerbTable(session, "trabajar")!, "3", "sg"));
+        Assert.Null(BookPages.VerbTable(session, "trabajar")); // Z10: Gente del pueblo no longer teaches trabaja, so the book has no trabajar table until a lesson says it
         Assert.Equal(new ConjugationCell("pescará", CellState.Taught, 0), At(BookPages.VerbTable(session, "pescar")!, "3", "sg"));
     }
 

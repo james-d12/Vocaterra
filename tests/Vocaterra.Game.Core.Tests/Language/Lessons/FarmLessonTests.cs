@@ -101,7 +101,7 @@ public sealed class FarmLessonTests(ITestOutputHelper output)
         Assert.Contains("León", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("¿Cómo es?", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("¿Cómo es?", lesson.ShortTitle);
-        Assert.Contains("he, she, we and they", Book.Find("gente-del-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and Gente del pueblo's recap names the people lesson as what comes next (Z10: the farmer is no longer in lesson 7)
+        Assert.Contains("more ways to talk about people", Book.Find("gente-del-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and Gente del pueblo's recap names the people lesson as what comes next (Z10: the farmer is no longer in lesson 7)
         Assert.Equal(["farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
         // Eight phrases the learner says, the ceiling of a lesson, and two review steps: session 5's report or the greeting at the start, a thanks or a goodbye at the end.
