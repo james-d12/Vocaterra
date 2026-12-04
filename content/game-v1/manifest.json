@@ -70,7 +70,7 @@
 {"path":"answer-sets/lesson-will-go.json","sha256":"2f38c784281d15ec385c8f0dc804d5b58d51393df9b16e86bb7fede27d1ec2ae","bytes":786},
 {"path":"answer-sets/lesson-will-make.json","sha256":"3cc8952394cbb9efc1fee4699ca7e9476217f1ebcda0eaeadd88510471277f13","bytes":732},
 {"path":"answer-sets/lesson-will-sell.json","sha256":"6d18a4a8c10814297656d9eed95860268ed3cddcb08333a6faccd119b7401d1a","bytes":746},
-{"path":"answer-sets/lesson-wood-plan.json","sha256":"510b582a814bf59bc1a3232ab9e09ae68977c6e17795a18afe3131921e7d2073","bytes":1113},
+{"path":"answer-sets/lesson-wood-plan.json","sha256":"fee6f7c90f5e896caf592b8fa7acb82bd33a4be8852f1601157a9ec5d7074dde","bytes":1057},
 {"path":"answer-sets/lesson-works.json","sha256":"b98ec6a476abd65a754d283d7f8bc75459cdcd1157fe35d8acbde912467a1fb8","bytes":693},
 {"path":"answer-sets/lesson-yes-no.json","sha256":"817a12d2f2baef0a486de35ce9fc465a817b461b797edd88737978e5cc3997ae","bytes":1483},
 {"path":"answer-sets/lesson-yesno-plain.json","sha256":"2ca9f05b28ddb38836f54e443c985d7eea11c905b39720851284f6dc6d266572","bytes":1436},
@@ -147,7 +147,7 @@
 {"path":"game/words.json","sha256":"55b3e0e75cc1537b7a1336ea5a7418e129c1a92fef0d5606248149f40a5e4f30","bytes":5777},
 {"path":"game/world-options.json","sha256":"3282e00837aaaa73c427f0fc6c5a4b20913a65044b2edd10490139b32606efbc","bytes":3000},
 {"path":"game/world.json","sha256":"8584bb86ec816fd00b8ccca98bb47df9483f47104b369234733d82f5fdbbb181","bytes":11448},
-{"path":"intents/intents.json","sha256":"9c0caadf1090522c38094ace497bd9391e6e969e78d57cea0a519f038184a153","bytes":91593},
+{"path":"intents/intents.json","sha256":"c5a7c873a46b55b48686201871378b5fe7bf59e5c7912ad0e07ec78ca28f075c","bytes":92178},
 {"path":"lexicon/game.json","sha256":"c0cf11cf8d6dee049f93b176df4128b4e95f6d15f5664aa945939bdf200ad4f8","bytes":7580},
 {"path":"lexicon/seed.json","sha256":"c6d3c0348339015ab9693cfcb9089935fddd997f5cf2d1d64237e4ae8ed11eb0","bytes":119541},
 {"path":"lexicon/supplement.json","sha256":"81743d1358124d9b75f367c6b7d5e6c26b676eb9d9c426e3816cba2d1629d0c1","bytes":1225},
@@ -2142,4 +2142,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"76a36e0792498908163853fa2ac3c8864c3ddbff31d1a9fc3d68c655783e4f9c"}
+],"bundleHash":"c70d064d086bf4f2727693edb3ce92868db34685c8dc1dfbd697164d906a7e76"}

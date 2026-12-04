@@ -7586,12 +7586,6 @@
       "matches": []
     },
     {
-      "key": "857b223d3590bdc00a956e49d89a891f398f96e8904d1714ce1032695a97dc46",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Puedo buscar la madera",
-      "matches": []
-    },
-    {
       "key": "8595859c4fa7947aae83fc28689ab426b9d95f4c92c2d8850e20fc874a4318e2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, tengo cuatro monedas",
@@ -11930,12 +11924,6 @@
       "key": "d42b25b4a5d898d31b6c4d159e47c417d40f4194dd510bfeea0ca33aba901894",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto cuesta un terreno?",
-      "matches": []
-    },
-    {
-      "key": "d475f0a48c293d99efd2158fcf30a9e7db847e843755d7b2fab6a746dab8fea2",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí puedo buscar la madera",
       "matches": []
     },
     {

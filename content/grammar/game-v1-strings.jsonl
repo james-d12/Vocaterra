@@ -1934,10 +1934,8 @@
 {"id":"answer-sets/lesson-wood-plan:can.alias1","text":"puedo buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:can.alias2","text":"sí yo puedo buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:can.alias3","text":"yo puedo buscar madera","kind":"learner"}
-{"id":"answer-sets/lesson-wood-plan:can.alias4","text":"puedo buscar la madera","kind":"learner"}
-{"id":"answer-sets/lesson-wood-plan:can.alias5","text":"sí puedo buscar la madera","kind":"learner"}
-{"id":"answer-sets/lesson-wood-plan:can.alias6","text":"no puedo buscar madera","kind":"learner"}
-{"id":"answer-sets/lesson-wood-plan:can.alias7","text":"sí puedes buscar madera","kind":"learner"}
+{"id":"answer-sets/lesson-wood-plan:can.alias4","text":"no puedo buscar madera","kind":"learner"}
+{"id":"answer-sets/lesson-wood-plan:can.alias5","text":"sí puedes buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:plan","text":"voy a buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:plan.alias1","text":"yo voy a buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:plan.alias2","text":"voy a buscar la madera","kind":"learner"}
@@ -3393,7 +3391,7 @@
 {"id":"intents:state_action.ex2","text":"necesito buscar madera","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex3","text":"sí, puedo buscar madera","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex4","text":"sí, yo puedo buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex5","text":"puedo buscar la madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex5","text":"yo puedo buscar madera","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex6","text":"puedo hacer pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex7","text":"puedo vender fruta","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex8","text":"mañana venderé fruta","kind":"learner","errors":[]}
@@ -3661,30 +3659,34 @@
 {"id":"intents:state_have.ex22","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex23","text":"tengo monedas","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex24","text":"tengo seis monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex25","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex26","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex27","text":"ella tiene madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex28","text":"nosotros tenemos agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex29","text":"ellos tienen pan","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex30","text":"sí, tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex31","text":"tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex32","text":"sí, yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex33","text":"yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex34","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex35","text":"no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex36","text":"no, no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex37","text":"yo no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex38","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex39","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex40","text":"tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex41","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex42","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex43","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex44","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex45","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex46","text":"tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex47","text":"tú tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex48","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex25","text":"no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex26","text":"yo no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex27","text":"no, no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex28","text":"no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex29","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex30","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex31","text":"ella tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex32","text":"nosotros tenemos agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex33","text":"ellos tienen pan","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex34","text":"sí, tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex35","text":"tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex36","text":"sí, yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex37","text":"yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex38","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex39","text":"no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex40","text":"no, no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex41","text":"yo no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex42","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex43","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex44","text":"tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex45","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex46","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex47","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex48","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex49","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex50","text":"tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex51","text":"tú tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex52","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_like.ex0","text":"sí, me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex1","text":"me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex2","text":"sí, me gusta","kind":"learner","errors":[]}
@@ -3747,46 +3749,49 @@
 {"id":"intents:state_want.ex25","text":"quiero madera, por favor","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex26","text":"necesito madera","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex27","text":"yo quiero madera","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex28","text":"yo quieres madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex29","text":"yo quero madera","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_want.ex30","text":"necesito agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex31","text":"necesito agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex32","text":"quiero agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex33","text":"yo necesito agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex34","text":"necesito un poco de agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex35","text":"yo necesitas agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex36","text":"ella quere fruta","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_want.ex37","text":"ellos quieren agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex38","text":"usted necesita pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex39","text":"sí, quiero agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex40","text":"sí, yo quiero agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex41","text":"yo quiero agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex42","text":"sí, yo quieres agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex43","text":"sí, quiero madera, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex44","text":"sí, quiero madera","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex45","text":"sí, yo quiero madera, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex46","text":"sí, yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex47","text":"quiero agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex48","text":"yo quiero agua, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex49","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex50","text":"yo quiero madera, por favor","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex51","text":"yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex52","text":"necesito agua, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex53","text":"necesito agua, pero no tengo","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex54","text":"yo necesitas agua, pero no tengo agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex55","text":"quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex56","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex57","text":"yo quieres comprar pan, pero no tengo monedas","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex58","text":"necesito monedas, pero no tengo","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex59","text":"necesito monedas pero no tengo","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex60","text":"yo necesito monedas, pero no tengo","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex61","text":"necesito dinero, pero no tengo","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex62","text":"yo necesitas monedas, pero no tengo","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_want.ex63","text":"sí, quiero comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex64","text":"quiero comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex65","text":"yo quiero comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex66","text":"sí, yo quiero comprar pan","kind":"learner","errors":[]}
-{"id":"intents:state_want.ex67","text":"yo quieres comprar pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex28","text":"quiero pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex29","text":"yo quiero pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex30","text":"quiero un pan, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex31","text":"yo quieres madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex32","text":"yo quero madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_want.ex33","text":"necesito agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex34","text":"necesito agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex35","text":"quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex36","text":"yo necesito agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex37","text":"necesito un poco de agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex38","text":"yo necesitas agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex39","text":"ella quere fruta","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_want.ex40","text":"ellos quieren agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex41","text":"usted necesita pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex42","text":"sí, quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex43","text":"sí, yo quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex44","text":"yo quiero agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex45","text":"sí, yo quieres agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex46","text":"sí, quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex47","text":"sí, quiero madera","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex48","text":"sí, yo quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex49","text":"sí, yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex50","text":"quiero agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex51","text":"yo quiero agua, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex52","text":"yo quieres agua, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex53","text":"yo quiero madera, por favor","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex54","text":"yo quieres madera, por favor","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex55","text":"necesito agua, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex56","text":"necesito agua, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex57","text":"yo necesitas agua, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex58","text":"quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex59","text":"yo quiero comprar pan, pero no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex60","text":"yo quieres comprar pan, pero no tengo monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex61","text":"necesito monedas, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex62","text":"necesito monedas pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex63","text":"yo necesito monedas, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex64","text":"necesito dinero, pero no tengo","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex65","text":"yo necesitas monedas, pero no tengo","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_want.ex66","text":"sí, quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex67","text":"quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex68","text":"yo quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex69","text":"sí, yo quiero comprar pan","kind":"learner","errors":[]}
+{"id":"intents:state_want.ex70","text":"yo quieres comprar pan","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_weather.ex0","text":"hace frío","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex1","text":"hace calor","kind":"learner","errors":[]}
 {"id":"intents:state_weather.ex2","text":"hace sol","kind":"learner","errors":[]}
