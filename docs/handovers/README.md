@@ -31,7 +31,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-12-02-2248-lessons](2026-12-02-2248-lessons.md) | Lessons that build on each other (the Z series, D-game-38) on `feature/lessons` | Lessons 4 and 5 and the CI fixes merged to `main` (PR #89); Z09 (lesson 6) stopped mid-work, resume it |
+| [2026-12-04-2338-lessons](2026-12-04-2338-lessons.md) | Lessons that build on each other (the Z series, D-game-38) on `feature/lessons` | Paused by the owner after lessons 8 and 9 (Z11, PR #93); resume with the Z11b fix, then Z12 to Z14 |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
 | [2026-11-28-2251-settings-tabs](2026-11-28-2251-settings-tabs.md) | Settings tabs (Q06) on `feature/settings-tabs` | Q06's agent, then the gate and a pull request |
@@ -44,6 +44,7 @@ The open pull request #51 (`feature/german`) carries its own state on its branch
 
 | Handover | Workstream | Closed |
 | --- | --- | --- |
+| [2026-12-02-2248-lessons](done/2026-12-02-2248-lessons.md) | The Z series, lessons 6 to 9 (Z09 to Z11), M109, M110, PR #90 | Picked up by the 2026-12-04 handover |
 | [2026-11-30-1957-lessons](done/2026-11-30-1957-lessons.md) | The Z series, phase 1 to lesson 5 and the CI fixes | Picked up by the 2026-12-02 handover |
 | [2026-11-27-2221-main-menu](done/2026-11-27-2221-main-menu.md) | The main menu and new worlds (the Q series, Q01 to Q05, D-game-37) on `feature/main-menu` | Merged by PR #83, 2026-11-28 |
 | [2026-11-15-1436-inventory](done/2026-11-15-1436-inventory.md) | The I series (inventory and equipment, D-game-35) | Finished: PR #71 merged into main, 2026-11-19 |
