@@ -347,6 +347,15 @@ pan. ¿Qué vas a hacer?» / «Voy a comprar pan.», «Adiós.», the recap. Two
 b5, b8, b13. Metrics within the budget (`LessonBudgetTests`: at most 5 new items). Rows added: `tengo-cinco-panes`,
 `quiero-pan-por-favor`, `no-tengo-cuatro-monedas`, `si-puedo-buscar-madera`; eleven rows nothing used removed.
 
+**Lesson 7 as built (Z10, 2026-12-04).** `gente-del-pueblo`, the villager then Domingo, `after: numeros-y-pan`, session 5, 17 steps
+(was 28): with the villager, «¿Cómo te llamas?» / «Me llamo {player}.», a review («Necesito pan.» or «Voy a comprar pan.»), «Es el
+herrero.», «Domingo quiere madera.» (the third person said, `person` checked: «quiero» there is retried); at the smithy, «¿Cómo te
+llamas?» asked by the player for the first time, «Mucho gusto.», «Quiero el hacha, por favor.», the axe order inside the lesson at
+`g5-order` («Sí, por favor.»), «Voy a buscar madera.», the wood and the delivery (two wood, two coins; a learner with no coins is told Mar
+pays two for three fruits), «Gracias.», «Adiós.», the recap. Metrics: 11 said (65%), 6 new items (cómo te llamas, Domingo, el, hacha,
+herrero, quiere; the owner allowed a sixth, D-game-38), 5 build steps. The old past retelling (`g6`) moves to lesson 11; León is no
+longer met here. Lessons 5 to 7 are sessions 3, 4 and 5 now (their orders too).
+
 ## 7. Progress
 
 | Date | What |
@@ -365,3 +374,4 @@ b5, b8, b13. Metrics within the budget (`LessonBudgetTests`: at most 5 new items
 | 2026-12-02 | Z07 gated and merged (`551836ac`, 15,864 passed, timing 24, no flaky): lesson 4 «En la tienda», 16 steps (steps listed in 3.7). The owner decided «pueblo» is said in lesson 5 with «el»/«al» (its new-item limit six). Z08 launched. |
 | 2026-12-02 | M106 (`2cebd849`) and M105 (`36f5663a`) gated: a transition's `negated` condition and the person of each clause (the owner: "yes fix the gaps"; Z07b uses them). Z08 gated and merged (`c243dda2`, 16,010 passed): lesson 5 «El pueblo», 12 steps at Mar's bridge (3.7). Z08m (merge main) next, then Z07b. |
 | 2026-12-04 | Z09 resumed, gated and merged (`4d8c3dc8`, 16,351 passed, timing 24, no flaky): lesson 6 «Números y pan», 16 steps (3.7, "Lesson 6 as built"); without models 16,300 passed. |
+| 2026-12-04 | Z10 gated and merged (`ff6154d9`, 16,415 passed, timing 24, no flaky): lesson 7 «Gente del pueblo», 17 steps (3.7, "Lesson 7 as built"); lesson 6's `b4-two` no longer says «Necesitas más monedas.» (`holdShop`); Luz's bake offer waits while a class is offered; sessions 3, 4, 5. |

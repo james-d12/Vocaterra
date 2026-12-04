@@ -3567,3 +3567,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   dropped). Open (small): at `b4-two` with fewer than four coins Luz answers «Necesitas más monedas.» (the shop's `baker_cant_pay`) before
   `b5-coins` asks «¿Tienes cuatro monedas?», which says the answer before the question; Luz's bake offer shows before the class's first
   line (older).
+- **Z10, lesson 7 «Gente del pueblo», lesson 6's `b4-two`, the bake offer, sessions 3 to 5 (2026-12-04).** Gated (merge `ff6154d9`):
+  16,415 passed, 9 skipped; timing 24; no flaky. Causes found: at an `answer` step whose prompt is the NPC's own, `request_item` raised a
+  Sell whose miss answer played (fixed by the opt-in `holdShop`); `BakeOfferOf` in `OpenNow` made the bake offer before the class offer.
+  The first build widened the bundle's `request_item` grammar with `(domingo)?` so «Domingo quiere madera» read in free talk; the
+  orchestrator had it reverted before the gate, since it read the line as the player asking the villager for wood and made «Domingo quiero
+  pan» an order while «Luz quiero pan» stays unknown. **Core gap (open):** a named third-person subject at an open prompt («Domingo quiere
+  madera» at `villager-open`) reads `unknown`; pinned in `TaughtInFreeTalkTests.CoreGaps`. Also open: the core does not flag a named
+  subject with a 2sg verb («Domingo quieres madera»; the lesson's person rule does); «es herrero» without the article reads `unknown` (the
+  step hints); the Lessons page still says to meet León first for `como-es` (Z11); stale session text in `como-es` and
+  `ayer-en-el-pueblo` (Z14).

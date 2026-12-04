@@ -473,6 +473,25 @@ five. `b6-help` carries `lemma: poder` and `b8-plan` `lemma: ir`, and each refus
 `b4-two`, «Quiero dos panes» with fewer than four coins draws Luz's «Necesitas más monedas.» before `b5-coins` asks about the coins; Luz's
 bake offer «¿Quieres hacer pan?» shows before the class's first line (older than Z09).
 
+## Lesson 7, «Gente del pueblo» (Z10, D-game-38 phase 2)
+
+`gente-del-pueblo` (the villager, then Domingo; `after: numeros-y-pan`, session 5, level a1) replaces the old 28-step lesson with 17
+steps; its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 7 as built"). The axe order `axe-handle` is
+given inside the lesson (`lessonStep: g5-order`, session 5) with Z08's cases; Domingo may still offer it in free talk before the class
+(the class is offered at the villager), and then `g5-order` is skipped. `g3-what` expects the third person (`person`), so «quiero madera»
+or «Domingo quieres madera» there is retried.
+
+**`holdShop` (Z10).** An `answer` step flag: the learner's line is the step's answer, not a purchase, so the shop's miss answers
+(«Necesitas más monedas.») are not said. Set on lesson 6's `b4-two` and lesson 7's `g5-want`. It is opt-in because `como-es` `c3-want` and
+`el-mercado` `k2-sell` teach the miss answer.
+
+**The class before an offer (Z10).** An NPC at whom a class is offered does not make its bake offer at that talk; the class's first line
+comes first and the offer comes back in a later talk.
+
+**`session` is read by more than the Lessons page:** `SessionSkip` (`--skip-to-session`), the runner's order and `LessonWait`, and
+`CheckBank.AskedIn` (the check battery's pilot sessions). Moving `el-pueblo` to session 3 put its 7 items into the pilot battery (32 to
+39 items).
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error
