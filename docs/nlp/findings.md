@@ -1586,3 +1586,8 @@ this file. What is still open is collected in [open-items](../open-items.md).
   without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
   of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
   word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
+- **M109, fuzz seed `61TTfeS9PpZ1` (CI on PR #90, 2026-12-04).** The postverbal ConjPerson mutation (estar or an experiencer verb after a
+  dative pronoun) built «gustamos» from the preterite «gustó»; that form is also the present 1pl, so no single correction exists, and the
+  analyzer rightly answers `gusta` without a time word and `gustó` after «ayer». Fix in the generator: its form guard rejects any form with
+  a reading of another tense, as the main ConjPerson path and `PreverbalSubject` already did; oracle O4 unchanged; regression test
+  `NarrowedMutationGuardTests.M109_…`. Gated (`f264ee2e`): 16,442 passed, no flaky.
