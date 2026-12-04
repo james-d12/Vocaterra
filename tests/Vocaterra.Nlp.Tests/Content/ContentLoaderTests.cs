@@ -97,7 +97,7 @@ public class ContentLoaderTests
     [Fact]
     public void TheBundleLoadsWithoutAnEffectsFile()
     {
-        // M107: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
+        // M111: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
         Assert.False(File.Exists(Path.Combine(TestSupport.BundleDir, "effects", "effects.json")));
 
         var loaded = SpanishContent.Load(TestSupport.BundleDir, new ContentLoadOptions { VerifyHashes = true });

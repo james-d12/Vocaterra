@@ -6,7 +6,7 @@ using Vocaterra.Nlp.Core.Prompts;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// What a prompts file says once for all its prompts (CL03, M106): the members a prompt writes none of take these. Every member is optional. The core knows
+/// What a prompts file says once for all its prompts (CL03, M110): the members a prompt writes none of take these. Every member is optional. The core knows
 /// no intent or answer-set id: the content names them here, so a game's own words never sit in the core.
 /// </summary>
 /// <param name="Mode">The recognition mode of a prompt that writes none.</param>
@@ -98,7 +98,7 @@ public sealed record PromptDefaults(
 }
 
 /// <summary>
-/// The prompt defaults (CL03, M106): a prompts file is today's array of prompts, or an object <c>{ "defaults": { ... }, "prompts": [ ... ] }</c>, and loads to
+/// The prompt defaults (CL03, M110): a prompts file is today's array of prompts, or an object <c>{ "defaults": { ... }, "prompts": [ ... ] }</c>, and loads to
 /// exactly the prompts the long form loads to. The <see cref="PromptDefaults"/> of a file apply to the prompts of that file only.
 /// <list type="bullet">
 /// <item>A member a prompt does not write (<c>mode</c>, <c>difficulty</c>, <c>answerSetId</c>, <c>agentId</c>) is the default's; a member it writes wins, <c>"agentId": null</c> included.</item>
@@ -106,7 +106,7 @@ public sealed record PromptDefaults(
 /// default's entries the prompt does not list (in the default's order). A prompt that writes no list gets the default's.</item>
 /// <item><c>"defaults": false</c> in a prompt opts out of every default of the file: the prompt is read as written (this is how a list is replaced instead of added to).</item>
 /// <item><c>promptId</c> and <c>text</c> have no default.</item>
-/// <item>A file with <c>"overlay": true</c> (CL10, M108) holds no prompts of its own: its entries add members (the text, in a course) to the prompt of the same <c>promptId</c>
+/// <item>A file with <c>"overlay": true</c> (CL10, M112) holds no prompts of its own: its entries add members (the text, in a course) to the prompt of the same <c>promptId</c>
 /// in another file, before that file's defaults apply (see <see cref="Compose"/>).</item>
 /// </list>
 /// </summary>
@@ -130,7 +130,7 @@ public static class PromptShorthand
 
     /// <summary>
     /// Reads the shape of a prompts file without expanding it: the array, or the object with <c>defaults</c> and <c>prompts</c> and, for an overlay file
-    /// (CL10, M108), <c>"overlay": true</c>. An overlay file adds members to prompts that another file defines, by <c>promptId</c> (see <see cref="Compose"/>):
+    /// (CL10, M112), <c>"overlay": true</c>. An overlay file adds members to prompts that another file defines, by <c>promptId</c> (see <see cref="Compose"/>):
     /// it takes no <c>defaults</c>, and each entry names its <c>promptId</c> and the members it adds.
     /// </summary>
     internal static PromptFile Read(string json)
@@ -193,7 +193,7 @@ public static class PromptShorthand
     }
 
     /// <summary>
-    /// Adds the members of every overlay entry to the prompt of the same <c>promptId</c> in the other files (CL10, M108, ADR 0013): the prompt is one object
+    /// Adds the members of every overlay entry to the prompt of the same <c>promptId</c> in the other files (CL10, M112, ADR 0013): the prompt is one object
     /// put together from the layers before any default applies, so the defaults of the file that defines it still fill what neither gives. A member written
     /// in both is a problem, a prompt overlaid twice is a problem, and an overlay entry whose prompt no file defines is a problem; each names the file.
     /// </summary>

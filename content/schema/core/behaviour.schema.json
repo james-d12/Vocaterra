@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "behaviours/<moduleId>.json",
-  "description": "A behaviour module (BehaviourModule, CL02/M105): transitions that agents include by name, so a conversation pattern several agents share (small talk, the weather, hand-over) is written once. The file is behaviours/<moduleId>.json and its moduleId is its file name. It is not under agents/, which the loader reads as agents. A module may include other modules, with placeholders in their 'with' values.",
+  "description": "A behaviour module (BehaviourModule, CL02/M109): transitions that agents include by name, so a conversation pattern several agents share (small talk, the weather, hand-over) is written once. The file is behaviours/<moduleId>.json and its moduleId is its file name. It is not under agents/, which the loader reads as agents. A module may include other modules, with placeholders in their 'with' values.",
   "type": "object",
   "required": ["moduleId", "transitions"],
   "additionalProperties": false,

@@ -235,7 +235,7 @@ A host file that a model rendered (pre-rendered speech, for example) is listed w
   "model": "kokoro-multi-lang-v1_0", "voice": "af_bella", "speaker": "3", "source": "shop_need.1" }
 ```
 
-### The agent shorthand (M105)
+### The agent shorthand (M109)
 
 An agent file may be written shorter. The shorthand is additive: today's long form stays valid and loads unchanged, and a file may mix the two. Whatever is
 written, the loader hands the host the same `AgentDefinition` objects (`bundle.Agents`), so a host that reads agents only through the bundle (as the game does)
@@ -272,7 +272,7 @@ before every state's own transitions and the `end` elements after them, in each 
 
 **A bare pool id as an action.** An action may be a string: `"baker_thank"` means `{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }`.
 
-**The action default (CL03, M106).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
+**The action default (CL03, M110).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
 id, and none when it has not. `"variantPoolId": null` says none whatever the dialogue has, and a given id is kept. This is for the author who writes
 `{ "dialogueIntent": "baker_thank", "hostEvent": "wave" }`; an action that names no pool must be written with an explicit `null` where the dialogue has the
 pool, because a pool adds a draw and moves every later variant. (Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
@@ -281,7 +281,7 @@ pool, because a pool adds a draw and moves every later variant. (Before CL03 a m
 **`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
 the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).
 A pool named by actions whose dialogue pools differ in size cannot be derived and is refused (list `variantPools`). When `variantPools` is given, each count must
-equal the size of its dialogue pool (before M105 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
+equal the size of its dialogue pool (before M109 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
 the sizes it saw before.
 
 **The converter.** `AgentShorthand` (`Vocaterra.Nlp.Content`) holds the expansion and its inverse:
@@ -304,7 +304,7 @@ agent's `AgentDefinition` (compared as canonical JSON, with the pool lists sorte
 var module = BehaviourModule.FromJson("""{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""");
 ```
 
-### The catalog shorthand (CL03, M106)
+### The catalog shorthand (CL03, M110)
 
 The dialogue, answer-set and prompt files may leave out what repeats, and the intent, prompt and dialogue catalogs may be spread over several files. All of it is
 additive: today's files stay valid and load unchanged, a file may mix the two forms, and the loader hands the host the same objects (`bundle.Dialogue`,
@@ -353,7 +353,7 @@ How a prompt combines with it:
 
 **Several files per kind.** Every `*.json` file under `intents/`, `prompts/` and `dialogue/` is read (at any depth), in ordinal path order, and the entries of each in file
 order: the intents of all intent files are one catalog (each file `{ "schemaVersion": 1, "intents": [ ... ] }`), the prompts of all prompt files one list, the pools of all
-dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M107): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
+dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M111): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
 (an intent id, a prompt id, a pool key, and across dialogue files a pool id or a line id) is refused naming both files: `dialogue/b.json: pool 'x' is already defined in
 dialogue/a.json.` The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
 is named in the problem; a fault that only the files together have is named with the folder. The path constants are `ContentPaths.IntentFolder`, `PromptFolder`,
@@ -388,7 +388,7 @@ written as it is (the expansion adds nothing), and a prompt whose list lacks an 
 with nothing shared and with a shared list and prompt defaults built in the test, and loads the real files split into several files per kind in a temporary copy to the same
 catalogs.
 
-### The bundle source and the layout file (CL10, M108, ADR 0013)
+### The bundle source and the layout file (CL10, M112, ADR 0013)
 
 A bundle is read through an `IBundleSource`: the virtual paths of its files (ordinal order, never the manifest), each file's bytes, the manifest's bytes and the full path the
 manifest is written to, and `PhysicalName(path)`, the file behind a virtual path. `ContentLoader.Load(string dir, ...)` and `ContentManifest.Compute(string dir, ...)` mean a

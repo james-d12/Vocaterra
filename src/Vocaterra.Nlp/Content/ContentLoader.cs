@@ -514,7 +514,7 @@ public static partial class ContentLoader
         return ParseText(files, path, parse, problems);
     }
 
-    // An optional file (M107: effects/effects.json): absent is not a problem; a present file is parsed and validated like a required one.
+    // An optional file (M111: effects/effects.json): absent is not a problem; a present file is parsed and validated like a required one.
     private static T? ParseOptional<T>(BundleFiles files, string path, Func<string, T> parse, List<string> problems)
         where T : class
     {

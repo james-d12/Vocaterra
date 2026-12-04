@@ -1533,7 +1533,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   a lexicon noun (accents ignored) right before an adjective that belongs to no noun is re-rolled (the same skip reason); the oracle is unchanged. Regression: `NameReadAsNounTests` (the analyser's
   reading of «laná doloroso les», the failing recipe, 3 000 draws of the pattern analysed clean). Plan row text proposed: "M101 done: seed `3gcdMpDLcrQ4` fixed in the realiser (a name that is a noun
   once its accents are ignored is re-rolled before a loose adjective)."
-- **M105, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
+- **M109, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
   goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
   `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`
   (always the agent's id, not settable), `anyState` (`start`, `end`, `except`), an action written as a bare pool id, and `variantPools`
@@ -1548,7 +1548,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
   `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
   tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
-- **M106, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+- **M110, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
   unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
   `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
   `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
@@ -1564,7 +1564,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
   name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
   optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
-- **M108, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
+- **M112, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
   the manifest, the physical name of a file) with `DirectorySource` (today's behaviour exactly) and `LayoutSource` (`layout.json`: file,
   folder and `{name}` pattern mappings, `optional` ones). `ContentLoader.Load`, `ContentManifest.Compute` and `SpanishContent.Load` take a
   source, the string overloads meaning a directory; ContentBuilder's `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout`.
@@ -1579,7 +1579,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
   fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
   in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.
-- **M107, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
+- **M111, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
   when present and otherwise uses an empty effect table; a present file is validated as before. game-v1's empty file and its provenance
   item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
   tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge

@@ -7,7 +7,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>
-/// CL03's proof (M106), over the real bundle <c>content/game-v1</c>, read-only: the dialogue, answer-set, prompt and intent catalogs the loader gives today are,
+/// CL03's proof (M110), over the real bundle <c>content/game-v1</c>, read-only: the dialogue, answer-set, prompt and intent catalogs the loader gives today are,
 /// as canonical JSON, the ones it gives after <c>Convert</c> and the loader's expansion, (a) with nothing shared and (b) with the «ayuda» and «no sé» answers as a
 /// shared list and the prompts' common values as <c>defaults</c>, both built here so that the include and defaults paths run on real data. And the real files, split
 /// into several files per kind in a temporary copy, load to the same catalogs (the agents too, whose derived pools and action defaults read the dialogue).

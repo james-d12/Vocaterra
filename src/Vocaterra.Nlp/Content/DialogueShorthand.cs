@@ -5,7 +5,7 @@ using Vocaterra.Nlp.Response.Templates;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// The dialogue shorthand (CL03, M106): a dialogue file may leave out what the catalog can work out, and loads to exactly the catalog the long form loads to.
+/// The dialogue shorthand (CL03, M110): a dialogue file may leave out what the catalog can work out, and loads to exactly the catalog the long form loads to.
 /// <list type="bullet">
 /// <item>A pool may leave out <c>poolId</c>: it is the pool's key.</item>
 /// <item>A line may leave out <c>lineId</c>: it is <c>&lt;poolId&gt;.&lt;n&gt;</c>, with the pool's id (the one written, or the key) and n counted from 1 in file order.</item>

@@ -32,7 +32,7 @@ public static class BundlePack
     }
 
     /// <summary>
-    /// Like <see cref="Pack(string, string)"/> for a bundle a source presents (CL10, M108): the archive holds the virtual tree and the manifest, as the
+    /// Like <see cref="Pack(string, string)"/> for a bundle a source presents (CL10, M112): the archive holds the virtual tree and the manifest, as the
     /// extracted folder a host ships, whatever the physical layout was. An invalid bundle throws and writes nothing.
     /// </summary>
     public static (string BundleHash, int Files) Pack(IBundleSource source, string archivePath)

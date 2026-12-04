@@ -5,7 +5,7 @@ using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>M105: the agent shorthand (modules and includes, anyState, bare pool actions, derived variantPools), one test per form and per refusal.</summary>
+/// <summary>M109: the agent shorthand (modules and includes, anyState, bare pool actions, derived variantPools), one test per form and per refusal.</summary>
 public class AgentShorthandTests
 {
     private static readonly DialogueCatalog Dialogue = DialogueOf(
@@ -358,7 +358,7 @@ public class AgentShorthandTests
         Assert.Equal(Canon(Expand(agent, Modules(Thanks))), Canon(Expand(agent, Modules(Thanks))));
     }
 
-    // ---- CL03 (M106): the action default
+    // ---- CL03 (M110): the action default
 
     private static string OneAction(string action)
     {

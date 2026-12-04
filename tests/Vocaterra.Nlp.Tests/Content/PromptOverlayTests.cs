@@ -6,7 +6,7 @@ using Vocaterra.Nlp.Core.Determinism;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>
-/// Composition by id (CL10, M108, ADR 0013): a prompt put together from two files, its structure and its text, by an overlay prompts file. The composed prompt
+/// Composition by id (CL10, M112, ADR 0013): a prompt put together from two files, its structure and its text, by an overlay prompts file. The composed prompt
 /// has no hash of its own; each file keeps its own under its own virtual path. A member given twice, an overlay without a prompt and an overlay of an overlay's
 /// prompt are refused, with the files named.
 /// </summary>

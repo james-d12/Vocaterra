@@ -3495,7 +3495,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   The agent's full run failed one rule test (`ArchitectureRulesTests`' Environment allow-list named the old file), fixed and re-run alone.
   Before and after identical: `prerender-speech.sh --check` (1,758 unchanged) and two host demos byte for byte; no file under `content/`.
   Gated (merge `8baac6ec`): 15,318 passed, 9 skipped; timing 24; no flaky.
-- **CL02 (core M105), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
+- **CL02 (core M109), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
   rules read the loaded `AgentDefinition` (no raw agent JSON in the game), so they see the expanded agents. The first gate was killed at the
   shared 16 GB memory cap (exit 143) while another session's full test run was going; it was re-run once that run ended, as the
   machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
@@ -3511,17 +3511,17 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   expected outputs (`tests/Vocaterra.Authoring.Tests/Expected/`, re-recorded with `VOCATERRA_RECORD_GOLDEN=1`) move with CL07, CL09 and
   CL12. The gate's licence scan does not cover the new projects (no packages beyond the test ones). Gated (merge `8a9283a2`): 15,404
   passed, 9 skipped; timing 24; no flaky.
-- **CL03 (core M106), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
+- **CL03 (core M110), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
   dialogue, prompt or answer-set files directly and will break when CL08 shortens or splits them (`FontTests` lines 70 and 81,
   `FourthNpcTests` 132 to 137, `WeatherAnswerBundleTests` 92, `GrammarStringsExtractorTests` 156); its brief must name them. Gated (merge
   `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
   `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
   machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
-- **CL06, housekeeping, with core M107 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
+- **CL06, housekeeping, with core M111 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
   ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
   `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
   nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
-  or over 160 characters fails, naming the file and path. M107: the core reads `effects/effects.json` through the source when present,
+  or over 160 characters fails, naming the file and path. M111: the core reads `effects/effects.json` through the source when present,
   else an empty table; the file and its provenance item are deleted; no fuzz tolerance was needed. One key style: `generatedBy` in the
   game's 14 files and schemas; camelCase keys in `content/speech-index.json` (SpeechRender, `GrammarStringsExtractor`); the core's lexicon
   `generated_by` and `provenance.json` left as they are. The content hash is now `9ad3d227…` (was `b1cbcda4…`); the goldens did not
@@ -3544,7 +3544,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
   (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
   (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
-- **CL10 (core M108), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
+- **CL10 (core M112), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
   seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
   overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
   `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.

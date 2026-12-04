@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// A bundle laid out in layers (CL10, M108, ADR 0013): a <see cref="LayoutFile"/> maps the virtual paths the core sees to physical files below a content
+/// A bundle laid out in layers (CL10, M112, ADR 0013): a <see cref="LayoutFile"/> maps the virtual paths the core sees to physical files below a content
 /// root, so a file can move without its bytes, its virtual path or the bundle hash changing.
 /// </summary>
 /// <remarks>

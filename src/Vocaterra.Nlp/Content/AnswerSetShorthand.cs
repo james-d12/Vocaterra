@@ -5,7 +5,7 @@ using Vocaterra.Nlp.Language.Matching;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// A shared answer list (CL03, M106): answers that several answer sets repeat, kept once in <c>answer-sets/shared/&lt;listId&gt;.json</c> and included by name.
+/// A shared answer list (CL03, M110): answers that several answer sets repeat, kept once in <c>answer-sets/shared/&lt;listId&gt;.json</c> and included by name.
 /// An answer of a list that leaves out <c>dialects</c> takes the dialects of the set that includes it, so in <see cref="Answers"/> an empty
 /// <see cref="Answer.Dialects"/> means "the including set's".
 /// </summary>
@@ -34,7 +34,7 @@ public sealed record SharedAnswerList(string ListId, IReadOnlyList<Answer> Answe
 }
 
 /// <summary>
-/// The answer-set shorthand (CL03, M106): an answer-set file that leaves out what repeats, and loads to exactly the set the long form loads to.
+/// The answer-set shorthand (CL03, M110): an answer-set file that leaves out what repeats, and loads to exactly the set the long form loads to.
 /// <list type="bullet">
 /// <item><c>"dialects": [...]</c> beside <c>answerSetId</c> is the dialect list of every answer that writes none of its own; an answer's own <c>dialects</c>
 /// (also an empty list) wins.</item>
