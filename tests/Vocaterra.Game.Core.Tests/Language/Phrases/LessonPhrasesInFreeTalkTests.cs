@@ -57,7 +57,7 @@ public sealed class LessonPhrasesInFreeTalkTests
     [InlineData("smith", "Domingo, mañana compraré pan.", "manana-comprare-pan")] // his name as a vocative, read as he reads it
     [InlineData("smith", "hola, compraré pan mañana", "manana-comprare-pan")] // a greeting first, and one of the row's variants
     [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")] // his own lesson's, which his focus does not name
-    [InlineData("farmer", "Me gustan las manzanas.", "me-gustan-las-manzanas")]
+    [InlineData("farmer", "Me gusta la manzana.", "me-gusta-la-manzana")]
     public void APhraseOfALessonDoneIsCreditedAtAnyNpc(string npc, string line, string phrase)
     {
         var session = TalkingTo(npc, 10); // sessions 1 to 9 done
@@ -70,7 +70,7 @@ public sealed class LessonPhrasesInFreeTalkTests
     [Theory]
     [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")]
     [InlineData("fisher", "Mar, luz hará pan.", "luz-hara-pan")]
-    [InlineData("farmer", "hola, me gustan las manzanas", "me-gustan-las-manzanas")]
+    [InlineData("farmer", "hola, me gusta la manzana", "me-gusta-la-manzana")]
     public void TheLearnerModelIsToldTheSamePhrase(string npc, string line, string phrase)
     {
         // NpcService tells the core's learner model the phrase of a line said without a mistake (its answer set has these rows); the session credits it (above).
@@ -118,7 +118,7 @@ public sealed class LessonPhrasesInFreeTalkTests
         Assert.Equal(["pedir-agua"], Uses(session, "quiero agua").Select(static u => u.PhraseId));
     }
 
-    private static readonly string[] AllFarmerCards = ["como-te-llamas", "que-haces", "quiero-tres-manzanas-rojas", "cuanto-es-todo", "puedo-pagar-con-fruta"];
+    private static readonly string[] AllFarmerCards = ["como-te-llamas", "que-haces", "quiero-una-manzana-roja-por-favor", "cuanto-es-todo", "puedo-pagar-con-fruta"];
 
     public static TheoryData<int, string[]> FarmerCards => new()
     {

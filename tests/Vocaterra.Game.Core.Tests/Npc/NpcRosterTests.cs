@@ -159,14 +159,14 @@ public sealed class NpcRosterTests
         Assert.Equal(["donde-esta-la-panaderia", "donde-esta-la-herreria"], Npcs.FocusAt("fisher-open"));
         Assert.Equal(["quiero-dos-panes", "cuanto-cuesta", "hay-pan", "vendo-madera"], Npcs.FocusAt("baker-open"));
         Assert.Equal(["como-te-llamas", "que-haces"], Npcs.FocusAt("smith-open"));
-        Assert.Equal(["como-te-llamas", "que-haces", "quiero-tres-manzanas-rojas", "cuanto-es-todo", "puedo-pagar-con-fruta"], Npcs.FocusAt("farmer-open"));
+        Assert.Equal(["como-te-llamas", "que-haces", "quiero-una-manzana-roja-por-favor", "cuanto-es-todo", "puedo-pagar-con-fruta"], Npcs.FocusAt("farmer-open"));
         Assert.Equal(["quiero-una-habitacion", "hay-una-habitacion", "si-por-favor", "no-gracias"], Npcs.FocusAt("inn-offer")); // Y06
         Assert.Equal(["me-llamo-player"], Npcs.FocusAt("inn-meet")); // Z06c: Rosa asks the name on the first meeting
         Assert.Equal(["si-por-favor", "no-gracias"], Npcs.FocusAt("mayor-stake")); // Y11: the mayor's offer of the stake
         Assert.Equal(["quiero-un-terreno", "cuanto-cuesta-el-terreno", "si-por-favor", "no-gracias"], Npcs.FocusAt("mayor-sell")); // Y11: his sale
 
         Assert.Equal(
-            ["aqui-tienes-cinco-bloques", "aqui-tienes-el-agua", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-tres-frutas", "como-te-llamas", "cuanto-cuesta", "cuanto-cuesta-el-terreno", "cuanto-es-todo", "donde-esta-el-rio", "donde-esta-la-herreria", "donde-esta-la-panaderia", "hay-pan", "hay-una-habitacion", "me-llamo-player", "muy-bien", "no-gracias", "pedir-agua", "puedo-pagar-con-fruta", "que-haces", "que-tal", "quiero-dos-panes", "quiero-tres-manzanas-rojas", "quiero-un-terreno", "quiero-una-habitacion", "si-por-favor", "vendo-madera"],
+            ["aqui-tienes-cinco-bloques", "aqui-tienes-el-agua", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-tres-frutas", "como-te-llamas", "cuanto-cuesta", "cuanto-cuesta-el-terreno", "cuanto-es-todo", "donde-esta-el-rio", "donde-esta-la-herreria", "donde-esta-la-panaderia", "hay-pan", "hay-una-habitacion", "me-llamo-player", "muy-bien", "no-gracias", "pedir-agua", "puedo-pagar-con-fruta", "que-haces", "que-tal", "quiero-dos-panes", "quiero-una-manzana-roja-por-favor", "quiero-un-terreno", "quiero-una-habitacion", "si-por-favor", "vendo-madera"],
             Npcs.ScaffoldPhrases.Order(StringComparer.Ordinal));
         Assert.Equal("shopkeeper", Npcs.HomeOf("pedir-agua"));
         Assert.Equal("villager", Npcs.HomeOf("donde-esta-el-rio"));
@@ -193,7 +193,7 @@ public sealed class NpcRosterTests
             [
                 "game/npcs/baker.json: the prompt 'baker-open' is the home of quiero-dos-panes, cuanto-cuesta, hay-pan, vendo-madera (game/phrases.json), and the focus names none of them there.",
                 "game/npcs/smith.json: the prompt 'smith-open' is the home of como-te-llamas, que-haces (game/phrases.json), and the focus names none of them there.",
-                "game/npcs/farmer.json: the prompt 'farmer-open' is the home of quiero-tres-manzanas-rojas, cuanto-es-todo, puedo-pagar-con-fruta (game/phrases.json), and the focus names none of them there.",
+                "game/npcs/farmer.json: the prompt 'farmer-open' is the home of quiero-una-manzana-roja-por-favor, cuanto-es-todo, puedo-pagar-con-fruta (game/phrases.json), and the focus names none of them there.",
             ],
             problems);
         Assert.Empty(GameDataValidator.Validate(TestGame.Data)); // the shipped seven: the guide's prompts are no row's home, the villager names the river question and, since PR #48, the small talk

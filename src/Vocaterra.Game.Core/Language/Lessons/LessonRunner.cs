@@ -1093,6 +1093,14 @@ public sealed partial class LessonRunner
     {
         var step = lesson.Steps[state.Step];
         state.Asked = null;
+        if (step.Meeting is { } meeting && (advanced || state.Step == 0) && _session.FirstTalkWith(lesson.NpcOf(step)) != string.Equals(meeting, "first", StringComparison.Ordinal))
+        {
+            // Z11: the step is the NPC's first words to a stranger («¿Cómo te llamas?», meeting "first") or to someone met («¿Qué tal?», "again"), and the talk is the other kind: skipped, not done.
+            // Only when the class starts or the step before it ends, so a class taken up again half way through a step keeps it.
+            Finish(lesson, state, StepOutcome.Skipped, string.Equals(meeting, "first", StringComparison.Ordinal) ? "met before" : "first talk");
+            return;
+        }
+
         if (step.Type == LessonStepType.Review)
         {
             // A review step asks the first of its candidates that is due (X06, R07), and is skipped when none is: nothing not yet met, and nothing still inside its spacing gap.

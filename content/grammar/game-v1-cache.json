@@ -32,12 +32,6 @@
       ]
     },
     {
-      "key": "007b00d269a457f11879b3c45be9f3779f4eb07310e71272775a67e05192e1c0",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo una botella.",
-      "matches": []
-    },
-    {
       "key": "00a760ae1e6ee49b52ab96874ae6c64af1c3b9760e83f2f8f377178f39f529be",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Llueve",
@@ -376,6 +370,12 @@
       "matches": []
     },
     {
+      "key": "06f015ec8ef488b2b0aa0c66e8fd6144969d1894fe19b5b8d9de6a5ea56823e4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gusta la manzana.",
+      "matches": []
+    },
+    {
       "key": "06f7fe0d907db04e2af6cdf0efbf4003b24f37abd40b9e2aff43c9fd3cef20ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo madera, pero no tengo agua",
@@ -385,6 +385,12 @@
       "key": "06fe2e1bedc86e299c39358360123d50490c99243cbdd74cfea240bbe07db7a2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana compré pan",
+      "matches": []
+    },
+    {
+      "key": "073916a9ccda6e1d597adc7ae6effb014d2574735b6be83616d78e8e948738ea",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo que comprar agua",
       "matches": []
     },
     {
@@ -655,6 +661,12 @@
       "matches": []
     },
     {
+      "key": "0c29a183f29c88c8a80d29a4dca67e914ead66112db18b9b5aac31cac6a0b002",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tenemos una fruta",
+      "matches": []
+    },
+    {
       "key": "0c41f5582c6c6a5f21f4616ef35c95de467d26962137b49801750e9ff35f7693",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está la torre",
@@ -709,6 +721,12 @@
       "matches": []
     },
     {
+      "key": "0d3f6ce37ab8de957da05c2744522f58c280cf17a493be4e600aab93b184cb80",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesitamos monedas.",
+      "matches": []
+    },
+    {
       "key": "0d64481b32f69a6b3062a6839454af56b043a7d2a385cd0053879311068eb330",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias, no",
@@ -721,9 +739,9 @@
       "matches": []
     },
     {
-      "key": "0defbfd9d5250f45386efacfdd6299032f8b09ec56f9d437dffa6fb51ede070d",
+      "key": "0ddec179fc9de67ae7abde6b9080cc05617f3975a28fdb080875771dc7252376",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ella está en el campamento.",
+      "text": "Tenemos fruta",
       "matches": []
     },
     {
@@ -783,6 +801,12 @@
       "key": "0f3347a3665556828c2a98fdd5b3ade03810f5b2228213526fdd4f0c94d9f996",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un minuto, busco.",
+      "matches": []
+    },
+    {
+      "key": "0f3dde07c49d2e3f8a333f34bc681e72dd5ca68367d2c8814a5d6563f5912668",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gusta mucho.",
       "matches": []
     },
     {
@@ -960,12 +984,6 @@
       "key": "12c7b966e6d9f740a2ee7d199bf47f2db7b5533433dca6d2afefc69712f6b746",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es la tierra",
-      "matches": []
-    },
-    {
-      "key": "1301ab6233d77f79950e9284eeee69e6567537c0e6f27ed892b9237e9ece73ae",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Quiero tres manzanas rojas.",
       "matches": []
     },
     {
@@ -1803,6 +1821,12 @@
       "matches": []
     },
     {
+      "key": "20269f14468f60faa58eda7e93e17f569e671a3c467ba51a935da5accd40599a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué queremos?",
+      "matches": []
+    },
+    {
       "key": "20536cea13665f7db30477f25b95acffeb31fbca55a672a519e324da92c9b9f8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El terreno cuesta diez monedas. ¿Quieres el terreno?",
@@ -2137,12 +2161,6 @@
       "matches": []
     },
     {
-      "key": "27e96de5f6d2bfee5656904abb1b30196f60a77f4898b0a496a0a39434d5c94b",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Queremos pan.",
-      "matches": []
-    },
-    {
       "key": "28073c2602c92a15824d268246051d534bf9bf1237fa2b2a5fa562de13160f87",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compré tres manzana",
@@ -2230,12 +2248,6 @@
       "matches": []
     },
     {
-      "key": "28c4fc5dd2e6f3e01a0e8ee97aa82ded4e3adbbe43da49a53d229fbc859f236e",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí es roja",
-      "matches": []
-    },
-    {
       "key": "28df0aa62474033fd42b1cf38c4172671998f3f97fae25057fa105c333acbcd8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero comprar pan, pero no tengo monedas.",
@@ -2299,6 +2311,12 @@
       "key": "299c916bd3a19c7cf188f61e282ffb1162b5cdf5289186430f2ac49f500052ae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.",
+      "matches": []
+    },
+    {
+      "key": "29d3f42f8570b3d4357cc006de4193fba3dc97369c60603a2c620b0b6bb8ce5c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Muy bien. La tienda está allí. ¡Hasta luego!",
       "matches": []
     },
     {
@@ -2443,6 +2461,12 @@
       "matches": []
     },
     {
+      "key": "2b62b7f7184df51b4344b82e8c2a62c751b2a56399661190b267a331ae761556",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué tienes que hacer?",
+      "matches": []
+    },
+    {
       "key": "2b76d5b3a8d8484c2ef0e7b9db37600021c219fcc56e1dc857dc2a9500f49a29",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es madera.",
@@ -2500,6 +2524,12 @@
       "key": "2cdcd430be9baebb1f0fad1b2f1c15116c10eeabe1c95e7432b45e0ea894c8e0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un collar por favor",
+      "matches": []
+    },
+    {
+      "key": "2ce9d25ac1eed0c0ff0c07827c2e6b718968171661dba4455654c400f8f6dd7d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo quiero una manzana roja por favor",
       "matches": []
     },
     {
@@ -2749,12 +2779,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "318fd810edd38af55fe01966361d1caca9bc1656850821592f356f78b4194eb2",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ella quiere fruta.",
-      "matches": []
     },
     {
       "key": "321cd827b5e3f0ad24e9ea5d7c70860a69adbabb9a6932b35e17ef6c4492e7dc",
@@ -3247,12 +3271,6 @@
       "matches": []
     },
     {
-      "key": "3a094824281d6b4988f2a6b00d4c847e39909c3dd35ec4343d7363b53ad1a5d6",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "La manzana es roja.",
-      "matches": []
-    },
-    {
       "key": "3a222de4ba4a587498ddc04b71f3ca099078065893a6612ce88469983a2b3e95",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mucha gusto",
@@ -3269,6 +3287,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, es una espada.",
       "matches": []
+    },
+    {
+      "key": "3a96c78e4439734c42cd3ee6328c96e13049e3ba935d71b74eb9437e6507e870",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros tiene fruta",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Nosotros» y «tiene».",
+          "offset": 9,
+          "length": 5,
+          "replacements": [
+            "tenemos"
+          ]
+        }
+      ]
     },
     {
       "key": "3aad312c8301d2e0799e5e211bac827d94cbc4ddef2756c521fcde5d0a5ee650",
@@ -3324,12 +3359,6 @@
       "matches": []
     },
     {
-      "key": "3b820902a4fd799571850afaf7c0bd51a2ec93345931b784ececc3c1061fa879",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "El pan es de Luz, de la panadería.",
-      "matches": []
-    },
-    {
       "key": "3bb9726343344e53248c9462361d2612147e1aacba5ac9338bf524c4f445d241",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te faltan libro.",
@@ -3345,6 +3374,12 @@
       "key": "3c32bd70c59c5d160806598013ed19ea688db495ecda8ff1c3ec88b1d1d685e7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está cerca",
+      "matches": []
+    },
+    {
+      "key": "3c33b33208b54357504e018a6d8012f832d76737e15986a5cae7fe0c981a2331",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola otra vez! ¿Qué tal?",
       "matches": []
     },
     {
@@ -3560,6 +3595,12 @@
       "matches": []
     },
     {
+      "key": "4041029e3a15aeeaea9bfe71233c6e59de4a6830627cc78f297f4ef264eec2ef",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres una manzana?",
+      "matches": []
+    },
+    {
       "key": "4049fb30b1b4bc965c749ded967e53c1f7b1fe650b452798f8d9582d45d69a22",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tela por favor",
@@ -3640,6 +3681,12 @@
       "key": "417eb3ece624ec462105f8448802624784214bb64c755e3f384bcc13ee11c10c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo hago la antorcha",
+      "matches": []
+    },
+    {
+      "key": "418bad1d408310d92d03ae1f5b9fb693cb95cd902cb3193af58cf8a17d18c613",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, tengo que comprar pan",
       "matches": []
     },
     {
@@ -3819,6 +3866,12 @@
       "matches": []
     },
     {
+      "key": "455ff474a6b270f77d30ff6fdeec1362010e2365cbbbc7ee697a02f966211ba1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una manzana roja por favor",
+      "matches": []
+    },
+    {
       "key": "457efd5ea816ff4da8c6e355da3478159244d30f058e916bb03839361bb2e3ca",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Se puede pagar con fruta",
@@ -3989,6 +4042,12 @@
       "matches": []
     },
     {
+      "key": "481ae155958a03694e873c16175566bb98a25638cb6e036ad8baacbdde73b8cf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?",
+      "matches": []
+    },
+    {
       "key": "481ba47689634cb3e2a988c71137821f282ca18a924ddd421649df513de3fd40",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, quiero agua",
@@ -4059,6 +4118,12 @@
       ]
     },
     {
+      "key": "492849f69b8bfa276ae6d9bf385f1434eda76181b29ba3fa59c513a582f10de4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Te gusta la manzana?",
+      "matches": []
+    },
+    {
       "key": "49383f32fc6fd705f24b5eea766f616c890e87d18f1801bf751c13314da13157",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué quiere Domingo?",
@@ -4114,6 +4179,12 @@
       "key": "49c679239c8d2c43a5136b9169b4cd581764d1799c0bbfedb368c87ce96f858b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cuánto cuesta",
+      "matches": []
+    },
+    {
+      "key": "49d71cbd4d3c186b44418fbada08d3ea86a01b2a67c0a157d94114c732886571",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La manzana es grande.",
       "matches": []
     },
     {
@@ -4412,6 +4483,12 @@
       "key": "4f03650b1b477329949c6119a821f99f7127f224aa38ad964d3ffeefe243d702",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Gracias! Hay árboles cerca del pueblo.",
+      "matches": []
+    },
+    {
+      "key": "4f2a80aff5795e23a6652a9bce0e8aefd21290c50f21d65cc72c0eafc3517753",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una manzana roja, por favor.",
       "matches": []
     },
     {
@@ -4747,6 +4824,12 @@
       "matches": []
     },
     {
+      "key": "554bac751634a66125c5180eb3bfd726a5f2bb473a8534cac129f8ab135d7b98",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer?",
+      "matches": []
+    },
+    {
       "key": "554bd13bd897ddb48e11a770e942ff8d0623b596e3c69c1c3c722e0f11022a9a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo que comprar pan",
@@ -4899,6 +4982,24 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué hiciste?",
       "matches": []
+    },
+    {
+      "key": "576647f5beba5e5da419041378d50e9550f26297e30f380989e9e3131574a170",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "El manzana es grande",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 0,
+          "length": 10,
+          "replacements": [
+            "La manzana",
+            "Las manzanas"
+          ]
+        }
+      ]
     },
     {
       "key": "577cf48c664091ae66a69abb2805f008af5abe9202c6b132fe48ec8422befdd1",
@@ -5558,6 +5659,12 @@
       "matches": []
     },
     {
+      "key": "625ca8055aabb724413146300c2db4f40bb613daff1e0d8547e57241bcb24b4d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí me gusta la manzana",
+      "matches": []
+    },
+    {
       "key": "628a444760dc115b95b17057e07af4a0cdea3e10ccba80e464bab926fca154d1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vivo en la campamento",
@@ -6069,12 +6176,6 @@
       "matches": []
     },
     {
-      "key": "6a7b890d7ef5fd08cb23f7148f83de8a7eb4dc44b6635e89c18be2943647dc13",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, me gustó el pan de Luz.",
-      "matches": []
-    },
-    {
       "key": "6a7c5415814ae6a54cc5ee1e21bb740d837e8570fc20613333b3d5f9e2a0ab57",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "pasado mañana",
@@ -6267,6 +6368,12 @@
       "key": "6e93fe9ca96a8d0d523b483fdf49df25c2fc927b38c2876d9cb235489c98ea85",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Y tú?",
+      "matches": []
+    },
+    {
+      "key": "6ecf2a787ea6ceea21cd47a177e280ac3613e49ea2078a4b35991aa8e9830c8b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí tengo que comprar pan",
       "matches": []
     },
     {
@@ -6485,6 +6592,12 @@
       ]
     },
     {
+      "key": "723b16369bd66d25601e983ecfbf50a3205fd161d368f691accfe5ac9e132475",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesitamos una moneda",
+      "matches": []
+    },
+    {
       "key": "72b29fcb628425d779094038cae303b9e74e2225b6af228fcf582daff0443726",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí quiero madera por favor",
@@ -6541,6 +6654,12 @@
       "key": "72d907cbe333b98c0f0d4b03fdfaeab466dd45b0c54e5d3d3a2101c2caf4c224",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Comí fruta",
+      "matches": []
+    },
+    {
+      "key": "7301b1da314598cd5c36bb93fc104e34ab2c13d42edc83ba6b2b4ad9241e50ee",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gusta mucho",
       "matches": []
     },
     {
@@ -6703,6 +6822,29 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay un pozo aquí",
       "matches": []
+    },
+    {
+      "key": "75c9120bf0ba361dc3e6c56f1ed7435e81ecbe45a6cc7141ea9462692050db24",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tenemos frutas",
+      "matches": []
+    },
+    {
+      "key": "75f823953c3f067af589f2fb7307f7d5084acbb585c87020ff49e01dbc39a6e1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros quiere pan y agua",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Nosotros» y «quiere».",
+          "offset": 9,
+          "length": 6,
+          "replacements": [
+            "queremos"
+          ]
+        }
+      ]
     },
     {
       "key": "75fd47ccdbb208faec7f71f7d548fc68c7cfb62e3495f47f7acbe010454c54bd",
@@ -6899,6 +7041,23 @@
       "matches": []
     },
     {
+      "key": "789092c2bced46b40ac62d8a70663088ec28dfef0f6e6c057fa8801911907fc4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tiene que comprar pan",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «tiene».",
+          "offset": 3,
+          "length": 5,
+          "replacements": [
+            "tengo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "78b74835d4c3b68554cec9b2c5697c6ba513c039ab18a8ead3c358880922d7cc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cómo estás?",
@@ -6946,15 +7105,15 @@
       "matches": []
     },
     {
-      "key": "79a64d3437f32210a5e86c7553510abe9dfcd29e9cb3f5baa52c651135433b3f",
+      "key": "79603b7b230abaf407d74c3f08c2761f53d60f2beb17cffeb397fafa1aa35b81",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Escucha.",
+      "text": "Nosotros queremos pan y agua",
       "matches": []
     },
     {
-      "key": "79d311096a255a247dd7c4fb2a2be5be073dc7fc47a87f4b54cb3c1ba0302ffc",
+      "key": "79a64d3437f32210a5e86c7553510abe9dfcd29e9cb3f5baa52c651135433b3f",
       "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, fui al río.",
+      "text": "Escucha.",
       "matches": []
     },
     {
@@ -6967,6 +7126,12 @@
       "key": "7a08b0d56f30fc7add7d7d0d4701679cc5c86a5f24d63d9a385a61adceef896d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tengo que ir al río",
+      "matches": []
+    },
+    {
+      "key": "7a3b249877ea38c786b3a1cfd6fe2800e05530a9186b8170a7ddb7e24af1d3d0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bien. Yo tengo fruta en casa. ¿Qué tenemos?",
       "matches": []
     },
     {
@@ -7031,12 +7196,6 @@
       "key": "7af60f03d2aa6f7a7177eef3f6d38fc5dd1a2e5e48292bf0e07abe76da1e2505",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias, amigo",
-      "matches": []
-    },
-    {
-      "key": "7af770c5deb6cb9e4ec7994b53e10269fd9b3e1d7b7afeeedef2200253740d01",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, hay pan. Es pan de Luz.",
       "matches": []
     },
     {
@@ -7171,6 +7330,12 @@
       "matches": []
     },
     {
+      "key": "7d5c54456a133d1f7ba54b13939d8ff15ae7bbbc0459d8b550c63a9d8c95f333",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?",
+      "matches": []
+    },
+    {
       "key": "7d65b9b480b47bbe23867db0c6f570b50e46cd4f351b12aeb51a21b33cb55401",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "tus cosas",
@@ -7263,6 +7428,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a buscar madera para luz",
       "matches": []
+    },
+    {
+      "key": "7ec79936063e5c1c382896c05aa9327fe7132b76f9da39b56b0a1fb7728d61a9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros necesita monedas",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Nosotros» y «necesita».",
+          "offset": 9,
+          "length": 8,
+          "replacements": [
+            "necesitamos"
+          ]
+        }
+      ]
     },
     {
       "key": "7f80e86b662382f2a407acbb0197be2826d2a2db68080bdb2494d5d1233e8830",
@@ -7361,21 +7543,9 @@
       "matches": []
     },
     {
-      "key": "8100c99eff2fbdcad66db0afe1ca45260cb7d5b70da407ef77dd6d35f680b5ca",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, me gustan las manzanas.",
-      "matches": []
-    },
-    {
       "key": "817296ecea788fb5ed34518a64a213a538a9032d204f6fcf5485d42267bc8632",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Adiós! Hasta luego.",
-      "matches": []
-    },
-    {
-      "key": "819bd23184ba79386ed3b49ed1f353a6657dfacbed71cc1b3274c2f884563f6a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Sí, me gusta el pan.",
       "matches": []
     },
     {
@@ -7397,6 +7567,12 @@
       "matches": []
     },
     {
+      "key": "822a0238f3e0640165908dbde29d55a1854544a0adfceb751c4f5f9e7c1679d4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros tenemos fruta",
+      "matches": []
+    },
+    {
       "key": "8243670555506f48ef7283c84394422853837d071e3fc88f121dbc52b9b96503",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo están ustedes",
@@ -7406,12 +7582,6 @@
       "key": "828da1bda5dea105ac3aeb5bfcd20beb5be315ac88791620b77043e931248cab",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace mucho frío.",
-      "matches": []
-    },
-    {
-      "key": "828df0489d5108e44510f9018b6d15ef2f9771f5d00f4aff6ba7af0c6ee55f28",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Luna es la guía. Ella es mi amiga.",
       "matches": []
     },
     {
@@ -7875,12 +8045,6 @@
       "matches": []
     },
     {
-      "key": "8ca8402a55356a6a97ec8692b00c9fc160c824953936f277b3aa1e5436b6171d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Es grande.",
-      "matches": []
-    },
-    {
       "key": "8ca9d397d755d956a5db11553631e6bf4764d411c274b56ae26981adef9ce6a1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "detrás",
@@ -7947,12 +8111,6 @@
       "matches": []
     },
     {
-      "key": "8e301217d648c1588136591880b6d79ea4df31b301de81afcb55145505445730",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tú y yo somos amigos.",
-      "matches": []
-    },
-    {
       "key": "8e3d111721b492506864d9c843e24ce0bb7198d1f4ef820a40e5d86306d963de",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hice pan.",
@@ -7999,6 +8157,24 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ahora no",
       "matches": []
+    },
+    {
+      "key": "8ef310e3f20fcc0f61b59374e9d3d35bc6b024059714cbbf80d6b12af41af4e9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero un manzana roja",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 7,
+          "length": 10,
+          "replacements": [
+            "una manzana",
+            "unas manzanas"
+          ]
+        }
+      ]
     },
     {
       "key": "8ef6ac23ddaafa37a8b5aba1069bc19058cea63f71b6a3d40f4cbbfc3f5262da",
@@ -8458,6 +8634,24 @@
       "matches": []
     },
     {
+      "key": "97832394d357fd3c157080a6d9b85dc75b803ff24d9e81832720b831ec9ce5fd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero un manzana roja, por favor",
+      "matches": [
+        {
+          "rule": "AGREEMENT_DET_NOUN",
+          "issueType": "inconsistency",
+          "message": "Error de concordancia.",
+          "offset": 7,
+          "length": 10,
+          "replacements": [
+            "una manzana",
+            "unas manzanas"
+          ]
+        }
+      ]
+    },
+    {
       "key": "979c43bb058db19e28960f7d717dc93f19cb36d78ff13f372a0d2fe5827a1016",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero el pan de luz",
@@ -8511,6 +8705,12 @@
       "matches": []
     },
     {
+      "key": "9850a25b661b30812d01f55fcb892136508396c8a0489f0034044238bd0e465c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tengo que comprar pan",
+      "matches": []
+    },
+    {
       "key": "9855ede0015e172b4ca2581ce4089723030e548a7f3ca06e92e7f69df154c6ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí tengo cuatro monedas",
@@ -8550,6 +8750,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "98f08c7d1b0f63f17163ef0eac45a27824d8b7f2a2329c9c388901a469601c7f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una manzana por favor",
+      "matches": []
     },
     {
       "key": "98f3a595bba1436b25f25ffdea8afa7d39f897ce9741a63b0b16c9dfbf9b4f32",
@@ -9248,6 +9454,23 @@
       ]
     },
     {
+      "key": "a24ddcedd08adcabe3abc5801d524b967d648f8f9091286417790b4059c82240",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gustan mucho",
+      "matches": [
+        {
+          "rule": "AGREEMENT_GUSTAR",
+          "issueType": "inconsistency",
+          "message": "Posible error de concordancia.",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "gusta"
+          ]
+        }
+      ]
+    },
+    {
       "key": "a2863b380cd0ace69adf54e74baf9daf2985f92fb8ae7b7d8c07b14b7ef7a72a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Estoy muy bien gracias",
@@ -9636,6 +9859,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito agua",
       "matches": []
+    },
+    {
+      "key": "a92ccba15d4a00d850e44c115740afbdd95cf384cf85d7b19e29338b2ac89a63",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gustan la manzana",
+      "matches": [
+        {
+          "rule": "AGREEMENT_GUSTAR",
+          "issueType": "inconsistency",
+          "message": "Posible error de concordancia.",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "gusta"
+          ]
+        }
+      ]
     },
     {
       "key": "a93f57f8b3e0f09c5acb667112b64d1a360efc2d1fe55b6197743bcf2a0f36e0",
@@ -10317,6 +10557,12 @@
       "matches": []
     },
     {
+      "key": "b54e380a5a8570fa9e078c972bb42f919fa3e38d981529294a03f1e1c11a23fe",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una manzana roja, por favor",
+      "matches": []
+    },
+    {
       "key": "b5561653314a86df97082c7853d562cdd2127ac00e4d308dfaa321d131980839",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda la panadería",
@@ -10496,6 +10742,12 @@
       "matches": []
     },
     {
+      "key": "b8ac308e8e1a5c79de2577c38fe4f17f6c3def72c548bf2186cf0c6ae4470e65",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, hay pan. Cuesta dos monedas.",
+      "matches": []
+    },
+    {
       "key": "b8cff3fb9e4488c6407872068b6d292a3b6f2b8fb7474e357af051de0a910c19",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das una camisa",
@@ -10511,12 +10763,6 @@
       "key": "b8ffc92ba0bf60fd152c0be1128e0d48265cd2842670e2dc525028dec2147baa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Quiero dos panes, por favor».",
-      "matches": []
-    },
-    {
-      "key": "b9135d1e850f57602cd50dd9073d3da08c374ca028c63f8d13ab7f9786e8d70a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ellos quieren agua.",
       "matches": []
     },
     {
@@ -10936,6 +11182,23 @@
       "matches": []
     },
     {
+      "key": "c0d9ec090807d20f04a3f77695f0f04674d57cd71f585035dd6a6e8c145ba14a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La manzana son grande",
+      "matches": [
+        {
+          "rule": "AGREEMENT_SUBJECT_VERB_SG_PL",
+          "issueType": "inconsistency",
+          "message": "Posible error de concordancia.",
+          "offset": 11,
+          "length": 3,
+          "replacements": [
+            "es"
+          ]
+        }
+      ]
+    },
+    {
       "key": "c0e23577e3003f3c4adfe3985bc5375a5076ceebb1056d38533619fd967a1e11",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es una agua",
@@ -11175,6 +11438,12 @@
       "matches": []
     },
     {
+      "key": "c6c1fa851023f444446c89220f33d377746a4a7715102dc0d007b701232231b4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tenemos fruta.",
+      "matches": []
+    },
+    {
       "key": "c6c9a354d6f0677b51961e66a6045ac91d1f222df4290b58e167711e45132524",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un anillo",
@@ -11400,6 +11669,12 @@
       "matches": []
     },
     {
+      "key": "c9e1ae64cd3e01643c0b87ea6a173b09e6e0c55bae9bc4bb84b2742178fd251a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros necesitamos monedas",
+      "matches": []
+    },
+    {
       "key": "ca02a7636fc8df92196fff261ef5dffd81c721fcc9461270ef9468e1f1e8c956",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo dos bloques de madera para usted",
@@ -11490,6 +11765,12 @@
       "matches": []
     },
     {
+      "key": "cbca3d92799e444aff8e8095afafc3dc0ac0f5d428ce7180a97426b68c15a6e2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gusta la manzana",
+      "matches": []
+    },
+    {
       "key": "cbd663e6c8e124ad0c435c2236d0c84a8cb766a368317aeba5e75dc06d56d1b8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿tiene? Piensa: ¿el o la?",
@@ -11565,6 +11846,12 @@
       "matches": []
     },
     {
+      "key": "cc34b212aebde901e0fd02273a5088133d46014223f8489e9f1af102d12d51c2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una manzana roja por favor",
+      "matches": []
+    },
+    {
       "key": "cc48744c748b5bc4bed379513a22527dd9f21457957ce026ffbb1753240f68ae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo pan",
@@ -11613,6 +11900,12 @@
       "matches": []
     },
     {
+      "key": "cd5b75a40bdb2c0309f7266fbf7b6cc3ab5e5f2eb3afd24ce8b80ac91755c303",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Te gusta mucho o un poco?",
+      "matches": []
+    },
+    {
       "key": "cd664a83cacb79d9ccc3209dfef7c288458d746af235dafaf8c7a5220c1418ad",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero el hacha por favor",
@@ -11658,12 +11951,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "ceb46b1e0e2626e6358c3159c45ca0e28a708a0cbcd57f18dec7b62bed6d4dbf",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer comí pan de Luz. ¡Me gustó mucho!",
-      "matches": []
     },
     {
       "key": "cf01c012ee9b206ab6bd8e96a26e10d58cacc3204548924cc298b263cde65af1",
@@ -12108,6 +12395,12 @@
       "matches": []
     },
     {
+      "key": "d6f9eca5f1db301bf6dcb030fc04b5404c41594ad7c16be58ccd33b729a53657",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Queremos pan y agua.",
+      "matches": []
+    },
+    {
       "key": "d71897d5e78e4f8b1806e97aba15ca6bdb00a1c3953c1b3dc207bba43c37f2b0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quiero comprar pan pero no tengo monedas",
@@ -12167,6 +12460,12 @@
       "matches": []
     },
     {
+      "key": "d7fcb9075f0998ad6bed6aa63b95d80de88854fb88a1e715efd34890e78883e0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una manzana roja, por favor",
+      "matches": []
+    },
+    {
       "key": "d8259d70622cfa71e1a5ff815a2f140bbec4391b3d3a27c563893fe5c6722f77",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Repite",
@@ -12176,6 +12475,12 @@
       "key": "d85c5a72e09a14814bfecc7aab11c2cae8078425e9a6fff939c3e46bfefec95d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El libro está aquí.",
+      "matches": []
+    },
+    {
+      "key": "d8b4c0343356d6c96f5077d68bda295aba1f346cff08b0bfb2fa22e79b42a02c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una manzana, por favor",
       "matches": []
     },
     {
@@ -12321,6 +12626,12 @@
       ]
     },
     {
+      "key": "daa04e8c73c5728a99ac5e3dda049647702490d40afd4c8204c18cd40d7837c4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, me gusta la manzana",
+      "matches": []
+    },
+    {
       "key": "dab969d2c20f32da41211b57df718696be435390ff0031e5c30c2f64a9e1823c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo una fruta",
@@ -12342,6 +12653,12 @@
       "key": "dad26baca6224bccef09de002620e079fc6f193197ef923058616d16cb73ca40",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "A ver, miro.",
+      "matches": []
+    },
+    {
+      "key": "daf14b6d642105e4df6cca091f46600732a83145a2d35ef0d5b9251775607d88",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tengo que comprar pan.",
       "matches": []
     },
     {
@@ -12384,6 +12701,12 @@
       "key": "dc6e759ea74898c9d6f5d70be48dfe517fd3ca166992fb68657c5b1a4d152603",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escuchar la frase",
+      "matches": []
+    },
+    {
+      "key": "dc727dae04cf45d13b20dc98bec3d53d27e62b5c1b05ffa1fcc0a80d512e8bf8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La manzana es grande",
       "matches": []
     },
     {
@@ -12562,6 +12885,12 @@
       "key": "df3caaa77b0ba66aa44ecab4a3fb72621a3538f5912ed020c083cd49c622aa9b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Buenos días",
+      "matches": []
+    },
+    {
+      "key": "df91292492fe960a551e8054ad277fd70e930dc0242f42bce553ddcaefa7cdc0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Queremos pan y agua",
       "matches": []
     },
     {
@@ -13038,6 +13367,12 @@
       "matches": []
     },
     {
+      "key": "e685e6af442721ebb084c903100c9ef4db45198f5a7fc0ddd455970a74db6333",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesitamos monedas",
+      "matches": []
+    },
+    {
       "key": "e696bbff9046621d10e34e6e6e127dc5cca6a85f60e62ca43dbbb45f7148adba",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito un anillo",
@@ -13358,12 +13693,6 @@
       "matches": []
     },
     {
-      "key": "ec57cb67f1f875dc5323cb9ebf747c8b67779ca483f4993553e22d9a2d8b2d9d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Necesitamos agua.",
-      "matches": []
-    },
-    {
       "key": "ecc34d8c47e30fe46d257f903fdccf2231768cb19eb696f0c8c7ffbd1707418e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Domingo hizo un hacha",
@@ -13421,6 +13750,12 @@
       "key": "edabcfebb29b4c0e62b18f6c822a2886deafd019ef4becff56ba9d36bf259399",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo bebí agua",
+      "matches": []
+    },
+    {
+      "key": "edd87fbf6fcd75b7ce0d4b2d26d91d5e6ee6e14a89a38eb15c6af745f5a7bc38",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Me gusta mucho la manzana",
       "matches": []
     },
     {
@@ -13486,12 +13821,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "ee89be42575906438868579c88165e2de2f46b6fd964c819e95a5f02f6a5bf26",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Vamos a la tienda.",
-      "matches": []
     },
     {
       "key": "ee8cf680f01232bbc898d7da8107dd0abb39e903ba6f686ebb460f5d88ec9f70",
@@ -13590,6 +13919,12 @@
       "key": "efe6c3e01a6a1384af1f3fb864deb8f1434996e59103b41b8ae76431e2763bc0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz hizo pan",
+      "matches": []
+    },
+    {
+      "key": "efe7ee649f08469a41b9b9d1bc8a5d14cf08f2f5a0590fb11ff7b191a455b66c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tenemos pan",
       "matches": []
     },
     {
@@ -13843,6 +14178,12 @@
       "key": "f3d18c0902ef92757443818ef071d85e78fef9405def8099b40585092da93f35",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Más lento por favor",
+      "matches": []
+    },
+    {
+      "key": "f3e9be570466bbddcec0d2cfe0d5f7dedda74ea68640a386e11fc2abb5967529",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La manzana es muy grande",
       "matches": []
     },
     {
@@ -14197,12 +14538,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "f992de354a5b37399a4f6d67c5c726a12897a8e4cadc900be70d65000d07e244",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ellos tienen pan.",
-      "matches": []
     },
     {
       "key": "fa04eb23ec0483c71be279fe695b353b91735cc0ef3bd56c6fa1930dcfd1e2fb",

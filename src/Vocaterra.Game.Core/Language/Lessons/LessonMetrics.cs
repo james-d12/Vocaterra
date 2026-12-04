@@ -55,10 +55,10 @@ public sealed record LessonMeasure(
 /// </remarks>
 public static class LessonMetrics
 {
-    /// <summary>The fixed chunks, each counted as one new item.</summary>
+    /// <summary>The fixed chunks, each counted as one new item («me gusta» since Z11: «me» is known from «me llamo», and the verb is the lesson 9 item).</summary>
     public static IReadOnlyList<string> Chunks { get; } =
     [
-        "me llamo", "qué tal", "qué es esto", "por favor", "otra vez", "más despacio", "no sé", "de nada", "mucho gusto", "hasta luego", "buenos días", "voy a", "tengo que", "cuánto cuesta", "dónde está", "cómo te llamas",
+        "me llamo", "qué tal", "qué es esto", "por favor", "otra vez", "más despacio", "no sé", "de nada", "mucho gusto", "hasta luego", "buenos días", "voy a", "tengo que", "me gusta", "cuánto cuesta", "dónde está", "cómo te llamas",
     ];
 
     /// <summary>The forms of the spine verbs, by lemma: querer, tener, necesitar, poder and ir.</summary>

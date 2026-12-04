@@ -67,7 +67,7 @@ public sealed class LessonBookTests
 
         Assert.DoesNotContain(firstClass.Steps.Concat(secondClass.Steps), static s => s.Type == LessonStepType.Do); // the fruit step went with the old class (Z04): Luna's classes are all talk
         var walk = Assert.Single(book.Find("personas")!.Steps, static s => s.Type == LessonStepType.Do);
-        Assert.Equal(("talk_opened", "tienda"), (walk.Event, walk.Point)); // the do step the built-from-the-step-types check meets instead
+        Assert.Equal(("talk_opened", "stall"), (walk.Event, walk.PointPlace)); // the do step the built-from-the-step-types check meets instead
         Assert.False(string.IsNullOrWhiteSpace(walk.Hud));
     }
 

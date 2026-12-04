@@ -26,7 +26,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     // has no coins and the farmer's three apples.
     private static VoxelSession SessionEightAtVillager()
     {
-        var session = FarmLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
+        var session = ComoEsLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("como-es"));
         session.Lessons.CountAsCompleted("ayer-y-manana", 7); // «Ayer en el pueblo» comes after «Ayer y mañana» since Z07 (its slot after «¿Cómo es?»): counted done, not played
         session.EndTalk();
@@ -179,7 +179,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     [Fact]
     public void TheLessonIsNotOfferedBeforeComoEsIsDoneNorBeforeSessionEight()
     {
-        var early = FarmLessonTests.AtStep("(after the last step)");
+        var early = ComoEsLessonTests.AtStep("(after the last step)");
         early.EndTalk();
         Assert.Equal(7, early.Day);
         Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId); // ¿Cómo es? done, but it is still session 7
