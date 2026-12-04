@@ -3654,3 +3654,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   the save fixture to `save-v14.json`; its `stateDigest` moved by CL06's key style, as v13's did. Four of CL05's authoring expected
   outputs moved by main's content and were re-recorded; the goldens did not move. The content hash is `dd996bc1…`. Gated (merge
   `371b74fd`): 16,830 passed, 9 skipped; timing 24; no flaky; the suite took 1,024 s against 932 s (more tests, no warning).
+- **CLm1b, CI's fuzz suite after CLm1 (2026-12-04).** PR #91's first CI run (47340229366) failed 2 of 145 fuzz tests
+  (`PipelineFuzzTests`, seeds `66FnNCjuBkt5` and `fI9t_HQUAFt5`): the fuzz bundle did not load ("state 'idle' uses undefined variant
+  pool 'fuzz_plain'" in every agent). A CL03 regression, not the merge's: since M110 an action's `variantPoolId` defaults to its
+  `dialogueIntent` when the dialogue has a pool of that name, and the harness's `{"dialogueIntent":"fuzz_plain"}`, meant to have no
+  pool, got one the agent does not list. The loader behaves as documented; the harness now writes `"variantPoolId": null`. The gates
+  never run the fuzz suite (D-game-34 item 58), so CL03's gate could not see it; this is the first CI run of the series. Gated (merge
+  `392543d5`): 16,830 passed; timing 24; fuzz suite 145/145 in the agent's run; the test-time warning (16 percent) came from CL21's
+  suite sharing the machine.
+- **CL21 (core M113), `grammar --layout` (2026-12-04).** Closes CL11's finding that `grammar` took no layout. The core's finding is in
+  `docs/nlp/findings.md`. Gated (merge `dcd371a0`): 16,833 passed; timing 24; no flaky.

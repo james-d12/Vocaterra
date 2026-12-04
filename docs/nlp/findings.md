@@ -1637,3 +1637,9 @@ this file. What is still open is collected in [open-items](../open-items.md).
   item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
   tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge
   `97b999ed`): 15,842 passed.
+- **M113, `grammar --layout` (2026-12-04; the game's CL21, D-game-41).** `grammar <dir> --layout <file>` opens a `LayoutSource` and
+  loads through it, as `validate` and `hash` do; without `--layout` the old path runs. The cache and waivers stay in `<parent of
+  dir>/grammar/`, so a layout over the same content finds the same files. Findings keep the virtual order and name a layered file as
+  `physical (as virtual)` (ADR 0013). On `content/game-v1` with and without a layout that maps it whole, the offline reports are byte
+  for byte the same. Three new `GrammarTests`. `AgentShorthand`'s class summary now says when a `with` may give `npc` (only for a module
+  that uses `{npc}` or nests includes) and that an unused `with` key is refused. Gated (merge `dcd371a0`): 16,833 passed; timing 24.

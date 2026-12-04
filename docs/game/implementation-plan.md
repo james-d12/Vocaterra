@@ -799,7 +799,8 @@ section 5), which replace M27b and M27c.
 | CL19 | The phrase sheet generated from the data (owner, 2026-12-02): its sheet-only columns into a course file outside the hash; `PHRASES.md` written by `content phrases` and checked current; D-game-10 amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL20 | The recordings out of the bundle's hash (owner, 2026-12-02): pinned by their own index, with a freshness test; the manifest and provenance lose the 1,758 speech entries | CL12 | M | Sonnet 5.5, medium | proposed |
 | CLm1 | The series' core milestones renumbered M109 to M112; `origin/main` (PRs #87 to #89) merged in | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`) |
-| CL21 | Core M113: `grammar --layout` | CL10 | S | Haiku 5.5 | planned |
+| CLm1b | CI's fuzz suite after CLm1: the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null` | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`) |
+| CL21 | Core M113: `grammar --layout` | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`) |
 
 ## 5. Findings log
 
