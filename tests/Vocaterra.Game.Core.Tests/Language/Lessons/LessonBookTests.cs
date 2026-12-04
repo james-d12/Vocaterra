@@ -172,11 +172,23 @@ public sealed class LessonBookTests
     [InlineData("{ \"id\": \"s\", \"type\": \"explain\", \"english\": \"x\", \"attempts\": 9 }", "1 to 5")]
     [InlineData("{ \"id\": \"s\", \"type\": \"explain\" }", "lesson.t.s.text")]
     [InlineData("{ \"id\": \"s\", \"type\": \"recap\", \"phrases\": [\"adios\"], \"english\": \"x\" }", "no repeat or answer step")]
+    [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"pedir-agua\", \"english\": \"x\", \"holdShop\": true }", "holdShop")] // Z10: only an answer step holds the shop
+    [InlineData("{ \"id\": \"s\", \"type\": \"explain\", \"english\": \"x\", \"holdShop\": \"yes\" }", "holdShop")]
     public void ALessonThatDoesNotHoldTogetherIsALoadError(string step, string problem)
     {
         var ex = Assert.Throws<InvalidDataException>(() => Book(Lesson(step)));
 
         Assert.Contains(problem, ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AnAnswerStepMayHoldTheShopAndNoOtherStepDoesByDefault()
+    {
+        var book = Book(Lesson(
+            "{ \"id\": \"a\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\", \"holdShop\": true },"
+            + "{ \"id\": \"b\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\" }"));
+
+        Assert.Equal([true, false], book.Lessons[0].Steps.Select(static s => s.HoldShop));
     }
 
     [Fact]

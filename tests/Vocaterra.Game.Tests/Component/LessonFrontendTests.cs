@@ -274,7 +274,7 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("gente-del-pueblo"));
         Assert.DoesNotContain(run.Log, static l => l.Contains("(shopkeeper,", StringComparison.Ordinal) && l.Contains("\"Es el herrero\"", StringComparison.Ordinal));
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).Distinct();
-        Assert.Equal(["baker", "villager", "smith", "farmer"], opened); // the bakery, then the square, the smithy and the field
+        Assert.Equal(["baker", "villager", "smith"], opened); // the bakery, then the square and the smithy (Z10: lesson 7 no longer walks to the field)
     }
 
     [Fact]
