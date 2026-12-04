@@ -100,8 +100,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("baker", 5, false, "el-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 5", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("baker", 4, false, "el-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 4", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the bakery
         Assert.Contains("Números y pan", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", Book.Find("el-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and El pueblo's recap names it as the next place
@@ -239,13 +239,13 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void TheLessonIsNotOfferedBeforeElPuebloIsDoneNorBeforeSessionFive()
     {
         var early = TestGame.NewSessionWithShippedLessons();
-        early.Day = 4;
-        early.Sitting = 4;
+        early.Day = 3;
+        early.Sitting = 3;
         Assert.Null(early.Lessons.OfferFor("baker"));
 
         var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 5; // session 5 reached without session 4's lesson: Números y pan waits for it (after)
-        skipped.Sitting = 5;
+        skipped.Day = 4; // session 4 reached without session 3's lesson: Números y pan waits for it (after)
+        skipped.Sitting = 4;
         Assert.Null(skipped.Lessons.OfferFor("baker"));
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
@@ -824,8 +824,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void TheOrderOfWoodIsOfferedByLuzAndBringingFiveWoodPaysFourCoins()
     {
         var early = TestGame.NewSessionWithShippedLessons();
-        early.Day = 4;
-        early.Sitting = 4;
+        early.Day = 3;
+        early.Sitting = 3;
         _ = early.Simulation.GrantItems(ItemId.Wood, 5);
         Stage.TeleportToNpc(early, "baker");
         Assert.Equal([LuzOffers], early.OpenTalk("baker").Lines); // issue #54: with no class of hers open, Luz offers the order, whatever the day

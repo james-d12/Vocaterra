@@ -62,8 +62,8 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("fisher", 4, false, "en-la-tienda", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 4", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("fisher", 3, false, "en-la-tienda", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 3", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bridge", lesson.Objective, StringComparison.Ordinal); // the objective line sends the player down the road to the bridge
         Assert.Equal(["fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // no walk: the class stays at the bridge
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
@@ -152,14 +152,14 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     public void TheClassIsNotOfferedBeforeEnLaTiendaIsDoneNorBeforeSessionFour()
     {
         var early = TestGame.NewSessionWithShippedLessons();
-        early.Day = 3;
-        early.Sitting = 3;
+        early.Day = 2;
+        early.Sitting = 2;
         Assert.Null(early.Lessons.OfferFor("fisher"));
 
         var skipped = TestGame.NewSessionWithShippedLessons();
         Stage.CountLunasClassesDone(skipped);
-        skipped.Day = 4; // session 4 reached without «En la tienda»: El pueblo waits for it (after)
-        skipped.Sitting = 4;
+        skipped.Day = 3; // session 3 reached without «En la tienda»: El pueblo waits for it (after)
+        skipped.Sitting = 3;
         Assert.Null(skipped.Lessons.OfferFor("fisher"));
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 

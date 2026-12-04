@@ -6,7 +6,7 @@
   "level": "a1",
   "autoStart": false,
   "after": "numeros-y-pan",
-  "session": 6,
+  "session": 5,
   "verbs": [
     {
       "lemma": "llamar",
