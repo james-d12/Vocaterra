@@ -256,7 +256,7 @@ public sealed class PipelineHarness : IGeneratorInputs
                         var transition = System.Text.Json.Nodes.JsonNode.Parse(
                             "{\"onHostEvent\":\"" + HostTurnEvent + "\",\"to\":\"" + ids[(i + 1) % ids.Length] + "\",\"actions\":["
                             + "{\"dialogueIntent\":\"fuzz_said\",\"hostEvent\":\"fuzz.said\",\"variantPoolId\":\"fuzz_said\"},"
-                            + "{\"dialogueIntent\":\"fuzz_plain\"}]}");
+                            + "{\"dialogueIntent\":\"fuzz_plain\",\"variantPoolId\":null}]}");
                         states[i]!["transitions"]!.AsArray().Insert(0, transition);
                     }
                 });
