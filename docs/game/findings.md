@@ -3584,3 +3584,9 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   «Tengo cuatro monedas» right for «No tengo cuatro monedas» and «voy a» for «puedo» (negation and `lemma` now graded). Found on the way:
   lesson 5's and 6's tests had run a session late, which hid that lesson 6's review `b1-how` is not due when the class is taken on time
   (the owner, 2026-12-04: give it a phrase that is due). Open: person and tense in checks.
+- **Z11, lessons 8 and 9 (2026-12-04).** Built before PR #90 merged and held until then (the owner); gated after it (`b6dc38bd`:
+  16,557 passed, timing 24, no flaky). Core gaps pinned in `TaughtInFreeTalkTests.CoreGaps`: at open prompts a wrong person scores 1
+  («Quiero pan y agua», «Tienes que comprar pan», «Vas a buscar agua»; the lesson step checks the person itself), a negated line reads as
+  the positive intent, and «Me gusta mucha» and «Me gustan mucho» score 1. Open: c5-thanks says «¡Gracias! Toma tres manzanas.» twice;
+  `--skip-to-session 7` gives a full bottle, so the river fill is not exercised there; c1-name cannot be reached with `--skip-to-session`
+  (tests only). The Lessons page's «meet León first» note for `como-es` (from Z10) should be checked against the `meeting` flag.

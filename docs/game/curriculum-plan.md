@@ -356,6 +356,17 @@ pays two for three fruits), «Gracias.», «Adiós.», the recap. Metrics: 11 sa
 herrero, quiere; the owner allowed a sixth, D-game-38), 5 build steps. The old past retelling (`g6`) moves to lesson 11; León is no
 longer met here. Lessons 5 to 7 are sessions 3, 4 and 5 now (their orders too).
 
+**Lessons 8 and 9 as built (Z11, 2026-12-04).** `personas` (a1, session 6, 13 steps): the villager's «¿Qué queremos?» / «Queremos pan y
+agua», «Tenemos fruta», «Necesitamos monedas» (the nosotros forms, `person` checked), «Tengo que comprar pan» (build); at the stall, Pablo's
+«¿Qué tal?» / «Bien, gracias», «¿Hay pan?» (`holdShop`), «Sí, hay pan. Cuesta dos monedas.», a review, «No, gracias», «Adiós», the recap.
+Metrics: 9 said (69%), 5 new items, reuse 80%, 4 build steps. `como-es` (a2, session 7, 15 steps): León's «¿Cómo te llamas?» on a first
+meeting or «¿Qué tal?» after one (the new step flag `meeting`, `first` or `again`), a review, «Son rojas y grandes.», «Me gusta la
+manzana», «Me gusta mucho», «La manzana es grande» (build), «Quiero una manzana roja, por favor» (`holdShop`), «Una manzana cuesta una
+moneda.», «Voy a buscar agua» (gives `water-for-plants` inside the lesson, `lessonStep: c4-plan`), the river, the delivery in Spanish,
+«¡Gracias! Toma tres manzanas.», a review, the recap. Metrics: 9 said (60%), 5 new items, reuse 80%, 4 build steps; «me gusta» counts as
+one chunk (the owner, D-game-38). The past («fui al río») left lesson 9 for lesson 10 on. Known: c5-thanks says «¡Gracias! Toma tres
+manzanas.» twice (a small fix is planned).
+
 ## 7. Progress
 
 | Date | What |
@@ -375,3 +386,4 @@ longer met here. Lessons 5 to 7 are sessions 3, 4 and 5 now (their orders too).
 | 2026-12-02 | M106 (`2cebd849`) and M105 (`36f5663a`) gated: a transition's `negated` condition and the person of each clause (the owner: "yes fix the gaps"; Z07b uses them). Z08 gated and merged (`c243dda2`, 16,010 passed): lesson 5 «El pueblo», 12 steps at Mar's bridge (3.7). Z08m (merge main) next, then Z07b. |
 | 2026-12-04 | Z09 resumed, gated and merged (`4d8c3dc8`, 16,351 passed, timing 24, no flaky): lesson 6 «Números y pan», 16 steps (3.7, "Lesson 6 as built"); without models 16,300 passed. |
 | 2026-12-04 | Z10 gated and merged (`ff6154d9`, 16,415 passed, timing 24, no flaky): lesson 7 «Gente del pueblo», 17 steps (3.7, "Lesson 7 as built"); lesson 6's `b4-two` no longer says «Necesitas más monedas.» (`holdShop`); Luz's bake offer waits while a class is offered; sessions 3, 4, 5. |
+| 2026-12-04 | Z11 gated and merged (`b6dc38bd`, 16,557 passed, timing 24, no flaky) after PR #90: lessons 8 «Personas» (13 steps) and 9 «¿Cómo es?» (15 steps) (3.7, "Lessons 8 and 9 as built"); the step flag `meeting`; «me gusta» one chunk. |
