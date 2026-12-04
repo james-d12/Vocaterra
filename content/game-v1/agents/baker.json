@@ -95,6 +95,7 @@
         { "on": {"intent": "ask_availability", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_hay", "variantPoolId": "baker_hay" }] },
         { "on": {"intent": "ask_help", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_help", "variantPoolId": "baker_help" }] },
         { "on": {"intent": "dont_know", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_help", "variantPoolId": "baker_help" }] },
+        { "on": {"intent": "confirm", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_ok", "variantPoolId": "baker_ok" }] },
         { "on": {"intent": "state_have", "negated": true, "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_refuse", "variantPoolId": "baker_refuse" }] },
         { "on": {"intent": "state_have", "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_nice", "variantPoolId": "baker_nice" }] },
         { "on": {"intent": "state_action", "negated": true, "communicated": true}, "to": "idle", "actions": [{ "dialogueIntent": "baker_refuse", "variantPoolId": "baker_refuse" }] },

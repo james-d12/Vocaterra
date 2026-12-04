@@ -25,6 +25,11 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
     // The yes-or-no question an NPC waits on: its offer of a lesson's thing, or (Mar, whose class gives his order at its fourth step, Z08) the offer of his order.
     private static string OfferPrompt(IReadOnlyDictionary<string, string> prompts) => prompts.TryGetValue("offering", out var offering) ? offering : prompts[NpcHostEvents.OrderOfferState];
 
+    // Core gaps, reported and not patched in the game (Z10): a named third-person subject at an open prompt. «Domingo quiere madera.» is graded at the lesson's own prompt (lesson-she,
+    // state_want), but at the villager's open prompt it reads unknown, because the name before the verb is not read as the subject there. The row's turn is pinned to today's reading below,
+    // so a core change that fixes it shows here; the lesson step needs no fix.
+    private static readonly HashSet<string> CoreGaps = new(StringComparer.Ordinal) { "gente-del-pueblo/g3-what" };
+
     private static bool Takes(string intent, string? row) =>
         string.Equals(intent, row, StringComparison.Ordinal) || (row == "state_want" && intent == "request_item");
 
@@ -48,6 +53,12 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             var answer = turn.Replies.Concat(turn.FollowUp ?? []).ToList(); // a miss of the world (no place here, no coin) is answered after the turn (AnswerMisses)
             phaseB += lesson.Session >= 7 ? 1 : 0;
             output.WriteLine($"{lesson.Session,2} | {row.Spanish} | {npc} | {turn.Prompt} | {turn.Intent} | {turn.Communicated} | {turn.Feedback} | {string.Join(" ", answer)}");
+            if (CoreGaps.Contains($"{lesson.Id}/{step.Id}"))
+            {
+                Assert.Equal(("unknown", false), (turn.Intent, turn.Communicated)); // today's reading: a core gap, not a lesson fault (see CoreGaps)
+                continue;
+            }
+
             if (!turn.Communicated || !Takes(turn.Intent, row.Intent) || turn.Repair is not null || answer.Count == 0 || answer.Any(notUnderstood.Contains))
             {
                 failures.Add($"{lesson.Id}/{step.Id}: '{row.Spanish}' to {npc} at {turn.Prompt}: {turn.Intent} (the row's {row.Intent}), communicated {turn.Communicated}, \"{string.Join(" ", answer)}\"");

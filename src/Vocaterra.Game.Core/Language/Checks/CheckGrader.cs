@@ -1,3 +1,5 @@
+using Vocaterra.Game.Core.Language.Lessons;
+using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
@@ -6,6 +8,7 @@ using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Audio;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
+using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Decision.Learning;
 using Vocaterra.Nlp.Pipeline;
 
@@ -49,16 +52,20 @@ public sealed class CheckGrader
     private readonly ContentBundle _bundle;
     private readonly ulong _worldSeed;
     private readonly TypedUtteranceEvaluator _typed;
+    private readonly PhraseSheet? _phrases;
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<(string Phrase, string Prompt), AnswerReadings.PhraseNegation?> _negations = new();
 
     /// <summary>Creates a grader over a loaded bundle; the world seed only seeds the throwaway contexts' random draws.</summary>
     /// <param name="bundle">The content bundle.</param>
     /// <param name="worldSeed">The world seed of the session the check belongs to.</param>
-    public CheckGrader(ContentBundle bundle, ulong worldSeed)
+    /// <param name="phrases">The phrase sheet: with it an answer must have the negation its item's phrase has (Z10b), as a lesson step's <c>negationRetry</c> reads it; without it none is compared.</param>
+    public CheckGrader(ContentBundle bundle, ulong worldSeed, PhraseSheet? phrases = null)
     {
         ArgumentNullException.ThrowIfNull(bundle);
         _bundle = bundle;
         _worldSeed = worldSeed;
         _typed = new TypedUtteranceEvaluator(bundle);
+        _phrases = phrases;
     }
 
     /// <summary>Grades a typed (or "no sé" button) answer of a production item.</summary>
@@ -104,6 +111,23 @@ public sealed class CheckGrader
     public static bool IsCorrect(bool communicated, string intent, string expected) =>
         communicated && string.Equals(intent, expected, StringComparison.Ordinal) && !string.Equals(intent, "dont_know", StringComparison.Ordinal);
 
+    // Z10b: the right intent is not the whole answer when the phrase is told apart by its negation («tengo» and «no tengo» are both state_have) or its verb («puedo» and «voy a» are both
+    // state_action): the answer has the negation of the phrase's own reading (a lesson step's negationRetry) and, when the item names one, the lemma of its finite verb (a step's lemma).
+    private bool HasItsForm(CheckItem item, Verdict verdict, IReadOnlyList<GuideWord> words, IReadOnlyList<GuideError> errors)
+    {
+        if (NegationOf(item) is { } expected && !expected.Agrees(verdict.Negated, verdict.ClauseNegation))
+        {
+            return false;
+        }
+
+        return item.Lemma is not { } lemma || AnswerReadings.WrongLemma(errors, words, lemma, null) is null;
+    }
+
+    private AnswerReadings.PhraseNegation? NegationOf(CheckItem item) =>
+        _phrases?.Find(item.Phrase) is { Intent: { } intent } row && _bundle.Prompts.TryGetValue(item.Prompt, out var prompt)
+            ? _negations.GetOrAdd((item.Phrase, item.Prompt), _ => AnswerReadings.PhraseNegation.Of(intent, _typed.Analyze(row.Spanish, prompt).Verdict))
+            : null;
+
     // What the learner said, without the recognizer's unknown-word marks (the same cleaning the NPCs' turns use).
     private static string Clean(string transcript) =>
         string.Join(' ', transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal).Split(' ', StringSplitOptions.RemoveEmptyEntries));
@@ -126,10 +150,11 @@ public sealed class CheckGrader
         return ConversationContext.Create(_worldSeed, agentId, machine.InitialState(), now, LearnerModel.New()) with { HostStateHash = hostStateHash };
     }
 
-    private static CheckGrade Build(CheckItem item, PipelineTrace trace, ConversationContext context, InputKind input, double? confidence)
+    private CheckGrade Build(CheckItem item, PipelineTrace trace, ConversationContext context, InputKind input, double? confidence)
     {
         var verdict = trace.Result.Verdict;
         var intent = verdict.Intent.Value;
+        var errors = verdict.Errors.Select(static e => new GuideError(e.Tag, e.Expected, e.Actual, e.Span)).ToList();
         return new CheckGrade(
             Clean(trace.Asr.Transcript),
             input,
@@ -138,9 +163,9 @@ public sealed class CheckGrader
             verdict.Errors.Select(static e => e.Tag).ToList(),
             confidence,
             string.Equals(intent, "dont_know", StringComparison.Ordinal),
-            IsCorrect(verdict.Communicated, intent, item.Intent),
+            IsCorrect(verdict.Communicated, intent, item.Intent) && HasItsForm(item, verdict, GuideWord.From(trace.Result), errors),
             new ReplayEntry(ReplayEnvelope.From(trace, context), null),
             GuideWord.From(trace.Result),
-            verdict.Errors.Select(static e => new GuideError(e.Tag, e.Expected, e.Actual, e.Span)).ToList());
+            errors);
     }
 }

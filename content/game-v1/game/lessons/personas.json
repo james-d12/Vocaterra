@@ -10,12 +10,6 @@
   "verbs": [
     {
       "lemma": "querer",
-      "person": "3",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "querer",
       "person": "1",
       "number": "pl",
       "tense": "pres"

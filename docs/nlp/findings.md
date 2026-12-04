@@ -1643,3 +1643,15 @@ this file. What is still open is collected in [open-items](../open-items.md).
   `physical (as virtual)` (ADR 0013). On `content/game-v1` with and without a layout that maps it whole, the offline reports are byte
   for byte the same. Three new `GrammarTests`. `AgentShorthand`'s class summary now says when a `with` may give `npc` (only for a module
   that uses `{npc}` or nests includes) and that an unused `with` key is refused. Gated (merge `dcd371a0`): 16,833 passed; timing 24.
+- **M109, fuzz seed `61TTfeS9PpZ1` (CI on PR #90, 2026-12-04).** The postverbal ConjPerson mutation (estar or an experiencer verb after a
+  dative pronoun) built «gustamos» from the preterite «gustó»; that form is also the present 1pl, so no single correction exists, and the
+  analyzer rightly answers `gusta` without a time word and `gustó` after «ayer». Fix in the generator: its form guard rejects any form with
+  a reading of another tense, as the main ConjPerson path and `PreverbalSubject` already did; oracle O4 unchanged; regression test
+  `NarrowedMutationGuardTests.M109_…`. Gated (`f264ee2e`): 16,442 passed, no flaky.
+- **M110, fuzz seed `3imj5mpVHiN4` (CI on PR #90, 2026-12-04).** The content fuzz's `KnownTolerances` list lacked two optional fields
+  the loader accepts without them: an agent transition's `on/negated` (M106) and an intent's `inherentNegation` (M103). Both added as
+  Optional; a sweep removing every schema path of the loader-owned bundle files once (3,267 candidates) found no other undocumented
+  removal; oracle O15 unchanged; regression theory `ContentSchemaFuzzTests.OptionalFieldRemovals`. Open: the seeded run at ten times its
+  iterations once hit an OutOfMemoryException in the loader's `File.ReadAllBytes`; the same mutation alone rejects correctly 20 of 20
+  times and the repeated run passed, so it is the long four-thread run's memory (182 MB of speech bytes per verified load), not a loader
+  defect. Gated (`5e7fdc2c`): 16,442 passed, no flaky.

@@ -2,6 +2,12 @@
   "answerSetId": "lesson-coins",
   "answers": [
     {
+      "answerId": "no-coins",
+      "canonical": "no tengo cuatro monedas",
+      "aliases": ["yo no tengo cuatro monedas", "no tengo monedas", "no tienes cuatro monedas", "no tengo dos monedas"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
       "answerId": "coins",
       "canonical": "tengo cuatro monedas",
       "aliases": ["sí tengo cuatro monedas", "yo tengo cuatro monedas", "tengo monedas", "sí tengo monedas", "tengo seis monedas"],

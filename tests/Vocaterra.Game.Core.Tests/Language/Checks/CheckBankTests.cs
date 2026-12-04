@@ -26,23 +26,23 @@ public sealed class CheckBankTests
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
     [Fact]
-    public void TheBundleHoldsFortyFourComprehensionItemsAndFiftyNineProductionItems()
+    public void TheBundleHoldsThirtyEightComprehensionItemsAndSixtyProductionItems()
     {
         // The pilot's 31 (sixteen heard, fifteen said) and, since village-plan V10, El pueblo's eight (four of each), since V11 Números y pan's eight, since V12 Gente
         // del pueblo's eight, since V13 ¿Cómo es?'s eight, since V14 Ayer en el pueblo's eight, since V17 Mañana en el pueblo's eight (four of
         // each) since V15 El mercado's eight (three heard, five said) and since W10 En la panadería's eight (four of each); Z03 swapped the first lesson's items for «Hola»'s (three heard, six said); Z04 swapped the first class's eight for seven (one heard, six said) and added the second class's five (one heard, four said).
         var bank = Bank;
 
-        Assert.Equal(102, bank.Count); // Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
-        Assert.Equal(43, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
+        Assert.Equal(98, bank.Count); // Z10 Gente del pueblo's eight items became five (two heard dropped with their steps, one heard added for the price of the axe, three said added, three said dropped); before: Z09 Números y pan's eight items became seven (two heard dropped with their steps, the price and the past report dropped, three said added); Z08 El pueblo's eight items became seven; Z07 added the stall class's three said items (mucho-gusto-said, necesito-pan, the whole sentence)
+        Assert.Equal(38, bank.Count(static i => i.Kind == CheckItemKind.Comprehension));
         Assert.Equal(
             ["say.pedir-agua", "say.no-gracias", "say.donde-esta-el-rio", "say.hola", "say.me-llamo-player", "say.bien-gracias", "say.que-tal", "say.otra-vez", "say.adios",
                 "say.que-es-esto", "say.si", "say.no", "say.no-se", "say.si-quiero-agua", "say.es-madera-said", "say.no-tengo-agua", "say.necesito-agua", "say.mas-despacio", "say.si-tengo-madera",
                 "say.mucho-gusto-said", "say.necesito-pan", "say.quiero-comprar-pan-pero-no-tengo-monedas",
                 "say.ella-quiere-fruta", "say.necesitamos-agua", "say.voy-a-comer-pan", "say.ayer-comi-fruta",
                 "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan",
-                "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes",
-                "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha",
+                "say.quiero-pan-por-favor", "say.quiero-dos-panes", "say.no-tengo-cuatro-monedas", "say.si-puedo-buscar-madera", "say.voy-a-buscar-madera",
+                "say.como-te-llamas", "say.es-el-herrero", "say.domingo-quiere-madera", "say.quiero-el-hacha-por-favor",
                 "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan",
                 "say.luz-hizo-pan", "say.fuimos-al-rio", "say.ellos-comieron-pan", "say.tengo-que-ir",
                 "say.manana-comprare-pan", "say.buscare-madera", "say.ire-al-rio", "say.luz-hara-pan",
@@ -54,7 +54,7 @@ public sealed class CheckBankTests
                 "ask_what", "confirm", "deny", "dont_know", "state_want", "name_object", "state_have", "state_want", "ask_slower", "state_have",
                 "greet", "state_want", "state_want",
                 "state_want", "state_want", "state_action", "state_action",
-                "state_want", "ask_directions", "state_action", "state_action", "request_item", "ask_price", "state_action", "state_action", "ask_name", "ask_activity", "state_action", "state_action",
+                "state_want", "ask_directions", "state_action", "state_action", "state_want", "request_item", "state_have", "state_action", "state_action", "ask_name", "name_object", "state_want", "state_want",
                 "describe", "state_like", "request_item", "state_like", "state_action", "state_action", "state_action", "state_obligation",
                 "state_action", "state_action", "state_action", "state_action",
                 "offer_item", "ask_total", "describe", "ask_pay", "state_action",
@@ -93,10 +93,10 @@ public sealed class CheckBankTests
             ["hear.que-buscas", "hear.esta-a-la-izquierda", "hear.adonde-vas", "say.necesito-monedas-pero-no-tengo", "say.donde-esta-la-panaderia", "say.voy-a-la-panaderia-del-pueblo", "say.voy-a-comprar-pan"],
             bank.Where(static i => i.Lesson == "el-pueblo").Select(static i => i.Id));
         Assert.Equal(
-            ["hear.tengo-diez-panes", "hear.cuantos-panes", "hear.cuesta-dos-monedas", "hear.que-compraste", "say.quiero-dos-panes", "say.cuanto-cuesta", "say.voy-a-buscar-madera", "say.compre-dos-panes"],
+            ["hear.tengo-cinco-panes", "hear.cuantos-panes", "say.quiero-pan-por-favor", "say.quiero-dos-panes", "say.no-tengo-cuatro-monedas", "say.si-puedo-buscar-madera", "say.voy-a-buscar-madera"],
             bank.Where(static i => i.Lesson == "numeros-y-pan").Select(static i => i.Id));
         Assert.Equal(
-            ["hear.soy-el-herrero", "hear.quieres-un-hacha", "hear.que-va-a-hacer-domingo", "hear.ayer-trabajo-mucho", "say.como-te-llamas", "say.que-haces", "say.va-a-hacer-un-hacha", "say.hizo-un-hacha"],
+            ["hear.necesito-dos-bloques", "say.como-te-llamas", "say.es-el-herrero", "say.domingo-quiere-madera", "say.quiero-el-hacha-por-favor"],
             bank.Where(static i => i.Lesson == "gente-del-pueblo").Select(static i => i.Id));
         Assert.Equal(
             ["hear.mis-manzanas-son-rojas", "hear.te-gusta-el-pan", "hear.mis-plantas-necesitan-agua", "hear.el-pan-es-de-luz", "say.la-manzana-es-roja", "say.me-gustan-las-manzanas", "say.quiero-tres-manzanas-rojas", "say.me-gusto-el-pan"],

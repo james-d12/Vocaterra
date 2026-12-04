@@ -2,13 +2,13 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "oven-wood",
-  "about": "The baker's order (VILLAGE_PLAN 3.4, V11): from play session 5, five wood brought to Luz at the bakery... (notes: content/notes/game/objectives/oven-wood.md)",
-  "session": 5,
+  "about": "The baker's order (VILLAGE_PLAN 3.4, V11): from play session 4, five wood brought to Luz at the bakery... (notes: content/notes/game/objectives/oven-wood.md)",
+  "session": 4,
   "deliverTo": "baker",
   "deliver": [
     { "item": "wood", "count": 5 }
   ],
   "handOver": { "nouns": ["madera"] },
   "lesson": "numeros-y-pan",
-  "lessonStep": "n3-oven"
+  "lessonStep": "b7-order"
 }

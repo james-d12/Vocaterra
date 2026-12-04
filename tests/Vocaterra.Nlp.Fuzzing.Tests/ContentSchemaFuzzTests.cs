@@ -137,6 +137,35 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
     }
 
+    // M110: the optional fields the content fuzz removed in CI (agents' transition `negated` from M106, an intent's `inherentNegation` from M103). The loader
+    // accepts the removal by design, and the tolerance list documents the field; the oracle still rejects the removal of every required field.
+    public static TheoryData<ContentMutation> OptionalFieldRemovals()
+    {
+        return new TheoryData<ContentMutation>
+        {
+            new(ContentMutationKind.RemoveProperty, "agents/fisher.json", ["states", "1", "transitions", "21", "on", "negated"], ""),
+            new(ContentMutationKind.RemoveProperty, "agents/farmer.json", ["states", "0", "transitions", "28", "on", "negated"], ""),
+            new(ContentMutationKind.RemoveProperty, "intents/intents.json", ["intents", "8", "inherentNegation"], ""),
+        };
+    }
+
+    [Theory]
+    [MemberData(nameof(OptionalFieldRemovals))]
+    public void AnOptionalField_IsAcceptedWhenRemoved_AndDocumentedInKnownTolerances(ContentMutation mutation)
+    {
+        Assert.NotNull(KnownTolerances.AcceptedContentField(mutation.File, mutation.Path));
+        var directory = ContentMutationGen.Shared.Materialize(mutation);
+        try
+        {
+            var bundle = ContentLoader.Load(directory, LoadOptions);
+            Assert.NotNull(bundle);
+        }
+        finally
+        {
+            DeleteQuietly(directory);
+        }
+    }
+
     [Fact]
     public void TheUnmutatedBundle_AlwaysLoads_WithTheCommittedHash()
     {

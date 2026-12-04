@@ -154,13 +154,13 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         }
 
         // The forms it declares for the book, each declared by one lesson only (VerbLessonTests): the new persons of the past (pescó, compró, fue; fuimos; fueron, comieron)
-        // and the fisher's vendí. hizo and trabajó are Gente del pueblo's, and tengo (of tengo que) the guide's lesson's: the forms stay their first lesson's.
+        // and the fisher's vendí. hizo and trabajó were Gente del pueblo's until Z10 (no lesson declares them now), and tengo (of tengo que) the guide's lesson's: the forms stay their first lesson's.
         Assert.All(lesson.TaughtVerbs, static v => Assert.Contains(v.Tense, LessonLevels.TensesAt(LessonLevels.A2)));
         var morphology = TestGame.Bundle.SpanishMorphology();
         Assert.Equal(["pescó", "compró", "fue", "fuimos", "fueron", "comieron", "vendí", "tengo que ir"], lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture, TestGame.Data.Words.Obligation)));
         var earlier = Book.Lessons.Where(static l => l.Id != LessonId).SelectMany(static l => l.TaughtVerbs).ToList();
-        Assert.Contains(new TaughtVerbForm("hacer", "3", "sg", "pret"), earlier);
-        Assert.Contains(new TaughtVerbForm("trabajar", "3", "sg", "pret"), earlier);
+        Assert.DoesNotContain(new TaughtVerbForm("hacer", "3", "sg", "pret"), earlier); // Z10: the re-cut Gente del pueblo no longer teaches hizo and trabajó (the past comes back in lesson 11)
+        Assert.DoesNotContain(new TaughtVerbForm("trabajar", "3", "sg", "pret"), earlier);
         Assert.Contains(new TaughtVerbForm("tener", "1", "sg", "pres"), earlier);
     }
 
@@ -234,10 +234,11 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews: session 7's report, asked by the villager, and session 4's plan, asked by Mar.
+        // The reviews: session 7's report, asked by the villager (session 4's plan, asked by Mar, is not due: lesson 7 reviewed it).
         var reviews = done.Where(static d => d.Type == "review").ToList();
         Assert.Equal(("a0-review", "Sí, fui al río", "villager", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
-        Assert.Equal(("a5-review", "Voy a comprar pan", "fisher", true), (reviews[1].Id, reviews[1].Sent, reviews[1].Turn!.Npc, reviews[1].Turn!.Communicated));
+        Assert.Single(reviews); // Z10: lesson 7's opening review asked «Voy a comprar pan» (or «Necesito pan») in this run, with no days between the sessions, so Mar's review is not due and is skipped
+        Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a5-review").Outcome);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(["Luz hizo pan", "Mar pescó en el río", "Fuimos al río", "Ellos comieron pan", "Tengo que ir al río", "Luz compró pescado"], turns.Select(static d => d.Sent));
