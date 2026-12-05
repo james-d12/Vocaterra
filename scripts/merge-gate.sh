@@ -197,20 +197,31 @@ case "$SCOPE" in
     fuzz_rc=$?
     REPORT_SPECS=("suite=$TRXROOT/test" "lang=$TRXROOT/game-lang" "fuzz=$TRXROOT/fuzz-core")
     ;;
-  game|world)
+  game)
     run_step test "$BASE_FILTER" \
       tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj \
+      tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj \
       tests/Vocaterra.Game.Tests/Vocaterra.Game.Tests.csproj \
       tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj
     test_rc=$?
-    run_step timing "Category=Timing" tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
+    run_step timing "Category=Timing" tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
+    timing_rc=$?
+    REPORT_SPECS=("suite=$TRXROOT/test" "timing=$TRXROOT/timing")
+    ;;
+  world)
+    run_step test "$BASE_FILTER" \
+      tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj \
+      tests/Vocaterra.Game.Tests/Vocaterra.Game.Tests.csproj \
+      tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj
+    test_rc=$?
+    run_step timing "Category=Timing" tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
     timing_rc=$?
     REPORT_SPECS=("suite=$TRXROOT/test" "timing=$TRXROOT/timing")
     ;;
   full|*)
     run_step test "$BASE_FILTER"
     test_rc=$?
-    run_step timing "Category=Timing" tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj
+    run_step timing "Category=Timing" tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj
     timing_rc=$?
     REPORT_SPECS=("suite=$TRXROOT/test" "timing=$TRXROOT/timing")
     if [ "$PR_MODE" -eq 1 ]; then
