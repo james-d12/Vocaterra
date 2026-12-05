@@ -117,7 +117,7 @@ jobs:
           retention-days: 7
 
   test-game-core-world:
-    name: Tests (Game.Core World)
+    name: Tests (World)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -133,25 +133,31 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      - name: Build Game.Core.Tests
-        run: dotnet build tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj -c Release -warnaserror
+      - name: Build Vocaterra.World.Tests
+        run: dotnet build tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj -c Release -warnaserror
 
-      - name: Test Game.Core World
+      - name: Test Vocaterra.World.Tests
         run: >
-          dotnet test tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
-          -c Release --no-build --filter "FullyQualifiedName~.World.&Category!=Timing&Category!=Benchmark"
+          dotnet test tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
+          -c Release --no-build --filter "Category!=Timing&Category!=Benchmark"
+          --logger trx --results-directory TestResults
+
+      - name: Test Vocaterra.World.Tests Timing (serial, CI=true 4x budgets)
+        run: >
+          dotnet test tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
+          -c Release --no-build --filter "Category=Timing"
           --logger trx --results-directory TestResults
 
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results-game-core-world
+          name: test-results-world
           path: TestResults/
           retention-days: 7
 
   test-game-core-app:
-    name: Tests (Game.Core Non-World & Timing)
+    name: Tests (Game.Core & Timing)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -170,10 +176,10 @@ jobs:
       - name: Build Game.Core.Tests
         run: dotnet build tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj -c Release -warnaserror
 
-      - name: Test Game.Core Non-World
+      - name: Test Game.Core.Tests
         run: >
           dotnet test tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
-          -c Release --no-build --filter "FullyQualifiedName!~.World.&Category!=Timing&Category!=Benchmark"
+          -c Release --no-build --filter "Category!=Timing&Category!=Benchmark"
           --logger trx --results-directory TestResults
 
       - name: Test Game.Core Timing (serial, CI=true 4x budgets)

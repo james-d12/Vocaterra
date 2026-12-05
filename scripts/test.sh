@@ -72,7 +72,7 @@ if [ -n "$mode_filter" ]; then
 fi
 [ -n "$filter" ] && args+=(--filter "$filter")
 
-timing_projects=(tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj)
+timing_projects=(tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj)
 case "$mode" in
   timing) targets=("${timing_projects[@]}") ;;
   benchmark) targets=(tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj) ;;

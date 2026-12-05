@@ -20,6 +20,7 @@ public sealed class SpanishLiteralGuardTests
     {
         [("Vocaterra.Game.Core/Language/Lessons/LessonMetrics.cs", "*")] = "the recycling check's measure: the fixed chunks and spine verb forms it counts are a developer's constants, not words the game says or tests (Z05)",
         [("Vocaterra.Game/Startup/LaunchOptions.cs", "*")] = "the launch options' usage text and examples: a developer's test aids, never a learner's words",
+        [("Vocaterra.Game/Startup/LaunchOptions.Usage.cs", "*")] = "the launch options' usage text and examples (split from LaunchOptions.cs): a developer's test aids, never a learner's words",
         [("Vocaterra.Game.Core/Content/GameDataValidator.cs", "*")] = "validator messages naming a file's problem (a developer's text, not learner-facing)",
         [("Vocaterra.Game.Core/Language/Checks/CheckBattery.cs", "*")] = "the check battery's console log line (the scripted runs compare the log; developer text)",
         [("Vocaterra.Game.Core/Language/Learner/LearnerSummary.cs", "*")] = "the learner summary's log line (developer text)",
