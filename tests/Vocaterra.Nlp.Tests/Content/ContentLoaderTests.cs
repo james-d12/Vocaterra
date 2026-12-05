@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>Tests for <see cref="ContentLoader"/>: success, hash verification and cross-reference validation.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public class ContentLoaderTests
 {
     private static ContentValidationException LoadFails(string dir, ContentLoadOptions? options = null)

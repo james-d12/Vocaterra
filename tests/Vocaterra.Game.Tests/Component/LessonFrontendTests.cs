@@ -26,6 +26,7 @@ namespace Vocaterra.Game.Tests.Component;
 /// help and "no sé" buttons in a lesson, the English feedback after a turn on the panel, the new launch options, the lesson lines of the session log, and the
 /// font's coverage of every word of the English. No window is opened: the layers only draw what these classes lay out.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class LessonFrontendTests
 {
     private static readonly DateTimeOffset Stamp = DateTimeOffset.Parse("2026-10-22T09:30:00+01:00", System.Globalization.CultureInfo.InvariantCulture);

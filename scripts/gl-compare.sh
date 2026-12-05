@@ -43,7 +43,7 @@ for view in "${VIEWS[@]}"; do
       picture="$OUT/$view-$mode-run$run.png"
       work="$(mktemp -d)"
       # shellcheck disable=SC2086
-      "$REPO/scripts/limited.sh" timeout "${GL_TIMEOUT:-2400}" "$BIN" --session-dir "$work/session" --seed 42 --mute --needs off --pass open --quality "$QUALITY" --size 1280x720 --stream-stats "${flag[@]}" $options --screenshot "$picture" --frames 240 > "$OUT/$view-$mode-run$run.stdout.txt" 2>&1
+      "$REPO/scripts/limited.sh" timeout "${GL_TIMEOUT:-600}" "$BIN" --session-dir "$work/session" --seed 42 --mute --needs off --pass open --quality "$QUALITY" --size 1280x720 --stream-stats "${flag[@]}" $options --screenshot "$picture" --frames 240 > "$OUT/$view-$mode-run$run.stdout.txt" 2>&1
       echo "$view $mode run $run: exit $?"
       rm -rf "$work"
     done

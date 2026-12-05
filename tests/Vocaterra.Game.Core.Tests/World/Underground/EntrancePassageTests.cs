@@ -10,6 +10,7 @@ namespace Vocaterra.Game.Core.Tests.World.Underground;
 /// The cave entrances (B11b): each is a winding natural passage a body walks down from the surface into a cave on steps of one block, 2 blocks across at the narrowest and 3 high, its width, height and slope
 /// changing along it, never in or near water, with no tree or plant at its mouth, and each is the same whichever chunk or thread makes it. The sample is the entrances of the sites nearest the origin of three seeds, read from the generated blocks.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class EntrancePassageTests
 {
     private const int SitesEachWay = 4;

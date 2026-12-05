@@ -7,6 +7,7 @@ using Vocaterra.Game.Core.World.Streaming;
 namespace Vocaterra.Game.Core.Tests.World.Regions;
 
 /// <summary>The composite source (B06): the region's chunks inside it, the procedural world under and outside it, air above it, whole columns through one window, and the same chunk from any thread.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class CompositeChunkSourceTests
 {
     private static CompositeChunkSource Source => RegionTestWorld.Composition().Source;

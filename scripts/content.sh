@@ -36,27 +36,44 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 usage() {
-  echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [options]" >&2
+  echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [options]" >&2
   echo "       scripts/content.sh refresh" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
 case "$1" in
-  validate|hash|cefr-check|lint|pack|verify-pack|grammar|refresh) ;;
+  validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check|refresh) ;;
   *) echo "scripts/content.sh: unknown command '$1'" >&2; usage ;;
 esac
+CONFIG="${VOCATERRA_CONFIG:-Release}"
 PROJECT="$ROOT/tools/Vocaterra.Nlp.ContentBuilder"
 HOST="$ROOT/src/Vocaterra.Host"
+BUILDER_DLL="$PROJECT/bin/$CONFIG/net10.0/Vocaterra.Nlp.ContentBuilder.dll"
+HOST_DLL="$HOST/bin/$CONFIG/net10.0/Vocaterra.Host.dll"
+tool() {
+  if [ "${VOCATERRA_CONTENT_BUILD:-0}" != "1" ] && [ -f "$BUILDER_DLL" ]; then
+    dotnet "$BUILDER_DLL" "$@"
+  else
+    dotnet run --project "$PROJECT" -c "$CONFIG" -- "$@"
+  fi
+}
+host() {
+  if [ "${VOCATERRA_CONTENT_BUILD:-0}" != "1" ] && [ -f "$HOST_DLL" ]; then
+    dotnet "$HOST_DLL" "$@"
+  else
+    dotnet run --project "$HOST" -c "$CONFIG" -- "$@"
+  fi
+}
 if [ "$1" != "refresh" ]; then
   BUNDLE="${2:-content/game-v1}"
-  exec dotnet run --project "$PROJECT" -- "$1" "$BUNDLE" "${@:3}"
+  tool "$1" "$BUNDLE" "${@:3}"
+  exit $?
 fi
 
 # ---- refresh: every step after an edit, in order; the first failure stops it.
 GAME=content/game-v1
 LOCALE=content/locale
 STRINGS=content/grammar/game-v1-strings.jsonl
-tool() { dotnet run --project "$PROJECT" -- "$@"; }
 step() { printf '\n== refresh: %s\n' "$*"; }
 
 step "manifest of $GAME"
@@ -98,10 +115,10 @@ step "cefr-check a1 (a report for the owner: the lemmas above A1; it never fails
 tool cefr-check "$GAME" --level a1
 
 step "the game's own checks (the host's --validate-content: every game file, the checks between them, and each lesson's level)"
-dotnet run --project "$HOST" -- --content "$GAME" --validate-content
+host --content "$GAME" --validate-content
 
 step "grammar strings"
-dotnet run --project "$HOST" -- --content "$GAME" --grammar-strings "$STRINGS"
+host --content "$GAME" --grammar-strings "$STRINGS"
 step "grammar check (offline, from the committed cache)"
 if ! tool grammar "$GAME" --strings "$STRINGS" --strings-only --offline --strict; then
   cat >&2 <<'EOF'

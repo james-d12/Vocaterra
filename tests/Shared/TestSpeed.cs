@@ -22,4 +22,7 @@ internal static class TestSpeed
 
     /// <summary>The value of the fuzz suite's assembly trait: it runs in CI only (<c>scripts/test.sh ci</c>).</summary>
     public const string Fuzz = "Fuzz";
+
+    /// <summary>The value of a long offline benchmark (for example the Vosk/Kokoro ASR measurement corpus): runs via <c>scripts/test.sh benchmark</c>, not in routine gates.</summary>
+    public const string Benchmark = "Benchmark";
 }

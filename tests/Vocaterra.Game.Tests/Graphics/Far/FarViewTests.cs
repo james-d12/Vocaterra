@@ -12,6 +12,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Tests.Graphics.Far;
 
 /// <summary>The rest of FarViewTests's tests (B28 split the slow ones into classes of their own, sharing FarViewTestsBase).</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class FarViewTests(ITestOutputHelper output) : FarViewTestsBase(output)
 {
     [Fact]

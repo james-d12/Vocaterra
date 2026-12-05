@@ -4,6 +4,7 @@ using Vocaterra.Game.Core.World.Generation.Procedural;
 namespace Vocaterra.Game.Core.Tests.World.Generation.Procedural;
 
 /// <summary>The ground the passes leave (B03): no biome's border makes a cliff, beyond what the height model's own bound (B01: 9 blocks between neighbouring columns) allows.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class ProceduralBorderTests
 {
     // B01's bound for the raw ground is 9. The edge of the water may cut a bank down by more, so pairs by the water are left to the water's own tests.

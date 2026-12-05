@@ -18,6 +18,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// steps, what each said step credits (with a player name that is not the default), the person and negation checks, the order cases (fresh, already taken, already delivered, put off, paused), the
 /// coins either way, the shop held at the step that asks for the axe, and the smith and the farmer outside the lesson.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "gente-del-pueblo";

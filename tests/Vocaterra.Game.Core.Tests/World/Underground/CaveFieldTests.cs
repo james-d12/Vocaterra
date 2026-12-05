@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.World.Underground;
 namespace Vocaterra.Game.Core.Tests.World.Underground;
 
 /// <summary>The caves (B11): sampled on the coarse lattice and interpolated, cheese mostly deep, spaghetti long and winding, lava at and under its level, and a chunk's kinds equal the block-by-block ones.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class CaveFieldTests
 {
     private static readonly UndergroundData Data = TestGame.Data.Underground!;

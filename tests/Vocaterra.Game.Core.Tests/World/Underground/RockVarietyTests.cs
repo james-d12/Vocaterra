@@ -13,6 +13,7 @@ namespace Vocaterra.Game.Core.Tests.World.Underground;
 /// most, at least four kinds of rock must show, and no kind may lie in one huge blob (the largest connected body of a kind at most 30 000 blocks, a cube of about 31). The same measure over the underground as it was before B11b (two blobs of granite and limestone, no linings) is
 /// printed beside it and asserted to be much greyer. The cliffs of a mountain and the scree on its slopes get their own measures.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class RockVarietyTests(ITestOutputHelper output)
 {
     private static UndergroundData After => TestGame.Data.Underground!;

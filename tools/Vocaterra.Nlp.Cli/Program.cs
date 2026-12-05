@@ -33,6 +33,9 @@ public static class Program
     /// <summary>Exit code for a malformed command line.</summary>
     public const int ExitUsage = 2;
 
+    /// <summary>Process-wide lexicon cache (keyed by SHA-256) so in-process CLI tests avoid re-parsing the 4.5 MB Spanish lexicon on every call.</summary>
+    private static readonly LexiconCache SharedLexicons = new(capacity: 8);
+
     private const string Usage =
         """
         Vocaterra.Nlp.Cli - voice pipeline demo host
@@ -143,7 +146,7 @@ public static class Program
         // Z01: phrases a constrained recognition adds to its grammar, as the game adds «me llamo <player>».
         var hostPhrases = line.Values("--host-phrase");
 
-        var bundle = SpanishContent.Load(contentDir);
+        var bundle = SpanishContent.Load(contentDir, new ContentLoadOptions { LexiconCache = SharedLexicons });
         if (!bundle.Prompts.TryGetValue(promptId, out var prompt))
         {
             error.WriteLine($"error: unknown prompt '{promptId}'. Known prompts: {string.Join(", ", bundle.Prompts.Keys)}.");
@@ -194,7 +197,7 @@ public static class Program
         }
 
         var path = line.Positionals[0];
-        var bundle = SpanishContent.Load(line.Required("--content"));
+        var bundle = SpanishContent.Load(line.Required("--content"), new ContentLoadOptions { LexiconCache = SharedLexicons });
         IReadOnlyList<ReplayEntry> entries;
         using (var reader = new StreamReader(path, Encoding.UTF8))
         {

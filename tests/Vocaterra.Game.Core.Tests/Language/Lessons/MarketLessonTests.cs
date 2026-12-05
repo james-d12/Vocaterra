@@ -19,6 +19,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// <c>mañana venderé fruta</c>) and sells three; the shopkeeper at the stall hears the report (<c>compré tres manzanas</c>). The market told in the three times, the review
 /// of the series. A learner arrives with no coins (V14, V17): the coins of the purchase are the wood's, sold to Luz.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class MarketLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "el-mercado";
