@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-04 23:39 UTC, **paused by the owner** ("I will need this work to be put on pause. Lessons 8 and 9 from the lesson branch will be the final changes for now")
+Updated: 2026-12-05 15:04 UTC (resumed by the owner; CLm2 gated and merged; waiting for PR #93)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -12,22 +12,18 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 1. The series' core milestones are renumbered M105 to M108 → M109 to M112, because PR #89 (the Z series) reached `main` with its own
    M105 to M108. Commits before today keep the old numbers.
 2. `origin/main` (PRs #87 to #89: Z01 to Z08, G01 to G04) is merged in now: milestone **CLm1**, which does the renumber first.
-3. After the merge, the content tool's `grammar` command gets `--layout`: core **M113**, the game's **CL21** (both registered, planned).
+3. After the merge, the content tool's `grammar` command gets `--layout`: core M113, now **M124**, the game's **CL21** (done).
 4. A **draft pull request** for `feature/content-layers` is opened, so CI checks every push: opened after CLm1 (see "Running work").
 
 ## Running work
 
 - **CLm1 is done:** gated and merged at `371b74fd` (16,830 passed, timing 24, no flaky), recorded in the plans and
   `docs/game/findings.md`; its worktree and branch are removed. The content hash is `dd996bc1…`.
-- **CLm1b and CL21 / M113 are done:** gated and merged at `392543d5` and `dcd371a0` (16,833 passed), recorded; worktrees and
+- **CLm1b and CL21 / M124 are done:** gated and merged at `392543d5` and `dcd371a0` (16,833 passed), recorded; worktrees and
   branches removed. **No agent or gate of this workstream is running.**
-- **CLm2 paused, not gated:** worktree `.claude/worktrees/clm2` (keep it), local branch `CLm2-main-merge` (not pushed: milestone
-  branches stay local), clean, three commits: `5afbead7` the second renumber (M109 to M113 → M120 to M124), `816b857e` the merge of
-  `origin/main` at `11fc67d2` (PR #90; all conflicts resolved; content hash `9fedc105…`), `0dd745a1` five authoring expected outputs.
-  Report: [`.claude/briefs/clm2-report-partial.md`](../../.claude/briefs/clm2-report-partial.md). Its fuzz suite passed 149/149; a
-  clean `scripts/test.sh full` and `scripts/content-loop.sh --tier full` on the final commit have **not** run. No agent is running.
-- **`feature/content-layers` itself** holds everything up to CL21 and CLm1b, gated; it does not yet have PR #90's content or the
-  M120 numbering (both are on `CLm2-main-merge`). The D-game-41 paragraph on the M120 to M139 block is on `feature/content-layers`.
+- **CLm2 is done:** gated and merged at `ce5aeafc` (16,990 passed, timing 24, no flaky), recorded; worktree and branch removed. The
+  branch now has `main` up to PR #90 (`11fc67d2`) and the M120 to M124 numbering; content hash `9fedc105…`.
+- **No agent or gate of this workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -59,17 +55,18 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - `main`'s M109 and M110 clashed with the series again: the series moves to M120 to M124 and keeps M120 to M139 (D-game-41, last
   paragraph). Add a note of the block to the core plan when recording CLm2, so other series see it.
 
-## Owner, late on 2026-12-04: the pause
+## Owner, late on 2026-12-04 and 2026-12-05
 
-The owner paused the CL work: "Lessons 8 and 9 from the lesson branch will be the final changes for now". Read it as: the lessons
-branch finishes lessons 8 and 9 (Z11) and reaches `main`, then the content work resumes; confirm with the owner before resuming.
+- 2026-12-04: paused ("Lessons 8 and 9 from the lesson branch will be the final changes for now").
+- 2026-12-05: "can you resume the content work?" CLm2 gated and merged. The lessons series is paused after Z11 (lessons 8 and 9);
+  **its PR #93 is open, CI green, waiting for the owner's merge.** That is all the content rewrites wait for. PR #94 (dev-velocity,
+  69 files) is open too and may conflict with whichever lands second.
 
-## Next steps (when the owner resumes)
+## Next steps
 
-1. Check that `.claude/worktrees/clm2` is clean on `CLm2-main-merge` at `0dd745a1`. If `main` has moved (lessons 8 and 9, Z11),
-   merge `origin/main` into `CLm2-main-merge` first (an agent with CLm2's brief and this report), with any new M ids from other series
-   outside M120 to M139.
-2. Run `scripts/content-loop.sh --tier full` there (one agent or the gate), then gate `CLm2:CLm2-main-merge`, spot-check, record
-   (add a note of the M120 to M139 block to `docs/nlp/implementation-plan.md`), push, read CI on PR #91.
-3. Brief CL07 and CL08 (together), then CL09 (owner, 2026-12-04: start after Z10 even though later lessons still edit content; the
-   migrations are re-run at each merge).
+1. When the owner says PR #93 is merged: merge `origin/main` into `feature/content-layers` (CLm3, CLm2's brief; a trial merge
+   conflicted in 6 files: `water-for-plants.json`, `manifest.json`, `speech-index.json`, the save fixture `save-v14.json`, the
+   handover index, `docs/open-items.md`). Any new core id from another series stays outside M120 to M139.
+2. Then brief CL07 and CL08 (together; forms from `.claude/briefs/cl02-agent-shorthand.md` and `cl03-answer-defaults.md`; CL08's
+   brief names the four tests in CL03's findings), then CL09.
+3. Read CI on PR #91 after each push.

@@ -802,6 +802,7 @@ section 5), which replace M27b and M27c.
 | CLm1 | The series' core milestones renumbered M109 to M112 (now M120 to M123); `origin/main` (PRs #87 to #89) merged in | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`) |
 | CLm1b | CI's fuzz suite after CLm1: the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null` | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`) |
 | CL21 | Core M124: `grammar --layout` | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`) |
+| CLm2 | The series' core milestones renumbered M120 to M124 (block M120 to M139); `origin/main` (PR #90) merged in | CL21 | M | Sonnet 5.5, medium | done 2026-12-05 (merge `ce5aeafc`) |
 
 ## 5. Findings log
 

@@ -3688,3 +3688,17 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   «Tengo cuatro monedas» right for «No tengo cuatro monedas» and «voy a» for «puedo» (negation and `lemma` now graded). Found on the way:
   lesson 5's and 6's tests had run a session late, which hid that lesson 6's review `b1-how` is not due when the class is taken on time
   (the owner, 2026-12-04: give it a phrase that is due). Open: person and tense in checks.
+- **CLm2, the series renumbered again and PR #90 merged in (2026-12-04 and 05, D-game-41).** `main` took M109 and M110 for the Z series'
+  fuzz fixes, so the series' core milestones moved to M120 to M124 and keep the block M120 to M139 (41 files, every hit a CL one). Then
+  `origin/main` at `11fc67d2` (PR #90: Z09 to Z11's lessons, core M109 and M110) merged, 11 files in conflict: three objectives took
+  main's text and sessions and CL06's prose script moved 3 fields to `content/notes/`; `speech-index.json` main's entries in camelCase
+  keys (989 lines, nothing to render); the save fixture kept this branch's `stateDigest`; `ContentSchemaFuzzTests` and
+  `KnownTolerances` kept both sides. Main added nothing to the core formats beyond what CLm1 carried. Five authoring expected outputs
+  moved by main's content and were re-recorded; the goldens did not move. Content hash `9fedc105…`. Fuzz suite 149/149 in the agent's
+  run. Paused by the owner before its last full run; the first gate on 2026-12-05 stopped on a conflict between the pause record and
+  CLm2's renumber in two documents (resolved on the branch), so it tested the feature branch alone. Gated (merge `ce5aeafc`): 16,990
+  passed, 9 skipped; timing 24; no flaky. The test-time warning (951 s to 1,191 s) compares with that branch-alone run, which had
+  158 fewer tests; `OpenFallbackMeasurementTests` took 301 s, over the 5-minute line, as it has hovered near it (253 to 312 s) all series.
+- **FLAKY again: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (2026-12-05).** In the first CLm2 gate (the
+  feature branch alone) it threw `OutOfMemoryException` in `VoxelGrid.BlocksOfKind` (`List.AddWithResize`) and passed alone. The third
+  time (T9, CL03, now); always under a shared machine. Worth a look: `BlocksOfKind` builds an unbounded list of a whole grid's blocks.
