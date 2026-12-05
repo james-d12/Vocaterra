@@ -16,6 +16,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// name that is not the default), Luz's questions, the build steps, the negation, the person, the verb (<c>puedo</c> against <c>voy a</c>, the <c>lemma</c> flag), the order the class gives at its
 /// seventh step and what the class does when the order is already taken, done, put off or the wood already carried, the coins either way, and the baker's own answers outside the lesson.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "numeros-y-pan";

@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Voxel;
 namespace Vocaterra.Game.Core.Tests.World.Regions;
 
 /// <summary>The guide's window onto a streamed world (B06): the region inside a region, a box of 128 blocks round and 64 above and below the player outside one, and facts that read only the window.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class WorldWindowTests
 {
     [Fact]

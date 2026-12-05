@@ -8,11 +8,9 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.World.Generation.Procedural;
 
 /// <summary>
-/// G04, rivers that make sense: the channel and the water agree (no long dry carved channel, no pool in a bank), a river begins as a spring (a narrow, shallow stream that comes to a point), widens and deepens downstream and never rises. The seeds are the
-/// suite's three and the owner's (23141209312903129), over a few kilometres of land.
+/// Shared base for G04 river-channel tests, split into two seed pairs so xUnit runs them concurrently while keeping live memory within the 3 GB heap cap.
 /// </summary>
-[Trait(TestSpeed.Trait, TestSpeed.Slow)]
-public sealed class RiverChannelTests(ITestOutputHelper output)
+public abstract class RiverChannelTestsBase(ITestOutputHelper output)
 {
     private const int Half = 2560;
     private const int Step = 2;
@@ -20,13 +18,9 @@ public sealed class RiverChannelTests(ITestOutputHelper output)
 
     private static readonly ConcurrentDictionary<ulong, Lazy<Scan>> Scans = new();
 
-    public static TheoryData<ulong> Seeds => new() { 42UL, 7UL, 2026UL, 23141209312903129UL };
-
     private static WorldGenData World => TestGame.Data.WorldGen;
 
-    [Theory]
-    [MemberData(nameof(Seeds))]
-    public void Given_ASeed_When_ColumnsInTheChannelOfARiverAreRead_Then_AtLeast98PercentOfTheOnesItLoweredByMoreThanTwoBlocksAreWater(ulong seed)
+    protected void AssertChannelColumnsAreWater(ulong seed)
     {
         var scan = Scans.GetOrAdd(seed, static s => new Lazy<Scan>(() => Scan.Of(s))).Value;
 
@@ -37,9 +31,7 @@ public sealed class RiverChannelTests(ITestOutputHelper output)
         Assert.True(scan.ChannelWet * 100 >= scan.Channel * 98, $"{scan.ChannelWet} of {scan.Channel} channel columns are water");
     }
 
-    [Theory]
-    [MemberData(nameof(Seeds))]
-    public void Given_ASeed_When_TheBanksOfTheRiversAreRead_Then_NoPoolLiesInOneAndNoDryColumnLiesUnderTheRiversLevel(ulong seed)
+    protected void AssertBanksHaveNoPoolsOrPits(ulong seed)
     {
         var scan = Scans.GetOrAdd(seed, static s => new Lazy<Scan>(() => Scan.Of(s))).Value;
 
@@ -50,9 +42,7 @@ public sealed class RiverChannelTests(ITestOutputHelper output)
         Assert.Equal(0, scan.Pits); // a dry column under the water's level beside a river would be a hole in the bank
     }
 
-    [Theory]
-    [MemberData(nameof(Seeds))]
-    public void Given_TheSourcesOfASeed_When_TheirWaterIsMeasured_Then_EachIsAShallowStreamOfAtMostFourBlocksWhichSitsJustUnderTheGround(ulong seed)
+    protected void AssertSourcesAreShallowStreams(ulong seed)
     {
         var model = new HeightModel(World, seed);
         var climate = new ClimateSampler(World, seed);
@@ -105,9 +95,7 @@ public sealed class RiverChannelTests(ITestOutputHelper output)
         Assert.InRange(median, 0, 3); // the surface of a spring's stream stands at (just under) the ground, not in a ravine
     }
 
-    [Theory]
-    [MemberData(nameof(Seeds))]
-    public void Given_ARiverFollowedFromItsSource_When_ItsWaterIsMeasuredDownstream_Then_TheChannelNeverNarrowsAndTheLevelNeverRises(ulong seed)
+    protected void AssertRiverNeverNarrowsOrRises(ulong seed)
     {
         var model = new HeightModel(World, seed);
         var climate = new ClimateSampler(World, seed);
@@ -251,4 +239,50 @@ public sealed class RiverChannelTests(ITestOutputHelper output)
             return scan;
         }
     }
+}
+
+/// <summary>G04 river-channel tests on seeds 42 and 7.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
+public sealed class RiverChannelTests(ITestOutputHelper output) : RiverChannelTestsBase(output)
+{
+    public static TheoryData<ulong> Seeds => new() { 42UL, 7UL };
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ASeed_When_ColumnsInTheChannelOfARiverAreRead_Then_AtLeast98PercentOfTheOnesItLoweredByMoreThanTwoBlocksAreWater(ulong seed) => AssertChannelColumnsAreWater(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ASeed_When_TheBanksOfTheRiversAreRead_Then_NoPoolLiesInOneAndNoDryColumnLiesUnderTheRiversLevel(ulong seed) => AssertBanksHaveNoPoolsOrPits(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_TheSourcesOfASeed_When_TheirWaterIsMeasured_Then_EachIsAShallowStreamOfAtMostFourBlocksWhichSitsJustUnderTheGround(ulong seed) => AssertSourcesAreShallowStreams(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ARiverFollowedFromItsSource_When_ItsWaterIsMeasuredDownstream_Then_TheChannelNeverNarrowsAndTheLevelNeverRises(ulong seed) => AssertRiverNeverNarrowsOrRises(seed);
+}
+
+/// <summary>G04 river-channel tests on seed 2026 and the owner seed (separate class for xUnit parallelism within the 3 GB heap cap).</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
+public sealed class RiverChannelMoreSeedsTests(ITestOutputHelper output) : RiverChannelTestsBase(output)
+{
+    public static TheoryData<ulong> Seeds => new() { 2026UL, 23141209312903129UL };
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ASeed_When_ColumnsInTheChannelOfARiverAreRead_Then_AtLeast98PercentOfTheOnesItLoweredByMoreThanTwoBlocksAreWater(ulong seed) => AssertChannelColumnsAreWater(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ASeed_When_TheBanksOfTheRiversAreRead_Then_NoPoolLiesInOneAndNoDryColumnLiesUnderTheRiversLevel(ulong seed) => AssertBanksHaveNoPoolsOrPits(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_TheSourcesOfASeed_When_TheirWaterIsMeasured_Then_EachIsAShallowStreamOfAtMostFourBlocksWhichSitsJustUnderTheGround(ulong seed) => AssertSourcesAreShallowStreams(seed);
+
+    [Theory]
+    [MemberData(nameof(Seeds))]
+    public void Given_ARiverFollowedFromItsSource_When_ItsWaterIsMeasuredDownstream_Then_TheChannelNeverNarrowsAndTheLevelNeverRises(ulong seed) => AssertRiverNeverNarrowsOrRises(seed);
 }

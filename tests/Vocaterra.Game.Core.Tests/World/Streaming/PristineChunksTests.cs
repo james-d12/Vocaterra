@@ -9,6 +9,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.World.Streaming;
 
 /// <summary>The guide's facts over a streamed world (B07, B06's finding): a chunk that is not resident is read as the generator made it, without installing it, so a snapshot of thousands of chunks neither stalls on the ones that hold only air or rock nor fills the grid; the rock under the ground is not part of the guide's world, resident or not.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class PristineChunksTests(ITestOutputHelper output)
 {
     [Fact]

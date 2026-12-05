@@ -19,6 +19,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// retold. Every step that teaches the future declares <c>tense: fut</c> (V16): the near future and a present with a time word are credited with the step's note. No order
 /// and no sale: a learner who followed sessions 4 to 8 has no coins, and nothing changes hands.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class TomorrowLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "manana-en-el-pueblo";

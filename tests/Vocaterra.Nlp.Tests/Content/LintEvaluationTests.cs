@@ -12,6 +12,7 @@ namespace Vocaterra.Nlp.Content.Tests;
 /// every prompt is what the analyzer gives afresh, so a cache keyed by the text alone, one that hands a text another grammar's match, or one that lets a name's cleared
 /// readings leak into another prompt fails them.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public class LintEvaluationTests
 {
     private static readonly NormalizationOptions KeepArticles = new(ConvertIndefiniteArticles: false);

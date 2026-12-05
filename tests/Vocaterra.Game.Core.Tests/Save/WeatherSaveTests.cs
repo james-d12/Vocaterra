@@ -9,6 +9,7 @@ using Vocaterra.Game.Core.World;
 namespace Vocaterra.Game.Core.Tests.Save;
 
 /// <summary>The weather in the save (E04, <c>systems.atmosphere.weather</c>): not written while the weather is in its first spell, written and restored in the middle of a transition, the old fixtures still loading with no version change.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class WeatherSaveTests
 {
     private const int Second = DayClock.TicksPerSecond;

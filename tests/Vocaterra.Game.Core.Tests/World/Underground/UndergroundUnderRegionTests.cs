@@ -11,6 +11,7 @@ namespace Vocaterra.Game.Core.Tests.World.Underground;
 /// The underground round and under the valley (B11): below its chunks (under y 0) the composite source serves the procedural underground, with no cave reaching up into the valley's bottom layer
 /// or near its water, and no entrance's passage inside the region or its blend margin, where the land is the region's own or eased to its edge.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class UndergroundUnderRegionTests
 {
     private static readonly UndergroundData Data = TestGame.Data.Underground!;
