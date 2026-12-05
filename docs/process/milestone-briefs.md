@@ -20,11 +20,12 @@ speech prerender and screenshot run through scripts/limited.sh (for example `scr
 commands at once (no `&`, no background builds, no parallel test runs). **Waiting** (the throughput study,
 docs/research/2026-11-17-ai-development-throughput.md): run a long command with the Bash tool's `run_in_background: true`, end your
 turn and wait for its notification; never poll with `sleep`, `until grep ...; do sleep` or `pgrep -f` loops, and never start a run
-with `nohup ... &` (the harness cannot see it end; agents left about 40 orphaned loops on 2026-11-17). While iterating run
-`scripts/test.sh fast` plus the test classes you touch (`scripts/test.sh project <test project>` with a `--filter`); **merge
-<feature branch> into your branch before your one full run**, then run `scripts/test.sh full` (the whole suite without the fuzz suite and
-the timing tests, in Release) once and report only after it has finished; run `scripts/test.sh timing` as well when the milestone
-changes performance or a timing test. Exit 137 means the cap killed it: lower the parallelism, do not work around the cap.
+with `nohup ... &` (the harness cannot see it end; agents left about 40 orphaned loops on 2026-11-17). While iterating run `scripts/test.sh fast` plus the test classes/projects you touch (`scripts/test.sh project <test project>` with a
+`--filter`); you may pass `-p:VocaterraFastBuild=true` on inner-loop builds, then run a clean `-warnaserror` Release build and
+`dotnet format Vocaterra.sln --verify-no-changes` before reporting. **Merge <feature branch> into your branch before reporting**, and run
+`scripts/test.sh fast` plus your touched test classes (and `scripts/test.sh fuzz-core` for core or content changes, `scripts/test.sh timing`
+when changing performance or a timing test) — **do NOT run `scripts/test.sh full`** (the merge gate runs the authoritative suite once on the
+merged tree, eliminating duplicate 10-minute test runs). Exit 137 means the cap killed it: lower the parallelism, do not work around the cap.
 Game runs (pictures, scripted runs, measurements): a Release build; `scripts/limited.sh timeout 900 <command>` (the `timeout` inside, so
 a wait for a slot does not count); `--far-view off` unless the milestone is about the far view (a streamed run's first frame spends
 about 3 minutes building a cold 16 km far view on two workers); one batch script per milestone rather than many small runs.
@@ -43,15 +44,13 @@ brief names the file; do not edit either implementation-plan.md or either decisi
 docs/game/architecture.md (the orchestrator does: give the text for them in your report); engine code only in
 src/Vocaterra.Game (D-game-1); assets CC0 only (D-game-5); no System.Random and no clock in the evaluation path.
 <For a content milestone: the block "What a content milestone adds" below.>
-<For a core milestone: before reporting, run the CLI on a few natural, correct lines at the NPCs' prompts (names, greetings,
-usted/ustedes), not only the brief's lines; and run the fuzz suite once (`scripts/limited.sh dotnet test
-tests/Vocaterra.Nlp.Fuzzing.Tests -c Release -m:2`): the merge gate leaves it to CI, which found M105 flagging correct Spanish only
-after four gates (2026-12-02).>
+<For a core or content milestone: before reporting, run the CLI on a few natural, correct lines at the NPCs' prompts (names, greetings,
+usted/ustedes), not only the brief's lines; and run `scripts/test.sh fuzz-core` (~15–25 s; excludes slow O15 ContentSchemaFuzzTests) so
+fuzz regressions are caught locally before the gate and CI.>
 Deliverables: <numbered list>.
-Gate (from the repository root): scripts/limited.sh dotnet build Vocaterra.sln -warnaserror -m:4 (0 warnings); scripts/test.sh full
-(<current count> passed); scripts/limited.sh dotnet format Vocaterra.sln --verify-no-changes clean; scripts/limited.sh scripts/content.sh
-validate passes; <core: bash scripts/license-scan.sh --offline PASSED>; the demo lines give the stated output. Do not commit bin/, obj/
-or artifacts/.
+Gate (from the repository root): scripts/limited.sh dotnet build Vocaterra.sln -c Release -warnaserror -m:4 (0 warnings); scripts/test.sh fast
++ touched test project(s)/class(es) (+ scripts/test.sh fuzz-core for core/content); scripts/limited.sh dotnet format Vocaterra.sln --verify-no-changes clean;
+<content: scripts/content-loop.sh --grammar --speech clean>; the demo lines give the stated output. Do not commit bin/, obj/, artifacts/ or .claude/briefs/.
 Commit messages end with
 Co-Authored-By: Claude <model> <noreply@anthropic.com>
 Claude-Session: <session url>
@@ -71,11 +70,10 @@ The v12 and v13 briefs are the models.
 - The scripted runs captured before and after.
 - `--skip-to-session n` for the lesson's timing run.
 - **The content loop in one line** (V18): `scripts/content-loop.sh --grammar --speech` after every content edit (run directly, never
-  under `limited.sh`, which it refuses with exit 3), `--record` when the goldens move, and `--tier full` once before the report. It
-  replaces the hand steps (refresh, the LanguageTool cache and its rebuild check, the prerender); since M57 the
-  stream digests run on frozen inputs and do not move with content. Read every grammar finding it prints. The steps are in
-  `content/README.md`, "The edit loop". Keep the Wiktionary notice in `ATTRIBUTION.md`; one bundle since R02, so a content edit also
-  runs the core suite, and a failing core test means the edit broke something the core relies on.
+  under `limited.sh`, which it refuses with exit 3), `--record` when the goldens move (pass `--verify-rebuild` only when verifying full
+  LanguageTool cache parity locally; CI runs it automatically). It runs in Release, matching `scripts/test.sh`, and runs `fast` + the
+  grammar-sensitive fuzz classes. Read every grammar finding it prints. The steps are in `content/README.md`, "The edit loop". Keep the
+  Wiktionary notice in `ATTRIBUTION.md`.
 - **Lean context** (a milestone's cost is its turns times its context; `docs/research/2026-10-31-development-bottlenecks.md`, P1): name
   the sections to read, never "all of it"; never `speech-checklist.md`, `manifest.json` or the whole of `PHRASES.md` (grep the rows);
   heavy output to log files, at most 30 lines printed; `sed -n` ranges under about 150 lines; a one-page report.

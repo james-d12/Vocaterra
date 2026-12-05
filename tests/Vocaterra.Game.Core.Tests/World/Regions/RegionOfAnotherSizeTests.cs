@@ -12,6 +12,7 @@ namespace Vocaterra.Game.Core.Tests.World.Regions;
 /// A region of another size and place, built only in test data (B06), blends and validates with no code change: the shape the data-declared regions of B16 will need. The test region is the front-end tests'
 /// small layout (96 x 64 x 96 blocks, ground at 40) placed at chunk (40, -30), with no exit corridor.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class RegionOfAnotherSizeTests(ITestOutputHelper output)
 {
     private static readonly GameData Data = RegionTestWorld.WithoutCorridors();

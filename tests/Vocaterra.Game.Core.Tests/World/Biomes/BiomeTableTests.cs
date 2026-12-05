@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Mathematics;
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
 using Vocaterra.Game.Core.World.Biomes;
@@ -8,6 +9,7 @@ using Vocaterra.Game.Core.World.Generation.Procedural;
 namespace Vocaterra.Game.Core.Tests.World.Biomes;
 
 /// <summary>The biome table (B01): first match wins, a biome is a row, the border is dithered, and snow and trees follow the temperature at altitude.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class BiomeTableTests
 {
     private static WorldGenData World => BiomeTestData.World;

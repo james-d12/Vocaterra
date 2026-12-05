@@ -11,6 +11,7 @@ using Vocaterra.Game.Core.World;
 namespace Vocaterra.Game.Core.Tests.Voxel;
 
 /// <summary>The valley's edge wall (B07, D-game-34 items 6 and 15): it stops the body while the pass is closed, lifts all the way round when the pass opens, and stays lifted after a load; B06's exit corridor is walkable once it is.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class BodyBarrierTests
 {
     private const int U = VoxelPhysics.UnitsPerBlock;

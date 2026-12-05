@@ -32,8 +32,7 @@ Facts every session needs:
   restore/build/test/format/run, `scripts/content.sh`, prerender, screenshots) runs through `scripts/limited.sh`, which runs at most three at
   once machine-wide, caps each at 10 GB of RAM (6 GB until 2026-11-16), no swap and 10 of 16 cores, and all of them together at 16 GB (8 GB until 2026-11-16, raised by the owner) and 14 cores. Builds use `-m:4`, tests `-m:2`. Details in the orchestrator's
   "Machine resources" section.
-- **Build, test, format (from the root):** `dotnet build Vocaterra.sln -c Release -warnaserror`, `scripts/test.sh full` (Release, no fuzz
-  suite or timing tests; `scripts/test.sh timing` for the timing tests, `scripts/test.sh ci` for everything; B29a),
+- **Build, test, format (from the root):** `dotnet build Vocaterra.sln -c Release -warnaserror` (inner-loop dev builds may pass `-p:VocaterraFastBuild=true`; the gate and CI keep code-style analyzers on), `scripts/test.sh fast` (under ~30 s), `scripts/test.sh full` (Release, excludes timing, fuzz and offline benchmarks), `scripts/test.sh timing` (CPU budgets), `scripts/test.sh fuzz-core` (~15–25 s fast NLP fuzz excluding O15), `scripts/test.sh benchmark` (offline Vosk/Kokoro ASR measurement corpus), `scripts/test.sh ci` (everything except offline benchmarks),
   `dotnet format Vocaterra.sln --verify-no-changes`. `Vocaterra.Nlp.slnf` builds the core alone (its pack and licence scan use it).
   No pack step, no local feed: `nuget.config` lists nuget.org only.
 - **Models:** model-gated tests and the game's speech read `VOCATERRA_MODELS_DIR` (the shared folder `~/.local/share/vocaterra/models`,
@@ -48,16 +47,9 @@ Facts every session needs:
   `dotnet run --project tools/Vocaterra.Nlp.Cli -- eval --transcript "yo quiere dos espada" --prompt villager-open --content content/game-v1`.
 - **Never push to `main` or merge into it** (owner, 2026-10-23). Work lands on a feature branch and is pushed there; the owner merges
   feature branches into `main` by pull request.
-- **Merge gate:** `GATE_TARGET=<feature branch> scripts/merge-gate.sh "<label>:<branch>"`, run from that feature branch's checkout (it
-  refuses `main`); logs land in `.claude/gate-logs/`. Since B29a it runs as one
-  limited.sh command (one slot): a Release build with warnings as errors, the suite without the fuzz suite and the timing tests, then the
-  timing tests alone, format, the content gate, the grammar replay and the licence scans; a failed test is re-run alone and labelled FLAKY
-  (the gate passes and lists it in `.claude/gate-logs/flaky-<stamp>.txt`) or FAILED; it prints each assembly's time against the last
-  gate's. The fuzz suite runs in CI (D-game-34 item 58); never weaken an oracle to make it pass.
-- **CI is `.github/workflows/ci.yml`:** jobs `build-and-test` (build and test in Release, everything including the fuzz suite and the timing
-  tests, with `CI=true` multiplying the CPU budgets by 4; offline grammar replay) and `languagetool` (live grammar check),
-  run in parallel on pushes to `main`, pull requests and manual runs. The token has the workflow scope (2026-10-31), so workflow edits land
-  on a feature branch like any other change.
+- **Merge gate:** `GATE_TARGET=<feature branch> scripts/merge-gate.sh [--scope auto|full|nlp|game|world|docs] [--full|--pr] "<label>:<branch>" [...]`, run from that feature branch's checkout (it refuses `main`); logs land in `.claude/gate-logs/`. It holds one `limited.sh` slot for the whole run, skips `dotnet restore` and `license-scan.sh` when project/package files did not change, runs `ContentBuilder gate-check` in one Release process (validate, strict A2 lint, CEFR checks and offline grammar replay in one lexicon load), auto-scopes intermediate feature merges (`--scope auto`), and runs full + timing + fuzz + licence scans once before a PR with `--pr`. Multiple ready branches can be batched in one gate call. A failed test is re-run alone and labelled FLAKY or FAILED. Subagents do NOT run `scripts/test.sh full` before handoff — they iterate on `scripts/test.sh fast` + touched test projects/classes (plus `scripts/test.sh fuzz-core` for core/content changes), and the gate runs once on the merged tree.
+- **Worktree pool:** use `scripts/worktree-pool.sh acquire <branch> <base>` and `release <slot>` to reuse persistent worktrees with warm Release `bin/`/`obj/` caches (3–6 s incremental builds instead of 45–60 s cold builds).
+- **CI is `.github/workflows/ci.yml`:** parallel matrix jobs (`build-and-content`, `test-nlp-and-fuzz`, `test-game-core-world`, `test-game-core-app`, `test-game-and-tools`, and `languagetool`) on pushes to `main`, pull requests and manual runs, with `CI=true` multiplying CPU budgets by 4. The token has the workflow scope (2026-10-31), so workflow edits land on a feature branch like any other change.
 - **Engine (D-game-1):** MonoGame for the prototype; engine code lives only in `src/Vocaterra.Game`, never in `Vocaterra.Host` or
   `Vocaterra.Game.Core` (which references no package; its `ArchitectureRulesTests` gate it). Core holds the game's logic, Game the drawing,
   the devices, the layers and the host (`docs/process/code-guidelines.md`, `docs/game/architecture.md`). Assets are CC0 only (D-game-5).

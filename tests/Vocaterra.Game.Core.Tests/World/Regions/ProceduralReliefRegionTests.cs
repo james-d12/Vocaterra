@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Mathematics;
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
 using Vocaterra.Game.Core.World.Layout;
@@ -11,6 +12,7 @@ namespace Vocaterra.Game.Core.Tests.World.Regions;
 /// A region on procedural ground (B15): the sample town, built from a layout in test data and placed by a test away from the valley, stands on the world's own land, is the same town wherever it is placed,
 /// meets the land round it with no step beyond the bound, and goes through the catalog, the blend and the composite source as the valley does.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class ProceduralReliefRegionTests(ITestOutputHelper output)
 {
     private static ProceduralReliefRegion Town => SampleTown.Town();

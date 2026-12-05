@@ -65,7 +65,7 @@ internal static class GrammarCommand
         try
         {
             // Hashes are not verified, so the check runs while content is being edited; run validate before shipping.
-            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false });
+            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false, LexiconCache = Program.SharedLexicons });
         }
         catch (ContentValidationException ex)
         {
@@ -94,6 +94,51 @@ internal static class GrammarCommand
 
             var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath));
             return Report(findings, format, arguments.Flag("--strict"), output);
+        }
+        catch (GrammarInputException ex)
+        {
+            error.WriteLine(ex.Message);
+            return Program.ExitInvalid;
+        }
+    }
+
+    /// <summary>Runs the offline strings-only grammar replay against an already-loaded bundle (used by <c>gate-check</c> to avoid loading the lexicon twice).</summary>
+    public static int RunOfflineOnBundle(
+        ContentBundle bundle,
+        string dir,
+        string stringsPath,
+        string? cacheOption,
+        string? waiversOption,
+        string level,
+        bool strict,
+        TextWriter output,
+        TextWriter error)
+    {
+        if (level is not ("picky" or "default"))
+        {
+            throw new UsageException("grammar takes --level picky or --level default.");
+        }
+
+        var fullDir = Path.GetFullPath(dir);
+        var folder = Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar");
+        var name = Path.GetFileName(fullDir);
+        var cachePath = cacheOption ?? Path.Combine(folder, name + "-cache.json");
+        var waiversPath = waiversOption ?? Path.Combine(folder, name + "-waivers.json");
+        var settings = LanguageToolClient.SettingsFor(level);
+
+        try
+        {
+            if (!File.Exists(stringsPath))
+            {
+                throw new GrammarInputException($"strings file not found: {stringsPath}");
+            }
+
+            var items = new List<GrammarItem>(GrammarStrings.FromJsonl(stringsPath, bundle.TemplateEngine));
+            var waivers = GrammarWaivers.Load(waiversPath, mustExist: waiversOption is not null);
+            var cache = GrammarCache.Load(cachePath);
+            var results = ReplayCache(items, cache, settings);
+            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath));
+            return Report(findings, "text", strict, output);
         }
         catch (GrammarInputException ex)
         {

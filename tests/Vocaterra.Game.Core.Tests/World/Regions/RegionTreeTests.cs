@@ -6,6 +6,7 @@ using Vocaterra.Game.Core.World.Regions;
 namespace Vocaterra.Game.Core.Tests.World.Regions;
 
 /// <summary>The trees at the valley's border (B06): none inside the region's chunks, none within the clearance of the border so no crown crosses it, and thinning across the margin.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class RegionTreeTests(Xunit.Abstractions.ITestOutputHelper output)
 {
     private static readonly int Clearance = TestGame.Data.WorldGen.Blend.TreeClearance;

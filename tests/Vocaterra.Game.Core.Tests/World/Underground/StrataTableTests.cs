@@ -8,6 +8,7 @@ namespace Vocaterra.Game.Core.Tests.World.Underground;
 /// The rock layers (B11, B11b): stone above the dither, slate below it, a ragged change between, pockets of gravel, sand, dirt, granite and limestone in the stone and of granite and basalt in the slate, and a
 /// chunk's rocks equal the block-by-block ones.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class StrataTableTests
 {
     private static StrataTable Table(ulong seed = 42) => new(TestGame.Data.Underground!.Strata, seed);

@@ -16,6 +16,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// the river (Luz compró pescado): the preterite in the persons the series still lacked (él and ella, nosotros, ellos) on verbs met before, and <c>tener que</c> with an
 /// infinitive (the new intent <c>state_obligation</c>). No order and no sale: a learner who followed sessions 4 to 7 has no coins, and nothing changes hands.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class YesterdayLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "ayer-en-el-pueblo";

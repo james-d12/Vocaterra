@@ -12,6 +12,7 @@ namespace Vocaterra.Game.Tests.Startup;
 /// B14: the biome tour (r51-biome-tour in scripts/scripted-runs.sh, docs/game/scripted-runs.md) parses with the launch options, has a stop in every biome of <c>game/biomes.json</c> (a new row is a new stop or
 /// this fails), and each stop named for a biome stands in that biome of seed 42's world.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class BiomeTourTests
 {
     private const string Name = "r51-biome-tour";

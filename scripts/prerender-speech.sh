@@ -29,20 +29,31 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 export VOCATERRA_MODELS_DIR="${VOCATERRA_MODELS_DIR:-$HOME/.local/share/vocaterra/models}"
 
+CONFIG="${VOCATERRA_CONFIG:-Release}"
 BUNDLE="content/game-v1"
 TOOL="$ROOT/tools/Vocaterra.SpeechRender"
+TOOL_DLL="$TOOL/bin/$CONFIG/net10.0/Vocaterra.SpeechRender.dll"
+
+run_tool() {
+  if [ "${VOCATERRA_CONTENT_BUILD:-0}" != "1" ] && [ -f "$TOOL_DLL" ]; then
+    dotnet "$TOOL_DLL" --bundle "$BUNDLE" "$@"
+  else
+    dotnet run --project "$TOOL" -c "$CONFIG" -- --bundle "$BUNDLE" "$@"
+  fi
+}
 
 # A check writes nothing, so the bundle is not re-hashed.
 for arg in "$@"; do
   if [ "$arg" = "--check" ]; then
-    exec dotnet run --project "$TOOL" -- --bundle "$BUNDLE" "$@"
+    run_tool "$@"
+    exit $?
   fi
 done
 
 # 1. The renderer loads the bundle and checks its hashes, so the manifest must match the files on disk first.
 scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
 # 2. Render (the speech folder is written, the index and the checklist are rewritten, provenance gets the speech items).
-dotnet run --project "$TOOL" -- --bundle "$BUNDLE" "$@"
+run_tool "$@"
 # 3. Hash the bundle with the new files, then validate it.
 scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
 scripts/content.sh validate "$BUNDLE"

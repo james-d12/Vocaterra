@@ -11,6 +11,7 @@ namespace Vocaterra.Game.Tests.Startup;
 /// B03b: the biome tours of seeds 7 and 2026 (r52 and r53 in scripts/scripted-runs.sh, docs/game/scripted-runs.md) have the shape of seed 42's (<see cref="BiomeTourTests"/>): they parse, have a stop in every biome of
 /// <c>game/biomes.json</c>, each stop stands in (or beside, for water) its biome of that seed's world and outside the valley's footprint, every teleport finds ground and the torch goes in an open cell with ground under it.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class BiomeTourSeedsTests
 {
     public static TheoryData<string, ulong> Tours => new() { { "r52-biome-tour-seed7", 7UL }, { "r53-biome-tour-seed2026", 2026UL } };

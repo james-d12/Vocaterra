@@ -12,7 +12,9 @@ set -uo pipefail
 OUT="$1"; shift
 ONLY=("$@")
 REPO="$(pwd)"
-BIN="${GAME_BIN:-$REPO/src/Vocaterra.Game/bin/Debug/net10.0/Vocaterra.Game}"
+CONFIG="${VOCATERRA_CONFIG:-Release}"
+BIN="${GAME_BIN:-$REPO/src/Vocaterra.Game/bin/$CONFIG/net10.0/Vocaterra.Game}"
+RUN_TIMEOUT="${VOCATERRA_RUN_TIMEOUT:-600}"
 W="${VOCATERRA_RUNS_WORK:-${TMPDIR:-/tmp}/vocaterra-runs-work}"
 export DISPLAY="${DISPLAY:-:0}"
 export VOCATERRA_MODELS_DIR="$HOME/.local/share/vocaterra/models"
@@ -29,7 +31,7 @@ run() {
   local started=$SECONDS
   local dev=(--dev) # U01: the runs read the debug overlay and the dialogue's developer note, which ordinary play now starts without; a playtest stays clean
   [ "$name" = "r10-playtest" ] && dev=()
-  scripts/limited.sh "$BIN" --session-dir "$W/session" --needs off "${dev[@]}" "$@" > "$W/stdout.txt" 2>&1
+  scripts/limited.sh timeout "$RUN_TIMEOUT" "$BIN" --session-dir "$W/session" --needs off "${dev[@]}" "$@" > "$W/stdout.txt" 2>&1
   local code=$?
   echo "$code" > "$W/exit.txt"
   rm -rf "${OUT:?}/$name"; cp -r "$W" "$OUT/$name"
