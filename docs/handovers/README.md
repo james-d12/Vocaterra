@@ -31,7 +31,7 @@ several of them were moved out of the orchestrator, the game plan and a research
 
 | Handover | Workstream | What it waits for |
 | --- | --- | --- |
-| [2026-12-04-1221-content-layers](2026-12-04-1221-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | CLm1 (renumber, merge main), then M113 and a draft PR; the content rewrites wait for Z10 in `main` |
+| [2026-12-04-1221-content-layers](2026-12-04-1221-content-layers.md) | Content in layers (the CL series, D-game-41) on `feature/content-layers` | Paused by the owner (2026-12-04): CLm2 (second renumber and merge of main) committed locally, not gated |
 | [2026-12-02-2248-lessons](2026-12-02-2248-lessons.md) | Lessons that build on each other (the Z series, D-game-38) on `feature/lessons` | Lessons 4 and 5 and the CI fixes merged to `main` (PR #89); Z09 (lesson 6) stopped mid-work, resume it |
 | [2026-11-27-2103-building](2026-11-27-2103-building.md) | Building, the oak set (the K series, D-game-36) on `feature/building` | K01 to K15 done; PR #82 ready for review |
 | [2026-11-30-2258-craft-anything](2026-11-30-2258-craft-anything.md) | Craft anything (J01, D-game-40) on `feature/craft-anything` | J01's agent, then the gate and a pull request |
