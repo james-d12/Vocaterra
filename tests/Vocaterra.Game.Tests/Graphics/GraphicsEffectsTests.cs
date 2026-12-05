@@ -83,14 +83,14 @@ public sealed class GraphicsEffectsTests
     public void Given_ARowChanged_When_TheGameApplyesIt_Then_TheDrawerHandsTheEffectsToTheRendererAndTheFarViewsColours()
     {
         // The wiring is in two places and says so in source: the game applies a changed row (and a level's set) to the drawer, the drawer to the renderer and the far view's host.
-        var game = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "VoxelGame.cs"));
+        var game = string.Join('\n', Directory.EnumerateFiles(Repo.Path("src", "Vocaterra.Game"), "VoxelGame*.cs").Order(StringComparer.Ordinal).Select(File.ReadAllText));
         Assert.Contains("case SettingId.SunFollowsHour or SettingId.ClimateColours or SettingId.WaterShader or SettingId.HeightFog or SettingId.FarLight:", game, StringComparison.Ordinal);
         Assert.Contains("_drawer.ApplyEffects(GraphicsEffects.Of(_settings));", game, StringComparison.Ordinal);
         Assert.Contains("GraphicsEffects.Of(_drawer.Preset).WriteTo(_settings);", game, StringComparison.Ordinal);
         var drawer = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "SceneDrawer.cs"));
         Assert.Contains("_renderer?.SetEffects(effects);", drawer, StringComparison.Ordinal);
         Assert.Contains("_streaming?.SetClimateColours(effects.ClimateColours, VoxelRenderer.ReleaseFarTile);", drawer, StringComparison.Ordinal);
-        var renderer = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "World", "VoxelRenderer.cs"));
+        var renderer = string.Join('\n', Directory.EnumerateFiles(Repo.Path("src", "Vocaterra.Game", "Graphics", "World"), "VoxelRenderer*.cs").Order(StringComparer.Ordinal).Select(File.ReadAllText));
         Assert.Contains("_effects.WaterShader", renderer, StringComparison.Ordinal); // the uniform, and for the effects the baked tint
         Assert.Contains("_effects.HeightFog", renderer, StringComparison.Ordinal);
         Assert.Contains("_effects.FarLight", renderer, StringComparison.Ordinal);

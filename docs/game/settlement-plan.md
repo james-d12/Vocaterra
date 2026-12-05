@@ -188,7 +188,7 @@ During implementation, extend existing focused coverage rather than treating a s
 - **World and presentation:** several seeds, all service/lesson routes, bed and doorway access, safe spawn/wake points, bread-station
   interactions, keyboard-only placement and supported screen/text sizes. Extend scene/village/navigation tests and scripted runs.
 - **Performance:** compare generation plus initial digest, peak memory, frame/mesh timings, water updates, save/load and first
-  autosave against phase 0. The existing [SceneBuildTimeTests](../../tests/Vocaterra.Game.Core.Tests/World/Generation/SceneBuildTimeTests.cs)
+  autosave against phase 0. The existing [SceneBuildTimeTests](../../tests/Vocaterra.World.Tests/World/Generation/SceneBuildTimeTests.cs)
   has a three-second build-plus-digest budget; preserve it or explicitly review a measured replacement before expanding the map.
 
 Use `scripts/test.sh project <affected-project>` while iterating, the required full milestone gates before delivery, and
