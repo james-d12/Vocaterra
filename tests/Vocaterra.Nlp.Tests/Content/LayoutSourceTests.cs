@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>The directory source and the layout source (CL10, M112, ADR 0013): what each presents, and each refusal of a layout, with the file named.</summary>
+/// <summary>The directory source and the layout source (CL10, M123, ADR 0013): what each presents, and each refusal of a layout, with the file named.</summary>
 public sealed class LayoutSourceTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "vocaterra-layout-tests-" + Guid.NewGuid().ToString("N"));

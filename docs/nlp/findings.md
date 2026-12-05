@@ -1586,7 +1586,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
   of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
   word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
-- **M109, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
+- **M120, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
   goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
   `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`
   (always the agent's id, not settable), `anyState` (`start`, `end`, `except`), an action written as a bare pool id, and `variantPools`
@@ -1601,7 +1601,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
   `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
   tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
-- **M110, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+- **M121, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
   unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
   `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
   `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
@@ -1617,7 +1617,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
   name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
   optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
-- **M112, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
+- **M123, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
   the manifest, the physical name of a file) with `DirectorySource` (today's behaviour exactly) and `LayoutSource` (`layout.json`: file,
   folder and `{name}` pattern mappings, `optional` ones). `ContentLoader.Load`, `ContentManifest.Compute` and `SpanishContent.Load` take a
   source, the string overloads meaning a directory; ContentBuilder's `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout`.
@@ -1632,14 +1632,26 @@ this file. What is still open is collected in [open-items](../open-items.md).
   link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
   fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
   in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.
-- **M111, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
+- **M122, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
   when present and otherwise uses an empty effect table; a present file is validated as before. game-v1's empty file and its provenance
   item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
   tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge
   `97b999ed`): 15,842 passed.
-- **M113, `grammar --layout` (2026-12-04; the game's CL21, D-game-41).** `grammar <dir> --layout <file>` opens a `LayoutSource` and
+- **M124, `grammar --layout` (2026-12-04; the game's CL21, D-game-41).** `grammar <dir> --layout <file>` opens a `LayoutSource` and
   loads through it, as `validate` and `hash` do; without `--layout` the old path runs. The cache and waivers stay in `<parent of
   dir>/grammar/`, so a layout over the same content finds the same files. Findings keep the virtual order and name a layered file as
   `physical (as virtual)` (ADR 0013). On `content/game-v1` with and without a layout that maps it whole, the offline reports are byte
   for byte the same. Three new `GrammarTests`. `AgentShorthand`'s class summary now says when a `with` may give `npc` (only for a module
   that uses `{npc}` or nests includes) and that an unused `with` key is refused. Gated (merge `dcd371a0`): 16,833 passed; timing 24.
+- **M109, fuzz seed `61TTfeS9PpZ1` (CI on PR #90, 2026-12-04).** The postverbal ConjPerson mutation (estar or an experiencer verb after a
+  dative pronoun) built «gustamos» from the preterite «gustó»; that form is also the present 1pl, so no single correction exists, and the
+  analyzer rightly answers `gusta` without a time word and `gustó` after «ayer». Fix in the generator: its form guard rejects any form with
+  a reading of another tense, as the main ConjPerson path and `PreverbalSubject` already did; oracle O4 unchanged; regression test
+  `NarrowedMutationGuardTests.M109_…`. Gated (`f264ee2e`): 16,442 passed, no flaky.
+- **M110, fuzz seed `3imj5mpVHiN4` (CI on PR #90, 2026-12-04).** The content fuzz's `KnownTolerances` list lacked two optional fields
+  the loader accepts without them: an agent transition's `on/negated` (M106) and an intent's `inherentNegation` (M103). Both added as
+  Optional; a sweep removing every schema path of the loader-owned bundle files once (3,267 candidates) found no other undocumented
+  removal; oracle O15 unchanged; regression theory `ContentSchemaFuzzTests.OptionalFieldRemovals`. Open: the seeded run at ten times its
+  iterations once hit an OutOfMemoryException in the loader's `File.ReadAllBytes`; the same mutation alone rejects correctly 20 of 20
+  times and the repeated run passed, so it is the long four-thread run's memory (182 MB of speech bytes per verified load), not a loader
+  defect. Gated (`5e7fdc2c`): 16,442 passed, no flaky.

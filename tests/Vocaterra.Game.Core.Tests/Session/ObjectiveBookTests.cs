@@ -23,17 +23,17 @@ public sealed class ObjectiveBookTests
     [Fact]
     public void TheShippedSessionIsTheOneTheCodeHeld()
     {
-        // The three the code held, and since village-plan V10 the fisher's order of session 4: three fruits brought to him at the bridge; since V11 the baker's of
-        // session 5: five wood for her oven; since V12 the smith's of session 6: two wood and two coins for the axe.
+        // The three the code held, and since village-plan V10 the fisher's order of session 3 (Z10): three fruits brought to him at the bridge; since V11 the baker's of
+        // session 4: five wood for her oven; since V12 the smith's of session 5: two wood and two coins for the axe.
         Assert.Equal(["meet-guide", "camp", "inn-room", "fruit-for-mar", "oven-wood", "axe-handle", "water-for-plants", "my-land"], Book.Objectives.Select(static o => o.Id)); // Y11: «Mi terreno», last, shown from session 2
         var order = Book.Find("fruit-for-mar")!;
-        Assert.Equal(("fisher", (int?)4), (order.DeliverTo, order.Session));
+        Assert.Equal(("fisher", (int?)3), (order.DeliverTo, order.Session));
         Assert.Equal((ItemId.Berry, 3), (Assert.Single(order.Goods).Item, Assert.Single(order.Goods).Count));
         var oven = Book.Find("oven-wood")!;
-        Assert.Equal(("baker", (int?)5), (oven.DeliverTo, oven.Session));
+        Assert.Equal(("baker", (int?)4), (oven.DeliverTo, oven.Session));
         Assert.Equal((ItemId.Wood, 5), (Assert.Single(oven.Goods).Item, Assert.Single(oven.Goods).Count));
         var axe = Book.Find("axe-handle")!;
-        Assert.Equal(("smith", (int?)6), (axe.DeliverTo, axe.Session));
+        Assert.Equal(("smith", (int?)5), (axe.DeliverTo, axe.Session));
         Assert.Equal([(ItemId.Wood, 2), (ItemId.Coin, 2)], axe.Goods.Select(static g => (g.Item, g.Count)));
         var land = Book.Find("my-land")!;
         Assert.Equal(("Mi terreno", (int?)2, false), (land.Title, land.Session, land.EndsSession)); // Y11: it never ends a session, so it never holds sleep back

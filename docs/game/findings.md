@@ -3571,7 +3571,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   The agent's full run failed one rule test (`ArchitectureRulesTests`' Environment allow-list named the old file), fixed and re-run alone.
   Before and after identical: `prerender-speech.sh --check` (1,758 unchanged) and two host demos byte for byte; no file under `content/`.
   Gated (merge `8baac6ec`): 15,318 passed, 9 skipped; timing 24; no flaky.
-- **CL02 (core M109), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
+- **CL02 (core M120), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
   rules read the loaded `AgentDefinition` (no raw agent JSON in the game), so they see the expanded agents. The first gate was killed at the
   shared 16 GB memory cap (exit 143) while another session's full test run was going; it was re-run once that run ended, as the
   machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
@@ -3587,17 +3587,17 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   expected outputs (`tests/Vocaterra.Authoring.Tests/Expected/`, re-recorded with `VOCATERRA_RECORD_GOLDEN=1`) move with CL07, CL09 and
   CL12. The gate's licence scan does not cover the new projects (no packages beyond the test ones). Gated (merge `8a9283a2`): 15,404
   passed, 9 skipped; timing 24; no flaky.
-- **CL03 (core M110), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
+- **CL03 (core M121), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
   dialogue, prompt or answer-set files directly and will break when CL08 shortens or splits them (`FontTests` lines 70 and 81,
   `FourthNpcTests` 132 to 137, `WeatherAnswerBundleTests` 92, `GrammarStringsExtractorTests` 156); its brief must name them. Gated (merge
   `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
   `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
   machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
-- **CL06, housekeeping, with core M111 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
+- **CL06, housekeeping, with core M122 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
   ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
   `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
   nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
-  or over 160 characters fails, naming the file and path. M111: the core reads `effects/effects.json` through the source when present,
+  or over 160 characters fails, naming the file and path. M122: the core reads `effects/effects.json` through the source when present,
   else an empty table; the file and its provenance item are deleted; no fuzz tolerance was needed. One key style: `generatedBy` in the
   game's 14 files and schemas; camelCase keys in `content/speech-index.json` (SpeechRender, `GrammarStringsExtractor`); the core's lexicon
   `generated_by` and `provenance.json` left as they are. The content hash is now `9ad3d227…` (was `b1cbcda4…`); the goldens did not
@@ -3620,7 +3620,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
   (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
   (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
-- **CL10 (core M112), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
+- **CL10 (core M123), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
   seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
   overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
   `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.
@@ -3644,7 +3644,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   classes the milestone did not touch, above all `OpenFallbackMeasurementTests` (231 s to 373 s) and `ProceduralCurrentsTests`, and each
   time while another full suite shared the machine (load 10 to 17). The gate compares against the previous gate whatever the load; read the
   warning with the load beside it.
-- **CLm1, the series renumbered and `main` merged in (2026-12-04, D-game-41).** The series' core milestones are M109 to M112 now
+- **CLm1, the series renumbered and `main` merged in (2026-12-04, D-game-41).** The series' core milestones are M109 to M112 now (M120 to M123 since the second renumber, CLm2)
   (were M105 to M108, which `main` gave the Z series): 41 files, every hit a CL one; commits before 2026-12-04 keep the old numbers.
   Then `origin/main` at `46570ab2` (PRs #87 to #89: Z01 to Z08 with core M102 to M108, G01 to G04) merged, 13 files in conflict. What
   the text merge missed: `AgentShorthand.Convert` dropped main's new `negated` condition (fixed); the agent and behaviour schemas lacked
@@ -3656,11 +3656,35 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `371b74fd`): 16,830 passed, 9 skipped; timing 24; no flaky; the suite took 1,024 s against 932 s (more tests, no warning).
 - **CLm1b, CI's fuzz suite after CLm1 (2026-12-04).** PR #91's first CI run (47340229366) failed 2 of 145 fuzz tests
   (`PipelineFuzzTests`, seeds `66FnNCjuBkt5` and `fI9t_HQUAFt5`): the fuzz bundle did not load ("state 'idle' uses undefined variant
-  pool 'fuzz_plain'" in every agent). A CL03 regression, not the merge's: since M110 an action's `variantPoolId` defaults to its
+  pool 'fuzz_plain'" in every agent). A CL03 regression, not the merge's: since M121 an action's `variantPoolId` defaults to its
   `dialogueIntent` when the dialogue has a pool of that name, and the harness's `{"dialogueIntent":"fuzz_plain"}`, meant to have no
   pool, got one the agent does not list. The loader behaves as documented; the harness now writes `"variantPoolId": null`. The gates
   never run the fuzz suite (D-game-34 item 58), so CL03's gate could not see it; this is the first CI run of the series. Gated (merge
   `392543d5`): 16,830 passed; timing 24; fuzz suite 145/145 in the agent's run; the test-time warning (16 percent) came from CL21's
   suite sharing the machine.
-- **CL21 (core M113), `grammar --layout` (2026-12-04).** Closes CL11's finding that `grammar` took no layout. The core's finding is in
+- **CL21 (core M124), `grammar --layout` (2026-12-04).** Closes CL11's finding that `grammar` took no layout. The core's finding is in
   `docs/nlp/findings.md`. Gated (merge `dcd371a0`): 16,833 passed; timing 24; no flaky.
+- **Z09, lesson 6 «Números y pan» (2026-12-04).** Resumed from its 2026-12-02 WIP; the resumed branch had 3 failing fast tests (missing
+  intent examples, the v14 save fixture's phrase records, a count), fixed by the agent. Gated (merge `4d8c3dc8`): 16,351 passed, 9
+  skipped; timing 24; no flaky; without models 16,300 passed. CLI: 39 said phrases and variants correct at their prompts, no core gap.
+  Found: the `poder buscar` grammar's `[ART]?` made «puedo buscar el río» read as `state_action` (removed; aliases «puedo buscar la madera»
+  dropped). Open (small): at `b4-two` with fewer than four coins Luz answers «Necesitas más monedas.» (the shop's `baker_cant_pay`) before
+  `b5-coins` asks «¿Tienes cuatro monedas?», which says the answer before the question; Luz's bake offer shows before the class's first
+  line (older).
+- **Z10, lesson 7 «Gente del pueblo», lesson 6's `b4-two`, the bake offer, sessions 3 to 5 (2026-12-04).** Gated (merge `ff6154d9`):
+  16,415 passed, 9 skipped; timing 24; no flaky. Causes found: at an `answer` step whose prompt is the NPC's own, `request_item` raised a
+  Sell whose miss answer played (fixed by the opt-in `holdShop`); `BakeOfferOf` in `OpenNow` made the bake offer before the class offer.
+  The first build widened the bundle's `request_item` grammar with `(domingo)?` so «Domingo quiere madera» read in free talk; the
+  orchestrator had it reverted before the gate, since it read the line as the player asking the villager for wood and made «Domingo quiero
+  pan» an order while «Luz quiero pan» stays unknown. **Core gap (open):** a named third-person subject at an open prompt («Domingo quiere
+  madera» at `villager-open`) reads `unknown`; pinned in `TaughtInFreeTalkTests.CoreGaps`. Also open: the core does not flag a named
+  subject with a 2sg verb («Domingo quieres madera»; the lesson's person rule does); «es herrero» without the article reads `unknown` (the
+  step hints); the Lessons page still says to meet León first for `como-es` (Z11); stale session text in `como-es` and
+  `ayer-en-el-pueblo` (Z14).
+- **Z10b, the review of PR #90 (2026-12-04).** The owner's review found four faults in Z09 and Z10, all confirmed and fixed (merge
+  `565e0ef7`: 16,442 passed, timing 24, no flaky): `holdShop` silenced the shop's miss answer but still made the sale (a learner with two
+  coins bought a loaf at `b4-two` and lost the axe's coins); four of lesson 7's build steps printed the answer in the English cue (now
+  caught for every lesson by a test); the bake offer was made, and the day's offer spent, on a replay of lesson 6; checks graded
+  «Tengo cuatro monedas» right for «No tengo cuatro monedas» and «voy a» for «puedo» (negation and `lemma` now graded). Found on the way:
+  lesson 5's and 6's tests had run a session late, which hid that lesson 6's review `b1-how` is not due when the class is taken on time
+  (the owner, 2026-12-04: give it a phrase that is due). Open: person and tense in checks.

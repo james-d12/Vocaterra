@@ -9,7 +9,7 @@ using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Nlp.Content;
 
-// The catalogs that may be spread over several files, and the defaults and includes inside them (CL03, M110).
+// The catalogs that may be spread over several files, and the defaults and includes inside them (CL03, M121).
 //
 // Order. The files of a kind are read in ordinal path order, and the entries of a file in file order. Nothing the catalogs hold depends on it: the intents,
 // the prompts, the answer sets and the dialogue pools are keyed by id and enumerate in ordinal id order (an intent's own grammars and rules keep the order

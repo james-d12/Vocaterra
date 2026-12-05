@@ -100,7 +100,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
     }
 
-    // M109: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
+    // M120: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
     // below it are not on the tolerance list, and these are checked on their own.
     [Theory]
     [InlineData("baker")]
@@ -134,6 +134,35 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             {
                 DeleteQuietly(directory);
             }
+        }
+    }
+
+    // M110: the optional fields the content fuzz removed in CI (agents' transition `negated` from M106, an intent's `inherentNegation` from M103). The loader
+    // accepts the removal by design, and the tolerance list documents the field; the oracle still rejects the removal of every required field.
+    public static TheoryData<ContentMutation> OptionalFieldRemovals()
+    {
+        return new TheoryData<ContentMutation>
+        {
+            new(ContentMutationKind.RemoveProperty, "agents/fisher.json", ["states", "1", "transitions", "21", "on", "negated"], ""),
+            new(ContentMutationKind.RemoveProperty, "agents/farmer.json", ["states", "0", "transitions", "28", "on", "negated"], ""),
+            new(ContentMutationKind.RemoveProperty, "intents/intents.json", ["intents", "8", "inherentNegation"], ""),
+        };
+    }
+
+    [Theory]
+    [MemberData(nameof(OptionalFieldRemovals))]
+    public void AnOptionalField_IsAcceptedWhenRemoved_AndDocumentedInKnownTolerances(ContentMutation mutation)
+    {
+        Assert.NotNull(KnownTolerances.AcceptedContentField(mutation.File, mutation.Path));
+        var directory = ContentMutationGen.Shared.Materialize(mutation);
+        try
+        {
+            var bundle = ContentLoader.Load(directory, LoadOptions);
+            Assert.NotNull(bundle);
+        }
+        finally
+        {
+            DeleteQuietly(directory);
         }
     }
 

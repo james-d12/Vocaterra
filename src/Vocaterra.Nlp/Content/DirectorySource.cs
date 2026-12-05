@@ -1,7 +1,7 @@
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// A bundle that is one folder on disk (the layout every bundle had before M112): the virtual paths are the file paths below the folder, except the
+/// A bundle that is one folder on disk (the layout every bundle had before M123): the virtual paths are the file paths below the folder, except the
 /// manifest and any file that has a dot-segment.
 /// </summary>
 public sealed class DirectorySource : IBundleSource

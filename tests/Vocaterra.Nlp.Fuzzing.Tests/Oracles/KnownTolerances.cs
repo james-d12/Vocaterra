@@ -153,7 +153,7 @@ public static class KnownTolerances
         ("answer-sets/", "answers/*/dialects", ContentFieldReason.Optional),
         ("answer-sets/", "answers/*/dialects/*", ContentFieldReason.Optional),
 
-        // CL03 (M110): a pool may leave out its poolId (it is the pool's key) and a line its lineId (it is <poolId>.<n>), so neither is required of the file. A
+        // CL03 (M121): a pool may leave out its poolId (it is the pool's key) and a line its lineId (it is <poolId>.<n>), so neither is required of the file. A
         // line id the default would repeat is still refused: the catalog checks the ids after the defaults.
         ("dialogue/dialogue.json", "pools/*/poolId", ContentFieldReason.Optional),
         ("dialogue/dialogue.json", "pools/*/variants/*/lineId", ContentFieldReason.Optional),
@@ -177,6 +177,9 @@ public static class KnownTolerances
         ("intents/intents.json", "intents/*/keywordRules/*/requiresSlots", ContentFieldReason.Optional),
         ("intents/intents.json", "intents/*/keywordRules/*/slotFromNumber", ContentFieldReason.Optional),
 
+        // M103 (Z01b): an intent that carries its own negation (dont_know) says so with `inherentNegation`; absent, it is false (IntentEntry's default).
+        ("intents/intents.json", "intents/*/inherentNegation", ContentFieldReason.Optional),
+
         // The expectations and waivers of the content lint (IntentExample, IntentLintWaivers): an example given as an object may drop its prompt (the lint then picks
         // the first open prompt that allows the intent) or its expected tags (it becomes a plain example), and an intent may drop its lint block or any waiver in it.
         ("intents/intents.json", "intents/*/examples/*/prompt", ContentFieldReason.Optional),
@@ -196,7 +199,7 @@ public static class KnownTolerances
         ("lexicon/", "report/*/*", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback", ContentFieldReason.Optional),
 
-        // M109: an agent may leave out `variantPools`; the loader derives each pool, with the size of the dialogue pool of the action that names it, so
+        // M120: an agent may leave out `variantPools`; the loader derives each pool, with the size of the dialogue pool of the action that names it, so
         // the pool list is optional. A pool that is listed must still be the size of its dialogue pool, so no entry below it is optional.
         ("agents/", "variantPools", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback/actions/*/variantPoolId", ContentFieldReason.Optional),
@@ -204,6 +207,9 @@ public static class KnownTolerances
         ("agents/", "states/*/transitions/*/actions/*/variantPoolId", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/on/communicated", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/on/intent", ContentFieldReason.Optional),
+
+        // M106: a transition's condition may name `negated` (true or false); absent, it matches a plain and a negated line alike (AgentCondition.Negated is null).
+        ("agents/", "states/*/transitions/*/on/negated", ContentFieldReason.Optional),
         ("prompts/prompts.json", "*/mode", ContentFieldReason.SilentDefault),
         ("prompts/prompts.json", "*/difficulty", ContentFieldReason.SilentDefault),
         ("prompts/prompts.json", "*/agentId", ContentFieldReason.Optional),

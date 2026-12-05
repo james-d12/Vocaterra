@@ -6,7 +6,7 @@
   "level": "a1",
   "autoStart": false,
   "after": "en-la-tienda",
-  "session": 4,
+  "session": 3,
   "verbs": [
     {
       "lemma": "comprar",

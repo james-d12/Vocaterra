@@ -736,9 +736,10 @@ budgets and each milestone's scope are in [the curriculum plan](curriculum-plan.
 | Z07b | Content: the gaps of Z07 (the owner, 2026-12-02: "yes fix the gaps"): every NPC answers a negated want or plan («no quiero comprar pan») with a reply that fits (a `negated` transition before the plain one, its own voiced pool) instead of «¡Qué bien!»; the stall reads «no quiero pan» and declines «no, gracias» (`deny` back on `stall-need` if M106 settles the tie); `s3-buy`'s person retry back with its test (M105) | M105, M106, Z08 | S/M | Sonnet 5.5, medium | done (2026-12-02, merge `add2d821`: 16,263 passed, timing 24, no flaky; report `.claude/briefs/z07b-report.md`) |
 | Z08m | Merge `origin/main` (PRs #87 and #88: G01 plants, G02 grass and placement, G03 speech models found by default, G04 springs and rivers with a new generator version, the save's `LeafDecay` and `GeneratorVersion`) into `feature/lessons` (the owner, 2026-12-02: "we also need to merge from main at some point and fix any conflicts"); the save stays version 14 with both sides' fields | Z08 | M | Sonnet 5.5, medium | done (2026-12-02, merge `4bddf5e3`: 16,251 passed, timing 24, no flaky; report `.claude/briefs/z08m-report.md`) |
 | Z07c | Game: the lesson step checks the person of every verb itself (a 1sg step's line has only 1sg verbs, outside a typed question), independent of the core's `conj.person`, so the person retry of Z07b keeps working when core M107 removes M105's error (CI's fuzz suite found M105 flags correct Spanish; the owner, 2026-12-02: "Yes, Z07c then M107") | Z07b | S/M | Sonnet 5.5, medium | done (2026-12-02, merge `ab5aafd6`: 16,279 passed, timing 24, no flaky; report `.claude/briefs/z07c-report.md`) |
-| Z09 | Content: lesson 6 `numeros-y-pan` re-cut (Luz, the bakery) | Z08 | L | Sonnet 5.5, high | in progress (2026-12-02, brief `.claude/briefs/z09-numeros-y-pan.md`) |
-| Z10 | Content: lesson 7 `gente-del-pueblo` re-cut | Z09 | L | Sonnet 5.5, high | planned |
-| Z11 | Content: lessons 8 and 9, `personas` and `como-es` | Z10 | L | Sonnet 5.5, high | planned |
+| Z09 | Content: lesson 6 `numeros-y-pan` re-cut (Luz, the bakery) | Z08 | L | Sonnet 5.5, high | done (2026-12-04, merge `4d8c3dc8`: 16,351 passed, timing 24, no flaky; report `.claude/briefs/z09-report.md`) |
+| Z10 | Content: lesson 7 `gente-del-pueblo` re-cut; with lesson 6's `b4-two` fix (Luz's «Necesitas más monedas.» before the coins question; the owner, 2026-12-04: "go ahead with Z10 and include the Luz fix") | Z09 | L | Sonnet 5.5, high | done (2026-12-04, merge `ff6154d9`: 16,415 passed, timing 24, no flaky; report `.claude/briefs/z10-report.md`; with the bake offer and the session numbers 3 to 5, the owner's addendum) |
+| Z10b | Fixes from the review of PR #90 (the owner, 2026-12-04): `holdShop` also stops sales and purchases; lesson 7's build cues hold the Spanish back; no bake offer on a replay; checks told apart by negation and verb; lesson 6's tests on session 4 | Z10 | S/M | Sonnet 5.5, medium | done (2026-12-04, merge `565e0ef7`: 16,442 passed, timing 24, no flaky; report `.claude/briefs/z10b-report.md`) |
+| Z11 | Content: lessons 8 and 9, `personas` and `como-es` | Z10 | L | Sonnet 5.5, high | built (2026-12-04, report `.claude/briefs/z11-report.md`); held until PR #90 is merged (the owner), then gated |
 | Z12 | Content: lesson 10 `ayer` (new, the first past) | Z11 | M | Sonnet 5.5, medium | planned |
 | Z13 | Content: lessons 11 and 12, `ayer-en-el-pueblo` and `manana-en-el-pueblo` | Z12 | L | Sonnet 5.5, high | planned |
 | Z14 | Content: lesson 13 `el-mercado`, the optional bakery lesson, `ayer-y-manana` deleted, `requiredLessons` final | Z13 | L | Sonnet 5.5, high | planned |
@@ -768,7 +769,7 @@ Branch `feature/content-layers` (cut from `main` at `f2e4ad8a`; worktree `.claud
 and the review behind it in [the research report](../research/2026-12-02-content-structure.md). The statuses below follow the plan's
 section 4.
 
-**The core's part:** CL02, CL03, CL06 and CL10 carry core milestones M109 to M112 ([the core plan](../nlp/implementation-plan.md)
+**The core's part:** CL02, CL03, CL06 and CL10 carry core milestones M120 to M123 ([the core plan](../nlp/implementation-plan.md)
 section 5), which replace M27b and M27c.
 
 **When each part can run:**
@@ -779,15 +780,15 @@ section 5), which replace M27b and M27c.
 | --- | --- | --- | --- | --- | --- |
 | CL00 | The series registered: the review, the plan, D-game-41, the core rows, the index rows, the handover | none | S | orchestrator | done 2026-12-02 |
 | CL01 | One content locator for the tests and the scripts; the game's host-file paths in one table; no file moves | none | S | Haiku 5.5 | done 2026-12-02 (merge `8baac6ec`; Haiku 5.5, high effort) |
-| CL02 | Core M109: the agent shorthand (positional `include` of modules with `{npc}`, `anyState`, bare pool ids, derived `variantPools`) and a converter; proved on all 8 agents | none | M | Sonnet 5.5, high | done 2026-12-02 (merge `60aa1a10`; Sonnet 5.5, high effort; core M109) |
-| CL03 | Core M110: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M110) |
+| CL02 | Core M120: the agent shorthand (positional `include` of modules with `{npc}`, `anyState`, bare pool ids, derived `variantPools`) and a converter; proved on all 8 agents | none | M | Sonnet 5.5, high | done 2026-12-02 (merge `60aa1a10`; Sonnet 5.5, high effort; core M120) |
+| CL03 | Core M121: defaults (`lineId`, `poolId`, `variantPoolId`), dialects per set, shared answer lists, prompt defaults, several files per kind | none | M | Sonnet 5.5, medium | done 2026-12-02 (merge `eb66df64`; Sonnet 5.5, medium; core M121) |
 | CL04 | JSON schemas for the core's formats, mapped to editors by glob | none | S | Haiku 5.5 | done 2026-12-02 (merge `1e8dbd38`; Haiku 5.5) |
 | CL05 | The authoring library and a read-only CLI: `check --watch`, `refs`, `graph`, `talk`, `lesson` | CL01 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `8a9283a2`; Sonnet 5.5, medium) |
-| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M111), one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M111; stopped and resumed by the owner) |
+| CL06 | Housekeeping: prose out of hashed data, `effects.json` optional (core M122), one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M122; stopped and resumed by the owner) |
 | CL07 | The agents migrated to behaviour modules (`content migrate agents`) | CL02, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL08 | Dialogue, answer sets and prompts migrated to the defaults (`content migrate defaults`) | CL03, the Z series in `main` | S | Haiku 5.5 | proposed |
 | CL09 | Shared small talk with per-NPC overrides; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); speech files and glosses renamed without new recording | CL07, CL08 | L | Sonnet 5.5, high | proposed |
-| CL10 | Core M112: the `IBundleSource` seam and the layout file; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M112, ADR 0013) |
+| CL10 | Core M123: the `IBundleSource` seam and the layout file; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M123, ADR 0013) |
 | CL11 | The game, host, speech renderer and scripts read through the source | CL01, CL10 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `81d2cd91`; Sonnet 5.5, medium) |
 | CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` with every byte and the hash unchanged (`content migrate layout`) | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
 | CL13 | Neutral world ids (T03 redone); lemmas mapped to ids at the NLP boundary | CL12 | L | Sonnet 5.5, high | proposed |
@@ -798,9 +799,9 @@ section 5), which replace M27b and M27c.
 | CL18 | The Studio re-planned on the library and the new layout | CL17 | L | Sonnet 5.5, high | proposed |
 | CL19 | The phrase sheet generated from the data (owner, 2026-12-02): its sheet-only columns into a course file outside the hash; `PHRASES.md` written by `content phrases` and checked current; D-game-10 amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
 | CL20 | The recordings out of the bundle's hash (owner, 2026-12-02): pinned by their own index, with a freshness test; the manifest and provenance lose the 1,758 speech entries | CL12 | M | Sonnet 5.5, medium | proposed |
-| CLm1 | The series' core milestones renumbered M109 to M112; `origin/main` (PRs #87 to #89) merged in | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`) |
+| CLm1 | The series' core milestones renumbered M109 to M112 (now M120 to M123); `origin/main` (PRs #87 to #89) merged in | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`) |
 | CLm1b | CI's fuzz suite after CLm1: the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null` | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`) |
-| CL21 | Core M113: `grammar --layout` | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`) |
+| CL21 | Core M124: `grammar --layout` | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`) |
 
 ## 5. Findings log
 

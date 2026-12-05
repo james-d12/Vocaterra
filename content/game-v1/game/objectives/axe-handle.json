@@ -2,8 +2,8 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "axe-handle",
-  "about": "The smith's order (VILLAGE_PLAN 3.4, V12): from play session 6, two wood and two coins brought to... (notes: content/notes/game/objectives/axe-handle.md)",
-  "session": 6,
+  "about": "The smith's order (VILLAGE_PLAN 3.4, V12): from play session 5, two wood and two coins brought to... (notes: content/notes/game/objectives/axe-handle.md)",
+  "session": 5,
   "deliverTo": "smith",
   "deliver": [
     { "item": "wood", "count": 2 },
@@ -11,5 +11,5 @@
   ],
   "handOver": { "nouns": ["madera", "moneda"] },
   "lesson": "gente-del-pueblo",
-  "lessonStep": "g4-offer"
+  "lessonStep": "g5-order"
 }

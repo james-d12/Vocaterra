@@ -256,7 +256,7 @@ public sealed class SpeechUxTests
         var offered = session.Say("el gato duerme");
         Assert.Equal(RepairKind.OfferChoices, offered.RepairKind);
         var options = session.Phrases.OptionsFor(offered.Choices!);
-        Assert.Equal(["Quiero agua, por favor.", "Quiero pan por favor.", "Quiero fruta por favor."], options.Select(static o => o.Label));
+        Assert.Equal(["Quiero agua, por favor.", "Quiero pan, por favor.", "Quiero fruta por favor."], options.Select(static o => o.Label)); // Z09: the sheet now has the row quiero-pan-por-favor, so the offered "quiero pan por favor" is labelled with its text (the comma)
 
         _ = session.SubmitChoice(options[0].Line);
         var picked = Drain(session, 1).Single().Turn!;

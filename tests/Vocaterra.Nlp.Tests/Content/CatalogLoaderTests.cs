@@ -4,7 +4,7 @@ using Vocaterra.Nlp.Core.Determinism;
 namespace Vocaterra.Nlp.Content.Tests;
 
 /// <summary>
-/// CL03 (M110): the loader reads several files per kind (intents, prompts, dialogue), shared answer lists and the action default; a copy of the real bundle is
+/// CL03 (M121): the loader reads several files per kind (intents, prompts, dialogue), shared answer lists and the action default; a copy of the real bundle is
 /// edited. Each form has a test, each refusal has a test naming the file the author must look at.
 /// </summary>
 public class CatalogLoaderTests

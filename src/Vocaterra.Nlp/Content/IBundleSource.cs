@@ -1,7 +1,7 @@
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// Where a content bundle's files come from (CL10, M112, ADR 0013): the set of virtual paths the core sees and the bytes of each. The loader, the manifest
+/// Where a content bundle's files come from (CL10, M123, ADR 0013): the set of virtual paths the core sees and the bytes of each. The loader, the manifest
 /// builder and the content tool read a bundle only through this seam, so the same bundle can lie on disk as one folder (<see cref="DirectorySource"/>) or in
 /// layers that a layout file maps onto one virtual tree (<see cref="LayoutSource"/>).
 /// </summary>

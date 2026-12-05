@@ -126,11 +126,6 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "hay-pan",
-          "prompt": "stall-need",
-          "line": "shop_need.1"
-        },
-        {
           "phrase": "compre-tres-manzanas",
           "prompt": "lesson-market",
           "line": "guide.lesson.shop.market.1"
