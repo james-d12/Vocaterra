@@ -111,7 +111,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             ["tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["es-grande"]],
+            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["hay-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);

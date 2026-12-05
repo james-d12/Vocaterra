@@ -169,10 +169,10 @@ public sealed class OffPromptTests
         Assert.Equal((1, 1), (noun.Times, noun.TimesCorrect));
         Assert.Equal(uses, session.Events.OfType<PhraseUse>().Count()); // no phrase of a lesson is this line
 
-        var phrase = session.Say("Me gustan las manzanas.");
+        var phrase = session.Say("Me gusta la manzana.");
 
         Assert.Equal("state_like", phrase.OffPromptIntent);
-        Assert.Contains(session.Events.OfType<PhraseUse>().Skip(uses), static u => u.PhraseId == "me-gustan-las-manzanas");
+        Assert.Contains(session.Events.OfType<PhraseUse>().Skip(uses), static u => u.PhraseId == "me-gusta-la-manzana");
     }
 
     private sealed class NoFacts : IGuideFacts
