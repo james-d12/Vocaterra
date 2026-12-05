@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Procedural world, regions, biomes, drainage, underground, LOD and streaming tests split out of Vocaterra.Game.Core.Tests (Phase 5)
+       so non-world test runs (Language, Npc, Dialogue, Save, Items, Simulation, Needs) compile and run independently in ~60 s and both
+       test assemblies run concurrently with separate 3 GB managed heap caps. -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vocaterra.Game.Core\Vocaterra.Game.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Shared game test helpers linked from Vocaterra.Game.Core.Tests (excluding TestSupport's own unit test classes). -->
+  <ItemGroup>
+    <Compile Include="..\Vocaterra.Game.Core.Tests\TestSupport\*.cs" Exclude="..\Vocaterra.Game.Core.Tests\TestSupport\*Tests.cs" Link="TestSupport\%(Filename)%(Extension)" />
+    <Compile Include="..\Vocaterra.Game.Core.Tests\Voxel\VoxelTestSupport.cs" Link="Voxel\VoxelTestSupport.cs" />
+    <Compile Include="..\Vocaterra.Game.Core.Tests\Voxel\StreamedGridSupport.cs" Link="Voxel\StreamedGridSupport.cs" />
+  </ItemGroup>
+
+</Project>

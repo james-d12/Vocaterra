@@ -121,7 +121,7 @@ public sealed class GlShaderTests
         var drawer = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "SceneDrawer.cs"));
         Assert.Equal(2, drawer.Split("SetGlPass(").Length - 1); // on (the pass) and off (null)
         Assert.Contains("gl: shaders not used, the effects draw as always: {glError}", drawer, StringComparison.Ordinal); // the one clear log line of a context or a shader that fails
-        var renderer = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "World", "VoxelRenderer.cs"));
+        var renderer = ReadVoxelRendererSources();
         Assert.Contains("_glPass is not null ? DrawChunksGl(camera, tick, highlight, avatar, plotOutlines) : DrawChunksEffects(camera, tick, highlight, avatar, plotOutlines);", renderer, StringComparison.Ordinal);
         Assert.Contains("var (opaque, opaqueQuads) = Upload(result.Opaque);", renderer, StringComparison.Ordinal); // the effects' upload (B21: of the vertices a worker made), untouched
         Assert.Contains("_solid.CurrentTechnique.Passes[0].Apply();", renderer, StringComparison.Ordinal);
@@ -144,7 +144,7 @@ public sealed class GlShaderTests
     {
         Assert.Equal((1f, false), GlChunkPass.OrientationFor(renderTarget: false));
         Assert.Equal((-1f, true), GlChunkPass.OrientationFor(renderTarget: true)); // under water the scene is drawn to a render target: MonoGame's pictures and windings are upside down there
-        var source = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "World", "VoxelRenderer.cs"));
+        var source = ReadVoxelRendererSources();
         Assert.Contains("var renderTarget = _device.RenderTargetCount > 0;", source, StringComparison.Ordinal);
         Assert.DoesNotContain("CanDrawNow", source, StringComparison.Ordinal); // no fallback left over for a render target
     }
@@ -152,7 +152,7 @@ public sealed class GlShaderTests
     [Fact]
     public void TheFrameHasOneStateScopeAndNoMonoGameCallStandsInsideIt()
     {
-        var source = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "World", "VoxelRenderer.cs"));
+        var source = ReadVoxelRendererSources();
         var start = source.IndexOf("private double DrawChunksGl(", StringComparison.Ordinal);
         Assert.True(start > 0, "the GL path's method");
         var body = source[start..source.IndexOf("private void DrawGlow()", start, StringComparison.Ordinal)];
@@ -169,7 +169,7 @@ public sealed class GlShaderTests
     [Fact]
     public void EveryChunkPassHasABufferInTheGlPath()
     {
-        var source = File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "World", "VoxelRenderer.cs"));
+        var source = ReadVoxelRendererSources();
         foreach (var part in new[] { "GlOpaque", "GlAlpha", "GlPlants", "GlLit", "GlGrass" })
         {
             Assert.Contains($"public GlChunkBuffer? {part};", source, StringComparison.Ordinal);
@@ -181,6 +181,12 @@ public sealed class GlShaderTests
             Assert.Contains($"GlPassKind.{kind}", source + File.ReadAllText(Repo.Path("src", "Vocaterra.Game", "Graphics", "Gl", "GlChunkPass.cs")), StringComparison.Ordinal);
         }
     }
+
+    private static string ReadVoxelRendererSources() => string.Join(
+        '\n',
+        Directory.EnumerateFiles(Repo.Path("src", "Vocaterra.Game", "Graphics", "World"), "VoxelRenderer*.cs")
+            .Order(StringComparer.Ordinal)
+            .Select(File.ReadAllText));
 
     /// <summary>Compiles and links the program on a real context: run with <c>VOCATERRA_GL_TESTS=1</c> (it opens a window for a frame).</summary>
     [GlFact]
