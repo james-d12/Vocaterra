@@ -12,6 +12,7 @@ namespace Vocaterra.Game.Core.Tests.World.Generation.Procedural;
 /// column of each of three seeds, which hold a mountain, a coast, a river, a lake, a forest and open plains (B02b moved the columns to where the tuned world has each, found by a search from the old ones; B02c moved the river and lake columns to where the drainage network has them, `ProceduralTestWorld.Find`'s first), so the borders between chunks, the crowns that cross them and the shores are in it. A change to any pass, strategy, species, data row or noise moves some of them, which is what they are for: when a change is meant, read the
 /// new digests from the failure and put them here. Like <see cref="SceneTests.GoldenDigest"/> they are digests of blocks, so they hold across machines.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class ProceduralGoldenTests(ITestOutputHelper output)
 {
     /// <summary>The golden columns: the seed, what is in the column, its chunk coordinates and its digest.</summary>

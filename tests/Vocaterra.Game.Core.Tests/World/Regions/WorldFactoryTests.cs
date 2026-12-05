@@ -8,6 +8,7 @@ using Vocaterra.Game.Core.World;
 namespace Vocaterra.Game.Core.Tests.World.Regions;
 
 /// <summary>The composition root (B06): the bounded valley as today with the world's place query and template digest, and the streamed world that equals it block for block inside the valley.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class WorldFactoryTests
 {
     private static readonly Lazy<Scene> BoundedWorld = new(() => WorldFactory.Create(TestGame.Data, 42, WorldMode.Bounded));

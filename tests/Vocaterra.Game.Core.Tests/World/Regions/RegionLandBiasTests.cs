@@ -6,6 +6,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.World.Regions;
 
 /// <summary>The land round the valley (B02b redo): inland, with no sea within a thousand blocks, calm hills round it and a belt of rugged land beyond where ranges stand.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class RegionLandBiasTests(ITestOutputHelper output)
 {
     private static readonly int[] Directions = [0, 1, 2, 3];
