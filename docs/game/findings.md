@@ -350,3 +350,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   migrated, gives the same catalogs, the same bytes for dialogue, answer sets and prompts, and a second run plans nothing. The content hash changed
   once. Four tests read or edited the raw files and needed the loader or the object shape of `prompts.json`; the core tests that edited the prompt
   array now go through `CatalogLoaderTests.PromptArray`. The bundle has 98 prompts, not the 86 the CL03 finding counted.
+  Outside its brief: it edited the core's tests (`tests/Vocaterra.Nlp.Tests`: the `PromptArray` helper, `TestSupport.AddPrompt` writing
+  `"defaults": false`, one assertion in `CatalogLoaderTests` narrowed to the included list's own answer); test-only and mechanical, so
+  accepted by the orchestrator rather than split into a core milestone. Found in the spot-check: the authoring `IdIndex` read ids from raw
+  JSON, so `refs farmer_sun.1` said "defined: nowhere" once the `lineId` was implied; fixed on the branch (implied line, pool, shared-answer
+  and prompt-default ids; `IdIndexImpliedTests`, which also checks that every loaded line and prompt id has a definition). Hash
+  `a9260f57…`. Gated (merge `ffd28d69`): 17,151 passed, 9 skipped; timing 24; no flaky. The gate's 21 percent test-time warning (976 s to
+  1,178 s) is in world and voxel classes CL08 did not touch, with M125 and another session building beside it: load.
