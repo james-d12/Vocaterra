@@ -36,7 +36,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
         ["personas/p1-want"] = ("unknown", false),
         ["personas/p1-have"] = ("unknown", false),
         ["personas/p2-must"] = ("state_action", true),
-        ["ayer/y4-why"] = ("state_action", true), // as personas/p2-must: at the villager's open prompt «tengo que» reads state_action, with or without «ayer» (Z12)
+        ["ayer/y4-why"] = ("state_action", true), // as personas/p2-must: at the mayor's open prompt «tengo que» reads state_action, with or without «ayer» (Z12)
     };
 
     private static bool Takes(string intent, string? row) =>
