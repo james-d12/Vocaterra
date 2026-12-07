@@ -359,13 +359,12 @@ longer met here. Lessons 5 to 7 are sessions 3, 4 and 5 now (their orders too).
 **Lessons 8 and 9 as built (Z11, 2026-12-04).** `personas` (a1, session 6, 13 steps): the villager's «¿Qué queremos?» / «Queremos pan y
 agua», «Tenemos fruta», «Necesitamos monedas» (the nosotros forms, `person` checked), «Tengo que comprar pan» (build); at the stall, Pablo's
 «¿Qué tal?» / «Bien, gracias», «¿Hay pan?» (`holdShop`), «Sí, hay pan. Cuesta dos monedas.», a review, «No, gracias», «Adiós», the recap.
-Metrics: 9 said (69%), 5 new items, reuse 80%, 4 build steps. `como-es` (a2, session 7, 15 steps): León's «¿Cómo te llamas?» on a first
+Metrics: 9 said (69%), 5 new items, reuse 80%, 4 build steps. `como-es` (a2, session 7, 14 steps since Z11b): León's «¿Cómo te llamas?» on a first
 meeting or «¿Qué tal?» after one (the new step flag `meeting`, `first` or `again`), a review, «Son rojas y grandes.», «Me gusta la
 manzana», «Me gusta mucho», «La manzana es grande» (build), «Quiero una manzana roja, por favor» (`holdShop`), «Una manzana cuesta una
-moneda.», «Voy a buscar agua» (gives `water-for-plants` inside the lesson, `lessonStep: c4-plan`), the river, the delivery in Spanish,
-«¡Gracias! Toma tres manzanas.», a review, the recap. Metrics: 9 said (60%), 5 new items, reuse 80%, 4 build steps; «me gusta» counts as
-one chunk (the owner, D-game-38). The past («fui al río») left lesson 9 for lesson 10 on. Known: c5-thanks says «¡Gracias! Toma tres
-manzanas.» twice (a small fix is planned).
+moneda.», «Voy a buscar agua» (gives `water-for-plants` inside the lesson, `lessonStep: c4-plan`), the river, the delivery in Spanish
+(León's «¡Gracias! Toma tres manzanas.» is the delivery's own reply), a review, the recap. Metrics: 9 said (64%), 5 new items, reuse 80%, 4 build steps; «me gusta» counts as
+one chunk (the owner, D-game-38). The past («fui al río») left lesson 9 for lesson 10 on. Z11b removed the step `c5-thanks`, which said the thanks a second time.
 
 ## 7. Progress
 
