@@ -1,8 +1,0 @@
-{
-  "moduleId": "introductions",
-  "transitions": [
-    { "on": { "intent": "greet", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_greet", "variantPoolId": "{npc}_greet" }] },
-    { "on": { "intent": "ask_name", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_name", "variantPoolId": "{npc}_name" }] },
-    { "on": { "intent": "ask_activity", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_job", "variantPoolId": "{npc}_job" }] }
-  ]
-}

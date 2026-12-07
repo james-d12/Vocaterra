@@ -102,8 +102,7 @@ Everything the game says, shows and builds its world from, outside the code. The
 
 A design text longer than one line of 160 characters (an `about`, `notes` or `description` in `game-v1/`) does not stay in the hashed data:
 its prose lives in `content/notes/<the data file's path>.md`, listed in `content/notes/README.md`, and the data file keeps one short line that
-points there. Edit the prose in the note; the bundle hash does not move. `ProseLengthTests` refuses a longer string in the bundle, and
-`python3 -I scripts/migrations/cl06-prose-out.py` makes the move again (it is idempotent).
+points there. Edit the prose in the note; the bundle hash does not move. `ProseLengthTests` refuses a longer string in the bundle; the move is by hand.
 
 ## The edit loop
 
@@ -151,21 +150,8 @@ points there. Edit the prose in the note; the bundle hash does not move. `ProseL
 
 ## Tools
 
-`scripts/content.sh author <command>` runs the authoring CLI (CL05; read-only: it never writes a content file). Run it through
-`scripts/limited.sh` like the other verbs; `author help` prints the usage.
-
-- `check [--watch]`: the core's load and the game's validator, problems as `file: message`. `--watch` runs it again whenever a file under
-  `game-v1/` or `locale/` changes, and leaves on Ctrl+C. It is the quick check while editing; `scripts/content.sh refresh` is still the step
-  that rewrites the manifests.
-- `refs <id>`: where an id is defined (file and JSON path) and every use, grouped by kind of file. Use it before a rename or a removal: it
-  reads the JSON itself, so it also works on a bundle that does not load. An unknown id lists the ids it looks like.
-- `graph <npc> [--format mermaid|text]`: the NPC's agent, its states and transitions, each with what triggers it (an intent or a host event)
-  and the pools it says. Mermaid by default: paste it in a `mermaid` code block and GitHub draws it.
-- `talk <npc> [--script <file>]`: a conversation with the NPC on the game's own `NpcService`, with the seed and the stored time of a host
-  `--transcript` run. Each line typed prints the verdict, the NPC's reply with its English gloss and the state change; `/event <name>` raises
-  a host event (`/event baker.delivered`), `/state` shows the state, `/quit` leaves. `--script` reads the lines from a file.
-- `lesson [<id>]`: a lesson as a script a person can review (each step, its prompt, the accepted answers, the lines spoken, the English text);
-  with no id, the list of lessons.
+There is no authoring CLI: CL05 built one and CL23 removed it before the pull request (D-game-41, last paragraph). The edit loop's verbs are the core's
+(`scripts/content.sh validate|lint|hash|grammar|...`) and `scripts/content.sh refresh`.
 
 ## Items (I01)
 
@@ -184,9 +170,7 @@ side and running it, since the hash is computed from the files.
 
 ## Adding things
 
-These steps are by hand. No authoring CLI is built yet. The planned one (`check`, `refs <id>`, `talk <npc>`, `lesson <id>`, then
-`new npc|objective|lesson` and `rename`) is part of the CL series, which also moves this folder into layers: `game/`, `languages/<l2>/` and
-`locales/<l1>/` (D-game-41, [the content-layers plan](../docs/game/content-layers-plan.md)). It replaces C10.
+These steps are by hand; there is no authoring CLI (D-game-41, [the content-layers plan](../docs/game/content-layers-plan.md)).
 
 - **A trigger.** A tip, a lesson's `do` step and an objective's step wait for a trigger: `{ "event": "<world event>", "npc": "<agent>", "detail":
   "<exact detail>" }` (only `event` is required; a tip may also wait for `start` or `aimed_npc`). The events are `WorldEvents` (`Event/WorldEvent.cs`), and the

@@ -204,8 +204,7 @@ case "$SCOPE" in
       tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj \
       tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj \
       tests/Vocaterra.Game.Tests/Vocaterra.Game.Tests.csproj \
-      tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj \
-      tests/Vocaterra.Authoring.Tests/Vocaterra.Authoring.Tests.csproj
+      tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj
     test_rc=$?
     run_step timing "Category=Timing" tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
     timing_rc=$?
