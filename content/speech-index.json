@@ -7938,6 +7938,28 @@
       "Sha256": "2b8098626de2e9e9f99cb6694a4bf92d6e658e8ef9cce0fb5c1b23502db536dd",
       "Bytes": 317554
     },
+    "speech/fisher/guide.lesson.fisher.domingo.1.slow.wav": {
+      "Text": "\u00A1Hola! \u00BFVienes de la herrer\u00EDa? \u00BFQu\u00E9 compr\u00F3 Domingo ayer?",
+      "Speaker": "fisher",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 0.71999997,
+      "Rate": 24000,
+      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "Sha256": "36eba2d3a0ebe940f8d8dcfe1281ae16ae61b72a7dc4b4b6d7e81c91e653420a",
+      "Bytes": 251422
+    },
+    "speech/fisher/guide.lesson.fisher.domingo.1.wav": {
+      "Text": "\u00A1Hola! \u00BFVienes de la herrer\u00EDa? \u00BFQu\u00E9 compr\u00F3 Domingo ayer?",
+      "Speaker": "fisher",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 0.9,
+      "Rate": 24000,
+      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "Sha256": "39f084e70d0582762b20fd6e4c0ab8bf57153ae51a3824facf435855e0a254fa",
+      "Bytes": 198704
+    },
     "speech/fisher/guide.lesson.fisher.going.1.slow.wav": {
       "Text": "Y con las monedas, \u00BFad\u00F3nde vas?",
       "Speaker": "fisher",
@@ -8180,28 +8202,6 @@
       "Sha256": "525876eb6956dc796f4009c826e1920e60edf7deb2344f1db1ed496ee1494bd8",
       "Bytes": 130844
     },
-    "speech/fisher/guide.lesson.fisher.sold.1.slow.wav": {
-      "Text": "\u00A1Hola! Ayer le vend\u00ED pescado a Luz. Ma\u00F1ana va a comprar m\u00E1s.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "91e4d5e6575f0ad55cf57542604c8e8ad80bd4d03c67f28b364bb8492453e117",
-      "Bytes": 289558
-    },
-    "speech/fisher/guide.lesson.fisher.sold.1.wav": {
-      "Text": "\u00A1Hola! Ayer le vend\u00ED pescado a Luz. Ma\u00F1ana va a comprar m\u00E1s.",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "1a7d3f6d4e883d27c16017673af9a5ab1f2043ee64187490b0272789dc3cb397",
-      "Bytes": 225748
-    },
     "speech/fisher/guide.lesson.fisher.tomorrow.1.slow.wav": {
       "Text": "\u00BFY t\u00FA? \u00BFQu\u00E9 vas a hacer ma\u00F1ana?",
       "Speaker": "fisher",
@@ -8399,6 +8399,28 @@
       "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "Sha256": "8c0bdf9163ac2d04dc8eda645609394ac8f08267b0b097350ffe77e32b36f42b",
       "Bytes": 109528
+    },
+    "speech/fisher/prompt.lesson-domingo-bought.slow.wav": {
+      "Text": "\u00BFY Domingo? \u00BFQu\u00E9 compr\u00F3 ayer?",
+      "Speaker": "fisher",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 0.71999997,
+      "Rate": 24000,
+      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "Sha256": "8fb47067bc6636f3d1f0c6ddffd33deee1a9aba286b55cf6e0f43eccc38688f6",
+      "Bytes": 140330
+    },
+    "speech/fisher/prompt.lesson-domingo-bought.wav": {
+      "Text": "\u00BFY Domingo? \u00BFQu\u00E9 compr\u00F3 ayer?",
+      "Speaker": "fisher",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 0.9,
+      "Rate": 24000,
+      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "Sha256": "5f40cc1cf3ad8d105773729cf025d6e3b1c5b8971b8c1f0e459f980fe26f5f90",
+      "Bytes": 122152
     },
     "speech/fisher/prompt.lesson-far.slow.wav": {
       "Text": "Y la herrer\u00EDa est\u00E1 a la derecha.",
@@ -11942,6 +11964,28 @@
       "Sha256": "c0bf1631894caf0f1ed7128761c0c1191e48b7be74dac9a070344efe9de7dae4",
       "Bytes": 54700
     },
+    "speech/guide/phrase.domingo-compro-madera.slow.wav": {
+      "Text": "Domingo compr\u00F3 madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "89673e8a2f74e8617b545fc1cffb766d3fb22bf11a1d5ca18d6b0ffb0c62480d",
+      "Bytes": 100026
+    },
+    "speech/guide/phrase.domingo-compro-madera.wav": {
+      "Text": "Domingo compr\u00F3 madera.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "08336c5b8b5be54e7ab9dc408285dba0e9cd8854af224db604376eef040812f0",
+      "Bytes": 80444
+    },
     "speech/guide/phrase.domingo-quiere-madera.slow.wav": {
       "Text": "Domingo quiere madera.",
       "Speaker": "guide",
@@ -12513,6 +12557,28 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "5283d1797e853835700fb7b84c2b07218d56c8235261e765297cf932c137a49a",
       "Bytes": 84044
+    },
+    "speech/guide/phrase.mar-fue-al-rio.slow.wav": {
+      "Text": "Mar fue al r\u00EDo.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "Sha256": "ae756d91f93b46eb3499ebea4a4f6c1f4f78b3ad4a2beba4fc25a039629d30c8",
+      "Bytes": 81644
+    },
+    "speech/guide/phrase.mar-fue-al-rio.wav": {
+      "Text": "Mar fue al r\u00EDo.",
+      "Speaker": "guide",
+      "SpeakerId": 28,
+      "Voice": "ef_dora",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "Sha256": "2aa3885310c73d879a9de046869b519e3fffa0070649f243fbba635f2814ab86",
+      "Bytes": 62444
     },
     "speech/guide/phrase.mar-pesco-en-el-rio.slow.wav": {
       "Text": "Mar pesc\u00F3 en el r\u00EDo.",
@@ -13591,28 +13657,6 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "57b8d3653709167da65b0afaa8c1f8a3c403044e31bedb0df7e2b35c4d3c1803",
       "Bytes": 82844
-    },
-    "speech/guide/phrase.tengo-que-ir.slow.wav": {
-      "Text": "Tengo que ir al r\u00EDo.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "64d4e33dd20c068ce29121fa86103b99c0dbf6d6bda0786455ffb35953f854e2",
-      "Bytes": 99644
-    },
-    "speech/guide/phrase.tengo-que-ir.wav": {
-      "Text": "Tengo que ir al r\u00EDo.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "9a6f39d3d43e782df151c2ee9dbd2b961eb960d8465ad41ed1ae05015fc5ea4a",
-      "Bytes": 66292
     },
     "speech/guide/phrase.tienes-agua-said.slow.wav": {
       "Text": "\u00BFTienes agua?",
@@ -18141,27 +18185,51 @@
       "Gain": 0.6
     },
     "speech/smith/guide.lesson.smith.ate.1.slow.wav": {
-      "Text": "\u00A1Hola! Ayer trabaj\u00E9 todo el d\u00EDa. \u00BFQu\u00E9 comieron Luz y Mar?",
+      "Text": "\u00A1Hola! Ayer compr\u00E9 madera para el hacha. Oye, \u00BFqu\u00E9 comieron Luz y Mar ayer en la plaza?",
       "Speaker": "smith",
       "SpeakerId": 36,
       "Voice": "im_nicola",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
-      "Sha256": "decef0f6b574883a0a839e4d7bcd070a9f2fc291693f7541d937692e750da301",
-      "Bytes": 271696,
+      "Sha256": "d016bb34eed5fe66f47490212fd98073be2815b60d19c58b2fb86da6c6b59556",
+      "Bytes": 335684,
       "Gain": 0.6
     },
     "speech/smith/guide.lesson.smith.ate.1.wav": {
-      "Text": "\u00A1Hola! Ayer trabaj\u00E9 todo el d\u00EDa. \u00BFQu\u00E9 comieron Luz y Mar?",
+      "Text": "\u00A1Hola! Ayer compr\u00E9 madera para el hacha. Oye, \u00BFqu\u00E9 comieron Luz y Mar ayer en la plaza?",
       "Speaker": "smith",
       "SpeakerId": 36,
       "Voice": "im_nicola",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
-      "Sha256": "95722aafcc7ba916c7d30dceb3a7c059ac88fbbcab5325f8f94c1c1e89ffd9ac",
-      "Bytes": 200408,
+      "Sha256": "082bb176c3f431bb96aa4242c78dd7ce0ddede1371f2d9c4586051459cc5891e",
+      "Bytes": 262488,
+      "Gain": 0.6
+    },
+    "speech/smith/guide.lesson.smith.bye.1.slow.wav": {
+      "Text": "\u00A1Gracias! Mar est\u00E1 en el r\u00EDo. \u00A1Hasta luego!",
+      "Speaker": "smith",
+      "SpeakerId": 36,
+      "Voice": "im_nicola",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "Sha256": "e4e2dab5f7f81acc48ef9d8558a7feecca5a7eb79d4575e5fcfc8177b7897d12",
+      "Bytes": 212416,
+      "Gain": 0.6
+    },
+    "speech/smith/guide.lesson.smith.bye.1.wav": {
+      "Text": "\u00A1Gracias! Mar est\u00E1 en el r\u00EDo. \u00A1Hasta luego!",
+      "Speaker": "smith",
+      "SpeakerId": 36,
+      "Voice": "im_nicola",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "Sha256": "439061242632fda08c46d0cca886804473eff75a8641123f92dc97e78e13e80f",
+      "Bytes": 160784,
       "Gain": 0.6
     },
     "speech/smith/guide.lesson.smith.go.1.slow.wav": {
@@ -18186,30 +18254,6 @@
       "ModelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
       "Sha256": "4407b1966eb42e0f46d3b99f8b605bc84c9ef4f5bce4d1f03c5f62b0a005102c",
       "Bytes": 238326,
-      "Gain": 0.6
-    },
-    "speech/smith/guide.lesson.smith.must.1.slow.wav": {
-      "Text": "Mar fue al r\u00EDo y te busca. \u00BFAd\u00F3nde tienes que ir?",
-      "Speaker": "smith",
-      "SpeakerId": 36,
-      "Voice": "im_nicola",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
-      "Sha256": "564400007029cbfa6b9c86760b4564e7af08b60b045f4e01b20b0f8fcc05aff7",
-      "Bytes": 214024,
-      "Gain": 0.6
-    },
-    "speech/smith/guide.lesson.smith.must.1.wav": {
-      "Text": "Mar fue al r\u00EDo y te busca. \u00BFAd\u00F3nde tienes que ir?",
-      "Speaker": "smith",
-      "SpeakerId": 36,
-      "Voice": "im_nicola",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
-      "Sha256": "9506e45da0b21312bb6479a6abfe483a6688e16ba1cb2354d4b022a3f85d3f70",
-      "Bytes": 170144,
       "Gain": 0.6
     },
     "speech/smith/guide.lesson.smith.order.1.slow.wav": {
@@ -19972,27 +20016,27 @@
       "Sha256": "7b072c8e9e4fb92399de7ab8deb5fddb7211d01f8ba06eb230fd29afa9aa606e",
       "Bytes": 97320
     },
-    "speech/villager/guide.lesson.villager.ate.1.slow.wav": {
-      "Text": "Por la tarde, Luz y Mar comieron pan en la plaza.",
+    "speech/villager/guide.lesson.villager.again.1.slow.wav": {
+      "Text": "\u00A1Hola otra vez! \u00BFQu\u00E9 tal?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "cb18a5c7cfe5a2e018b6b49b7793e323b5c5a691183ee25edec7117ead265538",
-      "Bytes": 171738
+      "Sha256": "5b610d216c861bdf7ceacad2ff92a8f421149655fb8d3cf75e3aa9ead5343265",
+      "Bytes": 92320
     },
-    "speech/villager/guide.lesson.villager.ate.1.wav": {
-      "Text": "Por la tarde, Luz y Mar comieron pan en la plaza.",
+    "speech/villager/guide.lesson.villager.again.1.wav": {
+      "Text": "\u00A1Hola otra vez! \u00BFQu\u00E9 tal?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "7f065010078e3a45e51ff28bb7f0e8b9ade775110c6fda3ef7d30a9d3d1605b6",
-      "Bytes": 145516
+      "Sha256": "57a31e3fc635dfe40c12fa8b7b1f492ef1c6a5e6ee6c4a9b84fd6f0c6a1fc222",
+      "Bytes": 84044
     },
     "speech/villager/guide.lesson.villager.ayer_ate.1.slow.wav": {
       "Text": "\u00BFY qu\u00E9 comiste ayer?",
@@ -20215,26 +20259,26 @@
       "Bytes": 185012
     },
     "speech/villager/guide.lesson.villager.day.1.slow.wav": {
-      "Text": "Ayer Luz hizo pan. Domingo trabaj\u00F3 en la herrer\u00EDa. Mar pesc\u00F3 en el r\u00EDo.",
+      "Text": "Ayer por la ma\u00F1ana Luz hizo pan y Domingo compr\u00F3 madera. Mar fue al r\u00EDo, pesc\u00F3 y luego vendi\u00F3 el pescado.",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "608913336143988c85439f26d219d9076e3a8872256a26da6c151eaad776245a",
-      "Bytes": 293246
+      "Sha256": "23747c6589c402a68d9ea2711c9d64f9246f00d042f74d19c570c9b468def7f6",
+      "Bytes": 368426
     },
     "speech/villager/guide.lesson.villager.day.1.wav": {
-      "Text": "Ayer Luz hizo pan. Domingo trabaj\u00F3 en la herrer\u00EDa. Mar pesc\u00F3 en el r\u00EDo.",
+      "Text": "Ayer por la ma\u00F1ana Luz hizo pan y Domingo compr\u00F3 madera. Mar fue al r\u00EDo, pesc\u00F3 y luego vendi\u00F3 el pescado.",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "6901314e63ebb973290bc8121610e6ba766f4e685b70640e040ca1653609698b",
-      "Bytes": 247420
+      "Sha256": "b3140dbdf40f8655a6ba014fe7e570014627a286a754ce6f67ee7b095aeb7e5f",
+      "Bytes": 291680
     },
     "speech/villager/guide.lesson.villager.eat.1.slow.wav": {
       "Text": "Ellos van a comer pan.",
@@ -20347,70 +20391,48 @@
       "Bytes": 66044
     },
     "speech/villager/guide.lesson.villager.luz.1.slow.wav": {
-      "Text": "\u00BFQu\u00E9 hizo Luz ayer?",
+      "Text": "Por la tarde, Luz y Mar comieron pan en la plaza. \u00BFTe acuerdas? \u00BFQu\u00E9 hizo Luz por la ma\u00F1ana?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "0be73767637fd3f1acf77fc82ad62f9aef85d9e5723d0e2263f71c2ba85fd0a4",
-      "Bytes": 79554
+      "Sha256": "fe84936f0bd1a6edab6eb14d557b850ca828da53bd1a34254e60df111d099cb1",
+      "Bytes": 348776
     },
     "speech/villager/guide.lesson.villager.luz.1.wav": {
-      "Text": "\u00BFQu\u00E9 hizo Luz ayer?",
+      "Text": "Por la tarde, Luz y Mar comieron pan en la plaza. \u00BFTe acuerdas? \u00BFQu\u00E9 hizo Luz por la ma\u00F1ana?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "5874a948c23c7a5caa52b5f904edd345224e94e424da094ec3c06fa2c1dbafd2",
-      "Bytes": 70140
+      "Sha256": "79ffba4000278f44c2813663bca9025f2c1c30308ea76b774282a8ae8283d3da",
+      "Bytes": 277452
     },
     "speech/villager/guide.lesson.villager.mar.1.slow.wav": {
-      "Text": "\u00BFY qu\u00E9 hizo Mar?",
+      "Text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "ebb0286b6171b12c39c3bd61d0add181c72831bf24c2cc8149262bfd007d665c",
-      "Bytes": 76048
+      "Sha256": "f6cafcb56fdcf7ac839c1932d8cd5b4cdba432b26afdacaf051326f069bc4d53",
+      "Bytes": 115652
     },
     "speech/villager/guide.lesson.villager.mar.1.wav": {
-      "Text": "\u00BFY qu\u00E9 hizo Mar?",
+      "Text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "d6a2d52dcaa9cfcea2b8c13984a6a722f469e378a48bbbdf351d11ca2bb48c17",
-      "Bytes": 66044
-    },
-    "speech/villager/guide.lesson.villager.morning.1.slow.wav": {
-      "Text": "Por la ma\u00F1ana, Luz y yo fuimos a la tienda.",
-      "Speaker": "villager",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "01327b274d839c587ab438ebc5e13372194d6a9e3d5991eaf75f657193f1759f",
-      "Bytes": 161352
-    },
-    "speech/villager/guide.lesson.villager.morning.1.wav": {
-      "Text": "Por la ma\u00F1ana, Luz y yo fuimos a la tienda.",
-      "Speaker": "villager",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "15651757c57ee21ffefc5c3f384a90c59ec8357a0bd9843a2e64b552b25b7330",
-      "Bytes": 126598
+      "Sha256": "f865b38916909657903d3c15895df0547b84175897357db07d979eff5d611025",
+      "Bytes": 94844
     },
     "speech/villager/guide.lesson.villager.must.1.slow.wav": {
       "Text": "Yo tengo que ir a casa. \u00BFY t\u00FA? \u00BFQu\u00E9 tienes que hacer?",
@@ -20611,26 +20633,26 @@
       "Bytes": 118044
     },
     "speech/villager/guide.lesson.villager.smith_waits.1.slow.wav": {
-      "Text": "Domingo te busca. Est\u00E1 en la herrer\u00EDa.",
+      "Text": "Bueno, Domingo te busca. Est\u00E1 en la herrer\u00EDa. \u00A1Hasta luego!",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "5c3f658a1ae52a34e9d34c81b762eab041b0a9bd789bacbedaecda677f2c2f56",
-      "Bytes": 151938
+      "Sha256": "989d43a57e6e2cd11705cca278b6a46bb16d6900b214c9c6e681affd58612af9",
+      "Bytes": 238508
     },
     "speech/villager/guide.lesson.villager.smith_waits.1.wav": {
-      "Text": "Domingo te busca. Est\u00E1 en la herrer\u00EDa.",
+      "Text": "Bueno, Domingo te busca. Est\u00E1 en la herrer\u00EDa. \u00A1Hasta luego!",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "abc11f61187e9bc169b2a3347a5600ee8784e7311861d844f145bca14789264e",
-      "Bytes": 146444
+      "Sha256": "79fb1f3a00376c4a237352b6060a7fa404d1d13a263892da9ac41ab7798e4e02",
+      "Bytes": 217686
     },
     "speech/villager/guide.lesson.villager.today.1.slow.wav": {
       "Text": "\u00BFY qu\u00E9 vas a hacer hoy?",
@@ -20699,26 +20721,26 @@
       "Bytes": 67876
     },
     "speech/villager/guide.lesson.villager.where_went.1.slow.wav": {
-      "Text": "\u00BFY Mar y t\u00FA? \u00BFAd\u00F3nde fueron ayer?",
+      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA? \u00BFAd\u00F3nde fuiste con Mar?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "138ef07966578867c3166f0f1af56cf887af847e3087fb55e30e8cbd72d24aa3",
-      "Bytes": 149410
+      "Sha256": "7a1195a7fd86a5cb4cd11180ff6c86ce5399f28883055888cb2340be26845580",
+      "Bytes": 240246
     },
     "speech/villager/guide.lesson.villager.where_went.1.wav": {
-      "Text": "\u00BFY Mar y t\u00FA? \u00BFAd\u00F3nde fueron ayer?",
+      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA? \u00BFAd\u00F3nde fuiste con Mar?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "17aafcbe2092f7fcd4ee10b4a2944117523716b92e387068e34f8a711107d4d1",
-      "Bytes": 130092
+      "Sha256": "5e8e38c782406645cdc3bda1ed68e510af003e0f67930368466c98838b8ab3bd",
+      "Bytes": 209254
     },
     "speech/villager/guide.lesson.villager.who.1.slow.wav": {
       "Text": "\u00BFQui\u00E9n es Domingo?",
@@ -21027,6 +21049,28 @@
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
       "Sha256": "d6a2d52dcaa9cfcea2b8c13984a6a722f469e378a48bbbdf351d11ca2bb48c17",
       "Bytes": 66044
+    },
+    "speech/villager/prompt.lesson-mar-went.slow.wav": {
+      "Text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
+      "Speaker": "villager",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 0.8,
+      "Rate": 24000,
+      "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "Sha256": "f6cafcb56fdcf7ac839c1932d8cd5b4cdba432b26afdacaf051326f069bc4d53",
+      "Bytes": 115652
+    },
+    "speech/villager/prompt.lesson-mar-went.wav": {
+      "Text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
+      "Speaker": "villager",
+      "SpeakerId": 53,
+      "Voice": "em_santa",
+      "Speed": 1,
+      "Rate": 24000,
+      "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "Sha256": "f865b38916909657903d3c15895df0547b84175897357db07d979eff5d611025",
+      "Bytes": 94844
     },
     "speech/villager/prompt.lesson-must-buy.slow.wav": {
       "Text": "\u00BFQu\u00E9 tienes que hacer?",

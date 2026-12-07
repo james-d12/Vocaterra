@@ -702,21 +702,7 @@
       "phrase": "el-dia-de-ayer",
       "lesson": "ayer-en-el-pueblo",
       "line": "guide.lesson.villager.day.1",
-      "spanish": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.comieron-en-la-plaza",
-      "kind": "comprehension",
-      "phrase": "comieron-en-la-plaza",
-      "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.villager.ate.1",
-      "spanish": "Por la tarde, Luz y Mar comieron pan en la plaza.",
+      "spanish": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
       "options": [
         {},
         {},
@@ -730,21 +716,7 @@
       "phrase": "adonde-fueron",
       "lesson": "ayer-en-el-pueblo",
       "line": "guide.lesson.villager.where_went.1",
-      "spanish": "¿Y Mar y tú? ¿Adónde fueron ayer?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.le-vendi-pescado",
-      "kind": "comprehension",
-      "phrase": "le-vendi-pescado",
-      "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.fisher.sold.1",
-      "spanish": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más.",
+      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
       "options": [
         {},
         {},
@@ -777,12 +749,20 @@
       "intent": "state_action"
     },
     {
-      "id": "say.tengo-que-ir",
+      "id": "say.mar-fue-al-rio",
       "kind": "production",
-      "phrase": "tengo-que-ir",
+      "phrase": "mar-fue-al-rio",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "lesson-must-go",
-      "intent": "state_obligation"
+      "prompt": "lesson-mar-went",
+      "intent": "state_action"
+    },
+    {
+      "id": "say.domingo-compro-madera",
+      "kind": "production",
+      "phrase": "domingo-compro-madera",
+      "lesson": "ayer-en-el-pueblo",
+      "prompt": "lesson-domingo-bought",
+      "intent": "state_action"
     },
     {
       "id": "hear.que-haras-manana",

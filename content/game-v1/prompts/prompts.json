@@ -1028,5 +1028,25 @@
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "Dime, ¿qué hiciste ayer?"
+  },
+  {
+    "promptId": "lesson-mar-went",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-mar-went",
+    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
+    "agentId": "villager",
+    "slotGrammarIds": [],
+    "text": "¿Y Mar? ¿Adónde fue?"
+  },
+  {
+    "promptId": "lesson-domingo-bought",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-domingo-bought",
+    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
+    "agentId": "fisher",
+    "slotGrammarIds": [],
+    "text": "¿Y Domingo? ¿Qué compró ayer?"
   }
 ]

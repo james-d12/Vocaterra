@@ -5,44 +5,46 @@ using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Nlp.Es;
 using Xunit.Abstractions;
 
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The lesson "Ayer en el pueblo" of session 8 (village-plan V14, 3.5), an <c>a2</c> lesson: the day of the village told by the villager in the square and retold by the
-/// learner, to him (Luz hizo pan, Mar pescó en el río, fuimos al río), to the smith Domingo at the smithy (ellos comieron pan, tengo que ir al río) and to the fisher Mar at
-/// the river (Luz compró pescado): the preterite in the persons the series still lacked (él and ella, nosotros, ellos) on verbs met before, and <c>tener que</c> with an
-/// infinitive (the new intent <c>state_obligation</c>). No order and no sale: a learner who followed sessions 4 to 7 has no coins, and nothing changes hands.
+/// Lesson 11, «Ayer en el pueblo» (Z13, D-game-38), an <c>a2</c> lesson of session 9 after «Ayer»: the village's yesterday told by the villager in the square and retold by the learner, to him
+/// (Luz hizo pan, Mar fue al río, fuimos al río), to the smith Domingo at the smithy (ellos comieron pan) and to the fisher Mar at the river (Domingo compró madera): the preterite in the persons
+/// lesson 10 lacked (él and ella, nosotros, ellos). The learner's own preterites are lesson 10's and «tengo que» lesson 8's. No order and no sale: nothing changes hands.
 /// </summary>
 [Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class YesterdayLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "ayer-en-el-pueblo";
 
+    private static readonly string[] StepIds =
+    [
+        "a0-how", "a0-review", "a1-news", "a1-luz", "a1-mar", "a2-went", "a2-bye", "a3-walk", "a3-ate", "a3-bye", "a4-walk", "a4-bought", "a4-bye", "a5-recap",
+    ];
+
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // ¿Cómo es? done in session 7 (Ayer en el pueblo comes after it), then session 8 at the villager: his lesson starts by itself. A learner who followed sessions 4 to 7
-    // has no coins and the farmer's three apples.
-    private static VoxelSession SessionEightAtVillager()
+    // ¿Cómo es? done in session 7 and «Ayer» (lesson 10) counted done, then session 9 at the villager: his lesson starts by itself. A learner who followed sessions 4 to 8 has no coins and the
+    // farmer's three apples.
+    private static VoxelSession SessionNineAtVillager(string player = "Mateo")
     {
-        var session = ComoEsLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
+        var session = ComoEsLessonTests.AtStep("(after the last step)", player: player); // no step has this id: ¿Cómo es? runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("como-es"));
-        session.Lessons.CountAsCompleted("ayer-y-manana", 7); // «Ayer en el pueblo» comes after «Ayer y mañana» since Z07 (its slot after «¿Cómo es?»): counted done, not played
-        session.Lessons.CountAsCompleted("ayer", 7); // Ayer (lesson 10) comes before Ayer y mañana since Z12: counted done, not played
+        session.Lessons.CountAsCompleted("ayer", 8); // Ayer (lesson 10) comes before this lesson: counted done, not played
         session.EndTalk();
-        session.Day = 8;
-        session.Sitting = 8;
+        session.Day = 9;
+        session.Sitting = 9;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         return session;
     }
 
     // The lesson as a learner who gets everything right does it, up to the step with this id.
-    internal static VoxelSession AtStep(string stepId)
+    internal static VoxelSession AtStep(string stepId, string player = "Mateo")
     {
-        var session = SessionEightAtVillager();
+        var session = SessionNineAtVillager(player);
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             Walk(session, step);
@@ -68,24 +70,29 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     // ---- The lesson
 
     [Fact]
-    public void AyerEnElPuebloIsTheVillagersA2LessonOfSessionEightAfterComoEsWithTheSmithAndTheFisher()
+    public void AyerEnElPuebloIsTheVillagersA2LessonOfSessionNineAfterAyerWithTheSmithAndTheFisher()
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("villager", 8, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 8", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
+        Assert.Equal(("villager", 9, false, "ayer", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 9", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the villager in the square
         Assert.Contains("Ayer en el pueblo", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Ayer en el pueblo", lesson.ShortTitle);
         Assert.Equal(["villager", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
-
-        // Six phrases the learner says and two review steps (session 7's report at the start, session 4's plan at the end): eight said, the ceiling of a lesson.
-        Assert.Equal(["luz-hizo-pan", "mar-pesco-en-el-rio", "fuimos-al-rio", "ellos-comieron-pan", "tengo-que-ir", "luz-compro-pescado"], lesson.TaughtPhrases);
-        Assert.Equal(
-            [["ayer-fui-al-rio", "hola"], ["voy-a-comprar-pan"]],
-            lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
-        Assert.InRange(lesson.Steps.Count, 15, 26);
+
+        // Five new past forms (compró, hizo, fue, fuimos, comieron), each said in one step; the greeting and the goodbyes are older phrases.
+        Assert.Equal(["bien-gracias", "luz-hizo-pan", "mar-fue-al-rio", "fuimos-al-rio", "adios", "ellos-comieron-pan", "domingo-compro-madera"], lesson.TaughtPhrases);
+        Assert.Equal(
+            [["ayer-compre-pan", "ayer-fui-a-la-panaderia"]],
+            lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
+        Assert.Equal(
+            ["comprar 3 sg pret", "hacer 3 sg pret", "ir 3 sg pret", "ir 1 pl pret", "ir 3 pl pret", "comer 3 pl pret", "pescar 3 sg pret", "vender 3 sg pret"],
+            lesson.TaughtVerbs.Select(static v => $"{v.Lemma} {v.Person} {v.Number} {v.Tense}"));
+        Assert.Equal(["a0-how", "a1-mar", "a2-bye", "a3-bye", "a4-bye"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
+
         foreach (var step in lesson.Steps)
         {
             if (step.Line is { } line)
@@ -99,108 +106,92 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             }
         }
 
-        // The heard rows are the lines of its steps.
-        var heard = new[]
-        {
-            "el-dia-de-ayer", "que-hizo-luz", "que-hizo-mar", "comieron-en-la-plaza", "fuimos-a-la-tienda", "adonde-fueron", "que-comieron", "adonde-tienes-que-ir",
-            "le-vendi-pescado", "que-compro-luz",
-        };
-        var sheet = TestGame.Data.Phrases;
-        foreach (var id in heard)
-        {
-            var row = sheet.Find(id)!;
-            Assert.Equal("hears", row.Says);
-            Assert.Contains(lesson.Steps, s => s.Line is { } line && row.AudioLineIds.Contains(line.LineId, StringComparer.Ordinal));
-        }
-
-        // The do steps: the walk to the smith, then the walk to the river, where the fisher stands on its bank. "Tengo que ir al río" is said right before the lesson sends the
-        // learner there, so it is true; no order and no sale (the plan's "Mechanics: none").
-        var walks = lesson.Steps.Where(static s => s.Type == LessonStepType.Do).ToList();
-        Assert.Equal(
-            [("npc.smith", WorldEvents.TalkOpened, "smith"), ("npc.fisher", WorldEvents.TalkOpened, "fisher")],
-            walks.Select(static s => (s.PointPlace, s.Event!, s.At)));
-        Assert.All(walks, static s => Assert.False(string.IsNullOrWhiteSpace(s.Hud), s.Id));
-        var steps = lesson.Steps.ToList();
-        var must = steps.FindIndex(static s => s.Phrase == "tengo-que-ir");
-        Assert.Equal(("npc.fisher", "fisher"), (steps[must + 1].PointPlace, steps[must + 1].At));
-        Assert.Contains("río", steps[must + 1].Hud, StringComparison.Ordinal);
-        Assert.DoesNotContain(TestGame.Data.Objectives.Objectives, static o => o.Lesson == LessonId);
-
-        // "Fuimos al río" is true of yesterday: session 7's walk for the farmer's water ended on the fisher's bank, where the day says Mar fished.
-        Assert.Contains(Book.Find("como-es")!.Steps, static s => s is { Type: LessonStepType.Do, PointPlace: "npc.fisher" });
-        Assert.Contains("Mar pescó en el río", steps.Single(static s => s.Id == "a1-day").Line!.Text, StringComparison.Ordinal);
+        // Z13: fourteen steps, nine of them speaking (curriculum plan 3.2: at least 60 percent).
+        Assert.Equal(9, lesson.Steps.Count(static s => s.Type == LessonStepType.Answer));
+        Assert.Empty(GameDataValidator.Validate(TestGame.Data));
     }
 
     [Fact]
-    public void ItsStepsDeclareThePersonAndTheTenseAndItsVerbsAreTheNewPersonsOfThePast()
+    public void TheNpcsSayTheLinesAndTheNewFormsAreHeardBeforeTheyAreSaid()
     {
         var lesson = Book.Find(LessonId)!;
-        var expected = new Dictionary<string, (string? Person, string? Tense)>
+        var expected = new Dictionary<string, string>
         {
-            ["luz-hizo-pan"] = ("3sg", "pret"),
-            ["mar-pesco-en-el-rio"] = ("3sg", "pret"),
-            ["fuimos-al-rio"] = ("1pl", "pret"),
-            ["ellos-comieron-pan"] = ("3pl", "pret"),
-            ["tengo-que-ir"] = ("1sg", "pres"),
-            ["luz-compro-pescado"] = ("3sg", "pret"),
+            ["a0-how"] = "¡Hola otra vez! ¿Qué tal?",
+            ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
+            ["a1-luz"] = "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
+            ["a1-mar"] = "¿Y Mar? ¿Adónde fue?",
+            ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
+            ["a2-bye"] = "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!",
+            ["a3-ate"] = "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza?",
+            ["a3-bye"] = "¡Gracias! Mar está en el río. ¡Hasta luego!",
+            ["a4-bought"] = "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?",
         };
 
-        var steps = lesson.Steps.Where(static s => s.Type is LessonStepType.Answer or LessonStepType.Repeat).ToList();
-        Assert.Equal(6, steps.Count);
-        foreach (var step in steps)
+        Assert.Equal(expected, lesson.Steps.Where(static s => s.Line is not null && s.Id != "a4-bye").ToDictionary(static s => s.Id, static s => s.Line!.Text));
+
+        // Every said form is heard in an earlier line: the news says hizo, compró and fue; the villager says comieron before the learner does, and fuimos in the line that asks for it.
+        var news = lesson.Steps.Single(static s => s.Id == "a1-news").Line!.Text;
+        Assert.Contains("hizo", news, StringComparison.Ordinal); // news is the news (a0-how, a1-news come first)
+        Assert.Contains("compró", news, StringComparison.Ordinal);
+        Assert.Contains("fue", news, StringComparison.Ordinal);
+        Assert.Contains("comieron", lesson.Steps.Single(static s => s.Id == "a1-luz").Line!.Text, StringComparison.Ordinal);
+        Assert.Contains("fuimos", lesson.Steps.Single(static s => s.Id == "a2-went").Line!.Text, StringComparison.Ordinal);
+
+        // Owner's rule (Z04b): no said line is contained in the next.
+        var session = TestGame.NewSessionWithShippedLessons();
+        var said = lesson.Steps.Where(static s => s.Phrase is not null && s.Type != LessonStepType.Review).Select(s => session.Phrases.Find(s.Phrase!)!.Spanish).ToList();
+        for (var i = 1; i < said.Count; i++)
         {
-            Assert.Equal(expected[step.Phrase!], (step.Person, step.Tense));
-            Assert.False(string.IsNullOrWhiteSpace(step.PersonRetry), step.Id);
-            Assert.False(string.IsNullOrWhiteSpace(step.TenseRetry), step.Id);
-            Assert.Null(step.PresentNote);
+            Assert.DoesNotContain(Strip(said[i - 1]), Strip(said[i]), StringComparison.Ordinal);
         }
 
-        // The forms it declares for the book, each declared by one lesson only (VerbLessonTests): the new persons of the past (pescó, compró, fue; fuimos; fueron, comieron)
-        // and the fisher's vendí. hizo and trabajó were Gente del pueblo's until Z10 (no lesson declares them now), and tengo (of tengo que) the guide's lesson's: the forms stay their first lesson's.
-        Assert.All(lesson.TaughtVerbs, static v => Assert.Contains(v.Tense, LessonLevels.TensesAt(LessonLevels.A2)));
-        var morphology = TestGame.Bundle.SpanishMorphology();
-        Assert.Equal(["pescó", "compró", "fue", "fuimos", "fueron", "comieron", "vendí", "tengo que ir"], lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture, TestGame.Data.Words.Obligation)));
-        var earlier = Book.Lessons.Where(static l => l.Id != LessonId).SelectMany(static l => l.TaughtVerbs).ToList();
-        Assert.DoesNotContain(new TaughtVerbForm("hacer", "3", "sg", "pret"), earlier); // Z10: the re-cut Gente del pueblo no longer teaches hizo and trabajó (the past comes back in lesson 11)
-        Assert.DoesNotContain(new TaughtVerbForm("trabajar", "3", "sg", "pret"), earlier);
-        Assert.Contains(new TaughtVerbForm("tener", "1", "sg", "pres"), earlier);
+        // Natural Spanish (owner, 2026-12-07): no preterite of a state, no «tengo que» (lesson 8's) and none of lesson 10's «yo» preterites taught here.
+        var all = string.Join(' ', lesson.Steps.Where(static s => s.Phrase is not null).Select(s => session.Phrases.Find(s.Phrase!)!.Spanish));
+        Assert.DoesNotContain("tengo que", all, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("compré", all, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("fui ", all, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string Strip(string text) => new([.. text.ToLowerInvariant().Where(char.IsLetter)]);
+
+    [Fact]
+    public void EachPastAnswerStepDeclaresThePersonAndThePreteriteTense()
+    {
+        var lesson = Book.Find(LessonId)!;
+        var past = lesson.Steps.Where(static s => s.Type == LessonStepType.Answer && s.Phrase is not ("bien-gracias" or "adios")).ToList();
+
+        Assert.Equal(["a1-luz", "a1-mar", "a2-went", "a3-ate", "a4-bought"], past.Select(static s => s.Id));
+        Assert.Equal(["3sg", "3sg", "1pl", "3pl", "3sg"], past.Select(static s => s.Person));
+        Assert.All(past, static s =>
+        {
+            Assert.Equal("pret", s.Tense);
+            Assert.False(string.IsNullOrWhiteSpace(s.PersonRetry), s.Id);
+            Assert.False(string.IsNullOrWhiteSpace(s.TenseRetry), s.Id);
+        });
+        Assert.All(lesson.Steps.Where(static s => s.Phrase is "bien-gracias" or "adios"), static s => Assert.Null(s.Tense));
     }
 
     [Fact]
-    public void ItIsAnA2LessonAndTheValidatorHoldsItThere()
+    public void TheLessonIsNotOfferedBeforeAyerIsDoneNorBeforeSessionNine()
     {
-        // Every word it says is in the A1 list (pescar among the world words, the fisher's own verb); it is a2 as the plan's sessions 7 to 10 are, for its grammar: the past in
-        // every person and tener que. The validator holds it to A2, and the earlier six stay a1.
-        Assert.Empty(GameDataValidator.Validate(TestGame.Data));
-        Assert.Equal(
-            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2], // Z07: the old Ayer y mañana (a1) waits after ¿Cómo es? (a2)
-            Book.Lessons.Select(static l => l.Level));
-        Assert.Contains("pescar", TestGame.Bundle.Cefr["a1"]);
-    }
+        var early = TestGame.NewSessionWithShippedLessons();
+        early.Day = 9;
+        early.Sitting = 9;
+        Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId); // session 9 reached without lesson 10: this class waits for it (after)
+        Assert.Equal(LessonStatus.NotStarted, early.Lessons.StatusOf(LessonId));
 
-    [Fact]
-    public void TheLessonIsNotOfferedBeforeComoEsIsDoneNorBeforeSessionEight()
-    {
-        var early = ComoEsLessonTests.AtStep("(after the last step)");
-        early.EndTalk();
-        Assert.Equal(7, early.Day);
-        Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId); // ¿Cómo es? done, but it is still session 7
-
-        var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 8; // session 8 reached without session 7's lesson: Ayer en el pueblo waits for it (after)
-        skipped.Sitting = 8;
-        Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("villager")?.LessonId);
-        Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
-
-        var session = SessionEightAtVillager();
+        var session = SessionNineAtVillager();
         Assert.Equal(LessonId, session.Lessons.Active!.Id);
         Assert.True(session.Lessons.Engaged);
     }
 
-    [Fact]
-    public void TheLessonRunsFromTheSquareToTheSmithyAndTheRiverWithTypedAnswersAndEveryStepEndsDone()
+    [Theory]
+    [InlineData("Mateo")]
+    [InlineData("Sofía")]
+    public void TheLessonRunsFromTheSquareToTheSmithyAndTheRiverWithTypedAnswersAndEveryStepEndsDone(string player)
     {
-        var session = SessionEightAtVillager();
+        var session = SessionNineAtVillager(player);
         var bag = session.Simulation.Inventory;
         var before = (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread));
         Assert.Equal((0, 3), (before.Item1, before.Item2)); // no coins, the farmer's three apples: the lesson needs neither
@@ -233,29 +224,52 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(9, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews (Z11): «Ayer fui al río» is lesson 10's, counted done and not played in this run, and nothing before it credited it, so the villager's opening review has nothing due; neither has
-        // Mar's (session 4's plan, which lesson 7 reviewed, with no days between the sessions): both are skipped.
+        // The review (Z11): lesson 10's phrases are counted done and not played in this run, so nothing credited them and the villager's review has nothing due: it is skipped.
         Assert.DoesNotContain(done, static d => d.Type == "review");
         Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a0-review").Outcome);
-        Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a5-review").Outcome);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
-        Assert.Equal(["Luz hizo pan", "Mar pescó en el río", "Fuimos al río", "Ellos comieron pan", "Tengo que ir al río", "Luz compró pescado"], turns.Select(static d => d.Sent));
-        Assert.Equal(["state_action", "state_action", "state_action", "state_action", "state_obligation", "state_action"], turns.Select(static d => d.Turn!.Intent));
+        Assert.Equal(["Bien, gracias", "Luz hizo pan", "Mar fue al río", "Fuimos al río", "Adiós", "Ellos comieron pan", "Adiós", "Domingo compró madera", "Adiós"], turns.Select(static d => d.Sent));
+        Assert.Equal(["state_wellbeing", "state_action", "state_action", "state_action", "farewell", "state_action", "farewell", "state_action", "farewell"], turns.Select(static d => d.Turn!.Intent));
         Assert.All(turns, static d =>
         {
             Assert.True(d.Turn!.Communicated, d.Id);
             Assert.Empty(d.Turn.Errors);
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
-        Assert.Equal(["villager", "villager", "villager", "smith", "smith", "fisher"], turns.Select(static d => d.Turn!.Npc));
+        Assert.Equal(["villager", "villager", "villager", "villager", "villager", "smith", "smith", "fisher", "fisher"], turns.Select(static d => d.Turn!.Npc));
+
+        foreach (var phrase in new[] { "luz-hizo-pan", "mar-fue-al-rio", "fuimos-al-rio", "ellos-comieron-pan", "domingo-compro-madera" })
+        {
+            Assert.True(session.PhraseProgress.RecordOf(phrase).CreditedUses >= 1, phrase);
+        }
 
         // Nothing changed hands: no order, no sale.
         Assert.Equal(before, (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread)));
         Assert.DoesNotContain(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven or WorldEvents.OrderDelivered);
+    }
+
+    [Theory]
+    [InlineData("a1-luz", "Luz hizo pan", "gracias")]
+    [InlineData("a1-mar", "Mar fue al río", "hola")]
+    [InlineData("a2-went", "fuimos al río", "gracias")]
+    [InlineData("a3-ate", "ellos comieron pan", "hola")]
+    [InlineData("a4-bought", "Domingo compró madera", "gracias")]
+    [InlineData("a1-luz", "ayer Luz hizo pan", "hola")]
+    [InlineData("a4-bought", "compró madera", "hola")]
+    public void EachSaidStepCreditsItsPhraseAndMissesAnotherIntent(string stepId, string right, string wrong)
+    {
+        var session = AtStep(stepId, "Sofía");
+        _ = session.Say(wrong);
+        Assert.Equal(stepId, session.Lessons.Current!.Id);
+
+        _ = session.Say(right);
+
+        Assert.NotEqual(stepId, session.Lessons.Current?.Id);
+        Assert.Contains((stepId, StepOutcome.Done), session.Lessons.OutcomesOf(LessonId).Select(static o => (o.StepId, o.Outcome)));
     }
 
     // ---- The tense and person checks
@@ -287,10 +301,10 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "Luz hace pan", "“hizo”")] // right Spanish with no time word: the core says nothing of the tense, the step that expects the past does
-    [InlineData("a1-mar", "Mar pesca en el río", "“pescó”")]
+    [InlineData("a1-mar", "Mar va al río", "“fue”")]
     [InlineData("a2-went", "vamos al río", "“fuimos”")]
     [InlineData("a3-ate", "ellos comen pan", "“comieron”")]
-    [InlineData("a4-bought", "Luz compra pescado", "“compró”")]
+    [InlineData("a4-bought", "Domingo compra madera", "“compró”")]
     public void ThePresentAtAPastStepIsAMissWithATenseRetry(string stepId, string said, string hint)
     {
         var session = AtStep(stepId);
@@ -301,18 +315,17 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "ayer Luz hace pan", "hizo")] // with ayer the core flags the tense itself (conj.tense, M49): a slip, and the step goes on
-    [InlineData("a1-mar", "ayer Mar pesca en el río", "pescó")]
+    [InlineData("a1-mar", "ayer Mar va al río", "fue")]
     [InlineData("a2-went", "ayer vamos al río", "fuimos")]
-    [InlineData("a4-bought", "ayer Luz compra pescado", "compró")]
+    [InlineData("a4-bought", "ayer Domingo compra madera", "compró")]
     public void APresentWithAyerIsTheCoresTenseSlip(string stepId, string said, string expected) => AssertSlip(stepId, said, "conj.tense", expected);
 
     [Theory]
     [InlineData("a1-luz", "Luz hice pan", "said 1sg, expected 3sg", "“hizo”")] // a lone name before the verb may be the listener (Luz, hice pan), so the core never checks it (M59)
-    [InlineData("a1-mar", "Mar pescaste en el río", "said 2sg, expected 3sg", "“pescó”")]
+    [InlineData("a1-mar", "Mar fui al río", "said 1sg, expected 3sg", "“fue”")]
     [InlineData("a2-went", "fui al río", "said 1sg, expected 1pl", "“fuimos”")]
     [InlineData("a3-ate", "comió pan", "said 3sg, expected 3pl", "“comieron”")]
-    [InlineData("a3-must", "tienes que ir al río", "said 2sg, expected 1sg", "“tengo que”")]
-    [InlineData("a4-bought", "Luz compré pescado", "said 1sg, expected 3sg", "“compró”")]
+    [InlineData("a4-bought", "Domingo compré madera", "said 1sg, expected 3sg", "“compró”")]
     public void AWrongPersonWithoutAPronounIsTheLessonsPersonMissNotACoreError(string stepId, string said, string reason, string hint)
     {
         var session = AtStep(stepId);
@@ -324,11 +337,26 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     [InlineData("a2-went", "nosotros fue al río", "fuimos")] // and conj.irregular stays silent on fuimos, which is also ser's
     [InlineData("a3-ate", "ellos comió pan", "comieron")]
     [InlineData("a3-ate", "Luz y Mar comió pan", "comieron")] // two names joined by y are a plural subject to the core (M59)
-    [InlineData("a3-must", "yo tiene que ir al río", "tengo")]
     public void AWrongPersonNextToItsSubjectIsTheCoresPersonSlip(string stepId, string said, string expected) => AssertSlip(stepId, said, "conj.person", expected);
 
+    [Theory]
+    [InlineData("a1-mar", "Mar no fue al río")]
+    [InlineData("a1-mar", "ayer Mar no fue al río")]
+    [InlineData("a4-bought", "Domingo no compró madera")]
+    [InlineData("a2-went", "no fuimos al río")]
+    public void ANoWhereTheStepExpectsTheReportIsAMissWithItsNegationRetry(string stepId, string said)
+    {
+        var session = AtStep(stepId);
+
+        var turn = session.Say(said);
+
+        Assert.True(turn.Communicated, said);
+        Assert.Equal(stepId, session.Lessons.Current!.Id);
+        Assert.Contains("without “no”", session.Lessons.View!.Hint, StringComparison.Ordinal);
+    }
+
     [Fact]
-    public void FuimosIsReadAsIrWithNoIrregularFormFlagged()
+    public void FuimosAndFueAreReadAsIrWithNoIrregularFormFlagged()
     {
         var session = AtStep("a2-went");
         var turn = session.Say("Fuimos al río");
@@ -336,26 +364,44 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.Equal(("state_action", true), (turn.Intent, turn.Communicated));
         Assert.Empty(turn.Errors); // no conj.irregular on fuimos
         Assert.Contains(turn.Words!, static w => w.Text == "fuimos" && w.Lemma == "ir" && w.Person == "1" && w.Tense == "pret");
+
+        // «fue» is also ser's: before «al» and a place the core reads it as ir (the draft's risk), with the name as the subject.
+        var mar = AtStep("a1-mar");
+        var fue = mar.Say("Mar fue al río");
+        Assert.Equal(("state_action", true), (fue.Intent, fue.Communicated));
+        Assert.Empty(fue.Errors);
+        Assert.Contains(fue.Words!, static w => w.Text == "fue" && w.Lemma == "ir" && w.Person == "3" && w.Tense == "pret");
     }
 
-    // ---- tener que: state_obligation against state_have
+    [Theory]
+    [InlineData("a0-how", "Bien, gracias.")]
+    [InlineData("a1-mar", "Mar fue al río.")]
+    [InlineData("a2-bye", "Adiós.")]
+    [InlineData("a3-bye", "Adiós.")]
+    [InlineData("a4-bye", "Adiós.")]
+    public void ABuildStepShowsOnlyTheEnglishCueUntilHelp(string stepId, string spanish)
+    {
+        var session = AtStep(stepId, "Sofía");
+
+        var view = session.Lessons.View!;
+
+        Assert.True(session.Lessons.Current!.Build);
+        Assert.False(string.IsNullOrWhiteSpace(view.English));
+        Assert.DoesNotContain(spanish.TrimEnd('.'), view.English, StringComparison.OrdinalIgnoreCase);
+        Assert.Null(view.Hint);
+        Assert.True(session.Lessons.Help());
+        Assert.Contains(spanish, session.Lessons.View!.Hint, StringComparison.Ordinal);
+    }
 
     [Fact]
-    public void TengoQueIrIsAnObligationAndTengoMaderaIsStillAPossession()
+    public void TheFirstStepWithNewFormsCarriesTheShortEnglishNoteAndTheRecapNamesTheLesson()
     {
-        var session = AtStep("a3-must");
-        var must = session.Say("Tengo que ir al río");
-        Assert.Equal(("state_obligation", true, "río"), (must.Intent, must.Communicated, must.Slots["place"]));
-        Assert.Empty(must.Errors);
+        var lesson = Book.Find(LessonId)!;
+        var note = lesson.Steps.Single(static s => s.Id == "a1-news").English;
 
-        // At the smith's open prompt, which takes state_have, tener with a noun is still a possession (his offer), and the core's catalog gives an obligation to
-        // nothing else: the lint's confusion check of state_obligation against state_have is clean (the host's tests evaluate both on one prompt).
-        var free = TestGame.NewSessionWithShippedLessons();
-        Stage.TeleportToNpc(free, "smith");
-        _ = free.OpenTalkForClass("smith");
-        var have = free.Say("Tengo madera");
-        Assert.Equal(("state_have", "madera"), (have.Intent, have.Slots["item"]));
-        Assert.Empty(have.Errors);
+        Assert.Contains("past", note, StringComparison.OrdinalIgnoreCase);
+        Assert.True(note.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 45, note);
+        Assert.Contains("Luz hizo pan", lesson.Steps[^1].English, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -364,6 +410,6 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         var data = TestGame.Data;
         Assert.Equal(
             ("villager", "smith", "fisher"),
-            (SpeechSpeakers.OfPool("guide.lesson.villager.day", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.smith.must", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.fisher.sold", data.Npcs)));
+            (SpeechSpeakers.OfPool("guide.lesson.villager.day", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.smith.bye", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.fisher.domingo", data.Npcs)));
     }
 }

@@ -6,7 +6,7 @@
   "level": "a2",
   "autoStart": false,
   "after": "ayer-en-el-pueblo",
-  "session": 9,
+  "session": 10,
   "verbs": [
     {
       "lemma": "comprar",
@@ -158,8 +158,8 @@
       "npc": "fisher",
       "candidates": [
         {
-          "phrase": "luz-compro-pescado",
-          "line": "guide.lesson.fisher.bought.1"
+          "phrase": "domingo-compro-madera",
+          "line": "guide.lesson.fisher.domingo.1"
         },
         {
           "phrase": "voy-a-comprar-pan",

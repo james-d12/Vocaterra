@@ -6,7 +6,7 @@
   "level": "a2",
   "autoStart": false,
   "after": "manana-en-el-pueblo",
-  "session": 10,
+  "session": 11,
   "verbs": [
     {
       "lemma": "vender",
@@ -49,7 +49,7 @@
           "line": "guide.lesson.baker.tomorrow.1"
         },
         {
-          "phrase": "mar-pesco-en-el-rio",
+          "phrase": "mar-fue-al-rio",
           "line": "guide.lesson.baker.mar.1"
         }
       ]

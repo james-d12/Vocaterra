@@ -1069,6 +1069,12 @@
       ]
     },
     {
+      "key": "13febdefefeba6c1122520b2a9d2af6fdf91d33ebec4c901682741c05e2667b8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza?",
+      "matches": []
+    },
+    {
       "key": "14274954291e27d711e143a41fc9f0edb1c4b899b7c30ff2db9968687c31553c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un gorro por favor",
@@ -1181,6 +1187,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "15202712b2d60018979ceda3ea25799518807f2ecfe75a48a1e3c00794dccfb8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fue al río",
+      "matches": []
     },
     {
       "key": "159947e8aff6fd1379e5a04e940e4f98af6a3e4773237d789d26a70da6d29914",
@@ -1815,6 +1827,12 @@
       "matches": []
     },
     {
+      "key": "1ef0b0155cf6512c397ddde0abacf530feaa5aba1126cee486d9a9b1b2a08303",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo compró madera ayer",
+      "matches": []
+    },
+    {
       "key": "1f30284196ecc8dd09c060f13bcb7353c9c17f51491ee195649dc43a72c91975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo sueño.",
@@ -2095,6 +2113,12 @@
       "matches": []
     },
     {
+      "key": "2586fed6e3957cb2b7fac19781c74c6f414f0bafad913f26c5e309235a4bdcf7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar fue al río.",
+      "matches": []
+    },
+    {
       "key": "25b900da2109484e71db3c1ebd631d5ff2146c840225b807b9ede0b05de2733d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te vendo fruta",
@@ -2365,6 +2389,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "29ea2f39f94289bcb0d2b357a758c4a6a90b04cb0372dd5af55655ae300864fc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Compró madera",
+      "matches": []
     },
     {
       "key": "29ef5c20bcc949984f1375a39268f654c077633556e887aaa1989be147f1aa05",
@@ -2803,6 +2833,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "31dd9653e1f2e78e2e5a51fddb49d2a6b589db81d47f52296fe794644e838a90",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
+      "matches": []
     },
     {
       "key": "321cd827b5e3f0ad24e9ea5d7c70860a69adbabb9a6932b35e17ef6c4492e7dc",
@@ -3985,6 +4021,23 @@
       "matches": []
     },
     {
+      "key": "467900bfed694e6a1e68996a6146118adc9e0ad6cb80a55f066d2c93b49f13b2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 34,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "46a994dcaeefb2b13c2f4c8427cb8a0a699fc408170faf170075e266c86cf5ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy el pescador. Pesco en el río.",
@@ -4626,6 +4679,12 @@
       "key": "501a551f39f0bf23a744619462c58b7a9d1818fbb47f2d08e79a28cd249d8914",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo dos bloques de madera",
+      "matches": []
+    },
+    {
+      "key": "5031cc66ab1180455f60d8f506c26efdd436d3908cd1a0d472ef39e31769aff9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Mar va al río",
       "matches": []
     },
     {
@@ -5310,6 +5369,12 @@
       "matches": []
     },
     {
+      "key": "5b36c69c427f940c1bcf226ca2055815a7db5bb0b9122a58e4f88c8a16fc6a9c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo compró madera",
+      "matches": []
+    },
+    {
       "key": "5b611471fbf3f4ceca62ba7773e39e2ac8cd7a01170ffbac9d5bec8509c0b0b8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Claro! La habitación es gratis. Tu cama está allí.",
@@ -5530,6 +5595,12 @@
       "matches": []
     },
     {
+      "key": "5eeee291ae1d34bda55588a5466c448431bf4c1e77b94dd1b9eb0e2c3f3cc5d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Domingo compró madera",
+      "matches": []
+    },
+    {
       "key": "5f05aada629310ab4ac43faaf8f344049eb916d51c1440dfc418c194895c9b0d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un agua, por favor",
@@ -5654,6 +5725,12 @@
       "matches": []
     },
     {
+      "key": "60e55caaec5279ca44d2086ec4bb847080406cd5e0888f97d84f4dc130951a9b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer mar fue al río",
+      "matches": []
+    },
+    {
       "key": "610b1eadc5c39245e4a400955c99472c170ecd1b3a32f59303a26a705d638879",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer fui a la panadería.",
@@ -5740,12 +5817,6 @@
       "key": "61e60bb63e18b60bb3166ee7332d4e84a3cbe63a7f9840d5706d680632b21896",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "tener",
-      "matches": []
-    },
-    {
-      "key": "61f3f722604266b73735d1b3484db3d01e1a23f89bf576891e281877fdfeb4fa",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Domingo te busca. Está en la herrería.",
       "matches": []
     },
     {
@@ -5861,12 +5932,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "63712398bdf6507174b4de79ee00b70b50d652dc391d30030b3d9f74f4d9990c",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
-      "matches": []
     },
     {
       "key": "637afe94e901c4d6ab17fec7ee67e682bba45b19e016475e45c506880a842d9f",
@@ -6491,6 +6556,12 @@
       "matches": []
     },
     {
+      "key": "6efed60bfef75115d3c35b748da0f38debe2d4d248d7834e8e7c24e96f5b4f10",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Domingo compra madera",
+      "matches": []
+    },
+    {
       "key": "6f24023986e675e034f585c2a83d608f6fdf09a2c7bb26011638c5410d7df37f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Va a hacer un hacha hoy",
@@ -6626,6 +6697,12 @@
       "key": "7112ed7e91762c286360c54d655b8a3b8530501ac816456aebc5e5bf2abf1782",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto cuesta?",
+      "matches": []
+    },
+    {
+      "key": "712458d318feeae14f6d778ddcc86c0e6410f533f65ac2889f2f785089d777d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar fue al río",
       "matches": []
     },
     {
@@ -6985,6 +7062,12 @@
       "matches": []
     },
     {
+      "key": "7629e151432021e769835238786d56d738fd74c41a56a61658582e8e79a169fd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Mar fue al río",
+      "matches": []
+    },
+    {
       "key": "7631e58b7139d8f23b5a5e7363b563f29476df718e2cf46b4e935d0a9750bed6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Mira, mira!",
@@ -7109,6 +7192,23 @@
           "length": 9,
           "replacements": [
             "necesito"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "778bc8ad52fda0b51ec4916ad70e45cecdcb0120b6723a961e52d9b3d9ba0736",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 7,
+          "length": 7,
+          "replacements": [
+            "domingo"
           ]
         }
       ]
@@ -8218,6 +8318,12 @@
       "matches": []
     },
     {
+      "key": "8d6793e93d6aa95a1913da70f9d69a74d18f9fe0161bd8c169628c077bd6b2a7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias! Mar está en el río. ¡Hasta luego!",
+      "matches": []
+    },
+    {
       "key": "8d774cbd9bae0fad8ffe6032b7014226190ec940e50b64cece58184a00811801",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo teno una fruta",
@@ -8395,6 +8501,12 @@
       "key": "90dfe05659686cc94a39e65d8b5bf463e9498db180df651d38c54f5b6c2af4b6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco el campo",
+      "matches": []
+    },
+    {
+      "key": "90f9d85c41cc50f9c0238aba2155bbad1572aaf09c7672397dac39f3eda35590",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer domingo compró madera",
       "matches": []
     },
     {
@@ -8736,6 +8848,23 @@
       "matches": []
     },
     {
+      "key": "966ec48e7ae9aa7116671aced6fad198c036f2ad899b60b29a0f1c118e7410d7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Él compré madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Él» y «compré».",
+          "offset": 3,
+          "length": 6,
+          "replacements": [
+            "compró"
+          ]
+        }
+      ]
+    },
+    {
       "key": "968135789bf920afb96980795879377db7eba5eb214cb747cf82b539f9f4b3b1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a ver.",
@@ -8943,6 +9072,12 @@
       ]
     },
     {
+      "key": "9966dec2f71ebae17ec0bfe46a65453cb328dff40c95f5ce9f1fd0fe6ddde718",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ella fue al río",
+      "matches": []
+    },
+    {
       "key": "999514f577c72a1531d59cad1d4128181ac730965ce1885a3212ea967c916975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo mucha sed.",
@@ -9049,6 +9184,12 @@
       "matches": []
     },
     {
+      "key": "9af22b981b7f71d54ff8c05e032efa5c7256deeccefb79fd9b39d9c99a601265",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Él compró madera",
+      "matches": []
+    },
+    {
       "key": "9b35beb3f8389f739b72334064c4dc7a3def91ffdfaf991e7cfb36ac1333dd00",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola!",
@@ -9106,12 +9247,6 @@
       "key": "9c44837f79479658ee58081949ab4c1585c92c902f939975f37a675fb391a33b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hasta luego. ¡Buen día!",
-      "matches": []
-    },
-    {
-      "key": "9c46d558731eefb402871c5de67e2befb77e9e63277d11c26b2853b2ea7c84e6",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Por la mañana, Luz y yo fuimos a la tienda.",
       "matches": []
     },
     {
@@ -9565,12 +9700,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "a1e87d77b026e7b682c3fd18a99e3264678dd66fd89cdc08d95bbd79ee915547",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Tengo que ir al río.",
-      "matches": []
     },
     {
       "key": "a227fb7a7dcdc4839726f96fb96f1884deaabea8972714f006de491486198109",
@@ -10366,6 +10495,12 @@
       "matches": []
     },
     {
+      "key": "af74dab26313efc79c21b30c170067783814affe76f85aade527f98d275d1e90",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar fue al río ayer",
+      "matches": []
+    },
+    {
       "key": "af8c18f97f05018fbb0a4d0c589a8c7f74a47bb24d143240ade17e2e76fe0ac9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está la panadería por favor",
@@ -10564,6 +10699,12 @@
       "key": "b1ed63263664750c79acbe062d74400be790b34550a8194f58548d555a01c94e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí yo fui a la panadería",
+      "matches": []
+    },
+    {
+      "key": "b1f792356eb23771a2d15dc55fbe7fab522a47ac23d63b7a103f07d6d86fb305",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y Domingo? ¿Qué compró ayer?",
       "matches": []
     },
     {
@@ -11458,6 +11599,12 @@
       "matches": []
     },
     {
+      "key": "c35684a72bf25be3c92413764f46f62ad6425141d6d82c165aff43a375668dc2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
+      "matches": []
+    },
+    {
       "key": "c37c17a15aba23e018cba433eb99c5e3500d8570ee7b16b859c365b95d105cea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da cuero",
@@ -11745,12 +11892,6 @@
       "key": "c89ea10bd2db5bb819c632fd4e8e3f7235b8777448c55b6cc8b5db76a4c73c2d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira una cosa y dime qué es.",
-      "matches": []
-    },
-    {
-      "key": "c8a58fd62f66a18a553d95c8b3cc10a36ff548b233931f050a2793c5ec2e9610",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más.",
       "matches": []
     },
     {
@@ -12492,6 +12633,23 @@
       "matches": []
     },
     {
+      "key": "d485d1839eaf0ed7e25ea4246b1ee6fec84b5bb8b626753c676e93fc1fa6f1c7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 43,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "d4b0b767e5b84b68d6c431ba7f7f981fdd5febbdfae364fb7a366a7fa4571fe7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Mira! La espada está aquí.",
@@ -12560,12 +12718,6 @@
       "key": "d628309a2a88fc8d327c88768bae190487d8bbdadb178858a980b48291dab845",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ve hasta la flecha.",
-      "matches": []
-    },
-    {
-      "key": "d660251747d04f43c0f397f353dd892ccacddbce1fe1924a9aceeafd1e25e0bb",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Por la tarde, Luz y Mar comieron pan en la plaza.",
       "matches": []
     },
     {
@@ -12950,6 +13102,12 @@
       "matches": []
     },
     {
+      "key": "ddbacb0253d6861f3c24b6b5c52cd311e442441527e79da5bc26d3c94edb0cc6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Domingo compró madera.",
+      "matches": []
+    },
+    {
       "key": "dddba892353bb814532737224cfa0c8d10fbee9975c2043d012276b0f0f0221a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué compraste?",
@@ -13264,6 +13422,12 @@
       "matches": []
     },
     {
+      "key": "e2298934d8acaaf28fcfd2a1e2d7bf57b3dd22534fbc2d7be0019bcbf2702c9c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y Mar? ¿Adónde fue?",
+      "matches": []
+    },
+    {
       "key": "e231d4e63875f970d546ead1e1721b843fd3cae570974a342288b49e0385e05c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo irá al río",
@@ -13473,6 +13637,12 @@
       "key": "e542b4ee0cff791ea97f25fec550528b2b0c5a545974b447e6ed49539239f594",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡De nada!",
+      "matches": []
+    },
+    {
+      "key": "e548d395988f2d6c32af5cf5e39f6b92966a69776fa76d276a22cfcbf3489cb6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer domingo compra madera",
       "matches": []
     },
     {
@@ -14696,6 +14866,12 @@
       "matches": []
     },
     {
+      "key": "f8bc977ffaf771bc3589f419e5fbc6f61626fe334ffc026b38f95df065bc4561",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer mar va al río",
+      "matches": []
+    },
+    {
       "key": "f8d7be2b1f7d92a0bffedd5641721d34d0999cbe86a1917a4710b389f42cff49",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero el hacha",
@@ -14795,6 +14971,12 @@
       "key": "facba49f18ab04f857af23775931a655928ca3ae3d2b1527033f00789f76ab7d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí quiero comprar pan",
+      "matches": []
+    },
+    {
+      "key": "faeddff5e66ab586c179197f8161ee17fe905aa95df5452fc1382125dceb9170",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Él fue al río",
       "matches": []
     },
     {
