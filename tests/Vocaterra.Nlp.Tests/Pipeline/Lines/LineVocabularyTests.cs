@@ -8,10 +8,10 @@ public class LineVocabularyTests
     {
         { "farmer-open", "¿cuántos son todo?", "ask_total", true, ["noun.number=cuánto", "conj.person=es"] }, // M75: no answer phrase is one slip away; the grammar errors name the words
         { "villager-open", "tengo diez anos", "unknown", false, ["vocab.unknown"] },
-        { "lesson-market", "compré three manzanas", "state_action", true, ["vocab.unknown=tres"] },
+        { "stall-need", "compré three manzanas", "state_action", true, ["vocab.unknown=tres"] },
         { "lesson-will-go", "mañana iré al glorp", "state_action", true, ["vocab.unknown=río"] },
         { "lesson-will-go", "glorp iré al río", "state_action", false, ["vocab.unknown"] },
-        { "lesson-market", "compré tres glorps", "unknown", false, ["vocab.unknown"] },
+        { "stall-need", "compré tres glorps", "unknown", false, ["vocab.unknown"] },
         { "lesson-hello", "me llamo ana", "unknown", false, [] }, // M78: a name after me llamo is no unknown word, at any prompt
         { "lesson-hello", "hola me llamo marta", "greet", true, [] },
         { "lesson-hello", "Pedro", "unknown", false, [] }, // M78: a lone capitalised word of a free line is a name

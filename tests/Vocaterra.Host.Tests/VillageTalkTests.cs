@@ -191,11 +191,11 @@ public sealed class VillageTalkTests
     [InlineData("baker-open", "¿cuánto costa el pan?", "ask_price", "conj.irregular", "cuesta")] // M58: the stand-in examples restored at V15
     [InlineData("baker-open", "hay pans", "ask_availability", "noun.number", "panes")]
     [InlineData("lesson-dear", "la manzana es muy caro", "describe", "gender.agree", "cara")] // M62
-    [InlineData("lesson-cheaper", "la manzana es más barato que el pan", "describe", "gender.agree", "barata")]
+    [InlineData("farmer-open", "la manzana es más barato que el pan", "describe", "gender.agree", "barata")]
     [InlineData("farmer-open", "¿cuánto costa todo?", "ask_total", "conj.irregular", "cuesta")]
     [InlineData("farmer-open", "¿podo pagar con fruta?", "ask_pay", "conj.irregular", "puedo")]
-    [InlineData("lesson-will-sell", "mañana vendí fruta", "state_action", "conj.tense", "voy a vender")]
-    [InlineData("lesson-will-sell", "yo venderás fruta", "state_action", "conj.person", "venderé")]
+    [InlineData("farmer-open", "mañana vendí fruta", "state_action", "conj.tense", "voy a vender")]
+    [InlineData("farmer-open", "yo venderás fruta", "state_action", "conj.person", "venderé")]
     [InlineData("baker-open", "buenos días, ¿cuánto cuestan el pan?", "ask_price", "conj.person", "cuesta")] // V15b: the error after a greeting stays, alone
     public void TheMarketsSlipsAreGradedAndTheIntentHolds(string prompt, string line, string intent, string tag, string expected)
     {

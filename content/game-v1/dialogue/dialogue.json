@@ -1999,48 +1999,6 @@
         { "lineId": "guide.lesson.shop.coat_bye.1", "text": "Sí, es más caro que el pan. ¡Hasta luego!" }
       ]
     },
-    "guide.lesson.baker.sell": {
-      "poolId": "guide.lesson.baker.sell",
-      "variants": [
-        { "lineId": "guide.lesson.baker.sell.1", "text": "Necesito madera para el horno. ¿Qué quieres hacer?" }
-      ]
-    },
-    "guide.lesson.baker.pay": {
-      "poolId": "guide.lesson.baker.pay",
-      "variants": [
-        { "lineId": "guide.lesson.baker.pay.1", "text": "Te pago una moneda por cada bloque de madera." }
-      ]
-    },
-    "guide.lesson.farmer.market": {
-      "poolId": "guide.lesson.farmer.market",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.market.1", "text": "¡Hola! Hoy hay mercado. Tengo quince manzanas." }
-      ]
-    },
-    "guide.lesson.farmer.dear": {
-      "poolId": "guide.lesson.farmer.dear",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.dear.1", "text": "¿Es caro o es barato?" }
-      ]
-    },
-    "guide.lesson.farmer.cheaper": {
-      "poolId": "guide.lesson.farmer.cheaper",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.cheaper.1", "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?" }
-      ]
-    },
-    "guide.lesson.farmer.will_sell": {
-      "poolId": "guide.lesson.farmer.will_sell",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.will_sell.1", "text": "¿Y qué venderás mañana?" }
-      ]
-    },
-    "guide.lesson.shop.market": {
-      "poolId": "guide.lesson.shop.market",
-      "variants": [
-        { "lineId": "guide.lesson.shop.market.1", "text": "¡Hola! ¿Qué compraste en el mercado?" }
-      ]
-    },
     "baker_wont_sell": {
       "poolId": "baker_wont_sell",
       "variants": [
