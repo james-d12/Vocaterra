@@ -4,11 +4,14 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-02):** registered (D-game-41), with CL19 and CL20 added the same day from the owner's answers (section 5). Nothing
-is built. The owner picks the first milestone; until then no content or code
-changes.
+**Status (2026-12-07):** in progress (D-game-41). Done: CL00 to CL08, CL10, CL11, CL21, the main merges CLm1 to CLm3, and core M120
+to M125; CL09 is running. PR #91 leaves draft after CL09 and CLm4; the rest (CL20, then CL12 onwards) continues on a new branch. On
+2026-12-07 the owner took in four points of an outside review (checked in
+[2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3): per-course layout and
+manifest, CL20 before CL12, the language left in the game layer, notes for later briefs; and decided: Spanish only for now, no toy course;
+string exchange formats deferred out of CL17.
 - **Branch:** `feature/content-layers`, cut from `main` at `f2e4ad8a` (worktree `.claude/worktrees/content-layers`).
-- **Commit prefix:** `CL<nn>:`. The core's four milestones also carry their core id, for example `CL02 (M120):`.
+- **Commit prefix:** `CL<nn>:`. The core's milestones (M120 to M125, block M120 to M139) also carry their core id, for example `CL02 (M120):`.
 - **Not `main`:** as with every feature branch, nothing is pushed to `main`; the owner merges by pull request.
 
 ## 1. The goal
@@ -28,6 +31,9 @@ changes.
 - the series makes the languages pluggable and proves it without German;
 - this plan is registered first, and nothing is built until the owner picks a milestone.
 
+**The owner, 2026-12-07:** "for now it's just Spanish": the series keeps the layout ready for another course and locale, but builds no
+toy course and no second course (CL15 and CL16 below).
+
 **What it is not:**
 - It does not add German. A German course is a separate decision (the German report's decisions 1 and 4 to 7 stay open).
 - It does not touch C09.
@@ -39,28 +45,31 @@ changes.
 content/
   game/                     ids, numbers and rules only: no word the learner reads
     npcs/index.json
-    npcs/<id>/npc.json        figure, focus, patience: no text
+    npcs/<id>/npc.json        figure, patience: no text
     npcs/<id>/behaviour.json  the agent: states and transitions, including shared modules
     npcs/<id>/prompts.json    each prompt's structure: allowed intents, answer set, slots
-    behaviours/<module>.json  shared transitions: smalltalk, weather, orders, hand-over, trade, directions
-    objectives/ items/ world/ events/ scene.json tips.json ...
+    behaviours/<module>.json  shared transitions (CL07): acknowledgements, courtesy, orders, hand-over, small talk, ...
+    objectives/ items/ world/ events/ scene.json tips.json ...   (language still here until CL13/CL14: rule 2)
   languages/<l2>/           a course: everything for learning that language
-    course.json               language, pack, levels and their tenses, ceiling, default voices
-    npcs/<id>/npc.json        label, name, voice, focus words, slot values
+    layout.json               this course's virtual path to physical file, resolved against content/ (CL10; per course, 2026-12-07)
+    manifest.json             this course's bundle hash (bundle id game-v1 while there is one course)
+    course.json               language, pack, levels and their tenses, ceiling, default voices; the pass's lesson list
+    npcs/<id>/npc.json        label, name, voice, focus (prompts to this course's phrases), slot values
     npcs/<id>/lines.json      the NPC's own dialogue pools
     npcs/<id>/prompts.json    each prompt's text
     lessons/index.json
     lessons/<id>/{lesson.json, prompts.json, answers.json, lines.json}
-    lines/                    shared pools (small talk, weather, feedback)
-    intents/ answers/ phrases.json words.json nouns.json places.json checks.json
+    lines/                    shared pools (`small_talk.*`, CL09; weather, feedback)
+    intents/ answers/ (answers/shared/, CL08) phrases.json words.json nouns.json places.json checks.json
     phrase-notes.json         learner errors, situations, review marks: outside the hash (CL19; working name)
     PHRASES.md                the phrase sheet, generated from the data (CL19)
     reference/{lexicon/, cefr/, evaluation.json, feedback.json}
     speech/ speech-index.json grammar/   generated, outside the hash (the speech since CL20)
-    support/<l1>/             the explanations of this course in that L1 (outside the hash)
-  locales/<l1>/             interface strings: ui, controls, keys, tips, feedback; item words by neutral id
+    support/<l1>/             the explanations of this course in that L1: a bundle of its own, with its own manifest
+                              (outside the course's hash; noun glosses by lemma live here)
+  locales/<l1>/             interface strings: ui, controls, keys, tips, feedback, world options; item names by neutral id.
+                              A bundle of its own per locale, apart from every course's support text (2026-12-07)
   schema/                   the game's schemas and the core's
-  layout.json               virtual path to physical file, for the core (CL10)
 ```
 
 ## 3. The rules
@@ -68,23 +77,36 @@ content/
 1. **The game layer holds no word the learner reads.** It holds only ids, numbers, enums and the shape of the behaviour; a guard test
    enforces it (CL14).
 2. **Neutral ids in the game layer.** Ids the game layer uses are language-neutral: `wood`, not `madera` (CL13). Ids used only
-   inside a course, such as phrase and lesson ids, may stay in that course's language.
+   inside a course, such as phrase and lesson ids, may stay in that course's language, **so the game layer must not name them**
+   (amended 2026-12-07). Today it does, and CL13 and CL14 move each one:
+   - `world.json` `pass.requiredLessons` (14 lesson ids) → the course's `course.json`;
+   - objectives' `lesson` and `lessonStep` (`oven-wood`, `axe-handle`, `fruit-for-mar`, `water-for-plants`) → reversed: the course's lesson
+     step names the neutral objective it grants;
+   - verbs and phrase rows in `actions.json` and `procedures/` → a neutral action kind in the game (put, pour, mix, take out, open), which
+     each course maps to its verbs and phrases;
+   - Spanish words in `needs.json` (`detail`) and `equipment.json` (`heading`, `labels`) → the course;
+   - English interface text in `world-options.json` (labels, hints) → `locales/<l1>/`;
+   - an NPC's `focus` (prompts to phrase ids) → the course's `npcs/<id>/npc.json`.
 3. **Every fact once.**
    - **Shared transitions:** a state lists `{ "include": "smalltalk" }` where those transitions belong. The include is expanded in
      place, because transitions are tried in order.
-   - **Shared lines:** a module's line resolves to the NPC's own pool when it has one, and otherwise to the shared pool, which is
-     recorded in each NPC's voice.
+   - **Shared lines:** explicit references, no fallback (owner, 2026-12-07, CL09): a module or agent names the shared pool
+     (`small_talk.thanks`) where every NPC says the same, and the NPC's own pool where it differs. A shared pool is recorded in the
+     voice of each NPC that says it.
    - **Defaults:** line ids, pool ids, `variantPoolId` and the pool counts are filled in by the loader.
    - **Shared answers:** «ayuda» and «no sé» are written once and included by each answer set.
 4. **The core sees one bundle with one language** (ADR 0011).
-   - **The layout file:** `layout.json` maps the core's virtual paths (`agents/baker.json`) to physical files
-     (`game/npcs/baker/behaviour.json`).
+   - **The layout file:** each course's `languages/<l2>/layout.json` maps the core's virtual paths (`agents/baker.json`) to physical
+     files (`game/npcs/baker/behaviour.json`), resolved against `content/`; the course's `manifest.json` sits beside it. The core already
+     takes a layout file anywhere (`LayoutSource.Open(layoutFile, contentRoot)`); the game's locator learns it in CL12, the
+     `--language` choice in CL15.
    - **The manifest:** it keeps the virtual paths, so a move that leaves the bytes untouched also leaves the hash untouched.
    - **Errors:** they name the physical file.
 5. **The hash covers what the core and the game's logic read.** Recordings, review notes and generated views (`PHRASES.md`, the speech
    checklist) sit beside the bundle with checks of their own, and generated files say so (CL19, CL20).
 6. **Completeness both ways.** The course covers every id the game layer names, and each `support/<l1>/` covers every line, step,
-   phrase and check of its course (CL14).
+   phrase and check of its course (CL14). With one course (Spanish, the owner's 2026-12-07 choice) the rule is checked for it; how a
+   smaller second course would meet it is decided when one is planned.
 7. **A rewrite is a command, never a hand edit.** Every content rewrite in this series is a re-runnable migration command, so a
    branch that lands later replays it on its own tip.
 8. **No save backward compatibility** (the owner's rule).
@@ -115,15 +137,16 @@ content/
 | CL09 | Shared small talk with a per-NPC override; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); the speech files and glosses renamed, with no new recording | CL07, CL08 | L | Sonnet 5.5, high | in progress (2026-12-07; names `<owner>.<name>`, D-game-41; brief `.claude/briefs/cl09-names.md`) |
 | CL10 | Core (M123): an `IBundleSource` seam with a directory source (today) and a layout source (`layout.json`); ContentBuilder takes the layout; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M123, ADR 0013) |
 | CL11 | The game, host, speech renderer and scripts read through the source; the content root replaces "the bundle directory"; the locale found through the root; the Spanish pack's embedded seed path in one MSBuild property | CL01, CL10 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `81d2cd91`; Sonnet 5.5, medium) |
-| CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` by `content migrate layout`, with every byte unchanged; scripts, CI, agent definitions, `CLAUDE.md` and documents updated; a README per layer | CL09, CL11 | M | Sonnet 5.5, medium | proposed |
-| CL13 | Neutral world ids (T03 redone from `ff7f0fc9`): recipes, stations, objectives, lesson points, host events, actions and procedures by id; the course's `nouns.json` maps ids to lemmas, and lemmas map back to ids at the NLP boundary (slots, `slotReplies`) | CL12 | L | Sonnet 5.5, high | proposed |
-| CL14 | Per-NPC and per-lesson folders; the game and course split (the NPCs' names and labels set per course, the same in every course unless one changes them (owner, 2026-12-02); slot values and place labels to the course; `places.json`, `course.json`); the "ids only" guard; the completeness validators | CL13 | L | Sonnet 5.5, high | proposed |
-| CL15 | `--language` and `--locale` in the game, the host, the CLI and the scripts; save profiles per language (T04 redone from `0a15bee4`, fitted to Q01's world folders); voices and the speech table per course; the manifest's `language` written; the content gate per course; the toy course `languages/xx` and the pseudo-locale `locales/qps` | CL14, CL20 | L | Sonnet 5.5, high | proposed |
-| CL16 | Spanish-shaped code into course data: the tenses per level and the ceiling (`LessonBook`) into `course.json`; the address-pronoun roles optional; the `Spanish*` names in the game renamed | CL15 | M | Sonnet 5.5, medium | proposed |
-| CL17 | The CLI's writing commands: `new npc`, `new lesson`, `new objective`, `new course`, `new locale`; `rename`; `fmt` and `fmt --check` in the gate; `coverage`; `strings export` and `strings import` (PO, XLIFF, CSV) | CL05, CL14 | L | Sonnet 5.5, high | proposed |
+| CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` by `content migrate layout`, with every byte unchanged; the layout and manifest written per course (`languages/es/layout.json`, `languages/es/manifest.json`) and the game's locator reading them; `behaviours/` to the game layer, `answers/shared/` and the `small_talk.*` pools to the course; `lexicon-report --layout`; scripts, CI, agent definitions, `CLAUDE.md` and documents updated; a README per layer | CL09, CL11, CL20, CL22 | M | Sonnet 5.5, medium | proposed |
+| CL13 | Neutral world ids (T03 redone from `ff7f0fc9`): recipes, stations, objectives, lesson points, host events, actions and procedures by id; the course's `nouns.json` maps ids to lemmas, and lemmas map back to ids at the NLP boundary (slots, `slotReplies`); the game layer's language moved out (rule 2: the pass's lesson list to `course.json`, objectives granted by lesson steps, neutral action kinds mapped per course) | CL12 | L | Sonnet 5.5, high | proposed |
+| CL14 | Per-NPC and per-lesson folders; the game and course split (the NPCs' names and labels set per course, the same in every course unless one changes them (owner, 2026-12-02); slot values and place labels to the course; `places.json`, `course.json`); `needs.json`, `equipment.json` and `focus` words to the course, `world-options.json` text to `locales/en/`; the interface locale and the course's support text as separate bundles; the "ids only" guard; the completeness validators | CL13 | L | Sonnet 5.5, high | proposed |
+| CL15 | `--language` and `--locale` in the game, the host, the CLI and the scripts; save profiles per language (T04 redone from `0a15bee4`, fitted to Q01's world folders); voices and the speech table per course; the manifest's `language` written; the content gate per course; the pseudo-locale `locales/qps` (covering the course's support text too); the language a property of a world in Q01's world folders | CL14, CL20 | L | Sonnet 5.5, high | proposed (the toy course `languages/xx` dropped: owner, 2026-12-07, "for now its just spanish") |
+| CL16 | Spanish-shaped code into course data: the tenses per level and the ceiling (`LessonBook`) into `course.json`; the address-pronoun roles optional; the `Spanish*` names in the game renamed | CL15 | M | Sonnet 5.5, medium | proposed (its toy-course proof dropped with CL15's, 2026-12-07) |
+| CL17 | The CLI's writing commands: `new npc`, `new lesson`, `new objective`, `new course`, `new locale`; `rename`; `fmt` and `fmt --check` in the gate; `coverage` (`strings export` and `strings import` in PO, XLIFF and CSV deferred until a translator or a second course exists: owner, 2026-12-07) | CL05, CL14 | M | Sonnet 5.5, high | proposed |
 | CL18 | The Studio re-planned: the 2026-11-04 plan (ST01 to ST08) reworked for the library and the new layout, with `fmt` in place of its byte-preserving writer; its milestones registered then | CL17 | L | Sonnet 5.5, high | proposed |
 | CL19 | The phrase sheet generated (owner, 2026-12-02; section 5.1): its four sheet-only columns (the learner error, the NPC and situation, the reviewer, the date) moved by a replayable migration into a course file outside the hash; `content phrases` writes `PHRASES.md` from the phrase data, that file and the support text, with a "generated, do not edit" header; `PhraseSheetTests` checks the committed sheet is current; the grammar check reads the learner errors from the data; D-game-10, `CLAUDE.md` and `content/README.md` amended | CL05, the Z series in `main` | M | Sonnet 5.5, medium | proposed |
-| CL20 | The recordings out of the bundle's hash (owner, 2026-12-02; section 5.2): the WAVs (the noun cards included) and `speech-index.json` in `languages/es/speech/`, not mapped into the bundle, so the manifest and provenance lose their 1,758 speech entries (a declared hash change, once); the game and SpeechRender read and write there; a C# freshness test (every line and card has a recording made from its current text and its speaker's current voice; every file matches its checksum); the game logs a stale or missing recording; the index's hash in the session log and the playtest build; no rehash after a render | CL12 | M | Sonnet 5.5, medium | proposed |
+| CL20 | The recordings out of the bundle's hash (owner, 2026-12-02; section 5.2): the WAVs (the noun cards included) and `speech-index.json` in `content/speech/` beside `speech-index.json` (before CL12, which moves both to `languages/es/speech/`), not mapped into the bundle, so the manifest and provenance lose their 1,758 speech entries (a declared hash change, once); the game and SpeechRender read and write there; a C# freshness test (every line and card has a recording made from its current text and its speaker's current voice; every file matches its checksum); the game logs a stale or missing recording; the index's hash in the session log and the playtest build; no rehash after a render; the two `PhysicalFolder("speech/")` lookups (`WorldStart`, SpeechRender) replaced by the locator's speech folder | CL09 | M | Sonnet 5.5, medium | proposed (moved before CL12 by the owner, 2026-12-07: smaller manifest for CL12's move, no 182 MB of WAVs per bundle load) |
+| CL22 | Docs: ADR 0013 section 3 and `docs/nlp/api.md` amended for a layout file and manifest per course and the support text as its own bundle (the plan's rules 4 and 6, 2026-12-07); no code | CL09 | S | Haiku 5.5 | proposed |
 | CLm1 | The core milestones renumbered M105 to M108 → M109 to M112 (now M120 to M123) (owner, 2026-12-04; `main` took M105 to M108 for the Z series), then `origin/main` (PRs #87 to #89, Z01 to Z08) merged in: conflicts resolved, CL06's prose move and key style applied to the new content, the bundle rehashed, the content loop run | CL11 | M | Sonnet 5.5, medium | done 2026-12-04 (merge `371b74fd`, 16,830 passed; brief `.claude/briefs/clm1-main-merge.md`) |
 | CLm1b | CI's fuzz suite after CLm1 (run 47340229366): the harness's `fuzz_plain` action takes an explicit `"variantPoolId": null`, since CL03's default gives it an undefined pool | CLm1 | S | Haiku 5.5 | done 2026-12-04 (merge `392543d5`, 16,830 passed; fuzz suite 145/145) |
 | CL21 | Core (M124): the content tool's `grammar` command takes `--layout`, as `validate` and `hash` do (found by CL11; owner, 2026-12-04) | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`, 16,833 passed; core M124) |
@@ -144,7 +167,7 @@ content/
 - **Phase by phase:**
   - A: CL01 to CL06;
   - B: CL07 to CL09 and CL19;
-  - C: CL10 to CL12, then CL20;
+  - C: CL10 and CL11 (done), then CL20 and CL22, then CL12 (owner, 2026-12-07);
   - D: CL13 and CL14;
   - E: CL15 and CL16;
   - F: CL17 and CL18.
@@ -183,10 +206,9 @@ On top of them, each milestone has its own guard:
 - **CL13:** the scripted runs are unchanged apart from ids.
   - **Saves:** if the save format changes, the save version is raised, older saves are refused and the fixtures are re-recorded.
 - **CL14:** the guard test and both completeness validators pass, and the scripted runs are unchanged.
-- **CL15:** the toy course passes validation, completeness and one scripted run through an NPC and a lesson.
-  - **Spanish:** its transcripts are unchanged.
-  - **The pseudo-locale:** its screenshot tour shows no unbracketed English.
-- **CL16:** a lesson with the toy course's own tenses runs, and Spanish is unchanged.
+- **CL15:** Spanish's transcripts are unchanged with `--language es`; the pseudo-locale's screenshot tour shows no unbracketed English
+  (the course's support text included). The toy course is dropped (owner, 2026-12-07).
+- **CL16:** Spanish is unchanged with its tenses and ceiling read from `course.json`.
 - **CL17:** `fmt --check` is clean in the gate.
   - **Renames:** a rename and its reverse are byte-identical, and every reference, gloss and recording follows a rename.
   - **New files:** `new ...` followed by `check` is clean.
@@ -242,8 +264,12 @@ On top of them, each milestone has its own guard:
   - **The bundle id:** it stays `game-v1`.
   - **The core's moves:** `agents/` goes to the game layer; intents, prompts, dialogue, answer sets, the lexicon, the CEFR lists,
     evaluation and feedback go to the course.
-- **CL15, the toy pieces.** The toy course uses the core's `Xx` pack (`tests/Vocaterra.Nlp.Fuzzing.Tests/Languages/Xx/`), registered
-  only in tests. The pseudo-locale is generated from English (`strings pseudo`).
+- **CL15, the pseudo-locale.** It is generated from English (`strings pseudo`) for `locales/qps/` and for each course's
+  `support/qps/`, or the English fallback defeats its check. (The toy course on the core's `Xx` pack is dropped, 2026-12-07.)
+- **From the 2026-12-07 review, for later briefs:** CL17's `fmt` skips `manifest.json`, `provenance.json`, `speech-index.json` and
+  generated files; a lint requires `"variantPoolId": null` on an object action whose `dialogueIntent` names no pool (none today; a pool
+  added later would add a draw); `hash` reports the paths it adds or drops; content-shape milestones run the whole test projects that
+  read content and are gated with `--pr` (CL07, CL08).
 - **Each milestone's brief** names the files it may touch and its guard. The core's milestones follow `docs/nlp/changing-the-core.md`.
 
 ## 5. The open questions and the owner's answers
