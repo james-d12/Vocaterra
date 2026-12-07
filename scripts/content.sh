@@ -94,7 +94,7 @@ if [ "$1" != "refresh" ]; then
   # CL11: a content root with a layout.json is read through it (--layout, ADR 0013) by the commands that take the option, unless the caller gave one.
   LAYOUT_ARGS=()
   case "$1" in
-    validate|hash|pack|lint|cefr-check|gate-check)
+    validate|hash|pack|lint|cefr-check|gate-check|grammar)
       if [ -f "$BUNDLE/layout.json" ] && [[ " ${*:3} " != *" --layout "* ]]; then LAYOUT_ARGS=(--layout "$BUNDLE/layout.json"); fi ;;
   esac
   tool "$1" "$BUNDLE" "${@:3}" "${LAYOUT_ARGS[@]}"
@@ -160,7 +160,7 @@ host --content "$GAME" --validate-content
 step "grammar strings"
 host --content "$GAME" --grammar-strings "$STRINGS"
 step "grammar check (offline, from the committed cache)"
-if ! tool grammar "$GAME" --strings "$STRINGS" --strings-only --offline --strict; then
+if ! tool grammar "$GAME" --strings "$STRINGS" --strings-only --offline --strict "${LAYOUT[@]}"; then
   cat >&2 <<'EOF'
 
 refresh: the grammar check failed. A cache miss means new Spanish text: start the local server (scripts/languagetool.sh start), run

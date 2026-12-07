@@ -12,7 +12,7 @@ BUNDLE="${1:-}"
 if [ -z "$BUNDLE" ]; then
   # shellcheck source=content-paths.sh
   source "$ROOT/scripts/lib/content-paths.sh"
-  BUNDLE="${CONTENT_BUNDLE_REL:-content/game-v1}"
+  BUNDLE="${CONTENT_BUNDLE_DIR:-content/game-v1}"
   case "$BUNDLE" in /*) ;; *) BUNDLE="$ROOT/$BUNDLE" ;; esac
 fi
 python3 - "$BUNDLE" <<'PY'
