@@ -374,5 +374,21 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `--pr` so the whole fuzz suite runs.
 - **CL07 and M125 gated (merge `f525ce88`):** 17,178 passed, 9 skipped; timing 24; no flaky. Content hash `622177d1…`. The `--pr` run
   before the fix had fuzz 149/149 and the licence scans passed.
-
+- **CL09, the names, shared small talk and the mayor (2026-12-07, D-game-41).** `content migrate names [--check]` (rules, plus the
+  exceptions table `content/notes/game/names.json`): every pool, line, gloss, recording, prompt and host event is `<owner>.<name>`
+  (owner, 2026-12-07); a lesson pool's speaker in the lesson's `speakers` table (game data, no core change); a pool no lesson uses is
+  `<npc>.lesson_<name>`, the guide's `guide.<name>`. 441 pools renamed; 13 families identical in at least 4 NPCs merged into
+  `small_talk.*` (89 old pools; 482 pools became 406), referenced explicitly (no fallback); near families (again, bye, hello, point,
+  slower, thank) stay per NPC; CL07's two order-only modules stay (merging them would reorder transitions). 543 glosses renamed, 146
+  merged away; 1,402 WAVs renamed, bytes unchanged (0 of 1,978 to render). 98 prompts renamed (`villager-open` → `mayor.open`); 4 host
+  events. `villager` → `mayor` in 47 source and 229 test files; no `src/Vocaterra.Nlp*` change; the save version unchanged. New:
+  the key parsing rule and its test, `CheckPoolOwners`, `scripts/lib/host-pools.sh` (the lint's host pools, used by `content.sh`,
+  `merge-gate.sh` and CI). **A declared draw change:** the core seeds each draw with the agent id, so four of the mayor's replies pick
+  another variant of the same pool (verdicts identical across 11 inputs; the shopkeeper's unchanged); the mayor golden and four tests
+  re-pinned; accepted by the orchestrator (a core change only to keep which equivalent line plays was not worth it). The golden
+  corpus's `pipeline` stage hash moved only because the prompt id is inside it. Not done: `docs/nlp/` examples still name old prompt ids
+  (`--prompt lesson-hello` in `cli-examples.md`, `replay.md`). The gate (`--pr`, merge `d16bb83d`): 17,191 passed, 9 skipped; timing 24;
+  fuzz 149/149; licence scans passed; it reported FAIL only because it ran its pre-merge copy of `merge-gate.sh` with the old
+  `--host-pools 'guide.*'` (145 lint warnings); the merged gate's `gate-check` re-run is clean (0 warnings). Test time 718 s to 868 s
+  (21 percent; `LintTests` 61 s to 78 s, the rest load). Content hash `6f052bb6…`.
 - **Z12, lesson 10 `ayer` (2026-12-07).** Merge `8fe3f2ec` (16,638 passed, timing 24, fuzz 147, no flaky). The first agent stopped half way; its work was kept and a second finished it. Z12's Opus review found the draft's preterites of states unnatural («Ayer no tuve monedas», «Ayer quise pan», «Ayer necesité agua»); the owner chose natural lines (D-game-38). Found: with a time word a wrong tense is only the core's `conj.tense` slip, so the lesson's tense retry fires only without one; the tense check reads the first verb only («Ayer fui a la panadería y compro pan» passes); the strict lint needs `lint.allowRuleOnly` for an example no slot grammar matches. Core gap pinned in `TaughtInFreeTalkTests.CoreGaps`: «Ayer tuve que ir a la panadería» reads `state_action` at `villager-open` (as `personas`' «tengo que»). `ayer` and `ayer-y-manana` share session 8 until Z14.

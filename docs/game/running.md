@@ -268,7 +268,7 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --mute \
   --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
   --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
   --talk shopkeeper --say "quiero agua, por favor" --shot /tmp/s17-stall.png --say "sí, por favor" \
-  --talk villager --say "¿dónde está el río?" \
+  --talk mayor --say "¿dónde está el río?" \
   --walk-to 234,222 --interact 233,34,222 --look 180,-14 --shot /tmp/s17-river.png \
   --talk innkeeper --say "sí, por favor" --leave --wait 1 --shot /tmp/s17-ending.png \
   --walk-to 279,231 --look 270,-20 --sleep --look 129,-20 --wait 2 \
@@ -277,17 +277,17 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --mute \
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-run first-words --journal --journal-phrases --screenshot /tmp/s17-journal.png --frames 30
 # the opening: the objective line and the first tip at the spawn (a scripted run draws no tips unless --tips is given)
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --tips --screenshot /tmp/s17-opening.png --frames 90
-dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt stall-need
+dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt shopkeeper.need
 ```
 
 **Day one, day two and the camp, scripted (Y13).** The settlement series' whole route, as `scripts/scripted-runs.sh` plays it (r40 to r43, [scripted-runs.md](scripted-runs.md)); every command is `--seed 42 --mute` and needs `--dev` for the aids named:
 
 - **Day one, ending at the inn (r40-inn).** The route of the S17 block above without the guide's spoken hello: the camp's steps, the shopkeeper (`--talk shopkeeper --say "quiero agua, por favor" --say "sí, por favor" --leave`), the river (`--walk-to 234,222 --interact 233,34,222`: `agua 1/1`, `objective: complete`, `guide says: ¡Muy bien! Ahora ve a la posada.`, the beacon on the inn, `posada 46 blocks`), Rosa (`--talk innkeeper --say "sí, por favor"`: `innkeeper.room`, `lodging_granted`), the card, `--walk-to 279,231` (the bed's stand cell), `--sleep` (`session 1 ends at the inn, session 2 begins`) and the morning in the guest room, where the tracker shows «Mi terreno».
-- **Day two, the land (r41-land).** `--skip-to-session 2 --mark-plot 266,165` (the stake's use on the meadow at the start), `--talk villager --say "Quiero una estaca, por favor."` (the mayor gives the stake), `--say "Quiero un terreno, por favor."` with no coin (`cant_pay`), ten `--give moneda`, the same line again (`plot_bought`, ten coins and the stake out, the camp kit in the bag), and the owned plot's outline. The stake in the village is refused (`--give estaca --mark-plot 285,206`: `land: the stake at 285,206 was refused: Protected, Village`, r43). `--own-plot x,z` skips the purchase (and raises no `plot_bought`, so the `terreno` step stays 0/1 until a load).
+- **Day two, the land (r41-land).** `--skip-to-session 2 --mark-plot 266,165` (the stake's use on the meadow at the start), `--talk mayor --say "Quiero una estaca, por favor."` (the mayor gives the stake), `--say "Quiero un terreno, por favor."` with no coin (`cant_pay`), ten `--give moneda`, the same line again (`plot_bought`, ten coins and the stake out, the camp kit in the bag), and the owned plot's outline. The stake in the village is refused (`--give estaca --mark-plot 285,206`: `land: the stake at 285,206 was refused: Protected, Village`, r43). `--own-plot x,z` skips the purchase (and raises no `plot_bought`, so the `terreno` step stays 0/1 until a load).
 - **The camp (r42-camp).** `--own-plot 261,160 --give equipo --place-camp 263,161,north` (`camp: Placed at 263,161 facing North, fire 263,37,161, bed 263,37,166, wake 263,37,163`), `--give antorcha` and `--place antorcha@262,38,161` (the torch on the ring's rim: `fire_lit`), `--set-time 23`, `--sleep` (`session 2 ends at your camp`), `--plant 268,36,167` (a berry; `--needs on`), `--need health 5 --need thirst 0 --wait 25` away from the camp (`death: 1, woke at 263,37,163`), and a held `--interact 262,37,161` packing the camp back (45 ticks). The camp's wake cell is the camp's own: a death at the wake cell itself puts the chest there and the player on the next free cell.
 
 The steps `--look yaw,pitch` (degrees, yaw 0 north and 90 east), `--walk-to x,z`, `--interact x,y,z`, `--place item@x,y,z`, `--select n` and
-`--craft item` run in the order given, and so do the talk steps (S6): `--talk <npc>` (an id of `game/npcs.json`: `guide`, `shopkeeper`, `villager`,
+`--craft item` run in the order given, and so do the talk steps (S6): `--talk <npc>` (an id of `game/npcs.json`: `guide`, `shopkeeper`, `mayor`,
 `fisher`, `baker`, `smith`, `farmer` or `innkeeper`; walk up to the figure, stop about two blocks away facing it, open the panel), `--say <line>` (type and send a line to the NPC the panel is open on and wait for the reply; with no
 panel open it first talks to the guide, as in S3), `--expand` (show or hide the older lines, U02), `--scroll N` (scroll the expanded page N blocks towards the older lines, or towards the newer for a negative N, U06), `--leave` (close the panel; walking on or talking to someone else closes it too) and `--shot
 <png>` (save the screen at that point and go on); `--beacon <point>` stands the beacon column on a named point of the scene. Details are in `src/Vocaterra.Game/README.md`.
@@ -365,9 +365,9 @@ load in the same run (V12c, below): the save it gives is the save of a save and 
 dotnet run --project src/Vocaterra.Game -- --seed 42 \
   --walk-to 176,186 --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
   --talk shopkeeper --say "quiero agua, por favor" --say "sí, por favor" \
-  --talk villager --say "¿dónde está el río?" \
+  --talk mayor --say "¿dónde está el río?" \
   --walk-to 234,222 --interact 233,34,222 --look 180,-14 \
-  --talk guide --say "sí, por favor" --talk villager --say "quiero pan, por favor" \
+  --talk guide --say "sí, por favor" --talk mayor --say "quiero pan, por favor" \
   --screenshot /tmp/s10-end.png --frames 60 --save /tmp/s10.save
 # the same world, the same day (V25: a load keeps its day and moves the sitting): "load:" prints the saved session, its sitting and the digest check; the journal's phrase page reads "Sesión 2"
 dotnet run --project src/Vocaterra.Game -- --load /tmp/s10.save --journal-phrases --screenshot /tmp/s10-load.png
@@ -493,7 +493,7 @@ dotnet run --project src/Vocaterra.Game -- --playtest --load ~/.local/share/voca
 DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --playtest --seed 42 --session-dir /tmp/playtest1 \
   --pick 1 --say "¿Qué es esto?" --say "Sí." --pick 3 --say "No, gracias." --pick 2 --say "Necesitamos agua." --say "¿Dónde está el río?" --say "No." --say "Más despacio, por favor." --say "Otra vez, por favor." --say "Ella quiere fruta." --say "Tengo una fruta." --pick 2 --pick 3 --pick 3 --say "Ayer comí fruta." --pick 3 --pick 2 --pick 3 --pick 3 --pick 2 --pick 1 --say "Sí, por favor." --pick 3 --pick 3 --pick 2 --pick 2 --say "Voy a comer pan." --say "Quiero madera." --say "Quiero agua, por favor." \
   --lesson-run first-words --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
-  --talk shopkeeper --say "quiero agua, por favor" --say "sí, por favor" --talk villager --say "¿dónde está el río?" \
+  --talk shopkeeper --say "quiero agua, por favor" --say "sí, por favor" --talk mayor --say "¿dónde está el río?" \
   --walk-to 234,222 --interact 233,34,222 --look 180,-14 --talk guide --say "sí, por favor" --leave \
   --walk-to 153,109 --look 330,-12 --place antorcha@153,74,105 --wait 1 \
   --say "Necesitamos agua." --say "Más despacio, por favor." --pick 1 --say "Sí, por favor." --say "Ella quiere fruta." --pick 2 --pick 1 --pick 1 --pick 3 --pick 1 --say "Voy a comer pan." --pick 1 --say "Ayer comí fruta." --say "¿Dónde está el río?" --pick 2 --say "Quiero madera." --pick 3 --say "No." --pick 1 --say "No, gracias." --pick 2 --pick 3 --pick 1 --pick 2 --say "Otra vez, por favor." --pick 2 --say "Sí." --say "Tengo una fruta." --say "¿Qué es esto?" --pick 2 --say "Quiero agua, por favor." \

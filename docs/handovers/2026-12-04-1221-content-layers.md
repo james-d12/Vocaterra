@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 14:45 UTC (owner chose CL09's names; CL09 launched)
+Updated: 2026-12-07 16:30 UTC (CL09 merged; outside review taken in; CLm4 running; then PR #91 out of draft)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -32,10 +32,15 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **CL07 and core M125 are done:** merge `f525ce88` (17,178 passed; the `--pr` run before a last test fix had fuzz 149/149). Content hash
   `622177d1…`. Recorded in the series plan, the core plan and both findings logs; worktrees and branches removed. Briefs and reports in
   `.claude/briefs/` (cl07-, cl08-, m125-). CI green again (run 47842495409).
-- **CL09 is running (2026-12-07 14:45 UTC):** names `<owner>.<name>` (owner, D-game-41), shared small talk, `villager` → `mayor`, by a
-  re-runnable `content migrate names`. Agent: Sonnet 5.5 high, worktree `.claude/worktrees/cl09`, branch `CL09-names`, brief
-  `.claude/briefs/cl09-names.md`; report to `.claude/briefs/cl09-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch
-  saying what is done. Gate with `--pr`; then edit `CLAUDE.md` with the lint and demo lines its report gives.
+- **CL09 is done:** merge `d16bb83d` (gated `--pr`: 17,191 passed, fuzz 149; the gate's FAIL was only its pre-merge lint flag, the
+  merged `gate-check` is clean). `CLAUDE.md`, `running.md`, `architecture.md` updated from its report. Content hash `6f052bb6…`.
+- **Owner, 2026-12-07 (D-game-41):** names `<owner>.<name>`; an outside review taken in (per-course layout via CL22, CL20 before CL12,
+  the game layer's language listed for CL13/CL14, brief notes); Spanish only (no toy course); CL17's string formats deferred; PR #91
+  leaves draft after CL09 and CLm4, the rest on a new branch.
+- **CLm4 is running (2026-12-07 16:15 UTC):** merge `origin/main` at `0ecd58ac` (PR #96 Z12 lesson 10, PR #92 research), then
+  `migrate agents`, `defaults`, `names` on lesson 10. Agent: Sonnet 5.5 medium, worktree `.claude/worktrees/clm4`, branch
+  `CLm4-main-merge`, brief `.claude/briefs/clm4-main-merge.md`; report `.claude/briefs/clm4-report.md` in its worktree. If lost: inspect,
+  WIP-commit, relaunch saying what is done. Gate `--pr`.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -77,8 +82,9 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. Read CI on PR #91 for the push of `62ccec66` (it should be green again; the two failed runs were CL08's fuzz break).
-2. CL09 (running): verify, gate `--pr`, spot-check (`--prompt mayor.open`), record, update `CLAUDE.md`; then CL12 (the layout move). Gate content-shape milestones with `--pr` and have agents run the whole test projects that read
-   content, not `fast` (CL07 and CL08's lessons, `docs/game/findings.md`).
-3. When Z12 reaches `main`: CLm4 (merge, then re-run `content migrate agents` and `migrate defaults`).
-4. For the owner: the two-intent finding (`hola, quiero pan`; `gracias, adiós`; `docs/nlp/findings.md`, 2026-12-07) is unplanned.
+1. CLm4: verify, gate `--pr`, spot-check lesson 10 under its new names, record, push; read CI on PR #91.
+2. Mark PR #91 ready for review (`gh pr ready 91`), with a short summary of the series so far, and tell the owner.
+3. After the owner merges #91: a new branch from `main` (new worktree) for CL22 (docs, Haiku), then CL20 (recordings out of the hash),
+   then CL12 (the layout move, per-course layout and manifest), then CL13, CL14 (with the game layer's language, rule 2), CL19, CL17.
+4. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
+   ids (a small core-docs task).
