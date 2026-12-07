@@ -848,6 +848,66 @@
         { "lineId": "guide.lesson.villager.shop.1", "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
       ]
     },
+    "guide.lesson.villager.ayer_how": {
+      "poolId": "guide.lesson.villager.ayer_how",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_how.1", "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_model": {
+      "poolId": "guide.lesson.villager.ayer_model",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_model.1", "text": "Ayer fui a la tienda. Quise pan y no tuve monedas." }
+      ]
+    },
+    "guide.lesson.villager.ayer_bought": {
+      "poolId": "guide.lesson.villager.ayer_bought",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_bought.1", "text": "¿Y tú? ¿Qué compraste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_where": {
+      "poolId": "guide.lesson.villager.ayer_where",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_where.1", "text": "¿Adónde fuiste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_need": {
+      "poolId": "guide.lesson.villager.ayer_need",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_need.1", "text": "Hoy necesito madera. Ayer necesité agua." }
+      ]
+    },
+    "guide.lesson.villager.ayer_ate": {
+      "poolId": "guide.lesson.villager.ayer_ate",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_ate.1", "text": "¿Y qué comiste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_coins": {
+      "poolId": "guide.lesson.villager.ayer_coins",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_coins.1", "text": "¿Tuviste monedas ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_day": {
+      "poolId": "guide.lesson.villager.ayer_day",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_day.1", "text": "Cuéntame: ¿qué hiciste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_thirst": {
+      "poolId": "guide.lesson.villager.ayer_thirst",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_thirst.1", "text": "¿Qué quieres beber?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_have": {
+      "poolId": "guide.lesson.villager.ayer_have",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_have.1", "text": "¿Qué tienes?" }
+      ]
+    },
     "guide.lesson.shop.how": {
       "poolId": "guide.lesson.shop.how",
       "variants": [

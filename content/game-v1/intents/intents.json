@@ -478,7 +478,14 @@
         {"text": "yo tienes madera y fruta, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
         {"text": "tienes agua", "errors": [], "prompt": "lesson-have"},
         {"text": "tú tienes agua", "errors": [], "prompt": "lesson-have"},
-        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"}
+        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
+        {"text": "ayer no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
+        {"text": "no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
+        {"text": "yo no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
+        {"text": "no tuve monedas ayer", "errors": [], "prompt": "lesson-ayer-coins"},
+        {"text": "no, no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
+        {"text": "ayer no tengo monedas", "errors": ["conj.tense"], "prompt": "lesson-ayer-coins"},
+        {"text": "yo no tuviste monedas", "errors": ["conj.person"], "prompt": "lesson-ayer-coins"}
       ]
     },
     {
@@ -884,7 +891,35 @@
         {"text": "hice el pan", "errors": [], "prompt": "lesson-made-bread"},
         {"text": "hoy hice pan", "errors": [], "prompt": "lesson-made-bread"},
         {"text": "ayer hice pan", "errors": [], "prompt": "lesson-made-bread"},
-        {"text": "hice pan hoy", "errors": [], "prompt": "lesson-made-bread"}
+        {"text": "hice pan hoy", "errors": [], "prompt": "lesson-made-bread"},
+        {"text": "ayer compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "yo compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "compré pan ayer", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "sí, compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer compré pan en la panadería", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer compro pan", "errors": ["conj.tense"], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer yo compraste pan", "errors": ["conj.person"], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "yo fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "fui a la panadería ayer", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "ayer fui al río", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "ayer voy a la panadería", "errors": ["conj.tense"], "prompt": "lesson-ayer-went"},
+        {"text": "yo fuiste a la panadería", "errors": ["conj.person"], "prompt": "lesson-ayer-went"},
+        {"text": "ayer comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "yo comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "comí una manzana ayer", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer comí fruta", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer como una manzana", "errors": ["conj.tense"], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer yo comiste una manzana", "errors": ["conj.person"], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer fui a la panadería y compré pan", "errors": [], "prompt": "lesson-ayer-day"},
+        {"text": "fui a la panadería y compré pan", "errors": [], "prompt": "lesson-ayer-day"},
+        {"text": "yo fui a la panadería y compré pan", "errors": [], "prompt": "lesson-ayer-day"},
+        {"text": "ayer compré pan y fui a la panadería", "errors": [], "prompt": "lesson-ayer-day"},
+        {"text": "ayer fui a la panadería y compro pan", "errors": ["conj.tense"], "prompt": "lesson-ayer-day"},
+        {"text": "yo fuiste a la panadería y compré pan", "errors": ["conj.person"], "prompt": "lesson-ayer-day"}
       ]
     },
     {

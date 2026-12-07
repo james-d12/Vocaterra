@@ -5,8 +5,8 @@
   "npc": "villager",
   "level": "a1",
   "autoStart": false,
-  "after": "como-es",
-  "session": 7,
+  "after": "ayer",
+  "session": 8,
   "verbs": [
     {
       "lemma": "ir",
