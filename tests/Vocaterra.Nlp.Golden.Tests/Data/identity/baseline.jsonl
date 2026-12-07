@@ -6650,6 +6650,15 @@
 {"id":"dialogue:guide.lesson.tienes_madera.1","stages":{"render":"ad62138ee1cf7c71"}}
 {"id":"dialogue:guide.lesson.village.1","stages":{"render":"e6511891fd3030e2"}}
 {"id":"dialogue:guide.lesson.villager.ate.1","stages":{"render":"30d34b4c5447c760"}}
+{"id":"dialogue:guide.lesson.villager.ayer_ate.1","stages":{"render":"f33942e24246cbbd"}}
+{"id":"dialogue:guide.lesson.villager.ayer_bought.1","stages":{"render":"8a1160d0db819172"}}
+{"id":"dialogue:guide.lesson.villager.ayer_day.1","stages":{"render":"7abf3bf1ded61237"}}
+{"id":"dialogue:guide.lesson.villager.ayer_have.1","stages":{"render":"a674aa7031df142e"}}
+{"id":"dialogue:guide.lesson.villager.ayer_how.1","stages":{"render":"da4137b08f3a21fa"}}
+{"id":"dialogue:guide.lesson.villager.ayer_model.1","stages":{"render":"9bc4a526caaf7236"}}
+{"id":"dialogue:guide.lesson.villager.ayer_thirst.1","stages":{"render":"c8925fd7f0352aec"}}
+{"id":"dialogue:guide.lesson.villager.ayer_where.1","stages":{"render":"d4068b3b39380721"}}
+{"id":"dialogue:guide.lesson.villager.ayer_why.1","stages":{"render":"d17b6d87ef7e4f43"}}
 {"id":"dialogue:guide.lesson.villager.coins.1","stages":{"render":"17862fd1a87ab15c"}}
 {"id":"dialogue:guide.lesson.villager.day.1","stages":{"render":"0068504c57dbf6d3"}}
 {"id":"dialogue:guide.lesson.villager.eat.1","stages":{"render":"4f8acb7191d64485"}}

@@ -28,12 +28,15 @@ public sealed partial class NoLessonIdsInSourceTests
             {
                 number++;
                 var code = Comment().Replace(line, string.Empty);
-                found.AddRange(Quoted().Matches(code).Select(static m => m.Groups[1].Value).Where(ids.Contains).Select(id => $"{relative}:{number}: \"{id}\""));
+                found.AddRange(Quoted().Matches(code).Select(static m => m.Groups[1].Value).Where(id => ids.Contains(id) && !IsTheWordInTheLanguagePack(relative, id)).Select(id => $"{relative}:{number}: \"{id}\""));
             }
         }
 
         Assert.True(found.Count == 0, "A lesson's id is named in the code; the pass's lessons are the list in game/world.json:\n" + string.Join("\n", found));
     }
+
+    // Lesson 10's id is the Spanish word «ayer» (Z12): the language pack's own word lists name it, as the word it is, not as a lesson.
+    private static bool IsTheWordInTheLanguagePack(string relative, string id) => id == "ayer" && relative.StartsWith("src/Vocaterra.Nlp", StringComparison.Ordinal);
 
     [Fact]
     public void Given_ALineOfCode_When_ItIsScanned_Then_AQuotedIdIsFoundAndCommentsAndLongerWordsPass()

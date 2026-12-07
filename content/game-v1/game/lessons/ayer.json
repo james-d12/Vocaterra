@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "ayer",
+  "npc": "villager",
+  "level": "a2",
+  "autoStart": false,
+  "after": "como-es",
+  "session": 8,
+  "verbs": [
+    {
+      "lemma": "comprar",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "ir",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "comer",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "tener",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    }
+  ],
+  "steps": [
+    {
+      "id": "y1-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "lesson-wellbeing",
+      "line": "guide.lesson.villager.ayer_how.1",
+      "build": true
+    },
+    {
+      "id": "y1-review",
+      "type": "review",
+      "candidates": [
+        {
+          "phrase": "necesito-pan",
+          "line": "guide.lesson.villager.need.1"
+        },
+        {
+          "phrase": "tengo-madera",
+          "line": "guide.lesson.villager.ayer_have.1"
+        },
+        {
+          "phrase": "quiero-agua-por-favor",
+          "line": "guide.lesson.villager.ayer_thirst.1"
+        }
+      ]
+    },
+    {
+      "id": "y2-model",
+      "type": "model",
+      "line": "guide.lesson.villager.ayer_model.1"
+    },
+    {
+      "id": "y2-bought",
+      "type": "answer",
+      "phrase": "ayer-compre-pan",
+      "prompt": "lesson-ayer-bought",
+      "line": "guide.lesson.villager.ayer_bought.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y2-where",
+      "type": "answer",
+      "phrase": "ayer-fui-a-la-panaderia",
+      "prompt": "lesson-ayer-went",
+      "line": "guide.lesson.villager.ayer_where.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y3-ate",
+      "type": "answer",
+      "phrase": "ayer-comi-una-manzana",
+      "prompt": "lesson-ayer-ate",
+      "line": "guide.lesson.villager.ayer_ate.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y4-why",
+      "type": "answer",
+      "phrase": "ayer-tuve-que-ir",
+      "prompt": "lesson-ayer-why",
+      "line": "guide.lesson.villager.ayer_why.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y4-day",
+      "type": "answer",
+      "phrase": "ayer-fui-y-compre-pan",
+      "prompt": "lesson-ayer-day",
+      "line": "guide.lesson.villager.ayer_day.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y5-review",
+      "type": "review",
+      "candidates": [
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "guide.lesson.villager.today.1"
+        },
+        {
+          "phrase": "tengo-que-comprar-pan",
+          "line": "guide.lesson.villager.must.1"
+        }
+      ]
+    },
+    {
+      "id": "y5-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "villager_bye.2",
+      "build": true
+    },
+    {
+      "id": "y5-recap",
+      "type": "recap"
+    }
+  ]
+}
