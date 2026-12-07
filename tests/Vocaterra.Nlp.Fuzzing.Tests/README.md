@@ -294,6 +294,8 @@ code comments and here, with the reason:
   outcome kind, not an enumeration, so it is no longer among the enumerated fields: an unknown kind is a valid kind. An empty kind is refused by
   the effect table, and M19b added that case to O15: `EmptyRequiredString` empties an effect's `effectId`, `intent` or `kind` and a prompt's
   `promptId`, and `AnEmptyRequiredString_IsRefused_NamingTheDamagedFile` checks each of the four fields by name as well.)
+  (M112) O15 runs several loads at once under the 1.5 GiB heap limit, so nothing in it may hold the bundle's speech (190 MB and growing): the loader
+  hashes a binary host file as a stream, and `ContentMutationGen` keeps only the length of each speech clip and links or copies it from disk.
   Dropping or retyping a field the loader does not require may leave a
   loadable bundle; `KnownTolerances.AcceptedContentField` lists those places (optional by design, or a silent default; known findings below) and an
   accepted mutation anywhere else fails. "Naming the mutated path" holds for those four kinds; removing or retyping a definition (an intent's

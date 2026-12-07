@@ -135,14 +135,14 @@
     },
     {
       "answerId": "buscare-madera",
-      "canonical": "buscaré madera para Luz",
-      "aliases": ["buscaré madera", "yo buscaré madera para Luz", "mañana buscaré madera para Luz", "buscaré madera para Luz mañana"],
+      "canonical": "buscaré madera",
+      "aliases": ["yo buscaré madera", "mañana buscaré madera", "buscaré madera mañana", "buscaré madera para Luz"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {
-      "answerId": "ire-al-rio",
-      "canonical": "iré al río",
-      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "la semana que viene iré al río", "pasado mañana iré al río"],
+      "answerId": "ire-a-la-panaderia",
+      "canonical": "iré a la panadería",
+      "aliases": ["yo iré a la panadería", "sí, iré a la panadería", "mañana iré a la panadería", "la semana que viene iré a la panadería", "pasado mañana iré a la panadería"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {
