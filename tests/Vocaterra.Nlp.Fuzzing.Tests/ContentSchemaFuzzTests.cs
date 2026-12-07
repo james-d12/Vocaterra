@@ -185,7 +185,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(Harness.Bundle.ContentHash, ContentMutationGen.Shared.BaseHash);
+        // M125: the shared catalog carries the agents in long form, so its hash is no longer the repository bundle's (the first loop pins it to its own files).
         Assert.NotEmpty(ContentLoader.Load(ContentMutationGen.WithEffects.Directory, LoadOptions).Effects.Effects);
     }
 

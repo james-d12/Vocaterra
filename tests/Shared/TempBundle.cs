@@ -136,19 +136,66 @@ internal sealed class TempBundle : IDisposable
     /// loaded, and each agent's expanded definition is written back, a form the loader accepts. Call it before the test's other edits (the copy must load),
     /// then <see cref="EditJson"/> the agents. The behaviour modules stay in the copy, unused.
     /// </summary>
-    public void ExpandAgents()
+    /// <param name="dropModules">Also delete the behaviour modules and their provenance items (a test that walks the files of the copy should not reach a module no agent includes).</param>
+    public void ExpandAgents(bool dropModules = false)
     {
         var bundle = Load();
         foreach (var file in System.IO.Directory.EnumerateFiles(PathOf("agents"), "*.json").ToList())
         {
             var agent = bundle.Agents[JsonNode.Parse(File.ReadAllText(file, Encoding.UTF8))!["agentId"]!.GetValue<string>()];
-            var node = JsonNode.Parse(Vocaterra.Nlp.Core.Determinism.CanonicalJson.Serialize(agent.Definition))!;
-            File.WriteAllText(file, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n", new UTF8Encoding(false));
+            File.WriteAllText(file, LongFormAgent(agent.Definition), new UTF8Encoding(false));
+        }
+
+        if (dropModules && System.IO.Directory.Exists(PathOf("behaviours")))
+        {
+            System.IO.Directory.Delete(PathOf("behaviours"), recursive: true);
+            var kept = File.ReadAllLines(PathOf("provenance.json")).Where(static line => !line.Contains("\"behaviours/", StringComparison.Ordinal));
+            File.WriteAllText(PathOf("provenance.json"), string.Join('\n', kept) + "\n", new UTF8Encoding(false));
         }
 
         if (_rehash)
         {
             Rehash();
+        }
+    }
+
+    /// <summary>
+    /// The long-form file text of an agent's definition: what the hand-written long form looked like. The serializer writes every unset optional field as
+    /// <c>null</c>; those are left out (an explicit <c>null</c> stays only for a transition's <c>to</c> and an action's <c>variantPoolId</c>, which the long form
+    /// wrote for a host-voiced pool and a state that stays), so a test or a fuzz walk that removes a field removes a field that was there.
+    /// </summary>
+    public static string LongFormAgent(Vocaterra.Nlp.Decision.ConversationAgents.AgentDefinition definition)
+    {
+        var node = JsonNode.Parse(Vocaterra.Nlp.Core.Determinism.CanonicalJson.Serialize(definition))!;
+        DropNulls(node);
+        return node.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n";
+    }
+
+    private static void DropNulls(JsonNode? node)
+    {
+        switch (node)
+        {
+            case JsonObject obj:
+                foreach (var key in obj.Select(static pair => pair.Key).ToList())
+                {
+                    if (obj[key] is null && key is not ("to" or "variantPoolId"))
+                    {
+                        obj.Remove(key);
+                    }
+                    else
+                    {
+                        DropNulls(obj[key]);
+                    }
+                }
+
+                break;
+            case JsonArray array:
+                foreach (var item in array)
+                {
+                    DropNulls(item);
+                }
+
+                break;
         }
     }
 

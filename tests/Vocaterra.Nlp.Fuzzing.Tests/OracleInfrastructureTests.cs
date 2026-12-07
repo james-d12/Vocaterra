@@ -266,7 +266,13 @@ public sealed class OracleInfrastructureTests
         try
         {
             Assert.Equal(catalog.Files, Directory.EnumerateFiles(pristine, "*", SearchOption.AllDirectories).Select(path => Path.GetRelativePath(pristine, path).Replace('\\', '/')).Order(StringComparer.Ordinal).ToArray());
-            Assert.Equal(SpanishContent.Load(pristine).ContentHash, PipelineHarness.Shared.Bundle.ContentHash);
+            // M125: the catalog carries the agents in long form, so its hash is its own; the bundle it loads is the repository's (same agents, same dialogue).
+            var loaded = SpanishContent.Load(pristine);
+            Assert.Equal(catalog.BaseHash, loaded.ContentHash);
+            Assert.Equal(PipelineHarness.Shared.Bundle.Agents.Keys.Order(), loaded.Agents.Keys.Order());
+            Assert.All(loaded.Agents, pair => Assert.Equal(
+                Vocaterra.Nlp.Core.Determinism.CanonicalJson.Serialize(PipelineHarness.Shared.Bundle.Agents[pair.Key].Definition with { VariantPools = null }),
+                Vocaterra.Nlp.Core.Determinism.CanonicalJson.Serialize(pair.Value.Definition with { VariantPools = null })));
 
             var rng = new SeededRng(7);
             var kinds = Enumerable.Range(0, 400).Select(_ => catalog.Build(rng).Kind).Distinct().Order().ToArray();
