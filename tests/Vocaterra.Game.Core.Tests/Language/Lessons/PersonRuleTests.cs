@@ -64,6 +64,7 @@ public sealed class PersonRuleTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("quiero comprar pan, ¿tienes monedas?")] // a verb in a clause the player ended with a question mark is not judged
+    [InlineData("quiero comprar pan ¿tienes monedas?")] // ¿ starts the question even with no preceding comma
     [InlineData("¿tienes monedas? quiero comprar pan")]
     [InlineData("quiero comprar pan, pero ¿tienes monedas?")]
     [InlineData("¿tienes dos monedas? quiero comprar pan")] // question clause survives number-word normalization
@@ -76,6 +77,18 @@ public sealed class PersonRuleTests(ITestOutputHelper output)
 
         Assert.Null(session.Lessons.WrongPerson(step, read, "1sg"));
         Assert.Null(session.Lessons.WrongPerson(step, bare, "1sg"));
+    }
+
+    [Fact]
+    public void StatementFollowedByInvertedQuestionMarksOnlyTheQuestionTokens()
+    {
+        var session = Free();
+        var (read, _) = Turns(session, "quiero comprar pan ¿tienes monedas?");
+        var words = read.Words!;
+
+        Assert.False(words.Single(static w => w.Text == "quiero").InQuestion);
+        Assert.True(words.Single(static w => w.Text == "tienes").InQuestion);
+        Assert.True(words.Single(static w => w.Text == "monedas").InQuestion);
     }
 
     [Fact]

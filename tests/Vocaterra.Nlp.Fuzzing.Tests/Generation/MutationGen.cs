@@ -968,9 +968,8 @@ public static class MutationGen
                 return null;
             }
 
-            // Clause-scoped CheckTense stops propagating an initial past marker across a clause-splitting subordinator (pero, porque, aunque,
-            // mientras, sino, cuando, si) once a finite verb has appeared on both sides, or across y/e when the following clause carries a
-            // present/future marker. Only finite verbs governed by the prepended "ayer" are expected to be tagged conj.tense.
+            // Within one sentence, clause-scoped CheckTense keeps an initial past marker across later clauses unless a clause carries its own
+            // present or future time marker (per TimeMarkerModel / SpanishTimeMarkers, so "la mañana" stays a noun rather than a future marker).
             var finite = FiniteGovernedByInitialPastMarker(allFinite);
             if (finite.Count == 0)
             {
@@ -1045,45 +1044,62 @@ public static class MutationGen
 
         private List<int> FiniteGovernedByInitialPastMarker(List<int> allFinite)
         {
-            var end = _tokens.Count;
-            for (var k = 1; k < _tokens.Count; k++)
+            if (allFinite.Count <= 1)
             {
-                var word = _tokens[k].Norm;
-                var isSubordinator = word is "pero" or "porque" or "aunque" or "mientras" or "sino" or "cuando" or "si";
-                var isAnd = word is "y" or "e";
-                if (!isSubordinator && !isAnd)
+                return allFinite;
+            }
+
+            var clauses = new List<(int Start, int End)>();
+            var start = 0;
+            for (var v = 0; v + 1 < allFinite.Count; v++)
+            {
+                var leftVerb = allFinite[v];
+                var rightVerb = allFinite[v + 1];
+                var split = -1;
+                for (var k = leftVerb + 1; k <= rightVerb; k++)
                 {
-                    continue;
+                    if (_tokens[k].Norm is "pero" or "porque" or "aunque" or "mientras" or "sino" or "cuando" or "si")
+                    {
+                        split = k;
+                        break;
+                    }
                 }
 
-                var hasBefore = allFinite.Any(i => i < k);
-                var hasAfter = allFinite.Any(i => i >= k);
-                if (!hasBefore || !hasAfter)
+                if (split < 0)
                 {
-                    continue;
+                    for (var k = rightVerb; k > leftVerb; k--)
+                    {
+                        if (_tokens[k].Norm is "y" or "e")
+                        {
+                            split = k;
+                            break;
+                        }
+                    }
                 }
 
-                if (isSubordinator || HasPresentOrFutureWord(k, _tokens.Count))
+                if (split > start)
                 {
-                    end = k;
+                    clauses.Add((start, split));
+                    start = split;
+                }
+            }
+
+            clauses.Add((start, _tokens.Count));
+            var words = _tokens.Select(t => ((string?)t.Norm, (IReadOnlyList<LexicalFeatures>)_words.Lexicon.Lookup(t.Norm))).ToList();
+            var governedEnd = clauses[0].End;
+            for (var c = 1; c < clauses.Count; c++)
+            {
+                var (cStart, cEnd) = clauses[c];
+                var markers = TimeMarkerModel.Find(words.GetRange(cStart, cEnd - cStart));
+                if (markers.Present || markers.Future)
+                {
                     break;
                 }
+
+                governedEnd = cEnd;
             }
 
-            return allFinite.Where(i => i < end).ToList();
-        }
-
-        private bool HasPresentOrFutureWord(int start, int end)
-        {
-            for (var i = start; i < end; i++)
-            {
-                if (_tokens[i].Norm is "ahora" or "hoy" or "actualmente" or "mañana" or "próximo" or "próxima")
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return allFinite.Where(i => i < governedEnd).ToList();
         }
 
         public MutatedSentence? VocabUnknown()

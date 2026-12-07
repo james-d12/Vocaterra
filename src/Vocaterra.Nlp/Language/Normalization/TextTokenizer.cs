@@ -10,7 +10,8 @@ namespace Vocaterra.Nlp.Language.Normalization;
 /// <param name="Original">The NFC form of the source substring.</param>
 /// <param name="AfterMark">True when a clause mark (see <see cref="TextTokenizer.IsClauseMark"/>) stands between this word and the one before it in the source (Z01b).</param>
 /// <param name="EndsQuestion">True when a question mark stands between this word and the one after it, or after it at the end of the source (M105).</param>
-public readonly record struct TokenizedWord(string Text, string Original, bool AfterMark = false, bool EndsQuestion = false);
+/// <param name="AfterSentenceMark">True when a sentence boundary mark (see <see cref="TextTokenizer.IsSentenceMark"/>) stands between this word and the one before it in the source.</param>
+public readonly record struct TokenizedWord(string Text, string Original, bool AfterMark = false, bool EndsQuestion = false, bool AfterSentenceMark = false);
 
 /// <summary>
 /// The language-neutral part of text normalization (M53): NFC, invariant lower case, punctuation dropped, white space collapsed, and the final
@@ -75,12 +76,16 @@ public static class TextTokenizer
         var words = new List<TokenizedWord>();
         var i = 0;
         var mark = false;
+        var sentenceMark = false;
         while (i < input.Length)
         {
             if (!char.IsLetterOrDigit(input[i]))
             {
-                mark |= IsClauseMark(input[i]);
-                if (input[i] is '?' or '\uFF1F' && words.Count > 0 && !words[^1].EndsQuestion)
+                var c = input[i];
+                mark |= IsClauseMark(c);
+                var isEllipsisDot = c == '.' && ((i > 0 && input[i - 1] == '.') || (i + 1 < input.Length && input[i + 1] == '.'));
+                sentenceMark |= !isEllipsisDot && IsSentenceMark(c);
+                if (c is '?' or '\uFF1F' && words.Count > 0 && !words[^1].EndsQuestion)
                 {
                     words[^1] = words[^1] with { EndsQuestion = true };
                 }
@@ -110,8 +115,9 @@ public static class TextTokenizer
 
             var original = input.Substring(start, i - start).Normalize(NormalizationForm.FormC);
             var text = Lower(original);
-            words.Add(new TokenizedWord(text, original, mark && words.Count > 0));
+            words.Add(new TokenizedWord(text, original, mark && words.Count > 0, false, sentenceMark && words.Count > 0));
             mark = false;
+            sentenceMark = false;
         }
 
         return words;
@@ -119,12 +125,21 @@ public static class TextTokenizer
 
     /// <summary>
     /// True for a character that marks a break between clauses or phrases when it stands between two words: a comma, semicolon, colon, full stop, question or
-    /// exclamation mark, ellipsis or dash (also the full-width forms). Quotes, brackets, hyphens joining a word and the inverted marks are not breaks.
+    /// exclamation mark (including inverted <c>¿</c> and <c>¡</c> between two words), ellipsis or dash (also the full-width forms). Quotes, brackets and hyphens joining a word are not breaks.
     /// </summary>
     /// <param name="c">The character.</param>
     public static bool IsClauseMark(char c)
     {
-        return c is ',' or ';' or ':' or '.' or '?' or '!' or '\u2026' or '\u2013' or '\u2014' or '\uFF0C' or '\uFF1B' or '\uFF1A' or '\u3002' or '\uFF1F' or '\uFF01';
+        return c is ',' or ';' or ':' or '.' or '?' or '!' or '\u00BF' or '\u00A1' or '\u2026' or '\u2013' or '\u2014' or '\uFF0C' or '\uFF1B' or '\uFF1A' or '\u3002' or '\uFF1F' or '\uFF01';
+    }
+
+    /// <summary>
+    /// True for a character that starts a new sentence when it stands between two words: full stop, question or exclamation mark, or inverted <c>¿</c>/<c>¡</c> (and full-width forms).
+    /// </summary>
+    /// <param name="c">The character.</param>
+    public static bool IsSentenceMark(char c)
+    {
+        return c is '.' or '?' or '!' or '\u00BF' or '\u00A1' or '\u3002' or '\uFF1F' or '\uFF01';
     }
 
     private static string Lower(string nfc)
@@ -157,6 +172,7 @@ public static class TextTokenizer
         var tokens = new Token[words.Count];
         List<int>? breaks = null;
         List<int>? questions = null;
+        List<int>? sentenceBreaks = null;
         for (var i = 0; i < tokens.Length; i++)
         {
             if (i > 0)
@@ -165,6 +181,11 @@ public static class TextTokenizer
                 if (captureBreaks && words[i].AfterMark)
                 {
                     (breaks ??= []).Add(i);
+                }
+
+                if (captureBreaks && words[i].AfterSentenceMark)
+                {
+                    (sentenceBreaks ??= []).Add(i);
                 }
             }
 
@@ -178,6 +199,6 @@ public static class TextTokenizer
             text.Append(word.Text);
         }
 
-        return new NormalizedText(text.ToString(), tokens) { Breaks = breaks, Questions = questions };
+        return new NormalizedText(text.ToString(), tokens) { Breaks = breaks, Questions = questions, SentenceBreaks = sentenceBreaks };
     }
 }

@@ -111,4 +111,14 @@ public class RecastReadAsAccentedTests
         Assert.Equal(LexiconSchema.Adjective, analysis.Words![1].Reading!.Pos);
         Assert.Equal("donde esta espada", RecastBuilder.Build(text, analysis, Words, SpanishLanguagePack.Instance));
     }
+
+    [Fact]
+    public void RecastFallsBackCleanlyWhenAnalysisWordsCountDoesNotMatchTokens()
+    {
+        var text = SpanishTextNormalizer.Normalize("dónde esta el árbol", new NormalizationOptions { NumbersToDigits = false, ConvertIndefiniteArticles = false });
+        var full = new LinguisticAnalyzer(Words, SpanishLanguagePack.Instance).Analyze(text, []);
+        var mismatched = full with { Words = [full.Words![0]] };
+
+        Assert.Equal("dónde está el árbol", RecastBuilder.Build(text, mismatched, Words, SpanishLanguagePack.Instance));
+    }
 }

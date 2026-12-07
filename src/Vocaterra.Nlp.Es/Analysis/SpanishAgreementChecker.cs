@@ -22,6 +22,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
     private readonly List<ErrorTag> _errors;
     private readonly IAnalysisRules _rules;
     private readonly IReadOnlyList<int> _breaks;
+    private readonly IReadOnlyList<int> _sentenceBreaks;
     private readonly AnalysisTrace? _trace;
 
     // M73: the verbs CheckSubjectVerb agreed with a subject pronoun before them, so that CheckPostverbalSubject does not take a phrase after one of them as a second
@@ -34,13 +35,15 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         List<ErrorTag> errors,
         IAnalysisRules rules,
         IReadOnlyList<int>? breaks = null,
-        AnalysisTrace? trace = null)
+        AnalysisTrace? trace = null,
+        IReadOnlyList<int>? sentenceBreaks = null)
     {
         _tokens = tokens;
         _morphology = morphology;
         _errors = errors;
         _rules = rules;
         _breaks = breaks ?? [];
+        _sentenceBreaks = sentenceBreaks ?? [];
         _trace = trace;
     }
 
@@ -356,51 +359,91 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         // conj.tense on the same word would be two errors with one tag and one span.
         var afterIrA = FormsAfterIrA();
         var afterModal = FormsAfterModal();
-        var prevClauseWasPast = false;
-        foreach (var (start, end, joinedByAnd) in TenseClauses())
+        foreach (var (sentStart, sentEnd) in SentenceRanges())
         {
-            var hasPast = HasPastTimeMarkerInRange(start, end);
-            var hasNonPast = HasPresentOrFutureMarkerInRange(start, end);
-            var clauseIsPast = hasPast || (joinedByAnd && prevClauseWasPast && !hasNonPast);
-            prevClauseWasPast = clauseIsPast;
-            if (!clauseIsPast)
+            var clauses = TenseClauses(sentStart, sentEnd);
+            var isPast = new bool[clauses.Count];
+            var hasNonPast = new bool[clauses.Count];
+
+            // Within one sentence, a new clause stays in the past unless it introduces its own present or future time marker.
+            for (var c = 0; c < clauses.Count; c++)
             {
-                continue;
+                var (start, end, _) = clauses[c];
+                var hasPast = HasPastTimeMarkerInRange(start, end);
+                hasNonPast[c] = HasPresentOrFutureMarkerInRange(start, end);
+                isPast[c] = hasPast || (c > 0 && isPast[c - 1] && !hasNonPast[c]);
             }
 
-            for (var i = start; i < end; i++)
+            // When y/e coordinates clauses and the past marker sits at the end ("compro pan y como queso ayer"), carry the past backwards across y/e
+            // unless the earlier clause carries its own present or future time marker ("hoy compro pan y ayer comí queso").
+            for (var c = clauses.Count - 2; c >= 0; c--)
             {
-                if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
+                if (clauses[c + 1].JoinedByAnd && isPast[c + 1] && !hasNonPast[c])
+                {
+                    isPast[c] = true;
+                }
+            }
+
+            for (var c = 0; c < clauses.Count; c++)
+            {
+                if (!isPast[c])
                 {
                     continue;
                 }
 
-                var finite = Readings(i, static r => IsFiniteVerb(r) && r.Tense is not null);
-                if (finite.Count == 0
-                    || finite.Any(static r => r.Tense is LexiconSchema.Preterite or LexiconSchema.Imperfect or LexiconSchema.Conditional))
+                var (start, end, _) = clauses[c];
+                for (var i = start; i < end; i++)
                 {
-                    continue;
-                }
+                    if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
+                    {
+                        continue;
+                    }
 
-                var present = finite.FirstOrDefault(static r => r.Tense == LexiconSchema.Present)
-                    ?? finite.FirstOrDefault(static r => r.Tense == LexiconSchema.Future);
-                if (present is null)
-                {
-                    continue;
-                }
+                    var finite = Readings(i, static r => IsFiniteVerb(r) && r.Tense is not null);
+                    if (finite.Count == 0
+                        || finite.Any(static r => r.Tense is LexiconSchema.Preterite or LexiconSchema.Imperfect or LexiconSchema.Conditional))
+                    {
+                        continue;
+                    }
 
-                var expected = _morphology.Conjugate(present.Lemma, present.Person!, present.Number!, LexiconSchema.Preterite) ?? string.Empty;
-                Add(ErrorTags.ConjTense, i, i, expected, TextOf(i), "C.tense-past");
+                    var present = finite.FirstOrDefault(static r => r.Tense == LexiconSchema.Present)
+                        ?? finite.FirstOrDefault(static r => r.Tense == LexiconSchema.Future);
+                    if (present is null)
+                    {
+                        continue;
+                    }
+
+                    var expected = _morphology.Conjugate(present.Lemma, present.Person!, present.Number!, LexiconSchema.Preterite) ?? string.Empty;
+                    Add(ErrorTags.ConjTense, i, i, expected, TextOf(i), "C.tense-past");
+                }
             }
         }
     }
 
-    // Segments the utterance into clauses for tense checking using both punctuation breaks and lexical clause linkers (pero, porque, aunque, mientras, cuando, si, y, e),
-    // splitting only where both sides contain a finite verb so fronted time adverbs ("ayer, compro pan") and noun lists stay in one clause.
-    private List<(int Start, int End, bool JoinedByAnd)> TenseClauses()
+    // Splits the utterance at hard sentence boundaries (., ?, !, ¿, ¡ between two words), resetting tense across separate sentences ("ayer comí pan. tengo hambre.").
+    private List<(int Start, int End)> SentenceRanges()
+    {
+        var ranges = new List<(int Start, int End)>();
+        var start = 0;
+        foreach (var boundary in _sentenceBreaks)
+        {
+            if (boundary > start && boundary < _tokens.Count)
+            {
+                ranges.Add((start, boundary));
+                start = boundary;
+            }
+        }
+
+        ranges.Add((start, _tokens.Count));
+        return ranges;
+    }
+
+    // Segments one sentence into clauses for tense checking using intra-sentence breaks and lexical clause linkers (pero, porque, aunque, mientras, sino, cuando, si, y, e),
+    // splitting only between consecutive finite verbs so fronted time adverbs ("ayer, compro pan") and noun lists stay in one clause.
+    private List<(int Start, int End, bool JoinedByAnd)> TenseClauses(int rangeStart, int rangeEnd)
     {
         var verbs = new List<int>();
-        for (var i = 0; i < _tokens.Count; i++)
+        for (var i = rangeStart; i < rangeEnd; i++)
         {
             if (_tokens[i].Readings.Any(IsFiniteVerb))
             {
@@ -410,11 +453,11 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         if (verbs.Count <= 1)
         {
-            return [(0, _tokens.Count, false)];
+            return [(rangeStart, rangeEnd, false)];
         }
 
         var clauses = new List<(int Start, int End, bool JoinedByAnd)>();
-        var start = 0;
+        var start = rangeStart;
         var joinedByAnd = false;
         for (var v = 0; v + 1 < verbs.Count; v++)
         {
@@ -471,7 +514,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             }
         }
 
-        clauses.Add((start, _tokens.Count, joinedByAnd));
+        clauses.Add((start, rangeEnd, joinedByAnd));
         return clauses;
     }
 
@@ -503,7 +546,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
     {
         for (var i = start; i < end; i++)
         {
-            if (TextOf(i) is "ahora" or "hoy" or "actualmente")
+            if (SpanishTimeMarkers.PresentAdverbs.Contains(TextOf(i), StringComparer.Ordinal))
             {
                 return true;
             }

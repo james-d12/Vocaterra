@@ -71,6 +71,11 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
     public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) =>
         new SpanishAgreementChecker(resolved, _morphology, errors, this);
 
-    public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors, IReadOnlyList<int> breaks, AnalysisTrace? trace = null) =>
-        new SpanishAgreementChecker(resolved, _morphology, errors, this, breaks, trace);
+    public IAgreementChecker CreateAgreementChecker(
+        IReadOnlyList<AnalyzedToken> resolved,
+        List<ErrorTag> errors,
+        IReadOnlyList<int> breaks,
+        AnalysisTrace? trace = null,
+        IReadOnlyList<int>? sentenceBreaks = null) =>
+        new SpanishAgreementChecker(resolved, _morphology, errors, this, breaks, trace, sentenceBreaks);
 }

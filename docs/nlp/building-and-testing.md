@@ -51,14 +51,14 @@ process is marked slow (the constant is in `tests/Shared/TestSpeed.cs`); a test 
 ### Fuzz tests
 
 `tests/Vocaterra.Nlp.Fuzzing.Tests` generates inputs from the lexicon, the intent grammars and `content/game-v1`, and checks sixteen oracles against the
-real stages. It needs no model; `scripts/test.sh full` and the merge gate exclude it, while `scripts/test.sh ci`, CI's `build-and-test` job, and a direct run execute it at full depth:
+real stages. It needs no model; `scripts/test.sh full` excludes it, `scripts/merge-gate.sh` runs `fuzz-core` on NLP/content scopes and with `--pr`, and `scripts/test.sh ci`, CI's `test-nlp-and-fuzz` job, and a direct run execute the full fuzz suite at default depth:
 
 ```bash
 dotnet test tests/Vocaterra.Nlp.Fuzzing.Tests
 ```
 
 To soak it, raise the iteration count of the oracle groups with environment variables (CI runs the suite at its default
-depth in the `build-and-test` job; there is no soak job):
+depth in the `test-nlp-and-fuzz` job; there is no soak job):
 
 ```bash
 VOCATERRA_FUZZ_ITERATIONS=50000 VOCATERRA_FUZZ_ITERATIONS_GRAMMAR=50000 VOCATERRA_FUZZ_ITERATIONS_SIGNAL=10000 \

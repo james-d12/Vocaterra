@@ -18,10 +18,11 @@ internal sealed class SpanishRecastPolicy : IRecastPolicy
         ArgumentNullException.ThrowIfNull(text);
         ArgumentNullException.ThrowIfNull(analysis);
         ArgumentNullException.ThrowIfNull(lexicon);
+        var hasResolvedWords = analysis.Words is { Count: > 0 } words && words.Count == analysis.Tokens.Count;
         var analysed = AccentRestoration.SpellingsFor(
             lexicon,
             analysis,
-            analysis.Words is { Count: > 0 } ? null : AnalysisRules.For(SpanishLanguagePack.Instance));
+            hasResolvedWords ? null : AnalysisRules.For(SpanishLanguagePack.Instance));
         var result = new Dictionary<int, string>();
         foreach (var token in text.Tokens)
         {

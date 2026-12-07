@@ -174,6 +174,7 @@ public sealed class LinguisticAnalyzer
         ArgumentNullException.ThrowIfNull(readings);
         var text = readings.Text;
         var breaks = text.Breaks ?? [];
+        var sentenceBreaks = text.SentenceBreaks ?? [];
         var errors = new List<ErrorTag>();
         var slipErrors = new List<ErrorTag>();
         var analyzed = new List<AnalyzedToken>(readings.Tokens);
@@ -241,7 +242,7 @@ public sealed class LinguisticAnalyzer
             }
         }
 
-        var resolved = ReadingResolver.Resolve(input, readings.AccentVariants, match, r => Cost(r, slips, breaks), _rules, _language.Folding, slips, trace);
+        var resolved = ReadingResolver.Resolve(input, readings.AccentVariants, match, r => Cost(r, slips, breaks, sentenceBreaks), _rules, _language.Folding, slips, trace);
 
         // An alternative slip is the learner's when the resolver read the word as the slip and nothing else; the returned token then lists its readings after the
         // lexicon's, as the intent stage needs them (cuánto costa matches cuánto [VERB:costar]). Otherwise the word is what the lexicon says, and nothing changes.
@@ -255,8 +256,31 @@ public sealed class LinguisticAnalyzer
         }
 
         var checkErrors = new List<ErrorTag>();
-        _rules.CreateAgreementChecker(resolved, checkErrors, breaks, trace).Run();
-        var notes = ReadAccentedVerbs(names, breaks, ref resolved, ref checkErrors);
+        var checkerTrace = trace is null ? null : new AnalysisTrace();
+        _rules.CreateAgreementChecker(resolved, checkErrors, breaks, checkerTrace, sentenceBreaks).Run();
+        var notes = ReadAccentedVerbs(names, breaks, sentenceBreaks, ref resolved, ref checkErrors);
+        if (trace is not null)
+        {
+            if (notes.Count == 0)
+            {
+                foreach (var ev in checkerTrace!.Events)
+                {
+                    trace.Record(ev.RuleId, ev.TokenIndex, ev.Detail);
+                }
+            }
+            else
+            {
+                foreach (var note in notes)
+                {
+                    var index = IndexOfSpan(resolved, note.Span);
+                    trace.Record("R.accent-verb", index, $"{note.Written} -> {note.Accented} ({note.Marks})");
+                }
+
+                // Re-run checker tracing on the final resolved tokens so superseded pre-accent errors (e.g. "ayer compre pan") are never left in the trace.
+                _rules.CreateAgreementChecker(resolved, [], breaks, trace, sentenceBreaks).Run();
+            }
+        }
+
         errors.AddRange(checkErrors);
 
         // A slip's error gives way to a check's error of the same tag on the same word (hay un pans: the article's number, pan, not the plural's ending).
@@ -290,7 +314,12 @@ public sealed class LinguisticAnalyzer
     // conj.tense compré (compró is the third person, another sentence), and a person error is left as it is (ella compro pan: compra; usted compro: compra; cómo se
     // llamo: llama), because the accented form there would change whom the sentence is about. A word whose accented forms are another verb's or no verb's (como,
     // cómo) is left to the accent variants of step 0.
-    private List<AccentNote> ReadAccentedVerbs(IReadOnlySet<int> names, IReadOnlyList<int> breaks, ref IReadOnlyList<AnalyzedToken> resolved, ref List<ErrorTag> checkErrors)
+    private List<AccentNote> ReadAccentedVerbs(
+        IReadOnlySet<int> names,
+        IReadOnlyList<int> breaks,
+        IReadOnlyList<int> sentenceBreaks,
+        ref IReadOnlyList<AnalyzedToken> resolved,
+        ref List<ErrorTag> checkErrors)
     {
         var notes = new List<AccentNote>();
         for (var i = 0; i < resolved.Count; i++)
@@ -321,7 +350,7 @@ public sealed class LinguisticAnalyzer
                 var trial = new List<AnalyzedToken>(resolved);
                 trial[i] = new AnalyzedToken(token, readings);
                 var trialErrors = new List<ErrorTag>();
-                _rules.CreateAgreementChecker(trial, trialErrors, breaks).Run();
+                _rules.CreateAgreementChecker(trial, trialErrors, breaks, null, sentenceBreaks).Run();
                 var before = checkErrors;
                 if (trialErrors.Exists(e => e.Span.Start < token.Span.End && token.Span.Start < e.Span.End) || trialErrors.Exists(e => !before.Contains(e)))
                 {
@@ -414,10 +443,23 @@ public sealed class LinguisticAnalyzer
     // nothing wrong with is cheaper (la costa, costa alone), and a reading of it that makes another mistake is dearer (cuánto costa: the noun disagrees with
     // cuánto, so the verb is read, with its missed stem change). The errors are counted double so that the half is a whole number; the order of every other
     // reading is unchanged.
-    private int Cost(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<IReadOnlyList<LexicalFeatures>> slips, IReadOnlyList<int> breaks)
+    private static int IndexOfSpan(IReadOnlyList<AnalyzedToken> tokens, TextSpan span)
+    {
+        for (var i = 0; i < tokens.Count; i++)
+        {
+            if (tokens[i].Token.Span == span)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private int Cost(IReadOnlyList<AnalyzedToken> resolved, IReadOnlyList<IReadOnlyList<LexicalFeatures>> slips, IReadOnlyList<int> breaks, IReadOnlyList<int> sentenceBreaks)
     {
         var found = new List<ErrorTag>();
-        var checker = _rules.CreateAgreementChecker(resolved, found, breaks);
+        var checker = _rules.CreateAgreementChecker(resolved, found, breaks, null, sentenceBreaks);
         checker.Run();
         var cost = found.Distinct().Count();
         cost += checker.HasPastTimeMarker() && !resolved.Any(static t => t.Readings.Any(ReadingClasses.IsFiniteVerb)) ? PastMarkerWithoutVerbCost : 0;

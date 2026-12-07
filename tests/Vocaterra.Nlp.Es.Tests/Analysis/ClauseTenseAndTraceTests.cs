@@ -32,10 +32,14 @@ public class ClauseTenseAndTraceTests
     [Theory]
     [InlineData("ayer comí pan y ahora tengo hambre")]
     [InlineData("ayer comí pan, y ahora tengo hambre")]
+    [InlineData("ayer comí pan, ahora tengo hambre")]
+    [InlineData("ayer fui al mercado pero ahora no tengo dinero")]
     [InlineData("quiero agua porque ayer trabajé")]
     [InlineData("hoy tengo hambre, pero ayer comí pan")]
     [InlineData("hoy tengo hambre pero ayer comí pan")]
+    [InlineData("hoy compro pan y ayer comí queso")]
     [InlineData("ayer comí pan. tengo hambre.")]
+    [InlineData("ayer comí pan ¿tienes hambre?")]
     [InlineData("ayer comí pan y mañana voy al río")]
     public void MultiClauseLinesWithDifferentTimeFramesAreClean(string sentence)
     {
@@ -48,13 +52,27 @@ public class ClauseTenseAndTraceTests
     [InlineData("ayer compro pan", "compré")]
     [InlineData("ayer, compro pan", "compré")]
     [InlineData("ayer comí pan y compro agua", "compré")]
-    [InlineData("ayer nosotros tenemos pan y agua pero no tengo monedas", "tuvimos")]
+    [InlineData("ayer fui al mercado, compro pan", "compré")]
+    [InlineData("ayer fui al mercado pero no compro pan", "compré")]
+    [InlineData("ayer comí pan y compro agua por la mañana", "compré")]
     public void PastTimeStillFlagsPresentVerbsInTheSameOrCoordinatedClause(string sentence, string expected)
     {
         var result = Analyze(sentence);
 
         var tense = Assert.Single(result.Errors, static e => e.Tag == ErrorTags.ConjTense);
         Assert.Equal(expected, tense.Expected);
+    }
+
+    [Theory]
+    [InlineData("compro pan y tengo hambre ayer", new[] { "compré", "tuve" })]
+    [InlineData("yo compro pan y yo como queso ayer", new[] { "compré", "comí" })]
+    [InlineData("ayer nosotros tenemos pan y agua pero no tengo monedas", new[] { "tuvimos", "tuve" })]
+    public void PastTimeCarriesAcrossCoordinatedAndConjoinedClauses(string sentence, string[] expectedForms)
+    {
+        var result = Analyze(sentence);
+
+        var actual = result.Errors.Where(static e => e.Tag == ErrorTags.ConjTense).Select(static e => e.Expected).ToArray();
+        Assert.Equal(expectedForms, actual);
     }
 
     [Fact]
@@ -68,5 +86,16 @@ public class ClauseTenseAndTraceTests
         Assert.Contains(trace.Events, static e => e.RuleId == "C.subject-verb");
         Assert.Contains(trace.Events, static e => e.RuleId == "C.determiner-agree");
         Assert.True(trace.Events.Count(static e => e.RuleId.StartsWith("C.", StringComparison.Ordinal)) == traced.Errors.Count);
+    }
+
+    [Fact]
+    public void AnalysisTraceDropsSupersededTenseErrorWhenReadAccentedVerbsResolvesIt()
+    {
+        var trace = new AnalysisTrace();
+        var traced = Analyze("ayer compre pan", trace);
+
+        Assert.Empty(traced.Errors);
+        Assert.Contains(trace.Events, static e => e.RuleId == "R.accent-verb");
+        Assert.DoesNotContain(trace.Events, static e => e.RuleId.StartsWith("C.", StringComparison.Ordinal));
     }
 }
