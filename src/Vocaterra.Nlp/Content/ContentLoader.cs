@@ -81,7 +81,8 @@ public static class ContentLoader
             parts.EvaluationConfig!,
             parts.Effects!,
             parts.Cefr,
-            HostFiles(files, options));
+            HostFiles(files, options),
+            StreamedHostFiles(files, options));
     }
 
     // The host-owned files: every file the loader does not parse, with the bytes the hash check read. Only a verified load exposes them.
@@ -95,13 +96,35 @@ public static class ContentLoader
 
         foreach (var path in files.Paths)
         {
-            if (!ContentPaths.IsLoaderOwned(path))
+            if (!ContentPaths.IsLoaderOwned(path) && !files.IsStreamed(path))
             {
                 hostFiles.Add(path, files.Bytes(path));
             }
         }
 
         return hostFiles;
+    }
+
+    // The host-owned binary files (the pre-rendered speech) were hashed as a stream and are not held in memory; the bundle reads one from disk on request and checks it
+    // against the digest of the load.
+    private static Dictionary<string, StreamedHostFile> StreamedHostFiles(BundleFiles files, ContentLoadOptions options)
+    {
+        var streamed = new Dictionary<string, StreamedHostFile>(StringComparer.Ordinal);
+        if (!options.VerifyHashes)
+        {
+            return streamed;
+        }
+
+        foreach (var path in files.Paths)
+        {
+            if (files.IsStreamed(path) && !ContentPaths.IsLoaderOwned(path))
+            {
+                var digest = files.Digest(path);
+                streamed.Add(path, new StreamedHostFile(files.FullPath(path), digest.Sha256, digest.Bytes));
+            }
+        }
+
+        return streamed;
     }
 
     // An absent language is Spanish; a present one must be a well-formed BCP-47 tag whose primary subtag has a pack in the registry.
@@ -176,7 +199,7 @@ public static class ContentLoader
                 continue;
             }
 
-            var actual = ContentFiles.Digest(entry.Path, files.Bytes(entry.Path));
+            var actual = files.Digest(entry.Path);
             if (!string.Equals(actual.Sha256, entry.Sha256, StringComparison.Ordinal))
             {
                 problems.Add($"{entry.Path}: hash mismatch (manifest {entry.Sha256}, actual {actual.Sha256}).");
@@ -569,18 +592,31 @@ internal sealed class LoadedParts
     }
 }
 
-/// <summary>All files of a bundle directory read into memory, addressed by relative path.</summary>
+/// <summary>
+/// The files of a bundle directory, addressed by relative path. Text files (every file the loader parses, and the host's JSON) are read into memory; any other file
+/// (the pre-rendered speech, 190 MB and growing) is hashed as a stream and never held, so a load costs the text and one buffer, not the size of the bundle.
+/// </summary>
 internal sealed class BundleFiles
 {
     private readonly Dictionary<string, byte[]> _bytes = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ManifestFile?> _streamed = new(StringComparer.Ordinal);
+    private readonly string _root;
 
     public BundleFiles(string bundleDir)
     {
         var paths = ContentFiles.Enumerate(bundleDir);
-        var root = Path.GetFullPath(bundleDir);
+        _root = Path.GetFullPath(bundleDir);
         foreach (var path in paths)
         {
-            _bytes.Add(path, File.ReadAllBytes(Path.Combine(root, path)));
+            if (ContentFiles.IsText(path))
+            {
+                _bytes.Add(path, File.ReadAllBytes(Path.Combine(_root, path)));
+            }
+            else
+            {
+                // Digested on first use; the placeholder marks the file as streamed.
+                _streamed.Add(path, null);
+            }
         }
 
         Paths = paths;
@@ -591,18 +627,48 @@ internal sealed class BundleFiles
 
     public bool Contains(string path)
     {
-        return _bytes.ContainsKey(path);
+        return _bytes.ContainsKey(path) || _streamed.ContainsKey(path);
+    }
+
+    /// <summary>True for a file that is hashed as a stream and not held in memory.</summary>
+    public bool IsStreamed(string path)
+    {
+        return _streamed.ContainsKey(path);
+    }
+
+    public string FullPath(string path)
+    {
+        return Path.Combine(_root, path);
+    }
+
+    /// <summary>The manifest entry the file's bytes give; a streamed file is read once, in blocks, and its digest is kept.</summary>
+    public ManifestFile Digest(string path)
+    {
+        if (_bytes.TryGetValue(path, out var data))
+        {
+            return ContentFiles.Digest(path, data);
+        }
+
+        if (_streamed[path] is { } known)
+        {
+            return known;
+        }
+
+        var digest = ContentFiles.DigestFile(path, FullPath(path));
+        _streamed[path] = digest;
+        return digest;
     }
 
     public byte[] Bytes(string path)
     {
-        return _bytes[path];
+        // A streamed file is not a file the loader parses; reading one whole is the rare, explicit case.
+        return _bytes.TryGetValue(path, out var data) ? data : File.ReadAllBytes(FullPath(path));
     }
 
     /// <summary>Returns the decoded text, or null when the file is not valid UTF-8.</summary>
     public string? Text(string path)
     {
-        return ContentFiles.DecodeText(_bytes[path]);
+        return ContentFiles.DecodeText(Bytes(path));
     }
 
     /// <summary>Returns the paths below the folder (any depth) with the extension, in ordinal order.</summary>

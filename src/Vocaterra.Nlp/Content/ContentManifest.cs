@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
@@ -135,7 +136,7 @@ public sealed record ContentManifest(
         var files = new List<ManifestFile>();
         foreach (var path in ContentFiles.Enumerate(bundleDir))
         {
-            files.Add(ContentFiles.Digest(path, File.ReadAllBytes(Path.Combine(bundleDir, path))));
+            files.Add(ContentFiles.DigestFile(path, Path.Combine(bundleDir, path)));
         }
 
         var id = bundleId ?? existing?.BundleId ?? new DirectoryInfo(Path.GetFullPath(bundleDir)).Name;
@@ -260,6 +261,19 @@ internal static class ContentFiles
         }
 
         return new ManifestFile(path, DeterministicHash.Sha256Hex(data), data.Length);
+    }
+
+    /// <summary>Computes the manifest entry of a file on disk: a text file is read whole and canonicalised, any other file is hashed as a stream with bounded memory.</summary>
+    public static ManifestFile DigestFile(string path, string fullPath)
+    {
+        if (IsText(path))
+        {
+            return Digest(path, File.ReadAllBytes(fullPath));
+        }
+
+        using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 0, FileOptions.SequentialScan);
+        var length = stream.Length;
+        return new ManifestFile(path, Convert.ToHexStringLower(SHA256.HashData(stream)), length);
     }
 
     private static bool HasByteOrderMark(byte[] data)
