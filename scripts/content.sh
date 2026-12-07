@@ -47,12 +47,17 @@ usage() {
   echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [options]" >&2
   echo "       scripts/content.sh refresh" >&2
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
+  echo "       scripts/content.sh migrate defaults [--check]" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
 # The authoring CLI (CL05): its own project, run from source like the core's tool; the arguments after `author` are its own.
 if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
+fi
+# The migrations (CL08): `migrate defaults [--check]` rewrites the bundle to CL03's defaults through the same CLI; it is the only CLI verb that writes content.
+if [ "$1" = "migrate" ]; then
+  exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "$@"
 fi
 case "$1" in
   validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check|refresh) ;;

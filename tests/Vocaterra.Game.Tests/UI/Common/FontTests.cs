@@ -1,6 +1,7 @@
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Startup;
 using Vocaterra.Game.Tests.TestSupport;
@@ -65,24 +66,22 @@ public sealed class FontTests
         // C08: the NPCs' labels and names (the panel's title, the label over the head, the beacon).
         strings.AddRange(RouteScene.Shipped.Npcs.All.SelectMany(static npc => new[] { npc.Label, npc.Called, npc.Title }));
 
-        // Every template and prompt of the bundle, as written (the slot words are plain nouns the font covers as letters).
-        var bundle = Repo.Bundle();
-        using (var dialogue = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(bundle, "dialogue", "dialogue.json"))))
+        // Every template and prompt of the bundle, as the loaded catalogs give them (the slot words are plain nouns the font covers as letters). Read through
+        // the loader, not the files: their shape is the loader's to read (CL08 moved the defaults and the shared lists into them).
+        var loaded = GameLanguages.Load(Repo.Bundle());
+        foreach (var pool in loaded.Dialogue.Pools.Values)
         {
-            foreach (var pool in dialogue.RootElement.GetProperty("pools").EnumerateObject())
+            foreach (var variant in pool.Variants)
             {
-                foreach (var variant in pool.Value.GetProperty("variants").EnumerateArray())
-                {
-                    strings.Add(variant.GetProperty("text").GetString()!);
-                }
+                strings.Add(variant.Text);
             }
         }
 
-        using (var prompts = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(bundle, "prompts", "prompts.json"))))
+        foreach (var prompt in loaded.Prompts.Values)
         {
-            foreach (var prompt in prompts.RootElement.EnumerateArray())
+            if (prompt.Text is { } text)
             {
-                strings.Add(prompt.GetProperty("text").GetString()!);
+                strings.Add(text);
             }
         }
 

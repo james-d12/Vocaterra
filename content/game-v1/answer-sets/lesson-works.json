@@ -1,23 +1,12 @@
 {
   "answerSetId": "lesson-works",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "smithy",
       "canonical": "domingo trabaja en la herrería",
-      "aliases": ["trabaja en la herrería", "él trabaja en la herrería", "hoy domingo trabaja en la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["trabaja en la herrería", "él trabaja en la herrería", "hoy domingo trabaja en la herrería"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }

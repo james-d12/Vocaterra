@@ -23,6 +23,9 @@ public class CatalogLoaderTests
             ]);
     }
 
+    /// <summary>The prompts of a prompts file: the array, or the object's <c>prompts</c> (CL08 gave the bundle's file its <c>defaults</c> object).</summary>
+    internal static JsonArray PromptArray(JsonNode root) => root is JsonObject file ? file["prompts"]!.AsArray() : root.AsArray();
+
     internal static void AddFile(TempBundle bundle, string path, string text)
     {
         bundle.Write(path, text);
@@ -149,11 +152,14 @@ public class CatalogLoaderTests
     {
         using var bundle = new TempBundle();
         var moved = new JsonArray();
+        JsonNode? defaults = null;
         bundle.EditJson(
             "prompts/prompts.json",
             root =>
             {
-                var array = root.AsArray();
+                // CL08: the file may be the object { defaults, prompts }; the moved prompts then keep the defaults of their new file, so they load the same.
+                defaults = (root as JsonObject)?["defaults"]?.DeepClone();
+                var array = PromptArray(root);
                 while (array.Count > 40)
                 {
                     var node = array[^1];
@@ -161,7 +167,7 @@ public class CatalogLoaderTests
                     moved.Insert(0, node);
                 }
             });
-        AddFile(bundle, "prompts/aaa-more.json", moved.ToJsonString());
+        AddFile(bundle, "prompts/aaa-more.json", defaults is null ? moved.ToJsonString() : new JsonObject { ["defaults"] = defaults, ["prompts"] = moved }.ToJsonString());
 
         Assert.Equal(Today, Snapshot(bundle.Load()));
     }
@@ -186,7 +192,7 @@ public class CatalogLoaderTests
         using var bundle = new TempBundle();
         var prompt = TestSupport.Bundle.Prompts.Values.First(static p => p.AgentId is not null);
         var fileDefaults = new PromptDefaults(Difficulty: Core.Prompts.Difficulty.Intermediate, SlotGrammarIds: [], AgentId: prompt.AgentId);
-        bundle.EditJson("prompts/prompts.json", root => root.AsArray().Remove(root.AsArray().Single(node => node!["promptId"]!.GetValue<string>() == prompt.PromptId)));
+        bundle.EditJson("prompts/prompts.json", root => PromptArray(root).Remove(PromptArray(root).Single(node => node!["promptId"]!.GetValue<string>() == prompt.PromptId)));
         AddFile(bundle, "prompts/more.json", PromptShorthand.Convert([prompt with { Difficulty = Core.Prompts.Difficulty.Intermediate }], fileDefaults));
 
         var loaded = bundle.Load();
@@ -297,7 +303,8 @@ public class CatalogLoaderTests
         Assert.Equal(TestSupport.Bundle.AnswerSets.Count, loaded.AnswerSets.Count);
         var answers = loaded.AnswerSets["yes-no"].Answers;
         Assert.Equal("extra", answers[^1].AnswerId);
-        Assert.All(answers, static answer => Assert.Equal(["es-MX"], answer.Dialects));
+        // The list's own answer, which writes no dialects, takes the including set's. (The answers of the migrated lists carry their own dialects, so only this one is checked.)
+        Assert.All(answers.Where(static answer => answer.AnswerId == "extra"), static answer => Assert.Equal(["es-MX"], answer.Dialects));
         Assert.False(loaded.TryReadHostFile("answer-sets/shared/extra-list.json", out _));
     }
 

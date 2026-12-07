@@ -1,29 +1,17 @@
 {
   "answerSetId": "lesson-place",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "smithy",
       "canonical": "dónde está la herrería",
-      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"]
     },
     {
       "answerId": "bakery",
       "canonical": "dónde está la panadería",
-      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }

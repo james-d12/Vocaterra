@@ -234,7 +234,7 @@ public class ProgramTests
     public void CefrCheckReportsPromptTextWithItsPromptId()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root.AsArray().Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide-offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root).Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide-offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
 
         var (code, output, error) = Run("cefr-check", bundle.Directory, "--level", "a1");
 

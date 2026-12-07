@@ -131,8 +131,10 @@ public sealed class FourthNpcTests
             Edit(copy, GameFiles.Npcs, root => root["npcs"]!.AsArray().Add("miller"));
             Edit(copy, "prompts/prompts.json", root =>
             {
-                root.AsArray().Add(Prompt("miller-open", "¿Qué buscas?"));
-                root.AsArray().Add(Prompt("miller-more", "¿Algo más?"));
+                // The file is an array, or (CL08) an object whose prompts are its "prompts".
+                var prompts = root is JsonObject file ? file["prompts"]!.AsArray() : root.AsArray();
+                prompts.Add(Prompt("miller-open", "¿Qué buscas?"));
+                prompts.Add(Prompt("miller-more", "¿Algo más?"));
             });
             Edit(copy, "dialogue/dialogue.json", root =>
             {
