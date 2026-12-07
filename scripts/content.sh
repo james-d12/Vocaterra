@@ -22,6 +22,9 @@
 #   `talk <npc> [--script <file>]` and `lesson [<id>]`. It is the game's tool, beside the core's ContentBuilder: every other verb still goes to that.
 #   `scripts/content.sh author help` prints its usage. `talk` and `check --watch` are interactive: run them in a terminal.
 #
+# `migrate agents [--check]` (CL07) writes the agent files in the shorthand with the modules of behaviours/; --check writes nothing and fails if a file would change.
+#   Rehash afterwards (scripts/rehash-bundle.sh).
+#
 # Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [tool options]
 #        scripts/content.sh refresh
 #        scripts/content.sh author <command> [options]
@@ -47,6 +50,7 @@ usage() {
   echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [options]" >&2
   echo "       scripts/content.sh refresh" >&2
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
+  echo "       scripts/content.sh migrate agents [--check]" >&2
   echo "       scripts/content.sh migrate defaults [--check]" >&2
   exit 2
 }
@@ -55,7 +59,7 @@ usage() {
 if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
 fi
-# The migrations (CL08): `migrate defaults [--check]` rewrites the bundle to CL03's defaults through the same CLI; it is the only CLI verb that writes content.
+# `migrate <kind>` (CL07, CL08): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
 if [ "$1" = "migrate" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "$@"
 fi

@@ -14,9 +14,14 @@ internal static class MigrateCommands
     public static int Run(Options options, TextWriter output, TextWriter error)
     {
         ArgumentNullException.ThrowIfNull(options);
+        if (options.Positional.Count == 1 && options.Positional[0] == "agents")
+        {
+            return Commands.MigrateAgents(options, output, error);
+        }
+
         if (options.Positional.Count != 1 || options.Positional[0] != "defaults")
         {
-            return AuthoringCli.Fail(error, "migrate needs a migration: migrate defaults [--check]");
+            return AuthoringCli.Fail(error, "migrate needs a migration: migrate agents [--check] or migrate defaults [--check]");
         }
 
         var bundle = GameContentPaths.Open(options.Content).BundleDirectory;

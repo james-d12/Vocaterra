@@ -78,8 +78,8 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "kind"], "\"\""),
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "effectId"], "\"\""),
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "intent"], "\"\""),
-            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["0", "promptId"], "\"\""),
-            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["0", "text"], "\"\""),
+            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["prompts", "0", "promptId"], "\"\""),
+            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["prompts", "0", "text"], "\"\""),
         };
     }
 
@@ -185,7 +185,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(Harness.Bundle.ContentHash, ContentMutationGen.Shared.BaseHash);
+        // M125: the shared catalog carries the agents in long form, so its hash is no longer the repository bundle's (the first loop pins it to its own files).
         Assert.NotEmpty(ContentLoader.Load(ContentMutationGen.WithEffects.Directory, LoadOptions).Effects.Effects);
     }
 

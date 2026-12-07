@@ -202,6 +202,10 @@ public static class KnownTolerances
         // M120: an agent may leave out `variantPools`; the loader derives each pool, with the size of the dialogue pool of the action that names it, so
         // the pool list is optional. A pool that is listed must still be the size of its dialogue pool, so no entry below it is optional.
         ("agents/", "variantPools", ContentFieldReason.Optional),
+
+        // CL08 (M121): an answer set's own `dialects` list is the default of the answers that write none, and an answer's `dialects` is optional (above), so
+        // leaving the set's out leaves the answers with their own (or none).
+        ("answer-sets/", "dialects", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback/actions/*/variantPoolId", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/hostEvent", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/variantPoolId", ContentFieldReason.Optional),
@@ -210,10 +214,10 @@ public static class KnownTolerances
 
         // M106: a transition's condition may name `negated` (true or false); absent, it matches a plain and a negated line alike (AgentCondition.Negated is null).
         ("agents/", "states/*/transitions/*/on/negated", ContentFieldReason.Optional),
-        ("prompts/prompts.json", "*/mode", ContentFieldReason.SilentDefault),
-        ("prompts/prompts.json", "*/difficulty", ContentFieldReason.SilentDefault),
-        ("prompts/prompts.json", "*/agentId", ContentFieldReason.Optional),
-        ("prompts/prompts.json", "*/text", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/mode", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "prompts/*/difficulty", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "prompts/*/agentId", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/text", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedBy", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedOn", ContentFieldReason.Optional),
 

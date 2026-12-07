@@ -1,0 +1,8 @@
+{
+  "moduleId": "acknowledgements",
+  "transitions": [
+    { "onHostEvent": "{npc}.understood", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_understood", "variantPoolId": "{npc}_understood" }] },
+    { "onHostEvent": "{npc}.true", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_true", "variantPoolId": "{npc}_true" }] },
+    { "onHostEvent": "{npc}.greet", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_hello", "variantPoolId": "{npc}_hello" }] }
+  ]
+}

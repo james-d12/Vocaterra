@@ -44,6 +44,7 @@ public class AgentShorthandLoaderTests
     public void AnAgentThatIncludesAModuleLoadsToTheObjectsOfTheLongForm()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         AddFile(bundle, "behaviours/thanks.json", Thanks);
         bundle.EditJson("agents/baker.json", ReplaceThankByInclude);
         bundle.Rehash();
@@ -59,6 +60,7 @@ public class AgentShorthandLoaderTests
     public void AnAgentWithoutVariantPoolsLoadsWithTheSizesTheDialogueHas()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         bundle.EditJson("agents/villager.json", static root => root.AsObject().Remove("variantPools"));
 
         var loaded = bundle.Load();
@@ -71,6 +73,7 @@ public class AgentShorthandLoaderTests
     public void AnAgentWithBareActionsAndNoPoolsDrawsLikeTheLongForm()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         bundle.EditJson(
             "agents/innkeeper.json",
             static root =>
@@ -101,6 +104,7 @@ public class AgentShorthandLoaderTests
     public void AGivenCountThatIsNotTheDialoguePoolSizeIsRefused()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         bundle.EditJson("agents/guide.json", static root => root["variantPools"]!.AsArray().Single(static pool => pool!["id"]!.GetValue<string>() == "farewell_reply")!["count"] = 2);
 
         Assert.Contains(Problems(bundle), static problem => problem.StartsWith("agents/guide.json: variant pool 'farewell_reply' has 2 variants but dialogue intent 'farewell_reply' has 3", StringComparison.Ordinal));
@@ -110,6 +114,7 @@ public class AgentShorthandLoaderTests
     public void AnUnknownModuleIsRefusedNamingTheFileAndTheState()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         bundle.EditJson("agents/baker.json", static root => root["states"]![0]!["transitions"]!.AsArray().Insert(0, new JsonObject { ["include"] = "gone" }));
 
         Assert.Contains(Problems(bundle), static problem => problem == "agents/baker.json: state 'idle': unknown module 'gone' (expected behaviours/gone.json).");
@@ -119,6 +124,7 @@ public class AgentShorthandLoaderTests
     public void AModuleIdMustEqualTheFileName()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         AddFile(bundle, "behaviours/other.json", Thanks);
 
         Assert.Contains(Problems(bundle), static problem => problem == "behaviours/other.json: moduleId 'thanks' must equal the file name 'other'.");
@@ -128,6 +134,7 @@ public class AgentShorthandLoaderTests
     public void ACycleBetweenModulesIsRefusedNamingTheirFiles()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         AddFile(bundle, "behaviours/a.json", """{ "moduleId": "a", "transitions": [ { "include": "b" } ] }""");
         AddFile(bundle, "behaviours/b.json", """{ "moduleId": "b", "transitions": [ { "include": "a" } ] }""");
 
@@ -139,6 +146,7 @@ public class AgentShorthandLoaderTests
     {
         // A module that says a dialogue intent the bundle does not have is caught where it is used, as the long form is.
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         AddFile(bundle, "behaviours/bad.json", """{ "moduleId": "bad", "transitions": [ { "on": { "intent": "thank" }, "to": "idle", "actions": [ "{npc}_nowhere" ] } ] }""");
         bundle.EditJson(
             "agents/baker.json",
@@ -155,6 +163,7 @@ public class AgentShorthandLoaderTests
     public void AnyStateAppliesToEveryStateOfARealAgent()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         AddFile(bundle, "behaviours/thanks.json", Thanks);
         bundle.EditJson(
             "agents/baker.json",
