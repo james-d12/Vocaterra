@@ -87,81 +87,6 @@ public static class AnswerSetShorthand
         return problems;
     }
 
-    /// <summary>
-    /// Writes a set in the shorthand. The dialect list most answers share (the first on a tie, and only a list that is not empty) is written once beside the id;
-    /// an answer with another list writes its own, and one with no dialects among others that have some writes an empty one. Each run of answers that equals a
-    /// shared list (id, canonical, aliases, and dialects equal to the list's or, where the list has none, to the set's) becomes an include, the longest run
-    /// first and the first list on a tie. It never invents a list and never writes a list the caller did not give. <see cref="Expand"/> of the result with the
-    /// same lists gives back the set.
-    /// </summary>
-    /// <param name="set">The set as loaded.</param>
-    /// <param name="shared">The lists that may be included.</param>
-    /// <returns>The text of the answer-set file, indented.</returns>
-    public static string Convert(AnswerSet set, IReadOnlyCollection<SharedAnswerList> shared)
-    {
-        ArgumentNullException.ThrowIfNull(set);
-        ArgumentNullException.ThrowIfNull(shared);
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var list in shared)
-        {
-            if (!seen.Add(list.ListId))
-            {
-                throw new ArgumentException($"Two lists are called '{list.ListId}'.", nameof(shared));
-            }
-        }
-
-        var common = set.Answers.Where(static answer => answer.Dialects.Count > 0).GroupBy(static answer => string.Join('\u0001', answer.Dialects))
-            .OrderByDescending(static group => group.Count()).ThenBy(group => set.Answers.TakeWhile(answer => !ReferenceEquals(answer, group.First())).Count())
-            .Select(static group => group.First().Dialects).FirstOrDefault();
-        IReadOnlyList<string> setDialects = common ?? [];
-        var root = new JsonObject { ["answerSetId"] = set.AnswerSetId };
-        if (setDialects.Count > 0)
-        {
-            root["dialects"] = ShorthandJson.StringArray(setDialects);
-        }
-
-        var answers = new JsonArray();
-        var i = 0;
-        while (i < set.Answers.Count)
-        {
-            string? includeId = null;
-            var length = 0;
-            foreach (var list in shared)
-            {
-                if (list.Answers.Count > length && Matches(list, set.Answers, i, setDialects))
-                {
-                    includeId = list.ListId;
-                    length = list.Answers.Count;
-                }
-            }
-
-            if (includeId is not null)
-            {
-                answers.Add(new JsonObject { ["include"] = includeId });
-                i += length;
-                continue;
-            }
-
-            var answer = set.Answers[i];
-            var node = new JsonObject { ["answerId"] = answer.AnswerId, ["canonical"] = answer.Canonical };
-            if (answer.Aliases.Count > 0)
-            {
-                node["aliases"] = ShorthandJson.StringArray(answer.Aliases);
-            }
-
-            if (!answer.Dialects.SequenceEqual(setDialects, StringComparer.Ordinal))
-            {
-                node["dialects"] = ShorthandJson.StringArray(answer.Dialects);
-            }
-
-            answers.Add(node);
-            i++;
-        }
-
-        root["answers"] = answers;
-        return root.ToJsonString(ShorthandJson.Indented);
-    }
-
     internal static string ListPath(string listId)
     {
         return ContentPaths.SharedAnswerFolder + listId + ".json";
@@ -312,29 +237,5 @@ public static class AnswerSetShorthand
         }
 
         return result;
-    }
-
-    private static bool Matches(SharedAnswerList list, IReadOnlyList<Answer> answers, int start, IReadOnlyList<string> setDialects)
-    {
-        if (start + list.Answers.Count > answers.Count)
-        {
-            return false;
-        }
-
-        for (var k = 0; k < list.Answers.Count; k++)
-        {
-            var given = list.Answers[k];
-            var actual = answers[start + k];
-            var dialects = given.Dialects.Count > 0 ? given.Dialects : setDialects;
-            if (!string.Equals(given.AnswerId, actual.AnswerId, StringComparison.Ordinal)
-                || !string.Equals(given.Canonical, actual.Canonical, StringComparison.Ordinal)
-                || !given.Aliases.SequenceEqual(actual.Aliases, StringComparer.Ordinal)
-                || !dialects.SequenceEqual(actual.Dialects, StringComparer.Ordinal))
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 }

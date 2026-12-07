@@ -132,7 +132,7 @@ public sealed class PromptOverlayTests
     private static void SplitStructureAndText(TempBundle copy)
     {
         var prompts = TestSupport.Bundle.Prompts.Values.ToList();
-        var structure = JsonNode.Parse(PromptShorthand.Convert(prompts, null))!.AsArray();
+        var structure = JsonNode.Parse(CanonicalJson.Serialize(prompts))!.AsArray();
         var text = new JsonArray();
         foreach (var node in structure)
         {

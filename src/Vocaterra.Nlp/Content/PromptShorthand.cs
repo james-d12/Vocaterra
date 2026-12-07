@@ -289,32 +289,6 @@ public static class PromptShorthand
         return result;
     }
 
-    /// <summary>
-    /// Writes prompts in the shorthand against the defaults. A member equal to the default is left out. A list that ends with the default's entries is written
-    /// without them, one that holds them elsewhere is written as it is; a prompt whose list lacks an entry of the default's cannot be written with the defaults,
-    /// and is written in full with <c>"defaults": false</c>. It never invents defaults: they are the caller's choice. With no defaults the result is the
-    /// plain array. <see cref="Expand"/> of the result gives back the prompts.
-    /// </summary>
-    /// <param name="prompts">The prompts as loaded.</param>
-    /// <param name="defaults">What the file says once, or null for none.</param>
-    /// <returns>The text of the prompts file, indented.</returns>
-    public static string Convert(IReadOnlyList<PromptSpec> prompts, PromptDefaults? defaults)
-    {
-        ArgumentNullException.ThrowIfNull(prompts);
-        var array = new JsonArray();
-        foreach (var prompt in prompts)
-        {
-            array.Add(PromptNode(prompt, defaults));
-        }
-
-        if (defaults is null)
-        {
-            return array.ToJsonString(ShorthandJson.Indented);
-        }
-
-        return new JsonObject { ["defaults"] = defaults.ToNode(), ["prompts"] = array }.ToJsonString(ShorthandJson.Indented);
-    }
-
     private static void Apply(JsonObject prompt, PromptDefaults? defaults)
     {
         var apply = true;
@@ -358,58 +332,6 @@ public static class PromptShorthand
                 prompt[key] = value;
             }
         }
-    }
-
-    private static JsonObject PromptNode(PromptSpec prompt, PromptDefaults? defaults)
-    {
-        var node = new JsonObject { ["promptId"] = prompt.PromptId };
-        var intents = ListNode(prompt.AllowedIntentIds, defaults?.AllowedIntentIds, out var intentsOk);
-        var slots = ListNode(prompt.SlotGrammarIds, defaults?.SlotGrammarIds, out var slotsOk);
-        if (!intentsOk || !slotsOk)
-        {
-            // A default the prompt does not hold would be added to it: read the prompt as written.
-            defaults = null;
-            node["defaults"] = false;
-            intents = ListNode(prompt.AllowedIntentIds, null, out _);
-            slots = ListNode(prompt.SlotGrammarIds, null, out _);
-        }
-
-        if (defaults?.Mode != prompt.Mode)
-        {
-            node["mode"] = prompt.Mode.ToString();
-        }
-
-        if (defaults?.Difficulty != prompt.Difficulty)
-        {
-            node["difficulty"] = prompt.Difficulty.ToString();
-        }
-
-        if (!string.Equals(defaults?.AnswerSetId, prompt.AnswerSetId, StringComparison.Ordinal))
-        {
-            node["answerSetId"] = prompt.AnswerSetId;
-        }
-
-        if (intents is not null)
-        {
-            node["allowedIntentIds"] = intents;
-        }
-
-        if (defaults?.AgentId is null || !string.Equals(defaults.AgentId, prompt.AgentId, StringComparison.Ordinal))
-        {
-            node["agentId"] = prompt.AgentId;
-        }
-
-        if (slots is not null)
-        {
-            node["slotGrammarIds"] = slots;
-        }
-
-        if (prompt.Text is not null)
-        {
-            node["text"] = prompt.Text;
-        }
-
-        return node;
     }
 
     // The list as the prompt writes it, null when it is left out; ok is false when the defaults cannot be used with this list.

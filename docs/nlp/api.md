@@ -266,9 +266,7 @@ order of the state is the order written, to the module's transitions with every 
 - The loader refuses, naming the file and the state (`agents/baker.json: state 'idle': ...`): an unknown module, a placeholder with no value, a `with` key the module
   never uses, an include cycle (also found in `behaviours/` on its own: `behaviours/a.json: ...`), and a module file whose `moduleId` is not its file name.
 
-**`anyState`.** An agent may have `"anyState": { "start": [ ... ], "end": [ ... ], "except": [ "<stateId>", ... ] }`. The `start` elements (transitions or includes) go
-before every state's own transitions and the `end` elements after them, in each state but the listed ones. It is sugar for the same includes written in each state;
-`fallback` stays per state. An unknown key, or an `except` state that does not exist, is refused.
+**No `anyState`.** The shorthand has no `anyState` (M126 removed it: no content used it). An agent file that holds one is refused, naming the file (`agents/baker.json: unknown key 'anyState' ...`); write the transitions in each state, or in an include.
 
 **A bare pool id as an action.** An action may be a string: `"baker_thank"` means `{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }`.
 
@@ -276,7 +274,6 @@ before every state's own transitions and the `end` elements after them, in each 
 id, and none when it has not. `"variantPoolId": null` says none whatever the dialogue has, and a given id is kept. This is for the author who writes
 `{ "dialogueIntent": "baker_thank", "hostEvent": "wave" }`; an action that names no pool must be written with an explicit `null` where the dialogue has the
 pool, because a pool adds a draw and moves every later variant. (Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
-`Convert` writes the explicit `null` where it is needed, and leaves out the pool of a host-event action whose pool is its intent when the pool exists.
 
 **`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
 the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).
@@ -284,21 +281,13 @@ A pool named by actions whose dialogue pools differ in size cannot be derived an
 equal the size of its dialogue pool (before M120 a smaller count was accepted); a count that is too large was always refused. The draw `rng.NextInt(poolSize)` sees
 the sizes it saw before.
 
-**The converter.** `AgentShorthand` (`Vocaterra.Nlp.Content`) holds the expansion and its inverse:
+**Reading only.** `AgentShorthand` (`Vocaterra.Nlp.Content`) holds the expansion and the module check. The shorthand is read, never written: the converter that wrote it was removed in M126 (the game's content migrations that used it are gone, D-game-41).
 
 ```csharp
 IReadOnlyDictionary<string, BehaviourModule> modules = ...;      // BehaviourModule.FromJson(text), by ModuleId
 AgentDefinition agent = AgentShorthand.Expand(text, modules, bundle.Dialogue, "agents/baker.json");   // the loader's call; throws ContentValidationException
-
-string shorthand = AgentShorthand.Convert(bundle.Agents["baker"].Definition, modules.Values.ToList(), bundle.Dialogue);   // the file text, indented
 IReadOnlyList<string> problems = AgentShorthand.CheckModules(modules);                                 // cycles and unknown includes inside the modules
 ```
-
-`Convert` writes actions as bare pool ids where the form allows (no host event, `variantPoolId` equal to the `dialogueIntent`), leaves out `variantPools` when the
-dialogue derives the pools the agent lists (as a set: the list's order is not kept), and replaces each run of a state's transitions that equals the expansion of
-a module, with the values its placeholders took (`npc` is written only when it is not the agent's id), by an include; the longest run wins, the first module on a
-tie. It never invents a module and never writes `anyState`: which modules exist is the author's choice. `Expand(Convert(agent, modules))` gives back the
-agent's `AgentDefinition` (compared as canonical JSON, with the pool lists sorted by id); the milestone's test proves it for each agent of `content/game-v1`.
 
 ```csharp
 var module = BehaviourModule.FromJson("""{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""");
@@ -363,30 +352,19 @@ is named in the problem; a fault that only the files together have is named with
 ordinal id order (an intent's own grammars and keyword rules keep their written order inside the intent, which is one entry of one file), so a first-match rule is a rule of one
 intent and of the resolver, never of the files. The order shows only in the order of the problems the loader reports. A test loads the same intents in both file orders.
 
-**The converters.** Each shorthand has its inverse next to `AgentShorthand`; none invents a shared list, a module or a default (choosing them is the author's, CL08's work):
+**Reading only.** Each shorthand is read by `Expand` (the loader's call); none invents a shared list, a module or a default (choosing them is the author's, CL08's work). The converters that wrote them were removed in M126 (D-game-41: the migrations that used them are gone).
 
 ```csharp
 DialogueCatalog dialogue = DialogueShorthand.Expand(text);               // one file; the loader's call
-string shorthand = DialogueShorthand.Convert(bundle.Dialogue);            // no poolId that is the key, no lineId that is <poolId>.<n>
 
 SharedAnswerList help = SharedAnswerList.FromJson(listText);              // ListId, Answers (an empty Dialects means "the including set's")
 AnswerSet set = AnswerSetShorthand.Expand(text, lists, "answer-sets/s.json");   // lists: list text by list id; throws ContentValidationException
 IReadOnlyList<string> problems = AnswerSetShorthand.CheckLists(lists);    // cycles and unknown includes inside the lists
-string text2 = AnswerSetShorthand.Convert(bundle.AnswerSets["s"], [help]);
 
-var defaults = new PromptDefaults(RecognitionMode.Constrained, Difficulty.Beginner, AllowedIntentIds: ["ask_help", "dont_know"], SlotGrammarIds: []);
 IReadOnlyList<PromptSpec> prompts = PromptShorthand.Expand(text);         // the array or the object; file order
-string text3 = PromptShorthand.Convert(bundle.Prompts.Values.ToList(), defaults);   // null defaults writes the plain array
 ```
 
-`DialogueShorthand.Convert` drops each `poolId` equal to its key and each `lineId` equal to the default. `AnswerSetShorthand.Convert` writes the dialect list most answers
-share (the first on a tie; not an empty one) once beside the id, an answer with another list writes its own (an empty `dialects` where the others have some), and replaces each run
-of answers that equals a given list (id, canonical, aliases, and dialects equal to the list's or, where the list has none, to the set's) by an include, the longest first.
-`PromptShorthand.Convert` leaves out each scalar equal to the default; a list that ends with the default's entries is written without them, a list that holds them elsewhere is
-written as it is (the expansion adds nothing), and a prompt whose list lacks an entry of the default's is written in full with `"defaults": false`. In every case
-`Expand(Convert(x))` is `x`, compared as canonical JSON: the milestone's proof test (`CatalogProofTests`) shows it for every pool, answer set and prompt of `content/game-v1`,
-with nothing shared and with a shared list and prompt defaults built in the test, and loads the real files split into several files per kind in a temporary copy to the same
-catalogs.
+A shorthand file of any of the three kinds may leave out what repeats (the sections above say what), and the readers accept the long form unchanged. The milestone's proof tests (`CatalogProofTests`) show that the committed dialogue, answer-set and prompt files expand, through `Expand` alone, to the catalogs the loader gives, and that the real dialogue and intent files split into several files per kind in a temporary copy load to the same catalogs.
 
 ### The bundle source and the layout file (CL10, M123, ADR 0013)
 

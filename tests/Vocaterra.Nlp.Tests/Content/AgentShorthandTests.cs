@@ -5,7 +5,7 @@ using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Nlp.Content.Tests;
 
-/// <summary>M120: the agent shorthand (modules and includes, anyState, bare pool actions, derived variantPools), one test per form and per refusal.</summary>
+/// <summary>M120: the agent shorthand (modules and includes, bare pool actions, derived variantPools), one test per form and per refusal.</summary>
 public class AgentShorthandTests
 {
     private static readonly DialogueCatalog Dialogue = DialogueOf(
@@ -152,50 +152,11 @@ public class AgentShorthandTests
     }
 
     [Fact]
-    public void AnyStateStartGoesBeforeAndEndAfterTheStatesOwnTransitions()
+    public void AnAgentWithAnyStateIsRefused()
     {
-        var agent = Agent(
-            """
-            { "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] } ] },
-            { "id": "busy", "transitions": [] }
-            """,
-            """ "anyState": { "start": [ { "include": "thanks" } ], "end": [ { "on": { "communicated": false }, "to": "idle", "actions": [ "not_understood" ] } ] }, """);
+        var agent = Agent("""{ "id": "idle", "transitions": [] }""", """ "anyState": { "end": [] }, """);
 
-        var definition = Expand(agent, Modules(Thanks));
-
-        Assert.Equal(["thank", "greet", null], definition.States[0].Transitions.Select(static transition => transition.On.Intent));
-        Assert.Equal(["thank", null], definition.States[1].Transitions.Select(static transition => transition.On.Intent));
-        Assert.False(definition.States[1].Transitions[1].On.Communicated);
-    }
-
-    [Fact]
-    public void AnyStateExceptLeavesTheListedStatesAlone()
-    {
-        var agent = Agent(
-            """
-            { "id": "idle", "transitions": [] },
-            { "id": "teaching", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] } ] }
-            """,
-            """ "anyState": { "start": [ { "include": "thanks" } ], "except": [ "teaching" ] }, """);
-
-        var definition = Expand(agent, Modules(Thanks));
-
-        Assert.Single(definition.States[0].Transitions);
-        Assert.Equal(["greet"], definition.States[1].Transitions.Select(static transition => transition.On.Intent));
-    }
-
-    [Fact]
-    public void AnyStateLeavesFallbacksAlone()
-    {
-        var agent = Agent(
-            """{ "id": "idle", "transitions": [], "fallback": { "actions": [ "not_understood" ] } }""",
-            """ "anyState": { "end": [ { "include": "thanks" } ] }, """);
-
-        var state = Expand(agent, Modules(Thanks)).States[0];
-
-        Assert.Single(state.Transitions);
-        Assert.Equal("not_understood", state.Fallback!.Actions.Single().VariantPoolId);
-        Assert.Null(state.Fallback.To);
+        Assert.Contains("agents/baker.json: unknown key 'anyState'", Fail(agent), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -314,23 +275,6 @@ public class AgentShorthandTests
         var problems = Fail(Agent("""{ "id": "idle", "transitions": [ { "include": "m", "with": { "agent": "other" } } ] }"""), Modules(module));
 
         Assert.Contains("sets 'agent'", problems, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void AnyStateWithAnUnknownExceptStateOrKeyIsRefused()
-    {
-        var states = """{ "id": "idle", "transitions": [] }""";
-
-        Assert.Contains("anyState.except names unknown state 'gone'", Fail(Agent(states, """ "anyState": { "except": [ "gone" ] }, """)), StringComparison.Ordinal);
-        Assert.Contains("anyState has an unknown key 'strt'", Fail(Agent(states, """ "anyState": { "strt": [] }, """)), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void AnUnknownModuleInAnyStateIsNamedOnceNotOncePerState()
-    {
-        var agent = Agent("""{ "id": "idle", "transitions": [] }, { "id": "busy", "transitions": [] }""", """ "anyState": { "start": [ { "include": "nope" } ] }, """);
-
-        Assert.Equal("agents/baker.json: anyState.start: unknown module 'nope' (expected behaviours/nope.json).", Fail(agent));
     }
 
     [Fact]

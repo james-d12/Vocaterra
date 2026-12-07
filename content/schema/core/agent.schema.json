@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "agents/<agentId>.json",
-  "description": "A conversation agent (Vocaterra.Nlp, ConversationAgents): its states and the transitions between them, each state's fallback, and the sizes of its variant pools. The loader reads every .json file under agents/ at any depth as an agent (AgentShorthand.Expand, ContentLoader). It takes the long form, and the shorthand of CL02 (includes, anyState, bare pool ids as actions, derived variantPools). The loader expands the shorthand before it reads the agent, so the expanded form is the one it checks.",
+  "description": "A conversation agent (Vocaterra.Nlp, ConversationAgents): its states and the transitions between them, each state's fallback, and the sizes of its variant pools. The loader reads every .json file under agents/ at any depth as an agent (AgentShorthand.Expand, ContentLoader). It takes the long form, and the shorthand of CL02 (includes, bare pool ids as actions, derived variantPools). The loader expands the shorthand before it reads the agent, so the expanded form is the one it checks.",
   "type": "object",
   "required": [
     "agentId",
@@ -37,7 +37,8 @@
       "description": "The variant pools the actions draw from, with the size of each. Optional: the loader derives them from the actions (each pool's size is its dialogue pool's variant count); give them when a pool's size must be stated, and each count must equal its dialogue pool."
     },
     "anyState": {
-      "$ref": "#/definitions/anyState"
+      "not": {},
+      "description": "The loader refuses an agent with anyState: write the transitions in each state (or in an include)."
     }
   },
   "definitions": {
@@ -254,35 +255,6 @@
           "type": "integer",
           "minimum": 1,
           "description": "The number of variants; it must equal the size of the dialogue pool."
-        }
-      }
-    },
-    "anyState": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Transitions every state has, without writing them in each: the start elements go before each state's own transitions, the end elements after them, in each state but the listed ones. The loader refuses any other key and an except state that does not exist.",
-      "properties": {
-        "start": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/transitionOrInclude"
-          },
-          "description": "Transitions tried before each state's own transitions."
-        },
-        "end": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/transitionOrInclude"
-          },
-          "description": "Transitions tried after each state's own transitions."
-        },
-        "except": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "description": "States that do not get the start and end elements."
         }
       }
     }
