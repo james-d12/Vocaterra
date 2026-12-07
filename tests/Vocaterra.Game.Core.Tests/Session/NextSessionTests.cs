@@ -63,7 +63,7 @@ public sealed class NextSessionTests
         Sleep(session);
 
         Assert.Equal(2, session.Day);
-        Assert.NotEqual("villager", session.Pointer?.Point);
+        Assert.NotEqual("mayor", session.Pointer?.Point);
         Assert.Equal("Good morning: session 2 begins", SleepOffer.MorningText(session));
     }
 
@@ -97,7 +97,7 @@ public sealed class NextSessionTests
         Sleep(session);
         session.SetNeed(NeedMeter.Sleep, 40);
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
-        session.OpenTalk("villager");
+        session.OpenTalk("mayor");
         Assert.True(session.Lessons.Start("personas")); // a class taken, then left with Esc: paused
         session.EndTalk();
 

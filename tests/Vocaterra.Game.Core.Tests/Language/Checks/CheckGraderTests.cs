@@ -69,7 +69,7 @@ public sealed class CheckGraderTests
         Assert.Equal(InputKind.Typed, grade.Input);
         Assert.False(grade.DontKnow);
         Assert.Null(grade.Confidence);
-        Assert.Equal("stall-need", grade.Entry.Utterance!.Record.PromptId);
+        Assert.Equal("shopkeeper.need", grade.Entry.Utterance!.Record.PromptId);
         Assert.Equal("Quiero agua, por favor.", grade.Transcript);
     }
 
@@ -101,13 +101,13 @@ public sealed class CheckGraderTests
     }
 
     [Fact]
-    public void AskingForTheRiverIsCorrectAtTheVillagersPrompt()
+    public void AskingForTheRiverIsCorrectAtTheMayorsPrompt()
     {
         var grade = Grader.GradeTyped(Item("say.donde-esta-el-rio"), "¿Dónde está el río?", InputKind.Typed, Now, "hash");
 
         Assert.True(grade.Correct);
         Assert.Equal("ask_directions", grade.Intent);
-        Assert.Equal("villager-open", grade.Entry.Utterance!.Record.PromptId);
+        Assert.Equal("mayor.open", grade.Entry.Utterance!.Record.PromptId);
     }
 
     [Fact]

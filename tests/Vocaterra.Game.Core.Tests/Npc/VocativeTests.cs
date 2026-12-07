@@ -49,7 +49,7 @@ public sealed class VocativeTests
     [InlineData("¿qué es la luna?", "Luna")] // after an article
     [InlineData("quiero ver el mar", "Mar")]
     [InlineData("Luz hizo pan", "Domingo")] // another NPC's name: a word of the sentence
-    [InlineData("Domingo hizo un hacha", null)] // the listener has no name (the villager)
+    [InlineData("Domingo hizo un hacha", null)] // the listener has no name (the mayor)
     [InlineData("quiero pan", "Luz")]
     public void ANameThatIsAWordOfTheSentenceStays(string line, string? name)
     {
@@ -185,7 +185,7 @@ public sealed class VocativeTests
         Assert.Equal("a3-must", session.Lessons.Current!.Id);
 
         var mar = YesterdayLessonTests.AtStep("a1-mar");
-        var told = mar.Say("Mar pescó en el río"); // said to the villager: Mar is the subject
+        var told = mar.Say("Mar pescó en el río"); // said to the mayor: Mar is the subject
         Assert.Contains(told.Words!, static w => w.Text == "mar");
         Assert.Equal("a2-ate", mar.Lessons.Current!.Id);
     }

@@ -176,7 +176,7 @@ public sealed class PhraseSheet
     /// with the rows of another NPC's prompt that accepts the same answers (village-plan V01): the guide's offer with the stall's offer rows (the sheet's
     /// <c>si-por-favor</c> and <c>no-gracias</c> work for both).
     /// </summary>
-    /// <param name="prompt">The prompt id (<c>stall-need</c>).</param>
+    /// <param name="prompt">The prompt id (<c>shopkeeper.need</c>).</param>
     public IReadOnlyList<PhraseRow> PhrasesAt(string prompt)
     {
         ArgumentNullException.ThrowIfNull(prompt);
@@ -187,7 +187,7 @@ public sealed class PhraseSheet
     /// <summary>
     /// The sheet's id of the phrase a communicated turn at a prompt used, by the sheet alone: the row the prompt teaches for the turn's intent (<see cref="PhrasesAt"/>,
     /// the rows whose home it is; <see cref="OfIntent"/> picks among several), else the fixed mapping of <see cref="PhraseIds.For"/>, which credits the stall's and the
-    /// river's phrases wherever they are said (a request is <c>pedir-agua</c> whatever the item: at the villager it is a transfer). A prompt's own row comes first
+    /// river's phrases wherever they are said (a request is <c>pedir-agua</c> whatever the item: at the mayor it is a transfer). A prompt's own row comes first
     /// (village-plan V12b): the baker's "quiero dos panes, por favor" was the stall's <c>pedir-agua</c> while her file named no focus, though her prompt teaches
     /// <c>quiero-dos-panes</c>. <see langword="null"/> for a turn that is none of the sheet's phrases (a question about a tree).
     /// </summary>
@@ -213,7 +213,7 @@ public sealed class PhraseSheet
 
     /// <summary>
     /// V12b's rule for one row (village-plan V14): in free talk, when the only row of the turn's intent among these (an NPC's focus, or the rows its prompt teaches) names
-    /// another place than the one the turn asks about, the phrase is the row practised elsewhere that names it, else none. The villager practises <c>¿Dónde está el
+    /// another place than the one the turn asks about, the phrase is the row practised elsewhere that names it, else none. The mayor practises <c>¿Dónde está el
     /// río?</c>, and <c>¿dónde está la panadería?</c> said to him is the fisher's <c>donde-esta-la-panaderia</c> (a transfer), not the river's; <c>¿dónde está la tienda?</c>,
     /// which no practised row names, is none of them, as at the fisher, whose two rows name neither. Returns whether the rule applies, with the phrase it gives.
     /// </summary>

@@ -17,7 +17,7 @@ namespace Vocaterra.SpeechRender;
 /// <summary>
 /// Renders the bundle's speakable lines with Kokoro (S9): <c>&lt;lineId&gt;.wav</c> at the speaker's speed (1.0) and <c>&lt;lineId&gt;.slow.wav</c> at 0.8 of it,
 /// in the bundle's <c>speech/</c> folder, as 16-bit mono PCM. A speaker is an NPC, and its Kokoro speaker id, voice name and speed are its NPC file's
-/// <c>voice</c> (village-plan V01; they were fixed here): the guide 28 <c>ef_dora</c>, the shopkeeper 29 <c>em_alex</c>, the villager 53 <c>em_santa</c>, and the
+/// <c>voice</c> (village-plan V01; they were fixed here): the guide 28 <c>ef_dora</c>, the shopkeeper 29 <c>em_alex</c>, the mayor 53 <c>em_santa</c>, and the
 /// village's fisher, baker, smith and farmer in the provisional voices of the trial (D-game-22 (d)), with a <c>gain</c> for a voice the model renders louder
 /// (village-plan V11). A speaker with no NPC file or no voice stops the run before anything is rendered.
 /// </summary>
@@ -459,7 +459,7 @@ internal static class Program
             var voice = npc.Voice!;
             var says = npc.Id == SpeechSpeakers.Guide
                 ? "every pool no other NPC has, its prompts, the word cards and the model answers"
-                : $"the pools `{npc.PoolPrefix}_*` and `guide.lesson.{npc.PoolPrefix}.*`, and its prompts";
+                : $"the pools `{npc.Id}.*` and the lesson pools its lessons give it, and its prompts";
             var gain = voice.Gain == 1.0f ? string.Empty : $", gain {Speed(voice.Gain)}";
             builder.Append(CultureInfo.InvariantCulture, $"| {npc.Id} ({npc.Called}) | `{voice.Name}`{gain} | {voice.Speaker} | {Speed(voice.Speed)} ({Speed(voice.Speed * SlowFactor)}) | {says} |\n");
         }

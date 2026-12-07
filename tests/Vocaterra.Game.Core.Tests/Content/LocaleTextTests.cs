@@ -199,8 +199,8 @@ public sealed class LocaleTextTests
     public void ADontKnowAnUncertainSpokenLineAChoiceAFailForwardAndAPointerEachHaveTheirOwnPlainLine()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         var english = session.Locale;
         var turn = session.Say("¿dónde está el río?");
         Assert.Equal(["Good. The mayor understood you."], english.FeedbackFor(turn with { Pointer = null }));

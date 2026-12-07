@@ -100,12 +100,12 @@ public class LintCommandTests
     [Fact]
     public void PromptsAndHostPoolsSelectWhatReachabilityIsMeasuredFrom()
     {
-        var (code, output, _) = Run("lint", TestSupport.BundleDir, "--prompts", "villager-open", "--host-pools", "guide_a*,farewell_reply");
+        var (code, output, _) = Run("lint", TestSupport.BundleDir, "--prompts", "mayor.open", "--host-pools", "guide_a*,guide.farewell");
 
         Assert.Equal(Program.ExitOk, code);
-        Assert.Contains("reach.pool dialogue/dialogue.json [guide_craft, guide]", output, StringComparison.Ordinal);
-        Assert.DoesNotContain("[guide_again", output, StringComparison.Ordinal);
-        Assert.DoesNotContain("[farewell_reply", output, StringComparison.Ordinal);
+        Assert.Contains("reach.pool dialogue/dialogue.json [guide.craft, guide]", output, StringComparison.Ordinal);
+        Assert.DoesNotContain("[guide.again", output, StringComparison.Ordinal);
+        Assert.DoesNotContain("[guide.farewell", output, StringComparison.Ordinal);
     }
 
     [Fact]

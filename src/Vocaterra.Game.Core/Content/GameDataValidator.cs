@@ -458,11 +458,6 @@ public static class GameDataValidator
             CheckNpcBehaviour(data, npc, file, problems);
         }
 
-        foreach (var group in data.Npcs.All.GroupBy(static npc => npc.PoolPrefix, StringComparer.Ordinal).Where(static group => group.Count() > 1))
-        {
-            problems.Add($"{NpcRoster.Folder}{group.Last().Id}.json: the pool prefix '{group.Key}' is also {group.First().Id}'s, so its pools would speak with one voice.");
-        }
-
         foreach (var agent in data.Bundle.Agents.Keys.Where(agent => data.Npcs.Find(agent) is null).Order(StringComparer.Ordinal))
         {
             problems.Add($"{NpcRoster.IndexPath}: the agent '{agent}' has no NPC file.");
@@ -1025,7 +1020,7 @@ public static class GameDataValidator
         data.Bundle.Agents.TryGetValue(npc, out var machine)
         && machine.Definition.States.SelectMany(static state => state.Transitions).Any(t => string.Equals(t.OnHostEvent, hostEvent, StringComparison.Ordinal));
 
-    // Schema 2 (village-plan V01): what the NPC file says the NPC does. Before it, an NPC the code did not know waited on the villager's prompt and opened with his
+    // Schema 2 (village-plan V01): what the NPC file says the NPC does. Before it, an NPC the code did not know waited on the mayor's prompt and opened with his
     // greeting, with no error; now a missing or unknown prompt, an opening event no state takes and a voice with no name are problems.
     private static void CheckNpcBehaviour(GameData data, NpcEntry npc, string file, List<string> problems)
     {

@@ -14,9 +14,9 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 public sealed class HostEventTableTests
 {
     private static string File(string action) =>
-        $$"""{ "schemaVersion": 2, "events": [ { "npc": "villager", "event": "villager.do", "action": {{action}} } ] }""";
+        $$"""{ "schemaVersion": 2, "events": [ { "npc": "mayor", "event": "mayor.do", "action": {{action}} } ] }""";
 
-    private static NpcEffect Read(string action) => HostEventTable.Parse(File(action), TestItems.Catalogue).Of("villager", "villager.do");
+    private static NpcEffect Read(string action) => HostEventTable.Parse(File(action), TestItems.Catalogue).Of("mayor", "mayor.do");
 
     private static SlotMap Slots(params (string Key, string Value)[] pairs) => SlotMap.From(pairs.Select(static p => new KeyValuePair<string, string>(p.Key, p.Value)));
 
@@ -77,12 +77,12 @@ public sealed class HostEventTableTests
     }
 
     [Theory]
-    [InlineData("""{ "kind": "sell", "item": "bread" }""", "the price of villager's 'villager.do'")]
-    [InlineData("""{ "kind": "sell", "item": "bread", "price": 0 }""", "the price of villager's 'villager.do'")]
+    [InlineData("""{ "kind": "sell", "item": "bread" }""", "the price of mayor's 'mayor.do'")]
+    [InlineData("""{ "kind": "sell", "item": "bread", "price": 0 }""", "the price of mayor's 'mayor.do'")]
     [InlineData("""{ "kind": "sell", "item": "queso", "price": 1 }""", "unknown item 'queso'")]
     [InlineData("""{ "kind": "take_item", "item": "axe", "count": 2 }""", "the item's stack")] // the axe stacks one
-    [InlineData("""{ "kind": "give_item", "item": "bread", "count": 0 }""", "the count of villager's 'villager.do'")]
-    [InlineData("""{ "kind": "give_item", "item": "bread", "count": "two" }""", "the count of villager's 'villager.do'")]
+    [InlineData("""{ "kind": "give_item", "item": "bread", "count": 0 }""", "the count of mayor's 'mayor.do'")]
+    [InlineData("""{ "kind": "give_item", "item": "bread", "count": "two" }""", "the count of mayor's 'mayor.do'")]
     [InlineData("""{ "kind": "give_item", "item": "book", "count": 2 }""", "the item's stack")] // the book stacks one
     [InlineData("""{ "kind": "point_at_place" }""", "'place' is missing")]
     [InlineData("""{ "kind": "point_at_slot", "slot": "" }""", "'slot' is missing")]
@@ -97,15 +97,15 @@ public sealed class HostEventTableTests
     {
         var root = JsonNode.Parse(System.IO.File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
         var events = root["events"]!.AsArray();
-        events.Add(Event("villager", "villager.go", new JsonObject { ["kind"] = "point_at_place", ["place"] = "mill" }));
-        events.Add(Event("villager", "villager.show", new JsonObject { ["kind"] = "point_at_place", ["place"] = "signpost" }));
+        events.Add(Event("mayor", "mayor.go", new JsonObject { ["kind"] = "point_at_place", ["place"] = "mill" }));
+        events.Add(Event("mayor", "mayor.show", new JsonObject { ["kind"] = "point_at_place", ["place"] = "signpost" }));
         events.Add(Event("guide", "guide.show", new JsonObject { ["kind"] = "point_at_slot", ["slot"] = "place" }));
         events.Add(Event("fisher", "fisher.sell", new JsonObject { ["kind"] = "sell", ["item"] = "bread", ["price"] = 2 }));
         events.Add(Event("fisher", "fisher.buy", new JsonObject { ["kind"] = "buy", ["item"] = "wood", ["price"] = 1 }));
 
         var problems = GameDataValidator.Validate(TestGame.Data.WithHostEvents(HostEventTable.Parse(root.ToJsonString(), TestItems.Catalogue)));
 
-        Assert.Contains("game/host-events.json: villager's 'villager.go' points at the place 'mill', which is not a point of the scene.", problems);
+        Assert.Contains("game/host-events.json: mayor's 'mayor.go' points at the place 'mill', which is not a point of the scene.", problems);
         Assert.Contains(
             "game/host-events.json: guide's 'guide.show' points at the place the learner names, and no state of agents/guide.json takes 'guide.unknown_place' to say it does not know one.",
             problems);
@@ -114,8 +114,8 @@ public sealed class HostEventTableTests
         Assert.Contains("game/host-events.json: fisher's 'fisher.sell' sells, and no state of agents/fisher.json takes 'fisher.no_room' to say the bag is full.", problems);
         Assert.Contains("game/host-events.json: fisher's 'fisher.buy' buys, and no state of agents/fisher.json takes 'fisher.none_offered' to answer an offer of none.", problems);
         Assert.Contains("game/host-events.json: fisher's 'fisher.buy' buys, and no state of agents/fisher.json takes 'fisher.no_room' to say the bag is full.", problems);
-        Assert.DoesNotContain(problems, static p => p.Contains("'villager.show'", StringComparison.Ordinal)); // a named prop is a point of the scene
-        Assert.DoesNotContain(problems, static p => p.Contains("'villager.point'", StringComparison.Ordinal)); // the villager can say he does not know a place
+        Assert.DoesNotContain(problems, static p => p.Contains("'mayor.show'", StringComparison.Ordinal)); // a named prop is a point of the scene
+        Assert.DoesNotContain(problems, static p => p.Contains("'mayor.point'", StringComparison.Ordinal)); // the mayor can say he does not know a place
 
         static JsonObject Event(string npc, string name, JsonObject action) => new() { ["npc"] = npc, ["event"] = name, ["action"] = action };
     }

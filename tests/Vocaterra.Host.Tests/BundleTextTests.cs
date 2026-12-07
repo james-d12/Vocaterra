@@ -20,14 +20,14 @@ public sealed class BundleTextTests
     [Fact]
     public void TheTextLoopShowsTheShopkeepersLineBeforeItsTurn()
     {
-        var prompt = GameContent.Bundle.Prompts["stall-need"];
+        var prompt = GameContent.Bundle.Prompts["shopkeeper.need"];
         using var writer = new StringWriter();
 
         VerdictReport.WritePrompt(writer, prompt);
 
         var lines = writer.ToString().Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(
-            new[] { "[stall-need] Constrained, agent shopkeeper, intents request_item, offer_item, deny, ask_price, ask_availability, state_have, state_action, describe, ask_help, dont_know, ask_how, state_weather, ask_weather, ask_wellbeing, greet, state_wellbeing, thank, farewell, ask_activity, ask_name, ask_directions, ask_repeat, ask_slower", "  agent: ¿Qué necesitas?" },
+            new[] { "[shopkeeper.need] Constrained, agent shopkeeper, intents request_item, offer_item, deny, ask_price, ask_availability, state_have, state_action, describe, ask_help, dont_know, ask_how, state_weather, ask_weather, ask_wellbeing, greet, state_wellbeing, thank, farewell, ask_activity, ask_name, ask_directions, ask_repeat, ask_slower", "  agent: ¿Qué necesitas?" },
             lines);
     }
 }

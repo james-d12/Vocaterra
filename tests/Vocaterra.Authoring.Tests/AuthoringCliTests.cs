@@ -30,7 +30,7 @@ public sealed class AuthoringCliTests
         var (code, output, _) = await Support.RunAsync("graph", "baker", "--format", "text");
 
         Assert.Equal(AuthoringCli.ExitOk, code);
-        Assert.Contains("state idle (initial), prompt baker-open", output, StringComparison.Ordinal);
+        Assert.Contains("state idle (initial), prompt baker.open", output, StringComparison.Ordinal);
         Support.MatchesExpected("graph-baker-text", output);
     }
 

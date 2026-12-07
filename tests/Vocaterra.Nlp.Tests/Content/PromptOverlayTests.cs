@@ -252,12 +252,12 @@ public sealed class PromptOverlayTests
     public void ATextGivenInBothLayersIsRefusedByTheLoader_NamingBothPhysicalFiles()
     {
         using var copy = new TempBundle();
-        CatalogLoaderTests.AddFile(copy, "prompts/prompts-text.json", """{ "overlay": true, "prompts": [ { "promptId": "guide-open", "text": "Otra vez" } ] }""");
+        CatalogLoaderTests.AddFile(copy, "prompts/prompts-text.json", """{ "overlay": true, "prompts": [ { "promptId": "guide.open", "text": "Otra vez" } ] }""");
         copy.Rehash();
 
         var problems = Assert.Throws<ContentValidationException>(() => copy.Load(verifyHashes: true)).Problems;
 
-        Assert.Contains("prompts/prompts-text.json: prompt 'guide-open' gives 'text' twice: it is also in prompts/prompts.json.", problems);
+        Assert.Contains("prompts/prompts-text.json: prompt 'guide.open' gives 'text' twice: it is also in prompts/prompts.json.", problems);
     }
 
     [Fact]
@@ -276,11 +276,11 @@ public sealed class PromptOverlayTests
     public void AFileWithoutTheOverlayKeyThatRepeatsAPromptIsStillRefused()
     {
         using var copy = new TempBundle();
-        CatalogLoaderTests.AddFile(copy, "prompts/prompts-more.json", """[ { "promptId": "guide-open", "answerSetId": "yes-no", "allowedIntentIds": [], "slotGrammarIds": [] } ]""");
+        CatalogLoaderTests.AddFile(copy, "prompts/prompts-more.json", """[ { "promptId": "guide.open", "answerSetId": "yes-no", "allowedIntentIds": [], "slotGrammarIds": [] } ]""");
         copy.Rehash();
 
         var problems = Assert.Throws<ContentValidationException>(() => copy.Load(verifyHashes: true)).Problems;
 
-        Assert.Contains(problems, static problem => problem.Contains("promptId 'guide-open' is already defined in prompts/prompts", StringComparison.Ordinal));
+        Assert.Contains(problems, static problem => problem.Contains("promptId 'guide.open' is already defined in prompts/prompts", StringComparison.Ordinal));
     }
 }

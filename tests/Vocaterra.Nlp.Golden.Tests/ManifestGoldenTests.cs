@@ -142,7 +142,7 @@ public partial class ManifestGoldenTests
                 "scripted-manifest",
                 prompt.Mode));
             var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, Bundle));
-            var context = ConversationContext.Create(1, "villager", new AgentState("villager", "idle", 0), new StoredTimestamp(0), LearnerModel.New());
+            var context = ConversationContext.Create(1, "mayor", new AgentState("mayor", "idle", 0), new StoredTimestamp(0), LearnerModel.New());
 
             var verdict = pipeline.Evaluate(PcmClip.FromSamples([]), prompt, context).Verdict;
 

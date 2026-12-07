@@ -25,7 +25,7 @@ One JSON object per line (JSON Lines, UTF-8, LF). Property names are camelCase a
 `expectedIntent` may be `null`.
 
 ```json
-{"clip":"audio/synth-villager-open-1.wav","promptId":"villager-open","speaker":"synth","l1":"en",
+{"clip":"audio/synth-mayor-open-1.wav","promptId":"mayor.open","speaker":"synth","l1":"en",
  "expectedTranscript":"yo quiere dos espada",
  "expectedErrors":[{"tag":"conj.person","actual":"quiere"},{"tag":"noun.number","actual":"espada"}],
  "expectedIntent":"request_item"}
@@ -53,7 +53,7 @@ One JSON object per line (JSON Lines, UTF-8, LF). Property names are camelCase a
    mono so the benchmark measures the recognizer and not the resampler.
 4. **Say what a learner would say.** For each prompt, record the natural learner answer, including its mistakes; the annotation
    records them. Say each prompt several times with different speakers, a quiet room and an ordinary headset or laptop microphone.
-5. **Naming.** `<speaker>-<prompt>-<n>.wav`, for example `s01-villager-open-2.wav`: the speaker label, the prompt id, and a counter
+5. **Naming.** `<speaker>-<prompt>-<n>.wav`, for example `s01-mayor-open-2.wav`: the speaker label, the prompt id, and a counter
    starting at 1 for that speaker and prompt.
 6. **Annotate.** Add the manifest line for every clip. Write `expectedTranscript` from what you hear, not from what the prompt expects.
 

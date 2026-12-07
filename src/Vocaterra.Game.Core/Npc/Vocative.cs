@@ -28,7 +28,7 @@ public static class Vocative
 
     /// <summary>The line without the listener's name where it stands as a vocative (see the type's remarks), or the line as it is.</summary>
     /// <param name="line">What the learner typed or the recognizer heard.</param>
-    /// <param name="name">The listener's name, or <see langword="null"/> for an NPC that has none (the villager, the shopkeeper): then the line is unchanged.</param>
+    /// <param name="name">The listener's name, or <see langword="null"/> for an NPC that has none (the mayor, the shopkeeper): then the line is unchanged.</param>
     /// <param name="words">The game's words (the binders and joiners around a name, the greetings before one).</param>
     public static string Without(string line, string? name, GameWords words)
     {

@@ -60,7 +60,7 @@ Runs the language core's content tool on a game content bundle (default `content
 - `lint`, `grammar`, `pack` and `verify-pack` are passed through as [docs/nlp/tools.md](../docs/nlp/tools.md) describes.
 - `refresh` is the whole loop after an edit of the game's content ([content/README.md](../content/README.md), "The edit loop"). Its lint
   and CEFR checks are the gate's: the bundle's ceiling is A2 (village-plan 3.9, D-game-22 (b), V08), so the lint runs with
-  `--strict --level a2 --fail-on-level --host-pools 'guide.*'` and `cefr-check --level a2` fails on any lemma it lists, while
+  `--strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh)"` (CL09: `guide.*`, one `<lesson id>.*` per lesson and each NPC's `<npc>.class_offer`, the pools the host says, read from the bundle) and `cefr-check --level a2` fails on any lemma it lists, while
   `cefr-check --level a1` is a report of what is above A1 and never fails. Each lesson's own level is the host's `--validate-content`.
   `content-loop.sh` (below) runs it as its first step.
 

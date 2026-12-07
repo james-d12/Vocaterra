@@ -224,7 +224,7 @@ public class ProgramTests
         var (code, output, _) = Run("cefr-check", bundle.Directory, "--level=a1");
 
         Assert.Equal(Program.ExitOk, code);
-        Assert.Contains("farewell_reply.1", output, StringComparison.Ordinal);
+        Assert.Contains("guide.farewell.1", output, StringComparison.Ordinal);
         Assert.Contains("not in the list", output, StringComparison.Ordinal);
         var loaded = SpanishContent.Load(bundle.Directory, new ContentLoadOptions { VerifyHashes = false });
         Assert.Equal(CefrChecker.Format(CefrChecker.Check(loaded, "a1")), output);
@@ -234,14 +234,14 @@ public class ProgramTests
     public void CefrCheckReportsPromptTextWithItsPromptId()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root).Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide-offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root).Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide.offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
 
         var (code, output, error) = Run("cefr-check", bundle.Directory, "--level", "a1");
 
         Assert.Equal(Program.ExitOk, code);
         Assert.Equal(string.Empty, error);
         Assert.Contains("lemmas in prompt text, ", output, StringComparison.Ordinal);
-        Assert.Contains("  zzxq (not in lexicon): guide-offer\n", output, StringComparison.Ordinal);
+        Assert.Contains("  zzxq (not in lexicon): guide.offer\n", output, StringComparison.Ordinal);
         var loaded = SpanishContent.Load(bundle.Directory, new ContentLoadOptions { VerifyHashes = false });
         Assert.Equal(CefrChecker.Format(CefrChecker.Check(loaded, "a1")), output);
     }

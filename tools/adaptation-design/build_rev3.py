@@ -145,7 +145,7 @@ FACTS = [
     ['Trade', 'One fixed `sell` and one fixed `buy` per NPC (Luz sells bread for 2 and buys wood for 1). An exchange that cannot '
      'happen answers `<npc>.cant_pay`, `cant_sell`, `wont_buy` or `no_room`; `instead` sends a request for a noun to another host '
      'event (V21b).', '`content/game-v1/game/host-events.json`; Game.Core `Npc/NpcHostEvents.cs`'],
-    ['Voices', 'Luz `if_sara` and Domingo `im_nicola` (Italian), León `pm_santa` (Portuguese), Mar and the villager `em_santa`, '
+    ['Voices', 'Luz `if_sara` and Domingo `im_nicola` (Italian), León `pm_santa` (Portuguese), Mar and the mayor `em_santa`, '
      'Luna `ef_dora`, the shopkeeper `em_alex`. The owner has not yet listened to any of the 1,082 speech files.',
      '`content/game-v1/game/npcs/*.json`; `docs/game/village-plan.md` section 5'],
     ['Debug text', 'The debug overlay and the dialogue’s developer note (confidence, verdict, milliseconds) show in every run '
@@ -228,7 +228,7 @@ put_after(81,
           spacer(),
           h2('Lessons are optional classes'),
           p('Lessons are not the game’s goal. The player’s goals come from the world: the needs first (section 9), then projects such as the '
-            'camp, recipes, tools and the village’s requests. A lesson is a class a villager offers for deeper study, and the player takes it '
+            'camp, recipes, tools and the village’s requests. A lesson is a class a mayor offers for deeper study, and the player takes it '
             'when they want to (D-game-25). The ten lessons keep their steps and lines; what changes is when they start and what they hold.'),
           bullet('**One required introduction.** On day 1, Luna’s first meeting teaches what gets a learner unstuck in any conversation: '
                  '“Hola”, “Sí” and “No”, “¿Qué es esto?”, “No sé”, “Otra vez” and “Más despacio”, then the camp task (units u1, u2, u3, u5 '
@@ -610,8 +610,8 @@ SPEC_9 = [
            'one per bake.'),
     bullet('**Bread:** two loaves per bake, with one bonus loaf when at least five steps succeed on their first attempt. Help is allowed for this practical reward; only unassisted first attempts count as comprehension. Each loaf restores 25 hunger and 5 health. Flour costs one coin per bake, compared with four coins to buy two loaves from Luz; wood and gathering time remain additional costs.'),
     bullet('**The stall buys bread for one coin** (decided): a fixed buy, `stall.buy_bread`, on `offer_item` (“Vendo pan.”) at the '
-           'shopkeeper’s open prompt, `stall-need`. Another item offered answers `stall.wont_buy`; no bread in the bag, '
-           '`stall.cant_sell`. The lines are in the shopkeeper’s voice (`em_alex`). New answers at `stall-need` change what the '
+           'shopkeeper’s open prompt, `shopkeeper.need`. Another item offered answers `stall.wont_buy`; no bread in the bag, '
+           '`stall.cant_sell`. The lines are in the shopkeeper’s voice (`em_alex`). New answers at `shopkeeper.need` change what the '
            'recognizer decodes there, so session 1’s stall runs are checked again.'),
     bullet('**Missing ingredients:** on “¿Tienes harina?”, “Quiero harina” or “Ayuda”, Luz supplies the ingredients currently missing from the bake through `give_missing` (W08), once per in-game day. Persist grant use across reloads. Decision 20 specifies the first bake’s grant and the route after the daily grant has been used.'),
     bullet('**No lesson asks for a bake.** The pull to bake again is hunger, the coin, and Luz’s offer when the goal row is due.'),
@@ -633,7 +633,7 @@ SPEC_9 = [
            'events.'),
 
     h2('10.14 The teacher in the loop (W08)'),
-    p('While a bake runs, Luz’s agent is in a `teaching` state at a constrained prompt, `baker-proc` (`npcs/baker.json` names it next '
+    p('While a bake runs, Luz’s agent is in a `teaching` state at a constrained prompt, `baker.proc` (`npcs/baker.json` names it next '
       'to `idle`). It enters on `baker.teach_start` and leaves on `baker.teach_end`.', keep_next=True),
     table([2900, 2300, 2300, 2868], ['The learner says', 'Intent', 'Host kind', 'The game does'], [
         ['“Otra vez, por favor.”', '`ask_repeat`', '`procedure_repeat`', 'the instruction again'],
@@ -1179,7 +1179,7 @@ NEEDS_SECTION = [
         ['Bread, baked with Luz (section 10)', 'two loaves', 'flour (1 coin), water and one wood', 'a quarter of Luz’s price in coins'],
         ['Water by hand, at the river, the lake or the well', 'thirst +10', 'nothing', 'always there'],
         ['The water bottle', 'thirst +40', 'a refill at the river or the well', 'the bottle is kept'],
-        ['A gift: bread at the stall or from the villager, water from Luna', 'the item', 'a request in Spanish',
+        ['A gift: bread at the stall or from the mayor, water from Luna', 'the item', 'a request in Spanish',
          'once per in-game day each (N06); a lesson’s gift is always given'],
         ['A loaf sold at the stall', '1 coin', 'a loaf', 'eat for recovery or sell a surplus'],
     ]),
@@ -1273,7 +1273,7 @@ NEEDS_SECTION = [
          'and their option, the tip and the death screen; layout tests at every scale; the day-1 route proven safe',
          'S/M; Haiku'],
         ['N06 Food that grows back, and fair gifts', '9.6: a picked berry bush grows back after the next night; the stall’s and the '
-         'villager’s bread and Luna’s water once per in-game day each (a lesson’s gift is always given); the rules in `needs.json` '
+         'mayor’s bread and Luna’s water once per in-game day each (a lesson’s gift is always given); the rules in `needs.json` '
          'and the save', 'S/M; Haiku'],
         ['N07 Cooking at the fire', '9.6: the catalogue noun fuego and an instant recipe at any lit fire, an apple to a roast apple '
          '(hunger +20, health +5), through the crafting path that exists and W01’s `item_crafted`; the roast apple takes the next '

@@ -12,7 +12,7 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// <summary>
 /// Another NPC by data alone (village-plan V01): a copy of the bundle with a miller added the way <c>content/README.md</c> says ("Adding an NPC": the core's
 /// agent, its prompts and pools, <c>game/npcs/miller.json</c> and its id at the end of <c>game/npcs.json</c>) and no code. Before V01 he would have waited on
-/// the villager's prompt, opened with the villager's greeting and spoken with the guide's voice; now his file decides all three. The copy leaves out the
+/// the mayor's prompt, opened with the mayor's greeting and spoken with the guide's voice; now his file decides all three. The copy leaves out the
 /// speech folder (no recording is needed to talk), and the shipped bundle is not touched. The test's NPC was a fisher until V10 shipped the real one, Mar,
 /// the same way; the miller is the fifth.
 /// </summary>
@@ -65,7 +65,7 @@ public sealed class FourthNpcTests
     {
         var npc = Miller.Value.Npcs.Find("miller")!;
 
-        Assert.Equal(["guide", "shopkeeper", "villager", "fisher", "baker", "smith", "farmer", "innkeeper", "miller"], Miller.Value.Npcs.Ids);
+        Assert.Equal(["guide", "shopkeeper", "mayor", "fisher", "baker", "smith", "farmer", "innkeeper", "miller"], Miller.Value.Npcs.Ids);
         Assert.Equal(new NpcVoiceSpec(53, "em_santa", 0.9f), npc.Voice);
         Assert.Equal(new NpcOpeningRule("miller.greet", OpeningWhen.First), npc.Opening);
 
@@ -80,14 +80,14 @@ public sealed class FourthNpcTests
         Assert.Equal("miller-open", npcs.PromptOf("miller"));
 
         var first = npcs.Open("miller", objectiveComplete: false, new StoredTimestamp(GuideSession.DefaultStartedAt), "hash");
-        Assert.True(first.HostTurn); // his own opening event (the villager's would be villager.greet; before V01 he would have raised it)
+        Assert.True(first.HostTurn); // his own opening event (the mayor's would be mayor.greet; before V01 he would have raised it)
         Assert.Equal(["¡Hola! Soy el molinero."], first.Lines);
         Assert.Equal("miller-open", first.Prompt);
 
         var turn = npcs.Say("miller", "¿dónde está el río?", new GuideScene(new GuideCell(0, 0, 0)), new StoredTimestamp(GuideSession.DefaultStartedAt + 5), "hash");
         Assert.Equal(("ask_directions", "pointing", "miller-open"), (turn.Intent, turn.AgentState, turn.Prompt));
         Assert.Equal(["El río está allí."], turn.Replies);
-        Assert.Equal("miller-more", npcs.PromptOf("miller")); // the prompt of his second state, not the villager's villager-open
+        Assert.Equal("miller-more", npcs.PromptOf("miller")); // the prompt of his second state, not the mayor's mayor.open
         Assert.Equal("miller-open", npcs.PromptAfter("miller", "idle"));
 
         var again = npcs.Open("miller", objectiveComplete: false, new StoredTimestamp(GuideSession.DefaultStartedAt + 10), "hash");

@@ -26,7 +26,7 @@ public sealed class GameTurnTests
     {
         var bag = new Inventory(GameContent.Data.Items);
 
-        var lines = AgentLines(Agent("quiero madera", "stall-need", bag));
+        var lines = AgentLines(Agent("quiero madera", "shopkeeper.need", bag));
 
         Assert.Equal(["No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares."], lines);
     }
@@ -34,13 +34,13 @@ public sealed class GameTurnTests
     [Fact]
     public void AMissedGiftIsRefusedWithoutABagToo()
     {
-        Assert.Equal(["No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares."], AgentLines(Agent("quiero madera", "stall-need")));
+        Assert.Equal(["No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares."], AgentLines(Agent("quiero madera", "shopkeeper.need")));
     }
 
     [Fact]
     public void ARequestForBreadAtTheStallGivesTheBreadLine()
     {
-        var lines = AgentLines(Agent("quiero pan", "stall-need"));
+        var lines = AgentLines(Agent("quiero pan", "shopkeeper.need"));
 
         Assert.True(Assert.Single(lines) is "Aquí tienes el pan." or "Toma el pan.");
     }
@@ -48,7 +48,7 @@ public sealed class GameTurnTests
     [Fact]
     public void ARecastIsOneReplyNotTheRecastAndTheAcknowledgement()
     {
-        var lines = AgentLines(Agent("compré three manzanas", "farmer-open"));
+        var lines = AgentLines(Agent("compré three manzanas", "farmer.open"));
 
         Assert.Single(lines);
         Assert.DoesNotContain("¡Qué bien!", lines);
@@ -57,7 +57,7 @@ public sealed class GameTurnTests
     [Fact]
     public void ALineTheNpcDoesNotTakeGetsOnlyTheRetry()
     {
-        var lines = AgentLines(Agent("buscaré madeda", "lesson-will-fetch"));
+        var lines = AgentLines(Agent("buscaré madeda", "manana-en-el-pueblo.will_fetch"));
 
         Assert.All(lines, static l => Assert.DoesNotContain("Muy bien", l, StringComparison.Ordinal));
         Assert.Contains(lines, static l => l.StartsWith("No te entendí", StringComparison.Ordinal));
@@ -66,7 +66,7 @@ public sealed class GameTurnTests
     [Fact]
     public void AVerbWithoutItsAccentIsAcceptedWithTheCoresNote()
     {
-        var report = Agent("ayer compre pan", "lesson-bought");
+        var report = Agent("ayer compre pan", "baker.lesson_bought");
 
         Assert.Contains("  note: «compré», con tilde: es pasado", report, StringComparison.Ordinal);
     }

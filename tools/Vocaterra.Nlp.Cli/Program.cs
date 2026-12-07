@@ -53,7 +53,7 @@ public static class Program
               Re-evaluates every logged utterance from its recorded recognizer output; prints OK, or the differing JSON paths and exits 1.
 
         Example:
-          eval --transcript "yo quiere dos espada" --prompt villager-open --content content/game-v1
+          eval --transcript "yo quiere dos espada" --prompt mayor.open --content content/game-v1
         """;
 
     /// <summary>Process entry point.</summary>

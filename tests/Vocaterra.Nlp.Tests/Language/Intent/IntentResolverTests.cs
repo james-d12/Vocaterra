@@ -418,7 +418,7 @@ public class IntentResolverTests
     [InlineData("cuánto cuesta la espada", "ask_price")]
     public void ALineThePromptDoesNotTakeCarriesTheIntentTheCatalogGivesIt(string text, string intent)
     {
-        // me gusta el río at smith-open, which does not allow state_like, resolved nothing and said nothing more before M72.
+        // me gusta el río at smith.open, which does not allow state_like, resolved nothing and said nothing more before M72.
         var resolution = Resolve(text, null, "greet");
 
         Assert.Equal(new IntentResolution(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0, new IntentId(intent)), resolution);

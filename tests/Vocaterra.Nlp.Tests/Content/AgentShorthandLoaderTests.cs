@@ -61,12 +61,12 @@ public class AgentShorthandLoaderTests
     {
         using var bundle = new TempBundle();
         bundle.ExpandAgents();
-        bundle.EditJson("agents/villager.json", static root => root.AsObject().Remove("variantPools"));
+        bundle.EditJson("agents/mayor.json", static root => root.AsObject().Remove("variantPools"));
 
         var loaded = bundle.Load();
 
-        Assert.Equal(Canon(TestSupport.Bundle.Agents["villager"].Definition), Canon(loaded.Agents["villager"].Definition));
-        Assert.All(loaded.Agents["villager"].Definition.VariantPools!, pool => Assert.Equal(TestSupport.Bundle.Dialogue.Pools[pool.Id].Variants.Count, pool.Count));
+        Assert.Equal(Canon(TestSupport.Bundle.Agents["mayor"].Definition), Canon(loaded.Agents["mayor"].Definition));
+        Assert.All(loaded.Agents["mayor"].Definition.VariantPools!, pool => Assert.Equal(TestSupport.Bundle.Dialogue.Pools[pool.Id].Variants.Count, pool.Count));
     }
 
     [Fact]
@@ -105,9 +105,9 @@ public class AgentShorthandLoaderTests
     {
         using var bundle = new TempBundle();
         bundle.ExpandAgents();
-        bundle.EditJson("agents/guide.json", static root => root["variantPools"]!.AsArray().Single(static pool => pool!["id"]!.GetValue<string>() == "farewell_reply")!["count"] = 2);
+        bundle.EditJson("agents/guide.json", static root => root["variantPools"]!.AsArray().Single(static pool => pool!["id"]!.GetValue<string>() == "guide.farewell")!["count"] = 2);
 
-        Assert.Contains(Problems(bundle), static problem => problem.StartsWith("agents/guide.json: variant pool 'farewell_reply' has 2 variants but dialogue intent 'farewell_reply' has 3", StringComparison.Ordinal));
+        Assert.Contains(Problems(bundle), static problem => problem.StartsWith("agents/guide.json: variant pool 'guide.farewell' has 2 variants but dialogue intent 'guide.farewell' has 3", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -187,7 +187,7 @@ public class AgentShorthandLoaderTests
         {
             var first = state.Transitions[0];
             Assert.Equal("thank", first.On.Intent);
-            Assert.Equal("baker_thank", first.Actions.Single().DialogueIntent);
+            Assert.Equal("baker.thank", first.Actions.Single().DialogueIntent);
         }
     }
 }

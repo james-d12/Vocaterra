@@ -67,7 +67,7 @@ public sealed class NpcFrontendTests
         var shipped = RouteScene.Shipped.Npcs.Ids;
 
         Assert.False(options.CheckTalkTargets(shipped, out var error));
-        Assert.Equal("--talk needs an NPC (guide, shopkeeper, villager, fisher, baker, smith, farmer, innkeeper), got 'miller'.", error);
+        Assert.Equal("--talk needs an NPC (guide, shopkeeper, mayor, fisher, baker, smith, farmer, innkeeper), got 'miller'.", error);
 
         Assert.True(options.CheckTalkTargets([.. shipped, "miller"], out error)); // another NPC in the roster can be talked to with no code change (the fisher came so, V10)
         Assert.Empty(error);
@@ -79,7 +79,7 @@ public sealed class NpcFrontendTests
     {
         var focus = new InputFocus();
         var dialogue = new DialogueModel(focus, "¡Hola! Soy la guía.", RouteScene.Shipped);
-        var opening = new NpcOpening("shopkeeper", "stall-need", ["¿Qué necesitas?"], true, [], false);
+        var opening = new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false);
 
         dialogue.Open(opening, RouteScene.Shipped.Npcs.TitleOf("shopkeeper"));
 
@@ -98,11 +98,11 @@ public sealed class NpcFrontendTests
     public void APromptOpeningIsShownOnceAndAnotherNpcStartsACleanPage()
     {
         var dialogue = new DialogueModel(new InputFocus(), "¡Hola! Soy la guía.", RouteScene.Shipped);
-        var villager = new NpcOpening("villager", "villager-open", ["Hola."], false, [], false);
+        var mayor = new NpcOpening("mayor", "mayor.open", ["Hola."], false, [], false);
 
-        dialogue.Open(villager, "Aldeano");
+        dialogue.Open(mayor, "Aldeano");
         dialogue.Close();
-        dialogue.Open(villager, "Aldeano");
+        dialogue.Open(mayor, "Aldeano");
         Assert.Equal([new DialogueLine(DialogueSpeaker.Guide, "Hola.")], dialogue.Lines); // the prompt's text once
 
         dialogue.Close();
@@ -115,14 +115,14 @@ public sealed class NpcFrontendTests
     public void ComingBackToAnNpcAfterAnotherOneStillShowsItsPromptOnAnEmptyPage()
     {
         var dialogue = new DialogueModel(new InputFocus(), "hola", RouteScene.Shipped);
-        var villager = new NpcOpening("villager", "villager-open", ["Hola."], false, [], false);
-        var offer = new NpcOpening("guide", "guide-offer", ["¿Quieres agua?"], false, [], false);
-        dialogue.Open(villager, "Aldeano");
+        var mayor = new NpcOpening("mayor", "mayor.open", ["Hola."], false, [], false);
+        var offer = new NpcOpening("guide", "guide.offer", ["¿Quieres agua?"], false, [], false);
+        dialogue.Open(mayor, "Aldeano");
         dialogue.Close();
-        dialogue.Open(offer, "Guía"); // another page: the villager's is gone
+        dialogue.Open(offer, "Guía"); // another page: the mayor's is gone
         dialogue.Close();
 
-        dialogue.Open(villager, "Aldeano");
+        dialogue.Open(mayor, "Aldeano");
 
         Assert.Equal([new DialogueLine(DialogueSpeaker.Guide, "Hola.")], dialogue.Lines);
     }
@@ -131,7 +131,7 @@ public sealed class NpcFrontendTests
     public void ATurnsFollowUpLinesAreShownAfterTheRest()
     {
         var dialogue = new DialogueModel(new InputFocus(), "hola", RouteScene.Shipped);
-        dialogue.Open(new NpcOpening("shopkeeper", "stall-need", ["¿Qué necesitas?"], true, [], false), "Tendero");
+        dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         var turn = new GuideTurn(
             "no sé",
             "dont_know",
@@ -149,7 +149,7 @@ public sealed class NpcFrontendTests
             "digest",
             Vocaterra.Nlp.Core.Verdicts.SlotMap.Empty,
             Npc: "shopkeeper",
-            Prompt: "stall-need",
+            Prompt: "shopkeeper.need",
             FollowUp: ["Toma la botella. El agua está en el río.", "¿Quieres pan?"],
             FailForward: true);
         var applied = new AppliedTurn(new TurnOutcome(new TurnRequest(1, TurnSource.Typed, "no sé", null, null, new GuideScene(default(GuideViewpoint)), new Vocaterra.Nlp.Core.Determinism.StoredTimestamp(0), "d", null, 0, "shopkeeper"), turn, null, new TurnTimings(0, 0, 0, false)), null);
@@ -167,7 +167,7 @@ public sealed class NpcFrontendTests
     {
         var scene = RouteScene.Clearing();
         var figures = NpcFigures.FromScene(scene, RouteScene.Shipped.Npcs);
-        Assert.Equal(["guide", "shopkeeper", "villager"], figures.Select(static f => f.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(["guide", "shopkeeper", "mayor"], figures.Select(static f => f.Name).Order(StringComparer.Ordinal));
         foreach (var figure in figures)
         {
             var chest = NpcAim.BodyOf(figure.Feet);
@@ -179,7 +179,7 @@ public sealed class NpcFrontendTests
             Assert.False(NpcAim.Hits(eye, east, 0, chest), $"{figure.Name}: looking east misses");
         }
 
-        Assert.Equal(["Pablo (Tendero)", "Tomás (Alcalde)", "Luna (Guía)"], new[] { "shopkeeper", "villager", "guide" }.Select(id => figures.Single(f => f.Name == id).Label));
+        Assert.Equal(["Pablo (Tendero)", "Tomás (Alcalde)", "Luna (Guía)"], new[] { "shopkeeper", "mayor", "guide" }.Select(id => figures.Single(f => f.Name == id).Label));
     }
 
     [Fact]

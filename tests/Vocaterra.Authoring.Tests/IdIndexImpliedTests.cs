@@ -13,7 +13,7 @@ public class IdIndexImpliedTests
     [Fact]
     public async Task RefsShowsAnImpliedLineIdAtItsPlace()
     {
-        var (code, output, _) = await Support.RunAsync("refs", "farmer_sun.1", "--content", GameBundleLocator.Directory);
+        var (code, output, _) = await Support.RunAsync("refs", "small_talk.sun.1", "--content", GameBundleLocator.Directory);
 
         Assert.Equal(AuthoringCli.ExitOk, code);
         Assert.Contains("defined:\n  dialogue line (lineId implied): dialogue/dialogue.json  $.pools.farmer_sun.variants[0]\n", output, StringComparison.Ordinal);
@@ -23,7 +23,7 @@ public class IdIndexImpliedTests
     [Fact]
     public void AnImpliedPoolIdIsDefinedByItsKey()
     {
-        var found = CommittedIndex().Find("farmer_sun");
+        var found = CommittedIndex().Find("small_talk.sun");
 
         Assert.Contains(found.Definitions, static d => d.Kind == "dialogue pool" && d.File == "dialogue/dialogue.json" && d.Path == "$.pools.farmer_sun");
     }

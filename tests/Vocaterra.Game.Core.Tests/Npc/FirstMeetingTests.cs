@@ -12,8 +12,8 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// </summary>
 public sealed class FirstMeetingTests
 {
-    private const string Meet = "inn-meet";
-    private const string Offer = "inn-offer";
+    private const string Meet = "innkeeper.meet";
+    private const string Offer = "innkeeper.offer";
 
     private static VoxelSession AtRosa()
     {
@@ -129,7 +129,7 @@ public sealed class FirstMeetingTests
     [Theory]
     [InlineData("smith")]
     [InlineData("farmer")]
-    [InlineData("villager")]
+    [InlineData("mayor")]
     [InlineData("fisher")]
     public void Given_AnNpcWithNoMeetTransition_When_TheFirstTalkOpens_Then_ItOpensExactlyAsTheSecondDoes(string npc)
     {

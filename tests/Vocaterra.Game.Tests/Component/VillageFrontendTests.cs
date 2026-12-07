@@ -79,7 +79,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
     [Fact]
     public void ATurningFigureTurnsAFewStepsATickSoItNeverSnaps()
     {
-        var figure = new NpcFigure("villager", "Aldeano", new BlockPos(5, 5, 5), 0) { Talking = true };
+        var figure = new NpcFigure("mayor", "Aldeano", new BlockPos(5, 5, 5), 0) { Talking = true };
         FigureFacing.Update(figure, 5.5, 10.5); // the player is to the south, half a turn away
         Assert.InRange(figure.FacingSteps, 1.0, FigureFacing.MaxStepPerTick + 0.001);
     }
@@ -87,7 +87,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
     // ---- the figures ----
 
     // The looks the game draws: the three NPCs of S15, the village's four of village-plan V05 and the player.
-    private static readonly string[] Looks = ["guide", "shopkeeper", "villager", "fisher", "baker", "smith", "farmer", NpcFigures.PlayerName];
+    private static readonly string[] Looks = ["guide", "shopkeeper", "mayor", "fisher", "baker", "smith", "farmer", NpcFigures.PlayerName];
 
     [Fact]
     public void EveryFigureHasAFaceAHeadBodyArmsAndLegsAndTheirClothesDiffer()
@@ -106,10 +106,10 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
         Assert.Equal(Looks.Length, faces.Distinct().Count()); // a face each
         Assert.Contains(NpcFigures.PartsOf("shopkeeper"), static p => p.Colour == (112, 70, 42)); // the apron
         Assert.Contains(NpcFigures.PartsOf("shopkeeper"), static p => p.Box.Y1 > 37f); // the baker's hat above the head
-        Assert.Contains(NpcFigures.PartsOf("villager"), static p => p.Box.X1 - p.Box.X0 > 15f); // the brim of the straw hat
+        Assert.Contains(NpcFigures.PartsOf("mayor"), static p => p.Box.X1 - p.Box.X0 > 15f); // the brim of the straw hat
         Assert.Contains(NpcFigures.PartsOf("guide"), static p => p.Special == BlockCell.Backpack); // the guide's pack
         Assert.DoesNotContain(NpcFigures.PartsOf(NpcFigures.PlayerName), static p => p.Special == BlockCell.Backpack); // the player has no pack of its own (I09b): a worn bag draws it
-        Assert.DoesNotContain(NpcFigures.PartsOf("villager"), static p => p.Special == BlockCell.Backpack);
+        Assert.DoesNotContain(NpcFigures.PartsOf("mayor"), static p => p.Special == BlockCell.Backpack);
     }
 
     [Fact]
@@ -131,7 +131,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
         foreach (var npc in TestGame.Data.Npcs.All)
         {
             var key = npc.Figure ?? npc.Id;
-            Assert.NotEqual(stranger.Body, Body(key)); // (the stranger borrows the villager's face, so the clothes tell them apart)
+            Assert.NotEqual(stranger.Body, Body(key)); // (the stranger borrows the mayor's face, so the clothes tell them apart)
         }
 
         var fisher = NpcFigures.PartsOf("fisher");
@@ -151,8 +151,8 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
 
         var farmer = NpcFigures.PartsOf("farmer");
         Assert.True(Body("farmer").G > Body("farmer").R && Body("farmer").G > Body("farmer").B, "the farmer's shirt is green");
-        var brim = Assert.Single(farmer, static p => p.Box.X1 - p.Box.X0 > 15f); // the villager's straw hat
-        var villagersBrim = Assert.Single(NpcFigures.PartsOf("villager"), static p => p.Box.X1 - p.Box.X0 > 15f);
+        var brim = Assert.Single(farmer, static p => p.Box.X1 - p.Box.X0 > 15f); // the mayor's straw hat
+        var villagersBrim = Assert.Single(NpcFigures.PartsOf("mayor"), static p => p.Box.X1 - p.Box.X0 > 15f);
         Assert.Equal(villagersBrim.Box, brim.Box);
         Assert.NotEqual(villagersBrim.Colour, brim.Colour); // in another colour
     }
@@ -174,7 +174,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
             Assert.Equal(0f, pose.LegLeft);
         }
 
-        Assert.True(new[] { "guide", "shopkeeper", "villager" }.Select(FigureAnimation.Phase).Distinct().Count() > 1);
+        Assert.True(new[] { "guide", "shopkeeper", "mayor" }.Select(FigureAnimation.Phase).Distinct().Count() > 1);
     }
 
     [Fact]
@@ -229,7 +229,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
     public void ALanternsWarmthTintsAFigureNearIt()
     {
         var buffer = new MeshBuffer();
-        var parts = NpcFigures.PartsOf("villager");
+        var parts = NpcFigures.PartsOf("mayor");
         FigureMesher.Append(buffer, parts, FigurePose.Rest, 0f, 0f, 0f, 0f, (1f, 1f, 1f));
         var plain = buffer.Vertices.ToArray().Average(static v => (int)(v.Color & 0xFF) - (int)((v.Color >> 16) & 0xFF));
         buffer.Clear();
@@ -242,7 +242,7 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
     public void DrawingTheFiguresTheArmAndTheShoulderCameraAllocatesNothingOnceWarm()
     {
         var buffer = new MeshBuffer();
-        var figures = new[] { "guide", "shopkeeper", "villager", NpcFigures.PlayerName }.Select(static n => (Name: n, Parts: NpcFigures.PartsOf(n))).ToArray();
+        var figures = new[] { "guide", "shopkeeper", "mayor", NpcFigures.PlayerName }.Select(static n => (Name: n, Parts: NpcFigures.PartsOf(n))).ToArray();
         var lights = new[] { new BlockPos(5, 5, 5), new BlockPos(9, 5, 9) };
         Func<int, int, int, bool> solid = static (x, y, z) => y < 4;
         var arm = ArmMeshes.Arm();

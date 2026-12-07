@@ -117,7 +117,7 @@ public sealed class LessonLevelTests
     public void AStepThatExpectsTheSimpleFutureNeedsAnA2Lesson()
     {
         // V08 held a lesson's verbs to its level; since V16 a step may expect fut, and the same rule holds there.
-        const string Future = """{ "id": "say", "type": "repeat", "phrase": "voy-a-comprar-pan", "prompt": "lesson-plan-there", "tense": "fut", "english": "Say it.", "tenseRetry": "Say “compraré”.", "futureNote": "Right too." }""";
+        const string Future = """{ "id": "say", "type": "repeat", "phrase": "voy-a-comprar-pan", "prompt": "el-pueblo.plan_there", "tense": "fut", "english": "Say it.", "tenseRetry": "Say “compraré”.", "futureNote": "Right too." }""";
 
         Assert.Equal(
             ["game/lessons/t.json: the a1 lesson's step 'say' expects the tense fut; an a1 lesson teaches pres, pret, ir-a."],

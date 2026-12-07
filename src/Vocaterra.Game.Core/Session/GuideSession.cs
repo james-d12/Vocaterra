@@ -298,8 +298,8 @@ public abstract partial class GuideSession : IDisposable
     /// <summary>The ticks the stall's key-word cards stand alone before the shopkeeper's first question (two and a half seconds).</summary>
     public const long KeyWordTicks = 150;
 
-    // The prompt the support follows while a lesson step of the villager or the shopkeeper asks for no phrase (S26): the guide's open prompt, which no phrase row uses.
-    private const string QuietPrompt = "guide-open";
+    // The prompt the support follows while a lesson step of the mayor or the shopkeeper asks for no phrase (S26): the guide's open prompt, which no phrase row uses.
+    private const string QuietPrompt = "guide.open";
 
     /// <summary>
     /// The key words an NPC teaches before its first exchange (brief step 4), from its NPC file (village-plan V01; <c>game/words.json</c> before): the shopkeeper's are the

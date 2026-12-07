@@ -92,16 +92,16 @@ public sealed class CoreSchemaTests
                 { "id": "idle", "transitions": [
                     { "include": "thanks", "with": { "npc": "shop" } },
                     { "include": "thanks" },
-                    { "on": { "intent": "greet", "communicated": true }, "to": "idle", "actions": [ "baker_hello", { "dialogueIntent": "baker_wave", "variantPoolId": null, "hostEvent": "baker.wave" } ] },
-                    { "onHostEvent": "baker.weather", "to": "idle", "actions": [ "baker_weather" ] } ],
+                    { "on": { "intent": "greet", "communicated": true }, "to": "idle", "actions": [ "baker.hello", { "dialogueIntent": "baker_wave", "variantPoolId": null, "hostEvent": "baker.wave" } ] },
+                    { "onHostEvent": "baker.weather", "to": "idle", "actions": [ "small_talk.weather" ] } ],
                   "fallback": { "actions": [ "not_understood" ], "to": "idle" } },
                 { "id": "talking", "transitions": [] } ] }
             """));
 
         // The long form stays valid, with its variant pools written out.
         Assert.Empty(await Problems("agent.schema.json", """
-            { "agentId": "guide", "initialState": "idle", "variantPools": [ { "id": "guide_yes", "count": 1 } ],
-              "states": [ { "id": "idle", "transitions": [ { "on": { "intent": "state_weather", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "guide_yes", "variantPoolId": "guide_yes" } ] } ] } ] }
+            { "agentId": "guide", "initialState": "idle", "variantPools": [ { "id": "small_talk.yes", "count": 1 } ],
+              "states": [ { "id": "idle", "transitions": [ { "on": { "intent": "state_weather", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "small_talk.yes", "variantPoolId": "small_talk.yes" } ] } ] } ] }
             """));
 
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "include": "thanks", "to": "idle" } ] } ] }""")); // an include takes no to
@@ -136,7 +136,7 @@ public sealed class CoreSchemaTests
             { "schemaVersion": 1, "intents": [
                 { "intentId": "request_item", "requiredSlots": ["item"], "slotGrammars": ["request-item"],
                   "keywordRules": [ { "lemmas": ["pan"], "requiresSlots": ["item"], "slotFromNoun": "item" } ],
-                  "examples": [ "quiero pan", { "text": "yo quiere pan", "errors": ["conj.person"], "prompt": "stall-need" } ],
+                  "examples": [ "quiero pan", { "text": "yo quiere pan", "errors": ["conj.person"], "prompt": "shopkeeper.need" } ],
                   "lint": { "allowRuleOnly": ["quiero pan"] } } ] }
             """));
         Assert.NotEmpty(await Problems("intents.schema.json", """{ "schemaVersion": 2, "intents": [ { "intentId": "a", "examples": ["hola"] } ] }"""));
@@ -151,15 +151,15 @@ public sealed class CoreSchemaTests
     public async Task ThePromptsFileValidatesBothFormsAndTheDefaults()
     {
         Assert.Empty(await Problems("prompts.schema.json", """
-            [ { "promptId": "baker-open", "mode": "Constrained", "difficulty": "Beginner", "answerSetId": "baker-proc",
+            [ { "promptId": "baker.open", "mode": "Constrained", "difficulty": "Beginner", "answerSetId": "baker.proc",
                 "allowedIntentIds": ["greet"], "agentId": "baker", "slotGrammarIds": [], "text": "¡Buenos días!" } ]
             """));
         Assert.Empty(await Problems("prompts.schema.json", """
             { "defaults": { "mode": "Constrained", "difficulty": "Beginner", "allowedIntentIds": ["ask_help", "dont_know"], "slotGrammarIds": [] },
               "prompts": [
-                { "promptId": "baker-open", "answerSetId": "baker-proc", "allowedIntentIds": ["greet"], "agentId": "baker" },
-                { "promptId": "baker-free", "defaults": false, "answerSetId": "baker-proc", "mode": "Open", "difficulty": "Intermediate", "allowedIntentIds": ["greet"], "slotGrammarIds": [] },
-                { "promptId": "baker-null", "agentId": null, "answerSetId": "baker-proc" } ] }
+                { "promptId": "baker.open", "answerSetId": "baker.proc", "allowedIntentIds": ["greet"], "agentId": "baker" },
+                { "promptId": "baker-free", "defaults": false, "answerSetId": "baker.proc", "mode": "Open", "difficulty": "Intermediate", "allowedIntentIds": ["greet"], "slotGrammarIds": [] },
+                { "promptId": "baker-null", "agentId": null, "answerSetId": "baker.proc" } ] }
             """));
         Assert.NotEmpty(await Problems("prompts.schema.json", """[ { "promptId": "x", "allowedIntentIds": [], "slotGrammarIds": [] } ]""")); // no answer set in the plain form
         Assert.NotEmpty(await Problems("prompts.schema.json", """{ "defaults": { "mode": "Constrained", "tone": "warm" }, "prompts": [] }""")); // an unknown default
@@ -172,8 +172,8 @@ public sealed class CoreSchemaTests
     public async Task ThePromptsFileValidatesTheOverlayForm_AndRefusesWhatTheReaderRefuses()
     {
         // CL10 (M123): a file with "overlay": true adds members to prompts another file defines; PromptShorthand.Read is what it matches.
-        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "text": "¡Buenos días!" } ] }"""));
-        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker-open", "agentId": "baker", "slotGrammarIds": [], "text": "Hola" }, { "promptId": "baker-free", "mode": "Open" } ] }"""));
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker.open", "text": "¡Buenos días!" } ] }"""));
+        Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "promptId": "baker.open", "agentId": "baker", "slotGrammarIds": [], "text": "Hola" }, { "promptId": "baker-free", "mode": "Open" } ] }"""));
         Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [] }"""));
         Assert.Empty(await Problems("prompts.schema.json", """{ "overlay": false, "defaults": { "mode": "Open" }, "prompts": [ { "promptId": "x", "answerSetId": "a", "allowedIntentIds": [], "slotGrammarIds": [] } ] }""")); // false is the usual form
         Assert.NotEmpty(await Problems("prompts.schema.json", """{ "overlay": true, "prompts": [ { "text": "no id" } ] }""")); // an entry without promptId
@@ -191,8 +191,8 @@ public sealed class CoreSchemaTests
     public async Task TheDialogueCatalogValidatesItsShorthand()
     {
         Assert.Empty(await Problems("dialogue.schema.json", """
-            { "pools": { "baker_thank": { "variants": [ { "text": "Gracias." }, { "text": "De nada." } ] },
-                         "baker_hello": { "poolId": "baker_hello", "variants": [ { "lineId": "hello.1", "text": "¡Hola!" } ] } } }
+            { "pools": { "baker.thank": { "variants": [ { "text": "Gracias." }, { "text": "De nada." } ] },
+                         "baker.hello": { "poolId": "baker.hello", "variants": [ { "lineId": "hello.1", "text": "¡Hola!" } ] } } }
             """));
         Assert.NotEmpty(await Problems("dialogue.schema.json", """{ "pools": { "x": { "variants": [] } } }""")); // a pool needs a variant
         Assert.NotEmpty(await Problems("dialogue.schema.json", """{ "pools": { "x": { "variants": [ { "lineId": "x.1" } ] } } }""")); // a line needs text
@@ -204,7 +204,7 @@ public sealed class CoreSchemaTests
     public async Task TheAnswerSetAndTheSharedListValidateTheirShorthand()
     {
         Assert.Empty(await Problems("answer-set.schema.json", """
-            { "answerSetId": "baker-proc", "dialects": ["es-MX", "es-CO", "es-AR"],
+            { "answerSetId": "baker.proc", "dialects": ["es-MX", "es-CO", "es-AR"],
               "answers": [ { "answerId": "again", "canonical": "otra vez por favor", "aliases": ["otra vez"] }, { "include": "help-and-dont-know" } ] }
             """));
         Assert.Empty(await Problems("answer-set.schema.json", """

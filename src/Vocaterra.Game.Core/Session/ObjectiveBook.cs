@@ -123,7 +123,7 @@ public sealed class ObjectiveBook
     /// <summary>The objectives, in the HUD's order.</summary>
     public IReadOnlyList<ObjectiveSpec> Objectives { get; }
 
-    /// <summary>The dialogue pool of the closing line, said when the session is complete (<c>innkeeper_night</c>: the innkeeper's, Y07).</summary>
+    /// <summary>The dialogue pool of the closing line, said when the session is complete (<c>innkeeper.night</c>: the innkeeper's, Y07).</summary>
     public string ClosingPool { get; }
 
     /// <summary>The items the learner starts with, one of each (the book, S20).</summary>

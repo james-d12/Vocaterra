@@ -137,7 +137,7 @@ points there. Edit the prose in the note; the bundle hash does not move. `ProseL
    - rewrites `game-v1/manifest.json` and `locale/manifest.json`;
    - lists any file with no provenance item;
    - validates;
-   - runs the gate's lint at the bundle's ceiling, A2 (`--strict --level a2 --fail-on-level --host-pools 'guide.*'`: a lemma above A2 in a
+   - runs the gate's lint at the bundle's ceiling, A2 (`--strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh)"`, the list of the pools the host says: `guide.*`, `<lesson id>.*` for each lesson, `<npc>.class_offer`; a lemma above A2 in a
      dialogue line, a prompt's text or an answer set's canonical answer fails), then `cefr-check` at A2, which fails on any lemma it lists, and
      at A1, a report of what is above A1 that never fails (village-plan 3.9, D-game-22 (b));
    - runs the game's own checks between its files (`dotnet run --project src/Vocaterra.Host -- --validate-content`): a phrase, line, prompt,

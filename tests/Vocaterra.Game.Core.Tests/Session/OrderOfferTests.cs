@@ -44,7 +44,7 @@ public sealed class OrderOfferTests
 
         Assert.Equal([MarOffers], opening.Lines);
         Assert.Equal("fruit-for-mar", session.OrderOffered);
-        Assert.Equal("fisher-order-offer", session.Conversation.PromptOf("fisher"));
+        Assert.Equal("fisher.order_offer", session.Conversation.PromptOf("fisher"));
         Assert.Equal(NpcHostEvents.OrderOfferState, session.Conversation.StateOf("fisher"));
         Assert.Contains("Mar asks you for a favour", session.RetryNote, StringComparison.Ordinal); // the English note: it is the player's choice
         Assert.False(session.Shown(order.Spec)); // met, but not taken on
@@ -59,7 +59,7 @@ public sealed class OrderOfferTests
         Assert.Null(session.OrderOffered);
         Assert.True(session.HasOrder("fruit-for-mar"));
         Assert.True(session.Shown(order.Spec));
-        Assert.Equal("fisher-open", session.Conversation.PromptOf("fisher")); // back in his usual state
+        Assert.Equal("fisher.open", session.Conversation.PromptOf("fisher")); // back in his usual state
         Assert.Contains(WorldEventsOf(session, WorldEvents.OrderAccepted), static e => e.Npc == "fisher" && e.Detail == "fruit-for-mar, offer");
         var line = session.Locale.ObjectiveHudLine("fruit-for-mar");
         Assert.Contains(session.ObjectiveTracker(lessonStripShown: false).Lines, l => l.Pieces.Any(p => p.Text == line)); // the order's line is in the tracker now
@@ -82,7 +82,7 @@ public sealed class OrderOfferTests
         Assert.False(session.HasOrder("fruit-for-mar"));
         Assert.Equal(["fruit-for-mar"], session.OrdersDeclinedToday);
         Assert.Contains(WorldEventsOf(session, WorldEvents.OrderDeclined), static e => e.Npc == "fisher" && e.Detail == "fruit-for-mar");
-        Assert.Equal("fisher-open", session.Conversation.PromptOf("fisher"));
+        Assert.Equal("fisher.open", session.Conversation.PromptOf("fisher"));
 
         session.EndTalk();
         Assert.Equal(["¡Hola!"], session.OpenTalk("fisher").Lines); // not asked again today
@@ -277,7 +277,7 @@ public sealed class OrderOfferTests
     public void AnOrderToAnNpcThatCannotOfferItOrALessonStepThatIsNotTheLessonsIsAProblem()
     {
         var book = TestGame.Data.Objectives;
-        var toVillager = ObjectiveBook.Parse("o.json", """{ "schemaVersion": 1, "id": "bread-run", "deliverTo": "villager", "deliver": [ { "item": "bread", "count": 1 } ] }""", "bread-run", TestGame.Nouns);
+        var toMayor = ObjectiveBook.Parse("o.json", """{ "schemaVersion": 1, "id": "bread-run", "deliverTo": "mayor", "deliver": [ { "item": "bread", "count": 1 } ] }""", "bread-run", TestGame.Nouns);
         var noStep = ObjectiveBook.Parse(
             "o.json",
             """{ "schemaVersion": 1, "id": "more-wood", "deliverTo": "baker", "deliver": [ { "item": "wood", "count": 1 } ], "lesson": "numeros-y-pan", "lessonStep": "no-such" }""",
@@ -288,13 +288,13 @@ public sealed class OrderOfferTests
             """{ "schemaVersion": 1, "id": "oven-wood", "deliverTo": "baker", "deliver": [ { "item": "wood", "count": 5 } ], "lesson": "numeros-y-pan", "lessonStep": "b11-pay" }""",
             "oven-wood",
             TestGame.Nouns);
-        var objectives = book.Objectives.Where(static o => o.Id != "oven-wood").Concat([toVillager, noStep, late]).ToList();
+        var objectives = book.Objectives.Where(static o => o.Id != "oven-wood").Concat([toMayor, noStep, late]).ToList();
         var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(objectives, book.ClosingPool, book.Grants, book.BeaconStart));
 
         var problems = GameDataValidator.Validate(data);
 
-        Assert.Contains("game/objectives/bread-run.json: the order is offered when the talk opens, and the initial state of agents/villager.json does not take 'villager.offer_order' into 'offering_order'.", problems);
-        Assert.Contains("game/objectives/bread-run.json: agents/villager.json has no state 'offering_order' to wait in for the answer to its offer.", problems);
+        Assert.Contains("game/objectives/bread-run.json: the order is offered when the talk opens, and the initial state of agents/mayor.json does not take 'mayor.offer_order' into 'offering_order'.", problems);
+        Assert.Contains("game/objectives/bread-run.json: agents/mayor.json has no state 'offering_order' to wait in for the answer to its offer.", problems);
         Assert.Contains("game/objectives/more-wood.json: lessonStep names 'no-such', which is not a step of the lesson 'numeros-y-pan'.", problems);
         Assert.Contains(problems, static p => p.StartsWith("game/objectives/oven-wood.json: lessonStep 'b11-pay' comes at or after the step", StringComparison.Ordinal));
     }

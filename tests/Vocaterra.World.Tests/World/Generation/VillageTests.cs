@@ -380,7 +380,7 @@ public sealed class VillageTests(ITestOutputHelper output)
         // A bottle is filled at the well: walk up to it and hold the interact command on its water.
         var session = TestGame.NewSession();
         session.Simulation.GrantItems(Vocaterra.Game.Core.Items.ItemId.Bottle, 1);
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
         var water = new BlockPos(well.X, y, well.Z);
         Stage.WalkToWater(session, water);
         Assert.True(Stage.Fill(session, water) > 0, "the bottle was not filled at the well");

@@ -20,7 +20,7 @@ public sealed class SupportLadderTests
     private static PhraseSheet Sheet => RouteScene.DataOf(TestGame.Bundle).Phrases;
 
     private static PhraseUse Use(PhraseUseKind kind, long time, InputKind input = InputKind.Spoken, string phrase = "pedir-agua") =>
-        new(time * 60, time, phrase, kind, "shopkeeper", "stall-need", "line", null, input, true, SupportLevel.None, null);
+        new(time * 60, time, phrase, kind, "shopkeeper", "shopkeeper.need", "line", null, input, true, SupportLevel.None, null);
 
     // A progress and a support state for the stall's question with the phrase brought to a rung by correct spoken uses at the right times.
     private static (PhraseProgress Progress, PhraseSupport Support) At(SupportLevel rung)
@@ -35,7 +35,7 @@ public sealed class SupportLadderTests
 
         Assert.Equal(rung, progress.LevelOf("pedir-agua"));
         var support = new PhraseSupport(sheet, progress, TestGame.Bundle, TestGame.Data.Npcs, RouteScene.DataOf(TestGame.Bundle).Locale);
-        _ = support.Show("shopkeeper", "stall-need");
+        _ = support.Show("shopkeeper", "shopkeeper.need");
         return (progress, support);
     }
 
@@ -108,17 +108,17 @@ public sealed class SupportLadderTests
         foreach (var rung in Enum.GetValues<SupportLevel>())
         {
             var session = TestGame.NewSession();
-            Stage.TeleportToNpc(session, "villager");
+            Stage.TeleportToNpc(session, "mayor");
             for (var i = 0; i < (int)rung; i++)
             {
-                _ = session.OpenTalk("villager");
+                _ = session.OpenTalk("mayor");
                 _ = session.Say("¿dónde está el río?");
                 session.EndTalk();
                 session.SkipTime(gaps[i]);
             }
 
             Assert.Equal(rung, session.PhraseProgress.LevelOf("donde-esta-el-rio"));
-            _ = session.OpenTalk("villager");
+            _ = session.OpenTalk("mayor");
             Assert.Equal(rung is SupportLevel.EnglishAndCard, session.Support.Cards.Any(static c => c is { PhraseId: "donde-esta-el-rio", EnglishShown: true })); // the small talk's cards (PR #48) are at their own rungs
 
             _ = session.Say("ayuda");
@@ -174,7 +174,7 @@ public sealed class SupportLadderTests
             for (var i = 0; i < 4; i++)
             {
                 var use = kind == PhraseUseKind.DontKnow
-                    ? new PhraseUse((T0 + 100 + i) * 60, T0 + 100 + i, "no-se", kind, "shopkeeper", "stall-need", "no sé", null, InputKind.Button, true, SupportLevel.None, ["pedir-agua"])
+                    ? new PhraseUse((T0 + 100 + i) * 60, T0 + 100 + i, "no-se", kind, "shopkeeper", "shopkeeper.need", "no sé", null, InputKind.Button, true, SupportLevel.None, ["pedir-agua"])
                     : Use(kind, T0 + 100 + i, InputKind.Button);
                 _ = progress.Apply(use, Rules);
                 levels.Add(progress.LevelOf("pedir-agua"));

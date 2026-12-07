@@ -28,7 +28,7 @@ public sealed class OffPromptTests
             ["baker"] = "Te entiendo. ¿Quieres pan?",
             ["farmer"] = "Te entiendo. ¿Quieres manzanas?",
             ["fisher"] = "Te entiendo. ¿Buscas un lugar?",
-            ["villager"] = "Te entiendo. ¿Qué buscas?",
+            ["mayor"] = "Te entiendo. ¿Qué buscas?",
             ["guide"] = "Te entiendo. ¿Qué quieres aprender?",
             ["shopkeeper"] = "Te entiendo. ¿Quieres comprar algo?",
             ["innkeeper"] = "Te entiendo. La habitación es gratis.",
@@ -68,7 +68,7 @@ public sealed class OffPromptTests
     [InlineData("baker", "Tienes veinte panes.", "Sí, es verdad.")]
     [InlineData("baker", "Usted tiene muchas manzanas.", "Sí, es verdad.")]
     [InlineData("smith", "Haces hachas.", "Sí, es verdad.")]
-    [InlineData("villager", "Eres el herrero.", "Sí, es verdad.")]
+    [InlineData("mayor", "Eres el herrero.", "Sí, es verdad.")]
     [InlineData("baker", "Tengo veinte panes.", "¡Qué bien!")]
     [InlineData("baker", "Ella tiene veinte panes.", "¡Qué bien!")]
     [InlineData("fisher", "Voy con usted al río.", "¡Qué bien!")]
@@ -86,7 +86,7 @@ public sealed class OffPromptTests
     [InlineData("smith")]
     [InlineData("fisher")]
     [InlineData("farmer")]
-    [InlineData("villager")]
+    [InlineData("mayor")]
     [InlineData("shopkeeper")]
     public void EveryNpcWhoSaysQueBienHasASiEsVerdadPoolInItsVoice(string npc)
     {
@@ -137,7 +137,7 @@ public sealed class OffPromptTests
     public void AtALessonStepALineTheStepDoesNotTakeKeepsTheRepairAndItsCountsClimb()
     {
         var npcs = NewNpcs();
-        var step = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: "lesson-like-apples");
+        var step = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: "farmer.lesson_like_apples");
 
         var first = npcs.Say("smith", "tengo dos manzanas", step, Now, "hash");
         var second = npcs.Say("smith", "tengo dos manzanas", step, Now, "hash");

@@ -25,18 +25,18 @@ public class AnswerNearMissesTests
     [InlineData("cuánto es esto", "cuánto")]
     public void AQuestionWordForTheAnswersQuestionWordNamesIt(string line, string actual)
     {
-        // lesson-what asks ¿Qué es esto?; M67's case. The nearest phrase is the canonical qué es esto.
-        var nearMiss = Find(line, Bundle.AnswerSets["lesson-what"]);
+        // first-class.what asks ¿Qué es esto?; M67's case. The nearest phrase is the canonical qué es esto.
+        var nearMiss = Find(line, Bundle.AnswerSets["first-class.what"]);
 
         Assert.Equal(new AnswerNearMiss("what", "qué es esto", new TextSpan(0, actual.Length), actual, "qué", SlipPair.QuestionWord), nearMiss);
     }
 
     [Theory]
-    [InlineData("smith-open", "quiero hacer un hacha")] // an added word: no answer phrase has four words one slip away
-    [InlineData("lesson-will-go", "pasado mañana iré al río con Mar")] // pasado added to the answer's mañana iré al río con Mar
-    [InlineData("lesson-had", "rápido por favor")] // one word from the alias ayuda por favor, but rápido and ayuda are content words far apart
-    [InlineData("baker-open", "buenas tardes luz")] // a greeting and the listener's name: a word added to buenas tardes
-    [InlineData("lesson-ate", "no quise")] // one word from no sé, but quise and sé are verbs far apart
+    [InlineData("smith.open", "quiero hacer un hacha")] // an added word: no answer phrase has four words one slip away
+    [InlineData("manana-en-el-pueblo.will_go", "pasado mañana iré al río con Mar")] // pasado added to the answer's mañana iré al río con Mar
+    [InlineData("ayer-y-manana.had", "rápido por favor")] // one word from the alias ayuda por favor, but rápido and ayuda are content words far apart
+    [InlineData("baker.open", "buenas tardes luz")] // a greeting and the listener's name: a word added to buenas tardes
+    [InlineData("ayer-y-manana.ate", "no quise")] // one word from no sé, but quise and sé are verbs far apart
     public void ACorrectLineThatIsNotOneSlipFromTheNearestAnswerIsNoNearMiss(string prompt, string line)
     {
         // Each was tagged vocab.wrong by M67's rule (within the fuzzy budget for the line's own length), and scored 0.4 while the agent praised it.
@@ -44,7 +44,7 @@ public class AnswerNearMissesTests
     }
 
     // M97 (O3 seed 9kz6LGNo8tf2): qué tal is the greeting's canonical answer, and tal, a pronoun with no person, stands there where no personal pronoun does; que me
-    // (a correct fragment, graded at smith-receive, which takes none of its intents) was a near miss of it, with vocab.wrong on me, expected tal.
+    // (a correct fragment, graded at smith.receive, which takes none of its intents) was a near miss of it, with vocab.wrong on me, expected tal.
     [Theory]
     [InlineData("que me")]
     [InlineData("¿que me?")]
@@ -52,7 +52,7 @@ public class AnswerNearMissesTests
     [InlineData("qué nos")]
     public void APersonalPronounInPlaceOfTalInQueTalIsNoSlip(string line)
     {
-        Assert.Null(Find(line, Bundle.AnswerSets[Bundle.Prompts["smith-receive"].AnswerSetId]));
+        Assert.Null(Find(line, Bundle.AnswerSets[Bundle.Prompts["smith.receive"].AnswerSetId]));
     }
 
     // The neighbours stay as they were: a personal pronoun for another personal pronoun is a slip, as before.
@@ -80,8 +80,8 @@ public class AnswerNearMissesTests
     [Fact]
     public void AnEmptyLineHasNoNearMiss()
     {
-        Assert.Null(Find(string.Empty, Bundle.AnswerSets["lesson-what"]));
-        Assert.Null(Find("¿?", Bundle.AnswerSets["lesson-what"]));
+        Assert.Null(Find(string.Empty, Bundle.AnswerSets["first-class.what"]));
+        Assert.Null(Find("¿?", Bundle.AnswerSets["first-class.what"]));
     }
 
     [Theory]
@@ -166,7 +166,7 @@ public class AnswerNearMissesTests
     public void AnAliasIsAPhraseOfItsAnswer()
     {
         // cuál es eso is one slip from the alias qué es eso, nearer than the canonical qué es esto.
-        var nearMiss = Find("cuál es eso", Bundle.AnswerSets["lesson-what"]);
+        var nearMiss = Find("cuál es eso", Bundle.AnswerSets["first-class.what"]);
 
         Assert.Equal(("what", "qué es eso", "qué"), (nearMiss?.AnswerId, nearMiss?.Phrase, nearMiss?.Expected));
     }
@@ -174,7 +174,7 @@ public class AnswerNearMissesTests
     [Fact]
     public void TheSameInputGivesTheSameNearMiss()
     {
-        var set = Bundle.AnswerSets["lesson-what"];
+        var set = Bundle.AnswerSets["first-class.what"];
 
         Assert.Equal(Find("cuál es esto", set), Find("cuál es esto", set));
     }

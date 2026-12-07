@@ -11,7 +11,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The lesson "Ayer en el pueblo" of session 8 (village-plan V14, 3.5), an <c>a2</c> lesson: the day of the village told by the villager in the square and retold by the
+/// The lesson "Ayer en el pueblo" of session 8 (village-plan V14, 3.5), an <c>a2</c> lesson: the day of the village told by the mayor in the square and retold by the
 /// learner, to him (Luz hizo pan, Mar pescó en el río, fuimos al río), to the smith Domingo at the smithy (ellos comieron pan, tengo que ir al río) and to the fisher Mar at
 /// the river (Luz compró pescado): the preterite in the persons the series still lacked (él and ella, nosotros, ellos) on verbs met before, and <c>tener que</c> with an
 /// infinitive (the new intent <c>state_obligation</c>). No order and no sale: a learner who followed sessions 4 to 7 has no coins, and nothing changes hands.
@@ -23,9 +23,9 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // ¿Cómo es? done in session 7 (Ayer en el pueblo comes after it), then session 8 at the villager: his lesson starts by itself. A learner who followed sessions 4 to 7
+    // ¿Cómo es? done in session 7 (Ayer en el pueblo comes after it), then session 8 at the mayor: his lesson starts by itself. A learner who followed sessions 4 to 7
     // has no coins and the farmer's three apples.
-    private static VoxelSession SessionEightAtVillager()
+    private static VoxelSession SessionEightAtMayor()
     {
         var session = ComoEsLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("como-es"));
@@ -33,15 +33,15 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         session.EndTalk();
         session.Day = 8;
         session.Sitting = 8;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         return session;
     }
 
     // The lesson as a learner who gets everything right does it, up to the step with this id.
     internal static VoxelSession AtStep(string stepId)
     {
-        var session = SessionEightAtVillager();
+        var session = SessionEightAtMayor();
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             Walk(session, step);
@@ -67,16 +67,16 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     // ---- The lesson
 
     [Fact]
-    public void AyerEnElPuebloIsTheVillagersA2LessonOfSessionEightAfterComoEsWithTheSmithAndTheFisher()
+    public void AyerEnElPuebloIsTheMayorsA2LessonOfSessionEightAfterComoEsWithTheSmithAndTheFisher()
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("villager", 8, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("mayor", 8, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 8", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the villager in the square
+        Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the mayor in the square
         Assert.Contains("Ayer en el pueblo", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Ayer en el pueblo", lesson.ShortTitle);
-        Assert.Equal(["villager", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
+        Assert.Equal(["mayor", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
         // Six phrases the learner says and two review steps (session 7's report at the start, session 4's plan at the end): eight said, the ceiling of a lesson.
         Assert.Equal(["luz-hizo-pan", "mar-pesco-en-el-rio", "fuimos-al-rio", "ellos-comieron-pan", "tengo-que-ir", "luz-compro-pescado"], lesson.TaughtPhrases);
@@ -89,7 +89,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         {
             if (step.Line is { } line)
             {
-                Assert.Equal(lesson.NpcOf(step), line.Speaker); // the speaker of each line its NPC (V01's rule): the villager's, Domingo's and Mar's own voices
+                Assert.Equal(lesson.NpcOf(step), line.Speaker); // the speaker of each line its NPC (V01's rule): the mayor's, Domingo's and Mar's own voices
             }
 
             foreach (var candidate in step.Candidates ?? [])
@@ -183,15 +183,15 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         var early = ComoEsLessonTests.AtStep("(after the last step)");
         early.EndTalk();
         Assert.Equal(7, early.Day);
-        Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId); // ¿Cómo es? done, but it is still session 7
+        Assert.NotEqual(LessonId, early.Lessons.OfferFor("mayor")?.LessonId); // ¿Cómo es? done, but it is still session 7
 
         var skipped = TestGame.NewSessionWithShippedLessons();
         skipped.Day = 8; // session 8 reached without session 7's lesson: Ayer en el pueblo waits for it (after)
         skipped.Sitting = 8;
-        Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("villager")?.LessonId);
+        Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("mayor")?.LessonId);
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
-        var session = SessionEightAtVillager();
+        var session = SessionEightAtMayor();
         Assert.Equal(LessonId, session.Lessons.Active!.Id);
         Assert.True(session.Lessons.Engaged);
     }
@@ -199,7 +199,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     [Fact]
     public void TheLessonRunsFromTheSquareToTheSmithyAndTheRiverWithTypedAnswersAndEveryStepEndsDone()
     {
-        var session = SessionEightAtVillager();
+        var session = SessionEightAtMayor();
         var bag = session.Simulation.Inventory;
         var before = (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread));
         Assert.Equal((0, 3), (before.Item1, before.Item2)); // no coins, the farmer's three apples: the lesson needs neither
@@ -235,7 +235,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews (Z11): «Ayer fui al río» is lesson 10's, counted done and not played in this run, and nothing before it credited it, so the villager's opening review has nothing due; neither has
+        // The reviews (Z11): «Ayer fui al río» is lesson 10's, counted done and not played in this run, and nothing before it credited it, so the mayor's opening review has nothing due; neither has
         // Mar's (session 4's plan, which lesson 7 reviewed, with no days between the sessions): both are skipped.
         Assert.DoesNotContain(done, static d => d.Type == "review");
         Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a0-review").Outcome);
@@ -250,7 +250,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             Assert.Empty(d.Turn.Errors);
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
-        Assert.Equal(["villager", "villager", "villager", "smith", "smith", "fisher"], turns.Select(static d => d.Turn!.Npc));
+        Assert.Equal(["mayor", "mayor", "mayor", "smith", "smith", "fisher"], turns.Select(static d => d.Turn!.Npc));
 
         // Nothing changed hands: no order, no sale.
         Assert.Equal(before, (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread)));
@@ -358,11 +358,11 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheVillagerTheSmithAndTheFisherSpeakTheLessonsLinesWithTheirOwnVoices()
+    public void TheMayorTheSmithAndTheFisherSpeakTheLessonsLinesWithTheirOwnVoices()
     {
         var data = TestGame.Data;
         Assert.Equal(
-            ("villager", "smith", "fisher"),
-            (SpeechSpeakers.OfPool("guide.lesson.villager.day", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.smith.must", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.fisher.sold", data.Npcs)));
+            ("mayor", "smith", "fisher"),
+            (SpeechSpeakers.OfPool("ayer-en-el-pueblo.day", data.Npcs), SpeechSpeakers.OfPool("ayer-en-el-pueblo.must", data.Npcs), SpeechSpeakers.OfPool("ayer-en-el-pueblo.sold", data.Npcs)));
     }
 }

@@ -173,7 +173,7 @@ public abstract partial class GuideSession
     // The phrase a communicated turn used: the phrase in play on the prompt whose row has the turn's intent (the NPC's focus there, a lesson step's phrase, S16, or the
     // review's), else the row the prompt teaches for the intent, else the fixed mapping (PhraseSheet.PhraseFor). Of several in play with the intent (the fisher's two
     // directions), the one that names the place asked about (PhraseSheet.OfIntent); in free talk, where the NPC's focus is in play, one row of the intent that names
-    // another place gives way to the row practised elsewhere that names it (V14: the villager's river for the fisher's bakery, PhraseSheet.ByPlace). In free talk, a
+    // another place gives way to the row practised elsewhere that names it (V14: the mayor's river for the fisher's bakery, PhraseSheet.ByPlace). In free talk, a
     // line that is a phrase of a lesson the learner has begun or done (its Spanish or a variant, LineReading.PhraseSaid) is that phrase, at any NPC, before the fixed
     // mapping (V20: only the focus and the prompt's rows counted, so «Mañana compraré pan.» said to Luz after its lesson was no use of it).
     private string? PhraseOf(GuideTurn turn, SupportSnapshot support)
@@ -206,7 +206,7 @@ public abstract partial class GuideSession
         var inLesson = !HandOverOpen && Lessons.Engaged && string.Equals(npc, Lessons.CurrentNpc, StringComparison.Ordinal); // a hand-over waiting (issue #42) has the card
         if (inLesson && Lessons.Focus is null && !string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
         {
-            // A lesson step of the villager's or the shopkeeper's that asks for no phrase (S26): the stall's and the villager's own phrase cards stay down, as the guide's do (her
+            // A lesson step of the mayor's or the shopkeeper's that asks for no phrase (S26): the stall's and the mayor's own phrase cards stay down, as the guide's do (her
             // own prompt asks for none). The quiet prompt is one no row of the sheet uses.
             prompt = QuietPrompt;
         }

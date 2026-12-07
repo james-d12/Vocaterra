@@ -18,9 +18,8 @@ public static class SpeechSpeakers
     public const string Guide = "guide";
 
     /// <summary>
-    /// The speaker of a dialogue pool, from the NPC ids (village-plan V01): <c>&lt;id&gt;_*</c> and <c>guide.lesson.&lt;id&gt;.*</c> belong to the NPC <c>&lt;id&gt;</c>
-    /// (or to the NPC whose file names that <c>poolPrefix</c>: the shopkeeper's pools are <c>shop_*</c> and <c>guide.lesson.shop.*</c>), and every other pool is the
-    /// guide's voice.
+    /// The speaker of a dialogue pool, from the NPC ids (village-plan V01, CL09): <c>&lt;id&gt;.*</c> belongs to the NPC <c>&lt;id&gt;</c>, a lesson's pool to the NPC its
+    /// lesson's <c>speakers</c> table names (<see cref="NpcRoster.LessonSpeakers"/>), and every other pool (the shared <c>small_talk.*</c>, the core's) is the guide's voice.
     /// </summary>
     /// <param name="poolId">The pool id.</param>
     /// <param name="npcs">The NPCs.</param>
@@ -97,8 +96,15 @@ public static class SpeechLines
         ArgumentNullException.ThrowIfNull(npcs);
 
         var lines = new List<SpeechLine>();
+        var users = PoolUsers(bundle);
         foreach (var pool in bundle.Dialogue.Pools.Values)
         {
+            // CL09: a shared pool no guide line says (small_talk.no_room: four NPCs say it) has no guide recording; its lines are the NPCs' copies below.
+            if (IsSharedByNpcs(pool.PoolId, users, npcs) && !users[pool.PoolId].Contains(SpeechSpeakers.Guide))
+            {
+                continue;
+            }
+
             foreach (var template in pool.Variants)
             {
                 if (TemplateEngine.ReferencedSlots(template).Count == 0)
@@ -120,7 +126,8 @@ public static class SpeechLines
                         foreach (var value in reply.Values)
                         {
                             var text = bundle.TemplateEngine.Render(template, SlotMap.From(new Dictionary<string, string>(StringComparer.Ordinal) { [reply.Slot] = value }));
-                            lines.Add(new SpeechLine(SpeechFiles.ValueId(template.LineId, value), npc.Id, text, SpeechKind.Dialogue));
+                            var valueId = SpeechFiles.ValueId(template.LineId, value);
+                            lines.Add(new SpeechLine(npcs.OwnerOfPool(poolId) is null ? valueId + "." + npc.Id : valueId, npc.Id, text, SpeechKind.Dialogue)); // a shared pool's value line is each NPC's own (CL09)
                         }
                     }
                 }
@@ -129,11 +136,13 @@ public static class SpeechLines
 
         // V21b: the lines every NPC says are recorded in each NPC's own voice too (the guide's file stays the fallback).
         var shared = SharedPools(bundle);
-        foreach (var pool in bundle.Dialogue.Pools.Values.Where(pool => shared.Contains(pool.PoolId) && npcs.OwnerOfPool(pool.PoolId) is null))
+        foreach (var pool in bundle.Dialogue.Pools.Values.Where(pool => shared.Contains(pool.PoolId) && (IsReserved(pool.PoolId) || npcs.OwnerOfPool(pool.PoolId) is null)))
         {
+            var reserved = IsReserved(pool.PoolId);
             foreach (var template in pool.Variants.Where(static t => TemplateEngine.ReferencedSlots(t).Count == 0))
             {
-                foreach (var npc in npcs.All.Where(static n => !string.Equals(n.Id, SpeechSpeakers.Guide, StringComparison.Ordinal)))
+                // the core's pools are said by every NPC; a small-talk pool (CL09) by the NPCs whose agents name it, as the old per-NPC pools were
+                foreach (var npc in npcs.All.Where(n => !string.Equals(n.Id, SpeechSpeakers.Guide, StringComparison.Ordinal) && (reserved || (users.TryGetValue(pool.PoolId, out var named) && named.Contains(n.Id)))))
                 {
                     lines.Add(new SpeechLine(template.LineId + "." + npc.Id, npc.Id, bundle.TemplateEngine.Render(template, SlotMap.Empty), SpeechKind.NpcCopy));
                 }
@@ -193,6 +202,34 @@ public static class SpeechLines
         return lines;
     }
 
+    // The agents that name each pool in their variant pools: pool id to agent ids.
+    private static Dictionary<string, HashSet<string>> PoolUsers(ContentBundle bundle)
+    {
+        var users = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        foreach (var (agent, machine) in bundle.Agents)
+        {
+            foreach (var pool in machine.Definition.VariantPools ?? [])
+            {
+                if (!users.TryGetValue(pool.Id, out var set))
+                {
+                    users[pool.Id] = set = new HashSet<string>(StringComparer.Ordinal);
+                }
+
+                set.Add(agent);
+            }
+        }
+
+        return users;
+    }
+
+    // The core's pools every NPC says (the reserved ones, the feedback pools, the unsure-recognition pool): said by whoever speaks.
+    private static bool IsReserved(string poolId) =>
+        poolId is "answer_accepted" or "not_understood" || poolId.StartsWith("feedback.", StringComparison.Ordinal) || string.Equals(poolId, NpcService.UncertainPool, StringComparison.Ordinal);
+
+    // A small-talk pool (CL09): no NPC owns it, two or more agents name it, and it is not one of the core's.
+    private static bool IsSharedByNpcs(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs) =>
+        !IsReserved(poolId) && npcs.OwnerOfPool(poolId) is null && users.TryGetValue(poolId, out var named) && named.Count > 1;
+
     // The pools more than one agent says (answer_accepted, not_understood), the core's feedback pools and the host's unsure-recognition pool: said by whoever speaks,
     // so the guide's voice would be wrong.
     private static HashSet<string> SharedPools(ContentBundle bundle)
@@ -219,7 +256,7 @@ public static class SpeechFiles
     /// <summary>The suffix that marks the slow file: <c>&lt;lineId&gt;.slow</c> names <c>&lt;lineId&gt;.slow.wav</c>.</summary>
     public const string SlowSuffix = ".slow";
 
-    /// <summary>The id of a templated line said with one value of its slot (V29): <c>smith_weather.1</c> with <c>mucho frío</c> is <c>smith_weather.1.mucho-frio</c> (lower case, no accents, hyphens for spaces).</summary>
+    /// <summary>The id of a templated line said with one value of its slot (V29): <c>small_talk.weather.1</c> with <c>mucho frío</c> is <c>small_talk.weather.1.mucho-frio</c> (lower case, no accents, hyphens for spaces).</summary>
     /// <param name="lineId">The template's line id.</param>
     /// <param name="value">The slot's value.</param>
     public static string ValueId(string lineId, string value)
@@ -265,12 +302,12 @@ public static class SpeechFiles
         return line.Kind == SpeechKind.Word ? CardsFolder : line.Speaker;
     }
 
-    /// <summary>The path of a line's file under the speech folder, with <c>/</c> (V28): <c>baker/baker_greet.1.slow.wav</c>.</summary>
+    /// <summary>The path of a line's file under the speech folder, with <c>/</c> (V28): <c>baker/baker.greet.1.slow.wav</c>.</summary>
     /// <param name="line">The line.</param>
     /// <param name="slow">Whether it is the slow file.</param>
     public static string RelativePath(SpeechLine line, bool slow) => FolderOf(line) + "/" + line.LineId + (slow ? SlowSuffix : string.Empty) + ".wav";
 
-    /// <summary>The id of the slow file: <c>shop_need.1</c> gives <c>shop_need.1.slow</c>.</summary>
+    /// <summary>The id of the slow file: <c>shopkeeper.need.1</c> gives <c>shopkeeper.need.1.slow</c>.</summary>
     /// <param name="lineId">The normal line id.</param>
     public static string SlowId(string lineId) => lineId + SlowSuffix;
 
@@ -330,7 +367,7 @@ public sealed record SpeechSummary(int Lines, int Files, int Missing)
 
 /// <summary>
 /// Finds the speech line a piece of NPC text was rendered from, so that the front-end can play the NPC's voice for a line it shows (a turn's
-/// lines are text). One text may be said by two speakers (<c>Hola.</c> by the guide and by the villager): the speaker wins, then the first line
+/// lines are text). One text may be said by two speakers (<c>Hola.</c> by the guide and by the mayor): the speaker wins, then the first line
 /// by id.
 /// </summary>
 public sealed class SpeechIndex

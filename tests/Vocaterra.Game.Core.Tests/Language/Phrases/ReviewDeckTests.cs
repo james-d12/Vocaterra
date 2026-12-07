@@ -24,8 +24,8 @@ public sealed class ReviewDeckTests
         _ = session.OpenTalk("shopkeeper");
         _ = session.Say("quiero agua, por favor");
         session.EndTalk();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         _ = session.Say("¿dónde está el río?");
         session.EndTalk();
         session.Day = 2;
@@ -86,7 +86,7 @@ public sealed class ReviewDeckTests
         var offer = session.Deck.OfferFor("guide")!;
         Assert.True(offer.Warmup);
         Assert.Equal(("Warm-up", "2 phrases from last time are ready for a quick warm-up. Not a test: skip it any time."), (offer.Title, offer.English));
-        Assert.Null(session.Deck.OfferFor("villager"));
+        Assert.Null(session.Deck.OfferFor("mayor"));
         Assert.Equal((WorldEvents.WarmupOffered, "pedir-agua, donde-esta-el-rio"), (DeckEvents(session).Single().Name, DeckEvents(session).Single().Detail));
     }
 

@@ -36,13 +36,13 @@ public sealed class SpokenUtteranceEvaluator
     private static readonly PipelineOptions FreeTalkOptions = new() { RunRecognizersConcurrently = false, MaxAlternatives = SingleBest, OpenRecognitionFallback = true };
 
     /// <summary>
-    /// The seven constrained prompts free talk waits on (the owner, 2026-11-06, answer 4): the four NPC open prompts (the baker's, the smith's, the farmer's, the fisher's; the villager's and the guide's are open already), the shopkeeper's two and the
+    /// The seven constrained prompts free talk waits on (the owner, 2026-11-06, answer 4): the four NPC open prompts (the baker's, the smith's, the farmer's, the fisher's; the mayor's and the guide's are open already), the shopkeeper's two and the
     /// guide's offer. Only a line said at one of them in free talk is decoded a second time, freely, when the constrained decode does not take it; every other prompt (lesson steps,
     /// reviews, the mic check, the baker's) decodes once.
     /// </summary>
     public static IReadOnlySet<string> FreeTalkPrompts { get; } = new HashSet<string>(StringComparer.Ordinal)
     {
-        "baker-open", "smith-open", "farmer-open", "fisher-open", "stall-need", "stall-offer", "guide-offer",
+        "baker.open", "smith.open", "farmer.open", "fisher.open", "shopkeeper.need", "shopkeeper.offer", "guide.offer",
     };
 
     private readonly ContentBundle _bundle;

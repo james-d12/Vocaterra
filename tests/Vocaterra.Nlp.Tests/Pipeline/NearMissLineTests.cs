@@ -16,8 +16,8 @@ public class NearMissLineTests
     [Fact]
     public void CuálForQuéKeepsItsTagNowNamingQué()
     {
-        // lesson-what asks ¿Qué es esto?; cuál is a question word for the answer's question word.
-        var result = Evaluate("cuál es esto", "lesson-what");
+        // first-class.what asks ¿Qué es esto?; cuál is a question word for the answer's question word.
+        var result = Evaluate("cuál es esto", "first-class.what");
 
         var verdict = result.Verdict;
         Assert.Equal(("ask_what", true), (verdict.Intent.Value, verdict.Communicated));
@@ -29,7 +29,7 @@ public class NearMissLineTests
     [Fact]
     public void TheRecastOfANearMissNamesTheAnswersWord()
     {
-        var result = Evaluate("cuál es esto", "lesson-what");
+        var result = Evaluate("cuál es esto", "first-class.what");
 
         var recast = Assert.Single(result.Response.Lines, static line => line.IsRecast);
         Assert.Contains("«Qué es esto»", recast.Text, StringComparison.Ordinal);
@@ -38,8 +38,8 @@ public class NearMissLineTests
     }
 
     [Theory]
-    [InlineData("smith-open", "quiero hacer un hacha", "state_want")] // a word added to an answer
-    [InlineData("lesson-will-go", "pasado mañana iré al río con Mar", "state_action")] // a word added to the answer mañana iré al río con Mar
+    [InlineData("smith.open", "quiero hacer un hacha", "state_want")] // a word added to an answer
+    [InlineData("manana-en-el-pueblo.will_go", "pasado mañana iré al río con Mar", "state_action")] // a word added to the answer mañana iré al río con Mar
     public void ACorrectLineAKeywordRuleUnderstoodLosesTheTagSoThePraiseAndTheScoreAgree(string promptId, string transcript, string intent)
     {
         var result = Evaluate(transcript, promptId);
@@ -54,9 +54,9 @@ public class NearMissLineTests
     [Fact]
     public void RápidoPorFavorIsNoNearMissOfAyudaPorFavor()
     {
-        // One word from the alias ayuda por favor at lesson-had, but rápido and ayuda are content words far apart. It resolved no intent the step takes, so it is
+        // One word from the alias ayuda por favor at ayer-y-manana.had, but rápido and ayuda are content words far apart. It resolved no intent the step takes, so it is
         // not communicated; with no word to name it has no error either (M72's rule for a line the prompt does not take).
-        var verdict = Evaluate("rápido por favor", "lesson-had").Verdict;
+        var verdict = Evaluate("rápido por favor", "ayer-y-manana.had").Verdict;
 
         Assert.Equal((IntentId.Unknown, false), (verdict.Intent, verdict.Communicated));
         Assert.Empty(verdict.Errors);
@@ -64,11 +64,11 @@ public class NearMissLineTests
     }
 
     [Theory]
-    [InlineData("cuál es esto", "lesson-what")]
-    [InlineData("quiero hacer un hacha", "smith-open")]
-    [InlineData("pasado mañana iré al río con Mar", "lesson-will-go")]
-    [InlineData("rápido por favor", "lesson-had")]
-    [InlineData("quiero dos pam", "baker-open")]
+    [InlineData("cuál es esto", "first-class.what")]
+    [InlineData("quiero hacer un hacha", "smith.open")]
+    [InlineData("pasado mañana iré al río con Mar", "manana-en-el-pueblo.will_go")]
+    [InlineData("rápido por favor", "ayer-y-manana.had")]
+    [InlineData("quiero dos pam", "baker.open")]
     public void TheTextGraderGivesThePipelinesErrors(string transcript, string promptId)
     {
         var prompt = TestSupport.Bundle.Prompts[promptId];
@@ -78,16 +78,16 @@ public class NearMissLineTests
 
     // The owner's spot checks (the brief's rules): natural, correct lines at the NPCs' prompts carry no vocab.wrong, and a true slip keeps its word.
     [Theory]
-    [InlineData("smith-open", "me llamo domingo")]
-    [InlineData("farmer-open", "me llamo león")]
-    [InlineData("baker-open", "hola luz quiero pan")]
-    [InlineData("baker-open", "buenas tardes luz")]
-    [InlineData("smith-open", "buenos días domingo")]
-    [InlineData("smith-open", "¿cómo está usted?")]
-    [InlineData("farmer-open", "¿cómo están ustedes?")]
-    [InlineData("villager-open", "¿cómo estás?")]
-    [InlineData("smith-open", "hace frío")]
-    [InlineData("lesson-ate", "no quise")]
+    [InlineData("smith.open", "me llamo domingo")]
+    [InlineData("farmer.open", "me llamo león")]
+    [InlineData("baker.open", "hola luz quiero pan")]
+    [InlineData("baker.open", "buenas tardes luz")]
+    [InlineData("smith.open", "buenos días domingo")]
+    [InlineData("smith.open", "¿cómo está usted?")]
+    [InlineData("farmer.open", "¿cómo están ustedes?")]
+    [InlineData("mayor.open", "¿cómo estás?")]
+    [InlineData("smith.open", "hace frío")]
+    [InlineData("ayer-y-manana.ate", "no quise")]
     public void ANaturalCorrectLineHasNoVocabWrong(string promptId, string transcript)
     {
         Assert.DoesNotContain(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);

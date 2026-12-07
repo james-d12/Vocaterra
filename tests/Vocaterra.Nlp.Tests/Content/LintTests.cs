@@ -457,10 +457,10 @@ public class LintTests
     {
         using var fixture = new LintFixture();
 
-        var report = fixture.Lint(new LintOptions { RootPrompts = ["villager-open"] });
+        var report = fixture.Lint(new LintOptions { RootPrompts = ["mayor.open"] });
 
-        // The villager prompt names the villager, so the guide's pools, the guide, the lesson answer sets and the intents it does not allow are unreachable from it.
-        Assert.Contains(Of(report, "reach.pool"), f => f.Ids.SequenceEqual(["farewell_reply", "guide"]));
+        // The mayor prompt names the mayor, so the guide's pools, the guide, the lesson answer sets and the intents it does not allow are unreachable from it.
+        Assert.Contains(Of(report, "reach.pool"), f => f.Ids.SequenceEqual(["guide.farewell", "guide"]));
         Assert.Contains(Of(report, "reach.agent"), f => f.Ids.SequenceEqual(["guide"]));
         Assert.Contains(Of(report, "reach.answer-set"), f => f.Ids.SequenceEqual(["lesson-greet"]));
         Assert.DoesNotContain(Of(report, "reach.answer-set"), f => f.Ids.Contains("places-basic"));
@@ -497,34 +497,34 @@ public class LintTests
     [Fact]
     public void AnAgentStateWithNoWayInIsAWarning()
     {
-        using var fixture = new LintFixture().Edit("agents/villager.json", "\"states\": [", "\"states\": [{ \"id\": \"fx_island\", \"transitions\": [] },");
+        using var fixture = new LintFixture().Edit("agents/mayor.json", "\"states\": [", "\"states\": [{ \"id\": \"fx_island\", \"transitions\": [] },");
 
         var report = fixture.Lint();
 
         var state = Assert.Single(Of(report, "reach.state"));
-        Assert.Equal(["villager", "fx_island"], state.Ids);
-        Assert.Equal("agents/villager.json", state.Path);
+        Assert.Equal(["mayor", "fx_island"], state.Ids);
+        Assert.Equal("agents/mayor.json", state.Path);
     }
 
     [Fact]
     public void ANegatedTransitionAfterAPlainOneForTheSameIntentIsAWarning()
     {
         using var fixture = new LintFixture().Edit(
-            "agents/villager.json",
+            "agents/mayor.json",
             "\"states\": [",
             "\"states\": [{ \"id\": \"fx_a\", \"transitions\": [ { \"on\": { \"intent\": \"greet\" }, \"to\": \"fx_a\", \"actions\": [] }, { \"on\": { \"intent\": \"greet\", \"negated\": true }, \"to\": \"fx_a\", \"actions\": [] } ] },");
 
         var finding = Assert.Single(Of(fixture.Lint(), "reach.transition"));
 
         Assert.Equal(LintSeverity.Warning, finding.Severity);
-        Assert.Equal(["villager", "fx_a"], finding.Ids);
+        Assert.Equal(["mayor", "fx_a"], finding.Ids);
     }
 
     [Fact]
     public void ANegatedTransitionBeforeAPlainOneIsNotReported()
     {
         using var fixture = new LintFixture().Edit(
-            "agents/villager.json",
+            "agents/mayor.json",
             "\"states\": [",
             "\"states\": [{ \"id\": \"fx_a\", \"transitions\": [ { \"on\": { \"intent\": \"greet\", \"negated\": true }, \"to\": \"fx_a\", \"actions\": [] }, { \"on\": { \"intent\": \"greet\" }, \"to\": \"fx_a\", \"actions\": [] } ] },");
 
@@ -540,8 +540,8 @@ public class LintTests
 
         var report = fixture.Lint(new LintOptions { Level = "A1", HostPools = ["guide.*"] });
 
-        Assert.Contains(Of(report, "cefr.dialogue"), f => f.Message.Contains("'amigo'", StringComparison.Ordinal) && f.Ids.Contains("farewell_reply.1"));
-        Assert.Contains(Of(report, "cefr.prompt"), f => f.Message.Contains("'agua'", StringComparison.Ordinal) && f.Ids.Contains("guide-offer"));
+        Assert.Contains(Of(report, "cefr.dialogue"), f => f.Message.Contains("'amigo'", StringComparison.Ordinal) && f.Ids.Contains("guide.farewell.1"));
+        Assert.Contains(Of(report, "cefr.prompt"), f => f.Message.Contains("'agua'", StringComparison.Ordinal) && f.Ids.Contains("guide.offer"));
         Assert.Contains(Of(report, "cefr.answer"), f => f.Message.Contains("'agua'", StringComparison.Ordinal) && f.Ids.Contains("supplies"));
         Assert.All(report.Findings.Where(f => f.CheckId.StartsWith("cefr.", StringComparison.Ordinal)), f => Assert.Equal(LintSeverity.Warning, f.Severity));
         Assert.Equal(0, report.Errors);
@@ -610,7 +610,7 @@ public class LintTests
     public void AnExampleWhoseVerdictCarriesExactlyTheExpectedTagsPassesAndStringExamplesAreNotChecked()
     {
         using var fixture = new LintFixture()
-            .Examples("state_have", "[\"tengo una fruta\",{\"text\":\"sí, yo tienes una fruta\",\"errors\":[\"conj.person\"],\"prompt\":\"lesson-have\"},{\"text\":\"tengo una fruta\",\"errors\":[],\"prompt\":\"lesson-have\"}]");
+            .Examples("state_have", "[\"tengo una fruta\",{\"text\":\"sí, yo tienes una fruta\",\"errors\":[\"conj.person\"],\"prompt\":\"tengo-y-necesito.have\"},{\"text\":\"tengo una fruta\",\"errors\":[],\"prompt\":\"tengo-y-necesito.have\"}]");
 
         var report = fixture.Lint();
 
@@ -624,23 +624,23 @@ public class LintTests
         // The worked example of the design document, in the bundle's words: a wrong verb form and a plural noun missing after "dos", asked of an open prompt.
         using var fixture = new LintFixture().Examples(
             "request_item",
-            "[\"quiero dos espadas\",{\"text\":\"yo quiere dos espada\",\"errors\":[\"noun.number\",\"conj.person\"],\"prompt\":\"villager-open\"}]");
+            "[\"quiero dos espadas\",{\"text\":\"yo quiere dos espada\",\"errors\":[\"noun.number\",\"conj.person\"],\"prompt\":\"mayor.open\"}]");
 
         Assert.Empty(Of(fixture.Lint(), "expect.mismatch"));
     }
 
     [Theory]
-    [InlineData("[\"conj.person\",\"gender.agree\"]", "expects error tags [conj.person, gender.agree] but prompt 'lesson-have' gives [conj.person]")]
-    [InlineData("[]", "expects error tags [] but prompt 'lesson-have' gives [conj.person]")]
-    [InlineData("[\"noun.number\"]", "expects error tags [noun.number] but prompt 'lesson-have' gives [conj.person]")]
+    [InlineData("[\"conj.person\",\"gender.agree\"]", "expects error tags [conj.person, gender.agree] but prompt 'tengo-y-necesito.have' gives [conj.person]")]
+    [InlineData("[]", "expects error tags [] but prompt 'tengo-y-necesito.have' gives [conj.person]")]
+    [InlineData("[\"noun.number\"]", "expects error tags [noun.number] but prompt 'tengo-y-necesito.have' gives [conj.person]")]
     public void AnExampleWhoseVerdictDiffersFromTheExpectationIsAnError(string expected, string message)
     {
-        using var fixture = new LintFixture().Examples("state_have", "[{\"text\":\"sí, yo tienes una fruta\",\"errors\":" + expected + ",\"prompt\":\"lesson-have\"}]");
+        using var fixture = new LintFixture().Examples("state_have", "[{\"text\":\"sí, yo tienes una fruta\",\"errors\":" + expected + ",\"prompt\":\"tengo-y-necesito.have\"}]");
 
         var finding = Assert.Single(Of(fixture.Lint(), "expect.mismatch"));
 
         Assert.Equal(LintSeverity.Error, finding.Severity);
-        Assert.Equal(["state_have", "lesson-have"], finding.Ids);
+        Assert.Equal(["state_have", "tengo-y-necesito.have"], finding.Ids);
         Assert.Contains(message, finding.Message, StringComparison.Ordinal);
     }
 
@@ -653,11 +653,11 @@ public class LintTests
         using var fixture = new LintFixture()
             .Examples(
                 "ask_what",
-                "[{\"text\":\"cuál es esto\",\"errors\":[\"vocab.wrong\"],\"prompt\":\"lesson-what\"},{\"text\":\"cuál es esto\",\"errors\":[],\"prompt\":\"guide-open\"}]")
+                "[{\"text\":\"cuál es esto\",\"errors\":[\"vocab.wrong\"],\"prompt\":\"first-class.what\"},{\"text\":\"cuál es esto\",\"errors\":[],\"prompt\":\"guide.open\"}]")
             .Examples(
                 "request_item",
-                "[{\"text\":\"hola, quiero dos espadas\",\"errors\":[],\"prompt\":\"stall-need\"},{\"text\":\"hola, quiero dos espadas\",\"errors\":[],\"prompt\":\"villager-open\"},"
-                + "{\"text\":\"quiero dos espadas\",\"errors\":[],\"prompt\":\"stall-need\"}]");
+                "[{\"text\":\"hola, quiero dos espadas\",\"errors\":[],\"prompt\":\"shopkeeper.need\"},{\"text\":\"hola, quiero dos espadas\",\"errors\":[],\"prompt\":\"mayor.open\"},"
+                + "{\"text\":\"quiero dos espadas\",\"errors\":[],\"prompt\":\"shopkeeper.need\"}]");
 
         Assert.Empty(Of(fixture.Lint(), "expect.mismatch"));
     }
@@ -665,7 +665,7 @@ public class LintTests
     [Fact]
     public void TheDefaultPromptIsTheFirstOpenPromptThatAllowsTheIntent()
     {
-        // stall-need (constrained) sorts before villager-open, but the open prompt is the one that grades sentences.
+        // shopkeeper.need (constrained) sorts before mayor.open, but the open prompt is the one that grades sentences.
         using var fixture = new LintFixture().Examples("request_item", "[{\"text\":\"quiero dos espadas\",\"errors\":[]}]");
 
         Assert.Empty(Of(fixture.Lint(), "expect.mismatch"));
@@ -676,7 +676,7 @@ public class LintTests
     {
         using var fixture = new LintFixture().Examples(
             "state_have",
-            "[{\"text\":\"tengo una fruta\",\"errors\":[],\"prompt\":\"nope\"},{\"text\":\"tengo fruta\",\"errors\":[],\"prompt\":\"villager-open\"}]");
+            "[{\"text\":\"tengo una fruta\",\"errors\":[],\"prompt\":\"nope\"},{\"text\":\"tengo fruta\",\"errors\":[],\"prompt\":\"mayor.open\"}]");
 
         var report = fixture.Lint();
 

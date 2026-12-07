@@ -38,7 +38,7 @@ internal static class ProcedureRig
 
     public static PhraseSheet Sheet()
     {
-        var text = "{ \"schemaVersion\": 1, \"phrases\": [" + string.Join(", ", Rows.Select(static r => $$"""{ "id": "{{r}}", "says": "does", "spanish": "{{r}}", "audioLineIds": ["shop_need.1"] }""")) + "] }";
+        var text = "{ \"schemaVersion\": 1, \"phrases\": [" + string.Join(", ", Rows.Select(static r => $$"""{ "id": "{{r}}", "says": "does", "spanish": "{{r}}", "audioLineIds": ["shopkeeper.need.1"] }""")) + "] }";
         var strings = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var id in Regex.Matches(text, "\"id\": \"([a-z-]+)\"").Select(static m => m.Groups[1].Value))
         {

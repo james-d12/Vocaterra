@@ -59,7 +59,7 @@ this folder, the folder was not built: ask the facilitator for a built copy.
    come close to her, and then teaches you a few short Spanish phrases: hello, yes and no, what something is, please and
    thank you, what to say when you did not understand, and what your camp needs. The English under her lines fades as you
    use the phrases. At the end the book opens on its phrases page.
-5. **The camp.** Gather wood and berries, make a torch at the workbench, ask the shopkeeper for water and the villager
+5. **The camp.** Gather wood and berries, make a torch at the workbench, ask the shopkeeper for water and the mayor
    for the river, and fill your bottle there. The guide may offer you water too.
 6. **The ending.** Go to the inn (la posada) in the village and ask the innkeeper for a room (say "sí"). She
    says good night, and the screen says "Session complete".

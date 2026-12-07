@@ -11,10 +11,10 @@ public class AgentShorthandConvertTests
     private static readonly DialogueCatalog Dialogue = DialogueCatalog.FromJson(
         """
         { "pools": {
-          "baker_thank": { "poolId": "baker_thank", "variants": [ { "lineId": "a.1", "text": "x" }, { "lineId": "a.2", "text": "x" } ] },
-          "shop_thank": { "poolId": "shop_thank", "variants": [ { "lineId": "b.1", "text": "x" } ] },
-          "baker_hello": { "poolId": "baker_hello", "variants": [ { "lineId": "c.1", "text": "x" } ] },
-          "baker_bye": { "poolId": "baker_bye", "variants": [ { "lineId": "d.1", "text": "x" } ] },
+          "baker.thank": { "poolId": "baker.thank", "variants": [ { "lineId": "a.1", "text": "x" }, { "lineId": "a.2", "text": "x" } ] },
+          "shopkeeper.thank": { "poolId": "shopkeeper.thank", "variants": [ { "lineId": "b.1", "text": "x" } ] },
+          "baker.hello": { "poolId": "baker.hello", "variants": [ { "lineId": "c.1", "text": "x" } ] },
+          "baker.bye": { "poolId": "baker.bye", "variants": [ { "lineId": "d.1", "text": "x" } ] },
           "not_understood": { "poolId": "not_understood", "variants": [ { "lineId": "e.1", "text": "x" } ] } } }
         """);
 
@@ -62,21 +62,21 @@ public class AgentShorthandConvertTests
         return $$"""{ "agentId": "{{id}}", "initialState": "idle", "variantPools": [ {{extra}} ], "states": [ { "id": "idle", "transitions": [ {{transitions}} ] } ] }""";
     }
 
-    private const string ThankLong = """{ "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" } ] }""";
-    private const string HelloEvent = """{ "onHostEvent": "baker.hi", "to": "idle", "actions": [ { "dialogueIntent": "baker_hello", "variantPoolId": "baker_hello" } ] }""";
-    private const string Pools = """{ "id": "baker_thank", "count": 2 }, { "id": "baker_hello", "count": 1 }""";
+    private const string ThankLong = """{ "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "baker.thank", "variantPoolId": "baker.thank" } ] }""";
+    private const string HelloEvent = """{ "onHostEvent": "baker.hi", "to": "idle", "actions": [ { "dialogueIntent": "baker.hello", "variantPoolId": "baker.hello" } ] }""";
+    private const string Pools = """{ "id": "baker.thank", "count": 2 }, { "id": "baker.hello", "count": 1 }""";
 
     [Fact]
     public void ActionsThatArePoolIdsAreWrittenAsStrings()
     {
-        var agent = Load(Agent($$"""{ "on": {}, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }, { "dialogueIntent": "baker_bye", "variantPoolId": null }, { "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": "baker_bye" } ] }""", extra: """{ "id": "baker_thank", "count": 2 }, { "id": "baker_bye", "count": 1 }"""));
+        var agent = Load(Agent($$"""{ "on": {}, "to": "idle", "actions": [ { "dialogueIntent": "baker.thank", "variantPoolId": "baker.thank" }, { "dialogueIntent": "baker.bye", "variantPoolId": null }, { "dialogueIntent": "baker.bye", "hostEvent": "wave", "variantPoolId": "baker.bye" } ] }""", extra: """{ "id": "baker.thank", "count": 2 }, { "id": "baker.bye", "count": 1 }"""));
 
         var actions = Written(agent)["states"]![0]!["transitions"]![0]!["actions"]!.AsArray();
 
-        Assert.Equal("baker_thank", actions[0]!.GetValue<string>());
-        Assert.Equal("baker_bye", actions[1]!["dialogueIntent"]!.GetValue<string>());
+        Assert.Equal("baker.thank", actions[0]!.GetValue<string>());
+        Assert.Equal("baker.bye", actions[1]!["dialogueIntent"]!.GetValue<string>());
 
-        // CL03: the dialogue has a pool baker_bye, so an action that names none says so (left out, the loader would give it that pool); a host-event action
+        // CL03: the dialogue has a pool baker.bye, so an action that names none says so (left out, the loader would give it that pool); a host-event action
         // whose pool is its intent leaves the pool out (the loader gives it back).
         Assert.True(actions[1]!.AsObject().ContainsKey("variantPoolId"));
         Assert.Null(actions[1]!["variantPoolId"]);
@@ -88,8 +88,8 @@ public class AgentShorthandConvertTests
     [Fact]
     public void VariantPoolsAreLeftOutWhenTheDialogueGivesTheSameOnesAndKeptWhenItDoesNot()
     {
-        var derivable = Load(Agent(ThankLong, extra: """{ "id": "baker_thank", "count": 2 }"""));
-        var withUnusedPool = Load(Agent(ThankLong, extra: """{ "id": "baker_thank", "count": 2 }, { "id": "baker_hello", "count": 1 }"""));
+        var derivable = Load(Agent(ThankLong, extra: """{ "id": "baker.thank", "count": 2 }"""));
+        var withUnusedPool = Load(Agent(ThankLong, extra: """{ "id": "baker.thank", "count": 2 }, { "id": "baker.hello", "count": 1 }"""));
 
         Assert.Null(Written(derivable)["variantPools"]);
         Assert.Equal(2, Written(withUnusedPool)["variantPools"]!.AsArray().Count);
@@ -125,9 +125,9 @@ public class AgentShorthandConvertTests
     public void TheNpcValueIsFoundAndWrittenOnlyWhenItIsNotTheAgentId()
     {
         var shop = Load(Agent(
-            """{ "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "shop_thank", "variantPoolId": "shop_thank" } ] }""",
+            """{ "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "shopkeeper.thank", "variantPoolId": "shopkeeper.thank" } ] }""",
             id: "shopkeeper",
-            extra: """{ "id": "shop_thank", "count": 1 }"""));
+            extra: """{ "id": "shopkeeper.thank", "count": 1 }"""));
 
         var transitions = Written(shop, Modules(Thanks))["states"]![0]!["transitions"]!.AsArray();
 
@@ -176,7 +176,7 @@ public class AgentShorthandConvertTests
     [Fact]
     public void AModuleThatDoesNotFitIsNeverUsed()
     {
-        var agent = Load(Agent(HelloEvent, extra: """{ "id": "baker_hello", "count": 1 }"""));
+        var agent = Load(Agent(HelloEvent, extra: """{ "id": "baker.hello", "count": 1 }"""));
 
         Assert.Null(Written(agent, Modules(Thanks, Pair))["states"]![0]!["transitions"]![0]!["include"]);
     }
@@ -211,7 +211,7 @@ public class AgentShorthandConvertTests
     [Fact]
     public void TwoModulesWithTheSameIdAreRefused()
     {
-        var agent = Load(Agent(ThankLong, extra: """{ "id": "baker_thank", "count": 2 }"""));
+        var agent = Load(Agent(ThankLong, extra: """{ "id": "baker.thank", "count": 2 }"""));
 
         Assert.Throws<ArgumentException>(() => AgentShorthand.Convert(agent, Modules(Thanks, Thanks), Dialogue));
     }

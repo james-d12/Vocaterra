@@ -955,7 +955,7 @@ public sealed partial class LessonRunner
 
         var state = _states[lesson.Id];
         var step = lesson.Steps[state.Step];
-        // The step's trigger (C06): its event, and the NPC (S26: the walk from the villager to the stall ignores another NPC's panel) and the exact detail
+        // The step's trigger (C06): its event, and the NPC (S26: the walk from the mayor to the stall ignores another NPC's panel) and the exact detail
         // when it names them.
         if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || (!trigger.Matches(world) && !(step.AlsoOn?.Any(also => also.Matches(world)) ?? false)))
         {

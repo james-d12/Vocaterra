@@ -104,7 +104,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
     // below it are not on the tolerance list, and these are checked on their own.
     [Theory]
     [InlineData("baker")]
-    [InlineData("villager")]
+    [InlineData("mayor")]
     public void DroppingVariantPools_IsAccepted_AndAListedPoolWithoutACountIsRefused(string agent)
     {
         var file = $"agents/{agent}.json";

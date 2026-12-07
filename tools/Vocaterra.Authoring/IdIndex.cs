@@ -42,7 +42,7 @@ public sealed record IdReferences(string Id, IReadOnlyList<IdDefinition> Definit
 /// An index of every id of the content and of every place it appears, read from the JSON files themselves (the bundle's and the locale's) so a file the loader would refuse
 /// still shows its ids. A definition is a value or a key at a known place (<see cref="Rules"/>: an NPC's <c>id</c>, a lesson step's <c>id</c>, a dialogue pool's key, a locale
 /// string's key, ...); a use is any other string value or object key equal to the id, a locale key with the id as a dotted segment (<c>line.baker_greet.1</c> uses
-/// <c>baker_greet</c>) and a <c>{npc:&lt;id&gt;}</c> placeholder in a locale string. The register files (<c>manifest.json</c>, <c>provenance.json</c>), the speech folder and the
+/// <c>baker.greet</c>) and a <c>{npc:&lt;id&gt;}</c> placeholder in a locale string. The register files (<c>manifest.json</c>, <c>provenance.json</c>), the speech folder and the
 /// imported lexicon are not read: they list files, not ids. The index is plain data and reads files in ordinal order, so its answers do not change from run to run.
 /// </summary>
 public sealed partial class IdIndex
