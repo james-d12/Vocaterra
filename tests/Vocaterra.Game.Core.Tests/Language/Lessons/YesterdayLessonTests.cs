@@ -86,10 +86,10 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         // Five new past forms (compró, hizo, fue, fuimos, comieron), each said in one step; the greeting and the goodbyes are older phrases.
         Assert.Equal(["bien-gracias", "hizo-pan", "fue-a-la-panaderia", "fuimos-a-la-panaderia", "adios", "comieron-pan", "domingo-compro-madera"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["ayer-compre-pan", "ayer-fui-a-la-panaderia"]],
+            [["necesito-pan", "tengo-madera", "quiero-agua-por-favor", "voy-a-comprar-pan", "tengo-que-comprar-pan", "ayer-compre-pan", "ayer-fui-a-la-panaderia"]], // lesson 10's own warm-up lines: the spine for the budget of place 11
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(
-            ["comprar 3 sg pret", "hacer 3 sg pret", "ir 3 sg pret", "ir 1 pl pret", "comer 3 pl pret", "pescar 3 sg pret", "vender 3 sg pret"],
+            ["comprar 3 sg pret", "hacer 3 sg pret", "ir 3 sg pret", "ir 1 pl pret", "comer 3 pl pret", "pescar 3 sg pret"],
             lesson.TaughtVerbs.Select(static v => $"{v.Lemma} {v.Person} {v.Number} {v.Tense}"));
         Assert.Equal(["a0-how", "a1-mar", "a2-bye", "a3-bye", "a4-bye"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
 
@@ -118,9 +118,9 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         var expected = new Dictionary<string, string>
         {
             ["a0-how"] = "¡Hola otra vez! ¿Qué tal?",
-            ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
+            ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
             ["a1-luz"] = "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
-            ["a1-mar"] = "¿Y Mar? ¿Adónde fue?",
+            ["a1-mar"] = "¿Y Mar? ¿Adónde fue primero?",
             ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
             ["a2-bye"] = "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!",
             ["a3-ate"] = "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?",
@@ -228,11 +228,11 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
         // The review (Z11): lesson 10's phrases are counted done and not played in this run, so nothing credited them and the villager's review has nothing due: it is skipped.
-        Assert.DoesNotContain(done, static d => d.Type == "review");
-        Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a0-review").Outcome);
+        // Z13 (budget fix): the warm-up has seven lines now, so one of them is due and the villager asks it.
+        Assert.Equal("a0-review", Assert.Single(done, static d => d.Type == "review").Id);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
-        Assert.Equal(["Bien, gracias", "Luz hizo pan", "Mar fue al río", "Fuimos al río", "Adiós", "Ellos comieron pan", "Adiós", "Domingo compró madera", "Adiós"], turns.Select(static d => d.Sent));
+        Assert.Equal(["Bien, gracias", "Hizo pan", "Fue a la panadería", "Fuimos a la panadería", "Adiós", "Comieron pan", "Adiós", "Domingo compró madera", "Adiós"], turns.Select(static d => d.Sent));
         Assert.Equal(["state_wellbeing", "state_action", "state_action", "state_action", "farewell", "state_action", "farewell", "state_action", "farewell"], turns.Select(static d => d.Turn!.Intent));
         Assert.All(turns, static d =>
         {
@@ -375,7 +375,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a0-how", "Bien, gracias.")]
-    [InlineData("a1-mar", "Mar fue al río.")]
+    [InlineData("a1-mar", "Fue a la panadería.")]
     [InlineData("a2-bye", "Adiós.")]
     [InlineData("a3-bye", "Adiós.")]
     [InlineData("a4-bye", "Adiós.")]

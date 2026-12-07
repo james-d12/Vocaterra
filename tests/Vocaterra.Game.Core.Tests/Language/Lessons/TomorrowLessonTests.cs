@@ -84,7 +84,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(["baker", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
         // Four phrases the learner says in the future, three goodbyes and a greeting, and one review (earlier lessons' present and ir a, against the new future).
-        Assert.Equal(["bien-gracias", "manana-comprare-pan", "adios", "buscare-madera", "ire-a-la-panaderia", "adios", "hare-pan", "adios"], lesson.TaughtPhrases);
+        Assert.Equal(["bien-gracias", "manana-comprare-pan", "adios", "buscare-madera", "ire-a-la-panaderia", "hare-pan"], lesson.TaughtPhrases);
         Assert.Equal(
             [["quiero-pan-por-favor", "si-puedo-buscar-madera", "voy-a-comprar-pan", "voy-a-buscar-madera", "no-tengo-cuatro-monedas"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
@@ -208,7 +208,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
         var sheet = TestGame.Data.Phrases;
-        foreach (var step in lesson.Steps.Where(static s => s.Phrase is not null))
+        foreach (var step in lesson.Steps.Where(static s => s.Tense is not null)) // the four futures: the greeting and the goodbyes are earlier lessons' rows at their own prompts
         {
             var row = sheet.Find(step.Phrase!)!;
             Assert.Equal(row.Prompt, step.Prompt);
@@ -283,9 +283,9 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(10, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews: since Z13 Luz's warm-up (m0-review) asks the spine of lessons 4 to 6; the earlier lessons of these tests never said it, so nothing is due and it is skipped.
+        // The reviews: since Z13 Luz's warm-up (m0-review) asks one of the spine lines of lessons 4 to 6.
         var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Null(Assert.Single(reviews).Turn); // nothing is due in the warm-up of a learner who has said none of its lines: it is skipped
+        Assert.Equal(("m0-review", "baker", true), (reviews.Single().Id, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated)); // the warm-up asks one of the spine lines of lessons 4 to 6
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();
         Assert.Equal(["Bien, gracias", "Mañana compraré pan", "Adiós", "Buscaré madera", "Iré a la panadería", "Adiós", "Haré pan", "Adiós"], turns.Select(static d => d.Sent));

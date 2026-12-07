@@ -211,12 +211,6 @@
       "matches": []
     },
     {
-      "key": "03d9ff1f7b6078353f7fe63f382daa8939c25ba28e9ca98734ed445f60e4451a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?",
-      "matches": []
-    },
-    {
       "key": "03f4f7054e75b5211469c5faaad5d5b3a8006bf8e6d28783370c9917e08aa3db",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí tengo fruta",
@@ -623,12 +617,6 @@
       "key": "0ba764095a78a4b27946e930143cbd4c6c831fff65edc9e02224180d1e68bb74",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy el alcalde. Trabajo en el pueblo.",
-      "matches": []
-    },
-    {
-      "key": "0bb92229bdb76686c9c50c8af84c720d95ba86d9c5c59d06d33e07733f75ef06",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.",
       "matches": []
     },
     {
@@ -1155,12 +1143,6 @@
       "key": "151364849faa689c52247ad4ba785262e4a5386ed9aeee67c61022bd29ab2e6c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo vendo fruta",
-      "matches": []
-    },
-    {
-      "key": "1513ab4f356762d58e8fd52e3043b445ed249d25f762cc423b31948d15d00858",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?",
       "matches": []
     },
     {
@@ -4907,12 +4889,6 @@
       "matches": []
     },
     {
-      "key": "53042eec8a20cced466842a1a9a24dd0ee807260f311e8bc735444e3450aa422",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Iré al río.",
-      "matches": []
-    },
-    {
       "key": "530b7d25f41f7b4c05b73aa04c6c10e3b9c1ea6323e1bc30f71074504e6a7e68",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer como una manzana",
@@ -5040,12 +5016,6 @@
       "key": "551d7df6fe9098a6e1b0af763f65470df343c3a551d6f16dec115553ef8133ca",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da una chaqueta",
-      "matches": []
-    },
-    {
-      "key": "5529b18396f2cbec9d3871c89b5465e9c40202c305027e7f0ce67a168244d827",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Luz hará pan.",
       "matches": []
     },
     {
@@ -11424,12 +11394,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "be1ad193770cb2ce36afe693aefe4ca73e3f45f2ff1e1edd388acccda1438b88",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Buscaré madera para Luz.",
-      "matches": []
     },
     {
       "key": "be1b0e7cce7a0d7038feeb550fc8f5c51bbb748247c44e541329738aae5e509f",
