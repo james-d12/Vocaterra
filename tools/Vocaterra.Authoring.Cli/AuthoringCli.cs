@@ -33,6 +33,9 @@ public static class AuthoringCli
                                               --script reads the lines from a file instead of the keyboard.
           lesson [<id>]                       a lesson as a script to review: each step, its prompt, the accepted answers, the lines spoken and the
                                               English text. With no id, lists the lessons.
+          migrate defaults [--check]          the one command that writes content (CL08): drops the values the defaults give anyway from the
+                                              dialogue, answer sets and prompts, and shares the answer runs that repeat. --check writes nothing
+                                              and exits 1 if a file would change. scripts/content.sh migrate defaults runs it.
 
         options for every command:
           --content <folder>                  the bundle's folder (default: the game's search, or VOCATERRA_CONTENT_DIR)
@@ -79,6 +82,7 @@ public static class AuthoringCli
                 "graph" => Commands.Graph(options, output, error),
                 "talk" => await Commands.TalkAsync(options, input, output, error, cancel),
                 "lesson" => Commands.Lesson(options, output, error),
+                "migrate" => MigrateCommands.Run(options, output, error),
                 _ => Fail(error, $"unknown command '{options.Command}'"),
             };
         }
@@ -109,7 +113,7 @@ internal sealed class Options
     private readonly Dictionary<string, string?> _values = new(StringComparer.Ordinal);
 
     private static readonly string[] WithValue = ["--content", "--locale-dir", "--format", "--script"];
-    private static readonly string[] Flags = ["--watch", "--all"];
+    private static readonly string[] Flags = ["--watch", "--all", "--check"];
 
     public string? Command { get; private set; }
 

@@ -1,197 +1,110 @@
 {
   "answerSetId": "people-farmer",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
-    {
-      "answerId": "name",
-      "canonical": "cómo te llamas",
-      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "job",
-      "canonical": "qué haces",
-      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "name-job" },
     {
       "answerId": "apples",
       "canonical": "quiero tres manzanas rojas",
-      "aliases": ["quiero tres manzanas", "quiero tres manzanas rojas por favor", "tres manzanas rojas por favor", "quiero una manzana roja", "quiero una manzana", "quiero manzanas", "me da tres manzanas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["quiero tres manzanas", "quiero tres manzanas rojas por favor", "tres manzanas rojas por favor", "quiero una manzana roja", "quiero una manzana", "quiero manzanas", "me da tres manzanas"]
     },
     {
       "answerId": "price",
       "canonical": "cuánto cuesta",
-      "aliases": ["cuánto cuesta una manzana", "cuánto cuestan las manzanas", "cuánto es"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["cuánto cuesta una manzana", "cuánto cuestan las manzanas", "cuánto es"]
     },
     {
       "answerId": "total",
       "canonical": "cuánto es todo",
-      "aliases": ["cuánto cuesta todo", "cuánto es todo esto"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["cuánto cuesta todo", "cuánto es todo esto"]
     },
     {
       "answerId": "pay",
       "canonical": "puedo pagar con fruta",
-      "aliases": ["yo puedo pagar con fruta", "se puede pagar con fruta", "puedo pagar con monedas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo puedo pagar con fruta", "se puede pagar con fruta", "puedo pagar con monedas"]
     },
     {
       "answerId": "sell",
       "canonical": "vendo fruta",
-      "aliases": ["yo vendo fruta", "te vendo fruta", "quiero vender fruta", "vendo dos frutas", "te vendo dos frutas", "vendo una fruta", "quiero vender dos frutas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo vendo fruta", "te vendo fruta", "quiero vender fruta", "vendo dos frutas", "te vendo dos frutas", "vendo una fruta", "quiero vender dos frutas"]
     },
     {
       "answerId": "plan",
       "canonical": "mañana venderé fruta",
-      "aliases": ["venderé fruta", "mañana voy a vender fruta", "compré tres manzanas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["venderé fruta", "mañana voy a vender fruta", "compré tres manzanas"]
     },
     {
       "answerId": "like",
       "canonical": "me gustan las manzanas",
-      "aliases": ["me gusta el pan", "sí me gustan", "me gustan mucho las manzanas", "me gusta"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["me gusta el pan", "sí me gustan", "me gustan mucho las manzanas", "me gusta"]
     },
     {
       "answerId": "describe",
       "canonical": "la manzana es roja",
-      "aliases": ["las manzanas son rojas", "es roja", "es grande", "el campo es grande"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["las manzanas son rojas", "es roja", "es grande", "el campo es grande"]
     },
     {
       "answerId": "hello",
       "canonical": "hola",
-      "aliases": ["buenos días", "buenas tardes", "buen día"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["buenos días", "buenas tardes", "buen día"]
     },
-    {
-      "answerId": "thanks",
-      "canonical": "gracias",
-      "aliases": ["muchas gracias"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "bye",
-      "canonical": "adiós",
-      "aliases": ["hasta luego", "nos vemos", "hasta mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "thanks-bye" },
     {
       "answerId": "help",
       "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar", "qué hago"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar", "qué hago"]
     },
     {
       "answerId": "dont-know",
       "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["no lo sé", "yo no sé", "no entiendo"]
     },
     {
       "answerId": "la-manzana-es-roja",
       "canonical": "sí, es roja",
-      "aliases": ["la manzana es roja y grande", "la manzana es muy roja"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["la manzana es roja y grande", "la manzana es muy roja"]
     },
     {
       "answerId": "me-gusta-el-pan",
       "canonical": "sí, me gusta el pan",
-      "aliases": ["sí, me gusta", "me gusta mucho el pan", "sí, me gusta mucho"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["sí, me gusta", "me gusta mucho el pan", "sí, me gusta mucho"]
     },
-    {
-      "answerId": "me-gustan-las-manzanas",
-      "canonical": "sí, me gustan las manzanas",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "answerId": "me-gustan-las-manzanas", "canonical": "sí, me gustan las manzanas" },
     {
       "answerId": "voy-a-buscar-agua",
       "canonical": "voy a buscar agua",
-      "aliases": ["yo voy a buscar agua", "voy a buscar el agua", "luego voy a buscar agua", "voy a buscar agua luego", "luego busco agua"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo voy a buscar agua", "voy a buscar el agua", "luego voy a buscar agua", "voy a buscar agua luego", "luego busco agua"]
     },
     {
       "answerId": "fui-al-rio",
       "canonical": "sí, fui al río",
-      "aliases": ["fui al río", "yo fui al río", "hoy fui al río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["fui al río", "yo fui al río", "hoy fui al río"]
     },
     {
       "answerId": "me-gusto-el-pan",
       "canonical": "sí, me gustó el pan de Luz",
-      "aliases": ["me gustó el pan de Luz", "me gustó el pan", "sí, me gustó", "me gustó mucho el pan", "ayer me gustó el pan"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["me gustó el pan de Luz", "me gustó el pan", "sí, me gustó", "me gustó mucho el pan", "ayer me gustó el pan"]
     },
     {
       "answerId": "es-muy-caro",
       "canonical": "es muy caro",
-      "aliases": ["es caro", "sí, es muy caro"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["es caro", "sí, es muy caro"]
     },
     {
       "answerId": "mas-barato-que",
       "canonical": "la manzana es más barata que el pan",
-      "aliases": ["la manzana es más barata", "es más barata que el pan", "el pan es más caro que la manzana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["la manzana es más barata", "es más barata que el pan", "el pan es más caro que la manzana"]
     },
     {
       "answerId": "manana-vendere-fruta",
       "canonical": "yo venderé fruta",
-      "aliases": ["venderé fruta mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["venderé fruta mañana"]
     },
     {
       "answerId": "wellbeing",
       "canonical": "qué tal",
-      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"]
     },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-bakery",
-      "canonical": "dónde está la panadería",
-      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-smithy",
-      "canonical": "dónde está la herrería",
-      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-well",
-      "canonical": "dónde está el pozo",
-      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-shop",
-      "canonical": "dónde está la tienda",
-      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-river",
-      "canonical": "dónde está el río",
-      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "again-slower-where-bakery-where-smithy-where-well-where-shop-where-river" }
   ]
 }

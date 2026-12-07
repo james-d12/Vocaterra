@@ -1,107 +1,45 @@
 {
   "answerSetId": "yes-no",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "yes",
       "canonical": "sí por favor",
-      "aliases": ["sí", "si", "si por favor", "sí gracias", "si gracias", "sí quiero", "si quiero", "por favor sí", "claro", "claro que sí"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["sí", "si", "si por favor", "sí gracias", "si gracias", "sí quiero", "si quiero", "por favor sí", "claro", "claro que sí"]
     },
     {
       "answerId": "no",
       "canonical": "no gracias",
-      "aliases": ["no", "no muchas gracias", "gracias no"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["no", "no muchas gracias", "gracias no"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "hello",
-      "canonical": "hola",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "thanks",
-      "canonical": "gracias",
-      "aliases": ["muchas gracias"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "bye",
-      "canonical": "adiós",
-      "aliases": ["hasta luego", "nos vemos", "hasta mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "wellbeing",
-      "canonical": "qué tal",
-      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "name",
-      "canonical": "cómo te llamas",
-      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "job",
-      "canonical": "qué haces",
-      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "help-dont-know" },
+    { "answerId": "hello", "canonical": "hola" },
+    { "include": "thanks-bye" },
+    { "include": "wellbeing-name-job-again-slower" },
     {
       "answerId": "where-bakery",
       "canonical": "dónde está la panadería",
-      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"]
     },
     {
       "answerId": "where-smithy",
       "canonical": "dónde está la herrería",
-      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"]
     },
     {
       "answerId": "where-well",
       "canonical": "dónde está el pozo",
-      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"]
     },
     {
       "answerId": "where-shop",
       "canonical": "dónde está la tienda",
-      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"]
     },
     {
       "answerId": "where-river",
       "canonical": "dónde está el río",
-      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"]
     }
   ]
 }

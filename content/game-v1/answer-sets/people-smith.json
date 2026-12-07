@@ -1,197 +1,86 @@
 {
   "answerSetId": "people-smith",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
-    {
-      "answerId": "name",
-      "canonical": "cómo te llamas",
-      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "job",
-      "canonical": "qué haces",
-      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "name-job" },
     {
       "answerId": "wood",
       "canonical": "tengo madera",
-      "aliases": ["tengo dos monedas", "tengo dos bloques de madera", "sí, tengo madera"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["tengo dos monedas", "tengo dos bloques de madera", "sí, tengo madera"]
     },
     {
       "answerId": "sell",
       "canonical": "vendo madera",
-      "aliases": ["yo vendo madera", "te vendo madera", "quiero vender madera", "tengo madera para usted", "vendo tres bloques de madera", "te vendo tres bloques de madera", "vendo un bloque de madera", "quiero vender tres bloques de madera", "vendo dos bloques de madera", "tengo dos bloques de madera para usted"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo vendo madera", "te vendo madera", "quiero vender madera", "tengo madera para usted", "vendo tres bloques de madera", "te vendo tres bloques de madera", "vendo un bloque de madera", "quiero vender tres bloques de madera", "vendo dos bloques de madera", "tengo dos bloques de madera para usted"]
     },
     {
       "answerId": "iron",
       "canonical": "quiero hierro",
-      "aliases": ["necesito hierro", "quiero el hierro"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["necesito hierro", "quiero el hierro"]
     },
-    {
-      "answerId": "helmet",
-      "canonical": "quiero un casco",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "cuirass",
-      "canonical": "quiero una coraza",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "greaves",
-      "canonical": "quiero grebas",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "boots",
-      "canonical": "quiero botas",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "shield",
-      "canonical": "quiero un escudo",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "lantern",
-      "canonical": "quiero un farol",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "torch",
-      "canonical": "quiero una antorcha",
-      "aliases": [],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "answerId": "helmet", "canonical": "quiero un casco" },
+    { "answerId": "cuirass", "canonical": "quiero una coraza" },
+    { "answerId": "greaves", "canonical": "quiero grebas" },
+    { "answerId": "boots", "canonical": "quiero botas" },
+    { "answerId": "shield", "canonical": "quiero un escudo" },
+    { "answerId": "lantern", "canonical": "quiero un farol" },
+    { "answerId": "torch", "canonical": "quiero una antorcha" },
     {
       "answerId": "hello",
       "canonical": "hola",
-      "aliases": ["buenos días", "buenas tardes", "buen día"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["buenos días", "buenas tardes", "buen día"]
     },
-    {
-      "answerId": "thanks",
-      "canonical": "gracias",
-      "aliases": ["muchas gracias"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "bye",
-      "canonical": "adiós",
-      "aliases": ["hasta luego", "nos vemos", "hasta mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "thanks-bye" },
     {
       "answerId": "need",
       "canonical": "necesito un hacha",
-      "aliases": ["quiero un hacha", "necesito un hacha por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["quiero un hacha", "necesito un hacha por favor"]
     },
     {
       "answerId": "day",
       "canonical": "domingo hizo un hacha",
-      "aliases": ["hizo un hacha", "domingo trabaja en la herrería", "trabaja en la herrería", "luz hizo pan", "mar pescó en el río", "fuimos al río", "ellos comieron pan"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["hizo un hacha", "domingo trabaja en la herrería", "trabaja en la herrería", "luz hizo pan", "mar pescó en el río", "fuimos al río", "ellos comieron pan"]
     },
     {
       "answerId": "help",
       "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar", "qué hago"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar", "qué hago"]
     },
     {
       "answerId": "dont-know",
       "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["no lo sé", "yo no sé", "no entiendo"]
     },
     {
       "answerId": "vivo-en-el-campamento",
       "canonical": "vivo en el campamento",
-      "aliases": ["yo vivo en el campamento"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo vivo en el campamento"]
     },
     {
       "answerId": "ellos-comieron-pan",
       "canonical": "comieron pan",
-      "aliases": ["luz y mar comieron pan", "ayer comieron pan", "ellos comieron pan ayer"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["luz y mar comieron pan", "ayer comieron pan", "ellos comieron pan ayer"]
     },
     {
       "answerId": "tengo-que-ir",
       "canonical": "tengo que ir al río",
-      "aliases": ["yo tengo que ir al río", "sí, tengo que ir al río", "hoy tengo que ir al río", "tengo que ir al río hoy"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo tengo que ir al río", "sí, tengo que ir al río", "hoy tengo que ir al río", "tengo que ir al río hoy"]
     },
     {
       "answerId": "buscare-madera",
       "canonical": "buscaré madera para Luz",
-      "aliases": ["buscaré madera", "yo buscaré madera para Luz", "mañana buscaré madera para Luz", "buscaré madera para Luz mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["buscaré madera", "yo buscaré madera para Luz", "mañana buscaré madera para Luz", "buscaré madera para Luz mañana"]
     },
     {
       "answerId": "ire-al-rio",
       "canonical": "iré al río",
-      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "la semana que viene iré al río", "pasado mañana iré al río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "la semana que viene iré al río", "pasado mañana iré al río"]
     },
     {
       "answerId": "wellbeing",
       "canonical": "qué tal",
-      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"]
     },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-bakery",
-      "canonical": "dónde está la panadería",
-      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-smithy",
-      "canonical": "dónde está la herrería",
-      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-well",
-      "canonical": "dónde está el pozo",
-      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-shop",
-      "canonical": "dónde está la tienda",
-      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "where-river",
-      "canonical": "dónde está el río",
-      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "again-slower-where-bakery-where-smithy-where-well-where-shop-where-river" }
   ]
 }

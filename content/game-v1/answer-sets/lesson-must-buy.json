@@ -1,35 +1,12 @@
 {
   "answerSetId": "lesson-must-buy",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "buy",
       "canonical": "tengo que comprar pan",
-      "aliases": ["yo tengo que comprar pan", "sí tengo que comprar pan", "tengo que comprar agua"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo tengo que comprar pan", "sí tengo que comprar pan", "tengo que comprar agua"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know-again-slower" }
   ]
 }

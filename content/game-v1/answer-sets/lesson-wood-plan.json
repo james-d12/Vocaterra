@@ -1,29 +1,17 @@
 {
   "answerSetId": "lesson-wood-plan",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "can",
       "canonical": "sí puedo buscar madera",
-      "aliases": ["puedo buscar madera", "sí yo puedo buscar madera", "yo puedo buscar madera", "no puedo buscar madera", "sí puedes buscar madera"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["puedo buscar madera", "sí yo puedo buscar madera", "yo puedo buscar madera", "no puedo buscar madera", "sí puedes buscar madera"]
     },
     {
       "answerId": "plan",
       "canonical": "voy a buscar madera",
-      "aliases": ["yo voy a buscar madera", "voy a buscar la madera", "luego voy a buscar madera", "voy a buscar madera luego", "después voy a buscar madera", "luego busco madera", "después busco madera"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo voy a buscar madera", "voy a buscar la madera", "luego voy a buscar madera", "voy a buscar madera luego", "después voy a buscar madera", "luego busco madera", "después busco madera"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }
