@@ -25,8 +25,8 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // «Ayer y mañana» comes after «¿Cómo es?» since Z07: the whole chain before it is counted done
-        session.Day = 7;
-        session.Sitting = 7;
+        session.Day = 8;
+        session.Sitting = 8;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
         return session;
@@ -61,9 +61,9 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("villager", 7, false), (lesson.Npc, lesson.Session, lesson.AutoStart)); // Z07: after ¿Cómo es? in the book, session 7
+        Assert.Equal(("villager", 8, false), (lesson.Npc, lesson.Session, lesson.AutoStart)); // Z12: after Ayer (lesson 10) in the book, session 8
         Assert.Contains("Ayer y mañana", lesson.Objective, StringComparison.Ordinal); // the objective names it
-        Assert.StartsWith("Session 7", lesson.Objective, StringComparison.Ordinal);
+        Assert.StartsWith("Session 8", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal(["villager", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
         Assert.Equal(["voy-a-comer-pan", "vamos-a-comer-fruta", "ayer-comi-fruta", "ayer-fui-al-rio", "ayer-bebi-agua", "voy-a-ir-al-rio"], lesson.TaughtPhrases);
         var walk = Assert.Single(lesson.Steps, static s => s.Type == LessonStepType.Do);
@@ -160,7 +160,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal(7, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
         var turns = done.Where(static d => d.Turn is not null).ToList();
         Assert.Equal(["Voy a comer pan", "Vamos a comer fruta", "Ayer comí fruta", "Ayer fui al río", "Ayer bebí agua", "Mañana voy a ir al río"], turns.Select(static d => d.Sent));
@@ -439,7 +439,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
             [
                 "ir 1 sg pres", "ir 2 sg pres", "ir 3 sg pres", "ir 3 pl pres",
                 "comer 1 sg ir-a", "comer 2 sg ir-a", "comer 1 pl ir-a", "comer 3 pl ir-a", "ir 1 sg ir-a",
-                "comer 1 sg pret", "comer 2 sg pret", "ir 1 sg pret", "ir 2 sg pret", "beber 1 sg pret", "beber 2 sg pret",
+                "comer 2 sg pret", "ir 2 sg pret", "beber 1 sg pret", "beber 2 sg pret",
             ],
             forms.Select(Show));
         Assert.DoesNotContain(forms, static f => f is { Person: "2", Number: "pl" }); // no vosotros
@@ -507,14 +507,14 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // the chain before «Ayer y mañana» (Z07) counted done
         session.MarkMet("villager");
-        session.Day = 7; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
-        session.Sitting = 7;
+        session.Day = 8; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
+        session.Sitting = 8;
         session.BeginPlaySession();
         var text = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
 
-        Assert.Equal(7, loaded.Day);
+        Assert.Equal(8, loaded.Day);
         Assert.Equal(LessonId, loaded.Lessons.OpenClass()!.Id);
         Assert.Null(loaded.Pointer); // no beacon to a class's teacher (L01), and Personas' walk to the stall ended at the stall (#43: it pointed at a far roof before)
 

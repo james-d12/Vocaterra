@@ -376,22 +376,23 @@ public sealed class BookPagesTests
         Assert.Equal(BookTone.Seen, title.Tone);
         Assert.Equal("personas", title.Practise); // the "Ask for a class" button
         Assert.True(title.Ask);
-        Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer-y-manana").Why.Aside); // Z07: the old lesson waits in the book after ¿Cómo es?
+        Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer").Why.Aside); // Z12: lesson 10 comes after ¿Cómo es?
+        Assert.Equal("after “Ayer”", LessonLines(session, "ayer-y-manana").Why.Aside); // Z12: the old lesson waits after lesson 10
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
     }
 
     [Fact]
     public void InSessionEightEveryOpenClassIsOnOfferAtItsTeacherAndNoneIsNext()
     {
-        // The learner's route into session 8, as --skip-to-session 8 builds it: ¿Cómo es? completed in session 7, the villager met; Ayer en el pueblo is open, not "next".
+        // The learner's route into session 8, as --skip-to-session 8 builds it: ¿Cómo es? completed in session 7, the villager met; Ayer (lesson 10) is open, not "next".
         var session = TestGame.NewSessionWithShippedLessons();
         SessionSkip.Apply(session, 8);
 
-        var (title, why) = LessonLines(session, "ayer-en-el-pueblo");
+        var (title, why) = LessonLines(session, "ayer");
         Assert.Equal("open: ask Tomás", why.Aside);
         Assert.Equal(BookTone.Seen, title.Tone);
         Assert.Equal("completed in session 7", LessonLines(session, "como-es").Title.Aside);
-        Assert.Equal("ayer-en-el-pueblo", title.Practise);
+        Assert.Equal("ayer", title.Practise);
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
     }
 
@@ -412,7 +413,7 @@ public sealed class BookPagesTests
         var (title, _) = LessonLines(session, "personas");
         Assert.StartsWith("in progress: ", title.Aside, StringComparison.Ordinal);
         Assert.Equal(BookMark.Half, title.Mark); // under way: no wait text
-        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 7, "villager"), session.Lessons.WaitOf("ayer-y-manana")); // Z07: the old lesson waits in the book after ¿Cómo es?, session 7
+        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 8, "villager"), session.Lessons.WaitOf("ayer-y-manana")); // Z12: the old lesson waits in the book after Ayer, session 8
     }
 
     [Fact]

@@ -32,7 +32,7 @@ public sealed class SessionSkipTests
         { 5, "gente-del-pueblo", "villager" },
         { 6, "personas", "villager" },
         { 7, "como-es", "farmer" },
-        { 8, "ayer-en-el-pueblo", "villager" },
+        { 8, "ayer", "villager" },
         { 9, "manana-en-el-pueblo", "baker" },
         { 10, "el-mercado", "baker" },
     };

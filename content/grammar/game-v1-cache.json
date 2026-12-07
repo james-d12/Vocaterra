@@ -554,6 +554,12 @@
       "matches": []
     },
     {
+      "key": "0a695e24769573b84a16f2d163c5f055f83f359cfe956aab81d5d10442504267",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer compré pan.",
+      "matches": []
+    },
+    {
       "key": "0a6f81a2383379f5b7d14ccfc813d560676b52cf81bcc8cd03b2ddb171851768",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero harina",
@@ -972,6 +978,12 @@
       "key": "121e1f11715b8e3cea5db0211ed6033f78e01a3a7e5b4ce74a3c33b0400273e7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Gracias! Toma tres manzanas.",
+      "matches": []
+    },
+    {
+      "key": "124090db32467d261bf4a362babbe2d0300d511065fc8f49e7218cb154a8003a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer tuve que ir a la panadería",
       "matches": []
     },
     {
@@ -1653,6 +1665,12 @@
       "matches": []
     },
     {
+      "key": "1c4c6d2a3175ea34cb4b44a5831496f77bc3ce5c9c197f6a3f3f29e577e1918c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí una manzana",
+      "matches": []
+    },
+    {
       "key": "1c544c633764616a7b3080ff6abcdd9ff579594de2bfd7ebc6d4c778fbb68f54",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pasado mañana iré al río",
@@ -1764,6 +1782,12 @@
       "key": "1e17cfc667b7627d14f09a7ac42e449a10576ab6d7d8a037774e837a1f4f41e4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo madera pero no tengo agua",
+      "matches": []
+    },
+    {
+      "key": "1e31260f9d400c794b01a970c8a6656f389f3c731a6885e3383dff1f9a1c004e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fui a la panadería ayer",
       "matches": []
     },
     {
@@ -2804,6 +2828,12 @@
       "matches": []
     },
     {
+      "key": "324eb9febccccba89b6a36670b86286f237aad8a43f844ac4e1055685b98b51b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo compré pan",
+      "matches": []
+    },
+    {
       "key": "328bcf5495b96dcb58dca3c3f08b6338b8d94284501612242a6c9ff5d4e1ecbf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Se dice así: «tengo».",
@@ -3129,6 +3159,12 @@
       "matches": []
     },
     {
+      "key": "387b772d38b6c336515d1bb7f812c7032f1ecdcd6d56aff1434decf8209e0d1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí una manzana",
+      "matches": []
+    },
+    {
       "key": "3893be73cfe915a6f369286819c085e7f42043200d4d59c836053ff45475242c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo tienes que ir al río",
@@ -3199,6 +3235,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "39444bd737af516503b4e79740eb9295b743e7c2154d3081a0a6064ce9b88483",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Adónde fuiste ayer?",
+      "matches": []
     },
     {
       "key": "394bdf6114da6a1d9e096a2947769fc4a6c5c575e5196ea4b24450b3758f4feb",
@@ -3542,6 +3584,12 @@
       "matches": []
     },
     {
+      "key": "3f73a69d40661f58420ac34fc275e055897882d333659495361cd931e1876ed2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué compraste ayer?",
+      "matches": []
+    },
+    {
       "key": "3f73f08faa4ab893d2a459da006050b87ea5d660150ba5d25b58c7a40db1e93f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me llamo Rosa.",
@@ -3639,6 +3687,12 @@
       "key": "40eefe2799112317aea33c598f78ed60d3c14d78d8c71b99403d98558f819c6a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hola, ¿qué tal?",
+      "matches": []
+    },
+    {
+      "key": "41118f7ca5e6a5ea5ce6dd3efccb90567221151ce084e95161441f1eda1bbdf9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Compré pan ayer",
       "matches": []
     },
     {
@@ -3788,6 +3842,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "43f16119a40cc4153ef26e60d1f6694b4c69f7efdadefbbdeee0d7026591108c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer compro pan",
+      "matches": []
     },
     {
       "key": "44324d4dc78f17e5c332f8d1f3aef719bc29637014fbd060ffb3a5af6bdec04e",
@@ -4194,6 +4254,12 @@
       "matches": []
     },
     {
+      "key": "49fb5d64f8a84156ed99d8b4ef62e26477b32c506a353a87b69ba9b96b17b720",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y tú? ¿Qué compraste ayer?",
+      "matches": []
+    },
+    {
       "key": "49fb9a34ea26cfcf326c97f5f68131f19ef1b17c2768da1a7f32a030d7d6dbff",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una pulsera",
@@ -4474,6 +4540,12 @@
       ]
     },
     {
+      "key": "4ec12c7e59fda22e5fc6cd965b9849201968aeaf24962910d3ac27e82c916d56",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí una manzana",
+      "matches": []
+    },
+    {
       "key": "4ec709816220471cba01cf0f90fcc49e9a298941ed05c21146b29689b6d30f82",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a la panadería en el pueblo",
@@ -4539,6 +4611,12 @@
       ]
     },
     {
+      "key": "4ffb55b49a2987c86ccbbcd99ab6dd98852b37e34482dc3b8589d28de59d3ad7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer tengo que ir a la panadería",
+      "matches": []
+    },
+    {
       "key": "4ffc3dd2982e8ed15c18cdda7e3f81c6b317947e1ae1b4470c34b16813b9afb5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Qué bien! Mañana tendré pan fresco.",
@@ -4548,6 +4626,12 @@
       "key": "501a551f39f0bf23a744619462c58b7a9d1818fbb47f2d08e79a28cd249d8914",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo dos bloques de madera",
+      "matches": []
+    },
+    {
+      "key": "503536c8b51902cbb6c28d6bacd631921d287170dc16927ca09b6927c9647ae9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
       "matches": []
     },
     {
@@ -4697,6 +4781,12 @@
       "key": "53042eec8a20cced466842a1a9a24dd0ee807260f311e8bc735444e3450aa422",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Iré al río.",
+      "matches": []
+    },
+    {
+      "key": "530b7d25f41f7b4c05b73aa04c6c10e3b9c1ea6323e1bc30f71074504e6a7e68",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer como una manzana",
       "matches": []
     },
     {
@@ -5047,6 +5137,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "58486ca82d0fce635551140febb9bcea854f594888118cc99d02a9b02fe57c4a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer tuve que ir a la panadería.",
+      "matches": []
     },
     {
       "key": "588b3fd87ce5950b6e8cc5ced6c2aa81ad902f894ba4c0c4e205e62dbf4a9a06",
@@ -5546,9 +5642,21 @@
       "matches": []
     },
     {
+      "key": "60980d2ce64a24f55555bedf284d4ba6e6af753f0ca5fb5b8e1638a2ba28d579",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tuve que ir a la panadería",
+      "matches": []
+    },
+    {
       "key": "60a83a51413a506ce5dfde17c35ee62b832a753865080f27bf659cab72b9cfc5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me llamo Mar.",
+      "matches": []
+    },
+    {
+      "key": "610b1eadc5c39245e4a400955c99472c170ecd1b3a32f59303a26a705d638879",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fui a la panadería.",
       "matches": []
     },
     {
@@ -5963,6 +6071,12 @@
       "key": "66bef35e51c761d51a213d09067577e7d57d22d5af21eb24e05a92e899cd1285",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana voy a comer fruta",
+      "matches": []
+    },
+    {
+      "key": "66dc7f11fb6828b0590c45d3ab4a8bf84a89eca8095d6da774073a0b304ae3d0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y qué comiste ayer?",
       "matches": []
     },
     {
@@ -6907,6 +7021,12 @@
       ]
     },
     {
+      "key": "768b5cbecb9f6576ba2e9c5be2ae766c856244977d00bce8698b6cd35abc7824",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fui a la panadería y compro pan",
+      "matches": []
+    },
+    {
       "key": "76a6d2f225f69e521e6cc848f30acd276edf6eec6b38806afd8c24710a184fa1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda el campamento",
@@ -7549,6 +7669,12 @@
       "matches": []
     },
     {
+      "key": "81b2f7c39c35ead320ddbefa3ec09d6d0073f42adc2ee07337b8eb7163ea5ef1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fui a la panadería y compré pan",
+      "matches": []
+    },
+    {
       "key": "81d6434146cb6a98ab3345f1875619dd445ac628ca1ed0b80341a5fa0cf79666",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! ¿Qué necesitas?",
@@ -7752,6 +7878,12 @@
       "key": "84fe64d5f283dfd8073573381f70aac611932417586f194625d18a472d8a8440",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da un saco",
+      "matches": []
+    },
+    {
+      "key": "8518fcddf6df1086e83afd7b01ec2263ae41324389012b8e9f6abd6d11f6bad7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tuve que ir a la panadería",
       "matches": []
     },
     {
@@ -8574,6 +8706,12 @@
       ]
     },
     {
+      "key": "961784317600dd83683b6820d1dd0add13757a402c9c9cf61b256fa2e9e8b268",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer compré pan",
+      "matches": []
+    },
+    {
       "key": "964fa12e360d88bb1af8e33c9fab575b20efa49afb0d3931be765f681139a5ee",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero agua",
@@ -9131,6 +9269,12 @@
       "matches": []
     },
     {
+      "key": "9db3a5cc0ea724990fd7b22aa4e8a8e9f16ea4e82f5ce462365092c1e407faec",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí compré pan",
+      "matches": []
+    },
+    {
       "key": "9dbfb4461af22634a51823f566c7a0dc559a6051c48f3491e2bd1d0f0fcaaeb0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da una pulsera",
@@ -9435,6 +9579,12 @@
       "matches": []
     },
     {
+      "key": "a22949780868874ef2c846e30534635a927c1db5fc1454ea6803ec7ec138156a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fui a la panadería y compré pan.",
+      "matches": []
+    },
+    {
       "key": "a24d72e18b42fed0f3ad3926d87691687d723e9c018c2fa41612839cbabcbd9f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Más despasio, por favor",
@@ -9481,6 +9631,12 @@
       "key": "a2ba9fd5fd084c40035bd58936e6666226de598135000e33c08ccd45e63aa17c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una piedra",
+      "matches": []
+    },
+    {
+      "key": "a330226c5ab8854398fff380c3f0da13564208e49476f2413cb53904e74ae798",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fui a la panadería y compré pan",
       "matches": []
     },
     {
@@ -9598,6 +9754,12 @@
       "key": "a50452cef8660a6ababd2b21fe0b8495c6ed117780712df1d18dbb60dcbc6d2d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hasta luego",
+      "matches": []
+    },
+    {
+      "key": "a51a45228812800adc6baa7758420d322853ef3ca16d7a4d5e2042aa5a04b9bc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, compré pan",
       "matches": []
     },
     {
@@ -10707,6 +10869,12 @@
       "matches": []
     },
     {
+      "key": "b84797b0bf41fdd4600d59e31f2767fdf4b21a7708ee67cdb436b9dc8f52bc9a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué quieres beber?",
+      "matches": []
+    },
+    {
       "key": "b881968ea7ca45a9f29912d9eb72aa31646b2400e81c598c1caff303161daf1b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, yo puedo buscar madera",
@@ -11296,6 +11464,23 @@
       "matches": []
     },
     {
+      "key": "c3940f27af343040b4aef16b22378c5313540587809ada55990f6ba99413a1f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo tuviste que ir a la panadería",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «tuviste».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "tuve"
+          ]
+        }
+      ]
+    },
+    {
       "key": "c3b27ce73aed9e62c96e06e4c6fa2e7f618adb3dd29426ddb102f43758df8213",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Eso no se lleva aquí.",
@@ -11346,6 +11531,12 @@
       "key": "c48cb2401e55fb71c6ee110f5cedda87e0f30cd4542b8326d6a130aec42d0691",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito arreglar la herramienta.",
+      "matches": []
+    },
+    {
+      "key": "c49ca819535972ff06566bc2e62633b9afc26471e68e224da2a1cd46e2626e4b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí una manzana ayer",
       "matches": []
     },
     {
@@ -11619,6 +11810,12 @@
       "key": "c98033c10a0fd6242fd15115bb6b296b0d1fdf697bfde5399b583c193d195654",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hace calor",
+      "matches": []
+    },
+    {
+      "key": "c981122ee716a35c4f457aa06e2e3d260f9a33580ac61787af84c69d107c8f68",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer compré pan en la panadería",
       "matches": []
     },
     {
@@ -13535,6 +13732,12 @@
       "matches": []
     },
     {
+      "key": "ea17442a95f97b2353cc26bd5da71a788fbe25b0bffa26709ac9514e2591cf6d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer compré pan y fui a la panadería",
+      "matches": []
+    },
+    {
       "key": "ea5fa881b9be6124fc496fde0150ea57c7dbe393317a71e2171dfeddc7c0ec98",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Con gusto, amigo!",
@@ -13556,6 +13759,12 @@
       "key": "eabc33981295ae6b87a4f665ce12def714dd3e29648ec0b8fdafdd3c14ae2838",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, tengo una fruta",
+      "matches": []
+    },
+    {
+      "key": "eacd5996d1fbf6d2fd12e17a7c21fe462c4e82d6d7bcb70537cfde6351016ebc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Dime, ¿qué hiciste ayer?",
       "matches": []
     },
     {
@@ -13766,6 +13975,12 @@
       "matches": []
     },
     {
+      "key": "ee419e497f2b06c6b370e5d1dd83a8637dcffbff0bf266c3af3c77bdfd50c9a5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo fui a la panadería y compré pan",
+      "matches": []
+    },
+    {
       "key": "ee7f0391da04fbccc6c4ccc72ee9b3622ba40a83bb5d9fd1dcf91f94cd41b903",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo madera",
@@ -13839,6 +14054,12 @@
       "key": "ef1839b715e4ef3f6848644614818ef02ba62d83a2f7500ae43aa0322d37d29d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Seguro? Dilo otra vez.",
+      "matches": []
+    },
+    {
+      "key": "ef3786e767c30ef76936de5918083d3048e0d7b18f2579e98bea0669f568f6e4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y qué tuviste que hacer ayer?",
       "matches": []
     },
     {
@@ -14020,6 +14241,12 @@
       "key": "f1a42de4d16df20c94e87f42a7c8f32477aa12aa08f32b4db75ca41883c467fc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué tiempo hace hoy",
+      "matches": []
+    },
+    {
+      "key": "f1a65bf32c75108c8310d06b2ed25f42dc661f0361b6966c83e7656a1e4a69ea",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí una manzana.",
       "matches": []
     },
     {
@@ -14586,6 +14813,12 @@
       "key": "fb7f788eaa6d6406645612653a45b8956165ee40f0290cc4decb875994b283b7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una habitación",
+      "matches": []
+    },
+    {
+      "key": "fbc91965a3c99a1f11d3ab845395cc0ecfe210c6b71300f923b729fcac6582ec",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tuve que ir a la panadería ayer",
       "matches": []
     },
     {
