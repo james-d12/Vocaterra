@@ -2,7 +2,7 @@
 
 The `about`, `notes` and `description` texts longer than 160 characters live here, outside the bundle's hash (CL06).
 Each file is the prose of one data file in `content/game-v1`, unchanged; the data file keeps a one-line summary that
-points here. Edit the prose in the note; the bundle hash does not move.
+points here. Edit the prose in the note; the bundle hash does not move. The prose was moved here once, by CL06, from the data files; no script does that now.
 
 - `game/actions.md`: the prose of `content/game-v1/game/actions.json`
 - `game/biomes.md`: the prose of `content/game-v1/game/biomes.json`

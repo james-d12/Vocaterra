@@ -1,6 +1,6 @@
 # Behaviour modules
 
-Shared transitions that the agents in `agents/` include (`{ "include": "<module>", "with": { "to": "<state>" } }`). `{npc}` is the agent's pool prefix (its id; the shopkeeper writes `"npc": "shop"`) and `{to}` is the state the transitions lead to. An include expands where it stands, so the order of transitions is the agent's. `content migrate agents` (re-runnable) writes the agents with these modules; add a module by writing a file here and running it.
+Shared transitions that the agents in `agents/` include (`{ "include": "<module>", "with": { "to": "<state>" } }`). Modules are written by hand: add a module by writing a file here and including it from an agent. `{npc}` is the agent's NPC id (the shopkeeper's agent writes its pools as `shopkeeper.<name>`, so its `{npc}` is `shopkeeper`) and `{to}` is the state the transitions lead to. Pool names follow `<owner>.<name>`: the owner is an NPC id, a lesson id or the shared module `small_talk` (CL09). An include expands where it stands, so the order of transitions is the agent's.
 
 - `repeat-and-weather`: the repeat and slower requests, then the weather questions and host events.
 - `small-talk`: weather, the NPC's work and its name.

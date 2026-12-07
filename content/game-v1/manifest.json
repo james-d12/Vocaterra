@@ -105,7 +105,7 @@
 {"path":"answer-sets/supplies-bakery.json","sha256":"f9e400b02c8a12d68276163fd21597460d6264e9ab15be36d576dc46d6b36f71","bytes":3985},
 {"path":"answer-sets/supplies.json","sha256":"a66ee10140507dfd38a0b9f349c8bc22d339140504711ab624d1ea507ff3470d","bytes":8116},
 {"path":"answer-sets/yes-no.json","sha256":"b82259711dad4cede7a13ece6b5450806f4c7803da74d4eea8c03cb628324b01","bytes":1641},
-{"path":"behaviours/README.md","sha256":"19b7795690f81bccdbc993d2304c98f51e947e36540d81a57d6133f179597757","bytes":1312},
+{"path":"behaviours/README.md","sha256":"3cc357ecbd8ee81649aace3e84ae39775beca3aa4d5f26d3406c20990768efdf","bytes":1438},
 {"path":"behaviours/acknowledgements.json","sha256":"7123ed1a4eafbcef40467db8213317db010d8e48a9e8826a2cc02eb87745744b","bytes":484},
 {"path":"behaviours/courtesy-closing.json","sha256":"324e847d1f3eb1511038dc68fd77b2b4b8d422655093fb5712f9d59de60dc565","bytes":1011},
 {"path":"behaviours/hand-over-receiving.json","sha256":"075c2d3fa7ed2d9137e5196ed1daf502373e6482246cf5fc9ce82b6803922098","bytes":900},
@@ -2207,4 +2207,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"9e8cb93855a4d309844c353b51fe2158d80d96d54e0150f62f7930216d2d1225"}
+],"bundleHash":"6e36e67c609042fb7f4c5a34cf6fee6c3eb2c0d222fd746a06cd3512248875c2"}

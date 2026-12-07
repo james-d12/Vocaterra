@@ -301,7 +301,7 @@
           "npc": {
             "type": "string",
             "minLength": 1,
-            "description": "An NPC's agent id (shopkeeper, villager, guide). The validator refuses an NPC the bundle does not have."
+            "description": "An NPC's agent id (shopkeeper, mayor, guide). The validator refuses an NPC the bundle does not have."
           },
           "item": {
             "type": "string",
