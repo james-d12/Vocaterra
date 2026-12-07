@@ -24,7 +24,7 @@
       },
       "actions": [
         {
-          "dialogueIntent": "shop_give_bread",
+          "dialogueIntent": "shopkeeper.give_bread",
           "hostEvent": "stall.give_bread",
           "variantIndex": 0
         }
@@ -54,7 +54,7 @@
   "response": {
     "lines": [
       {
-        "lineId": "shop_give_bread.1",
+        "lineId": "shopkeeper.give_bread.1",
         "text": "Aquí tienes el pan.",
         "isRecast": false
       }
@@ -64,7 +64,7 @@
   "repair": null,
   "replay": {
     "clipHash": "6c745422b842acff0e81cf27cc255fcc508a67ac1a0837c2480c62646b7d5100",
-    "promptId": "stall-offer",
+    "promptId": "shopkeeper.offer",
     "hostStateHash": "d98b55c4ad0884ccc4fb1fe160f5c2b9e7a24f2f3b845ff92a479f09077d8eb3",
     "versions": {
       "contentHash": "<bundle-hash>",

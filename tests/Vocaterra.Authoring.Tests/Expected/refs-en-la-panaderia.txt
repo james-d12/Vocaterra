@@ -1,7 +1,7 @@
 en-la-panaderia
 defined:
   lesson: game/lessons/en-la-panaderia.json  $.id
-used (64):
+used (71):
   checks (8)
     game/checks.json  $.items[87].lesson
     game/checks.json  $.items[88].lesson
@@ -15,7 +15,7 @@ used (64):
     game/lessons.json  $.lessons[13]
   world (1)
     game/world.json  $.pass.requiredLessons[13]
-  locale (54)
+  locale (61)
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.title']
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.text']
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.summary']
@@ -36,4 +36,4 @@ used (64):
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.help']
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.retry']
     locale/en/lessons.json  $.strings['lesson.en-la-panaderia.k2-mezcla.option.1']
-    ... and 34 more (--all lists them)
+    ... and 41 more (--all lists them)
