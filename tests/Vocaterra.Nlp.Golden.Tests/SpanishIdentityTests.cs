@@ -34,6 +34,8 @@ public class SpanishIdentityTests
     private const string BaselineName = "baseline.jsonl";
     private const string SummaryName = "summary.jsonl";
     private const int MaxReported = 20;
+    // The line count of corpus.jsonl as committed after M114. Inputs are never deleted, so the count only grows.
+    private const int CommittedCorpusLines = 6415;
     private const int MaxGroupedTransitions = 25;
     private const int MaxSamplesPerGroup = 3;
     private const int DeterminismSample = 300;
@@ -132,6 +134,33 @@ public class SpanishIdentityTests
         var second = Compute(sample);
         var differing = first.Zip(second).Where(pair => !pair.First.Stages.SequenceEqual(pair.Second.Stages)).Select(static pair => pair.First.Id).ToList();
         Assert.True(differing.Count == 0, $"Nondeterministic stage output for: {string.Join(", ", differing.Take(MaxReported))}.");
+    }
+
+    [Fact]
+    public void NoInputIsDeletedAndEveryInputNamesALivePrompt()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "identity", CorpusName);
+        Assert.True(File.Exists(path), $"Corpus '{CorpusName}' is missing from the test output.");
+        var lines = File.ReadAllLines(path).Where(static line => !string.IsNullOrWhiteSpace(line)).ToList();
+        Assert.True(
+            lines.Count >= CommittedCorpusLines,
+            $"corpus.jsonl has {lines.Count} lines, fewer than the {CommittedCorpusLines} committed. An input was deleted: restore it and move it to a live prompt; do not delete inputs (tests/golden/README.md).");
+
+        var stale = new List<string>();
+        foreach (var line in lines)
+        {
+            using var document = JsonDocument.Parse(line);
+            var prompt = document.RootElement.GetProperty("prompt").GetString() ?? string.Empty;
+            if (!Bundle.Prompts.ContainsKey(prompt))
+            {
+                stale.Add($"{document.RootElement.GetProperty("id").GetString()} (prompt '{prompt}')");
+            }
+        }
+
+        Assert.True(
+            stale.Count == 0,
+            $"{stale.Count} corpus inputs name a prompt the bundle no longer has, for example {string.Join(", ", stale.Take(MaxReported))}. "
+            + "Move each input to a live prompt, keeping its id, text and source; do not delete it (tests/golden/README.md).");
     }
 
     private static List<Entry> Compute(IEnumerable<CorpusRow> corpus)
