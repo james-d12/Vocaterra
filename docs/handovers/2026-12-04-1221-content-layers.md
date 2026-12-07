@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 18:00 UTC (PR #91 ready for review, CI green on 7c00bb2b; waiting for the owner's merge)
+Updated: 2026-12-07 19:00 UTC (owner: series trimmed and parked; CL23 running; PR #91 back to draft)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -39,6 +39,13 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   leaves draft after CL09 and CLm4, the rest on a new branch.
 - **CLm4 is done:** merge `32ba368c` (gated `--pr`: 17,282 passed, fuzz 150); content hash `b655f730…`; no conflict with `main` at
   `0ecd58ac`. **No agent or gate of this workstream is running.**
+- **Owner, 2026-12-07 evening (D-game-41 last paragraph):** the series is doing too much. Authoring tooling removed whole (CL23); the
+  core's `Convert()` and `anyState` out (M126, after CL23); layout seam kept, frozen; CL12 to CL18 and CL22 parked; CL19, CL20 standalone;
+  #91 lands as one PR after the trim, with a review guide. **PR #91 is back in draft** until then. Lesson 11 (Z13/Z14, old names,
+  `agentId: villager`) is converted by hand when it meets this work.
+- **CL23 is running (2026-12-07 19:00 UTC):** Sonnet 5.5 medium, worktree `.claude/worktrees/cl23`, branch `CL23-trim`, brief
+  `.claude/briefs/cl23-trim.md`, report `.claude/briefs/cl23-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch saying
+  what is done. Gate `--pr`.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -80,9 +87,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. PR #91 is ready for review (CI run 47873674526 green; description rewritten). Wait for the owner's merge.
-2. Keep #91 green until then: no new work on `feature/content-layers`; a later `main` merge only if #91 conflicts (CLm5).
-3. After the owner merges #91: a new branch from `main` (new worktree) for CL22 (docs, Haiku), then CL20 (recordings out of the hash),
-   then CL12 (the layout move, per-course layout and manifest), then CL13, CL14 (with the game layer's language, rule 2), CL19, CL17.
-4. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
+1. CL23: verify, gate `--pr`, record (CLAUDE.md and the shared notes from its report), push.
+2. M126 (core, Haiku): brief and launch on the merged branch; gate; record.
+3. A review guide comment on #91 (each milestone's merge commit, what to skip); rewrite its description for the trim; `gh pr ready 91`
+   once CI is green; tell the owner.
+4. For the lessons session (via the owner): after #91 merges, lesson 11 needs its names converted by hand (`<owner>.<name>`, `villager`
+   → `mayor`, recordings and glosses renamed); the pool-owner check, validate and `prerender-speech.sh --check` guard it.
+5. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
    ids (a small core-docs task).

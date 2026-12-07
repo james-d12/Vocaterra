@@ -1369,3 +1369,11 @@ CL14); (2) CL20, the recordings out of the hash, before CL12; (3) the language s
 and CL14 (rule 2 amended); (4) notes for later briefs. And decided: **"for now its just spanish"**: no toy course (CL15's `languages/xx`
 and CL16's proof dropped; the layout stays ready for another course); CL17's PO, XLIFF and CSV string exchange **deferred** until a
 translator or a second course exists. PR #91 leaves draft after CL09 and CLm4; the rest continues on a new branch.
+
+**Owner, 2026-12-07 (evening): the series trimmed and parked.** After reviewing the branch and a second outside (Gemini) review, the
+owner judged the series to be doing too much. (1) The rest of the series is **parked** (CL12 to CL18, CL22) until a second language is
+real; CL19 and CL20 stay as standalone work. (2) **The authoring tooling is removed whole** (CL05's library and CLI, the three `migrate`
+commands, their tests and fixtures, `scripts/migrations/`): the long forms still load, so only names need converting, and lesson 11
+(Z13/Z14, written in the old names) is converted by hand when it meets this work. (3) The core's `Convert()` and the unused `anyState`
+leave `Vocaterra.Nlp` (M126); `Expand()` stays. (4) The layout seam (CL10, CL11, CL21) is kept and frozen, its two bugs fixed. (5) PR #91
+lands as one pull request after the trim (CL23), with a review guide by milestone. The CL01 to CL04, CL06 to CL09 content results stay.
