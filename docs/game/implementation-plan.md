@@ -812,8 +812,8 @@ section 5), which replace M27b and M27c.
 | CL22 | Docs: ADR 0013 and `api.md` for a per-course layout | CL09 | S | Haiku 5.5 | parked (owner, 2026-12-07) |
 | CL23 | The trim: the authoring tooling removed, five bugs fixed | CLm4 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `da6f7eca`; core M126 `ddefed4f`) |
 | CLm5 | `main` merged in (PR #99: lessons 11 and 12, core M112), names converted by hand | CL23 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `7cddb447`) |
-| CLm6 | `main` merged in (PR #98, NLP tightening) | CLm5 | S/M | Sonnet 5.5, medium | in progress |
-| CL24 | Stale docs and schema text after CL09 and CL23 (PR #91 review) | CL23 | S | Haiku 5.5 | in progress |
+| CLm6 | `main` merged in (PR #98, NLP tightening) | CLm5 | S/M | Sonnet 5.5, medium | done 2026-12-08 (merge `52a7407a`) |
+| CL24 | Stale docs and schema text after CL09 and CL23 (PR #91 review) | CL23 | S | Haiku 5.5 | done 2026-12-08 (merge `4399bb68`) |
 
 ## 5. Findings log
 

@@ -424,3 +424,10 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (CL08's defaults supply them; it had failed once on seed `fce9K_0fXa58`, latent since CL08). Content hash `9e8cb938…`. Gated `--pr`
   (merge `7cddb447`): 17,294 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky. Seen in the spot-check, also on
   `main`: `el domingo compré pan` at `ayer-en-el-pueblo.domingo_bought` fills the item slot with `domingo` (accepted, correctness 1).
+- **CLm6, CL24 and M127, gated together (2026-12-08; PR #91's second review).** CLm6 merged `origin/main` at `94a4e77d` (PR #98, NLP
+  tightening): only the identity baseline conflicted; re-recorded, its 2,743 moved stage hashes are exactly the (id, stage) pairs #98 moved
+  on `main` (the `pipeline` stage differs from main's on every entry only because the prompt id is inside it, CL09); one #98 test named an
+  old prompt id (`lesson-name-it` → `first-class.name_it`). CL24: `behaviours/README.md` (hashed, so the bundle hash moved to
+  `6e36e67c…`), `content/notes/README.md` and two schema examples no longer name removed tools or `villager`. Batched gate `--pr` (merges
+  `52a7407a`, `90faa081`, `4399bb68`): 17,364 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky. Test time 882 s to
+  1,078 s (+22 %: #98's new tests and a machine load of about 15 from other sessions).

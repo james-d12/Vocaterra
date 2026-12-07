@@ -4,8 +4,8 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CLm1 to CLm5, core
-M120 to M125. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
+**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23, CL24, CLm1 to CLm6, core
+M120 to M127. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
 `ddefed4f`); PR #91 leaves draft. Parked until a second language is real: CL12 to CL18, CL22. Standalone, not scheduled: CL19, CL20. On
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3).
@@ -150,9 +150,9 @@ content/
 | CLm3 | `origin/main` merged in (PRs #93 to #95: Z11 and Z11b, dev-velocity phases 1 to 4 (gate scopes, `gate-check`, the worktree pool, CI's matrix), phase 5 (`Vocaterra.World.Tests` split out, partial classes)), as CLm2; the series' code carried into main's new structure | CLm2 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `a81da2a9`, gated `--pr`: 17,119 passed, fuzz 149) |
 | CLm4 | `origin/main` merged in (PRs #92 and #96: Z12's lesson 10, Z11b, core M111), then `migrate agents`, `defaults` and `names` run on lesson 10 | CL09 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `32ba368c`, gated `--pr`: 17,282 passed, fuzz 150) |
 | CLm5 | `origin/main` merged in (PR #99: Z13's lessons 11 and 12, core M112), main's content converted to the branch's names by hand (no migration tools since CL23); M112's streamed hashing kept through the bundle source; the fuzz tolerates prompts without their own intent or slot-grammar lists | CL23, M126 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `7cddb447`, gated `--pr`: 17,294 passed, timing 24, fuzz 150) |
-| CLm6 | `origin/main` merged in (PR #98, NLP tightening; the identity baseline re-recorded) | CLm5 | S/M | Sonnet 5.5, medium | in progress |
-| CL24 | Stale docs and schema text after CL09 and CL23 (`behaviours/README.md`, `content/notes/README.md`, schema examples naming `villager`), from PR #91's review | CL23 | S | Haiku 5.5 | in progress |
-| (M127) | Core: M126's dead code (`PromptShorthand.ListNode`, `SharedAnswerList`), a stale comment, duplicate shared-list and catalog file names reported as problems instead of overwritten or thrown (core plan) | M126 | S | Haiku 5.5 | in progress |
+| CLm6 | `origin/main` merged in (PR #98, NLP tightening; the identity baseline re-recorded) | CLm5 | S/M | Sonnet 5.5, medium | done 2026-12-08 (merge `52a7407a`, gated `--pr` with M127 and CL24: 17,364 passed, timing 24, fuzz 150) |
+| CL24 | Stale docs and schema text after CL09 and CL23 (`behaviours/README.md`, `content/notes/README.md`, schema examples naming `villager`), from PR #91's review | CL23 | S | Haiku 5.5 | done 2026-12-08 (merge `4399bb68`, gated `--pr` with CLm6 and M127) |
+| (M127) | Core: M126's dead code (`PromptShorthand.ListNode`, `SharedAnswerList`), a stale comment, duplicate shared-list and catalog file names reported as problems instead of overwritten or thrown (core plan) | M126 | S | Haiku 5.5 | done 2026-12-08 (merge `90faa081`) |
 | CL23 | The trim (owner, 2026-12-07 evening): CL05's authoring library, CLI and tests, the `migrate` and `author` commands, their fixtures and `scripts/migrations/` removed; `grammar --layout`'s default cache and waivers path and `content.sh`'s missing `--layout` for `grammar` fixed; the rename's garbled comments and two script nits fixed; the briefs this branch committed untracked | CLm4 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `da6f7eca`, gated `--pr`: 17,234 passed, fuzz 150; 15,850 lines removed) |
 | (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | done 2026-12-07 (merge `ddefed4f`, gated `--pr`: 17,198 passed, fuzz 150; timing re-run 24/24) |
 

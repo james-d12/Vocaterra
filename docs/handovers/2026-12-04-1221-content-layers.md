@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 00:45 UTC (CLm6, CL24 and M127 running; PR #91's second review approves after CLm6)
+Updated: 2026-12-08 01:45 UTC (CLm6, M127, CL24 merged; #91 up to date with main; waiting for CI and the owner's merge)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -51,15 +51,9 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   (comment 7493454073); still draft.
 - **CLm5 is done:** merge `7cddb447` (gated `--pr`: 17,294 passed, fuzz 150); content hash `9e8cb938…`; no conflict with `main` at
   `a7665ff9`. **No agent or gate of this workstream is running.**
-- **CLm6 is running (2026-12-08 00:15 UTC):** merge `origin/main` at `94a4e77d` (PR #98, NLP tightening; only the identity baseline
-  conflicts, re-recorded rather than hand-merged). Sonnet 5.5 medium, worktree `.claude/worktrees/clm6`, branch `CLm6-main-merge`, brief
-  `.claude/briefs/clm6-main-merge.md`, report `.claude/briefs/clm6-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch.
-  Gate `--pr`. #91 stays ready for review meanwhile.
-- **PR #91's second review (owner, 2026-12-08):** approve once CLm6 lands and CI is green; small follow-ups folded in now:
-  **CL24 is running** (Haiku, worktree `.claude/worktrees/cl24`, branch `CL24-docs-tidy`, brief `.claude/briefs/cl24-docs-tidy.md`) and
-  **M127 is running** (Haiku, worktree `.claude/worktrees/m127`, branch `M127-core-tidy`, brief `.claude/briefs/m127-core-tidy.md`); each
-  reports to `.claude/briefs/<id>-report.md` in its worktree. The game plan's CL table is synced with the series plan. The review of
-  lesson 13 pasted the same day was for PR #100 (the lessons session's), not this workstream.
+- **CLm6, M127, CL24 are done (2026-12-08):** batched gate `--pr` (merges `52a7407a`, `90faa081`, `4399bb68`): 17,364 passed, fuzz 150;
+  content hash `6e36e67c…`; recorded. PR #91's second review approves once CLm6 is in and CI is green. **No agent or gate of this
+  workstream is running.** (The lesson 13 review pasted the same day was for PR #100, the lessons session's.)
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -101,8 +95,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. CLm6, CL24, M127: verify, gate (`--pr` once, batched if all are ready), spot-check, record, push; read CI on #91; update its
-   description's last-gate line; tell the owner.
+1. Read CI on #91; update its description's last-gate line; tell the owner. Then wait for the owner's merge; merge `main` in again
+   (CLm7, names converted by hand) only if #91 conflicts.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt

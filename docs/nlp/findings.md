@@ -209,3 +209,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   `IBundleSource`: a folder source streams; a layout source reads each clip once while hashing and frees it, because `IBundleSource` has no
   `OpenRead` (adding one is an ADR 0013 change, not made; the layout seam is frozen, D-game-41). `StreamedHostFile` holds the source and
   virtual path and re-checks length and SHA-256 when read. M112's 6 `StreamedHostFileTests` pass.
+- **M127, the content loader after M126 (2026-12-08, PR #91's second review).** `PromptShorthand.ListNode` and `SharedAnswerList` had no
+  caller and are gone. A second shared answer list, answer set, behaviour module or agent with the same id in a nested folder was silently
+  overwritten (shared lists) or threw `ArgumentException` (the others); each is now a content problem naming both files (three tests in
+  `CatalogLoaderTests`). Merge `90faa081`.
