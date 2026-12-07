@@ -450,6 +450,19 @@ public sealed class GrammarTests : IDisposable
     }
 
     [Fact]
+    public void ALayoutKeepsTheDefaultCacheInTheContentRootsGrammarFolder()
+    {
+        var root = LayeredCopy();
+        var bundleId = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "manifest.json"))).RootElement.GetProperty("bundleId").GetString()!;
+
+        var result = Run(Rules(_ => []), "grammar", root, "--layout", Path.Combine(root, "layout.json"));
+
+        Assert.Equal(Program.ExitOk, result.Code);
+        Assert.True(File.Exists(Path.Combine(root, "grammar", bundleId + "-cache.json")), "the cache belongs in <content root>/grammar/<bundle id>-cache.json");
+        Assert.False(Directory.Exists(Path.Combine(Path.GetDirectoryName(root)!, "grammar")), "the cache must not land beside the content root");
+    }
+
+    [Fact]
     public void AProblemInALayoutNamesThePhysicalFile()
     {
         var root = LayeredCopy();

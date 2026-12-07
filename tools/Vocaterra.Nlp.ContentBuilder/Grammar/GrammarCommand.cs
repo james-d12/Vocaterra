@@ -54,10 +54,6 @@ internal static class GrammarCommand
         }
 
         var fullDir = Path.GetFullPath(dir);
-        var folder = Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar");
-        var name = Path.GetFileName(fullDir);
-        var cachePath = arguments.Option("--cache") ?? Path.Combine(folder, name + "-cache.json");
-        var waiversPath = arguments.Option("--waivers") ?? Path.Combine(folder, name + "-waivers.json");
         var server = arguments.Option("--server") ?? DefaultServer;
         var settings = LanguageToolClient.SettingsFor(level);
 
@@ -86,6 +82,7 @@ internal static class GrammarCommand
 
         try
         {
+            var (cachePath, waiversPath) = DefaultPaths(fullDir, layered is not null ? bundle.Manifest.BundleId : null, arguments.Option("--cache"), arguments.Option("--waivers"));
             var items = Collect(bundle, arguments, stringsOnly);
             var waivers = GrammarWaivers.Load(waiversPath, mustExist: arguments.Option("--waivers") is not null);
             var cache = GrammarCache.Load(cachePath);
@@ -113,6 +110,17 @@ internal static class GrammarCommand
         }
     }
 
+    /// <summary>
+    /// The cache and waivers files: the options when given, else <c>grammar/&lt;name&gt;-cache.json</c> and <c>-waivers.json</c> in the folder form's place
+    /// beside the bundle. With a layout the folder is the content root, so the place is the root's own <c>grammar</c> folder and the name is the bundle's id.
+    /// </summary>
+    private static (string Cache, string Waivers) DefaultPaths(string fullDir, string? layoutBundleId, string? cacheOption, string? waiversOption)
+    {
+        var folder = layoutBundleId is null ? Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar") : Path.Combine(fullDir, "grammar");
+        var name = layoutBundleId ?? Path.GetFileName(fullDir);
+        return (cacheOption ?? Path.Combine(folder, name + "-cache.json"), waiversOption ?? Path.Combine(folder, name + "-waivers.json"));
+    }
+
     /// <summary>Runs the offline strings-only grammar replay against an already-loaded bundle (used by <c>gate-check</c> to avoid loading the lexicon twice).</summary>
     public static int RunOfflineOnBundle(
         ContentBundle bundle,
@@ -131,11 +139,7 @@ internal static class GrammarCommand
             throw new UsageException("grammar takes --level picky or --level default.");
         }
 
-        var fullDir = Path.GetFullPath(dir);
-        var folder = Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar");
-        var name = Path.GetFileName(fullDir);
-        var cachePath = cacheOption ?? Path.Combine(folder, name + "-cache.json");
-        var waiversPath = waiversOption ?? Path.Combine(folder, name + "-waivers.json");
+        var (cachePath, waiversPath) = DefaultPaths(Path.GetFullPath(dir), layered is not null ? bundle.Manifest.BundleId : null, cacheOption, waiversOption);
         var settings = LanguageToolClient.SettingsFor(level);
 
         try
