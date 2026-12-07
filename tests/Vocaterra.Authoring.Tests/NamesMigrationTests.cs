@@ -3,9 +3,9 @@ using System.Text.Json.Nodes;
 using Vocaterra.Authoring.Migration;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Session;
-using Vocaterra.Nlp.Response.Templates;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Determinism;
+using Vocaterra.Nlp.Response.Templates;
 
 namespace Vocaterra.Authoring.Tests;
 

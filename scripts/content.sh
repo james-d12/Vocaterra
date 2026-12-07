@@ -24,6 +24,8 @@
 #
 # `migrate agents [--check]` (CL07) writes the agent files in the shorthand with the modules of behaviours/; --check writes nothing and fails if a file would change.
 #   Rehash afterwards (scripts/rehash-bundle.sh).
+# `migrate names [--check]` (CL09, D-game-41) names every dialogue pool, line, gloss, recording, prompt and host event `<owner>.<name>`, merges the identical small talk into
+#   the shared `small_talk.*` and renames the recordings with their bytes unchanged; the rules and the few exceptions are `content/notes/game/names.json`. Re-runnable.
 #
 # Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [tool options]
 #        scripts/content.sh refresh
@@ -52,6 +54,7 @@ usage() {
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
   echo "       scripts/content.sh migrate agents [--check]" >&2
   echo "       scripts/content.sh migrate defaults [--check]" >&2
+  echo "       scripts/content.sh migrate names [--check]" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
@@ -59,7 +62,7 @@ usage() {
 if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
 fi
-# `migrate <kind>` (CL07, CL08): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
+# `migrate <kind>` (CL07, CL08, CL09): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
 if [ "$1" = "migrate" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "$@"
 fi
