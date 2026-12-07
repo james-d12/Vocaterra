@@ -4,8 +4,8 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07):** in progress (D-game-41). Done: CL00 to CL08, CL10, CL11, CL21, the main merges CLm1 to CLm3, and core M120
-to M125; CL09 is running. PR #91 leaves draft after CL09 and CLm4; the rest (CL20, then CL12 onwards) continues on a new branch. On
+**Status (2026-12-07):** in progress (D-game-41). Done: CL00 to CL11, CL21, the main merges CLm1 to CLm3, and core M120 to M125; CLm4 (lesson 10
+from `main`) is running. PR #91 leaves draft after CL09 and CLm4; the rest (CL20, then CL12 onwards) continues on a new branch. On
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3): per-course layout and
 manifest, CL20 before CL12, the language left in the game layer, notes for later briefs; and decided: Spanish only for now, no toy course;
@@ -134,7 +134,7 @@ content/
 | CL06 | Housekeeping: the design prose moved out of hashed data; `effects.json` optional (core: M122); one key style | none | S | Haiku 5.5 | done 2026-12-02 (merge `97b999ed`; Haiku 5.5; core M122; stopped and resumed by the owner) |
 | CL07 | The agents migrated to behaviour modules by `content migrate agents` | CL02, the Z series in `main` | M | Sonnet 5.5, medium | done 2026-12-07 (merge `f525ce88` with core M125, 17,178 passed) |
 | CL08 | Dialogue, answer sets and prompts migrated to CL03's defaults by `content migrate defaults` | CL03, the Z series in `main` | S | Haiku 5.5 | done 2026-12-07 (merge `ffd28d69`, 17,151 passed) |
-| CL09 | Shared small talk with a per-NPC override; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); the speech files and glosses renamed, with no new recording | CL07, CL08 | L | Sonnet 5.5, high | in progress (2026-12-07; names `<owner>.<name>`, D-game-41; brief `.claude/briefs/cl09-names.md`) |
+| CL09 | Shared small talk with a per-NPC override; one naming convention; the NPC `villager` renamed `mayor` (owner, 2026-12-02); the speech files and glosses renamed, with no new recording | CL07, CL08 | L | Sonnet 5.5, high | done 2026-12-07 (merge `d16bb83d`, gated `--pr`: 17,191 passed, fuzz 149; names `<owner>.<name>`, D-game-41) |
 | CL10 | Core (M123): an `IBundleSource` seam with a directory source (today) and a layout source (`layout.json`); ContentBuilder takes the layout; ADR 0013 | CL03 | M | Sonnet 5.5, high | done 2026-12-02 (merge `028955aa`; Sonnet 5.5, high; core M123, ADR 0013) |
 | CL11 | The game, host, speech renderer and scripts read through the source; the content root replaces "the bundle directory"; the locale found through the root; the Spanish pack's embedded seed path in one MSBuild property | CL01, CL10 | M | Sonnet 5.5, medium | done 2026-12-02 (merge `81d2cd91`; Sonnet 5.5, medium) |
 | CL12 | The move to `game/`, `languages/es/`, `locales/en/` and `languages/es/support/en/` by `content migrate layout`, with every byte unchanged; the layout and manifest written per course (`languages/es/layout.json`, `languages/es/manifest.json`) and the game's locator reading them; `behaviours/` to the game layer, `answers/shared/` and the `small_talk.*` pools to the course; `lexicon-report --layout`; scripts, CI, agent definitions, `CLAUDE.md` and documents updated; a README per layer | CL09, CL11, CL20, CL22 | M | Sonnet 5.5, medium | proposed |
