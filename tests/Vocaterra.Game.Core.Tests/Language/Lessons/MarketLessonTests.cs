@@ -416,7 +416,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal("Every lesson of the village is done, all 15: the series ends here. Practise any of them again with its button below.", lines[0].Text);
         Assert.Equal(BookTone.Gold, lines[0].Tone);
         Assert.DoesNotContain(lines, static l => l.Text.StartsWith("next:", StringComparison.Ordinal) || l.Text.StartsWith("open:", StringComparison.Ordinal));
-        Assert.Equal(14, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
+        Assert.Equal(15, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
     }
 
     private static ConjugationCell At(ConjugationTable table, string tense, string person, string number)
