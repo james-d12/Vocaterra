@@ -187,7 +187,7 @@
 {"path":"lexicon/wiktionary-es.source.json","sha256":"9cecd4bd49f21bfb153b69aeaaa1118740e8649ba5dce61a9dc925e557134b70","bytes":3640},
 {"path":"lexicon/world.json","sha256":"9316fc729d30bd9e12bc1e0504622d77baaf32289715249328f23c43308362f7","bytes":4406},
 {"path":"prompts/prompts.json","sha256":"d2ae59ba165b447fc101c6729af5e42e3570583882a18f272c22f2e422b4d093","bytes":28570},
-{"path":"provenance.json","sha256":"f181ba6ac81e35d5ef97edff2567e7a31b68b7a87bb1e88775a3d33a33ac64db","bytes":531653},
+{"path":"provenance.json","sha256":"554b0912e30df0b3c5ada0bad9dd85091e72ef86bd35ace792bb4613cc9c53f0","bytes":531653},
 {"path":"speech/baker/answer_accepted.1.baker.slow.wav","sha256":"ea4af283a300bf19b7b7acc8512f32fe1bb73268c908a1aef0be504427af4faf","bytes":63180},
 {"path":"speech/baker/answer_accepted.1.baker.wav","sha256":"8a1e80ac640c161ac21805c915d8ffadcd40396583b053d8729f647df4f22adc","bytes":48972},
 {"path":"speech/baker/answer_accepted.2.baker.slow.wav","sha256":"d76d6f7b88abcad9362363bce8c5382b396dfe0c59d519efea2dc0975a20aebf","bytes":45566},
@@ -2204,4 +2204,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"78ada10566aef9a54a0437afd6f4ff69095477bc1494f9f7e5bd097d7ba3cf75"}
+],"bundleHash":"b655f73078dae44bbe6483aed7f2eee7b4d2c7cedab17a3242a2f52ca99ad6fe"}
