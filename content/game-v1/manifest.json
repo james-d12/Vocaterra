@@ -99,7 +99,7 @@
 {"path":"feedback/feedback-policy.json","sha256":"63e3ac7e5a4e7c95ca2d26212ae2536622e606be07cc2117f89cdb34f4da9dcf","bytes":492},
 {"path":"game/actions.json","sha256":"c61e638e2c2f4bf3c137786950668ffdc22526cc9ccccb32d1ef1100213f198d","bytes":728},
 {"path":"game/biomes.json","sha256":"673ef6b6e55be12876413c6617f639fec2b97c61a65adc5d549be8c129ceb94b","bytes":5763},
-{"path":"game/checks.json","sha256":"c853065cd838122cd20010be518339910cbbdcb7e0a68800df208081e410e71c","bytes":25706},
+{"path":"game/checks.json","sha256":"60ae532ec2805729b633523f6654b92053804ad5176cb778f098b52307e426d4","bytes":24193},
 {"path":"game/controls.json","sha256":"c2e01ce1c3b53fa3c6fd971f5e54f20c7cf9702eee5c9c932ae3fd18ed31800b","bytes":1040},
 {"path":"game/damage.json","sha256":"895753cd09a261894cd2f2a0e3bb8fb37c86eb0407f8f4b5251281ac33f1d45a","bytes":702},
 {"path":"game/day.json","sha256":"7b21f1b9cd2460c5cf9f3e029d0c826f88b883ab5ce34fd0a8cd94f983bc5508","bytes":830},
@@ -111,7 +111,7 @@
 {"path":"game/lessons/ayer-en-el-pueblo.json","sha256":"9257a2edc1be860c86a1714c69cce7cf2fc1960eb42d8339357946fc755ceece","bytes":4258},
 {"path":"game/lessons/ayer.json","sha256":"4a7acc39fa5ae562c11f572fcb3421827626891af702089e54a8a3af898dfda2","bytes":3353},
 {"path":"game/lessons/como-es.json","sha256":"1362d17a68cd4d2b0b6784c36b1446dcee2b2455896effa72cead7ce614b2658","bytes":3230},
-{"path":"game/lessons/el-mercado.json","sha256":"fd02b9f1745826baba4041c5713aca7289dfaae4d2613032ab79bf1a7483538e","bytes":4297},
+{"path":"game/lessons/el-mercado.json","sha256":"585076aafbb992e28b9abedff76a01d0623fe33be53f0bfb5cf1632f70ff636c","bytes":4178},
 {"path":"game/lessons/el-pueblo.json","sha256":"edc3f35f97d3c9431c1dec9dc93803e29caa64677f79a1bef187a18993b2cafb","bytes":2436},
 {"path":"game/lessons/en-la-panaderia.json","sha256":"1d7d3a728eec08241288dd99816498452fba87d19b6acee75a0f3ddaf695635e","bytes":2855},
 {"path":"game/lessons/en-la-tienda.json","sha256":"444fb14725d4153de4b5cb9738c20ff80d0f69c4fc75285ac12b90a60304ec10","bytes":2643},
@@ -156,7 +156,7 @@
 {"path":"game/words.json","sha256":"55b3e0e75cc1537b7a1336ea5a7418e129c1a92fef0d5606248149f40a5e4f30","bytes":5777},
 {"path":"game/world-options.json","sha256":"3282e00837aaaa73c427f0fc6c5a4b20913a65044b2edd10490139b32606efbc","bytes":3000},
 {"path":"game/world.json","sha256":"e6116c5788677f6f2bdde3df01fdfaa3a1d545f2151c4e09ee32a79765df56be","bytes":11485},
-{"path":"intents/intents.json","sha256":"ef62d9553c777b02fcf213228e22dd18ac9930a834c601a75a5822053516869d","bytes":99970},
+{"path":"intents/intents.json","sha256":"bc6ed14ef84a40901b7a641b92bc5415995b41d21658993e91680bae152b8770","bytes":100051},
 {"path":"lexicon/game.json","sha256":"c0cf11cf8d6dee049f93b176df4128b4e95f6d15f5664aa945939bdf200ad4f8","bytes":7580},
 {"path":"lexicon/seed.json","sha256":"c6d3c0348339015ab9693cfcb9089935fddd997f5cf2d1d64237e4ae8ed11eb0","bytes":119541},
 {"path":"lexicon/supplement.json","sha256":"81743d1358124d9b75f367c6b7d5e6c26b676eb9d9c426e3816cba2d1629d0c1","bytes":1225},
@@ -2163,4 +2163,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"869f86364e3fc9c5bc90529da85bbccd2c32e35d0b5483b0a102cc9070b75ecb"}
+],"bundleHash":"edffc8d524d17ed4d0ea6ddb20751a81ffb24fd3f7a46f9e87e2cdf82af6b1a6"}

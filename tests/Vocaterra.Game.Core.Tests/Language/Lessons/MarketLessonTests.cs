@@ -8,7 +8,6 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Nlp.Es;
 using Xunit.Abstractions;
 
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
@@ -169,7 +168,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void ItsStepsDeclareTheirPersonAndTheVerbsAreTheFormsTaught()
+    public void ItsStepsDeclareTheirPersonAndItTeachesNoNewVerbForm()
     {
         var lesson = Book.Find(LessonId)!;
         var expected = new Dictionary<string, (string? Person, string? Tense)>
@@ -188,8 +187,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal("poder", lesson.Steps.Single(static s => s.Id == "k2-help").Lemma);
-        var morphology = TestGame.Bundle.SpanishMorphology();
-        Assert.Equal(["tienes"], lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture)));
+        Assert.Empty(lesson.TaughtVerbs); // tienes is lesson 1's form (each form belongs to one lesson); vender is only said in the infinitive
     }
 
     [Fact]

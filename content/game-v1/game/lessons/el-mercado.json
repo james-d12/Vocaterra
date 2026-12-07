@@ -7,14 +7,6 @@
   "autoStart": false,
   "after": "manana-en-el-pueblo",
   "session": 11,
-  "verbs": [
-    {
-      "lemma": "tener",
-      "person": "2",
-      "number": "sg",
-      "tense": "pres"
-    }
-  ],
   "steps": [
     {
       "id": "k0-how",

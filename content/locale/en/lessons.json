@@ -835,7 +835,7 @@
     "lesson.el-mercado.k5-bye.translation": "Yes, it is dearer than bread. See you later!",
     "lesson.el-mercado.k5-bye.help": "Say: Adiós. It means goodbye. Hasta luego works too.",
     "lesson.el-mercado.k5-bye.retry": "Not quite. Say: Adiós.",
-    "lesson.el-mercado.k6-recap.text": "Well done, {player}. You can now count your loaves to twenty (tienes quince panes, tienes veinte panes), say what you want to sell (quiero vender madera) and say a price is high or low (es caro, es barato). That was the last lesson of the village: every lesson is done. Practise any of them in your book, and sell wood for coins whenever you like.",
+    "lesson.el-mercado.k6-recap.text": "Well done, {player}. You can now count your loaves to twenty, say what you want to sell (quiero vender madera) and say a price is high (es caro) or low (es barato). That was the last lesson: every lesson is done.",
     "lesson.en-la-panaderia.title": "En la panadería: at the bakery",
     "lesson.en-la-panaderia.text": "Session 12, an optional class: bread with {npc:baker}. She shows you at the oven, in short commands (pon, echa, mezcla, saca), how to make bread; you only need to understand them. You say what you are going to do (voy a hacer pan) and what you did (hice pan), ask for flour (quiero harina) and sell a loaf (vendo pan).",
     "lesson.en-la-panaderia.summary": "You understand Luz's commands at the oven (pon, echa, mezcla, saca), you can say what you are going to make (voy a hacer pan) and what you made (hice pan), ask for flour at the stall (quiero harina) and sell bread (vendo pan).",

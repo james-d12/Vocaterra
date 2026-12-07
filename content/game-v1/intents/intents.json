@@ -1242,6 +1242,7 @@
         {"text": "sí, es caro", "errors": [], "prompt": "lesson-dear"},
         {"text": "el abrigo es caro", "errors": [], "prompt": "lesson-dear"},
         {"text": "el abrigo es cara", "errors": ["gender.agree"], "prompt": "lesson-dear"},
+        {"text": "la manzana es barata", "errors": [], "prompt": "lesson-dear"},
         {"text": "la manzana es más barata que el pan", "errors": [], "prompt": "lesson-cheaper"},
         {"text": "la manzana es más barata", "errors": [], "prompt": "lesson-cheaper"},
         {"text": "es más barata que el pan", "errors": [], "prompt": "lesson-cheaper"},

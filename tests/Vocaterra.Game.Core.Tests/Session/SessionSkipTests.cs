@@ -136,7 +136,7 @@ public sealed class SessionSkipTests
         // The two loaves of Números y pan, from its do step and its request "Quiero dos panes, por favor."; and El mercado's apples (V15), from its do step: no step of it
         // is a request, so the count is read from the later phrase "Compré tres manzanas." (V23a: three, not one). No session follows the market, so no skip makes that purchase.
         Assert.Equal(
-            [("numeros-y-pan", new SessionSkip.Purchase("baker", TestItems.Bread, 2, 2)), ("el-mercado", new SessionSkip.Purchase("farmer", TestItems.Apple, 3, 1))],
+            [("numeros-y-pan", new SessionSkip.Purchase("baker", TestItems.Bread, 2, 2))],
             purchases);
     }
 

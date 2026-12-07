@@ -3517,28 +3517,29 @@
 {"id":"intents:describe.ex14","text":"sí, es caro","kind":"learner","errors":[]}
 {"id":"intents:describe.ex15","text":"el abrigo es caro","kind":"learner","errors":[]}
 {"id":"intents:describe.ex16","text":"el abrigo es cara","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex17","text":"la manzana es más barata que el pan","kind":"learner","errors":[]}
-{"id":"intents:describe.ex18","text":"la manzana es más barata","kind":"learner","errors":[]}
-{"id":"intents:describe.ex19","text":"es más barata que el pan","kind":"learner","errors":[]}
-{"id":"intents:describe.ex20","text":"el pan es más caro que la manzana","kind":"learner","errors":[]}
-{"id":"intents:describe.ex21","text":"la manzana es más barato que el pan","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex22","text":"la manzana es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex23","text":"es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex24","text":"sí, es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex25","text":"la manzana es roja y grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex26","text":"la manzana es muy roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex27","text":"el manzana es roja","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex28","text":"la manzana son roja","kind":"learner","errors":["conj.person"]}
-{"id":"intents:describe.ex29","text":"la manzana es rojo","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex30","text":"el pan es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex31","text":"es muy grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex32","text":"la pan es grande","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex33","text":"el pan es grandes","kind":"learner","errors":["noun.number"]}
-{"id":"intents:describe.ex34","text":"esto es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex35","text":"el campo es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex36","text":"el pozo es pequeño","kind":"learner","errors":[]}
-{"id":"intents:describe.ex37","text":"la tienda está en el pueblo","kind":"learner","errors":[]}
-{"id":"intents:describe.ex38","text":"usted hace hachas muy buenas","kind":"learner","errors":[]}
+{"id":"intents:describe.ex17","text":"la manzana es barata","kind":"learner","errors":[]}
+{"id":"intents:describe.ex18","text":"la manzana es más barata que el pan","kind":"learner","errors":[]}
+{"id":"intents:describe.ex19","text":"la manzana es más barata","kind":"learner","errors":[]}
+{"id":"intents:describe.ex20","text":"es más barata que el pan","kind":"learner","errors":[]}
+{"id":"intents:describe.ex21","text":"el pan es más caro que la manzana","kind":"learner","errors":[]}
+{"id":"intents:describe.ex22","text":"la manzana es más barato que el pan","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex23","text":"la manzana es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex24","text":"es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex25","text":"sí, es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex26","text":"la manzana es roja y grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex27","text":"la manzana es muy roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex28","text":"el manzana es roja","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex29","text":"la manzana son roja","kind":"learner","errors":["conj.person"]}
+{"id":"intents:describe.ex30","text":"la manzana es rojo","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex31","text":"el pan es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex32","text":"es muy grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex33","text":"la pan es grande","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex34","text":"el pan es grandes","kind":"learner","errors":["noun.number"]}
+{"id":"intents:describe.ex35","text":"esto es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex36","text":"el campo es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex37","text":"el pozo es pequeño","kind":"learner","errors":[]}
+{"id":"intents:describe.ex38","text":"la tienda está en el pueblo","kind":"learner","errors":[]}
+{"id":"intents:describe.ex39","text":"usted hace hachas muy buenas","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex0","text":"no sé","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex1","text":"no lo sé","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex2","text":"yo no sé","kind":"learner","errors":[]}
@@ -4852,8 +4853,7 @@
 {"id":"checks.json:hear.mar-tiene-madera","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
 {"id":"checks.json:hear.el-dia-de-manana","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
 {"id":"checks.json:hear.once-a-quince","text":"Once, doce, trece, catorce, quince.","kind":"npc"}
-{"id":"checks.json:hear.tengo-quince-manzanas","text":"¡Hola! Hoy hay mercado. Tengo quince manzanas.","kind":"npc"}
-{"id":"checks.json:hear.que-venderas-manana","text":"¿Y qué venderás mañana?","kind":"npc"}
+{"id":"checks.json:hear.manzanas-del-mercado","text":"¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?","kind":"npc"}
 {"id":"checks.json:hear.mezcla","text":"Mezcla con la cuchara.","kind":"npc"}
 {"id":"checks.json:hear.saca-el-pan","text":"Saca el pan del horno.","kind":"npc"}
 {"id":"checks.json:hear.hoy-vamos-a-hacer-pan","text":"Hoy vamos a hacer pan. ¿Me ayudas?","kind":"npc"}
