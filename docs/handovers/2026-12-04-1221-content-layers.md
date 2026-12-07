@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 12:25 UTC (CLm3 merged; CL07 and CL08 launched)
+Updated: 2026-12-07 12:45 UTC (CL07 reported, blocked on core tests; M125 launched; CL08 running)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -30,6 +30,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **Running (2026-12-07 12:25 UTC):**
   - **CL07** (agents to behaviour modules, `content migrate agents`): Sonnet 5.5 medium, worktree `.claude/worktrees/cl07`, branch
     `CL07-migrate-agents`, brief `.claude/briefs/cl07-migrate-agents.md` (in this worktree, gitignored).
+    CL07 reported (2026-12-07 12:40): built and committed (`9387c999`, report saved in `.claude/briefs/cl07-report.md`), but 23 core
+    tests and 2 fuzz tests edit agents as long-form JSON. Not gated; waits for M125.
+  - **M125** (core, tests only: those tests reach agents through the loader or `AgentShorthand`): Sonnet 5.5 medium, worktree
+    `.claude/worktrees/m125`, branch `M125-agent-test-edits` cut from `CL07-migrate-agents`, brief
+    `.claude/briefs/m125-agent-test-edits.md`. Gate CL07 and M125 in one call (`"CL07:CL07-migrate-agents" "M125:M125-agent-test-edits"`).
   - **CL08** (CL03's defaults, `content migrate defaults`): Haiku 5.5, worktree `.claude/worktrees/cl08`, branch
     `CL08-migrate-defaults`, brief `.claude/briefs/cl08-migrate-defaults.md`.
   - Each saves its report as `.claude/briefs/<id>-report.md` in its own worktree. If a report is lost: inspect the worktree, commit
