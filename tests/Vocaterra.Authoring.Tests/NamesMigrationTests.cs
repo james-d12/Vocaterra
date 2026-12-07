@@ -243,6 +243,8 @@ public class NamesMigrationTests : IDisposable
 
     private static List<string> Texts(JsonObject pool) => pool["variants"]!.AsArray().Select(static v => v!["text"]!.GetValue<string>()).ToList();
 
+    private const string LessonTenPools = "ayer.ayer_";
+
     [Fact]
     public void EveryOldPoolIsInTheCommittedBundleUnderItsNewNameWithTheSameLinesInTheSameOrder()
     {
@@ -258,7 +260,9 @@ public class NamesMigrationTests : IDisposable
         }
 
         var expected = old.Keys.Select(rewriter.Id).ToHashSet(StringComparer.Ordinal);
-        Assert.Equal(expected.Order(StringComparer.Ordinal), now.Keys.Order(StringComparer.Ordinal)); // nothing else came in
+        // Nothing else came in but lesson 10 (Z12, merged in CLm4): its nine pools, written in the old names and migrated since.
+        Assert.Equal(expected.Order(StringComparer.Ordinal), now.Keys.Where(static k => !k.StartsWith(LessonTenPools, StringComparison.Ordinal)).Order(StringComparer.Ordinal));
+        Assert.Equal(9, now.Keys.Count(static k => k.StartsWith(LessonTenPools, StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -275,7 +279,8 @@ public class NamesMigrationTests : IDisposable
             Assert.Contains(gloss, glosses); // the majority's of the merged lines
         }
 
-        Assert.Equal(givenTo.Count, now.Count(static p => p.Key.StartsWith("line.", StringComparison.Ordinal)));
+        // Lesson 10's nine lines (CLm4) and five prompts' glosses came in after the fixture was taken.
+        Assert.Equal(givenTo.Count + 14, now.Count(static p => p.Key.StartsWith("line.", StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -284,9 +289,10 @@ public class NamesMigrationTests : IDisposable
         var rewriter = new NameRewriter(FixtureMap());
         var old = File.ReadAllLines(FixturePath("recordings.txt")).Select(static l => l.Split(' ')).Select(p => (Sha: p[0], Speaker: rewriter.Npc(p[1]))).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
         var index = JsonNode.Parse(File.ReadAllText(Path.Combine(GameBundleLocator.Directory, "..", GameContentPaths.SpeechIndexFileName)))!["files"]!.AsObject();
-        var now = index.Select(static p => (Sha: p.Value!["sha256"]!.GetValue<string>(), Speaker: p.Value!["speaker"]!.GetValue<string>())).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
+        var now = index.Where(static p => !p.Key.Contains(LessonTenPools, StringComparison.Ordinal)).Select(static p => (Sha: p.Value!["sha256"]!.GetValue<string>(), Speaker: p.Value!["speaker"]!.GetValue<string>())).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
 
         Assert.Equal(old, now);
+        Assert.Equal(28, index.Count(static p => p.Key.Contains(LessonTenPools, StringComparison.Ordinal))); // lesson 10: nine lines and five prompts, two speeds each
         Assert.DoesNotContain(index, static p => p.Key.Contains("villager", StringComparison.Ordinal));
     }
 
