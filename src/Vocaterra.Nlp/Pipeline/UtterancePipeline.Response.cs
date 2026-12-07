@@ -56,10 +56,15 @@ public sealed partial class UtterancePipeline
         NormalizedText normalized,
         AnalysisResult analysis,
         MatchResult match,
+        AnswerSet answerSet,
+        IReadOnlyList<AccentNote>? notes,
         ConversationContext context)
     {
         var content = _services.Content;
-        var (request, recast) = BuildFeedback(decision.Feedback, verdict, normalized, analysis, match, content.AnswerSets, content.Lexicon, content.Language);
+        var analysisForRecast = notes is { Count: > 0 } && notes.Count != (analysis.Notes?.Count ?? 0)
+            ? analysis with { Notes = notes }
+            : analysis;
+        var (request, recast) = BuildFeedback(decision.Feedback, verdict, normalized, analysisForRecast, match, answerSet, content.Lexicon, content.Language);
         if (prompt.AgentId is null && IsAcceptedAnswer(verdict) && content.Dialogue.TryGetPool(AnswerAcceptedPool, out _))
         {
             return PlanWithFallback(verdict, request, recast, AnswerAcceptedPool, content.Dialogue, context);
@@ -123,6 +128,7 @@ public sealed partial class UtterancePipeline
     {
         var lines = new List<ResponseLine>(plan.Lines);
         var replyIndex = lines.Count > 1 && lines[0].IsRecast ? 1 : 0;
+        var insertAt = replyIndex + 1;
         var rng = NewRng(context);
         var dialogue = _services.Content.Dialogue;
         var engine = _services.Content.TemplateEngine;
@@ -150,7 +156,8 @@ public sealed partial class UtterancePipeline
             }
             else
             {
-                lines.Insert(replyIndex + i, line);
+                lines.Insert(insertAt, line);
+                insertAt++;
             }
         }
 
@@ -163,7 +170,7 @@ public sealed partial class UtterancePipeline
         NormalizedText normalized,
         AnalysisResult analysis,
         MatchResult match,
-        IReadOnlyDictionary<string, AnswerSet> answerSets,
+        AnswerSet answerSet,
         Vocaterra.Nlp.Language.Lexicon.Lexicon lexicon,
         ILanguagePack language)
     {
@@ -177,7 +184,7 @@ public sealed partial class UtterancePipeline
         var needsExpected = item.Type is FeedbackType.ExplicitCorrection or FeedbackType.ModelPronunciation or FeedbackType.SlowRepeat;
         if (expected.Length == 0 && needsExpected && match.AnswerId is { } answerId)
         {
-            expected = CanonicalOf(answerSets, answerId);
+            expected = CanonicalOf(answerSet, answerId);
         }
 
         if (expected.Length == 0 && needsExpected)
@@ -190,16 +197,13 @@ public sealed partial class UtterancePipeline
         return (new FeedbackRequest(item.Tag, expected, item.Actual, KindOf(item.Type)), recast);
     }
 
-    private static string CanonicalOf(IReadOnlyDictionary<string, AnswerSet> answerSets, string answerId)
+    private static string CanonicalOf(AnswerSet answerSet, string answerId)
     {
-        foreach (var set in answerSets.Values)
+        foreach (var answer in answerSet.Answers)
         {
-            foreach (var answer in set.Answers)
+            if (string.Equals(answer.AnswerId, answerId, StringComparison.Ordinal))
             {
-                if (string.Equals(answer.AnswerId, answerId, StringComparison.Ordinal))
-                {
-                    return answer.Canonical;
-                }
+                return answer.Canonical;
             }
         }
 

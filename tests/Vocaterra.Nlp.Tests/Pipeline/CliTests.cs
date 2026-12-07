@@ -44,6 +44,22 @@ public class CliTests
     }
 
     [Fact]
+    public void EvalWithTracePrintsFinalPassRulesWithoutChangingTheVerdict()
+    {
+        var (plainCode, plainOutput, _) = Run(Eval());
+        var (tracedCode, tracedOutput, error) = Run(Eval("--trace"));
+
+        Assert.Equal(CliProgram.ExitOk, plainCode);
+        Assert.Equal(CliProgram.ExitOk, tracedCode);
+        Assert.Equal(string.Empty, error);
+        var plainLines = plainOutput.TrimEnd('\n').Split('\n');
+        var tracedLines = tracedOutput.TrimEnd('\n').Split('\n');
+        Assert.Equal(plainLines[0], tracedLines[0]);
+        Assert.Contains(tracedLines, static line => line.StartsWith("trace: search-evaluations=", StringComparison.Ordinal));
+        Assert.Contains(tracedLines, static line => line.StartsWith("trace-rule: C.subject-verb ", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void EvalStartsTheAgentInItsInitialStateAndAnswersTheExchangeWithoutAnAgentStateOption()
     {
         var (code, output, _) = Run(Eval());

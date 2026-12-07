@@ -10,7 +10,7 @@ namespace Vocaterra.Nlp.Content;
 /// <summary>Check 1: every intent example resolves to its own intent, and by which rung.</summary>
 internal static class LintCoverage
 {
-    private static readonly NormalizationOptions KeepArticles = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions KeepArticles = NormalizationOptions.Analysis;
 
     public static void Run(LintContext context)
     {

@@ -361,4 +361,28 @@ public class OpenFallbackTests
         Assert.Equal(2, recognizer.Requests.Count);
         Assert.Throws<InvalidOperationException>(() => new ScriptedWordRecognizer(Constrained("a"), (AsrResult?)null).Recognize(clip, RecognitionRequest.Open()));
     }
+
+    [Fact]
+    public void AnAnswerOnlyPromptSkipsTheOpenPassOnceTheFirstReadingIsTaken()
+    {
+        // A fuzzy answer match on an answer-only prompt (no allowed intents) is already taken and has no intent to differ from, so the open decode must not run.
+        var recognizer = new ScriptedWordRecognizer(Constrained("piedr"), Open("una piedra"));
+        var services = TestSupport.Services("piedr", RecognitionMode.Constrained);
+        services = services.WithRecognizers(recognizer, services.PhonemeRecognizer);
+
+        var analysis = new UtterancePipeline(services, On).Analyze(TestSupport.Clip(), TestSupport.QuizPrompt);
+
+        Assert.True(analysis.Verdict.Communicated);
+        Assert.Equal(1, recognizer.CallCount);
+        Assert.Null(analysis.OtherPass);
+    }
+
+    [Fact]
+    public void ANaNOpenPassThresholdIsRejectedAtPipelineConstruction()
+    {
+        var services = TestSupport.Services("hola");
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => new UtterancePipeline(services, On with { OpenPassWordFloor = double.NaN }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new UtterancePipeline(services, On with { OpenPassMinCoverage = double.NaN }));
+    }
 }

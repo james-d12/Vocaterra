@@ -12,7 +12,10 @@ using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Decision.ConversationAgents;
 using Vocaterra.Nlp.Decision.Learning;
 using Vocaterra.Nlp.Es;
+using Vocaterra.Nlp.Language.Analysis;
+using Vocaterra.Nlp.Language.Normalization;
 using Vocaterra.Nlp.Language.Packs;
+using Vocaterra.Nlp.Language.SlotGrammar;
 using Vocaterra.Nlp.Pipeline;
 using Vocaterra.Nlp.Pronunciation;
 
@@ -42,7 +45,7 @@ public static class Program
 
         Usage:
           eval --prompt <id> --content <dir> (--transcript "<text>" | --wav <file> --models <dir>)
-               [--wav <file>] [--models <dir>] [--replay-out <file>]
+               [--wav <file>] [--models <dir>] [--replay-out <file>] [--trace]
                [--seed <n>] [--now <unixSeconds>] [--agent-state <id>] [--counter <n>] [--repeat <tag>=<n>]...
                [--host-slot <name>=<value>]... [--host-skill <id>]... [--host-phrase <text>]...
               Evaluates one utterance. Without --models the word recognizer is scripted from --transcript, so no model is needed.
@@ -88,7 +91,7 @@ public static class Program
                     output.WriteLine(Usage);
                     return ExitOk;
                 case "eval":
-                    return Eval(CommandLine.Parse(args, 1, valueOptions: EvalOptions), output, error);
+                    return Eval(CommandLine.Parse(args, 1, valueOptions: EvalOptions, flagOptions: EvalFlags), output, error);
                 case "replay":
                     return ReplayCommand(CommandLine.Parse(args, 1, valueOptions: ["--content"]), output, error);
                 default:
@@ -115,6 +118,8 @@ public static class Program
     [
         "--wav", "--transcript", "--prompt", "--content", "--models", "--replay-out", "--seed", "--now", "--agent-state", "--counter", "--repeat", "--host-slot", "--host-skill", "--host-phrase",
     ];
+
+    private static readonly string[] EvalFlags = ["--trace"];
 
     private static int Eval(CommandLine line, TextWriter output, TextWriter error)
     {
@@ -178,6 +183,10 @@ public static class Program
         var pipeline = new UtterancePipeline(new PipelineServices(words, phonemes, null, null, bundle));
         var trace = pipeline.Trace(clip, prompt, context, hostPhrases);
         Print(trace.Result, bundle.Language.Orthography, output);
+        if (line.HasFlag("--trace"))
+        {
+            PrintAnalysisTrace(trace.Asr.Transcript, prompt, bundle, output);
+        }
 
         if (line.Value("--replay-out") is { } replayPath)
         {
@@ -261,6 +270,57 @@ public static class Program
         }
 
         output.WriteLine($"decision: rating {result.Decision.Rating}, learner skills {result.Decision.Learner.Skills.Count}, feedback items {result.Decision.Feedback.Items.Count}");
+    }
+
+    private static void PrintAnalysisTrace(string transcript, PromptSpec prompt, ContentBundle bundle, TextWriter output)
+    {
+        var cleaned = transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal);
+        var normalized = bundle.Language.Normalizer.Normalize(cleaned, NormalizationOptions.Analysis);
+        var analyzer = new LinguisticAnalyzer(bundle.Lexicon, bundle.LanguageMorphology, bundle.Language, bundle.AnalysisRules);
+        var grammars = GrammarsFor(bundle.Intents, prompt);
+        var analysisTrace = new AnalysisTrace();
+        _ = analyzer.Analyze(normalized, grammars, NameFallbacks.For(prompt), analysisTrace);
+        output.WriteLine($"trace: search-evaluations={analysisTrace.SearchEvaluations}, rules={analysisTrace.Events.Count}");
+        foreach (var item in analysisTrace.Events)
+        {
+            output.WriteLine($"trace-rule: {item.RuleId} @{item.TokenIndex} {item.Detail}");
+        }
+    }
+
+    private static List<SlotGrammar> GrammarsFor(Language.Intent.IntentCatalog catalog, PromptSpec prompt)
+    {
+        var grammars = new List<SlotGrammar>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        if (prompt.SlotGrammarIds.Count > 0)
+        {
+            var wanted = new HashSet<string>(prompt.SlotGrammarIds, StringComparer.Ordinal);
+            foreach (var grammar in catalog.Grammars)
+            {
+                if (wanted.Contains(grammar.Id) && seen.Add(grammar.Id))
+                {
+                    grammars.Add(grammar);
+                }
+            }
+        }
+
+        var allowed = new HashSet<string>(prompt.AllowedIntentIds, StringComparer.Ordinal);
+        foreach (var intent in catalog.Intents)
+        {
+            if (!allowed.Contains(intent.Id.Value))
+            {
+                continue;
+            }
+
+            foreach (var grammar in intent.Grammars)
+            {
+                if (seen.Add(grammar.Id))
+                {
+                    grammars.Add(grammar);
+                }
+            }
+        }
+
+        return grammars;
     }
 
     private static AsrResult ScriptedResult(string transcript, RecognitionMode mode)

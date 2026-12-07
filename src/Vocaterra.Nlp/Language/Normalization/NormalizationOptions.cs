@@ -24,4 +24,7 @@ public sealed record NormalizationOptions(
 {
     /// <summary>The default options.</summary>
     public static NormalizationOptions Default { get; } = new();
+
+    /// <summary>The shared options used for analysis, grading and linting: keep indefinite articles and capture clause breaks.</summary>
+    public static NormalizationOptions Analysis { get; } = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
 }

@@ -105,7 +105,10 @@ public static class SlotGrammarMatcher
     internal static SlotGrammarMatch? Match(TokenFacts facts, SlotGrammar grammar) => facts.Matched(grammar);
 
     /// <summary>The search for the best parse alone, without the check of <see cref="TokenFacts.CanMatch"/> first (a test compares the two).</summary>
-    internal static SlotGrammarMatch? SearchOnly(TokenFacts facts, SlotGrammar grammar)
+    internal static SlotGrammarMatch? SearchOnly(TokenFacts facts, SlotGrammar grammar) => SearchWithSteps(facts, grammar, out _, out _);
+
+    /// <summary>The search for the best parse together with deterministic backtracking step count and truncation flag (T9).</summary>
+    internal static SlotGrammarMatch? SearchWithSteps(TokenFacts facts, SlotGrammar grammar, out int steps, out bool truncated)
     {
         var tokens = facts.Tokens;
         var defaults = facts.Language.GrammarDefaults;
@@ -125,6 +128,8 @@ public static class SlotGrammarMatcher
 
         var frame = Frame.Prepend(nodes, null);
         search.Step(frame, 0, null, 0);
+        steps = search.Steps;
+        truncated = search.Truncated;
         return search.Best is { } best ? new SlotGrammarMatch(grammar, best.Slots, best.Score) { Bindings = search.Bindings } : null;
     }
 
@@ -168,6 +173,10 @@ public static class SlotGrammarMatcher
         }
 
         public ParseResult? Best { get; private set; }
+
+        public int Steps => _steps;
+
+        public bool Truncated => _steps > MaxSteps;
 
         // The elements that matched each token position, over every complete parse that ties for the best score.
         public IReadOnlyList<TokenBinding> Bindings => [.. _alternatives.OrderBy(static pair => pair.Key).Select(static pair => new TokenBinding(pair.Key, pair.Value))];
