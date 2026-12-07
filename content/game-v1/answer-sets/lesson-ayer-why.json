@@ -1,14 +1,14 @@
 {
-  "answerSetId": "lesson-ayer-coins",
+  "answerSetId": "lesson-ayer-why",
   "answers": [
     {
       "answerId": "said",
-      "canonical": "ayer no tuve monedas",
+      "canonical": "ayer tuve que ir a la panadería",
       "aliases": [
-        "no tuve monedas",
-        "yo no tuve monedas",
-        "no tuve monedas ayer",
-        "ayer tuve monedas"
+        "tuve que ir a la panadería",
+        "yo tuve que ir a la panadería",
+        "tuve que ir a la panadería ayer",
+        "porque tuve que ir a la panadería"
       ],
       "dialects": [
         "es-MX",

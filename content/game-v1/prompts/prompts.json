@@ -1010,14 +1010,14 @@
     "text": "¿Qué comiste ayer?"
   },
   {
-    "promptId": "lesson-ayer-coins",
+    "promptId": "lesson-ayer-why",
     "mode": "Constrained",
     "difficulty": "Beginner",
-    "answerSetId": "lesson-ayer-coins",
-    "allowedIntentIds": ["state_have", "state_action", "deny", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "answerSetId": "lesson-ayer-why",
+    "allowedIntentIds": ["state_obligation", "state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
-    "text": "¿Tuviste monedas ayer?"
+    "text": "¿Y por qué fuiste a la panadería?"
   },
   {
     "promptId": "lesson-ayer-day",
@@ -1027,6 +1027,6 @@
     "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
-    "text": "Cuéntame: ¿qué hiciste ayer?"
+    "text": "Dime: ¿qué hiciste ayer?"
   }
 ]

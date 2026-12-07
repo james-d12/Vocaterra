@@ -271,7 +271,7 @@
       "phrase": "no-tengo-agua",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-have",
-      "intent": "state_have"
+      "intent": "state_obligation"
     },
     {
       "id": "say.necesito-agua",
@@ -296,7 +296,7 @@
       "phrase": "si-tengo-madera",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-have",
-      "intent": "state_have"
+      "intent": "state_obligation"
     },
     {
       "id": "hear.hay-agua",
@@ -542,7 +542,7 @@
       "phrase": "no-tengo-cuatro-monedas",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-coins",
-      "intent": "state_have"
+      "intent": "state_obligation"
     },
     {
       "id": "say.si-puedo-buscar-madera",
@@ -663,12 +663,12 @@
       "intent": "request_item"
     },
     {
-      "id": "hear.ayer-quise-pan",
+      "id": "hear.ayer-queria-pan",
       "kind": "comprehension",
-      "phrase": "ayer-quise-pan",
+      "phrase": "ayer-queria-pan",
       "lesson": "ayer",
       "line": "guide.lesson.villager.ayer_model.1",
-      "spanish": "Ayer fui a la tienda. Quise pan y no tuve monedas.",
+      "spanish": "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
       "options": [{}, {}, {}],
       "correct": 0
     },
@@ -689,12 +689,12 @@
       "intent": "state_action"
     },
     {
-      "id": "say.ayer-no-tuve-monedas",
+      "id": "say.ayer-tuve-que-ir",
       "kind": "production",
-      "phrase": "ayer-no-tuve-monedas",
+      "phrase": "ayer-tuve-que-ir",
       "lesson": "ayer",
-      "prompt": "lesson-ayer-coins",
-      "intent": "state_have"
+      "prompt": "lesson-ayer-why",
+      "intent": "state_obligation"
     },
     {
       "id": "hear.el-dia-de-ayer",

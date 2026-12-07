@@ -478,14 +478,7 @@
         {"text": "yo tienes madera y fruta, pero no tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
         {"text": "tienes agua", "errors": [], "prompt": "lesson-have"},
         {"text": "tú tienes agua", "errors": [], "prompt": "lesson-have"},
-        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"},
-        {"text": "ayer no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
-        {"text": "no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
-        {"text": "yo no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
-        {"text": "no tuve monedas ayer", "errors": [], "prompt": "lesson-ayer-coins"},
-        {"text": "no, no tuve monedas", "errors": [], "prompt": "lesson-ayer-coins"},
-        {"text": "ayer no tengo monedas", "errors": ["conj.tense"], "prompt": "lesson-ayer-coins"},
-        {"text": "yo no tuviste monedas", "errors": ["conj.person"], "prompt": "lesson-ayer-coins"}
+        {"text": "tú tengo agua", "errors": ["conj.person"], "prompt": "lesson-have"}
       ]
     },
     {
@@ -1339,6 +1332,13 @@
         {"text": "tengo que ir al río hoy", "errors": [], "prompt": "lesson-must-go"},
         {"text": "yo tiene que ir al río", "errors": ["conj.person"], "prompt": "lesson-must-go"},
         {"text": "yo tienes que ir al río", "errors": ["conj.person"], "prompt": "lesson-must-go"},
+        {"text": "ayer tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "yo tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "tuve que ir a la panadería ayer", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "porque tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "ayer tengo que ir a la panadería", "errors": ["conj.tense"], "prompt": "lesson-ayer-why"},
+        {"text": "yo tuviste que ir a la panadería", "errors": ["conj.person"], "prompt": "lesson-ayer-why"},
         "tengo que ir a la panadería",
         "mañana tengo que ir a la herrería",
         "tengo que comprar pan",

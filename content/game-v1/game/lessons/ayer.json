@@ -84,13 +84,6 @@
       "tense": "pret"
     },
     {
-      "id": "y3-need",
-      "type": "listen",
-      "line": "guide.lesson.villager.ayer_need.1",
-      "correct": 0,
-      "holdEnglish": true
-    },
-    {
       "id": "y3-ate",
       "type": "answer",
       "phrase": "ayer-comi-una-manzana",
@@ -100,11 +93,11 @@
       "tense": "pret"
     },
     {
-      "id": "y4-coins",
+      "id": "y4-why",
       "type": "answer",
-      "phrase": "ayer-no-tuve-monedas",
-      "prompt": "lesson-ayer-coins",
-      "line": "guide.lesson.villager.ayer_coins.1",
+      "phrase": "ayer-tuve-que-ir",
+      "prompt": "lesson-ayer-why",
+      "line": "guide.lesson.villager.ayer_why.1",
       "build": true,
       "person": "1sg",
       "tense": "pret"

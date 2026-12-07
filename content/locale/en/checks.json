@@ -205,12 +205,12 @@
     "check.say.me-gusta-la-manzana.situation": "A farmer asks if you like his apple. You do. Say so.",
     "check.say.la-manzana-es-grande.situation": "A farmer asks what his apple is like. It is big. Say so.",
     "check.say.quiero-una-manzana-roja-por-favor.situation": "A farmer has red apples. Ask for one, politely.",
-    "check.hear.ayer-quise-pan.question": "A villager tells you about his day. What does he say?",
-    "check.hear.ayer-quise-pan.option.1": "Yesterday he went to the shop; he wanted bread and had no coins.",
-    "check.hear.ayer-quise-pan.option.2": "Today he is going to the shop; he wants bread and has coins.",
-    "check.hear.ayer-quise-pan.option.3": "Yesterday he bought bread and had many coins.",
+    "check.hear.ayer-queria-pan.question": "A villager tells you about his day. What does he say?",
+    "check.hear.ayer-queria-pan.option.1": "Yesterday he went to the shop; he wanted bread, but had no coins.",
+    "check.hear.ayer-queria-pan.option.2": "Today he is going to the shop; he wants bread and has coins.",
+    "check.hear.ayer-queria-pan.option.3": "Yesterday he bought bread and had many coins.",
     "check.say.ayer-compre-pan.situation": "A friend asks what you bought yesterday. You bought bread. Say it.",
     "check.say.ayer-fui-a-la-panaderia.situation": "A friend asks where you went yesterday. You went to the bakery. Say it.",
-    "check.say.ayer-no-tuve-monedas.situation": "A friend asks if you had coins yesterday. You had none. Say it."
+    "check.say.ayer-tuve-que-ir.situation": "A friend asks why you went to the bakery yesterday. You had to go. Say it."
   }
 }
