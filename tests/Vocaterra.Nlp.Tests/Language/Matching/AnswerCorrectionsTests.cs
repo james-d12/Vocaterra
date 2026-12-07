@@ -89,6 +89,26 @@ public class AnswerCorrectionsTests
     }
 
     [Fact]
+    public void ASingleWordTypoOnAnAliasTakesThatAliasRatherThanTheCanonical()
+    {
+        var result = Correct("brebajez", new MatchResult("potion", MatchType.Fuzzy, 1, false, 0.8), [Unknown(0, 8, "brebajez")]);
+
+        Assert.Equal("brebaje", Assert.Single(result.Errors).Expected);
+    }
+
+    [Fact]
+    public void PhoneticAlignmentPicksThePhoneticallyNearestPhrase()
+    {
+        // "yabe" has phonetic distance 0 to "llave" (ll/y, b/v) and spelling distance 3; "sabe" has spelling distance 1 and phonetic distance 1.
+        var set = new AnswerSet("phonetic", [new Answer("key", "sabe", ["llave"], [])]);
+        var match = new MatchResult("key", MatchType.Fuzzy, 0, true, 1.0);
+
+        var result = AnswerCorrections.WithCanonicalWords(Analysis([Unknown(0, 4, "yabe")]), Norm("yabe"), match, set, SpanishLanguagePack.Instance, Options);
+
+        Assert.Equal("llave", Assert.Single(result.Errors).Expected);
+    }
+
+    [Fact]
     public void TheAnswerIsCorrectedByTheWordOfItsNearestPhrase()
     {
         // The alias "una espada" is the phrase nearest the line; its word at the place of ezpada is espada.

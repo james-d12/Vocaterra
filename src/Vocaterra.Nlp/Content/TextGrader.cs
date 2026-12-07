@@ -24,7 +24,7 @@ public sealed class TextGrader
     /// <summary>The model hash a scripted transcript carries, as in the command-line tool's <c>--transcript</c> mode.</summary>
     public const string ScriptedModelHash = "scripted-transcript";
 
-    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
+    private static readonly NormalizationOptions Normalization = NormalizationOptions.Analysis;
 
     private readonly ContentBundle _bundle;
     private readonly Func<NormalizedText, PromptSpec, AnalysisResult> _analyze;

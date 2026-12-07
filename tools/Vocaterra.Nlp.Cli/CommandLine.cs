@@ -16,6 +16,7 @@ public sealed class UsageException : Exception
 internal sealed class CommandLine
 {
     private readonly Dictionary<string, List<string>> _options = new(StringComparer.Ordinal);
+    private readonly HashSet<string> _flags = new(StringComparer.Ordinal);
 
     private CommandLine(List<string> positionals)
     {
@@ -24,7 +25,7 @@ internal sealed class CommandLine
 
     public IReadOnlyList<string> Positionals { get; }
 
-    public static CommandLine Parse(string[] args, int start, IReadOnlyList<string> valueOptions)
+    public static CommandLine Parse(string[] args, int start, IReadOnlyList<string> valueOptions, IReadOnlyList<string>? flagOptions = null)
     {
         var positionals = new List<string>();
         var line = new CommandLine(positionals);
@@ -34,6 +35,12 @@ internal sealed class CommandLine
             if (!arg.StartsWith("--", StringComparison.Ordinal))
             {
                 positionals.Add(arg);
+                continue;
+            }
+
+            if (flagOptions is not null && flagOptions.Contains(arg, StringComparer.Ordinal))
+            {
+                line._flags.Add(arg);
                 continue;
             }
 
@@ -58,6 +65,8 @@ internal sealed class CommandLine
 
         return line;
     }
+
+    public bool HasFlag(string name) => _flags.Contains(name);
 
     public string? Value(string name)
     {

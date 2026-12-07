@@ -15,7 +15,7 @@ namespace Vocaterra.Nlp.Content.Tests;
 [Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public class LintEvaluationTests
 {
-    private static readonly NormalizationOptions KeepArticles = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions KeepArticles = NormalizationOptions.Analysis;
 
     [Fact]
     public void ATextIsAnalyzedWithTheGrammarThatWinsInEachPromptWhateverOrderThePromptsComeIn()
