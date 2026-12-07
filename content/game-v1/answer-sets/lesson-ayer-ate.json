@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-ayer-ate",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "ayer comí una manzana",
+      "aliases": ["comí una manzana", "yo comí una manzana", "comí una manzana ayer", "ayer comí fruta"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

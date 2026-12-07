@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 1978 of the 1978 files have no mark (guide 662, baker 236, mayor 224, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2016 of the 2016 files have no mark (guide 672, mayor 252, baker 236, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -121,6 +121,24 @@ whose text changed or whose file was recorded again differently is listed again 
 | ayer-y-manana.went.1 | speech/shopkeeper/ayer-y-manana.went.1.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | ayer-y-manana.you.1 | speech/shopkeeper/ayer-y-manana.you.1.slow.wav | shopkeeper | 0.8 | Ayer fuiste al río. |  |
 | ayer-y-manana.you.1 | speech/shopkeeper/ayer-y-manana.you.1.wav | shopkeeper | 1.0 | Ayer fuiste al río. |  |
+| ayer.ayer_ate.1 | speech/mayor/ayer.ayer_ate.1.slow.wav | mayor | 0.8 | ¿Y qué comiste ayer? |  |
+| ayer.ayer_ate.1 | speech/mayor/ayer.ayer_ate.1.wav | mayor | 1.0 | ¿Y qué comiste ayer? |  |
+| ayer.ayer_bought.1 | speech/mayor/ayer.ayer_bought.1.slow.wav | mayor | 0.8 | ¿Y tú? ¿Qué compraste ayer? |  |
+| ayer.ayer_bought.1 | speech/mayor/ayer.ayer_bought.1.wav | mayor | 1.0 | ¿Y tú? ¿Qué compraste ayer? |  |
+| ayer.ayer_day.1 | speech/mayor/ayer.ayer_day.1.slow.wav | mayor | 0.8 | Dime, ¿qué hiciste ayer? |  |
+| ayer.ayer_day.1 | speech/mayor/ayer.ayer_day.1.wav | mayor | 1.0 | Dime, ¿qué hiciste ayer? |  |
+| ayer.ayer_have.1 | speech/mayor/ayer.ayer_have.1.slow.wav | mayor | 0.8 | ¿Qué tienes? |  |
+| ayer.ayer_have.1 | speech/mayor/ayer.ayer_have.1.wav | mayor | 1.0 | ¿Qué tienes? |  |
+| ayer.ayer_how.1 | speech/mayor/ayer.ayer_how.1.slow.wav | mayor | 0.8 | ¡Hola! ¿Qué tal? |  |
+| ayer.ayer_how.1 | speech/mayor/ayer.ayer_how.1.wav | mayor | 1.0 | ¡Hola! ¿Qué tal? |  |
+| ayer.ayer_model.1 | speech/mayor/ayer.ayer_model.1.slow.wav | mayor | 0.8 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
+| ayer.ayer_model.1 | speech/mayor/ayer.ayer_model.1.wav | mayor | 1.0 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
+| ayer.ayer_thirst.1 | speech/mayor/ayer.ayer_thirst.1.slow.wav | mayor | 0.8 | ¿Qué quieres beber? |  |
+| ayer.ayer_thirst.1 | speech/mayor/ayer.ayer_thirst.1.wav | mayor | 1.0 | ¿Qué quieres beber? |  |
+| ayer.ayer_where.1 | speech/mayor/ayer.ayer_where.1.slow.wav | mayor | 0.8 | ¿Adónde fuiste ayer? |  |
+| ayer.ayer_where.1 | speech/mayor/ayer.ayer_where.1.wav | mayor | 1.0 | ¿Adónde fuiste ayer? |  |
+| ayer.ayer_why.1 | speech/mayor/ayer.ayer_why.1.slow.wav | mayor | 0.8 | ¿Y qué tuviste que hacer ayer? |  |
+| ayer.ayer_why.1 | speech/mayor/ayer.ayer_why.1.wav | mayor | 1.0 | ¿Y qué tuviste que hacer ayer? |  |
 | baker.again.1 | speech/baker/baker.again.1.slow.wav | baker | 0.8 | Claro. Otra vez. |  |
 | baker.again.1 | speech/baker/baker.again.1.wav | baker | 1.0 | Claro. Otra vez. |  |
 | baker.buy.1 | speech/baker/baker.buy.1.slow.wav | baker | 0.8 | ¡Gracias! Aquí tienes tus monedas. |  |
@@ -1127,8 +1145,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayer-bebi-agua | speech/guide/phrase.ayer-bebi-agua.wav | guide | 1.0 | Ayer bebí agua. |  |
 | phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.slow.wav | guide | 0.8 | Ayer comí fruta. |  |
 | phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.wav | guide | 1.0 | Ayer comí fruta. |  |
+| phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.slow.wav | guide | 0.8 | Ayer comí una manzana. |  |
+| phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.wav | guide | 1.0 | Ayer comí una manzana. |  |
+| phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.slow.wav | guide | 0.8 | Ayer compré pan. |  |
+| phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.wav | guide | 1.0 | Ayer compré pan. |  |
+| phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.slow.wav | guide | 0.8 | Ayer fui a la panadería. |  |
+| phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.wav | guide | 1.0 | Ayer fui a la panadería. |  |
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.slow.wav | guide | 0.8 | Ayer fui al río. |  |
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.wav | guide | 1.0 | Ayer fui al río. |  |
+| phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.slow.wav | guide | 0.8 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.wav | guide | 1.0 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.slow.wav | guide | 0.8 | Ayer tuve que ir a la panadería. |  |
+| phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.wav | guide | 1.0 | Ayer tuve que ir a la panadería. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.slow.wav | guide | 0.8 | Ayuda. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
@@ -1347,6 +1375,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.ayer-y-manana.tomorrow | speech/shopkeeper/prompt.ayer-y-manana.tomorrow.wav | shopkeeper | 1.0 | ¿Qué vas a hacer mañana? |  |
 | prompt.ayer-y-manana.went | speech/shopkeeper/prompt.ayer-y-manana.went.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
 | prompt.ayer-y-manana.went | speech/shopkeeper/prompt.ayer-y-manana.went.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
+| prompt.ayer.ayer_ate | speech/mayor/prompt.ayer.ayer_ate.slow.wav | mayor | 0.8 | ¿Qué comiste ayer? |  |
+| prompt.ayer.ayer_ate | speech/mayor/prompt.ayer.ayer_ate.wav | mayor | 1.0 | ¿Qué comiste ayer? |  |
+| prompt.ayer.ayer_bought | speech/mayor/prompt.ayer.ayer_bought.slow.wav | mayor | 0.8 | ¿Qué compraste ayer? |  |
+| prompt.ayer.ayer_bought | speech/mayor/prompt.ayer.ayer_bought.wav | mayor | 1.0 | ¿Qué compraste ayer? |  |
+| prompt.ayer.ayer_day | speech/mayor/prompt.ayer.ayer_day.slow.wav | mayor | 0.8 | Dime, ¿qué hiciste ayer? |  |
+| prompt.ayer.ayer_day | speech/mayor/prompt.ayer.ayer_day.wav | mayor | 1.0 | Dime, ¿qué hiciste ayer? |  |
+| prompt.ayer.ayer_went | speech/mayor/prompt.ayer.ayer_went.slow.wav | mayor | 0.8 | ¿Adónde fuiste ayer? |  |
+| prompt.ayer.ayer_went | speech/mayor/prompt.ayer.ayer_went.wav | mayor | 1.0 | ¿Adónde fuiste ayer? |  |
+| prompt.ayer.ayer_why | speech/mayor/prompt.ayer.ayer_why.slow.wav | mayor | 0.8 | ¿Y qué tuviste que hacer ayer? |  |
+| prompt.ayer.ayer_why | speech/mayor/prompt.ayer.ayer_why.wav | mayor | 1.0 | ¿Y qué tuviste que hacer ayer? |  |
 | prompt.baker.lesson_bought | speech/baker/prompt.baker.lesson_bought.slow.wav | baker | 0.8 | ¿Qué compraste? |  |
 | prompt.baker.lesson_bought | speech/baker/prompt.baker.lesson_bought.wav | baker | 1.0 | ¿Qué compraste? |  |
 | prompt.baker.offer | speech/baker/prompt.baker.offer.slow.wav | baker | 0.8 | ¿Quieres hacer pan? |  |

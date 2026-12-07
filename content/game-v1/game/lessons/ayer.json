@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "ayer",
+  "npc": "mayor",
+  "level": "a2",
+  "autoStart": false,
+  "after": "como-es",
+  "session": 8,
+  "verbs": [
+    {
+      "lemma": "comprar",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "ir",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "comer",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    },
+    {
+      "lemma": "tener",
+      "person": "1",
+      "number": "sg",
+      "tense": "pret"
+    }
+  ],
+  "speakers": {
+    "ayer.ayer_ate": "mayor",
+    "ayer.ayer_bought": "mayor",
+    "ayer.ayer_day": "mayor",
+    "ayer.ayer_have": "mayor",
+    "ayer.ayer_how": "mayor",
+    "ayer.ayer_model": "mayor",
+    "ayer.ayer_thirst": "mayor",
+    "ayer.ayer_where": "mayor",
+    "ayer.ayer_why": "mayor"
+  },
+  "steps": [
+    {
+      "id": "y1-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "first-words.wellbeing",
+      "line": "ayer.ayer_how.1",
+      "build": true
+    },
+    {
+      "id": "y1-review",
+      "type": "review",
+      "candidates": [
+        {
+          "phrase": "necesito-pan",
+          "line": "gente-del-pueblo.need.1"
+        },
+        {
+          "phrase": "tengo-madera",
+          "line": "ayer.ayer_have.1"
+        },
+        {
+          "phrase": "quiero-agua-por-favor",
+          "line": "ayer.ayer_thirst.1"
+        }
+      ]
+    },
+    {
+      "id": "y2-model",
+      "type": "model",
+      "line": "ayer.ayer_model.1"
+    },
+    {
+      "id": "y2-bought",
+      "type": "answer",
+      "phrase": "ayer-compre-pan",
+      "prompt": "ayer.ayer_bought",
+      "line": "ayer.ayer_bought.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y2-where",
+      "type": "answer",
+      "phrase": "ayer-fui-a-la-panaderia",
+      "prompt": "ayer.ayer_went",
+      "line": "ayer.ayer_where.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y3-ate",
+      "type": "answer",
+      "phrase": "ayer-comi-una-manzana",
+      "prompt": "ayer.ayer_ate",
+      "line": "ayer.ayer_ate.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y4-why",
+      "type": "answer",
+      "phrase": "ayer-tuve-que-ir",
+      "prompt": "ayer.ayer_why",
+      "line": "ayer.ayer_why.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y4-day",
+      "type": "answer",
+      "phrase": "ayer-fui-y-compre-pan",
+      "prompt": "ayer.ayer_day",
+      "line": "ayer.ayer_day.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y5-review",
+      "type": "review",
+      "candidates": [
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "gente-del-pueblo.today.1"
+        },
+        {
+          "phrase": "tengo-que-comprar-pan",
+          "line": "personas.must.1"
+        }
+      ]
+    },
+    {
+      "id": "y5-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "mayor.bye.2",
+      "build": true
+    },
+    {
+      "id": "y5-recap",
+      "type": "recap"
+    }
+  ]
+}

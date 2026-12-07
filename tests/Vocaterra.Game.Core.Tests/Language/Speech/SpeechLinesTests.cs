@@ -108,11 +108,11 @@ public sealed class SpeechLinesTests
     {
         // CL09 (D-game-41): a pool is named <owner>.<name>. The owner is an NPC (its pools are its own), a lesson (the speaker is in the lesson's speakers table) or a shared module
         // (small_talk.*, which the guide's voice speaks for the base line); no pool changes voice by the rename (the Authoring tests hold the recordings' bytes and the speech index's count).
-        // The pools are 406 since the 89 identical small-talk pools of the old 482 became 13 shared ones.
+        // The pools are 415 since the 89 identical small-talk pools of the old 491 (482 and Z12's nine for lesson 10) became 13 shared ones.
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(406, pools.Count);
+        Assert.Equal(415, pools.Count);
         foreach (var pool in pools)
         {
             var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
@@ -122,7 +122,7 @@ public sealed class SpeechLinesTests
             Assert.Equal((pool, expected), (pool, speaker));
         }
 
-        Assert.Equal([("baker", 65), ("farmer", 45), ("fisher", 36), ("guide", 105), ("innkeeper", 21), ("mayor", 56), ("shopkeeper", 48), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal([("baker", 65), ("farmer", 45), ("fisher", 36), ("guide", 105), ("innkeeper", 21), ("mayor", 65), ("shopkeeper", 48), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]

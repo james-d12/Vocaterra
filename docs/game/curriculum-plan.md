@@ -366,6 +366,8 @@ moneda.», «Voy a buscar agua» (gives `water-for-plants` inside the lesson, `l
 (León's «¡Gracias! Toma tres manzanas.» is the delivery's own reply), a review, the recap. Metrics: 9 said (64%), 5 new items, reuse 80%, 4 build steps; «me gusta» counts as
 one chunk (the owner, D-game-38). The past («fui al río») left lesson 9 for lesson 10 on. Z11b removed the step `c5-thanks`, which said the thanks a second time.
 
+**Lesson 10 as built (Z12, 2026-12-07).** `ayer` (the villager, a2, `after: como-es`, session 8, 11 steps): «¿Qué tal?» / «Bien, gracias», a review, the villager's model «Ayer fui a la tienda. Quería pan, pero no tenía monedas.» (heard imperfects; one short English note on the past), «Ayer compré pan», «Ayer fui a la panadería», «Ayer comí una manzana», «Ayer tuve que ir a la panadería» (build; the owner's natural-Spanish decision, D-game-38, 2026-12-07, in place of «Ayer no tuve monedas»; `necesité` dropped), «Ayer fui a la panadería y compré pan» (build), a review, «Adiós», the recap. Every past answer checks `person` 1sg and `tense: pret`. Metrics: 7 said (64%), 5 new items (ayer, compré, comí, fui, tuve). True for a learner after lessons 4 to 9 (the bread in 6, the bakery in 5 and 6, lesson 9's apples, the errand of 6 and lesson 8's «tengo que»). `ayer-y-manana` moved after `ayer` (session 8, its two preterite forms now `ayer`'s) until Z14 deletes it.
+
 ## 7. Progress
 
 | Date | What |

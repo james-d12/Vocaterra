@@ -694,6 +694,41 @@
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
       "text": "¿Quieres el terreno?"
+    },
+    {
+      "promptId": "ayer.ayer_bought",
+      "answerSetId": "lesson-ayer-bought",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "¿Qué compraste ayer?"
+    },
+    {
+      "promptId": "ayer.ayer_went",
+      "answerSetId": "lesson-ayer-went",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "¿Adónde fuiste ayer?"
+    },
+    {
+      "promptId": "ayer.ayer_ate",
+      "answerSetId": "lesson-ayer-ate",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "¿Qué comiste ayer?"
+    },
+    {
+      "promptId": "ayer.ayer_why",
+      "answerSetId": "lesson-ayer-why",
+      "allowedIntentIds": ["state_obligation", "state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "¿Y qué tuviste que hacer ayer?"
+    },
+    {
+      "promptId": "ayer.ayer_day",
+      "answerSetId": "lesson-ayer-day",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "Dime, ¿qué hiciste ayer?"
     }
   ]
 }

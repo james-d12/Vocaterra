@@ -379,7 +379,7 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(
             [
-                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer-y-manana", "ayer-en-el-pueblo", "manana-en-el-pueblo",
+                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-y-manana", "ayer-en-el-pueblo", "manana-en-el-pueblo",
                 "el-mercado", "en-la-panaderia",
             ],
             book.Lessons.Select(static l => l.Id));
@@ -389,7 +389,8 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal("numeros-y-pan", after["gente-del-pueblo"]);
         Assert.Equal("gente-del-pueblo", after["personas"]);
         Assert.Equal("personas", after["como-es"]);
-        Assert.Equal("como-es", after["ayer-y-manana"]); // the old lesson waits in the slot of the new «ayer» until Z12 folds it and Z14 deletes it
+        Assert.Equal("ayer", after["ayer-y-manana"]); // Z12: the old lesson waits after the new «ayer» until Z13 rebuilds it and Z14 deletes it
+        Assert.Equal("como-es", after["ayer"]);
         Assert.Equal("ayer-y-manana", after["ayer-en-el-pueblo"]);
         Assert.Equal("ayer-y-manana", after["en-la-panaderia"]);
     }
@@ -415,7 +416,7 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo"], required.Take(5));
         Assert.Contains("personas", required);
         Assert.Contains("ayer-y-manana", required); // until Z14 deletes it
-        Assert.Equal(14, required.Count); // all fourteen, the optional bakery class too until Z14 takes it out
+        Assert.Equal(15, required.Count); // all fifteen (Ayer, lesson 10, since Z12), the optional bakery class too until Z14 takes it out
     }
 
     [Fact]

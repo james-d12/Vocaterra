@@ -711,6 +711,51 @@
         { "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
       ]
     },
+    "ayer.ayer_how": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "ayer.ayer_model": {
+      "variants": [
+        { "text": "Ayer fui a la tienda. Quería pan, pero no tenía monedas." }
+      ]
+    },
+    "ayer.ayer_bought": {
+      "variants": [
+        { "text": "¿Y tú? ¿Qué compraste ayer?" }
+      ]
+    },
+    "ayer.ayer_where": {
+      "variants": [
+        { "text": "¿Adónde fuiste ayer?" }
+      ]
+    },
+    "ayer.ayer_ate": {
+      "variants": [
+        { "text": "¿Y qué comiste ayer?" }
+      ]
+    },
+    "ayer.ayer_why": {
+      "variants": [
+        { "text": "¿Y qué tuviste que hacer ayer?" }
+      ]
+    },
+    "ayer.ayer_day": {
+      "variants": [
+        { "text": "Dime, ¿qué hiciste ayer?" }
+      ]
+    },
+    "ayer.ayer_thirst": {
+      "variants": [
+        { "text": "¿Qué quieres beber?" }
+      ]
+    },
+    "ayer.ayer_have": {
+      "variants": [
+        { "text": "¿Qué tienes?" }
+      ]
+    },
     "en-la-tienda.how": {
       "variants": [
         { "text": "¡Hola! ¿Qué tal?" }

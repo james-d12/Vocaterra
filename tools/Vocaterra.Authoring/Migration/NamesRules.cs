@@ -30,6 +30,12 @@ public sealed record NamesMap(
 {
     /// <summary>Whether nothing changes.</summary>
     public bool IsEmpty => Pools.Count == 0 && Prompts.Count == 0 && Npcs.Count == 0;
+
+    /// <summary>
+    /// Old ids of pools and prompts that are no longer in the bundle, with their new ids (the exceptions table's entries for names an earlier run already renamed): content
+    /// that comes in later under old names (CLm4: a merge of lesson 10, written before the naming pass) names them, and they are rewritten like the others. Nothing is renamed or counted for them.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> Aliases { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 }
 
 /// <summary>A problem the rules cannot settle: the names to give the exceptions table.</summary>
@@ -78,6 +84,15 @@ public static class NamesRules
             if (table.Npcs.TryGetValue(id, out var renamed) && !string.Equals(renamed, id, StringComparison.Ordinal))
             {
                 npcs[id] = renamed;
+            }
+        }
+
+        // An NPC already renamed whose old id still stands in content that came in later (a lesson written before the rename, CLm4) is renamed there too.
+        foreach (var (old, renamed) in table.Npcs)
+        {
+            if (!facts.NpcIds.Contains(old) && facts.NpcIds.Contains(renamed) && !string.Equals(old, renamed, StringComparison.Ordinal))
+            {
+                npcs[old] = renamed;
             }
         }
 
@@ -221,6 +236,17 @@ public static class NamesRules
             throw new NamesException(problems);
         }
 
+        var aliases = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (old, given) in table.Pools.Where(p => !existing.Contains(p.Key) && !pools.ContainsKey(p.Key)))
+        {
+            aliases[old] = given;
+        }
+
+        foreach (var (old, given) in table.Prompts.Where(p => !facts.Prompts.ContainsKey(p.Key) && !prompts.ContainsKey(p.Key)))
+        {
+            aliases[old] = given;
+        }
+
         return new NamesMap(
             pools.Where(static p => p.Key != p.Value).ToDictionary(static p => p.Key, static p => p.Value, StringComparer.Ordinal),
             prompts.Where(static p => p.Key != p.Value).ToDictionary(static p => p.Key, static p => p.Value, StringComparer.Ordinal),
@@ -231,7 +257,10 @@ public static class NamesRules
             speakerHome,
             origin,
             facts.NpcIds.Select(NpcNew).ToList(),
-            overridden);
+            overridden)
+        {
+            Aliases = aliases,
+        };
     }
 
     private static void PlaceLessonPools(
@@ -378,7 +407,8 @@ public sealed class NamesFacts
     /// <summary>Reads the facts from a bundle folder.</summary>
     /// <param name="bundle">The bundle folder (<c>content/game-v1</c>).</param>
     /// <exception cref="InvalidDataException">A file the rules need is missing or is not what it should be.</exception>
-    public static NamesFacts Read(string bundle)
+    /// <param name="retiredNpcs">Old NPC id to new NPC id (the table's <c>npcs</c>): content that comes in after the rename (CLm4, a merge of lesson 10 written when the mayor was still <c>villager</c>) names pools <c>guide.lesson.villager.&lt;name&gt;</c>; the old id then stands for the new NPC as a pool prefix.</param>
+    public static NamesFacts Read(string bundle, IReadOnlyDictionary<string, string>? retiredNpcs = null)
     {
         var npcIds = StringList(Tree(bundle, "game/npcs.json")?["npcs"], "game/npcs.json: npcs");
         var prefixOf = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -386,6 +416,14 @@ public sealed class NamesFacts
         {
             var npc = Tree(bundle, "game/npcs/" + id + ".json") as JsonObject ?? throw new InvalidDataException($"game/npcs/{id}.json is missing.");
             prefixOf[npc["poolPrefix"]?.GetValue<string>() ?? id] = id;
+        }
+
+        foreach (var (old, renamed) in retiredNpcs ?? new Dictionary<string, string>())
+        {
+            if (!npcIds.Contains(old) && npcIds.Contains(renamed) && !prefixOf.ContainsKey(old))
+            {
+                prefixOf[old] = renamed;
+            }
         }
 
         var lessons = new List<LessonFacts>();

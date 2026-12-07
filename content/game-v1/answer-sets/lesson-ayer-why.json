@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-ayer-why",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "ayer tuve que ir a la panadería",
+      "aliases": ["tuve que ir a la panadería", "yo tuve que ir a la panadería", "tuve que ir a la panadería ayer"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

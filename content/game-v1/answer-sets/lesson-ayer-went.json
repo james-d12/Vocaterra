@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-ayer-went",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "ayer fui a la panadería",
+      "aliases": ["fui a la panadería", "yo fui a la panadería", "fui a la panadería ayer", "ayer fui al río"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

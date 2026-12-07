@@ -663,6 +663,40 @@
       "intent": "request_item"
     },
     {
+      "id": "hear.ayer-queria-pan",
+      "kind": "comprehension",
+      "phrase": "ayer-queria-pan",
+      "lesson": "ayer",
+      "line": "ayer.ayer_model.1",
+      "spanish": "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
+      "options": [{}, {}, {}],
+      "correct": 0
+    },
+    {
+      "id": "say.ayer-compre-pan",
+      "kind": "production",
+      "phrase": "ayer-compre-pan",
+      "lesson": "ayer",
+      "prompt": "ayer.ayer_bought",
+      "intent": "state_action"
+    },
+    {
+      "id": "say.ayer-fui-a-la-panaderia",
+      "kind": "production",
+      "phrase": "ayer-fui-a-la-panaderia",
+      "lesson": "ayer",
+      "prompt": "ayer.ayer_went",
+      "intent": "state_action"
+    },
+    {
+      "id": "say.ayer-tuve-que-ir",
+      "kind": "production",
+      "phrase": "ayer-tuve-que-ir",
+      "lesson": "ayer",
+      "prompt": "ayer.ayer_why",
+      "intent": "state_obligation"
+    },
+    {
       "id": "hear.el-dia-de-ayer",
       "kind": "comprehension",
       "phrase": "el-dia-de-ayer",

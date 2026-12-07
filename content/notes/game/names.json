@@ -7,8 +7,16 @@
     "guide.lesson.fisher.offer": "fisher.class_offer",
     "guide.lesson.guide.offer": "guide.class_offer",
     "guide.lesson.shop.offer": "shopkeeper.class_offer",
-    "guide.lesson.villager.offer": "mayor.class_offer"
+    "guide.lesson.villager.offer": "mayor.class_offer",
+    "guide.lesson.villager.need": "gente-del-pueblo.need",
+    "guide.lesson.villager.today": "gente-del-pueblo.today",
+    "guide.lesson.villager.must": "personas.must",
+    "villager_bye": "mayor.bye"
   },
   "shared": {},
-  "prompts": {}
+  "prompts": {
+    "villager-open": "mayor.open",
+    "lesson-wellbeing": "first-words.wellbeing",
+    "lesson-bye": "first-words.bye"
+  }
 }

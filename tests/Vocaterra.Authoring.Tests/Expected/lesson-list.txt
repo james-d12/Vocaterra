@@ -7,7 +7,8 @@ numeros-y-pan  a1  baker  session 4  16 steps  Números y pan: numbers and bread
 gente-del-pueblo  a1  mayor  session 5  17 steps  Gente del pueblo: the people of the village
 personas  a1  mayor  session 6  13 steps  Personas: you and I, we
 como-es  a2  farmer  session 7  14 steps  ¿Cómo es?: what you like and what things are like
-ayer-y-manana  a1  mayor  session 7  21 steps  Ayer y mañana: yesterday and tomorrow
+ayer  a2  mayor  session 8  11 steps  Ayer: what you did yesterday
+ayer-y-manana  a1  mayor  session 8  21 steps  Ayer y mañana: yesterday and tomorrow
 ayer-en-el-pueblo  a2  mayor  session 8  18 steps  Ayer en el pueblo: yesterday in the village
 manana-en-el-pueblo  a2  baker  session 9  14 steps  Mañana en el pueblo: tomorrow in the village
 el-mercado  a2  baker  session 10  22 steps  El mercado: the market

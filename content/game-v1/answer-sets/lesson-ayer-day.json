@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-ayer-day",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "ayer fui a la panadería y compré pan",
+      "aliases": ["fui a la panadería y compré pan", "yo fui a la panadería y compré pan", "ayer compré pan y fui a la panadería"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}
