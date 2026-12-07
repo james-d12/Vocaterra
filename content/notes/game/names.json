@@ -14,5 +14,9 @@
     "villager_bye": "mayor.bye"
   },
   "shared": {},
-  "prompts": { "villager-open": "mayor.open" }
+  "prompts": {
+    "villager-open": "mayor.open",
+    "lesson-wellbeing": "first-words.wellbeing",
+    "lesson-bye": "first-words.bye"
+  }
 }

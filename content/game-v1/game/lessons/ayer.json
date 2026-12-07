@@ -49,7 +49,7 @@
       "id": "y1-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "line": "ayer.ayer_how.1",
       "build": true
     },
@@ -141,7 +141,7 @@
       "id": "y5-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
+      "prompt": "first-words.bye",
       "line": "mayor.bye.2",
       "build": true
     },
