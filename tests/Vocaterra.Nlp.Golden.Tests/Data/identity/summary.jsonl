@@ -162,8 +162,8 @@
 {"id":"m29c-0011","source":"m29c","text":"no mucho gracias","analysisTags":["gender.agree","noun.number"],"verdictTags":["gender.agree","noun.number"],"communicated":true,"recast":"no muchas gracias"}
 {"id":"m29c-0012","source":"m29c","text":"muchas gracia","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":false,"recast":"muchas gracias"}
 {"id":"m29c-0013","source":"m29c","text":"buenos día","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":true,"recast":"buenos días"}
-{"id":"m29c-0014","source":"m29c","text":"buenas noche","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":false,"recast":"buenas noches"}
-{"id":"m29c-0015","source":"m29c","text":"buenas tarde","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":false,"recast":"buenas tardes"}
+{"id":"m29c-0014","source":"m29c","text":"buenas noche","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":true,"recast":"buenas noches"}
+{"id":"m29c-0015","source":"m29c","text":"buenas tarde","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":true,"recast":"buenas tardes"}
 {"id":"m29c-0016","source":"m29c","text":"buenos noches","analysisTags":["gender.agree"],"verdictTags":["gender.agree"],"communicated":true,"recast":"buenas noches"}
 {"id":"m29c-0017","source":"m29c","text":"buena noches","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":false,"recast":"buenas noches"}
 {"id":"m29c-0018","source":"m29c","text":"buenas días","analysisTags":["gender.agree"],"verdictTags":["gender.agree"],"communicated":true,"recast":"buenos días"}
@@ -1169,7 +1169,7 @@
 {"id":"g2p-golden-0774","source":"g2p-golden","text":"las llaves","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"las llaves"}
 {"id":"g2p-golden-0775","source":"g2p-golden","text":"tus llaves","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"tus llaves"}
 {"id":"g2p-golden-0776","source":"g2p-golden","text":"mis zapatos","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"mis zapatos"}
-{"id":"g2p-golden-0777","source":"g2p-golden","text":"buenas ideas","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"buenas ideas"}
+{"id":"g2p-golden-0777","source":"g2p-golden","text":"buenas ideas","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas ideas"}
 {"id":"g2p-golden-0778","source":"g2p-golden","text":"otra vez","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"otra vez"}
 {"id":"g2p-golden-0779","source":"g2p-golden","text":"de verdad","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"de verdad"}
 {"id":"g2p-golden-0780","source":"g2p-golden","text":"el viernes","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"el viernes"}
@@ -1188,7 +1188,7 @@
 {"id":"g2p-golden-0793","source":"g2p-golden","text":"ellos son de México","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"ellos son de méxico"}
 {"id":"g2p-golden-0794","source":"g2p-golden","text":"soy de España","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"soy de españa"}
 {"id":"g2p-golden-0795","source":"g2p-golden","text":"somos de Colombia","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"somos de colombia"}
-{"id":"g2p-golden-0796","source":"g2p-golden","text":"Buenas tardes, señor.","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"buenas tardes señor"}
+{"id":"g2p-golden-0796","source":"g2p-golden","text":"Buenas tardes, señor.","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes señor"}
 {"id":"g2p-golden-0797","source":"g2p-golden","text":"¡Hola! ¿Qué tal?","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola qué tal"}
 {"id":"g2p-golden-0798","source":"g2p-golden","text":"¿Cuántos años tienes?","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"cuántos años tienes"}
 {"id":"g2p-golden-0799","source":"g2p-golden","text":"tengo veinte años","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"tengo veinte años"}
