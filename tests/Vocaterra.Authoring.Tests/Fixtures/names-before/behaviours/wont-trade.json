@@ -1,8 +1,0 @@
-{
-  "moduleId": "wont-trade",
-  "transitions": [
-    { "onHostEvent": "{npc}.wont_sell", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_wont_sell", "variantPoolId": "{npc}_wont_sell" }] },
-    { "onHostEvent": "{npc}.cant_sell", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_cant_sell", "variantPoolId": "{npc}_cant_sell" }] },
-    { "onHostEvent": "{npc}.wont_buy", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_wont_buy", "variantPoolId": "{npc}_wont_buy" }] }
-  ]
-}

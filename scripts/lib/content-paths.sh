@@ -11,9 +11,6 @@
 # The merge gate's own pair (repository-relative, so it never follows the variable): CONTENT_LAYOUT_REL, CONTENT_GATE_BUNDLE_ARG (the bundle folder, or
 # the content root when content/layout.json exists) and CONTENT_GATE_LAYOUT_ARGS ((--layout content/layout.json) or ()).
 #
-# The merge gate's own pair (repository-relative, so it never follows the variable): CONTENT_LAYOUT_REL, CONTENT_GATE_BUNDLE_ARG (the bundle folder, or
-# the content root when content/layout.json exists) and CONTENT_GATE_LAYOUT_ARGS ((--layout content/layout.json) or ()).
-#
 # The content the scripts work on honours VOCATERRA_CONTENT_DIR, as the game's search does (CL11, GameContentPaths.Open): it names the content root
 # (a folder with layout.json, or one that holds game-v1) or, as before, the bundle folder (a folder with a manifest.json and no layout.json).
 #   CONTENT_ROOT_DIR     the content root: the folder with layout.json, else the parent of the bundle folder

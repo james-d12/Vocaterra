@@ -572,8 +572,8 @@ The schemas, `GameData` and the validator are the contract any tool builds on.
 #### The authoring CLI (C10): the specification, for later
 
 *Replaced on 2026-12-02 (D-game-41).*
-- **Where it went:** CL05 (the library, `check` and `refs`) and CL17 (`new`, `rename`, `fmt`, `coverage`) of
-  [the content-layers plan](content-layers-plan.md) take this specification over, for the content in layers.
+- **Where it went:** CL05 built a read-only version and CL23 removed it again before its pull request; see the last paragraph of D-game-41
+  (`decisions.md`) and [the content-layers plan](content-layers-plan.md). No authoring CLI exists.
 - **What changed:** the CLI now writes the core's files as well.
 - **Kept:** the specification below, as written.
 

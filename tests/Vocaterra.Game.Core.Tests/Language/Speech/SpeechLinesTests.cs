@@ -107,7 +107,7 @@ public sealed class SpeechLinesTests
     public void EveryPoolOfTheShippedBundleHasTheSpeakerItsNameOrItsLessonsTableSays()
     {
         // CL09 (D-game-41): a pool is named <owner>.<name>. The owner is an NPC (its pools are its own), a lesson (the speaker is in the lesson's speakers table) or a shared module
-        // (small_talk.*, which the guide's voice speaks for the base line); no pool changes voice by the rename (the Authoring tests hold the recordings' bytes and the speech index's count).
+        // (small_talk.*, which the guide's voice speaks for the base line); no pool changes voice by the rename.
         // The pools are 415 since the 89 identical small-talk pools of the old 491 (482 and Z12's nine for lesson 10) became 13 shared ones.
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();

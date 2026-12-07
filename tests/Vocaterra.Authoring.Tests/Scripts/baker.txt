@@ -1,7 +1,0 @@
-# a greeting, a purchase, a host event, an unknown host event, the state
-hola
-quiero dos panes
-/event baker.delivered
-/event baker.nothing
-sí
-/state

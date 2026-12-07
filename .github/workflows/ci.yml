@@ -216,12 +216,11 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      - name: Build & Test Game, WorldPreview and Authoring
+      - name: Build & Test Game and WorldPreview
         run: |
           for p in \
             tests/Vocaterra.Game.Tests/Vocaterra.Game.Tests.csproj \
-            tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj \
-            tests/Vocaterra.Authoring.Tests/Vocaterra.Authoring.Tests.csproj; do
+            tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj; do
             dotnet build "$p" -c Release -warnaserror
             dotnet test "$p" -c Release --no-build --filter "Category!=Benchmark" \
               --logger trx --results-directory TestResults
