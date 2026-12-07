@@ -4132,31 +4132,6 @@
 {"id":"intents:thank.ex1","text":"muchas gracias","kind":"learner","errors":[]}
 {"id":"intents:thank.ex2","text":"mucho gracias","kind":"learner","errors":["gender.agree","noun.number"]}
 {"id":"intents:thank.ex3","text":"gracias, amigo","kind":"learner","errors":[]}
-{"id":"PHRASES.md:ayer-compre-pan.text","text":"Ayer compré pan.","kind":"learner"}
-{"id":"PHRASES.md:ayer-compre-pan.variant1","text":"compré pan","kind":"learner"}
-{"id":"PHRASES.md:ayer-compre-pan.variant2","text":"yo compré pan","kind":"learner"}
-{"id":"PHRASES.md:ayer-compre-pan.variant3","text":"compré pan ayer","kind":"learner"}
-{"id":"PHRASES.md:ayer-compre-pan.variant4","text":"sí, compré pan","kind":"learner"}
-{"id":"PHRASES.md:ayer-compre-pan.error","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.text","text":"Ayer fui a la panadería.","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant1","text":"fui a la panadería","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant2","text":"yo fui a la panadería","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant3","text":"fui a la panadería ayer","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant4","text":"ayer fui al río","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-a-la-panaderia.error","text":"ayer voy a la panadería","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:ayer-comi-una-manzana.text","text":"Ayer comí una manzana.","kind":"learner"}
-{"id":"PHRASES.md:ayer-comi-una-manzana.variant1","text":"comí una manzana","kind":"learner"}
-{"id":"PHRASES.md:ayer-comi-una-manzana.variant2","text":"yo comí una manzana","kind":"learner"}
-{"id":"PHRASES.md:ayer-comi-una-manzana.variant3","text":"comí una manzana ayer","kind":"learner"}
-{"id":"PHRASES.md:ayer-comi-una-manzana.variant4","text":"ayer comí fruta","kind":"learner"}
-{"id":"PHRASES.md:ayer-comi-una-manzana.error","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:ayer-tuve-que-ir.text","text":"Ayer tuve que ir a la panadería.","kind":"learner"}
-{"id":"PHRASES.md:ayer-tuve-que-ir.variant1","text":"tuve que ir a la panadería","kind":"learner"}
-{"id":"PHRASES.md:ayer-tuve-que-ir.variant2","text":"yo tuve que ir a la panadería","kind":"learner"}
-{"id":"PHRASES.md:ayer-tuve-que-ir.error","text":"ayer tengo que ir a la panadería","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:ayer-fui-y-compre-pan.text","text":"Ayer fui a la panadería y compré pan.","kind":"learner"}
-{"id":"PHRASES.md:ayer-fui-y-compre-pan.error","text":"ayer fui a la panadería y compro pan","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:ayer-queria-pan.text","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
 {"id":"PHRASES.md:que-necesitas.text","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"PHRASES.md:pedir-agua.text","text":"Quiero agua, por favor.","kind":"learner"}
 {"id":"PHRASES.md:pedir-agua.variant1","text":"agua, por favor","kind":"learner"}
@@ -4330,6 +4305,31 @@
 {"id":"PHRASES.md:ayer-bebi-agua.variant4","text":"yo bebí agua","kind":"learner"}
 {"id":"PHRASES.md:ayer-bebi-agua.variant5","text":"bebí agua ayer","kind":"learner"}
 {"id":"PHRASES.md:ayer-bebi-agua.error","text":"ayer bebo agua","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-compre-pan.text","text":"Ayer compré pan.","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant1","text":"compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant2","text":"yo compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant3","text":"compré pan ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant4","text":"sí, compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.error","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.text","text":"Ayer fui a la panadería.","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant1","text":"fui a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant2","text":"yo fui a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant3","text":"fui a la panadería ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant4","text":"ayer fui al río","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.error","text":"ayer voy a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-comi-una-manzana.text","text":"Ayer comí una manzana.","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant1","text":"comí una manzana","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant2","text":"yo comí una manzana","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant3","text":"comí una manzana ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant4","text":"ayer comí fruta","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.error","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-tuve-que-ir.text","text":"Ayer tuve que ir a la panadería.","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.variant1","text":"tuve que ir a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.variant2","text":"yo tuve que ir a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.error","text":"ayer tengo que ir a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.text","text":"Ayer fui a la panadería y compré pan.","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.error","text":"ayer fui a la panadería y compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-queria-pan.text","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
 {"id":"PHRASES.md:que-vas-a-hacer.text","text":"¿Qué vas a hacer mañana?","kind":"npc"}
 {"id":"PHRASES.md:voy-a-ir-al-rio.text","text":"Mañana voy a ir al río.","kind":"learner"}
 {"id":"PHRASES.md:voy-a-ir-al-rio.variant1","text":"voy a ir al río","kind":"learner"}
