@@ -337,6 +337,24 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     [Theory]
+    [InlineData("hola, quiero vender madera")]
+    [InlineData("buenos días, luz, quiero vender madera")]
+    public void AGreetingBeforeTheSaleIsCreditedAsTheSale(string said)
+    {
+        // M113: the greeting (and the baker's name) before the request leave the request's reading, so the step is the sale and the baker takes the wood.
+        var session = AtStep("k3-sell");
+        var earlier = session.Events.Count;
+
+        var turn = session.Say(said);
+
+        Assert.Equal("offer_item", turn.Intent);
+        Assert.True(turn.Communicated, said);
+        Assert.NotEqual("k3-sell", session.Lessons.Current?.Id);
+        Assert.NotNull(Done(session, "k3-sell")); // the step is done, not a retry
+        Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemTaken, Npc: "baker", Detail: "madera, request" });
+    }
+
+    [Theory]
     [InlineData("k1-loaves", "tienes quince pan", "noun.number", "panes")]
     [InlineData("k4-cheap", "la manzana es barato", "gender.agree", "barata")] // M62: a predicate adjective agrees with its subject
     [InlineData("k5-dear", "el abrigo es cara", "gender.agree", "caro")]

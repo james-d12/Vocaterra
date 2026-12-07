@@ -26,6 +26,7 @@ public sealed class ExpectedValueStepTests
     [InlineData("k5-dear", "es barato", "expensive", "wrong word: without caro")]
     [InlineData("k5-dear", "sí, es barato", "expensive", "wrong word: without caro")]
     [InlineData("k3-sell", "quiero vender pan", "madera", "wrong value: said pan, expected item=madera")]
+    [InlineData("k3-sell", "hola, quiero vender pan", "madera", "wrong value: said pan, expected item=madera")]
     public void TheRightIntentWithTheOtherValueIsAMissWithTheStepsValueRetry(string stepId, string said, string hint, string reason)
     {
         var session = MarketLessonTests.AtStep(stepId);
@@ -57,6 +58,7 @@ public sealed class ExpectedValueStepTests
     [InlineData("k5-dear", "sí, es caro")]
     [InlineData("k5-dear", "el abrigo es caro")]
     [InlineData("k3-sell", "quiero vender madera")]
+    [InlineData("k3-sell", "hola, quiero vender madera")]
     public void TheRightValueStillPassesWithAndWithoutSi(string stepId, string said)
     {
         var session = MarketLessonTests.AtStep(stepId);
@@ -65,6 +67,18 @@ public sealed class ExpectedValueStepTests
 
         Assert.NotEqual(stepId, session.Lessons.Current?.Id);
         Assert.DoesNotContain(session.Events.OfType<LessonEvent>(), static e => e.Kind == LessonEventKind.Retry);
+    }
+
+    [Theory]
+    [InlineData("no es caro")]
+    [InlineData("no, no es caro")]
+    public void ANegatedPriceAtTheDearStepIsNotCredited(string said)
+    {
+        var session = MarketLessonTests.AtStep("k5-dear");
+
+        _ = session.Say(said);
+
+        Assert.Equal("k5-dear", session.Lessons.Current!.Id); // M113 reads «no es caro» as describe with Negated: still a miss
     }
 
     [Fact]

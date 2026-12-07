@@ -105,7 +105,7 @@ Spanish output byte-identical (the identity guard `scripts/identity-check.sh f46
   the number words, the agreement and the accent policy from it.
 - *Grammar defaults*: `SlotGrammarMatcher.Match(tokens, grammar, language)` adds the implicit subject pronoun only when
   `GrammarDefaults.OptionalSubjectPronoun` is set, and matches the trailing polite phrase word by word from `TrailingPoliteWords`.
-  `AnalysisSlotFinder.FirstNoun` skips that phrase through the pack.
+  `AnalysisSlotFinder.FirstNoun` skips that phrase through the pack. M113 adds two optional parts the same way: `GrammarDefaults.LeadingGreetings` (the greetings a line may open with, and the name after one) and `SubjectConjunctions` (the words that join a compound subject, taking the place of the implicit pronoun); both init properties, empty by default, so a pack that sets neither matches as before.
 - *Content tools*: `TextGrader`, `ContentLinter` (its `LintContext`), `LintCoverage` (the subject pronouns, the polite phrase and the article and
   numeral homographs of `Lint`), `CefrChecker` (`Check(dialogue, lexicon, language, allowed, level, prompts)`), `LintConfusion`, the validator's
   template engine, and the ContentBuilder through them.
