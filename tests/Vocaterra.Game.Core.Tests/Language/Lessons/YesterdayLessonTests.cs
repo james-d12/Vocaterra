@@ -84,7 +84,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
 
         // Five new past forms (compró, hizo, fue, fuimos, comieron), each said in one step; the greeting and the goodbyes are older phrases.
-        Assert.Equal(["bien-gracias", "luz-hizo-pan", "mar-fue-al-rio", "fuimos-al-rio", "adios", "ellos-comieron-pan", "domingo-compro-madera"], lesson.TaughtPhrases);
+        Assert.Equal(["bien-gracias", "hizo-pan", "fue-a-la-panaderia", "fuimos-a-la-panaderia", "adios", "comieron-pan", "domingo-compro-madera"], lesson.TaughtPhrases);
         Assert.Equal(
             [["ayer-compre-pan", "ayer-fui-a-la-panaderia"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
@@ -121,9 +121,9 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
             ["a1-luz"] = "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
             ["a1-mar"] = "¿Y Mar? ¿Adónde fue?",
-            ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
+            ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
             ["a2-bye"] = "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!",
-            ["a3-ate"] = "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza?",
+            ["a3-ate"] = "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?",
             ["a3-bye"] = "¡Gracias! Mar está en el río. ¡Hasta luego!",
             ["a4-bought"] = "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?",
         };
@@ -242,7 +242,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         });
         Assert.Equal(["villager", "villager", "villager", "villager", "villager", "smith", "smith", "fisher", "fisher"], turns.Select(static d => d.Turn!.Npc));
 
-        foreach (var phrase in new[] { "luz-hizo-pan", "mar-fue-al-rio", "fuimos-al-rio", "ellos-comieron-pan", "domingo-compro-madera" })
+        foreach (var phrase in new[] { "hizo-pan", "fue-a-la-panaderia", "fuimos-a-la-panaderia", "comieron-pan", "domingo-compro-madera" })
         {
             Assert.True(session.PhraseProgress.RecordOf(phrase).CreditedUses >= 1, phrase);
         }

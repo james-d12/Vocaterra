@@ -28,7 +28,7 @@ public sealed class PhraseSheetTests
         "hay-pan",
         "como-te-llamas", "me-llamo-domingo", "que-haces", "es-el-herrero", "domingo-quiere-madera", "quiero-el-hacha-por-favor", "necesito-dos-bloques", "toma-el-hacha", "queremos-pan-y-agua", "tenemos-fruta", "necesitamos-monedas", "tengo-que-comprar-pan", "si-hay-pan",
         "mis-manzanas-son-rojas", "como-es-la-manzana", "me-gusta-la-manzana", "me-gusta-mucho", "la-manzana-es-grande", "quiero-una-manzana-roja-por-favor", "mis-plantas-necesitan-agua", "voy-a-buscar-agua", "toma-tres-manzanas",
-        "el-dia-de-ayer", "que-hizo-luz", "luz-hizo-pan", "adonde-fue-mar", "mar-fue-al-rio", "adonde-fueron", "fuimos-al-rio", "que-comieron", "ellos-comieron-pan", "que-compro-domingo", "domingo-compro-madera",
+        "el-dia-de-ayer", "que-hizo-luz", "hizo-pan", "adonde-fue-mar", "fue-a-la-panaderia", "adonde-fueron", "fuimos-a-la-panaderia", "que-comieron", "comieron-pan", "que-compro-domingo", "domingo-compro-madera",
         "que-haras-manana", "manana-comprare-pan", "tendre-pan", "luz-necesita-madera", "buscare-madera", "mar-pescara", "ire-al-rio", "el-dia-de-manana", "que-hara-luz", "luz-hara-pan",
         "tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas",
         "once-a-quince", "dieciseis-a-veinte", "cuantos-panes-tengo", "te-pago-una-moneda", "tengo-quince-manzanas", "quince-monedas", "es-caro-o-barato", "que-es-mas-barato", "te-compro-fruta", "que-venderas-manana", "que-compraste-en-el-mercado",

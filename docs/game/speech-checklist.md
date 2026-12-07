@@ -883,8 +883,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.went.1 | speech/shopkeeper/guide.lesson.shop.went.1.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | guide.lesson.shop.you.1 | speech/shopkeeper/guide.lesson.shop.you.1.slow.wav | shopkeeper | 0.8 | Ayer fuiste al río. |  |
 | guide.lesson.shop.you.1 | speech/shopkeeper/guide.lesson.shop.you.1.wav | shopkeeper | 1.0 | Ayer fuiste al río. |  |
-| guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.slow.wav | smith | 0.8 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza? |  |
-| guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.wav | smith | 1.0 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza? |  |
+| guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.slow.wav | smith | 0.8 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza? |  |
+| guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.wav | smith | 1.0 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza? |  |
 | guide.lesson.smith.bye.1 | speech/smith/guide.lesson.smith.bye.1.slow.wav | smith | 0.8 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
 | guide.lesson.smith.bye.1 | speech/smith/guide.lesson.smith.bye.1.wav | smith | 1.0 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
 | guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
@@ -931,8 +931,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.ayer_why.1 | speech/villager/guide.lesson.villager.ayer_why.1.wav | villager | 1.0 | ¿Y qué tuviste que hacer ayer? |  |
 | guide.lesson.villager.coins.1 | speech/villager/guide.lesson.villager.coins.1.slow.wav | villager | 0.8 | Pero el pan y el agua cuestan monedas. ¿Qué necesitamos? |  |
 | guide.lesson.villager.coins.1 | speech/villager/guide.lesson.villager.coins.1.wav | villager | 1.0 | Pero el pan y el agua cuestan monedas. ¿Qué necesitamos? |  |
-| guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.slow.wav | villager | 0.8 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado. |  |
-| guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.wav | villager | 1.0 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado. |  |
+| guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.slow.wav | villager | 0.8 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río. |  |
+| guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.wav | villager | 1.0 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río. |  |
 | guide.lesson.villager.eat.1 | speech/villager/guide.lesson.villager.eat.1.slow.wav | villager | 0.8 | Ellos van a comer pan. |  |
 | guide.lesson.villager.eat.1 | speech/villager/guide.lesson.villager.eat.1.wav | villager | 1.0 | Ellos van a comer pan. |  |
 | guide.lesson.villager.eat_we.1 | speech/villager/guide.lesson.villager.eat_we.1.slow.wav | villager | 0.8 | ¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos? |  |
@@ -945,8 +945,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.luna.1 | speech/villager/guide.lesson.villager.luna.1.wav | villager | 1.0 | ¿Qué quiere Luna? |  |
 | guide.lesson.villager.luz.1 | speech/villager/guide.lesson.villager.luz.1.slow.wav | villager | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana? |  |
 | guide.lesson.villager.luz.1 | speech/villager/guide.lesson.villager.luz.1.wav | villager | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana? |  |
-| guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.slow.wav | villager | 0.8 | ¿Y Mar? ¿Adónde fue? |  |
-| guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.wav | villager | 1.0 | ¿Y Mar? ¿Adónde fue? |  |
+| guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.slow.wav | villager | 0.8 | ¿Y Mar? ¿Adónde fue primero? |  |
+| guide.lesson.villager.mar.1 | speech/villager/guide.lesson.villager.mar.1.wav | villager | 1.0 | ¿Y Mar? ¿Adónde fue primero? |  |
 | guide.lesson.villager.must.1 | speech/villager/guide.lesson.villager.must.1.slow.wav | villager | 0.8 | Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer? |  |
 | guide.lesson.villager.must.1 | speech/villager/guide.lesson.villager.must.1.wav | villager | 1.0 | Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer? |  |
 | guide.lesson.villager.need.1 | speech/villager/guide.lesson.villager.need.1.slow.wav | villager | 0.8 | ¿Qué necesitas ahora? |  |
@@ -973,8 +973,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.wants.1 | speech/villager/guide.lesson.villager.wants.1.wav | villager | 1.0 | Domingo hace hachas. Necesita madera. |  |
 | guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.slow.wav | villager | 0.8 | ¿Qué quiere Domingo? |  |
 | guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.wav | villager | 1.0 | ¿Qué quiere Domingo? |  |
-| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar? |  |
-| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.wav | villager | 1.0 | Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar? |  |
+| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis? |  |
+| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.wav | villager | 1.0 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.slow.wav | villager | 0.8 | ¿Quién es Domingo? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.wav | villager | 1.0 | ¿Quién es Domingo? |  |
 | guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.slow.wav | villager | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
@@ -1317,6 +1317,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera para Luz. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
+| phrase.comieron-pan | speech/guide/phrase.comieron-pan.slow.wav | guide | 0.8 | Comieron pan. |  |
+| phrase.comieron-pan | speech/guide/phrase.comieron-pan.wav | guide | 1.0 | Comieron pan. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.slow.wav | guide | 0.8 | Compré tres manzanas. |  |
@@ -1337,8 +1339,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.donde-esta-la-herreria | speech/guide/phrase.donde-esta-la-herreria.wav | guide | 1.0 | ¿Dónde está la herrería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.slow.wav | guide | 0.8 | ¿Dónde está la panadería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.wav | guide | 1.0 | ¿Dónde está la panadería? |  |
-| phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.slow.wav | guide | 0.8 | Ellos comieron pan. |  |
-| phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.wav | guide | 1.0 | Ellos comieron pan. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.slow.wav | guide | 0.8 | Es agua. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.wav | guide | 1.0 | Es agua. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
@@ -1351,10 +1351,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.wav | guide | 1.0 | Es una fruta. |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.slow.wav | guide | 0.8 | ¿Está lejos? |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.wav | guide | 1.0 | ¿Está lejos? |  |
+| phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.slow.wav | guide | 0.8 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.wav | guide | 1.0 | Fue a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.wav | guide | 1.0 | Sí, fui a la panadería. |  |
-| phrase.fuimos-al-rio | speech/guide/phrase.fuimos-al-rio.slow.wav | guide | 0.8 | Fuimos al río. |  |
-| phrase.fuimos-al-rio | speech/guide/phrase.fuimos-al-rio.wav | guide | 1.0 | Fuimos al río. |  |
+| phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.slow.wav | guide | 0.8 | Fuimos a la panadería. |  |
+| phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.wav | guide | 1.0 | Fuimos a la panadería. |  |
 | phrase.gracias | speech/guide/phrase.gracias.slow.wav | guide | 0.8 | Gracias. |  |
 | phrase.gracias | speech/guide/phrase.gracias.wav | guide | 1.0 | Gracias. |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.slow.wav | guide | 0.8 | ¿Hay pan? |  |
@@ -1365,6 +1367,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hay-una-habitacion | speech/guide/phrase.hay-una-habitacion.wav | guide | 1.0 | ¿Hay una habitación? |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.slow.wav | guide | 0.8 | Hice pan. |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.wav | guide | 1.0 | Hice pan. |  |
+| phrase.hizo-pan | speech/guide/phrase.hizo-pan.slow.wav | guide | 0.8 | Hizo pan. |  |
+| phrase.hizo-pan | speech/guide/phrase.hizo-pan.wav | guide | 1.0 | Hizo pan. |  |
 | phrase.hola | speech/guide/phrase.hola.slow.wav | guide | 0.8 | Hola. |  |
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
 | phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.slow.wav | guide | 0.8 | Iré al río. |  |
@@ -1373,14 +1377,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.wav | guide | 1.0 | La manzana es grande. |  |
 | phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.slow.wav | guide | 0.8 | Luz hará pan. |  |
 | phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.wav | guide | 1.0 | Luz hará pan. |  |
-| phrase.luz-hizo-pan | speech/guide/phrase.luz-hizo-pan.slow.wav | guide | 0.8 | Luz hizo pan. |  |
-| phrase.luz-hizo-pan | speech/guide/phrase.luz-hizo-pan.wav | guide | 1.0 | Luz hizo pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.slow.wav | guide | 0.8 | Mañana compraré pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.wav | guide | 1.0 | Mañana compraré pan. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.slow.wav | guide | 0.8 | Mañana venderé fruta. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.wav | guide | 1.0 | Mañana venderé fruta. |  |
-| phrase.mar-fue-al-rio | speech/guide/phrase.mar-fue-al-rio.slow.wav | guide | 0.8 | Mar fue al río. |  |
-| phrase.mar-fue-al-rio | speech/guide/phrase.mar-fue-al-rio.wav | guide | 1.0 | Mar fue al río. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.slow.wav | guide | 0.8 | La manzana es más barata que el pan. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.wav | guide | 1.0 | La manzana es más barata que el pan. |  |
 | phrase.mas-despacio | speech/guide/phrase.mas-despacio.slow.wav | guide | 0.8 | Más despacio, por favor. |  |

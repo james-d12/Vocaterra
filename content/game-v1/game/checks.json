@@ -702,7 +702,7 @@
       "phrase": "el-dia-de-ayer",
       "lesson": "ayer-en-el-pueblo",
       "line": "guide.lesson.villager.day.1",
-      "spanish": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
+      "spanish": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
       "options": [
         {},
         {},
@@ -716,7 +716,7 @@
       "phrase": "adonde-fueron",
       "lesson": "ayer-en-el-pueblo",
       "line": "guide.lesson.villager.where_went.1",
-      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
+      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
       "options": [
         {},
         {},
@@ -725,33 +725,33 @@
       "correct": 0
     },
     {
-      "id": "say.luz-hizo-pan",
+      "id": "say.hizo-pan",
       "kind": "production",
-      "phrase": "luz-hizo-pan",
+      "phrase": "hizo-pan",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-luz-made",
       "intent": "state_action"
     },
     {
-      "id": "say.fuimos-al-rio",
+      "id": "say.fuimos-a-la-panaderia",
       "kind": "production",
-      "phrase": "fuimos-al-rio",
+      "phrase": "fuimos-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-we-went",
       "intent": "state_action"
     },
     {
-      "id": "say.ellos-comieron-pan",
+      "id": "say.comieron-pan",
       "kind": "production",
-      "phrase": "ellos-comieron-pan",
+      "phrase": "comieron-pan",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-they-ate",
       "intent": "state_action"
     },
     {
-      "id": "say.mar-fue-al-rio",
+      "id": "say.fue-a-la-panaderia",
       "kind": "production",
-      "phrase": "mar-fue-al-rio",
+      "phrase": "fue-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-mar-went",
       "intent": "state_action"

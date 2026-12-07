@@ -1457,6 +1457,12 @@
       "matches": []
     },
     {
+      "key": "1964e0a2a132b00cd52f40c9732510a632db9088679edbb4ff6dd7e57d14e1e4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hizo pan.",
+      "matches": []
+    },
+    {
       "key": "1995cfe7c0e5213484a7e1cd08f19e008bc725577cce0234ea5a2da27eec6783",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mucho gusto, Luna",
@@ -1537,12 +1543,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "1a72d13d20631d28aad2d114c7d46ba1f867abf184627e22a534b0d3fd9a6f55",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Fuimos al río.",
-      "matches": []
     },
     {
       "key": "1a7f042903b181dd9ec7d55b4a82186a2870a912d34581e08fcdc4cb72578089",
@@ -2101,12 +2101,6 @@
       "matches": []
     },
     {
-      "key": "2586fed6e3957cb2b7fac19781c74c6f414f0bafad913f26c5e309235a4bdcf7",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mar fue al río.",
-      "matches": []
-    },
-    {
       "key": "25b900da2109484e71db3c1ebd631d5ff2146c840225b807b9ede0b05de2733d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te vendo fruta",
@@ -2134,6 +2128,12 @@
       "key": "26488d6e6ecf108cd26857ebe1e1f02bc3a7295216582d073ffbd8c7651bcdba",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay una cama",
+      "matches": []
+    },
+    {
+      "key": "265b5eef38f84003e62eebfc75b179767319515cd7054b0d481841428a630729",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fuimos a la panadería",
       "matches": []
     },
     {
@@ -2189,6 +2189,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el campo por favor",
       "matches": []
+    },
+    {
+      "key": "27c32ebdd4c945e6ff07a1309ba11943047f9239f45674a3c113ee1097b60375",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros fue a la panadería",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Nosotros» y «fue».",
+          "offset": 9,
+          "length": 3,
+          "replacements": [
+            "fuimos"
+          ]
+        }
+      ]
     },
     {
       "key": "27d9b33890ad540d4447a230d01798cd4d19638e10e86cd1aaa96b14a69f2bec",
@@ -2684,6 +2701,12 @@
       "key": "2f5cd874947af7f8d970f8b08296b1f2cfe81e82a66c29b0073616a5666a3122",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Buscaré madera para Luz mañana",
+      "matches": []
+    },
+    {
+      "key": "2f68b5ff6b1478fbffbeef546cc70dd3c5fa58f14f2cdd6fba4658708a7266c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?",
       "matches": []
     },
     {
@@ -3253,6 +3276,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "3928c9f656fb24e3b75996d65bb41e5e989dbfb190d8f6bba71c5e1327855001",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fue a la panadería ayer",
+      "matches": []
     },
     {
       "key": "39444bd737af516503b4e79740eb9295b743e7c2154d3081a0a6064ce9b88483",
@@ -4003,23 +4032,6 @@
       "matches": []
     },
     {
-      "key": "467900bfed694e6a1e68996a6146118adc9e0ad6cb80a55f066d2c93b49f13b2",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue al río, pescó y luego vendió el pescado.",
-      "matches": [
-        {
-          "rule": "MIN_DIAS_SEMANA",
-          "issueType": "typographical",
-          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
-          "offset": 34,
-          "length": 7,
-          "replacements": [
-            "domingo"
-          ]
-        }
-      ]
-    },
-    {
       "key": "46a994dcaeefb2b13c2f4c8427cb8a0a699fc408170faf170075e266c86cf5ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy el pescador. Pesco en el río.",
@@ -4111,6 +4123,12 @@
       "key": "47f0ce873dc22b25628a447932de14a5db3b8def74958575882756f1c2748ee9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está por allí, mira.",
+      "matches": []
+    },
+    {
+      "key": "47ff552643945fb7d20490a33023d033e5b730a67d2b3dc40a076b1d79360fb9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
       "matches": []
     },
     {
@@ -4646,6 +4664,12 @@
       ]
     },
     {
+      "key": "4ff3865b1090b1bb1d76b8e2f676ca96a1ed9130c97f83d388b40bfc6d74099d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hizo pan ayer",
+      "matches": []
+    },
+    {
       "key": "4ffb55b49a2987c86ccbbcd99ab6dd98852b37e34482dc3b8589d28de59d3ad7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer tengo que ir a la panadería",
@@ -4892,6 +4916,12 @@
       "key": "53bedfb6033f0430f9b961849e47b2cc13fe6c2f3a0ec077318557c73df95490",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo me llamo Rosa. ¿Y tú?",
+      "matches": []
+    },
+    {
+      "key": "53c3361322b55eb8d0fbbfa5322472031c71f26d1dbbef3e61a61eba794580f5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Él fue a la panadería",
       "matches": []
     },
     {
@@ -5360,6 +5390,12 @@
       "key": "5b9cdbe2252e0b791f2673083b6c06d59726ab014d68685c5e6d436e15b198d2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, no tengo cuatro monedas",
+      "matches": []
+    },
+    {
+      "key": "5ba3760d57bb9aeef30907e5943e9e870290b496ebd3e160c32464636d1dc991",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, fuimos a la panadería",
       "matches": []
     },
     {
@@ -6261,6 +6297,23 @@
       ]
     },
     {
+      "key": "6903b4a246eeb5b2b3c2ea3c46187256da859d4895fdd023a42f41f3578f8100",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 34,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "69221a90e5c44f1e238c8fd26c8e668b3c4200f70a59e4bbc9fe0198179bdc94",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué quiere Luna?",
@@ -6429,6 +6482,12 @@
       "key": "6c5aaf4b588169894e7ae19069ef08c370743a74cfa978989151341e02d8eeae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira: la espada está espada, a dos espadas.",
+      "matches": []
+    },
+    {
+      "key": "6c842c454364d99f382dca0bebc345330f28eb27d9d61a7f2a982bbfdde0fe9a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer fuimos a la panadería",
       "matches": []
     },
     {
@@ -7035,12 +7094,6 @@
       "key": "76273d53f462a12545d400c68aed3305bf1ede1641c69d25bf69a5b074424c13",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Despacio por favor",
-      "matches": []
-    },
-    {
-      "key": "7629e151432021e769835238786d56d738fd74c41a56a61658582e8e79a169fd",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Mar fue al río",
       "matches": []
     },
     {
@@ -8057,6 +8110,12 @@
       "matches": []
     },
     {
+      "key": "876dda411afb582d0d0ed0d076902028968119c8a316e5de28e3d55dc5554ca9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer mar va a la panadería",
+      "matches": []
+    },
+    {
       "key": "87a6104dbb0387fab3295648ef9466317c4f98f73f30b265bbbbb191e6798db5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! ¿Quieres una habitación?",
@@ -8102,6 +8161,12 @@
       "key": "889c4ce79a3cac131a69dbc8d20c8c337f81c5ccd6b66127821218ec2caa01cf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es el herrero.",
+      "matches": []
+    },
+    {
+      "key": "8904e474f3f1301b70f13df1b87619fd911d02cc10645de4e37a6c757ed84e0b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Mar fue a la panadería",
       "matches": []
     },
     {
@@ -8250,6 +8315,12 @@
       "key": "8c5a858618b819f25da53cb22e1156f0571772b7131cb795578906176718cf0a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a comer fruta mañana",
+      "matches": []
+    },
+    {
+      "key": "8c5eba031f96f16e312bcd9e2887d814407e812a01e462edeff626194840a5d2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar fue a la panadería",
       "matches": []
     },
     {
@@ -8728,6 +8799,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "95694ae4e4462373eb871f08299f660e1bd76e15f7bb026ea99be85d2fc769c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fue a la panadería.",
+      "matches": []
     },
     {
       "key": "9576cbc70fdbbb9875ca91e8b1147cec197d76f61b26865cf618bede722c2176",
@@ -9324,6 +9401,12 @@
       "key": "9d304a9a549759281d57ba20abd962797662dcb3febed4bd2d89884a6411de1e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Esto es una fruta",
+      "matches": []
+    },
+    {
+      "key": "9d35a7590031604c41845e0f8bc8fe2e7bc5a109099d0a090f9085e970fe8874",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer mar fue a la panadería",
       "matches": []
     },
     {
@@ -10206,6 +10289,12 @@
       "matches": []
     },
     {
+      "key": "ab0a1ebdb9c24b6a2f83a78833c08ce6f02c7973d1fdabae98ce588ed63cc43b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fue a la panadería",
+      "matches": []
+    },
+    {
       "key": "ab493155908564be723957375548cc43c38b1f3c162709cbde3b68542d18e59c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo necesitas agua, pero no tengo agua",
@@ -10367,6 +10456,12 @@
       "key": "ad393fa7e3a213a7e7aaa2800ffe60053c303b6f8dd6b125b1a1778e88dcd2d9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?",
+      "matches": []
+    },
+    {
+      "key": "ad3b6133c0efdbcebb4fec4b0566be9524d8e05ef02cf232dd26bf3c79d797a7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fuimos a la panadería ayer",
       "matches": []
     },
     {
@@ -11028,6 +11123,12 @@
       "matches": []
     },
     {
+      "key": "b8f0e0d7c59510195b8157c62e91a698715a0c2dd7bf4f03d5837542ed93522c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comieron pan.",
+      "matches": []
+    },
+    {
       "key": "b8ffc92ba0bf60fd152c0be1128e0d48265cd2842670e2dc525028dec2147baa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Quiero dos panes, por favor».",
@@ -11121,6 +11222,12 @@
       "key": "bb23686f117fce1dbba0fbcfdff5a9de2c7db232d91abbc9cea68b8935a13d37",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pon la madera en el horno.",
+      "matches": []
+    },
+    {
+      "key": "bb5bb13a9e670c82483e6e94ff7d9bc5ec4c8809f5824783532809dcf87b0973",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nosotros fuimos a la panadería",
       "matches": []
     },
     {
@@ -12167,6 +12274,12 @@
       "matches": []
     },
     {
+      "key": "cccdbd5cca9f7ab7ba16191e3c8f606b95e7b4dbe6de0d22b7a5638dd9fadcf4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Fuimos a la panadería.",
+      "matches": []
+    },
+    {
       "key": "ccf269817c9a168c5ed3cff0930d5fccdf7e2fbc0562f5dc3c3b740d6c5000fe",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "En el pueblo, mira la torre. La panadería está a la izquierda.",
@@ -12432,6 +12545,12 @@
       "matches": []
     },
     {
+      "key": "d137143df66ddb9c6215a13ea1458261bfe5d15de62fddeadff8b650b421613e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comieron pan ayer",
+      "matches": []
+    },
+    {
       "key": "d173806f3173021f5ce946c94e57f5eb4e8b4739290d2b713fa89363d5737451",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Queda muy cerca",
@@ -12694,12 +12813,6 @@
       "key": "d628309a2a88fc8d327c88768bae190487d8bbdadb178858a980b48291dab845",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ve hasta la flecha.",
-      "matches": []
-    },
-    {
-      "key": "d6d5e1de43b93b2d6b126893741d0508dda618df68d69dae538808fd59a90c35",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ellos comieron pan.",
       "matches": []
     },
     {
@@ -13687,6 +13800,12 @@
       "matches": []
     },
     {
+      "key": "e664d5aaa9350660ae3a208889c4797189d04b5d033ae88c0fd2f1e98518dd46",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y Mar? ¿Adónde fue primero?",
+      "matches": []
+    },
+    {
       "key": "e66aa1a285eab6406f7fef6cb18ea68922946565aef9a10de989022b96127b07",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo quiero comprar pan, pero no tengo monedas",
@@ -13863,6 +13982,12 @@
       "key": "e9b66e950fc805c3421ab366f683b86a11ceb08162c31610d2916da131d55caf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer compro dos panes",
+      "matches": []
+    },
+    {
+      "key": "e9d668257e342c2235d9e4a5feed11df19c07899d97c70214773cbabb5147adc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer vamos a la panadería",
       "matches": []
     },
     {
@@ -14423,12 +14548,6 @@
       "key": "f21020c0c68301bd595963d28e4cf3785d1d8ebe20fb753b03c33235266b52a7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo fruta",
-      "matches": []
-    },
-    {
-      "key": "f21de8d879d044a847813442947bcfc091459e86f99162cad17e31c2652bc699",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Luz hizo pan.",
       "matches": []
     },
     {

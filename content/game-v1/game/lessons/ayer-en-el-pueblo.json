@@ -43,12 +43,6 @@
       "person": "3",
       "number": "sg",
       "tense": "pret"
-    },
-    {
-      "lemma": "vender",
-      "person": "3",
-      "number": "sg",
-      "tense": "pret"
     }
   ],
   "steps": [
@@ -64,6 +58,26 @@
       "id": "a0-review",
       "type": "review",
       "candidates": [
+        {
+          "phrase": "necesito-pan",
+          "line": "guide.lesson.villager.need.1"
+        },
+        {
+          "phrase": "tengo-madera",
+          "line": "guide.lesson.villager.ayer_have.1"
+        },
+        {
+          "phrase": "quiero-agua-por-favor",
+          "line": "guide.lesson.villager.ayer_thirst.1"
+        },
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "guide.lesson.villager.today.1"
+        },
+        {
+          "phrase": "tengo-que-comprar-pan",
+          "line": "guide.lesson.villager.must.1"
+        },
         {
           "phrase": "ayer-compre-pan",
           "line": "guide.lesson.villager.ayer_bought.1"
@@ -83,7 +97,7 @@
     {
       "id": "a1-luz",
       "type": "answer",
-      "phrase": "luz-hizo-pan",
+      "phrase": "hizo-pan",
       "prompt": "lesson-luz-made",
       "line": "guide.lesson.villager.luz.1",
       "person": "3sg",
@@ -92,7 +106,7 @@
     {
       "id": "a1-mar",
       "type": "answer",
-      "phrase": "mar-fue-al-rio",
+      "phrase": "fue-a-la-panaderia",
       "prompt": "lesson-mar-went",
       "line": "guide.lesson.villager.mar.1",
       "build": true,
@@ -102,7 +116,7 @@
     {
       "id": "a2-went",
       "type": "answer",
-      "phrase": "fuimos-al-rio",
+      "phrase": "fuimos-a-la-panaderia",
       "prompt": "lesson-we-went",
       "line": "guide.lesson.villager.where_went.1",
       "person": "1pl",
@@ -129,7 +143,7 @@
       "id": "a3-ate",
       "type": "answer",
       "npc": "smith",
-      "phrase": "ellos-comieron-pan",
+      "phrase": "comieron-pan",
       "prompt": "lesson-they-ate",
       "line": "guide.lesson.smith.ate.1",
       "person": "3pl",
