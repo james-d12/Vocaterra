@@ -17,8 +17,8 @@ public sealed class YesterdaySpokenTests(ITestOutputHelper output)
     private static readonly (string Step, string Spoken, string Intent, string[] MustHear)[] Said =
     [
         ("a1-luz", "Hizo pan.", "state_action", ["hizo", "pan"]),
-        ("a1-mar", "Fue a la panadería.", "state_action", ["fue"]), // Vosk hears «fue al al»: panadería is not in the hearing list at this prompt, the intent is still read
-        ("a2-went", "Fuimos a la panadería.", "state_action", ["fuimos"]),
+        ("a1-mar", "Fue a la panadería.", "state_action", ["fue", "panadería"]), // Z14: the prompt's answer set lists panadería (it listed only the river until then, so Vosk heard «fue al al»)
+        ("a2-went", "Fuimos a la panadería.", "state_action", ["fuimos", "panadería"]),
         ("a3-ate", "Comieron pan.", "state_action", ["comieron", "pan"]),
         ("a4-bought", "Domingo compró madera.", "state_action", ["domingo", "compró", "madera"]),
     ];

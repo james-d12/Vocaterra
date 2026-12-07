@@ -872,6 +872,12 @@
         { "lineId": "guide.lesson.villager.ayer_bought.1", "text": "¿Y tú? ¿Qué compraste ayer?" }
       ]
     },
+    "guide.lesson.villager.ayer_more": {
+      "poolId": "guide.lesson.villager.ayer_more",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_more.1", "text": "¿Y qué más compraste?" }
+      ]
+    },
     "guide.lesson.villager.ayer_where": {
       "poolId": "guide.lesson.villager.ayer_where",
       "variants": [
@@ -972,66 +978,6 @@
       "poolId": "guide.lesson.villager.your_name",
       "variants": [
         { "lineId": "guide.lesson.villager.your_name.1", "text": "¡Hola! ¿Cómo te llamas?" }
-      ]
-    },
-    "guide.lesson.villager.goes": {
-      "poolId": "guide.lesson.villager.goes",
-      "variants": [
-        { "lineId": "guide.lesson.villager.goes.1", "text": "Hoy vas a la tienda." }
-      ]
-    },
-    "guide.lesson.villager.plan": {
-      "poolId": "guide.lesson.villager.plan",
-      "variants": [
-        { "lineId": "guide.lesson.villager.plan.1", "text": "¿Qué vas a comer mañana?" }
-      ]
-    },
-    "guide.lesson.villager.plan_we": {
-      "poolId": "guide.lesson.villager.plan_we",
-      "variants": [
-        { "lineId": "guide.lesson.villager.plan_we.1", "text": "¿Qué vamos a comer?" }
-      ]
-    },
-    "guide.lesson.villager.eat": {
-      "poolId": "guide.lesson.villager.eat",
-      "variants": [
-        { "lineId": "guide.lesson.villager.eat.1", "text": "Ellos van a comer pan." }
-      ]
-    },
-    "guide.lesson.shop.ayer": {
-      "poolId": "guide.lesson.shop.ayer",
-      "variants": [
-        { "lineId": "guide.lesson.shop.ayer.1", "text": "Ayer comí pan." }
-      ]
-    },
-    "guide.lesson.shop.ate": {
-      "poolId": "guide.lesson.shop.ate",
-      "variants": [
-        { "lineId": "guide.lesson.shop.ate.1", "text": "¿Qué comiste ayer?" }
-      ]
-    },
-    "guide.lesson.shop.went": {
-      "poolId": "guide.lesson.shop.went",
-      "variants": [
-        { "lineId": "guide.lesson.shop.went.1", "text": "¿Fuiste al río ayer?" }
-      ]
-    },
-    "guide.lesson.shop.had": {
-      "poolId": "guide.lesson.shop.had",
-      "variants": [
-        { "lineId": "guide.lesson.shop.had.1", "text": "¿Bebiste agua ayer?" }
-      ]
-    },
-    "guide.lesson.shop.you": {
-      "poolId": "guide.lesson.shop.you",
-      "variants": [
-        { "lineId": "guide.lesson.shop.you.1", "text": "Ayer fuiste al río." }
-      ]
-    },
-    "guide.lesson.shop.tomorrow": {
-      "poolId": "guide.lesson.shop.tomorrow",
-      "variants": [
-        { "lineId": "guide.lesson.shop.tomorrow.1", "text": "¿Qué vas a hacer mañana?" }
       ]
     },
     "fisher_hello": {
@@ -2009,6 +1955,48 @@
       "poolId": "guide.lesson.baker.market",
       "variants": [
         { "lineId": "guide.lesson.baker.market.1", "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?" }
+      ]
+    },
+    "guide.lesson.baker.more": {
+      "poolId": "guide.lesson.baker.more",
+      "variants": [
+        { "lineId": "guide.lesson.baker.more.1", "text": "¡Cinco más del horno! ¿Cuántos panes tengo ahora?" }
+      ]
+    },
+    "guide.lesson.baker.need": {
+      "poolId": "guide.lesson.baker.need",
+      "variants": [
+        { "lineId": "guide.lesson.baker.need.1", "text": "Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?" }
+      ]
+    },
+    "guide.lesson.farmer.price": {
+      "poolId": "guide.lesson.farmer.price",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.price.1", "text": "¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?" }
+      ]
+    },
+    "guide.lesson.farmer.pay": {
+      "poolId": "guide.lesson.farmer.pay",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.pay.1", "text": "Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?" }
+      ]
+    },
+    "guide.lesson.shop.coat": {
+      "poolId": "guide.lesson.shop.coat",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat.1", "text": "¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo." }
+      ]
+    },
+    "guide.lesson.shop.coat_price": {
+      "poolId": "guide.lesson.shop.coat_price",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat_price.1", "text": "Diez monedas. ¿Es caro o barato?" }
+      ]
+    },
+    "guide.lesson.shop.coat_bye": {
+      "poolId": "guide.lesson.shop.coat_bye",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat_bye.1", "text": "Sí, es más caro que el pan. ¡Hasta luego!" }
       ]
     },
     "guide.lesson.baker.sell": {

@@ -54,9 +54,9 @@ public class NearMissLineTests
     [Fact]
     public void RápidoPorFavorIsNoNearMissOfAyudaPorFavor()
     {
-        // One word from the alias ayuda por favor at lesson-had, but rápido and ayuda are content words far apart. It resolved no intent the step takes, so it is
+        // One word from the alias ayuda por favor at lesson-coins, but rápido and ayuda are content words far apart. It resolved no intent the step takes, so it is
         // not communicated; with no word to name it has no error either (M72's rule for a line the prompt does not take).
-        var verdict = Evaluate("rápido por favor", "lesson-had").Verdict;
+        var verdict = Evaluate("rápido por favor", "lesson-coins").Verdict;
 
         Assert.Equal((IntentId.Unknown, false), (verdict.Intent, verdict.Communicated));
         Assert.Empty(verdict.Errors);
@@ -67,7 +67,7 @@ public class NearMissLineTests
     [InlineData("cuál es esto", "lesson-what")]
     [InlineData("quiero hacer un hacha", "smith-open")]
     [InlineData("pasado mañana iré al río con Mar", "lesson-will-go")]
-    [InlineData("rápido por favor", "lesson-had")]
+    [InlineData("rápido por favor", "lesson-coins")]
     [InlineData("quiero dos pam", "baker-open")]
     public void TheTextGraderGivesThePipelinesErrors(string transcript, string promptId)
     {
@@ -87,7 +87,7 @@ public class NearMissLineTests
     [InlineData("farmer-open", "¿cómo están ustedes?")]
     [InlineData("villager-open", "¿cómo estás?")]
     [InlineData("smith-open", "hace frío")]
-    [InlineData("lesson-ate", "no quise")]
+    [InlineData("lesson-ayer-went", "no quise")]
     public void ANaturalCorrectLineHasNoVocabWrong(string promptId, string transcript)
     {
         Assert.DoesNotContain(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
