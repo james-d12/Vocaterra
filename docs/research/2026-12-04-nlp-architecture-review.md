@@ -4,7 +4,9 @@ Asked for by the owner: "A major component of this game is the NLP ... as I have
 fixes have been needed to the NLP. Can you do a review of the NLP architecture, and identify any issues? Also identify any automated
 testing that can be introduced, we already use fuzz testing, but perhaps other forms of testing / using tools can help." First pass by
 Opus 5.5, read-only, on `main` at `f2e4ad8a` (line numbers checked on `46570ab2`); revised after a second-pass audit on `46570ab2` that
-checked the pipeline, linter, identity guard, slot-grammar matcher and lexicon against the initial proposals. It read:
+checked the pipeline, linter, identity guard, slot-grammar matcher and lexicon against the initial proposals; revised again after a
+third-pass code and test audit on `46570ab2` that checked the Spanish pack, pipeline responses, answer alignment, `LessonRunner`,
+`PhraseSheetTests`, `TextGraderTests`, LanguageTool cache metrics and ADR constraints. It read:
 
 - the 63 commits to `src/Vocaterra.Nlp` and `src/Vocaterra.Nlp.Es` since 2026-10-15;
 - the findings log, `known-gaps.md`, the QA reports and the plan's milestone rows M56 to M101 (plus M103 to M108 on `46570ab2`);
@@ -143,12 +145,18 @@ Narrow conditions on words remain in the checker's code. Examples:
 
 - `EstarAdjectives`, `PricePredicates {caro, barato}`, `MoneyNouns`, `PriceVerbs {costar, valer}`;
 - `BarePlaceNouns {casa}`, `LikingVerbs`;
-- the event nouns that take `ser`, 26 ordinals (`2d4c2dc8`), modals, and the words never folded from n to ñ.
+- the event nouns that take `ser`, 26 ordinals (`2d4c2dc8`), and modals.
+
+Two more open-class lists sit outside `SpanishAnalysisTables.cs` entirely: `WordsSpelledWithN` (32 forms never folded from `n` to `ñ`)
+lives in `Es/Normalization/TextFolding.cs:13-17` (called via `ILanguagePack.Folding.UnmarkedSpellings`), and `FeminineNounsTakingEl`
+(only 10 nouns — missing *arte*, *ave*, *acta*, *arca*, etc.) lives in `Es/Analysis/WordClasses.cs:28-31` and is called statically by
+`MorphologyGenerator.Article` and `NumberAgreement.Agree`.
 
 Whether a word belongs to one of these is a fact about that word. Yet a lesson that brings `barato`'s sibling, a new event noun or a new
 price verb needs a change to C#, a core milestone and a gate. **This is the most direct reason that adding content leads to engine
 fixes.** These classes belong in versioned bundle data — specifically a dedicated, hand-authored, lemma-keyed data file rather than
-inside `wiktionary-es.json` (which is 4.7 MB of machine-generated CC BY-SA 4.0 surface forms; see A).
+inside `wiktionary-es.json` (which is 4.7 MB of machine-generated CC BY-SA 4.0 surface forms; see A). Note that moving them requires
+updating `AnalysisRules.For(pack)` and `IRecastPolicy` (`SpanishRecastPolicy` currently constructs fresh pack-only rules per recast).
 
 ### I4. No phrase or clause structure, so every check finds phrases again on its own
 
@@ -173,11 +181,18 @@ rules for what it may skip:
 - **Walking a de/del phrase** appears in three files: `.Coordination.cs:155`, `.Postverbal.cs:279` and :479, `.Predicate.cs:208`.
 - **`ser`, `estar` and `ir a`** are hardcoded in the checker (`SpanishAgreementChecker.cs:432-439`, :652, `.Predicate.cs:38`), while the
   resolver asks `IAnalysisRules.IsCopula` and `IsNearFutureAuxiliary` for them.
-- **The pronoun lists overlap:** `WordClasses.Clitics`, `SpanishAnalysisTables.DativePronouns` and `PreverbalPronouns`.
-- **Clause boundaries are ignored outside negation.** `NormalizedText.Breaks` (M103) is read only by `SpanishNegation.cs`. Neither
-  `ReadingResolver`, `AccentVariantChoice` nor `IAgreementChecker` (`IAnalysisRules.cs:178`) receives `Breaks`. Worse, `CheckTense`
-  (`SpanishAgreementChecker.cs:337-372`) applies `HasPastTimeMarker()` across the entire utterance, so a two-clause line like *ayer comí
-  pan y ahora tengo hambre* falsely flags *tengo* as `conj.tense`.
+- **The pronoun lists overlap — and diverge with an active bug:** `WordClasses.Clitics` (`{me, te, lo, le, nos, les}`) omits `"se"` (plus
+  `"os"`, `"la"`, `"los"`, `"las"`), whereas `SpanishAnalysisTables.PreverbalPronouns` includes them. Because `ReadingClasses.IsSkippable`
+  checks `rules.IsClitic`, `CheckSubjectVerb` stops at `se` and silently skips subject-verb agreement on reflexive sentences with explicit
+  subject pronouns (*él se llamas*, *ellos se llama*), and `ReadingResolver.IsCertainClitic` fails to narrow homograph verbs after `se`
+  (*se llama*).
+- **Clause boundaries are ignored outside negation — and spoken input has no punctuation.** `NormalizedText.Breaks` (M103) is read only by
+  `SpanishNegation.cs`. Neither `ReadingResolver`, `AccentVariantChoice` nor `IAgreementChecker` (`IAnalysisRules.cs:178`) receives
+  `Breaks`. Worse, `CheckTense` (`SpanishAgreementChecker.cs:337-372`) applies `HasPastTimeMarker()` across the entire utterance, so a
+  two-clause line like *ayer comí pan y ahora tengo hambre* falsely flags *tengo* as `conj.tense`. Crucially, that line has **no
+  punctuation** (`Breaks` is null), and ASR transcripts never carry punctuation (`SpanishNegation.cs:16`), so scoping `CheckTense`
+  requires **lexical/syntactic clause cues** (`y`/`pero`/`porque` + opposing present/future markers) alongside `Breaks`, not `Breaks`
+  alone.
 
 When copies disagree about what counts as a phrase or clause boundary, a fix in one check leaves the others with the old boundary. That is
 one source of the "left points" that came back as M69.
@@ -193,10 +208,11 @@ several core files:
   predicates. A German pack (D14) would have to answer Spanish questions, and could not add its own reading rules without changing the
   core.
 - **Other Spanish-shaped stages still in `src/Vocaterra.Nlp`:**
-  - `AccentVariantChoice.cs` (266 lines of Spanish `esta`/`el`/`como`/`cuanto`/`porqué` rules);
+  - `AccentVariantChoice.cs` (266 lines of Spanish `esta`/`el`/`como`/`cuanto`/`porqué` rules) and `AccentRestoration.cs` (called only by
+    `SpanishRecastPolicy`, directly instantiating `AccentVariantChoice`);
   - `ReportedReadings.cs` (Spanish imperative/indicative syncretism and `gracias` interjection-first rule);
-  - `LinguisticAnalyzer.ReadAccentedVerbs` (:283-333, Spanish tense-accent recovery) and `IAgreementChecker.HasPastTimeMarker`
-    (`LinguisticAnalyzer.cs:373`, Spanish past-adverb cost penalty);
+  - `LinguisticAnalyzer.ReadAccentedVerbs` (:283-333, Spanish tense-accent recovery), `AccentNote.cs`/`AccentNotes.cs`, and
+    `IAgreementChecker.HasPastTimeMarker` (`LinguisticAnalyzer.cs:373`, Spanish past-adverb cost penalty);
   - `RecastBuilder.cs:204-263` (`GenderAfter`, `NounRightAfter`, `GenderOf` hardcoding `"noun"`, `"adj"`, `"num"`, `"art"`, defaulting
     unknown gender to `"m"`, and encoding Spanish `1` + stressed-`a` agreement);
   - `VerdictAssembler.cs:16-28` (`FunctionPartsOfSpeech` hardcoding non-schema strings like `"article"` and `"determiner"`).
@@ -204,18 +220,21 @@ several core files:
   - `ErrorTags.SerEstar` in the core taxonomy (`Core/Taxonomy/ErrorTags.cs:28`);
   - `ContentManifest.DefaultLanguage = "es"` (:46) and `KokoroSynthesizer.DefaultLanguage = "es"` (:35);
   - `r.Lemma is "y" or "e" or "o" or "u"` (`ReadingResolver.cs:617`);
-  - `Person == "1"` and `"3"` comparisons (`AccentVariantChoice.cs:178`, `ReadingResolver.cs:592`, :622).
+  - `Person == "1"` and `"3"` comparisons (`AccentVariantChoice.cs:178`, `ReadingResolver.cs:592`, :622);
+  - `Lexicon.CarriesTheTypedAccents` (`Lexicon.cs:253-270`, assumes 1:1 char length, silently disabling typed-accent filtering for German
+    `ß` → `ss`), `LexiconFileReader` interning only Spanish v1 `LexiconSchema` arrays (:176-196), and `Lexicon.Empty._derived` sharing a
+    process-wide string-keyed cache across packs (`Lexicon.cs:102, 316-320`).
 
 The fix is to move reading, accent-variant, reported-reading and recast-agreement rules behind the pack, as the agreement checker already is
 (`IAnalysisRules.CreateAgreementChecker`).
 
 ### I6. The fuzz generator is not an independent judge
 
-`tests/Vocaterra.Nlp.Fuzzing.Tests/Generation/SentenceRealizer.cs` is 2380 lines, with 54 re-roll rules that skip sentences the analyzer
-would read another way. The [2026-11-16 codebase review](2026-11-16-codebase-review.md) (T3) already raised this, and M98 added a
-realisation-rate gate in response. The generator therefore encodes the analyzer's own idea of Spanish. O3 (correct sentences analyze
-clean) and O4 (one mutation gives exactly its tag) check that the engine agrees with itself and catch crashes and inconsistencies very
-well, but they cannot tell that both are wrong about a construction.
+`tests/Vocaterra.Nlp.Fuzzing.Tests/Generation/SentenceRealizer.cs` is 2387 lines, with 45 non-`"none"` skip/re-roll sites across 33
+distinct reason strings (plus 3 post-realization skips in `SentenceGen.cs`). The [2026-11-16 codebase review](2026-11-16-codebase-review.md)
+(T3) already raised this, and M98 added a realisation-rate gate in response. The generator therefore encodes the analyzer's own idea of
+Spanish. O3 (correct sentences analyze clean) and O4 (one mutation gives exactly its tag) check that the engine agrees with itself and
+catch crashes and inconsistencies very well, but they cannot tell that both are wrong about a construction.
 
 ### I7. Baselines that store only hashes hide what changed, and the identity guard has drifted from production
 
@@ -230,15 +249,16 @@ The guard itself has also drifted from the production pipeline (`SpanishIdentity
   with `ConvertIndefiniteArticles: false, CaptureBreaks: true`;
 - its `recast` stage passes `SpanishLexicon.Empty` (`:158`), so accent restoration is never exercised there.
 
-### I8. Most shipped content never goes through the analyzer
+### I8. Answer sets never go through the analyzer, and expectation checks ignore spans
 
 | Content | What checks it |
 | --- | --- |
-| The 726 intent examples | `ContentLinter` analyzes them. `expect.mismatch` compares only the set of tags for 632 of them (139 expect errors), not spans or the expected word |
-| Answer sets | `GameBundleContractTests` matches each canonical against itself. The aliases are not analyzed as text |
-| `content/game-v1/game/phrases.json`, NPC dialogue, lesson text | CEFR, LanguageTool and the host's `--validate-content` only |
+| The 822 intent examples (`46570ab2`) | `ContentLinter` analyzes them. `expect.mismatch` compares only the set of tags for 721 of them (159 expect errors, 562 expect `[]`), not spans or the expected word; 101 plain-string examples have no expectation check |
+| The 74 answer sets (457 canonicals + 1,869 aliases = 2,326 strings) | `GameBundleContractTests` matches canonicals (and `yes-no` `yes` aliases) through `AnswerMatcher` only. Neither canonicals nor aliases are analyzed as text |
+| `content/game-v1/game/phrases.json` (111 `says`/`both` rows + 369 variants) | Already tested in prompt context by `tests/Vocaterra.Host.Tests/PhraseSheetTests.cs` (clean lines and error examples), plus CEFR, LanguageTool and `--validate-content` |
+| NPC dialogue, lesson text | CEFR, LanguageTool and the host's `--validate-content` only |
 
-So a lesson's sentences first meet the analyzer in a playtest or a QA run. That is where 13 of the fixes came from.
+So answer-set aliases and cross-prompt collisions first meet the analyzer in a playtest or a QA run. That is where many of the lesson fixes came from.
 
 ### I9. Normalization drift, duplicated text orchestration, and overlapping meaning systems
 
@@ -256,11 +276,41 @@ and `Evaluation`:
   (allowed intents plus full-catalog off-prompt pass) and reconciles them in `VerdictAssembler.DeriveVocabWrong` (`:272-304`) — which is
   why `vocab.wrong` has been rewritten five times (M67, M72, M75, M97, M108). In addition, `ReadingResolver` consumes `SlotGrammarMatch`,
   making POS resolution and grammar errors **prompt-coupled** (the same sentence can get different errors at different prompts).
-- **Silent backtracking truncation and cache-busting.** `SlotGrammarMatcher` (`:70`) silently stops at `MaxSteps = 200_000` without
-  signalling a dropped parse. And `LintConfusion.cs:40` calls the 3-arg `SlotGrammarMatcher.Match(tokens, grammar, language)`, creating a
-  fresh `AnalysisRules.For(language)` that misses `TokenFacts`'s `ReferenceEquals` cache.
-- **Orphaned M105 contract.** `NormalizedText.Questions` (`Core/Stages/NormalizedText.cs:35`) was added for M105's `ClausePersonErrors`,
-  which M107 deleted; it is still populated by `TextTokenizer`, hashed in `Equals`/`GetHashCode` and serialized, with zero readers in `src/`.
+- **Silent backtracking truncation and cache eviction.** `SlotGrammarMatcher` (`:70`) silently stops at `MaxSteps = 200_000` without
+  signalling a dropped parse. And `LintConfusion.cs:40` calls the 3-arg `SlotGrammarMatcher.Match(tokens, grammar, language)`, which uses
+  the cached `AnalysisRules.For(language)` singleton rather than `context.Bundle.AnalysisRules`; because `TokenFacts.Known` is keyed only
+  by `tokens`, alternating the two evicts the `TokenFacts` cache between passes.
+- **Unexposed `NormalizedText.Questions` causing a fragile game workaround.** `NormalizedText.Questions`
+  (`Core/Stages/NormalizedText.cs:35`, populated via `TokenizedWord.EndsQuestion` in `TextTokenizer.cs:13, 83-85, 172`) was kept by M107
+  when removing `ClausePersonErrors` and has zero readers in `src/Vocaterra.Nlp`. However, `Vocaterra.Game.Core`'s
+  `LessonRunner.QuestionSpans` (`LessonRunner.cs:1313-1343`) explicitly notes that because `Questions` is not surfaced on
+  `PipelineResult`, the game re-scans raw text to find `?`-terminated clauses — which breaks on number words and `al`/`del` contractions.
+
+### I10. Active runtime bugs in pipeline responses, answer alignment and recast accent restoration
+
+The third-pass code audit surfaced six concrete runtime bugs outside the grammar rules:
+
+- **`CanonicalOf` ignores the active prompt's `AnswerSet`** (`UtterancePipeline.Response.cs:178-207`): iterates *all* `content.AnswerSets.Values`
+  in alphabetical order to look up `match.AnswerId`, colliding across 40+ reused `answerId`s (`"name"` ×8, `"bread"` ×6, `"river"` ×6,
+  `"plan"` ×9) and modelling a canonical from the wrong prompt when `item.Expected` is empty.
+- **`ApplyActions` can throw `ArgumentOutOfRangeException`** (`UtterancePipeline.Response.cs:129-155`): uses raw loop index `i` in
+  `lines.Insert(replyIndex + i, line)` even after `continue` skips an action with a missing dialogue pool.
+- **`AnswerAlignment` vs. `AnswerMatcher` drift + 1-word alias bug** (`AnswerAlignment.cs:51-59`, `AnswerCorrections.cs:85-88`):
+  `AnswerMatcher` and `AnswerNearMisses` rank phrases by `Math.Min(spelling, phonetic)` with ordinally sorted aliases, whereas
+  `AnswerAlignment.NearestPhrase` uses spelling-only distance and authoring-order aliases; `AnswerCorrections.ReplacementFor` ignores the
+  matched alias on 1-token inputs and replaces with `canonical`. Additionally, `AnswerSet` phrases are re-normalized up to 4× per turn.
+- **Analysis vs. recast accent divergence** (`AccentRestoration.cs:15, 32`, `SpanishRecastPolicy.cs:23, 44`, `UtterancePipeline.cs:174`):
+  `SpanishRecastPolicy` re-runs `AccentVariantChoice.Choose` with `isDecided: _ => false` (ignoring slot-grammar bindings that
+  `ReadingResolver` respected) and allocates a fresh `SpanishAnalysisRules`/`MorphologyGenerator` per recast; meanwhile, answer-derived
+  verb `AccentNotes` merged in `UtterancePipeline.Read` (`:174`) are never passed into `RecastBuilder`, so `PipelineResult.Notes` and the
+  recast can disagree.
+- **Dead open-pass fallback & ADR 0002 Rule 6 unmargined floats** (`UtterancePipeline.cs:127-139, 197`, `ForcedReading.cs:26`): on
+  answer-only prompts (`AllowedIntentIds.Count == 0`) with `firstTaken == true`, `Analyze` runs a second open ASR decode whose result can
+  never win (`Unknown == Unknown`); `ForcedReading.LooksForced`, `UtterancePipeline.ClearsWordFloor` and `EnergyVad.SpeechFrames` compare
+  floats without a `Margin`.
+- **Same-turn RNG stream reuse** (`UtterancePipeline.Response.cs:31, 106, 126, 253`, `UtterancePipeline.HostTurn.cs:35, 41`): `NewRng`
+  resets to state 0 at every draw site in the same turn, correlating transitions, replies, extra actions and repairs. (Also
+  `SpanishAccentNotes.cs:46` emits `"vosotros"` despite Latin American defaults.)
 
 ### Smaller points
 
@@ -279,19 +329,31 @@ and `Evaluation`:
 A, B, E and F need no owner decision. **D needs the owner — and should be decided before C**, because a dependency parser removes the need
 to build a hand-written chunker.
 
-- **F. Unify the text path, fix normalization drift and wire clause breaks (S).**
+- **F. Fix active bugs (I10), unify the text path, fix normalization drift and wire clause boundaries (S).**
+  - Fix the I10 runtime bugs: add missing clitics (`se`, `os`, `la`, `los`, `las`) to `WordClasses.Clitics`, pass active `AnswerSet` to
+    `CanonicalOf`, fix `ApplyActions` insertion offset, align `AnswerAlignment` with `AnswerMatcher` (`Math.Min(spelling, phonetic)` +
+    ordinal alias order) and 1-token `AnswerCorrections`, record/reuse accent-variant choices + answer-derived `AccentNotes` in recast,
+    skip the dead second open ASR pass on answer-only prompts, wrap unmargined float thresholds in `Margin` (ADR 0002 Rule 6), and cache
+    normalized `AnswerSet` candidates per set/options.
   - Define one shared `NormalizationOptions` for analysis/grading (`ConvertIndefiniteArticles: false, CaptureBreaks: true`) and extract a
     shared text-evaluation helper used by both `UtterancePipeline.Read` and `TextGrader.Grade` (and one `PromptGrammars.For`).
-  - Fix `ContentLinter.cs:49` and `LintCoverage.cs:13` to capture breaks, fix `LintConfusion.cs:40` to pass `context.Bundle.AnalysisRules`,
-    and fix `SpanishIdentityTests` to test production normalization options and the real bundle lexicon for `recast`.
-  - Remove unused `NormalizedText.Questions` (M105 leftover).
-  - Pass `NormalizedText.Breaks` into `IAgreementChecker` (and reading rules) and scope `CheckTense` to clauses instead of the whole
-    utterance.
-- **A. Lexical classes as a separate lemma-level data file (S to M).**
+  - Fix `ContentLinter.cs:49`, `LintCoverage.cs:13` and `GameBundleContractTests.cs:27` to capture breaks, fix `LintConfusion.cs:40` to
+    pass `context.Bundle.AnalysisRules`, and fix `SpanishIdentityTests` to test production normalization options and the real bundle
+    lexicon for `recast`.
+  - Expose question-clause info from `NormalizedText.Questions` on `AnalysisResult`/`PipelineResult` and replace `LessonRunner.QuestionSpans`'s
+    fragile raw-string scanner (instead of deleting `Questions`).
+  - Scope `CheckTense` to clauses using **lexical/syntactic clause boundaries** (`y`/`pero`/`porque` + opposing present/future markers)
+    **and** `NormalizedText.Breaks`, so spoken ASR utterances (which have no punctuation) and typed utterances behave consistently.
+- **A. Lexical classes as a separate lemma-level data file (M).**
   - Move the open-class tables of `SpanishAnalysisTables` (money, price predicates, event nouns, `estar`/`ser` adjectives, bare place nouns,
     liking/experiencer verbs, duration/quantity nouns, plus surface/pair tables like `FixedPluralExpressions`, `Ordinals`,
-    `AmountPredicates`) into a **dedicated hand-authored bundle file** (for example `analysis/word-classes.json`, Apache-2.0), loaded by
-    `ContentLoader` and passed to `ILanguagePack.CreateAnalysisRules`.
+    `AmountPredicates`) — and decide on `TextFolding.WordsSpelledWithN` and `WordClasses.FeminineNounsTakingEl` — into a **dedicated
+    hand-authored bundle file** (for example `analysis/word-classes.json`, Apache-2.0), loaded by `ContentLoader` and passed to
+    `ILanguagePack.CreateAnalysisRules`.
+  - **Clean up the pack-only seams first:** `AnalysisRules.For(pack)` (`AnalysisRules.cs:17-27`), the 3-arg `SlotGrammarMatcher.Match`,
+    the default `IntentResolver` constructor (`rules = null`), and `SpanishRecastPolicy.RestoredSpellings` currently bypass
+    `ContentBundle.AnalysisRules` under the old invariant *"word classes must not depend on bundle data"*. Split closed grammar classes
+    (pack-level) from open lexical classes (bundle-level) so bundle-added words are never silently ignored.
   - **Do not** add `"classes"` to `EntryFeatures` / `wiktionary-es.json`: `wiktionary-es.json` is 4.7 MB of machine-generated CC BY-SA 4.0
     surface forms (~41k rows, ~60 forms per verb), so embedding hand-authored lemma classes there mixes licences, breaks on re-import,
     bloats `LexicalFeatures` memory/load time (against the 300 ms gate), and churns every identity hash.
@@ -325,43 +387,56 @@ to build a hand-written chunker.
     - **domain mismatch & training data:** AnCora is formal 3rd-person news prose (it mis-tagged *bebí* as ADJ in the 2026-10-20 test), and
       `MutationGen` mutates `GeneratedSentence` ASTs rather than CoNLL-U trees. Training for learner dialogue requires either synthetic
       dialogue sentences from `SentenceRealizer` plus a CoNLL-U mutator, or domain adaptation on top of a UD model.
-  - Two concrete routes for the owner to pick between:
-    - **D1 — Self-trained UD tagger + dependency parser** (e.g. UDPipe 1 trained on AnCora CC BY 4.0 + synthetic dialogue, or an ONNX
-      model, behind the pack seam; needs D9 replay-exact determinism and D10 MPL-2.0 if UDPipe 1 is linked). Eliminates **C** because
-      checks move onto dependency arcs.
-    - **D2 — In-house integer averaged-perceptron POS tagger** in C# (D0, no MPL dependency, restricts predictions to lexicon readings).
-      Avoids D9/D10 blockers, but still requires **C** (chunker) plus explicit handling of accents, slips and lemma ties.
+  - Two concrete routes for the owner to pick between (note: measure both on ungrammatical A1/A2 learner text via **T3** and against the
+    300 ms bundle-load gate — currently 217–267 ms — before committing):
+    - **D1 — Self-trained UD tagger + dependency parser** (e.g. UDPipe 1 trained on AnCora CC BY 4.0 + synthetic dialogue; note the
+      2026-10-20 34-sentence experiment ran **UDPipe 2**, not UDPipe 1, and the survey found **no** permissive lightweight ONNX UD
+      dependency parser). Requires resolving D10 (MPL-2.0), native SWIG cross-compilation per RID (and mobile feasibility), `ADR 0004`
+      model-gating (a core analyzer model cannot be skipped in normal/fuzz/identity runs without losing coverage), and `ReplayEnvelope` /
+      `VersionStamp` recording. Also test whether dependency arcs degrade on broken A1/A2 learner sentences before assuming C can be
+      skipped and rewriting `SpanishAgreementChecker`'s 202 branches onto arcs.
+    - **D2 — In-house pure-C# integer averaged-perceptron tagger (and optionally a greedy/beam integer transition-based dependency
+      parser)** (D0 bit-identical across x64/ARM64/mobile, Apache-2.0, zero native deps, no `ADR 0004` gating split, restricts POS
+      predictions to lexicon readings). Avoids D9/D10/SWIG blockers; POS-only D2 still requires **C** (chunker) plus explicit handling of
+      accents, slips and lemma ties, whereas an integer transition parser would also supply dependency arcs.
   - Keep `HomographSentencesTests` and the M56 to M73 theory files as its first test set.
 - **E. Move the remaining Spanish out of the core (S to M).**
   - Move `ser_estar` into the Spanish pack's `ErrorTagSet`, drop the `"es"` defaults, and clean up `VerdictAssembler.FunctionPartsOfSpeech`.
-  - Move `AccentVariantChoice`, `ReportedReadings`, `ReadAccentedVerbs`, `HasPastTimeMarker` and `RecastBuilder`'s Spanish gender/numeral
-    agreement behind the pack seam alongside the reading rules, so `src/Vocaterra.Nlp` stays genuinely language-neutral.
+  - Move `AccentVariantChoice`, `AccentRestoration`, `ReportedReadings`, `ReadAccentedVerbs`, `HasPastTimeMarker` and `RecastBuilder`'s
+    Spanish gender/numeral agreement behind the pack seam alongside the reading rules, and fix the `Lexicon.CarriesTheTypedAccents` /
+    `LexiconFileReader` / `Lexicon.Empty._derived` multi-language leaks so `src/Vocaterra.Nlp` stays genuinely language-neutral.
+- **G. Decouple grammar errors from prompts and simplify constrained-turn reconciliation (M; deferred until after F/T1/T3).**
+  - Address I9's second half: make grammar error checking independent of prompt-specific `SlotGrammarMatch` (or formalize the contract) and
+    simplify the `AnswerMatcher` / `AnswerNearMisses` / `IntentResolver` / `VerdictAssembler.DeriveVocabWrong` overlap.
 
 ## 4. Testing to add, by value for the effort
 
 | # | Test | Size | What it catches |
 | --- | --- | --- | --- |
-| T10 | Pipeline / `TextGrader` / `ContentLinter` parity tests | S | Normalization, negation and intent drift between runtime and lint |
-| T1 | Prompt-scoped lesson contract & cross-prompt tests (+ answer mutations later) | S, then M | Lesson gaps, false errors and cross-prompt `vocab.wrong` collisions when written |
+| T10 | `ContentLinter` / `SpanishIdentityTests` parity tests | S | Normalization, negation and intent drift between runtime and lint |
+| T1 | Prompt-scoped answer-set contract & cross-prompt tests (+ answer mutations later) | S, then M | Answer-set gaps, false errors and cross-prompt `vocab.wrong` collisions when written |
 | T2 | A readable approval corpus with grouped diffs | S to M | What a rule change moved, bucketed by tag transition |
 | T3 | A labelled A1/A2 learner-error benchmark, precision and recall per tag | M | Accuracy drops per tag; a measure of progress |
 | T4 | Scoped metamorphic grammar relations (oracle O17) | S to M | Rules that work only for one word or break on clause/word context |
-| T5 | Independent dev-time judges: LanguageTool differential + external tagger | S, then M | False positives and wrong POS choices shared by engine and generator |
+| T5 | Independent dev-time judges: LanguageTool false-negative check + external tagger | S, then M | Missed agreement errors and wrong POS choices shared by engine and generator |
 | T6 | Rule coverage and mutation testing | S, then M | Dead rules and rules no test reaches |
 | T7 | More from the fuzz suite | S | Combined errors, ASR noise, long-run seeds |
 | T8 | Determinism on other platforms | S | Determinism drift beyond Linux x64 |
 | T9 | Ceilings on resolver search, grammar backtracking and load time | S | Speed regressions and silent `MaxSteps` parse truncation |
 
-- **T10. Pipeline / `TextGrader` / `ContentLinter` parity tests (S).**
-  - Assert over the corpus and intent examples that `ContentLinter`, `TextGrader` and scripted `UtterancePipeline` agree on normalization,
-    `Negated`, intent resolution and error tags for the same prompt and text. This prevents repeats of the `CaptureBreaks` drift
-    (`ContentLinter.cs:49`) and the `SpanishIdentityTests` options/lexicon drift.
-- **T1. Prompt-scoped lesson contract & cross-prompt tests (S, highest value; answer mutations M).**
-  - Extend `ContentLinter` (`src/Vocaterra.Nlp/Content/ContentLinter.cs`) or a bundle contract test to evaluate **learner-side strings in
-    the context of their actual prompt** (with prompt grammars and `NameFallback`): every answer canonical and alias, every `says`/`both`
-    entry in `phrases.json`, and every error-free intent example. Require `Communicated == true`, `Errors == []`, expected `ResolvedBy` and
-    recast idempotence (`Recast(s) == normalized(s)`). Keep a small waiver list for intentional prefix fragments (such as `me llamo` and
-    `soy` in `lesson-my-name.json`).
+- **T10. `ContentLinter` / `SpanishIdentityTests` parity tests (S).**
+  - `TextGrader` vs. scripted `UtterancePipeline` parity is already tested by `TextGraderTests.cs` (>90 intent-example × prompt pairs),
+    `NameLineTests`, `NearMissLineTests` and `OffPromptLineTests`. Add the missing parity tests asserting `ContentLinter`'s `LintContext`,
+    `GameBundleContractTests` and `SpanishIdentityTests` agree with `TextGrader` on normalization, `Negated`, intent resolution and error
+    tags (accounting for lint's intentional `NameFallback.None`).
+- **T1. Prompt-scoped answer-set contract & cross-prompt tests (S, highest value; answer mutations M).**
+  - `content/game-v1/game/phrases.json` is already tested in prompt context by `tests/Vocaterra.Host.Tests/PhraseSheetTests.cs` (and is
+    host-owned under ADR 0009, so it stays out of `ContentLinter`).
+  - Extend `ContentLinter` (`src/Vocaterra.Nlp/Content/ContentLinter.cs`) or a bundle contract test to evaluate all **2,326 answer-set
+    strings** (457 canonicals + 1,869 aliases) in the context of their actual prompt(s) (with prompt grammars and `NameFallback`), plus
+    every error-free intent example. Require `Communicated == true`, `Errors == []`, expected `ResolvedBy` and recast idempotence
+    (`Recast(s) == normalized(s)`). Keep a small waiver list for intentional prefix fragments (`me llamo`, `soy` in `lesson-my-name.json`)
+    and the 11 intentional unaccented aliases (`si`, `si quiero`, etc.) where accent restoration changes the recast.
   - **Do not** require rendered multi-sentence NPC dialogue or feedback templates (`Se dice «{expected}», no «{actual}»`) to analyze clean
     in `LinguisticAnalyzer`: it is a single-utterance learner analyzer that strips punctuation, and LanguageTool already checks NPC prose.
   - Add **cross-prompt contamination checks**: run answers from *other* lessons/intents against each constrained prompt to assert they do
@@ -378,8 +453,8 @@ to build a hand-written chunker.
     `VOCATERRA_RECORD_IDENTITY=1`. That makes even a 4000-line move reviewable instead of an unreadable raw diff.
 - **T3. A labelled A1/A2 learner-error benchmark with precision and recall per tag (M).**
   - Gather into one data file, for example `tests/corpus/learner-errors.jsonl`:
-    - the about 575 rows of `tests/Vocaterra.Nlp.Tests/Pipeline/Lines/`;
-    - the 139 tagged intent examples;
+    - the 631 rows of `tests/Vocaterra.Nlp.Tests/Pipeline/Lines/`;
+    - the 159 tagged intent examples;
     - the lines of the QA language reports;
     - the sentences of the construction theory files;
     - an **LLM-drafted, human-approved A1/A2 dialogue set** (Freeze pattern, as in the 2026-10-20 report) scoped to `content/game-v1`'s
@@ -393,8 +468,9 @@ to build a hand-written chunker.
   for one word fails these. Preconditions matter in Spanish so the relations do not produce false failures:
   - swap a noun for another of the same gender, number, lexical class **and stressed-`a` feminine class** (excluding homographs,
     `FixedPluralExpressions`, `DurationNouns` and `QuantityNouns`; and an adjective likewise): the verdict is the same;
-  - make a whole correct phrase plural or feminine, with the determiner, noun, adjective and agreeing verb changed together through
-    `MorphologyGenerator`: still clean;
+  - make a whole correct singular phrase plural (changing the article via `MorphologyGenerator.Article`, noun via `InflectNoun`, adjective
+    via `AgreeAdjective`, and agreeing verb via `Conjugate` — note `MorphologyGenerator` does not inflect noun gender or non-article
+    determiners): still clean;
   - strip the accents **only on words whose unaccented spelling is not another lexicon form** (not *él*/*el*, *compró*/*compro*,
     *sé*/*se*, *sí*/*si*, *más*/*mas*, where accent stripping legitimately changes Spanish grammar): still clean, with accent notes only;
   - **exploratory probes first (promote to gating after fixing clause/context rules):** prepend a greeting, *por favor* or *gracias*, or
@@ -402,10 +478,15 @@ to build a hand-written chunker.
     `IsClauseStart` not skipping *por favor*, `verbIndex - 1` adjacency checks, and `MaxSkippedBetween = 2` overflow).
 
   It uses the existing CsCheck setup and the fuzz project's generators.
-- **T5. Independent dev-time judges: LanguageTool differential + external tagger (S, then M).**
-  - **Immediate win (S):** LanguageTool is already wired up and cached in `tools/Vocaterra.Nlp.ContentBuilder/Grammar/`. Run it offline as
-    a **differential false-positive detector** over generated and test sentences for overlapping tags (`gender.agree`, `noun.number`,
-    `conj.person`): surface any sentence where the analyzer reports an error that LanguageTool calls clean.
+- **T5. Independent dev-time judges: LanguageTool false-negative check + external tagger (S, then M).**
+  - **Immediate win (S):** LanguageTool is already wired up in `tools/Vocaterra.Nlp.ContentBuilder/Grammar/` (`--offline` replays
+    `game-v1-cache.json` only; checking new strings requires running the local HTTP server via `scripts/languagetool.sh start`). Because LT
+    6.6 `es` has a high false-negative rate on learner Spanish (silent on 28.9% of tagged intent examples in `game-v1-cache.json`,
+    including 14.1% of `conj.person` and 15.2% of `gender.agree`, plus *tú habla*, *las casa*, *un espada*), treating LT silence as a
+    "false-positive detector" is noisy. Instead, expand `rule-tags.json` with the 5 missing Spanish agreement rules already seen in the
+    cache (`AGREEMENT_GUSTAR`, `AGREEMENT_POSTPONED_ADJ`, `AGREEMENT_SUBJECT_VERB_SG_PL`, `DET_FEM_NOM_FEM`, `AGREEMENT_SER_ADJ_SG`) and
+    use the existing `GrammarCommand.AddOracle` path (`oracle.untagged-but-flagged`) as a **false-negative detector**: surface sentences
+    that the analyzer calls clean but LanguageTool flags for agreement.
   - **External tagger (M):** Run Stanza or UDPipe as a separate local process (allowed by D10's dev-time half) over correct content and
     generated sentences, using an explicit **UD-to-`LexiconSchema` 10-POS crosswalk**, and report where its POS differs from
     `ReadingResolver`'s. Cache answers keyed by text and tool version, replay offline in CI, and keep accepted differences (such as AnCora's
@@ -418,7 +499,8 @@ to build a hand-written chunker.
     breaking. It is heavy, so it runs through `scripts/limited.sh` and outside the gate.
 - **T7. More from the fuzz suite (S).**
   - Add the weekly soak job the fuzz README describes.
-  - Generate two mutations in one sentence: O4 only ever makes one, and the verdict's dedup and ranking are untested for two.
+  - Generate two mutations in one sentence in O4/O5: `VerdictAssembler` dedup and ranking are already fuzzed by O10, but O4 only ever
+    applies one mutation, leaving multi-error interactions inside `LinguisticAnalyzer` and `RecastBuilder` untested.
   - Add mutations shaped like speech recognition errors: homophones (*a* and *ha*, *haber* and *a ver*), a dropped function word.
   - Have a failing seed append itself to a corpus file, so it runs on every later gate without being hand-pinned.
 - **T8. Determinism on other platforms (S).** Add a CI matrix with `windows-latest`, `macos-latest` and an arm64 runner, running the
@@ -434,24 +516,28 @@ Also: fix the doc disagreements listed under smaller points.
 
 ## 5. Suggested order
 
-1. **F, T10, T1 (prompt-scoped clean + cross-prompt), T2 (with grouped diff) and T5's LanguageTool differential check.** Fixes active
-   pipeline/linter/identity drift, catches lesson gaps and cross-prompt `vocab.wrong` collisions when content is written, and makes rule
-   diffs readable. None needs an owner decision.
-2. **A (separate lemma file), B (final-pass trace), T3 (A1/A2 benchmark), T6 and T9.** Open-class words become bundle data without
-   touching `wiktionary-es.json`, rules get names/coverage, and search/backtracking bounds are locked down.
-3. **Owner decision on D (before starting C).** Decide between a UD tagger + dependency parser (**D1**, which skips **C**), an in-house
-   integer perceptron POS tagger + chunker (**D2 + C**), or staying D0 rule-based with a shared clause-aware chunker (**C only**).
-4. **Execute D (with T5 tagger comparison) and/or C, then promote T4's metamorphic probes to gating invariants.**
+1. **F (including I10 bug fixes), T10, T1 (prompt-scoped answer sets + cross-prompt), T2 (with grouped diff) and T5's inverted LanguageTool
+   false-negative check.** Fixes active runtime bugs and pipeline/linter/identity drift, catches answer-set gaps and cross-prompt
+   `vocab.wrong` collisions when content is written, and makes rule diffs readable. None needs an owner decision.
+2. **B (final-pass trace), T3 (A1/A2 benchmark), T6, T9 and A (separate lemma file, after cleaning up `AnalysisRules.For` / `IRecastPolicy`).**
+   Rules get names/coverage, search/backtracking bounds are locked down, and open-class words become bundle data without touching
+   `wiktionary-es.json`.
+3. **Owner decision on D (before starting C), informed by T3.** Decide between a UD tagger + dependency parser (**D1**), an in-house
+   pure-C# integer perceptron POS tagger + chunker (**D2 + C**, or an integer transition-based parser), or staying D0 rule-based with a
+   shared clause-aware chunker (**C only**).
+4. **Execute D (with T5 tagger comparison) and/or C, plus G (prompt-independent grammar checking / meaning reconciliation), then promote
+   T4's metamorphic probes to gating invariants.**
 
 T7, T8, E and T1's analyzer-driven mutation follow-up can slot into any milestone.
 
 ## 6. Questions for the owner
 
-1. **Which path for D (and therefore C)?**
-   - **(a) Self-trained UD tagger + dependency parser** (e.g. UDPipe 1 or ONNX, behind the pack seam; settles D9 as replay-exact and D10 if
-     UDPipe 1 is linked) — removes the need to hand-build chunker **C** and handles syntax once;
-   - **(b) In-house integer perceptron POS tagger + chunker C** — stays D0 and MPL-free, but requires owning both a custom tagger
-     (training data, confidence margin, UD tagset crosswalk) and a hand-written chunker, plus explicit accent/slip/lemma passes;
+1. **Which path for D (and therefore C) — after F, T1, T2 and T3 give a clean baseline and benchmark?**
+   - **(a) Self-trained UD tagger + dependency parser** (e.g. UDPipe 1 behind the pack seam; requires settling D10 MPL-2.0, native SWIG
+     cross-compilation/RIDs, `ADR 0004` model gating, `ReplayEnvelope` recording and the 300 ms load budget) — replaces chunker **C** only
+     if its learner-error LAS holds up on ungrammatical A1/A2 sentences;
+   - **(b) In-house pure-C# integer perceptron POS tagger (+ chunker C, or an integer transition-based dependency parser)** — stays D0,
+     Apache-2.0, zero native deps and no `ADR 0004` gating split, while owning the training data, confidence margin and tagset crosswalk;
    - **(c) Stay D0 rule-based** — skip a trained tagger and invest in **A, B, F and a clause-aware shared chunker C** only.
 2. **For T3's learner-error benchmark, should we draft an A1/A2 dialogue set under the Freeze pattern, and/or filter real learner text
    (COWS-L2H, if its licence passes the allowlist) to short in-vocabulary sentences?** It would sit in the test tree, not the shipped bundle.
