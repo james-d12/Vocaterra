@@ -21,7 +21,7 @@ public static class AuthoringCli
     public const string Usage = """
         usage: scripts/content.sh author <command> [options]
 
-        commands (all read-only):
+        commands (all read-only except migrate):
           check [--watch]                     the core's load and the game's validator; problems as `file: message`. --watch runs it again on a change
                                               under the content folders and leaves on Ctrl+C.
           refs <id> [--all]                   where an id is defined and every use, grouped by kind of file, with the file and the JSON path.
@@ -33,6 +33,8 @@ public static class AuthoringCli
                                               --script reads the lines from a file instead of the keyboard.
           lesson [<id>]                       a lesson as a script to review: each step, its prompt, the accepted answers, the lines spoken and the
                                               English text. With no id, lists the lessons.
+          migrate agents [--check]            writes every agent file in the shorthand, with the modules of behaviours/ (CL07; run it again after a merge).
+                                              --check writes nothing and exits 1 when a file would change. The manifest is stale after a write: rehash.
 
         options for every command:
           --content <folder>                  the bundle's folder (default: the game's search, or VOCATERRA_CONTENT_DIR)
@@ -79,6 +81,7 @@ public static class AuthoringCli
                 "graph" => Commands.Graph(options, output, error),
                 "talk" => await Commands.TalkAsync(options, input, output, error, cancel),
                 "lesson" => Commands.Lesson(options, output, error),
+                "migrate" => Commands.MigrateAgents(options, output, error),
                 _ => Fail(error, $"unknown command '{options.Command}'"),
             };
         }
@@ -109,7 +112,7 @@ internal sealed class Options
     private readonly Dictionary<string, string?> _values = new(StringComparer.Ordinal);
 
     private static readonly string[] WithValue = ["--content", "--locale-dir", "--format", "--script"];
-    private static readonly string[] Flags = ["--watch", "--all"];
+    private static readonly string[] Flags = ["--watch", "--all", "--check"];
 
     public string? Command { get; private set; }
 
