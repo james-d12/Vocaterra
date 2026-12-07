@@ -775,8 +775,8 @@ public class PipelineTests
     public void ExplicitCorrectionUsesTheActivePromptsAnswerSetWhenAnswerIdsCollide()
     {
         // Both "inn-meet" (canonical "cómo te llamas") and "lesson-name-it" (canonical "es madera") use answerId "name".
-        // An explicit correction with empty Expected at lesson-name-it must model "es madera", not "cómo te llamas".
-        var prompt = TestSupport.Bundle.Prompts["lesson-name-it"];
+        // An explicit correction with empty Expected at first-class.name_it (answer set lesson-name-it) must model "es madera", not "cómo te llamas".
+        var prompt = TestSupport.Bundle.Prompts["first-class.name_it"];
         var counts = new Dictionary<string, int> { [ErrorTags.VocabUnknown] = 3 };
         var result = TestSupport.Pipeline("es madera z", RecognitionMode.Constrained)
             .Evaluate(TestSupport.Clip(), prompt, TestSupport.Context(agentId: "guide", repeats: counts));
