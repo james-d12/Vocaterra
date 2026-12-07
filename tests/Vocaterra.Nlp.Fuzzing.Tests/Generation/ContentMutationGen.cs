@@ -100,7 +100,10 @@ public sealed class ContentMutationGen
 
     private static int _counter;
 
+    // The bytes of every file but the host-owned binary ones (the speech clips, 190 MB and growing: held twice over, once per catalog, they would be a third of the
+    // fuzz heap); those are read from the catalog's directory when a copy needs them, and only their length is kept.
     private readonly Dictionary<string, byte[]> _files = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, long> _lengths = new(StringComparer.Ordinal);
     private readonly Dictionary<ContentMutationKind, List<(string File, string[] Path)>> _candidates = [];
     private readonly Dictionary<string, JsonNode> _parsed = new(StringComparer.Ordinal);
     private readonly ContentManifest _original;
@@ -114,7 +117,14 @@ public sealed class ContentMutationGen
         foreach (var path in System.IO.Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
         {
             var relative = Path.GetRelativePath(directory, path).Replace('\\', '/');
+            if (relative.StartsWith("speech/", StringComparison.Ordinal))
+            {
+                _lengths[relative] = new FileInfo(path).Length;
+                continue;
+            }
+
             _files[relative] = File.ReadAllBytes(path);
+            _lengths[relative] = _files[relative].Length;
         }
 
         foreach (var kind in Enum.GetValues<ContentMutationKind>())
@@ -145,7 +155,7 @@ public sealed class ContentMutationGen
             Walk(relative, root, [], null);
         }
 
-        foreach (var file in _files.Keys.Where(static f => f != "manifest.json"))
+        foreach (var file in _lengths.Keys.Where(static f => f != "manifest.json"))
         {
             _candidates[ContentMutationKind.FlipByte].Add((file, []));
         }
@@ -204,7 +214,7 @@ public sealed class ContentMutationGen
     public string Directory { get; }
 
     /// <summary>The bundle-relative paths of the files, in ordinal order.</summary>
-    public IReadOnlyList<string> Files => [.. _files.Keys];
+    public IReadOnlyList<string> Files => [.. _lengths.Keys];
 
     /// <summary>A generator over mutations: the seed picks the kind, the file, the place and the new value.</summary>
     public static Gen<ContentMutation> Mutation { get; } = Gen.ULong.Select(static seed => Shared.Build(new SeededRng(seed)));
@@ -229,7 +239,7 @@ public sealed class ContentMutationGen
             case ContentMutationKind.UnknownEnum:
                 return new ContentMutation(kind, file, path, JsonSerializer.Serialize(Navigate(_parsed[file], path)!.GetValue<string>() + "-unknown"));
             case ContentMutationKind.FlipByte:
-                return new ContentMutation(kind, file, [], $"{rng.NextInt(_files[file].Length)}:{rng.NextInt(8)}");
+                return new ContentMutation(kind, file, [], $"{rng.NextInt((int)_lengths[file])}:{rng.NextInt(8)}");
             case ContentMutationKind.EmptyRequiredString:
                 return new ContentMutation(kind, file, path, JsonSerializer.Serialize(string.Empty));
             default:
@@ -245,12 +255,18 @@ public sealed class ContentMutationGen
     {
         var directory = Path.Combine(Path.GetTempPath(), $"vocaterra-fuzz-content-{Environment.ProcessId}-{Interlocked.Increment(ref _counter)}");
         System.IO.Directory.CreateDirectory(directory);
-        foreach (var (relative, bytes) in _files)
+        foreach (var relative in _lengths.Keys)
         {
             var target = Path.Combine(directory, relative);
             System.IO.Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-            if (relative.StartsWith("speech/", StringComparison.Ordinal) && mutation?.File != relative && TryLink(target, Path.Combine(Directory, relative)))
+            if (!_files.TryGetValue(relative, out var bytes))
             {
+                if (mutation?.File != relative && TryLink(target, Path.Combine(Directory, relative)))
+                {
+                    continue;
+                }
+
+                File.Copy(Path.Combine(Directory, relative), target);
                 continue;
             }
 

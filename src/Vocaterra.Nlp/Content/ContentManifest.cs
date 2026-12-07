@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -139,7 +140,7 @@ public sealed record ContentManifest(
         var files = new List<ManifestFile>();
         foreach (var path in source.Paths)
         {
-            files.Add(ContentFiles.Digest(path, source.ReadBytes(path)));
+            files.Add(ContentFiles.DigestSource(source, path));
         }
 
         var id = bundleId ?? existing?.BundleId ?? fallbackId ?? "bundle";
@@ -264,6 +265,34 @@ internal static class ContentFiles
         }
 
         return new ManifestFile(path, DeterministicHash.Sha256Hex(data), data.Length);
+    }
+
+    /// <summary>
+    /// Computes the manifest entry of a file a source presents: a text file is read whole and canonicalised; any other file is hashed as a stream with bounded
+    /// memory when the source is a folder (M112), and otherwise read one file at a time and dropped (a layout source maps the virtual path to a physical one the
+    /// source keeps to itself).
+    /// </summary>
+    public static ManifestFile DigestSource(IBundleSource source, string path)
+    {
+        if (!IsText(path) && source is DirectorySource)
+        {
+            return DigestFile(path, Path.Combine(source.Location, path));
+        }
+
+        return Digest(path, source.ReadBytes(path));
+    }
+
+    /// <summary>Computes the manifest entry of a file on disk: a text file is read whole and canonicalised, any other file is hashed as a stream with bounded memory.</summary>
+    public static ManifestFile DigestFile(string path, string fullPath)
+    {
+        if (IsText(path))
+        {
+            return Digest(path, File.ReadAllBytes(fullPath));
+        }
+
+        using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 0, FileOptions.SequentialScan);
+        var length = stream.Length;
+        return new ManifestFile(path, Convert.ToHexStringLower(SHA256.HashData(stream)), length);
     }
 
     private static bool HasByteOrderMark(byte[] data)

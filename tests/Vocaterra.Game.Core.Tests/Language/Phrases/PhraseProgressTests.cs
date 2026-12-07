@@ -35,7 +35,7 @@ public sealed class PhraseProgressTests
     {
         var progress = New();
 
-        Assert.Equal(194, progress.Records.Count);
+        Assert.Equal(189, progress.Records.Count);
         Assert.Equal(progress.Sheet.Rows.Select(static r => r.Id), progress.Records.Select(static r => r.Id));
         Assert.Equal(
             ["aqui-tienes-cinco-bloques", "aqui-tienes-el-agua", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-tres-frutas", "como-te-llamas", "cuanto-cuesta", "cuanto-cuesta-el-terreno", "cuanto-es-todo", "donde-esta-el-rio", "donde-esta-la-herreria", "donde-esta-la-panaderia", "hay-pan", "hay-una-habitacion", "me-llamo-player", "muy-bien", "no-gracias", "pedir-agua", "puedo-pagar-con-fruta", "que-haces", "que-tal", "quiero-dos-panes", "quiero-un-terreno", "quiero-una-habitacion", "quiero-una-manzana-roja-por-favor", "si-por-favor", "vendo-madera"],

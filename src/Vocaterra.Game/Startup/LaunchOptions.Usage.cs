@@ -41,7 +41,7 @@ public sealed partial record LaunchOptions
         + "  --session <n>           start the run as play session n (1 to 99), so the lessons of session n are unlocked: `--session 2` unlocks the shopkeeper's lesson `en-la-tienda` (Z07),\n"
         + "                          `--session 3` the fisher's lesson `el-pueblo` once `en-la-tienda` is done (`--lesson-run el-pueblo` runs it whatever came before; Z10 renumbered the sessions),\n"
         + "                          `--session 4` the baker's lesson `numeros-y-pan` once `el-pueblo` is done, `--session 5` the mayor's lesson `gente-del-pueblo` once `numeros-y-pan` is done,\n"
-        + "                          `--session 6` `personas` after it, and so on to `--session 10` (`como-es`, `ayer`, `ayer-y-manana`, `ayer-en-el-pueblo`, `manana-en-el-pueblo`, `el-mercado`, each after the one before)\n"
+        + "                          `--session 6` `personas` after it, and so on to `--session 11` (`como-es`, `ayer`, `ayer-en-el-pueblo`, `manana-en-el-pueblo`, `el-mercado`, each after the one before)\n"
         + "  --skip-to-session <n>   a test aid: start a new game as play session n (2 up to the last session that has a lesson) as a learner who did everything before it:\n"
         + "                          the earlier sessions' lessons completed, session 1's camp done and its room at the inn given, the earlier orders delivered and paid, no practice counted;\n"
         + "                          the console, the session log and the saves say so. Not with --load, --session or --playtest (V12c)\n"

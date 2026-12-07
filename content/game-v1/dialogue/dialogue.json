@@ -1422,6 +1422,11 @@
         { "text": "¡Hablas muy bien español!" }
       ]
     },
+    "ayer-en-el-pueblo.again": {
+      "variants": [
+        { "text": "¡Hola otra vez! ¿Qué tal?" }
+      ]
+    },
     "ayer-en-el-pueblo.river": {
       "variants": [
         { "text": "¡Hola! ¿Fuiste al río ayer?" }
@@ -1429,57 +1434,42 @@
     },
     "ayer-en-el-pueblo.day": {
       "variants": [
-        { "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río." }
+        { "text": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río." }
       ]
     },
     "ayer-en-el-pueblo.luz": {
       "variants": [
-        { "text": "¿Qué hizo Luz ayer?" }
+        { "text": "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?" }
       ]
     },
     "ayer-en-el-pueblo.mar": {
       "variants": [
-        { "text": "¿Y qué hizo Mar?" }
-      ]
-    },
-    "ayer-en-el-pueblo.mayor_ate": {
-      "variants": [
-        { "text": "Por la tarde, Luz y Mar comieron pan en la plaza." }
-      ]
-    },
-    "ayer-en-el-pueblo.morning": {
-      "variants": [
-        { "text": "Por la mañana, Luz y yo fuimos a la tienda." }
+        { "text": "¿Y Mar? ¿Adónde fue primero?" }
       ]
     },
     "ayer-en-el-pueblo.where_went": {
       "variants": [
-        { "text": "¿Y Mar y tú? ¿Adónde fueron ayer?" }
+        { "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?" }
       ]
     },
     "ayer-en-el-pueblo.smith_waits": {
       "variants": [
-        { "text": "Domingo te busca. Está en la herrería." }
+        { "text": "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!" }
       ]
     },
     "ayer-en-el-pueblo.smith_ate": {
       "variants": [
-        { "text": "¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?" }
+        { "text": "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?" }
       ]
     },
-    "ayer-en-el-pueblo.must": {
+    "ayer-en-el-pueblo.bye": {
       "variants": [
-        { "text": "Mar fue al río y te busca. ¿Adónde tienes que ir?" }
+        { "text": "¡Gracias! Mar está en el río. ¡Hasta luego!" }
       ]
     },
-    "ayer-en-el-pueblo.sold": {
+    "ayer-en-el-pueblo.domingo": {
       "variants": [
-        { "text": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más." }
-      ]
-    },
-    "ayer-en-el-pueblo.bought": {
-      "variants": [
-        { "text": "¿Qué compró Luz ayer?" }
+        { "text": "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?" }
       ]
     },
     "ayer-en-el-pueblo.tomorrow": {
@@ -1499,22 +1489,22 @@
     },
     "manana-en-el-pueblo.wood": {
       "variants": [
-        { "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?" }
+        { "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?" }
       ]
     },
     "manana-en-el-pueblo.go": {
       "variants": [
-        { "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?" }
+        { "text": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?" }
       ]
     },
     "manana-en-el-pueblo.day": {
       "variants": [
-        { "text": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río." }
+        { "text": "¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí." }
       ]
     },
-    "manana-en-el-pueblo.luz_will": {
+    "manana-en-el-pueblo.make": {
       "variants": [
-        { "text": "¿Qué hará Luz mañana?" }
+        { "text": "¿Y tú? ¿Qué harás mañana?" }
       ]
     },
     "baker.buy": {

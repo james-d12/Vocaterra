@@ -105,9 +105,9 @@
       "aliases": ["compró pescado", "ella compró pescado", "ayer Luz compró pescado", "luz compró pescado ayer"]
     },
     {
-      "answerId": "luz-hara-pan",
-      "canonical": "luz hará pan",
-      "aliases": ["mañana Luz hará pan", "hará pan", "ella hará pan", "luz hará pan mañana"]
+      "answerId": "hare-pan",
+      "canonical": "haré pan",
+      "aliases": ["yo haré pan", "mañana haré pan", "haré pan mañana", "voy a hacer pan"]
     },
     { "include": "wellbeing-name-job-again-slower" },
     {

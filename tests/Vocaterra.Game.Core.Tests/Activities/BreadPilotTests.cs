@@ -251,24 +251,25 @@ public sealed class BreadPilotTests
     {
         var session = new VoxelSession(Data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
-        SessionSkip.Apply(session, 10); // sessions 1 to 9 counted as done: ayer-y-manana is done and Luz is met, so the class is open
-        session.Day = 11;
+        SessionSkip.Apply(session, 11); // sessions 1 to 10 counted as done, and Luz is met
+        session.Lessons.CountAsCompleted("el-mercado", 11); // the class comes after the market (Z13: session 12), so the market is counted too and the class is open
+        session.Day = 13;
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
         return session;
     }
 
     [Fact]
-    public void TheClassIsOptionalAfterAyerYMananaAtLuzAndSessionsOneToTenAreAsTheyWere()
+    public void TheClassIsOptionalAfterElMercadoAtLuzAndSessionsOneToTwelveAreAsTheyWere()
     {
         var book = Data.Lessons;
         var lesson = book.Find("en-la-panaderia")!;
 
-        Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-y-manana", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia"], book.Lessons.Select(static l => l.Id));
-        Assert.Equal(("baker", 11, false, "ayer-y-manana", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia", "ayer-y-manana"], book.Lessons.Select(static l => l.Id));
+        Assert.Equal(("baker", 12, false, "el-mercado", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.Equal(["voy-a-hacer-pan", "hice-pan", "quiero-harina", "vendo-pan"], lesson.TaughtPhrases);
-        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 9, 10], book.Lessons.Take(14).Select(static l => l.Session)); // Z10: the rebuilt lessons are sessions 2 to 5; ayer-y-manana shares 8 with ayer until Z14
-        Assert.DoesNotContain(book.Lessons.Take(14), static l => l.Steps.Any(s => s.Phrase is "voy-a-hacer-pan" or "hice-pan" or "quiero-harina" or "vendo-pan"));
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], book.Lessons.Take(14).Select(static l => l.Session)); // Z13: sessions 1 to 12, ayer-y-manana (13) at the end until Z14
+        Assert.DoesNotContain(book.Lessons.Where(static l => l.Id != "en-la-panaderia"), static l => l.Steps.Any(s => s.Phrase is "voy-a-hacer-pan" or "hice-pan" or "quiero-harina" or "vendo-pan"));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
     }
 

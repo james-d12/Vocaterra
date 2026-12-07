@@ -702,21 +702,7 @@
       "phrase": "el-dia-de-ayer",
       "lesson": "ayer-en-el-pueblo",
       "line": "ayer-en-el-pueblo.day.1",
-      "spanish": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.comieron-en-la-plaza",
-      "kind": "comprehension",
-      "phrase": "comieron-en-la-plaza",
-      "lesson": "ayer-en-el-pueblo",
-      "line": "ayer-en-el-pueblo.mayor_ate.1",
-      "spanish": "Por la tarde, Luz y Mar comieron pan en la plaza.",
+      "spanish": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
       "options": [
         {},
         {},
@@ -730,7 +716,7 @@
       "phrase": "adonde-fueron",
       "lesson": "ayer-en-el-pueblo",
       "line": "ayer-en-el-pueblo.where_went.1",
-      "spanish": "¿Y Mar y tú? ¿Adónde fueron ayer?",
+      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
       "options": [
         {},
         {},
@@ -739,50 +725,44 @@
       "correct": 0
     },
     {
-      "id": "hear.le-vendi-pescado",
-      "kind": "comprehension",
-      "phrase": "le-vendi-pescado",
-      "lesson": "ayer-en-el-pueblo",
-      "line": "ayer-en-el-pueblo.sold.1",
-      "spanish": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "say.luz-hizo-pan",
+      "id": "say.hizo-pan",
       "kind": "production",
-      "phrase": "luz-hizo-pan",
+      "phrase": "hizo-pan",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "ayer-en-el-pueblo.luz_made",
       "intent": "state_action"
     },
     {
-      "id": "say.fuimos-al-rio",
+      "id": "say.fuimos-a-la-panaderia",
       "kind": "production",
-      "phrase": "fuimos-al-rio",
+      "phrase": "fuimos-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "ayer-en-el-pueblo.we_went",
       "intent": "state_action"
     },
     {
-      "id": "say.ellos-comieron-pan",
+      "id": "say.comieron-pan",
       "kind": "production",
-      "phrase": "ellos-comieron-pan",
+      "phrase": "comieron-pan",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "ayer-en-el-pueblo.they_ate",
       "intent": "state_action"
     },
     {
-      "id": "say.tengo-que-ir",
+      "id": "say.fue-a-la-panaderia",
       "kind": "production",
-      "phrase": "tengo-que-ir",
+      "phrase": "fue-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "ayer-en-el-pueblo.must_go",
-      "intent": "state_obligation"
+      "prompt": "ayer-en-el-pueblo.mar_went",
+      "intent": "state_action"
+    },
+    {
+      "id": "say.domingo-compro-madera",
+      "kind": "production",
+      "phrase": "domingo-compro-madera",
+      "lesson": "ayer-en-el-pueblo",
+      "prompt": "ayer-en-el-pueblo.domingo_bought",
+      "intent": "state_action"
     },
     {
       "id": "hear.que-haras-manana",
@@ -813,12 +793,12 @@
       "correct": 0
     },
     {
-      "id": "hear.mar-pescara",
+      "id": "hear.mar-tiene-madera",
       "kind": "comprehension",
-      "phrase": "mar-pescara",
+      "phrase": "mar-tiene-madera",
       "lesson": "manana-en-el-pueblo",
       "line": "manana-en-el-pueblo.go.1",
-      "spanish": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?",
+      "spanish": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?",
       "options": [
         {},
         {},
@@ -832,7 +812,7 @@
       "phrase": "el-dia-de-manana",
       "lesson": "manana-en-el-pueblo",
       "line": "manana-en-el-pueblo.day.1",
-      "spanish": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.",
+      "spanish": "¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.",
       "options": [
         {},
         {},
@@ -857,19 +837,19 @@
       "intent": "state_action"
     },
     {
-      "id": "say.ire-al-rio",
+      "id": "say.ire-a-la-panaderia",
       "kind": "production",
-      "phrase": "ire-al-rio",
+      "phrase": "ire-a-la-panaderia",
       "lesson": "manana-en-el-pueblo",
       "prompt": "manana-en-el-pueblo.will_go",
       "intent": "state_action"
     },
     {
-      "id": "say.luz-hara-pan",
+      "id": "say.hare-pan",
       "kind": "production",
-      "phrase": "luz-hara-pan",
+      "phrase": "hare-pan",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "manana-en-el-pueblo.luz_will",
+      "prompt": "manana-en-el-pueblo.will_bake",
       "intent": "state_action"
     },
     {

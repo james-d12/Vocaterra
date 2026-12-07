@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Speech;
 
 /// <summary>
 /// The phrases Mañana en el pueblo asks the learner to say (village-plan V17), spoken: Kokoro says each at its step and Vosk hears it through the worker at the step's prompt
-/// (the round trip every content milestone runs once, village-plan section 4). The lesson's simple futures must be heard: compraré, buscaré, iré and hará. A word the
+/// (the round trip every content milestone runs once, village-plan section 4). The lesson's simple futures must be heard: compraré, buscaré, iré and haré. A word the
 /// recognizer cannot hear would fail here; it would go to the learner's hearing side or to a typed-only variant. And the baker's name said as a vocative before a plan, at
 /// her open prompt (which takes state_action since V17), is heard and read without it. Skipped without the models.
 /// </summary>
@@ -17,9 +17,9 @@ public sealed class TomorrowSpokenTests(ITestOutputHelper output)
     private static readonly (string Step, string Spoken, string[] MustHear)[] Said =
     [
         ("m1-buy", "Mañana compraré pan.", ["mañana", "compraré", "pan"]),
-        ("m2-wood", "Buscaré madera para Luz.", ["buscaré", "madera", "para", "luz"]),
-        ("m2-go", "Iré al río.", ["iré", "río"]),
-        ("m3-luz", "Luz hará pan.", ["luz", "hará", "pan"]),
+        ("m2-wood", "Buscaré madera.", ["buscaré", "madera"]),
+        ("m2-go", "Iré a la panadería.", ["iré", "panadería"]),
+        ("m3-make", "Haré pan.", ["haré", "pan"]),
     ];
 
     [ModelFact(needsKokoro: true)]

@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-will-bake",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "bread",
+      "canonical": "haré pan",
+      "aliases": ["yo haré pan", "mañana haré pan", "haré pan mañana", "pasado mañana haré pan", "voy a hacer pan", "mañana voy a hacer pan"]
+    },
+    { "include": "help-dont-know" }
+  ]
+}

@@ -514,6 +514,8 @@ can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a fr
 
 **Lesson 10 `ayer` (Z12, 2026-12-07).** The villager, a2, session 8, 11 steps (7 said); five new items ayer, compré, comí, fui, tuve; the past said in the first person, each answer with `person: 1sg` and `tense: pret`; «tuve» is said in «tuve que ir» (the owner, 2026-12-07) and «quería», «tenía» are heard only. A present without a time word is a lesson miss with the tense retry; with «ayer» the core flags `conj.tense` (a slip) and the step goes on. The step's tense check reads the first verb only. A lesson id may be an ordinary Spanish word: `NoLessonIdsInSourceTests` exempts «ayer» in the Spanish pack.
 
+**Lessons 11 and 12 (Z13, 2026-12-07).** «Ayer en el pueblo» (`ayer-en-el-pueblo`, villager, smith, fisher, session 9): the village's yesterday in the third person and «nosotros» (hizo, fue, fuimos, comieron, compró), each fact heard from an NPC before the learner retells it with another person; checks `person` and `tense: pret`. «Mañana en el pueblo» (`manana-en-el-pueblo`, baker, smith, fisher, session 10): the one-word future (compraré, buscaré, iré, haré) next to «voy a»; each answer `person: 1sg, tense: fut`; «voy a» and a present with a time word are credited with the `futureNote`. (Lesson 10 counts 8 new items by `LessonMetrics`, not five; the owner allowed them.)
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error

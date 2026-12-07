@@ -188,7 +188,7 @@ public sealed class WeatherAndWellbeingTests
     public void TheBookCreditsAWeatherLineAsFreeTalkDoesAndTheNounOfItsWeatherWordOnce()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(session, 10);
+        SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "smith");
         _ = session.OpenTalk("smith");
         for (var i = 0; session.Lessons.Engaged && i < 50; i++)

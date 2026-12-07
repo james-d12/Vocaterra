@@ -314,7 +314,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 9, 10, 11], book.Lessons.Select(static l => l.Session)); // Z10: the rebuilt lessons are sessions 2 to 5, the rest keep theirs until Z14 renumbers them
+        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], book.Lessons.Select(static l => l.Session)); // Z10: the rebuilt lessons are sessions 2 to 5, the rest keep theirs until Z14 renumbers them
     }
 
     [Fact]

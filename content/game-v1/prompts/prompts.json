@@ -507,6 +507,20 @@
       "text": "¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?"
     },
     {
+      "promptId": "ayer-en-el-pueblo.mar_went",
+      "answerSetId": "lesson-mar-went",
+      "allowedIntentIds": ["state_action"],
+      "agentId": "mayor",
+      "text": "¿Y Mar? ¿Adónde fue?"
+    },
+    {
+      "promptId": "ayer-en-el-pueblo.domingo_bought",
+      "answerSetId": "lesson-domingo-bought",
+      "allowedIntentIds": ["state_action"],
+      "agentId": "fisher",
+      "text": "¿Y Domingo? ¿Qué compró ayer?"
+    },
+    {
       "promptId": "ayer-en-el-pueblo.must_go",
       "answerSetId": "lesson-must-go",
       "allowedIntentIds": ["state_obligation"],
@@ -532,14 +546,14 @@
       "answerSetId": "lesson-will-fetch",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
-      "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?"
+      "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?"
     },
     {
       "promptId": "manana-en-el-pueblo.will_go",
       "answerSetId": "lesson-will-go",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
-      "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?"
+      "text": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?"
     },
     {
       "promptId": "manana-en-el-pueblo.luz_will",
@@ -547,6 +561,13 @@
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Qué hará Luz mañana?"
+    },
+    {
+      "promptId": "manana-en-el-pueblo.will_bake",
+      "answerSetId": "lesson-will-bake",
+      "allowedIntentIds": ["state_action"],
+      "agentId": "fisher",
+      "text": "¿Y tú? ¿Qué harás mañana?"
     },
     {
       "promptId": "el-mercado.loaves",
