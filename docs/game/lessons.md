@@ -510,6 +510,8 @@ noun and «mucho», and adjectives («rojas y grandes»). Their steps and metric
 **`meeting` (Z11).** A step flag, `first` or `again`: the step runs only on a first meeting with its NPC, or only after one, so a lesson
 can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a friend (`como-es` `c1`).
 
+**Z11b (2026-12-07).** `como-es` no longer has its own «thanks» step: `c5-thanks` (a model step that said «¡Gracias! Toma tres manzanas.» again after the delivery) is gone, so the delivery's reply is the only one; the lesson is 14 steps. The Lessons page's «meet León first» is true and kept: the class opens on the first talk with León (that talk marks him met), as `el-pueblo` opens on Mar's. Lesson 6's review `b1-how` asks `voy-a-comprar-pan` on time at session 4: it was credited at El pueblo's `r10-plan` in session 3, and the sitting change makes it due with no gap.
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error

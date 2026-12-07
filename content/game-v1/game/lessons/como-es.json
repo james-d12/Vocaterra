@@ -124,11 +124,6 @@
       }
     },
     {
-      "id": "c5-thanks",
-      "type": "model",
-      "line": "farmer_delivered.1"
-    },
-    {
       "id": "c6-review",
       "type": "review",
       "candidates": [

@@ -107,7 +107,7 @@
 {"path":"game/lessons.json","sha256":"cc1f8ad18fe10088c21071a68cbdae68c96ccdf056c34874a1662c7900218c6d","bytes":1795},
 {"path":"game/lessons/ayer-en-el-pueblo.json","sha256":"4669d2926695924ccfb5d616706dcab32076352d586789f855a7b8721ccc9e3b","bytes":4144},
 {"path":"game/lessons/ayer-y-manana.json","sha256":"4eb2d84c2aebe5a5789131a25bb1f838ca65eeb6132f2a37e928eaacd5f7bd13","bytes":5314},
-{"path":"game/lessons/como-es.json","sha256":"f18698cbddeb653a66ddd6d618dede7be651e876d9e8e0e8e68df7d5b1775dca","bytes":3326},
+{"path":"game/lessons/como-es.json","sha256":"1362d17a68cd4d2b0b6784c36b1446dcee2b2455896effa72cead7ce614b2658","bytes":3230},
 {"path":"game/lessons/el-mercado.json","sha256":"953e2c6d939c9f820a288149a962790937ab515c54018fb2bc78bac7df440e84","bytes":4659},
 {"path":"game/lessons/el-pueblo.json","sha256":"edc3f35f97d3c9431c1dec9dc93803e29caa64677f79a1bef187a18993b2cafb","bytes":2436},
 {"path":"game/lessons/en-la-panaderia.json","sha256":"5c3ee3231305bfb7313830947c24d550310526d0cf9fb8a9be02919604a89d92","bytes":2852},
@@ -2140,4 +2140,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"1f21e5234583171299bfa1c3c0f6028bc2e68b9d835489258bf79d0fe725f194"}
+],"bundleHash":"675f2bf054621609dc87a1e7854b5241a05b34eec92645a344d54c61b1ad941c"}

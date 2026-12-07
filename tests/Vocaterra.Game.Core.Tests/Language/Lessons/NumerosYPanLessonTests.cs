@@ -256,6 +256,16 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         Assert.True(session.Lessons.Engaged);
     }
 
+    [Fact]
+    public void TakenOnTimeAtSessionFourTheClassAsksElPueblosPlanAsItsFirstReview()
+    {
+        // Z11b (the owner's «Add a due phrase»): El pueblo's plan (voy-a-comprar-pan) was credited in session 3, so at session 4 it is due (the sitting changed, no gap),
+        // and b1-how asks it. The late case (day 5) is the test below; the spacing rules are unchanged.
+        var session = SessionFourAtBaker();
+        var first = session.Lessons.Current!;
+        Assert.Equal(("b1-how", "voy-a-comprar-pan", "¡Hola! ¿Qué vas a hacer hoy?"), (first.Id, first.Phrase, first.Line!.Text));
+    }
+
     [Theory]
     [InlineData(4, true)]
     [InlineData(3, false)]
