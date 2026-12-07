@@ -131,20 +131,6 @@
       "correct": 0
     },
     {
-      "id": "hear.que-quieren-ustedes",
-      "kind": "comprehension",
-      "phrase": "que-quieren-ustedes",
-      "lesson": "personas",
-      "line": "guide.lesson.shop.all.1",
-      "spanish": "¿Qué quieren ustedes?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
       "id": "say.pedir-agua",
       "kind": "production",
       "phrase": "pedir-agua",
@@ -353,22 +339,35 @@
       "lemma": "querer"
     },
     {
-      "id": "say.ella-quiere-fruta",
+      "id": "say.queremos-pan-y-agua",
       "kind": "production",
-      "phrase": "ella-quiere-fruta",
+      "phrase": "queremos-pan-y-agua",
       "lesson": "personas",
-      "prompt": "lesson-she",
+      "prompt": "lesson-we-have",
       "intent": "state_want",
       "lemma": "querer"
     },
     {
-      "id": "say.necesitamos-agua",
+      "id": "say.tengo-que-comprar-pan",
       "kind": "production",
-      "phrase": "necesitamos-agua",
+      "phrase": "tengo-que-comprar-pan",
       "lesson": "personas",
-      "prompt": "lesson-we",
-      "intent": "state_want",
-      "lemma": "necesitar"
+      "prompt": "lesson-must-buy",
+      "intent": "state_obligation"
+    },
+    {
+      "id": "hear.si-hay-pan",
+      "kind": "comprehension",
+      "phrase": "si-hay-pan",
+      "lesson": "personas",
+      "line": "guide.lesson.shop.bread.1",
+      "spanish": "Sí, hay pan. Cuesta dos monedas.",
+      "options": [
+        {},
+        {},
+        {}
+      ],
+      "correct": 0
     },
     {
       "id": "hear.que-vas-a-comer",
@@ -626,20 +625,6 @@
       "correct": 0
     },
     {
-      "id": "hear.te-gusta-el-pan",
-      "kind": "comprehension",
-      "phrase": "te-gusta-el-pan",
-      "lesson": "como-es",
-      "line": "guide.lesson.farmer.like.1",
-      "spanish": "¿Te gusta el pan?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
       "id": "hear.mis-plantas-necesitan-agua",
       "kind": "comprehension",
       "phrase": "mis-plantas-necesitan-agua",
@@ -654,50 +639,28 @@
       "correct": 0
     },
     {
-      "id": "hear.el-pan-es-de-luz",
-      "kind": "comprehension",
-      "phrase": "el-pan-es-de-luz",
+      "id": "say.me-gusta-la-manzana",
+      "kind": "production",
+      "phrase": "me-gusta-la-manzana",
       "lesson": "como-es",
-      "line": "guide.lesson.shop.luz.1",
-      "spanish": "El pan es de Luz, de la panadería.",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
+      "prompt": "lesson-like",
+      "intent": "state_like"
     },
     {
-      "id": "say.la-manzana-es-roja",
+      "id": "say.la-manzana-es-grande",
       "kind": "production",
-      "phrase": "la-manzana-es-roja",
+      "phrase": "la-manzana-es-grande",
       "lesson": "como-es",
       "prompt": "lesson-apple",
       "intent": "describe"
     },
     {
-      "id": "say.me-gustan-las-manzanas",
+      "id": "say.quiero-una-manzana-roja-por-favor",
       "kind": "production",
-      "phrase": "me-gustan-las-manzanas",
-      "lesson": "como-es",
-      "prompt": "lesson-like-apples",
-      "intent": "state_like"
-    },
-    {
-      "id": "say.quiero-tres-manzanas-rojas",
-      "kind": "production",
-      "phrase": "quiero-tres-manzanas-rojas",
+      "phrase": "quiero-una-manzana-roja-por-favor",
       "lesson": "como-es",
       "prompt": "farmer-open",
       "intent": "request_item"
-    },
-    {
-      "id": "say.me-gusto-el-pan",
-      "kind": "production",
-      "phrase": "me-gusto-el-pan",
-      "lesson": "como-es",
-      "prompt": "lesson-liked",
-      "intent": "state_like"
     },
     {
       "id": "hear.el-dia-de-ayer",

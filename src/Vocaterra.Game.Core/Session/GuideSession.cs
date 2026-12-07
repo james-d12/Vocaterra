@@ -103,6 +103,7 @@ public abstract partial class GuideSession : IDisposable
     private long _keyWordsStart;
     private NpcOpening? _delayedOpening;
     private bool _meetPending; // Z06c: the talk just opened is the player's first with this NPC
+    private bool _firstTalk; // Z11: the same, kept until the talk ends (a lesson step reads it; _meetPending is spent when the NPC has spoken)
     private bool _talkOpen;
     private PhraseReview? _retry;
 

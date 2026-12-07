@@ -98,6 +98,7 @@ public abstract partial class GuideSession
         _talkOpen = true;
         _delayedOpening = null;
         _meetPending = !_met.Contains(npc); // Z06c: the first opening of an NPC the player has not met raises <npc>.meet
+        _firstTalk = _meetPending;
         _met.Add(npc); // L01: a class opens on having met its teacher
         _deckClaim = Deck.Claims(npc);
         if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
@@ -249,6 +250,10 @@ public abstract partial class GuideSession
     /// <param name="lesson">The lesson.</param>
     /// <param name="step">The step.</param>
     internal virtual bool OrderOfStepKnown(string lesson, string step) => false;
+
+    /// <summary>Whether the talk open at this NPC is the player's first with them (Z11, a lesson step's <c>meeting</c>). It stays so until the talk ends, though a class always opens on having met its teacher (L01).</summary>
+    /// <param name="npc">The NPC.</param>
+    internal bool FirstTalkWith(string npc) => _firstTalk && _talkOpen && string.Equals(CurrentNpc, npc, StringComparison.Ordinal);
 
     /// <summary>
     /// Whether the bag already holds what a lesson's <c>do</c> step waits for a pickup of (V23a): at least <paramref name="needed"/> of the noun's items, so a learner who
@@ -465,6 +470,7 @@ public abstract partial class GuideSession
         EndReview();
         Lessons.OnTalkClosed();
         _talkOpen = false;
+        _firstTalk = false;
         _keyWordsPending = false;
         _keyWordCards = [];
         _delayedOpening = null;

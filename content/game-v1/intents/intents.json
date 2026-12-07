@@ -183,6 +183,12 @@
       ],
       "lint": {"allowOverlap": ["ask_help"]},
       "examples": [
+        {"text": "quiero una manzana, por favor", "errors": [], "prompt": "lesson-apple-want"},
+        {"text": "quiero una manzana roja, por favor", "errors": [], "prompt": "lesson-apple-want"},
+        {"text": "quiero una manzana roja", "errors": [], "prompt": "lesson-apple-want"},
+        {"text": "una manzana roja, por favor", "errors": [], "prompt": "lesson-apple-want"},
+        {"text": "quiero un manzana roja", "errors": ["gender.agree"], "prompt": "lesson-apple-want"},
+        {"text": "quiero una manzana roja, por favor", "errors": [], "prompt": "farmer-open"},
         {"text": "quiero comprar pan", "errors": [], "prompt": "stall-need"},
         {"text": "quiero comprar pan, pero no tengo monedas", "errors": [], "prompt": "stall-need"},
         {"text": "necesito comprar pan pero no tengo monedas", "errors": [], "prompt": "stall-need"},
@@ -415,6 +421,11 @@
         { "lemmas": ["tener"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
       "examples": [
+        {"text": "tenemos frutas", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "tenemos fruta", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "nosotros tenemos fruta", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "tenemos una fruta", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "nosotros tiene fruta", "errors": ["conj.person"], "prompt": "lesson-we-have"},
         {"text": "domingo tiene madera", "errors": [], "prompt": "lesson-have"},
         {"text": "mar tiene fruta", "errors": [], "prompt": "lesson-have"},
         {"text": "tienes veinte panes", "errors": [], "prompt": "lesson-loaves"},
@@ -482,8 +493,16 @@
         { "lemmas": ["querer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
         { "lemmas": ["necesitar"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
-      "lint": {"allowOverlap": ["request_item", "ask_help"], "allowRuleOnly": ["luna quiere fruta", "necesito un poco de agua"]},
+      "lint": {"allowOverlap": ["request_item", "ask_help"], "allowRuleOnly": ["luna quiere fruta", "necesito un poco de agua", "queremos pan y agua", "nosotros queremos pan y agua", "nosotros quiere pan y agua"]},
       "examples": [
+        {"text": "queremos pan y agua", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "nosotros queremos pan y agua", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "queremos pan", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "necesitamos monedas", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "nosotros necesitamos monedas", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "necesitamos una moneda", "errors": [], "prompt": "lesson-we-have"},
+        {"text": "nosotros quiere pan y agua", "errors": ["conj.person"], "prompt": "lesson-we-have"},
+        {"text": "nosotros necesita monedas", "errors": ["conj.person"], "prompt": "lesson-we-have"},
         {"text": "domingo quiere madera", "errors": [], "prompt": "lesson-she"},
         {"text": "luz necesita pan", "errors": [], "prompt": "lesson-she"},
         {"text": "ella quiere fruta", "errors": [], "prompt": "lesson-she"},
@@ -1021,6 +1040,10 @@
         { "lemmas": ["haber"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
       "examples": [
+        {"text": "¿hay pan?", "errors": [], "prompt": "lesson-hay-pan"},
+        {"text": "hay pan", "errors": [], "prompt": "lesson-hay-pan"},
+        {"text": "¿hay pan aquí?", "errors": [], "prompt": "lesson-hay-pan"},
+        {"text": "hay pans", "errors": ["noun.number"], "prompt": "lesson-hay-pan"},
         {"text": "hay un pozo en el pueblo", "errors": [], "prompt": "lesson-hay"},
         {"text": "hay un pozo", "errors": [], "prompt": "lesson-hay"},
         {"text": "hay un pozo aquí", "errors": [], "prompt": "lesson-hay"},
@@ -1179,6 +1202,12 @@
         "[VERB:hacer] [NOUN:object] (muy|más|menos)? [ADJ]"
       ],
       "examples": [
+        {"text": "la manzana es grande", "errors": [], "prompt": "lesson-apple"},
+        {"text": "es grande", "errors": [], "prompt": "lesson-apple"},
+        {"text": "sí, es grande", "errors": [], "prompt": "lesson-apple"},
+        {"text": "la manzana es muy grande", "errors": [], "prompt": "lesson-apple"},
+        {"text": "la manzana son grande", "errors": ["conj.person"], "prompt": "lesson-apple"},
+        {"text": "el manzana es grande", "errors": ["gender.agree"], "prompt": "lesson-apple"},
         {"text": "es muy caro", "errors": [], "prompt": "lesson-dear"},
         {"text": "es caro", "errors": [], "prompt": "lesson-dear"},
         {"text": "sí, es muy caro", "errors": [], "prompt": "lesson-dear"},
@@ -1241,6 +1270,13 @@
         {"text": "me gustó mucho el pan", "errors": [], "prompt": "lesson-liked"},
         {"text": "ayer me gustó el pan", "errors": [], "prompt": "lesson-liked"},
         {"text": "ayer me gusta el pan", "errors": ["conj.tense"], "prompt": "lesson-liked"},
+        {"text": "me gusta la manzana", "errors": [], "prompt": "lesson-like"},
+        {"text": "sí, me gusta la manzana", "errors": [], "prompt": "lesson-like"},
+        {"text": "me gusta", "errors": [], "prompt": "lesson-like"},
+        {"text": "me gusta mucho la manzana", "errors": [], "prompt": "lesson-like"},
+        {"text": "me gustan la manzana", "errors": ["conj.person"], "prompt": "lesson-like"},
+        {"text": "me gusta mucho", "errors": [], "prompt": "lesson-like-much"},
+        {"text": "sí, me gusta mucho", "errors": [], "prompt": "lesson-like-much"},
         "no me gusta el pan",
         "me gustan las frutas"
       ]
@@ -1257,6 +1293,10 @@
         { "lemmas": ["tener", "que"], "requiresSlots": [] }
       ],
       "examples": [
+        {"text": "tengo que comprar pan", "errors": [], "prompt": "lesson-must-buy"},
+        {"text": "yo tengo que comprar pan", "errors": [], "prompt": "lesson-must-buy"},
+        {"text": "sí, tengo que comprar pan", "errors": [], "prompt": "lesson-must-buy"},
+        {"text": "yo tiene que comprar pan", "errors": ["conj.person"], "prompt": "lesson-must-buy"},
         {"text": "tengo que ir al río", "errors": [], "prompt": "lesson-must-go"},
         {"text": "yo tengo que ir al río", "errors": [], "prompt": "lesson-must-go"},
         {"text": "sí, tengo que ir al río", "errors": [], "prompt": "lesson-must-go"},

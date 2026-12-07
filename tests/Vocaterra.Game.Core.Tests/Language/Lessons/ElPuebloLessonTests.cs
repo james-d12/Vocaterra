@@ -591,58 +591,9 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         var personas = Book.Find("personas")!;
         var ayer = Book.Find("ayer-y-manana")!;
 
-        Assert.Equal([("p0-hello", "villager"), ("p4-review", "shopkeeper")], personas.Steps.Where(static s => s.Type == LessonStepType.Review).Select(s => (s.Id, personas.NpcOf(s))));
+        Assert.Equal([("p4-need", "shopkeeper")], personas.Steps.Where(static s => s.Type == LessonStepType.Review).Select(s => (s.Id, personas.NpcOf(s))));
         Assert.Equal([("f0-review", "villager"), ("y0-review", "shopkeeper")], ayer.Steps.Where(static s => s.Type == LessonStepType.Review).Select(s => (s.Id, ayer.NpcOf(s))));
-        Assert.Equal(["quiero-madera", "necesitamos-agua", "ella-quiere-fruta"], ayer.Steps.Single(static s => s.Id == "f0-review").Candidates!.Select(static c => c.Phrase)); // session 2's, at the villager
-        Assert.Equal(["necesito-pan", "queremos-pan", "tengo-botella"], ayer.Steps.Single(static s => s.Id == "y0-review").Candidates!.Select(static c => c.Phrase)); // and at the stall
-    }
-
-    [Theory]
-    [InlineData("Ana", "hola me llamo ana")]
-    [InlineData("Siobhán", "hola me llamo siobhan")] // a name that is not the default Sam: the player's own, said the way the recognizer writes it
-    [InlineData("Ana", "hola soy ana")]
-    [InlineData("Ana", "me llamo ana")]
-    public void TheVillagerAsksTheNameAndTheLearnerAnswersWithAGreetingAndTheirName(string player, string said)
-    {
-        // Z04b: the name comes back when a new person asks it (the villager, on day 2), not when Luna asks it again; the step is the review of «Me llamo» (lesson 1's row, at its prompt).
-        var session = AtVillagerOnDayTwo(player);
-
-        var step = session.Lessons.Current!;
-        Assert.Equal(("p0-hello", LessonStepType.Review, "me-llamo-player", "¡Hola! ¿Cómo te llamas?", "lesson-my-name"), (step.Id, step.Type, step.Phrase, step.Line!.Text, step.Prompt));
-
-        var turn = session.Say(said);
-
-        Assert.Equal("ask_name", turn.Intent);
-        Assert.Equal("p1-intro", session.Lessons.Current!.Id);
-        Assert.Equal("me-llamo-player, lesson", session.Events.OfType<WorldEvent>().Single(static e => e.Name == WorldEvents.ReviewAnswered).Detail);
-    }
-
-    [Fact]
-    public void TheVillagersNameQuestionIsSkippedWhenTheNameWasNeverSaidInLessonOne()
-    {
-        var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountBookBefore(session, "personas"); // the classes counted done, not played: «Me llamo» is not due
-        session.Day = 6;
-        session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
-
-        _ = session.OpenTalkForClass("villager");
-
-        Assert.Equal("p1-intro", session.Lessons.Current!.Id);
-    }
-
-    // Lesson 1 played for real with the player's name, the others counted, then the villager on the second day.
-    private static VoxelSession AtVillagerOnDayTwo(string player)
-    {
-        var session = HolaLessonTests.AtStep("h15-recap", player);
-        Assert.True(session.Lessons.Continue());
-        session.EndTalk();
-        Stage.CountBookBefore(session, "personas");
-        session.Day = 6; // a new play session: «Me llamo» is due
-        session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
-        Assert.Equal("personas", session.Lessons.Active?.Id);
-        return session;
+        Assert.Equal(["queremos-pan-y-agua", "tenemos-fruta", "necesitamos-monedas"], ayer.Steps.Single(static s => s.Id == "f0-review").Candidates!.Select(static c => c.Phrase)); // session 2's, at the villager
+        Assert.Equal(["necesito-pan", "hay-pan", "quiero-agua-por-favor"], ayer.Steps.Single(static s => s.Id == "y0-review").Candidates!.Select(static c => c.Phrase)); // and at the stall
     }
 }

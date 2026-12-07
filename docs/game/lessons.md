@@ -500,6 +500,18 @@ comes first and the offer comes back in a later talk. Nor is it made while a rep
 `CheckBank.AskedIn` (the check battery's pilot sessions). Moving `el-pueblo` to session 3 put its 7 items into the pilot battery (32 to
 39 items).
 
+## Lessons 8 and 9, «Personas» and «¿Cómo es?» (Z11, D-game-38 phase 2)
+
+`personas` (the villager, then Pablo; session 6, level a1, 13 steps) teaches the nosotros forms of the spine («Queremos», «Tenemos»,
+«Necesitamos», `person` checked) and «¿Hay pan?» at the stall; `como-es` (León; session 7, level a2, 15 steps) teaches «me gusta» with a
+noun and «mucho», and adjectives («rojas y grandes»). Their steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7
+("Lessons 8 and 9 as built"). Lesson 9 gives the `water-for-plants` order inside the lesson (`lessonStep: c4-plan`).
+
+**`meeting` (Z11).** A step flag, `first` or `again`: the step runs only on a first meeting with its NPC, or only after one, so a lesson
+can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a friend (`como-es` `c1`).
+
+**Z11b (2026-12-07).** `como-es` no longer has its own «thanks» step: `c5-thanks` (a model step that said «¡Gracias! Toma tres manzanas.» again after the delivery) is gone, so the delivery's reply is the only one; the lesson is 14 steps. The Lessons page's «meet León first» is true and kept: the class opens on the first talk with León (that talk marks him met), as `el-pueblo` opens on Mar's. Lesson 6's review `b1-how` asks `voy-a-comprar-pan` on time at session 4: it was credited at El pueblo's `r10-plan` in session 3, and the sitting change makes it due with no gap.
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error

@@ -240,6 +240,36 @@
     "text": "¿Qué necesitamos?"
   },
   {
+    "promptId": "lesson-we-have",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-we-have",
+    "allowedIntentIds": ["state_want", "state_have", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "villager",
+    "slotGrammarIds": [],
+    "text": "¿Qué queremos?"
+  },
+  {
+    "promptId": "lesson-must-buy",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-must-buy",
+    "allowedIntentIds": ["state_obligation", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "villager",
+    "slotGrammarIds": [],
+    "text": "¿Qué tienes que hacer?"
+  },
+  {
+    "promptId": "lesson-hay-pan",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-hay-pan",
+    "allowedIntentIds": ["ask_availability", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "shopkeeper",
+    "slotGrammarIds": [],
+    "text": "¿Qué buscas?"
+  },
+  {
     "promptId": "lesson-usted",
     "mode": "Constrained",
     "difficulty": "Beginner",
@@ -568,6 +598,36 @@
     "agentId": "farmer",
     "slotGrammarIds": [],
     "text": "¿Y te gustan las manzanas?"
+  },
+  {
+    "promptId": "lesson-like",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-like",
+    "allowedIntentIds": ["state_like", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "farmer",
+    "slotGrammarIds": [],
+    "text": "¿Te gusta la manzana?"
+  },
+  {
+    "promptId": "lesson-like-much",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-like-much",
+    "allowedIntentIds": ["state_like", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "farmer",
+    "slotGrammarIds": [],
+    "text": "¿Te gusta mucho o un poco?"
+  },
+  {
+    "promptId": "lesson-apple-want",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-apple-want",
+    "allowedIntentIds": ["request_item", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "farmer",
+    "slotGrammarIds": [],
+    "text": "¿Quieres una manzana?"
   },
   {
     "promptId": "lesson-water-plan",

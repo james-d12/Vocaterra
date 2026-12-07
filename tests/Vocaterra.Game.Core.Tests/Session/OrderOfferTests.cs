@@ -263,7 +263,7 @@ public sealed class OrderOfferTests
 
         Assert.Equal(["axe-handle", "fruit-for-mar", "oven-wood", "water-for-plants"], orders.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(
-            [("axe-handle", "gente-del-pueblo", "g5-order"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "b7-order"), ("water-for-plants", "como-es", "c3-plan")],
+            [("axe-handle", "gente-del-pueblo", "g5-order"), ("fruit-for-mar", "el-pueblo", "r4-order"), ("oven-wood", "numeros-y-pan", "b7-order"), ("water-for-plants", "como-es", "c4-plan")],
             orders.Values.OrderBy(static o => o.Id, StringComparer.Ordinal).Select(static o => (o.Id, o.Lesson, o.LessonStep)));
         foreach (var npc in orders.Values.Select(static o => o.DeliverTo!))
         {
