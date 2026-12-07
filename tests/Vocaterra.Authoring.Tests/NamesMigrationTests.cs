@@ -245,6 +245,11 @@ public class NamesMigrationTests : IDisposable
 
     private const string LessonTenPools = "ayer.ayer_";
 
+    private static readonly string[] LessonTenPhrases = ["phrase.ayer-compre-pan", "phrase.ayer-fui-a-la-panaderia", "phrase.ayer-comi-una-manzana", "phrase.ayer-tuve-que-ir", "phrase.ayer-fui-y-compre-pan"];
+
+    private static bool IsLessonTenRecording(string path) =>
+        path.Contains(LessonTenPools, StringComparison.Ordinal) || LessonTenPhrases.Any(p => path.Contains("/" + p + ".", StringComparison.Ordinal));
+
     [Fact]
     public void EveryOldPoolIsInTheCommittedBundleUnderItsNewNameWithTheSameLinesInTheSameOrder()
     {
@@ -289,10 +294,10 @@ public class NamesMigrationTests : IDisposable
         var rewriter = new NameRewriter(FixtureMap());
         var old = File.ReadAllLines(FixturePath("recordings.txt")).Select(static l => l.Split(' ')).Select(p => (Sha: p[0], Speaker: rewriter.Npc(p[1]))).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
         var index = JsonNode.Parse(File.ReadAllText(Path.Combine(GameBundleLocator.Directory, "..", GameContentPaths.SpeechIndexFileName)))!["files"]!.AsObject();
-        var now = index.Where(static p => !p.Key.Contains(LessonTenPools, StringComparison.Ordinal)).Select(static p => (Sha: p.Value!["sha256"]!.GetValue<string>(), Speaker: p.Value!["speaker"]!.GetValue<string>())).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
+        var now = index.Where(static p => !IsLessonTenRecording(p.Key)).Select(static p => (Sha: p.Value!["sha256"]!.GetValue<string>(), Speaker: p.Value!["speaker"]!.GetValue<string>())).OrderBy(static p => p.Sha, StringComparer.Ordinal).ThenBy(static p => p.Speaker, StringComparer.Ordinal).ToList();
 
         Assert.Equal(old, now);
-        Assert.Equal(28, index.Count(static p => p.Key.Contains(LessonTenPools, StringComparison.Ordinal))); // lesson 10: nine lines and five prompts, two speeds each
+        Assert.Equal(38, index.Count(static p => IsLessonTenRecording(p.Key))); // lesson 10: nine lines, five prompts and five phrases, two speeds each
         Assert.DoesNotContain(index, static p => p.Key.Contains("villager", StringComparison.Ordinal));
     }
 
