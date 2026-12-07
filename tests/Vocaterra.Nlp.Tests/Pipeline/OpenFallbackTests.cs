@@ -376,4 +376,13 @@ public class OpenFallbackTests
         Assert.Equal(1, recognizer.CallCount);
         Assert.Null(analysis.OtherPass);
     }
+
+    [Fact]
+    public void ANaNOpenPassThresholdIsRejectedAtPipelineConstruction()
+    {
+        var services = TestSupport.Services("hola");
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => new UtterancePipeline(services, On with { OpenPassWordFloor = double.NaN }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new UtterancePipeline(services, On with { OpenPassMinCoverage = double.NaN }));
+    }
 }

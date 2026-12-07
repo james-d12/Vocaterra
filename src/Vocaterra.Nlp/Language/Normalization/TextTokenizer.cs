@@ -69,6 +69,11 @@ public static class TextTokenizer
         return null;
     }
 
+    private static readonly HashSet<string> NonSentenceAbbreviations = new(StringComparer.Ordinal)
+    {
+        "sr", "sra", "srta", "dr", "dra", "ud", "uds", "vd", "vds", "prof", "d", "dña", "sto", "sta", "etc",
+    };
+
     /// <summary>Splits cleaned text into words (see <see cref="Clean"/>).</summary>
     /// <param name="input">The cleaned text.</param>
     public static List<TokenizedWord> Split(string input)
@@ -83,8 +88,7 @@ public static class TextTokenizer
             {
                 var c = input[i];
                 mark |= IsClauseMark(c);
-                var isEllipsisDot = c == '.' && ((i > 0 && input[i - 1] == '.') || (i + 1 < input.Length && input[i + 1] == '.'));
-                sentenceMark |= !isEllipsisDot && IsSentenceMark(c);
+                sentenceMark |= IsSentenceBoundaryAt(input, i, words);
                 if (c is '?' or '\uFF1F' && words.Count > 0 && !words[^1].EndsQuestion)
                 {
                     words[^1] = words[^1] with { EndsQuestion = true };
@@ -140,6 +144,30 @@ public static class TextTokenizer
     public static bool IsSentenceMark(char c)
     {
         return c is '.' or '?' or '!' or '\u00BF' or '\u00A1' or '\u3002' or '\uFF1F' or '\uFF01';
+    }
+
+    private static bool IsSentenceBoundaryAt(string input, int i, List<TokenizedWord> words)
+    {
+        var c = input[i];
+        if (!IsSentenceMark(c))
+        {
+            return false;
+        }
+
+        if (c != '.')
+        {
+            return true;
+        }
+
+        // Ellipses ("..."), decimals/thousands separators ("1.000", "3.14") or dotted identifiers without a following space,
+        // and common title abbreviations ("Sr.", "Sra.", "Dr.", "Ud.") do not end a sentence.
+        if ((i > 0 && input[i - 1] == '.')
+            || (i + 1 < input.Length && (input[i + 1] == '.' || char.IsLetterOrDigit(input[i + 1]))))
+        {
+            return false;
+        }
+
+        return words.Count == 0 || !NonSentenceAbbreviations.Contains(words[^1].Text);
     }
 
     private static string Lower(string nfc)

@@ -318,6 +318,11 @@ internal sealed partial class SpanishAgreementChecker
     {
         for (var j = verbIndex - 1; j >= 0; j--)
         {
+            if (_sentenceBreaks.Contains(j + 1))
+            {
+                return false;
+            }
+
             var readings = _tokens[j].Readings;
             if (readings.Any(static r => r.Pos == LexiconSchema.Conjunction) || SpanishAnalysisTables.IsClauseOpener(TextOf(j)))
             {

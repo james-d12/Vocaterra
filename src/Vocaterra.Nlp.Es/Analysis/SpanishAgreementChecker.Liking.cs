@@ -30,7 +30,7 @@ internal sealed partial class SpanishAgreementChecker
 
             // M69 (an O4 finding of M69's runs, seed cTAdl0hRGj58): a form of two tenses (gustamos, the present and the preterite) is taken in the preterite after a
             // past marker, so ayer no me gustamos unos aparatos gives gustaron, not gustan.
-            var verb = (HasPastTimeMarker()
+            var verb = (IsTokenInPastClause(v)
                     ? FirstReading(v, static r => SpanishAnalysisTables.IsLikingVerb(r.Lemma) && r.Mood == LexiconSchema.Indicative && r.Tense == LexiconSchema.Preterite)
                     : null)
                 ?? FirstReading(v, static r => SpanishAnalysisTables.IsLikingVerb(r.Lemma) && r.Mood == LexiconSchema.Indicative && r.Tense is not null);

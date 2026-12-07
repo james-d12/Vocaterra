@@ -55,6 +55,10 @@ public class ClauseTenseAndTraceTests
     [InlineData("ayer fui al mercado, compro pan", "compré")]
     [InlineData("ayer fui al mercado pero no compro pan", "compré")]
     [InlineData("ayer comí pan y compro agua por la mañana", "compré")]
+    [InlineData("ayer el Sr. López compra pan", "compró")]
+    [InlineData("ayer compré 1.000 panes y compro agua", "compré")]
+    [InlineData("ayer comí pan. mañana comí queso.", "voy a comer")]
+    [InlineData("ayer comí pan y mañana comí queso", "voy a comer")]
     public void PastTimeStillFlagsPresentVerbsInTheSameOrCoordinatedClause(string sentence, string expected)
     {
         var result = Analyze(sentence);
@@ -86,6 +90,17 @@ public class ClauseTenseAndTraceTests
         Assert.Contains(trace.Events, static e => e.RuleId == "C.subject-verb");
         Assert.Contains(trace.Events, static e => e.RuleId == "C.determiner-agree");
         Assert.True(trace.Events.Count(static e => e.RuleId.StartsWith("C.", StringComparison.Ordinal)) == traced.Errors.Count);
+    }
+
+    [Theory]
+    [InlineData("ayer comí pan. hoy no me gustamos los perros", "gustan")]
+    [InlineData("ayer no me gustamos los perros", "gustaron")]
+    public void LikingVerbTenseFollowsItsOwnClauseRatherThanAnEarlierSentence(string sentence, string expected)
+    {
+        var result = Analyze(sentence);
+
+        var person = Assert.Single(result.Errors, static e => e.Tag == ErrorTags.ConjPerson);
+        Assert.Equal(expected, person.Expected);
     }
 
     [Fact]

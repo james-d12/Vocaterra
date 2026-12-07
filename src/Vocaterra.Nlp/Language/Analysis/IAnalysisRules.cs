@@ -175,7 +175,8 @@ public interface IAnalysisRules
     /// <summary>Creates the agreement checker (subject-verb, tense, copula, noun phrase agreement and word order) for one resolved sentence.</summary>
     /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
     /// <param name="errors">The list the checker adds its errors to.</param>
-    IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors);
+    IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) =>
+        CreateAgreementChecker(resolved, errors, [], null, null);
 
     /// <summary>Creates the agreement checker with clause breaks, optional final-pass rule tracing, and optional sentence breaks.</summary>
     /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
@@ -188,8 +189,7 @@ public interface IAnalysisRules
         List<ErrorTag> errors,
         IReadOnlyList<int> breaks,
         AnalysisTrace? trace = null,
-        IReadOnlyList<int>? sentenceBreaks = null) =>
-        CreateAgreementChecker(resolved, errors);
+        IReadOnlyList<int>? sentenceBreaks = null);
 }
 
 /// <summary>The grammar checks of a language over one resolved sentence; created by <see cref="IAnalysisRules.CreateAgreementChecker(IReadOnlyList{AnalyzedToken}, List{ErrorTag})"/>.</summary>

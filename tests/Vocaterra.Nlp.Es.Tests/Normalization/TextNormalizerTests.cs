@@ -234,6 +234,8 @@ public class TextNormalizerTests
     [InlineData("ayer comí pan. tengo hambre.", "3")]
     [InlineData("quiero comprar pan ¿tienes monedas?", "3")]
     [InlineData("¿Quieres... agua?", "")]
+    [InlineData("ayer el Sr. López compra pan", "")]
+    [InlineData("ayer compré 1.000 panes", "")]
     public void SentenceBreaksSeparateSentencesButNotCommasOrEllipses(string input, string expected)
     {
         var result = SpanishTextNormalizer.Normalize(input, new NormalizationOptions(CaptureBreaks: true));
