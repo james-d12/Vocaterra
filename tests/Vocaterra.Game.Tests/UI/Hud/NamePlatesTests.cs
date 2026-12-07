@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.IO.Compression;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -76,7 +77,7 @@ public sealed class NamePlatesTests
         foreach (var argument in new[]
         {
             dll, "--seed", "42", "--mute", "--session-dir", Path.Combine(folder, "session-" + name), "--content", GameBundle.ResolveDirectory(),
-            "--far-view", "off", "--skip-to-session", "10", "--book-practise", "el-mercado", "--wait", "5", "--teleport", teleport, "--look", look, "--screenshot", png, "--frames", "20",
+            "--far-view", "off", "--skip-to-session", SessionSkip.MarketSession.ToString(CultureInfo.InvariantCulture), "--book-practise", "el-mercado", "--wait", "5", "--teleport", teleport, "--look", look, "--screenshot", png, "--frames", "20",
         })
         {
             start.ArgumentList.Add(argument);

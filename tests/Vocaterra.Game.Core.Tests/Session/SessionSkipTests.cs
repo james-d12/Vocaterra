@@ -33,8 +33,9 @@ public sealed class SessionSkipTests
         { 6, "personas", "villager" },
         { 7, "como-es", "farmer" },
         { 8, "ayer", "villager" },
-        { 9, "manana-en-el-pueblo", "baker" },
-        { 10, "el-mercado", "baker" },
+        { 9, "ayer-en-el-pueblo", "villager" }, // Z13: lessons 11 and 12 are sessions 9 and 10, the market 11
+        { 10, "manana-en-el-pueblo", "baker" },
+        { 11, "el-mercado", "baker" },
     };
 
     [Theory]
@@ -239,9 +240,9 @@ public sealed class SessionSkipTests
     [Fact]
     public void OnlyANewGameIsSkippedAndOnlyToASessionThatHasALesson()
     {
-        Assert.Equal(10, SessionSkip.LastSession(TestGame.Data.Lessons)); // V15: the market is the last the skip goes to (W10's bakery class, session 11, is reached by playing)
+        Assert.Equal(11, SessionSkip.LastSession(TestGame.Data.Lessons)); // V15: the market is the last the skip goes to (Z13: session 11; W10's bakery class, session 12, is reached by playing)
         Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(1));
-        Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(11));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(12));
 
         var played = TestGame.NewSessionWithShippedLessons();
         played.Step([]);

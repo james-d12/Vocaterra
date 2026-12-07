@@ -5,8 +5,8 @@
   "npc": "baker",
   "level": "a2",
   "autoStart": false,
-  "after": "ayer-y-manana",
-  "session": 11,
+  "after": "el-mercado",
+  "session": 12,
   "verbs": [
     {
       "lemma": "hacer",

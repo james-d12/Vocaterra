@@ -161,24 +161,22 @@ public sealed class ConjugationTableTests
     }
 
     [Fact]
-    public void TenerQueIsTheFifthColumnShownOnceTheLessonThatTeachesItIsDone()
+    public void TenerQueHasNoColumnSinceNoLessonDeclaresItAfterZ13()
     {
         // V21b: «tengo que ir al río» (session 8's tener que) has its column beside the future (ir a), built from tener's present and the infinitive.
         var ir = Verb("ir", Form("voy", "1", "sg", "pres", "ind", 1));
         var morphology = TestGame.Bundle.SpanishMorphology();
 
         var before = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(before, 8); // Ayer en el pueblo is next, not begun
+        SessionSkip.Apply(before, 9); // Ayer en el pueblo is next, not begun
         var early = ConjugationTable.Build(ir, [], BookPages.TaughtForms(before), morphology, null, TestGame.Data.Words);
         Assert.DoesNotContain("tener-que", early.Columns.Select(static c => c.Tense));
 
         var after = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(after, 9); // Ayer en el pueblo is done
+        SessionSkip.Apply(after, 10); // Ayer en el pueblo is done
         var table = ConjugationTable.Build(ir, [], BookPages.TaughtForms(after), morphology, null, TestGame.Data.Words);
-        Assert.Contains("tener-que", table.Columns.Select(static c => c.Tense));
-        Assert.Equal("must (tener que)", TestGame.Data.Locale.Ui(table.Columns.Single(static c => c.Tense == "tener-que").TitleId));
-        Assert.Equal(new ConjugationCell("tengo que ir", CellState.Taught, 0), At(table, "1", "sg", "tener-que"));
-        Assert.Equal(new ConjugationCell(null, CellState.Locked, 0), At(table, "2", "sg", "tener-que"));
+        // Z13: «tengo que ir al río» left lesson 11 (the form is lesson 8's, with comprar), and no lesson declares «ir» in tener que: the column waits for the owner's call (reported in Z13).
+        Assert.DoesNotContain("tener-que", table.Columns.Select(static c => c.Tense));
 
         // Said, it is counted: «tengo que ir al río» uses the form.
         var said = Entry(1, "tengo que ir al río", [Word("tengo", 0, "tener", "1", "sg", "pres", "ind"), Word("que", 6, "que"), Word("ir", 10, "ir"), Word("al", 13, "a"), Word("río", 16, "río")]);
