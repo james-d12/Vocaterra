@@ -745,6 +745,7 @@ budgets and each milestone's scope are in [the curriculum plan](curriculum-plan.
 | Z12 | Content: lesson 10 `ayer` (new, the first past) | Z11 | M | Sonnet 5.5, medium | done (2026-12-07, merge `8fe3f2ec`, gated `--pr`: 16,638 passed, timing 24, fuzz 147, no flaky; natural past lines, D-game-38; report `.claude/briefs/z12-report.md`) |
 | Z13 | Content: lessons 11 and 12, `ayer-en-el-pueblo` and `manana-en-el-pueblo` | Z12 | L | Sonnet 5.5, high | done (2026-12-07, merge `2351f3c1`, gated `--pr` with M112: 16,728 passed, timing 23 and 1 flaky, fuzz 148) |
 | Z14 | Content: lesson 13 `el-mercado`, the optional bakery lesson, `ayer-y-manana` deleted, `requiredLessons` final; lesson 10 `ayer` listed in `RewrittenLessons` with its 8 new items allowed and one step added to reach 12 (owner, 2026-12-07, `docs/game/decisions.md`) | Z13 | L | Sonnet 5.5, high | done (2026-12-07, merge `0005071d`, gated `--pr`: 16,630 passed, timing 24, fuzz 148, no flaky; parts A and B on one branch) |
+| Z15 | Content clean-up (the owner, 2026-12-07): the old lesson 13's NPC pools, phrase rows, prompts, answer sets and speech that nothing in the game reaches any more are deleted; those free talk still uses are kept and listed | Z14 | S | Haiku 5.5 | in progress |
 ### 4.19 Craft anything: a creative-mode item browser (the J series; owner, 2026-11-30, D-game-40)
 
 Branch `feature/craft-anything` (cut from `main` at `7c5edf69`, the PR #85 merge; worktree `.claude/worktrees/craft-anything`), commit
