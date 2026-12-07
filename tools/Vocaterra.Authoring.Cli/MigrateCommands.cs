@@ -19,9 +19,14 @@ internal static class MigrateCommands
             return Commands.MigrateAgents(options, output, error);
         }
 
+        if (options.Positional.Count == 1 && options.Positional[0] == "names")
+        {
+            return Commands.MigrateNames(options, output, error);
+        }
+
         if (options.Positional.Count != 1 || options.Positional[0] != "defaults")
         {
-            return AuthoringCli.Fail(error, "migrate needs a migration: migrate agents [--check] or migrate defaults [--check]");
+            return AuthoringCli.Fail(error, "migrate needs a migration: migrate agents, migrate defaults or migrate names, each with [--check]");
         }
 
         var bundle = GameContentPaths.Open(options.Content).BundleDirectory;

@@ -38,6 +38,11 @@ public static class AuthoringCli
           migrate defaults [--check]          the one command that writes content (CL08): drops the values the defaults give anyway from the
                                               dialogue, answer sets and prompts, and shares the answer runs that repeat. --check writes nothing
                                               and exits 1 if a file would change. scripts/content.sh migrate defaults runs it.
+          migrate names [--check] [--map <file>]  gives every dialogue pool, line, gloss, recording and prompt the name <owner>.<name>, merges the
+                                              small talk every NPC says alike into shared pools, renames the NPC mayor to mayor, and rewrites
+                                              every reference (CL09; the exceptions are content/notes/game/names.json). --check writes nothing and
+                                              exits 1 if anything would change; --map writes the old-to-new names as JSON. The manifest is stale
+                                              after a write: rehash.
 
         options for every command:
           --content <folder>                  the bundle's folder (default: the game's search, or VOCATERRA_CONTENT_DIR)
@@ -114,7 +119,7 @@ internal sealed class Options
 {
     private readonly Dictionary<string, string?> _values = new(StringComparer.Ordinal);
 
-    private static readonly string[] WithValue = ["--content", "--locale-dir", "--format", "--script"];
+    private static readonly string[] WithValue = ["--content", "--locale-dir", "--format", "--script", "--map"];
     private static readonly string[] Flags = ["--watch", "--all", "--check"];
 
     public string? Command { get; private set; }
