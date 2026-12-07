@@ -693,8 +693,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.offer.1 | speech/baker/guide.lesson.baker.offer.1.wav | baker | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.baker.order.1 | speech/baker/guide.lesson.baker.order.1.slow.wav | baker | 0.8 | Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien? |  |
 | guide.lesson.baker.order.1 | speech/baker/guide.lesson.baker.order.1.wav | baker | 1.0 | Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien? |  |
-| guide.lesson.baker.pay.1 | speech/baker/guide.lesson.baker.pay.1.slow.wav | baker | 0.8 | Te pago una moneda por cada bloque de madera. |  |
-| guide.lesson.baker.pay.1 | speech/baker/guide.lesson.baker.pay.1.wav | baker | 1.0 | Te pago una moneda por cada bloque de madera. |  |
 | guide.lesson.baker.plan.1 | speech/baker/guide.lesson.baker.plan.1.slow.wav | baker | 0.8 | ¡Hola! ¿Qué vas a hacer hoy? |  |
 | guide.lesson.baker.plan.1 | speech/baker/guide.lesson.baker.plan.1.wav | baker | 1.0 | ¡Hola! ¿Qué vas a hacer hoy? |  |
 | guide.lesson.baker.proc_agua.1 | speech/baker/guide.lesson.baker.proc_agua.1.slow.wav | baker | 0.8 | Echa el agua en el bol. |  |
@@ -715,8 +713,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.proc_mezcla.1 | speech/baker/guide.lesson.baker.proc_mezcla.1.wav | baker | 1.0 | Mezcla con la cuchara. |  |
 | guide.lesson.baker.proc_sacar.1 | speech/baker/guide.lesson.baker.proc_sacar.1.slow.wav | baker | 0.8 | Saca el pan del horno. |  |
 | guide.lesson.baker.proc_sacar.1 | speech/baker/guide.lesson.baker.proc_sacar.1.wav | baker | 1.0 | Saca el pan del horno. |  |
-| guide.lesson.baker.sell.1 | speech/baker/guide.lesson.baker.sell.1.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
-| guide.lesson.baker.sell.1 | speech/baker/guide.lesson.baker.sell.1.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | guide.lesson.baker.tomorrow.1 | speech/baker/guide.lesson.baker.tomorrow.1.slow.wav | baker | 0.8 | ¿Qué harás mañana? |  |
 | guide.lesson.baker.tomorrow.1 | speech/baker/guide.lesson.baker.tomorrow.1.wav | baker | 1.0 | ¿Qué harás mañana? |  |
 | guide.lesson.baker.total.1 | speech/baker/guide.lesson.baker.total.1.slow.wav | baker | 0.8 | Dos panes, cuatro monedas. ¿Tienes cuatro monedas? |  |
@@ -735,10 +731,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.apple.1 | speech/farmer/guide.lesson.farmer.apple.1.wav | farmer | 1.0 | ¿Cómo es la manzana? |  |
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.slow.wav | farmer | 0.8 | Mira mis manzanas. Son rojas y grandes. |  |
 | guide.lesson.farmer.apples.1 | speech/farmer/guide.lesson.farmer.apples.1.wav | farmer | 1.0 | Mira mis manzanas. Son rojas y grandes. |  |
-| guide.lesson.farmer.cheaper.1 | speech/farmer/guide.lesson.farmer.cheaper.1.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| guide.lesson.farmer.cheaper.1 | speech/farmer/guide.lesson.farmer.cheaper.1.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| guide.lesson.farmer.dear.1 | speech/farmer/guide.lesson.farmer.dear.1.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
-| guide.lesson.farmer.dear.1 | speech/farmer/guide.lesson.farmer.dear.1.wav | farmer | 1.0 | ¿Es caro o es barato? |  |
 | guide.lesson.farmer.end.1 | speech/farmer/guide.lesson.farmer.end.1.slow.wav | farmer | 0.8 | ¡Hablas muy bien español! |  |
 | guide.lesson.farmer.end.1 | speech/farmer/guide.lesson.farmer.end.1.wav | farmer | 1.0 | ¡Hablas muy bien español! |  |
 | guide.lesson.farmer.have.1 | speech/farmer/guide.lesson.farmer.have.1.slow.wav | farmer | 0.8 | ¿Qué tienes? |  |
@@ -749,8 +741,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.how_many.1 | speech/farmer/guide.lesson.farmer.how_many.1.wav | farmer | 1.0 | ¿Cuántas manzanas quieres? |  |
 | guide.lesson.farmer.like.1 | speech/farmer/guide.lesson.farmer.like.1.slow.wav | farmer | 0.8 | ¿Te gusta la manzana? |  |
 | guide.lesson.farmer.like.1 | speech/farmer/guide.lesson.farmer.like.1.wav | farmer | 1.0 | ¿Te gusta la manzana? |  |
-| guide.lesson.farmer.market.1 | speech/farmer/guide.lesson.farmer.market.1.slow.wav | farmer | 0.8 | ¡Hola! Hoy hay mercado. Tengo quince manzanas. |  |
-| guide.lesson.farmer.market.1 | speech/farmer/guide.lesson.farmer.market.1.wav | farmer | 1.0 | ¡Hola! Hoy hay mercado. Tengo quince manzanas. |  |
 | guide.lesson.farmer.much.1 | speech/farmer/guide.lesson.farmer.much.1.slow.wav | farmer | 0.8 | ¿Te gusta mucho o un poco? |  |
 | guide.lesson.farmer.much.1 | speech/farmer/guide.lesson.farmer.much.1.wav | farmer | 1.0 | ¿Te gusta mucho o un poco? |  |
 | guide.lesson.farmer.name_q.1 | speech/farmer/guide.lesson.farmer.name_q.1.slow.wav | farmer | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
@@ -769,8 +759,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.want.1 | speech/farmer/guide.lesson.farmer.want.1.wav | farmer | 1.0 | ¿Quieres una manzana? |  |
 | guide.lesson.farmer.water.1 | speech/farmer/guide.lesson.farmer.water.1.slow.wav | farmer | 0.8 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
 | guide.lesson.farmer.water.1 | speech/farmer/guide.lesson.farmer.water.1.wav | farmer | 1.0 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
-| guide.lesson.farmer.will_sell.1 | speech/farmer/guide.lesson.farmer.will_sell.1.slow.wav | farmer | 0.8 | ¿Y qué venderás mañana? |  |
-| guide.lesson.farmer.will_sell.1 | speech/farmer/guide.lesson.farmer.will_sell.1.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.slow.wav | guide | 0.8 | Mira. La madera es para la antorcha. |  |
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.wav | guide | 1.0 | Mira. La madera es para la antorcha. |  |
 | guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.slow.wav | guide | 0.8 | Muy bien, gracias. |  |
@@ -871,8 +859,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.how.1 | speech/shopkeeper/guide.lesson.shop.how.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué tal? |  |
 | guide.lesson.shop.look.1 | speech/shopkeeper/guide.lesson.shop.look.1.slow.wav | shopkeeper | 0.8 | ¿Qué buscas? |  |
 | guide.lesson.shop.look.1 | speech/shopkeeper/guide.lesson.shop.look.1.wav | shopkeeper | 1.0 | ¿Qué buscas? |  |
-| guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
-| guide.lesson.shop.market.1 | speech/shopkeeper/guide.lesson.shop.market.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.slow.wav | shopkeeper | 0.8 | ¿Algo más? |  |
 | guide.lesson.shop.more.1 | speech/shopkeeper/guide.lesson.shop.more.1.wav | shopkeeper | 1.0 | ¿Algo más? |  |
 | guide.lesson.shop.name.1 | speech/shopkeeper/guide.lesson.shop.name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. ¿Cómo te llamas? |  |
@@ -1555,8 +1541,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-bought | speech/baker/prompt.lesson-bought.wav | baker | 1.0 | ¿Qué compraste? |  |
 | prompt.lesson-bye | speech/guide/prompt.lesson-bye.slow.wav | guide | 0.8 | ¡Hasta luego! |  |
 | prompt.lesson-bye | speech/guide/prompt.lesson-bye.wav | guide | 1.0 | ¡Hasta luego! |  |
-| prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| prompt.lesson-cheaper | speech/farmer/prompt.lesson-cheaper.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.lesson-coins | speech/baker/prompt.lesson-coins.slow.wav | baker | 0.8 | ¿Cuántas monedas tienes? |  |
 | prompt.lesson-coins | speech/baker/prompt.lesson-coins.wav | baker | 1.0 | ¿Cuántas monedas tienes? |  |
 | prompt.lesson-dear | speech/farmer/prompt.lesson-dear.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
@@ -1603,8 +1587,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-mar-fished | speech/villager/prompt.lesson-mar-fished.wav | villager | 1.0 | ¿Y qué hizo Mar? |  |
 | prompt.lesson-mar-went | speech/villager/prompt.lesson-mar-went.slow.wav | villager | 0.8 | ¿Y Mar? ¿Adónde fue? |  |
 | prompt.lesson-mar-went | speech/villager/prompt.lesson-mar-went.wav | villager | 1.0 | ¿Y Mar? ¿Adónde fue? |  |
-| prompt.lesson-market | speech/shopkeeper/prompt.lesson-market.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
-| prompt.lesson-market | speech/shopkeeper/prompt.lesson-market.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | prompt.lesson-must-buy | speech/villager/prompt.lesson-must-buy.slow.wav | villager | 0.8 | ¿Qué tienes que hacer? |  |
 | prompt.lesson-must-buy | speech/villager/prompt.lesson-must-buy.wav | villager | 1.0 | ¿Qué tienes que hacer? |  |
 | prompt.lesson-must-go | speech/smith/prompt.lesson-must-go.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
@@ -1673,8 +1655,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-will-go | speech/smith/prompt.lesson-will-go.wav | smith | 1.0 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
 | prompt.lesson-will-make | speech/villager/prompt.lesson-will-make.slow.wav | villager | 0.8 | ¿Qué va a hacer Domingo? |  |
 | prompt.lesson-will-make | speech/villager/prompt.lesson-will-make.wav | villager | 1.0 | ¿Qué va a hacer Domingo? |  |
-| prompt.lesson-will-sell | speech/farmer/prompt.lesson-will-sell.slow.wav | farmer | 0.8 | ¿Y qué venderás mañana? |  |
-| prompt.lesson-will-sell | speech/farmer/prompt.lesson-will-sell.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | prompt.lesson-wood-plan | speech/baker/prompt.lesson-wood-plan.slow.wav | baker | 0.8 | Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer? |  |
 | prompt.lesson-wood-plan | speech/baker/prompt.lesson-wood-plan.wav | baker | 1.0 | Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer? |  |
 | prompt.lesson-works | speech/villager/prompt.lesson-works.slow.wav | villager | 0.8 | ¿Dónde trabaja Domingo? |  |

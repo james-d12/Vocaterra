@@ -31,7 +31,7 @@ public sealed class PhraseSheetTests
         "el-dia-de-ayer", "que-hizo-luz", "hizo-pan", "adonde-fue-mar", "fue-a-la-panaderia", "adonde-fueron", "fuimos-a-la-panaderia", "que-comieron", "comieron-pan", "que-compro-domingo", "domingo-compro-madera",
         "que-haras-manana", "manana-comprare-pan", "tendre-pan", "luz-necesita-madera", "buscare-madera", "mar-tiene-madera", "ire-a-la-panaderia", "el-dia-de-manana", "que-haras-tu", "hare-pan",
         "tienes-veinte-panes", "tienes-quince-panes", "es-caro", "es-barato", "manzanas-del-mercado", "mas-barata-que-un-pan", "aqui-hay-de-todo", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas",
-        "once-a-quince", "dieciseis-a-veinte", "cuantos-panes-tengo", "te-pago-una-moneda", "tengo-quince-manzanas", "quince-monedas", "es-caro-o-barato", "que-es-mas-barato", "te-compro-fruta", "que-venderas-manana", "que-compraste-en-el-mercado",
+        "once-a-quince", "dieciseis-a-veinte", "cuantos-panes-tengo", "quince-monedas", "te-compro-fruta",
         "pon-la-harina", "echa-el-agua", "mezcla", "pon-la-madera", "pon-la-masa", "saca-el-pan", "haz-la-masa", "haz-el-pan-horno", "haz-pan", "voy-a-hacer-pan", "hice-pan", "quiero-harina", "vendo-pan", "hoy-vamos-a-hacer-pan", "que-hiciste", "todavia-no", "toma-aqui-tienes", "quieres-hacer-pan",
         "que-tienes-para-mi", "aqui-tienes-tres-frutas", "aqui-tienes-cinco-bloques", "aqui-tienes-la-madera-y-las-monedas", "aqui-tienes-el-agua", // D-game-27: the hand-over (issue #42)
         "quiero-una-habitacion", "hay-una-habitacion", // Y06: the innkeeper's offer
@@ -52,7 +52,7 @@ public sealed class PhraseSheetTests
     private static IEnumerable<PhraseRow> HeardRows => Rows.Where(static r => r.Says is "hears" or "both");
 
     [Fact]
-    public void TheSheetHoldsExactlyTheHundredAndEightyPhrasesInOrder()
+    public void TheSheetHoldsExactlyTheHundredAndSeventyEightPhrasesInOrder()
     {
         Assert.Equal(ExpectedIds, Rows.Select(static r => r.Id));
         foreach (var row in Rows)
