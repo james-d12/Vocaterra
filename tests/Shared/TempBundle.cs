@@ -161,7 +161,7 @@ internal sealed class TempBundle : IDisposable
 
     /// <summary>
     /// The long-form file text of an agent's definition: what the hand-written long form looked like. The serializer writes every unset optional field as
-    /// <c>null</c>; those are left out (an explicit <c>null</c> stays only for a transition's <c>to</c> and an action's <c>variantPoolId</c>, which the long form
+    /// <c>null</c>; those are left out (a host-event transition's empty <c>on</c> too; an explicit <c>null</c> stays only for a transition's <c>to</c> and an action's <c>variantPoolId</c>, which the long form
     /// wrote for a host-voiced pool and a state that stays), so a test or a fuzz walk that removes a field removes a field that was there.
     /// </summary>
     public static string LongFormAgent(Vocaterra.Nlp.Decision.ConversationAgents.AgentDefinition definition)
@@ -186,6 +186,12 @@ internal sealed class TempBundle : IDisposable
                     {
                         DropNulls(obj[key]);
                     }
+                }
+
+                // A host-event transition's empty condition is what the loader gives one that writes none.
+                if (obj["onHostEvent"] is not null && obj["on"] is JsonObject { Count: 0 })
+                {
+                    obj.Remove("on");
                 }
 
                 break;
