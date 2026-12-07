@@ -711,47 +711,47 @@
         { "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
       ]
     },
-    "guide.lesson.villager.ayer_how": {
+    "ayer.ayer_how": {
       "variants": [
         { "text": "¡Hola! ¿Qué tal?" }
       ]
     },
-    "guide.lesson.villager.ayer_model": {
+    "ayer.ayer_model": {
       "variants": [
         { "text": "Ayer fui a la tienda. Quería pan, pero no tenía monedas." }
       ]
     },
-    "guide.lesson.villager.ayer_bought": {
+    "ayer.ayer_bought": {
       "variants": [
         { "text": "¿Y tú? ¿Qué compraste ayer?" }
       ]
     },
-    "guide.lesson.villager.ayer_where": {
+    "ayer.ayer_where": {
       "variants": [
         { "text": "¿Adónde fuiste ayer?" }
       ]
     },
-    "guide.lesson.villager.ayer_ate": {
+    "ayer.ayer_ate": {
       "variants": [
         { "text": "¿Y qué comiste ayer?" }
       ]
     },
-    "guide.lesson.villager.ayer_why": {
+    "ayer.ayer_why": {
       "variants": [
         { "text": "¿Y qué tuviste que hacer ayer?" }
       ]
     },
-    "guide.lesson.villager.ayer_day": {
+    "ayer.ayer_day": {
       "variants": [
         { "text": "Dime, ¿qué hiciste ayer?" }
       ]
     },
-    "guide.lesson.villager.ayer_thirst": {
+    "ayer.ayer_thirst": {
       "variants": [
         { "text": "¿Qué quieres beber?" }
       ]
     },
-    "guide.lesson.villager.ayer_have": {
+    "ayer.ayer_have": {
       "variants": [
         { "text": "¿Qué tienes?" }
       ]

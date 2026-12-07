@@ -667,7 +667,7 @@
       "kind": "comprehension",
       "phrase": "ayer-queria-pan",
       "lesson": "ayer",
-      "line": "guide.lesson.villager.ayer_model.1",
+      "line": "ayer.ayer_model.1",
       "spanish": "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
       "options": [{}, {}, {}],
       "correct": 0
@@ -677,7 +677,7 @@
       "kind": "production",
       "phrase": "ayer-compre-pan",
       "lesson": "ayer",
-      "prompt": "lesson-ayer-bought",
+      "prompt": "ayer.ayer_bought",
       "intent": "state_action"
     },
     {
@@ -685,7 +685,7 @@
       "kind": "production",
       "phrase": "ayer-fui-a-la-panaderia",
       "lesson": "ayer",
-      "prompt": "lesson-ayer-went",
+      "prompt": "ayer.ayer_went",
       "intent": "state_action"
     },
     {
@@ -693,7 +693,7 @@
       "kind": "production",
       "phrase": "ayer-tuve-que-ir",
       "lesson": "ayer",
-      "prompt": "lesson-ayer-why",
+      "prompt": "ayer.ayer_why",
       "intent": "state_obligation"
     },
     {
