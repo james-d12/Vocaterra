@@ -724,6 +724,13 @@
     "line.shop_point.2": "It is over that way, look.",
     "line.shop_unknown_place.1": "I don't know where it is.",
     "line.shop_again.1": "Of course. Again.",
-    "line.shop_slower.1": "Of course. More slowly."
+    "line.shop_slower.1": "Of course. More slowly.",
+    "line.guide.lesson.baker.more.1": "Five more from the oven! How many loaves do I have now?",
+    "line.guide.lesson.baker.need.1": "I need wood for the oven. I will pay you one coin for each block. Can you look for wood?",
+    "line.guide.lesson.farmer.price.1": "Hello again! There is a market today and I have fifteen apples. An apple costs one coin. Is that expensive or cheap?",
+    "line.guide.lesson.farmer.pay.1": "Yes, an apple is cheaper than a loaf. Here we pay with coins. And I also buy fruit. What do you want?",
+    "line.guide.lesson.shop.coat.1": "Hello! There is a market today and there is everything here. Look at this coat.",
+    "line.guide.lesson.shop.coat_price.1": "Ten coins. Is it expensive or cheap?",
+    "line.guide.lesson.shop.coat_bye.1": "Yes, it is dearer than bread. See you later!"
   }
 }

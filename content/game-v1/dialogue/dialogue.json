@@ -1957,6 +1957,48 @@
         { "lineId": "guide.lesson.baker.market.1", "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?" }
       ]
     },
+    "guide.lesson.baker.more": {
+      "poolId": "guide.lesson.baker.more",
+      "variants": [
+        { "lineId": "guide.lesson.baker.more.1", "text": "¡Cinco más del horno! ¿Cuántos panes tengo ahora?" }
+      ]
+    },
+    "guide.lesson.baker.need": {
+      "poolId": "guide.lesson.baker.need",
+      "variants": [
+        { "lineId": "guide.lesson.baker.need.1", "text": "Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?" }
+      ]
+    },
+    "guide.lesson.farmer.price": {
+      "poolId": "guide.lesson.farmer.price",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.price.1", "text": "¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?" }
+      ]
+    },
+    "guide.lesson.farmer.pay": {
+      "poolId": "guide.lesson.farmer.pay",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.pay.1", "text": "Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?" }
+      ]
+    },
+    "guide.lesson.shop.coat": {
+      "poolId": "guide.lesson.shop.coat",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat.1", "text": "¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo." }
+      ]
+    },
+    "guide.lesson.shop.coat_price": {
+      "poolId": "guide.lesson.shop.coat_price",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat_price.1", "text": "Diez monedas. ¿Es caro o barato?" }
+      ]
+    },
+    "guide.lesson.shop.coat_bye": {
+      "poolId": "guide.lesson.shop.coat_bye",
+      "variants": [
+        { "lineId": "guide.lesson.shop.coat_bye.1", "text": "Sí, es más caro que el pan. ¡Hasta luego!" }
+      ]
+    },
     "guide.lesson.baker.sell": {
       "poolId": "guide.lesson.baker.sell",
       "variants": [

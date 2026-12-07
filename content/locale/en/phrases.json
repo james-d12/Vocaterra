@@ -535,6 +535,24 @@
     "phrase.si-quiero-comprar-pan.meaning": "Yes, I want to buy bread.",
     "phrase.voy-a-la-panaderia-del-pueblo.card": "Voy a la panadería del pueblo. = I am going to the village bakery. · voy a = I am going to · del pueblo = of the village",
     "phrase.voy-a-la-panaderia-del-pueblo.explain": "“Voy a” and a place says where you are going; “del pueblo” is “of the village” (de and el join into del).",
-    "phrase.voy-a-la-panaderia-del-pueblo.meaning": "I am going to the village bakery."
+    "phrase.voy-a-la-panaderia-del-pueblo.meaning": "I am going to the village bakery.",
+    "phrase.tienes-quince-panes.card": "Tienes quince panes. = You have fifteen loaves. · quince = fifteen",
+    "phrase.tienes-quince-panes.explain": "Say how many someone has, with a number from 11 to 20: tienes quince panes.",
+    "phrase.tienes-quince-panes.meaning": "You have fifteen loaves.",
+    "phrase.es-caro.card": "Es caro. = It is expensive. · caro = expensive · barato = cheap",
+    "phrase.es-caro.explain": "Say a price is high: es caro. The opposite is barato (cheap).",
+    "phrase.es-caro.meaning": "It is expensive.",
+    "phrase.es-barato.card": "Es barato. = It is cheap. · barato = cheap · caro = expensive",
+    "phrase.es-barato.explain": "Say a price is low: es barato. The opposite is caro (expensive).",
+    "phrase.es-barato.meaning": "It is cheap.",
+    "phrase.manzanas-del-mercado.card": "¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato? = Hello again! There is a market today and I have fifteen apples. An apple costs one coin. Is that expensive or cheap?",
+    "phrase.manzanas-del-mercado.explain": "Hoy hay mercado: today there is a market. Hay is there is, as in hay pan.",
+    "phrase.manzanas-del-mercado.meaning": "Hello again! There is a market today and I have fifteen apples. An apple costs one coin. Is that expensive or cheap?",
+    "phrase.mas-barata-que-un-pan.card": "Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres? = Yes, an apple is cheaper than a loaf. Here we pay with coins. And I also buy fruit. What do you want? · más barata que = cheaper than · se paga con = one pays with · también = also",
+    "phrase.mas-barata-que-un-pan.explain": "Compare with más ... que: una manzana es más barata que un pan; the adjective agrees with the first thing (barata, for una manzana).",
+    "phrase.mas-barata-que-un-pan.meaning": "Yes, an apple is cheaper than a loaf. Here we pay with coins. And I also buy fruit. What do you want?",
+    "phrase.aqui-hay-de-todo.card": "¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. = Hello! There is a market today and there is everything here. Look at this coat. · de todo = everything · abrigo = coat",
+    "phrase.aqui-hay-de-todo.explain": "Todo is everything: aquí hay de todo means there is everything here.",
+    "phrase.aqui-hay-de-todo.meaning": "Hello! There is a market today and there is everything here. Look at this coat."
   }
 }

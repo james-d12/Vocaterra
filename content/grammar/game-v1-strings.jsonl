@@ -185,6 +185,8 @@
 {"id":"dialogue:guide.lesson.baker.made.1","text":"¿Qué hiciste?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.mar.1","text":"¿Y qué hizo Mar ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.market.1","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
+{"id":"dialogue:guide.lesson.baker.more.1","text":"¡Cinco más del horno! ¿Cuántos panes tengo ahora?","kind":"npc"}
+{"id":"dialogue:guide.lesson.baker.need.1","text":"Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.next.1","text":"Mañana hay más pan. ¿Qué vas a hacer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.not_yet.1","text":"Todavía no.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
@@ -222,6 +224,8 @@
 {"id":"dialogue:guide.lesson.farmer.name_q.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.need.1","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:guide.lesson.farmer.pay.1","text":"Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:guide.lesson.farmer.price.1","text":"¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.thirst.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.want.1","text":"¿Quieres una manzana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.water.1","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
@@ -268,6 +272,9 @@
 {"id":"dialogue:guide.lesson.que_tienes.1","text":"¿Qué tienes?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.bread.1","text":"Sí, hay pan. Cuesta dos monedas.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.buy.1","text":"¿Quieres comprar pan?","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.coat.1","text":"¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo.","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.coat_bye.1","text":"Sí, es más caro que el pan. ¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:guide.lesson.shop.coat_price.1","text":"Diez monedas. ¿Es caro o barato?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.gift.1","text":"No hay problema. Hoy el pan es para ti.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.got.1","text":"Ahora tienes pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.have.1","text":"Tengo agua y pan.","kind":"npc"}
@@ -1136,8 +1143,11 @@
 {"id":"answer-sets/lesson-dear:dear.alias1","text":"es caro","kind":"learner"}
 {"id":"answer-sets/lesson-dear:dear.alias2","text":"sí, es muy caro","kind":"learner"}
 {"id":"answer-sets/lesson-dear:dear.alias3","text":"es barato","kind":"learner"}
-{"id":"answer-sets/lesson-dear:dear.alias4","text":"la manzana es muy cara","kind":"learner"}
-{"id":"answer-sets/lesson-dear:dear.alias5","text":"es muy barato","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias4","text":"sí, es caro","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias5","text":"sí, es barato","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias6","text":"el abrigo es caro","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias7","text":"la manzana es muy cara","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias8","text":"es muy barato","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -1423,6 +1433,11 @@
 {"id":"answer-sets/lesson-loaves:loaves.alias2","text":"sí, tienes veinte panes","kind":"learner"}
 {"id":"answer-sets/lesson-loaves:loaves.alias3","text":"veinte panes","kind":"learner"}
 {"id":"answer-sets/lesson-loaves:loaves.alias4","text":"tengo veinte panes","kind":"learner"}
+{"id":"answer-sets/lesson-loaves:loaves-fifteen","text":"tienes quince panes","kind":"learner"}
+{"id":"answer-sets/lesson-loaves:loaves-fifteen.alias1","text":"tú tienes quince panes","kind":"learner"}
+{"id":"answer-sets/lesson-loaves:loaves-fifteen.alias2","text":"sí, tienes quince panes","kind":"learner"}
+{"id":"answer-sets/lesson-loaves:loaves-fifteen.alias3","text":"quince panes","kind":"learner"}
+{"id":"answer-sets/lesson-loaves:loaves-fifteen.alias4","text":"tengo quince panes","kind":"learner"}
 {"id":"answer-sets/lesson-loaves:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-loaves:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-loaves:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -3496,28 +3511,34 @@
 {"id":"intents:describe.ex8","text":"sí, es muy caro","kind":"learner","errors":[]}
 {"id":"intents:describe.ex9","text":"la manzana es muy cara","kind":"learner","errors":[]}
 {"id":"intents:describe.ex10","text":"la manzana es muy caro","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex11","text":"la manzana es más barata que el pan","kind":"learner","errors":[]}
-{"id":"intents:describe.ex12","text":"la manzana es más barata","kind":"learner","errors":[]}
-{"id":"intents:describe.ex13","text":"es más barata que el pan","kind":"learner","errors":[]}
-{"id":"intents:describe.ex14","text":"el pan es más caro que la manzana","kind":"learner","errors":[]}
-{"id":"intents:describe.ex15","text":"la manzana es más barato que el pan","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex16","text":"la manzana es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex17","text":"es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex18","text":"sí, es roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex19","text":"la manzana es roja y grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex20","text":"la manzana es muy roja","kind":"learner","errors":[]}
-{"id":"intents:describe.ex21","text":"el manzana es roja","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex22","text":"la manzana son roja","kind":"learner","errors":["conj.person"]}
-{"id":"intents:describe.ex23","text":"la manzana es rojo","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex24","text":"el pan es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex25","text":"es muy grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex26","text":"la pan es grande","kind":"learner","errors":["gender.agree"]}
-{"id":"intents:describe.ex27","text":"el pan es grandes","kind":"learner","errors":["noun.number"]}
-{"id":"intents:describe.ex28","text":"esto es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex29","text":"el campo es grande","kind":"learner","errors":[]}
-{"id":"intents:describe.ex30","text":"el pozo es pequeño","kind":"learner","errors":[]}
-{"id":"intents:describe.ex31","text":"la tienda está en el pueblo","kind":"learner","errors":[]}
-{"id":"intents:describe.ex32","text":"usted hace hachas muy buenas","kind":"learner","errors":[]}
+{"id":"intents:describe.ex11","text":"es barato","kind":"learner","errors":[]}
+{"id":"intents:describe.ex12","text":"es muy barato","kind":"learner","errors":[]}
+{"id":"intents:describe.ex13","text":"sí, es barato","kind":"learner","errors":[]}
+{"id":"intents:describe.ex14","text":"sí, es caro","kind":"learner","errors":[]}
+{"id":"intents:describe.ex15","text":"el abrigo es caro","kind":"learner","errors":[]}
+{"id":"intents:describe.ex16","text":"el abrigo es cara","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex17","text":"la manzana es más barata que el pan","kind":"learner","errors":[]}
+{"id":"intents:describe.ex18","text":"la manzana es más barata","kind":"learner","errors":[]}
+{"id":"intents:describe.ex19","text":"es más barata que el pan","kind":"learner","errors":[]}
+{"id":"intents:describe.ex20","text":"el pan es más caro que la manzana","kind":"learner","errors":[]}
+{"id":"intents:describe.ex21","text":"la manzana es más barato que el pan","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex22","text":"la manzana es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex23","text":"es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex24","text":"sí, es roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex25","text":"la manzana es roja y grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex26","text":"la manzana es muy roja","kind":"learner","errors":[]}
+{"id":"intents:describe.ex27","text":"el manzana es roja","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex28","text":"la manzana son roja","kind":"learner","errors":["conj.person"]}
+{"id":"intents:describe.ex29","text":"la manzana es rojo","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex30","text":"el pan es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex31","text":"es muy grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex32","text":"la pan es grande","kind":"learner","errors":["gender.agree"]}
+{"id":"intents:describe.ex33","text":"el pan es grandes","kind":"learner","errors":["noun.number"]}
+{"id":"intents:describe.ex34","text":"esto es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex35","text":"el campo es grande","kind":"learner","errors":[]}
+{"id":"intents:describe.ex36","text":"el pozo es pequeño","kind":"learner","errors":[]}
+{"id":"intents:describe.ex37","text":"la tienda está en el pueblo","kind":"learner","errors":[]}
+{"id":"intents:describe.ex38","text":"usted hace hachas muy buenas","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex0","text":"no sé","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex1","text":"no lo sé","kind":"learner","errors":[]}
 {"id":"intents:dont_know.ex2","text":"yo no sé","kind":"learner","errors":[]}
@@ -3961,53 +3982,57 @@
 {"id":"intents:state_have.ex8","text":"tú tienes veinte panes","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex9","text":"sí, tienes veinte panes","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex10","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex11","text":"tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex12","text":"sí, tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex13","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex14","text":"yo tengo una fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex15","text":"tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex16","text":"sí, tengo fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex17","text":"sí, tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex18","text":"tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex19","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex20","text":"yo tengo una botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex21","text":"sí, tengo la botella","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex22","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex23","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex24","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex25","text":"tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex26","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex27","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex28","text":"tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex29","text":"tengo seis monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex30","text":"no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex31","text":"yo no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex32","text":"no, no tengo cuatro monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex33","text":"no tengo monedas","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex34","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex35","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
-{"id":"intents:state_have.ex36","text":"ella tiene madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex37","text":"nosotros tenemos agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex38","text":"ellos tienen pan","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex39","text":"sí, tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex40","text":"tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex41","text":"sí, yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex42","text":"yo tengo madera","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex43","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
-{"id":"intents:state_have.ex44","text":"no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex45","text":"no, no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex46","text":"yo no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex47","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex48","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex49","text":"tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex50","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex51","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex52","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex53","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex54","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_have.ex55","text":"tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex56","text":"tú tienes agua","kind":"learner","errors":[]}
-{"id":"intents:state_have.ex57","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex11","text":"tienes quince panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex12","text":"tú tienes quince panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex13","text":"sí, tienes quince panes","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex14","text":"tienes quince pan","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex15","text":"tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex16","text":"sí, tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex17","text":"sí, yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex18","text":"yo tengo una fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex19","text":"tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex20","text":"sí, tengo fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex21","text":"sí, tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex22","text":"tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex23","text":"sí, yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex24","text":"yo tengo una botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex25","text":"sí, tengo la botella","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex26","text":"sí, yo tienes una fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex27","text":"yo teno una fruta","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex28","text":"sí, yo tiene una botella","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex29","text":"tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex30","text":"sí, tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex31","text":"yo tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex32","text":"tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex33","text":"tengo seis monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex34","text":"no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex35","text":"yo no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex36","text":"no, no tengo cuatro monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex37","text":"no tengo monedas","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex38","text":"yo tiene cuatro monedas","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex39","text":"tengo cuatro moneda","kind":"learner","errors":["noun.number"]}
+{"id":"intents:state_have.ex40","text":"ella tiene madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex41","text":"nosotros tenemos agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex42","text":"ellos tienen pan","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex43","text":"sí, tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex44","text":"tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex45","text":"sí, yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex46","text":"yo tengo madera","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex47","text":"sí, yo teno madera","kind":"learner","errors":["conj.irregular"]}
+{"id":"intents:state_have.ex48","text":"no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex49","text":"no, no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex50","text":"yo no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex51","text":"yo no tienes agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex52","text":"yo tienes madera","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex53","text":"tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex54","text":"yo tengo madera y fruta","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex55","text":"yo tienes madera y fruta","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex56","text":"tengo madera y fruta, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex57","text":"tengo madera, pero no tengo agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex58","text":"yo tienes madera y fruta, pero no tengo agua","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_have.ex59","text":"tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex60","text":"tú tienes agua","kind":"learner","errors":[]}
+{"id":"intents:state_have.ex61","text":"tú tengo agua","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_like.ex0","text":"sí, me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex1","text":"me gusta el pan","kind":"learner","errors":[]}
 {"id":"intents:state_like.ex2","text":"sí, me gusta","kind":"learner","errors":[]}
@@ -4557,6 +4582,23 @@
 {"id":"PHRASES.md:tienes-veinte-panes.variant1","text":"tú tienes veinte panes","kind":"learner"}
 {"id":"PHRASES.md:tienes-veinte-panes.variant2","text":"sí, tienes veinte panes","kind":"learner"}
 {"id":"PHRASES.md:tienes-veinte-panes.error","text":"tienes veinte pan","kind":"learner","errors":["noun.number"]}
+{"id":"PHRASES.md:tienes-quince-panes.text","text":"Tienes quince panes.","kind":"learner"}
+{"id":"PHRASES.md:tienes-quince-panes.variant1","text":"tú tienes quince panes","kind":"learner"}
+{"id":"PHRASES.md:tienes-quince-panes.variant2","text":"sí, tienes quince panes","kind":"learner"}
+{"id":"PHRASES.md:tienes-quince-panes.error","text":"tienes quince pan","kind":"learner","errors":["noun.number"]}
+{"id":"PHRASES.md:es-caro.text","text":"Es caro.","kind":"learner"}
+{"id":"PHRASES.md:es-caro.variant1","text":"sí, es caro","kind":"learner"}
+{"id":"PHRASES.md:es-caro.variant2","text":"es muy caro","kind":"learner"}
+{"id":"PHRASES.md:es-caro.variant3","text":"el abrigo es caro","kind":"learner"}
+{"id":"PHRASES.md:es-caro.error","text":"el abrigo es cara","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:es-barato.text","text":"Es barato.","kind":"learner"}
+{"id":"PHRASES.md:es-barato.variant1","text":"sí, es barato","kind":"learner"}
+{"id":"PHRASES.md:es-barato.variant2","text":"es muy barato","kind":"learner"}
+{"id":"PHRASES.md:es-barato.variant3","text":"la manzana es barata","kind":"learner"}
+{"id":"PHRASES.md:es-barato.error","text":"la manzana es barato","kind":"learner","errors":["gender.agree"]}
+{"id":"PHRASES.md:manzanas-del-mercado.text","text":"¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?","kind":"npc"}
+{"id":"PHRASES.md:mas-barata-que-un-pan.text","text":"Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?","kind":"npc"}
+{"id":"PHRASES.md:aqui-hay-de-todo.text","text":"¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo.","kind":"npc"}
 {"id":"PHRASES.md:quiero-vender-madera.text","text":"Quiero vender madera.","kind":"learner"}
 {"id":"PHRASES.md:quiero-vender-madera.variant1","text":"yo quiero vender madera","kind":"learner"}
 {"id":"PHRASES.md:quiero-vender-madera.variant2","text":"quiero vender la madera","kind":"learner"}
