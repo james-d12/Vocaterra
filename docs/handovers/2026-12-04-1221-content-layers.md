@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 14:50 UTC (CL07, CL08 and core M125 merged; CI pending; CL09 waits for the owner's naming convention)
+Updated: 2026-12-07 14:45 UTC (owner chose CL09's names; CL09 launched)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -31,7 +31,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   fixed in M125.
 - **CL07 and core M125 are done:** merge `f525ce88` (17,178 passed; the `--pr` run before a last test fix had fuzz 149/149). Content hash
   `622177d1…`. Recorded in the series plan, the core plan and both findings logs; worktrees and branches removed. Briefs and reports in
-  `.claude/briefs/` (cl07-, cl08-, m125-). **No agent or gate of this workstream is running.**
+  `.claude/briefs/` (cl07-, cl08-, m125-). CI green again (run 47842495409).
+- **CL09 is running (2026-12-07 14:45 UTC):** names `<owner>.<name>` (owner, D-game-41), shared small talk, `villager` → `mayor`, by a
+  re-runnable `content migrate names`. Agent: Sonnet 5.5 high, worktree `.claude/worktrees/cl09`, branch `CL09-names`, brief
+  `.claude/briefs/cl09-names.md`; report to `.claude/briefs/cl09-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch
+  saying what is done. Gate with `--pr`; then edit `CLAUDE.md` with the lint and demo lines its report gives.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -74,9 +78,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 ## Next steps
 
 1. Read CI on PR #91 for the push of `62ccec66` (it should be green again; the two failed runs were CL08's fuzz break).
-2. CL09 (shared small talk, one naming convention, `villager` → `mayor`; plan 4.3): the naming convention is agreed with the owner
-   first (plan's suggestion: `<owner>.<name>`, owner = NPC id, lesson id or shared module). Then brief it (Sonnet 5.5 high, L); it also
-   tidies CL07's two order-only modules. Gate content-shape milestones with `--pr` and have agents run the whole test projects that read
+2. CL09 (running): verify, gate `--pr`, spot-check (`--prompt mayor.open`), record, update `CLAUDE.md`; then CL12 (the layout move). Gate content-shape milestones with `--pr` and have agents run the whole test projects that read
    content, not `fast` (CL07 and CL08's lessons, `docs/game/findings.md`).
 3. When Z12 reaches `main`: CLm4 (merge, then re-run `content migrate agents` and `migrate defaults`).
 4. For the owner: the two-intent finding (`hola, quiero pan`; `gracias, adiós`; `docs/nlp/findings.md`, 2026-12-07) is unplanned.
