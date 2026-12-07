@@ -64,19 +64,7 @@
     },
     {
       "lemma": "comer",
-      "person": "1",
-      "number": "sg",
-      "tense": "pret"
-    },
-    {
-      "lemma": "comer",
       "person": "2",
-      "number": "sg",
-      "tense": "pret"
-    },
-    {
-      "lemma": "ir",
-      "person": "1",
       "number": "sg",
       "tense": "pret"
     },

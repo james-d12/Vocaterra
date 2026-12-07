@@ -36,6 +36,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
         ["personas/p1-want"] = ("unknown", false),
         ["personas/p1-have"] = ("unknown", false),
         ["personas/p2-must"] = ("state_action", true),
+        ["ayer/y4-why"] = ("state_action", true), // as personas/p2-must: at the villager's open prompt «tengo que» reads state_action, with or without «ayer» (Z12)
     };
 
     private static bool Takes(string intent, string? row) =>
@@ -73,7 +74,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(36, phaseB); // phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7; Z11: the ¿Cómo es? re-cut says one row fewer)
+        Assert.Equal(43, phaseB); // Z12: Ayer adds seven (How are you, five past answers, goodbye); phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7; Z11: the ¿Cómo es? re-cut says one row fewer)
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 

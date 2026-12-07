@@ -301,6 +301,15 @@
 {"id":"dialogue:guide.lesson.tienes_madera.1","text":"¿Tienes madera?","kind":"npc"}
 {"id":"dialogue:guide.lesson.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.ate.1","text":"Por la tarde, Luz y Mar comieron pan en la plaza.","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_ate.1","text":"¿Y qué comiste ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_bought.1","text":"¿Y tú? ¿Qué compraste ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_day.1","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_have.1","text":"¿Qué tienes?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_model.1","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_thirst.1","text":"¿Qué quieres beber?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_where.1","text":"¿Adónde fuiste ayer?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.ayer_why.1","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.coins.1","text":"Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.day.1","text":"Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.eat.1","text":"Ellos van a comer pan.","kind":"npc"}
@@ -597,6 +606,11 @@
 {"id":"prompts:lesson-apple","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"prompts:lesson-apple-want","text":"¿Quieres una manzana?","kind":"npc"}
 {"id":"prompts:lesson-ate","text":"¿Qué comiste ayer?","kind":"npc"}
+{"id":"prompts:lesson-ayer-ate","text":"¿Qué comiste ayer?","kind":"npc"}
+{"id":"prompts:lesson-ayer-bought","text":"¿Qué compraste ayer?","kind":"npc"}
+{"id":"prompts:lesson-ayer-day","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
+{"id":"prompts:lesson-ayer-went","text":"¿Adónde fuiste ayer?","kind":"npc"}
+{"id":"prompts:lesson-ayer-why","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
 {"id":"prompts:lesson-bake-plan","text":"¿Qué vas a hacer hoy?","kind":"npc"}
 {"id":"prompts:lesson-big","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
 {"id":"prompts:lesson-bottle","text":"¿Tiene usted una botella?","kind":"npc"}
@@ -862,6 +876,145 @@
 {"id":"answer-sets/lesson-ate:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-ate:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-ate:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:said","text":"ayer comí una manzana","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:said.alias1","text":"comí una manzana","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:said.alias2","text":"yo comí una manzana","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:said.alias3","text":"comí una manzana ayer","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:said.alias4","text":"ayer comí fruta","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-ate:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said","text":"ayer compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said.alias1","text":"compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said.alias2","text":"yo compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said.alias3","text":"compré pan ayer","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said.alias4","text":"sí compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:said.alias5","text":"ayer compré pan en la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-bought:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:said","text":"ayer fui a la panadería y compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:said.alias1","text":"fui a la panadería y compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:said.alias2","text":"yo fui a la panadería y compré pan","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:said.alias3","text":"ayer compré pan y fui a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-day:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:said","text":"ayer fui a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:said.alias1","text":"fui a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:said.alias2","text":"yo fui a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:said.alias3","text":"fui a la panadería ayer","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:said.alias4","text":"ayer fui al río","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-went:slower.alias7","text":"más lento por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:said","text":"ayer tuve que ir a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:said.alias1","text":"tuve que ir a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:said.alias2","text":"yo tuve que ir a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:said.alias3","text":"tuve que ir a la panadería ayer","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again","text":"otra vez por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again.alias1","text":"otra vez","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again.alias2","text":"repite por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again.alias3","text":"repite","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again.alias4","text":"puedes repetir","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:again.alias5","text":"puedes repetir por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower","text":"más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias1","text":"más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias2","text":"habla más despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias3","text":"habla más despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias4","text":"despacio por favor","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias5","text":"despacio","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias6","text":"más lento","kind":"learner"}
+{"id":"answer-sets/lesson-ayer-why:slower.alias7","text":"más lento por favor","kind":"learner"}
 {"id":"answer-sets/lesson-bake-plan:plan","text":"voy a hacer pan","kind":"learner"}
 {"id":"answer-sets/lesson-bake-plan:plan.alias1","text":"yo voy a hacer pan","kind":"learner"}
 {"id":"answer-sets/lesson-bake-plan:plan.alias2","text":"voy a hacer el pan","kind":"learner"}
@@ -3824,6 +3977,18 @@
 {"id":"intents:state_action.ex245","text":"hoy hice pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex246","text":"ayer hice pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex247","text":"hice pan hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex248","text":"ayer compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex249","text":"yo compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex250","text":"compré pan ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex251","text":"sí, compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex252","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex253","text":"ayer fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex254","text":"fui a la panadería ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex255","text":"ayer comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex256","text":"comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex257","text":"yo comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex258","text":"comí una manzana ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex259","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
 {"id":"intents:state_have.ex0","text":"tenemos frutas","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex1","text":"tenemos fruta","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex2","text":"nosotros tenemos fruta","kind":"learner","errors":[]}
@@ -3921,10 +4086,13 @@
 {"id":"intents:state_obligation.ex8","text":"tengo que ir al río hoy","kind":"learner","errors":[]}
 {"id":"intents:state_obligation.ex9","text":"yo tiene que ir al río","kind":"learner","errors":["conj.person"]}
 {"id":"intents:state_obligation.ex10","text":"yo tienes que ir al río","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_obligation.ex11","text":"tengo que ir a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_obligation.ex12","text":"mañana tengo que ir a la herrería","kind":"learner","errors":[]}
-{"id":"intents:state_obligation.ex13","text":"tengo que buscar madera","kind":"learner","errors":[]}
-{"id":"intents:state_obligation.ex14","text":"tienes que ir al río","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex11","text":"tuve que ir a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex12","text":"yo tuve que ir a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex13","text":"yo tuviste que ir a la panadería","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_obligation.ex14","text":"tengo que ir a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex15","text":"mañana tengo que ir a la herrería","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex16","text":"tengo que buscar madera","kind":"learner","errors":[]}
+{"id":"intents:state_obligation.ex17","text":"tienes que ir al río","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex0","text":"queremos pan y agua","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex1","text":"nosotros queremos pan y agua","kind":"learner","errors":[]}
 {"id":"intents:state_want.ex2","text":"queremos pan","kind":"learner","errors":[]}
@@ -4211,6 +4379,36 @@
 {"id":"PHRASES.md:ayer-bebi-agua.variant4","text":"yo bebí agua","kind":"learner"}
 {"id":"PHRASES.md:ayer-bebi-agua.variant5","text":"bebí agua ayer","kind":"learner"}
 {"id":"PHRASES.md:ayer-bebi-agua.error","text":"ayer bebo agua","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-compre-pan.text","text":"Ayer compré pan.","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant1","text":"compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant2","text":"yo compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant3","text":"compré pan ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant4","text":"sí, compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.variant5","text":"ayer compré pan en la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-compre-pan.error","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.text","text":"Ayer fui a la panadería.","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant1","text":"fui a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant2","text":"yo fui a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant3","text":"fui a la panadería ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.variant4","text":"ayer fui al río","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-a-la-panaderia.error","text":"ayer voy a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-comi-una-manzana.text","text":"Ayer comí una manzana.","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant1","text":"comí una manzana","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant2","text":"yo comí una manzana","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant3","text":"comí una manzana ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.variant4","text":"ayer comí fruta","kind":"learner"}
+{"id":"PHRASES.md:ayer-comi-una-manzana.error","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-tuve-que-ir.text","text":"Ayer tuve que ir a la panadería.","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.variant1","text":"tuve que ir a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.variant2","text":"yo tuve que ir a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.variant3","text":"tuve que ir a la panadería ayer","kind":"learner"}
+{"id":"PHRASES.md:ayer-tuve-que-ir.error","text":"ayer tengo que ir a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.text","text":"Ayer fui a la panadería y compré pan.","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.variant1","text":"fui a la panadería y compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.variant2","text":"yo fui a la panadería y compré pan","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.variant3","text":"ayer compré pan y fui a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ayer-fui-y-compre-pan.error","text":"ayer fui a la panadería y compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:ayer-queria-pan.text","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
 {"id":"PHRASES.md:que-vas-a-hacer.text","text":"¿Qué vas a hacer mañana?","kind":"npc"}
 {"id":"PHRASES.md:voy-a-ir-al-rio.text","text":"Mañana voy a ir al río.","kind":"learner"}
 {"id":"PHRASES.md:voy-a-ir-al-rio.variant1","text":"voy a ir al río","kind":"learner"}
@@ -4705,6 +4903,7 @@
 {"id":"checks.json:hear.necesito-dos-bloques","text":"¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?","kind":"npc"}
 {"id":"checks.json:hear.mis-manzanas-son-rojas","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
 {"id":"checks.json:hear.mis-plantas-necesitan-agua","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
+{"id":"checks.json:hear.ayer-queria-pan","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
 {"id":"checks.json:hear.el-dia-de-ayer","text":"Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.","kind":"npc"}
 {"id":"checks.json:hear.comieron-en-la-plaza","text":"Por la tarde, Luz y Mar comieron pan en la plaza.","kind":"npc"}
 {"id":"checks.json:hear.adonde-fueron","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}

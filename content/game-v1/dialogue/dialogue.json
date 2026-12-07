@@ -881,13 +881,13 @@
     "guide.lesson.villager.ayer_why": {
       "poolId": "guide.lesson.villager.ayer_why",
       "variants": [
-        { "lineId": "guide.lesson.villager.ayer_why.1", "text": "¿Y por qué fuiste a la panadería?" }
+        { "lineId": "guide.lesson.villager.ayer_why.1", "text": "¿Y qué tuviste que hacer ayer?" }
       ]
     },
     "guide.lesson.villager.ayer_day": {
       "poolId": "guide.lesson.villager.ayer_day",
       "variants": [
-        { "lineId": "guide.lesson.villager.ayer_day.1", "text": "Dime: ¿qué hiciste ayer?" }
+        { "lineId": "guide.lesson.villager.ayer_day.1", "text": "Dime, ¿qué hiciste ayer?" }
       ]
     },
     "guide.lesson.villager.ayer_thirst": {

@@ -1017,7 +1017,7 @@
     "allowedIntentIds": ["state_obligation", "state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
-    "text": "¿Y por qué fuiste a la panadería?"
+    "text": "¿Y qué tuviste que hacer ayer?"
   },
   {
     "promptId": "lesson-ayer-day",
@@ -1027,6 +1027,6 @@
     "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
     "agentId": "villager",
     "slotGrammarIds": [],
-    "text": "Dime: ¿qué hiciste ayer?"
+    "text": "Dime, ¿qué hiciste ayer?"
   }
 ]

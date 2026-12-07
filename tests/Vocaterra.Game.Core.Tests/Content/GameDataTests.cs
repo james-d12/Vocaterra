@@ -63,10 +63,11 @@ public sealed class GameDataTests
             static p => Assert.Equal("game/scene.json: the scene does not place the NPC 'villager'.", p),
             static p => Assert.Equal("game/lessons.json: the lesson 'gente-del-pueblo' is said at 'villager', whom the scene does not place.", p), // its first and last parts (V12)
             static p => Assert.Equal("game/lessons.json: the lesson 'personas' is said at 'villager', whom the scene does not place.", p), // the book's order since Z07
+            static p => Assert.Equal("game/lessons.json: the lesson 'ayer' is said at 'villager', whom the scene does not place.", p), // lesson 10 (Z12)
             static p => Assert.Equal("game/lessons.json: the lesson 'ayer-y-manana' is said at 'villager', whom the scene does not place.", p),
             static p => Assert.Equal("game/lessons.json: the lesson 'ayer-en-el-pueblo' is said at 'villager', whom the scene does not place.", p)); // the day of the village (V14)
         var error = Assert.Throws<InvalidDataException>(() => GameData.Checked(data));
-        Assert.Contains("(8 problems)", error.Message, StringComparison.Ordinal);
+        Assert.Contains("(9 problems)", error.Message, StringComparison.Ordinal);
         Assert.Contains("hola-x", error.Message, StringComparison.Ordinal);
     }
 }

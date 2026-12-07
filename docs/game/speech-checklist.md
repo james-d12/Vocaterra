@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1978 of the 1978 files have no mark (guide 662, baker 236, villager 224, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2016 of the 2016 files have no mark (guide 672, villager 252, baker 236, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -913,6 +913,24 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.village.1 | speech/guide/guide.lesson.village.1.wav | guide | 1.0 | Hay agua en el pueblo. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.slow.wav | villager | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
 | guide.lesson.villager.ate.1 | speech/villager/guide.lesson.villager.ate.1.wav | villager | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
+| guide.lesson.villager.ayer_ate.1 | speech/villager/guide.lesson.villager.ayer_ate.1.slow.wav | villager | 0.8 | ¿Y qué comiste ayer? |  |
+| guide.lesson.villager.ayer_ate.1 | speech/villager/guide.lesson.villager.ayer_ate.1.wav | villager | 1.0 | ¿Y qué comiste ayer? |  |
+| guide.lesson.villager.ayer_bought.1 | speech/villager/guide.lesson.villager.ayer_bought.1.slow.wav | villager | 0.8 | ¿Y tú? ¿Qué compraste ayer? |  |
+| guide.lesson.villager.ayer_bought.1 | speech/villager/guide.lesson.villager.ayer_bought.1.wav | villager | 1.0 | ¿Y tú? ¿Qué compraste ayer? |  |
+| guide.lesson.villager.ayer_day.1 | speech/villager/guide.lesson.villager.ayer_day.1.slow.wav | villager | 0.8 | Dime, ¿qué hiciste ayer? |  |
+| guide.lesson.villager.ayer_day.1 | speech/villager/guide.lesson.villager.ayer_day.1.wav | villager | 1.0 | Dime, ¿qué hiciste ayer? |  |
+| guide.lesson.villager.ayer_have.1 | speech/villager/guide.lesson.villager.ayer_have.1.slow.wav | villager | 0.8 | ¿Qué tienes? |  |
+| guide.lesson.villager.ayer_have.1 | speech/villager/guide.lesson.villager.ayer_have.1.wav | villager | 1.0 | ¿Qué tienes? |  |
+| guide.lesson.villager.ayer_how.1 | speech/villager/guide.lesson.villager.ayer_how.1.slow.wav | villager | 0.8 | ¡Hola! ¿Qué tal? |  |
+| guide.lesson.villager.ayer_how.1 | speech/villager/guide.lesson.villager.ayer_how.1.wav | villager | 1.0 | ¡Hola! ¿Qué tal? |  |
+| guide.lesson.villager.ayer_model.1 | speech/villager/guide.lesson.villager.ayer_model.1.slow.wav | villager | 0.8 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
+| guide.lesson.villager.ayer_model.1 | speech/villager/guide.lesson.villager.ayer_model.1.wav | villager | 1.0 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
+| guide.lesson.villager.ayer_thirst.1 | speech/villager/guide.lesson.villager.ayer_thirst.1.slow.wav | villager | 0.8 | ¿Qué quieres beber? |  |
+| guide.lesson.villager.ayer_thirst.1 | speech/villager/guide.lesson.villager.ayer_thirst.1.wav | villager | 1.0 | ¿Qué quieres beber? |  |
+| guide.lesson.villager.ayer_where.1 | speech/villager/guide.lesson.villager.ayer_where.1.slow.wav | villager | 0.8 | ¿Adónde fuiste ayer? |  |
+| guide.lesson.villager.ayer_where.1 | speech/villager/guide.lesson.villager.ayer_where.1.wav | villager | 1.0 | ¿Adónde fuiste ayer? |  |
+| guide.lesson.villager.ayer_why.1 | speech/villager/guide.lesson.villager.ayer_why.1.slow.wav | villager | 0.8 | ¿Y qué tuviste que hacer ayer? |  |
+| guide.lesson.villager.ayer_why.1 | speech/villager/guide.lesson.villager.ayer_why.1.wav | villager | 1.0 | ¿Y qué tuviste que hacer ayer? |  |
 | guide.lesson.villager.coins.1 | speech/villager/guide.lesson.villager.coins.1.slow.wav | villager | 0.8 | Pero el pan y el agua cuestan monedas. ¿Qué necesitamos? |  |
 | guide.lesson.villager.coins.1 | speech/villager/guide.lesson.villager.coins.1.wav | villager | 1.0 | Pero el pan y el agua cuestan monedas. ¿Qué necesitamos? |  |
 | guide.lesson.villager.day.1 | speech/villager/guide.lesson.villager.day.1.slow.wav | villager | 0.8 | Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río. |  |
@@ -1285,8 +1303,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayer-bebi-agua | speech/guide/phrase.ayer-bebi-agua.wav | guide | 1.0 | Ayer bebí agua. |  |
 | phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.slow.wav | guide | 0.8 | Ayer comí fruta. |  |
 | phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.wav | guide | 1.0 | Ayer comí fruta. |  |
+| phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.slow.wav | guide | 0.8 | Ayer comí una manzana. |  |
+| phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.wav | guide | 1.0 | Ayer comí una manzana. |  |
+| phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.slow.wav | guide | 0.8 | Ayer compré pan. |  |
+| phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.wav | guide | 1.0 | Ayer compré pan. |  |
+| phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.slow.wav | guide | 0.8 | Ayer fui a la panadería. |  |
+| phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.wav | guide | 1.0 | Ayer fui a la panadería. |  |
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.slow.wav | guide | 0.8 | Ayer fui al río. |  |
 | phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.wav | guide | 1.0 | Ayer fui al río. |  |
+| phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.slow.wav | guide | 0.8 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.wav | guide | 1.0 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.slow.wav | guide | 0.8 | Ayer tuve que ir a la panadería. |  |
+| phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.wav | guide | 1.0 | Ayer tuve que ir a la panadería. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.slow.wav | guide | 0.8 | Ayuda. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
@@ -1521,6 +1549,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-apple-want | speech/farmer/prompt.lesson-apple-want.wav | farmer | 1.0 | ¿Quieres una manzana? |  |
 | prompt.lesson-ate | speech/shopkeeper/prompt.lesson-ate.slow.wav | shopkeeper | 0.8 | ¿Qué comiste ayer? |  |
 | prompt.lesson-ate | speech/shopkeeper/prompt.lesson-ate.wav | shopkeeper | 1.0 | ¿Qué comiste ayer? |  |
+| prompt.lesson-ayer-ate | speech/villager/prompt.lesson-ayer-ate.slow.wav | villager | 0.8 | ¿Qué comiste ayer? |  |
+| prompt.lesson-ayer-ate | speech/villager/prompt.lesson-ayer-ate.wav | villager | 1.0 | ¿Qué comiste ayer? |  |
+| prompt.lesson-ayer-bought | speech/villager/prompt.lesson-ayer-bought.slow.wav | villager | 0.8 | ¿Qué compraste ayer? |  |
+| prompt.lesson-ayer-bought | speech/villager/prompt.lesson-ayer-bought.wav | villager | 1.0 | ¿Qué compraste ayer? |  |
+| prompt.lesson-ayer-day | speech/villager/prompt.lesson-ayer-day.slow.wav | villager | 0.8 | Dime, ¿qué hiciste ayer? |  |
+| prompt.lesson-ayer-day | speech/villager/prompt.lesson-ayer-day.wav | villager | 1.0 | Dime, ¿qué hiciste ayer? |  |
+| prompt.lesson-ayer-went | speech/villager/prompt.lesson-ayer-went.slow.wav | villager | 0.8 | ¿Adónde fuiste ayer? |  |
+| prompt.lesson-ayer-went | speech/villager/prompt.lesson-ayer-went.wav | villager | 1.0 | ¿Adónde fuiste ayer? |  |
+| prompt.lesson-ayer-why | speech/villager/prompt.lesson-ayer-why.slow.wav | villager | 0.8 | ¿Y qué tuviste que hacer ayer? |  |
+| prompt.lesson-ayer-why | speech/villager/prompt.lesson-ayer-why.wav | villager | 1.0 | ¿Y qué tuviste que hacer ayer? |  |
 | prompt.lesson-bake-plan | speech/baker/prompt.lesson-bake-plan.slow.wav | baker | 0.8 | ¿Qué vas a hacer hoy? |  |
 | prompt.lesson-bake-plan | speech/baker/prompt.lesson-bake-plan.wav | baker | 1.0 | ¿Qué vas a hacer hoy? |  |
 | prompt.lesson-big | speech/shopkeeper/prompt.lesson-big.slow.wav | shopkeeper | 0.8 | Mira este pan. ¿Cómo es? |  |
