@@ -108,4 +108,34 @@ public class ReflexiveCliticTests
     {
         Assert.Equal(string.Empty, Described(sentence));
     }
+
+    [Theory]
+    [InlineData("él se llamas", "conj.person|llamas|llama")]
+    [InlineData("ella se llaman", "conj.person|llaman|llama")]
+    [InlineData("ellos se llama", "conj.person|llama|llaman")]
+    [InlineData("usted se sientes", "conj.person|sientes|siente")]
+    [InlineData("vosotros os llamas", "conj.person|llamas|llamáis")]
+    public void ASubjectPronounAgreesPastReflexiveClitics(string sentence, string expected)
+    {
+        Assert.Equal(expected, Described(sentence));
+    }
+
+    [Theory]
+    [InlineData("él se llama domingo")]
+    [InlineData("ella se llama luz")]
+    [InlineData("ellos se llaman luz y mar")]
+    [InlineData("usted se siente bien")]
+    [InlineData("vosotros os llamáis luz y mar")]
+    public void ASubjectPronounWithAgreeingVerbAfterSeOrOsIsClean(string sentence)
+    {
+        Assert.Equal(string.Empty, Described(sentence));
+    }
+
+    [Fact]
+    public void AHomographVerbAfterSeIsReadAsTheVerb()
+    {
+        var words = Analyze("se llama domingo").Words!;
+        Assert.Equal(LexiconSchema.Verb, words[1].Reading!.Pos);
+        Assert.Equal("llamar", words[1].Reading!.Lemma);
+    }
 }

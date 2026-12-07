@@ -23,7 +23,7 @@ internal static class WordClasses
 
     private static readonly FrozenSet<string> SubjectPronouns = SubjectPronounList.ToFrozenSet(StringComparer.Ordinal);
 
-    private static readonly FrozenSet<string> Clitics = new[] { "me", "te", "lo", "le", "nos", "les" }.ToFrozenSet(StringComparer.Ordinal);
+    private static readonly FrozenSet<string> Clitics = new[] { "me", "te", "se", "lo", "la", "los", "las", "le", "nos", "os", "les" }.ToFrozenSet(StringComparer.Ordinal);
 
     private static readonly FrozenSet<string> FeminineNounsTakingEl = new[]
     {

@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Stages;
@@ -81,7 +82,7 @@ public static class AnswerMatcher
         return length / Divisor(difficulty);
     }
 
-    private static MatchResult MatchFuzzy(string input, List<Candidate> candidates, int divisor, IPhoneticKey phonetic)
+    private static MatchResult MatchFuzzy(string input, IReadOnlyList<Candidate> candidates, int divisor, IPhoneticKey phonetic)
     {
         var inputKey = phonetic.Compute(input);
         Candidate? best = null;
@@ -148,12 +149,25 @@ public static class AnswerMatcher
         };
     }
 
+    private static readonly ConditionalWeakTable<AnswerSet, Dictionary<(ILanguagePack Language, NormalizationOptions Options), IReadOnlyList<Candidate>>> CandidateCache = new();
+
     /// <summary>
     /// The phrases of the set the matcher compares a line with, every canonical phrase and alias normalized and in matching-key form, in the matcher's order:
     /// ordinal answer id, the canonical phrase before the aliases, then ordinal phrase. A phrase that normalizes to nothing is left out.
+    /// Cached per <see cref="AnswerSet"/>, language pack and normalization options so matching, near-miss search and alignment do not re-normalize the set on every turn.
     /// </summary>
-    internal static List<Candidate> BuildCandidates(AnswerSet set, ILanguagePack language, NormalizationOptions options)
+    internal static IReadOnlyList<Candidate> BuildCandidates(AnswerSet set, ILanguagePack language, NormalizationOptions options)
     {
+        var byKey = CandidateCache.GetOrCreateValue(set);
+        var key = (language, options);
+        lock (byKey)
+        {
+            if (byKey.TryGetValue(key, out var cached))
+            {
+                return cached;
+            }
+        }
+
         var candidates = new List<Candidate>();
         foreach (var answer in set.Answers)
         {
@@ -165,11 +179,22 @@ public static class AnswerMatcher
         }
 
         // Stable sort: ordinal answer id, canonical before aliases, then ordinal phrase.
-        return candidates
+        IReadOnlyList<Candidate> ordered = candidates
             .OrderBy(static c => c.AnswerId, StringComparer.Ordinal)
             .ThenBy(static c => c.IsAlias)
             .ThenBy(static c => c.Phrase, StringComparer.Ordinal)
-            .ToList();
+            .ToArray();
+
+        lock (byKey)
+        {
+            if (!byKey.TryGetValue(key, out var existing))
+            {
+                byKey.Add(key, ordered);
+                return ordered;
+            }
+
+            return existing;
+        }
     }
 
     private static void AddCandidate(List<Candidate> candidates, string answerId, string raw, bool isAlias, ILanguagePack language, NormalizationOptions options)

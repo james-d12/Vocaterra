@@ -218,6 +218,7 @@ public class TextNormalizerTests
     [InlineData("¡Hola!", "")]
     [InlineData("¿Cómo te llamas?", "")]
     [InlineData("¿Quieres... agua?", "1")]
+    [InlineData("quiero comprar pan ¿tienes monedas?", "3")]
     [InlineData("tres-cuatro, cinco", "1")]
     public void BreaksAreTheTokensAfterAClauseMark(string input, string expected)
     {
@@ -225,6 +226,22 @@ public class TextNormalizerTests
 
         Assert.Equal(expected, string.Join(',', result.Breaks ?? []));
         Assert.Equal(expected.Length == 0, result.Breaks is null);
+    }
+
+    [Theory]
+    [InlineData("No, tengo madera.", "")]
+    [InlineData("¿No? Tengo madera; pero no agua", "1")]
+    [InlineData("ayer comí pan. tengo hambre.", "3")]
+    [InlineData("quiero comprar pan ¿tienes monedas?", "3")]
+    [InlineData("¿Quieres... agua?", "")]
+    [InlineData("ayer el Sr. López compra pan", "")]
+    [InlineData("ayer compré 1.000 panes", "")]
+    public void SentenceBreaksSeparateSentencesButNotCommasOrEllipses(string input, string expected)
+    {
+        var result = SpanishTextNormalizer.Normalize(input, new NormalizationOptions(CaptureBreaks: true));
+
+        Assert.Equal(expected, string.Join(',', result.SentenceBreaks ?? []));
+        Assert.Equal(expected.Length == 0, result.SentenceBreaks is null);
     }
 
     [Fact]

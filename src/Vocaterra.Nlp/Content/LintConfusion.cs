@@ -37,7 +37,7 @@ internal static class LintConfusion
         SlotGrammarMatch? best = null;
         foreach (var grammar in other.Grammars)
         {
-            var match = SlotGrammarMatcher.Match(tokens, grammar, context.Bundle.Language);
+            var match = SlotGrammarMatcher.Match(tokens, grammar, context.Bundle.Language, context.Bundle.AnalysisRules);
             if (match is not null && (best is null || match.ExplicitTokenCount > best.ExplicitTokenCount))
             {
                 best = match;

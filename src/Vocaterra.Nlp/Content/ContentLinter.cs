@@ -46,7 +46,7 @@ internal sealed record Evaluated(AnalysisResult Analysis, IntentResolution Resol
 /// <summary>Shared state of one lint run: the bundle, the real analyzer and resolver, a cache of evaluations and the findings so far.</summary>
 internal sealed class LintContext
 {
-    private static readonly NormalizationOptions KeepArticles = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions KeepArticles = NormalizationOptions.Analysis;
 
     private readonly LinguisticAnalyzer _analyzer;
     private readonly IntentResolver _resolver;

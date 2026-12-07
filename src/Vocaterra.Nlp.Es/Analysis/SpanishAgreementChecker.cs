@@ -21,17 +21,31 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
     private readonly IMorphology _morphology;
     private readonly List<ErrorTag> _errors;
     private readonly IAnalysisRules _rules;
+    private readonly IReadOnlyList<int> _breaks;
+    private readonly IReadOnlyList<int> _sentenceBreaks;
+    private readonly AnalysisTrace? _trace;
 
     // M73: the verbs CheckSubjectVerb agreed with a subject pronoun before them, so that CheckPostverbalSubject does not take a phrase after one of them as a second
     // subject (one conj.person per word).
     private readonly HashSet<int> _verbsWithPronounSubject = [];
+    private bool[]? _pastTokens;
 
-    public SpanishAgreementChecker(IReadOnlyList<AnalyzedToken> tokens, IMorphology morphology, List<ErrorTag> errors, IAnalysisRules rules)
+    public SpanishAgreementChecker(
+        IReadOnlyList<AnalyzedToken> tokens,
+        IMorphology morphology,
+        List<ErrorTag> errors,
+        IAnalysisRules rules,
+        IReadOnlyList<int>? breaks = null,
+        AnalysisTrace? trace = null,
+        IReadOnlyList<int>? sentenceBreaks = null)
     {
         _tokens = tokens;
         _morphology = morphology;
         _errors = errors;
         _rules = rules;
+        _breaks = breaks ?? [];
+        _sentenceBreaks = sentenceBreaks ?? [];
+        _trace = trace;
     }
 
     public void Run()
@@ -141,9 +155,10 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         return _tokens[index].Token.Text;
     }
 
-    private void Add(string tag, int first, int last, string expected, string actual)
+    private void Add(string tag, int first, int last, string expected, string actual, string ruleId)
     {
         _errors.Add(new ErrorTag(tag, SpanOf(first, last), expected, actual));
+        _trace?.Record(ruleId, first, $"{tag}: {actual} -> {expected}");
     }
 
     private bool IsSkippable(int index)
@@ -230,7 +245,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
                 var infinitive = FirstReading(verbIndex, static r => r.Pos == LexiconSchema.Verb && r.Person is null && r.Tense is null && r.Mood is null);
                 if (infinitive is not null)
                 {
-                    AddPersonError(verbIndex, infinitive.Lemma, cells[0], LexiconSchema.Present);
+                    AddPersonError(verbIndex, infinitive.Lemma, cells[0], LexiconSchema.Present, "C.subject-verb");
                 }
 
                 continue;
@@ -242,7 +257,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             }
 
             var representative = finite.FirstOrDefault(static r => r.Mood == LexiconSchema.Indicative) ?? finite[0];
-            AddPersonError(verbIndex, representative.Lemma, cells[0], representative.Tense ?? LexiconSchema.Present);
+            AddPersonError(verbIndex, representative.Lemma, cells[0], representative.Tense ?? LexiconSchema.Present, "C.subject-verb");
         }
     }
 
@@ -274,7 +289,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         var next = pronounIndex + 1;
         if (next < _tokens.Count
-            && (TextOf(next) is "y" or "e" or "o" or "u" or "ni"
+            && (CoordinatorKind(TextOf(next)) is not null
                 || HasReading(next, static r => r.Pos is LexiconSchema.Noun or LexiconSchema.Adjective)
                 || (NextContentIndex(next) is var after and >= 0 && HasReading(after, IsFiniteVerb))))
         {
@@ -288,7 +303,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             return false;
         }
 
-        Add(ErrorTags.ConjPerson, verbIndex, verbIndex, expected, TextOf(verbIndex));
+        Add(ErrorTags.ConjPerson, verbIndex, verbIndex, expected, TextOf(verbIndex), "C.inverted-subject");
         return true;
     }
 
@@ -325,18 +340,19 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         }
 
         var representative = finite.FirstOrDefault(static r => r.Mood == LexiconSchema.Indicative) ?? finite[0];
-        AddPersonError(verbIndex, representative.Lemma, cells[0], representative.Tense ?? LexiconSchema.Present);
+        AddPersonError(verbIndex, representative.Lemma, cells[0], representative.Tense ?? LexiconSchema.Present, "C.verb-after-question-word");
     }
 
-    private void AddPersonError(int verbIndex, string lemma, (string Person, string Number) cell, string tense)
+    private void AddPersonError(int verbIndex, string lemma, (string Person, string Number) cell, string tense, string ruleId)
     {
         var expected = _morphology.Conjugate(lemma, cell.Person, cell.Number, tense) ?? string.Empty;
-        Add(ErrorTags.ConjPerson, verbIndex, verbIndex, expected, TextOf(verbIndex));
+        Add(ErrorTags.ConjPerson, verbIndex, verbIndex, expected, TextOf(verbIndex), ruleId);
     }
 
     private void CheckTense()
     {
-        if (!HasPastTimeMarker())
+        var pastTokens = PastClauseTokens();
+        if (pastTokens is null)
         {
             return;
         }
@@ -347,7 +363,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         var afterModal = FormsAfterModal();
         for (var i = 0; i < _tokens.Count; i++)
         {
-            if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
+            if (!pastTokens[i] || afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
             {
                 continue;
             }
@@ -367,8 +383,212 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             }
 
             var expected = _morphology.Conjugate(present.Lemma, present.Person!, present.Number!, LexiconSchema.Preterite) ?? string.Empty;
-            Add(ErrorTags.ConjTense, i, i, expected, TextOf(i));
+            Add(ErrorTags.ConjTense, i, i, expected, TextOf(i), "C.tense-past");
         }
+    }
+
+    // True when token index falls in a clause governed by a past-time marker (shared by CheckTense and CheckLikingVerb).
+    private bool IsTokenInPastClause(int index)
+    {
+        var pastTokens = PastClauseTokens();
+        return pastTokens is not null && index >= 0 && index < pastTokens.Length && pastTokens[index];
+    }
+
+    private bool[]? PastClauseTokens()
+    {
+        if (_pastTokens is not null)
+        {
+            return _pastTokens;
+        }
+
+        if (!HasPastTimeMarker())
+        {
+            return null;
+        }
+
+        var result = new bool[_tokens.Count];
+        foreach (var (sentStart, sentEnd) in SentenceRanges())
+        {
+            var clauses = TenseClauses(sentStart, sentEnd);
+            var isPast = new bool[clauses.Count];
+            var hasNonPast = new bool[clauses.Count];
+
+            // Within one sentence, a new clause stays in the past unless it introduces its own present or future time marker.
+            for (var c = 0; c < clauses.Count; c++)
+            {
+                var (start, end, _) = clauses[c];
+                var hasPast = HasPastTimeMarkerInRange(start, end);
+                hasNonPast[c] = HasPresentOrFutureMarkerInRange(start, end);
+                isPast[c] = hasPast || (c > 0 && isPast[c - 1] && !hasNonPast[c]);
+            }
+
+            // When y/e coordinates clauses and the past marker sits at the end ("compro pan y tengo hambre ayer"), carry the past backwards across y/e
+            // unless the earlier clause carries its own present or future time marker ("hoy compro pan y ayer comí queso").
+            for (var c = clauses.Count - 2; c >= 0; c--)
+            {
+                if (clauses[c + 1].JoinedByAnd && isPast[c + 1] && !hasNonPast[c])
+                {
+                    isPast[c] = true;
+                }
+            }
+
+            for (var c = 0; c < clauses.Count; c++)
+            {
+                if (!isPast[c])
+                {
+                    continue;
+                }
+
+                var (start, end, _) = clauses[c];
+                for (var i = start; i < end; i++)
+                {
+                    result[i] = true;
+                }
+            }
+        }
+
+        _pastTokens = result;
+        return result;
+    }
+
+    // Splits the utterance at hard sentence boundaries (., ?, !, ¿, ¡ between two words), resetting tense across separate sentences ("ayer comí pan. tengo hambre.").
+    private List<(int Start, int End)> SentenceRanges()
+    {
+        var ranges = new List<(int Start, int End)>();
+        var start = 0;
+        foreach (var boundary in _sentenceBreaks)
+        {
+            if (boundary > start && boundary < _tokens.Count)
+            {
+                ranges.Add((start, boundary));
+                start = boundary;
+            }
+        }
+
+        ranges.Add((start, _tokens.Count));
+        return ranges;
+    }
+
+    // Segments one sentence into clauses for tense checking using intra-sentence breaks and lexical clause linkers (pero, porque, aunque, mientras, sino, cuando, si, y, e),
+    // splitting only between consecutive finite verbs so fronted time adverbs ("ayer, compro pan") and noun lists stay in one clause.
+    private List<(int Start, int End, bool JoinedByAnd)> TenseClauses(int rangeStart, int rangeEnd)
+    {
+        var verbs = new List<int>();
+        for (var i = rangeStart; i < rangeEnd; i++)
+        {
+            if (_tokens[i].Readings.Any(IsFiniteVerb))
+            {
+                verbs.Add(i);
+            }
+        }
+
+        if (verbs.Count <= 1)
+        {
+            return [(rangeStart, rangeEnd, false)];
+        }
+
+        var clauses = new List<(int Start, int End, bool JoinedByAnd)>();
+        var start = rangeStart;
+        var joinedByAnd = false;
+        for (var v = 0; v + 1 < verbs.Count; v++)
+        {
+            var leftVerb = verbs[v];
+            var rightVerb = verbs[v + 1];
+            var split = -1;
+            var splitIsAnd = false;
+
+            // Priority between two consecutive finite verbs:
+            // 1. A clause-splitting subordinator (first one in the span, so any following adverb/comma stays in the second clause).
+            // 2. A punctuation break (last one before the right verb, skipping earlier NP-list commas).
+            // 3. A coordinating y/e (last one before the right verb, skipping earlier NP coordinations like "tronos y puertas pero no tengo").
+            for (var k = leftVerb + 1; k <= rightVerb; k++)
+            {
+                if (IsTenseClauseSubordinator(TextOf(k)))
+                {
+                    split = k;
+                    splitIsAnd = false;
+                    break;
+                }
+            }
+
+            if (split < 0)
+            {
+                for (var k = rightVerb; k > leftVerb; k--)
+                {
+                    if (_breaks.Contains(k))
+                    {
+                        split = k;
+                        splitIsAnd = CoordinatorKind(TextOf(k)) == "y";
+                        break;
+                    }
+                }
+            }
+
+            if (split < 0)
+            {
+                for (var k = rightVerb; k > leftVerb; k--)
+                {
+                    if (CoordinatorKind(TextOf(k)) == "y")
+                    {
+                        split = k;
+                        splitIsAnd = true;
+                        break;
+                    }
+                }
+            }
+
+            if (split > start)
+            {
+                clauses.Add((start, split, joinedByAnd));
+                start = split;
+                joinedByAnd = splitIsAnd;
+            }
+        }
+
+        clauses.Add((start, rangeEnd, joinedByAnd));
+        return clauses;
+    }
+
+    private static bool IsTenseClauseSubordinator(string word) =>
+        word is "pero" or "porque" or "aunque" or "mientras" or "sino" or "cuando" or "si";
+
+    private bool HasPastTimeMarkerInRange(int start, int end)
+    {
+        for (var i = start; i < end; i++)
+        {
+            if (FirstReading(i, static r => r.Pos == LexiconSchema.Adverb && SpanishAnalysisTables.IsPastTimeAdverb(r.Lemma)) is not null)
+            {
+                return true;
+            }
+
+            if (i > start
+                && SpanishAnalysisTables.IsPastTimeAdjectiveForm(TextOf(i))
+                && !IsDayAfterTomorrow(i)
+                && FirstReading(i - 1, static r => r.Pos == LexiconSchema.Noun && SpanishAnalysisTables.IsTimeNoun(r.Lemma)) is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool HasPresentAdverbInRange(int start, int end)
+    {
+        for (var i = start; i < end; i++)
+        {
+            if (SpanishTimeMarkers.PresentAdverbs.Contains(TextOf(i), StringComparer.Ordinal))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool HasPresentOrFutureMarkerInRange(int start, int end)
+    {
+        return HasPresentAdverbInRange(start, end) || FutureTimeMarkerIndex(start, end) >= 0;
     }
 
     // Rule M49 (the near future). Two checks, both conj.tense:
@@ -384,62 +604,92 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         var afterIrA = FormsAfterIrA();
         foreach (var (next, verb) in afterIrA.OrderBy(static pair => pair.Key).Select(static pair => (pair.Key, pair.Value)))
         {
-            Add(ErrorTags.ConjTense, next, next, verb.Lemma, TextOf(next));
+            Add(ErrorTags.ConjTense, next, next, verb.Lemma, TextOf(next), "C.near-future-ir-a");
         }
 
         // M66: a finite verb after a modal takes the same error, with the infinitive as the expected form (puedo pago -> pagar), so the learner meets one message.
         var afterModal = FormsAfterModal();
         foreach (var (next, verb) in afterModal.OrderBy(static pair => pair.Key).Select(static pair => (pair.Key, pair.Value)))
         {
-            Add(ErrorTags.ConjTense, next, next, verb.Lemma, TextOf(next));
+            Add(ErrorTags.ConjTense, next, next, verb.Lemma, TextOf(next), "C.modal-infinitive");
         }
 
-        var marker = FutureTimeMarkerIndex();
-        if (marker < 0 || HasPastTimeMarker())
+        foreach (var (sentStart, sentEnd) in SentenceRanges())
         {
-            return;
-        }
-
-        var seenQue = false;
-        for (var i = 0; i < _tokens.Count; i++)
-        {
-            if (string.Equals(TextOf(i), "que", StringComparison.Ordinal))
+            var clauses = TenseClauses(sentStart, sentEnd);
+            var markerOf = new int[clauses.Count];
+            var hasPast = new bool[clauses.Count];
+            var hasPresent = new bool[clauses.Count];
+            for (var c = 0; c < clauses.Count; c++)
             {
-                seenQue = true;
+                var (start, end, _) = clauses[c];
+                hasPast[c] = HasPastTimeMarkerInRange(start, end);
+                hasPresent[c] = HasPresentAdverbInRange(start, end);
+                var own = hasPast[c] ? -1 : FutureTimeMarkerIndex(start, end);
+                markerOf[c] = own >= 0
+                    ? own
+                    : (c > 0 && markerOf[c - 1] >= 0 && !hasPast[c] && !hasPresent[c] ? markerOf[c - 1] : -1);
             }
 
-            // A verb that governs a reported clause ("dijo que mañana venía") is not in the time of the marker: a que between the verb and the marker ends the check for it.
-            if (i < marker && Enumerable.Range(i + 1, marker - i - 1).Any(j => string.Equals(TextOf(j), "que", StringComparison.Ordinal)))
+            for (var c = clauses.Count - 2; c >= 0; c--)
             {
-                continue;
+                if (clauses[c + 1].JoinedByAnd && markerOf[c + 1] >= 0 && markerOf[c] < 0 && !hasPast[c] && !hasPresent[c])
+                {
+                    markerOf[c] = markerOf[c + 1];
+                }
             }
 
-            if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
+            for (var c = 0; c < clauses.Count; c++)
             {
-                continue;
-            }
+                var marker = markerOf[c];
+                if (marker < 0)
+                {
+                    continue;
+                }
 
-            var finite = Readings(i, static r => IsDeclarativeFiniteVerb(r) && r.Tense is not null);
-            if (finite.Count == 0
-                || finite.Any(static r => r.Tense is LexiconSchema.Present or LexiconSchema.Future or LexiconSchema.Conditional)
-                || (seenQue && finite.All(static r => r.Tense == LexiconSchema.Imperfect)))
-            {
-                continue;
-            }
+                var (start, end, _) = clauses[c];
+                var seenQue = false;
+                for (var i = start; i < end; i++)
+                {
+                    if (string.Equals(TextOf(i), "que", StringComparison.Ordinal))
+                    {
+                        seenQue = true;
+                    }
 
-            var past = finite[0];
-            string expected;
-            if (past.Lemma == "ir" && i + 1 < _tokens.Count && string.Equals(TextOf(i + 1), "a", StringComparison.Ordinal))
-            {
-                expected = _morphology.Conjugate("ir", past.Person!, past.Number!, LexiconSchema.Present) ?? string.Empty;
-            }
-            else
-            {
-                var goer = _morphology.Conjugate("ir", past.Person!, past.Number!, LexiconSchema.Present);
-                expected = goer is null ? string.Empty : goer + " a " + past.Lemma;
-            }
+                    // A verb that governs a reported clause ("dijo que mañana venía") is not in the time of the marker: a que between the verb and the marker ends the check for it.
+                    if (i < marker && Enumerable.Range(i + 1, marker - i - 1).Any(j => string.Equals(TextOf(j), "que", StringComparison.Ordinal)))
+                    {
+                        continue;
+                    }
 
-            Add(ErrorTags.ConjTense, i, i, expected, TextOf(i));
+                    if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
+                    {
+                        continue;
+                    }
+
+                    var finite = Readings(i, static r => IsDeclarativeFiniteVerb(r) && r.Tense is not null);
+                    if (finite.Count == 0
+                        || finite.Any(static r => r.Tense is LexiconSchema.Present or LexiconSchema.Future or LexiconSchema.Conditional)
+                        || (seenQue && finite.All(static r => r.Tense == LexiconSchema.Imperfect)))
+                    {
+                        continue;
+                    }
+
+                    var past = finite[0];
+                    string expected;
+                    if (past.Lemma == "ir" && i + 1 < _tokens.Count && string.Equals(TextOf(i + 1), "a", StringComparison.Ordinal))
+                    {
+                        expected = _morphology.Conjugate("ir", past.Person!, past.Number!, LexiconSchema.Present) ?? string.Empty;
+                    }
+                    else
+                    {
+                        var goer = _morphology.Conjugate("ir", past.Person!, past.Number!, LexiconSchema.Present);
+                        expected = goer is null ? string.Empty : goer + " a " + past.Lemma;
+                    }
+
+                    Add(ErrorTags.ConjTense, i, i, expected, TextOf(i), "C.tense-future");
+                }
+            }
         }
     }
 
@@ -568,33 +818,33 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             }
 
             var infinitive = next.First(static r => r.Pos == LexiconSchema.Verb && r.Person is null && r.Tense is null && r.Mood is null);
-            Add(ErrorTags.ConjTense, i, i + 1, TextOf(i) + " a " + infinitive.Lemma, TextOf(i) + " " + TextOf(i + 1));
+            Add(ErrorTags.ConjTense, i, i + 1, TextOf(i) + " a " + infinitive.Lemma, TextOf(i) + " " + TextOf(i + 1), "C.ir-without-a");
         }
     }
 
     /// <summary>
-    /// The index of the first future-time marker (the time noun for a phrase), or -1: mañana (not "la mañana"), pasado mañana, próximo/a + a time noun, or a time noun
+    /// The index of the first future-time marker in <c>[start, end)</c> (the time noun for a phrase), or -1: mañana (not "la mañana"), pasado mañana, próximo/a + a time noun, or a time noun
     /// + que viene. The words are those of <see cref="SpanishTimeMarkers"/>, which the fuzz suite's sentence generator models too.
     /// </summary>
-    private int FutureTimeMarkerIndex()
+    private int FutureTimeMarkerIndex(int start, int end)
     {
-        for (var i = 0; i < _tokens.Count; i++)
+        for (var i = start; i < end; i++)
         {
-            if (IsFutureAdverb(i) && (i == 0 || !SpanishAnalysisTables.IsWordBeforeTheNounMañana(TextOf(i - 1))))
+            if (IsFutureAdverb(i) && (i == start || !SpanishAnalysisTables.IsWordBeforeTheNounMañana(TextOf(i - 1))))
             {
                 return i;
             }
 
-            if (i > 0
+            if (i > start
                 && FirstReading(i - 1, static r => r.Pos == LexiconSchema.Adjective && r.Lemma == SpanishTimeMarkers.UpcomingAdjective) is not null
                 && FirstReading(i, static r => r.Pos == LexiconSchema.Noun && SpanishAnalysisTables.IsUpcomingTimeNoun(r.Lemma)) is not null)
             {
                 return i;
             }
 
-            if (i > 0
+            if (i > start
                 && FirstReading(i - 1, static r => r.Pos == LexiconSchema.Noun && SpanishAnalysisTables.IsTimeNoun(r.Lemma)) is not null
-                && i + 1 < _tokens.Count
+                && i + 1 < end
                 && string.Equals(TextOf(i), SpanishTimeMarkers.UpcomingClause[0], StringComparison.Ordinal)
                 && string.Equals(TextOf(i + 1), SpanishTimeMarkers.UpcomingClause[1], StringComparison.Ordinal))
             {
@@ -680,7 +930,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
             var target = wrongCopula ? "estar" : "ser";
             var expected = _morphology.Conjugate(target, copula.Person!, copula.Number!, copula.Tense ?? LexiconSchema.Present) ?? string.Empty;
-            Add(ErrorTags.SerEstar, i, i, expected, TextOf(i));
+            Add(ErrorTags.SerEstar, i, i, expected, TextOf(i), "C.ser-estar-adj");
         }
     }
 
@@ -854,12 +1104,12 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         {
             if (!adjectives.Any(a => headReadings.Any(n => GenderCompatible(a, n))))
             {
-                Add(ErrorTags.GenderAgree, modifier, modifier, expected, TextOf(modifier));
+                Add(ErrorTags.GenderAgree, modifier, modifier, expected, TextOf(modifier), "C.fixed-plural");
             }
 
             if (!adjectives.Exists(static a => a.Number == LexiconSchema.Plural))
             {
-                Add(ErrorTags.NounNumber, modifier, modifier, expected, TextOf(modifier));
+                Add(ErrorTags.NounNumber, modifier, modifier, expected, TextOf(modifier), "C.fixed-plural");
             }
         }
 
@@ -868,7 +1118,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             var plural = _morphology.InflectNoun(head.Lemma, LexiconSchema.Plural);
             if (!string.Equals(plural, TextOf(phrase.Head), StringComparison.Ordinal))
             {
-                Add(ErrorTags.NounNumber, phrase.Head, phrase.Head, plural, TextOf(phrase.Head));
+                Add(ErrorTags.NounNumber, phrase.Head, phrase.Head, plural, TextOf(phrase.Head), "C.fixed-plural");
             }
         }
 
@@ -888,7 +1138,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         {
             // la agua, una arma: right before a feminine singular noun that starts with a stressed a, the article is el or un (el agua, un arma); with a
             // word between, the feminine stays (la fría agua), and a determiner adjective is feminine there too (esta agua, mucha agua).
-            Add(ErrorTags.GenderAgree, determinerIndex, determinerIndex, elForm, TextOf(determinerIndex));
+            Add(ErrorTags.GenderAgree, determinerIndex, determinerIndex, elForm, TextOf(determinerIndex), "C.determiner-stressed-a");
             return;
         }
 
@@ -905,7 +1155,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             var form = DeterminerForm(_morphology, determiner, noun.Gender, determiner.Number ?? noun.Number ?? LexiconSchema.Singular, noun.Lemma);
             if (form is not null && !string.Equals(form, TextOf(determinerIndex), StringComparison.Ordinal))
             {
-                Add(ErrorTags.GenderAgree, determinerIndex, determinerIndex, form, TextOf(determinerIndex));
+                Add(ErrorTags.GenderAgree, determinerIndex, determinerIndex, form, TextOf(determinerIndex), "C.determiner-agree");
             }
         }
 
@@ -914,7 +1164,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
             var form = _morphology.InflectNoun(noun.Lemma, determiner.Number);
             if (!string.Equals(form, TextOf(headIndex), StringComparison.Ordinal))
             {
-                Add(ErrorTags.NounNumber, headIndex, headIndex, form, TextOf(headIndex));
+                Add(ErrorTags.NounNumber, headIndex, headIndex, form, TextOf(headIndex), "C.determiner-agree");
             }
         }
     }
@@ -965,12 +1215,12 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         if (!genderOk)
         {
-            Add(ErrorTags.GenderAgree, adjectiveIndex, adjectiveIndex, expected, TextOf(adjectiveIndex));
+            Add(ErrorTags.GenderAgree, adjectiveIndex, adjectiveIndex, expected, TextOf(adjectiveIndex), "C.adjective-agree");
         }
 
         if (!numberOk)
         {
-            Add(ErrorTags.NounNumber, adjectiveIndex, adjectiveIndex, expected, TextOf(adjectiveIndex));
+            Add(ErrorTags.NounNumber, adjectiveIndex, adjectiveIndex, expected, TextOf(adjectiveIndex), "C.adjective-agree");
         }
     }
 
@@ -996,7 +1246,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
         var actual = TextOf(adjectiveIndex) + " " + TextOf(phrase.Head);
         var expected = TextOf(phrase.Head) + " " + TextOf(adjectiveIndex);
-        Add(ErrorTags.WordOrder, adjectiveIndex, phrase.Head, expected, actual);
+        Add(ErrorTags.WordOrder, adjectiveIndex, phrase.Head, expected, actual, "C.word-order");
     }
 
     private sealed record NounPhrase(List<int> Determiners, List<int> Before, int Head, List<int> After)
