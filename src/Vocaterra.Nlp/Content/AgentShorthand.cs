@@ -231,7 +231,7 @@ public static partial class AgentShorthand
 
     private sealed class Expander(string agentId, IReadOnlyDictionary<string, BehaviourModule> modules, bool symbolic, string where, List<string> problems, DialogueCatalog? dialogue = null)
     {
-        // A symbolic expansion (the converter's templates) keeps the built-in names as placeholders instead of filling them in.
+        // A symbolic expansion (CheckModules, which checks each behaviour module on its own) keeps the built-in names as placeholders instead of filling them in.
         private string AgentValue => symbolic ? "{agent}" : agentId;
 
         public void ExpandAgent(JsonObject root)

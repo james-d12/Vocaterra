@@ -168,11 +168,18 @@ public static partial class ContentLoader
     private static ImmutableSortedDictionary<string, AnswerSet> ParseAnswerSets(BundleFiles files, List<string> problems)
     {
         var texts = new Dictionary<string, string>(StringComparer.Ordinal);
+        var listOwners = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var path in files.InFolder(ContentPaths.SharedAnswerFolder, ".json"))
         {
-            if (files.Text(path) is { } text)
+            // Lists are found in subfolders too, so two files can share a stem: the second is a problem, not a silent overwrite.
+            var listId = Path.GetFileNameWithoutExtension(path);
+            if (!listOwners.TryAdd(listId, path))
             {
-                texts[Path.GetFileNameWithoutExtension(path)] = text;
+                problems.Add($"{path}: listId '{listId}' is already defined in {listOwners[listId]}.");
+            }
+            else if (files.Text(path) is { } text)
+            {
+                texts[listId] = text;
             }
             else
             {
@@ -183,6 +190,7 @@ public static partial class ContentLoader
         problems.AddRange(AnswerSetShorthand.CheckLists(texts));
         var lists = AnswerSetShorthand.ParseLists(texts, []);
         var builder = ImmutableSortedDictionary.CreateBuilder<string, AnswerSet>(StringComparer.Ordinal);
+        var setOwners = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var path in files.InFolder(ContentPaths.AnswerSetFolder, ".json").Where(static path => !path.StartsWith(ContentPaths.SharedAnswerFolder, StringComparison.Ordinal)))
         {
             var set = ParseText(files, path, text => AnswerSetShorthand.ExpandParsed(text, lists, path), problems);
@@ -195,6 +203,10 @@ public static partial class ContentLoader
             if (!string.Equals(set.AnswerSetId, stem, StringComparison.Ordinal))
             {
                 problems.Add($"{path}: answerSetId '{set.AnswerSetId}' must equal the file name '{stem}'.");
+            }
+            else if (!setOwners.TryAdd(set.AnswerSetId, path))
+            {
+                problems.Add($"{path}: answerSetId '{set.AnswerSetId}' is already defined in {setOwners[set.AnswerSetId]}.");
             }
             else
             {

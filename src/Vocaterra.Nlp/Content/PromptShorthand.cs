@@ -333,25 +333,6 @@ public static class PromptShorthand
             }
         }
     }
-
-    // The list as the prompt writes it, null when it is left out; ok is false when the defaults cannot be used with this list.
-    private static JsonArray? ListNode(IReadOnlyList<string> own, IReadOnlyList<string>? added, out bool ok)
-    {
-        ok = true;
-        if (added is null)
-        {
-            return ShorthandJson.StringArray(own);
-        }
-
-        if (own.Count >= added.Count && own.Skip(own.Count - added.Count).SequenceEqual(added, StringComparer.Ordinal))
-        {
-            var rest = own.Take(own.Count - added.Count).ToList();
-            return rest.Count == 0 ? null : ShorthandJson.StringArray(rest);
-        }
-
-        ok = added.All(entry => own.Contains(entry, StringComparer.Ordinal));
-        return ShorthandJson.StringArray(own);
-    }
 }
 
 /// <summary>A prompts file as written: its defaults, its entries (still unexpanded) and whether it is an overlay (see <see cref="PromptShorthand.Read"/>).</summary>

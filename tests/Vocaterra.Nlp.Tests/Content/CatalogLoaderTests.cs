@@ -327,6 +327,42 @@ public class CatalogLoaderTests
         Assert.Contains(Problems(bundle), static problem => problem.StartsWith("answer-sets/twice.json: Duplicate answerId 'help'", StringComparison.Ordinal));
     }
 
+    // M127: a file in a subfolder can share a stem with another file; each kind of file reports the pair instead of overwriting or throwing.
+    [Fact]
+    public void ASharedListWithTheSameFileNameInASubfolderIsRefused_NamingBothFiles()
+    {
+        using var bundle = new TempBundle();
+        const string list = """{ "listId": "m127-list", "answers": [ { "answerId": "m127", "canonical": "uno" } ] }""";
+        AddFile(bundle, "answer-sets/shared/m127-list.json", list);
+        AddFile(bundle, "answer-sets/shared/nested/m127-list.json", list);
+
+        var duplicate = Assert.Single(Problems(bundle), static problem => problem.Contains("listId 'm127-list' is already defined in", StringComparison.Ordinal));
+        Assert.Contains("answer-sets/shared/m127-list.json", duplicate, StringComparison.Ordinal);
+        Assert.Contains("answer-sets/shared/nested/m127-list.json", duplicate, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AnAnswerSetWithTheSameFileNameInASubfolderIsRefused_NamingBothFiles()
+    {
+        using var bundle = new TempBundle();
+        AddFile(bundle, "answer-sets/nested/yes-no.json", bundle.Read("answer-sets/yes-no.json"));
+
+        var duplicate = Assert.Single(Problems(bundle), static problem => problem.Contains("answerSetId 'yes-no' is already defined in", StringComparison.Ordinal));
+        Assert.Contains("answer-sets/yes-no.json", duplicate, StringComparison.Ordinal);
+        Assert.Contains("answer-sets/nested/yes-no.json", duplicate, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ABehaviourModuleWithTheSameFileNameInASubfolderIsRefused_NamingBothFiles()
+    {
+        using var bundle = new TempBundle();
+        AddFile(bundle, "behaviours/nested/courtesy-closing.json", bundle.Read("behaviours/courtesy-closing.json"));
+
+        var duplicate = Assert.Single(Problems(bundle), static problem => problem.Contains("moduleId 'courtesy-closing' is already defined in", StringComparison.Ordinal));
+        Assert.Contains("behaviours/courtesy-closing.json", duplicate, StringComparison.Ordinal);
+        Assert.Contains("behaviours/nested/courtesy-closing.json", duplicate, StringComparison.Ordinal);
+    }
+
     // ---- the action default
 
     [Fact]
