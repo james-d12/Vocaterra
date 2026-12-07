@@ -138,11 +138,11 @@ public sealed class OracleInfrastructureTests
         Assert.Equal(KnownTolerances.ContentFieldReason.Optional, KnownTolerances.AcceptedContentField("lexicon/seed.json", ["entries", "40", "features", "gender"]));
         Assert.Equal(KnownTolerances.ContentFieldReason.Optional, KnownTolerances.AcceptedContentField("dialogue/dialogue.json", ["pools", "feedback.hint"]));
         Assert.Equal(KnownTolerances.ContentFieldReason.SilentDefault, KnownTolerances.AcceptedContentField("evaluation/evaluation-config.json", ["beginner", "epsilon"]));
-        Assert.Equal(KnownTolerances.ContentFieldReason.SilentDefault, KnownTolerances.AcceptedContentField("prompts/prompts.json", ["3", "mode"]));
+        Assert.Equal(KnownTolerances.ContentFieldReason.SilentDefault, KnownTolerances.AcceptedContentField("prompts/prompts.json", ["prompts", "3", "mode"]));
 
         // Fields the loader must read are not on the list.
-        Assert.Null(KnownTolerances.AcceptedContentField("prompts/prompts.json", ["3", "promptId"]));
-        Assert.Null(KnownTolerances.AcceptedContentField("prompts/prompts.json", ["3", "answerSetId"]));
+        Assert.Null(KnownTolerances.AcceptedContentField("prompts/prompts.json", ["prompts", "3", "promptId"]));
+        Assert.Null(KnownTolerances.AcceptedContentField("prompts/prompts.json", ["prompts", "3", "answerSetId"]));
         Assert.Null(KnownTolerances.AcceptedContentField("intents/intents.json", ["intents", "0", "intentId"]));
         Assert.Null(KnownTolerances.AcceptedContentField("dialogue/dialogue.json", ["pools", "not_understood"]));
         Assert.Null(KnownTolerances.AcceptedContentField("lexicon/seed.json", ["entries", "40", "lemma"]));
