@@ -334,6 +334,7 @@ public class CatalogLoaderTests
     public void AnAgentWhoseActionsLeaveOutVariantPoolIdLoadsToTheSameAgentWhenThePoolsExist()
     {
         using var bundle = new TempBundle();
+        bundle.ExpandAgents();
         bundle.EditJson(
             "agents/baker.json",
             root =>

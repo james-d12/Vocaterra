@@ -800,6 +800,7 @@ public class PipelineTests
 
         public BundleWithoutAnswerAccepted()
         {
+            _copy.ExpandAgents();
             _copy.EditJson("dialogue/dialogue.json", root => Assert.True(root["pools"]!.AsObject().Remove(UtterancePipeline.AnswerAcceptedPool)));
             foreach (var agent in Directory.EnumerateFiles(_copy.PathOf("agents"), "*.json").Select(path => "agents/" + Path.GetFileName(path)))
             {

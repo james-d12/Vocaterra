@@ -17,6 +17,8 @@ internal sealed class TempBundle : IDisposable
 {
     private const string SpeechFolder = "speech/";
 
+    private readonly bool _rehash;
+
     private static readonly string[] ImportedFiles = ["lexicon/wiktionary-es.json", "lexicon/wiktionary-es.source.json"];
 
     /// <param name="full">Keep the imported lexicon and its sidecar (they are 4.7 MB and slow to parse, so most tests leave them out).</param>
@@ -27,6 +29,7 @@ internal sealed class TempBundle : IDisposable
     /// </param>
     public TempBundle(bool full = false, bool rehash = true)
     {
+        _rehash = rehash;
         Directory = Path.Combine(Path.GetTempPath(), "vocaterra-content-tests-" + Guid.NewGuid().ToString("N"));
         CopyDirectory(GameBundleLocator.Directory, Directory, full ? [] : ImportedFiles);
         var provenance = PathOf("provenance.json");
@@ -125,6 +128,28 @@ internal sealed class TempBundle : IDisposable
         var node = JsonNode.Parse(Read(relative))!;
         edit(node);
         Write(relative, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n");
+    }
+
+    /// <summary>
+    /// Rewrites every agent file of the copy as long-form JSON (object actions, positional transitions, <c>variantPools</c> listed), the form a test that
+    /// edits an agent through its parsed tree expects, whichever form the bundle's agents are in (the agent shorthand since CL07, or long form): the copy is
+    /// loaded, and each agent's expanded definition is written back, a form the loader accepts. Call it before the test's other edits (the copy must load),
+    /// then <see cref="EditJson"/> the agents. The behaviour modules stay in the copy, unused.
+    /// </summary>
+    public void ExpandAgents()
+    {
+        var bundle = Load();
+        foreach (var file in System.IO.Directory.EnumerateFiles(PathOf("agents"), "*.json").ToList())
+        {
+            var agent = bundle.Agents[JsonNode.Parse(File.ReadAllText(file, Encoding.UTF8))!["agentId"]!.GetValue<string>()];
+            var node = JsonNode.Parse(Vocaterra.Nlp.Core.Determinism.CanonicalJson.Serialize(agent.Definition))!;
+            File.WriteAllText(file, node.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }) + "\n", new UTF8Encoding(false));
+        }
+
+        if (_rehash)
+        {
+            Rehash();
+        }
     }
 
     /// <summary>Appends a newline to the file: changes its bytes (so its hash) and nothing else.</summary>

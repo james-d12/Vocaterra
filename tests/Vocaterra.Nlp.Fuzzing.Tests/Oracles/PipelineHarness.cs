@@ -224,6 +224,7 @@ public sealed class PipelineHarness : IGeneratorInputs
     private static ContentBundle BuildCopy(Action<TempBundle> edit)
     {
         using var copy = new TempBundle(full: true, rehash: false);
+        copy.ExpandAgents();
         edit(copy);
         return copy.Load();
     }

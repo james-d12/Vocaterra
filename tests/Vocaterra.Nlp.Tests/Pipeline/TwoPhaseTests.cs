@@ -254,6 +254,11 @@ internal static class FixtureBundle
     public static ContentBundle Create(Action<JsonObject>? editPools, string? agentId = null, Action<JsonObject>? editAgent = null)
     {
         using var copy = new TempBundle(rehash: false);
+        if (editAgent is not null)
+        {
+            copy.ExpandAgents();
+        }
+
         if (editPools is not null)
         {
             copy.EditJson("dialogue/dialogue.json", root => editPools(root["pools"]!.AsObject()));

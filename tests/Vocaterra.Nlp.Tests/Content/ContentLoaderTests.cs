@@ -329,6 +329,7 @@ public class ContentLoaderTests
     // Each damage edits the parsed JSON of the bundle, so it keeps working when the lessons change the text of a file; it breaks only when the structure it names goes.
     private static void Damage(TempBundle bundle, string name)
     {
+        bundle.ExpandAgents(); // the cases below edit agents as long-form JSON, whichever form the bundle's agent files are in
         switch (name)
         {
             case "prompt-unknown-slot-grammar":
