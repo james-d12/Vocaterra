@@ -5947,6 +5947,12 @@
       "matches": []
     },
     {
+      "key": "644b37e9df1320ea37bce2be4de2de5e624565f95b0664591a7e74bb45e01bd8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No es caro",
+      "matches": []
+    },
+    {
       "key": "64548d9afbfc73727e73e6fc4d8580e0aa5e299f6873c39cee5cc88bb4ba4265",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí tienes la botella",
@@ -7658,6 +7664,12 @@
       "matches": []
     },
     {
+      "key": "7fd1cc5ace8586846e3c7f04b7f375faf94e828a9892c95b661a0e54f91d9491",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No haré pan",
+      "matches": []
+    },
+    {
       "key": "7fdfdc8c8a9e569623c250c1b086534f12a38cb51d79c476d44016f881f9def9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! Me llamo Mar. ¿Y tú?",
@@ -8078,6 +8090,12 @@
       "matches": []
     },
     {
+      "key": "88b8aa48f215ba558d8843fd6e23e9d025d02d539a87a3178d82b5033b531d1d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buenos días, León",
+      "matches": []
+    },
+    {
       "key": "8904e474f3f1301b70f13df1b87619fd911d02cc10645de4e37a6c757ed84e0b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Mar fue a la panadería",
@@ -8450,6 +8468,12 @@
       "key": "90f9d85c41cc50f9c0238aba2155bbad1572aaf09c7672397dac39f3eda35590",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer domingo compró madera",
+      "matches": []
+    },
+    {
+      "key": "91214f6551ae00f4845aecf3ad176b5a13645733f53e461ba66c18f592277884",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buenas tardes, Luz",
       "matches": []
     },
     {
@@ -14377,6 +14401,12 @@
       "key": "f1a9cb51f6c0c707739fa066cc2ef40c7f63d76ac246682db1bd130e86e3fc6c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo fui al río",
+      "matches": []
+    },
+    {
+      "key": "f1f33cfe954db236089aa7c3813132fbd79bfdfd58c560b9b923995e93993e22",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "El pan no es caro",
       "matches": []
     },
     {

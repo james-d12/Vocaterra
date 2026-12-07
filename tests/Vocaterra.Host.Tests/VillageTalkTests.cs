@@ -150,7 +150,7 @@ public sealed class VillageTalkTests
         Assert.Equal("mar", Evaluate("Mar dónde está la panadería", "fisher-open", names: false).Verdict.Slots["place"]);
 
         // A name that is no vocative stays: another NPC's name, a name joined to another, and a name a preposition governs.
-        Assert.Equal("luz", Evaluate("luz y mar comieron pan", "lesson-they-ate").Verdict.Slots["item"]); // the keyword rule's slot, as before: the names are the subject
+        Assert.Equal("pan", Evaluate("luz y mar comieron pan", "lesson-they-ate").Verdict.Slots["item"]); // M113: the two names are the subject (before it was the keyword rule's first noun, luz)
         Assert.Equal(("state_action", true), (Evaluate("Luz hizo pan", "lesson-luz-made").Verdict.Intent.Value, Evaluate("Luz hizo pan", "lesson-luz-made").Verdict.Communicated));
         Assert.Empty(Evaluate("sí, me gustó el pan de Luz", "lesson-liked").Verdict.Errors);
     }

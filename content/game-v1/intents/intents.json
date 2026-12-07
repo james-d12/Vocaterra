@@ -5,10 +5,10 @@
       "intentId": "greet",
       "requiredSlots": [],
       "slotGrammars": [
-        "hola ([NOUN]|[NAME])?",
-        "(buenos|buenas) (día|días|tardes|noches) ([NOUN]|[NAME])?",
-        "buen día ([NOUN]|[NAME])?",
-        "buenas ([NOUN]|[NAME])?",
+        "hola [NOUN]?",
+        "(buenos|buenas) (día|días|tardes|noches) [NOUN]?",
+        "buen día [NOUN]?",
+        "buenas [NOUN]?",
         "(mucho gusto|encantado|encantada) [WORD]?"
       ],
       "keywordRules": [
@@ -22,7 +22,7 @@
         {"text": "buen día", "errors": [], "prompt": "villager-open"},
         {"text": "hola, Luna", "errors": [], "prompt": "villager-open"},
         {"text": "buenas tardes, Luz", "errors": [], "prompt": "baker-open"},
-        {"text": "buenos días, Domingo", "errors": [], "prompt": "farmer-open"},
+        {"text": "buenos días, León", "errors": [], "prompt": "farmer-open"},
         {"text": "buenos día", "errors": ["noun.number"], "prompt": "villager-open"},
         "hola amigo",
         {"text": "mucho gusto", "errors": [], "prompt": "villager-open"},

@@ -637,13 +637,14 @@ internal sealed class TypedMatching
     public bool CanBeSubjectPart(AnalyzedToken token) => IsSubjectPronoun(token) || CanBeProperName(token);
 
     /// <summary>
-    /// True when the token can be the name that follows a greeting (M113, <c>buenas tardes, Luz</c>): a word of letters with no reading at all (a name the lexicon lacks)
-    /// or with a noun reading (a given name the lexicon holds as a noun, also one that is an adjective too: <c>rosa</c>). A verb or an adverb after a greeting is the clause;
-    /// the search tries the name and the clause both, and a parse that takes a word as the name fails on the rest of the line.
+    /// True when the token can be the name that follows a greeting (M113, <c>buenas tardes, Luz</c>): a word of letters with a noun reading (a given name the lexicon holds
+    /// as a noun, also one that is an adjective too: <c>rosa</c>), as the <c>[NOUN]</c> of <c>hola [NOUN]?</c> takes it. A word the lexicon lacks is not one: it stays an unknown
+    /// word (a name nobody knows is the host's to take out, or the pack's name position after the words that introduce one), and a verb or an adverb is the clause; the
+    /// search tries the name and the clause both, and a parse that takes a word as the name fails on the rest of the line.
     /// </summary>
     public bool CanBeVocative(AnalyzedToken token)
     {
-        return IsWord(token) && (token.Readings.Count == 0 || token.Readings.Any(static r => r.Pos == LexiconSchema.Noun));
+        return IsWord(token) && token.Readings.Any(static r => r.Pos == LexiconSchema.Noun);
     }
 
     public bool TryMatch(AnalyzedToken token, TypedNode node, out string value)

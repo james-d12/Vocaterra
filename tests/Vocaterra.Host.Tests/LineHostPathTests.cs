@@ -28,7 +28,7 @@ public sealed class LineHostPathTests
         { "villager-open", "buenas noches", "greet", true, [] },
         { "villager-open", "buenos días senor", "greet", true, [] },
         { "lesson-hello", "hola me llamo marta", "greet", true, [] },
-        { "villager-open", "buenos días, señor", "unknown", false, [] },
+        { "villager-open", "buenos días, señor", "greet", true, [] }, // M113: a name after a greeting is the greeting's
         { "farmer-open", "buenos días", "greet", true, [] },
         { "baker-open", "buenas tardes", "greet", true, [] },
         { "lesson-hello", "buenos días", "greet", true, [] },

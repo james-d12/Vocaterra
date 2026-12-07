@@ -24,9 +24,9 @@ public class LeadingGreetingTests
     }
 
     [Theory]
-    [InlineData("hola ana tengo dos espadas")]
-    [InlineData("buenas tardes ana tengo dos espadas")]
-    [InlineData("buenos días tbqz tengo dos espadas")]
+    [InlineData("hola luz tengo dos espadas")]
+    [InlineData("buenas tardes luz tengo dos espadas")]
+    [InlineData("buenos días amigo tengo dos espadas")]
     public void ANameAfterTheGreetingIsNotAnErrorAndNotASlot(string line)
     {
         var analysis = Fixtures.Analyze(line, Pattern);
@@ -34,6 +34,16 @@ public class LeadingGreetingTests
         Assert.Equal(Pattern, analysis.MatchedGrammarId);
         Assert.Equal("qty=2,item=espada", string.Join(",", analysis.Slots.Select(s => $"{s.Name}={s.Value}")));
         Assert.DoesNotContain(analysis.Errors, static e => e.Tag == ErrorTags.VocabUnknown);
+    }
+
+    [Fact]
+    public void AWordTheLexiconLacksAfterTheGreetingIsStillAnUnknownWord()
+    {
+        // A name nobody knows is the host's to take out (or the pack's name position); the grammar does not make it a name, so the fuzz oracle for unknown words holds.
+        var analysis = Fixtures.Analyze("hola tbqz tengo dos espadas", Pattern);
+
+        Assert.Null(analysis.MatchedGrammarId);
+        Assert.Contains(analysis.Errors, static e => e.Tag == ErrorTags.VocabUnknown && e.Actual == "tbqz");
     }
 
     [Fact]

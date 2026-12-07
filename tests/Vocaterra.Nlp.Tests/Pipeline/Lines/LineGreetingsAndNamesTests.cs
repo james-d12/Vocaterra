@@ -16,7 +16,7 @@ public class LineGreetingsAndNamesTests
         { "villager-open", "hola buenas tardes", "greet", true, [] },
         { "villager-open", "buenos días", "greet", true, [] },
         { "villager-open", "buenas noches", "greet", true, [] },
-        { "villager-open", "buenos días senor", "greet", true, [] }, // M113: a name after a greeting, even a word the lexicon lacks
+        { "villager-open", "buenos días senor", "greet", true, [] }, // M113: senor is read as señor (the accent restored), a noun, so a name after the greeting
         { "villager-open", "buenos días, señor", "greet", true, [] }, // M113
         { "farmer-open", "buenos días", "greet", true, [] },
         { "baker-open", "buenas tardes", "greet", true, [] },
@@ -46,7 +46,8 @@ public class LineGreetingsAndNamesTests
         { "baker-open", "buenas tardes, luz", "greet", true, [] },
         { "farmer-open", "hola, león", "greet", true, [] },
         { "farmer-open", "buenos días, domingo", "greet", true, [] },
-        { "baker-open", "hola, mateo", "greet", true, [] },
+        { "baker-open", "hola, mateo", "greet", true, [] }, // greet's own keyword rule, as before
+        { "baker-open", "buenas tardes, mateo, quiero pan", "unknown", false, [] }, // a name the lexicon lacks before a clause is the host's to take out
         { "baker-open", "hola, quiero pan", "request_item", true, [] },
         { "baker-open", "hola, luz, quiero pan", "request_item", true, [] },
         { "farmer-open", "buenos días, quiero una manzana", "request_item", true, [] },
