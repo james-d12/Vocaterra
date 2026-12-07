@@ -71,7 +71,7 @@ public static partial class NamesMigration
 
         var bundleRel = Path.GetFileName(bundle);
         var table = NamesTable.Read(root);
-        var facts = NamesFacts.Read(bundle);
+        var facts = NamesFacts.Read(bundle, table.Npcs);
         var map = NamesRules.Derive(facts, table);
         var rewriter = new NameRewriter(map);
         var plan = new Builder(root, bundleRel, facts, map, rewriter);

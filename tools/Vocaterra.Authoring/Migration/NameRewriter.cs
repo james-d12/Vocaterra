@@ -18,7 +18,7 @@ public sealed partial class NameRewriter
     public NameRewriter(NamesMap map)
     {
         ArgumentNullException.ThrowIfNull(map);
-        foreach (var (old, @new) in map.Pools.Concat(map.Prompts))
+        foreach (var (old, @new) in map.Pools.Concat(map.Prompts).Concat(map.Aliases))
         {
             _ids[old] = @new;
         }
