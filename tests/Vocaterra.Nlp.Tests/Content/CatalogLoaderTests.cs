@@ -90,15 +90,6 @@ public class CatalogLoaderTests
     }
 
     [Fact]
-    public void ADialogueFileInTheShorthandLoadsLikeTheLongForm()
-    {
-        using var bundle = new TempBundle();
-        bundle.Write("dialogue/dialogue.json", DialogueShorthand.Convert(TestSupport.Bundle.Dialogue));
-
-        Assert.Equal(Today, Snapshot(bundle.Load()));
-    }
-
-    [Fact]
     public void APoolKeyTwoFilesBothDefineIsRefused_NamingBothFiles()
     {
         using var bundle = new TempBundle();
@@ -177,11 +168,11 @@ public class CatalogLoaderTests
     {
         using var bundle = new TempBundle();
         var prompt = TestSupport.Bundle.Prompts.Values.First();
-        AddFile(bundle, "prompts/zextra.json", PromptShorthand.Convert([prompt], null));
+        AddFile(bundle, "prompts/zextra.json", CanonicalJson.Serialize(new[] { prompt }));
 
         Assert.Contains($"prompts/zextra.json: promptId '{prompt.PromptId}' is already defined in prompts/prompts.json.", Problems(bundle));
 
-        bundle.Write("prompts/zextra.json", PromptShorthand.Convert([prompt with { PromptId = "twice" }, prompt with { PromptId = "twice" }], null));
+        bundle.Write("prompts/zextra.json", CanonicalJson.Serialize(new[] { prompt with { PromptId = "twice" }, prompt with { PromptId = "twice" } }));
 
         Assert.Contains("prompts/zextra.json: Duplicate promptId 'twice'.", Problems(bundle));
     }
@@ -191,9 +182,10 @@ public class CatalogLoaderTests
     {
         using var bundle = new TempBundle();
         var prompt = TestSupport.Bundle.Prompts.Values.First(static p => p.AgentId is not null);
-        var fileDefaults = new PromptDefaults(Difficulty: Core.Prompts.Difficulty.Intermediate, SlotGrammarIds: [], AgentId: prompt.AgentId);
         bundle.EditJson("prompts/prompts.json", root => PromptArray(root).Remove(PromptArray(root).Single(node => node!["promptId"]!.GetValue<string>() == prompt.PromptId)));
-        AddFile(bundle, "prompts/more.json", PromptShorthand.Convert([prompt with { Difficulty = Core.Prompts.Difficulty.Intermediate }], fileDefaults));
+        var written = JsonNode.Parse(CanonicalJson.Serialize(prompt with { Difficulty = Core.Prompts.Difficulty.Intermediate }))!.AsObject();
+        written.Remove("difficulty");
+        AddFile(bundle, "prompts/more.json", new JsonObject { ["defaults"] = new JsonObject { ["difficulty"] = "Intermediate" }, ["prompts"] = new JsonArray(written) }.ToJsonString());
 
         var loaded = bundle.Load();
 

@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Language.Matching;
@@ -73,27 +72,6 @@ public class CatalogShorthandTests
     public void AMalformedDialogueFileIsRefused(string json)
     {
         Assert.Throws<JsonException>(() => DialogueShorthand.Expand(json));
-    }
-
-    [Fact]
-    public void TheDialogueConverterDropsTheDefaultedIdsAndKeepsTheOthers_AndTheResultLoadsBack()
-    {
-        var catalog = DialogueCatalog.FromJson("""
-            { "pools": {
-              "a": { "poolId": "a", "variants": [ { "lineId": "a.1", "text": "x" }, { "lineId": "a.2", "text": "y" } ] },
-              "b": { "poolId": "other", "variants": [ { "lineId": "other.1", "text": "x" }, { "lineId": "b.9", "text": "y" } ] } } }
-            """);
-
-        var text = DialogueShorthand.Convert(catalog);
-        var pools = JsonNode.Parse(text)!["pools"]!;
-
-        Assert.Null(pools["a"]!["poolId"]);
-        Assert.Null(pools["a"]!["variants"]![0]!["lineId"]);
-        Assert.Null(pools["a"]!["variants"]![1]!["lineId"]);
-        Assert.Equal("other", pools["b"]!["poolId"]!.GetValue<string>());
-        Assert.Null(pools["b"]!["variants"]![0]!["lineId"]);
-        Assert.Equal("b.9", pools["b"]!["variants"]![1]!["lineId"]!.GetValue<string>());
-        Assert.Equal(Canon(catalog), Canon(DialogueShorthand.Expand(text)));
     }
 
     // ---- answer sets
@@ -215,60 +193,6 @@ public class CatalogShorthandTests
             """);
     }
 
-    [Fact]
-    public void TheAnswerSetConverterLiftsTheCommonDialects_AndReplacesARunEqualToAListByAnInclude()
-    {
-        var set = LongSet();
-        var list = SharedAnswerList.FromJson(Help);
-
-        var text = AnswerSetShorthand.Convert(set, [list]);
-        var root = JsonNode.Parse(text)!;
-
-        Assert.Equal(["es-MX", "es-AR"], root["dialects"]!.AsArray().Select(static node => node!.GetValue<string>()));
-        var answers = root["answers"]!.AsArray();
-        Assert.Equal("a", answers[0]!["answerId"]!.GetValue<string>());
-        Assert.Null(answers[0]!["dialects"]);
-        Assert.Equal("help", answers[1]!["include"]!.GetValue<string>());
-        Assert.Equal(["es-CO"], answers[2]!["dialects"]!.AsArray().Select(static node => node!.GetValue<string>()));
-        Assert.Empty(answers[3]!["dialects"]!.AsArray());
-        Assert.Equal(set, AnswerSetShorthand.Expand(text, Lists(("help", Help)), "answer-sets/s.json"));
-    }
-
-    [Fact]
-    public void TheAnswerSetConverterNeverInventsAList_AndWithNoListsTheResultLoadsBack()
-    {
-        var set = LongSet();
-
-        var text = AnswerSetShorthand.Convert(set, []);
-
-        Assert.DoesNotContain("include", text, StringComparison.Ordinal);
-        Assert.Equal(set, AnswerSetShorthand.Expand(text, Lists(), "answer-sets/s.json"));
-    }
-
-    [Fact]
-    public void TheAnswerSetConverterDoesNotIncludeAListWhoseAnswersDiffer()
-    {
-        var set = AnswerSet.FromJson("""{ "answerSetId": "s", "answers": [ { "answerId": "help", "canonical": "ayuda", "aliases": [] }, { "answerId": "dont-know", "canonical": "no sé" } ] }""");
-
-        var text = AnswerSetShorthand.Convert(set, [SharedAnswerList.FromJson(Help)]);
-
-        Assert.DoesNotContain("include", text, StringComparison.Ordinal);
-        Assert.Equal(set, AnswerSetShorthand.Expand(text, Lists(("help", Help)), "answer-sets/s.json"));
-    }
-
-    [Fact]
-    public void AListWithDialectsOfItsOwnIsIncludedOnlyWhereTheSetHasThem()
-    {
-        const string withDialects = """{ "listId": "own", "answers": [ { "answerId": "x", "canonical": "equis", "dialects": ["es-CO"] } ] }""";
-        var matching = AnswerSet.FromJson("""{ "answerSetId": "s", "answers": [ { "answerId": "x", "canonical": "equis", "dialects": ["es-CO"] } ] }""");
-        var other = AnswerSet.FromJson("""{ "answerSetId": "s", "answers": [ { "answerId": "x", "canonical": "equis", "dialects": ["es-MX"] } ] }""");
-        var list = SharedAnswerList.FromJson(withDialects);
-
-        Assert.Contains("include", AnswerSetShorthand.Convert(matching, [list]), StringComparison.Ordinal);
-        Assert.DoesNotContain("include", AnswerSetShorthand.Convert(other, [list]), StringComparison.Ordinal);
-        Assert.Equal(other, AnswerSetShorthand.Expand(AnswerSetShorthand.Convert(other, [list]), Lists(("own", withDialects)), "answer-sets/s.json"));
-    }
-
     // ---- prompts
 
     private const string Defaults = """{ "mode": "Constrained", "difficulty": "Beginner", "allowedIntentIds": ["ask_help", "dont_know"], "slotGrammarIds": [] }""";
@@ -387,42 +311,4 @@ public class CatalogShorthandTests
         ];
     }
 
-    [Fact]
-    public void ThePromptConverterDropsWhatTheDefaultsSupply_AndTheResultLoadsBack()
-    {
-        var prompts = SomePrompts();
-        var defaults = PromptDefaults.FromJson(Defaults);
-
-        var text = PromptShorthand.Convert(prompts, defaults);
-        var written = JsonNode.Parse(text)!["prompts"]!.AsArray();
-
-        Assert.Equal(["greet"], written[0]!["allowedIntentIds"]!.AsArray().Select(static node => node!.GetValue<string>()));
-        Assert.Null(written[0]!["mode"]);
-        Assert.Null(written[0]!["difficulty"]);
-        Assert.Null(written[0]!["slotGrammarIds"]);
-        Assert.Equal(3, written[1]!["allowedIntentIds"]!.AsArray().Count);
-        Assert.Null(written[2]!["allowedIntentIds"]);
-        Assert.True(written[2]!.AsObject().ContainsKey("agentId"));
-        Assert.False(written[3]!["defaults"]!.GetValue<bool>());
-        Assert.Equal("Open", written[4]!["mode"]!.GetValue<string>());
-        Assert.Equal(["g"], written[4]!["slotGrammarIds"]!.AsArray().Select(static node => node!.GetValue<string>()));
-        Assert.Equal(Canon(prompts), Canon(PromptShorthand.Expand(text)));
-    }
-
-    [Fact]
-    public void ThePromptConverterWithNoDefaultsWritesTheArray_AndWithAnAgentDefaultKeepsANullAgentExplicit()
-    {
-        var prompts = SomePrompts();
-
-        var plain = PromptShorthand.Convert(prompts, null);
-        var withAgent = PromptShorthand.Convert(prompts, new PromptDefaults(AgentId: "baker"));
-
-        Assert.IsType<JsonArray>(JsonNode.Parse(plain));
-        Assert.Equal(Canon(prompts), Canon(PromptShorthand.Expand(plain)));
-        Assert.Equal(Canon(prompts), Canon(PromptShorthand.Expand(withAgent)));
-        var only = JsonNode.Parse(withAgent)!["prompts"]![2]!.AsObject();
-        Assert.True(only.ContainsKey("agentId"));
-        Assert.Null(only["agentId"]);
-        Assert.False(JsonNode.Parse(withAgent)!["prompts"]![0]!.AsObject().ContainsKey("agentId"));
-    }
 }

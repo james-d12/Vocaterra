@@ -10,13 +10,11 @@ namespace Vocaterra.Nlp.Content;
 /// <summary>
 /// The agent shorthand (M120): a way to write an agent file shorter that loads to exactly the objects the long form loads to. Today's long form stays valid.
 /// <list type="bullet">
-/// <item>A transitions list (of a state, of <c>anyState</c>, of a module) may hold <c>{ "include": "&lt;moduleId&gt;", "with": { "name": "value" } }</c>
+/// <item>A transitions list (of a state, of a module) may hold <c>{ "include": "&lt;moduleId&gt;", "with": { "name": "value" } }</c>
 /// where a transition may stand. It expands, in place and in order, to the transitions of the module <c>behaviours/&lt;moduleId&gt;.json</c> with every
 /// <c>{name}</c> in their string values replaced. <c>{npc}</c> is the include's <c>npc</c> value: a <c>with</c> may give it only when the module uses
 /// <c>{npc}</c> or includes other modules, and otherwise it is the enclosing include's (the agent's id at the top). <c>{agent}</c> is always the agent's id,
 /// and a <c>with</c> key that the module never uses is refused.</item>
-/// <item><c>"anyState": { "start": [...], "end": [...], "except": ["stateId"] }</c> puts the <c>start</c> elements before and the <c>end</c> elements after the
-/// transitions of every state but the listed ones.</item>
 /// <item>An action may be a string, a pool id: <c>"baker_thank"</c> is <c>{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }</c>.</item>
 /// <item>An object action may leave out <c>variantPoolId</c>: it is then the <c>dialogueIntent</c> when the dialogue has a pool of that id, and none when it has not;
 /// <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M121).</item>
@@ -34,7 +32,7 @@ public static partial class AgentShorthand
     /// <param name="modules">The behaviour modules by id.</param>
     /// <param name="dialogue">The dialogue catalog the derived <c>variantPools</c> take their sizes from; null derives a count of 1 for every pool.</param>
     /// <param name="where">The file's path in the bundle, which every problem names.</param>
-    /// <exception cref="ContentValidationException">A module is unknown, a placeholder has no value, a <c>with</c> key is never used, includes cycle, or <c>anyState</c> is malformed.</exception>
+    /// <exception cref="ContentValidationException">A module is unknown, a placeholder has no value, a <c>with</c> key is never used, includes cycle, or the file has <c>anyState</c>.</exception>
     /// <exception cref="JsonException">The text is not an agent after expansion.</exception>
     public static AgentDefinition Expand(string agentJson, IReadOnlyDictionary<string, BehaviourModule> modules, DialogueCatalog? dialogue, string where)
     {
@@ -238,21 +236,16 @@ public static partial class AgentShorthand
 
         public void ExpandAgent(JsonObject root)
         {
+            if (root.ContainsKey("anyState"))
+            {
+                problems.Add($"{where}: unknown key 'anyState' (anyState is not part of the agent shorthand: write the transitions in each state).");
+            }
+
             if (root["states"] is not JsonArray states)
             {
-                root.Remove("anyState");
                 return;
             }
 
-            List<JsonNode?> start = [];
-            List<JsonNode?> end = [];
-            HashSet<string> except = new(StringComparer.Ordinal);
-            if (root["anyState"] is { } any)
-            {
-                ReadAnyState(any, states, start, end, except);
-            }
-
-            root.Remove("anyState");
             foreach (var node in states)
             {
                 if (node is not JsonObject state || state["transitions"] is not JsonArray transitions)
@@ -261,100 +254,15 @@ public static partial class AgentShorthand
                 }
 
                 var stateId = state["id"] is JsonValue idValue && idValue.TryGetValue<string>(out var id) ? id : string.Empty;
-                var context = $"state '{stateId}'";
-                var expanded = new JsonArray();
-                var skip = except.Contains(stateId);
-                if (!skip)
-                {
-                    foreach (var element in start)
-                    {
-                        expanded.Add(element?.DeepClone());
-                    }
-                }
-
-                foreach (var element in ExpandList(transitions, agentId, [], context))
-                {
-                    expanded.Add(element);
-                }
-
-                if (!skip)
-                {
-                    foreach (var element in end)
-                    {
-                        expanded.Add(element?.DeepClone());
-                    }
-                }
-
+                var expanded = ExpandList(transitions, agentId, [], $"state '{stateId}'");
                 foreach (var transition in expanded)
                 {
                     NormalizeActions(transition, dialogue);
                 }
 
-                state["transitions"] = expanded;
+                state["transitions"] = new JsonArray(expanded.ToArray());
                 NormalizeActions(state["fallback"], dialogue);
             }
-        }
-
-        private void ReadAnyState(JsonNode any, JsonArray states, List<JsonNode?> start, List<JsonNode?> end, HashSet<string> except)
-        {
-            if (any is not JsonObject obj)
-            {
-                problems.Add($"{where}: anyState must be an object with start, end and except.");
-                return;
-            }
-
-            foreach (var key in obj.Select(static pair => pair.Key))
-            {
-                if (key is not ("start" or "end" or "except"))
-                {
-                    problems.Add($"{where}: anyState has an unknown key '{key}' (expected start, end and except).");
-                }
-            }
-
-            ReadAnyStateList(obj, "start", start);
-            ReadAnyStateList(obj, "end", end);
-            if (obj["except"] is { } exceptNode)
-            {
-                var stateIds = states.Select(static node => node is JsonObject s && s["id"] is JsonValue v && v.TryGetValue<string>(out var id) ? id : null).ToHashSet(StringComparer.Ordinal);
-                if (exceptNode is not JsonArray list)
-                {
-                    problems.Add($"{where}: anyState.except must be an array of state ids.");
-                    return;
-                }
-
-                foreach (var element in list)
-                {
-                    if (element is JsonValue value && value.TryGetValue<string>(out var stateId))
-                    {
-                        except.Add(stateId);
-                        if (!stateIds.Contains(stateId))
-                        {
-                            problems.Add($"{where}: anyState.except names unknown state '{stateId}'.");
-                        }
-                    }
-                    else
-                    {
-                        problems.Add($"{where}: anyState.except must be an array of state ids.");
-                    }
-                }
-            }
-        }
-
-        private void ReadAnyStateList(JsonObject obj, string key, List<JsonNode?> target)
-        {
-            if (obj[key] is not { } node)
-            {
-                return;
-            }
-
-            if (node is not JsonArray list)
-            {
-                problems.Add($"{where}: anyState.{key} must be an array of transitions and includes.");
-                return;
-            }
-
-            // Expanded once: the result does not depend on the state, so each state gets a copy.
-            target.AddRange(ExpandList(list, agentId, [], $"anyState.{key}"));
         }
 
         /// <summary>Expands the elements in order: an include becomes its module's transitions (recursively), any other element is copied.</summary>

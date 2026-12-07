@@ -23,41 +23,6 @@ public static class DialogueShorthand
         return DialogueCatalog.FromJson(new JsonObject { ["pools"] = ReadPools(json) }.ToJsonString());
     }
 
-    /// <summary>Writes a catalog in the shorthand: no <c>poolId</c> that is the key, no <c>lineId</c> that is the default. <see cref="Expand"/> of the result is the catalog.</summary>
-    /// <returns>The text of the dialogue file, indented.</returns>
-    public static string Convert(DialogueCatalog catalog)
-    {
-        ArgumentNullException.ThrowIfNull(catalog);
-        var pools = new JsonObject();
-        foreach (var pair in catalog.Pools)
-        {
-            var pool = new JsonObject();
-            if (!string.Equals(pair.Value.PoolId, pair.Key, StringComparison.Ordinal))
-            {
-                pool["poolId"] = pair.Value.PoolId;
-            }
-
-            var variants = new JsonArray();
-            for (var i = 0; i < pair.Value.Variants.Count; i++)
-            {
-                var variant = pair.Value.Variants[i];
-                var line = new JsonObject();
-                if (!string.Equals(variant.LineId, DefaultLineId(pair.Value.PoolId, i), StringComparison.Ordinal))
-                {
-                    line["lineId"] = variant.LineId;
-                }
-
-                line["text"] = variant.Text;
-                variants.Add(line);
-            }
-
-            pool["variants"] = variants;
-            pools[pair.Key] = pool;
-        }
-
-        return new JsonObject { ["pools"] = pools }.ToJsonString(ShorthandJson.Indented);
-    }
-
     internal static string DefaultLineId(string poolId, int zeroBasedIndex)
     {
         return poolId + "." + (zeroBasedIndex + 1).ToString(System.Globalization.CultureInfo.InvariantCulture);

@@ -158,36 +158,4 @@ public class AgentShorthandLoaderTests
 
         Assert.Contains(Problems(bundle), static problem => problem == "agents/baker.json: state 'idle' says unknown dialogue intent 'baker_nowhere'.");
     }
-
-    [Fact]
-    public void AnyStateAppliesToEveryStateOfARealAgent()
-    {
-        using var bundle = new TempBundle();
-        bundle.ExpandAgents();
-        AddFile(bundle, "behaviours/thanks.json", Thanks);
-        bundle.EditJson(
-            "agents/baker.json",
-            static root =>
-            {
-                foreach (var state in root["states"]!.AsArray())
-                {
-                    var transitions = state!["transitions"]!.AsArray();
-                    foreach (var thank in transitions.Where(static t => t!["on"]?["intent"]?.GetValue<string>() == "thank").ToList())
-                    {
-                        transitions.Remove(thank);
-                    }
-                }
-
-                root.AsObject()["anyState"] = new JsonObject { ["start"] = new JsonArray(new JsonObject { ["include"] = "thanks" }) };
-            });
-
-        var loaded = bundle.Load();
-
-        foreach (var state in loaded.Agents["baker"].Definition.States)
-        {
-            var first = state.Transitions[0];
-            Assert.Equal("thank", first.On.Intent);
-            Assert.Equal("baker.thank", first.Actions.Single().DialogueIntent);
-        }
-    }
 }

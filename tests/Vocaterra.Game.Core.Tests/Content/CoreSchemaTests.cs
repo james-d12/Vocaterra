@@ -84,10 +84,9 @@ public sealed class CoreSchemaTests
     [Fact]
     public async Task TheShorthandsOfTheAgentFormValidate()
     {
-        // CL02 (M120): includes with and without placeholders, anyState, bare pool ids as actions, a host-event transition, a null pool.
+        // CL02 (M120): includes with and without placeholders, bare pool ids as actions, a host-event transition, a null pool.
         Assert.Empty(await Problems("agent.schema.json", """
             { "agentId": "baker", "initialState": "idle",
-              "anyState": { "start": [ { "include": "smalltalk" } ], "end": [], "except": ["talking"] },
               "states": [
                 { "id": "idle", "transitions": [
                     { "include": "thanks", "with": { "npc": "shop" } },
@@ -107,7 +106,7 @@ public sealed class CoreSchemaTests
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "include": "thanks", "to": "idle" } ] } ] }""")); // an include takes no to
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "include": "thanks", "with": { "npc": 3 } } ] } ] }""")); // a with value is a string
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "include": "thanks", "npc": "shop" } ] } ] }""")); // npc goes in with
-        Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "anyState": { "start": [], "stop": [] }, "states": [] }""")); // an unknown anyState key
+        Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "anyState": { "start": [] }, "states": [] }""")); // anyState is refused (M126)
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "to": "idle", "actions": [] } ] } ] }""")); // a transition with no condition
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "on": {}, "actions": [] } ] } ] }""")); // a transition with no to
         Assert.NotEmpty(await Problems("agent.schema.json", """{ "agentId": "baker", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "on": {}, "to": "idle", "actions": [ { "hostEvent": "baker.wave" } ] } ] } ] }""")); // an action with no dialogueIntent
