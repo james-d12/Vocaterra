@@ -4,8 +4,7 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07):** in progress (D-game-41). Done: CL00 to CL11, CL21, the main merges CLm1 to CLm3, and core M120 to M125; CLm4 (lesson 10
-from `main`) is running. PR #91 leaves draft after CL09 and CLm4; the rest (CL20, then CL12 onwards) continues on a new branch. On
+**Status (2026-12-07):** in progress (D-game-41). Done: CL00 to CL11, CL21, the main merges CLm1 to CLm4, and core M120 to M125. PR #91 leaves draft after CL09 and CLm4; the rest (CL20, then CL12 onwards) continues on a new branch. On
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3): per-course layout and
 manifest, CL20 before CL12, the language left in the game layer, notes for later briefs; and decided: Spanish only for now, no toy course;
@@ -152,6 +151,7 @@ content/
 | CL21 | Core (M124): the content tool's `grammar` command takes `--layout`, as `validate` and `hash` do (found by CL11; owner, 2026-12-04) | CL10 | S | Haiku 5.5 | done 2026-12-04 (merge `dcd371a0`, 16,833 passed; core M124) |
 | CLm2 | The core milestones renumbered M109 to M113 → M120 to M124, with M120 to M139 reserved (owner, 2026-12-04; `main` took M109 and M110), then `origin/main` (PR #90: Z09 to Z11) merged in, as CLm1 | CL21 | M | Sonnet 5.5, medium | done 2026-12-05 (merge `ce5aeafc`, 16,990 passed; report `.claude/briefs/clm2-report-partial.md`) |
 | CLm3 | `origin/main` merged in (PRs #93 to #95: Z11 and Z11b, dev-velocity phases 1 to 4 (gate scopes, `gate-check`, the worktree pool, CI's matrix), phase 5 (`Vocaterra.World.Tests` split out, partial classes)), as CLm2; the series' code carried into main's new structure | CLm2 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `a81da2a9`, gated `--pr`: 17,119 passed, fuzz 149) |
+| CLm4 | `origin/main` merged in (PRs #92 and #96: Z12's lesson 10, Z11b, core M111), then `migrate agents`, `defaults` and `names` run on lesson 10 | CL09 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `32ba368c`, gated `--pr`: 17,282 passed, fuzz 150) |
 
 ### 4.1 Order and what can run alongside the Z series
 

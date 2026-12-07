@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 16:30 UTC (CL09 merged; outside review taken in; CLm4 running; then PR #91 out of draft)
+Updated: 2026-12-07 17:30 UTC (CLm4 merged; PR #91 to be marked ready once CI is green)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -37,10 +37,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **Owner, 2026-12-07 (D-game-41):** names `<owner>.<name>`; an outside review taken in (per-course layout via CL22, CL20 before CL12,
   the game layer's language listed for CL13/CL14, brief notes); Spanish only (no toy course); CL17's string formats deferred; PR #91
   leaves draft after CL09 and CLm4, the rest on a new branch.
-- **CLm4 is running (2026-12-07 16:15 UTC):** merge `origin/main` at `0ecd58ac` (PR #96 Z12 lesson 10, PR #92 research), then
-  `migrate agents`, `defaults`, `names` on lesson 10. Agent: Sonnet 5.5 medium, worktree `.claude/worktrees/clm4`, branch
-  `CLm4-main-merge`, brief `.claude/briefs/clm4-main-merge.md`; report `.claude/briefs/clm4-report.md` in its worktree. If lost: inspect,
-  WIP-commit, relaunch saying what is done. Gate `--pr`.
+- **CLm4 is done:** merge `32ba368c` (gated `--pr`: 17,282 passed, fuzz 150); content hash `b655f730…`; no conflict with `main` at
+  `0ecd58ac`. **No agent or gate of this workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -82,7 +80,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. CLm4: verify, gate `--pr`, spot-check lesson 10 under its new names, record, push; read CI on PR #91.
+1. Read CI on PR #91 for the CLm4 record's push.
 2. Mark PR #91 ready for review (`gh pr ready 91`), with a short summary of the series so far, and tell the owner.
 3. After the owner merges #91: a new branch from `main` (new worktree) for CL22 (docs, Haiku), then CL20 (recordings out of the hash),
    then CL12 (the layout move, per-course layout and manifest), then CL13, CL14 (with the game layer's language, rule 2), CL19, CL17.

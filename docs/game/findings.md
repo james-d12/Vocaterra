@@ -392,3 +392,15 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `--host-pools 'guide.*'` (145 lint warnings); the merged gate's `gate-check` re-run is clean (0 warnings). Test time 718 s to 868 s
   (21 percent; `LintTests` 61 s to 78 s, the rest load). Content hash `6f052bb6…`.
 - **Z12, lesson 10 `ayer` (2026-12-07).** Merge `8fe3f2ec` (16,638 passed, timing 24, fuzz 147, no flaky). The first agent stopped half way; its work was kept and a second finished it. Z12's Opus review found the draft's preterites of states unnatural («Ayer no tuve monedas», «Ayer quise pan», «Ayer necesité agua»); the owner chose natural lines (D-game-38). Found: with a time word a wrong tense is only the core's `conj.tense` slip, so the lesson's tense retry fires only without one; the tense check reads the first verb only («Ayer fui a la panadería y compro pan» passes); the strict lint needs `lint.allowRuleOnly` for an example no slot grammar matches. Core gap pinned in `TaughtInFreeTalkTests.CoreGaps`: «Ayer tuve que ir a la panadería» reads `state_action` at `villager-open` (as `personas`' «tengo que»). `ayer` and `ayer-y-manana` share session 8 until Z14.
+- **CLm4, PRs #92 and #96 merged in (2026-12-07, D-game-41).** `origin/main` at `0ecd58ac` (Z12's lesson 10 `ayer`, Z11b, core M111;
+  the NLP review report). Main's new content taken in main's old form, then the three migrations run: `agents` changed nothing;
+  `defaults` 7 files; `names` 9 pools (`ayer.*`, speaker the mayor), 9 lines, 14 glosses, 5 prompts (`ayer.ayer_bought`, ...), 28 recordings,
+  9 lesson speakers. Two gaps the migration showed: (1) main's 5 new prompts named `agentId: villager`, which the loader refuses, so
+  `migrate defaults` could not load until they were changed to `mayor` by hand (own commit); `migrate names` should rename a retired
+  NPC id in every field before the others run; (2) `migrate names` read `guide.lesson.villager.*` as pools of `villager`: fixed in the
+  authoring library (retired NPC ids count as pool prefixes; `names.json` rows for names no longer in the bundle become aliases), with 7
+  exceptions rows added and **no unit test for the alias rule**. Future merges of old-name content may need more rows. The save fixture
+  took main's phrase records (`save-v14`'s digest moved); the end-to-end goldens did not move; two authoring expected outputs re-recorded.
+  Speech: 1,008 lines, 2,016 files, 0 to render. Content hash `b655f730…`. One findings conflict resolved by the orchestrator (both
+  entries kept). Gated `--pr` (merge `32ba368c`): 17,282 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky.
+  Test time 868 s to 1,002 s (main's 91 new tests and load).
