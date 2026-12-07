@@ -22,7 +22,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
 
     private static readonly string[] StepIds =
     [
-        "c1-name", "c1-how", "c1-review", "c2-look", "c2-like", "c2-much", "c3-big", "c3-want", "c3-price", "c4-plan", "c5-river", "c5-back", "c5-thanks", "c6-review", "c6-recap",
+        "c1-name", "c1-how", "c1-review", "c2-look", "c2-like", "c2-much", "c3-big", "c3-want", "c3-price", "c4-plan", "c5-river", "c5-back", "c6-review", "c6-recap",
     ];
 
     private const string LeonOffers = "Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.";
@@ -201,7 +201,6 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         Assert.Equal(expected, lesson.Steps.Where(static s => s.Type == LessonStepType.Answer).ToDictionary(static s => s.Id, static s => s.Line!.Text));
         Assert.Equal("Mira mis manzanas. Son rojas y grandes.", lesson.Steps.Single(static s => s.Id == "c2-look").Line!.Text);
         Assert.Equal("Una manzana cuesta una moneda.", lesson.Steps.Single(static s => s.Id == "c3-price").Line!.Text); // true with coins or without
-        Assert.Equal("¡Gracias! Toma tres manzanas.", lesson.Steps.Single(static s => s.Id == "c5-thanks").Line!.Text);
 
         // Owner's rule (Z04b): the heard line before a question does not hold the answer, and no said line is contained in the next.
         var session = TestGame.NewSessionWithShippedLessons();
@@ -672,7 +671,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
 
         Stage.CountBookBefore(session, LessonId);
         _ = session.OpenTalkForClass("farmer");
-        while (session.Lessons.Current is { } step && step.Id != "c5-thanks")
+        while (session.Lessons.Current is { } step && step.Id != "c6-review")
         {
             Assert.NotEqual("c4-plan", step.Id);
             _ = Walk(session, step);
@@ -713,7 +712,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         Assert.False(session.HasOrder("water-for-plants"));
         Assert.Equal((1, 0), (session.Simulation.Inventory.Count(ItemId.WaterBottle), session.Simulation.Inventory.Count(TestItems.Apple)));
 
-        while (session.Lessons.Current is { Id: not "c5-thanks" } step)
+        while (session.Lessons.Current is { Id: not "c6-review" } step)
         {
             _ = Walk(session, step);
         }
@@ -721,6 +720,41 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         Assert.True(session.HasOrder("water-for-plants"));
         Assert.True(session.Objectives.Single(static o => o.Id == "water-for-plants").Complete);
         Assert.Equal((0, 3), (session.Simulation.Inventory.Count(ItemId.WaterBottle), session.Simulation.Inventory.Count(TestItems.Apple)));
+    }
+
+    [Fact]
+    public void ThanksForTheWaterIsSaidOnceAndTheThreeApplesGivenOnceInTheClass()
+    {
+        // Z11b: the delivery's own reply («¡Gracias! Toma tres manzanas.») is the only thanks; no lesson step says it again (the step c5-thanks went).
+        var session = TestGame.NewSessionWithShippedLessons();
+        const string Thanks = "¡Gracias! Toma tres manzanas.";
+        Assert.DoesNotContain(session.Lessons.Book.Find(LessonId)!.Steps, static s => s.Line?.Text == Thanks);
+        Assert.DoesNotContain(session.Lessons.Book.Find(LessonId)!.Steps, static s => s.Translation == Thanks);
+
+        var played = SessionSevenAtFarmer(water: 1);
+        while (played.Lessons.StatusOf(LessonId) == LessonStatus.InProgress)
+        {
+            _ = Walk(played, played.Lessons.Current!);
+        }
+
+        Assert.Equal(3, played.Simulation.Inventory.Count(TestItems.Apple)); // three apples, once
+        Assert.Equal(1, played.Events.OfType<WorldEvent>().Count(static e => e.Name == WorldEvents.OrderDelivered && e.Npc == "farmer"));
+    }
+
+    [Fact]
+    public void TheLessonsPageWaitsForLeonOnlyUntilTheFirstTalkAndTheClassOpensOnThatTalk()
+    {
+        // Z11b: the Lessons page's «meet León first» is the wait for the first talk; the class opens on that talk (the step `meeting: first` asks the name), so the note is true.
+        var session = TestGame.NewSessionWithShippedLessons();
+        session.Lessons.CountAsCompleted("personas", 6);
+        session.Day = 7;
+        session.Sitting = 7;
+        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf(LessonId)!.Kind);
+
+        Stage.TeleportToNpc(session, "farmer");
+        _ = session.OpenTalkForClass("farmer");
+        Assert.Equal(LessonId, session.Lessons.Active?.Id);
+        Assert.Equal("c1-name", session.Lessons.Current!.Id);
     }
 
     // ---- León outside the class: his sale, his price and his order

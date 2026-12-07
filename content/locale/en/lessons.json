@@ -629,8 +629,6 @@
     "lesson.como-es.c5-back.text": "Take the water to {npc:farmer} at the field and press {key:talk}. He asks what you have: hand it over in Spanish, “Aquí tienes el agua” (here is the water).",
     "lesson.como-es.c5-back.help": "Your bar shows a bottle of water (agua). The field is east of the square.",
     "lesson.como-es.c5-back.hud": "Take the water (agua) to {npc:farmer} at the field",
-    "lesson.como-es.c5-thanks.text": "He takes the water and gives you three apples.",
-    "lesson.como-es.c5-thanks.translation": "Thank you! Here are three apples.",
     "lesson.como-es.c6-review.text": "He says something to you. Answer him.",
     "lesson.como-es.c6-recap.text": "Well done, {player}. You can say what you like (me gusta), what something is like (la manzana es grande) and ask for an apple by its colour. Next session: the villager in the square asks you what you did yesterday.",
     "lesson.ayer-en-el-pueblo.title": "Ayer en el pueblo: yesterday in the village",
