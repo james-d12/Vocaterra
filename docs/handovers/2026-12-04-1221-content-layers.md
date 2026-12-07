@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 02:30 UTC (#91 up to date with main, CI green on e1abf0e1, ready to merge; nothing running)
+Updated: 2026-12-08 03:00 UTC (CI on #91 failed in the content fuzz; #91 back to draft; M128 running)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -54,6 +54,10 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **CLm6, M127, CL24 are done (2026-12-08):** batched gate `--pr` (merges `52a7407a`, `90faa081`, `4399bb68`): 17,364 passed, fuzz 150;
   content hash `6e36e67c…`; recorded. PR #91's second review approves once CLm6 is in and CI is green. **No agent or gate of this
   workstream is running.** (The lesson 13 review pasted the same day was for PR #100, the lessons session's.)
+- **CI on #91 failed (run 47942413302, the handover-only push `f4301dc1`):** the content fuzz drew a removal of
+  `agents/baker.json /states/0/fallback/to`, optional in the core, not in `KnownTolerances`; random per run, so earlier runs passed by luck.
+  **#91 is back in draft.** **M128 is running** (Sonnet 5.5 medium, worktree `.claude/worktrees/m128`, branch `M128-content-fuzz-sweep`,
+  brief `.claude/briefs/m128-content-fuzz-sweep.md`): a deterministic sweep test plus the missing rows, then 20,000 fuzz iterations clean.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -95,8 +99,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. #91: CI run 47940010356 green on `e1abf0e1`; description and review guide (two comments) current. Wait for the owner's merge;
-   merge `main` in again (CLm7, names converted by hand) only if #91 conflicts or falls behind and the owner asks.
+1. M128: verify, gate `--pr`, record, push; then **two** consecutive green CI runs on #91 before `gh pr ready 91` and telling the owner.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
