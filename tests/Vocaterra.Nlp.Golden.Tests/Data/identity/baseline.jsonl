@@ -5419,6 +5419,8 @@
 {"id":"dialogue:guide.lesson.baker.made.1","stages":{"render":"8f3c637326a64375"}}
 {"id":"dialogue:guide.lesson.baker.mar.1","stages":{"render":"4e0950f0a9e0cc05"}}
 {"id":"dialogue:guide.lesson.baker.market.1","stages":{"render":"164faeb8466a8a84"}}
+{"id":"dialogue:guide.lesson.baker.more.1","stages":{"render":"d83f5b5bc11fbcff"}}
+{"id":"dialogue:guide.lesson.baker.need.1","stages":{"render":"ecd55f74a1d3da3c"}}
 {"id":"dialogue:guide.lesson.baker.next.1","stages":{"render":"ebe7a2a9d7160cdb"}}
 {"id":"dialogue:guide.lesson.baker.not_yet.1","stages":{"render":"4b8b5276be2efda1"}}
 {"id":"dialogue:guide.lesson.baker.offer.1","stages":{"render":"f61ff2da19d73401"}}
@@ -5456,6 +5458,8 @@
 {"id":"dialogue:guide.lesson.farmer.name_q.1","stages":{"render":"561a0d1d9cf72f5f"}}
 {"id":"dialogue:guide.lesson.farmer.need.1","stages":{"render":"6ff24d0780505b4c"}}
 {"id":"dialogue:guide.lesson.farmer.offer.1","stages":{"render":"f61ff2da19d73401"}}
+{"id":"dialogue:guide.lesson.farmer.pay.1","stages":{"render":"fa93f908408492be"}}
+{"id":"dialogue:guide.lesson.farmer.price.1","stages":{"render":"570303d9ff673f1c"}}
 {"id":"dialogue:guide.lesson.farmer.thirst.1","stages":{"render":"521370ebcb2133b9"}}
 {"id":"dialogue:guide.lesson.farmer.want.1","stages":{"render":"57dbb8246d018871"}}
 {"id":"dialogue:guide.lesson.farmer.water.1","stages":{"render":"1a9e254fd8db46ff"}}
@@ -5502,6 +5506,9 @@
 {"id":"dialogue:guide.lesson.que_tienes.1","stages":{"render":"a674aa7031df142e"}}
 {"id":"dialogue:guide.lesson.shop.bread.1","stages":{"render":"cf06235fd8c22fa7"}}
 {"id":"dialogue:guide.lesson.shop.buy.1","stages":{"render":"59eb2bb3c0d9e34d"}}
+{"id":"dialogue:guide.lesson.shop.coat.1","stages":{"render":"6043eee1c95e6a80"}}
+{"id":"dialogue:guide.lesson.shop.coat_bye.1","stages":{"render":"76ef640b3a4d9897"}}
+{"id":"dialogue:guide.lesson.shop.coat_price.1","stages":{"render":"3f9ea01c40fded93"}}
 {"id":"dialogue:guide.lesson.shop.gift.1","stages":{"render":"98c6b0f88ba929f0"}}
 {"id":"dialogue:guide.lesson.shop.got.1","stages":{"render":"ba0b29974f091ff1"}}
 {"id":"dialogue:guide.lesson.shop.have.1","stages":{"render":"8c65da249087a89a"}}
