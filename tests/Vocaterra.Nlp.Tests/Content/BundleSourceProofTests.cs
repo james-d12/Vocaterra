@@ -311,6 +311,23 @@ public sealed class BundleSourceProofTests(ITestOutputHelper output) : IDisposab
     }
 
     [Fact]
+    public void GateCheckTakesTheLayout_AndGivesTheVerdictOfTheFolder()
+    {
+        // M124 (CL21) put --layout on the tool's commands; main's gate-check (PR #94) reads the bundle the same way (CLm3).
+        using var copy = new TempBundle();
+        string[] options = ["--level", "a2", "--strict", "--cefr-report-level", "a1"];
+        var folder = Run(["gate-check", copy.Directory, .. options]);
+        Layer(copy);
+        var layered = Run(["gate-check", copy.Directory, "--layout", copy.PathOf(LayoutFile.FileName), .. options]);
+
+        Assert.Equal(folder.Code, layered.Code);
+        Assert.Equal(folder.Error, layered.Error);
+        var okLine = static (string text) => text.Split('\n').First(static line => line.StartsWith("OK:", StringComparison.Ordinal));
+        Assert.Equal(okLine(folder.Output), okLine(layered.Output));
+        Assert.Contains("== cefr-check a1 (report)", layered.Output, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void HashValidateAndPackTakeTheLayout_AndWriteTheManifestWithVirtualPaths()
     {
         using var copy = new TempBundle();
