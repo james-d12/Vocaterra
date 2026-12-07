@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 12:45 UTC (CL07 reported, blocked on core tests; M125 launched; CL08 running)
+Updated: 2026-12-07 13:55 UTC (CL08 merged; M125 done, merging feature/content-layers into its branch; then CL07 + M125 gated)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -35,8 +35,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   - **M125** (core, tests only: those tests reach agents through the loader or `AgentShorthand`): Sonnet 5.5 medium, worktree
     `.claude/worktrees/m125`, branch `M125-agent-test-edits` cut from `CL07-migrate-agents`, brief
     `.claude/briefs/m125-agent-test-edits.md`. Gate CL07 and M125 in one call (`"CL07:CL07-migrate-agents" "M125:M125-agent-test-edits"`).
-  - **CL08** (CL03's defaults, `content migrate defaults`): Haiku 5.5, worktree `.claude/worktrees/cl08`, branch
-    `CL08-migrate-defaults`, brief `.claude/briefs/cl08-migrate-defaults.md`.
+  - **CL08 is done:** merge `ffd28d69` (17,151 passed), recorded; worktree removed.
+  - M125 reported (tests only, `TempBundle.ExpandAgents`; fast, fuzz-core and the whole fuzz suite pass; report saved in
+    `.claude/briefs/m125-report.md`) and was sent back to merge `feature/content-layers` (CL08) into its branch: conflicts in
+    `AuthoringCli.cs`, `scripts/content.sh`, `manifest.json`; plus three runs of `ContentSchemaFuzzTests` for the OOM flake. Then gate
+    `"M125:M125-agent-test-edits"` alone (its branch holds CL07) and record CL07 and M125 both.
   - Each saves its report as `.claude/briefs/<id>-report.md` in its own worktree. If a report is lost: inspect the worktree, commit
     any work as a WIP snapshot, relaunch with the same brief saying what is done. Gate each with `--scope auto` (the second to merge
     resolves `manifest.json` by rehash and the CLI's one dispatch line).
