@@ -156,7 +156,7 @@
 {"path":"game/words.json","sha256":"55b3e0e75cc1537b7a1336ea5a7418e129c1a92fef0d5606248149f40a5e4f30","bytes":5777},
 {"path":"game/world-options.json","sha256":"3282e00837aaaa73c427f0fc6c5a4b20913a65044b2edd10490139b32606efbc","bytes":3000},
 {"path":"game/world.json","sha256":"e6116c5788677f6f2bdde3df01fdfaa3a1d545f2151c4e09ee32a79765df56be","bytes":11485},
-{"path":"intents/intents.json","sha256":"bc6ed14ef84a40901b7a641b92bc5415995b41d21658993e91680bae152b8770","bytes":100051},
+{"path":"intents/intents.json","sha256":"7c6cccd725a4469f924fac64540561543351e220ba19dac750652f278885167d","bytes":100863},
 {"path":"lexicon/game.json","sha256":"c0cf11cf8d6dee049f93b176df4128b4e95f6d15f5664aa945939bdf200ad4f8","bytes":7580},
 {"path":"lexicon/seed.json","sha256":"c6d3c0348339015ab9693cfcb9089935fddd997f5cf2d1d64237e4ae8ed11eb0","bytes":119541},
 {"path":"lexicon/supplement.json","sha256":"81743d1358124d9b75f367c6b7d5e6c26b676eb9d9c426e3816cba2d1629d0c1","bytes":1225},
@@ -2163,4 +2163,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"edffc8d524d17ed4d0ea6ddb20751a81ffb24fd3f7a46f9e87e2cdf82af6b1a6"}
+],"bundleHash":"be520e794557942cfa0f191e71134f732f58dc73d2d959b9ceaac7354626b57e"}

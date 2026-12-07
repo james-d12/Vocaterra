@@ -18,7 +18,7 @@ public class LineVocabularyTests
         { "lesson-hello", "soy pedro", "unknown", false, [] },
         { "lesson-hello", "hola, soy pedro", "greet", true, [] },
         { "lesson-hello", "hola pedro", "greet", true, [] },
-        { "smith-open", "buenos días pedro", "unknown", false, [] }, // no intent takes a name after buenos días, but it is no unknown word
+        { "smith-open", "buenos días pedro", "greet", true, [] }, // M113: a name after any greeting is the greeting's, and no unknown word
         { "lesson-hello", "quiero pedro", "unknown", false, ["vocab.unknown"] }, // M78: an unknown word anywhere else stays unknown
         { "lesson-hello", "hace pedro", "unknown", false, ["vocab.unknown"] },
         { "lesson-will-go", "pasado mañana iré al río con Mar", "state_action", true, [] }, // M75: correct Spanish, a word added to the answer: no near miss

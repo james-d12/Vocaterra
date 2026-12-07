@@ -266,13 +266,15 @@ public sealed class IntentResolver
         {
             // The trailing polite phrase every grammar allows binds to literal words too (M83), which the grammar's own bounds do not count.
             var polite = _language.GrammarDefaults.TrailingPoliteWords.Count;
+            // The name after a leading greeting (M113) is one more explicit, literal and named token than the grammar's own bounds count.
+            var vocative = facts.VocativeBound;
             var any = false;
             // A grammar that cannot match the tokens can never replace the allowed reading, so only those that can are looked at.
             foreach (var (intent, grammar) in PlausibleGrammars(facts))
             {
                 if (!candidates.Contains(intent))
                 {
-                    any |= allowed.Score.CanBeBeatenBy(grammar, tokens, polite) && Math.Min(grammar.MaxNamedTokens + polite, tokens) > allowed.Score.Named;
+                    any |= allowed.Score.CanBeBeatenBy(grammar, tokens, polite, vocative) && Math.Min(grammar.MaxNamedTokens + polite + vocative, tokens) > allowed.Score.Named;
                 }
             }
 
@@ -297,7 +299,7 @@ public sealed class IntentResolver
     // The grammar's reading when it beats the best so far (or there is none), otherwise null; the grammar is not matched when it cannot beat it.
     private static GrammarReading? Better(GrammarReading? best, IntentDefinition intent, SlotGrammar grammar, TokenFacts facts)
     {
-        if (best is not null && (string.Equals(grammar.Id, best.Match!.Grammar.Id, StringComparison.Ordinal) || !best.Score.CanBeBeatenBy(grammar, facts.Tokens.Count, facts.Language.GrammarDefaults.TrailingPoliteWords.Count)))
+        if (best is not null && (string.Equals(grammar.Id, best.Match!.Grammar.Id, StringComparison.Ordinal) || !best.Score.CanBeBeatenBy(grammar, facts.Tokens.Count, facts.Language.GrammarDefaults.TrailingPoliteWords.Count, facts.VocativeBound)))
         {
             return null;
         }
@@ -314,10 +316,10 @@ public sealed class IntentResolver
         // False when no match of the grammar over that many tokens can beat a match of this score: it cannot consume more tokens with explicit elements, nor as
         // many with more of them bound to literal words. The grammar's bound on literal words does not count the trailing polite phrase (M83: the matcher binds its
         // words to literals too, so an optional (por favor)? that matches the phrase before it leaves the phrase to the line's end), hence the polite words.
-        public bool CanBeBeatenBy(SlotGrammar grammar, int tokens, int politeWords)
+        public bool CanBeBeatenBy(SlotGrammar grammar, int tokens, int politeWords, int vocativeWords)
         {
-            var explicitTokens = Math.Min(grammar.MaxTokens, tokens);
-            return explicitTokens > Explicit || (explicitTokens == Explicit && Math.Min(grammar.MaxLiteralTokens + politeWords, tokens) > Literal);
+            var explicitTokens = Math.Min(grammar.MaxTokens + vocativeWords, tokens);
+            return explicitTokens > Explicit || (explicitTokens == Explicit && Math.Min(grammar.MaxLiteralTokens + politeWords + vocativeWords, tokens) > Literal);
         }
     }
 
