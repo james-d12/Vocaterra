@@ -53,6 +53,8 @@ public sealed record CheckOption(string Label, string? Icon = null);
 /// <param name="Prompt">The prompt a production item is graded at (<c>stall-need</c>); empty for comprehension.</param>
 /// <param name="Intent">The intent a production item must resolve to (<c>request_item</c>); empty for comprehension.</param>
 /// <param name="Lesson">The lesson the item belongs to (village-plan V07), or <see langword="null"/> for an item of no lesson (the free run's stall and villager).</param>
+/// <param name="Slot">Z16: a slot value a right answer has (<c>qty=15</c>), as a lesson step's <c>slot</c>; <see langword="null"/> for none.</param>
+/// <param name="Word">Z16: a lemma a right answer has (<c>barato</c>), as a lesson step's <c>word</c>; <see langword="null"/> for none.</param>
 /// <param name="Lemma">Z10b: for a production item whose phrase is told apart from another of the same intent by its verb (<c>puedo</c> from <c>voy a</c>), the lemma of the finite verb a right answer has, read as a lesson step's <c>lemma</c> is (<see cref="Lessons.AnswerReadings"/>); <see langword="null"/> for none.</param>
 public sealed record CheckItem(
     string Id,
@@ -67,7 +69,9 @@ public sealed record CheckItem(
     string Prompt,
     string Intent,
     string? Lesson = null,
-    string? Lemma = null);
+    string? Lemma = null,
+    string? Slot = null,
+    string? Word = null);
 
 /// <summary>
 /// The check battery's items, read from the bundle's host file <c>game/checks.json</c> (hashed, listed in <c>provenance.json</c>), in the file's order. Every
@@ -198,6 +202,13 @@ public sealed class CheckBank : IReadOnlyList<CheckItem>
         }
     }
 
+    private static string? OptionalWord(JsonElement element, string id, string name) =>
+        !element.TryGetProperty(name, out var value)
+            ? null
+            : value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(value.GetString())
+                ? value.GetString()
+                : throw new InvalidDataException($"checks.json: production item '{id}' has a \"{name}\" that is not a word.");
+
     private static CheckItem ParseItem(JsonElement element, LocaleText locale)
     {
         var id = element.GetProperty("id").GetString() ?? string.Empty;
@@ -271,7 +282,14 @@ public sealed class CheckBank : IReadOnlyList<CheckItem>
                         : throw new InvalidDataException($"checks.json: production item '{id}' has a \"lemma\" that is not a word.");
                 }
 
-                return new CheckItem(id, CheckItemKind.Production, phrase, string.Empty, string.Empty, string.Empty, [], -1, situation, prompt, intent, lesson, lemma);
+                var slot = OptionalWord(element, id, "slot");
+                var word = OptionalWord(element, id, "word");
+                if (slot is not null && AnswerReadings.SplitSlot(slot) is null)
+                {
+                    throw new InvalidDataException($"checks.json: production item '{id}' has \"slot\": \"{slot}\"; it is name=value (qty=15).");
+                }
+
+                return new CheckItem(id, CheckItemKind.Production, phrase, string.Empty, string.Empty, string.Empty, [], -1, situation, prompt, intent, lesson, lemma, slot, word);
             default:
                 throw new InvalidDataException(string.Create(CultureInfo.InvariantCulture, $"checks.json: item '{id}' has the kind '{kind}', which is neither comprehension nor production."));
         }

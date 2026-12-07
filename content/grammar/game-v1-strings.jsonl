@@ -322,7 +322,7 @@
 {"id":"dialogue:guide.lesson.villager.today.1","text":"¿Y qué vas a hacer hoy?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.wants.1","text":"Domingo hace hachas. Necesita madera.","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.what.1","text":"¿Qué quiere Domingo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.where_went.1","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?","kind":"npc"}
+{"id":"dialogue:guide.lesson.villager.where_went.1","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.who.1","text":"¿Quién es Domingo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.villager.your_name.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.want.1","text":"¿Qué quieres?","kind":"npc"}
@@ -1122,8 +1122,9 @@
 {"id":"answer-sets/lesson-dear:dear.alias4","text":"sí, es caro","kind":"learner"}
 {"id":"answer-sets/lesson-dear:dear.alias5","text":"sí, es barato","kind":"learner"}
 {"id":"answer-sets/lesson-dear:dear.alias6","text":"el abrigo es caro","kind":"learner"}
-{"id":"answer-sets/lesson-dear:dear.alias7","text":"la manzana es muy cara","kind":"learner"}
-{"id":"answer-sets/lesson-dear:dear.alias8","text":"es muy barato","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias7","text":"la manzana es barata","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias8","text":"la manzana es muy cara","kind":"learner"}
+{"id":"answer-sets/lesson-dear:dear.alias9","text":"es muy barato","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-dear:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -4468,7 +4469,7 @@
 {"id":"PHRASES.md:fue-a-la-panaderia.variant3","text":"ayer Mar fue a la panadería","kind":"learner"}
 {"id":"PHRASES.md:fue-a-la-panaderia.variant4","text":"fue a la panadería ayer","kind":"learner"}
 {"id":"PHRASES.md:fue-a-la-panaderia.error","text":"ayer Mar va al río","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:adonde-fueron.text","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?","kind":"npc"}
+{"id":"PHRASES.md:adonde-fueron.text","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
 {"id":"PHRASES.md:fuimos-a-la-panaderia.text","text":"Fuimos a la panadería.","kind":"learner"}
 {"id":"PHRASES.md:fuimos-a-la-panaderia.variant1","text":"nosotros fuimos a la panadería","kind":"learner"}
 {"id":"PHRASES.md:fuimos-a-la-panaderia.variant2","text":"ayer fuimos a la panadería","kind":"learner"}
@@ -4785,7 +4786,7 @@
 {"id":"checks.json:hear.mis-plantas-necesitan-agua","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
 {"id":"checks.json:hear.ayer-queria-pan","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
 {"id":"checks.json:hear.el-dia-de-ayer","text":"Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.","kind":"npc"}
-{"id":"checks.json:hear.adonde-fueron","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?","kind":"npc"}
+{"id":"checks.json:hear.adonde-fueron","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
 {"id":"checks.json:hear.que-haras-manana","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"checks.json:hear.tendre-pan","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}
 {"id":"checks.json:hear.mar-tiene-madera","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}

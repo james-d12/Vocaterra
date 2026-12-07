@@ -110,6 +110,16 @@
           "minLength": 1,
           "description": "production: the intent a right answer has."
         },
+        "slot": {
+          "type": "string",
+          "pattern": "^[^=]+=[^=]+$",
+          "description": "production (Z16): a slot value a right answer has beyond its intent, name=value (qty=15), where the core reads the slot; the item's phrase must have it."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "description": "production (Z16): a lemma one word of a right answer has beyond its intent (barato), where the reading has no slot for it; the item's phrase must have it."
+        },
         "lemma": {
           "type": "string",
           "minLength": 1,

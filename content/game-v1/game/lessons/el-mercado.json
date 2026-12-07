@@ -55,7 +55,8 @@
       "prompt": "lesson-loaves",
       "line": "guide.lesson.baker.market.1",
       "person": "2sg",
-      "tense": "pres"
+      "tense": "pres",
+      "slot": "qty=15"
     },
     {
       "id": "k1-twenty",
@@ -70,7 +71,8 @@
       "prompt": "lesson-loaves",
       "line": "guide.lesson.baker.more.1",
       "person": "2sg",
-      "tense": "pres"
+      "tense": "pres",
+      "slot": "qty=20"
     },
     {
       "id": "k2-help",
@@ -103,7 +105,8 @@
       "type": "answer",
       "phrase": "quiero-vender-madera",
       "prompt": "lesson-sell",
-      "line": "baker_greet.1"
+      "line": "baker_greet.1",
+      "slot": "item=madera"
     },
     {
       "id": "k3-bye",
@@ -129,7 +132,8 @@
       "phrase": "es-barato",
       "prompt": "lesson-dear",
       "line": "guide.lesson.farmer.price.1",
-      "person": "3sg"
+      "person": "3sg",
+      "word": "barato"
     },
     {
       "id": "k4-buy",
@@ -167,7 +171,8 @@
       "phrase": "es-caro",
       "prompt": "lesson-dear",
       "line": "guide.lesson.shop.coat_price.1",
-      "person": "3sg"
+      "person": "3sg",
+      "word": "caro"
     },
     {
       "id": "k5-bye",

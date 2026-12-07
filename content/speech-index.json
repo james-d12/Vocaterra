@@ -20281,26 +20281,26 @@
       "Bytes": 67876
     },
     "speech/villager/guide.lesson.villager.where_went.1.slow.wav": {
-      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fuisteis?",
+      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fueron?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 0.8,
       "Rate": 24000,
       "ModelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "Sha256": "06bbf6e21df8e8fe3d8f2d74c7279534fec21ab2438cc896246fef6667a63720",
-      "Bytes": 280764
+      "Sha256": "970a82278f19044ca8de572c44499f8030ede0b1a0349579ccf0a53de722a787",
+      "Bytes": 266196
     },
     "speech/villager/guide.lesson.villager.where_went.1.wav": {
-      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fuisteis?",
+      "Text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fueron?",
       "Speaker": "villager",
       "SpeakerId": 53,
       "Voice": "em_santa",
       "Speed": 1,
       "Rate": 24000,
       "ModelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "Sha256": "fce6fdd45c4ea794f1f1f33936488ad92ab05c860790d2fa40e695e540a325c6",
-      "Bytes": 235652
+      "Sha256": "e0fb3ab9d533dbe3bc5323504cf15c0eef4a0b168a4ea44ec28a0254a855fc71",
+      "Bytes": 228454
     },
     "speech/villager/guide.lesson.villager.who.1.slow.wav": {
       "Text": "\u00BFQui\u00E9n es Domingo?",

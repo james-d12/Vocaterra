@@ -162,6 +162,10 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
 ## Yesterday and tomorrow, the tense check (S27, D-game-19)
 
 - **Ayer y mañana** was deleted in Z14 (2026-12-07); its forms are taught in lessons 5, 6, 8 and 10 (`docs/game/curriculum-plan.md` 3.7). The tense check below stays.
+- **A value the intent does not see (Z16).** A step may declare `slot` (`qty=15`, `item=madera`: a slot value the core reads from the answer) or `word` (`barato`: a lemma one word of the answer must have, where the reading has no slot for it), with a
+  `valueRetry` line (`lesson.<id>.<step>.valueRetry`). An answer with the right intent and another value (`tienes veinte panes` for `tienes quince panes`, `es caro` for `es barato`) is a miss with that retry line, not a use of the phrase; a slot
+  the answer lacks is the other value, so use `word` where an answer may leave the slot out (a place said without `a la`). A check item in `game/checks.json` carries the same two fields, graded without a retry line. The validator rejects a `slot` or
+  `word` its own phrase's Spanish does not hold.
 - **The tense of the answer's verb.** A step may declare `tense` (`pres`, `pret`, `ir-a` or, since V16, `fut`; below) with a `tenseRetry` line, next to S26's `person`. The runner reads the answer's finite verbs from the turn's word readings:
   for `pret` and `pres` one finite verb with that tense is enough; for `ir-a` it looks for a form of `ir` in the present, then `a`, then an infinitive (`voy a comer`; `vamos` is read as an imperative or a present, both count;
   `iba a comer` is a past, V16).

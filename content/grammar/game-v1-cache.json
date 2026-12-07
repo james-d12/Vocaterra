@@ -6438,6 +6438,12 @@
       "matches": []
     },
     {
+      "key": "6d026d08c70e251792665df6be2ee7f53b0d8719c8a99e160e88cbba3203c2bb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?",
+      "matches": []
+    },
+    {
       "key": "6d1655417a69ed549a2d54369450798300aaae5f222f4657fcebb04066be92ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es caro.",

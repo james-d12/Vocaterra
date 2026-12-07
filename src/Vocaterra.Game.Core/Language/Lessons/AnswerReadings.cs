@@ -47,6 +47,37 @@ internal static class AnswerReadings
         return lemmas.Count == 0 || lemmas.Contains(wanted, StringComparer.OrdinalIgnoreCase) ? null : lemmas[0];
     }
 
+    /// <summary>
+    /// Z16: a slot value the answer must carry beyond its intent (<c>qty=15</c>: «quince panes», not «veinte panes»). The value the answer has for the slot (<c>none</c> when it has none)
+    /// when it is not the wanted one, else <see langword="null"/>; <see langword="null"/> too when the spec is not <c>name=value</c>.
+    /// </summary>
+    /// <param name="slots">The slots the core filled from the line.</param>
+    /// <param name="spec">The expectation, <c>name=value</c>.</param>
+    internal static string? WrongSlot(IReadOnlyDictionary<string, string>? slots, string spec)
+    {
+        if (SplitSlot(spec) is not { } expected)
+        {
+            return null;
+        }
+
+        var said = slots is not null && slots.TryGetValue(expected.Name, out var value) ? value : null;
+        return string.Equals(said, expected.Value, StringComparison.OrdinalIgnoreCase) ? null : said ?? "none";
+    }
+
+    /// <summary>The name and value of a slot expectation (<c>qty=15</c>), or <see langword="null"/> when it has the wrong shape.</summary>
+    /// <param name="spec">The expectation.</param>
+    internal static (string Name, string Value)? SplitSlot(string spec) =>
+        spec.Split('=', 2) is [{ Length: > 0 } name, { Length: > 0 } value] ? (name.Trim(), value.Trim()) : null;
+
+    /// <summary>
+    /// Z16: a word the answer must contain beyond its intent where the reading has no slot for it (<c>barato</c>, not <c>caro</c>): <c>without barato</c> when no word of the line has the wanted
+    /// lemma, else <see langword="null"/>. A turn with no word readings is not judged.
+    /// </summary>
+    /// <param name="words">The line's words, or <see langword="null"/> when the core gave none.</param>
+    /// <param name="wanted">The lemma.</param>
+    internal static string? WrongWord(IReadOnlyList<GuideWord>? words, string wanted) =>
+        words is null || words.Any(w => string.Equals(w.Lemma, wanted, StringComparison.OrdinalIgnoreCase)) ? null : $"without {wanted}";
+
     /// <summary>The finite verbs of an answer: those with a person and a number that are not infinitives, leaving out a verb inside a time word.</summary>
     /// <param name="words">The line's words.</param>
     /// <param name="time">Which words are time words, or <see langword="null"/> for none.</param>
