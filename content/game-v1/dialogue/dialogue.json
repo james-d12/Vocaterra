@@ -1750,7 +1750,7 @@
     "guide.lesson.villager.where_went": {
       "poolId": "guide.lesson.villager.where_went",
       "variants": [
-        { "lineId": "guide.lesson.villager.where_went.1", "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?" }
+        { "lineId": "guide.lesson.villager.where_went.1", "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?" }
       ]
     },
     "guide.lesson.villager.smith_waits": {

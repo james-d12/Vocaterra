@@ -121,7 +121,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
             ["a1-luz"] = "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
             ["a1-mar"] = "¿Y Mar? ¿Adónde fue primero?",
-            ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
+            ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?",
             ["a2-bye"] = "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!",
             ["a3-ate"] = "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?",
             ["a3-bye"] = "¡Gracias! Mar está en el río. ¡Hasta luego!",
@@ -254,8 +254,8 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "Luz hizo pan", "gracias")]
-    [InlineData("a1-mar", "Mar fue al río", "hola")]
-    [InlineData("a2-went", "fuimos al río", "gracias")]
+    [InlineData("a1-mar", "Mar fue a la panadería", "hola")]
+    [InlineData("a2-went", "fuimos a la panadería", "gracias")]
     [InlineData("a3-ate", "ellos comieron pan", "hola")]
     [InlineData("a4-bought", "Domingo compró madera", "gracias")]
     [InlineData("a1-luz", "ayer Luz hizo pan", "hola")]
@@ -301,8 +301,8 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "Luz hace pan", "“hizo”")] // right Spanish with no time word: the core says nothing of the tense, the step that expects the past does
-    [InlineData("a1-mar", "Mar va al río", "“fue”")]
-    [InlineData("a2-went", "vamos al río", "“fuimos”")]
+    [InlineData("a1-mar", "Mar va a la panadería", "“fue”")]
+    [InlineData("a2-went", "vamos a la panadería", "“fuimos”")]
     [InlineData("a3-ate", "ellos comen pan", "“comieron”")]
     [InlineData("a4-bought", "Domingo compra madera", "“compró”")]
     public void ThePresentAtAPastStepIsAMissWithATenseRetry(string stepId, string said, string hint)
@@ -315,15 +315,15 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "ayer Luz hace pan", "hizo")] // with ayer the core flags the tense itself (conj.tense, M49): a slip, and the step goes on
-    [InlineData("a1-mar", "ayer Mar va al río", "fue")]
-    [InlineData("a2-went", "ayer vamos al río", "fuimos")]
+    [InlineData("a1-mar", "ayer Mar va a la panadería", "fue")]
+    [InlineData("a2-went", "ayer vamos a la panadería", "fuimos")]
     [InlineData("a4-bought", "ayer Domingo compra madera", "compró")]
     public void APresentWithAyerIsTheCoresTenseSlip(string stepId, string said, string expected) => AssertSlip(stepId, said, "conj.tense", expected);
 
     [Theory]
     [InlineData("a1-luz", "Luz hice pan", "said 1sg, expected 3sg", "“hizo”")] // a lone name before the verb may be the listener (Luz, hice pan), so the core never checks it (M59)
-    [InlineData("a1-mar", "Mar fui al río", "said 1sg, expected 3sg", "“fue”")]
-    [InlineData("a2-went", "fui al río", "said 1sg, expected 1pl", "“fuimos”")]
+    [InlineData("a1-mar", "Mar fui a la panadería", "said 1sg, expected 3sg", "“fue”")]
+    [InlineData("a2-went", "fui a la panadería", "said 1sg, expected 1pl", "“fuimos”")]
     [InlineData("a3-ate", "comió pan", "said 3sg, expected 3pl", "“comieron”")]
     [InlineData("a4-bought", "Domingo compré madera", "said 1sg, expected 3sg", "“compró”")]
     public void AWrongPersonWithoutAPronounIsTheLessonsPersonMissNotACoreError(string stepId, string said, string reason, string hint)
@@ -334,16 +334,16 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     [Theory]
     [InlineData("a1-luz", "ella hice pan", "hizo")] // after a subject pronoun the core checks the person itself (conj.person): a slip
-    [InlineData("a2-went", "nosotros fue al río", "fuimos")] // and conj.irregular stays silent on fuimos, which is also ser's
+    [InlineData("a2-went", "nosotros fue a la panadería", "fuimos")] // and conj.irregular stays silent on fuimos, which is also ser's
     [InlineData("a3-ate", "ellos comió pan", "comieron")]
     [InlineData("a3-ate", "Luz y Mar comió pan", "comieron")] // two names joined by y are a plural subject to the core (M59)
     public void AWrongPersonNextToItsSubjectIsTheCoresPersonSlip(string stepId, string said, string expected) => AssertSlip(stepId, said, "conj.person", expected);
 
     [Theory]
-    [InlineData("a1-mar", "Mar no fue al río")]
-    [InlineData("a1-mar", "ayer Mar no fue al río")]
+    [InlineData("a1-mar", "Mar no fue a la panadería")]
+    [InlineData("a1-mar", "ayer Mar no fue a la panadería")]
     [InlineData("a4-bought", "Domingo no compró madera")]
-    [InlineData("a2-went", "no fuimos al río")]
+    [InlineData("a2-went", "no fuimos a la panadería")]
     public void ANoWhereTheStepExpectsTheReportIsAMissWithItsNegationRetry(string stepId, string said)
     {
         var session = AtStep(stepId);

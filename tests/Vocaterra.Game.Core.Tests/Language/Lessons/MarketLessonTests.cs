@@ -163,7 +163,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal("Dieciséis, diecisiete, dieciocho, diecinueve, veinte.", steps.Single(static s => s.Id == "k1-twenty").Line!.Text);
         Assert.Equal(["Tienes quince panes.", "Tienes veinte panes.", "Es barato.", "Es caro."], new[] { "tienes-quince-panes", "tienes-veinte-panes", "es-barato", "es-caro" }.Select(id => sheet.Find(id)!.Spanish));
         Assert.DoesNotContain(lesson.Steps, static s => s.Type == LessonStepType.Explain);
-        Assert.Contains("every lesson is done", steps[^1].English, StringComparison.Ordinal);
+        Assert.DoesNotContain("every lesson is done", steps[^1].English, StringComparison.Ordinal); // the optional bakery class still follows (Z16)
+        Assert.Contains("optional bakery class", steps[^1].English, StringComparison.Ordinal);
         Assert.All(steps, s => Assert.True(s.English.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 45, s.Id));
     }
 
