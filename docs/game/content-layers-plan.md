@@ -5,7 +5,7 @@ the reasons for each choice are in [the research report](../research/2026-12-02-
 plan: the target layout, the rules, the milestones and their progress.
 
 **Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CLm1 to CLm4, core
-M120 to M125. Running: CL23 (the trim: the authoring tooling removed, bugs fixed), then core M126 (`Convert()` and `anyState` out of the
+M120 to M125. Done also: CL23 (the trim, merge `da6f7eca`). Running: core M126 (`Convert()` and `anyState` out of the
 core); then PR #91 leaves draft. Parked until a second language is real: CL12 to CL18, CL22. Standalone, not scheduled: CL19, CL20. On
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3).
@@ -149,8 +149,8 @@ content/
 | CLm2 | The core milestones renumbered M109 to M113 → M120 to M124, with M120 to M139 reserved (owner, 2026-12-04; `main` took M109 and M110), then `origin/main` (PR #90: Z09 to Z11) merged in, as CLm1 | CL21 | M | Sonnet 5.5, medium | done 2026-12-05 (merge `ce5aeafc`, 16,990 passed; report `.claude/briefs/clm2-report-partial.md`) |
 | CLm3 | `origin/main` merged in (PRs #93 to #95: Z11 and Z11b, dev-velocity phases 1 to 4 (gate scopes, `gate-check`, the worktree pool, CI's matrix), phase 5 (`Vocaterra.World.Tests` split out, partial classes)), as CLm2; the series' code carried into main's new structure | CLm2 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `a81da2a9`, gated `--pr`: 17,119 passed, fuzz 149) |
 | CLm4 | `origin/main` merged in (PRs #92 and #96: Z12's lesson 10, Z11b, core M111), then `migrate agents`, `defaults` and `names` run on lesson 10 | CL09 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `32ba368c`, gated `--pr`: 17,282 passed, fuzz 150) |
-| CL23 | The trim (owner, 2026-12-07 evening): CL05's authoring library, CLI and tests, the `migrate` and `author` commands, their fixtures and `scripts/migrations/` removed; `grammar --layout`'s default cache and waivers path and `content.sh`'s missing `--layout` for `grammar` fixed; the rename's garbled comments and two script nits fixed; the briefs this branch committed untracked | CLm4 | M | Sonnet 5.5, medium | in progress |
-| (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | planned |
+| CL23 | The trim (owner, 2026-12-07 evening): CL05's authoring library, CLI and tests, the `migrate` and `author` commands, their fixtures and `scripts/migrations/` removed; `grammar --layout`'s default cache and waivers path and `content.sh`'s missing `--layout` for `grammar` fixed; the rename's garbled comments and two script nits fixed; the briefs this branch committed untracked | CLm4 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `da6f7eca`, gated `--pr`: 17,234 passed, fuzz 150; 15,850 lines removed) |
+| (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | in progress |
 
 ### 4.1 Order and what can run alongside the Z series
 

@@ -74,8 +74,7 @@ Facts every session needs:
   the plan's budgets (section 3.2) by the Z05 check.
 - **Content names (CL09, D-game-41):** every dialogue pool, line, gloss and recording is `<owner>.<name>`, the owner an NPC id (the NPC
   once called `villager` is `mayor`), a lesson id (its `speakers` table gives the NPC) or the shared module `small_talk`; prompts follow
-  (`mayor.open`). `scripts/content.sh migrate names [--check]` re-applies the rules in `content/notes/game/names.json`; `migrate agents`
-  (CL07) and `migrate defaults` (CL08) likewise. Run all three after merging content written in the old forms.
+  (`mayor.open`).
 - **Content as data (D-game-21):** `docs/game/content-plan.md`, milestones C01 to C10 (prefix `C<nn>:`), all committed straight to
   `feature/content` (no milestone branches) and gated there: JSON Schemas, one `GameData` load, the L1 locale bundle `content/locale/` (outside game-v1's hash), objectives and NPCs as data.
   Closed on 2026-10-29: C01 to C08 are done (PR #16), C09 is assessed, and C10, the authoring CLI, is specified in the plan's section 3.8.

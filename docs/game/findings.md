@@ -404,3 +404,12 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   Speech: 1,008 lines, 2,016 files, 0 to render. Content hash `b655f730…`. One findings conflict resolved by the orchestrator (both
   entries kept). Gated `--pr` (merge `32ba368c`): 17,282 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky.
   Test time 868 s to 1,002 s (main's 91 new tests and load).
+- **CL23, the trim (2026-12-07, owner, D-game-41 last paragraph).** The authoring library, CLI and tests (CL05), the three `migrate`
+  commands with their 700 KB of fixtures, `scripts/migrations/` and the names exceptions table removed: 97 files, 15,850 lines (code
+  4,313, tests and fixtures 10,121). Fixed: `grammar --layout` put its default cache and waivers beside the content root, not in
+  `content/grammar/<bundle id>-cache.json` (test `ALayoutKeepsTheDefaultCacheInTheContentRootsGrammarFolder`); `content.sh` did not pass
+  `--layout` to `grammar` or `refresh`'s grammar step; `host-pools.sh` read `CONTENT_BUNDLE_REL` though it documents
+  `VOCATERRA_CONTENT_DIR` (now `CONTENT_BUNDLE_DIR`); one comment the `villager` → `mayor` rename garbled (`VoxelSession.Land.cs`; the
+  other two were in the removed CLI); a duplicated comment. The 14 briefs this branch had committed are untracked. No content change
+  (hash `b655f730…` unchanged). Gated `--pr` (merge `da6f7eca`): 17,234 passed, 9 skipped; timing 24; fuzz 150/150; no flaky. Lesson
+  content written in the old forms still loads (the shorthand and defaults are optional); only the old names need converting, by hand.

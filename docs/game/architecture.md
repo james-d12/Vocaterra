@@ -31,9 +31,7 @@ to the core). Each step below names the call in the host.
 1. **Load a bundle.** `SpanishContent.Load(directory)` (the core's `ContentLoader.Load` with the Spanish pack registered) verifies every file's hash and the cross-references, and returns the bundle with its
    `ContentHash`. The game's bundle is `content/game-v1`, found by `GameContentPaths.LocateBundle` (`VOCATERRA_CONTENT_DIR` first,
    then the folders above the executable and the current directory); the host files the game reads are named once, in `GameFiles`
-   (`Vocaterra.Game.Core/Content`), and a test checks that every JSON file of the bundle's `game/` folder is in it (CL01). The authoring
-   tools, `tools/Vocaterra.Authoring` (a library on Vocaterra.Game.Core) and `tools/Vocaterra.Authoring.Cli`, read the content and never
-   write it; nothing depends on them but their tests (CL05). The content is opened once, by `GameContentPaths.Open`, as a
+   (`Vocaterra.Game.Core/Content`), and a test checks that every JSON file of the bundle's `game/` folder is in it (CL01). The content is opened once, by `GameContentPaths.Open`, as a
    `GameContentRoot` (the bundle source, the locale source, the root's paths); loaders take the source, never a directory, and only the
    locator reads `layout.json` (CL11). A bundle is hashed and its manifest rewritten by the core's content tool, through
    `scripts/content.sh`.
