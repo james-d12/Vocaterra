@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1978 of the 1978 files have no mark (guide 660, villager 244, baker 236, farmer 200, shopkeeper 188, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1998 of the 1998 files have no mark (guide 666, villager 244, baker 240, farmer 204, shopkeeper 194, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -681,6 +681,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.baker.mar.1 | speech/baker/guide.lesson.baker.mar.1.wav | baker | 1.0 | ¿Y qué hizo Mar ayer? |  |
 | guide.lesson.baker.market.1 | speech/baker/guide.lesson.baker.market.1.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | guide.lesson.baker.market.1 | speech/baker/guide.lesson.baker.market.1.wav | baker | 1.0 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
+| guide.lesson.baker.more.1 | speech/baker/guide.lesson.baker.more.1.slow.wav | baker | 0.8 | ¡Cinco más del horno! ¿Cuántos panes tengo ahora? |  |
+| guide.lesson.baker.more.1 | speech/baker/guide.lesson.baker.more.1.wav | baker | 1.0 | ¡Cinco más del horno! ¿Cuántos panes tengo ahora? |  |
+| guide.lesson.baker.need.1 | speech/baker/guide.lesson.baker.need.1.slow.wav | baker | 0.8 | Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera? |  |
+| guide.lesson.baker.need.1 | speech/baker/guide.lesson.baker.need.1.wav | baker | 1.0 | Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera? |  |
 | guide.lesson.baker.next.1 | speech/baker/guide.lesson.baker.next.1.slow.wav | baker | 0.8 | Mañana hay más pan. ¿Qué vas a hacer? |  |
 | guide.lesson.baker.next.1 | speech/baker/guide.lesson.baker.next.1.wav | baker | 1.0 | Mañana hay más pan. ¿Qué vas a hacer? |  |
 | guide.lesson.baker.not_yet.1 | speech/baker/guide.lesson.baker.not_yet.1.slow.wav | baker | 0.8 | Todavía no. |  |
@@ -755,6 +759,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.farmer.need.1 | speech/farmer/guide.lesson.farmer.need.1.wav | farmer | 1.0 | ¿Qué necesitas? |  |
 | guide.lesson.farmer.offer.1 | speech/farmer/guide.lesson.farmer.offer.1.slow.wav | farmer | 0.8 | ¿Quieres una clase? ¿Sí o no? |  |
 | guide.lesson.farmer.offer.1 | speech/farmer/guide.lesson.farmer.offer.1.wav | farmer | 1.0 | ¿Quieres una clase? ¿Sí o no? |  |
+| guide.lesson.farmer.pay.1 | speech/farmer/guide.lesson.farmer.pay.1.slow.wav | farmer | 0.8 | Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres? |  |
+| guide.lesson.farmer.pay.1 | speech/farmer/guide.lesson.farmer.pay.1.wav | farmer | 1.0 | Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres? |  |
+| guide.lesson.farmer.price.1 | speech/farmer/guide.lesson.farmer.price.1.slow.wav | farmer | 0.8 | ¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato? |  |
+| guide.lesson.farmer.price.1 | speech/farmer/guide.lesson.farmer.price.1.wav | farmer | 1.0 | ¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato? |  |
 | guide.lesson.farmer.thirst.1 | speech/farmer/guide.lesson.farmer.thirst.1.slow.wav | farmer | 0.8 | ¿Quieres agua? |  |
 | guide.lesson.farmer.thirst.1 | speech/farmer/guide.lesson.farmer.thirst.1.wav | farmer | 1.0 | ¿Quieres agua? |  |
 | guide.lesson.farmer.want.1 | speech/farmer/guide.lesson.farmer.want.1.slow.wav | farmer | 0.8 | ¿Quieres una manzana? |  |
@@ -847,6 +855,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.shop.bread.1 | speech/shopkeeper/guide.lesson.shop.bread.1.wav | shopkeeper | 1.0 | Sí, hay pan. Cuesta dos monedas. |  |
 | guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.slow.wav | shopkeeper | 0.8 | ¿Quieres comprar pan? |  |
 | guide.lesson.shop.buy.1 | speech/shopkeeper/guide.lesson.shop.buy.1.wav | shopkeeper | 1.0 | ¿Quieres comprar pan? |  |
+| guide.lesson.shop.coat.1 | speech/shopkeeper/guide.lesson.shop.coat.1.slow.wav | shopkeeper | 0.8 | ¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. |  |
+| guide.lesson.shop.coat.1 | speech/shopkeeper/guide.lesson.shop.coat.1.wav | shopkeeper | 1.0 | ¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. |  |
+| guide.lesson.shop.coat_bye.1 | speech/shopkeeper/guide.lesson.shop.coat_bye.1.slow.wav | shopkeeper | 0.8 | Sí, es más caro que el pan. ¡Hasta luego! |  |
+| guide.lesson.shop.coat_bye.1 | speech/shopkeeper/guide.lesson.shop.coat_bye.1.wav | shopkeeper | 1.0 | Sí, es más caro que el pan. ¡Hasta luego! |  |
+| guide.lesson.shop.coat_price.1 | speech/shopkeeper/guide.lesson.shop.coat_price.1.slow.wav | shopkeeper | 0.8 | Diez monedas. ¿Es caro o barato? |  |
+| guide.lesson.shop.coat_price.1 | speech/shopkeeper/guide.lesson.shop.coat_price.1.wav | shopkeeper | 1.0 | Diez monedas. ¿Es caro o barato? |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.slow.wav | shopkeeper | 0.8 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.gift.1 | speech/shopkeeper/guide.lesson.shop.gift.1.wav | shopkeeper | 1.0 | No hay problema. Hoy el pan es para ti. |  |
 | guide.lesson.shop.got.1 | speech/shopkeeper/guide.lesson.shop.got.1.slow.wav | shopkeeper | 0.8 | Ahora tienes pan. |  |
@@ -1319,6 +1333,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.wav | guide | 1.0 | ¿Dónde está la panadería? |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.slow.wav | guide | 0.8 | Es agua. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.wav | guide | 1.0 | Es agua. |  |
+| phrase.es-barato | speech/guide/phrase.es-barato.slow.wav | guide | 0.8 | Es barato. |  |
+| phrase.es-barato | speech/guide/phrase.es-barato.wav | guide | 1.0 | Es barato. |  |
+| phrase.es-caro | speech/guide/phrase.es-caro.slow.wav | guide | 0.8 | Es caro. |  |
+| phrase.es-caro | speech/guide/phrase.es-caro.wav | guide | 1.0 | Es caro. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.wav | guide | 1.0 | Es el herrero. |  |
 | phrase.es-madera-said | speech/guide/phrase.es-madera-said.slow.wav | guide | 0.8 | Es madera. |  |
@@ -1457,6 +1475,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.wav | guide | 1.0 | Tengo que comprar pan. |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
+| phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.slow.wav | guide | 0.8 | Tienes quince panes. |  |
+| phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.wav | guide | 1.0 | Tienes quince panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.slow.wav | guide | 0.8 | Tienes veinte panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.wav | guide | 1.0 | Tienes veinte panes. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.slow.wav | guide | 0.8 | Vendo madera. |  |
