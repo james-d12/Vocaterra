@@ -7,7 +7,8 @@ namespace Vocaterra.Nlp.Fuzzing.Tests.Generation;
 /// <summary>Which kinds of time marker a sentence holds.</summary>
 /// <param name="Past">A past marker: <c>ayer</c>, <c>la semana pasada</c>.</param>
 /// <param name="Future">A future marker: <c>mañana</c>, <c>pasado mañana</c>, <c>la próxima semana</c>, <c>la semana que viene</c>.</param>
-public readonly record struct TimeMarkers(bool Past, bool Future);
+/// <param name="Present">A present marker: <c>ahora</c>, <c>hoy</c>, <c>actualmente</c>.</param>
+public readonly record struct TimeMarkers(bool Past, bool Future, bool Present = false);
 
 /// <summary>
 /// The generators' model of the time markers of the core's tense checks (M57): the phrases of <see cref="SpanishTimeMarkers"/>, the pack's public table that the
@@ -28,13 +29,20 @@ public static class TimeMarkerModel
         ArgumentNullException.ThrowIfNull(words);
         var past = false;
         var future = false;
+        var present = false;
         for (var i = 0; i < words.Count; i++)
         {
             past |= IsPastAt(words, i);
             future |= IsFutureAt(words, i);
+            present |= IsPresentAt(words, i);
         }
 
-        return new TimeMarkers(past, future);
+        return new TimeMarkers(past, future, present);
+    }
+
+    private static bool IsPresentAt(IReadOnlyList<(string? Text, IReadOnlyList<LexicalFeatures> Readings)> words, int i)
+    {
+        return words[i].Text is { } text && SpanishTimeMarkers.PresentAdverbs.Contains(text, StringComparer.Ordinal);
     }
 
     // Past: an adverb of SpanishTimeMarkers.PastAdverbs, or a time noun followed by a form of pasado as written that is not the pasado of pasado mañana.

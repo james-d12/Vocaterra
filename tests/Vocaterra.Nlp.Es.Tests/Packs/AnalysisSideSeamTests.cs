@@ -113,7 +113,13 @@ public class AnalysisSideSeamTests
 
         public bool IsDegreeAdverb(string lemma) => inner.IsDegreeAdverb(lemma);
 
-        public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) => inner.CreateAgreementChecker(resolved, errors);
+        public IAgreementChecker CreateAgreementChecker(
+            IReadOnlyList<AnalyzedToken> resolved,
+            List<ErrorTag> errors,
+            IReadOnlyList<int> breaks,
+            AnalysisTrace? trace = null,
+            IReadOnlyList<int>? sentenceBreaks = null) =>
+            inner.CreateAgreementChecker(resolved, errors, breaks, trace, sentenceBreaks);
     }
 
     /// <summary>A morphology that is not the Spanish generator: it forwards to one.</summary>
@@ -462,7 +468,12 @@ public class AnalysisSideSeamTests
 
         public bool IsDegreeAdverb(string lemma) => inner.IsDegreeAdverb(lemma);
 
-        public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) => new Nothing();
+        public IAgreementChecker CreateAgreementChecker(
+            IReadOnlyList<AnalyzedToken> resolved,
+            List<ErrorTag> errors,
+            IReadOnlyList<int> breaks,
+            AnalysisTrace? trace = null,
+            IReadOnlyList<int>? sentenceBreaks = null) => new Nothing();
     }
 
     [Fact]

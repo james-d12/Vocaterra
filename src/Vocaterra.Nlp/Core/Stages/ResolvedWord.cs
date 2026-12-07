@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Vocaterra.Nlp.Core.Stages;
 
 /// <summary>What the analysis made of one token: a word with a reading, a name bound to a grammar's <c>[WORD]</c> element, or an unknown word.</summary>
@@ -22,4 +24,12 @@ public enum WordRole
 /// The reading that remains after resolution, with its lemma, part of speech and features; null for a name or an unknown word. When resolution left
 /// several readings of the word, the first of them in lexicon order is reported (the agreement checks read the word as the same class).
 /// </param>
-public sealed record ResolvedWord(Token Token, WordRole Role, LexicalFeatures? Reading);
+/// <param name="InQuestion">
+/// True when the token belongs to a clause closed by a question mark (<see cref="NormalizedText.Questions"/>); false when the source had no question mark
+/// or breaks were not captured. Omitted from JSON while false.
+/// </param>
+public sealed record ResolvedWord(
+    Token Token,
+    WordRole Role,
+    LexicalFeatures? Reading,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool InQuestion = false);

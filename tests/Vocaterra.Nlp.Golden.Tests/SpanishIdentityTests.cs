@@ -10,6 +10,7 @@ using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Decision.Learning;
 using Vocaterra.Nlp.Language.Analysis;
 using Vocaterra.Nlp.Language.Matching;
+using Vocaterra.Nlp.Language.Normalization;
 using Vocaterra.Nlp.Language.SlotGrammar;
 using Vocaterra.Nlp.Pipeline;
 using Vocaterra.Nlp.Response.Templates;
@@ -31,7 +32,10 @@ public class SpanishIdentityTests
     private const string RecordVariable = "VOCATERRA_RECORD_IDENTITY";
     private const string CorpusName = "corpus.jsonl";
     private const string BaselineName = "baseline.jsonl";
+    private const string SummaryName = "summary.jsonl";
     private const int MaxReported = 20;
+    private const int MaxGroupedTransitions = 25;
+    private const int MaxSamplesPerGroup = 3;
     private const int DeterminismSample = 300;
     private const int HashLength = 16;
     private const string ScriptedModel = "scripted-identity";
@@ -63,31 +67,45 @@ public class SpanishIdentityTests
         if (string.Equals(Environment.GetEnvironmentVariable(RecordVariable), "1", StringComparison.Ordinal))
         {
             File.WriteAllText(SourcePath(BaselineName), Serialize(actual), new UTF8Encoding(false));
+            File.WriteAllText(SourcePath(SummaryName), SerializeSummary(actual), new UTF8Encoding(false));
             return;
         }
 
         var expected = ReadBaseline();
         var differences = new List<string>();
+        var changedStages = new Dictionary<string, int>(StringComparer.Ordinal);
+        var changedEntries = new List<Entry>();
         var checks = 0;
         foreach (var entry in actual)
         {
             if (!expected.TryGetValue(entry.Id, out var stages))
             {
                 differences.Add($"{entry.Id} [{entry.Source}]: no baseline line for this input");
+                changedEntries.Add(entry);
                 continue;
             }
 
+            var entryChanged = false;
             foreach (var (stage, hash) in entry.Stages)
             {
                 checks++;
                 if (!stages.TryGetValue(stage, out var want))
                 {
                     differences.Add($"{entry.Id} [{entry.Source}] stage '{stage}': no baseline hash (input: {Quote(entry.Text)})");
+                    changedStages[stage] = changedStages.GetValueOrDefault(stage) + 1;
+                    entryChanged = true;
                 }
                 else if (!string.Equals(want, hash, StringComparison.Ordinal))
                 {
                     differences.Add($"{entry.Id} [{entry.Source}] stage '{stage}': expected {want} but got {hash} (input: {Quote(entry.Text)})");
+                    changedStages[stage] = changedStages.GetValueOrDefault(stage) + 1;
+                    entryChanged = true;
                 }
+            }
+
+            if (entryChanged)
+            {
+                changedEntries.Add(entry);
             }
         }
 
@@ -97,9 +115,11 @@ public class SpanishIdentityTests
             differences.Add($"{id}: the baseline has a line for an input the corpus no longer holds");
         }
 
+        var grouped = differences.Count == 0 ? string.Empty : FormatGroupedDiff(changedStages, changedEntries);
         Assert.True(
             differences.Count == 0,
-            $"Spanish behaviour changed: {differences.Count} of {checks} stage checks differ (first {Math.Min(MaxReported, differences.Count)} shown).\n"
+            $"Spanish behaviour changed: {differences.Count} of {checks} stage checks differ across {changedEntries.Count} inputs (first {Math.Min(MaxReported, differences.Count)} shown).\n"
+            + grouped
             + string.Join("\n", differences.Take(MaxReported))
             + "\nA deliberate Spanish change re-records the baseline in its own commit (VOCATERRA_RECORD_IDENTITY=1); a refactor must not.");
     }
@@ -120,7 +140,8 @@ public class SpanishIdentityTests
         var grader = new TextGrader(Bundle);
         foreach (var row in corpus)
         {
-            entries.Add(new Entry(row.Id, row.Source, row.Text, StagesOf(row, grader)));
+            var (stages, summary) = StagesOf(row, grader);
+            entries.Add(new Entry(row.Id, row.Source, row.Text, stages, summary));
         }
 
         foreach (var pool in Bundle.Dialogue.Pools.OrderBy(static p => p.Key, StringComparer.Ordinal))
@@ -128,48 +149,83 @@ public class SpanishIdentityTests
             foreach (var template in pool.Value.Variants)
             {
                 var rendered = Stage(() => Bundle.TemplateEngine.Render(template, SampleSlotsFor(template)));
-                entries.Add(new Entry("dialogue:" + template.LineId, "dialogue", template.Text, [new("render", rendered.Hash)]));
+                entries.Add(new Entry("dialogue:" + template.LineId, "dialogue", template.Text, [new("render", rendered.Hash)], null));
             }
         }
 
         return entries;
     }
 
-    private static List<KeyValuePair<string, string>> StagesOf(CorpusRow row, TextGrader grader)
+    private static (List<KeyValuePair<string, string>> Stages, SummaryRow Summary) StagesOf(CorpusRow row, TextGrader grader)
     {
         var prompt = Bundle.Prompts[row.Prompt];
         var stages = new List<KeyValuePair<string, string>>();
 
-        var normalize = Stage(() => CanonicalJson.Serialize(SpanishTextNormalizer.Normalize(row.Text)));
+        NormalizedText? normalized = null;
+        var normalize = Stage(() =>
+        {
+            normalized = SpanishTextNormalizer.Normalize(row.Text, NormalizationOptions.Analysis);
+            return CanonicalJson.Serialize(normalized);
+        });
         stages.Add(new("normalize", normalize.Hash));
 
-        var analysis = Stage(() => CanonicalJson.Serialize(Analyze(row, prompt)));
+        AnalysisResult? analysisResult = null;
+        var analysis = Stage(() =>
+        {
+            analysisResult = Analyze(row, prompt, normalized ?? SpanishTextNormalizer.Normalize(row.Text, NormalizationOptions.Analysis));
+            return CanonicalJson.Serialize(analysisResult);
+        });
         stages.Add(new("analyze", analysis.Hash));
 
-        var match = Stage(() => CanonicalJson.Serialize(AnswerMatcher.Match(SpanishTextNormalizer.Normalize(row.Text), Bundle.AnswerSets[prompt.AnswerSetId], prompt.Difficulty, SpanishLanguagePack.Instance)));
+        var match = Stage(() => CanonicalJson.Serialize(AnswerMatcher.Match(
+            normalized ?? SpanishTextNormalizer.Normalize(row.Text, NormalizationOptions.Analysis),
+            Bundle.AnswerSets[prompt.AnswerSetId],
+            prompt.Difficulty,
+            SpanishLanguagePack.Instance,
+            NormalizationOptions.Analysis)));
         stages.Add(new("match", match.Hash));
 
-        var grade = Stage(() => CanonicalJson.Serialize(grader.Grade(row.Text, prompt)));
+        Verdict? verdict = null;
+        var grade = Stage(() =>
+        {
+            verdict = grader.Grade(row.Text, prompt);
+            return CanonicalJson.Serialize(verdict);
+        });
         stages.Add(new("grade", grade.Hash));
 
         var pipeline = Stage(() => CanonicalJson.Serialize(RunPipeline(row, prompt)));
         stages.Add(new("pipeline", pipeline.Hash));
 
-        var recast = Stage(() => CanonicalJson.Serialize(RecastBuilder.Build(SpanishTextNormalizer.Normalize(row.Text), Analyze(row, prompt), SpanishLexicon.Empty, SpanishLanguagePack.Instance)));
+        var recastText = string.Empty;
+        var recast = Stage(() =>
+        {
+            var norm = normalized ?? SpanishTextNormalizer.Normalize(row.Text, NormalizationOptions.Analysis);
+            var analyzed = analysisResult ?? Analyze(row, prompt, norm);
+            recastText = RecastBuilder.Build(norm, analyzed, Bundle.Lexicon, SpanishLanguagePack.Instance);
+            return CanonicalJson.Serialize(recastText);
+        });
         stages.Add(new("recast", recast.Hash));
 
         var g2p = Stage(() => CanonicalJson.Serialize(SpanishG2p.PhonemizeAll(row.Text)));
         stages.Add(new("g2p", g2p.Hash));
 
-        return stages;
+        var summary = new SummaryRow(
+            row.Id,
+            row.Source,
+            row.Text,
+            analysisResult?.Errors.Select(static e => e.Tag).ToArray() ?? [],
+            verdict?.Errors.Select(static e => e.Tag).ToArray() ?? [],
+            verdict?.Communicated ?? false,
+            recastText);
+        return (stages, summary);
     }
 
-    private static AnalysisResult Analyze(CorpusRow row, PromptSpec prompt)
+    private static AnalysisResult Analyze(CorpusRow row, PromptSpec prompt, NormalizedText normalized)
     {
         var grammars = row.Grammars is null
             ? PromptGrammarsOf(prompt)
             : row.Grammars.Select(static pattern => SlotGrammar.Parse(pattern)).ToList();
-        return new LinguisticAnalyzer(Bundle.Lexicon, Bundle.SpanishMorphology(), SpanishLanguagePack.Instance).Analyze(SpanishTextNormalizer.Normalize(row.Text), grammars);
+        return new LinguisticAnalyzer(Bundle.Lexicon, Bundle.SpanishMorphology(), SpanishLanguagePack.Instance, Bundle.AnalysisRules).Analyze(normalized, grammars);
     }
 
     private static PipelineResult RunPipeline(CorpusRow row, PromptSpec prompt)
@@ -343,6 +399,128 @@ public class SpanishIdentityTests
         return builder.ToString();
     }
 
+    // Companion human-readable summary of each corpus row's tags, verdict outcome and recast, used to group identity diffs on failure.
+    private static string SerializeSummary(IEnumerable<Entry> entries)
+    {
+        var builder = new StringBuilder();
+        foreach (var entry in entries)
+        {
+            if (entry.Summary is null)
+            {
+                continue;
+            }
+
+            builder.Append(CanonicalJson.Serialize(entry.Summary)).Append('\n');
+        }
+
+        return builder.ToString();
+    }
+
+    private static Dictionary<string, SummaryRow> ReadSummary()
+    {
+        var summary = new Dictionary<string, SummaryRow>(StringComparer.Ordinal);
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "identity", SummaryName);
+        if (!File.Exists(path))
+        {
+            return summary;
+        }
+
+        foreach (var line in File.ReadLines(path))
+        {
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                continue;
+            }
+
+            var row = JsonSerializer.Deserialize<SummaryRow>(line, SummaryJsonOptions);
+            if (row is not null)
+            {
+                summary[row.Id] = row;
+            }
+        }
+
+        return summary;
+    }
+
+    private static string FormatGroupedDiff(
+        IReadOnlyDictionary<string, int> changedStages,
+        IReadOnlyList<Entry> changedEntries)
+    {
+        var builder = new StringBuilder();
+        var orderedStages = StageOrder
+            .Concat(changedStages.Keys.Where(k => !StageOrder.Contains(k, StringComparer.Ordinal)).Order(StringComparer.Ordinal))
+            .Where(changedStages.ContainsKey)
+            .Select(stage => $"{stage}={changedStages[stage]}");
+        builder.Append("Changed by stage: ").Append(string.Join(", ", orderedStages)).Append('\n');
+
+        var previous = ReadSummary();
+        if (previous.Count == 0)
+        {
+            return builder.ToString();
+        }
+
+        var transitions = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (var entry in changedEntries)
+        {
+            if (entry.Summary is null)
+            {
+                continue;
+            }
+
+            string key;
+            if (!previous.TryGetValue(entry.Id, out var old))
+            {
+                key = $"<new> -> {FormatTags(entry.Summary.AnalysisTags)}";
+            }
+            else if (!old.AnalysisTags.SequenceEqual(entry.Summary.AnalysisTags, StringComparer.Ordinal))
+            {
+                key = $"analysis: {FormatTags(old.AnalysisTags)} -> {FormatTags(entry.Summary.AnalysisTags)}";
+            }
+            else if (!old.VerdictTags.SequenceEqual(entry.Summary.VerdictTags, StringComparer.Ordinal) || old.Communicated != entry.Summary.Communicated)
+            {
+                key = $"verdict: {FormatTags(old.VerdictTags)} (comm={old.Communicated}) -> {FormatTags(entry.Summary.VerdictTags)} (comm={entry.Summary.Communicated})";
+            }
+            else if (!string.Equals(old.Recast, entry.Summary.Recast, StringComparison.Ordinal))
+            {
+                key = "recast-only change";
+            }
+            else
+            {
+                key = "metadata/other stage change (tags, verdict & recast unchanged)";
+            }
+
+            if (!transitions.TryGetValue(key, out var samples))
+            {
+                samples = [];
+                transitions[key] = samples;
+            }
+
+            samples.Add($"{entry.Id}: {Quote(entry.Text)}");
+        }
+
+        if (transitions.Count > 0)
+        {
+            builder.Append("Grouped behavioural diff:\n");
+            foreach (var (transition, samples) in transitions
+                .OrderByDescending(static kv => kv.Value.Count)
+                .ThenBy(static kv => kv.Key, StringComparer.Ordinal)
+                .Take(MaxGroupedTransitions))
+            {
+                builder.Append("  [").Append(samples.Count).Append("] ").Append(transition)
+                    .Append("  e.g. ").Append(string.Join(" | ", samples.Take(MaxSamplesPerGroup))).Append('\n');
+            }
+        }
+
+        return builder.ToString();
+    }
+
+    private static string FormatTags(string[] tags) => tags.Length == 0 ? "<clean>" : string.Join("+", tags);
+
+    private static readonly JsonSerializerOptions SummaryJsonOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+    };
+
     private static string SourcePath(string fileName)
     {
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
@@ -361,5 +539,14 @@ public class SpanishIdentityTests
 
     private sealed record CorpusRow(string Id, string Source, string Text, string Prompt, string[]? Grammars);
 
-    private sealed record Entry(string Id, string Source, string Text, List<KeyValuePair<string, string>> Stages);
+    private sealed record SummaryRow(
+        string Id,
+        string Source,
+        string Text,
+        string[] AnalysisTags,
+        string[] VerdictTags,
+        bool Communicated,
+        string Recast);
+
+    private sealed record Entry(string Id, string Source, string Text, List<KeyValuePair<string, string>> Stages, SummaryRow? Summary);
 }

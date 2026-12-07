@@ -34,6 +34,14 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<int>? Questions { get; init; }
 
+    /// <summary>
+    /// The indexes of the tokens that follow a sentence-ending or opening inverted mark (<c>.</c>, <c>?</c>, <c>!</c>, <c>¿</c>, <c>¡</c>) between two words, ascending;
+    /// null when the source has none or the normalizer was not asked to capture them (additive, <c>NormalizationOptions.CaptureBreaks</c>, off by default). Commas, semicolons,
+    /// colons, dashes and ellipses are recorded only in <see cref="Breaks"/>. It is not part of <see cref="Text"/> or the tokens, and omitted from JSON while null.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<int>? SentenceBreaks { get; init; }
+
     /// <summary>Structural equality including token list contents.</summary>
     public bool Equals(NormalizedText? other)
     {
@@ -42,6 +50,7 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
             && string.Equals(FinalMark, other.FinalMark, StringComparison.Ordinal)
             && ValueEquality.ListEquals(Breaks ?? Array.Empty<int>(), other.Breaks ?? Array.Empty<int>())
             && ValueEquality.ListEquals(Questions ?? Array.Empty<int>(), other.Questions ?? Array.Empty<int>())
+            && ValueEquality.ListEquals(SentenceBreaks ?? Array.Empty<int>(), other.SentenceBreaks ?? Array.Empty<int>())
             && ValueEquality.ListEquals(Tokens, other.Tokens);
     }
 
@@ -57,6 +66,7 @@ public sealed record NormalizedText(string Text, IReadOnlyList<Token> Tokens)
 
         ValueEquality.AddList(ref hash, Breaks ?? Array.Empty<int>());
         ValueEquality.AddList(ref hash, Questions ?? Array.Empty<int>());
+        ValueEquality.AddList(ref hash, SentenceBreaks ?? Array.Empty<int>());
         ValueEquality.AddList(ref hash, Tokens);
         return hash.ToHashCode();
     }

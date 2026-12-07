@@ -772,6 +772,22 @@ public class PipelineTests
     }
 
     [Fact]
+    public void ExplicitCorrectionUsesTheActivePromptsAnswerSetWhenAnswerIdsCollide()
+    {
+        // Both "inn-meet" (canonical "cómo te llamas") and "lesson-name-it" (canonical "es madera") use answerId "name".
+        // An explicit correction with empty Expected at first-class.name_it (answer set lesson-name-it) must model "es madera", not "cómo te llamas".
+        var prompt = TestSupport.Bundle.Prompts["first-class.name_it"];
+        var counts = new Dictionary<string, int> { [ErrorTags.VocabUnknown] = 3 };
+        var result = TestSupport.Pipeline("es madera z", RecognitionMode.Constrained)
+            .Evaluate(TestSupport.Clip(), prompt, TestSupport.Context(agentId: "guide", repeats: counts));
+
+        Assert.Equal("name", result.Answer!.AnswerId);
+        var feedback = Assert.Single(result.Response.Lines, static line => line.LineId.StartsWith("feedback.explicit_correction", StringComparison.Ordinal));
+        Assert.Contains("es madera", feedback.Text, StringComparison.Ordinal);
+        Assert.DoesNotContain("cómo te llamas", feedback.Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void APromptWithAnUnknownAnswerSetIsRejected()
     {
         var prompt = Prompt(TestSupport.OpenPrompt) with { AnswerSetId = "no-such-set" };
