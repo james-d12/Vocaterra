@@ -35,7 +35,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = ElPuebloLessonTests.AtStep("(after the last step)", player); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
-        session.Day = day; // the lesson's own session is 4; a learner a session late (day 5) has El pueblo's plan due as the class's first review (b1-how), on time it is not due yet
+        session.Day = day; // the lesson's own session is 4; on time El pueblo's plan is due at session 4 as the class's first review (b1-how asks it), and a learner a session late (day 5) gets the same review
         session.Sitting = day;
         if (wood > 0)
         {
