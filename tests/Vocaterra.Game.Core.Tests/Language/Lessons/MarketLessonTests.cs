@@ -36,8 +36,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         var session = TomorrowLessonTests.AtStep("(after the last step)"); // no step has this id: Mañana en el pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("manana-en-el-pueblo"));
         session.EndTalk();
-        session.Day = 10;
-        session.Sitting = 10;
+        session.Day = 11;
+        session.Sitting = 11;
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
         return session;
@@ -97,21 +97,21 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("baker", 10, false, "manana-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 10", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("baker", 11, false, "manana-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 11", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("El mercado", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("El mercado", lesson.ShortTitle);
         Assert.Equal(["baker", "farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
-        Assert.Same(lesson, Book.Lessons[^2]); // the last of the village; W10's optional class follows it
-        Assert.Equal(10, SessionSkip.LastSession(Book));
+        Assert.Same(lesson, Book.Lessons[^3]); // the last of the village; W10's optional class and the old Ayer y mañana (until Z14) follow it
+        Assert.Equal(11, SessionSkip.LastSession(Book));
 
         // Nine phrases the learner says and two review steps (sessions 9 and 8 at the start, sessions 5 and 7 at the stall at the end).
         Assert.Equal(
             ["tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["hay-pan"]],
+            [["manana-comprare-pan", "fue-a-la-panaderia"], ["hay-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);
@@ -236,12 +236,12 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         var early = TomorrowLessonTests.AtStep("(after the last step)");
         early.EndTalk();
-        Assert.Equal(9, early.Day);
+        Assert.Equal(10, early.Day);
         Assert.Equal(LessonId, early.Lessons.OfferFor("baker")?.LessonId); // Mañana en el pueblo done and Luz met: the class is on offer, though the day is only 9 (L01)
 
         var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 10; // the day opens nothing: Luz is not met, and El mercado waits for session 9's lesson (after)
-        skipped.Sitting = 10;
+        skipped.Day = 11; // the day opens nothing: Luz is not met, and El mercado waits for session 9's lesson (after)
+        skipped.Sitting = 11;
         Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("baker")?.LessonId);
 
         var session = SessionTenAtBakery();
@@ -283,7 +283,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal(10, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(11, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
         // The plan said with no wood in the bag: Luz says so, and nothing changes hands; the sale, back with the wood, pays a coin a piece.
@@ -321,7 +321,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         // --skip-to-session 10: a new game where a learner who did sessions 1 to 9 stands, with no coins (V14, V17). The objective names the bakery and the beacon is on Luz.
         var session = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(session, 10);
+        SessionSkip.Apply(session, 11);
         Assert.True(session.Lessons.IsUnlocked(session.Lessons.Book.Find(LessonId)!)); // open at Luz, not forced on the objective or the beacon (L01)
         Assert.Equal(LessonStatus.NotStarted, session.Lessons.StatusOf(LessonId));
         Assert.NotEqual("baker", session.Pointer?.Point);
@@ -396,7 +396,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         // From --skip-to-session 10 (the earlier lessons counted as completed in their sessions), the market played through: every lesson is done.
         var session = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(session, 10);
+        SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
         _ = Through(session, "(after the last step)");
@@ -410,7 +410,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("puedo", CellState.Used, 1), At(BookPages.VerbTable(session, "poder")!, "pres", "1", "sg"));
         Assert.Equal("pago", At(BookPages.VerbTable(session, "pagar")!, "pres", "1", "sg").Text);
 
-        session.Lessons.CountAsCompleted("en-la-panaderia", 11); // W10: the optional bakery class, counted as done too, so that every lesson is
+        session.Lessons.CountAsCompleted("ayer-y-manana", 13); // Z13: the old lesson is the last of the book
+        session.Lessons.CountAsCompleted("en-la-panaderia", 12); // W10: the optional bakery class, counted as done too, so that every lesson is
         // Every lesson is done: the page says so first, and no lesson says next: to a lesson that does not exist.
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
         Assert.Equal("Every lesson of the village is done, all 15: the series ends here. Practise any of them again with its button below.", lines[0].Text);

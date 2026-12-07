@@ -5,17 +5,17 @@
   "npc": "villager",
   "level": "a2",
   "autoStart": false,
-  "after": "ayer-y-manana",
-  "session": 8,
+  "after": "ayer",
+  "session": 9,
   "verbs": [
     {
-      "lemma": "pescar",
+      "lemma": "comprar",
       "person": "3",
       "number": "sg",
       "tense": "pret"
     },
     {
-      "lemma": "comprar",
+      "lemma": "hacer",
       "person": "3",
       "number": "sg",
       "tense": "pret"
@@ -29,12 +29,6 @@
     {
       "lemma": "ir",
       "person": "1",
-      "number": "pl",
-      "tense": "pret"
-    },
-    {
-      "lemma": "ir",
-      "person": "3",
       "number": "pl",
       "tense": "pret"
     },
@@ -45,39 +39,57 @@
       "tense": "pret"
     },
     {
-      "lemma": "vender",
-      "person": "1",
+      "lemma": "pescar",
+      "person": "3",
       "number": "sg",
       "tense": "pret"
-    },
-    {
-      "lemma": "ir",
-      "person": "1",
-      "number": "sg",
-      "tense": "tener-que"
     }
   ],
   "steps": [
+    {
+      "id": "a0-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "lesson-wellbeing",
+      "line": "guide.lesson.villager.again.1",
+      "build": true
+    },
     {
       "id": "a0-review",
       "type": "review",
       "candidates": [
         {
-          "phrase": "ayer-fui-al-rio",
-          "line": "guide.lesson.villager.river.1"
+          "phrase": "necesito-pan",
+          "line": "guide.lesson.villager.need.1"
         },
         {
-          "phrase": "hola",
-          "line": "villager_hello.1"
+          "phrase": "tengo-madera",
+          "line": "guide.lesson.villager.ayer_have.1"
+        },
+        {
+          "phrase": "quiero-agua-por-favor",
+          "line": "guide.lesson.villager.ayer_thirst.1"
+        },
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "guide.lesson.villager.today.1"
+        },
+        {
+          "phrase": "tengo-que-comprar-pan",
+          "line": "guide.lesson.villager.must.1"
+        },
+        {
+          "phrase": "ayer-compre-pan",
+          "line": "guide.lesson.villager.ayer_bought.1"
+        },
+        {
+          "phrase": "ayer-fui-a-la-panaderia",
+          "line": "guide.lesson.villager.ayer_where.1"
         }
       ]
     },
     {
-      "id": "a0-intro",
-      "type": "explain"
-    },
-    {
-      "id": "a1-day",
+      "id": "a1-news",
       "type": "listen",
       "line": "guide.lesson.villager.day.1",
       "correct": 0
@@ -85,7 +97,7 @@
     {
       "id": "a1-luz",
       "type": "answer",
-      "phrase": "luz-hizo-pan",
+      "phrase": "hizo-pan",
       "prompt": "lesson-luz-made",
       "line": "guide.lesson.villager.luz.1",
       "person": "3sg",
@@ -94,35 +106,29 @@
     {
       "id": "a1-mar",
       "type": "answer",
-      "phrase": "mar-pesco-en-el-rio",
-      "prompt": "lesson-mar-fished",
+      "phrase": "fue-a-la-panaderia",
+      "prompt": "lesson-mar-went",
       "line": "guide.lesson.villager.mar.1",
+      "build": true,
       "person": "3sg",
       "tense": "pret"
     },
     {
-      "id": "a2-ate",
-      "type": "model",
-      "line": "guide.lesson.villager.ate.1"
-    },
-    {
-      "id": "a2-we",
-      "type": "model",
-      "line": "guide.lesson.villager.morning.1"
-    },
-    {
       "id": "a2-went",
       "type": "answer",
-      "phrase": "fuimos-al-rio",
+      "phrase": "fuimos-a-la-panaderia",
       "prompt": "lesson-we-went",
       "line": "guide.lesson.villager.where_went.1",
       "person": "1pl",
       "tense": "pret"
     },
     {
-      "id": "a2-smith",
-      "type": "model",
-      "line": "guide.lesson.villager.smith_waits.1"
+      "id": "a2-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "guide.lesson.villager.smith_waits.1",
+      "build": true
     },
     {
       "id": "a3-walk",
@@ -137,21 +143,20 @@
       "id": "a3-ate",
       "type": "answer",
       "npc": "smith",
-      "phrase": "ellos-comieron-pan",
+      "phrase": "comieron-pan",
       "prompt": "lesson-they-ate",
       "line": "guide.lesson.smith.ate.1",
       "person": "3pl",
       "tense": "pret"
     },
     {
-      "id": "a3-must",
+      "id": "a3-bye",
       "type": "answer",
       "npc": "smith",
-      "phrase": "tengo-que-ir",
-      "prompt": "lesson-must-go",
-      "line": "guide.lesson.smith.must.1",
-      "person": "1sg",
-      "tense": "pres"
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "guide.lesson.smith.bye.1",
+      "build": true
     },
     {
       "id": "a4-walk",
@@ -164,37 +169,23 @@
       }
     },
     {
-      "id": "a4-sold",
-      "type": "listen",
-      "npc": "fisher",
-      "line": "guide.lesson.fisher.sold.1",
-      "correct": 0
-    },
-    {
       "id": "a4-bought",
       "type": "answer",
       "npc": "fisher",
-      "phrase": "luz-compro-pescado",
-      "prompt": "lesson-luz-bought",
-      "line": "guide.lesson.fisher.bought.1",
+      "phrase": "domingo-compro-madera",
+      "prompt": "lesson-domingo-bought",
+      "line": "guide.lesson.fisher.domingo.1",
       "person": "3sg",
       "tense": "pret"
     },
     {
-      "id": "a5-review",
-      "type": "review",
+      "id": "a4-bye",
+      "type": "answer",
       "npc": "fisher",
-      "candidates": [
-        {
-          "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.fisher.tomorrow.1"
-        }
-      ]
-    },
-    {
-      "id": "a5-table",
-      "type": "explain",
-      "npc": "fisher"
+      "phrase": "adios",
+      "prompt": "lesson-bye",
+      "line": "fisher_bye.2",
+      "build": true
     },
     {
       "id": "a5-recap",

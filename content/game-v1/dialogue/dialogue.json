@@ -854,6 +854,12 @@
         { "lineId": "guide.lesson.villager.ayer_how.1", "text": "¡Hola! ¿Qué tal?" }
       ]
     },
+    "guide.lesson.villager.again": {
+      "poolId": "guide.lesson.villager.again",
+      "variants": [
+        { "lineId": "guide.lesson.villager.again.1", "text": "¡Hola otra vez! ¿Qué tal?" }
+      ]
+    },
     "guide.lesson.villager.ayer_model": {
       "poolId": "guide.lesson.villager.ayer_model",
       "variants": [
@@ -1780,67 +1786,49 @@
     "guide.lesson.villager.day": {
       "poolId": "guide.lesson.villager.day",
       "variants": [
-        { "lineId": "guide.lesson.villager.day.1", "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río." }
+        { "lineId": "guide.lesson.villager.day.1", "text": "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río." }
       ]
     },
     "guide.lesson.villager.luz": {
       "poolId": "guide.lesson.villager.luz",
       "variants": [
-        { "lineId": "guide.lesson.villager.luz.1", "text": "¿Qué hizo Luz ayer?" }
+        { "lineId": "guide.lesson.villager.luz.1", "text": "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?" }
       ]
     },
     "guide.lesson.villager.mar": {
       "poolId": "guide.lesson.villager.mar",
       "variants": [
-        { "lineId": "guide.lesson.villager.mar.1", "text": "¿Y qué hizo Mar?" }
-      ]
-    },
-    "guide.lesson.villager.ate": {
-      "poolId": "guide.lesson.villager.ate",
-      "variants": [
-        { "lineId": "guide.lesson.villager.ate.1", "text": "Por la tarde, Luz y Mar comieron pan en la plaza." }
-      ]
-    },
-    "guide.lesson.villager.morning": {
-      "poolId": "guide.lesson.villager.morning",
-      "variants": [
-        { "lineId": "guide.lesson.villager.morning.1", "text": "Por la mañana, Luz y yo fuimos a la tienda." }
+        { "lineId": "guide.lesson.villager.mar.1", "text": "¿Y Mar? ¿Adónde fue primero?" }
       ]
     },
     "guide.lesson.villager.where_went": {
       "poolId": "guide.lesson.villager.where_went",
       "variants": [
-        { "lineId": "guide.lesson.villager.where_went.1", "text": "¿Y Mar y tú? ¿Adónde fueron ayer?" }
+        { "lineId": "guide.lesson.villager.where_went.1", "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?" }
       ]
     },
     "guide.lesson.villager.smith_waits": {
       "poolId": "guide.lesson.villager.smith_waits",
       "variants": [
-        { "lineId": "guide.lesson.villager.smith_waits.1", "text": "Domingo te busca. Está en la herrería." }
+        { "lineId": "guide.lesson.villager.smith_waits.1", "text": "Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!" }
       ]
     },
     "guide.lesson.smith.ate": {
       "poolId": "guide.lesson.smith.ate",
       "variants": [
-        { "lineId": "guide.lesson.smith.ate.1", "text": "¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?" }
+        { "lineId": "guide.lesson.smith.ate.1", "text": "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?" }
       ]
     },
-    "guide.lesson.smith.must": {
-      "poolId": "guide.lesson.smith.must",
+    "guide.lesson.smith.bye": {
+      "poolId": "guide.lesson.smith.bye",
       "variants": [
-        { "lineId": "guide.lesson.smith.must.1", "text": "Mar fue al río y te busca. ¿Adónde tienes que ir?" }
+        { "lineId": "guide.lesson.smith.bye.1", "text": "¡Gracias! Mar está en el río. ¡Hasta luego!" }
       ]
     },
-    "guide.lesson.fisher.sold": {
-      "poolId": "guide.lesson.fisher.sold",
+    "guide.lesson.fisher.domingo": {
+      "poolId": "guide.lesson.fisher.domingo",
       "variants": [
-        { "lineId": "guide.lesson.fisher.sold.1", "text": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más." }
-      ]
-    },
-    "guide.lesson.fisher.bought": {
-      "poolId": "guide.lesson.fisher.bought",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.bought.1", "text": "¿Qué compró Luz ayer?" }
+        { "lineId": "guide.lesson.fisher.domingo.1", "text": "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?" }
       ]
     },
     "guide.lesson.fisher.tomorrow": {
@@ -1864,25 +1852,25 @@
     "guide.lesson.smith.wood": {
       "poolId": "guide.lesson.smith.wood",
       "variants": [
-        { "lineId": "guide.lesson.smith.wood.1", "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?" }
+        { "lineId": "guide.lesson.smith.wood.1", "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?" }
       ]
     },
     "guide.lesson.smith.go": {
       "poolId": "guide.lesson.smith.go",
       "variants": [
-        { "lineId": "guide.lesson.smith.go.1", "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?" }
+        { "lineId": "guide.lesson.smith.go.1", "text": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?" }
       ]
     },
     "guide.lesson.fisher.day": {
       "poolId": "guide.lesson.fisher.day",
       "variants": [
-        { "lineId": "guide.lesson.fisher.day.1", "text": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río." }
+        { "lineId": "guide.lesson.fisher.day.1", "text": "¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí." }
       ]
     },
-    "guide.lesson.fisher.luz_will": {
-      "poolId": "guide.lesson.fisher.luz_will",
+    "guide.lesson.fisher.make": {
+      "poolId": "guide.lesson.fisher.make",
       "variants": [
-        { "lineId": "guide.lesson.fisher.luz_will.1", "text": "¿Qué hará Luz mañana?" }
+        { "lineId": "guide.lesson.fisher.make.1", "text": "¿Y tú? ¿Qué harás mañana?" }
       ]
     },
     "baker_buy": {

@@ -5,8 +5,8 @@
   "npc": "villager",
   "level": "a1",
   "autoStart": false,
-  "after": "ayer",
-  "session": 8,
+  "after": "en-la-panaderia",
+  "session": 13,
   "verbs": [
     {
       "lemma": "ir",

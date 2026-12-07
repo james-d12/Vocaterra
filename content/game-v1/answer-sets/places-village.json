@@ -146,9 +146,9 @@
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {
-      "answerId": "luz-hara-pan",
-      "canonical": "luz hará pan",
-      "aliases": ["mañana Luz hará pan", "hará pan", "ella hará pan", "luz hará pan mañana"],
+      "answerId": "hare-pan",
+      "canonical": "haré pan",
+      "aliases": ["yo haré pan", "mañana haré pan", "haré pan mañana", "voy a hacer pan"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

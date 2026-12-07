@@ -29,7 +29,7 @@ public sealed class LessonPhrasesInFreeTalkTests
     {
         var session = TestGame.NewSessionWithShippedLessons();
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
-        SessionSkip.Apply(session, 10);
+        SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
         for (var i = 0; session.Lessons.Engaged && i < 50; i++)
@@ -56,11 +56,11 @@ public sealed class LessonPhrasesInFreeTalkTests
     [InlineData("smith", "Mañana compraré pan.", "manana-comprare-pan")] // Luz's lesson, said to Domingo
     [InlineData("smith", "Domingo, mañana compraré pan.", "manana-comprare-pan")] // his name as a vocative, read as he reads it
     [InlineData("smith", "hola, compraré pan mañana", "manana-comprare-pan")] // a greeting first, and one of the row's variants
-    [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")] // his own lesson's, which his focus does not name
+    [InlineData("fisher", "Haré pan.", "hare-pan")] // his own lesson's, which his focus does not name
     [InlineData("farmer", "Me gusta la manzana.", "me-gusta-la-manzana")]
     public void APhraseOfALessonDoneIsCreditedAtAnyNpc(string npc, string line, string phrase)
     {
-        var session = TalkingTo(npc, 10); // sessions 1 to 9 done
+        var session = TalkingTo(npc, 11); // sessions 1 to 9 done
 
         var use = Assert.Single(Uses(session, line));
 
@@ -68,13 +68,13 @@ public sealed class LessonPhrasesInFreeTalkTests
     }
 
     [Theory]
-    [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")]
-    [InlineData("fisher", "Mar, luz hará pan.", "luz-hara-pan")]
+    [InlineData("fisher", "Haré pan.", "hare-pan")]
+    [InlineData("fisher", "Mar, haré pan.", "hare-pan")]
     [InlineData("farmer", "hola, me gusta la manzana", "me-gusta-la-manzana")]
     public void TheLearnerModelIsToldTheSamePhrase(string npc, string line, string phrase)
     {
         // NpcService tells the core's learner model the phrase of a line said without a mistake (its answer set has these rows); the session credits it (above).
-        var session = TalkingTo(npc, 10);
+        var session = TalkingTo(npc, 11);
 
         Assert.Equal([phrase], Uses(session, line).Select(static u => u.PhraseId));
         Assert.Contains("phrase." + phrase, LastSkills(session));

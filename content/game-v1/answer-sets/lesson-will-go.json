@@ -4,7 +4,7 @@
     {
       "answerId": "river",
       "canonical": "iré al río",
-      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "iré al río mañana", "la semana que viene iré al río", "pasado mañana iré al río", "el próximo día iré al río", "voy a ir al río"],
+      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "iré al río mañana", "la semana que viene iré al río", "pasado mañana iré al río", "el próximo día iré al río", "voy a ir al río", "iré a la panadería", "yo iré a la panadería", "sí, iré a la panadería", "mañana iré a la panadería", "iré a la panadería mañana", "la semana que viene iré a la panadería", "pasado mañana iré a la panadería", "voy a ir a la panadería"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {

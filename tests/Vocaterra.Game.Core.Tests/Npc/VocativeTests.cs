@@ -182,12 +182,12 @@ public sealed class VocativeTests
 
         Assert.Equal(("state_action", true), (turn.Intent, turn.Communicated));
         Assert.Empty(turn.Errors);
-        Assert.Equal("a3-must", session.Lessons.Current!.Id);
+        Assert.Equal("a3-bye", session.Lessons.Current!.Id);
 
         var mar = YesterdayLessonTests.AtStep("a1-mar");
-        var told = mar.Say("Mar pescó en el río"); // said to the villager: Mar is the subject
+        var told = mar.Say("Mar fue al río"); // said to the villager: Mar is the subject
         Assert.Contains(told.Words!, static w => w.Text == "mar");
-        Assert.Equal("a2-ate", mar.Lessons.Current!.Id);
+        Assert.Equal("a2-went", mar.Lessons.Current!.Id);
     }
 
     // T02b: the binders before a trailing name are the file's (vocativeBinders): von is a binder of the German list and not of the Spanish one.
