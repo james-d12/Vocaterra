@@ -2150,6 +2150,15 @@
     { "path": "speech/villager/villager_wont_sell.1.slow.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null, "model": "kokoro-multi-lang-v1_0", "voice": "em_santa", "speaker": "53", "source": "villager_wont_sell.1 (speed 0.8)" },
     { "path": "speech/villager/villager_wont_sell.1.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null, "model": "kokoro-multi-lang-v1_0", "voice": "em_santa", "speaker": "53", "source": "villager_wont_sell.1 (speed 1.0)" },
     { "path": "speech/villager/villager_yes.1.slow.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null, "model": "kokoro-multi-lang-v1_0", "voice": "em_santa", "speaker": "53", "source": "villager_yes.1 (speed 0.8)" },
-    { "path": "speech/villager/villager_yes.1.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null, "model": "kokoro-multi-lang-v1_0", "voice": "em_santa", "speaker": "53", "source": "villager_yes.1 (speed 1.0)" }
+    { "path": "speech/villager/villager_yes.1.wav", "generatedBy": "model-output", "approvedBy": null, "approvedOn": null, "model": "kokoro-multi-lang-v1_0", "voice": "em_santa", "speaker": "53", "source": "villager_yes.1 (speed 1.0)" },
+    { "path": "answer-sets/shared/again-slower.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/again-slower-where-bakery-where-smithy-where-well-where-shop-where-river.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/bye-wellbeing.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/dont-know-again-slower.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/help-dont-know.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/help-dont-know-again-slower.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/name-job.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/thanks-bye.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "answer-sets/shared/wellbeing-name-job-again-slower.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null }
   ]
 }

@@ -51,6 +51,7 @@ usage() {
   echo "       scripts/content.sh refresh" >&2
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
   echo "       scripts/content.sh migrate agents [--check]" >&2
+  echo "       scripts/content.sh migrate defaults [--check]" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
@@ -58,7 +59,7 @@ usage() {
 if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
 fi
-# `migrate <kind>` (CL07): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
+# `migrate <kind>` (CL07, CL08): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
 if [ "$1" = "migrate" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "$@"
 fi

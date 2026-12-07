@@ -35,6 +35,9 @@ public static class AuthoringCli
                                               English text. With no id, lists the lessons.
           migrate agents [--check]            writes every agent file in the shorthand, with the modules of behaviours/ (CL07; run it again after a merge).
                                               --check writes nothing and exits 1 when a file would change. The manifest is stale after a write: rehash.
+          migrate defaults [--check]          the one command that writes content (CL08): drops the values the defaults give anyway from the
+                                              dialogue, answer sets and prompts, and shares the answer runs that repeat. --check writes nothing
+                                              and exits 1 if a file would change. scripts/content.sh migrate defaults runs it.
 
         options for every command:
           --content <folder>                  the bundle's folder (default: the game's search, or VOCATERRA_CONTENT_DIR)
@@ -81,7 +84,7 @@ public static class AuthoringCli
                 "graph" => Commands.Graph(options, output, error),
                 "talk" => await Commands.TalkAsync(options, input, output, error, cancel),
                 "lesson" => Commands.Lesson(options, output, error),
-                "migrate" => Commands.MigrateAgents(options, output, error),
+                "migrate" => MigrateCommands.Run(options, output, error),
                 _ => Fail(error, $"unknown command '{options.Command}'"),
             };
         }

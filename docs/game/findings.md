@@ -340,3 +340,20 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   9 skipped; timing 23 and 1 flaky; fuzz 149/149; licence scans passed. All assemblies 976 s (1,191 s at the last gate).
 - **FLAKY: `ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` (2026-12-07).** Failed in CLm3's timing step and passed
   alone; another session's build ran beside the gate.
+- **CL08, the defaults migration (2026-12-07).** `content migrate defaults [--check]` (authoring CLI, `scripts/content.sh migrate defaults`)
+  rewrites `dialogue/`, `answer-sets/` and `prompts/` to CL03's defaults and writes the shared answer lists it needs. Measured on
+  `content/game-v1` (before, then after): dialogue 2,993 to 2,513 lines; answer sets 80 files and 3,340 lines to 80 files, 9 shared lists
+  (`answer-sets/shared/`, 96 includes) and 1,914 lines; prompts 982 to 699 lines and 98 prompts (50 of them lost `ask_help, dont_know`,
+  the rest keep their lists as written). Left out: 482 `poolId`, 579 `lineId`, 411 answer dialect lists. The file's defaults are
+  `mode` Constrained, `difficulty` Beginner, `allowedIntentIds` `ask_help, dont_know`, `slotGrammarIds` []. A run needs five sets to repeat it
+  before it becomes a shared list (a list costs a file). The proof (`DefaultsMigrationTests`): the committed bundle written back in the long form,
+  migrated, gives the same catalogs, the same bytes for dialogue, answer sets and prompts, and a second run plans nothing. The content hash changed
+  once. Four tests read or edited the raw files and needed the loader or the object shape of `prompts.json`; the core tests that edited the prompt
+  array now go through `CatalogLoaderTests.PromptArray`. The bundle has 98 prompts, not the 86 the CL03 finding counted.
+  Outside its brief: it edited the core's tests (`tests/Vocaterra.Nlp.Tests`: the `PromptArray` helper, `TestSupport.AddPrompt` writing
+  `"defaults": false`, one assertion in `CatalogLoaderTests` narrowed to the included list's own answer); test-only and mechanical, so
+  accepted by the orchestrator rather than split into a core milestone. Found in the spot-check: the authoring `IdIndex` read ids from raw
+  JSON, so `refs farmer_sun.1` said "defined: nowhere" once the `lineId` was implied; fixed on the branch (implied line, pool, shared-answer
+  and prompt-default ids; `IdIndexImpliedTests`, which also checks that every loaded line and prompt id has a definition). Hash
+  `a9260f57…`. Gated (merge `ffd28d69`): 17,151 passed, 9 skipped; timing 24; no flaky. The gate's 21 percent test-time warning (976 s to
+  1,178 s) is in world and voxel classes CL08 did not touch, with M125 and another session building beside it: load.

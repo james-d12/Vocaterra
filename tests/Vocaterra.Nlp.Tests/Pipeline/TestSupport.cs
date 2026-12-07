@@ -169,7 +169,10 @@ internal static class TestSupport
         return copy;
     }
 
-    /// <summary>Appends a prompt to the copy's <c>prompts/prompts.json</c> in the file's own format.</summary>
+    /// <summary>
+    /// Appends a prompt to the copy's <c>prompts/prompts.json</c> in the file's own format. The file is an array, or (since CL08) an object with a
+    /// <c>defaults</c> object and the <c>prompts</c>; the appended prompt writes <c>"defaults": false</c> there, so it loads exactly as written.
+    /// </summary>
     public static void AddPrompt(TempBundle copy, PromptSpec prompt)
     {
         var options = new System.Text.Json.JsonSerializerOptions
@@ -177,7 +180,19 @@ internal static class TestSupport
             PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
             Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() },
         };
-        copy.EditJson("prompts/prompts.json", root => root.AsArray().Add(System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(prompt, options))));
+        copy.EditJson("prompts/prompts.json", root =>
+        {
+            var node = System.Text.Json.Nodes.JsonNode.Parse(System.Text.Json.JsonSerializer.Serialize(prompt, options))!;
+            if (root is System.Text.Json.Nodes.JsonObject file)
+            {
+                node["defaults"] = false;
+                file["prompts"]!.AsArray().Add(node);
+            }
+            else
+            {
+                root.AsArray().Add(node);
+            }
+        });
     }
 
     private static ContentBundle BuildNameBundle()

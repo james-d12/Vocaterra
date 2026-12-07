@@ -12,12 +12,14 @@ internal sealed class LintFixture : IDisposable
 
     private readonly TempBundle _bundle = new(full: true);
     private readonly JsonObject _intents;
+    private readonly JsonNode _promptsFile; // the file as a whole: an array, or (CL08) the object with its defaults
     private readonly JsonArray _prompts;
 
     public LintFixture()
     {
         _intents = JsonNode.Parse(_bundle.Read("intents/intents.json"))!.AsObject();
-        _prompts = JsonNode.Parse(_bundle.Read("prompts/prompts.json"))!.AsArray();
+        _promptsFile = JsonNode.Parse(_bundle.Read("prompts/prompts.json"))!;
+        _prompts = CatalogLoaderTests.PromptArray(_promptsFile);
     }
 
     public string Directory => _bundle.Directory;
@@ -76,7 +78,7 @@ internal sealed class LintFixture : IDisposable
     public ContentBundle Load()
     {
         _bundle.Write("intents/intents.json", _intents.ToJsonString());
-        _bundle.Write("prompts/prompts.json", _prompts.ToJsonString());
+        _bundle.Write("prompts/prompts.json", _promptsFile.ToJsonString());
         return SpanishContent.Load(_bundle.Directory, new ContentLoadOptions { VerifyHashes = false, LexiconCache = Cache });
     }
 

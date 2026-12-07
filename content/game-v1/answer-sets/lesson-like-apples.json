@@ -1,23 +1,12 @@
 {
   "answerSetId": "lesson-like-apples",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "like",
       "canonical": "sí me gustan las manzanas",
-      "aliases": ["me gustan las manzanas", "sí me gustan", "me gustan mucho las manzanas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["me gustan las manzanas", "sí me gustan", "me gustan mucho las manzanas"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }

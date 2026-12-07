@@ -333,7 +333,7 @@ public class ContentLoaderTests
         switch (name)
         {
             case "prompt-unknown-slot-grammar":
-                bundle.EditJson("prompts/prompts.json", root => root[0]!["slotGrammarIds"] = new JsonArray("no such grammar"));
+                bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["slotGrammarIds"] = new JsonArray("no such grammar"));
                 break;
             case "intent-renamed":
                 bundle.EditJson("intents/intents.json", root => Intent(root, "greet")["intentId"] = "hello");
@@ -410,7 +410,7 @@ public class ContentLoaderTests
 
     private static JsonNode PromptNamed(JsonNode root, string id)
     {
-        return root.AsArray().Single(node => node!["promptId"]!.GetValue<string>() == id)!;
+        return CatalogLoaderTests.PromptArray(root).Single(node => node!["promptId"]!.GetValue<string>() == id)!;
     }
 
     private static void RenamePool(JsonNode root, string from, string to)
@@ -467,7 +467,7 @@ public class ContentLoaderTests
     public void ADuplicatePromptIdIsReported()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root[0]!["promptId"] = root[1]!["promptId"]!.GetValue<string>());
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["promptId"] = CatalogLoaderTests.PromptArray(root)[1]!["promptId"]!.GetValue<string>());
         bundle.Rehash();
 
         Assert.Contains(LoadFails(bundle.Directory).Problems, p => p.Contains("Duplicate promptId 'guide-open'", StringComparison.Ordinal));
@@ -477,7 +477,7 @@ public class ContentLoaderTests
     public void AnUnknownEnumNameIsReported()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root[0]!["mode"] = "Sideways");
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["mode"] = "Sideways");
         bundle.Rehash();
 
         Assert.Contains(LoadFails(bundle.Directory).Problems, p => p.StartsWith("prompts/prompts.json: ", StringComparison.Ordinal));
