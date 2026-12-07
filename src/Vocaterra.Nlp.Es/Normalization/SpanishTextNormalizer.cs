@@ -70,7 +70,7 @@ public static class SpanishTextNormalizer
             }
 
             var original = used == 1 ? words[index].Original : JoinOriginals(words, index, used);
-            result.Add(new TokenizedWord(value.ToString(CultureInfo.InvariantCulture), original, words[index].AfterMark, words[index + used - 1].EndsQuestion));
+            result.Add(new TokenizedWord(value.ToString(CultureInfo.InvariantCulture), original, words[index].AfterMark, words[index + used - 1].EndsQuestion, words[index].AfterSentenceMark));
             index += used;
         }
 
@@ -101,11 +101,11 @@ public static class SpanishTextNormalizer
             switch (word.Text)
             {
                 case "al":
-                    result.Add(new TokenizedWord("a", word.Original, word.AfterMark));
+                    result.Add(new TokenizedWord("a", word.Original, word.AfterMark, AfterSentenceMark: word.AfterSentenceMark));
                     result.Add(new TokenizedWord("el", word.Original, EndsQuestion: word.EndsQuestion));
                     break;
                 case "del":
-                    result.Add(new TokenizedWord("de", word.Original, word.AfterMark));
+                    result.Add(new TokenizedWord("de", word.Original, word.AfterMark, AfterSentenceMark: word.AfterSentenceMark));
                     result.Add(new TokenizedWord("el", word.Original, EndsQuestion: word.EndsQuestion));
                     break;
                 default:

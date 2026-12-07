@@ -1,5 +1,6 @@
 using System.Runtime.ExceptionServices;
 using Vocaterra.Nlp.Asr;
+using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Audio;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
@@ -33,7 +34,9 @@ namespace Vocaterra.Nlp.Pipeline;
 /// </remarks>
 public sealed partial class UtterancePipeline
 {
-    private static readonly NormalizationOptions Normalization = new(ConvertIndefiniteArticles: false, CaptureBreaks: true);
+    private static readonly NormalizationOptions Normalization = NormalizationOptions.Analysis;
+
+    private const double WordFloorEpsilon = 1e-9;
 
     // What the intent stage reports for a prompt that does not ask for an intent.
     private static readonly IntentResolution NoIntent = new(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0);
@@ -176,13 +179,14 @@ public sealed partial class UtterancePipeline
     }
 
     // The second pass runs only when the host turned it on, the prompt is constrained and the first recognition really was constrained (a recorded free
-    // recognition replays as it was chosen), and the first reading either was not taken (M80) or was taken but looks forced (M84).
+    // recognition replays as it was chosen), and the first reading either was not taken (M80) or was taken at a prompt with intents and looks forced (M84: an
+    // answer-only prompt has no intents, so a second pass after a taken reading could never differ in intent).
     private bool ShouldTryOpenPass(PcmClip clip, PromptSpec prompt, UtteranceAnalysis first, bool firstTaken)
     {
         return _options.OpenRecognitionFallback
             && prompt.Mode == RecognitionMode.Constrained
             && first.Asr.Mode == RecognitionMode.Constrained
-            && (!firstTaken || ForcedReading.LooksForced(clip, first, _options));
+            && (!firstTaken || (!IsAnswerOnly(prompt) && ForcedReading.LooksForced(clip, first, _options)));
     }
 
     // The free pass's floor: the weakest word of the recognition must reach it. No words means no weakest word, which fails any floor above 0.
@@ -194,7 +198,13 @@ public sealed partial class UtterancePipeline
             return true;
         }
 
-        return open.Words.Count > 0 && open.Words.Min(static word => word.Confidence) >= floor;
+        if (open.Words.Count == 0)
+        {
+            return false;
+        }
+
+        var weakest = open.Words.Min(static word => word.Confidence);
+        return !double.IsNaN(weakest) && new Margin(floor, WordFloorEpsilon).Evaluate(weakest) != MarginDecision.Reject;
     }
 
     // The meaning a taken reading gives the line: the intent it was understood as, or the off-prompt intent M72 read from it.
@@ -250,7 +260,7 @@ public sealed partial class UtterancePipeline
         // The context carries the counts before this utterance; the counts after it are what the feedback policy and the repair ladder read.
         var counts = RepeatCounts.Next(context.RepeatCountsByTag, verdict);
         var decision = Decide(verdict, prompt, context, counts);
-        var response = Respond(verdict, prompt, decision, analysis.Normalized, analysis.Analysis, analysis.Match, context);
+        var response = Respond(verdict, prompt, decision, analysis.Normalized, analysis.Analysis, analysis.Match, analysis.AnswerSet, analysis.Notes, context);
         var effects = EffectResolver.Resolve(verdict, content.Effects);
         var repair = RepairFor(verdict, prompt, analysis.AnswerSet, counts, context);
         var replay = new ReplayRecord(analysis.ClipHash, prompt.PromptId, context.HostStateHash, _services.Versions, verdict);
@@ -346,39 +356,7 @@ public sealed partial class UtterancePipeline
     // The prompt's own grammars come first (they win ties), followed by every other grammar of the allowed intents.
     private List<SlotGrammar> GrammarsFor(PromptSpec prompt)
     {
-        var catalog = _services.Content.Intents;
-        var grammars = new List<SlotGrammar>();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        if (prompt.SlotGrammarIds.Count > 0)
-        {
-            var wanted = new HashSet<string>(prompt.SlotGrammarIds, StringComparer.Ordinal);
-            foreach (var grammar in catalog.Grammars)
-            {
-                if (wanted.Contains(grammar.Id) && seen.Add(grammar.Id))
-                {
-                    grammars.Add(grammar);
-                }
-            }
-        }
-
-        var allowed = new HashSet<string>(prompt.AllowedIntentIds, StringComparer.Ordinal);
-        foreach (var intent in catalog.Intents)
-        {
-            if (!allowed.Contains(intent.Id.Value))
-            {
-                continue;
-            }
-
-            foreach (var grammar in intent.Grammars)
-            {
-                if (seen.Add(grammar.Id))
-                {
-                    grammars.Add(grammar);
-                }
-            }
-        }
-
-        return grammars;
+        return PromptGrammars.For(_services.Content.Intents, prompt);
     }
 
     private (AsrResult Asr, PhonePosteriors? Posteriors) Recognize(PcmClip clip, RecognitionRequest request)

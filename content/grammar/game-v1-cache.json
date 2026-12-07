@@ -709,12 +709,6 @@
       "matches": []
     },
     {
-      "key": "0d3289a1605b8d89dec0c72b8103ee41fb6fcb434cd7fcd15da169e8b8570a49",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?",
-      "matches": []
-    },
-    {
       "key": "0d3f6245d240595dea45d896c18690203f56dabdb4c8bcad85b8b9436a923c18",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pon la harina en el bol.",
@@ -1776,12 +1770,6 @@
       "key": "1e651633a380c260af5e23b0f9ccad1c2945331c0de6cba130847b0d4f85f84d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Encantada",
-      "matches": []
-    },
-    {
-      "key": "1ec55cf790ac9cf93776f9cf217dc4510dceb40bacb5af54cf6a02719d2a98fa",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Compré tres manzanas rojas",
       "matches": []
     },
     {
@@ -3112,12 +3100,6 @@
       "matches": []
     },
     {
-      "key": "38209d4c7d3c051e7ad458488bbafbfe026f2b85d7d7ef9542d0081bb86774a2",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Te pago una moneda por cada bloque de madera.",
-      "matches": []
-    },
-    {
       "key": "3824cfefee5211baa4cd874e14ba3af018be8abbd07aa2119f8d08bd5d2a0249",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer comí fruta",
@@ -4111,12 +4093,6 @@
       "key": "475b7bbcc37cacbbb7697ff6ef89ee83c97660f0d9a73dac9a4cb3869708a888",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es una fruta.",
-      "matches": []
-    },
-    {
-      "key": "4790aed56f8a92408606351195d74a319441d0097f814d288772ab6e58ab29a5",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! ¿Qué compraste en el mercado?",
       "matches": []
     },
     {
@@ -5494,12 +5470,6 @@
       "matches": []
     },
     {
-      "key": "5e0a864c864764afd721fe9f2a77a369dc2fdf67ff8204b28209b706ce076de4",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "El pan es más barato que la manzana",
-      "matches": []
-    },
-    {
       "key": "5e22e5e12c9e4eaf6dd7b7a20de31ac3044c315dc175acc2e5b049e254fdb8f5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está bien. La habitación es gratis. Tu cama está allí.",
@@ -6803,12 +6773,6 @@
       "matches": []
     },
     {
-      "key": "72cc62495836a0d29e746092392180a80698055aa88807eb58b18f2996897eaf",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! Hoy hay mercado. Tengo quince manzanas.",
-      "matches": []
-    },
-    {
       "key": "72d2b8bb6bb0d00da30f972148560d8c030a17493e22429d2c68e42550c7e2a0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo fruta para usted",
@@ -6996,12 +6960,6 @@
       "key": "75fd47ccdbb208faec7f71f7d548fc68c7cfb62e3495f47f7acbe010454c54bd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una pulsera por favor",
-      "matches": []
-    },
-    {
-      "key": "76074b8bc49528730c7ebc9c438461b5505a03fcdab2cb19a87c46d068d0cb74",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¿Y qué venderás mañana?",
       "matches": []
     },
     {
@@ -7463,12 +7421,6 @@
       "matches": []
     },
     {
-      "key": "7c73c352608af5f902ff8ec1efe64bf5dd90ed60061a6e4f2a30b5d5be5c8b6d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Voy a vender fruta",
-      "matches": []
-    },
-    {
       "key": "7c99a22b980e812c81e232201f5006cb03fff27cafd2fd11e4dd72742d762598",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Está lejos?",
@@ -7554,12 +7506,6 @@
       "key": "7e1b2ee34c30f7287d6e45ad10ac73f63fe523f4873c3f9c041682424d7e9b28",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde hay arena",
-      "matches": []
-    },
-    {
-      "key": "7e35429cfc3f5a43f8e419cc5cabd7655353e140e1212fc2d310be873f9b321d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Vendí fruta",
       "matches": []
     },
     {
@@ -10034,12 +9980,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "a814c985f95a77873a643a406c11f66f0890a1f8dc524129fbbef9346e14ad4a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mañana vendo fruta",
-      "matches": []
     },
     {
       "key": "a82146bcf1ea3899cef0ab7147584abdf06fbb3e94781ed557ab89d8a6717cc6",
@@ -13415,12 +13355,6 @@
       "key": "e2c16f644abc111835bdc53a0357dade8b85e054b50ca8e5dca21b0788027621",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una mochila por favor",
-      "matches": []
-    },
-    {
-      "key": "e2c254e3f91e6f4fb5b4eb715e6bee794ca46628526a6a2162b88114a4386f90",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Compro tres manzanas",
       "matches": []
     },
     {

@@ -105,6 +105,7 @@ internal static class ReadingResolver
     /// For each token, the readings among its own that are a learner's slip besides the lexicon's (M58: <c>costar</c> for <c>costa</c>), or none; null when no token has
     /// any. Only the rule after a noun phrase that opens the utterance reads them; the caller's cost weighs them in the fallback.
     /// </param>
+    /// <param name="trace">Optional trace collector for rule firings and charitable-search evaluation count, or null for zero overhead.</param>
     public static IReadOnlyList<AnalyzedToken> Resolve(
         IReadOnlyList<AnalyzedToken> tokens,
         IReadOnlyList<IReadOnlyList<LexicalFeatures>> accentVariants,
@@ -112,14 +113,15 @@ internal static class ReadingResolver
         Func<IReadOnlyList<AnalyzedToken>, int> cost,
         IAnalysisRules rules,
         ILexiconFolding folding,
-        IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips = null)
+        IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips = null,
+        AnalysisTrace? trace = null)
     {
         ArgumentNullException.ThrowIfNull(tokens);
         ArgumentNullException.ThrowIfNull(accentVariants);
         ArgumentNullException.ThrowIfNull(cost);
         ArgumentNullException.ThrowIfNull(rules);
         ArgumentNullException.ThrowIfNull(folding);
-        var state = new State(tokens, accentVariants, rules, folding, slips);
+        var state = new State(tokens, accentVariants, rules, folding, slips, trace);
         if (match is not null)
         {
             // Names keep no reading before any rule looks at them, so a name's lexicon readings cannot narrow its neighbours.
@@ -147,17 +149,20 @@ internal static class ReadingResolver
         private readonly ILexiconFolding _folding;
         private readonly TypedMatching _typed;
         private readonly IReadOnlyList<IReadOnlyList<LexicalFeatures>>? _slips;
+        private readonly AnalysisTrace? _trace;
 
         public State(
             IReadOnlyList<AnalyzedToken> tokens,
             IReadOnlyList<IReadOnlyList<LexicalFeatures>> variants,
             IAnalysisRules rules,
             ILexiconFolding folding,
-            IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips)
+            IReadOnlyList<IReadOnlyList<LexicalFeatures>>? slips,
+            AnalysisTrace? trace)
         {
             _tokens = tokens;
             _variants = variants;
             _slips = slips;
+            _trace = trace;
             _rules = rules;
             _folding = folding;
             _typed = new TypedMatching(folding, rules);
@@ -182,6 +187,7 @@ internal static class ReadingResolver
                 {
                     _candidates[i].Clear();
                     _candidates[i].AddRange(readings);
+                    _trace?.Record("R.accent-variant", i, $"{_tokens[i].Token.Text} -> {readings[0].Pos}:{readings[0].Lemma}");
                 }
             }
         }
@@ -222,7 +228,7 @@ internal static class ReadingResolver
                 }
 
                 var surface = _folding.LenientKey(_tokens[binding.TokenIndex].Token.Text);
-                Narrow(binding.TokenIndex, r => nodes.Any(node => Accepts(node, r, surface)));
+                Narrow(binding.TokenIndex, r => nodes.Any(node => Accepts(node, r, surface)), "R.grammar-binding");
             }
         }
 
@@ -268,12 +274,12 @@ internal static class ReadingResolver
             var next = i + 1;
 
             // An interjection reading is the last resort: an imported lexicon lists sus and sé as interjections as well, and no check needs them.
-            changed |= Narrow(i, r => r.Pos != LexiconSchema.Interjection);
+            changed |= Narrow(i, r => r.Pos != LexiconSchema.Interjection, "R.drop-interjection");
 
             // A determiner adjective that an imported lexicon also lists as an adjective of its own (sus beside su) is the determiner.
             if (All(i, r => ReadingClasses.IsDeterminerReading(r, _rules) || r.Pos == LexiconSchema.Adjective))
             {
-                changed |= Narrow(i, IsDeterminer);
+                changed |= Narrow(i, IsDeterminer, "R.determiner-over-adj");
             }
 
             // M69: a form of a copula that is also a noun right after the interrogative quantifier in any of its forms is the copula (¿cuántos son?: how many are there,
@@ -283,7 +289,7 @@ internal static class ReadingResolver
                 && HasReading(next, r => r.Pos == LexiconSchema.Noun)
                 && HasReading(next, IsCopulaReading))
             {
-                changed |= Narrow(next, IsCopulaReading);
+                changed |= Narrow(next, IsCopulaReading, "R.copula-after-quantifier");
             }
 
             // M73 (M69's left point): a word that is a noun and a finite verb right after the interrogative quantifier in any of its forms is the verb before a neuter
@@ -297,7 +303,7 @@ internal static class ReadingResolver
                 && (NeuterPronounAt(next + 1)
                     || (!HasReading(next, n => n.Pos == LexiconSchema.Noun && HasReading(i, q => Agree(q, n))) && OpensDeterminedPhrase(next + 1))))
             {
-                changed |= Narrow(next, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(next, r));
+                changed |= Narrow(next, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(next, r), "R.verb-after-quantifier");
             }
 
             // A noun phrase that starts with a determiner, or with an adjective that starts the utterance (buenos días), has a noun as its head.
@@ -327,7 +333,7 @@ internal static class ReadingResolver
             // noun is one (correcto paseo, not correcto and a verb); behind a noun it is one of the adjectives of that noun (guapos prohibidos) and the next word is free.
             if (next < Count && IsCertainAdjective(i) && !FollowsNoun(i) && HasReading(next, r => r.Pos == LexiconSchema.Noun))
             {
-                changed |= Narrow(next, r => r.Pos == LexiconSchema.Noun);
+                changed |= Narrow(next, r => r.Pos == LexiconSchema.Noun, "R.noun-after-prenominal-adj");
             }
 
             // A quantifier that is also an adverb (mucho, poco) before a noun, or before adjectives and a noun, is the determiner, because an adverb does not modify a
@@ -347,13 +353,13 @@ internal static class ReadingResolver
                 var interrogative = HasReading(i, r => _rules.IsInterrogativeQuantifier(r.Lemma));
                 if (head < Count && HasReading(head, r => r.Pos == LexiconSchema.Noun) && interrogative && IsSlipVerbAfterQuantifier(i, head))
                 {
-                    changed |= Narrow(head, r => IsSlip(head, r));
+                    changed |= Narrow(head, r => IsSlip(head, r), "R.slip-after-quantifier");
                 }
                 else if (head == next && interrogative && HasReading(head, r => r.Pos == LexiconSchema.Noun) && HasReading(head, IsCopulaReading))
                 {
                     // M66: a form of a copula that is also a noun right after the interrogative is the copula (¿cuánto son?, ¿cuánto son todo?: ser, which the person
                     // check agrees with todo), as after dónde.
-                    changed |= Narrow(head, IsCopulaReading);
+                    changed |= Narrow(head, IsCopulaReading, "R.copula-after-quantifier");
                 }
                 else if (head == next
                     && interrogative
@@ -365,13 +371,13 @@ internal static class ReadingResolver
                     // M69: a word that is a noun and a finite verb right after the interrogative, whose noun the interrogative cannot agree with as its determiner, and
                     // before a phrase that a determiner opens, is the verb (¿cuánto cuestas el pan?: costar, which the person check agrees with the phrase, cuesta; not
                     // the adverb and the noun cuestas, slopes), as M58 reads a learner's slip there.
-                    changed |= Narrow(head, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(head, r));
+                    changed |= Narrow(head, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(head, r), "R.verb-after-quantifier");
                 }
                 else if (head < Count
                     && HasReading(head, r => r.Pos == LexiconSchema.Noun)
                     && !(interrogative && HasReading(head, ReadingClasses.IsFiniteVerb)))
                 {
-                    changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective);
+                    changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective, "R.quantifier-before-noun");
                 }
             }
 
@@ -385,7 +391,7 @@ internal static class ReadingResolver
                 && HasReading(next, r => r.Pos == LexiconSchema.Noun)
                 && !HasReading(next, ReadingClasses.IsFiniteVerb))
             {
-                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective);
+                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective, "R.modifier-before-noun");
             }
 
             // After a subject pronoun or a clitic comes the verb (skipping adverbs and clitics).
@@ -394,7 +400,7 @@ internal static class ReadingResolver
                 var verb = NextContent(next);
                 if (verb >= 0)
                 {
-                    changed |= Narrow(verb, r => r.Pos == LexiconSchema.Verb);
+                    changed |= Narrow(verb, r => r.Pos == LexiconSchema.Verb, "R.verb-after-pronoun-or-clitic");
                 }
             }
 
@@ -410,7 +416,7 @@ internal static class ReadingResolver
 
                 if (HasReading(verb, ReadingClasses.IsFiniteVerb))
                 {
-                    changed |= Narrow(verb, ReadingClasses.IsFiniteVerb);
+                    changed |= Narrow(verb, ReadingClasses.IsFiniteVerb, "R.verb-after-question-word");
                 }
             }
 
@@ -419,8 +425,8 @@ internal static class ReadingResolver
             if (HasReading(i, r => r.Pos == LexiconSchema.Preposition && _rules.IsElapsedTimePreposition(r.Lemma)) && HasReading(i, ReadingClasses.IsFiniteVerb))
             {
                 changed |= ElapsedTimePhraseFollows(i)
-                    ? Narrow(i, r => r.Pos == LexiconSchema.Preposition)
-                    : Narrow(i, ReadingClasses.IsFiniteVerb);
+                    ? Narrow(i, r => r.Pos == LexiconSchema.Preposition, "R.hace-time-vs-verb")
+                    : Narrow(i, ReadingClasses.IsFiniteVerb, "R.hace-time-vs-verb");
             }
 
             // A preposition does not govern a finite verb (a casa, de lanza).
@@ -433,11 +439,11 @@ internal static class ReadingResolver
                     && HasReading(next, ReadingClasses.IsFiniteVerb)
                     && All(next, r => ReadingClasses.IsFiniteVerb(r) || r.Pos is LexiconSchema.Conjunction or LexiconSchema.Adverb or LexiconSchema.Preposition))
                 {
-                    changed |= Narrow(next, ReadingClasses.IsFiniteVerb);
+                    changed |= Narrow(next, ReadingClasses.IsFiniteVerb, "R.verb-after-ir-a");
                 }
                 else
                 {
-                    changed |= Narrow(next, r => !ReadingClasses.IsFiniteVerb(r));
+                    changed |= Narrow(next, r => !ReadingClasses.IsFiniteVerb(r), "R.after-preposition");
                 }
             }
 
@@ -448,7 +454,7 @@ internal static class ReadingResolver
                 && HasReading(i, r => ReadingClasses.IsFiniteVerb(r) && _rules.IsNearFutureAuxiliary(r.Lemma) && r.Mood != LexiconSchema.Imperative)
                 && All(next, r => r.Pos == LexiconSchema.Verb && r.Person is null))
             {
-                changed |= Narrow(i, r => ReadingClasses.IsFiniteVerb(r) && _rules.IsNearFutureAuxiliary(r.Lemma));
+                changed |= Narrow(i, r => ReadingClasses.IsFiniteVerb(r) && _rules.IsNearFutureAuxiliary(r.Lemma), "R.ir-before-infinitive");
             }
 
             // M66: a modal takes an infinitive (puedo pagar, quiero vender, tengo que ir), so a word right after it that can be a finite verb of the indicative is the
@@ -456,7 +462,7 @@ internal static class ReadingResolver
             // there (IsFiniteVerbAfterModal); a noun the modal may take stays to the fallback (quiero vino).
             if (ModalComplement(i, out var modal) is var governed and >= 0 && IsFiniteVerbAfterModal(i, governed, modal))
             {
-                changed |= Narrow(governed, r => IsIndicativeVerb(governed, r));
+                changed |= Narrow(governed, r => IsIndicativeVerb(governed, r), "R.verb-after-modal");
             }
 
             // M62: a word that is a descriptive adjective and also a noun, and no finite verb, right after the noun of a phrase that a determiner opens and agreeing with
@@ -472,7 +478,7 @@ internal static class ReadingResolver
                     && HasReading(i - 1, n => Agree(r, n))
                     && DeterminersAgreeWith(i - 1, r)))
             {
-                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective);
+                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective, "R.postnominal-adj");
             }
 
             // M62: a word that is an adjective of a kind that goes after its noun (IsPostnominalAdjective: the colours) and also a noun (roja, rojas, blanca, gris), right
@@ -482,14 +488,14 @@ internal static class ReadingResolver
             // fallback.
             if (IsPostnominalAdjectiveBeforeNoun(i))
             {
-                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective);
+                changed |= Narrow(i, r => r.Pos == LexiconSchema.Adjective, "R.prenominal-colour-adj");
             }
 
             // M62: an adverb of degree (muy, tan) modifies an adjective or an adverb and never a noun, so the word after it is no noun (es muy cara: the adjective, not the
             // noun cara), and the checks see the adjective.
             if (next < Count && All(i, r => r.Pos == LexiconSchema.Adverb && _rules.IsDegreeAdverb(r.Lemma)))
             {
-                changed |= Narrow(next, r => r.Pos != LexiconSchema.Noun);
+                changed |= Narrow(next, r => r.Pos != LexiconSchema.Noun, "R.after-degree-adverb");
             }
 
             // M62: a noun phrase with a determiner does not run on into the noun of a copula's form. A word that is a finite form of a copula and a noun (son, era), right
@@ -506,7 +512,7 @@ internal static class ReadingResolver
                         && All(i - 1, r => r.Pos == LexiconSchema.Noun)
                         && HasReading(predicate, r => r.Pos == LexiconSchema.Adjective))))
             {
-                changed |= Narrow(i, IsCopulaReading);
+                changed |= Narrow(i, IsCopulaReading, "R.copula-after-subject");
             }
 
             // M69: a word that is a common descriptive adjective (IsPredicateAdjective) and also a noun, and no finite verb, right after a copula with no determiner
@@ -516,7 +522,7 @@ internal static class ReadingResolver
             // with its complement (es falta de respeto); the agreement checks then see the adjective.
             if (IsCertainCopula(i) && NextContent(next) is var word and >= 0 && IsPredicateAdjectiveAfterCopula(i, word))
             {
-                changed |= Narrow(word, r => r.Pos == LexiconSchema.Adjective);
+                changed |= Narrow(word, r => r.Pos == LexiconSchema.Adjective, "R.predicate-adj-after-copula");
             }
 
             // M69: a finite form of a copula that is also a noun (son, era), with no determiner before it, right before an adverb of place that a copula takes
@@ -527,7 +533,7 @@ internal static class ReadingResolver
                 && !(i > 0 && HasReading(i - 1, IsDeterminer))
                 && LocationAdverbFollows(next))
             {
-                changed |= Narrow(i, IsCopulaReading);
+                changed |= Narrow(i, IsCopulaReading, "R.copula-before-location");
             }
 
             // A copula is followed by an adjective, a noun or an adverb, not by another finite verb.
@@ -536,7 +542,7 @@ internal static class ReadingResolver
                 var complement = NextContent(next);
                 if (complement >= 0)
                 {
-                    changed |= Narrow(complement, r => !ReadingClasses.IsFiniteVerb(r));
+                    changed |= Narrow(complement, r => !ReadingClasses.IsFiniteVerb(r), "R.after-copula");
                 }
             }
 
@@ -562,12 +568,12 @@ internal static class ReadingResolver
             var changed = false;
             if (head == determiner + 1)
             {
-                changed |= Narrow(head, r => r.Pos is LexiconSchema.Noun or LexiconSchema.Adjective || ReadingClasses.IsDeterminerReading(r, _rules));
+                changed |= Narrow(head, r => r.Pos is LexiconSchema.Noun or LexiconSchema.Adjective || ReadingClasses.IsDeterminerReading(r, _rules), "R.after-determiner");
             }
 
             if (HasReading(head, r => r.Pos == LexiconSchema.Noun))
             {
-                changed |= Narrow(head, r => r.Pos == LexiconSchema.Noun);
+                changed |= Narrow(head, r => r.Pos == LexiconSchema.Noun, "R.np-head");
             }
 
             return changed;
@@ -590,7 +596,7 @@ internal static class ReadingResolver
             }
 
             bool IsThirdPersonSlip(LexicalFeatures r) => IsSlip(verb, r) && ReadingClasses.IsFiniteVerb(r) && r.Person == "3";
-            return HasReading(verb, IsThirdPersonSlip) && Narrow(verb, IsThirdPersonSlip);
+            return HasReading(verb, IsThirdPersonSlip) && Narrow(verb, IsThirdPersonSlip, "R.slip-after-opening-np");
         }
 
         // M66: the word after the noun of the noun phrase that opens the utterance (as ResolveSlipAfterOpeningPhrase reads it) and its adjectives, when it is a lexicon noun and a finite
@@ -620,7 +626,7 @@ internal static class ReadingResolver
             }
 
             bool IsThirdPersonVerb(LexicalFeatures r) => IsIndicativeVerb(verb, r) && r.Person == "3";
-            return HasReading(verb, IsThirdPersonVerb) && Narrow(verb, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(verb, r));
+            return HasReading(verb, IsThirdPersonVerb) && Narrow(verb, r => ReadingClasses.IsFiniteVerb(r) && !IsSlip(verb, r), "R.verb-after-opening-np");
         }
 
         // M59: the words after a preposition of elapsed time are a phrase of time: determiners (dos, un, unos, mucho, poco) and then a noun of a stretch of time (hace dos
@@ -998,7 +1004,7 @@ internal static class ReadingResolver
         }
 
         // Keeps the readings that satisfy the predicate when some do and some do not; returns true when it removed anything.
-        private bool Narrow(int index, Func<LexicalFeatures, bool> keep)
+        private bool Narrow(int index, Func<LexicalFeatures, bool> keep, string ruleId)
         {
             var readings = _candidates[index];
             var kept = 0;
@@ -1016,6 +1022,7 @@ internal static class ReadingResolver
             }
 
             readings.RemoveAll(r => !keep(r));
+            _trace?.Record(ruleId, index, $"{_tokens[index].Token.Text} -> {readings[0].Pos}:{readings[0].Lemma}");
             return true;
         }
 
@@ -1047,7 +1054,18 @@ internal static class ReadingResolver
             }
 
             var search = new Search(this, fixedTokens, ambiguous, options, cost);
-            return search.Run();
+            var chosen = search.Run();
+            if (_trace is not null)
+            {
+                _trace.SearchEvaluations += search.Evaluations;
+                foreach (var index in ambiguous)
+                {
+                    var picked = chosen[index].Readings[0];
+                    _trace.Record("R.charitable-fallback", index, $"{_tokens[index].Token.Text} -> {picked.Pos}:{picked.Lemma}");
+                }
+            }
+
+            return chosen;
         }
 
         private static WordClass[] DistinctClasses(List<LexicalFeatures> readings)
@@ -1079,6 +1097,8 @@ internal static class ReadingResolver
         private readonly List<int> _ambiguous;
         private readonly List<WordClass[]> _options;
         private readonly Func<IReadOnlyList<AnalyzedToken>, int> _cost;
+
+        public int Evaluations { get; private set; }
 
         public Search(State state, AnalyzedToken[] fixedTokens, List<int> ambiguous, List<WordClass[]> options, Func<IReadOnlyList<AnalyzedToken>, int> cost)
         {
@@ -1186,6 +1206,7 @@ internal static class ReadingResolver
 
         private int Cost(int[] choice)
         {
+            Evaluations++;
             return _cost(Build(choice));
         }
 

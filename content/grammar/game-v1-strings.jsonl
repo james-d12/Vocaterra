@@ -191,7 +191,6 @@
 {"id":"dialogue:guide.lesson.baker.not_yet.1","text":"Todavía no.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.order.1","text":"Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.pay.1","text":"Te pago una moneda por cada bloque de madera.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.plan.1","text":"¡Hola! ¿Qué vas a hacer hoy?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.proc_agua.1","text":"Echa el agua en el bol.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.proc_chunk_horno.1","text":"Haz el pan en el horno.","kind":"npc"}
@@ -202,7 +201,6 @@
 {"id":"dialogue:guide.lesson.baker.proc_masa.1","text":"Pon la masa en el horno.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.proc_mezcla.1","text":"Mezcla con la cuchara.","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.proc_sacar.1","text":"Saca el pan del horno.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.sell.1","text":"Necesito madera para el horno. ¿Qué quieres hacer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.tomorrow.1","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.total.1","text":"Dos panes, cuatro monedas. ¿Tienes cuatro monedas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.baker.twenty.1","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
@@ -212,14 +210,11 @@
 {"id":"dialogue:guide.lesson.es_madera.1","text":"Es madera.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apple.1","text":"¿Cómo es la manzana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.apples.1","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.cheaper.1","text":"Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.dear.1","text":"¿Es caro o es barato?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.end.1","text":"¡Hablas muy bien español!","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.have.1","text":"¿Qué tienes?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.how.1","text":"¡Hola otra vez! ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.how_many.1","text":"¿Cuántas manzanas quieres?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.like.1","text":"¿Te gusta la manzana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.market.1","text":"¡Hola! Hoy hay mercado. Tengo quince manzanas.","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.much.1","text":"¿Te gusta mucho o un poco?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.name_q.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.need.1","text":"¿Qué necesitas?","kind":"npc"}
@@ -229,7 +224,6 @@
 {"id":"dialogue:guide.lesson.farmer.thirst.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.want.1","text":"¿Quieres una manzana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.farmer.water.1","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.will_sell.1","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
@@ -280,7 +274,6 @@
 {"id":"dialogue:guide.lesson.shop.have.1","text":"Tengo agua y pan.","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.look.1","text":"¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.market.1","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.more.1","text":"¿Algo más?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.name.1","text":"Me llamo Pablo. ¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.shop.need.1","text":"¿Qué necesita usted?","kind":"npc"}
@@ -612,7 +605,6 @@
 {"id":"prompts:lesson-bottle","text":"¿Tiene usted una botella?","kind":"npc"}
 {"id":"prompts:lesson-bought","text":"¿Qué compraste?","kind":"npc"}
 {"id":"prompts:lesson-bye","text":"¡Hasta luego!","kind":"npc"}
-{"id":"prompts:lesson-cheaper","text":"Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?","kind":"npc"}
 {"id":"prompts:lesson-coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
 {"id":"prompts:lesson-dear","text":"¿Es caro o es barato?","kind":"npc"}
 {"id":"prompts:lesson-domingo-bought","text":"¿Y Domingo? ¿Qué compró ayer?","kind":"npc"}
@@ -636,7 +628,6 @@
 {"id":"prompts:lesson-made-bread","text":"¿Qué hiciste?","kind":"npc"}
 {"id":"prompts:lesson-mar-fished","text":"¿Y qué hizo Mar?","kind":"npc"}
 {"id":"prompts:lesson-mar-went","text":"¿Y Mar? ¿Adónde fue?","kind":"npc"}
-{"id":"prompts:lesson-market","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
 {"id":"prompts:lesson-must-buy","text":"¿Qué tienes que hacer?","kind":"npc"}
 {"id":"prompts:lesson-must-go","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
 {"id":"prompts:lesson-my-name","text":"¿Cómo te llamas?","kind":"npc"}
@@ -671,7 +662,6 @@
 {"id":"prompts:lesson-will-fetch","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
 {"id":"prompts:lesson-will-go","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
 {"id":"prompts:lesson-will-make","text":"¿Qué va a hacer Domingo?","kind":"npc"}
-{"id":"prompts:lesson-will-sell","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"prompts:lesson-wood-plan","text":"Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?","kind":"npc"}
 {"id":"prompts:lesson-works","text":"¿Dónde trabaja Domingo?","kind":"npc"}
 {"id":"prompts:lesson-yesno","text":"¿Es madera?","kind":"npc"}
@@ -1105,20 +1095,6 @@
 {"id":"answer-sets/lesson-bye:slower.alias5","text":"despacio","kind":"learner"}
 {"id":"answer-sets/lesson-bye:slower.alias6","text":"más lento","kind":"learner"}
 {"id":"answer-sets/lesson-bye:slower.alias7","text":"más lento por favor","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:cheaper","text":"la manzana es más barata que el pan","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:cheaper.alias1","text":"la manzana es más barata","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:cheaper.alias2","text":"es más barata que el pan","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:cheaper.alias3","text":"el pan es más caro que la manzana","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:cheaper.alias4","text":"el pan es más barato que la manzana","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:help","text":"ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:help.alias1","text":"ayuda por favor","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:help.alias2","text":"necesito ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:help.alias3","text":"me ayudas","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:help.alias4","text":"me puedes ayudar","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:dont-know","text":"no sé","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:dont-know.alias1","text":"no lo sé","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:dont-know.alias2","text":"yo no sé","kind":"learner"}
-{"id":"answer-sets/lesson-cheaper:dont-know.alias3","text":"no entiendo","kind":"learner"}
 {"id":"answer-sets/lesson-coins:no-coins","text":"no tengo cuatro monedas","kind":"learner"}
 {"id":"answer-sets/lesson-coins:no-coins.alias1","text":"yo no tengo cuatro monedas","kind":"learner"}
 {"id":"answer-sets/lesson-coins:no-coins.alias2","text":"no tengo monedas","kind":"learner"}
@@ -1554,21 +1530,6 @@
 {"id":"answer-sets/lesson-mar-went:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-mar-went:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-mar-went:dont-know.alias3","text":"no entiendo","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples","text":"compré tres manzanas","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples.alias1","text":"yo compré tres manzanas","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples.alias2","text":"hoy compré tres manzanas","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples.alias3","text":"compré manzanas","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples.alias4","text":"compro tres manzanas","kind":"learner"}
-{"id":"answer-sets/lesson-market:apples.alias5","text":"compré tres manzanas rojas","kind":"learner"}
-{"id":"answer-sets/lesson-market:help","text":"ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-market:help.alias1","text":"ayuda por favor","kind":"learner"}
-{"id":"answer-sets/lesson-market:help.alias2","text":"necesito ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-market:help.alias3","text":"me ayudas","kind":"learner"}
-{"id":"answer-sets/lesson-market:help.alias4","text":"me puedes ayudar","kind":"learner"}
-{"id":"answer-sets/lesson-market:dont-know","text":"no sé","kind":"learner"}
-{"id":"answer-sets/lesson-market:dont-know.alias1","text":"no lo sé","kind":"learner"}
-{"id":"answer-sets/lesson-market:dont-know.alias2","text":"yo no sé","kind":"learner"}
-{"id":"answer-sets/lesson-market:dont-know.alias3","text":"no entiendo","kind":"learner"}
 {"id":"answer-sets/lesson-must-buy:buy","text":"tengo que comprar pan","kind":"learner"}
 {"id":"answer-sets/lesson-must-buy:buy.alias1","text":"yo tengo que comprar pan","kind":"learner"}
 {"id":"answer-sets/lesson-must-buy:buy.alias2","text":"sí tengo que comprar pan","kind":"learner"}
@@ -2244,23 +2205,6 @@
 {"id":"answer-sets/lesson-will-make:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-will-make:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-will-make:dont-know.alias3","text":"no entiendo","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit","text":"mañana venderé fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias1","text":"venderé fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias2","text":"yo venderé fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias3","text":"venderé fruta mañana","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias4","text":"mañana voy a vender fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias5","text":"voy a vender fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias6","text":"mañana vendo fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:fruit.alias7","text":"vendí fruta","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:help","text":"ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:help.alias1","text":"ayuda por favor","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:help.alias2","text":"necesito ayuda","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:help.alias3","text":"me ayudas","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:help.alias4","text":"me puedes ayudar","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:dont-know","text":"no sé","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:dont-know.alias1","text":"no lo sé","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:dont-know.alias2","text":"yo no sé","kind":"learner"}
-{"id":"answer-sets/lesson-will-sell:dont-know.alias3","text":"no entiendo","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:can","text":"sí puedo buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:can.alias1","text":"puedo buscar madera","kind":"learner"}
 {"id":"answer-sets/lesson-wood-plan:can.alias2","text":"sí yo puedo buscar madera","kind":"learner"}
@@ -4647,14 +4591,8 @@
 {"id":"PHRASES.md:once-a-quince.text","text":"Once, doce, trece, catorce, quince.","kind":"npc"}
 {"id":"PHRASES.md:dieciseis-a-veinte.text","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
 {"id":"PHRASES.md:cuantos-panes-tengo.text","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
-{"id":"PHRASES.md:te-pago-una-moneda.text","text":"Te pago una moneda por cada bloque de madera.","kind":"npc"}
-{"id":"PHRASES.md:tengo-quince-manzanas.text","text":"¡Hola! Hoy hay mercado. Tengo quince manzanas.","kind":"npc"}
 {"id":"PHRASES.md:quince-monedas.text","text":"Quince manzanas, quince monedas.","kind":"npc"}
-{"id":"PHRASES.md:es-caro-o-barato.text","text":"¿Es caro o es barato?","kind":"npc"}
-{"id":"PHRASES.md:que-es-mas-barato.text","text":"Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?","kind":"npc"}
 {"id":"PHRASES.md:te-compro-fruta.text","text":"Aquí se paga con monedas. Pero yo te compro fruta.","kind":"npc"}
-{"id":"PHRASES.md:que-venderas-manana.text","text":"¿Y qué venderás mañana?","kind":"npc"}
-{"id":"PHRASES.md:que-compraste-en-el-mercado.text","text":"¡Hola! ¿Qué compraste en el mercado?","kind":"npc"}
 {"id":"PHRASES.md:pon-la-harina.text","text":"Pon la harina en el bol.","kind":"npc"}
 {"id":"PHRASES.md:echa-el-agua.text","text":"Echa el agua en el bol.","kind":"npc"}
 {"id":"PHRASES.md:mezcla.text","text":"Mezcla con la cuchara.","kind":"npc"}
