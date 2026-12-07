@@ -68,7 +68,7 @@ internal sealed partial class SpanishAgreementChecker
         {
             found.Add(index);
             var link = index + 1;
-            if (link + 1 >= _tokens.Count || TextOf(link) is not ("y" or "e" or "o" or "u" or "pero"))
+            if (link + 1 >= _tokens.Count || (CoordinatorKind(TextOf(link)) is null && TextOf(link) != "pero"))
             {
                 break;
             }
@@ -313,12 +313,12 @@ internal sealed partial class SpanishAgreementChecker
 
         if (!genderOk)
         {
-            Add(ErrorTags.GenderAgree, index, index, expected, TextOf(index));
+            Add(ErrorTags.GenderAgree, index, index, expected, TextOf(index), "C.predicate-adjective");
         }
 
         if (!numberOk)
         {
-            Add(ErrorTags.NounNumber, index, index, expected, TextOf(index));
+            Add(ErrorTags.NounNumber, index, index, expected, TextOf(index), "C.predicate-adjective");
         }
     }
 }

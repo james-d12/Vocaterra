@@ -46,9 +46,8 @@ public static class AnswerCorrections
         }
 
         var normalization = options ?? NormalizationOptions.Default;
-        var canonical = language.Normalizer.Normalize(answer.Canonical, normalization).Text;
         var phrase = AnswerAlignment.NearestPhrase(text, match, set, language, normalization);
-        if (canonical.Length == 0 || phrase is null)
+        if (phrase is null)
         {
             return analysis;
         }
@@ -59,7 +58,7 @@ public static class AnswerCorrections
         foreach (var error in analysis.Errors)
         {
             var replacement = error.Tag == ErrorTags.VocabUnknown && error.Expected.Length == 0
-                ? ReplacementFor(error, text, canonical, phrase, aligned, language.Folding)
+                ? ReplacementFor(error, text, phrase, aligned, language.Folding)
                 : null;
             if (replacement is null)
             {
@@ -74,7 +73,7 @@ public static class AnswerCorrections
         return changed ? analysis with { Errors = errors } : analysis;
     }
 
-    private static string? ReplacementFor(ErrorTag error, NormalizedText text, string canonical, NormalizedText phrase, int[] aligned, ILexiconFolding folding)
+    private static string? ReplacementFor(ErrorTag error, NormalizedText text, NormalizedText phrase, int[] aligned, ILexiconFolding folding)
     {
         var index = TokenIndex(text, error.Span);
         if (index < 0)
@@ -84,7 +83,8 @@ public static class AnswerCorrections
 
         if (text.Tokens.Count == 1)
         {
-            return string.Equals(canonical, error.Actual, StringComparison.Ordinal) ? null : canonical;
+            var whole = string.Join(' ', phrase.Tokens.Select(token => WordOf(token, folding)));
+            return string.Equals(whole, error.Actual, StringComparison.Ordinal) ? null : whole;
         }
 
         if (aligned[index] < 0)

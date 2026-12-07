@@ -99,4 +99,26 @@ public class RecastReadAsAccentedTests
 
         Assert.Equal("donde esta el arbol", RecastBuilder.Build(text, analysis, SpanishLexicon.Empty, SpanishLanguagePack.Instance));
     }
+
+    [Fact]
+    public void AWordKeptAsTypedByASlotGrammarIsNotReAccentedInRecast()
+    {
+        // When a grammar binds "esta" as a determiner after "donde", the resolver keeps the demonstrative reading; recast must agree with analysis and not turn it into "está".
+        var text = SpanishTextNormalizer.Normalize("donde esta espada", new NormalizationOptions { NumbersToDigits = false, ConvertIndefiniteArticles = false });
+        var grammar = Vocaterra.Nlp.Language.SlotGrammar.SlotGrammar.Parse("donde [DET] [NOUN:item]");
+        var analysis = new LinguisticAnalyzer(Words, SpanishLanguagePack.Instance).Analyze(text, [grammar]);
+
+        Assert.Equal(LexiconSchema.Adjective, analysis.Words![1].Reading!.Pos);
+        Assert.Equal("donde esta espada", RecastBuilder.Build(text, analysis, Words, SpanishLanguagePack.Instance));
+    }
+
+    [Fact]
+    public void RecastFallsBackCleanlyWhenAnalysisWordsCountDoesNotMatchTokens()
+    {
+        var text = SpanishTextNormalizer.Normalize("dónde esta el árbol", new NormalizationOptions { NumbersToDigits = false, ConvertIndefiniteArticles = false });
+        var full = new LinguisticAnalyzer(Words, SpanishLanguagePack.Instance).Analyze(text, []);
+        var mismatched = full with { Words = [full.Words![0]] };
+
+        Assert.Equal("dónde está el árbol", RecastBuilder.Build(text, mismatched, Words, SpanishLanguagePack.Instance));
+    }
 }

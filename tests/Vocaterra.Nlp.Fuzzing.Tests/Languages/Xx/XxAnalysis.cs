@@ -98,7 +98,12 @@ public sealed class XxAnalysisRules : IAnalysisRules
     public bool IsDegreeAdverb(string lemma) => false;
 
     /// <inheritdoc />
-    public IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors) => new XxAgreementChecker();
+    public IAgreementChecker CreateAgreementChecker(
+        IReadOnlyList<AnalyzedToken> resolved,
+        List<ErrorTag> errors,
+        IReadOnlyList<int> breaks,
+        AnalysisTrace? trace = null,
+        IReadOnlyList<int>? sentenceBreaks = null) => new XxAgreementChecker();
 }
 
 /// <summary>The toy language's agreement checker: it checks nothing and finds no past-time marker.</summary>

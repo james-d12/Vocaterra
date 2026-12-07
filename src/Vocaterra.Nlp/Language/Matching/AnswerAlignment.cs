@@ -11,8 +11,9 @@ namespace Vocaterra.Nlp.Language.Matching;
 /// a verb written without the accent of the answer's form gets a note (<see cref="AccentNotes"/>).
 /// </summary>
 /// <remarks>
-/// The phrase is the one of the matched answer (its canonical phrase or an alias) nearest the line by the accent-insensitive Damerau-Levenshtein distance of the
-/// whole texts, the canonical phrase and then the aliases in their order winning a tie. The words are aligned by a word-level edit distance: a word kept costs
+/// The phrase is the one of the matched answer (its canonical phrase or an alias) nearest the line by the smaller of the accent-insensitive spelling and
+/// phonetic Damerau-Levenshtein distances of the whole texts, matching <see cref="AnswerMatcher"/>: the canonical phrase and then the aliases in ordinal
+/// matching-key order win a tie. The words are aligned by a word-level edit distance: a word kept costs
 /// nothing, a word left out or added costs one, and a word changed costs its accent-insensitive character distance over the longer word's length, times one and a
 /// half, so a misspelt word pairs with its own (<c>ezpada</c>, <c>espada</c>), an unknown word pairs with the word at its place when the words around it are kept
 /// (<c>three</c>, <c>tres</c>), and two unrelated words do not pair where a shift keeps the others in place (<c>glorp compré manzanas</c>: <c>glorp</c> is an
@@ -46,20 +47,23 @@ internal static class AnswerAlignment
         }
 
         var input = language.Folding.MatchingKey(text.Text);
+        var inputKey = language.PhoneticKey.Compute(input);
+        var candidates = AnswerMatcher.BuildCandidates(set, language, options);
+
         NormalizedText? nearest = null;
         var nearestDistance = int.MaxValue;
-        foreach (var raw in answer.Aliases.Prepend(answer.Canonical))
+        foreach (var candidate in candidates)
         {
-            var phrase = language.Normalizer.Normalize(raw, options);
-            if (phrase.Tokens.Count == 0)
+            if (!string.Equals(candidate.AnswerId, match.AnswerId, StringComparison.Ordinal) || candidate.Normalized.Tokens.Count == 0)
             {
                 continue;
             }
 
-            var distance = DamerauLevenshtein.Distance(input, language.Folding.MatchingKey(phrase.Text));
+            var (spelling, phonetic) = AnswerMatcher.Distances(input, inputKey, candidate.Phrase, language.PhoneticKey);
+            var distance = Math.Min(spelling, phonetic);
             if (distance < nearestDistance)
             {
-                nearest = phrase;
+                nearest = candidate.Normalized;
                 nearestDistance = distance;
             }
         }

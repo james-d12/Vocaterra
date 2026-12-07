@@ -959,11 +959,19 @@ public static class MutationGen
             // Only the generated verbs are flagged: a noun that is also a verb form (ayudas, lanza) is read as the noun, because the analyzer resolves the part of
             // speech of each word. The sentence must still hold a generated finite verb, and no literal word of the grammar may be a finite verb form (falta, after a
             // subject pronoun, is the verb), because the oracle names only the generated verbs.
-            var finite = Indexes(static t => t is { Role: TokenRole.Verb, Infinitive: false }).Where(IsFiniteAt).ToList();
+            var allFinite = Indexes(static t => t is { Role: TokenRole.Verb, Infinitive: false }).Where(IsFiniteAt).ToList();
             var literalVerbForms = Indexes(static t => t.Role == TokenRole.Literal)
                 .Where(i => _words.Lexicon.Lookup(_tokens[i].Norm).Any(static r => r.Pos == LexiconSchema.Verb && r.Person is not null && r.Tense is not null))
                 .ToList();
-            if (finite.Count == 0 || literalVerbForms.Count > 0)
+            if (allFinite.Count == 0 || literalVerbForms.Count > 0)
+            {
+                return null;
+            }
+
+            // Within one sentence, clause-scoped CheckTense keeps an initial past marker across later clauses unless a clause carries its own
+            // present or future time marker (per TimeMarkerModel / SpanishTimeMarkers, so "la mañana" stays a noun rather than a future marker).
+            var finite = FiniteGovernedByInitialPastMarker(allFinite);
+            if (finite.Count == 0)
             {
                 return null;
             }
@@ -1032,6 +1040,66 @@ public static class MutationGen
             var fixedTokens = list.Select((t, j) => j > 0 && forms.TryGetValue(j - 1, out var form) ? form : t.Norm);
             corrected.AddRange(fixedTokens);
             return new MutatedSentence(sentence, mutated, MutationKind.ConjTense, errors, string.Join(' ', corrected), KeepsGrammar: false);
+        }
+
+        private List<int> FiniteGovernedByInitialPastMarker(List<int> allFinite)
+        {
+            if (allFinite.Count <= 1)
+            {
+                return allFinite;
+            }
+
+            var clauses = new List<(int Start, int End)>();
+            var start = 0;
+            for (var v = 0; v + 1 < allFinite.Count; v++)
+            {
+                var leftVerb = allFinite[v];
+                var rightVerb = allFinite[v + 1];
+                var split = -1;
+                for (var k = leftVerb + 1; k <= rightVerb; k++)
+                {
+                    if (_tokens[k].Norm is "pero" or "porque" or "aunque" or "mientras" or "sino" or "cuando" or "si")
+                    {
+                        split = k;
+                        break;
+                    }
+                }
+
+                if (split < 0)
+                {
+                    for (var k = rightVerb; k > leftVerb; k--)
+                    {
+                        if (_tokens[k].Norm is "y" or "e")
+                        {
+                            split = k;
+                            break;
+                        }
+                    }
+                }
+
+                if (split > start)
+                {
+                    clauses.Add((start, split));
+                    start = split;
+                }
+            }
+
+            clauses.Add((start, _tokens.Count));
+            var words = _tokens.Select(t => ((string?)t.Norm, (IReadOnlyList<LexicalFeatures>)_words.Lexicon.Lookup(t.Norm))).ToList();
+            var governedEnd = clauses[0].End;
+            for (var c = 1; c < clauses.Count; c++)
+            {
+                var (cStart, cEnd) = clauses[c];
+                var markers = TimeMarkerModel.Find(words.GetRange(cStart, cEnd - cStart));
+                if (markers.Present || markers.Future)
+                {
+                    break;
+                }
+
+                governedEnd = cEnd;
+            }
+
+            return allFinite.Where(i => i < governedEnd).ToList();
         }
 
         public MutatedSentence? VocabUnknown()

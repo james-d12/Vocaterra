@@ -3,9 +3,14 @@
   "note": "LanguageTool rule ids mapped to the learner error tags they most often explain (the shared taxonomy of the core). A hint for the learner-error oracle: a rule not listed still counts as a flag.",
   "rules": {
     "AGREEMENT_PRONOUNSUBJECT_VERB": ["conj.person"],
+    "AGREEMENT_SUBJECT_VERB_SG_PL": ["conj.person"],
+    "AGREEMENT_GUSTAR": ["conj.person"],
     "AGREEMENT_NUMERAL_PLURAL": ["noun.number"],
     "AGREEMENT_DET_NOUN": ["gender.agree", "noun.number"],
+    "DET_FEM_NOM_FEM": ["gender.agree"],
     "AGREEMENT_ADJ_NOUN": ["gender.agree", "noun.number"],
+    "AGREEMENT_POSTPONED_ADJ": ["gender.agree", "noun.number"],
+    "AGREEMENT_SER_ADJ_SG": ["gender.agree", "noun.number"],
     "MORFOLOGIK_RULE_ES": ["vocab.unknown", "conj.irregular"]
   }
 }

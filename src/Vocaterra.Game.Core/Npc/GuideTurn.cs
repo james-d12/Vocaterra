@@ -40,6 +40,7 @@ public sealed record GuidePointer(string Place, GuideCell Target, int Blocks, st
 /// <param name="Tense">The reading's tense (<c>present</c>), or <see langword="null"/>.</param>
 /// <param name="Mood">The reading's mood, or <see langword="null"/>.</param>
 /// <param name="Gender">The reading's gender (for a noun), or <see langword="null"/>.</param>
+/// <param name="InQuestion">True when the token belongs to a clause closed by a question mark (<see cref="ResolvedWord.InQuestion"/>).</param>
 public sealed record GuideWord(
     string Text,
     TextSpan Span,
@@ -50,7 +51,8 @@ public sealed record GuideWord(
     string? Number = null,
     string? Tense = null,
     string? Mood = null,
-    string? Gender = null)
+    string? Gender = null,
+    bool InQuestion = false)
 {
     /// <summary>The words of a pipeline result, in order: every token with its role and the reading the resolver chose.</summary>
     /// <param name="result">The result of one evaluated line.</param>
@@ -93,7 +95,8 @@ public sealed record GuideWord(
             w.Reading?.Number,
             w.Reading?.Tense,
             w.Reading?.Mood,
-            w.Reading?.Gender)).ToList();
+            w.Reading?.Gender,
+            w.InQuestion)).ToList();
 }
 
 /// <summary>The guide's check of a name the player gave an object (<c>name_object</c>) against the tile it is about.</summary>

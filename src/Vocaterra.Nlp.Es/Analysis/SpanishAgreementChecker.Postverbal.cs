@@ -87,7 +87,7 @@ internal sealed partial class SpanishAgreementChecker
                 continue;
             }
 
-            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v));
+            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v), "C.postverbal-subject");
             if (neuter)
             {
                 CheckPriceQuestionWord(v);
@@ -111,12 +111,12 @@ internal sealed partial class SpanishAgreementChecker
 
         if (word.Gender is not null && word.Gender != LexiconSchema.Masculine)
         {
-            Add(ErrorTags.GenderAgree, question, question, "cuánto", TextOf(question));
+            Add(ErrorTags.GenderAgree, question, question, "cuánto", TextOf(question), "C.price-question-word");
         }
 
         if (word.Number is not null && word.Number != LexiconSchema.Singular)
         {
-            Add(ErrorTags.NounNumber, question, question, "cuánto", TextOf(question));
+            Add(ErrorTags.NounNumber, question, question, "cuánto", TextOf(question), "C.price-question-word");
         }
     }
 
@@ -188,7 +188,7 @@ internal sealed partial class SpanishAgreementChecker
             var expected = _morphology.Conjugate("estar", copula.Person!, number, copula.Tense!);
             if (!string.IsNullOrEmpty(expected))
             {
-                Add(ErrorTags.SerEstar, i, i, expected, TextOf(i));
+                Add(ErrorTags.SerEstar, i, i, expected, TextOf(i), "C.ser-of-place");
             }
         }
     }
@@ -302,7 +302,7 @@ internal sealed partial class SpanishAgreementChecker
         return next >= _tokens.Count
             || !(IsDeterminer(next)
                 || HasReading(next, static r => r.Pos is LexiconSchema.Noun or LexiconSchema.Adjective)
-                || TextOf(next) is "y" or "e" or "o" or "u" or "ni");
+                || CoordinatorKind(TextOf(next)) is not null);
     }
 
     private bool HasDativePronounBefore(int verbIndex)
@@ -318,6 +318,11 @@ internal sealed partial class SpanishAgreementChecker
     {
         for (var j = verbIndex - 1; j >= 0; j--)
         {
+            if (_sentenceBreaks.Contains(j + 1))
+            {
+                return false;
+            }
+
             var readings = _tokens[j].Readings;
             if (readings.Any(static r => r.Pos == LexiconSchema.Conjunction) || SpanishAnalysisTables.IsClauseOpener(TextOf(j)))
             {
@@ -383,7 +388,7 @@ internal sealed partial class SpanishAgreementChecker
         var nouns = Readings(phrase.Head, static r => r.Pos == LexiconSchema.Noun);
         var next = phrase.Last + 1;
         var nextText = next < _tokens.Count ? TextOf(next) : string.Empty;
-        if (nextText is "y" or "e" or "o" or "u" or "ni"
+        if (CoordinatorKind(nextText) is not null
             || (!timeIsSubject && nouns.Exists(static n => SpanishAnalysisTables.IsDurationNoun(n.Lemma)))
             || (nextText == "de" && nouns.Exists(static n => SpanishAnalysisTables.IsQuantityNoun(n.Lemma))))
         {

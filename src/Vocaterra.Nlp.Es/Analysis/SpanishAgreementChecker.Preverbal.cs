@@ -68,7 +68,7 @@ internal sealed partial class SpanishAgreementChecker
                 continue;
             }
 
-            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v));
+            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v), "C.preverbal-subject");
         }
     }
 
@@ -144,7 +144,7 @@ internal sealed partial class SpanishAgreementChecker
                 continue;
             }
 
-            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v));
+            Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v), "C.reflexive-clitic");
         }
     }
 
@@ -181,13 +181,13 @@ internal sealed partial class SpanishAgreementChecker
         var phrases = new List<NounPhrase> { last };
         var start = StartOf(last);
         var opener = start > 0 ? TextOf(start - 1) : string.Empty;
-        if (opener is "o" or "u" or "ni")
+        if (CoordinatorKind(opener) is "o" or "ni")
         {
             return false;
         }
 
         var coordinated = false;
-        if (opener is "y" or "e" && start > 1)
+        if (CoordinatorKind(opener) == "y" && start > 1)
         {
             var before = start - 2;
             if (TryFindPhraseEndingAt(before, out var other))

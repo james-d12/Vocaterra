@@ -21,6 +21,9 @@ public static class SpanishTimeMarkers
     /// <summary>The adverbs that put a sentence in the past (lemmas).</summary>
     public static IReadOnlyList<string> PastAdverbs { get; } = Array.AsReadOnly<string>(["ayer", "anoche", "anteayer"]);
 
+    /// <summary>The adverbs that anchor a clause in the present (written forms / lemmas), blocking past-tense inheritance from a neighbouring clause.</summary>
+    public static IReadOnlyList<string> PresentAdverbs { get; } = Array.AsReadOnly<string>(["ahora", "hoy", "actualmente"]);
+
     /// <summary>
     /// The forms of <c>pasado</c> that put a time noun before them in the past (<c>la semana pasada</c>). They are matched as written: after a time noun the noun
     /// <c>pasada</c> is never meant, and a reading would let it hide the slip (M57).
