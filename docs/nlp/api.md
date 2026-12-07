@@ -218,8 +218,9 @@ if (bundle.TryReadHostFile("game/nouns.json", out ReadOnlyMemory<byte> nouns))
 IReadOnlyList<string> hostFiles = bundle.HostFilePaths;               // the host-owned paths, in ordinal order
 ```
 
-The bytes are the ones the load read and checked: the bundle keeps them from the load, so a read never touches the disk and cannot return
-bytes that changed after the load (a changed file fails the next load, not this read). A path is accepted only when it is relative, uses `/`
+The bytes are the ones the load read and checked: for a text file (`game/*.json`) the bundle keeps them from the load, so a read never touches the disk and cannot return
+bytes that changed after the load (a changed file fails the next load, not this read). A binary file (the pre-rendered speech, `speech/*.wav`, most of a bundle's size) is
+hashed as a stream and not held (M112): its read takes the file from disk and returns it only while it still has the length and SHA-256 of the load, otherwise false. A path is accepted only when it is relative, uses `/`
 separators, has no empty, `.` or `..` segment, and names a host-owned file of this bundle. `TryReadHostFile` returns false for an unlisted
 path, an absolute path, a path with `..`, a backslash or a drive letter, and for a file the loader owns (`provenance.json`,
 `ATTRIBUTION.md`, `lexicon/`, `answer-sets/`, `agents/`, `cefr/`, `intents/`, `prompts/`, `dialogue/`, `feedback/`, `evaluation/`,
