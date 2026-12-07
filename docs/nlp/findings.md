@@ -196,3 +196,11 @@ this file. What is still open is collected in [open-items](../open-items.md).
 
 
 - **M111 (2026-12-07): O12's `plural-if` coverage depended on the seed; not a bug.** CI on PR #96 (run 47829180675) failed the final coverage assertion of `TemplateFuzzTests.EveryTemplate_RendersCleanText_ForSlotMapsThatHoldItsPlaceholders` (`plural-if:plural = 24`, singular 0). The engine's `IsPluralQuantity` and the test's `IsOne` agree on what is one, and no agreement was wrong: the random pass draws a quantity of one about one time in five, and an unlucky seed drew none in 24 renders (Z12's nine templates thinned the share). A deterministic pass now renders every `plural-if` template with `1`, `01`, `uno`, `2`, `0` and `dos` through the same checks, and a new fact asserts the bundle still has such templates; the random pass and the assertion are unchanged. Also found: `scripts/test.sh project <dir> --filter ...` excludes the Fuzz category unless the filter names `Category=Fuzz`.
+- **M126, `Convert()` and `anyState` out of the core (2026-12-07, the game's CL23, D-game-41).** `AgentShorthand.Convert.cs` and the
+  `Convert` methods of the dialogue, answer-set and prompt shorthands removed with their tests (1,404 lines out); `anyState` (never used
+  by content) removed, and an agent file holding it is now refused ("unknown key 'anyState' (anyState is not part of the agent
+  shorthand: write the transitions in each state)"); the schema marks it `"not": {}`. The proof tests keep the half that needs no
+  converter: every committed agent, dialogue, answer set and prompt file expands to the loaded definition. Gated `--pr` (merge
+  `ddefed4f`): 17,198 passed, 9 skipped; fuzz 150/150; hash unchanged. The gate's timing step failed 2 world-streaming budgets under
+  load (about 11, other sessions building; 1.0 ms against 0.8, then 3.46 ms against 2.6, different measurements each run) and flagged
+  `ChunkIndexTests` FLAKY again; M126 touches no world code, and a re-run of the timing tests alone passed 24/24.

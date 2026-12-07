@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 20:00 UTC (CL23 merged; M126 running)
+Updated: 2026-12-07 21:00 UTC (M126 merged; PR #91 review guide, then ready)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -44,9 +44,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   #91 lands as one PR after the trim, with a review guide. **PR #91 is back in draft** until then. Lesson 11 (Z13/Z14, old names,
   `agentId: villager`) is converted by hand when it meets this work.
 - **CL23 is done:** merge `da6f7eca` (gated `--pr`: 17,234 passed, fuzz 150; hash unchanged `b655f730…`); recorded.
-- **M126 is running (2026-12-07 20:00 UTC):** Haiku 5.5, worktree `.claude/worktrees/m126`, branch `M126-convert-out`, brief
-  `.claude/briefs/m126-convert-out.md`, report `.claude/briefs/m126-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch.
-  Gate `--pr`.
+- **M126 is done:** merge `ddefed4f` (17,198 passed; timing re-run 24/24 after a load failure); recorded. **No agent or gate of this
+  workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -88,7 +87,6 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. M126: verify, gate `--pr`, record, push.
 2. A review guide comment on #91 (each milestone's merge commit, what to skip); rewrite its description for the trim; `gh pr ready 91`
    once CI is green; tell the owner.
 3. For the lessons session (via the owner): after #91 merges, lesson 11 needs its names converted by hand (`<owner>.<name>`, `villager`
