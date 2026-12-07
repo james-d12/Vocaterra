@@ -230,12 +230,12 @@
 {"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.buy.1","text":"¿Quieres comprar algo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.domingo.1","text":"¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.going.1","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.left.1","text":"En el pueblo, mira la torre. La panadería está a la izquierda.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.luz_will.1","text":"¿Qué hará Luz mañana?","kind":"npc"}
+{"id":"dialogue:guide.lesson.fisher.make.1","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.meet.1","text":"¡Hola! Me llamo Mar. ¿Y tú?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
@@ -288,11 +288,11 @@
 {"id":"dialogue:guide.lesson.shop.you.1","text":"Ayer fuiste al río.","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.ate.1","text":"¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.bye.1","text":"¡Gracias! Mar está en el río. ¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.go.1","text":"¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?","kind":"npc"}
+{"id":"dialogue:guide.lesson.smith.go.1","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.order.1","text":"¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.plan.1","text":"¡Muy bien! ¿Qué vas a hacer ahora?","kind":"npc"}
 {"id":"dialogue:guide.lesson.smith.want.1","text":"¿Qué quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.wood.1","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás?","kind":"npc"}
+{"id":"dialogue:guide.lesson.smith.wood.1","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.take.1","text":"Toma una fruta.","kind":"npc"}
 {"id":"dialogue:guide.lesson.task.1","text":"Necesitas madera, frutas y agua.","kind":"npc"}
 {"id":"dialogue:guide.lesson.tengo_madera.1","text":"Tengo madera.","kind":"npc"}
@@ -673,9 +673,10 @@
 {"id":"prompts:lesson-went-there","text":"¿Fuiste a la panadería?","kind":"npc"}
 {"id":"prompts:lesson-what","text":"Mira.","kind":"npc"}
 {"id":"prompts:lesson-who","text":"¿Quién es Domingo?","kind":"npc"}
+{"id":"prompts:lesson-will-bake","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
 {"id":"prompts:lesson-will-buy","text":"¿Qué harás mañana?","kind":"npc"}
-{"id":"prompts:lesson-will-fetch","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás?","kind":"npc"}
-{"id":"prompts:lesson-will-go","text":"¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?","kind":"npc"}
+{"id":"prompts:lesson-will-fetch","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
+{"id":"prompts:lesson-will-go","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
 {"id":"prompts:lesson-will-make","text":"¿Qué va a hacer Domingo?","kind":"npc"}
 {"id":"prompts:lesson-will-sell","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"prompts:lesson-wood-plan","text":"Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?","kind":"npc"}
@@ -2205,6 +2206,22 @@
 {"id":"answer-sets/lesson-who:dont-know.alias1","text":"no lo sé","kind":"learner"}
 {"id":"answer-sets/lesson-who:dont-know.alias2","text":"yo no sé","kind":"learner"}
 {"id":"answer-sets/lesson-who:dont-know.alias3","text":"no entiendo","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread","text":"haré pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias1","text":"yo haré pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias2","text":"mañana haré pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias3","text":"haré pan mañana","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias4","text":"pasado mañana haré pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias5","text":"voy a hacer pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:bread.alias6","text":"mañana voy a hacer pan","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:help","text":"ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:help.alias1","text":"ayuda por favor","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:help.alias2","text":"necesito ayuda","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:help.alias3","text":"me ayudas","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:help.alias4","text":"me puedes ayudar","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:dont-know","text":"no sé","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:dont-know.alias1","text":"no lo sé","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:dont-know.alias2","text":"yo no sé","kind":"learner"}
+{"id":"answer-sets/lesson-will-bake:dont-know.alias3","text":"no entiendo","kind":"learner"}
 {"id":"answer-sets/lesson-will-buy:bread","text":"mañana compraré pan","kind":"learner"}
 {"id":"answer-sets/lesson-will-buy:bread.alias1","text":"compraré pan","kind":"learner"}
 {"id":"answer-sets/lesson-will-buy:bread.alias2","text":"yo compraré pan","kind":"learner"}
@@ -2250,6 +2267,14 @@
 {"id":"answer-sets/lesson-will-go:river.alias6","text":"pasado mañana iré al río","kind":"learner"}
 {"id":"answer-sets/lesson-will-go:river.alias7","text":"el próximo día iré al río","kind":"learner"}
 {"id":"answer-sets/lesson-will-go:river.alias8","text":"voy a ir al río","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias9","text":"iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias10","text":"yo iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias11","text":"sí, iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias12","text":"mañana iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias13","text":"iré a la panadería mañana","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias14","text":"la semana que viene iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias15","text":"pasado mañana iré a la panadería","kind":"learner"}
+{"id":"answer-sets/lesson-will-go:river.alias16","text":"voy a ir a la panadería","kind":"learner"}
 {"id":"answer-sets/lesson-will-go:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-will-go:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-will-go:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2678,17 +2703,17 @@
 {"id":"answer-sets/people-smith:tengo-que-ir.alias2","text":"sí, tengo que ir al río","kind":"learner"}
 {"id":"answer-sets/people-smith:tengo-que-ir.alias3","text":"hoy tengo que ir al río","kind":"learner"}
 {"id":"answer-sets/people-smith:tengo-que-ir.alias4","text":"tengo que ir al río hoy","kind":"learner"}
-{"id":"answer-sets/people-smith:buscare-madera","text":"buscaré madera para Luz","kind":"learner"}
-{"id":"answer-sets/people-smith:buscare-madera.alias1","text":"buscaré madera","kind":"learner"}
-{"id":"answer-sets/people-smith:buscare-madera.alias2","text":"yo buscaré madera para Luz","kind":"learner"}
-{"id":"answer-sets/people-smith:buscare-madera.alias3","text":"mañana buscaré madera para Luz","kind":"learner"}
-{"id":"answer-sets/people-smith:buscare-madera.alias4","text":"buscaré madera para Luz mañana","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio","text":"iré al río","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio.alias1","text":"yo iré al río","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio.alias2","text":"sí, iré al río","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio.alias3","text":"mañana iré al río","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio.alias4","text":"la semana que viene iré al río","kind":"learner"}
-{"id":"answer-sets/people-smith:ire-al-rio.alias5","text":"pasado mañana iré al río","kind":"learner"}
+{"id":"answer-sets/people-smith:buscare-madera","text":"buscaré madera","kind":"learner"}
+{"id":"answer-sets/people-smith:buscare-madera.alias1","text":"yo buscaré madera","kind":"learner"}
+{"id":"answer-sets/people-smith:buscare-madera.alias2","text":"mañana buscaré madera","kind":"learner"}
+{"id":"answer-sets/people-smith:buscare-madera.alias3","text":"buscaré madera mañana","kind":"learner"}
+{"id":"answer-sets/people-smith:buscare-madera.alias4","text":"buscaré madera para Luz","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia","text":"iré a la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia.alias1","text":"yo iré a la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia.alias2","text":"sí, iré a la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia.alias3","text":"mañana iré a la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia.alias4","text":"la semana que viene iré a la panadería","kind":"learner"}
+{"id":"answer-sets/people-smith:ire-a-la-panaderia.alias5","text":"pasado mañana iré a la panadería","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing","text":"qué tal","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias1","text":"cómo estás","kind":"learner"}
 {"id":"answer-sets/people-smith:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
@@ -2845,11 +2870,11 @@
 {"id":"answer-sets/places-village:luz-compro-pescado.alias2","text":"ella compró pescado","kind":"learner"}
 {"id":"answer-sets/places-village:luz-compro-pescado.alias3","text":"ayer Luz compró pescado","kind":"learner"}
 {"id":"answer-sets/places-village:luz-compro-pescado.alias4","text":"luz compró pescado ayer","kind":"learner"}
-{"id":"answer-sets/places-village:luz-hara-pan","text":"luz hará pan","kind":"learner"}
-{"id":"answer-sets/places-village:luz-hara-pan.alias1","text":"mañana Luz hará pan","kind":"learner"}
-{"id":"answer-sets/places-village:luz-hara-pan.alias2","text":"hará pan","kind":"learner"}
-{"id":"answer-sets/places-village:luz-hara-pan.alias3","text":"ella hará pan","kind":"learner"}
-{"id":"answer-sets/places-village:luz-hara-pan.alias4","text":"luz hará pan mañana","kind":"learner"}
+{"id":"answer-sets/places-village:hare-pan","text":"haré pan","kind":"learner"}
+{"id":"answer-sets/places-village:hare-pan.alias1","text":"yo haré pan","kind":"learner"}
+{"id":"answer-sets/places-village:hare-pan.alias2","text":"mañana haré pan","kind":"learner"}
+{"id":"answer-sets/places-village:hare-pan.alias3","text":"haré pan mañana","kind":"learner"}
+{"id":"answer-sets/places-village:hare-pan.alias4","text":"voy a hacer pan","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing","text":"qué tal","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias1","text":"cómo estás","kind":"learner"}
 {"id":"answer-sets/places-village:wellbeing.alias2","text":"cómo está usted","kind":"learner"}
@@ -4014,38 +4039,55 @@
 {"id":"intents:state_action.ex254","text":"luz va a hacer pan","kind":"learner","errors":[]}
 {"id":"intents:state_action.ex255","text":"mañana luz hizo pan","kind":"learner","errors":["conj.tense"]}
 {"id":"intents:state_action.ex256","text":"ella harás pan","kind":"learner","errors":["conj.person"]}
-{"id":"intents:state_action.ex257","text":"busqué madera","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex258","text":"león trabaja en el campo","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex259","text":"luz vive en la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex260","text":"mar va a trabajar en el río","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex261","text":"tú pescas mucho","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex262","text":"usted trabaja mucho","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex263","text":"voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex264","text":"yo voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex265","text":"voy a hacer el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex266","text":"hoy voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex267","text":"voy a hacer pan hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex268","text":"mañana voy a hacer pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex269","text":"voy a hago pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex270","text":"ayer hago pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex271","text":"hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex272","text":"yo hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex273","text":"hice el pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex274","text":"hoy hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex275","text":"ayer hice pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex276","text":"hice pan hoy","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex277","text":"ayer compré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex278","text":"yo compré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex279","text":"compré pan ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex280","text":"sí, compré pan","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex281","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
-{"id":"intents:state_action.ex282","text":"ayer fui a la panadería","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex283","text":"fui a la panadería ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex284","text":"ayer comí una manzana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex285","text":"comí una manzana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex286","text":"yo comí una manzana","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex287","text":"comí una manzana ayer","kind":"learner","errors":[]}
-{"id":"intents:state_action.ex288","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex257","text":"iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex258","text":"yo iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex259","text":"sí, iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex260","text":"mañana iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex261","text":"iré a la panadería mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex262","text":"la semana que viene iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex263","text":"pasado mañana iré a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex264","text":"voy a ir a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex265","text":"yo irá a la panadería","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex266","text":"ayer iré a la panadería","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex267","text":"haré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex268","text":"yo haré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex269","text":"mañana haré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex270","text":"haré pan mañana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex271","text":"pasado mañana haré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex272","text":"voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex273","text":"mañana voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex274","text":"mañana hice pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex275","text":"yo hará pan","kind":"learner","errors":["conj.person"]}
+{"id":"intents:state_action.ex276","text":"busqué madera","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex277","text":"león trabaja en el campo","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex278","text":"luz vive en la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex279","text":"mar va a trabajar en el río","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex280","text":"tú pescas mucho","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex281","text":"usted trabaja mucho","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex282","text":"yo voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex283","text":"voy a hacer el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex284","text":"hoy voy a hacer pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex285","text":"voy a hacer pan hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex286","text":"voy a hago pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex287","text":"ayer hago pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex288","text":"hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex289","text":"yo hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex290","text":"hice el pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex291","text":"hoy hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex292","text":"ayer hice pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex293","text":"hice pan hoy","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex294","text":"ayer compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex295","text":"yo compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex296","text":"compré pan ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex297","text":"sí, compré pan","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex298","text":"ayer compro pan","kind":"learner","errors":["conj.tense"]}
+{"id":"intents:state_action.ex299","text":"ayer fui a la panadería","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex300","text":"fui a la panadería ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex301","text":"ayer comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex302","text":"comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex303","text":"yo comí una manzana","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex304","text":"comí una manzana ayer","kind":"learner","errors":[]}
+{"id":"intents:state_action.ex305","text":"ayer como una manzana","kind":"learner","errors":["conj.tense"]}
 {"id":"intents:state_have.ex0","text":"tenemos frutas","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex1","text":"tenemos fruta","kind":"learner","errors":[]}
 {"id":"intents:state_have.ex2","text":"nosotros tenemos fruta","kind":"learner","errors":[]}
@@ -4672,29 +4714,30 @@
 {"id":"PHRASES.md:manana-comprare-pan.variant6","text":"pasado mañana compraré pan","kind":"learner"}
 {"id":"PHRASES.md:manana-comprare-pan.error","text":"mañana compré pan","kind":"learner","errors":["conj.tense"]}
 {"id":"PHRASES.md:tendre-pan.text","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}
-{"id":"PHRASES.md:luz-necesita-madera.text","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás?","kind":"npc"}
-{"id":"PHRASES.md:buscare-madera.text","text":"Buscaré madera para Luz.","kind":"learner"}
-{"id":"PHRASES.md:buscare-madera.variant1","text":"buscaré madera","kind":"learner"}
-{"id":"PHRASES.md:buscare-madera.variant2","text":"yo buscaré madera para Luz","kind":"learner"}
-{"id":"PHRASES.md:buscare-madera.variant3","text":"mañana buscaré madera para Luz","kind":"learner"}
-{"id":"PHRASES.md:buscare-madera.variant4","text":"buscaré madera para Luz mañana","kind":"learner"}
-{"id":"PHRASES.md:buscare-madera.error","text":"yo buscará madera para Luz","kind":"learner","errors":["conj.person"]}
-{"id":"PHRASES.md:mar-pescara.text","text":"¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?","kind":"npc"}
-{"id":"PHRASES.md:ire-al-rio.text","text":"Iré al río.","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.variant1","text":"yo iré al río","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.variant2","text":"sí, iré al río","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.variant3","text":"mañana iré al río","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.variant4","text":"la semana que viene iré al río","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.variant5","text":"pasado mañana iré al río","kind":"learner"}
-{"id":"PHRASES.md:ire-al-rio.error","text":"yo irá al río","kind":"learner","errors":["conj.person"]}
-{"id":"PHRASES.md:el-dia-de-manana.text","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
-{"id":"PHRASES.md:que-hara-luz.text","text":"¿Qué hará Luz mañana?","kind":"npc"}
-{"id":"PHRASES.md:luz-hara-pan.text","text":"Luz hará pan.","kind":"learner"}
-{"id":"PHRASES.md:luz-hara-pan.variant1","text":"mañana Luz hará pan","kind":"learner"}
-{"id":"PHRASES.md:luz-hara-pan.variant2","text":"hará pan","kind":"learner"}
-{"id":"PHRASES.md:luz-hara-pan.variant3","text":"ella hará pan","kind":"learner"}
-{"id":"PHRASES.md:luz-hara-pan.variant4","text":"Luz hará pan mañana","kind":"learner"}
-{"id":"PHRASES.md:luz-hara-pan.error","text":"mañana Luz hizo pan","kind":"learner","errors":["conj.tense"]}
+{"id":"PHRASES.md:luz-necesita-madera.text","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
+{"id":"PHRASES.md:buscare-madera.text","text":"Buscaré madera.","kind":"learner"}
+{"id":"PHRASES.md:buscare-madera.variant1","text":"yo buscaré madera","kind":"learner"}
+{"id":"PHRASES.md:buscare-madera.variant2","text":"mañana buscaré madera","kind":"learner"}
+{"id":"PHRASES.md:buscare-madera.variant3","text":"buscaré madera mañana","kind":"learner"}
+{"id":"PHRASES.md:buscare-madera.variant4","text":"buscaré madera para Luz","kind":"learner"}
+{"id":"PHRASES.md:buscare-madera.error","text":"yo buscará madera","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:mar-tiene-madera.text","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
+{"id":"PHRASES.md:ire-a-la-panaderia.text","text":"Iré a la panadería.","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant1","text":"yo iré a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant2","text":"sí, iré a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant3","text":"mañana iré a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant4","text":"iré a la panadería mañana","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant5","text":"la semana que viene iré a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.variant6","text":"pasado mañana iré a la panadería","kind":"learner"}
+{"id":"PHRASES.md:ire-a-la-panaderia.error","text":"yo irá a la panadería","kind":"learner","errors":["conj.person"]}
+{"id":"PHRASES.md:el-dia-de-manana.text","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
+{"id":"PHRASES.md:que-haras-tu.text","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
+{"id":"PHRASES.md:hare-pan.text","text":"Haré pan.","kind":"learner"}
+{"id":"PHRASES.md:hare-pan.variant1","text":"yo haré pan","kind":"learner"}
+{"id":"PHRASES.md:hare-pan.variant2","text":"mañana haré pan","kind":"learner"}
+{"id":"PHRASES.md:hare-pan.variant3","text":"haré pan mañana","kind":"learner"}
+{"id":"PHRASES.md:hare-pan.variant4","text":"pasado mañana haré pan","kind":"learner"}
+{"id":"PHRASES.md:hare-pan.error","text":"yo hará pan","kind":"learner","errors":["conj.person"]}
 {"id":"PHRASES.md:tienes-veinte-panes.text","text":"Tienes veinte panes.","kind":"learner"}
 {"id":"PHRASES.md:tienes-veinte-panes.variant1","text":"tú tienes veinte panes","kind":"learner"}
 {"id":"PHRASES.md:tienes-veinte-panes.variant2","text":"sí, tienes veinte panes","kind":"learner"}
@@ -4951,8 +4994,8 @@
 {"id":"checks.json:hear.adonde-fueron","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?","kind":"npc"}
 {"id":"checks.json:hear.que-haras-manana","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"checks.json:hear.tendre-pan","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}
-{"id":"checks.json:hear.mar-pescara","text":"¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?","kind":"npc"}
-{"id":"checks.json:hear.el-dia-de-manana","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
+{"id":"checks.json:hear.mar-tiene-madera","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
+{"id":"checks.json:hear.el-dia-de-manana","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
 {"id":"checks.json:hear.once-a-quince","text":"Once, doce, trece, catorce, quince.","kind":"npc"}
 {"id":"checks.json:hear.tengo-quince-manzanas","text":"¡Hola! Hoy hay mercado. Tengo quince manzanas.","kind":"npc"}
 {"id":"checks.json:hear.que-venderas-manana","text":"¿Y qué venderás mañana?","kind":"npc"}

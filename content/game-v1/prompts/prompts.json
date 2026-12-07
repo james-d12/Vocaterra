@@ -747,7 +747,7 @@
     "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
     "agentId": "smith",
     "slotGrammarIds": [],
-    "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?"
+    "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?"
   },
   {
     "promptId": "lesson-will-go",
@@ -757,7 +757,7 @@
     "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
     "agentId": "smith",
     "slotGrammarIds": [],
-    "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?"
+    "text": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?"
   },
   {
     "promptId": "lesson-luz-will",
@@ -1048,5 +1048,15 @@
     "agentId": "fisher",
     "slotGrammarIds": [],
     "text": "¿Y Domingo? ¿Qué compró ayer?"
+  },
+  {
+    "promptId": "lesson-will-bake",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-will-bake",
+    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
+    "agentId": "fisher",
+    "slotGrammarIds": [],
+    "text": "¿Y tú? ¿Qué harás mañana?"
   }
 ]

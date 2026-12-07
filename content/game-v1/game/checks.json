@@ -793,12 +793,12 @@
       "correct": 0
     },
     {
-      "id": "hear.mar-pescara",
+      "id": "hear.mar-tiene-madera",
       "kind": "comprehension",
-      "phrase": "mar-pescara",
+      "phrase": "mar-tiene-madera",
       "lesson": "manana-en-el-pueblo",
       "line": "guide.lesson.smith.go.1",
-      "spanish": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?",
+      "spanish": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?",
       "options": [
         {},
         {},
@@ -812,7 +812,7 @@
       "phrase": "el-dia-de-manana",
       "lesson": "manana-en-el-pueblo",
       "line": "guide.lesson.fisher.day.1",
-      "spanish": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.",
+      "spanish": "¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.",
       "options": [
         {},
         {},
@@ -837,19 +837,19 @@
       "intent": "state_action"
     },
     {
-      "id": "say.ire-al-rio",
+      "id": "say.ire-a-la-panaderia",
       "kind": "production",
-      "phrase": "ire-al-rio",
+      "phrase": "ire-a-la-panaderia",
       "lesson": "manana-en-el-pueblo",
       "prompt": "lesson-will-go",
       "intent": "state_action"
     },
     {
-      "id": "say.luz-hara-pan",
+      "id": "say.hare-pan",
       "kind": "production",
-      "phrase": "luz-hara-pan",
+      "phrase": "hare-pan",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "lesson-luz-will",
+      "prompt": "lesson-will-bake",
       "intent": "state_action"
     },
     {

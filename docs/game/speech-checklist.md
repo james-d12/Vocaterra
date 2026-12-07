@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 2014 of the 2014 files have no mark (guide 670, villager 252, baker 236, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2016 of the 2016 files have no mark (guide 670, villager 252, baker 236, shopkeeper 208, farmer 200, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -771,8 +771,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.fisher.bread.1 | speech/fisher/guide.lesson.fisher.bread.1.wav | fisher | 0.9 | Y hay pan en la panadería. |  |
 | guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.slow.wav | fisher | 0.72 | ¿Quieres comprar algo? |  |
 | guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.wav | fisher | 0.9 | ¿Quieres comprar algo? |  |
-| guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
-| guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
+| guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí. |  |
+| guide.lesson.fisher.day.1 | speech/fisher/guide.lesson.fisher.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí. |  |
 | guide.lesson.fisher.domingo.1 | speech/fisher/guide.lesson.fisher.domingo.1.slow.wav | fisher | 0.72 | ¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer? |  |
 | guide.lesson.fisher.domingo.1 | speech/fisher/guide.lesson.fisher.domingo.1.wav | fisher | 0.9 | ¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer? |  |
 | guide.lesson.fisher.going.1 | speech/fisher/guide.lesson.fisher.going.1.slow.wav | fisher | 0.72 | Y con las monedas, ¿adónde vas? |  |
@@ -781,8 +781,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.fisher.hay.1 | speech/fisher/guide.lesson.fisher.hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.slow.wav | fisher | 0.72 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
 | guide.lesson.fisher.left.1 | speech/fisher/guide.lesson.fisher.left.1.wav | fisher | 0.9 | En el pueblo, mira la torre. La panadería está a la izquierda. |  |
-| guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.slow.wav | fisher | 0.72 | ¿Qué hará Luz mañana? |  |
-| guide.lesson.fisher.luz_will.1 | speech/fisher/guide.lesson.fisher.luz_will.1.wav | fisher | 0.9 | ¿Qué hará Luz mañana? |  |
+| guide.lesson.fisher.make.1 | speech/fisher/guide.lesson.fisher.make.1.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué harás mañana? |  |
+| guide.lesson.fisher.make.1 | speech/fisher/guide.lesson.fisher.make.1.wav | fisher | 0.9 | ¿Y tú? ¿Qué harás mañana? |  |
 | guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.slow.wav | fisher | 0.72 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
 | guide.lesson.fisher.meet.1 | speech/fisher/guide.lesson.fisher.meet.1.wav | fisher | 0.9 | ¡Hola! Me llamo Mar. ¿Y tú? |  |
 | guide.lesson.fisher.near.1 | speech/fisher/guide.lesson.fisher.near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
@@ -887,16 +887,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.smith.ate.1 | speech/smith/guide.lesson.smith.ate.1.wav | smith | 1.0 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza? |  |
 | guide.lesson.smith.bye.1 | speech/smith/guide.lesson.smith.bye.1.slow.wav | smith | 0.8 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
 | guide.lesson.smith.bye.1 | speech/smith/guide.lesson.smith.bye.1.wav | smith | 1.0 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
-| guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.wav | smith | 1.0 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
+| guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
+| guide.lesson.smith.go.1 | speech/smith/guide.lesson.smith.go.1.wav | smith | 1.0 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
 | guide.lesson.smith.order.1 | speech/smith/guide.lesson.smith.order.1.slow.wav | smith | 0.8 | ¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien? |  |
 | guide.lesson.smith.order.1 | speech/smith/guide.lesson.smith.order.1.wav | smith | 1.0 | ¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien? |  |
 | guide.lesson.smith.plan.1 | speech/smith/guide.lesson.smith.plan.1.slow.wav | smith | 0.8 | ¡Muy bien! ¿Qué vas a hacer ahora? |  |
 | guide.lesson.smith.plan.1 | speech/smith/guide.lesson.smith.plan.1.wav | smith | 1.0 | ¡Muy bien! ¿Qué vas a hacer ahora? |  |
 | guide.lesson.smith.want.1 | speech/smith/guide.lesson.smith.want.1.slow.wav | smith | 0.8 | ¿Qué quieres? |  |
 | guide.lesson.smith.want.1 | speech/smith/guide.lesson.smith.want.1.wav | smith | 1.0 | ¿Qué quieres? |  |
-| guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
+| guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| guide.lesson.smith.wood.1 | speech/smith/guide.lesson.smith.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.slow.wav | guide | 0.8 | Toma una fruta. |  |
 | guide.lesson.take.1 | speech/guide/guide.lesson.take.1.wav | guide | 1.0 | Toma una fruta. |  |
 | guide.lesson.task.1 | speech/guide/guide.lesson.task.1.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
@@ -1315,8 +1315,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
-| phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera para Luz. |  |
-| phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
+| phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera. |  |
+| phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera. |  |
 | phrase.comieron-pan | speech/guide/phrase.comieron-pan.slow.wav | guide | 0.8 | Comieron pan. |  |
 | phrase.comieron-pan | speech/guide/phrase.comieron-pan.wav | guide | 1.0 | Comieron pan. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
@@ -1359,6 +1359,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.wav | guide | 1.0 | Fuimos a la panadería. |  |
 | phrase.gracias | speech/guide/phrase.gracias.slow.wav | guide | 0.8 | Gracias. |  |
 | phrase.gracias | speech/guide/phrase.gracias.wav | guide | 1.0 | Gracias. |  |
+| phrase.hare-pan | speech/guide/phrase.hare-pan.slow.wav | guide | 0.8 | Haré pan. |  |
+| phrase.hare-pan | speech/guide/phrase.hare-pan.wav | guide | 1.0 | Haré pan. |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.slow.wav | guide | 0.8 | ¿Hay pan? |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.wav | guide | 1.0 | ¿Hay pan? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.slow.wav | guide | 0.8 | ¿Hay un pozo en el pueblo? |  |
@@ -1371,12 +1373,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hizo-pan | speech/guide/phrase.hizo-pan.wav | guide | 1.0 | Hizo pan. |  |
 | phrase.hola | speech/guide/phrase.hola.slow.wav | guide | 0.8 | Hola. |  |
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
-| phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.slow.wav | guide | 0.8 | Iré al río. |  |
-| phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.wav | guide | 1.0 | Iré al río. |  |
+| phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.slow.wav | guide | 0.8 | Iré a la panadería. |  |
+| phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.wav | guide | 1.0 | Iré a la panadería. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.slow.wav | guide | 0.8 | La manzana es grande. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.wav | guide | 1.0 | La manzana es grande. |  |
-| phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.slow.wav | guide | 0.8 | Luz hará pan. |  |
-| phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.wav | guide | 1.0 | Luz hará pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.slow.wav | guide | 0.8 | Mañana compraré pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.wav | guide | 1.0 | Mañana compraré pan. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.slow.wav | guide | 0.8 | Mañana venderé fruta. |  |
@@ -1681,12 +1681,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.lesson-what | speech/guide/prompt.lesson-what.wav | guide | 1.0 | Mira. |  |
 | prompt.lesson-who | speech/villager/prompt.lesson-who.slow.wav | villager | 0.8 | ¿Quién es Domingo? |  |
 | prompt.lesson-who | speech/villager/prompt.lesson-who.wav | villager | 1.0 | ¿Quién es Domingo? |  |
+| prompt.lesson-will-bake | speech/fisher/prompt.lesson-will-bake.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué harás mañana? |  |
+| prompt.lesson-will-bake | speech/fisher/prompt.lesson-will-bake.wav | fisher | 0.9 | ¿Y tú? ¿Qué harás mañana? |  |
 | prompt.lesson-will-buy | speech/baker/prompt.lesson-will-buy.slow.wav | baker | 0.8 | ¿Qué harás mañana? |  |
 | prompt.lesson-will-buy | speech/baker/prompt.lesson-will-buy.wav | baker | 1.0 | ¿Qué harás mañana? |  |
-| prompt.lesson-will-fetch | speech/smith/prompt.lesson-will-fetch.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| prompt.lesson-will-fetch | speech/smith/prompt.lesson-will-fetch.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| prompt.lesson-will-go | speech/smith/prompt.lesson-will-go.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| prompt.lesson-will-go | speech/smith/prompt.lesson-will-go.wav | smith | 1.0 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
+| prompt.lesson-will-fetch | speech/smith/prompt.lesson-will-fetch.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| prompt.lesson-will-fetch | speech/smith/prompt.lesson-will-fetch.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| prompt.lesson-will-go | speech/smith/prompt.lesson-will-go.slow.wav | smith | 0.8 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
+| prompt.lesson-will-go | speech/smith/prompt.lesson-will-go.wav | smith | 1.0 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
 | prompt.lesson-will-make | speech/villager/prompt.lesson-will-make.slow.wav | villager | 0.8 | ¿Qué va a hacer Domingo? |  |
 | prompt.lesson-will-make | speech/villager/prompt.lesson-will-make.wav | villager | 1.0 | ¿Qué va a hacer Domingo? |  |
 | prompt.lesson-will-sell | speech/farmer/prompt.lesson-will-sell.slow.wav | farmer | 0.8 | ¿Y qué venderás mañana? |  |

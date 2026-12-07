@@ -56,7 +56,7 @@ public sealed class LessonPhrasesInFreeTalkTests
     [InlineData("smith", "Mañana compraré pan.", "manana-comprare-pan")] // Luz's lesson, said to Domingo
     [InlineData("smith", "Domingo, mañana compraré pan.", "manana-comprare-pan")] // his name as a vocative, read as he reads it
     [InlineData("smith", "hola, compraré pan mañana", "manana-comprare-pan")] // a greeting first, and one of the row's variants
-    [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")] // his own lesson's, which his focus does not name
+    [InlineData("fisher", "Haré pan.", "hare-pan")] // his own lesson's, which his focus does not name
     [InlineData("farmer", "Me gusta la manzana.", "me-gusta-la-manzana")]
     public void APhraseOfALessonDoneIsCreditedAtAnyNpc(string npc, string line, string phrase)
     {
@@ -68,8 +68,8 @@ public sealed class LessonPhrasesInFreeTalkTests
     }
 
     [Theory]
-    [InlineData("fisher", "Luz hará pan.", "luz-hara-pan")]
-    [InlineData("fisher", "Mar, luz hará pan.", "luz-hara-pan")]
+    [InlineData("fisher", "Haré pan.", "hare-pan")]
+    [InlineData("fisher", "Mar, haré pan.", "hare-pan")]
     [InlineData("farmer", "hola, me gusta la manzana", "me-gusta-la-manzana")]
     public void TheLearnerModelIsToldTheSamePhrase(string npc, string line, string phrase)
     {

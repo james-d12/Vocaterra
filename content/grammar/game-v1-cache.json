@@ -38,6 +38,12 @@
       "matches": []
     },
     {
+      "key": "00a766c36b896c3eea64ed138e893106adb485bc7c9034713c40ba99a20a178f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Pasado mañana haré pan",
+      "matches": []
+    },
+    {
       "key": "00a8133e364f61f0235fa4b15a9308cc0d0ecad93654b4352c77cfecc559c096",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Repetir",
@@ -1063,12 +1069,6 @@
       ]
     },
     {
-      "key": "13febdefefeba6c1122520b2a9d2af6fdf91d33ebec4c901682741c05e2667b8",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar ayer en la plaza?",
-      "matches": []
-    },
-    {
       "key": "14274954291e27d711e143a41fc9f0edb1c4b899b7c30ff2db9968687c31553c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un gorro por favor",
@@ -1647,6 +1647,12 @@
       "matches": []
     },
     {
+      "key": "1bdca25fec6965a591ded9e0f06d4ce2303eb01e7d52412b9487b459bbda5fed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Iré a la panadería.",
+      "matches": []
+    },
+    {
       "key": "1c1951a63cbc07eda17a66ee7873ad5fff3913d72f9c9fb5ea7c276e11aaa948",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, puedo buscar madera.",
@@ -1821,6 +1827,12 @@
       "matches": []
     },
     {
+      "key": "1f21a1a3c6068bb1fb071745f4db908a2af1b1eb167c0af191534e5d6fa27238",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana buscaré madera",
+      "matches": []
+    },
+    {
       "key": "1f30284196ecc8dd09c060f13bcb7353c9c17f51491ee195649dc43a72c91975",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo sueño.",
@@ -1902,12 +1914,6 @@
       "key": "2145541a82186cc338c8bda4f3b5fcc2b9d17fd3914ef16c99c2347a9bd195f4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes un libro de libro.",
-      "matches": []
-    },
-    {
-      "key": "214f6177c9b08488fa9b2d3dc780e77be00b72f886ec8cfc78744d17610dacb4",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mañana Luz hará pan",
       "matches": []
     },
     {
@@ -2331,6 +2337,23 @@
       "matches": []
     },
     {
+      "key": "295a78eedb3398fe86e38f25a82dee2547dab8dfd07f7192c0fae1363a07080b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.",
+      "matches": [
+        {
+          "rule": "MIN_DIAS_SEMANA",
+          "issueType": "typographical",
+          "message": "Los días de la semana se escriben en minúsculas, excepto si forman parte de un nombre propio.",
+          "offset": 28,
+          "length": 7,
+          "replacements": [
+            "domingo"
+          ]
+        }
+      ]
+    },
+    {
       "key": "296c11d17ccc7fbb8c5bca6fafcc71ce2c4507e1cf814dfdcde0002a8fd59005",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das agua por favor",
@@ -2621,6 +2644,12 @@
       "matches": []
     },
     {
+      "key": "2de24b27263821ae48c5addc41107e4c104148b946bb7279d28065432ed63e6b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo buscaré madera",
+      "matches": []
+    },
+    {
       "key": "2e00b7d016a3cb1b0494a2f909418868f679557c851b0d4ee6e9d15a25034f3e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das tela",
@@ -2695,12 +2724,6 @@
       "key": "2f54bdf1f67579589c4b08cf46c707be60a2e44faea684ef40ee42002dc5e2fe",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a comer una fruta",
-      "matches": []
-    },
-    {
-      "key": "2f5cd874947af7f8d970f8b08296b1f2cfe81e82a66c29b0073616a5666a3122",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Buscaré madera para Luz mañana",
       "matches": []
     },
     {
@@ -3554,6 +3577,12 @@
       ]
     },
     {
+      "key": "3de61f306d78f9894e3235a4bd8c1c3988dfc93c62cb99746c8718ac174d5746",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo haré pan",
+      "matches": []
+    },
+    {
       "key": "3e07a5d020024e21d5cd988a70c93274872b0bcb118d61537aa8b2a87375bda5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo que ir al río hoy",
@@ -3640,6 +3669,12 @@
       "key": "3f73f08faa4ab893d2a459da006050b87ea5d660150ba5d25b58c7a40db1e93f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me llamo Rosa.",
+      "matches": []
+    },
+    {
+      "key": "3f790bd4513c02f17455ead48cfd6d612a4fced99af4b9ce8b1a371ed6bac890",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buscaré madera.",
       "matches": []
     },
     {
@@ -3955,6 +3990,12 @@
       ]
     },
     {
+      "key": "453425dc3df56d0ea5394beb6934f43c291cef3fb576ee445669e0d5275af4fd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí, iré a la panadería",
+      "matches": []
+    },
+    {
       "key": "45399a4e278b550d3534e06a2555d2cb571a3173b8f0b3c7043b89a53798db57",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito una chaqueta",
@@ -4018,6 +4059,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí no hay una espada.",
       "matches": []
+    },
+    {
+      "key": "463d25b6ab66aa650afc390c65e4932840dc6f172f03fb650b46d5f5b9e7eca8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hará pan",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «hará».",
+          "offset": 3,
+          "length": 4,
+          "replacements": [
+            "haré"
+          ]
+        }
+      ]
     },
     {
       "key": "4652d41d1369b6c9766b1168d63bbe92fb8b06121dc00dd19acef14cb3fb51ce",
@@ -4400,6 +4458,12 @@
       "key": "4b537a18233ae65109cae115d8f85676e4ec15f83089caf77ff4d62e534fa2ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada está allí, espada, a dos espadas.",
+      "matches": []
+    },
+    {
+      "key": "4b6b1b845a5ae49465ff888d6ae378ddb7c99c2f48c99f2da9bc4b854257814b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Haré pan mañana",
       "matches": []
     },
     {
@@ -5216,6 +5280,12 @@
       "matches": []
     },
     {
+      "key": "5858c475c100ce1b75616c3f40200e9e35d72b8401488e487807121a1a00ae95",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana iré a la panadería",
+      "matches": []
+    },
+    {
       "key": "588b3fd87ce5950b6e8cc5ced6c2aa81ad902f894ba4c0c4e205e62dbf4a9a06",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiere fruta",
@@ -5354,6 +5424,12 @@
       "key": "5a9812585b309770a2c51a21b286e73f833e4794cec526b1672d6b5f8af046c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada sale de la espada.",
+      "matches": []
+    },
+    {
+      "key": "5aa46944ae28367c2502caff2c34d4ebe53c5b0ca8ec2e30b6564550380bd652",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Pasado mañana iré a la panadería",
       "matches": []
     },
     {
@@ -5574,12 +5650,6 @@
       "key": "5ea6c530eb7d67a4834e5cfa284cef92dad5c2cf0e03c2e2c6e24cdf5b21295c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo fui a la panadería",
-      "matches": []
-    },
-    {
-      "key": "5ea845d47f8c1ffc9fd9b2708f6e0d2425d9ad28455e1f7b89e456704fde444e",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mañana buscaré madera para Luz",
       "matches": []
     },
     {
@@ -6326,6 +6396,12 @@
       "matches": []
     },
     {
+      "key": "693ee99813e823713b9e246f37d56a5e5eb2ff0df19803ff3433febf8ed154b1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Iré a la panadería",
+      "matches": []
+    },
+    {
       "key": "69500d58e2e83503cb336dc29954e8e38598d52687586193fdff9766759df03c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a compro pan",
@@ -6759,6 +6835,12 @@
       "matches": []
     },
     {
+      "key": "7171810330bdbddfd96b90ed514f884500eb2b89fb981a0c508f4d458179714e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buscaré madera mañana",
+      "matches": []
+    },
+    {
       "key": "717b69851bf04f83792cc20a5c06a9737aa5ed0e78a64091458ce737d47ebb39",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "después",
@@ -6828,23 +6910,6 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí quiero madera por favor",
       "matches": []
-    },
-    {
-      "key": "72b5feae1bbd482991f7bc3a7364c28c084d84a7707f1e1ec3268863e88b5213",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo buscará madera para Luz",
-      "matches": [
-        {
-          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
-          "issueType": "inconsistency",
-          "message": "Posible falta de concordancia entre «Yo» y «buscará».",
-          "offset": 3,
-          "length": 7,
-          "replacements": [
-            "buscaré"
-          ]
-        }
-      ]
     },
     {
       "key": "72b7afbb58e3c7ff194f3f0b80b7d808a551d02415743fcafb85a599b6a0464e",
@@ -6958,12 +7023,6 @@
       "key": "7453ffbbec582e04128b6367010fa6c75e8a3dd00486ea21cbfe280960078dc2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tendero",
-      "matches": []
-    },
-    {
-      "key": "747f0ec5d62345afc4b98c24e25292e5b824464fc2e2333275f7c03a12a9e26f",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mañana Luz hizo pan",
       "matches": []
     },
     {
@@ -7106,6 +7165,12 @@
       "key": "7634531e1a681c894b343a1e28eb13a06f10320c178b75ecddb7fc449d50153a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué precio tiene el pan",
+      "matches": []
+    },
+    {
+      "key": "7650f3055996933eb3e894e18fec082873ea0ee135bc6a5cfaa36b27308b3138",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La semana que viene iré a la panadería",
       "matches": []
     },
     {
@@ -9604,12 +9669,6 @@
       "matches": []
     },
     {
-      "key": "9fb4201b070f037b694ed7559fdcaf837c3950495f9b101d7f4ca238907bb788",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Yo buscaré madera para Luz",
-      "matches": []
-    },
-    {
       "key": "9fc88a2397f9341d636e91f7bc0d816d3c2491f3dee0c47ba602494ad7b955ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la bolsa",
@@ -10767,6 +10826,12 @@
       "matches": []
     },
     {
+      "key": "b1e5960d63f7f6204c36be39b5ca920abfdbab1e4da7f673f72cd4e4757d6657",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo iré a la panadería",
+      "matches": []
+    },
+    {
       "key": "b1ed63263664750c79acbe062d74400be790b34550a8194f58548d555a01c94e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí yo fui a la panadería",
@@ -11622,6 +11687,12 @@
       "matches": []
     },
     {
+      "key": "c236ec019f2e039e415b10a67ffe12bf76495bccaaf4f58dbb8b6758f41be40b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana haré pan",
+      "matches": []
+    },
+    {
       "key": "c2411ec86a4bcb854bf8727d3c64e5042581879257c2d7dbf9b8310f83ca1c69",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero fruta por favor",
@@ -11679,12 +11750,6 @@
       "key": "c33e27ea65ce99671d78ecc624c147df8b2478f11f78ee31161284feb3a58593",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy al pueblo",
-      "matches": []
-    },
-    {
-      "key": "c35684a72bf25be3c92413764f46f62ad6425141d6d82c165aff43a375668dc2",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?",
       "matches": []
     },
     {
@@ -11816,6 +11881,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo frío.",
       "matches": []
+    },
+    {
+      "key": "c601a1adcb66a84de00b217d8315e4c7b7da6894f21f51397cfcc653e36dc065",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo buscará madera",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «buscará».",
+          "offset": 3,
+          "length": 7,
+          "replacements": [
+            "buscaré"
+          ]
+        }
+      ]
     },
     {
       "key": "c603b493d4e9c02b19d70f4d36045532c56d868f0045775626c2080cdb56d9ae",
@@ -12340,6 +12422,12 @@
       "matches": []
     },
     {
+      "key": "ce4b6adb8c8ef519bc7e5e4c80bf539944c5eb6b5ac6ae561c9fd84abcdccaf1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Y tú? ¿Qué harás mañana?",
+      "matches": []
+    },
+    {
       "key": "ce51354d0d4ddde25bf9f869a0d25cf2dbd212179c2b43372f53a123634a6b27",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Ya lo tienes todo!",
@@ -12506,6 +12594,12 @@
       "key": "d0a68b08d3867149573fd7b1c6cc5c3090675a6f9201cd9ddf3d5b8600fe2193",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer fui al río.",
+      "matches": []
+    },
+    {
+      "key": "d0be5c1b7973773254834ffb7a086a32a43040fd6383fdc381113fad0fa2e0e2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?",
       "matches": []
     },
     {
@@ -13149,6 +13243,12 @@
       "matches": []
     },
     {
+      "key": "dd1bfb68facf7a581d5474d6cd1408f21a47feb01acf88b775b54fffa63e8b8d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a ir a la panadería",
+      "matches": []
+    },
+    {
       "key": "dd291ea119c2c8dd0c4d43c23f12e29474947e5e32a907ea18a37e1ba878ce4c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das una mochila",
@@ -13493,6 +13593,12 @@
       "matches": []
     },
     {
+      "key": "e1af68c77423188d9d54437c6086035c49e9cd78ae097c96cfb2d20fa0f03433",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Haré pan",
+      "matches": []
+    },
+    {
       "key": "e221b0acf6e83f3617880720a015b274f393b8d93498b905b98582556cf5519f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a comer frutas",
@@ -13674,6 +13780,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está lejos la panadería",
       "matches": []
+    },
+    {
+      "key": "e45acdc6e489fc6554f66b3c36a553c14b1611f98474ce1ca47e73e7e0bbbc12",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo irá a la panadería",
+      "matches": [
+        {
+          "rule": "AGREEMENT_PRONOUNSUBJECT_VERB",
+          "issueType": "inconsistency",
+          "message": "Posible falta de concordancia entre «Yo» y «irá».",
+          "offset": 3,
+          "length": 3,
+          "replacements": [
+            "iré"
+          ]
+        }
+      ]
     },
     {
       "key": "e4e4015149ddba613ea9b571b3bb848dda9edf744b0b806777ae920269229baf",
@@ -13949,6 +14072,12 @@
       "matches": []
     },
     {
+      "key": "e8ee1020d8415d017cd273828b5b9e255e781ec938588df2166ffcbc73648917",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?",
+      "matches": []
+    },
+    {
       "key": "e903730dfb3a3be078f4e848e6a51bf084bb7f8398c937426e3950e6f5ef8a30",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto es todo esto?",
@@ -14129,6 +14258,12 @@
       "key": "ebdce26959dddfb4eb20f60c381071c07e34fe8e875f5b05136717cdd85e6b06",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "De nada.",
+      "matches": []
+    },
+    {
+      "key": "ec007b13588f8fcf6e0c3ee5c694a879298a31cf9a592da5e7e672e0c5b2d57f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Iré a la panadería mañana",
       "matches": []
     },
     {
@@ -14836,6 +14971,12 @@
       ]
     },
     {
+      "key": "f6bad2a55b269488fd91cfa8dd125dfecc4bfe840374656a2cf9283f1b86d7a8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer iré a la panadería",
+      "matches": []
+    },
+    {
       "key": "f6cf1c0dc79b64dd0f4430a4b64825d558e2d8b74359a56aaebf0a5bab20604b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda el puente",
@@ -15255,6 +15396,12 @@
       "matches": []
     },
     {
+      "key": "ff05b92994212349a6b73b832802ca0dba5de01759e5f9644da0d9fa29a9d1f5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana hice pan",
+      "matches": []
+    },
+    {
       "key": "ff154471a5915bf2e0e42979ab2c021e35cb2906b63addc17abe3798fccbc8f5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pasado mañana compraré pan",
@@ -15341,6 +15488,12 @@
       "key": "ffd4fedf0b84b964f1a5bf1f839db44e9414b884efa5502b44bdccde9502b899",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Veinte panes",
+      "matches": []
+    },
+    {
+      "key": "fff6933037df227b25dc14e4f0d58015cbfa4973ea41206bcefcfb8892e42993",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Haré pan.",
       "matches": []
     },
     {
