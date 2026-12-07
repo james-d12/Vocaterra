@@ -135,6 +135,7 @@ public sealed class ContentMutationGen
         if (expandAgents)
         {
             ExpandAgentFiles(directory);
+            SyncLengths();
         }
 
         _original = ContentManifest.FromJson(Encoding.UTF8.GetString(_files["manifest.json"]));
@@ -303,6 +304,17 @@ public sealed class ContentMutationGen
     // Replaces each agent file of the catalog by the long form of its loaded definition, leaves out the behaviour modules (no agent includes one any more,
     // and a mutation of a module nobody includes is accepted by design, which would be a tolerance for a file the walk should not reach) and their provenance
     // items, and recomputes the manifest for the files that changed. Works whichever form the repository's agent files are in.
+    // After the agents are expanded (the modules gone, the agent files longer) the lengths follow the in-memory files; the speech clips keep the length they have on disk.
+    private void SyncLengths()
+    {
+        var clips = _lengths.Where(static pair => pair.Key.StartsWith("speech/", StringComparison.Ordinal)).ToList();
+        _lengths.Clear();
+        foreach (var (relative, length) in _files.Select(static pair => (pair.Key, (long)pair.Value.Length)).Concat(clips.Select(static pair => (pair.Key, pair.Value))).OrderBy(static pair => pair.Item1, StringComparer.Ordinal))
+        {
+            _lengths[relative] = length;
+        }
+    }
+
     private void ExpandAgentFiles(string directory)
     {
         var bundle = SpanishContent.Load(directory, new ContentLoadOptions { VerifyHashes = false });
