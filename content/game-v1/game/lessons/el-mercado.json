@@ -6,7 +6,7 @@
   "level": "a2",
   "autoStart": false,
   "after": "manana-en-el-pueblo",
-  "session": 10,
+  "session": 11,
   "verbs": [
     {
       "lemma": "vender",
@@ -62,7 +62,7 @@
           "line": "manana-en-el-pueblo.tomorrow.1"
         },
         {
-          "phrase": "mar-pesco-en-el-rio",
+          "phrase": "fue-a-la-panaderia",
           "line": "el-mercado.mar.1"
         }
       ]

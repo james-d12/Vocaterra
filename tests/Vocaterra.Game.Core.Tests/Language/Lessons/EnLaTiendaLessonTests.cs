@@ -379,8 +379,8 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(
             [
-                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-y-manana", "ayer-en-el-pueblo", "manana-en-el-pueblo",
-                "el-mercado", "en-la-panaderia",
+                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo",
+                "el-mercado", "en-la-panaderia", "ayer-y-manana",
             ],
             book.Lessons.Select(static l => l.Id));
         var after = book.Lessons.ToDictionary(static l => l.Id, static l => l.After);
@@ -389,10 +389,10 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal("numeros-y-pan", after["gente-del-pueblo"]);
         Assert.Equal("gente-del-pueblo", after["personas"]);
         Assert.Equal("personas", after["como-es"]);
-        Assert.Equal("ayer", after["ayer-y-manana"]); // Z12: the old lesson waits after the new «ayer» until Z13 rebuilds it and Z14 deletes it
+        Assert.Equal("en-la-panaderia", after["ayer-y-manana"]); // Z13: the old lesson moved to the end of the book; Z14 deletes it
         Assert.Equal("como-es", after["ayer"]);
-        Assert.Equal("ayer-y-manana", after["ayer-en-el-pueblo"]);
-        Assert.Equal("ayer-y-manana", after["en-la-panaderia"]);
+        Assert.Equal("ayer", after["ayer-en-el-pueblo"]);
+        Assert.Equal("el-mercado", after["en-la-panaderia"]);
     }
 
     [Fact]

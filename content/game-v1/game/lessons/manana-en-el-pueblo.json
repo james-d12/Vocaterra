@@ -6,23 +6,11 @@
   "level": "a2",
   "autoStart": false,
   "after": "ayer-en-el-pueblo",
-  "session": 9,
+  "session": 10,
   "verbs": [
     {
       "lemma": "comprar",
       "person": "1",
-      "number": "sg",
-      "tense": "fut"
-    },
-    {
-      "lemma": "comprar",
-      "person": "2",
-      "number": "sg",
-      "tense": "fut"
-    },
-    {
-      "lemma": "comprar",
-      "person": "3",
       "number": "sg",
       "tense": "fut"
     },
@@ -34,6 +22,12 @@
     },
     {
       "lemma": "buscar",
+      "person": "1",
+      "number": "sg",
+      "tense": "fut"
+    },
+    {
+      "lemma": "hacer",
       "person": "1",
       "number": "sg",
       "tense": "fut"
@@ -58,7 +52,7 @@
     },
     {
       "lemma": "pescar",
-      "person": "3",
+      "person": "1",
       "number": "sg",
       "tense": "fut"
     }
@@ -67,24 +61,44 @@
     "manana-en-el-pueblo.day": "fisher",
     "manana-en-el-pueblo.fresh": "baker",
     "manana-en-el-pueblo.go": "smith",
-    "manana-en-el-pueblo.luz_will": "fisher",
+    "manana-en-el-pueblo.make": "fisher",
     "manana-en-el-pueblo.tomorrow": "baker",
     "manana-en-el-pueblo.wood": "smith"
   },
   "steps": [
     {
+      "id": "m0-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "first-words.wellbeing",
+      "line": "numeros-y-pan.how.1",
+      "build": true
+    },
+    {
       "id": "m0-review",
       "type": "review",
       "candidates": [
         {
-          "phrase": "hola",
-          "line": "baker.hello.1"
+          "phrase": "quiero-pan-por-favor",
+          "line": "baker.greet.1"
+        },
+        {
+          "phrase": "si-puedo-buscar-madera",
+          "line": "numeros-y-pan.help.1"
+        },
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "numeros-y-pan.next.1"
+        },
+        {
+          "phrase": "voy-a-buscar-madera",
+          "line": "en-la-panaderia.bake_plan.1"
+        },
+        {
+          "phrase": "no-tengo-cuatro-monedas",
+          "line": "numeros-y-pan.total.1"
         }
       ]
-    },
-    {
-      "id": "m0-intro",
-      "type": "explain"
     },
     {
       "id": "m1-buy",
@@ -101,8 +115,12 @@
       "line": "manana-en-el-pueblo.fresh.1"
     },
     {
-      "id": "m1-two",
-      "type": "explain"
+      "id": "m1-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "baker.bye.1",
+      "build": true
     },
     {
       "id": "m2-walk",
@@ -127,11 +145,20 @@
       "id": "m2-go",
       "type": "answer",
       "npc": "smith",
-      "phrase": "ire-al-rio",
+      "phrase": "ire-a-la-panaderia",
       "prompt": "manana-en-el-pueblo.will_go",
       "line": "manana-en-el-pueblo.go.1",
       "person": "1sg",
       "tense": "fut"
+    },
+    {
+      "id": "m2-bye",
+      "type": "answer",
+      "npc": "smith",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "smith.bye.1",
+      "build": true
     },
     {
       "id": "m3-walk",
@@ -151,34 +178,23 @@
       "correct": 0
     },
     {
-      "id": "m3-luz",
+      "id": "m3-make",
       "type": "answer",
       "npc": "fisher",
-      "phrase": "luz-hara-pan",
-      "prompt": "manana-en-el-pueblo.luz_will",
-      "line": "manana-en-el-pueblo.luz_will.1",
-      "person": "3sg",
+      "phrase": "hare-pan",
+      "prompt": "manana-en-el-pueblo.will_bake",
+      "line": "manana-en-el-pueblo.make.1",
+      "person": "1sg",
       "tense": "fut"
     },
     {
-      "id": "m4-review",
-      "type": "review",
+      "id": "m3-bye",
+      "type": "answer",
       "npc": "fisher",
-      "candidates": [
-        {
-          "phrase": "luz-compro-pescado",
-          "line": "ayer-en-el-pueblo.bought.1"
-        },
-        {
-          "phrase": "voy-a-comprar-pan",
-          "line": "ayer-en-el-pueblo.tomorrow.1"
-        }
-      ]
-    },
-    {
-      "id": "m4-table",
-      "type": "explain",
-      "npc": "fisher"
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "fisher.bye.2",
+      "build": true
     },
     {
       "id": "m4-recap",

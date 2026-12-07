@@ -217,6 +217,13 @@ public static class KnownTolerances
         ("prompts/prompts.json", "prompts/*/mode", ContentFieldReason.SilentDefault),
         ("prompts/prompts.json", "prompts/*/difficulty", ContentFieldReason.SilentDefault),
         ("prompts/prompts.json", "prompts/*/agentId", ContentFieldReason.Optional),
+
+        // CL08 (M121): the prompt defaults of the file supply the intents and the slot grammars, so a prompt without its own list (or with fewer entries) is valid.
+        ("prompts/prompts.json", "prompts/*/allowedIntentIds", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/allowedIntentIds/*", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/slotGrammarIds", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/slotGrammarIds/*", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "defaults/slotGrammarIds", ContentFieldReason.Optional),
         ("prompts/prompts.json", "prompts/*/text", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedBy", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedOn", ContentFieldReason.Optional),

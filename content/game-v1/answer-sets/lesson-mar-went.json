@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-mar-went",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "mar fue al río",
+      "aliases": ["fue al río", "ella fue al río", "ayer mar fue al río", "mar fue al río ayer"]
+    },
+    { "include": "help-dont-know" }
+  ]
+}

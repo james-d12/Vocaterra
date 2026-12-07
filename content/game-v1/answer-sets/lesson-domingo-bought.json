@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-domingo-bought",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "domingo compró madera",
+      "aliases": ["compró madera", "él compró madera", "ayer domingo compró madera", "domingo compró madera ayer"]
+    },
+    { "include": "help-dont-know" }
+  ]
+}

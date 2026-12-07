@@ -5,17 +5,17 @@
   "npc": "mayor",
   "level": "a2",
   "autoStart": false,
-  "after": "ayer-y-manana",
-  "session": 8,
+  "after": "ayer",
+  "session": 9,
   "verbs": [
     {
-      "lemma": "pescar",
+      "lemma": "comprar",
       "person": "3",
       "number": "sg",
       "tense": "pret"
     },
     {
-      "lemma": "comprar",
+      "lemma": "hacer",
       "person": "3",
       "number": "sg",
       "tense": "pret"
@@ -29,12 +29,6 @@
     {
       "lemma": "ir",
       "person": "1",
-      "number": "pl",
-      "tense": "pret"
-    },
-    {
-      "lemma": "ir",
-      "person": "3",
       "number": "pl",
       "tense": "pret"
     },
@@ -45,54 +39,70 @@
       "tense": "pret"
     },
     {
-      "lemma": "vender",
-      "person": "1",
+      "lemma": "pescar",
+      "person": "3",
       "number": "sg",
       "tense": "pret"
-    },
-    {
-      "lemma": "ir",
-      "person": "1",
-      "number": "sg",
-      "tense": "tener-que"
     }
   ],
   "speakers": {
-    "ayer-en-el-pueblo.bought": "fisher",
+    "ayer-en-el-pueblo.again": "mayor",
+    "ayer-en-el-pueblo.bye": "smith",
     "ayer-en-el-pueblo.day": "mayor",
+    "ayer-en-el-pueblo.domingo": "fisher",
     "ayer-en-el-pueblo.luz": "mayor",
     "ayer-en-el-pueblo.mar": "mayor",
-    "ayer-en-el-pueblo.mayor_ate": "mayor",
-    "ayer-en-el-pueblo.morning": "mayor",
-    "ayer-en-el-pueblo.must": "smith",
     "ayer-en-el-pueblo.river": "mayor",
     "ayer-en-el-pueblo.smith_ate": "smith",
     "ayer-en-el-pueblo.smith_waits": "mayor",
-    "ayer-en-el-pueblo.sold": "fisher",
     "ayer-en-el-pueblo.tomorrow": "fisher",
     "ayer-en-el-pueblo.where_went": "mayor"
   },
   "steps": [
     {
+      "id": "a0-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "first-words.wellbeing",
+      "line": "ayer-en-el-pueblo.again.1",
+      "build": true
+    },
+    {
       "id": "a0-review",
       "type": "review",
       "candidates": [
         {
-          "phrase": "ayer-fui-al-rio",
-          "line": "ayer-en-el-pueblo.river.1"
+          "phrase": "necesito-pan",
+          "line": "gente-del-pueblo.need.1"
         },
         {
-          "phrase": "hola",
-          "line": "mayor.hello.1"
+          "phrase": "tengo-madera",
+          "line": "ayer.ayer_have.1"
+        },
+        {
+          "phrase": "quiero-agua-por-favor",
+          "line": "ayer.ayer_thirst.1"
+        },
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "gente-del-pueblo.today.1"
+        },
+        {
+          "phrase": "tengo-que-comprar-pan",
+          "line": "personas.must.1"
+        },
+        {
+          "phrase": "ayer-compre-pan",
+          "line": "ayer.ayer_bought.1"
+        },
+        {
+          "phrase": "ayer-fui-a-la-panaderia",
+          "line": "ayer.ayer_where.1"
         }
       ]
     },
     {
-      "id": "a0-intro",
-      "type": "explain"
-    },
-    {
-      "id": "a1-day",
+      "id": "a1-news",
       "type": "listen",
       "line": "ayer-en-el-pueblo.day.1",
       "correct": 0
@@ -100,7 +110,7 @@
     {
       "id": "a1-luz",
       "type": "answer",
-      "phrase": "luz-hizo-pan",
+      "phrase": "hizo-pan",
       "prompt": "ayer-en-el-pueblo.luz_made",
       "line": "ayer-en-el-pueblo.luz.1",
       "person": "3sg",
@@ -109,35 +119,29 @@
     {
       "id": "a1-mar",
       "type": "answer",
-      "phrase": "mar-pesco-en-el-rio",
-      "prompt": "ayer-en-el-pueblo.mar_fished",
+      "phrase": "fue-a-la-panaderia",
+      "prompt": "ayer-en-el-pueblo.mar_went",
       "line": "ayer-en-el-pueblo.mar.1",
+      "build": true,
       "person": "3sg",
       "tense": "pret"
     },
     {
-      "id": "a2-ate",
-      "type": "model",
-      "line": "ayer-en-el-pueblo.mayor_ate.1"
-    },
-    {
-      "id": "a2-we",
-      "type": "model",
-      "line": "ayer-en-el-pueblo.morning.1"
-    },
-    {
       "id": "a2-went",
       "type": "answer",
-      "phrase": "fuimos-al-rio",
+      "phrase": "fuimos-a-la-panaderia",
       "prompt": "ayer-en-el-pueblo.we_went",
       "line": "ayer-en-el-pueblo.where_went.1",
       "person": "1pl",
       "tense": "pret"
     },
     {
-      "id": "a2-smith",
-      "type": "model",
-      "line": "ayer-en-el-pueblo.smith_waits.1"
+      "id": "a2-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "ayer-en-el-pueblo.smith_waits.1",
+      "build": true
     },
     {
       "id": "a3-walk",
@@ -152,21 +156,20 @@
       "id": "a3-ate",
       "type": "answer",
       "npc": "smith",
-      "phrase": "ellos-comieron-pan",
+      "phrase": "comieron-pan",
       "prompt": "ayer-en-el-pueblo.they_ate",
       "line": "ayer-en-el-pueblo.smith_ate.1",
       "person": "3pl",
       "tense": "pret"
     },
     {
-      "id": "a3-must",
+      "id": "a3-bye",
       "type": "answer",
       "npc": "smith",
-      "phrase": "tengo-que-ir",
-      "prompt": "ayer-en-el-pueblo.must_go",
-      "line": "ayer-en-el-pueblo.must.1",
-      "person": "1sg",
-      "tense": "pres"
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "ayer-en-el-pueblo.bye.1",
+      "build": true
     },
     {
       "id": "a4-walk",
@@ -179,37 +182,23 @@
       }
     },
     {
-      "id": "a4-sold",
-      "type": "listen",
-      "npc": "fisher",
-      "line": "ayer-en-el-pueblo.sold.1",
-      "correct": 0
-    },
-    {
       "id": "a4-bought",
       "type": "answer",
       "npc": "fisher",
-      "phrase": "luz-compro-pescado",
-      "prompt": "ayer-en-el-pueblo.luz_bought",
-      "line": "ayer-en-el-pueblo.bought.1",
+      "phrase": "domingo-compro-madera",
+      "prompt": "ayer-en-el-pueblo.domingo_bought",
+      "line": "ayer-en-el-pueblo.domingo.1",
       "person": "3sg",
       "tense": "pret"
     },
     {
-      "id": "a5-review",
-      "type": "review",
+      "id": "a4-bye",
+      "type": "answer",
       "npc": "fisher",
-      "candidates": [
-        {
-          "phrase": "voy-a-comprar-pan",
-          "line": "ayer-en-el-pueblo.tomorrow.1"
-        }
-      ]
-    },
-    {
-      "id": "a5-table",
-      "type": "explain",
-      "npc": "fisher"
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "fisher.bye.2",
+      "build": true
     },
     {
       "id": "a5-recap",
