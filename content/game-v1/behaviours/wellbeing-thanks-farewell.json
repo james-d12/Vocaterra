@@ -1,0 +1,8 @@
+{
+  "moduleId": "wellbeing-thanks-farewell",
+  "transitions": [
+    { "on": { "intent": "state_wellbeing", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_nice", "variantPoolId": "{npc}_nice" }] },
+    { "on": { "intent": "thank", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_thank", "variantPoolId": "{npc}_thank" }] },
+    { "on": { "intent": "farewell", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_bye", "variantPoolId": "{npc}_bye" }] }
+  ]
+}
