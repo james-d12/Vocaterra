@@ -1208,6 +1208,12 @@ chunk (as «voy a» and «tengo que») to keep lesson 9 at five new items, the o
 and 9) should join PR #90, the owner chose to hold it back until PR #90 (lessons 6 and 7, Z10b, M109) is merged, then open a new pull
 request.
 
+**Lesson 10's past in natural Spanish (owner, 2026-12-07).** Z12's Opus review found that the draft's preterites of states read
+unnaturally («Ayer no tuve monedas», «¿Tuviste monedas ayer?», the heard «Ayer quise pan y no tuve monedas», «Ayer necesité agua»; Spanish
+puts wanting and having in the imperfect). Asked, the owner chose "Natural lines": `tuve` stays one of the five new items, said as
+«Ayer tuve que ir a la panadería» (on lesson 8's «tengo que»), which replaces «Ayer no tuve monedas»; the villager's heard lines are
+natural Spanish («Ayer quería pan, pero no tenía monedas»); `necesité` is dropped.
+
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
 *Numbered D-game-39 because `feature/lessons` holds D-game-38.*
