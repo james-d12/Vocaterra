@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 12:45 UTC (CLm3 gated and merged: the branch has `main` up to PR #95)
+Updated: 2026-12-07 12:25 UTC (CLm3 merged; CL07 and CL08 launched)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -26,7 +26,15 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **CLm3 is done (2026-12-07):** `origin/main` at `d574523d` (PRs #93 to #95) merged; merge `a81da2a9`, gated with main's gate
   `--pr` (17,119 passed, fuzz 149/149, 1 flaky timing test), recorded; worktree and branch removed. Content hash `7cccc40b…`. The
   branch now carries main's process: briefs gitignored, `merge-gate.sh --scope/--pr`, `scripts/worktree-pool.sh`, the handover kept at
-  session boundaries. **No agent or gate of this workstream is running.**
+  session boundaries.
+- **Running (2026-12-07 12:25 UTC):**
+  - **CL07** (agents to behaviour modules, `content migrate agents`): Sonnet 5.5 medium, worktree `.claude/worktrees/cl07`, branch
+    `CL07-migrate-agents`, brief `.claude/briefs/cl07-migrate-agents.md` (in this worktree, gitignored).
+  - **CL08** (CL03's defaults, `content migrate defaults`): Haiku 5.5, worktree `.claude/worktrees/cl08`, branch
+    `CL08-migrate-defaults`, brief `.claude/briefs/cl08-migrate-defaults.md`.
+  - Each saves its report as `.claude/briefs/<id>-report.md` in its own worktree. If a report is lost: inspect the worktree, commit
+    any work as a WIP snapshot, relaunch with the same brief saying what is done. Gate each with `--scope auto` (the second to merge
+    resolves `manifest.json` by rehash and the CLI's one dispatch line).
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -68,7 +76,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. Read CI on PR #91 after CLm3's push (`gh run list --branch feature/content-layers`).
-2. Brief CL07 and CL08 (together; forms from `.claude/briefs/cl02-agent-shorthand.md` and `cl03-answer-defaults.md`; CL08's
-   brief names the four tests in CL03's findings), then CL09.
+1. Read CI on PR #91 (run 47819137570 for CLm3's push).
+2. Verify, gate, spot-check and record CL07 and CL08 as they report; then brief CL09 (shared small talk, one naming convention,
+   `villager` → `mayor`; plan 4.3; the naming convention is agreed with the owner).
+4. For the owner: the greeting-before-a-request finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned.
 3. Read CI on PR #91 after each push.
