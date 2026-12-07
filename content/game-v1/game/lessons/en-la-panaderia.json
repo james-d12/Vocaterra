@@ -21,6 +21,13 @@
       "tense": "pret"
     }
   ],
+  "speakers": {
+    "en-la-panaderia.bake": "baker",
+    "en-la-panaderia.bake_plan": "baker",
+    "en-la-panaderia.made": "baker",
+    "en-la-panaderia.proc_mezcla": "baker",
+    "en-la-panaderia.proc_sacar": "baker"
+  },
   "steps": [
     {
       "id": "k0-review",
@@ -28,11 +35,11 @@
       "candidates": [
         {
           "phrase": "quiero-dos-panes",
-          "line": "baker_greet.1"
+          "line": "baker.greet.1"
         },
         {
           "phrase": "vendo-madera",
-          "line": "baker_greet.1"
+          "line": "baker.greet.1"
         }
       ]
     },
@@ -43,27 +50,27 @@
     {
       "id": "k1-plan",
       "type": "model",
-      "line": "guide.lesson.baker.bake.1"
+      "line": "en-la-panaderia.bake.1"
     },
     {
       "id": "k1-answer",
       "type": "answer",
       "phrase": "voy-a-hacer-pan",
-      "prompt": "lesson-bake-plan",
-      "line": "guide.lesson.baker.bake_plan.1",
+      "prompt": "en-la-panaderia.bake_plan",
+      "line": "en-la-panaderia.bake_plan.1",
       "person": "1sg",
       "tense": "ir-a"
     },
     {
       "id": "k2-mezcla",
       "type": "listen",
-      "line": "guide.lesson.baker.proc_mezcla.1",
+      "line": "en-la-panaderia.proc_mezcla.1",
       "correct": 0
     },
     {
       "id": "k2-saca",
       "type": "listen",
-      "line": "guide.lesson.baker.proc_sacar.1",
+      "line": "en-la-panaderia.proc_sacar.1",
       "correct": 0
     },
     {
@@ -89,8 +96,8 @@
       "id": "k4-report",
       "type": "answer",
       "phrase": "hice-pan",
-      "prompt": "lesson-made-bread",
-      "line": "guide.lesson.baker.made.1",
+      "prompt": "en-la-panaderia.made_bread",
+      "line": "en-la-panaderia.made.1",
       "person": "1sg",
       "tense": "pret"
     },
@@ -109,16 +116,16 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "quiero-harina",
-      "prompt": "stall-need",
-      "line": "shop_need.1"
+      "prompt": "shopkeeper.need",
+      "line": "shopkeeper.need.1"
     },
     {
       "id": "k5-sell",
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "vendo-pan",
-      "prompt": "stall-need",
-      "line": "shop_need.1"
+      "prompt": "shopkeeper.need",
+      "line": "shopkeeper.need.1"
     },
     {
       "id": "k6-review",
@@ -127,8 +134,8 @@
       "candidates": [
         {
           "phrase": "compre-tres-manzanas",
-          "prompt": "lesson-market",
-          "line": "guide.lesson.shop.market.1"
+          "prompt": "el-mercado.market",
+          "line": "el-mercado.shopkeeper_market.1"
         }
       ]
     },

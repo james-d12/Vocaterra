@@ -90,10 +90,11 @@ public sealed class OffPromptTests
     [InlineData("shopkeeper")]
     public void EveryNpcWhoSaysQueBienHasASiEsVerdadPoolInItsVoice(string npc)
     {
-        var prefix = npc == "shopkeeper" ? "shop" : npc;
-        var pool = Assert.Single(TestGame.Bundle.Dialogue.Pools.Values, p => p.PoolId == prefix + "_true");
+        // CL09: «Sí, es verdad.» is the shared small_talk.true; each NPC's agent says it and plays it in its own voice (the base recording or its copy).
+        var pool = Assert.Single(TestGame.Bundle.Dialogue.Pools.Values, p => p.PoolId == "small_talk.true");
         Assert.Equal("Sí, es verdad.", Assert.Single(pool.Variants).Text);
-        Assert.Contains(TestGame.Data.Speech, l => l.LineId == prefix + "_true.1" && l.Speaker == npc);
+        Assert.Contains(TestGame.Bundle.Agents[npc].Definition.States.SelectMany(static s => s.Transitions).SelectMany(static t => t.Actions), a => a.VariantPoolId == "small_talk.true");
+        Assert.Contains(TestGame.Data.Speech, l => l.LineId.StartsWith("small_talk.true.1", StringComparison.Ordinal) && l.Text == "Sí, es verdad." && l.Speaker == npc);
     }
 
     // No intent of the catalog takes this line since M78 (the core reads «la tienda está en el pueblo» as describe, so it is no longer the unknown example).

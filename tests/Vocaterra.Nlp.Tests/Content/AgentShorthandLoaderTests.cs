@@ -7,7 +7,7 @@ namespace Vocaterra.Nlp.Content.Tests;
 /// <summary>M120: the loader reads <c>behaviours/</c>, expands the shorthand of the agent files and checks the variant pool sizes; a copy of the real bundle is edited.</summary>
 public class AgentShorthandLoaderTests
 {
-    private const string Thanks = """{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}_thank" ] } ] }""";
+    private const string Thanks = """{ "moduleId": "thanks", "transitions": [ { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ "{npc}.thank" ] } ] }""";
 
     private static void AddFile(TempBundle bundle, string path, string text)
     {

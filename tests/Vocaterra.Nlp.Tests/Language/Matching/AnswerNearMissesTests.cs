@@ -26,7 +26,7 @@ public class AnswerNearMissesTests
     public void AQuestionWordForTheAnswersQuestionWordNamesIt(string line, string actual)
     {
         // first-class.what asks ¿Qué es esto?; M67's case. The nearest phrase is the canonical qué es esto.
-        var nearMiss = Find(line, Bundle.AnswerSets["first-class.what"]);
+        var nearMiss = Find(line, Bundle.AnswerSets["lesson-what"]);
 
         Assert.Equal(new AnswerNearMiss("what", "qué es esto", new TextSpan(0, actual.Length), actual, "qué", SlipPair.QuestionWord), nearMiss);
     }
@@ -80,8 +80,8 @@ public class AnswerNearMissesTests
     [Fact]
     public void AnEmptyLineHasNoNearMiss()
     {
-        Assert.Null(Find(string.Empty, Bundle.AnswerSets["first-class.what"]));
-        Assert.Null(Find("¿?", Bundle.AnswerSets["first-class.what"]));
+        Assert.Null(Find(string.Empty, Bundle.AnswerSets["lesson-what"]));
+        Assert.Null(Find("¿?", Bundle.AnswerSets["lesson-what"]));
     }
 
     [Theory]
@@ -166,7 +166,7 @@ public class AnswerNearMissesTests
     public void AnAliasIsAPhraseOfItsAnswer()
     {
         // cuál es eso is one slip from the alias qué es eso, nearer than the canonical qué es esto.
-        var nearMiss = Find("cuál es eso", Bundle.AnswerSets["first-class.what"]);
+        var nearMiss = Find("cuál es eso", Bundle.AnswerSets["lesson-what"]);
 
         Assert.Equal(("what", "qué es eso", "qué"), (nearMiss?.AnswerId, nearMiss?.Phrase, nearMiss?.Expected));
     }
@@ -174,7 +174,7 @@ public class AnswerNearMissesTests
     [Fact]
     public void TheSameInputGivesTheSameNearMiss()
     {
-        var set = Bundle.AnswerSets["first-class.what"];
+        var set = Bundle.AnswerSets["lesson-what"];
 
         Assert.Equal(Find("cuál es esto", set), Find("cuál es esto", set));
     }

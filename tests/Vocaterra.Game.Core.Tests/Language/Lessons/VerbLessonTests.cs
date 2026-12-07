@@ -436,10 +436,10 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(added, id => Assert.NotNull(sheet.Find(id)));
         var speech = TestGame.Speech.ToDictionary(static l => l.LineId, StringComparer.Ordinal);
-        Assert.Equal("mayor", speech["mayor.luna.1"].Speaker);
+        Assert.Equal("mayor", speech["mayor.lesson_luna.1"].Speaker);
         Assert.Equal("shopkeeper", speech["ayer-y-manana.need.1"].Speaker);
         Assert.Equal("guide", speech["first-class.want.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["prompt.lesson-usted"].Speaker);
+        Assert.Equal("shopkeeper", speech["prompt.en-la-tienda.usted"].Speaker);
         Assert.All(PendingSpeech.Ids, id => Assert.True(speech.ContainsKey(id), id));
     }
 

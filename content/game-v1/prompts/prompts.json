@@ -7,14 +7,14 @@
   },
   "prompts": [
     {
-      "promptId": "guide-offer",
+      "promptId": "guide.offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Quieres agua?"
     },
     {
-      "promptId": "guide-open",
+      "promptId": "guide.open",
       "mode": "Open",
       "answerSetId": "places-basic",
       "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name", "ask_activity"],
@@ -22,7 +22,7 @@
       "text": "¡Hola! Soy la guía. ¿En qué te ayudo?"
     },
     {
-      "promptId": "guide-review",
+      "promptId": "guide.review",
       "mode": "Open",
       "answerSetId": "places-basic",
       "allowedIntentIds": ["ask_directions", "ask_craft", "ask_find", "ask_what", "state_want", "state_have", "ask_help", "dont_know", "name_object", "greet", "ask_wellbeing", "thank", "farewell", "ask_repeat", "ask_slower", "state_weather", "ask_weather", "state_wellbeing", "ask_name", "ask_activity"],
@@ -30,669 +30,669 @@
       "text": "¿Qué es esto?"
     },
     {
-      "promptId": "stall-need",
+      "promptId": "shopkeeper.need",
       "answerSetId": "supplies",
       "allowedIntentIds": ["request_item", "offer_item", "deny", "ask_price", "ask_availability", "state_have", "state_action", "describe", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "ask_wellbeing", "greet", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "shopkeeper",
       "text": "¿Qué necesitas?"
     },
     {
-      "promptId": "stall-offer",
+      "promptId": "shopkeeper.offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "shopkeeper",
       "text": "¿Quieres pan?"
     },
     {
-      "promptId": "villager-open",
+      "promptId": "mayor.open",
       "mode": "Open",
       "answerSetId": "places-basic",
       "allowedIntentIds": ["ask_directions", "request_item", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "name_object", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "Hola."
     },
     {
-      "promptId": "lesson-hello",
+      "promptId": "first-words.hello",
       "answerSetId": "lesson-greet",
       "allowedIntentIds": ["greet", "ask_wellbeing", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¡Hola!"
     },
     {
-      "promptId": "lesson-my-name",
+      "promptId": "first-words.my_name",
       "answerSetId": "lesson-my-name",
       "allowedIntentIds": ["ask_name", "greet", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Cómo te llamas?"
     },
     {
-      "promptId": "lesson-wellbeing",
+      "promptId": "first-words.wellbeing",
       "answerSetId": "lesson-wellbeing",
       "allowedIntentIds": ["state_wellbeing", "ask_wellbeing", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Qué tal?"
     },
     {
-      "promptId": "lesson-bye",
+      "promptId": "first-words.bye",
       "answerSetId": "lesson-bye",
       "allowedIntentIds": ["farewell", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¡Hasta luego!"
     },
     {
-      "promptId": "lesson-name-it",
+      "promptId": "first-class.name_it",
       "answerSetId": "lesson-name-it",
       "allowedIntentIds": ["name_object", "dont_know", "ask_help", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Qué es esto?"
     },
     {
-      "promptId": "lesson-name",
+      "promptId": "guide.lesson_name",
       "answerSetId": "lesson-unstuck",
       "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
       "agentId": "guide",
       "text": "Me llamo Luna."
     },
     {
-      "promptId": "lesson-offer",
+      "promptId": "first-class.offer",
       "answerSetId": "lesson-yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Quieres fruta?"
     },
     {
-      "promptId": "lesson-task",
+      "promptId": "guide.lesson_task",
       "answerSetId": "lesson-unstuck",
       "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
       "agentId": "guide",
       "text": "Necesitas madera, frutas y agua."
     },
     {
-      "promptId": "lesson-thanks",
+      "promptId": "tengo-y-necesito.thanks",
       "answerSetId": "lesson-thanks",
       "allowedIntentIds": ["thank", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¡Muy bien! Tienes una fruta."
     },
     {
-      "promptId": "lesson-unstuck",
+      "promptId": "first-words.unstuck",
       "answerSetId": "lesson-unstuck",
       "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
       "agentId": "guide",
       "text": "Mira. ¿Qué es esto?"
     },
     {
-      "promptId": "lesson-what",
+      "promptId": "first-class.what",
       "answerSetId": "lesson-what",
       "allowedIntentIds": ["ask_what", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "Mira."
     },
     {
-      "promptId": "lesson-yesno",
+      "promptId": "first-class.yesno",
       "answerSetId": "lesson-yesno-plain",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Es madera?"
     },
     {
-      "promptId": "lesson-want",
+      "promptId": "first-class.want",
       "answerSetId": "lesson-want",
       "allowedIntentIds": ["state_want", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Qué quieres?"
     },
     {
-      "promptId": "lesson-have",
+      "promptId": "tengo-y-necesito.have",
       "answerSetId": "lesson-have",
       "allowedIntentIds": ["state_have", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Tienes una fruta?"
     },
     {
-      "promptId": "lesson-need",
+      "promptId": "tengo-y-necesito.need",
       "answerSetId": "lesson-need",
       "allowedIntentIds": ["state_want", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "guide",
       "text": "¿Qué necesitas?"
     },
     {
-      "promptId": "lesson-price",
+      "promptId": "en-la-tienda.price",
       "answerSetId": "lesson-price",
       "allowedIntentIds": ["ask_price", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "shopkeeper",
       "text": "Tengo agua y pan."
     },
     {
-      "promptId": "lesson-she",
+      "promptId": "gente-del-pueblo.she",
       "answerSetId": "lesson-she",
       "allowedIntentIds": ["state_want"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué quiere Luna?"
     },
     {
-      "promptId": "lesson-we",
+      "promptId": "mayor.lesson_we",
       "answerSetId": "lesson-we",
       "allowedIntentIds": ["state_want"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué necesitamos?"
     },
     {
-      "promptId": "lesson-we-have",
+      "promptId": "personas.we_have",
       "answerSetId": "lesson-we-have",
       "allowedIntentIds": ["state_want", "state_have", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué queremos?"
     },
     {
-      "promptId": "lesson-must-buy",
+      "promptId": "personas.must_buy",
       "answerSetId": "lesson-must-buy",
       "allowedIntentIds": ["state_obligation", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué tienes que hacer?"
     },
     {
-      "promptId": "lesson-hay-pan",
+      "promptId": "personas.hay_pan",
       "answerSetId": "lesson-hay-pan",
       "allowedIntentIds": ["ask_availability", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "shopkeeper",
       "text": "¿Qué buscas?"
     },
     {
-      "promptId": "lesson-usted",
+      "promptId": "en-la-tienda.usted",
       "answerSetId": "lesson-usted",
       "allowedIntentIds": ["state_want"],
       "agentId": "shopkeeper",
       "text": "¿Qué necesita usted?"
     },
     {
-      "promptId": "lesson-bottle",
+      "promptId": "shopkeeper.lesson_bottle",
       "answerSetId": "lesson-bottle",
       "allowedIntentIds": ["state_have"],
       "agentId": "shopkeeper",
       "text": "¿Tiene usted una botella?"
     },
     {
-      "promptId": "lesson-ustedes",
+      "promptId": "shopkeeper.lesson_ustedes",
       "answerSetId": "lesson-ustedes",
       "allowedIntentIds": ["state_want"],
       "agentId": "shopkeeper",
       "text": "¿Qué quieren ustedes?"
     },
     {
-      "promptId": "lesson-plan",
+      "promptId": "ayer-y-manana.plan",
       "answerSetId": "lesson-plan",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué vas a comer mañana?"
     },
     {
-      "promptId": "lesson-plan-we",
+      "promptId": "ayer-y-manana.plan_we",
       "answerSetId": "lesson-plan-we",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué vamos a comer?"
     },
     {
-      "promptId": "lesson-ate",
+      "promptId": "ayer-y-manana.ate",
       "answerSetId": "lesson-ate",
       "allowedIntentIds": ["state_action"],
       "agentId": "shopkeeper",
       "text": "¿Qué comiste ayer?"
     },
     {
-      "promptId": "lesson-went",
+      "promptId": "ayer-y-manana.went",
       "answerSetId": "lesson-went",
       "allowedIntentIds": ["state_action"],
       "agentId": "shopkeeper",
       "text": "¿Fuiste al río ayer?"
     },
     {
-      "promptId": "lesson-had",
+      "promptId": "ayer-y-manana.had",
       "answerSetId": "lesson-had",
       "allowedIntentIds": ["state_action"],
       "agentId": "shopkeeper",
       "text": "¿Bebiste agua ayer?"
     },
     {
-      "promptId": "lesson-tomorrow",
+      "promptId": "ayer-y-manana.tomorrow",
       "answerSetId": "lesson-tomorrow",
       "allowedIntentIds": ["state_action"],
       "agentId": "shopkeeper",
       "text": "¿Qué vas a hacer mañana?"
     },
     {
-      "promptId": "fisher-open",
+      "promptId": "fisher.open",
       "answerSetId": "places-village",
       "allowedIntentIds": ["state_want", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
       "agentId": "fisher",
       "text": "¿Qué buscas?"
     },
     {
-      "promptId": "lesson-place",
+      "promptId": "el-pueblo.place",
       "answerSetId": "lesson-place",
       "allowedIntentIds": ["ask_directions"],
       "agentId": "fisher",
       "text": "¿Algo más?"
     },
     {
-      "promptId": "lesson-far",
+      "promptId": "fisher.lesson_far",
       "answerSetId": "lesson-far",
       "allowedIntentIds": ["ask_far"],
       "agentId": "fisher",
       "text": "Y la herrería está a la derecha."
     },
     {
-      "promptId": "lesson-hay",
+      "promptId": "fisher.lesson_hay",
       "answerSetId": "lesson-hay",
       "allowedIntentIds": ["ask_availability"],
       "agentId": "fisher",
       "text": "En el pueblo hay una tienda, una panadería y tres casas."
     },
     {
-      "promptId": "lesson-going",
+      "promptId": "el-pueblo.going",
       "answerSetId": "lesson-going",
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Adónde vas?"
     },
     {
-      "promptId": "lesson-plan-there",
+      "promptId": "el-pueblo.plan_there",
       "answerSetId": "lesson-plan-there",
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Qué vas a hacer allí?"
     },
     {
-      "promptId": "lesson-went-there",
+      "promptId": "fisher.lesson_went_there",
       "answerSetId": "lesson-went-there",
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Fuiste a la panadería?"
     },
     {
-      "promptId": "lesson-sign",
+      "promptId": "mayor.lesson_sign",
       "answerSetId": "lesson-unstuck",
       "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "El letrero dice: tienda, río, montaña."
     },
     {
-      "promptId": "baker-open",
+      "promptId": "baker.open",
       "answerSetId": "supplies-bakery",
       "allowedIntentIds": ["request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "baker",
       "text": "¿Qué quieres?"
     },
     {
-      "promptId": "baker-offer",
+      "promptId": "baker.offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "baker",
       "text": "¿Quieres hacer pan?"
     },
     {
-      "promptId": "baker-proc",
+      "promptId": "baker.proc",
       "answerSetId": "baker-proc",
       "allowedIntentIds": ["ask_repeat", "ask_slower", "ask_help", "dont_know", "ask_availability", "request_item", "thank", "greet", "ask_wellbeing", "state_wellbeing", "farewell"],
       "agentId": "baker",
       "text": "¿Qué quieres?"
     },
     {
-      "promptId": "lesson-wood-plan",
+      "promptId": "numeros-y-pan.wood_plan",
       "answerSetId": "lesson-wood-plan",
       "allowedIntentIds": ["state_action"],
       "agentId": "baker",
       "text": "Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?"
     },
     {
-      "promptId": "lesson-coins",
+      "promptId": "numeros-y-pan.coins",
       "answerSetId": "lesson-coins",
       "allowedIntentIds": ["state_have"],
       "agentId": "baker",
       "text": "¿Cuántas monedas tienes?"
     },
     {
-      "promptId": "lesson-bought",
+      "promptId": "baker.lesson_bought",
       "answerSetId": "lesson-bought",
       "allowedIntentIds": ["state_action"],
       "agentId": "baker",
       "text": "¿Qué compraste?"
     },
     {
-      "promptId": "smith-open",
+      "promptId": "smith.open",
       "answerSetId": "people-smith",
       "allowedIntentIds": ["ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "smith",
       "text": "¡Hola! Esta es mi herrería."
     },
     {
-      "promptId": "farmer-open",
+      "promptId": "farmer.open",
       "answerSetId": "people-farmer",
       "allowedIntentIds": ["ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "farmer",
       "text": "¡Hola! Este es mi campo."
     },
     {
-      "promptId": "lesson-who",
+      "promptId": "gente-del-pueblo.who",
       "answerSetId": "lesson-who",
       "allowedIntentIds": ["name_object"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Quién es Domingo?"
     },
     {
-      "promptId": "lesson-will-make",
+      "promptId": "mayor.lesson_will_make",
       "answerSetId": "lesson-will-make",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué va a hacer Domingo?"
     },
     {
-      "promptId": "lesson-lives",
+      "promptId": "smith.lesson_lives",
       "answerSetId": "lesson-lives",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
       "text": "¿Dónde vives?"
     },
     {
-      "promptId": "lesson-works",
+      "promptId": "mayor.lesson_works",
       "answerSetId": "lesson-works",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Dónde trabaja Domingo?"
     },
     {
-      "promptId": "lesson-made",
+      "promptId": "mayor.lesson_made",
       "answerSetId": "lesson-made",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué hizo Domingo?"
     },
     {
-      "promptId": "lesson-apple",
+      "promptId": "como-es.apple",
       "answerSetId": "lesson-apple",
       "allowedIntentIds": ["describe"],
       "agentId": "farmer",
       "text": "¿Cómo es la manzana?"
     },
     {
-      "promptId": "lesson-like-bread",
+      "promptId": "farmer.lesson_like_bread",
       "answerSetId": "lesson-like-bread",
       "allowedIntentIds": ["state_like"],
       "agentId": "farmer",
       "text": "¿Te gusta el pan?"
     },
     {
-      "promptId": "lesson-like-apples",
+      "promptId": "farmer.lesson_like_apples",
       "answerSetId": "lesson-like-apples",
       "allowedIntentIds": ["state_like"],
       "agentId": "farmer",
       "text": "¿Y te gustan las manzanas?"
     },
     {
-      "promptId": "lesson-like",
+      "promptId": "como-es.like",
       "answerSetId": "lesson-like",
       "allowedIntentIds": ["state_like", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "farmer",
       "text": "¿Te gusta la manzana?"
     },
     {
-      "promptId": "lesson-like-much",
+      "promptId": "como-es.like_much",
       "answerSetId": "lesson-like-much",
       "allowedIntentIds": ["state_like", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "farmer",
       "text": "¿Te gusta mucho o un poco?"
     },
     {
-      "promptId": "lesson-apple-want",
+      "promptId": "como-es.apple_want",
       "answerSetId": "lesson-apple-want",
       "allowedIntentIds": ["request_item", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "farmer",
       "text": "¿Quieres una manzana?"
     },
     {
-      "promptId": "lesson-water-plan",
+      "promptId": "como-es.water_plan",
       "answerSetId": "lesson-water-plan",
       "allowedIntentIds": ["state_action"],
       "agentId": "farmer",
       "text": "Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?"
     },
     {
-      "promptId": "lesson-big",
+      "promptId": "shopkeeper.lesson_big",
       "answerSetId": "lesson-big",
       "allowedIntentIds": ["describe"],
       "agentId": "shopkeeper",
       "text": "Mira este pan. ¿Cómo es?"
     },
     {
-      "promptId": "lesson-water-went",
+      "promptId": "farmer.lesson_water_went",
       "answerSetId": "lesson-water-went",
       "allowedIntentIds": ["state_action"],
       "agentId": "farmer",
       "text": "¿Fuiste al río?"
     },
     {
-      "promptId": "lesson-liked",
+      "promptId": "farmer.lesson_liked",
       "answerSetId": "lesson-liked",
       "allowedIntentIds": ["state_like"],
       "agentId": "farmer",
       "text": "¿Te gustó el pan de Luz?"
     },
     {
-      "promptId": "lesson-luz-made",
+      "promptId": "ayer-en-el-pueblo.luz_made",
       "answerSetId": "lesson-luz-made",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Qué hizo Luz ayer?"
     },
     {
-      "promptId": "lesson-mar-fished",
+      "promptId": "ayer-en-el-pueblo.mar_fished",
       "answerSetId": "lesson-mar-fished",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Y qué hizo Mar?"
     },
     {
-      "promptId": "lesson-we-went",
+      "promptId": "ayer-en-el-pueblo.we_went",
       "answerSetId": "lesson-we-went",
       "allowedIntentIds": ["state_action"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Y Mar y tú? ¿Adónde fueron ayer?"
     },
     {
-      "promptId": "lesson-they-ate",
+      "promptId": "ayer-en-el-pueblo.they_ate",
       "answerSetId": "lesson-they-ate",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
       "text": "¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?"
     },
     {
-      "promptId": "lesson-must-go",
+      "promptId": "ayer-en-el-pueblo.must_go",
       "answerSetId": "lesson-must-go",
       "allowedIntentIds": ["state_obligation"],
       "agentId": "smith",
       "text": "Mar fue al río y te busca. ¿Adónde tienes que ir?"
     },
     {
-      "promptId": "lesson-luz-bought",
+      "promptId": "ayer-en-el-pueblo.luz_bought",
       "answerSetId": "lesson-luz-bought",
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Qué compró Luz ayer?"
     },
     {
-      "promptId": "lesson-will-buy",
+      "promptId": "manana-en-el-pueblo.will_buy",
       "answerSetId": "lesson-will-buy",
       "allowedIntentIds": ["state_action"],
       "agentId": "baker",
       "text": "¿Qué harás mañana?"
     },
     {
-      "promptId": "lesson-will-fetch",
+      "promptId": "manana-en-el-pueblo.will_fetch",
       "answerSetId": "lesson-will-fetch",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
       "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?"
     },
     {
-      "promptId": "lesson-will-go",
+      "promptId": "manana-en-el-pueblo.will_go",
       "answerSetId": "lesson-will-go",
       "allowedIntentIds": ["state_action"],
       "agentId": "smith",
       "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?"
     },
     {
-      "promptId": "lesson-luz-will",
+      "promptId": "manana-en-el-pueblo.luz_will",
       "answerSetId": "lesson-luz-will",
       "allowedIntentIds": ["state_action"],
       "agentId": "fisher",
       "text": "¿Qué hará Luz mañana?"
     },
     {
-      "promptId": "lesson-loaves",
+      "promptId": "el-mercado.loaves",
       "answerSetId": "lesson-loaves",
       "allowedIntentIds": ["state_have"],
       "agentId": "baker",
       "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?"
     },
     {
-      "promptId": "lesson-sell",
+      "promptId": "el-mercado.sell",
       "answerSetId": "lesson-sell",
       "allowedIntentIds": ["offer_item"],
       "agentId": "baker",
       "text": "Necesito madera para el horno. ¿Qué quieres hacer?"
     },
     {
-      "promptId": "lesson-dear",
+      "promptId": "el-mercado.dear",
       "answerSetId": "lesson-dear",
       "allowedIntentIds": ["describe"],
       "agentId": "farmer",
       "text": "¿Es caro o es barato?"
     },
     {
-      "promptId": "lesson-cheaper",
+      "promptId": "el-mercado.cheaper",
       "answerSetId": "lesson-cheaper",
       "allowedIntentIds": ["describe"],
       "agentId": "farmer",
       "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?"
     },
     {
-      "promptId": "lesson-will-sell",
+      "promptId": "el-mercado.will_sell",
       "answerSetId": "lesson-will-sell",
       "allowedIntentIds": ["state_action"],
       "agentId": "farmer",
       "text": "¿Y qué venderás mañana?"
     },
     {
-      "promptId": "lesson-market",
+      "promptId": "el-mercado.market",
       "answerSetId": "lesson-market",
       "allowedIntentIds": ["state_action"],
       "agentId": "shopkeeper",
       "text": "¡Hola! ¿Qué compraste en el mercado?"
     },
     {
-      "promptId": "lesson-bake-plan",
+      "promptId": "en-la-panaderia.bake_plan",
       "answerSetId": "lesson-bake-plan",
       "allowedIntentIds": ["state_action"],
       "agentId": "baker",
       "text": "¿Qué vas a hacer hoy?"
     },
     {
-      "promptId": "lesson-made-bread",
+      "promptId": "en-la-panaderia.made_bread",
       "answerSetId": "lesson-made-bread",
       "allowedIntentIds": ["state_action"],
       "agentId": "baker",
       "text": "¿Qué hiciste?"
     },
     {
-      "promptId": "baker-receive",
+      "promptId": "baker.receive",
       "answerSetId": "order-receive",
       "allowedIntentIds": ["hand_over", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
       "agentId": "baker",
       "text": "¡Hola! ¿Qué tienes para mí?"
     },
     {
-      "promptId": "fisher-receive",
+      "promptId": "fisher.receive",
       "answerSetId": "order-receive",
       "allowedIntentIds": ["hand_over", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
       "agentId": "fisher",
       "text": "¡Hola! ¿Qué tienes para mí?"
     },
     {
-      "promptId": "smith-receive",
+      "promptId": "smith.receive",
       "answerSetId": "order-receive",
       "allowedIntentIds": ["hand_over", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
       "agentId": "smith",
       "text": "¡Hola! ¿Qué tienes para mí?"
     },
     {
-      "promptId": "farmer-receive",
+      "promptId": "farmer.receive",
       "answerSetId": "order-receive",
       "allowedIntentIds": ["hand_over", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "thank", "farewell"],
       "agentId": "farmer",
       "text": "¡Hola! ¿Qué tienes para mí?"
     },
     {
-      "promptId": "fisher-order-offer",
+      "promptId": "fisher.order_offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
       "agentId": "fisher",
       "text": "Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas."
     },
     {
-      "promptId": "baker-order-offer",
+      "promptId": "baker.order_offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "offer_item", "ask_price", "ask_total", "ask_availability", "state_action", "state_have", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "baker",
       "text": "¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas."
     },
     {
-      "promptId": "smith-order-offer",
+      "promptId": "smith.order_offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "state_have", "state_want", "offer_item", "state_action", "state_obligation", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "smith",
       "text": "¿Quieres un hacha? Necesito dos bloques de madera y dos monedas."
     },
     {
-      "promptId": "farmer-order-offer",
+      "promptId": "farmer.order_offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "ask_name", "ask_activity", "request_item", "offer_item", "ask_price", "ask_total", "ask_pay", "describe", "state_like", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "farmer",
       "text": "Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas."
     },
     {
-      "promptId": "inn-offer",
+      "promptId": "innkeeper.offer",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_availability", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "innkeeper",
       "text": "¿Quieres una habitación?"
     },
     {
-      "promptId": "inn-meet",
+      "promptId": "innkeeper.meet",
       "answerSetId": "inn-meet",
       "allowedIntentIds": ["ask_name", "ask_help", "dont_know", "request_item", "ask_availability", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "innkeeper",
       "text": "¿Cómo te llamas?"
     },
     {
-      "promptId": "inn-given",
+      "promptId": "innkeeper.given",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "request_item", "ask_availability", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "innkeeper",
       "text": "Buenas noches."
     },
     {
-      "promptId": "mayor-stake",
+      "promptId": "mayor.stake",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Quieres un terreno?"
     },
     {
-      "promptId": "mayor-sell",
+      "promptId": "mayor.sell",
       "answerSetId": "yes-no",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
-      "agentId": "villager",
+      "agentId": "mayor",
       "text": "¿Quieres el terreno?"
     }
   ]

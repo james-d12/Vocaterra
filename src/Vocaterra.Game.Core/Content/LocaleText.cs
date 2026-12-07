@@ -346,7 +346,7 @@ public sealed class LocaleText
     public string? Explanation(string phraseId) => Find("phrase." + phraseId + ".explain");
 
     /// <summary>The gloss of an NPC's line by its speech-line id (<c>line.&lt;lineId&gt;</c>), or <see langword="null"/> when no locale has one.</summary>
-    /// <param name="lineId">The speech line's id (<c>guide.greet.1</c>, <c>prompt.guide-open</c>).</param>
+    /// <param name="lineId">The speech line's id (<c>guide.greet.1</c>, <c>prompt.guide.open</c>).</param>
     public string? Line(string lineId) => Find("line." + lineId);
 
     /// <summary>The support-language word of a catalogue noun (<c>noun.&lt;lemma&gt;</c>: <c>fruta</c> gives <c>fruit</c>), or <see langword="null"/> when no locale has it.</summary>

@@ -21,13 +21,27 @@
       "tense": "pres"
     }
   ],
+  "speakers": {
+    "como-es.apple": "farmer",
+    "como-es.apples": "farmer",
+    "como-es.end": "farmer",
+    "como-es.have": "farmer",
+    "como-es.how": "farmer",
+    "como-es.like": "farmer",
+    "como-es.much": "farmer",
+    "como-es.name_q": "farmer",
+    "como-es.need": "farmer",
+    "como-es.thirst": "farmer",
+    "como-es.want": "farmer",
+    "como-es.water": "farmer"
+  },
   "steps": [
     {
       "id": "c1-name",
       "type": "answer",
       "phrase": "me-llamo-player",
-      "prompt": "lesson-my-name",
-      "line": "guide.lesson.farmer.name_q.1",
+      "prompt": "first-words.my_name",
+      "line": "como-es.name_q.1",
       "build": true,
       "meeting": "first"
     },
@@ -35,8 +49,8 @@
       "id": "c1-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.farmer.how.1",
+      "prompt": "first-words.wellbeing",
+      "line": "como-es.how.1",
       "build": true,
       "meeting": "again"
     },
@@ -44,22 +58,22 @@
       "id": "c1-review",
       "type": "review",
       "candidates": [
-        { "phrase": "necesito-agua", "line": "guide.lesson.farmer.need.1" },
-        { "phrase": "tengo-madera", "line": "guide.lesson.farmer.have.1" },
-        { "phrase": "quiero-agua-por-favor", "line": "guide.lesson.farmer.thirst.1" }
+        { "phrase": "necesito-agua", "line": "como-es.need.1" },
+        { "phrase": "tengo-madera", "line": "como-es.have.1" },
+        { "phrase": "quiero-agua-por-favor", "line": "como-es.thirst.1" }
       ]
     },
     {
       "id": "c2-look",
       "type": "model",
-      "line": "guide.lesson.farmer.apples.1"
+      "line": "como-es.apples.1"
     },
     {
       "id": "c2-like",
       "type": "answer",
       "phrase": "me-gusta-la-manzana",
-      "prompt": "lesson-like",
-      "line": "guide.lesson.farmer.like.1",
+      "prompt": "como-es.like",
+      "line": "como-es.like.1",
       "person": "3sg",
       "tense": "pres"
     },
@@ -67,8 +81,8 @@
       "id": "c2-much",
       "type": "answer",
       "phrase": "me-gusta-mucho",
-      "prompt": "lesson-like-much",
-      "line": "guide.lesson.farmer.much.1",
+      "prompt": "como-es.like_much",
+      "line": "como-es.much.1",
       "person": "3sg",
       "tense": "pres"
     },
@@ -76,8 +90,8 @@
       "id": "c3-big",
       "type": "answer",
       "phrase": "la-manzana-es-grande",
-      "prompt": "lesson-apple",
-      "line": "guide.lesson.farmer.apple.1",
+      "prompt": "como-es.apple",
+      "line": "como-es.apple.1",
       "person": "3sg",
       "build": true
     },
@@ -85,22 +99,22 @@
       "id": "c3-want",
       "type": "answer",
       "phrase": "quiero-una-manzana-roja-por-favor",
-      "prompt": "lesson-apple-want",
-      "line": "guide.lesson.farmer.want.1",
+      "prompt": "como-es.apple_want",
+      "line": "como-es.want.1",
       "person": "1sg",
       "holdShop": true
     },
     {
       "id": "c3-price",
       "type": "model",
-      "line": "farmer_price.1"
+      "line": "farmer.price.1"
     },
     {
       "id": "c4-plan",
       "type": "answer",
       "phrase": "voy-a-buscar-agua",
-      "prompt": "lesson-water-plan",
-      "line": "guide.lesson.farmer.water.1",
+      "prompt": "como-es.water_plan",
+      "line": "como-es.water.1",
       "build": true,
       "person": "1sg",
       "tense": "ir-a"
@@ -129,11 +143,11 @@
       "candidates": [
         {
           "phrase": "gracias",
-          "line": "guide.lesson.farmer.end.1"
+          "line": "como-es.end.1"
         },
         {
           "phrase": "adios",
-          "line": "farmer_bye.1"
+          "line": "farmer.bye.1"
         }
       ]
     },

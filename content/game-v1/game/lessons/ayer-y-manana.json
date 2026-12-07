@@ -2,7 +2,7 @@
   "$schema": "../../../schema/lesson.schema.json",
   "schemaVersion": 2,
   "id": "ayer-y-manana",
-  "npc": "villager",
+  "npc": "mayor",
   "level": "a1",
   "autoStart": false,
   "after": "como-es",
@@ -99,6 +99,19 @@
       "tense": "pret"
     }
   ],
+  "speakers": {
+    "ayer-y-manana.ate": "shopkeeper",
+    "ayer-y-manana.ayer": "shopkeeper",
+    "ayer-y-manana.eat": "mayor",
+    "ayer-y-manana.goes": "mayor",
+    "ayer-y-manana.had": "shopkeeper",
+    "ayer-y-manana.need": "shopkeeper",
+    "ayer-y-manana.plan": "mayor",
+    "ayer-y-manana.plan_we": "mayor",
+    "ayer-y-manana.tomorrow": "shopkeeper",
+    "ayer-y-manana.went": "shopkeeper",
+    "ayer-y-manana.you": "shopkeeper"
+  },
   "steps": [
     {
       "id": "f0-review",
@@ -106,15 +119,15 @@
       "candidates": [
         {
           "phrase": "queremos-pan-y-agua",
-          "line": "guide.lesson.villager.eat_we.1"
+          "line": "personas.eat_we.1"
         },
         {
           "phrase": "tenemos-fruta",
-          "line": "guide.lesson.villager.home.1"
+          "line": "personas.home.1"
         },
         {
           "phrase": "necesitamos-monedas",
-          "line": "guide.lesson.villager.coins.1"
+          "line": "personas.coins.1"
         }
       ]
     },
@@ -129,7 +142,7 @@
     {
       "id": "f1-you-go",
       "type": "listen",
-      "line": "guide.lesson.villager.goes.1",
+      "line": "ayer-y-manana.goes.1",
       "correct": 0
     },
     {
@@ -140,8 +153,8 @@
       "id": "f2-ask",
       "type": "answer",
       "phrase": "voy-a-comer-pan",
-      "prompt": "lesson-plan",
-      "line": "guide.lesson.villager.plan.1",
+      "prompt": "ayer-y-manana.plan",
+      "line": "ayer-y-manana.plan.1",
       "person": "1sg",
       "tense": "ir-a"
     },
@@ -149,15 +162,15 @@
       "id": "f2-we",
       "type": "answer",
       "phrase": "vamos-a-comer-fruta",
-      "prompt": "lesson-plan-we",
-      "line": "guide.lesson.villager.plan_we.1",
+      "prompt": "ayer-y-manana.plan_we",
+      "line": "ayer-y-manana.plan_we.1",
       "person": "1pl",
       "tense": "ir-a"
     },
     {
       "id": "f2-they",
       "type": "listen",
-      "line": "guide.lesson.villager.eat.1",
+      "line": "ayer-y-manana.eat.1",
       "correct": 0
     },
     {
@@ -176,15 +189,15 @@
       "candidates": [
         {
           "phrase": "necesito-pan",
-          "line": "guide.lesson.shop.need.1"
+          "line": "ayer-y-manana.need.1"
         },
         {
           "phrase": "hay-pan",
-          "line": "guide.lesson.shop.look.1"
+          "line": "personas.look.1"
         },
         {
           "phrase": "quiero-agua-por-favor",
-          "line": "guide.lesson.shop.water.1"
+          "line": "en-la-tienda.water.1"
         }
       ]
     },
@@ -197,15 +210,15 @@
       "id": "y1-model",
       "type": "model",
       "npc": "shopkeeper",
-      "line": "guide.lesson.shop.ayer.1"
+      "line": "ayer-y-manana.ayer.1"
     },
     {
       "id": "y1-ate",
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "ayer-comi-fruta",
-      "prompt": "lesson-ate",
-      "line": "guide.lesson.shop.ate.1",
+      "prompt": "ayer-y-manana.ate",
+      "line": "ayer-y-manana.ate.1",
       "person": "1sg",
       "tense": "pret"
     },
@@ -213,14 +226,14 @@
       "id": "y2-ask",
       "type": "model",
       "npc": "shopkeeper",
-      "line": "guide.lesson.shop.went.1"
+      "line": "ayer-y-manana.went.1"
     },
     {
       "id": "y2-went",
       "type": "repeat",
       "npc": "shopkeeper",
       "phrase": "ayer-fui-al-rio",
-      "prompt": "lesson-went",
+      "prompt": "ayer-y-manana.went",
       "person": "1sg",
       "tense": "pret"
     },
@@ -228,7 +241,7 @@
       "id": "y4-you",
       "type": "listen",
       "npc": "shopkeeper",
-      "line": "guide.lesson.shop.you.1",
+      "line": "ayer-y-manana.you.1",
       "correct": 0
     },
     {
@@ -236,8 +249,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "ayer-bebi-agua",
-      "prompt": "lesson-had",
-      "line": "guide.lesson.shop.had.1",
+      "prompt": "ayer-y-manana.had",
+      "line": "ayer-y-manana.had.1",
       "person": "1sg",
       "tense": "pret"
     },
@@ -251,8 +264,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "voy-a-ir-al-rio",
-      "prompt": "lesson-tomorrow",
-      "line": "guide.lesson.shop.tomorrow.1",
+      "prompt": "ayer-y-manana.tomorrow",
+      "line": "ayer-y-manana.tomorrow.1",
       "person": "1sg",
       "tense": "ir-a"
     },

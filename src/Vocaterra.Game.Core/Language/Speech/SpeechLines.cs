@@ -99,22 +99,21 @@ public static class SpeechLines
         var users = PoolUsers(bundle);
         foreach (var pool in bundle.Dialogue.Pools.Values)
         {
-            // CL09: a shared pool no guide line says (small_talk.no_room: four NPCs say it) has no guide recording; its lines are the NPCs' copies below.
-            if (IsSharedByNpcs(pool.PoolId, users, npcs) && !users[pool.PoolId].Contains(SpeechSpeakers.Guide))
-            {
-                continue;
-            }
-
+            // CL09: a small-talk pool (small_talk.*, said by several NPCs) has one base line, in the voice of the guide when its agent says the pool, else of the first NPC
+            // that does (small_talk.no_room: four NPCs, no guide); the other NPCs' copies follow below.
+            var speaker = IsSharedByNpcs(pool.PoolId, users, npcs) ? BaseSpeaker(pool.PoolId, users, npcs) : SpeechSpeakers.OfPool(pool.PoolId, npcs);
             foreach (var template in pool.Variants)
             {
                 if (TemplateEngine.ReferencedSlots(template).Count == 0)
                 {
-                    lines.Add(new SpeechLine(template.LineId, SpeechSpeakers.OfPool(pool.PoolId, npcs), bundle.TemplateEngine.Render(template, SlotMap.Empty), SpeechKind.Dialogue));
+                    lines.Add(new SpeechLine(template.LineId, speaker, bundle.TemplateEngine.Render(template, SlotMap.Empty), SpeechKind.Dialogue));
                 }
             }
         }
 
         // V29: the template an NPC's slot reply says («Sí, hace {weather}.») is recorded once per value its file lists, as the line the slot makes: <lineId>.<value>.
+        // A shared pool (CL09) is said by several NPCs: the first of them in the index's order has the line itself (its English is the pool's), the others' are copies, <lineId>.<value>.<npc>.
+        var valueSpeaker = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var npc in npcs.All)
         {
             foreach (var reply in npc.SlotReplies.Values)
@@ -127,7 +126,8 @@ public static class SpeechLines
                         {
                             var text = bundle.TemplateEngine.Render(template, SlotMap.From(new Dictionary<string, string>(StringComparer.Ordinal) { [reply.Slot] = value }));
                             var valueId = SpeechFiles.ValueId(template.LineId, value);
-                            lines.Add(new SpeechLine(npcs.OwnerOfPool(poolId) is null ? valueId + "." + npc.Id : valueId, npc.Id, text, SpeechKind.Dialogue)); // a shared pool's value line is each NPC's own (CL09)
+                            var first = npcs.OwnerOfPool(poolId) is not null || valueSpeaker.TryAdd(poolId, npc.Id) || string.Equals(valueSpeaker[poolId], npc.Id, StringComparison.Ordinal);
+                            lines.Add(first ? new SpeechLine(valueId, npc.Id, text, SpeechKind.Dialogue) : new SpeechLine(valueId + "." + npc.Id, npc.Id, text, SpeechKind.NpcCopy));
                         }
                     }
                 }
@@ -142,7 +142,8 @@ public static class SpeechLines
             foreach (var template in pool.Variants.Where(static t => TemplateEngine.ReferencedSlots(t).Count == 0))
             {
                 // the core's pools are said by every NPC; a small-talk pool (CL09) by the NPCs whose agents name it, as the old per-NPC pools were
-                foreach (var npc in npcs.All.Where(n => !string.Equals(n.Id, SpeechSpeakers.Guide, StringComparison.Ordinal) && (reserved || (users.TryGetValue(pool.PoolId, out var named) && named.Contains(n.Id)))))
+                var baseSpeaker = reserved ? SpeechSpeakers.Guide : BaseSpeaker(pool.PoolId, users, npcs);
+                foreach (var npc in npcs.All.Where(n => !string.Equals(n.Id, SpeechSpeakers.Guide, StringComparison.Ordinal) && !string.Equals(n.Id, baseSpeaker, StringComparison.Ordinal) && (reserved || (users.TryGetValue(pool.PoolId, out var named) && named.Contains(n.Id)))))
                 {
                     lines.Add(new SpeechLine(template.LineId + "." + npc.Id, npc.Id, bundle.TemplateEngine.Render(template, SlotMap.Empty), SpeechKind.NpcCopy));
                 }
@@ -226,6 +227,10 @@ public static class SpeechLines
     private static bool IsReserved(string poolId) =>
         poolId is "answer_accepted" or "not_understood" || poolId.StartsWith("feedback.", StringComparison.Ordinal) || string.Equals(poolId, NpcService.UncertainPool, StringComparison.Ordinal);
 
+    // The voice of a small-talk pool's base line (CL09): the guide's when its agent names the pool, else the first NPC (in the index's order) whose agent does.
+    private static string BaseSpeaker(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs) =>
+        users[poolId].Contains(SpeechSpeakers.Guide) ? SpeechSpeakers.Guide : npcs.All.First(n => users[poolId].Contains(n.Id)).Id;
+
     // A small-talk pool (CL09): no NPC owns it, two or more agents name it, and it is not one of the core's.
     private static bool IsSharedByNpcs(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs) =>
         !IsReserved(poolId) && npcs.OwnerOfPool(poolId) is null && users.TryGetValue(poolId, out var named) && named.Count > 1;
@@ -250,7 +255,12 @@ public static class SpeechLines
     }
 }
 
-/// <summary>The file names of the speech folder.</summary>
+/// <summary>
+/// The file names of the speech folder. A dialogue line's key is <c>&lt;poolId&gt;.&lt;n&gt;[.&lt;slotValue&gt;][.&lt;npc&gt;]</c> (CL09): the pool id is <c>&lt;owner&gt;.&lt;name&gt;</c> and may hold more
+/// dots; the variant number <c>n</c> is the first all-digit segment after the pool (a pool's own name never has one); a slot value is one segment of lower-case letters,
+/// digits and hyphens (<see cref="ValueId"/>); and an NPC id last marks the copy of a shared pool's line in that NPC's voice. Every key of the bundle reads back as exactly one
+/// such line (the test <c>EveryDialogueKeyParsesBackToExactlyOnePoolLineSlotValueAndNpc</c>).
+/// </summary>
 public static class SpeechFiles
 {
     /// <summary>The suffix that marks the slow file: <c>&lt;lineId&gt;.slow</c> names <c>&lt;lineId&gt;.slow.wav</c>.</summary>

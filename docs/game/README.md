@@ -24,7 +24,7 @@ guide's lesson (S17):
 - **Forest camp.** Gather wood and berries from the trees and bushes, then craft a torch at the workbench.
 - **The stall.** The shopkeeper asks `¿Qué necesitas?`; the player answers `Quiero agua, por favor.` The shopkeeper offers `¿Quieres pan?`, answered
   with `Sí, por favor.` or `No, gracias.`
-- **The villager and the river.** The player asks `¿Dónde está el río?`, follows the directions to the river and fills a bottle.
+- **The mayor and the river.** The player asks `¿Dónde está el río?`, follows the directions to the river and fills a bottle.
 - **The transfer moment.** After the objective, one phrase is revisited without the original prompt, or with a different NPC or context.
 - **The ending (S17, Y07).** The complete checklist points the beacon at the inn and Luna sends the player there; a room from the innkeeper ends the session, her
   closing line is said and shown in Spanish and English once the talk has closed, and the post-check is offered (playtest).
@@ -33,12 +33,12 @@ These are the brief's five target phrases. Nothing in the scenario ends by a lan
 lines for the 3D world are in [running.md](running.md).
 
 **Later sessions.** A sleep at the inn's bed, Luna's fire or the player's own camp (V12c, Y08, Y12: [lessons.md](lessons.md), "The next session: sleep at the fire") begins the next day, and from day two the mayor sells land for a camp ("Day two offers land" there), a load keeps the day (V25), and each later
-session unlocks one lesson: sessions 2 and 3 at the villager and the stall (S26,
+session unlocks one lesson: sessions 2 and 3 at the mayor and the stall (S26,
 S27), and since phase A of [docs/game/village-plan.md](village-plan.md) (D-game-22) sessions 4 to 6 in a village grown inside its own clearing, with four
 more people: the fisher Mar on the bridge's east landing (session 4, "El pueblo": places and the way to them), the baker Luz at the bakery (session 5,
 "Números y pan": numbers, prices and bread for coins), the smith Domingo at the smithy and the farmer León at the wheat field (session 6, "Gente del
 pueblo": names, jobs and someone else in three times). Coins, apples and an axe are items, and four orders pay in them. Phase B adds sessions 7 to 10,
-all at A2, with the same seven people: the farmer's "¿Cómo es?" (adjectives and `gustar`), the villager's "Ayer en el pueblo" (the past in every person),
+all at A2, with the same seven people: the farmer's "¿Cómo es?" (adjectives and `gustar`), the mayor's "Ayer en el pueblo" (the past in every person),
 the baker's "Mañana en el pueblo" (the simple future) and the baker's "El mercado" (11 to 20, totals and selling); the series ends there ([lessons.md](lessons.md), "The village:
 sessions 4 to 10"). The first session needs none of this: the four stand in the world and answer when talked to.
 
@@ -72,7 +72,7 @@ dotnet build Vocaterra.sln -warnaserror     # the core and the game in one solut
 scripts/test.sh fast                        # the quick tier; scripts/test.sh full is what the gate and CI run
 scripts/fetch-models.sh vosk-model-small-es-0.42 kokoro-multi-lang-v1_0    # the speech models, once, into ~/.local/share/vocaterra/models (optional: the game downloads Vosk itself)
 dotnet run --project src/Vocaterra.Game -- --seed 42                       # the game; add --quality low on software GL
-dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt stall-need    # one line through the core
+dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt shopkeeper.need    # one line through the core
 ```
 
 The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_MODELS_DIR` to use another folder) and, when the Vosk model is missing, offers to download it (G03: the mic check and the settings' Speech tab; [running](running.md)). Without the model the game still runs, but nothing spoken is heard; the model-gated tests read `VOCATERRA_MODELS_DIR` only and are skipped without it. The details are in

@@ -1,11 +1,11 @@
 {
   "moduleId": "courtesy-closing",
   "transitions": [
-    { "on": { "intent": "greet", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_hello", "variantPoolId": "{npc}_hello" }] },
-    { "on": { "intent": "ask_wellbeing", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_well", "variantPoolId": "{npc}_well" }] },
-    { "on": { "intent": "state_wellbeing", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_nice", "variantPoolId": "{npc}_nice" }] },
-    { "on": { "intent": "thank", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_thank", "variantPoolId": "{npc}_thank" }] },
-    { "on": { "intent": "farewell", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_bye", "variantPoolId": "{npc}_bye" }] },
+    { "on": { "intent": "greet", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.hello", "variantPoolId": "{npc}.hello" }] },
+    { "on": { "intent": "ask_wellbeing", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.well", "variantPoolId": "small_talk.well" }] },
+    { "on": { "intent": "state_wellbeing", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.nice", "variantPoolId": "small_talk.nice" }] },
+    { "on": { "intent": "thank", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.thank", "variantPoolId": "{npc}.thank" }] },
+    { "on": { "intent": "farewell", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.bye", "variantPoolId": "{npc}.bye" }] },
     { "on": { "communicated": false }, "to": "{to}", "actions": [{ "dialogueIntent": "not_understood", "variantPoolId": "not_understood" }] }
   ]
 }

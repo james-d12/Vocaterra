@@ -582,6 +582,7 @@ public static partial class NamesMigration
         private void PlanSpeech()
         {
             var speech = Path.Combine(root, bundleRel, "speech");
+            PlanSharedSpeakers(speech);
             var targets = new Dictionary<string, string>(StringComparer.Ordinal);
             if (Directory.Exists(speech))
             {
@@ -710,6 +711,41 @@ public static partial class NamesMigration
             return "speech/" + folder + "/" + SpeechId(parts[1], id) + (slow ? ".slow.wav" : ".wav");
         }
 
+        // The voice that has a shared pool's base line (the line itself, the others' being copies): the guide's when the guide had one of the merged pools, else the first NPC
+        // (the index's order) that had one; and for a line with a slot's value, the first NPC that has a recording of one.
+        private readonly Dictionary<string, string> _baseSpeaker = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, string> _valueSpeaker = new(StringComparer.Ordinal);
+
+        private void PlanSharedSpeakers(string speech)
+        {
+            var rank = map.NpcOrder.Select((id, i) => (id, i)).ToDictionary(static p => p.id, static p => p.i, StringComparer.Ordinal);
+            foreach (var (pool, olds) in map.Shared)
+            {
+                var origins = olds.Select(old => map.PoolOrigin.GetValueOrDefault(old, GuideNpc)).Distinct(StringComparer.Ordinal).OrderBy(id => rank.GetValueOrDefault(id, int.MaxValue)).ToList();
+                _baseSpeaker[pool] = origins.Contains(GuideNpc) ? GuideNpc : origins[0];
+            }
+
+            if (!Directory.Exists(speech))
+            {
+                return;
+            }
+
+            foreach (var file in Directory.EnumerateFiles(speech, "*.wav", SearchOption.AllDirectories))
+            {
+                var parts = Path.GetRelativePath(speech, file).Replace(Path.DirectorySeparatorChar, '/').Split('/');
+                var id = parts[1][..^".wav".Length];
+                id = id.EndsWith(".slow", StringComparison.Ordinal) ? id[..^".slow".Length] : id;
+                if (rewriter.Head(id) is { } head && map.Shared.ContainsKey(head.New) && head.Tail.TrimStart('.').Split('.').Length > 1 && !head.Tail.EndsWith("." + rewriter.Npc(parts[0]), StringComparison.Ordinal))
+                {
+                    var npc = rewriter.Npc(parts[0]);
+                    if (!_valueSpeaker.TryGetValue(head.New, out var known) || rank.GetValueOrDefault(npc, int.MaxValue) < rank.GetValueOrDefault(known, int.MaxValue))
+                    {
+                        _valueSpeaker[head.New] = npc;
+                    }
+                }
+            }
+        }
+
         private string SpeechId(string folder, string id)
         {
             if (rewriter.Head(id) is { } head && map.Shared.ContainsKey(head.New))
@@ -719,10 +755,11 @@ public static partial class NamesMigration
                 var line = head.New + "." + segments[0];
                 if (segments.Length > 1)
                 {
-                    return line + "." + string.Join('.', segments.Skip(1)) + "." + speaker;
+                    var withValue = line + "." + string.Join('.', segments.Skip(1));
+                    return string.Equals(_valueSpeaker.GetValueOrDefault(head.New), speaker, StringComparison.Ordinal) ? withValue : withValue + "." + speaker;
                 }
 
-                return speaker == GuideNpc ? line : line + "." + speaker;
+                return string.Equals(_baseSpeaker[head.New], speaker, StringComparison.Ordinal) ? line : line + "." + speaker;
             }
 
             return rewriter.Rewrite(id, bareNpc: false);

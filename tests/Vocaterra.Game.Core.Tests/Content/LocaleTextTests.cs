@@ -55,7 +55,7 @@ public sealed class LocaleTextTests
             .ToList();
 
         Assert.Empty(missing);
-        Assert.Equal("What do you need?", english.Line("prompt.stall-need"));
+        Assert.Equal("What do you need?", english.Line("prompt.shopkeeper.need"));
         Assert.Equal("What do you need?", TestGame.Data.SupportForLine("shopkeeper", "¿Qué necesitas?"));
         Assert.Equal("What do you need?", TestGame.Data.SupportForLine("shopkeeper", "que necesitas")); // the panel's text finds its line without accents, capitals or marks
         Assert.Null(TestGame.Data.SupportForLine("guide", "El río está allí, a la izquierda, a sesenta bloques.")); // a templated world line has no fixed gloss
@@ -329,10 +329,10 @@ public sealed class LocaleTextTests
 
         var strings = Repo.Locale("en");
         var files = Directory.GetFiles(strings, "*.json").Order(StringComparer.Ordinal)
-            .Select(static f => (Path.GetFileName(f), File.ReadAllText(f).Replace("\"line.prompt.stall-need\":", "\"line.prompt.stall-need-x\":", StringComparison.Ordinal)));
+            .Select(static f => (Path.GetFileName(f), File.ReadAllText(f).Replace("\"line.prompt.shopkeeper.need\":", "\"line.prompt.stall-need-x\":", StringComparison.Ordinal)));
         var renamed = LocaleText.Parse("en", "h", files);
         var problems = GameDataValidator.Validate(TestGame.Data.WithLocale(renamed));
-        Assert.Contains("locale en: the string 'line.prompt.stall-need' is missing.", problems);
+        Assert.Contains("locale en: the string 'line.prompt.shopkeeper.need' is missing.", problems);
         Assert.Contains("locale en: the string 'line.prompt.stall-need-x' is asked for by no content or code (an orphan).", problems);
     }
 

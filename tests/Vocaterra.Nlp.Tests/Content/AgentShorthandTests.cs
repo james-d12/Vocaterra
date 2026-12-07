@@ -9,7 +9,7 @@ namespace Vocaterra.Nlp.Content.Tests;
 public class AgentShorthandTests
 {
     private static readonly DialogueCatalog Dialogue = DialogueOf(
-        ("baker.thank", 2), ("baker.hello", 1), ("shopkeeper.thank", 3), ("baker.bye", 2), ("not_understood", 2), ("baker_hi", 1), ("baker.wait", 1), ("small_talk.ok", 1), ("odd", 4));
+        ("baker_thank", 2), ("baker_hello", 1), ("shop_thank", 3), ("baker_bye", 2), ("not_understood", 2), ("baker_hi", 1), ("baker_wait", 1), ("baker_ok", 1), ("odd", 4));
 
     private const string Thanks = """
         { "moduleId": "thanks", "transitions": [
@@ -67,10 +67,10 @@ public class AgentShorthandTests
     // A state with a greet transition and the explicit pools of a long-form file.
     private const string LongForm = """
         { "agentId": "baker", "initialState": "idle",
-          "variantPools": [ { "id": "baker.hello", "count": 1 }, { "id": "baker.thank", "count": 2 } ],
+          "variantPools": [ { "id": "baker_hello", "count": 1 }, { "id": "baker_thank", "count": 2 } ],
           "states": [ { "id": "idle", "transitions": [
-              { "on": { "intent": "greet" }, "to": "idle", "actions": [ { "dialogueIntent": "baker.hello", "variantPoolId": "baker.hello" } ] },
-              { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "baker.thank", "variantPoolId": "baker.thank" } ] } ] } ] }
+              { "on": { "intent": "greet" }, "to": "idle", "actions": [ { "dialogueIntent": "baker_hello", "variantPoolId": "baker_hello" } ] },
+              { "on": { "intent": "thank", "communicated": true }, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" } ] } ] } ] }
         """;
 
     [Fact]
@@ -84,12 +84,12 @@ public class AgentShorthandTests
     [Fact]
     public void AnIncludeWithoutWithTakesTheAgentIdAsNpc()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker.hello" ] }, { "include": "thanks" } ] }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] }, { "include": "thanks" } ] }""");
 
         var expanded = Expand(agent, Modules(Thanks));
 
         Assert.Equal(Canon(AgentStateMachine.FromJson(LongForm).Definition), Canon(expanded));
-        Assert.Equal("baker.hello:1,baker.thank:2", Pools(expanded));
+        Assert.Equal("baker_hello:1,baker_thank:2", Pools(expanded));
     }
 
     [Fact]
@@ -100,15 +100,15 @@ public class AgentShorthandTests
         var expanded = Expand(agent, Modules(Thanks));
 
         var action = expanded.States[0].Transitions.Single().Actions.Single();
-        Assert.Equal(new AgentActionDefinition("shopkeeper.thank", null, "shopkeeper.thank"), action);
-        Assert.Equal("shopkeeper.thank:3", Pools(expanded));
+        Assert.Equal(new AgentActionDefinition("shop_thank", null, "shop_thank"), action);
+        Assert.Equal("shop_thank:3", Pools(expanded));
     }
 
     [Fact]
     public void AnIncludeExpandsInPlaceAndInOrder()
     {
-        var module = """{ "moduleId": "pair", "transitions": [ { "on": { "intent": "a" }, "to": "idle", "actions": [ "baker_hi" ] }, { "on": { "intent": "b" }, "to": "idle", "actions": [ "baker.wait" ] } ] }""";
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "first" }, "to": "idle", "actions": [ "small_talk.ok" ] }, { "include": "pair" }, { "on": { "intent": "last" }, "to": "idle", "actions": [ "small_talk.ok" ] } ] }""");
+        var module = """{ "moduleId": "pair", "transitions": [ { "on": { "intent": "a" }, "to": "idle", "actions": [ "baker_hi" ] }, { "on": { "intent": "b" }, "to": "idle", "actions": [ "baker_wait" ] } ] }""";
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "first" }, "to": "idle", "actions": [ "baker_ok" ] }, { "include": "pair" }, { "on": { "intent": "last" }, "to": "idle", "actions": [ "baker_ok" ] } ] }""");
 
         var intents = Expand(agent, Modules(module)).States[0].Transitions.Select(static transition => transition.On.Intent);
 
@@ -124,7 +124,7 @@ public class AgentShorthandTests
 
         var transitions = Expand(agent, Modules(inner, outer, Thanks)).States[0].Transitions;
 
-        Assert.Equal(["baker.thank", "baker.thank"], transitions.Select(static transition => transition.Actions.Single().DialogueIntent));
+        Assert.Equal(["baker_thank", "baker_thank"], transitions.Select(static transition => transition.Actions.Single().DialogueIntent));
         Assert.Equal(["thank", "thank"], transitions.Select(static transition => transition.On.Intent));
     }
 
@@ -136,7 +136,7 @@ public class AgentShorthandTests
 
         var transitions = Expand(agent, Modules(outer, Thanks)).States[0].Transitions;
 
-        Assert.Equal("shopkeeper.thank", transitions.Single().Actions.Single().DialogueIntent);
+        Assert.Equal("shop_thank", transitions.Single().Actions.Single().DialogueIntent);
     }
 
     [Fact]
@@ -148,7 +148,7 @@ public class AgentShorthandTests
         var transition = Expand(agent, Modules(module)).States[0].Transitions.Single();
 
         Assert.Equal("shopkeeper.thanked", transition.OnHostEvent);
-        Assert.Equal("shopkeeper.thank", transition.Actions.Single().DialogueIntent);
+        Assert.Equal("shop_thank", transition.Actions.Single().DialogueIntent);
     }
 
     [Fact]
@@ -156,7 +156,7 @@ public class AgentShorthandTests
     {
         var agent = Agent(
             """
-            { "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker.hello" ] } ] },
+            { "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] } ] },
             { "id": "busy", "transitions": [] }
             """,
             """ "anyState": { "start": [ { "include": "thanks" } ], "end": [ { "on": { "communicated": false }, "to": "idle", "actions": [ "not_understood" ] } ] }, """);
@@ -174,7 +174,7 @@ public class AgentShorthandTests
         var agent = Agent(
             """
             { "id": "idle", "transitions": [] },
-            { "id": "teaching", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker.hello" ] } ] }
+            { "id": "teaching", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": [ "baker_hello" ] } ] }
             """,
             """ "anyState": { "start": [ { "include": "thanks" } ], "except": [ "teaching" ] }, """);
 
@@ -201,12 +201,12 @@ public class AgentShorthandTests
     [Fact]
     public void ABarePoolIdIsAnActionWithThatDialogueIntentAndPool()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ "baker.hello", { "dialogueIntent": "baker.bye", "hostEvent": "wave", "variantPoolId": null } ] } ], "fallback": { "to": "idle", "actions": [ "not_understood" ] } }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ "baker_hello", { "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": null } ] } ], "fallback": { "to": "idle", "actions": [ "not_understood" ] } }""");
 
         var state = Expand(agent).States[0];
 
         Assert.Equal(
-            [new AgentActionDefinition("baker.hello", null, "baker.hello"), new AgentActionDefinition("baker.bye", "wave", null)],
+            [new AgentActionDefinition("baker_hello", null, "baker_hello"), new AgentActionDefinition("baker_bye", "wave", null)],
             state.Transitions.Single().Actions);
         Assert.Equal(new AgentActionDefinition("not_understood", null, "not_understood"), state.Fallback!.Actions.Single());
     }
@@ -214,11 +214,11 @@ public class AgentShorthandTests
     [Fact]
     public void VariantPoolsAreDerivedFromTheDialogueInOrdinalOrder()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ "baker.thank", "baker.bye", "baker.thank", { "dialogueIntent": "odd", "variantPoolId": null } ] } ], "fallback": { "actions": [ "not_understood" ] } }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ "baker_thank", "baker_bye", "baker_thank", { "dialogueIntent": "odd", "variantPoolId": null } ] } ], "fallback": { "actions": [ "not_understood" ] } }""");
 
         var definition = Expand(agent);
 
-        Assert.Equal("baker.bye:2,baker.thank:2,not_understood:2", Pools(definition));
+        Assert.Equal("baker_bye:2,baker_thank:2,not_understood:2", Pools(definition));
     }
 
     [Fact]
@@ -226,7 +226,7 @@ public class AgentShorthandTests
     {
         var definition = Expand(LongForm);
 
-        Assert.Equal("baker.hello:1,baker.thank:2", Pools(definition));
+        Assert.Equal("baker_hello:1,baker_thank:2", Pools(definition));
     }
 
     [Fact]
@@ -240,7 +240,7 @@ public class AgentShorthandTests
     [Fact]
     public void APoolNamedByActionsOfDifferentSizesCannotBeDerived()
     {
-        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ { "dialogueIntent": "baker.thank", "variantPoolId": "shared" }, { "dialogueIntent": "baker.hello", "variantPoolId": "shared" } ] } ] }""");
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "on": { "intent": "x" }, "to": "idle", "actions": [ { "dialogueIntent": "baker_thank", "variantPoolId": "shared" }, { "dialogueIntent": "baker_hello", "variantPoolId": "shared" } ] } ] }""");
 
         var problems = Fail(agent);
 
@@ -309,7 +309,7 @@ public class AgentShorthandTests
     [Fact]
     public void AnAgentCannotSetTheAgentPlaceholder()
     {
-        var module = """{ "moduleId": "m", "transitions": [ { "onHostEvent": "{agent}.x", "to": "idle", "actions": [ "small_talk.ok" ] } ] }""";
+        var module = """{ "moduleId": "m", "transitions": [ { "onHostEvent": "{agent}.x", "to": "idle", "actions": [ "baker_ok" ] } ] }""";
 
         var problems = Fail(Agent("""{ "id": "idle", "transitions": [ { "include": "m", "with": { "agent": "other" } } ] }"""), Modules(module));
 
@@ -368,10 +368,10 @@ public class AgentShorthandTests
     [Fact]
     public void AnActionThatLeavesOutVariantPoolIdGetsItsDialogueIntent_WhenTheDialogueHasAPoolOfThatId()
     {
-        var definition = Expand(OneAction("""{ "dialogueIntent": "baker.bye", "hostEvent": "wave" }"""));
+        var definition = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "hostEvent": "wave" }"""));
 
-        Assert.Equal(new AgentActionDefinition("baker.bye", "wave", "baker.bye"), definition.States[0].Transitions.Single().Actions.Single());
-        Assert.Equal("baker.bye:2", Pools(definition));
+        Assert.Equal(new AgentActionDefinition("baker_bye", "wave", "baker_bye"), definition.States[0].Transitions.Single().Actions.Single());
+        Assert.Equal("baker_bye:2", Pools(definition));
     }
 
     [Fact]
@@ -386,7 +386,7 @@ public class AgentShorthandTests
     [Fact]
     public void ANullVariantPoolIdMeansNone_EvenWhenTheDialogueHasThePool()
     {
-        var definition = Expand(OneAction("""{ "dialogueIntent": "baker.bye", "hostEvent": "wave", "variantPoolId": null }"""));
+        var definition = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "hostEvent": "wave", "variantPoolId": null }"""));
 
         Assert.Null(definition.States[0].Transitions.Single().Actions.Single().VariantPoolId);
         Assert.Equal(string.Empty, Pools(definition));
@@ -395,10 +395,10 @@ public class AgentShorthandTests
     [Fact]
     public void AWrittenVariantPoolIdIsKept_AndWithoutADialogueNoActionGetsAPool()
     {
-        var written = Expand(OneAction("""{ "dialogueIntent": "baker.bye", "variantPoolId": "baker.thank" }"""));
-        var noDialogue = AgentShorthand.Expand(OneAction("""{ "dialogueIntent": "baker.bye" }"""), Modules(), null, "agents/x.json");
+        var written = Expand(OneAction("""{ "dialogueIntent": "baker_bye", "variantPoolId": "baker_thank" }"""));
+        var noDialogue = AgentShorthand.Expand(OneAction("""{ "dialogueIntent": "baker_bye" }"""), Modules(), null, "agents/x.json");
 
-        Assert.Equal("baker.thank", written.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+        Assert.Equal("baker_thank", written.States[0].Transitions.Single().Actions.Single().VariantPoolId);
         Assert.Null(noDialogue.States[0].Transitions.Single().Actions.Single().VariantPoolId);
     }
 }

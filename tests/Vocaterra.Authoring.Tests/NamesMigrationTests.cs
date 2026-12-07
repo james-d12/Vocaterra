@@ -18,7 +18,9 @@ public class NamesMigrationTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "vocaterra-names-" + Guid.NewGuid().ToString("N"));
 
-    private string Bundle => Path.Combine(_root, "game-v1");
+    private const string Dir = "game-v1";
+
+    private string Bundle => Path.Combine(_root, Dir);
 
     public void Dispose()
     {
@@ -42,18 +44,18 @@ public class NamesMigrationTests : IDisposable
     // Guide, baker, shopkeeper (pool prefix "shop"), villager and innkeeper. "sun" is word for word the same for the first four and the innkeeper's is not; "greet" is each one's own.
     private void SmallBundle()
     {
-        Write("game-v1/game/npcs.json", """{ "schemaVersion": 1, "npcs": ["guide", "baker", "shopkeeper", "villager", "innkeeper"] }""");
+        Write(Dir + "/game/npcs.json", """{ "schemaVersion": 1, "npcs": ["guide", "baker", "shopkeeper", "villager", "innkeeper"] }""");
         foreach (var id in new[] { "guide", "baker", "villager", "innkeeper" })
         {
-            Write($"game-v1/game/npcs/{id}.json", $$"""{ "schemaVersion": 2, "id": "{{id}}" }""");
+            Write($"{Dir}/game/npcs/{id}.json", $$"""{ "schemaVersion": 2, "id": "{{id}}" }""");
         }
 
-        Write("game-v1/game/npcs/shopkeeper.json", "{\n  \"schemaVersion\": 2,\n  \"id\": \"shopkeeper\",\n  \"poolPrefix\": \"shop\",\n  \"figure\": \"shopkeeper\"\n}\n");
-        Write("game-v1/game/lessons.json", """{ "schemaVersion": 1, "lessons": ["bread"] }""");
-        Write("game-v1/game/lessons/bread.json", "{\n  \"schemaVersion\": 2,\n  \"id\": \"bread\",\n  \"npc\": \"baker\",\n  \"steps\": [\n    { \"id\": \"s1\", \"type\": \"listen\", \"line\": \"guide.lesson.baker.order.1\", \"prompt\": \"lesson-bread\" }\n  ]\n}\n");
-        Write("game-v1/game/phrases.json", """{ "schemaVersion": 1, "phrases": [] }""");
-        Write("game-v1/game/host-events.json", "{\n  \"events\": [ { \"npc\": \"villager\", \"event\": \"villager.point\" }, { \"npc\": \"baker\", \"event\": \"baker.sell\" } ]\n}\n");
-        Write("game-v1/prompts/prompts.json", """
+        Write(Dir + "/game/npcs/shopkeeper.json", "{\n  \"schemaVersion\": 2,\n  \"id\": \"shopkeeper\",\n  \"poolPrefix\": \"shop\",\n  \"figure\": \"shopkeeper\"\n}\n");
+        Write(Dir + "/game/lessons.json", """{ "schemaVersion": 1, "lessons": ["bread"] }""");
+        Write(Dir + "/game/lessons/bread.json", "{\n  \"schemaVersion\": 2,\n  \"id\": \"bread\",\n  \"npc\": \"baker\",\n  \"steps\": [\n    { \"id\": \"s1\", \"type\": \"listen\", \"line\": \"guide.lesson.baker.order.1\", \"prompt\": \"lesson-bread\" }\n  ]\n}\n");
+        Write(Dir + "/game/phrases.json", """{ "schemaVersion": 1, "phrases": [] }""");
+        Write(Dir + "/game/host-events.json", "{\n  \"events\": [ { \"npc\": \"villager\", \"event\": \"villager.point\" }, { \"npc\": \"baker\", \"event\": \"baker.sell\" } ]\n}\n");
+        Write(Dir + "/prompts/prompts.json", """
             { "defaults": { "mode": "Constrained", "difficulty": "Beginner", "allowedIntentIds": ["greet"], "slotGrammarIds": [] },
               "prompts": [
                 { "promptId": "baker-open", "answerSetId": "baker-open", "agentId": "baker" },
@@ -61,7 +63,7 @@ public class NamesMigrationTests : IDisposable
                 { "promptId": "lesson-bread", "answerSetId": "lesson-bread", "agentId": "baker" } ] }
             """);
         var sun = Pool("Hace sol.", "Qué sol.");
-        Write("game-v1/dialogue/dialogue.json", $$"""
+        Write(Dir + "/dialogue/dialogue.json", $$"""
             {
               "pools": {
                 "baker_greet": {{Pool("¡Hola!")}},
@@ -78,15 +80,15 @@ public class NamesMigrationTests : IDisposable
             """);
         foreach (var id in new[] { "baker", "villager" })
         {
-            Write($"game-v1/agents/{id}.json", $$"""{ "agentId": "{{id}}", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": ["{{id}}_greet", "{{id}}_sun"] } ] } ] }""");
+            Write($"{Dir}/agents/{id}.json", $$"""{ "agentId": "{{id}}", "initialState": "idle", "states": [ { "id": "idle", "transitions": [ { "on": { "intent": "greet" }, "to": "idle", "actions": ["{{id}}_greet", "{{id}}_sun"] } ] } ] }""");
         }
 
         Write("locale/en/lines.json", "{\n  \"strings\": {\n    \"line.baker_sun.1\": \"It is sunny.\",\n    \"line.guide_sun.1\": \"It is sunny.\",\n    \"line.shop_sun.1\": \"Sunny.\",\n    \"line.villager_sun.1\": \"It is sunny.\",\n    \"line.baker_greet.1\": \"Hello!\"\n  }\n}\n");
         Write("notes/game/names.json", """{ "npcs": { "villager": "mayor" }, "pools": { "farewell_reply": "guide.farewell" }, "shared": { "sun": "small_talk.sun" } }""");
-        Write("game-v1/manifest.json", "{}");
+        Write(Dir + "/manifest.json", "{}");
         foreach (var (folder, file) in new[] { ("baker", "baker_greet.1"), ("baker", "baker_sun.1"), ("guide", "guide_sun.1"), ("shopkeeper", "shop_sun.1"), ("villager", "villager_sun.1"), ("villager", "villager_sun.1.slow") })
         {
-            Write($"game-v1/speech/{folder}/{file}.wav", file);
+            Write($"{Dir}/speech/{folder}/{file}.wav", file);
         }
 
         Write("speech-index.json", """
@@ -98,7 +100,7 @@ public class NamesMigrationTests : IDisposable
               }
             }
             """);
-        Write("game-v1/provenance.json", "{\n  \"items\": [\n    { \"path\": \"agents/villager.json\", \"generatedBy\": \"hand-authored\", \"approvedBy\": null, \"approvedOn\": null },\n    { \"path\": \"speech/villager/villager_sun.1.wav\", \"generatedBy\": \"model-output\", \"source\": \"villager_sun.1 (speed 1.0)\" }\n  ]\n}\n");
+        Write(Dir + "/provenance.json", "{\n  \"items\": [\n    { \"path\": \"agents/villager.json\", \"generatedBy\": \"hand-authored\", \"approvedBy\": null, \"approvedOn\": null },\n    { \"path\": \"speech/villager/villager_sun.1.wav\", \"generatedBy\": \"model-output\", \"source\": \"villager_sun.1 (speed 1.0)\" }\n  ]\n}\n");
     }
 
     [Fact]
@@ -129,19 +131,19 @@ public class NamesMigrationTests : IDisposable
 
         NamesMigration.Apply(Bundle, NamesMigration.Plan(Bundle));
 
-        var pools = JsonNode.Parse(Read("game-v1/dialogue/dialogue.json"))!["pools"]!.AsObject().Select(static p => p.Key).ToList();
+        var pools = JsonNode.Parse(Read(Dir + "/dialogue/dialogue.json"))!["pools"]!.AsObject().Select(static p => p.Key).ToList();
         Assert.Equal(["baker.greet", "small_talk.sun", "innkeeper.sun", "mayor.greet", "bread.order", "guide.farewell"], pools);
-        Assert.Contains("\"actions\": [\"baker.greet\", \"small_talk.sun\"]", Read("game-v1/agents/baker.json"), StringComparison.Ordinal);
+        Assert.Contains("\"actions\": [\"baker.greet\", \"small_talk.sun\"]", Read(Dir + "/agents/baker.json"), StringComparison.Ordinal);
         Assert.False(File.Exists(Path.Combine(Bundle, "agents", "villager.json")));
-        Assert.Contains("\"agentId\": \"mayor\"", Read("game-v1/agents/mayor.json"), StringComparison.Ordinal);
-        Assert.DoesNotContain("poolPrefix", Read("game-v1/game/npcs/shopkeeper.json"), StringComparison.Ordinal);
-        Assert.Contains("\"mayor.point\"", Read("game-v1/game/host-events.json"), StringComparison.Ordinal);
-        var lesson = Read("game-v1/game/lessons/bread.json");
+        Assert.Contains("\"agentId\": \"mayor\"", Read(Dir + "/agents/mayor.json"), StringComparison.Ordinal);
+        Assert.DoesNotContain("poolPrefix", Read(Dir + "/game/npcs/shopkeeper.json"), StringComparison.Ordinal);
+        Assert.Contains("\"mayor.point\"", Read(Dir + "/game/host-events.json"), StringComparison.Ordinal);
+        var lesson = Read(Dir + "/game/lessons/bread.json");
         Assert.Contains("\"bread.order.1\"", lesson, StringComparison.Ordinal);
         Assert.Contains("\"bread.order\": \"baker\"", lesson, StringComparison.Ordinal);
         Assert.Contains("\"bread.bread\"", lesson, StringComparison.Ordinal);
-        Assert.Contains("\"promptId\": \"mayor.open\"", Read("game-v1/prompts/prompts.json"), StringComparison.Ordinal);
-        Assert.Contains("\"answerSetId\": \"villager-open\"", Read("game-v1/prompts/prompts.json"), StringComparison.Ordinal); // an answer set's id is its own
+        Assert.Contains("\"promptId\": \"mayor.open\"", Read(Dir + "/prompts/prompts.json"), StringComparison.Ordinal);
+        Assert.Contains("\"answerSetId\": \"villager-open\"", Read(Dir + "/prompts/prompts.json"), StringComparison.Ordinal); // an answer set's id is its own
 
         // the glosses: the merged lines have one, the majority's; the override and the others are renamed
         var glosses = Read("locale/en/lines.json");
@@ -150,16 +152,16 @@ public class NamesMigrationTests : IDisposable
         Assert.DoesNotContain("shop_sun", glosses, StringComparison.Ordinal);
 
         // the recordings: the bytes move under the new names, the shared line's copy is the NPC's own
-        Assert.Equal("baker_sun.1", Read("game-v1/speech/baker/small_talk.sun.1.baker.wav"));
-        Assert.Equal("guide_sun.1", Read("game-v1/speech/guide/small_talk.sun.1.wav"));
-        Assert.Equal("shop_sun.1", Read("game-v1/speech/shopkeeper/small_talk.sun.1.shopkeeper.wav"));
-        Assert.Equal("villager_sun.1", Read("game-v1/speech/mayor/small_talk.sun.1.mayor.wav"));
-        Assert.Equal("villager_sun.1.slow", Read("game-v1/speech/mayor/small_talk.sun.1.mayor.slow.wav"));
+        Assert.Equal("baker_sun.1", Read(Dir + "/speech/baker/small_talk.sun.1.baker.wav"));
+        Assert.Equal("guide_sun.1", Read(Dir + "/speech/guide/small_talk.sun.1.wav"));
+        Assert.Equal("shop_sun.1", Read(Dir + "/speech/shopkeeper/small_talk.sun.1.shopkeeper.wav"));
+        Assert.Equal("villager_sun.1", Read(Dir + "/speech/mayor/small_talk.sun.1.mayor.wav"));
+        Assert.Equal("villager_sun.1.slow", Read(Dir + "/speech/mayor/small_talk.sun.1.mayor.slow.wav"));
         Assert.False(Directory.Exists(Path.Combine(Bundle, "speech", "villager")));
         var index = Read("speech-index.json");
         Assert.Contains("\"speech/mayor/small_talk.sun.1.mayor.wav\"", index, StringComparison.Ordinal);
         Assert.Contains("\"speaker\": \"mayor\"", index, StringComparison.Ordinal);
-        var provenance = Read("game-v1/provenance.json");
+        var provenance = Read(Dir + "/provenance.json");
         Assert.Contains("{ \"path\": \"agents/mayor.json\"", provenance, StringComparison.Ordinal);
         Assert.Contains("\"source\": \"small_talk.sun.1.mayor (speed 1.0)\"", provenance, StringComparison.Ordinal);
     }
@@ -184,9 +186,9 @@ public class NamesMigrationTests : IDisposable
     {
         SmallBundle();
         NamesMigration.Apply(Bundle, NamesMigration.Plan(Bundle));
-        var dialogue = JsonNode.Parse(Read("game-v1/dialogue/dialogue.json"))!;
+        var dialogue = JsonNode.Parse(Read(Dir + "/dialogue/dialogue.json"))!;
         dialogue["pools"]!.AsObject()["baker_new_line"] = JsonNode.Parse(Pool("Nuevo."));
-        Write("game-v1/dialogue/dialogue.json", dialogue.ToJsonString());
+        Write(Dir + "/dialogue/dialogue.json", dialogue.ToJsonString());
 
         var plan = NamesMigration.Plan(Bundle);
 
@@ -198,12 +200,12 @@ public class NamesMigrationTests : IDisposable
     public async Task TheCheckWritesNothingAndFailsWhileSomethingWouldChange()
     {
         SmallBundle();
-        var before = Read("game-v1/dialogue/dialogue.json");
+        var before = Read(Dir + "/dialogue/dialogue.json");
 
         var check = await Support.RunAsync("migrate", "names", "--check", "--content", _root);
         Assert.Equal(1, check.Code);
-        Assert.Equal(before, Read("game-v1/dialogue/dialogue.json"));
-        Assert.Contains("would change: game-v1/dialogue/dialogue.json", check.Output, StringComparison.Ordinal);
+        Assert.Equal(before, Read(Dir + "/dialogue/dialogue.json"));
+        Assert.Contains("would change: " + Dir + "/dialogue/dialogue.json", check.Output, StringComparison.Ordinal);
 
         var run = await Support.RunAsync("migrate", "names", "--content", _root);
         Assert.Equal(0, run.Code);
@@ -215,9 +217,9 @@ public class NamesMigrationTests : IDisposable
     public void AnAmbiguousNameIsAProblemThatNamesTheEntryToWrite()
     {
         SmallBundle();
-        var dialogue = JsonNode.Parse(Read("game-v1/dialogue/dialogue.json"))!;
+        var dialogue = JsonNode.Parse(Read(Dir + "/dialogue/dialogue.json"))!;
         dialogue["pools"]!.AsObject()["orphan"] = JsonNode.Parse(Pool("Sola."));
-        Write("game-v1/dialogue/dialogue.json", dialogue.ToJsonString());
+        Write(Dir + "/dialogue/dialogue.json", dialogue.ToJsonString());
 
         var error = Assert.Throws<NamesException>(() => NamesMigration.Plan(Bundle));
 
@@ -305,6 +307,15 @@ public class NamesMigrationTests : IDisposable
         return tree.ToJsonString();
     }
 
+    private static string SortedPools(string definitionJson)
+    {
+        var tree = JsonNode.Parse(definitionJson)!.AsObject();
+        var key = tree.Select(static p => p.Key).Single(static k => string.Equals(k, "variantPools", StringComparison.OrdinalIgnoreCase));
+        var sorted = tree[key]!.AsArray().Select(static n => n!.DeepClone()).OrderBy(static n => n!["id"]!.GetValue<string>(), StringComparer.Ordinal).ToList();
+        tree[key] = new JsonArray(sorted.ToArray());
+        return tree.ToJsonString();
+    }
+
     [Fact]
     public void TheAgentsAreTheOldOnesUnderTheRenames()
     {
@@ -320,7 +331,8 @@ public class NamesMigrationTests : IDisposable
             var expected = rewriter.Rewrite(CanonicalJson.Serialize(oldDefinition), bareNpc: true);
             var agent = rewriter.Npc(oldDefinition.AgentId);
 
-            Assert.Equal(expected, CanonicalJson.Serialize(bundle.Agents[agent].Definition));
+            // The pools an agent lists are in the order of their ids, and the rename changes that order: the rest is held word for word.
+            Assert.Equal(SortedPools(expected), SortedPools(CanonicalJson.Serialize(bundle.Agents[agent].Definition)));
         }
 
         Assert.Equal(Directory.GetFiles(FixturePath("agents")).Length, bundle.Agents.Count);

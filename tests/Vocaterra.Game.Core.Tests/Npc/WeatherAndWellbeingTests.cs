@@ -147,7 +147,7 @@ public sealed class WeatherAndWellbeingTests
                 .SelectMany(static transition => transition.Actions)
                 .Select(static action => action.VariantPoolId)
                 .OfType<string>()
-                .Where(static pool => pool.EndsWith("_nice", StringComparison.Ordinal) || pool == "answer_accepted")
+                .Where(static pool => pool.EndsWith(".nice", StringComparison.Ordinal) || pool == "answer_accepted")
                 .Distinct(StringComparer.Ordinal);
 
             Assert.Equal(said.Order(StringComparer.Ordinal), npc.AcknowledgementPools.Order(StringComparer.Ordinal));

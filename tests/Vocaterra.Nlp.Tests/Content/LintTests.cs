@@ -46,7 +46,32 @@ internal sealed class LintFixture : IDisposable
     }
 
     /// <summary>The lint options the merge gate uses for the bundle: the guide's host-voiced pools are rendered by the game, so they count as reachable.</summary>
-    public static LintOptions GateOptions { get; } = new() { HostPools = ["guide.*"] };
+    public static LintOptions GateOptions => new() { HostPools = HostPoolList };
+
+    /// <summary>
+    /// The pools the host says (CL09, the list of <c>scripts/lib/host-pools.sh</c>): <c>guide.*</c>, each lesson's <c>&lt;id&gt;.*</c> and each NPC's <c>&lt;id&gt;.class_offer</c> and <c>&lt;id&gt;.lesson_*</c>.
+    /// The lessons and the NPCs are read from the bundle's host files, the one bundle the core's tests run on (R02).
+    /// </summary>
+    public static IReadOnlyList<string> HostPoolList { get; } = BuildHostPools();
+
+    private static List<string> BuildHostPools()
+    {
+        static List<string> Ids(string file, string property)
+        {
+            using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(TestSupport.BundleDir, "game", file)));
+            return document.RootElement.GetProperty(property).EnumerateArray().Select(static e => e.GetString()!).ToList();
+        }
+
+        var pools = new List<string> { "guide.*" };
+        pools.AddRange(Ids("lessons.json", "lessons").Select(static id => id + ".*"));
+        foreach (var npc in Ids("npcs.json", "npcs"))
+        {
+            pools.Add(npc + ".class_offer");
+            pools.Add(npc + ".lesson_*");
+        }
+
+        return pools;
+    }
 
     /// <summary>Adds an open-mode prompt that allows the intents, uses the yes-no answer set and names no agent.</summary>
     public LintFixture Prompt(string promptId, params string[] allowed)
@@ -448,8 +473,8 @@ public class LintTests
         fixture.Write("dialogue/dialogue.json", dialogue.ToJsonString());
 
         Assert.Equal(3, Of(fixture.Lint(), "reach.pool").Count());
-        Assert.Equal(["fx_b"], Of(fixture.Lint(new LintOptions { HostPools = ["guide.*", "fx_a.*"] }), "reach.pool").Select(f => f.Ids[0]));
-        Assert.Empty(Of(fixture.Lint(new LintOptions { HostPools = ["guide.*", "fx_a.*", "fx_b"] }), "reach.pool"));
+        Assert.Equal(["fx_b"], Of(fixture.Lint(new LintOptions { HostPools = [.. LintFixture.HostPoolList, "fx_a.*"] }), "reach.pool").Select(f => f.Ids[0]));
+        Assert.Empty(Of(fixture.Lint(new LintOptions { HostPools = [.. LintFixture.HostPoolList, "fx_a.*", "fx_b"] }), "reach.pool"));
     }
 
     [Fact]
@@ -538,7 +563,7 @@ public class LintTests
     {
         using var fixture = LevelFixture();
 
-        var report = fixture.Lint(new LintOptions { Level = "A1", HostPools = ["guide.*"] });
+        var report = fixture.Lint(new LintOptions { Level = "A1", HostPools = LintFixture.HostPoolList });
 
         Assert.Contains(Of(report, "cefr.dialogue"), f => f.Message.Contains("'amigo'", StringComparison.Ordinal) && f.Ids.Contains("guide.farewell.1"));
         Assert.Contains(Of(report, "cefr.prompt"), f => f.Message.Contains("'agua'", StringComparison.Ordinal) && f.Ids.Contains("guide.offer"));
@@ -558,7 +583,7 @@ public class LintTests
     {
         using var fixture = LevelFixture();
 
-        var report = fixture.Lint(new LintOptions { Level = "a1", FailOnLevel = true, HostPools = ["guide.*"] });
+        var report = fixture.Lint(new LintOptions { Level = "a1", FailOnLevel = true, HostPools = LintFixture.HostPoolList });
 
         Assert.All(report.Findings.Where(f => f.CheckId.StartsWith("cefr.", StringComparison.Ordinal)), f => Assert.Equal(LintSeverity.Error, f.Severity));
         Assert.True(report.Errors > 0);
@@ -570,8 +595,8 @@ public class LintTests
     {
         using var fixture = LevelFixture();
 
-        var a1 = fixture.Lint(new LintOptions { Level = "a1", HostPools = ["guide.*"] });
-        var a2 = fixture.Lint(new LintOptions { Level = "a2", HostPools = ["guide.*"] });
+        var a1 = fixture.Lint(new LintOptions { Level = "a1", HostPools = LintFixture.HostPoolList });
+        var a2 = fixture.Lint(new LintOptions { Level = "a2", HostPools = LintFixture.HostPoolList });
 
         Assert.True(a2.Findings.Count(f => f.CheckId.StartsWith("cefr.", StringComparison.Ordinal)) < a1.Findings.Count(f => f.CheckId.StartsWith("cefr.", StringComparison.Ordinal)));
         Assert.Throws<ArgumentException>(() => ContentLinter.Lint(TestSupport.Bundle, new LintOptions { Level = "b2" }));
@@ -582,12 +607,12 @@ public class LintTests
     {
         // The game's bundle has an A2 ceiling (the game's village-plan 3.9, D-game-22 (b), V08; core M61): with --fail-on-level at A2 it lints clean, and at A1
         // a lemma above A1 is only a warning of the level's own checks, a report for the game's owner (each lesson's own level is the game's validator's).
-        var ceiling = ContentLinter.Lint(TestSupport.Bundle, new LintOptions { Level = "a2", FailOnLevel = true, HostPools = ["guide.*"] });
+        var ceiling = ContentLinter.Lint(TestSupport.Bundle, new LintOptions { Level = "a2", FailOnLevel = true, HostPools = LintFixture.HostPoolList });
 
         Assert.Equal(0, ceiling.Errors);
         Assert.Equal(0, ceiling.Warnings);
 
-        var report = ContentLinter.Lint(TestSupport.Bundle, new LintOptions { Level = "a1", HostPools = ["guide.*"] });
+        var report = ContentLinter.Lint(TestSupport.Bundle, new LintOptions { Level = "a1", HostPools = LintFixture.HostPoolList });
 
         Assert.Equal(0, report.Errors);
         Assert.All(report.Active(LintSeverity.Warning), f => Assert.StartsWith("cefr.", f.CheckId, StringComparison.Ordinal));

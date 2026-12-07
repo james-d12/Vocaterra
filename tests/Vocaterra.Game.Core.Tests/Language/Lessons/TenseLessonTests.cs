@@ -550,8 +550,8 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         var speech = TestGame.Speech.ToDictionary(static l => l.LineId, StringComparer.Ordinal);
         Assert.Equal("mayor", speech["ayer-y-manana.plan.1"].Speaker);
         Assert.Equal("shopkeeper", speech["ayer-y-manana.ate.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["prompt.lesson-tomorrow"].Speaker);
-        Assert.Equal("mayor", speech["prompt.lesson-plan-we"].Speaker);
+        Assert.Equal("shopkeeper", speech["prompt.ayer-y-manana.tomorrow"].Speaker);
+        Assert.Equal("mayor", speech["prompt.ayer-y-manana.plan_we"].Speaker);
         Assert.All(PendingSpeech.Ids, id => Assert.True(speech.ContainsKey(id), id));
     }
 

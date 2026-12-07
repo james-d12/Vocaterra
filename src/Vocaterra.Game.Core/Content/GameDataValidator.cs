@@ -87,6 +87,7 @@ public static class GameDataValidator
         CheckScene(data, problems);
         CheckWords(data, problems);
         CheckNpcs(data, problems);
+        CheckPoolOwners(data, problems);
         CheckHostActions(data, problems);
         CheckObjectives(data, problems);
         problems.AddRange(NeedsValidator.Validate(data.Needs, data.Items)); // N01: every food an item, every rate positive, the stages in order
@@ -416,6 +417,46 @@ public static class GameDataValidator
         else if (book.InnBeacon is { } inn && !data.Scene.PointNames.Contains(inn, StringComparer.Ordinal))
         {
             problems.Add($"{ObjectiveBook.SessionPath}: innBeacon is '{inn}', which is not a place of the scene.");
+        }
+    }
+
+    // CL09: a pool is <owner>.<name>, and the owner is an NPC, a lesson or the shared small talk: the three sets are apart, so a name has one meaning, and a lesson's table
+    // names only pools of its own, each in one table (or a later lesson's table would overwrite an earlier one's, and a pool would play the wrong voice).
+    private static void CheckPoolOwners(GameData data, List<string> problems)
+    {
+        var lessonIds = data.Lessons.Lessons.Select(static l => l.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var npc in data.Npcs.Ids.Where(lessonIds.Contains))
+        {
+            problems.Add($"{GameFiles.Npcs}: '{npc}' is the id of an NPC and of a lesson, so the owner of the pools named {npc}.* would be both.");
+        }
+
+        foreach (var owner in lessonIds.Concat(data.Npcs.Ids).Where(static id => string.Equals(id, NpcRoster.SharedPoolOwner, StringComparison.Ordinal)))
+        {
+            problems.Add($"{GameFiles.Npcs}: '{owner}' is the owner of the shared small-talk pools, and no NPC or lesson may have that id.");
+        }
+
+        foreach (var row in data.Npcs.LessonSpeakerEntries)
+        {
+            var file = $"{GameFiles.LessonsFolder}{row.Lesson}.json";
+            if (!row.Pool.StartsWith(row.Lesson + ".", StringComparison.Ordinal))
+            {
+                problems.Add($"{file}: the speakers table has '{row.Pool}', which does not start with the lesson's id '{row.Lesson}.'.");
+            }
+
+            if (data.Npcs.Find(row.Npc) is null)
+            {
+                problems.Add($"{file}: the speakers table says '{row.Pool}' is said by '{row.Npc}', which is not an NPC.");
+            }
+
+            if (!data.Bundle.Dialogue.Pools.ContainsKey(row.Pool))
+            {
+                problems.Add($"{file}: the speakers table names '{row.Pool}', which is not a dialogue pool.");
+            }
+        }
+
+        foreach (var group in data.Npcs.LessonSpeakerEntries.GroupBy(static r => r.Pool, StringComparer.Ordinal).Where(static g => g.Select(static r => r.Lesson).Distinct(StringComparer.Ordinal).Count() > 1))
+        {
+            problems.Add($"{GameFiles.LessonsFolder}: the pool '{group.Key}' is in the speakers table of more than one lesson ({string.Join(", ", group.Select(static r => r.Lesson).Distinct(StringComparer.Ordinal))}).");
         }
     }
 

@@ -56,7 +56,7 @@ public partial class ManifestGoldenTests
         {
             Assert.Matches(ClipName(), entry.Clip);
             Assert.Equal("synth", entry.Speaker);
-            Assert.StartsWith($"audio/{entry.Speaker}-{entry.PromptId}-", entry.Clip, StringComparison.Ordinal);
+            Assert.StartsWith($"audio/{entry.Speaker}-{entry.PromptId.Replace('.', '-').Replace('_', '-')}-", entry.Clip, StringComparison.Ordinal); // CL09: a prompt id is <owner>.<name>; a clip name keeps letters, digits and hyphens
             Assert.False(string.IsNullOrWhiteSpace(entry.L1));
             Assert.False(string.IsNullOrWhiteSpace(entry.ExpectedTranscript));
             Assert.Contains(entry.PromptId, Bundle.Prompts.Keys);

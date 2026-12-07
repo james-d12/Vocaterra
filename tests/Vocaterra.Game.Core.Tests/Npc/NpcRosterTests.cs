@@ -142,7 +142,6 @@ public sealed class NpcRosterTests
         Assert.Contains("game/npcs/shopkeeper.json: the voice (speaker 29) has no name.", problems);
         Assert.Contains("game/npcs/guide.json: the NPC has no voice (voice: the Kokoro speaker and name its lines are recorded with).", problems);
         Assert.Contains("game/npcs/guide.json: the key word 'queso' is not a catalogue noun.", problems);
-        Assert.Contains("game/npcs/mayor.json: the pool prefix 'mayor' is also shopkeeper's, so its pools would speak with one voice.", problems);
     }
 
     [Fact]
@@ -280,4 +279,22 @@ public sealed class NpcRosterTests
     [Fact]
     public void TheShippedNpcsHaveNoProblems() =>
         Assert.DoesNotContain(GameDataValidator.Validate(TestGame.Data), static p => p.StartsWith("game/npcs", StringComparison.Ordinal) || p.StartsWith("game/host-events", StringComparison.Ordinal));
+
+    [Fact]
+    public void APoolOwnerThatIsTwoThingsAtOnceIsAProblem()
+    {
+        // CL09: the owner of <owner>.<name> is an NPC, a lesson or the shared small talk, the sets apart; a lesson's table names its own pools, each in one table.
+        var baker = Npcs.Find("baker")!;
+        var lesson = TestGame.Data.Lessons.Lessons[0].Id;
+        var other = TestGame.Data.Lessons.Lessons[1].Id;
+        var npcs = TestGame.Data.Npcs.All.Select(n => n.Id == "baker" ? baker with { Id = lesson } : n).ToList();
+        var rows = new List<LessonSpeaker> { new(lesson, lesson + ".hello", "guide"), new(other, lesson + ".hello", "guide"), new(other, "elsewhere.bye", "nobody") };
+
+        var problems = GameDataValidator.Validate(TestGame.Data.WithNpcs(NpcRoster.Of(npcs, entries: rows)));
+
+        Assert.Contains($"game/npcs.json: '{lesson}' is the id of an NPC and of a lesson, so the owner of the pools named {lesson}.* would be both.", problems);
+        Assert.Contains($"game/lessons/{other}.json: the speakers table has '{lesson}.hello', which does not start with the lesson's id '{other}.'.", problems);
+        Assert.Contains(problems, p => p.Contains($"the pool '{lesson}.hello' is in the speakers table of more than one lesson", StringComparison.Ordinal));
+        Assert.Contains($"game/lessons/{other}.json: the speakers table says 'elsewhere.bye' is said by 'nobody', which is not an NPC.", problems);
+    }
 }

@@ -22,6 +22,8 @@ public class LintCommandTests
             "{\"intentId\":\"fx_buy\",\"requiredSlots\":[\"item\"],\"slotGrammars\":[\"[VERB:comprar] [ART]? [NOUN:item]\"],\"examples\":[\"compro una espada\",\"necesito un escudo\"]}");
     }
 
+    private static string HostPools => string.Join(',', LintFixture.HostPoolList);
+
     [Fact]
     public void LintOfTheBundlePrintsOneLinePerFindingAndTheSummaryAndExitsZero()
     {
@@ -41,7 +43,7 @@ public class LintCommandTests
     public void StrictFailsOnTheGuidePoolsUntilTheyAreDeclaredHostPoolsAsTheGateDoes()
     {
         Assert.Equal(Program.ExitInvalid, Run("lint", TestSupport.BundleDir, "--strict").Code);
-        Assert.Equal(Program.ExitOk, Run("lint", TestSupport.BundleDir, "--strict", "--host-pools", "guide.*").Code);
+        Assert.Equal(Program.ExitOk, Run("lint", TestSupport.BundleDir, "--strict", "--host-pools", HostPools).Code);
     }
 
     [Fact]
@@ -87,20 +89,20 @@ public class LintCommandTests
         using var fixture = new LintFixture().Write("cefr/a1.txt", "hola\n");
         fixture.Load();
 
-        var warn = Run("lint", fixture.Directory, "--level", "a1", "--host-pools", "guide.*");
-        var fail = Run("lint", fixture.Directory, "--level", "A1", "--fail-on-level", "--host-pools", "guide.*");
+        var warn = Run("lint", fixture.Directory, "--level", "a1", "--host-pools", HostPools);
+        var fail = Run("lint", fixture.Directory, "--level", "A1", "--fail-on-level", "--host-pools", HostPools);
 
         Assert.Equal(Program.ExitOk, warn.Code);
         Assert.Contains("warning cefr.dialogue dialogue/dialogue.json ", warn.Output, StringComparison.Ordinal);
         Assert.Equal(Program.ExitInvalid, fail.Code);
         Assert.Contains("error cefr.prompt prompts/prompts.json ", fail.Output, StringComparison.Ordinal);
-        Assert.Equal(Program.ExitOk, Run("lint", TestSupport.BundleDir, "--level", "A2", "--fail-on-level", "--host-pools", "guide.*").Code);
+        Assert.Equal(Program.ExitOk, Run("lint", TestSupport.BundleDir, "--level", "A2", "--fail-on-level", "--host-pools", HostPools).Code);
     }
 
     [Fact]
     public void PromptsAndHostPoolsSelectWhatReachabilityIsMeasuredFrom()
     {
-        var (code, output, _) = Run("lint", TestSupport.BundleDir, "--prompts", "mayor.open", "--host-pools", "guide_a*,guide.farewell");
+        var (code, output, _) = Run("lint", TestSupport.BundleDir, "--prompts", "mayor.open", "--host-pools", "guide.a*,guide.farewell");
 
         Assert.Equal(Program.ExitOk, code);
         Assert.Contains("reach.pool dialogue/dialogue.json [guide.craft, guide]", output, StringComparison.Ordinal);

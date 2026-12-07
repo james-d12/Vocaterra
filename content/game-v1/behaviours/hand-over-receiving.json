@@ -2,9 +2,9 @@
   "moduleId": "hand-over-receiving",
   "transitions": [
     { "on": { "intent": "hand_over", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "answer_accepted", "hostEvent": "{npc}.hand_over", "variantPoolId": "answer_accepted" }] },
-    { "on": { "intent": "ask_help", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_receive_help", "variantPoolId": "{npc}_receive_help" }] },
-    { "on": { "intent": "dont_know", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_receive_help", "variantPoolId": "{npc}_receive_help" }] },
-    { "onHostEvent": "{npc}.order_ready", "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_receive", "variantPoolId": "{npc}_receive" }] },
-    { "onHostEvent": "{npc}.order_gone", "to": "idle", "actions": [{ "dialogueIntent": "{npc}_hello", "variantPoolId": "{npc}_hello" }] }
+    { "on": { "intent": "ask_help", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.receive_help", "variantPoolId": "{npc}.receive_help" }] },
+    { "on": { "intent": "dont_know", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.receive_help", "variantPoolId": "{npc}.receive_help" }] },
+    { "onHostEvent": "{npc}.order_ready", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.receive", "variantPoolId": "small_talk.receive" }] },
+    { "onHostEvent": "{npc}.order_gone", "to": "idle", "actions": [{ "dialogueIntent": "{npc}.hello", "variantPoolId": "{npc}.hello" }] }
   ]
 }

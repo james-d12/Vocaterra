@@ -167,7 +167,7 @@ public sealed class NpcFrontendTests
     {
         var scene = RouteScene.Clearing();
         var figures = NpcFigures.FromScene(scene, RouteScene.Shipped.Npcs);
-        Assert.Equal(["guide", "shopkeeper", "mayor"], figures.Select(static f => f.Name).Order(StringComparer.Ordinal));
+        Assert.Equal(["guide", "mayor", "shopkeeper"], figures.Select(static f => f.Name).Order(StringComparer.Ordinal));
         foreach (var figure in figures)
         {
             var chest = NpcAim.BodyOf(figure.Feet);

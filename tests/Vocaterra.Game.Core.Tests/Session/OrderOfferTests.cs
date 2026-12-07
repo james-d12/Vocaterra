@@ -267,7 +267,7 @@ public sealed class OrderOfferTests
             orders.Values.OrderBy(static o => o.Id, StringComparer.Ordinal).Select(static o => (o.Id, o.Lesson, o.LessonStep)));
         foreach (var npc in orders.Values.Select(static o => o.DeliverTo!))
         {
-            Assert.Equal($"{npc}-order-offer", TestGame.Data.Npcs.Find(npc)!.Prompts[NpcHostEvents.OrderOfferState]);
+            Assert.Equal($"{npc}.order_offer", TestGame.Data.Npcs.Find(npc)!.Prompts[NpcHostEvents.OrderOfferState]);
         }
 
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));

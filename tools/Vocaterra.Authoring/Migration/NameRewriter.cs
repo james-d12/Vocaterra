@@ -3,10 +3,10 @@ using System.Text.RegularExpressions;
 namespace Vocaterra.Authoring.Migration;
 
 /// <summary>
-/// Rewrites the ids of a <see cref="NamesMap"/> inside text (CL09): the pools and their lines (<c>baker.greet</c>, <c>baker.greet.1</c>, <c>line.baker_greet.1</c>), the prompts
-/// (<c>mayor.open</c>, <c>prompt.mayor-open</c>, <c>line.prompt.mayor-open</c>) and the NPC ids that change (<c>mayor.point</c>, <c>npc.mayor.role</c>, a bare
+/// Rewrites the ids of a <see cref="NamesMap"/> inside text (CL09): the pools and their lines (<c>baker.greet</c>, <c>baker.greet.1</c>, <c>line.baker.greet.1</c>), the prompts
+/// (<c>mayor.open</c>, <c>prompt.mayor.open</c>, <c>line.prompt.mayor.open</c>) and the NPC ids that change (<c>mayor.point</c>, <c>npc.mayor.role</c>, a bare
 /// <c>"mayor"</c> value, <c>{npc:mayor}</c>). The unit is a word of letters, digits, <c>_</c>, <c>-</c> and <c>.</c>: its longest prefix up to a dot that is an id is replaced and
-/// the rest (the line's number, the recording's slow mark and speaker) is kept, so a name that merely contains an id is not touched. A bare NPC id is changed only where the caller says the
+/// the rest (the line's number, the recording's slow mark and speaker) is kept, so a name that merely contains an id is not touched. An answer set's id (after `answer-sets/`: it may equal a prompt's) is not an id of the map. A bare NPC id is changed only where the caller says the
 /// text is a value (no whitespace), so a sentence that says «the mayor» is left as it is.
 /// </summary>
 public sealed partial class NameRewriter
@@ -146,7 +146,7 @@ public sealed partial class NameRewriter
         return string.Join('.', segments);
     }
 
-    [GeneratedRegex(@"[A-Za-z0-9_][A-Za-z0-9_.\-]*", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"(?<!answer-sets/)[A-Za-z0-9_][A-Za-z0-9_.\-]*", RegexOptions.CultureInvariant)]
     private static partial Regex Word();
 
     [GeneratedRegex(@"\{npc:([A-Za-z0-9_\-]+)\}", RegexOptions.CultureInvariant)]

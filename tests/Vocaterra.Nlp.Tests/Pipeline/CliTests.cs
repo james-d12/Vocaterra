@@ -51,7 +51,8 @@ public class CliTests
         Assert.Equal(CliProgram.ExitOk, code);
         var replies = output.Split('\n').Where(static line => line.StartsWith("agent: ", StringComparison.Ordinal)).ToArray();
         Assert.Equal(2, replies.Length);
-        Assert.Equal("agent: Claro, «yo quiero dos espadas». Muy bien.", replies[0]);
+        // CL09: the draw is seeded by the agent's id, which is "mayor" now (it was "villager"): the recast pool's other variant, the same verdict.
+        Assert.Equal("agent: Sí, «yo quiero dos espadas». ¡Muy bien!", replies[0]);
         Assert.Contains(replies[1], new[] { "agent: Aquí tienes.", "agent: Toma." });
         Assert.DoesNotContain("qué dices", output, StringComparison.Ordinal);
     }

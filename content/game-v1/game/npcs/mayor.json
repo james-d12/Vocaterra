@@ -1,21 +1,21 @@
 {
   "$schema": "../../../schema/npc.schema.json",
   "schemaVersion": 2,
-  "id": "villager",
+  "id": "mayor",
   "label": "Alcalde",
   "name": "Tomás",
-  "figure": "villager",
+  "figure": "mayor",
   "focus": {
-    "villager-open": [
+    "mayor.open": [
       "donde-esta-el-rio",
       "que-tal",
       "muy-bien"
     ],
-    "mayor-stake": [
+    "mayor.stake": [
       "si-por-favor",
       "no-gracias"
     ],
-    "mayor-sell": [
+    "mayor.sell": [
       "quiero-un-terreno",
       "cuanto-cuesta-el-terreno",
       "si-por-favor",
@@ -23,24 +23,24 @@
     ]
   },
   "prompts": {
-    "idle": "villager-open",
-    "offering_stake": "mayor-stake",
-    "offering_plot": "mayor-sell"
+    "idle": "mayor.open",
+    "offering_stake": "mayor.stake",
+    "offering_plot": "mayor.sell"
   },
   "patience": {
     "misses": 2,
     "afterHelp": 1,
-    "event": "villager.stake_give",
-    "prompt": "mayor-stake",
+    "event": "mayor.stake_give",
+    "prompt": "mayor.stake",
     "once": false
   },
   "opening": {
-    "event": "villager.greet",
+    "event": "mayor.greet",
     "when": "always"
   },
   "acknowledgementPools": [
     "answer_accepted",
-    "villager_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"
@@ -48,7 +48,7 @@
   "slotReplies": {
     "state_weather": {
       "slot": "weather",
-      "event": "villager.weather",
+      "event": "mayor.weather",
       "values": [
         "mucho frío",
         "mucho calor",

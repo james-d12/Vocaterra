@@ -39,6 +39,19 @@
       "tense": "fut"
     }
   ],
+  "speakers": {
+    "el-mercado.baker_market": "baker",
+    "el-mercado.cheaper": "farmer",
+    "el-mercado.dear": "farmer",
+    "el-mercado.farmer_market": "farmer",
+    "el-mercado.fifteen": "baker",
+    "el-mercado.mar": "baker",
+    "el-mercado.pay": "baker",
+    "el-mercado.sell": "baker",
+    "el-mercado.shopkeeper_market": "shopkeeper",
+    "el-mercado.twenty": "baker",
+    "el-mercado.will_sell": "farmer"
+  },
   "steps": [
     {
       "id": "k0-review",
@@ -46,11 +59,11 @@
       "candidates": [
         {
           "phrase": "manana-comprare-pan",
-          "line": "guide.lesson.baker.tomorrow.1"
+          "line": "manana-en-el-pueblo.tomorrow.1"
         },
         {
           "phrase": "mar-pesco-en-el-rio",
-          "line": "guide.lesson.baker.mar.1"
+          "line": "el-mercado.mar.1"
         }
       ]
     },
@@ -61,21 +74,21 @@
     {
       "id": "k1-fifteen",
       "type": "listen",
-      "line": "guide.lesson.baker.fifteen.1",
+      "line": "el-mercado.fifteen.1",
       "correct": 0
     },
     {
       "id": "k1-twenty",
       "type": "listen",
-      "line": "guide.lesson.baker.twenty.1",
+      "line": "el-mercado.twenty.1",
       "correct": 0
     },
     {
       "id": "k1-loaves",
       "type": "answer",
       "phrase": "tienes-veinte-panes",
-      "prompt": "lesson-loaves",
-      "line": "guide.lesson.baker.market.1",
+      "prompt": "el-mercado.loaves",
+      "line": "el-mercado.baker_market.1",
       "person": "2sg",
       "tense": "pres"
     },
@@ -83,15 +96,15 @@
       "id": "k2-sell",
       "type": "answer",
       "phrase": "quiero-vender-madera",
-      "prompt": "lesson-sell",
-      "line": "guide.lesson.baker.sell.1",
+      "prompt": "el-mercado.sell",
+      "line": "el-mercado.sell.1",
       "person": "1sg",
       "tense": "pres"
     },
     {
       "id": "k2-pay",
       "type": "model",
-      "line": "guide.lesson.baker.pay.1"
+      "line": "el-mercado.pay.1"
     },
     {
       "id": "k3-wood",
@@ -115,8 +128,8 @@
       "id": "k3-sell",
       "type": "answer",
       "phrase": "vendo-madera",
-      "prompt": "baker-open",
-      "line": "baker_greet.1"
+      "prompt": "baker.open",
+      "line": "baker.greet.1"
     },
     {
       "id": "k4-walk",
@@ -132,16 +145,16 @@
       "type": "answer",
       "npc": "farmer",
       "phrase": "cuanto-es-todo",
-      "prompt": "farmer-open",
-      "line": "guide.lesson.farmer.market.1"
+      "prompt": "farmer.open",
+      "line": "el-mercado.farmer_market.1"
     },
     {
       "id": "k4-dear",
       "type": "answer",
       "npc": "farmer",
       "phrase": "es-muy-caro",
-      "prompt": "lesson-dear",
-      "line": "guide.lesson.farmer.dear.1",
+      "prompt": "el-mercado.dear",
+      "line": "el-mercado.dear.1",
       "person": "3sg"
     },
     {
@@ -149,8 +162,8 @@
       "type": "answer",
       "npc": "farmer",
       "phrase": "mas-barato-que",
-      "prompt": "lesson-cheaper",
-      "line": "guide.lesson.farmer.cheaper.1",
+      "prompt": "el-mercado.cheaper",
+      "line": "el-mercado.cheaper.1",
       "person": "3sg"
     },
     {
@@ -158,15 +171,15 @@
       "type": "repeat",
       "npc": "farmer",
       "phrase": "puedo-pagar-con-fruta",
-      "prompt": "farmer-open"
+      "prompt": "farmer.open"
     },
     {
       "id": "k5-tomorrow",
       "type": "answer",
       "npc": "farmer",
       "phrase": "manana-vendere-fruta",
-      "prompt": "lesson-will-sell",
-      "line": "guide.lesson.farmer.will_sell.1",
+      "prompt": "el-mercado.will_sell",
+      "line": "el-mercado.will_sell.1",
       "person": "1sg",
       "tense": "fut"
     },
@@ -195,8 +208,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "compre-tres-manzanas",
-      "prompt": "lesson-market",
-      "line": "guide.lesson.shop.market.1",
+      "prompt": "el-mercado.market",
+      "line": "el-mercado.shopkeeper_market.1",
       "person": "1sg",
       "tense": "pret"
     },
@@ -207,7 +220,7 @@
       "candidates": [
         {
           "phrase": "hay-pan",
-          "line": "guide.lesson.shop.look.1"
+          "line": "personas.look.1"
         }
       ]
     },

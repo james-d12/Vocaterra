@@ -63,6 +63,14 @@
       "tense": "fut"
     }
   ],
+  "speakers": {
+    "manana-en-el-pueblo.day": "fisher",
+    "manana-en-el-pueblo.fresh": "baker",
+    "manana-en-el-pueblo.go": "smith",
+    "manana-en-el-pueblo.luz_will": "fisher",
+    "manana-en-el-pueblo.tomorrow": "baker",
+    "manana-en-el-pueblo.wood": "smith"
+  },
   "steps": [
     {
       "id": "m0-review",
@@ -70,7 +78,7 @@
       "candidates": [
         {
           "phrase": "hola",
-          "line": "baker_hello.1"
+          "line": "baker.hello.1"
         }
       ]
     },
@@ -82,15 +90,15 @@
       "id": "m1-buy",
       "type": "answer",
       "phrase": "manana-comprare-pan",
-      "prompt": "lesson-will-buy",
-      "line": "guide.lesson.baker.tomorrow.1",
+      "prompt": "manana-en-el-pueblo.will_buy",
+      "line": "manana-en-el-pueblo.tomorrow.1",
       "person": "1sg",
       "tense": "fut"
     },
     {
       "id": "m1-bread",
       "type": "model",
-      "line": "guide.lesson.baker.fresh.1"
+      "line": "manana-en-el-pueblo.fresh.1"
     },
     {
       "id": "m1-two",
@@ -110,8 +118,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "buscare-madera",
-      "prompt": "lesson-will-fetch",
-      "line": "guide.lesson.smith.wood.1",
+      "prompt": "manana-en-el-pueblo.will_fetch",
+      "line": "manana-en-el-pueblo.wood.1",
       "person": "1sg",
       "tense": "fut"
     },
@@ -120,8 +128,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "ire-al-rio",
-      "prompt": "lesson-will-go",
-      "line": "guide.lesson.smith.go.1",
+      "prompt": "manana-en-el-pueblo.will_go",
+      "line": "manana-en-el-pueblo.go.1",
       "person": "1sg",
       "tense": "fut"
     },
@@ -139,7 +147,7 @@
       "id": "m3-day",
       "type": "listen",
       "npc": "fisher",
-      "line": "guide.lesson.fisher.day.1",
+      "line": "manana-en-el-pueblo.day.1",
       "correct": 0
     },
     {
@@ -147,8 +155,8 @@
       "type": "answer",
       "npc": "fisher",
       "phrase": "luz-hara-pan",
-      "prompt": "lesson-luz-will",
-      "line": "guide.lesson.fisher.luz_will.1",
+      "prompt": "manana-en-el-pueblo.luz_will",
+      "line": "manana-en-el-pueblo.luz_will.1",
       "person": "3sg",
       "tense": "fut"
     },
@@ -159,11 +167,11 @@
       "candidates": [
         {
           "phrase": "luz-compro-pescado",
-          "line": "guide.lesson.fisher.bought.1"
+          "line": "ayer-en-el-pueblo.bought.1"
         },
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.fisher.tomorrow.1"
+          "line": "ayer-en-el-pueblo.tomorrow.1"
         }
       ]
     },

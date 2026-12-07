@@ -9,7 +9,7 @@
       "kind": "comprehension",
       "phrase": "que-necesitas",
       "lesson": null,
-      "line": "prompt.stall-need",
+      "line": "prompt.shopkeeper.need",
       "spanish": "¿Qué necesitas?",
       "options": [
         {},
@@ -25,7 +25,7 @@
       "kind": "comprehension",
       "phrase": "quieres-pan",
       "lesson": null,
-      "line": "prompt.stall-offer",
+      "line": "prompt.shopkeeper.offer",
       "spanish": "¿Quieres pan?",
       "options": [
         {},
@@ -91,7 +91,7 @@
       "kind": "comprehension",
       "phrase": "necesitas-madera",
       "lesson": "first-words",
-      "line": "guide.lesson.task.1",
+      "line": "first-words.task.1",
       "spanish": "Necesitas madera, frutas y agua.",
       "options": [
         {
@@ -107,7 +107,7 @@
       "kind": "comprehension",
       "phrase": "me-llamo",
       "lesson": "first-words",
-      "line": "guide.lesson.name.1",
+      "line": "first-words.name.1",
       "spanish": "Me llamo Luna.",
       "options": [
         {},
@@ -121,7 +121,7 @@
       "kind": "comprehension",
       "phrase": "mucho-gusto",
       "lesson": "first-words",
-      "line": "guide.lesson.nice.1",
+      "line": "first-words.nice.1",
       "spanish": "¡Mucho gusto!",
       "options": [
         {},
@@ -135,7 +135,7 @@
       "kind": "production",
       "phrase": "pedir-agua",
       "lesson": null,
-      "prompt": "stall-need",
+      "prompt": "shopkeeper.need",
       "intent": "request_item"
     },
     {
@@ -143,7 +143,7 @@
       "kind": "production",
       "phrase": "no-gracias",
       "lesson": null,
-      "prompt": "stall-offer",
+      "prompt": "shopkeeper.offer",
       "intent": "deny"
     },
     {
@@ -151,7 +151,7 @@
       "kind": "production",
       "phrase": "donde-esta-el-rio",
       "lesson": null,
-      "prompt": "villager-open",
+      "prompt": "mayor.open",
       "intent": "ask_directions"
     },
     {
@@ -159,7 +159,7 @@
       "kind": "production",
       "phrase": "hola",
       "lesson": "first-words",
-      "prompt": "villager-open",
+      "prompt": "mayor.open",
       "intent": "greet"
     },
     {
@@ -167,7 +167,7 @@
       "kind": "production",
       "phrase": "me-llamo-player",
       "lesson": "first-words",
-      "prompt": "lesson-my-name",
+      "prompt": "first-words.my_name",
       "intent": "ask_name"
     },
     {
@@ -175,7 +175,7 @@
       "kind": "production",
       "phrase": "bien-gracias",
       "lesson": "first-words",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "intent": "state_wellbeing"
     },
     {
@@ -183,7 +183,7 @@
       "kind": "production",
       "phrase": "que-tal",
       "lesson": "first-words",
-      "prompt": "villager-open",
+      "prompt": "mayor.open",
       "intent": "ask_wellbeing"
     },
     {
@@ -191,7 +191,7 @@
       "kind": "production",
       "phrase": "otra-vez",
       "lesson": "first-words",
-      "prompt": "lesson-unstuck",
+      "prompt": "first-words.unstuck",
       "intent": "ask_repeat"
     },
     {
@@ -199,7 +199,7 @@
       "kind": "production",
       "phrase": "adios",
       "lesson": "first-words",
-      "prompt": "villager-open",
+      "prompt": "mayor.open",
       "intent": "farewell"
     },
     {
@@ -207,7 +207,7 @@
       "kind": "comprehension",
       "phrase": "es-madera",
       "lesson": "first-class",
-      "line": "guide.lesson.is_wood.1",
+      "line": "first-class.is_wood.1",
       "spanish": "¿Es madera?",
       "options": [
         {},
@@ -221,7 +221,7 @@
       "kind": "production",
       "phrase": "que-es-esto",
       "lesson": "first-class",
-      "prompt": "lesson-what",
+      "prompt": "first-class.what",
       "intent": "ask_what"
     },
     {
@@ -229,7 +229,7 @@
       "kind": "production",
       "phrase": "si",
       "lesson": "first-class",
-      "prompt": "lesson-yesno",
+      "prompt": "first-class.yesno",
       "intent": "confirm"
     },
     {
@@ -237,7 +237,7 @@
       "kind": "production",
       "phrase": "no",
       "lesson": "first-class",
-      "prompt": "lesson-yesno",
+      "prompt": "first-class.yesno",
       "intent": "deny"
     },
     {
@@ -245,7 +245,7 @@
       "kind": "production",
       "phrase": "no-se",
       "lesson": "first-class",
-      "prompt": "villager-open",
+      "prompt": "mayor.open",
       "intent": "dont_know"
     },
     {
@@ -253,7 +253,7 @@
       "kind": "production",
       "phrase": "si-quiero-agua",
       "lesson": "first-class",
-      "prompt": "lesson-want",
+      "prompt": "first-class.want",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -262,7 +262,7 @@
       "kind": "production",
       "phrase": "es-madera-said",
       "lesson": "first-class",
-      "prompt": "lesson-name-it",
+      "prompt": "first-class.name_it",
       "intent": "name_object"
     },
     {
@@ -270,7 +270,7 @@
       "kind": "production",
       "phrase": "no-tengo-agua",
       "lesson": "tengo-y-necesito",
-      "prompt": "lesson-have",
+      "prompt": "tengo-y-necesito.have",
       "intent": "state_have"
     },
     {
@@ -278,7 +278,7 @@
       "kind": "production",
       "phrase": "necesito-agua",
       "lesson": "tengo-y-necesito",
-      "prompt": "lesson-need",
+      "prompt": "tengo-y-necesito.need",
       "intent": "state_want",
       "lemma": "necesitar"
     },
@@ -287,7 +287,7 @@
       "kind": "production",
       "phrase": "mas-despacio",
       "lesson": "tengo-y-necesito",
-      "prompt": "lesson-unstuck",
+      "prompt": "first-words.unstuck",
       "intent": "ask_slower"
     },
     {
@@ -295,7 +295,7 @@
       "kind": "production",
       "phrase": "si-tengo-madera",
       "lesson": "tengo-y-necesito",
-      "prompt": "lesson-have",
+      "prompt": "tengo-y-necesito.have",
       "intent": "state_have"
     },
     {
@@ -303,7 +303,7 @@
       "kind": "comprehension",
       "phrase": "hay-agua",
       "lesson": "tengo-y-necesito",
-      "line": "guide.lesson.hay_agua.1",
+      "line": "tengo-y-necesito.hay_agua.1",
       "spanish": "No, no tengo agua. Hay agua en el pueblo.",
       "options": [
         {},
@@ -317,7 +317,7 @@
       "kind": "production",
       "phrase": "mucho-gusto-said",
       "lesson": "en-la-tienda",
-      "prompt": "lesson-hello",
+      "prompt": "first-words.hello",
       "intent": "greet"
     },
     {
@@ -325,7 +325,7 @@
       "kind": "production",
       "phrase": "necesito-pan",
       "lesson": "en-la-tienda",
-      "prompt": "lesson-usted",
+      "prompt": "en-la-tienda.usted",
       "intent": "state_want",
       "lemma": "necesitar"
     },
@@ -334,7 +334,7 @@
       "kind": "production",
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
       "lesson": "en-la-tienda",
-      "prompt": "lesson-want",
+      "prompt": "first-class.want",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -343,7 +343,7 @@
       "kind": "production",
       "phrase": "queremos-pan-y-agua",
       "lesson": "personas",
-      "prompt": "lesson-we-have",
+      "prompt": "personas.we_have",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -352,7 +352,7 @@
       "kind": "production",
       "phrase": "tengo-que-comprar-pan",
       "lesson": "personas",
-      "prompt": "lesson-must-buy",
+      "prompt": "personas.must_buy",
       "intent": "state_obligation"
     },
     {
@@ -360,7 +360,7 @@
       "kind": "comprehension",
       "phrase": "si-hay-pan",
       "lesson": "personas",
-      "line": "guide.lesson.shop.bread.1",
+      "line": "personas.bread.1",
       "spanish": "Sí, hay pan. Cuesta dos monedas.",
       "options": [
         {},
@@ -374,7 +374,7 @@
       "kind": "comprehension",
       "phrase": "que-vas-a-comer",
       "lesson": "ayer-y-manana",
-      "line": "guide.lesson.villager.plan.1",
+      "line": "ayer-y-manana.plan.1",
       "spanish": "¿Qué vas a comer mañana?",
       "options": [
         {},
@@ -388,7 +388,7 @@
       "kind": "comprehension",
       "phrase": "que-comiste-ayer",
       "lesson": "ayer-y-manana",
-      "line": "guide.lesson.shop.ate.1",
+      "line": "ayer-y-manana.ate.1",
       "spanish": "¿Qué comiste ayer?",
       "options": [
         {},
@@ -402,7 +402,7 @@
       "kind": "production",
       "phrase": "voy-a-comer-pan",
       "lesson": "ayer-y-manana",
-      "prompt": "lesson-plan",
+      "prompt": "ayer-y-manana.plan",
       "intent": "state_action",
       "lemma": "ir"
     },
@@ -411,7 +411,7 @@
       "kind": "production",
       "phrase": "ayer-comi-fruta",
       "lesson": "ayer-y-manana",
-      "prompt": "lesson-ate",
+      "prompt": "ayer-y-manana.ate",
       "intent": "state_action"
     },
     {
@@ -419,7 +419,7 @@
       "kind": "comprehension",
       "phrase": "que-buscas",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.seek.1",
+      "line": "el-pueblo.seek.1",
       "spanish": "Mucho gusto. ¿Qué buscas?",
       "options": [
         {},
@@ -433,7 +433,7 @@
       "kind": "comprehension",
       "phrase": "esta-a-la-izquierda",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.left.1",
+      "line": "el-pueblo.left.1",
       "spanish": "En el pueblo, mira la torre. La panadería está a la izquierda.",
       "options": [
         {},
@@ -447,7 +447,7 @@
       "kind": "comprehension",
       "phrase": "adonde-vas",
       "lesson": "el-pueblo",
-      "line": "guide.lesson.fisher.going.1",
+      "line": "el-pueblo.going.1",
       "spanish": "Y con las monedas, ¿adónde vas?",
       "options": [
         {},
@@ -461,7 +461,7 @@
       "kind": "production",
       "phrase": "necesito-monedas-pero-no-tengo",
       "lesson": "el-pueblo",
-      "prompt": "lesson-need",
+      "prompt": "tengo-y-necesito.need",
       "intent": "state_want",
       "lemma": "necesitar"
     },
@@ -470,7 +470,7 @@
       "kind": "production",
       "phrase": "donde-esta-la-panaderia",
       "lesson": "el-pueblo",
-      "prompt": "fisher-open",
+      "prompt": "fisher.open",
       "intent": "ask_directions"
     },
     {
@@ -478,7 +478,7 @@
       "kind": "production",
       "phrase": "voy-a-la-panaderia-del-pueblo",
       "lesson": "el-pueblo",
-      "prompt": "lesson-going",
+      "prompt": "el-pueblo.going",
       "intent": "state_action",
       "lemma": "ir"
     },
@@ -487,7 +487,7 @@
       "kind": "production",
       "phrase": "voy-a-comprar-pan",
       "lesson": "el-pueblo",
-      "prompt": "lesson-plan-there",
+      "prompt": "el-pueblo.plan_there",
       "intent": "state_action",
       "lemma": "ir"
     },
@@ -496,7 +496,7 @@
       "kind": "comprehension",
       "phrase": "tengo-cinco-panes",
       "lesson": "numeros-y-pan",
-      "line": "guide.lesson.baker.count.1",
+      "line": "numeros-y-pan.count.1",
       "spanish": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes.",
       "options": [
         {},
@@ -510,7 +510,7 @@
       "kind": "comprehension",
       "phrase": "cuantos-panes",
       "lesson": "numeros-y-pan",
-      "line": "guide.lesson.baker.how_many.1",
+      "line": "numeros-y-pan.how_many.1",
       "spanish": "¿Cuántos panes quieres?",
       "options": [
         {},
@@ -524,7 +524,7 @@
       "kind": "production",
       "phrase": "quiero-pan-por-favor",
       "lesson": "numeros-y-pan",
-      "prompt": "lesson-want",
+      "prompt": "first-class.want",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -533,7 +533,7 @@
       "kind": "production",
       "phrase": "quiero-dos-panes",
       "lesson": "numeros-y-pan",
-      "prompt": "baker-open",
+      "prompt": "baker.open",
       "intent": "request_item"
     },
     {
@@ -541,7 +541,7 @@
       "kind": "production",
       "phrase": "no-tengo-cuatro-monedas",
       "lesson": "numeros-y-pan",
-      "prompt": "lesson-coins",
+      "prompt": "numeros-y-pan.coins",
       "intent": "state_have"
     },
     {
@@ -549,7 +549,7 @@
       "kind": "production",
       "phrase": "si-puedo-buscar-madera",
       "lesson": "numeros-y-pan",
-      "prompt": "lesson-wood-plan",
+      "prompt": "numeros-y-pan.wood_plan",
       "intent": "state_action",
       "lemma": "poder"
     },
@@ -558,7 +558,7 @@
       "kind": "production",
       "phrase": "voy-a-buscar-madera",
       "lesson": "numeros-y-pan",
-      "prompt": "lesson-wood-plan",
+      "prompt": "numeros-y-pan.wood_plan",
       "intent": "state_action",
       "lemma": "ir"
     },
@@ -567,7 +567,7 @@
       "kind": "comprehension",
       "phrase": "necesito-dos-bloques",
       "lesson": "gente-del-pueblo",
-      "line": "guide.lesson.smith.order.1",
+      "line": "gente-del-pueblo.order.1",
       "spanish": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?",
       "options": [
         {},
@@ -581,7 +581,7 @@
       "kind": "production",
       "phrase": "como-te-llamas",
       "lesson": "gente-del-pueblo",
-      "prompt": "smith-open",
+      "prompt": "smith.open",
       "intent": "ask_name"
     },
     {
@@ -589,7 +589,7 @@
       "kind": "production",
       "phrase": "es-el-herrero",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-who",
+      "prompt": "gente-del-pueblo.who",
       "intent": "name_object"
     },
     {
@@ -597,7 +597,7 @@
       "kind": "production",
       "phrase": "domingo-quiere-madera",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-she",
+      "prompt": "gente-del-pueblo.she",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -606,7 +606,7 @@
       "kind": "production",
       "phrase": "quiero-el-hacha-por-favor",
       "lesson": "gente-del-pueblo",
-      "prompt": "lesson-want",
+      "prompt": "first-class.want",
       "intent": "state_want",
       "lemma": "querer"
     },
@@ -615,7 +615,7 @@
       "kind": "comprehension",
       "phrase": "mis-manzanas-son-rojas",
       "lesson": "como-es",
-      "line": "guide.lesson.farmer.apples.1",
+      "line": "como-es.apples.1",
       "spanish": "Mira mis manzanas. Son rojas y grandes.",
       "options": [
         {},
@@ -629,7 +629,7 @@
       "kind": "comprehension",
       "phrase": "mis-plantas-necesitan-agua",
       "lesson": "como-es",
-      "line": "guide.lesson.farmer.water.1",
+      "line": "como-es.water.1",
       "spanish": "Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?",
       "options": [
         {},
@@ -643,7 +643,7 @@
       "kind": "production",
       "phrase": "me-gusta-la-manzana",
       "lesson": "como-es",
-      "prompt": "lesson-like",
+      "prompt": "como-es.like",
       "intent": "state_like"
     },
     {
@@ -651,7 +651,7 @@
       "kind": "production",
       "phrase": "la-manzana-es-grande",
       "lesson": "como-es",
-      "prompt": "lesson-apple",
+      "prompt": "como-es.apple",
       "intent": "describe"
     },
     {
@@ -659,7 +659,7 @@
       "kind": "production",
       "phrase": "quiero-una-manzana-roja-por-favor",
       "lesson": "como-es",
-      "prompt": "farmer-open",
+      "prompt": "farmer.open",
       "intent": "request_item"
     },
     {
@@ -667,7 +667,7 @@
       "kind": "comprehension",
       "phrase": "el-dia-de-ayer",
       "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.villager.day.1",
+      "line": "ayer-en-el-pueblo.day.1",
       "spanish": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río.",
       "options": [
         {},
@@ -681,7 +681,7 @@
       "kind": "comprehension",
       "phrase": "comieron-en-la-plaza",
       "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.villager.ate.1",
+      "line": "ayer-en-el-pueblo.mayor_ate.1",
       "spanish": "Por la tarde, Luz y Mar comieron pan en la plaza.",
       "options": [
         {},
@@ -695,7 +695,7 @@
       "kind": "comprehension",
       "phrase": "adonde-fueron",
       "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.villager.where_went.1",
+      "line": "ayer-en-el-pueblo.where_went.1",
       "spanish": "¿Y Mar y tú? ¿Adónde fueron ayer?",
       "options": [
         {},
@@ -709,7 +709,7 @@
       "kind": "comprehension",
       "phrase": "le-vendi-pescado",
       "lesson": "ayer-en-el-pueblo",
-      "line": "guide.lesson.fisher.sold.1",
+      "line": "ayer-en-el-pueblo.sold.1",
       "spanish": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más.",
       "options": [
         {},
@@ -723,7 +723,7 @@
       "kind": "production",
       "phrase": "luz-hizo-pan",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "lesson-luz-made",
+      "prompt": "ayer-en-el-pueblo.luz_made",
       "intent": "state_action"
     },
     {
@@ -731,7 +731,7 @@
       "kind": "production",
       "phrase": "fuimos-al-rio",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "lesson-we-went",
+      "prompt": "ayer-en-el-pueblo.we_went",
       "intent": "state_action"
     },
     {
@@ -739,7 +739,7 @@
       "kind": "production",
       "phrase": "ellos-comieron-pan",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "lesson-they-ate",
+      "prompt": "ayer-en-el-pueblo.they_ate",
       "intent": "state_action"
     },
     {
@@ -747,7 +747,7 @@
       "kind": "production",
       "phrase": "tengo-que-ir",
       "lesson": "ayer-en-el-pueblo",
-      "prompt": "lesson-must-go",
+      "prompt": "ayer-en-el-pueblo.must_go",
       "intent": "state_obligation"
     },
     {
@@ -755,7 +755,7 @@
       "kind": "comprehension",
       "phrase": "que-haras-manana",
       "lesson": "manana-en-el-pueblo",
-      "line": "guide.lesson.baker.tomorrow.1",
+      "line": "manana-en-el-pueblo.tomorrow.1",
       "spanish": "¿Qué harás mañana?",
       "options": [
         {},
@@ -769,7 +769,7 @@
       "kind": "comprehension",
       "phrase": "tendre-pan",
       "lesson": "manana-en-el-pueblo",
-      "line": "guide.lesson.baker.fresh.1",
+      "line": "manana-en-el-pueblo.fresh.1",
       "spanish": "¡Qué bien! Mañana tendré pan fresco.",
       "options": [
         {},
@@ -783,7 +783,7 @@
       "kind": "comprehension",
       "phrase": "mar-pescara",
       "lesson": "manana-en-el-pueblo",
-      "line": "guide.lesson.smith.go.1",
+      "line": "manana-en-el-pueblo.go.1",
       "spanish": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?",
       "options": [
         {},
@@ -797,7 +797,7 @@
       "kind": "comprehension",
       "phrase": "el-dia-de-manana",
       "lesson": "manana-en-el-pueblo",
-      "line": "guide.lesson.fisher.day.1",
+      "line": "manana-en-el-pueblo.day.1",
       "spanish": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.",
       "options": [
         {},
@@ -811,7 +811,7 @@
       "kind": "production",
       "phrase": "manana-comprare-pan",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "lesson-will-buy",
+      "prompt": "manana-en-el-pueblo.will_buy",
       "intent": "state_action"
     },
     {
@@ -819,7 +819,7 @@
       "kind": "production",
       "phrase": "buscare-madera",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "lesson-will-fetch",
+      "prompt": "manana-en-el-pueblo.will_fetch",
       "intent": "state_action"
     },
     {
@@ -827,7 +827,7 @@
       "kind": "production",
       "phrase": "ire-al-rio",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "lesson-will-go",
+      "prompt": "manana-en-el-pueblo.will_go",
       "intent": "state_action"
     },
     {
@@ -835,7 +835,7 @@
       "kind": "production",
       "phrase": "luz-hara-pan",
       "lesson": "manana-en-el-pueblo",
-      "prompt": "lesson-luz-will",
+      "prompt": "manana-en-el-pueblo.luz_will",
       "intent": "state_action"
     },
     {
@@ -843,7 +843,7 @@
       "kind": "comprehension",
       "phrase": "once-a-quince",
       "lesson": "el-mercado",
-      "line": "guide.lesson.baker.fifteen.1",
+      "line": "el-mercado.fifteen.1",
       "spanish": "Once, doce, trece, catorce, quince.",
       "options": [
         {},
@@ -857,7 +857,7 @@
       "kind": "comprehension",
       "phrase": "tengo-quince-manzanas",
       "lesson": "el-mercado",
-      "line": "guide.lesson.farmer.market.1",
+      "line": "el-mercado.farmer_market.1",
       "spanish": "¡Hola! Hoy hay mercado. Tengo quince manzanas.",
       "options": [
         {},
@@ -871,7 +871,7 @@
       "kind": "comprehension",
       "phrase": "que-venderas-manana",
       "lesson": "el-mercado",
-      "line": "guide.lesson.farmer.will_sell.1",
+      "line": "el-mercado.will_sell.1",
       "spanish": "¿Y qué venderás mañana?",
       "options": [
         {},
@@ -885,7 +885,7 @@
       "kind": "production",
       "phrase": "vendo-madera",
       "lesson": "el-mercado",
-      "prompt": "baker-open",
+      "prompt": "baker.open",
       "intent": "offer_item"
     },
     {
@@ -893,7 +893,7 @@
       "kind": "production",
       "phrase": "cuanto-es-todo",
       "lesson": "el-mercado",
-      "prompt": "farmer-open",
+      "prompt": "farmer.open",
       "intent": "ask_total"
     },
     {
@@ -901,7 +901,7 @@
       "kind": "production",
       "phrase": "mas-barato-que",
       "lesson": "el-mercado",
-      "prompt": "lesson-cheaper",
+      "prompt": "el-mercado.cheaper",
       "intent": "describe"
     },
     {
@@ -909,7 +909,7 @@
       "kind": "production",
       "phrase": "puedo-pagar-con-fruta",
       "lesson": "el-mercado",
-      "prompt": "farmer-open",
+      "prompt": "farmer.open",
       "intent": "ask_pay"
     },
     {
@@ -917,7 +917,7 @@
       "kind": "production",
       "phrase": "manana-vendere-fruta",
       "lesson": "el-mercado",
-      "prompt": "lesson-will-sell",
+      "prompt": "el-mercado.will_sell",
       "intent": "state_action"
     },
     {
@@ -925,7 +925,7 @@
       "kind": "comprehension",
       "phrase": "mezcla",
       "lesson": "en-la-panaderia",
-      "line": "guide.lesson.baker.proc_mezcla.1",
+      "line": "en-la-panaderia.proc_mezcla.1",
       "spanish": "Mezcla con la cuchara.",
       "options": [
         {},
@@ -939,7 +939,7 @@
       "kind": "comprehension",
       "phrase": "saca-el-pan",
       "lesson": "en-la-panaderia",
-      "line": "guide.lesson.baker.proc_sacar.1",
+      "line": "en-la-panaderia.proc_sacar.1",
       "spanish": "Saca el pan del horno.",
       "options": [
         {},
@@ -953,7 +953,7 @@
       "kind": "comprehension",
       "phrase": "hoy-vamos-a-hacer-pan",
       "lesson": "en-la-panaderia",
-      "line": "guide.lesson.baker.bake.1",
+      "line": "en-la-panaderia.bake.1",
       "spanish": "Hoy vamos a hacer pan. ¿Me ayudas?",
       "options": [
         {},
@@ -967,7 +967,7 @@
       "kind": "comprehension",
       "phrase": "que-hiciste",
       "lesson": "en-la-panaderia",
-      "line": "guide.lesson.baker.made.1",
+      "line": "en-la-panaderia.made.1",
       "spanish": "¿Qué hiciste?",
       "options": [
         {},
@@ -981,7 +981,7 @@
       "kind": "production",
       "phrase": "voy-a-hacer-pan",
       "lesson": "en-la-panaderia",
-      "prompt": "lesson-bake-plan",
+      "prompt": "en-la-panaderia.bake_plan",
       "intent": "state_action",
       "lemma": "ir"
     },
@@ -990,7 +990,7 @@
       "kind": "production",
       "phrase": "hice-pan",
       "lesson": "en-la-panaderia",
-      "prompt": "lesson-made-bread",
+      "prompt": "en-la-panaderia.made_bread",
       "intent": "state_action"
     },
     {
@@ -998,7 +998,7 @@
       "kind": "production",
       "phrase": "quiero-harina",
       "lesson": "en-la-panaderia",
-      "prompt": "stall-need",
+      "prompt": "shopkeeper.need",
       "intent": "request_item"
     },
     {
@@ -1006,7 +1006,7 @@
       "kind": "production",
       "phrase": "vendo-pan",
       "lesson": "en-la-panaderia",
-      "prompt": "stall-need",
+      "prompt": "shopkeeper.need",
       "intent": "offer_item"
     }
   ]

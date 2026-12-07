@@ -53,7 +53,7 @@ public sealed class NpcVoiceTests
         voice.Play(SpeechSpeakers.Guide, "¿Quieres agua?", slow: false);
         voice.Play(SpeechSpeakers.Guide, "¿Quieres agua?", slow: true);
 
-        Assert.Equal(["guide.review.phrase.no_gracias.1", "guide.review.phrase.no_gracias.1.slow"], Played(logs)); // the first line with that text (S11 added two)
+        Assert.Equal(["guide.offer.1", "guide.offer.1.slow"], Played(logs)); // the first line with that text (CL09: the pool order changed with the names)
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public sealed class NpcVoiceTests
 
         Assert.Equal(1, voice.Missing);
         Assert.Empty(output.Clips);
-        Assert.Contains(logs, static line => line.StartsWith("voice: missing guide.review.phrase.no_gracias.1.wav", StringComparison.Ordinal));
+        Assert.Contains(logs, static line => line.StartsWith("voice: missing guide.offer.1.wav", StringComparison.Ordinal));
     }
 
     [Fact]

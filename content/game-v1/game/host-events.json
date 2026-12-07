@@ -80,16 +80,16 @@
       }
     },
     {
-      "npc": "villager",
-      "event": "villager.point",
+      "npc": "mayor",
+      "event": "mayor.point",
       "action": {
         "kind": "point_at_slot",
         "slot": "place"
       }
     },
     {
-      "npc": "villager",
-      "event": "villager.give",
+      "npc": "mayor",
+      "event": "mayor.give",
       "action": {
         "kind": "give_item",
         "item": "bread",
@@ -98,16 +98,16 @@
       }
     },
     {
-      "npc": "villager",
-      "event": "villager.give_stake",
+      "npc": "mayor",
+      "event": "mayor.give_stake",
       "action": {
         "kind": "give_item",
         "item": "stake"
       }
     },
     {
-      "npc": "villager",
-      "event": "villager.buy_plot",
+      "npc": "mayor",
+      "event": "mayor.buy_plot",
       "action": {
         "kind": "sell_plot",
         "item": "camp-kit"

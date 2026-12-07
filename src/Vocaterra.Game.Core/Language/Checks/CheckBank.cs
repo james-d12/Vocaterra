@@ -45,7 +45,7 @@ public sealed record CheckOption(string Label, string? Icon = null);
 /// <param name="Kind">Comprehension or production.</param>
 /// <param name="Phrase">The phrase sheet row the item is about (<c>pedir-agua</c>).</param>
 /// <param name="Question">The support-language question of a comprehension item (<c>You hear this. What does it mean?</c>); empty for production.</param>
-/// <param name="Line">The speech index id of the line the learner hears (<c>phrase.pedir-agua</c>, <c>prompt.stall-need</c>); empty for production.</param>
+/// <param name="Line">The speech index id of the line the learner hears (<c>phrase.pedir-agua</c>, <c>prompt.shopkeeper.need</c>); empty for production.</param>
 /// <param name="Spanish">The Spanish text of that line, for the panel; empty for production.</param>
 /// <param name="Options">The three options of a comprehension item, in the bundle's order; empty for production.</param>
 /// <param name="Correct">The index in <see cref="Options"/> that is right (bundle order).</param>

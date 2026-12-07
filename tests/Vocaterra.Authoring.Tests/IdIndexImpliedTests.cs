@@ -16,7 +16,7 @@ public class IdIndexImpliedTests
         var (code, output, _) = await Support.RunAsync("refs", "small_talk.sun.1", "--content", GameBundleLocator.Directory);
 
         Assert.Equal(AuthoringCli.ExitOk, code);
-        Assert.Contains("defined:\n  dialogue line (lineId implied): dialogue/dialogue.json  $.pools.farmer_sun.variants[0]\n", output, StringComparison.Ordinal);
+        Assert.Contains("defined:\n  dialogue line (lineId implied): dialogue/dialogue.json  $.pools['small_talk.sun'].variants[0]\n", output, StringComparison.Ordinal);
         Assert.DoesNotContain("defined nowhere", output, StringComparison.Ordinal);
     }
 
@@ -25,7 +25,7 @@ public class IdIndexImpliedTests
     {
         var found = CommittedIndex().Find("small_talk.sun");
 
-        Assert.Contains(found.Definitions, static d => d.Kind == "dialogue pool" && d.File == "dialogue/dialogue.json" && d.Path == "$.pools.farmer_sun");
+        Assert.Contains(found.Definitions, static d => d.Kind == "dialogue pool" && d.File == "dialogue/dialogue.json" && d.Path == "$.pools['small_talk.sun']");
     }
 
     [Fact]

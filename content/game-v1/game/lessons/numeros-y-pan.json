@@ -21,6 +21,18 @@
       "tense": "ir-a"
     }
   ],
+  "speakers": {
+    "numeros-y-pan.count": "baker",
+    "numeros-y-pan.go": "baker",
+    "numeros-y-pan.got": "baker",
+    "numeros-y-pan.help": "baker",
+    "numeros-y-pan.how": "baker",
+    "numeros-y-pan.how_many": "baker",
+    "numeros-y-pan.next": "baker",
+    "numeros-y-pan.order": "baker",
+    "numeros-y-pan.plan": "baker",
+    "numeros-y-pan.total": "baker"
+  },
   "steps": [
     {
       "id": "b1-how",
@@ -28,11 +40,11 @@
       "candidates": [
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.baker.plan.1"
+          "line": "numeros-y-pan.plan.1"
         },
         {
           "phrase": "bien-gracias",
-          "line": "guide.lesson.baker.how.1"
+          "line": "numeros-y-pan.how.1"
         }
       ]
     },
@@ -40,15 +52,15 @@
       "id": "b2-want",
       "type": "answer",
       "phrase": "quiero-pan-por-favor",
-      "prompt": "lesson-want",
-      "line": "baker_greet.1",
+      "prompt": "first-class.want",
+      "line": "baker.greet.1",
       "build": true,
       "person": "1sg"
     },
     {
       "id": "b3-count",
       "type": "listen",
-      "line": "guide.lesson.baker.count.1",
+      "line": "numeros-y-pan.count.1",
       "correct": 0,
       "holdEnglish": true
     },
@@ -56,8 +68,8 @@
       "id": "b4-two",
       "type": "answer",
       "phrase": "quiero-dos-panes",
-      "prompt": "baker-open",
-      "line": "guide.lesson.baker.how_many.1",
+      "prompt": "baker.open",
+      "line": "numeros-y-pan.how_many.1",
       "person": "1sg",
       "holdShop": true
     },
@@ -65,8 +77,8 @@
       "id": "b5-coins",
       "type": "answer",
       "phrase": "no-tengo-cuatro-monedas",
-      "prompt": "lesson-coins",
-      "line": "guide.lesson.baker.total.1",
+      "prompt": "numeros-y-pan.coins",
+      "line": "numeros-y-pan.total.1",
       "build": true,
       "person": "1sg"
     },
@@ -74,8 +86,8 @@
       "id": "b6-help",
       "type": "answer",
       "phrase": "si-puedo-buscar-madera",
-      "prompt": "lesson-wood-plan",
-      "line": "guide.lesson.baker.help.1",
+      "prompt": "numeros-y-pan.wood_plan",
+      "line": "numeros-y-pan.help.1",
       "person": "1sg",
       "lemma": "poder"
     },
@@ -83,15 +95,15 @@
       "id": "b7-order",
       "type": "answer",
       "phrase": "si-por-favor",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.baker.order.1"
+      "prompt": "first-class.offer",
+      "line": "numeros-y-pan.order.1"
     },
     {
       "id": "b8-plan",
       "type": "answer",
       "phrase": "voy-a-buscar-madera",
-      "prompt": "lesson-wood-plan",
-      "line": "guide.lesson.baker.go.1",
+      "prompt": "numeros-y-pan.wood_plan",
+      "line": "numeros-y-pan.go.1",
       "build": true,
       "person": "1sg",
       "tense": "ir-a"
@@ -118,7 +130,7 @@
       "id": "b11-pay",
       "type": "repeat",
       "phrase": "gracias",
-      "prompt": "lesson-thanks"
+      "prompt": "tengo-y-necesito.thanks"
     },
     {
       "id": "b12-buy",
@@ -132,14 +144,14 @@
     {
       "id": "b12-got",
       "type": "model",
-      "line": "guide.lesson.baker.got.1"
+      "line": "numeros-y-pan.got.1"
     },
     {
       "id": "b13-next",
       "type": "answer",
       "phrase": "voy-a-comprar-pan",
-      "prompt": "lesson-plan-there",
-      "line": "guide.lesson.baker.next.1",
+      "prompt": "el-pueblo.plan_there",
+      "line": "numeros-y-pan.next.1",
       "build": true,
       "person": "1sg",
       "tense": "ir-a"
@@ -148,8 +160,8 @@
       "id": "b14-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "baker_bye.1"
+      "prompt": "first-words.bye",
+      "line": "baker.bye.1"
     },
     {
       "id": "b15-recap",

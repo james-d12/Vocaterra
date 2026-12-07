@@ -16,11 +16,11 @@ import os
 import re
 import sys
 
-TOKEN = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.\-]*")
+TOKEN = re.compile(r"(?<!answer-sets/)[A-Za-z0-9_][A-Za-z0-9_.\-]*")
 SKIP_DIRS = {"bin", "obj", ".git", "node_modules", "artifacts"}
 SKIP_PREFIXES = (
     "src/Vocaterra.Nlp",           # the core
-    "tools/Vocaterra.Authoring/Migration/Names",   # the tool that knows the old names
+    "tools/Vocaterra.Authoring/Migration/Name",   # the tool that knows the old names
     "scripts/migrations/",
     "tests/Vocaterra.Authoring.Tests/NamesMigrationTests.cs",
     "tests/Vocaterra.Authoring.Tests/Fixtures/names-",
@@ -31,26 +31,33 @@ EXTENSIONS = (".cs", ".json", ".jsonl", ".txt", ".sh", ".md", ".py", ".yml", ".c
 FILE_TAILS = (".json", ".md", ".wav", ".txt", ".jsonl")
 
 
+PREFIXES = ("line.prompt.", "prompt.", "line.")
+
+
+def rewrite_core(core, ids):
+    """One word without its trailing dots and hyphens: the id it starts with, up to a dot, is replaced; `line.` and `prompt.` are the speech-line prefixes."""
+    for prefix in PREFIXES:
+        if core.startswith(prefix) and len(core) > len(prefix):
+            return prefix + rewrite_core(core[len(prefix):], ids)
+    cut = len(core)
+    while True:
+        head = core[:cut]
+        if head in ids:
+            rest = core[cut:]
+            return core if rest.startswith(FILE_TAILS) else ids[head] + rest
+        dot = core.rfind(".", 0, cut)
+        if dot <= 0:
+            return core
+        cut = dot
+
+
 def rewrite(text, ids, npcs):
     def word(match):
         w = match.group(0)
         end = len(w)
         while end > 0 and w[end - 1] in ".-":
             end -= 1
-        core, tail = w[:end], w[end:]
-        cut = len(core)
-        while True:
-            head = core[:cut]
-            if head in ids:
-                rest = core[cut:]
-                if rest.startswith(FILE_TAILS):
-                    return w
-                return ids[head] + rest + tail
-            dot = core.rfind(".", 0, cut)
-            if dot <= 0:
-                break
-            cut = dot
-        return w
+        return rewrite_core(w[:end], ids) + w[end:]
 
     text = TOKEN.sub(word, text)
     for old, new in npcs.items():
@@ -69,6 +76,10 @@ def main():
         mapping = json.load(handle)
     ids = dict(mapping["pools"])
     ids.update(mapping["prompts"])
+    for old, new in mapping["npcs"].items():  # a first pass without the prefixes turned villager-open into mayor-open: take that form too
+        for prompt, renamed in mapping["prompts"].items():
+            if old in prompt:
+                ids.setdefault(prompt.replace(old, new), renamed)
     npcs = mapping["npcs"]
     changed = []
     for root in args.roots:

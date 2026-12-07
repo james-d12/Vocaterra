@@ -48,7 +48,7 @@ public sealed class NamesException(IReadOnlyList<string> problems) : Exception("
 /// <c>small_talk.&lt;name&gt;</c> or the table's name; an NPC whose words differ keeps its own pool as the override.</item>
 /// <item>A lesson pool <c>guide.lesson.[&lt;npc&gt;.]&lt;name&gt;</c> is <c>&lt;lesson&gt;.&lt;name&gt;</c>: the first lesson (in the lessons' order) whose steps use it, or whose
 /// phrases are the ones the phrase sheet gives it as audio or as the review line; the speaker (the NPC in the old name) moves to that lesson's <c>speakers</c>. A pool no lesson
-/// uses belongs to its speaker (<c>&lt;npc&gt;.&lt;name&gt;</c>). Two pools that would get one name take their speaker into it (<c>&lt;lesson&gt;.&lt;npc&gt;_&lt;name&gt;</c>), a
+/// uses belongs to its speaker (<c>&lt;npc&gt;.lesson_&lt;name&gt;</c>, the guide's <c>guide.&lt;name&gt;</c>). Two pools that would get one name take their speaker into it (<c>&lt;lesson&gt;.&lt;npc&gt;_&lt;name&gt;</c>), a
 /// pool of an NPC that would meet an existing id takes <c>lesson_</c> into it.</item>
 /// <item>A prompt of an NPC (<c>&lt;prefix&gt;-&lt;name&gt;</c>) is <c>&lt;agent&gt;.&lt;name&gt;</c> with its hyphens as underscores, the agent being the prompt's own; a
 /// <c>lesson-&lt;name&gt;</c> prompt is <c>&lt;lesson&gt;.&lt;name&gt;</c> by the same lesson rule, else <c>&lt;agent&gt;.lesson_&lt;name&gt;</c>.</item>
@@ -259,7 +259,9 @@ public static class NamesRules
         taken.ExceptWith(pools.Keys);
         taken.UnionWith(pools.Values);
 
-        string Candidate((string Old, string Who, string Name, string? Lesson) p) => (p.Lesson ?? npcNew(p.Who)) + "." + p.Name;
+        // A pool no lesson uses is its speaker's, marked lesson_ as the host's teaching line (code says it, no agent does): <npc>.lesson_<name>; the guide's keep <guide>.<name>.
+        string Candidate((string Old, string Who, string Name, string? Lesson) p) =>
+            p.Lesson is not null ? p.Lesson + "." + p.Name : p.Who == Guide ? Guide + "." + p.Name : npcNew(p.Who) + ".lesson_" + p.Name;
         var count = placed.GroupBy(Candidate, StringComparer.Ordinal).ToDictionary(static g => g.Key, static g => g.Count(), StringComparer.Ordinal);
         foreach (var p in placed)
         {

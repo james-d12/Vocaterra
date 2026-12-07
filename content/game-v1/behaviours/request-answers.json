@@ -1,8 +1,8 @@
 {
   "moduleId": "request-answers",
   "transitions": [
-    { "on": { "intent": "state_want", "negated": true, "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_refuse", "variantPoolId": "{npc}_refuse" }] },
+    { "on": { "intent": "state_want", "negated": true, "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.refuse", "variantPoolId": "{npc}.refuse" }] },
     { "on": { "intent": "state_want", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "answer_accepted", "variantPoolId": "answer_accepted" }] },
-    { "on": { "intent": "state_action", "negated": true, "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_refuse", "variantPoolId": "{npc}_refuse" }] }
+    { "on": { "intent": "state_action", "negated": true, "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.refuse", "variantPoolId": "{npc}.refuse" }] }
   ]
 }

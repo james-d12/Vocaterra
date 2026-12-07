@@ -114,6 +114,12 @@ public sealed record NpcEntry(string Id, string Label, string? Name, string Figu
     public const string ReservedAcknowledgement = "answer_accepted";
 }
 
+/// <summary>One row of a lesson's <c>speakers</c> table (CL09): the lesson, the pool it owns (<c>&lt;lesson&gt;.&lt;name&gt;</c>) and the NPC who says it.</summary>
+/// <param name="Lesson">The lesson's id (its file's).</param>
+/// <param name="Pool">The pool's id.</param>
+/// <param name="Npc">The speaking NPC's id.</param>
+public sealed record LessonSpeaker(string Lesson, string Pool, string Npc);
+
 /// <summary>
 /// A reply that says a word of the learner's line back (V29: «Sí, hace frío.»): when the verdict's <paramref name="Slot"/> holds one of <paramref name="Values"/>, the NPC says
 /// the pool its agent names on <paramref name="Event"/> (a host event the game never fires, as <c>&lt;npc&gt;.true</c>), rendered with the slot, in place of the plain reply of the
@@ -147,8 +153,9 @@ public sealed class NpcRoster
 
     private readonly Dictionary<string, NpcEntry> _byId;
 
-    private NpcRoster(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null)
+    private NpcRoster(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null, IReadOnlyList<LessonSpeaker>? entries = null)
     {
+        LessonSpeakerEntries = entries ?? [];
         LessonSpeakers = lessonSpeakers ?? new Dictionary<string, string>(StringComparer.Ordinal);
         All = npcs;
         Ids = npcs.Select(static n => n.Id).ToList();
@@ -171,6 +178,12 @@ public sealed class NpcRoster
     /// (<c>"speakers": { "&lt;pool&gt;": "&lt;npc&gt;" }</c>), not in the pool's name. A pool of no lesson table and no NPC is the guide's.
     /// </summary>
     public IReadOnlyDictionary<string, string> LessonSpeakers { get; }
+
+    /// <summary>Every row of every lesson's speakers table, in the lessons' order (the validator checks that a pool is in one lesson's table only, and starts with its id).</summary>
+    public IReadOnlyList<LessonSpeaker> LessonSpeakerEntries { get; }
+
+    /// <summary>The owner of the small-talk pools every NPC shares (<c>small_talk.sun</c>): no NPC and no lesson may have this id (<see cref="GameDataValidator"/>).</summary>
+    public const string SharedPoolOwner = "small_talk";
 
     /// <summary>The NPCs, in the index's order.</summary>
     public IReadOnlyList<NpcEntry> All { get; }
@@ -270,13 +283,14 @@ public sealed class NpcRoster
             throw new InvalidDataException($"{IndexPath} does not list the NPC file {string.Join(", ", unlisted)}.");
         }
 
-        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList(), ReadLessonSpeakers(bundle));
+        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList(), ReadLessonSpeakers(bundle, out var entries), entries);
     }
 
     // The lessons' speakers tables (CL09): game/lessons/<id>.json "speakers": { "<pool>": "<npc>" }, in the book's order. A bundle with no lessons has none.
-    private static Dictionary<string, string> ReadLessonSpeakers(ContentBundle bundle)
+    private static Dictionary<string, string> ReadLessonSpeakers(ContentBundle bundle, out List<LessonSpeaker> entries)
     {
         var speakers = new Dictionary<string, string>(StringComparer.Ordinal);
+        entries = [];
         if (!bundle.HostFilePaths.Contains(GameFiles.Lessons, StringComparer.Ordinal))
         {
             return speakers;
@@ -299,6 +313,7 @@ public sealed class NpcRoster
                     foreach (var pool in table.EnumerateObject())
                     {
                         speakers[pool.Name] = pool.Value.GetString() ?? string.Empty;
+                        entries.Add(new LessonSpeaker(lesson, pool.Name, pool.Value.GetString() ?? string.Empty));
                     }
                 }
             }
@@ -390,7 +405,8 @@ public sealed class NpcRoster
     /// <summary>A roster of these NPCs (the tests' own).</summary>
     /// <param name="npcs">The NPCs, in order.</param>
     /// <param name="lessonSpeakers">The lessons' speakers tables, if the test has any.</param>
-    internal static NpcRoster Of(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null) => new(npcs, lessonSpeakers);
+    /// <param name="entries">The rows of the lessons' speakers tables, if the test has any.</param>
+    internal static NpcRoster Of(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null, IReadOnlyList<LessonSpeaker>? entries = null) => new(npcs, lessonSpeakers, entries);
 
     // { "slot", "event", "values": [ "<value>" ] }
     private static SlotReply SlotReplyOf(JsonElement reply, string path) =>

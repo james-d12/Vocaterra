@@ -19,56 +19,56 @@
       "id": "q0-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "line": "guide.review.phrase.muy_bien.1"
     },
     {
       "id": "q0-ask",
       "type": "repeat",
       "phrase": "que-tal",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "build": true
     },
     {
       "id": "q0-fine",
       "type": "model",
-      "line": "guide.lesson.fine.1"
+      "line": "first-words.fine.1"
     },
     {
       "id": "q1-ask",
       "type": "repeat",
       "phrase": "que-es-esto",
-      "prompt": "lesson-what"
+      "prompt": "first-class.what"
     },
     {
       "id": "q1-wood",
       "type": "model",
-      "line": "guide.lesson.es_madera.1"
+      "line": "first-class.es_madera.1"
     },
     {
       "id": "q1-ask-again",
       "type": "repeat",
       "phrase": "que-es-esto",
-      "prompt": "lesson-what",
+      "prompt": "first-class.what",
       "build": true
     },
     {
       "id": "q1-water",
       "type": "model",
-      "line": "guide.lesson.es_agua.1"
+      "line": "first-class.es_agua.1"
     },
     {
       "id": "q2-name-wood",
       "type": "answer",
       "phrase": "es-madera-said",
-      "prompt": "lesson-name-it",
+      "prompt": "first-class.name_it",
       "line": "guide.review.ask.1"
     },
     {
       "id": "q2-name-water",
       "type": "answer",
       "phrase": "es-agua",
-      "prompt": "lesson-name-it",
+      "prompt": "first-class.name_it",
       "line": "guide.review.ask.2",
       "build": true
     },
@@ -76,33 +76,33 @@
       "id": "q3-dont-know",
       "type": "answer",
       "phrase": "no-se",
-      "prompt": "lesson-name-it",
+      "prompt": "first-class.name_it",
       "line": "guide.review.ask.3"
     },
     {
       "id": "q3-fruit",
       "type": "model",
-      "line": "guide.lesson.es_fruta.1"
+      "line": "first-class.es_fruta.1"
     },
     {
       "id": "q4-yes",
       "type": "answer",
       "phrase": "si",
-      "prompt": "lesson-yesno",
-      "line": "guide.lesson.is_water.1"
+      "prompt": "first-class.yesno",
+      "line": "first-class.is_water.1"
     },
     {
       "id": "q4-no",
       "type": "answer",
       "phrase": "no",
-      "prompt": "lesson-yesno",
-      "line": "guide.lesson.is_wood.1"
+      "prompt": "first-class.yesno",
+      "line": "first-class.is_wood.1"
     },
     {
       "id": "q5-want-water",
       "type": "answer",
       "phrase": "si-quiero-agua",
-      "prompt": "lesson-want",
+      "prompt": "first-class.want",
       "line": "guide.review.phrase.si_por_favor.1",
       "person": "1sg"
     },
@@ -110,8 +110,8 @@
       "id": "q5-want-wood",
       "type": "answer",
       "phrase": "si-quiero-madera-por-favor",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.want_wood.1",
+      "prompt": "first-class.want",
+      "line": "first-class.want_wood.1",
       "build": true,
       "person": "1sg"
     },
@@ -119,16 +119,16 @@
       "id": "q5-no-thanks",
       "type": "answer",
       "phrase": "no-gracias",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.offer.1",
+      "prompt": "first-class.offer",
+      "line": "first-class.offer.1",
       "build": true
     },
     {
       "id": "q6-what",
       "type": "answer",
       "phrase": "quiero-agua-por-favor",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.want.1",
+      "prompt": "first-class.want",
+      "line": "first-class.want.1",
       "build": true,
       "person": "1sg"
     },
