@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 13:55 UTC (CL08 merged; M125 done, merging feature/content-layers into its branch; then CL07 + M125 gated)
+Updated: 2026-12-07 14:50 UTC (CL07, CL08 and core M125 merged; CI pending; CL09 waits for the owner's naming convention)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -27,22 +27,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   `--pr` (17,119 passed, fuzz 149/149, 1 flaky timing test), recorded; worktree and branch removed. Content hash `7cccc40b…`. The
   branch now carries main's process: briefs gitignored, `merge-gate.sh --scope/--pr`, `scripts/worktree-pool.sh`, the handover kept at
   session boundaries.
-- **Running (2026-12-07 12:25 UTC):**
-  - **CL07** (agents to behaviour modules, `content migrate agents`): Sonnet 5.5 medium, worktree `.claude/worktrees/cl07`, branch
-    `CL07-migrate-agents`, brief `.claude/briefs/cl07-migrate-agents.md` (in this worktree, gitignored).
-    CL07 reported (2026-12-07 12:40): built and committed (`9387c999`, report saved in `.claude/briefs/cl07-report.md`), but 23 core
-    tests and 2 fuzz tests edit agents as long-form JSON. Not gated; waits for M125.
-  - **M125** (core, tests only: those tests reach agents through the loader or `AgentShorthand`): Sonnet 5.5 medium, worktree
-    `.claude/worktrees/m125`, branch `M125-agent-test-edits` cut from `CL07-migrate-agents`, brief
-    `.claude/briefs/m125-agent-test-edits.md`. Gate CL07 and M125 in one call (`"CL07:CL07-migrate-agents" "M125:M125-agent-test-edits"`).
-  - **CL08 is done:** merge `ffd28d69` (17,151 passed), recorded; worktree removed.
-  - M125 reported (tests only, `TempBundle.ExpandAgents`; fast, fuzz-core and the whole fuzz suite pass; report saved in
-    `.claude/briefs/m125-report.md`) and was sent back to merge `feature/content-layers` (CL08) into its branch: conflicts in
-    `AuthoringCli.cs`, `scripts/content.sh`, `manifest.json`; plus three runs of `ContentSchemaFuzzTests` for the OOM flake. Then gate
-    `"M125:M125-agent-test-edits"` alone (its branch holds CL07) and record CL07 and M125 both.
-  - Each saves its report as `.claude/briefs/<id>-report.md` in its own worktree. If a report is lost: inspect the worktree, commit
-    any work as a WIP snapshot, relaunch with the same brief saying what is done. Gate each with `--scope auto` (the second to merge
-    resolves `manifest.json` by rehash and the CLI's one dispatch line).
+- **CL08 is done:** merge `ffd28d69` (17,151 passed). It broke `ContentSchemaFuzzTests` (CI runs 47828301913, 47832410094 failed),
+  fixed in M125.
+- **CL07 and core M125 are done:** merge `f525ce88` (17,178 passed; the `--pr` run before a last test fix had fuzz 149/149). Content hash
+  `622177d1…`. Recorded in the series plan, the core plan and both findings logs; worktrees and branches removed. Briefs and reports in
+  `.claude/briefs/` (cl07-, cl08-, m125-). **No agent or gate of this workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -84,8 +73,10 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. Read CI on PR #91 (run 47819137570 for CLm3's push).
-2. Verify, gate, spot-check and record CL07 and CL08 as they report; then brief CL09 (shared small talk, one naming convention,
-   `villager` → `mayor`; plan 4.3; the naming convention is agreed with the owner).
-4. For the owner: the greeting-before-a-request finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned.
-3. Read CI on PR #91 after each push.
+1. Read CI on PR #91 for the push of `62ccec66` (it should be green again; the two failed runs were CL08's fuzz break).
+2. CL09 (shared small talk, one naming convention, `villager` → `mayor`; plan 4.3): the naming convention is agreed with the owner
+   first (plan's suggestion: `<owner>.<name>`, owner = NPC id, lesson id or shared module). Then brief it (Sonnet 5.5 high, L); it also
+   tidies CL07's two order-only modules. Gate content-shape milestones with `--pr` and have agents run the whole test projects that read
+   content, not `fast` (CL07 and CL08's lessons, `docs/game/findings.md`).
+3. When Z12 reaches `main`: CLm4 (merge, then re-run `content migrate agents` and `migrate defaults`).
+4. For the owner: the two-intent finding (`hola, quiero pan`; `gracias, adiós`; `docs/nlp/findings.md`, 2026-12-07) is unplanned.
