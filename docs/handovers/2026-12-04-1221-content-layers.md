@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 21:00 UTC (M126 merged; PR #91 review guide, then ready)
+Updated: 2026-12-07 21:30 UTC (PR #91 conflicts with main after PR #99; CLm5 running)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -46,6 +46,13 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **CL23 is done:** merge `da6f7eca` (gated `--pr`: 17,234 passed, fuzz 150; hash unchanged `b655f730…`); recorded.
 - **M126 is done:** merge `ddefed4f` (17,198 passed; timing re-run 24/24 after a load failure); recorded. **No agent or gate of this
   workstream is running.**
+- **PR #91 conflicts with `main`:** PR #99 (Z13, lesson 11 in the old names; core M112, which changed `ContentLoader` and
+  `ContentManifest`) reached `main` at `a7665ff9`, so CI no longer runs on #91. Description rewritten and a review guide posted
+  (comment 7493454073); still draft.
+- **CLm5 is running (2026-12-07 21:30 UTC):** merge `origin/main` at `a7665ff9`, the core loader merged by hand with the bundle
+  source, lesson 11's names converted by hand (no migration tools since CL23). Sonnet 5.5 medium, worktree `.claude/worktrees/clm5`,
+  branch `CLm5-main-merge`, brief `.claude/briefs/clm5-main-merge.md`, report `.claude/briefs/clm5-report.md` in its worktree. If lost:
+  inspect, WIP-commit, relaunch saying what is done. Gate `--pr`.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -87,9 +94,9 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-2. A review guide comment on #91 (each milestone's merge commit, what to skip); rewrite its description for the trim; `gh pr ready 91`
-   once CI is green; tell the owner.
-3. For the lessons session (via the owner): after #91 merges, lesson 11 needs its names converted by hand (`<owner>.<name>`, `villager`
-   → `mayor`, recordings and glosses renamed); the pool-owner check, validate and `prerender-speech.sh --check` guard it.
-4. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
+1. CLm5: verify, gate `--pr`, spot-check lesson 11's prompts under their new names, record, push; read CI on #91 (it runs again once the
+   conflict is gone); then `gh pr ready 91` and tell the owner.
+2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
+   the next lessons PR lands second converts the other's new content's names by hand.
+3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
    ids (a small core-docs task).
