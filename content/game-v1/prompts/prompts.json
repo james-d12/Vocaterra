@@ -697,83 +697,37 @@
     },
     {
       "promptId": "lesson-ayer-bought",
-      "mode": "Constrained",
-      "difficulty": "Beginner",
       "answerSetId": "lesson-ayer-bought",
-      "allowedIntentIds": [
-        "state_action",
-        "ask_help",
-        "dont_know",
-        "ask_repeat",
-        "ask_slower"
-      ],
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "slotGrammarIds": [],
       "text": "¿Qué compraste ayer?"
     },
     {
       "promptId": "lesson-ayer-went",
-      "mode": "Constrained",
-      "difficulty": "Beginner",
       "answerSetId": "lesson-ayer-went",
-      "allowedIntentIds": [
-        "state_action",
-        "ask_help",
-        "dont_know",
-        "ask_repeat",
-        "ask_slower"
-      ],
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "slotGrammarIds": [],
       "text": "¿Adónde fuiste ayer?"
     },
     {
       "promptId": "lesson-ayer-ate",
-      "mode": "Constrained",
-      "difficulty": "Beginner",
       "answerSetId": "lesson-ayer-ate",
-      "allowedIntentIds": [
-        "state_action",
-        "ask_help",
-        "dont_know",
-        "ask_repeat",
-        "ask_slower"
-      ],
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "slotGrammarIds": [],
       "text": "¿Qué comiste ayer?"
     },
     {
       "promptId": "lesson-ayer-why",
-      "mode": "Constrained",
-      "difficulty": "Beginner",
       "answerSetId": "lesson-ayer-why",
-      "allowedIntentIds": [
-        "state_obligation",
-        "state_action",
-        "ask_help",
-        "dont_know",
-        "ask_repeat",
-        "ask_slower"
-      ],
+      "allowedIntentIds": ["state_obligation", "state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "slotGrammarIds": [],
       "text": "¿Y qué tuviste que hacer ayer?"
     },
     {
       "promptId": "lesson-ayer-day",
-      "mode": "Constrained",
-      "difficulty": "Beginner",
       "answerSetId": "lesson-ayer-day",
-      "allowedIntentIds": [
-        "state_action",
-        "ask_help",
-        "dont_know",
-        "ask_repeat",
-        "ask_slower"
-      ],
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
-      "slotGrammarIds": [],
       "text": "Dime, ¿qué hiciste ayer?"
     }
   ]
