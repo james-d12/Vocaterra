@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 00:15 UTC (main took PR #98; CLm6 running to bring #91 up to date)
+Updated: 2026-12-08 00:45 UTC (CLm6, CL24 and M127 running; PR #91's second review approves after CLm6)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -55,6 +55,11 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   conflicts, re-recorded rather than hand-merged). Sonnet 5.5 medium, worktree `.claude/worktrees/clm6`, branch `CLm6-main-merge`, brief
   `.claude/briefs/clm6-main-merge.md`, report `.claude/briefs/clm6-report.md` in its worktree. If lost: inspect, WIP-commit, relaunch.
   Gate `--pr`. #91 stays ready for review meanwhile.
+- **PR #91's second review (owner, 2026-12-08):** approve once CLm6 lands and CI is green; small follow-ups folded in now:
+  **CL24 is running** (Haiku, worktree `.claude/worktrees/cl24`, branch `CL24-docs-tidy`, brief `.claude/briefs/cl24-docs-tidy.md`) and
+  **M127 is running** (Haiku, worktree `.claude/worktrees/m127`, branch `M127-core-tidy`, brief `.claude/briefs/m127-core-tidy.md`); each
+  reports to `.claude/briefs/<id>-report.md` in its worktree. The game plan's CL table is synced with the series plan. The review of
+  lesson 13 pasted the same day was for PR #100 (the lessons session's), not this workstream.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -96,7 +101,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. CLm6: verify, gate `--pr`, spot-check, record, push; read CI on #91; update its description's last-gate line; tell the owner.
+1. CLm6, CL24, M127: verify, gate (`--pr` once, batched if all are ready), spot-check, record, push; read CI on #91; update its
+   description's last-gate line; tell the owner.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
