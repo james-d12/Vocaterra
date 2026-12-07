@@ -66,6 +66,8 @@ public sealed class PersonRuleTests(ITestOutputHelper output)
     [InlineData("quiero comprar pan, ¿tienes monedas?")] // a verb in a clause the player ended with a question mark is not judged
     [InlineData("¿tienes monedas? quiero comprar pan")]
     [InlineData("quiero comprar pan, pero ¿tienes monedas?")]
+    [InlineData("¿tienes dos monedas? quiero comprar pan")] // question clause survives number-word normalization
+    [InlineData("¿vas al río? quiero comprar pan")] // question clause survives al/del contraction expansion
     public void AVerbInAClauseTheLineEndsWithAQuestionMarkIsNotJudged(string said)
     {
         var session = Free();

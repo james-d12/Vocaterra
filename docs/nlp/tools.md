@@ -17,7 +17,7 @@ An inventory of everything external that the language core builds on, runs, down
 | [5](#5-models) | The 5 models in `models/manifest.json` |
 | [6](#6-data-sources) | Wiktionary and its extraction tool, the word frequency list and its corpus, CEFR lists, hand-authored content |
 | [7](#7-developer-tooling) | git, shell tools, GitHub Actions, scripts |
-| [8](#8-planned-or-referenced-but-not-used) | espeak-ng, Qwen3, CsCheck and other future items |
+| [8](#8-planned-or-referenced-but-not-used) | espeak-ng, Qwen3 and other future items |
 | [9](#9-license-summary) | Counts by license and the GPL components |
 | [10](#10-findings-to-follow-up) | Things noticed while inventorying |
 
@@ -255,7 +255,7 @@ neither serializes byte for byte as before.
 | **UDPipe** | statistical tagger (D1) to widen linguistic coverage | model licenses to be checked | not used | HLD step 7 |
 | **paraphrase-multilingual-MiniLM** | alternative embedding model | not stated | alternative only | HLD Technology choices |
 | **NAudio**, `cpal`, `malgo`, engine capture API | microphone capture | not stated | not used: v1 has no OS capture adapter, only `ICaptureSource` and `WavFileCaptureSource` | HLD step 1; plan M2 |
-| **CsCheck 4.9.1** | generators for the combinatorial fuzz suite `tests/Vocaterra.Nlp.Fuzzing.Tests` (milestone M16a) | MIT (per the fuzzing plan) | planned; not yet in `Directory.Packages.props` and must pass the license scan | [`docs/nlp/fuzzing-plan.md`](fuzzing-plan.md) |
+| **CsCheck 4.9.1** | generators for the combinatorial fuzz suite `tests/Vocaterra.Nlp.Fuzzing.Tests` (milestone M16a) | MIT | pinned in `Directory.Packages.props` and referenced by `Vocaterra.Nlp.Fuzzing.Tests` | [`docs/nlp/fuzzing-plan.md`](fuzzing-plan.md) |
 | **CodeGuard.RuleFuzzing.Tests** | design reference for the fuzz suite, not a dependency | not stated | reference only | https://github.com/james-d12/CodeGuard/tree/main/tests/CodeGuard.RuleFuzzing.Tests |
 | **OpenPronounce**, GOP paper (arXiv 2309.07739) | references for pronunciation scoring | not stated | reference only | https://github.com/Halleck45/OpenPronounce , https://arxiv.org/pdf/2309.07739 |
 | **Kokoro-82M with in-house G2P phones** | replace the bundled espeak-ng phonemizer with `Vocaterra.Nlp.Phonology` phones | Apache-2.0 | planned; blocked by the open ADR | `KokoroSynthesizer.cs` `TODO(ADR)` |

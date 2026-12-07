@@ -301,8 +301,8 @@ code comments and here, with the reason:
 
 ## Pushing even deeper for a one-off soak
 
-Each oracle reads its iteration count from the environment variable above when it is set to a positive integer. The `fuzz-soak` job of the CI
-workflow runs exactly this, weekly and on demand:
+Each oracle reads its iteration count from the environment variable above when it is set to a positive integer. There is no scheduled
+`fuzz-soak` CI job yet; run a deeper soak on demand with:
 
 ```bash
 VOCATERRA_FUZZ_ITERATIONS=50000 VOCATERRA_FUZZ_ITERATIONS_GRAMMAR=50000 VOCATERRA_FUZZ_ITERATIONS_SIGNAL=10000 \

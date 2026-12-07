@@ -50,7 +50,7 @@ internal sealed partial class SpanishAgreementChecker
             {
                 if (verb.Person is "1" or "2" && !HasPreverbalSubject(v))
                 {
-                    Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v));
+                    Add(ErrorTags.ConjPerson, v, v, expected, TextOf(v), "C.liking-verb");
                 }
 
                 continue;
@@ -71,7 +71,8 @@ internal sealed partial class SpanishAgreementChecker
                 pronoun,
                 v,
                 string.Join(' ', between.Append(dative).Append(expected)),
-                string.Join(' ', Enumerable.Range(pronoun, v - pronoun + 1).Select(TextOf)));
+                string.Join(' ', Enumerable.Range(pronoun, v - pronoun + 1).Select(TextOf)),
+                "C.liking-verb");
         }
     }
 

@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
@@ -8,7 +7,6 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
-using Vocaterra.Nlp.Core.Verdicts;
 using PhraseNegation = Vocaterra.Game.Core.Language.Lessons.AnswerReadings.PhraseNegation;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
@@ -1225,8 +1223,7 @@ public sealed partial class LessonRunner
         }
 
         var all = FiniteVerbs(words);
-        var questions = QuestionSpans(turn.Line, words);
-        var asserted = all.Where(w => !questions.Contains(w.Span)).ToList();
+        var asserted = all.Where(static w => !w.InQuestion).ToList();
         var verbs = (asserted.Count > 0 ? asserted : all).Select(PersonOf).ToList();
         if (verbs.Count == 0)
         {
@@ -1294,8 +1291,7 @@ public sealed partial class LessonRunner
                 if (_reader.Analyze(text, prompt).Words is { } resolved)
                 {
                     var words = GuideWord.From(resolved);
-                    var questions = QuestionSpans(text, words);
-                    persons.UnionWith(FiniteVerbs(words).Where(w => !questions.Contains(w.Span)).Select(PersonOf));
+                    persons.UnionWith(FiniteVerbs(words).Where(static w => !w.InQuestion).Select(PersonOf));
                 }
             }
         }
@@ -1305,57 +1301,6 @@ public sealed partial class LessonRunner
     }
 
     private readonly Dictionary<(string Phrase, string Prompt), HashSet<string>> _phrasePersons = new();
-
-    // The spans of the words in a clause the line ends with «?» (Z07c). The core keeps the question marks to itself (NormalizedText.Questions is not in the pipeline's result), so the game
-    // finds each normalized word in the raw line, in order, and looks at the mark that closes its clause. A word it cannot find (a number word) is not in a question.
-    private static HashSet<TextSpan> QuestionSpans(string line, IReadOnlyList<GuideWord> words)
-    {
-        var spans = new HashSet<TextSpan>();
-        if (!line.Contains('?', StringComparison.Ordinal) && !line.Contains('\uFF1F', StringComparison.Ordinal))
-        {
-            return spans;
-        }
-
-        var folded = Fold(line);
-        var cursor = 0;
-        foreach (var word in words)
-        {
-            var text = Fold(word.Text);
-            var at = IndexOfWord(folded, text, cursor);
-            if (at < 0)
-            {
-                continue;
-            }
-
-            cursor = at + text.Length;
-            var mark = folded.AsSpan(cursor).IndexOfAny(ClauseMarks);
-            if (mark >= 0 && folded[cursor + mark] is '?' or '\uFF1F')
-            {
-                spans.Add(word.Span);
-            }
-        }
-
-        return spans;
-    }
-
-    private static readonly char[] ClauseMarks = [',', '.', ';', ':', '!', '?', '\uFF1F', '\u00BF', '\u00A1'];
-
-    private static int IndexOfWord(string line, string word, int from)
-    {
-        for (var at = line.IndexOf(word, from, StringComparison.Ordinal); at >= 0; at = line.IndexOf(word, at + 1, StringComparison.Ordinal))
-        {
-            if ((at == 0 || !char.IsLetterOrDigit(line[at - 1])) && (at + word.Length == line.Length || !char.IsLetterOrDigit(line[at + word.Length])))
-            {
-                return at;
-            }
-        }
-
-        return -1;
-    }
-
-    // Lower case with the accents taken off, so «tú» and «tu», «compré» and «compre» compare equal.
-    private static string Fold(string text) =>
-        new([.. text.Normalize(NormalizationForm.FormD).Where(static c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).Select(char.ToLowerInvariant)]);
 
     // The lemma of the answer's finite verb when it is not the expected one and the core found no error to flag, else null (AnswerReadings, shared with the checks' grader).
     private string? WrongLemma(GuideTurn turn, string wanted) => AnswerReadings.WrongLemma(turn.Errors, turn.Words, wanted, _session.Data.Words.NearFuture.Mark);

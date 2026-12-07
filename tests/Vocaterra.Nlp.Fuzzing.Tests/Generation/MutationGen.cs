@@ -959,11 +959,20 @@ public static class MutationGen
             // Only the generated verbs are flagged: a noun that is also a verb form (ayudas, lanza) is read as the noun, because the analyzer resolves the part of
             // speech of each word. The sentence must still hold a generated finite verb, and no literal word of the grammar may be a finite verb form (falta, after a
             // subject pronoun, is the verb), because the oracle names only the generated verbs.
-            var finite = Indexes(static t => t is { Role: TokenRole.Verb, Infinitive: false }).Where(IsFiniteAt).ToList();
+            var allFinite = Indexes(static t => t is { Role: TokenRole.Verb, Infinitive: false }).Where(IsFiniteAt).ToList();
             var literalVerbForms = Indexes(static t => t.Role == TokenRole.Literal)
                 .Where(i => _words.Lexicon.Lookup(_tokens[i].Norm).Any(static r => r.Pos == LexiconSchema.Verb && r.Person is not null && r.Tense is not null))
                 .ToList();
-            if (finite.Count == 0 || literalVerbForms.Count > 0)
+            if (allFinite.Count == 0 || literalVerbForms.Count > 0)
+            {
+                return null;
+            }
+
+            // Clause-scoped CheckTense stops propagating an initial past marker across a clause-splitting subordinator (pero, porque, aunque,
+            // mientras, sino, cuando, si) once a finite verb has appeared on both sides, or across y/e when the following clause carries a
+            // present/future marker. Only finite verbs governed by the prepended "ayer" are expected to be tagged conj.tense.
+            var finite = FiniteGovernedByInitialPastMarker(allFinite);
+            if (finite.Count == 0)
             {
                 return null;
             }
@@ -1032,6 +1041,49 @@ public static class MutationGen
             var fixedTokens = list.Select((t, j) => j > 0 && forms.TryGetValue(j - 1, out var form) ? form : t.Norm);
             corrected.AddRange(fixedTokens);
             return new MutatedSentence(sentence, mutated, MutationKind.ConjTense, errors, string.Join(' ', corrected), KeepsGrammar: false);
+        }
+
+        private List<int> FiniteGovernedByInitialPastMarker(List<int> allFinite)
+        {
+            var end = _tokens.Count;
+            for (var k = 1; k < _tokens.Count; k++)
+            {
+                var word = _tokens[k].Norm;
+                var isSubordinator = word is "pero" or "porque" or "aunque" or "mientras" or "sino" or "cuando" or "si";
+                var isAnd = word is "y" or "e";
+                if (!isSubordinator && !isAnd)
+                {
+                    continue;
+                }
+
+                var hasBefore = allFinite.Any(i => i < k);
+                var hasAfter = allFinite.Any(i => i >= k);
+                if (!hasBefore || !hasAfter)
+                {
+                    continue;
+                }
+
+                if (isSubordinator || HasPresentOrFutureWord(k, _tokens.Count))
+                {
+                    end = k;
+                    break;
+                }
+            }
+
+            return allFinite.Where(i => i < end).ToList();
+        }
+
+        private bool HasPresentOrFutureWord(int start, int end)
+        {
+            for (var i = start; i < end; i++)
+            {
+                if (_tokens[i].Norm is "ahora" or "hoy" or "actualmente" or "mañana" or "próximo" or "próxima")
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public MutatedSentence? VocabUnknown()

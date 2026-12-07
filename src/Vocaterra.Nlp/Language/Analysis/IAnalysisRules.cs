@@ -176,9 +176,17 @@ public interface IAnalysisRules
     /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
     /// <param name="errors">The list the checker adds its errors to.</param>
     IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors);
+
+    /// <summary>Creates the agreement checker with clause breaks and optional final-pass rule tracing.</summary>
+    /// <param name="resolved">The tokens with the readings narrowed by the resolver.</param>
+    /// <param name="errors">The list the checker adds its errors to.</param>
+    /// <param name="breaks">The indexes of tokens that follow a clause mark (<see cref="NormalizedText.Breaks"/>); empty when none was captured.</param>
+    /// <param name="trace">Optional trace collector for the winning pass only, or null during search/production.</param>
+    IAgreementChecker CreateAgreementChecker(IReadOnlyList<AnalyzedToken> resolved, List<ErrorTag> errors, IReadOnlyList<int> breaks, AnalysisTrace? trace = null) =>
+        CreateAgreementChecker(resolved, errors);
 }
 
-/// <summary>The grammar checks of a language over one resolved sentence; created by <see cref="IAnalysisRules.CreateAgreementChecker"/>.</summary>
+/// <summary>The grammar checks of a language over one resolved sentence; created by <see cref="IAnalysisRules.CreateAgreementChecker(IReadOnlyList{AnalyzedToken}, List{ErrorTag})"/>.</summary>
 public interface IAgreementChecker
 {
     /// <summary>Runs every check once and adds the errors it finds to the list given at creation.</summary>

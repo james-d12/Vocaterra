@@ -24,7 +24,7 @@ namespace Vocaterra.Nlp.Content.Tests;
 public class GameBundleContractTests
 {
     private static readonly ContentBundle Bundle = TestSupport.Bundle;
-    private static readonly NormalizationOptions KeepArticles = new(ConvertIndefiniteArticles: false);
+    private static readonly NormalizationOptions KeepArticles = NormalizationOptions.Analysis;
 
     /// <summary>Every example of every intent: the intent, the text and the prompt the example names (empty when it names none).</summary>
     public static TheoryData<string, string, string> IntentExamples()

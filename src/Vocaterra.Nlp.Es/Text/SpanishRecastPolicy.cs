@@ -1,5 +1,3 @@
-using Vocaterra.Nlp.Es.Analysis;
-
 namespace Vocaterra.Nlp.Es.Text;
 
 /// <summary>
@@ -20,7 +18,10 @@ internal sealed class SpanishRecastPolicy : IRecastPolicy
         ArgumentNullException.ThrowIfNull(text);
         ArgumentNullException.ThrowIfNull(analysis);
         ArgumentNullException.ThrowIfNull(lexicon);
-        var analysed = AccentRestoration.SpellingsFor(lexicon, analysis, new SpanishAnalysisRules(new Morphology.MorphologyGenerator(lexicon)));
+        var analysed = AccentRestoration.SpellingsFor(
+            lexicon,
+            analysis,
+            analysis.Words is { Count: > 0 } ? null : AnalysisRules.For(SpanishLanguagePack.Instance));
         var result = new Dictionary<int, string>();
         foreach (var token in text.Tokens)
         {

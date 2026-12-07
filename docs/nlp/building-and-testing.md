@@ -41,8 +41,9 @@ Tests that need a real model are skipped, not failed, unless `VOCATERRA_MODELS_D
 The suite has two tiers ([scripts/README.md](../../scripts/README.md), `test.sh`). `scripts/test.sh fast` builds and runs every test that is
 not marked slow, in under a minute: run it after every step. It leaves out the tests marked `[Trait(TestSpeed.Trait, TestSpeed.Slow)]`:
 the fuzz suite (an assembly trait), the model-gated tests, the content tool's full-bundle classes (`CliTests`, `ProgramTests`, `LintTests`,
-`LintCommandTests`), `SpanishIdentityTests` and a few long single tests. `scripts/test.sh full` runs the whole suite, as the merge gate and
-CI do: run it before you report a milestone, and `scripts/test.sh project Vocaterra.Nlp.Tests` when you change an area whose tests are
+`LintCommandTests`), `SpanishIdentityTests` and a few long single tests. `scripts/test.sh full` runs the non-fuzz, non-timing suite (use
+`scripts/test.sh timing` for the timing tests and `scripts/test.sh ci` for everything including fuzz and timing, as CI does): run `full`
+before you report a milestone, and `scripts/test.sh project Vocaterra.Nlp.Tests` when you change an area whose tests are
 marked slow. Both go through `scripts/limited.sh`. A new test that takes more than a few seconds on its own, needs a model or starts a
 process is marked slow (the constant is in `tests/Shared/TestSpeed.cs`); a test that only reads the bundle uses
 `GameBundleLocator.Bundle`, the one load of the test process, instead of loading its own.
@@ -50,7 +51,7 @@ process is marked slow (the constant is in `tests/Shared/TestSpeed.cs`); a test 
 ### Fuzz tests
 
 `tests/Vocaterra.Nlp.Fuzzing.Tests` generates inputs from the lexicon, the intent grammars and `content/game-v1`, and checks sixteen oracles against the
-real stages. It needs no model, and it runs at full depth as part of the normal test run:
+real stages. It needs no model; `scripts/test.sh full` and the merge gate exclude it, while `scripts/test.sh ci`, CI's `build-and-test` job, and a direct run execute it at full depth:
 
 ```bash
 dotnet test tests/Vocaterra.Nlp.Fuzzing.Tests

@@ -1,6 +1,7 @@
 using Vocaterra.Nlp.Asr;
 using Vocaterra.Nlp.Audio;
 using Vocaterra.Nlp.Core.Audio;
+using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Stages;
 using MatchType = Vocaterra.Nlp.Core.Stages.MatchType;
 
@@ -15,6 +16,8 @@ namespace Vocaterra.Nlp.Pipeline;
 /// </summary>
 internal static class ForcedReading
 {
+    private const double CoverageEpsilon = 1e-9;
+
     /// <summary>Whether the first reading, which is taken, should be checked against a free decode of the clip.</summary>
     public static bool LooksForced(PcmClip clip, UtteranceAnalysis first, PipelineOptions options)
     {
@@ -23,7 +26,9 @@ internal static class ForcedReading
             return true;
         }
 
-        return options.OpenPassMinCoverage > 0.0 && Coverage(clip, first.Asr) is { } coverage && coverage < options.OpenPassMinCoverage;
+        return options.OpenPassMinCoverage > 0.0
+            && Coverage(clip, first.Asr) is { } coverage
+            && new Margin(options.OpenPassMinCoverage, CoverageEpsilon).Evaluate(coverage) == MarginDecision.Reject;
     }
 
     /// <summary>
