@@ -13,7 +13,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonPointPlaceTests
 {
     private const string Walk = """
-        { "schemaVersion": 1, "lessons": [ { "id": "walk", "npc": "villager", "level": "a1", "title": "A walk", "english": "Walk to the shop.", "autoStart": true, "steps": [
+        { "schemaVersion": 1, "lessons": [ { "id": "walk", "npc": "mayor", "level": "a1", "title": "A walk", "english": "Walk to the shop.", "autoStart": true, "steps": [
           { "id": "go", "type": "do", "pointPlace": "stall", "trigger": { "event": "beacon_reached", "detail": "stall" }, "english": "Walk to the shop.", "hud": "Walk to the shop" },
           { "id": "end", "type": "explain", "english": "You are there." } ] } ] }
         """;
@@ -22,13 +22,13 @@ public sealed class LessonPointPlaceTests
     public void ADoStepPointsAtAPlaceAndIsDoneWhenThePlayerArrives()
     {
         var session = TestGame.NewSession(lessons: TestGame.Lessons(Walk));
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager"); // the lesson starts by itself, and its first step points the beacon at the stall
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor"); // the lesson starts by itself, and its first step points the beacon at the stall
 
         var stall = session.Scene.Point("stall");
         Assert.Equal(new PointerMarker("tienda", stall, Point: "stall"), session.Pointer);
         var set = session.Events.OfType<WorldEvent>().Last(e => e.Name == WorldEvents.BeaconSet);
-        Assert.Equal("villager", set.Npc);
+        Assert.Equal("mayor", set.Npc);
         Assert.Equal("go", session.Lessons.Current!.Id);
         session.EndTalk();
 

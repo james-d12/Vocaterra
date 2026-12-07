@@ -17,7 +17,7 @@ public sealed class PhraseSheetLookupTests
     public void ARowWhoseEveryVariantIsInThePluralNamesTheItemAsked()
     {
         // V30: `quiero manzanas` names the item `manzana` (the catalogue's plural), not only a text that says the singular.
-        var row = new PhraseRow("quiero-manzanas", "says", "Quiero manzanas.", "I want apples.", "request_item", "baker-open", ["Quiero dos manzanas."], "Quiero manzanas.", []);
+        var row = new PhraseRow("quiero-manzanas", "says", "Quiero manzanas.", "I want apples.", "request_item", "baker.open", ["Quiero dos manzanas."], "Quiero manzanas.", []);
         var slots = new Dictionary<string, string> { ["item"] = "manzana" };
 
         Assert.Equal("quiero-manzanas", PhraseSheet.OfIntent([row], "request_item", slots, TestGame.Nouns));
@@ -65,12 +65,12 @@ public sealed class PhraseSheetLookupTests
         var sheet = Sheet;
 
         // Understood: the row of the intent that matched.
-        Assert.Equal("pedir-agua", sheet.Expected("stall-need", "request_item", true, "quiero agua")!.Id);
+        Assert.Equal("pedir-agua", sheet.Expected("shopkeeper.need", "request_item", true, "quiero agua")!.Id);
 
         // Not understood: the prompt's only learner phrase (help and "no sé" are not what the prompt waits for).
-        Assert.Equal("pedir-agua", sheet.Expected("stall-need", "unknown", false, "quiero agua mesa")!.Id);
-        Assert.Equal("pedir-agua", sheet.Expected("stall-need", "ask_help", true, "ayuda")!.Id);
-        Assert.Equal("pedir-agua", sheet.Expected("stall-need", "dont_know", true, "no sé")!.Id);
+        Assert.Equal("pedir-agua", sheet.Expected("shopkeeper.need", "unknown", false, "quiero agua mesa")!.Id);
+        Assert.Equal("pedir-agua", sheet.Expected("shopkeeper.need", "ask_help", true, "ayuda")!.Id);
+        Assert.Equal("pedir-agua", sheet.Expected("shopkeeper.need", "dont_know", true, "no sé")!.Id);
     }
 
     [Fact]
@@ -78,49 +78,49 @@ public sealed class PhraseSheetLookupTests
     {
         var sheet = Sheet;
 
-        Assert.Equal("si-por-favor", sheet.Expected("stall-offer", "confirm", true, "claro")!.Id);
-        Assert.Equal("no-gracias", sheet.Expected("stall-offer", "deny", true, "no gracias")!.Id);
-        Assert.Equal("no-gracias", sheet.Expected("stall-offer", "unknown", false, "no gracia")!.Id);
-        Assert.Equal("si-por-favor", sheet.Expected("stall-offer", "unknown", false, "si por favo")!.Id);
-        Assert.Equal("si-por-favor", sheet.Expected("stall-offer", "unknown", false, string.Empty)!.Id); // nothing heard: the first row
+        Assert.Equal("si-por-favor", sheet.Expected("shopkeeper.offer", "confirm", true, "claro")!.Id);
+        Assert.Equal("no-gracias", sheet.Expected("shopkeeper.offer", "deny", true, "no gracias")!.Id);
+        Assert.Equal("no-gracias", sheet.Expected("shopkeeper.offer", "unknown", false, "no gracia")!.Id);
+        Assert.Equal("si-por-favor", sheet.Expected("shopkeeper.offer", "unknown", false, "si por favo")!.Id);
+        Assert.Equal("si-por-favor", sheet.Expected("shopkeeper.offer", "unknown", false, string.Empty)!.Id); // nothing heard: the first row
 
         // The guide's offer at the camp is answered with the same two phrases.
-        Assert.Equal("no-gracias", sheet.Expected("guide-offer", "deny", true, "no")!.Id);
-        Assert.Equal(["si-por-favor", "no-gracias"], sheet.PhrasesAt("guide-offer").Select(static r => r.Id));
+        Assert.Equal("no-gracias", sheet.Expected("guide.offer", "deny", true, "no")!.Id);
+        Assert.Equal(["si-por-favor", "no-gracias"], sheet.PhrasesAt("guide.offer").Select(static r => r.Id));
     }
 
     [Fact]
     public void APromptAnNpcWaitsOnWithNoRowsIsAnsweredLikeAnotherNpcPromptThatAcceptsTheSame()
     {
-        // V01: the guide's offer took the stall's offer rows by name in the code. Now any prompt an NPC file names (guide-offer: the yes-no answer set, confirm, deny,
-        // help, "no sé") that no row names takes the rows of another NPC's prompt that accepts exactly the same answers (stall-offer). The guide's open prompt
-        // and her review share an answer set with the villager's but not its intents, so they stay without rows; a lesson's prompt is not an NPC's.
-        Assert.Empty(Sheet.PhrasesAt("guide-open"));
-        Assert.Empty(Sheet.PhrasesAt("guide-review"));
-        Assert.Empty(Sheet.PhrasesAt("lesson-name"));
+        // V01: the guide's offer took the stall's offer rows by name in the code. Now any prompt an NPC file names (guide.offer: the yes-no answer set, confirm, deny,
+        // help, "no sé") that no row names takes the rows of another NPC's prompt that accepts exactly the same answers (shopkeeper.offer). The guide's open prompt
+        // and her review share an answer set with the mayor's but not its intents, so they stay without rows; a lesson's prompt is not an NPC's.
+        Assert.Empty(Sheet.PhrasesAt("guide.open"));
+        Assert.Empty(Sheet.PhrasesAt("guide.review"));
+        Assert.Empty(Sheet.PhrasesAt("guide.lesson_name"));
 
-        // The rule comes from the data: NPCs that waited on lesson-name and lesson-unstuck (one answer set, the same intents) would share lesson-unstuck's rows.
+        // The rule comes from the data: NPCs that waited on guide.lesson_name and first-words.unstuck (one answer set, the same intents) would share first-words.unstuck's rows.
         var npcs = TestGame.Data.Npcs;
         var roster = NpcRoster.Of(
         [
-            npcs.Find("guide")! with { Prompts = new Dictionary<string, string>(StringComparer.Ordinal) { ["idle"] = "lesson-name" }, ReviewPrompt = null },
-            npcs.Find("villager")! with { Prompts = new Dictionary<string, string>(StringComparer.Ordinal) { ["idle"] = "lesson-unstuck" } },
+            npcs.Find("guide")! with { Prompts = new Dictionary<string, string>(StringComparer.Ordinal) { ["idle"] = "guide.lesson_name" }, ReviewPrompt = null },
+            npcs.Find("mayor")! with { Prompts = new Dictionary<string, string>(StringComparer.Ordinal) { ["idle"] = "first-words.unstuck" } },
         ]);
         var sheet = PhraseSheet.Load(TestGame.Bundle, TestGame.Locale, roster, TestGame.Nouns);
-        Assert.Equal(["otra-vez", "mas-despacio"], sheet.PhrasesAt("lesson-name").Select(static r => r.Id));
-        Assert.Empty(sheet.PhrasesAt("guide-offer")); // no NPC waits on it here
+        Assert.Equal(["otra-vez", "mas-despacio"], sheet.PhrasesAt("guide.lesson_name").Select(static r => r.Id));
+        Assert.Empty(sheet.PhrasesAt("guide.offer")); // no NPC waits on it here
     }
 
     [Fact]
-    public void TheVillagersOpenPromptTakesTheRowOfTheIntentThatMatchedAndElseTheClosestRow()
+    public void TheMayorsOpenPromptTakesTheRowOfTheIntentThatMatchedAndElseTheClosestRow()
     {
         var sheet = Sheet;
 
-        Assert.Equal("donde-esta-el-rio", sheet.Expected("villager-open", "ask_directions", true, "dónde está el río")!.Id);
-        Assert.Equal("hola", sheet.Expected("villager-open", "greet", true, "buenos días")!.Id);
-        Assert.Equal("hola", sheet.Expected("villager-open", "unknown", false, "gola")!.Id);
-        Assert.Equal("adios", sheet.Expected("villager-open", "unknown", false, "adiós")!.Id);
-        Assert.Equal("donde-esta-el-rio", sheet.Expected("villager-open", "unknown", false, "donde esta rio")!.Id);
+        Assert.Equal("donde-esta-el-rio", sheet.Expected("mayor.open", "ask_directions", true, "dónde está el río")!.Id);
+        Assert.Equal("hola", sheet.Expected("mayor.open", "greet", true, "buenos días")!.Id);
+        Assert.Equal("hola", sheet.Expected("mayor.open", "unknown", false, "gola")!.Id);
+        Assert.Equal("adios", sheet.Expected("mayor.open", "unknown", false, "adiós")!.Id);
+        Assert.Equal("donde-esta-el-rio", sheet.Expected("mayor.open", "unknown", false, "donde esta rio")!.Id);
     }
 
     [Fact]
@@ -128,9 +128,9 @@ public sealed class PhraseSheetLookupTests
     {
         var sheet = Sheet;
 
-        Assert.Equal("donde-esta-el-rio", sheet.Expected("guide-open", "ask_directions", true, "dónde está el río")!.Id);
-        Assert.Null(sheet.Expected("guide-open", "ask_craft", true, "cómo hago una antorcha"));
-        Assert.Null(sheet.Expected("guide-open", "unknown", false, "mesa"));
+        Assert.Equal("donde-esta-el-rio", sheet.Expected("guide.open", "ask_directions", true, "dónde está el río")!.Id);
+        Assert.Null(sheet.Expected("guide.open", "ask_craft", true, "cómo hago una antorcha"));
+        Assert.Null(sheet.Expected("guide.open", "unknown", false, "mesa"));
     }
 
     [Fact]

@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
 /// The spine verb a step expects (Z06b, G3: <c>lemma</c> and <c>lemmaRetry</c>) and the other triggers that complete a <c>do</c> step (<c>alsoOn</c>). The lessons are built
-/// here, not in <c>content/game-v1</c>; the lines are read at <c>lesson-plan</c>, where «quiero», «puedo» and «voy a» followed by an infinitive all read <c>state_action</c>.
+/// here, not in <c>content/game-v1</c>; the lines are read at <c>ayer-y-manana.plan</c>, where «quiero», «puedo» and «voy a» followed by an infinitive all read <c>state_action</c>.
 /// </summary>
 public sealed class LemmaAndAlsoOnStepTests
 {
@@ -17,7 +17,7 @@ public sealed class LemmaAndAlsoOnStepTests
 
     private static string Lesson(string? lemma) => $$"""
         { "schemaVersion": 1, "lessons": [ { "id": "spine", "npc": "guide", "level": "a1", "title": "Spine", "english": "Spine.", "autoStart": false, "steps": [
-          { "id": "say", "type": "repeat", "phrase": "voy-a-comer-pan", "prompt": "lesson-plan", "attempts": 3, "english": "Say it.", "retry": "{{Retry}}"{{(lemma is null ? string.Empty : $", \"lemma\": \"{lemma}\"")}} },
+          { "id": "say", "type": "repeat", "phrase": "voy-a-comer-pan", "prompt": "ayer-y-manana.plan", "attempts": 3, "english": "Say it.", "retry": "{{Retry}}"{{(lemma is null ? string.Empty : $", \"lemma\": \"{lemma}\"")}} },
           { "id": "end", "type": "explain", "english": "Done." } ] } ] }
         """;
 
@@ -99,8 +99,8 @@ public sealed class LemmaAndAlsoOnStepTests
     // ---- alsoOn
 
     private static string Walk(bool alsoOn) => $$"""
-        { "schemaVersion": 1, "lessons": [ { "id": "walk", "npc": "villager", "level": "a1", "title": "A walk", "english": "Walk.", "autoStart": true, "steps": [
-          { "id": "go", "type": "do", "trigger": { "event": "beacon_reached", "detail": "stall" }{{(alsoOn ? ", \"alsoOn\": [ { \"event\": \"talk_closed\", \"npc\": \"villager\" } ]" : string.Empty)}}, "english": "Walk.", "hud": "Walk" },
+        { "schemaVersion": 1, "lessons": [ { "id": "walk", "npc": "mayor", "level": "a1", "title": "A walk", "english": "Walk.", "autoStart": true, "steps": [
+          { "id": "go", "type": "do", "trigger": { "event": "beacon_reached", "detail": "stall" }{{(alsoOn ? ", \"alsoOn\": [ { \"event\": \"talk_closed\", \"npc\": \"mayor\" } ]" : string.Empty)}}, "english": "Walk.", "hud": "Walk" },
           { "id": "end", "type": "explain", "english": "Done." } ] } ] }
         """;
 
@@ -108,8 +108,8 @@ public sealed class LemmaAndAlsoOnStepTests
     public void ADoStepIsAlsoDoneByAnAlsoOnTrigger()
     {
         var session = TestGame.NewSession(lessons: TestGame.Lessons(Walk(alsoOn: true)));
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         Assert.Equal("go", session.Lessons.Current!.Id);
 
         session.EndTalk();
@@ -121,8 +121,8 @@ public sealed class LemmaAndAlsoOnStepTests
     public void WithoutAlsoOnOnlyTheTriggerCompletesTheStep()
     {
         var session = TestGame.NewSession(lessons: TestGame.Lessons(Walk(alsoOn: false)));
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
 
         session.EndTalk();
 
@@ -135,7 +135,7 @@ public sealed class LemmaAndAlsoOnStepTests
         var event_ = Walk(alsoOn: true).Replace("\"talk_closed\"", "\"no_such_event\"", StringComparison.Ordinal);
         Assert.Throws<InvalidDataException>(() => TestGame.Lessons(event_));
 
-        var npc = Walk(alsoOn: true).Replace("\"npc\": \"villager\" }", "\"npc\": \"nobody\" }", StringComparison.Ordinal);
+        var npc = Walk(alsoOn: true).Replace("\"npc\": \"mayor\" }", "\"npc\": \"nobody\" }", StringComparison.Ordinal);
         Assert.Throws<InvalidDataException>(() => TestGame.Lessons(npc));
     }
 

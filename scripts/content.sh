@@ -24,6 +24,8 @@
 #
 # `migrate agents [--check]` (CL07) writes the agent files in the shorthand with the modules of behaviours/; --check writes nothing and fails if a file would change.
 #   Rehash afterwards (scripts/rehash-bundle.sh).
+# `migrate names [--check]` (CL09, D-game-41) names every dialogue pool, line, gloss, recording, prompt and host event `<owner>.<name>`, merges the identical small talk into
+#   the shared `small_talk.*` and renames the recordings with their bytes unchanged; the rules and the few exceptions are `content/notes/game/names.json`. Re-runnable.
 #
 # Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [tool options]
 #        scripts/content.sh refresh
@@ -52,6 +54,7 @@ usage() {
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
   echo "       scripts/content.sh migrate agents [--check]" >&2
   echo "       scripts/content.sh migrate defaults [--check]" >&2
+  echo "       scripts/content.sh migrate names [--check]" >&2
   exit 2
 }
 [ "$#" -ge 1 ] || usage
@@ -59,7 +62,7 @@ usage() {
 if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
 fi
-# `migrate <kind>` (CL07, CL08): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
+# `migrate <kind>` (CL07, CL08, CL09): the authoring CLI's migration verbs (`--content <folder>` names another bundle).
 if [ "$1" = "migrate" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "$@"
 fi
@@ -139,7 +142,7 @@ EOF
 step "validate"
 tool validate "$GAME" "${LAYOUT[@]}"
 step "lint (the gate's arguments: at A2, the bundle's ceiling, with --fail-on-level, so a lemma above A2 anywhere fails)"
-tool lint "$GAME" --strict --level a2 --fail-on-level --host-pools 'guide.*' "${LAYOUT[@]}"
+tool lint "$GAME" --strict --level a2 --fail-on-level --host-pools "$("$ROOT/scripts/lib/host-pools.sh")" "${LAYOUT[@]}"
 # cefr-check only prints (the core's tool exits 0 whatever it lists), so at the ceiling a lemma it lists fails the step here.
 step "cefr-check a2 (the ceiling: a lemma it lists fails)"
 ceiling="$(tool cefr-check "$GAME" --level a2 "${LAYOUT[@]}")"

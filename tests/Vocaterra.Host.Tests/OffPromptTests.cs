@@ -21,9 +21,9 @@ public sealed class OffPromptTests
         [.. report.Split('\n').Select(static l => l.TrimEnd('\r')).Where(l => l.StartsWith(prefix, StringComparison.Ordinal)).Select(l => l[prefix.Length..])];
 
     [Theory]
-    [InlineData("me gusta el río", "smith-open", "state_like", "Te entiendo. Yo hago hachas.")]
-    [InlineData("tengo dos manzanas", "fisher-open", "state_have", "Te entiendo. ¿Buscas un lugar?")]
-    [InlineData("el río es grande", "baker-open", "describe", "Te entiendo. ¿Quieres pan?")]
+    [InlineData("me gusta el río", "smith.open", "state_like", "Te entiendo. Yo hago hachas.")]
+    [InlineData("tengo dos manzanas", "fisher.open", "state_have", "Te entiendo. ¿Buscas un lugar?")]
+    [InlineData("el río es grande", "baker.open", "describe", "Te entiendo. ¿Quieres pan?")]
     public void ALineThePromptDoesNotTakeGetsTheNpcsOffPromptLineAndNothingElse(string line, string prompt, string intent, string reply)
     {
         var report = Report(line, prompt);
@@ -34,11 +34,11 @@ public sealed class OffPromptTests
     }
 
     [Theory]
-    [InlineData("Tienes veinte panes.", "baker-open", "Sí, es verdad.")]
-    [InlineData("Usted tiene muchas manzanas.", "baker-open", "Sí, es verdad.")]
-    [InlineData("Eres el herrero.", "villager-open", "Sí, es verdad.")]
-    [InlineData("Tengo veinte panes.", "baker-open", "¡Qué bien!")]
-    [InlineData("Ella tiene veinte panes.", "baker-open", "¡Qué bien!")]
+    [InlineData("Tienes veinte panes.", "baker.open", "Sí, es verdad.")]
+    [InlineData("Usted tiene muchas manzanas.", "baker.open", "Sí, es verdad.")]
+    [InlineData("Eres el herrero.", "mayor.open", "Sí, es verdad.")]
+    [InlineData("Tengo veinte panes.", "baker.open", "¡Qué bien!")]
+    [InlineData("Ella tiene veinte panes.", "baker.open", "¡Qué bien!")]
     public void AStatementAboutTheListenerGetsSiEsVerdadInTheHostAsInTheGame(string line, string prompt, string reply)
     {
         Assert.Equal([reply], Lines(Report(line, prompt), "  agent: "));
@@ -48,7 +48,7 @@ public sealed class OffPromptTests
     [Fact]
     public void ALineNoIntentOfTheCatalogTakesKeepsTheRepairAndPrintsNoOffPromptLine()
     {
-        var report = Report("la tienda cierra mañana", "farmer-open");
+        var report = Report("la tienda cierra mañana", "farmer.open");
 
         Assert.Empty(Lines(report, "  off-prompt: "));
         Assert.NotEmpty(Lines(report, "  repair: "));
@@ -60,7 +60,7 @@ public sealed class OffPromptTests
         // V30: the game keeps the learner model as it was before the line (V27); the host kept the model the core had marked down.
         var session = new ConversationSession(GameContent.Bundle);
 
-        _ = session.Evaluate("me gusta el río", "smith-open", Now);
+        _ = session.Evaluate("me gusta el río", "smith.open", Now);
 
         Assert.NotNull(session.LastExchange!.OffPromptIntent);
         Assert.Equal(Vocaterra.Nlp.Decision.Learning.LearnerModel.New(), session.Context.Learner);

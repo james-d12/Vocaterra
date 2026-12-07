@@ -1,0 +1,2513 @@
+{
+  "pools": {
+    "baker_refuse": {
+      "variants": [
+        { "text": "Vale. Si quieres pan, aquí estoy." },
+        { "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "farmer_refuse": {
+      "variants": [
+        { "text": "Vale. Si quieres manzanas, aquí estoy." },
+        { "text": "Bueno, está bien." }
+      ]
+    },
+    "fisher_refuse": {
+      "variants": [
+        { "text": "Vale. Aquí estoy." },
+        { "text": "Está bien." }
+      ]
+    },
+    "guide_refuse": {
+      "variants": [
+        { "text": "Vale. ¿Qué necesitas?" },
+        { "text": "Está bien. Aquí estoy." }
+      ]
+    },
+    "innkeeper_refuse": {
+      "variants": [
+        { "text": "Vale. Si quieres una habitación, aquí estoy." },
+        { "text": "Está bien." }
+      ]
+    },
+    "shop_refuse": {
+      "variants": [
+        { "text": "Vale. Si quieres algo, aquí estoy." },
+        { "text": "Bueno. ¿Qué necesitas?" }
+      ]
+    },
+    "smith_refuse": {
+      "variants": [
+        { "text": "Vale. Si quieres algo, aquí estoy." },
+        { "text": "Está bien." }
+      ]
+    },
+    "villager_refuse": {
+      "variants": [
+        { "text": "Vale. ¿Qué necesitas?" },
+        { "text": "Está bien." }
+      ]
+    },
+    "farewell_reply": {
+      "variants": [
+        { "text": "¡Adiós, amigo! Hasta luego." },
+        { "text": "Hasta luego. ¡Buen día!" },
+        { "text": "¡Nos vemos, amigo!" }
+      ]
+    },
+    "feedback.explicit_correction": {
+      "variants": [
+        { "text": "Se dice «{expected}», no «{actual}»." },
+        { "text": "Se dice así: «{expected}»." }
+      ]
+    },
+    "feedback.hint": {
+      "variants": [
+        { "text": "Casi. Piensa otra vez." },
+        { "text": "¿Seguro? Dilo otra vez." }
+      ]
+    },
+    "feedback.hint.gender.agree": {
+      "variants": [
+        { "text": "Piensa otra vez: ¿el o la?" },
+        { "text": "¿{actual}? Piensa: ¿el o la?" }
+      ]
+    },
+    "feedback.model_pronunciation": {
+      "variants": [
+        { "text": "Escucha: {expected}. Ahora tú." },
+        { "text": "Escucha y dilo: {expected}." }
+      ]
+    },
+    "feedback.recast": {
+      "variants": [
+        { "text": "Sí, «{recast}». ¡Muy bien!" },
+        { "text": "Claro, «{recast}». Muy bien." },
+        { "text": "¡Eso es! «{recast:cap}»." }
+      ]
+    },
+    "feedback.recast.conj.person": {
+      "variants": [
+        { "text": "Sí: «{verb:conj(1,sg,pres):cap} {qty:words(item)} {item:plural-if(qty)}». ¡Muy bien!" },
+        {
+          "text": "Mira, ¿{verb:conj(2,sg,pres)} {qty:words(item)} {item:plural-if(qty)}? Se dice «{verb:conj(1,sg,pres)} {qty:words(item)} {item:plural-if(qty)}»."
+        }
+      ]
+    },
+    "feedback.slow_repeat": {
+      "variants": [
+        { "text": "Di «ayuda» y te ayudo." },
+        { "text": "Si necesitas ayuda, di «ayuda»." }
+      ]
+    },
+    "guide_greet": {
+      "variants": [
+        { "text": "¡Hola! Soy la guía." },
+        { "text": "¡Hola! ¿Qué tal?" },
+        { "text": "Hola. ¿Quieres agua?" }
+      ]
+    },
+    "guide_greet_again": {
+      "variants": [
+        { "text": "Hola otra vez. ¿Qué tal?" },
+        { "text": "¡Hola! ¿Qué necesitas?" }
+      ]
+    },
+    "guide_thank": {
+      "variants": [
+        { "text": "¡Con gusto, amigo!" },
+        { "text": "¡De nada!" },
+        { "text": "¡De nada, amigo!" }
+      ]
+    },
+    "guide_point": {
+      "variants": [
+        { "text": "A ver, miro." },
+        { "text": "Un minuto, miro." },
+        { "text": "¡Claro! Miro." }
+      ]
+    },
+    "guide_look": {
+      "variants": [
+        { "text": "Miro bien." },
+        { "text": "A ver qué es." },
+        { "text": "¡Mira, mira!" }
+      ]
+    },
+    "guide_help": {
+      "variants": [
+        { "text": "¡Claro, te ayudo!" },
+        { "text": "Sí, te ayudo." },
+        { "text": "Con gusto, te ayudo." }
+      ]
+    },
+    "guide.point.found": {
+      "variants": [
+        { "text": "{place:article(def):cap} está {direction}, a {count:words(m)} {unit:plural-if(count)}." },
+        { "text": "Mira: {place:article(def)} está {direction}, a {count:words(m)} {unit:plural-if(count)}." },
+        { "text": "{place:article(def):cap} está allí, {direction}, a {count:words(m)} {unit:plural-if(count)}." }
+      ]
+    },
+    "guide.point.here": {
+      "variants": [
+        { "text": "{place:article(def):cap} está aquí." },
+        { "text": "¡Mira! {place:article(def):cap} está aquí." }
+      ]
+    },
+    "guide.point.none": {
+      "variants": [
+        { "text": "No veo {place:article(indef)} cerca." },
+        { "text": "Aquí no hay {place:article(indef)}." },
+        { "text": "No hay {place:article(indef)} cerca." }
+      ]
+    },
+    "guide.identify.found": {
+      "variants": [
+        { "text": "Es {target:article(indef)}." },
+        { "text": "Mira, es {target:article(indef)}." },
+        { "text": "Aquí hay {target:article(indef)}." }
+      ]
+    },
+    "guide_name": {
+      "variants": [
+        { "text": "A ver si es eso." },
+        { "text": "Mira bien." },
+        { "text": "Vamos a ver." }
+      ]
+    },
+    "guide.name.correct": {
+      "variants": [
+        { "text": "¡Eso es! Es {target:article(indef)}." },
+        { "text": "¡Muy bien! Es {target:article(indef)}." }
+      ]
+    },
+    "guide.name.wrong": {
+      "variants": [
+        { "text": "No, es {target:article(indef)}." },
+        { "text": "Casi. Mira: es {target:article(indef)}." }
+      ]
+    },
+    "guide.review.ask": {
+      "variants": [
+        { "text": "Mira. ¿Qué es esto?" },
+        { "text": "A ver, ¿qué es esto?" },
+        { "text": "¿Qué es esto? Mira bien." }
+      ]
+    },
+    "guide.review.phrase.pedir_agua": {
+      "variants": [
+        { "text": "¿Qué necesitas?" }
+      ]
+    },
+    "guide.review.phrase.donde_esta_el_rio": {
+      "variants": [
+        { "text": "¿Qué buscas?" }
+      ]
+    },
+    "guide.review.phrase.si_por_favor": {
+      "variants": [
+        { "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.review.phrase.no_gracias": {
+      "variants": [
+        { "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.review.phrase.muy_bien": {
+      "variants": [
+        { "text": "¿Qué tal?" }
+      ]
+    },
+    "guide_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Qué quieres aprender?" }
+      ]
+    },
+    "guide.uncertain": {
+      "variants": [
+        { "text": "No te entendí bien. ¿Lo dices otra vez?" },
+        { "text": "No te entendí bien. ¿Me lo dices otra vez?" }
+      ]
+    },
+    "guide.name.none": {
+      "variants": [
+        { "text": "Mira una cosa y dime qué es." },
+        { "text": "No sé qué es. Mira algo." }
+      ]
+    },
+    "guide.identify.none": {
+      "variants": [
+        { "text": "No sé qué es." },
+        { "text": "Busca una cosa y pregunta otra vez." }
+      ]
+    },
+    "guide.help.ask": {
+      "variants": [
+        { "text": "Pregunta: ¿dónde está el árbol?" },
+        { "text": "Pregunta por una cosa. ¿Dónde está la piedra?" }
+      ]
+    },
+    "guide.help.walk": {
+      "variants": [
+        { "text": "Camina hasta la flecha." },
+        { "text": "Ve hasta la flecha." }
+      ]
+    },
+    "guide_craft": {
+      "variants": [
+        { "text": "¡Claro! Mira." },
+        { "text": "A ver, te digo." },
+        { "text": "Sí, te ayudo." }
+      ]
+    },
+    "guide_find": {
+      "variants": [
+        { "text": "A ver, busco." },
+        { "text": "¡Claro! Busco." },
+        { "text": "Un minuto, busco." }
+      ]
+    },
+    "guide.craft.part.mass": {
+      "variants": [
+        { "text": "{count:words(m)} {unit:plural-if(count)} de {noun}" }
+      ]
+    },
+    "guide.craft.part.count": {
+      "variants": [
+        { "text": "{count:words(noun)} {noun:plural-if(count)}" }
+      ]
+    },
+    "guide.craft.recipe": {
+      "variants": [
+        { "text": "Para {thing:article(indef)} necesitas {need}." }
+      ]
+    },
+    "guide.craft.station.use": {
+      "variants": [
+        { "text": "Usa {station:article(def)}." }
+      ]
+    },
+    "guide.craft.station.none": {
+      "variants": [
+        { "text": "No necesitas nada más." }
+      ]
+    },
+    "guide.craft.lack.one": {
+      "variants": [
+        { "text": "Te falta {lack}." }
+      ]
+    },
+    "guide.craft.lack.many": {
+      "variants": [
+        { "text": "Te faltan {lack}." }
+      ]
+    },
+    "guide.craft.ready": {
+      "variants": [
+        { "text": "¡Ya lo tienes todo!" }
+      ]
+    },
+    "guide.craft.none": {
+      "variants": [
+        { "text": "Eso no se puede hacer." }
+      ]
+    },
+    "guide.find.source": {
+      "variants": [
+        { "text": "{material:article(def):cap} sale de {source:article(def):plural-if(many)}." }
+      ]
+    },
+    "guide.find.have.one": {
+      "variants": [
+        { "text": "Tienes {thing:article(indef)}." }
+      ]
+    },
+    "guide.find.have.many": {
+      "variants": [
+        { "text": "Tienes {count:words(thing)} {thing:plural-if(count)}." }
+      ]
+    },
+    "guide.find.have.mass": {
+      "variants": [
+        { "text": "Tienes {count:words(m)} {unit:plural-if(count)} de {thing}." }
+      ]
+    },
+    "answer_accepted": {
+      "variants": [
+        { "text": "¡Muy bien!" },
+        { "text": "¡Bien!" },
+        { "text": "¡Eso es!" }
+      ]
+    },
+    "not_understood": {
+      "variants": [
+        { "text": "No te entendí. ¿Me lo dices otra vez?" },
+        { "text": "Perdón, ¿qué dices?" }
+      ]
+    },
+    "shop_name": {
+      "variants": [
+        { "text": "Me llamo Pablo." }
+      ]
+    },
+    "shop_need": {
+      "variants": [
+        { "text": "¿Qué necesitas?" }
+      ]
+    },
+    "shop_give": {
+      "variants": [
+        { "text": "Toma la botella. El agua está en el río." },
+        { "text": "Aquí tienes la botella. El agua está en el río." }
+      ]
+    },
+    "shop_offer": {
+      "variants": [
+        { "text": "¿Quieres pan?" }
+      ]
+    },
+    "shop_give_bread": {
+      "variants": [
+        { "text": "Aquí tienes el pan." },
+        { "text": "Toma el pan." }
+      ]
+    },
+    "shop_deny": {
+      "variants": [
+        { "text": "Está bien." },
+        { "text": "Bueno." }
+      ]
+    },
+    "shop_help_ask": {
+      "variants": [
+        { "text": "Puedes decir: «Quiero agua, por favor»." }
+      ]
+    },
+    "shop_help_offer": {
+      "variants": [
+        { "text": "Puedes decir: «Sí, por favor» o «No, gracias»." }
+      ]
+    },
+    "shop_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "shop_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Quieres comprar algo?" }
+      ]
+    },
+    "shop_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "shop_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "shop_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "shop_done": {
+      "variants": [
+        { "text": "¡Hasta luego!" },
+        { "text": "¡Nos vemos!" }
+      ]
+    },
+    "villager_hello": {
+      "variants": [
+        { "text": "Hola." }
+      ]
+    },
+    "villager_greet": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué buscas?" }
+      ]
+    },
+    "villager_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está allí, mira." }
+      ]
+    },
+    "villager_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "villager_give": {
+      "variants": [
+        { "text": "Aquí tienes." },
+        { "text": "Toma." }
+      ]
+    },
+    "villager_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "villager_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Qué buscas?" }
+      ]
+    },
+    "villager_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "villager_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "villager_gift_used": {
+      "variants": [
+        { "text": "Hoy no tengo más pan." }
+      ]
+    },
+    "guide_gift_used": {
+      "variants": [
+        { "text": "Hoy ya no tengo agua." }
+      ]
+    },
+    "shop_gift_used": {
+      "variants": [
+        { "text": "Hoy no tengo más pan." }
+      ]
+    },
+    "villager_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "villager_help": {
+      "variants": [
+        { "text": "Puedes preguntar: «¿Dónde está el río?»." }
+      ]
+    },
+    "guide_offer": {
+      "variants": [
+        { "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide_offer_yes": {
+      "variants": [
+        { "text": "¡Claro! Aquí tienes." },
+        { "text": "Toma." }
+      ]
+    },
+    "guide_offer_no": {
+      "variants": [
+        { "text": "Está bien." },
+        { "text": "Bueno." }
+      ]
+    },
+    "guide_offer_help": {
+      "variants": [
+        { "text": "Puedes decir: «Sí, por favor» o «No, gracias»." }
+      ]
+    },
+    "guide_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." },
+        { "text": "¡Claro! Te lo digo otra vez." }
+      ]
+    },
+    "guide_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." },
+        { "text": "¡Claro! Te lo digo más despacio." }
+      ]
+    },
+    "guide.lesson.hello": {
+      "variants": [
+        { "text": "¡Hola!" }
+      ]
+    },
+    "guide.lesson.name": {
+      "variants": [
+        { "text": "Me llamo Luna." }
+      ]
+    },
+    "guide.lesson.your_name": {
+      "variants": [
+        { "text": "¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.nice": {
+      "variants": [
+        { "text": "¡Mucho gusto!" }
+      ]
+    },
+    "guide.lesson.fine": {
+      "variants": [
+        { "text": "Muy bien, gracias." }
+      ]
+    },
+    "guide.lesson.bye": {
+      "variants": [
+        { "text": "¡Hasta luego!" }
+      ]
+    },
+    "guide.lesson.es_madera": {
+      "variants": [
+        { "text": "Es madera." }
+      ]
+    },
+    "guide.lesson.es_agua": {
+      "variants": [
+        { "text": "Es agua." }
+      ]
+    },
+    "guide.lesson.es_fruta": {
+      "variants": [
+        { "text": "Es una fruta." }
+      ]
+    },
+    "guide.lesson.want_wood": {
+      "variants": [
+        { "text": "¿Quieres madera?" }
+      ]
+    },
+    "guide.lesson.tengo_madera": {
+      "variants": [
+        { "text": "Tengo madera." }
+      ]
+    },
+    "guide.lesson.que_tienes": {
+      "variants": [
+        { "text": "¿Qué tienes?" }
+      ]
+    },
+    "guide.lesson.tienes_madera": {
+      "variants": [
+        { "text": "¿Tienes madera?" }
+      ]
+    },
+    "guide.lesson.tienes_agua": {
+      "variants": [
+        { "text": "¿Tienes agua?" }
+      ]
+    },
+    "guide.lesson.necesitas_madera": {
+      "variants": [
+        { "text": "¿Necesitas madera?" }
+      ]
+    },
+    "guide.lesson.village": {
+      "variants": [
+        { "text": "Hay agua en el pueblo." }
+      ]
+    },
+    "guide.lesson.hay_agua": {
+      "variants": [
+        { "text": "No, no tengo agua. Hay agua en el pueblo." }
+      ]
+    },
+    "guide.lesson.is_wood": {
+      "variants": [
+        { "text": "¿Es madera?" }
+      ]
+    },
+    "guide.lesson.is_water": {
+      "variants": [
+        { "text": "¿Es agua?" }
+      ]
+    },
+    "guide.lesson.look": {
+      "variants": [
+        { "text": "Mira." }
+      ]
+    },
+    "guide.lesson.it_is": {
+      "variants": [
+        { "text": "Esto es madera." },
+        { "text": "Esto es una fruta." },
+        { "text": "Esto es agua." },
+        { "text": "Esto es una botella." },
+        { "text": "Esto es una mesa." },
+        { "text": "Esto es una antorcha." },
+        { "text": "Esto es una piedra." }
+      ]
+    },
+    "guide.lesson.offer": {
+      "variants": [
+        { "text": "¿Quieres fruta?" }
+      ]
+    },
+    "guide.lesson.take": {
+      "variants": [
+        { "text": "Toma una fruta." }
+      ]
+    },
+    "guide.lesson.have": {
+      "variants": [
+        { "text": "¡Muy bien! Tienes una fruta." }
+      ]
+    },
+    "guide.lesson.welcome": {
+      "variants": [
+        { "text": "De nada." }
+      ]
+    },
+    "guide.lesson.fast": {
+      "variants": [
+        { "text": "Mira. La madera es para la antorcha." }
+      ]
+    },
+    "guide.lesson.task": {
+      "variants": [
+        { "text": "Necesitas madera, frutas y agua." }
+      ]
+    },
+    "guide.camp.inn": {
+      "variants": [
+        { "text": "¡Muy bien! Ahora ve a la posada." }
+      ]
+    },
+    "guide.lesson.want": {
+      "variants": [
+        { "text": "¿Qué quieres?" }
+      ]
+    },
+    "guide.lesson.have_fruit": {
+      "variants": [
+        { "text": "¿Tienes una fruta?" }
+      ]
+    },
+    "guide.lesson.need": {
+      "variants": [
+        { "text": "¿Qué necesitas?" }
+      ]
+    },
+    "guide.lesson.villager.luna": {
+      "variants": [
+        { "text": "¿Qué quiere Luna?" }
+      ]
+    },
+    "guide.lesson.villager.eat_we": {
+      "variants": [
+        { "text": "¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?" }
+      ]
+    },
+    "guide.lesson.villager.home": {
+      "variants": [
+        { "text": "Bien. Yo tengo fruta en casa. ¿Qué tenemos?" }
+      ]
+    },
+    "guide.lesson.villager.coins": {
+      "variants": [
+        { "text": "Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?" }
+      ]
+    },
+    "guide.lesson.villager.must": {
+      "variants": [
+        { "text": "Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer?" }
+      ]
+    },
+    "guide.lesson.villager.shop": {
+      "variants": [
+        { "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
+      ]
+    },
+    "guide.lesson.shop.how": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.shop.name": {
+      "variants": [
+        { "text": "Me llamo Pablo. ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.shop.nice": {
+      "variants": [
+        { "text": "Mucho gusto." }
+      ]
+    },
+    "guide.lesson.shop.have": {
+      "variants": [
+        { "text": "Tengo agua y pan." }
+      ]
+    },
+    "guide.lesson.shop.water": {
+      "variants": [
+        { "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.lesson.shop.buy": {
+      "variants": [
+        { "text": "¿Quieres comprar pan?" }
+      ]
+    },
+    "guide.lesson.shop.gift": {
+      "variants": [
+        { "text": "No hay problema. Hoy el pan es para ti." }
+      ]
+    },
+    "guide.lesson.shop.got": {
+      "variants": [
+        { "text": "Ahora tienes pan." }
+      ]
+    },
+    "guide.lesson.shop.more": {
+      "variants": [
+        { "text": "¿Algo más?" }
+      ]
+    },
+    "guide.lesson.shop.need": {
+      "variants": [
+        { "text": "¿Qué necesita usted?" }
+      ]
+    },
+    "guide.lesson.villager.your_name": {
+      "variants": [
+        { "text": "¡Hola! ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.villager.goes": {
+      "variants": [
+        { "text": "Hoy vas a la tienda." }
+      ]
+    },
+    "guide.lesson.villager.plan": {
+      "variants": [
+        { "text": "¿Qué vas a comer mañana?" }
+      ]
+    },
+    "guide.lesson.villager.plan_we": {
+      "variants": [
+        { "text": "¿Qué vamos a comer?" }
+      ]
+    },
+    "guide.lesson.villager.eat": {
+      "variants": [
+        { "text": "Ellos van a comer pan." }
+      ]
+    },
+    "guide.lesson.shop.ayer": {
+      "variants": [
+        { "text": "Ayer comí pan." }
+      ]
+    },
+    "guide.lesson.shop.ate": {
+      "variants": [
+        { "text": "¿Qué comiste ayer?" }
+      ]
+    },
+    "guide.lesson.shop.went": {
+      "variants": [
+        { "text": "¿Fuiste al río ayer?" }
+      ]
+    },
+    "guide.lesson.shop.had": {
+      "variants": [
+        { "text": "¿Bebiste agua ayer?" }
+      ]
+    },
+    "guide.lesson.shop.you": {
+      "variants": [
+        { "text": "Ayer fuiste al río." }
+      ]
+    },
+    "guide.lesson.shop.tomorrow": {
+      "variants": [
+        { "text": "¿Qué vas a hacer mañana?" }
+      ]
+    },
+    "fisher_hello": {
+      "variants": [
+        { "text": "¡Hola!" }
+      ]
+    },
+    "fisher_greet": {
+      "variants": [
+        { "text": "¿Qué buscas?" }
+      ]
+    },
+    "fisher_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "fisher_far": {
+      "variants": [
+        { "text": "¿Lejos? ¿Qué buscas?" }
+      ]
+    },
+    "fisher_near": {
+      "variants": [
+        { "text": "No, está cerca." }
+      ]
+    },
+    "fisher_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "fisher_help": {
+      "variants": [
+        { "text": "Puedes preguntar: «¿Dónde está la panadería?»." }
+      ]
+    },
+    "fisher_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "fisher_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Buscas un lugar?" }
+      ]
+    },
+    "fisher_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "fisher_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "fisher_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "fisher_delivered": {
+      "variants": [
+        { "text": "¡Gracias! Toma dos monedas." }
+      ]
+    },
+    "fisher_offer_order": {
+      "variants": [
+        { "text": "Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas." }
+      ]
+    },
+    "fisher_order_yes": {
+      "variants": [
+        { "text": "¡Gracias! Hay fruta en el campamento de Luna." }
+      ]
+    },
+    "fisher_ok": {
+      "variants": [
+        { "text": "Está bien." }
+      ]
+    },
+    "guide.lesson.fisher.meet": {
+      "variants": [
+        { "text": "¡Hola! Me llamo Mar. ¿Y tú?" }
+      ]
+    },
+    "guide.lesson.fisher.seek": {
+      "variants": [
+        { "text": "Mucho gusto. ¿Qué buscas?" }
+      ]
+    },
+    "guide.lesson.fisher.buy": {
+      "variants": [
+        { "text": "¿Quieres comprar algo?" }
+      ]
+    },
+    "guide.lesson.fisher.order": {
+      "variants": [
+        { "text": "Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas." }
+      ]
+    },
+    "guide.lesson.fisher.bread": {
+      "variants": [
+        { "text": "Y hay pan en la panadería." }
+      ]
+    },
+    "guide.lesson.fisher.left": {
+      "variants": [
+        { "text": "En el pueblo, mira la torre. La panadería está a la izquierda." }
+      ]
+    },
+    "guide.lesson.fisher.right": {
+      "variants": [
+        { "text": "Y la herrería está a la derecha." }
+      ]
+    },
+    "guide.lesson.fisher.near": {
+      "variants": [
+        { "text": "No, está cerca. La montaña está lejos." }
+      ]
+    },
+    "guide.lesson.fisher.hay": {
+      "variants": [
+        { "text": "En el pueblo hay una tienda, una panadería y tres casas." }
+      ]
+    },
+    "guide.lesson.fisher.going": {
+      "variants": [
+        { "text": "Y con las monedas, ¿adónde vas?" }
+      ]
+    },
+    "guide.lesson.fisher.plan": {
+      "variants": [
+        { "text": "¿Qué vas a hacer allí?" }
+      ]
+    },
+    "guide.lesson.fisher.went": {
+      "variants": [
+        { "text": "¿Fuiste a la panadería?" }
+      ]
+    },
+    "guide.lesson.villager.sign": {
+      "variants": [
+        { "text": "El letrero dice: tienda, río, montaña." }
+      ]
+    },
+    "baker_hello": {
+      "variants": [
+        { "text": "¡Hola!" }
+      ]
+    },
+    "baker_greet": {
+      "variants": [
+        { "text": "¿Qué quieres?" }
+      ]
+    },
+    "baker_price": {
+      "variants": [
+        { "text": "El pan cuesta dos monedas." }
+      ]
+    },
+    "baker_hay": {
+      "variants": [
+        { "text": "Aquí hay pan. ¿Cuántos panes quieres?" }
+      ]
+    },
+    "baker_sell": {
+      "variants": [
+        { "text": "Aquí tienes el pan. ¡Gracias!" },
+        { "text": "Toma tu pan. ¡Gracias!" }
+      ]
+    },
+    "baker_cant_pay": {
+      "variants": [
+        { "text": "Necesitas más monedas." }
+      ]
+    },
+    "baker_wait": {
+      "variants": [
+        { "text": "Primero, la lección. Luego, las monedas." }
+      ]
+    },
+    "shop_wont_sell": {
+      "variants": [
+        { "text": "No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares." }
+      ]
+    },
+    "villager_wont_sell": {
+      "variants": [
+        { "text": "Solo tengo pan." }
+      ]
+    },
+    "baker_help": {
+      "variants": [
+        { "text": "Puedes decir: «Quiero dos panes, por favor»." }
+      ]
+    },
+    "baker_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "baker_offer_bake": {
+      "variants": [
+        { "text": "¿Quieres hacer pan?" }
+      ]
+    },
+    "baker_teach_go": {
+      "variants": [
+        { "text": "¡Vamos!" }
+      ]
+    },
+    "baker_listen": {
+      "variants": [
+        { "text": "Escucha." }
+      ]
+    },
+    "baker_helping": {
+      "variants": [
+        { "text": "Te ayudo." }
+      ]
+    },
+    "baker_give_missing": {
+      "variants": [
+        { "text": "Toma. Aquí tienes." }
+      ]
+    },
+    "baker_has_all": {
+      "variants": [
+        { "text": "Ya tienes todo." }
+      ]
+    },
+    "baker_gift_used": {
+      "variants": [
+        { "text": "Hoy no tengo más." }
+      ]
+    },
+    "baker_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Quieres pan?" }
+      ]
+    },
+    "baker_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "baker_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "baker_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "baker_delivered": {
+      "variants": [
+        { "text": "¡Gracias! Toma cuatro monedas." }
+      ]
+    },
+    "baker_offer_order": {
+      "variants": [
+        { "text": "¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas." }
+      ]
+    },
+    "baker_order_yes": {
+      "variants": [
+        { "text": "¡Gracias! Hay árboles cerca del pueblo." }
+      ]
+    },
+    "baker_ok": {
+      "variants": [
+        { "text": "Está bien." }
+      ]
+    },
+    "guide.lesson.baker.plan": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué vas a hacer hoy?" }
+      ]
+    },
+    "guide.lesson.baker.how": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.baker.count": {
+      "variants": [
+        { "text": "Uno, dos, tres, cuatro, cinco. Tengo cinco panes." }
+      ]
+    },
+    "guide.lesson.baker.total": {
+      "variants": [
+        { "text": "Dos panes, cuatro monedas. ¿Tienes cuatro monedas?" }
+      ]
+    },
+    "guide.lesson.baker.help": {
+      "variants": [
+        { "text": "Necesito madera para el horno. ¿Puedes buscar madera?" }
+      ]
+    },
+    "guide.lesson.baker.order": {
+      "variants": [
+        { "text": "Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?" }
+      ]
+    },
+    "guide.lesson.baker.go": {
+      "variants": [
+        { "text": "¡Gracias! ¿Qué vas a hacer ahora?" }
+      ]
+    },
+    "guide.lesson.baker.got": {
+      "variants": [
+        { "text": "¡Muy bien! Ahora tienes dos panes." }
+      ]
+    },
+    "guide.lesson.baker.next": {
+      "variants": [
+        { "text": "Mañana hay más pan. ¿Qué vas a hacer?" }
+      ]
+    },
+    "guide.lesson.baker.how_many": {
+      "variants": [
+        { "text": "¿Cuántos panes quieres?" }
+      ]
+    },
+    "shop_price": {
+      "variants": [
+        { "text": "El pan cuesta dos monedas." }
+      ]
+    },
+    "shop_hay": {
+      "variants": [
+        { "text": "Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares." }
+      ]
+    },
+    "guide.lesson.shop.bread": {
+      "variants": [
+        { "text": "Sí, hay pan. Cuesta dos monedas." }
+      ]
+    },
+    "guide.lesson.shop.look": {
+      "variants": [
+        { "text": "¿Qué buscas?" }
+      ]
+    },
+    "smith_hello": {
+      "variants": [
+        { "text": "¡Hola!" }
+      ]
+    },
+    "smith_greet": {
+      "variants": [
+        { "text": "¡Hola! Esta es mi herrería." }
+      ]
+    },
+    "smith_name": {
+      "variants": [
+        { "text": "Me llamo Domingo." }
+      ]
+    },
+    "smith_job": {
+      "variants": [
+        { "text": "Soy el herrero. Trabajo con fuego y madera." }
+      ]
+    },
+    "smith_offer": {
+      "variants": [
+        { "text": "¿Quieres un hacha? Necesito dos bloques de madera y dos monedas." }
+      ]
+    },
+    "smith_help": {
+      "variants": [
+        { "text": "Puedes preguntar: «¿Cómo te llamas?»." }
+      ]
+    },
+    "smith_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "smith_understood": {
+      "variants": [
+        { "text": "Te entiendo. Yo hago hachas." }
+      ]
+    },
+    "smith_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "smith_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "smith_ok": {
+      "variants": [
+        { "text": "Está bien." }
+      ]
+    },
+    "smith_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "smith_delivered": {
+      "variants": [
+        { "text": "¡Gracias! Toma el hacha." }
+      ]
+    },
+    "smith_order_yes": {
+      "variants": [
+        { "text": "¡Muy bien! Te hago un hacha." }
+      ]
+    },
+    "farmer_hello": {
+      "variants": [
+        { "text": "¡Hola!" }
+      ]
+    },
+    "farmer_greet": {
+      "variants": [
+        { "text": "¡Hola! Este es mi campo." }
+      ]
+    },
+    "farmer_name": {
+      "variants": [
+        { "text": "Me llamo León." }
+      ]
+    },
+    "farmer_job": {
+      "variants": [
+        { "text": "Soy el granjero. Trabajo en el campo." }
+      ]
+    },
+    "farmer_help": {
+      "variants": [
+        { "text": "Puedes preguntar: «¿Qué haces?»." }
+      ]
+    },
+    "farmer_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "farmer_understood": {
+      "variants": [
+        { "text": "Te entiendo. ¿Quieres manzanas?" }
+      ]
+    },
+    "farmer_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "farmer_true": {
+      "variants": [
+        { "text": "Sí, es verdad." }
+      ]
+    },
+    "farmer_bye": {
+      "variants": [
+        { "text": "¡Adiós! Hasta luego." },
+        { "text": "Hasta luego." }
+      ]
+    },
+    "guide.lesson.villager.smith": {
+      "variants": [
+        { "text": "Mira, allí está Domingo, en la herrería." }
+      ]
+    },
+    "guide.lesson.villager.who": {
+      "variants": [
+        { "text": "¿Quién es Domingo?" }
+      ]
+    },
+    "guide.lesson.villager.wants": {
+      "variants": [
+        { "text": "Domingo hace hachas. Necesita madera." }
+      ]
+    },
+    "guide.lesson.villager.what": {
+      "variants": [
+        { "text": "¿Qué quiere Domingo?" }
+      ]
+    },
+    "guide.lesson.villager.today": {
+      "variants": [
+        { "text": "¿Y qué vas a hacer hoy?" }
+      ]
+    },
+    "guide.lesson.smith.want": {
+      "variants": [
+        { "text": "¿Qué quieres?" }
+      ]
+    },
+    "guide.lesson.smith.order": {
+      "variants": [
+        { "text": "¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?" }
+      ]
+    },
+    "guide.lesson.smith.plan": {
+      "variants": [
+        { "text": "¡Muy bien! ¿Qué vas a hacer ahora?" }
+      ]
+    },
+    "guide.lesson.villager.need": {
+      "variants": [
+        { "text": "¿Qué necesitas ahora?" }
+      ]
+    },
+    "farmer_sell": {
+      "variants": [
+        { "text": "Aquí tienes. ¡Gracias!" },
+        { "text": "Toma. ¡Gracias!" }
+      ]
+    },
+    "farmer_cant_pay": {
+      "variants": [
+        { "text": "Necesitas más monedas. Una manzana cuesta una moneda." }
+      ]
+    },
+    "farmer_price": {
+      "variants": [
+        { "text": "Una manzana cuesta una moneda." }
+      ]
+    },
+    "farmer_delivered": {
+      "variants": [
+        { "text": "¡Gracias! Toma tres manzanas." }
+      ]
+    },
+    "farmer_offer_order": {
+      "variants": [
+        { "text": "Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas." }
+      ]
+    },
+    "farmer_order_yes": {
+      "variants": [
+        { "text": "¡Gracias! El río está cerca." }
+      ]
+    },
+    "farmer_ok": {
+      "variants": [
+        { "text": "Está bien." }
+      ]
+    },
+    "guide.lesson.farmer.apples": {
+      "variants": [
+        { "text": "Mira mis manzanas. Son rojas y grandes." }
+      ]
+    },
+    "guide.lesson.farmer.apple": {
+      "variants": [
+        { "text": "¿Cómo es la manzana?" }
+      ]
+    },
+    "guide.lesson.farmer.like": {
+      "variants": [
+        { "text": "¿Te gusta la manzana?" }
+      ]
+    },
+    "guide.lesson.farmer.name_q": {
+      "variants": [
+        { "text": "¡Hola! ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.farmer.how": {
+      "variants": [
+        { "text": "¡Hola otra vez! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.farmer.much": {
+      "variants": [
+        { "text": "¿Te gusta mucho o un poco?" }
+      ]
+    },
+    "guide.lesson.farmer.need": {
+      "variants": [
+        { "text": "¿Qué necesitas?" }
+      ]
+    },
+    "guide.lesson.farmer.have": {
+      "variants": [
+        { "text": "¿Qué tienes?" }
+      ]
+    },
+    "guide.lesson.farmer.thirst": {
+      "variants": [
+        { "text": "¿Quieres agua?" }
+      ]
+    },
+    "guide.lesson.farmer.how_many": {
+      "variants": [
+        { "text": "¿Cuántas manzanas quieres?" }
+      ]
+    },
+    "guide.lesson.farmer.want": {
+      "variants": [
+        { "text": "¿Quieres una manzana?" }
+      ]
+    },
+    "guide.lesson.farmer.water": {
+      "variants": [
+        { "text": "Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?" }
+      ]
+    },
+    "guide.lesson.farmer.end": {
+      "variants": [
+        { "text": "¡Hablas muy bien español!" }
+      ]
+    },
+    "guide.lesson.villager.river": {
+      "variants": [
+        { "text": "¡Hola! ¿Fuiste al río ayer?" }
+      ]
+    },
+    "guide.lesson.villager.day": {
+      "variants": [
+        { "text": "Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río." }
+      ]
+    },
+    "guide.lesson.villager.luz": {
+      "variants": [
+        { "text": "¿Qué hizo Luz ayer?" }
+      ]
+    },
+    "guide.lesson.villager.mar": {
+      "variants": [
+        { "text": "¿Y qué hizo Mar?" }
+      ]
+    },
+    "guide.lesson.villager.ate": {
+      "variants": [
+        { "text": "Por la tarde, Luz y Mar comieron pan en la plaza." }
+      ]
+    },
+    "guide.lesson.villager.morning": {
+      "variants": [
+        { "text": "Por la mañana, Luz y yo fuimos a la tienda." }
+      ]
+    },
+    "guide.lesson.villager.where_went": {
+      "variants": [
+        { "text": "¿Y Mar y tú? ¿Adónde fueron ayer?" }
+      ]
+    },
+    "guide.lesson.villager.smith_waits": {
+      "variants": [
+        { "text": "Domingo te busca. Está en la herrería." }
+      ]
+    },
+    "guide.lesson.smith.ate": {
+      "variants": [
+        { "text": "¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?" }
+      ]
+    },
+    "guide.lesson.smith.must": {
+      "variants": [
+        { "text": "Mar fue al río y te busca. ¿Adónde tienes que ir?" }
+      ]
+    },
+    "guide.lesson.fisher.sold": {
+      "variants": [
+        { "text": "¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más." }
+      ]
+    },
+    "guide.lesson.fisher.bought": {
+      "variants": [
+        { "text": "¿Qué compró Luz ayer?" }
+      ]
+    },
+    "guide.lesson.fisher.tomorrow": {
+      "variants": [
+        { "text": "¿Y tú? ¿Qué vas a hacer mañana?" }
+      ]
+    },
+    "guide.lesson.baker.tomorrow": {
+      "variants": [
+        { "text": "¿Qué harás mañana?" }
+      ]
+    },
+    "guide.lesson.baker.fresh": {
+      "variants": [
+        { "text": "¡Qué bien! Mañana tendré pan fresco." }
+      ]
+    },
+    "guide.lesson.smith.wood": {
+      "variants": [
+        { "text": "¡Hola! Luz necesita madera para el horno. ¿Qué harás?" }
+      ]
+    },
+    "guide.lesson.smith.go": {
+      "variants": [
+        { "text": "¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora?" }
+      ]
+    },
+    "guide.lesson.fisher.day": {
+      "variants": [
+        { "text": "¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río." }
+      ]
+    },
+    "guide.lesson.fisher.luz_will": {
+      "variants": [
+        { "text": "¿Qué hará Luz mañana?" }
+      ]
+    },
+    "baker_buy": {
+      "variants": [
+        { "text": "¡Gracias! Aquí tienes tus monedas." }
+      ]
+    },
+    "baker_cant_sell": {
+      "variants": [
+        { "text": "No tienes madera." }
+      ]
+    },
+    "baker_wont_buy": {
+      "variants": [
+        { "text": "No, gracias. Solo compro madera." }
+      ]
+    },
+    "farmer_buy": {
+      "variants": [
+        { "text": "¡Gracias! Aquí tienes tus monedas." }
+      ]
+    },
+    "farmer_cant_sell": {
+      "variants": [
+        { "text": "No tienes fruta." }
+      ]
+    },
+    "farmer_wont_buy": {
+      "variants": [
+        { "text": "No compro eso. Compro fruta del bosque." }
+      ]
+    },
+    "farmer_total": {
+      "variants": [
+        { "text": "Quince manzanas, quince monedas." }
+      ]
+    },
+    "farmer_unit": {
+      "variants": [
+        { "text": "Una manzana, una moneda." }
+      ]
+    },
+    "farmer_pay": {
+      "variants": [
+        { "text": "Aquí se paga con monedas. Pero yo te compro fruta." }
+      ]
+    },
+    "smith_buy": {
+      "variants": [
+        { "text": "¡Gracias! Aquí tienes tus monedas." }
+      ]
+    },
+    "smith_cant_sell": {
+      "variants": [
+        { "text": "No tienes madera." }
+      ]
+    },
+    "smith_wont_buy": {
+      "variants": [
+        { "text": "No, gracias. Solo compro madera." }
+      ]
+    },
+    "guide.lesson.baker.mar": {
+      "variants": [
+        { "text": "¿Y qué hizo Mar ayer?" }
+      ]
+    },
+    "guide.lesson.baker.fifteen": {
+      "variants": [
+        { "text": "Once, doce, trece, catorce, quince." }
+      ]
+    },
+    "guide.lesson.baker.twenty": {
+      "variants": [
+        { "text": "Dieciséis, diecisiete, dieciocho, diecinueve, veinte." }
+      ]
+    },
+    "guide.lesson.guide.offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.villager.offer": {
+      "variants": [
+        { "text": "¿Una clase hoy? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.fisher.offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.baker.offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.shop.offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.lesson.farmer.offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
+    "guide.sleep.not_sleepy": {
+      "variants": [
+        { "text": "No tengo sueño." }
+      ]
+    },
+    "guide.lesson.baker.market": {
+      "variants": [
+        { "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?" }
+      ]
+    },
+    "guide.lesson.baker.sell": {
+      "variants": [
+        { "text": "Necesito madera para el horno. ¿Qué quieres hacer?" }
+      ]
+    },
+    "guide.lesson.baker.pay": {
+      "variants": [
+        { "text": "Te pago una moneda por cada bloque de madera." }
+      ]
+    },
+    "guide.lesson.farmer.market": {
+      "variants": [
+        { "text": "¡Hola! Hoy hay mercado. Tengo quince manzanas." }
+      ]
+    },
+    "guide.lesson.farmer.dear": {
+      "variants": [
+        { "text": "¿Es caro o es barato?" }
+      ]
+    },
+    "guide.lesson.farmer.cheaper": {
+      "variants": [
+        { "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?" }
+      ]
+    },
+    "guide.lesson.farmer.will_sell": {
+      "variants": [
+        { "text": "¿Y qué venderás mañana?" }
+      ]
+    },
+    "guide.lesson.shop.market": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué compraste en el mercado?" }
+      ]
+    },
+    "baker_wont_sell": {
+      "variants": [
+        { "text": "Solo vendo pan." }
+      ]
+    },
+    "farmer_wont_sell": {
+      "variants": [
+        { "text": "Solo vendo manzanas." }
+      ]
+    },
+    "baker_none_offered": {
+      "variants": [
+        { "text": "¿Cuántos bloques de madera me vendes?" }
+      ]
+    },
+    "smith_none_offered": {
+      "variants": [
+        { "text": "¿Cuántos bloques de madera me vendes?" }
+      ]
+    },
+    "farmer_none_offered": {
+      "variants": [
+        { "text": "¿Cuántas frutas me vendes?" }
+      ]
+    },
+    "baker_no_room": {
+      "variants": [
+        { "text": "Tu bolsa está llena." }
+      ]
+    },
+    "farmer_no_room": {
+      "variants": [
+        { "text": "Tu bolsa está llena." }
+      ]
+    },
+    "smith_sell": {
+      "variants": [
+        { "text": "Aquí tienes. ¡Gracias!" }
+      ]
+    },
+    "smith_cant_pay": {
+      "variants": [
+        { "text": "Necesitas más monedas." }
+      ]
+    },
+    "smith_none_asked": {
+      "variants": [
+        { "text": "Hay hierro, armadura, escudos, faroles y antorchas. ¿Cuánto quieres?" }
+      ]
+    },
+    "smith_no_room": {
+      "variants": [
+        { "text": "Tu bolsa está llena." }
+      ]
+    },
+    "smith_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "smith_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "smith_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "smith_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "smith_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "smith_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "smith_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "baker_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "baker_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "baker_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "baker_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "baker_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "baker_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "baker_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "farmer_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "farmer_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "farmer_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "farmer_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "farmer_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "farmer_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "farmer_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "fisher_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "fisher_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "fisher_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "fisher_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "fisher_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "fisher_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "fisher_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "villager_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "villager_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "villager_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "villager_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "villager_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "villager_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "villager_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "guide_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "guide_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "guide_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "guide_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "guide_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "guide_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "guide_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "shop_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "shop_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "shop_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "shop_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "shop_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "shop_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "shop_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "guide.lesson.baker.proc_harina": {
+      "variants": [
+        { "text": "Pon la harina en el bol." }
+      ]
+    },
+    "guide.lesson.baker.proc_agua": {
+      "variants": [
+        { "text": "Echa el agua en el bol." }
+      ]
+    },
+    "guide.lesson.baker.proc_mezcla": {
+      "variants": [
+        { "text": "Mezcla con la cuchara." }
+      ]
+    },
+    "guide.lesson.baker.proc_madera": {
+      "variants": [
+        { "text": "Pon la madera en el horno." }
+      ]
+    },
+    "guide.lesson.baker.proc_masa": {
+      "variants": [
+        { "text": "Pon la masa en el horno." }
+      ]
+    },
+    "guide.lesson.baker.proc_sacar": {
+      "variants": [
+        { "text": "Saca el pan del horno." }
+      ]
+    },
+    "guide.lesson.baker.proc_chunk_masa": {
+      "variants": [
+        { "text": "Haz la masa." }
+      ]
+    },
+    "guide.lesson.baker.proc_chunk_horno": {
+      "variants": [
+        { "text": "Haz el pan en el horno." }
+      ]
+    },
+    "guide.lesson.baker.proc_goal": {
+      "variants": [
+        { "text": "Haz pan." }
+      ]
+    },
+    "guide.lesson.baker.not_yet": {
+      "variants": [
+        { "text": "Todavía no." }
+      ]
+    },
+    "guide.lesson.baker.bake": {
+      "variants": [
+        { "text": "Hoy vamos a hacer pan. ¿Me ayudas?" }
+      ]
+    },
+    "guide.lesson.baker.bake_plan": {
+      "variants": [
+        { "text": "¿Qué vas a hacer hoy?" }
+      ]
+    },
+    "guide.lesson.baker.made": {
+      "variants": [
+        { "text": "¿Qué hiciste?" }
+      ]
+    },
+    "shop_sell": {
+      "variants": [
+        { "text": "Aquí tienes. ¡Gracias!" }
+      ]
+    },
+    "shop_buy": {
+      "variants": [
+        { "text": "¡Gracias! Aquí tienes." }
+      ]
+    },
+    "shop_wont_buy": {
+      "variants": [
+        { "text": "No, gracias. Solo compro pan." }
+      ]
+    },
+    "shop_cant_sell": {
+      "variants": [
+        { "text": "No tienes pan." }
+      ]
+    },
+    "shop_cant_pay": {
+      "variants": [
+        { "text": "Necesitas más monedas." }
+      ]
+    },
+    "shop_none_asked": {
+      "variants": [
+        { "text": "¿Cuánto quieres?" }
+      ]
+    },
+    "shop_none_offered": {
+      "variants": [
+        { "text": "¿Cuántos panes me vendes?" }
+      ]
+    },
+    "shop_no_room": {
+      "variants": [
+        { "text": "Tu bolsa está llena." }
+      ]
+    },
+    "baker_receive": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tienes para mí?" }
+      ]
+    },
+    "baker_receive_help": {
+      "variants": [
+        { "text": "Puedes decir: «Aquí tienes cinco bloques de madera»." }
+      ]
+    },
+    "fisher_receive": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tienes para mí?" }
+      ]
+    },
+    "fisher_receive_help": {
+      "variants": [
+        { "text": "Puedes decir: «Aquí tienes tres frutas»." }
+      ]
+    },
+    "smith_receive": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tienes para mí?" }
+      ]
+    },
+    "smith_receive_help": {
+      "variants": [
+        { "text": "Puedes decir: «Aquí tienes la madera y las monedas»." }
+      ]
+    },
+    "farmer_receive": {
+      "variants": [
+        { "text": "¡Hola! ¿Qué tienes para mí?" }
+      ]
+    },
+    "farmer_receive_help": {
+      "variants": [
+        { "text": "Puedes decir: «Aquí tienes el agua»." }
+      ]
+    },
+    "innkeeper_meet": {
+      "variants": [
+        { "text": "¡Hola! Soy Rosa. ¿Cómo te llamas?" }
+      ]
+    },
+    "innkeeper_meet_help": {
+      "variants": [
+        { "text": "Yo me llamo Rosa. ¿Y tú?" }
+      ]
+    },
+    "innkeeper_met": {
+      "variants": [
+        { "text": "¡Mucho gusto! ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_meet_go": {
+      "variants": [
+        { "text": "Bien. ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_offer": {
+      "variants": [
+        { "text": "¡Hola! ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_room": {
+      "variants": [
+        { "text": "¡Claro! La habitación es gratis. Tu cama está allí." },
+        { "text": "¡Muy bien! La habitación es gratis. Tu cama está allí." }
+      ]
+    },
+    "innkeeper_give": {
+      "variants": [
+        { "text": "Está bien. La habitación es gratis. Tu cama está allí." }
+      ]
+    },
+    "innkeeper_night": {
+      "variants": [
+        { "text": "Buenas noches. Tu cama está allí." },
+        { "text": "¡Buenas noches!" }
+      ]
+    },
+    "innkeeper_no": {
+      "variants": [
+        { "text": "Está bien. La habitación es gratis." },
+        { "text": "Bueno. La habitación es gratis." }
+      ]
+    },
+    "innkeeper_help": {
+      "variants": [
+        { "text": "Puedes decir: «Quiero una habitación, por favor»." }
+      ]
+    },
+    "innkeeper_help_given": {
+      "variants": [
+        { "text": "Puedes decir: «Buenas noches» o «Gracias»." }
+      ]
+    },
+    "innkeeper_free": {
+      "variants": [
+        { "text": "La habitación es gratis. ¿Quieres una habitación?" }
+      ]
+    },
+    "innkeeper_well": {
+      "variants": [
+        { "text": "Bien, gracias. ¿Y tú?" }
+      ]
+    },
+    "innkeeper_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "innkeeper_understood": {
+      "variants": [
+        { "text": "Te entiendo. La habitación es gratis." }
+      ]
+    },
+    "innkeeper_yes": {
+      "variants": [
+        { "text": "¡Sí!" }
+      ]
+    },
+    "innkeeper_weather": {
+      "variants": [
+        { "text": "Sí, hace {weather}." }
+      ]
+    },
+    "innkeeper_sun": {
+      "variants": [
+        { "text": "Hoy hace sol." }
+      ]
+    },
+    "innkeeper_cloudy": {
+      "variants": [
+        { "text": "Hoy está nublado." }
+      ]
+    },
+    "innkeeper_rain": {
+      "variants": [
+        { "text": "Hoy llueve." }
+      ]
+    },
+    "innkeeper_fair": {
+      "variants": [
+        { "text": "Hace buen tiempo." }
+      ]
+    },
+    "innkeeper_thank": {
+      "variants": [
+        { "text": "De nada." },
+        { "text": "¡Con gusto!" }
+      ]
+    },
+    "innkeeper_bye": {
+      "variants": [
+        { "text": "¡Hasta luego!" },
+        { "text": "¡Nos vemos!" }
+      ]
+    },
+    "villager_land_stake_offer": {
+      "variants": [
+        { "text": "Hola. ¿Quieres un terreno? Necesitas una estaca." }
+      ]
+    },
+    "villager_land_stake_given": {
+      "variants": [
+        { "text": "¡Muy bien! Toma la estaca. Pon la estaca en el campo." },
+        { "text": "¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo." }
+      ]
+    },
+    "villager_land_stake_gave": {
+      "variants": [
+        { "text": "Está bien. Toma la estaca. Pon la estaca en el campo." }
+      ]
+    },
+    "villager_land_plot_offer": {
+      "variants": [
+        { "text": "El terreno cuesta diez monedas. ¿Lo quieres?" }
+      ]
+    },
+    "villager_land_sold": {
+      "variants": [
+        { "text": "¡Muy bien! El terreno es tuyo. Toma el equipo." },
+        { "text": "¡Claro! El terreno es tuyo. Toma el equipo." }
+      ]
+    },
+    "villager_land_price": {
+      "variants": [
+        { "text": "El terreno cuesta diez monedas. ¿Quieres el terreno?" }
+      ]
+    },
+    "villager_land_no_plot": {
+      "variants": [
+        { "text": "Primero pon la estaca en el campo." }
+      ]
+    },
+    "villager_land_no_stake": {
+      "variants": [
+        { "text": "Primero necesitas una estaca. Toma." }
+      ]
+    },
+    "villager_land_cant_pay": {
+      "variants": [
+        { "text": "Necesitas diez monedas. Vende madera a Luz." }
+      ]
+    },
+    "villager_land_no_room": {
+      "variants": [
+        { "text": "Tu bolsa está llena. No hay lugar para el equipo." }
+      ]
+    },
+    "villager_land_owned": {
+      "variants": [
+        { "text": "El terreno ya es tuyo." }
+      ]
+    },
+    "villager_land_no": {
+      "variants": [
+        { "text": "Está bien. Vuelve cuando quieras." }
+      ]
+    },
+    "villager_land_help_stake": {
+      "variants": [
+        { "text": "Puedes decir: «Sí, por favor»." }
+      ]
+    },
+    "villager_land_help_sell": {
+      "variants": [
+        { "text": "Puedes decir: «Quiero un terreno, por favor»." }
+      ]
+    },
+    "baker_job": {
+      "variants": [
+        { "text": "Hago pan. Trabajo en la panadería." }
+      ]
+    },
+    "baker_name": {
+      "variants": [
+        { "text": "Me llamo Luz." }
+      ]
+    },
+    "baker_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "baker_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "baker_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "baker_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "farmer_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "farmer_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "farmer_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "farmer_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "fisher_job": {
+      "variants": [
+        { "text": "Soy el pescador. Pesco en el río." }
+      ]
+    },
+    "fisher_name": {
+      "variants": [
+        { "text": "Me llamo Mar." }
+      ]
+    },
+    "fisher_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "fisher_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "guide_job": {
+      "variants": [
+        { "text": "Soy la guía. Te ayudo." }
+      ]
+    },
+    "guide_nice": {
+      "variants": [
+        { "text": "¡Qué bien!" }
+      ]
+    },
+    "innkeeper_job": {
+      "variants": [
+        { "text": "Trabajo en la posada." }
+      ]
+    },
+    "innkeeper_name": {
+      "variants": [
+        { "text": "Me llamo Rosa." }
+      ]
+    },
+    "innkeeper_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "innkeeper_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "innkeeper_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "innkeeper_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "smith_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "smith_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "smith_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "smith_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "villager_job": {
+      "variants": [
+        { "text": "Soy el alcalde. Trabajo en el pueblo." }
+      ]
+    },
+    "villager_name": {
+      "variants": [
+        { "text": "Me llamo Tomás." }
+      ]
+    },
+    "villager_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "villager_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    },
+    "shop_job": {
+      "variants": [
+        { "text": "Vendo cosas en la tienda." }
+      ]
+    },
+    "shop_point": {
+      "variants": [
+        { "text": "Mira, está allí." },
+        { "text": "Está por allí, mira." }
+      ]
+    },
+    "shop_unknown_place": {
+      "variants": [
+        { "text": "No sé dónde está." }
+      ]
+    },
+    "shop_again": {
+      "variants": [
+        { "text": "Claro. Otra vez." }
+      ]
+    },
+    "shop_slower": {
+      "variants": [
+        { "text": "Claro. Más despacio." }
+      ]
+    }
+  }
+}

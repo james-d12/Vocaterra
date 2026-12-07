@@ -232,8 +232,8 @@ public enum BlockCell
     /// <summary>The front of the shopkeeper's head.</summary>
     FaceShopkeeper,
 
-    /// <summary>The front of the villager's head.</summary>
-    FaceVillager,
+    /// <summary>The front of the mayor's head.</summary>
+    FaceMayor,
 
     /// <summary>The front of the player's head.</summary>
     FacePlayer,

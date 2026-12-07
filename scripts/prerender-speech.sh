@@ -8,7 +8,7 @@
 #
 # Speakers: each NPC's voice comes from its file, game/npcs/<id>.json `voice` (village-plan V01): the Kokoro speaker id and voice name, the
 # speed of the normal recordings, and an optional `gain` that scales the samples of a voice the model renders louder or quieter (V11). The
-# guide 28 ef_dora also speaks the word cards, the model answers and every pool of no other NPC; the shopkeeper is 29 em_alex and the villager
+# guide 28 ef_dora also speaks the word cards, the model answers and every pool of no other NPC; the shopkeeper is 29 em_alex and the mayor
 # 53 em_santa (the core's Kokoro voice table, docs/nlp/api.md section 6); the fisher (em_santa at 0.9), the baker (if_sara, gain 0.32), the
 # smith (im_nicola, gain 0.6) and the farmer (pm_santa) have provisional voices from the V06 voice trial (D-game-22 (d); the trial is in git history).
 # Re-runnable: a file whose text, speaker, voice, speed, gain, rate and bytes match the index is skipped, so a changed `voice` renders only

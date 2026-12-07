@@ -12,7 +12,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Phrases;
 
 /// <summary>
 /// Free talk with the village's NPCs (village-plan V12b): the phrase a turn is credited with, and the cards the panel shows. V09's scripted runs found the baker's
-/// "quiero dos panes, por favor" credited as the stall's <c>pedir-agua</c>: her file had no <c>focus</c>, so no phrase was in play at <c>baker-open</c>, and the
+/// "quiero dos panes, por favor" credited as the stall's <c>pedir-agua</c>: her file had no <c>focus</c>, so no phrase was in play at <c>baker.open</c>, and the
 /// fixed mapping (<see cref="PhraseIds.For"/>: a request is the stall's phrase whatever the item) took the turn. Each new NPC's file now names the phrases its
 /// prompt practises, and a prompt that is the home of a row of the turn's intent credits that row before the fixed mapping, focus or not.
 /// </summary>
@@ -55,7 +55,7 @@ public sealed class VillageFocusTests
 
         var use = Credit(session, "quiero dos panes, por favor");
 
-        Assert.Equal(("quiero-dos-panes", PhraseUseKind.Supported, "baker", "baker-open"), (use.PhraseId, use.Kind, use.Npc, use.Prompt));
+        Assert.Equal(("quiero-dos-panes", PhraseUseKind.Supported, "baker", "baker.open"), (use.PhraseId, use.Kind, use.Npc, use.Prompt));
         Assert.DoesNotContain(session.Events.OfType<PhraseUse>(), static u => u.PhraseId == PhraseIds.RequestWater);
         Assert.Equal("cuanto-cuesta", Credit(session, "¿cuánto cuesta?").PhraseId);
         Assert.Equal("hay-pan", Credit(session, "¿hay pan?").PhraseId);
@@ -80,7 +80,7 @@ public sealed class VillageFocusTests
     [Theory]
     [InlineData("¿dónde está la panadería?", "donde-esta-la-panaderia")]
     [InlineData("¿dónde está la herrería?", "donde-esta-la-herreria")]
-    [InlineData("¿dónde está el río?", "donde-esta-el-rio")] // not one of his: the villager's, by the fixed mapping
+    [InlineData("¿dónde está el río?", "donde-esta-el-rio")] // not one of his: the mayor's, by the fixed mapping
     public void TheFishersTwoDirectionsAreToldApartByThePlaceAsked(string line, string phrase)
     {
         var session = At("fisher");
@@ -91,12 +91,12 @@ public sealed class VillageFocusTests
 
     [Theory]
     [InlineData("¿dónde está el río?", "donde-esta-el-rio")] // his own
-    [InlineData("¿dónde está la panadería?", "donde-esta-la-panaderia")] // the fisher's, a transfer: V12b credited the villager's river
+    [InlineData("¿dónde está la panadería?", "donde-esta-la-panaderia")] // the fisher's, a transfer: V12b credited the mayor's river
     [InlineData("¿dónde está la herrería?", "donde-esta-la-herreria")]
-    public void AtTheVillagerTheDirectionsAreCreditedByThePlaceAsked(string line, string phrase)
+    public void AtTheMayorTheDirectionsAreCreditedByThePlaceAsked(string line, string phrase)
     {
-        // V12b's rule for one row (V14): the villager practises ¿Dónde está el río?, and a question about another place is the row practised elsewhere that names it.
-        var session = At("villager");
+        // V12b's rule for one row (V14): the mayor practises ¿Dónde está el río?, and a question about another place is the row practised elsewhere that names it.
+        var session = At("mayor");
         Assert.Equal(["donde-esta-el-rio", "que-tal", "muy-bien"], session.Support.Cards.Select(static c => c.PhraseId)); // PR #48: and the small talk
         session.Objective.Finish();
 
@@ -108,10 +108,10 @@ public sealed class VillageFocusTests
     }
 
     [Fact]
-    public void AtTheVillagerAPlaceNoPractisedRowNamesCreditsNone()
+    public void AtTheMayorAPlaceNoPractisedRowNamesCreditsNone()
     {
         // As at the fisher, whose two rows name neither: crediting the river's row for the shop would be a guess.
-        var session = At("villager");
+        var session = At("mayor");
         var before = session.Events.OfType<PhraseUse>().Count();
 
         var turn = session.Say("¿dónde está la tienda?");
@@ -146,12 +146,12 @@ public sealed class VillageFocusTests
     [Fact]
     public void ARequestAtAPromptWithNoRequestOfItsOwnIsStillTheStallsPhrase()
     {
-        // The fixed mapping stands where the prompt has no row of the intent: "quiero X, por favor" is the stall's phrase, a transfer at the villager (S8).
-        var session = At("villager");
+        // The fixed mapping stands where the prompt has no row of the intent: "quiero X, por favor" is the stall's phrase, a transfer at the mayor (S8).
+        var session = At("mayor");
         session.Objective.Finish();
 
         var use = Credit(session, "quiero pan, por favor");
 
-        Assert.Equal((PhraseIds.RequestWater, PhraseUseKind.Transfer, "villager"), (use.PhraseId, use.Kind, use.Npc));
+        Assert.Equal((PhraseIds.RequestWater, PhraseUseKind.Transfer, "mayor"), (use.PhraseId, use.Kind, use.Npc));
     }
 }

@@ -29,6 +29,59 @@ public sealed class SpeechLinesTests
     }
 
     [Fact]
+    public void EveryDialogueKeyParsesBackToExactlyOnePoolLineSlotValueAndNpc()
+    {
+        // CL09: pool ids are <owner>.<name> and a key adds more dots, so the rule is written down and tested. A dialogue key is
+        //   <poolId> "." <n> [ "." <slotValue> ] [ "." <npc> ]
+        // the pool being any pool of the dialogue (its id may hold dots), n the variant's number (digits only, the first all-digit segment after the pool), the slot value
+        // one segment of lower-case letters, digits and hyphens (SpeechFiles.ValueId), and the npc, last, one of the NPC ids (the copy of a shared pool's line in that NPC's voice).
+        var pools = TestGame.Bundle.Dialogue.Pools.Values.ToDictionary(static p => p.PoolId, static p => p.Variants.Count, StringComparer.Ordinal);
+        var npcs = TestGame.Data.Npcs.Ids.ToHashSet(StringComparer.Ordinal);
+        var dialogueKeys = Lines.Where(static l => l.Kind is SpeechKind.Dialogue or SpeechKind.NpcCopy && !l.LineId.StartsWith("card.", StringComparison.Ordinal)).Select(static l => l.LineId).ToList();
+
+        var problems = new List<string>();
+        foreach (var key in dialogueKeys)
+        {
+            var parses = Parse(key, pools, npcs);
+            if (parses.Count != 1)
+            {
+                problems.Add($"{key}: {parses.Count} readings ({string.Join("; ", parses)})");
+            }
+        }
+
+        Assert.True(problems.Count == 0, string.Join("\n", problems.Take(20)));
+        Assert.Equal(dialogueKeys.Count, dialogueKeys.Distinct(StringComparer.Ordinal).Count()); // no two keys collide
+    }
+
+    private static List<string> Parse(string key, Dictionary<string, int> pools, HashSet<string> npcs)
+    {
+        var readings = new List<string>();
+        var segments = key.Split('.');
+        for (var cut = 1; cut < segments.Length; cut++)
+        {
+            var pool = string.Join('.', segments.Take(cut));
+            if (!pools.TryGetValue(pool, out var variants) || !segments[cut].All(char.IsAsciiDigit) || !int.TryParse(segments[cut], out var number) || number < 1 || number > variants)
+            {
+                continue;
+            }
+
+            var rest = segments.Skip(cut + 1).ToList();
+            string? npc = rest.Count > 0 && npcs.Contains(rest[^1]) ? rest[^1] : null;
+            if (npc is not null)
+            {
+                rest.RemoveAt(rest.Count - 1);
+            }
+
+            if (rest.Count <= 1 && rest.All(static v => v.Length > 0 && v.All(static c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c == '-')))
+            {
+                readings.Add($"pool {pool}, line {number}, value {(rest.Count == 1 ? rest[0] : "none")}, npc {npc ?? "none"}");
+            }
+        }
+
+        return readings;
+    }
+
+    [Fact]
     public void OnlyTemplatesWithoutSlotsAreSpeakable()
     {
         // The guide's world lines ({place}, {count}, {direction}...) have no voice: none of their rendered forms is in the list.
@@ -41,36 +94,35 @@ public sealed class SpeechLinesTests
     [Fact]
     public void TheSpeakerIsTheAgentOfTheLine()
     {
-        Assert.Equal(NpcService.ShopkeeperAgent, Line("shop_need.1").Speaker);
-        Assert.Equal(NpcService.VillagerAgent, Line("villager_hello.1").Speaker);
-        Assert.Equal(SpeechSpeakers.Guide, Line("guide_greet.1").Speaker);
-        Assert.Equal(NpcService.ShopkeeperAgent, Line("prompt.stall-need").Speaker);
-        Assert.Equal(NpcService.VillagerAgent, Line("prompt.villager-open").Speaker);
-        Assert.Equal("¿Qué necesitas?", Line("prompt.stall-need").Text);
+        Assert.Equal(NpcService.ShopkeeperAgent, Line("shopkeeper.need.1").Speaker);
+        Assert.Equal(NpcService.MayorAgent, Line("mayor.hello.1").Speaker);
+        Assert.Equal(SpeechSpeakers.Guide, Line("guide.greet.1").Speaker);
+        Assert.Equal(NpcService.ShopkeeperAgent, Line("prompt.shopkeeper.need").Speaker);
+        Assert.Equal(NpcService.MayorAgent, Line("prompt.mayor.open").Speaker);
+        Assert.Equal("¿Qué necesitas?", Line("prompt.shopkeeper.need").Text);
         Assert.Equal("Quiero agua, por favor.", Line("phrase.pedir-agua").Text);
     }
 
     [Fact]
-    public void EveryPoolOfTheShippedBundleKeepsTheSpeakerItHadBeforeV01()
+    public void EveryPoolOfTheShippedBundleHasTheSpeakerItsNameOrItsLessonsTableSays()
     {
-        // The rule V01 replaced, as it was in SpeechSpeakers.OfPool: the speaker of a pool now comes from the NPC files (<id>_* and guide.lesson.<id>.*, the
-        // shopkeeper's pools by his poolPrefix "shop"), and no pool of the shipped bundle may change voice: the recordings stay as they are.
-        // The fisher's pools (village-plan V10), the baker's (V11), the smith's and the farmer's (V12) and the farmer's lesson lines (V13) are new: theirs by the same rule.
-        static string Before(string pool) =>
-            pool.StartsWith("guide.lesson.villager.", StringComparison.Ordinal) || pool.StartsWith("villager_", StringComparison.Ordinal) ? "villager"
-            : pool.StartsWith("guide.lesson.shop.", StringComparison.Ordinal) || pool.StartsWith("shop_", StringComparison.Ordinal) ? "shopkeeper"
-            : pool.StartsWith("guide.lesson.fisher.", StringComparison.Ordinal) || pool.StartsWith("fisher_", StringComparison.Ordinal) ? "fisher"
-            : pool.StartsWith("guide.lesson.baker.", StringComparison.Ordinal) || pool.StartsWith("baker_", StringComparison.Ordinal) ? "baker"
-            : pool.StartsWith("guide.lesson.smith.", StringComparison.Ordinal) || pool.StartsWith("smith_", StringComparison.Ordinal) ? "smith"
-            : pool.StartsWith("guide.lesson.farmer.", StringComparison.Ordinal) || pool.StartsWith("farmer_", StringComparison.Ordinal) ? "farmer"
-            : pool.StartsWith("innkeeper_", StringComparison.Ordinal) ? "innkeeper" // Y06
-            : "guide";
-
+        // CL09 (D-game-41): a pool is named <owner>.<name>. The owner is an NPC (its pools are its own), a lesson (the speaker is in the lesson's speakers table) or a shared module
+        // (small_talk.*, which the guide's voice speaks for the base line); no pool changes voice by the rename (the Authoring tests hold the recordings' bytes and the speech index's count).
+        // The pools are 406 since the 89 identical small-talk pools of the old 482 became 13 shared ones.
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
+        var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(482, pools.Count); // Z11: lesson 9 (six pools went: farmer like_apples, went, ate, liked and shop big, luz; seven came: farmer name_q, how, much, want, need, have, thirst; before: 481) // lesson 8 (before: 485; ten pools of the old Personas went, six came) // Z10: lesson 7 (before: 487, see the git log) // Z09: lesson 6 added eight pools for Luz (guide.lesson.baker.how, count, total, help, order, go, got, next) and dropped nine of the old class (see the git diff); Z07b: the eight NPCs' refusal pools (<npc>_refuse, «Vale. Si quieres pan, aquí estoy.»); Z08: five fisher lines for lesson 5 (guide.lesson.fisher.meet, seek, buy, order, bread) and the villager's review line going_bakery for went_bakery; the fisher's old more, well, hungry and end went; Z07 added the shopkeeper's eleven (guide.lesson.shop.how, name, nice, have, water, buy, gift, got, more, his own shop_name «Me llamo Pablo.» (Z06d wrote the same line) and his class offer guide.lesson.shop.offer); Z06d: 36 pools of the free-talk set (job, name, point, unknown place, again, slower for each NPC that lacked them) with Luna's guide_nice, and her village line; Z06c added the innkeeper's four (innkeeper_meet, _meet_help, _met, _meet_go: she asks the name on the first meeting); Z04b removed the guide's everyone and tengo_agua and added tengo_madera and que_tienes, and the villager's your_name (p0-hello: he asks the name); Z04 added the guide's nine (es_madera, es_agua, es_fruta, want_wood, tengo_agua, tienes_madera, tienes_agua, necesitas_madera, hay_agua); Z03 added the guide's five (your_name, nice, fine, everyone, bye); // I08a added the smith's three (smith_sell, smith_cant_pay, smith_none_asked: iron sold) and renamed the stall's shop_sell_flour to shop_sell; Y11 added the mayor's fourteen (villager_land_*: the stake offered, given and given after «no sé», the plot offered, sold and priced, the five misses, «No», the two help lines); Y06 added the innkeeper's sixteen (the offer, the room given, «no sé», goodnight, the answers, the help lines, the weather and small talk) and Y06m her three weather answers of E07 (_cloudy, _rain, _fair); issue #54 added the order offers' ten (the offer of the fisher, the baker and the farmer, each order NPC's thanks for the «sí», and «Está bien.» for the three who had none; the smith offers with smith_offer); PR #48 added the guide's review of «Muy bien.» (guide.review.phrase.muy_bien); D-game-27 added the order NPCs' eight (the question for the goods and its help line, four each); W10 added Luz's thirteen (the nine instructions, «Todavía no.», two lesson questions and the plan line) and the stall's eight (flour sold, bread bought, the misses; the stall's first seven wait for the bread and the flour); W08 added the baker's seven (the offer to bake, her «¡Vamos!», «Escucha.», «Te ayudo.», the ingredients, «Ya tienes todo.», «Hoy no tengo más.»); N05 added the three gift_used pools (the stall, the villager, the guide); L01 added five class-offer pools (guide.lesson.<npc>.offer) and the player's «No tengo sueño.» (guide.sleep.not_sleepy); // E07 added three to each of the seven NPCs (_cloudy, _rain, _fair, the answers to «¿Qué tiempo hace?» by weather); V29 added four pools to each of the seven NPCs (_yes, _weather, _sun, _well); V28 added «Sí, es verdad.» for the baker, the smith and the fisher; V27 added the NPCs' off-prompt pools, one each; V21b added farmer_unit; V02 added villager_unknown_place; V10 the fisher's 21 and the villager's signpost line; V11 the baker's 20 and the stall's 3; V12 the smith's 10, the farmer's 7 and the villager's 10; V13 the farmer's 15 and the stall's 2; V14 the villager's 8, the smith's 2 and the fisher's 3; V17 the baker's 2, the smith's 2 and the fisher's 2; V15 the baker's 10, the farmer's 10, the smith's 3 and the stall's 1; V19 the baker's, the farmer's and the smith's no_room and none_offered; V20 the free-talk replies, the villager's 2, the stall's 2, the fisher's, the baker's, the smith's 2 and the farmer's 2; V21 the stall's and the villager's wont_sell and the baker's wait
-        Assert.All(pools, pool => Assert.Equal((pool, Before(pool)), (pool, SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs))));
-        Assert.Equal([("baker", 78), ("farmer", 58), ("fisher", 48), ("guide", 100), ("innkeeper", 30), ("shopkeeper", 59), ("smith", 43), ("villager", 66)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal(406, pools.Count);
+        foreach (var pool in pools)
+        {
+            var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
+            var byName = npcIds.Where(id => pool.StartsWith(id + ".", StringComparison.Ordinal)).ToList();
+            var byLesson = TestGame.Data.Npcs.LessonSpeakers.TryGetValue(pool, out var lessonNpc) ? lessonNpc : null;
+            var expected = byLesson ?? (byName.Count == 1 ? byName[0] : SpeechSpeakers.Guide);
+            Assert.Equal((pool, expected), (pool, speaker));
+        }
+
+        Assert.Equal([("baker", 65), ("farmer", 45), ("fisher", 36), ("guide", 105), ("innkeeper", 21), ("mayor", 56), ("shopkeeper", 48), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]
@@ -81,7 +133,8 @@ public sealed class SpeechLinesTests
         var shared = new[] { "answer_accepted.1", "answer_accepted.2", "answer_accepted.3", "not_understood.1", "not_understood.2", "feedback.hint.1", "feedback.hint.2", "feedback.hint.gender.agree.1", "feedback.slow_repeat.1", "feedback.slow_repeat.2", "guide.uncertain.1", "guide.uncertain.2" };
         var npcs = TestGame.Data.Npcs.All.Select(static n => n.Id).Where(static id => id != SpeechSpeakers.Guide).Order(StringComparer.Ordinal).ToList();
         Assert.Equal(7, npcs.Count);
-        var copies = Lines.Where(static l => l.Kind == SpeechKind.NpcCopy && !l.LineId.StartsWith("card.", StringComparison.Ordinal)).ToList();
+        // CL09: the small_talk.* pools' per-NPC copies (SpeechLines) are NpcCopy lines too; these are the lines of the core and the host, which every NPC says.
+        var copies = Lines.Where(l => l.Kind == SpeechKind.NpcCopy && !l.LineId.StartsWith("card.", StringComparison.Ordinal) && shared.Any(id => l.LineId.StartsWith(id + ".", StringComparison.Ordinal) && npcs.Contains(l.LineId[(id.Length + 1)..]))).ToList();
         Assert.Equal(npcs.Count * shared.Length, copies.Count);
         foreach (var id in shared)
         {
@@ -157,9 +210,9 @@ public sealed class SpeechLinesTests
     {
         var index = new SpeechIndex(Lines);
 
-        Assert.Equal("villager_hello.1", index.Find(NpcService.VillagerAgent, "Hola.")!.LineId);
+        Assert.Equal("mayor.hello.1", index.Find(NpcService.MayorAgent, "Hola.")!.LineId);
         Assert.Equal("phrase.hola", index.Find(SpeechSpeakers.Guide, "Hola.")!.LineId);
-        Assert.Equal("shop_need.1", index.Find(NpcService.ShopkeeperAgent, "¿Qué necesitas?")!.LineId);
+        Assert.Equal("shopkeeper.need.1", index.Find(NpcService.ShopkeeperAgent, "¿Qué necesitas?")!.LineId);
         Assert.Null(index.Find(SpeechSpeakers.Guide, "El río está allí, a la izquierda, a sesenta bloques."));
     }
 
@@ -212,7 +265,7 @@ public sealed class SpeechLinesTests
         }
 
         Assert.Equal(
-            ["baker", "cards", "farmer", "fisher", "guide", "innkeeper", "shopkeeper", "smith", "villager"],
+            ["baker", "cards", "farmer", "fisher", "guide", "innkeeper", "mayor", "shopkeeper", "smith"],
             Directory.GetDirectories(SpeechDirectory).Select(static d => Path.GetFileName(d)).Order(StringComparer.Ordinal));
         Assert.Equal(2 * Lines.Count - (2 * PendingSpeech.Ids.Count), Directory.GetFiles(SpeechDirectory, "*.wav", SearchOption.AllDirectories).Length);
     }

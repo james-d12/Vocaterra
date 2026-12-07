@@ -24,7 +24,7 @@ public static class BlockArtVillage
             or BlockCell.AwningWhite or BlockCell.Canvas or BlockCell.ChestSide or BlockCell.ChestTop or BlockCell.FarmlandTop or BlockCell.Wheat
             or BlockCell.Loaves or BlockCell.Apples or BlockCell.Bottles or BlockCell.Bed or BlockCell.Bedroll or BlockCell.BedFoot or BlockCell.BedSide or BlockCell.BedrollFoot or BlockCell.SignTiendaA or BlockCell.SignTiendaB or BlockCell.SignRio
             or BlockCell.SignMontanaA or BlockCell.SignMontanaB or BlockCell.SignBoard or BlockCell.FaceGuide or BlockCell.FaceShopkeeper
-            or BlockCell.FaceVillager or BlockCell.FacePlayer or BlockCell.Cloth or BlockCell.Skin or BlockCell.Hair or BlockCell.Backpack
+            or BlockCell.FaceMayor or BlockCell.FacePlayer or BlockCell.Cloth or BlockCell.Skin or BlockCell.Hair or BlockCell.Backpack
             or BlockCell.IconTorch or BlockCell.SignBlank or BlockCell.FaceFisher or BlockCell.FaceBaker or BlockCell.FaceSmith or BlockCell.FaceFarmer or BlockCell.FaceInnkeeper => true,
         _ => false,
     };
@@ -232,7 +232,7 @@ public static class BlockArtVillage
                 return FacePixel(x, y, n, hair: new Rgba(78, 48, 28), longHair: true, beard: false, cheeks: true, eyes: new Rgba(40, 80, 60));
             case BlockCell.FaceShopkeeper:
                 return FacePixel(x, y, n, hair: new Rgba(60, 40, 26), longHair: false, beard: true, cheeks: false, eyes: new Rgba(50, 36, 28));
-            case BlockCell.FaceVillager:
+            case BlockCell.FaceMayor:
                 return FacePixel(x, y, n, hair: new Rgba(176, 120, 60), longHair: false, beard: false, cheeks: true, eyes: new Rgba(40, 60, 110));
             case BlockCell.FacePlayer:
                 return FacePixel(x, y, n, hair: new Rgba(92, 56, 34), longHair: false, beard: false, cheeks: false, eyes: new Rgba(36, 36, 48));

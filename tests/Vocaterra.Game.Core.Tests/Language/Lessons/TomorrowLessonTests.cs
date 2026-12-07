@@ -473,6 +473,6 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         var data = TestGame.Data;
         Assert.Equal(
             ("baker", "smith", "fisher"),
-            (SpeechSpeakers.OfPool("guide.lesson.baker.fresh", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.smith.go", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.fisher.day", data.Npcs)));
+            (SpeechSpeakers.OfPool("manana-en-el-pueblo.fresh", data.Npcs), SpeechSpeakers.OfPool("manana-en-el-pueblo.go", data.Npcs), SpeechSpeakers.OfPool("manana-en-el-pueblo.day", data.Npcs)));
     }
 }

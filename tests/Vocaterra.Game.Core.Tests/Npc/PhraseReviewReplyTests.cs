@@ -20,7 +20,7 @@ public sealed class PhraseReviewReplyTests
     {
         var session = TestGame.NewSession();
 
-        var turn = Review(session, "quiero agua, por favor", "stall-need");
+        var turn = Review(session, "quiero agua, por favor", "shopkeeper.need");
 
         Assert.True(turn.Communicated);
         Assert.Equal("request_item", turn.Intent);
@@ -31,12 +31,12 @@ public sealed class PhraseReviewReplyTests
     [Theory]
     [InlineData("busco el río")]
     [InlineData("¿Dónde está el río?")]
-    public void TheAnswersToTheRiverReviewResolveAtTheVillagersPrompt(string answer)
+    public void TheAnswersToTheRiverReviewResolveAtTheMayorsPrompt(string answer)
     {
-        // The review asks "¿Qué buscas?" and is graded at villager-open: the guide's ask_directions answers it (a communicated turn).
+        // The review asks "¿Qué buscas?" and is graded at mayor.open: the guide's ask_directions answers it (a communicated turn).
         var session = TestGame.NewSession();
 
-        var turn = Review(session, answer, "villager-open");
+        var turn = Review(session, answer, "mayor.open");
 
         Assert.True(turn.Communicated);
         Assert.Equal("ask_directions", turn.Intent);
@@ -48,10 +48,10 @@ public sealed class PhraseReviewReplyTests
     [InlineData("quiero agua, por favor")]
     public void TheAnswersToTheWaterReviewResolveAtTheStallsPrompt(string answer)
     {
-        // The review asks "¿Qué necesitas?" and is graded at stall-need, where the request resolves whatever the guide's state.
+        // The review asks "¿Qué necesitas?" and is graded at shopkeeper.need, where the request resolves whatever the guide's state.
         var session = TestGame.NewSession();
 
-        var turn = Review(session, answer, "stall-need");
+        var turn = Review(session, answer, "shopkeeper.need");
 
         Assert.True(turn.Communicated);
         Assert.Equal("request_item", turn.Intent);
@@ -62,8 +62,8 @@ public sealed class PhraseReviewReplyTests
     {
         var session = TestGame.NewSession();
 
-        var yes = Review(session, "sí, por favor", "stall-offer");
-        var no = Review(session, "no, gracias", "stall-offer");
+        var yes = Review(session, "sí, por favor", "shopkeeper.offer");
+        var no = Review(session, "no, gracias", "shopkeeper.offer");
 
         Assert.Equal("confirm", yes.Intent);
         Assert.Equal("deny", no.Intent);

@@ -12,8 +12,8 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   (`me llamo {player}`; any name is credited, and so is a bare `me llamo` when the recognizer lost the name), hears «¡Mucho gusto!», answers «¿Qué tal?» with «Bien, gracias», asks
   it back from the English cue alone (a build step), hears a longer line («Aquí todos hablamos español…») and asks «Otra vez, por favor», which makes Luna say that line again. Then the
   camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
-  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `lesson-my-name` (`ask_name`, `greet`), `lesson-wellbeing`
-  (`state_wellbeing`, `ask_wellbeing`) and `lesson-bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide-open` and `guide-review` allow `ask_name`).
+  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `first-words.my_name` (`ask_name`, `greet`), `first-words.wellbeing`
+  (`state_wellbeing`, `ask_wellbeing`) and `first-words.bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide.open` and `guide.review` allow `ask_name`).
   The camp objectives are unchanged.
 - **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
   warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
@@ -24,7 +24,7 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   asked of Luna (`person: "2sg"`), her longer line «No, no tengo agua. Hay agua en el pueblo.» said again slowly on «Más despacio, por favor», a listen step on where the water
   is, «Necesito agua, pero no tengo agua.», and «Gracias» when she gives a fruit. `personas` follows both (`after: tengo-y-necesito`; `tengo-y-necesito` is in `requiredLessons`).
   A step with the wrong negation gets the step's `negationRetry`, the wrong person its `personRetry`. Metrics: lesson 2 has 8 new items and 32% reuse; lesson 3 has 7 new items and
-  58% reuse. The prompt `lesson-name-it` (`name_object`, `dont_know`) is new; `state_have` and `state_want` in `intents/intents.json` take an optional leading «sí» or «no» and
+  58% reuse. The prompt `first-class.name_it` (`name_object`, `dont_know`) is new; `state_have` and `state_want` in `intents/intents.json` take an optional leading «sí» or «no» and
   an «y …» or «pero no tengo …» tail.
 - **The owner's review of the three Luna lessons (Z04b, 2026-12-01).** The owner found lesson 1's long line «Aquí todos hablamos español…»
   confusing and too complicated, and its second «Me llamo {player}» at the end unnatural; an Opus review (`.claude/briefs/z04b-review.md`)
@@ -35,14 +35,14 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   «Es madera»; each step's English says what Luna points at (nothing is drawn in her hands); her offer's English says to answer «Sí» or
   «No». Lesson 3 (17 steps): Luna has wood («Tengo madera.») and no water; after the fruit warm-up («Es una fruta.») she asks «¿Qué
   tienes?» before the chain; «Necesito agua, pero no tengo agua.» (`t3-build`) comes before «¿Tienes agua?». In `personas`, `p0-hello`
-  reviews «Me llamo» with the villager's «¡Hola! ¿Cómo te llamas?» (a review step, so it is asked when «Me llamo» is due). Luna's free-talk
+  reviews «Me llamo» with the mayor's «¡Hola! ¿Cómo te llamas?» (a review step, so it is asked when «Me llamo» is due). Luna's free-talk
   greetings are now «¡Hola! ¿Qué tal?», «Hola. ¿Quieres agua?» and «Hola otra vez. ¿Qué tal?».
 - **`holdEnglish` (Z04b).** On a `listen` step, `"holdEnglish": true` withholds the English gloss of the step's line wherever the lesson
   plays it (the model step before it, the «otra vez» repeat) until the step is answered, so the quiz is not answered by the gloss
   (`LessonRunner.HoldsEnglishOf`, read by `GuideSession.SupportForNpcLine`). Used at `first-words` `h12-task` and `tengo-y-necesito`
   `t4-where`.
 - **Luna points down the road (Z06d).** Lesson 1's controls step (`h14-camp`) has Luna say «Hay agua en el pueblo.» (heard only,
-  `guide.lesson.village.1`, no phrase row) and point down the road: `pointPlace: well` with `pointWhile: camp.water` sends the arrow to the
+  `first-words.village.1`, no phrase row) and point down the road: `pointPlace: well` with `pointWhile: camp.water` sends the arrow to the
   village well while the camp's water is open; the camp done, `point-inn` takes over. An `explain` step may carry a `line`; `pointPlace`
   also works on `model` and `explain` steps (`CampWaterPointerTests`). Lesson 3's «No, no tengo agua. Hay agua en el pueblo.» stays as the
   callback.
@@ -53,7 +53,7 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   which also completes it: the way forward when the main trigger cannot happen. `LessonMetrics.Chunks` also counts «cuánto cuesta»,
   «dónde está» and «cómo te llamas» as one new item each (D-game-38, phase 2, the owner's decision 4).
 - **Every other lesson is a class.** Nothing starts a class by itself. When the player talks to a teacher with a class open, the teacher adds one line, the offer
-  (`guide.lesson.<npc>.offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
+  (`<npc>.class_offer.1`, «¿Quieres una clase? ¿Sí o no?»), beside the usual greeting and trade prompt. «Sí» (or «claro», «vale»...) starts the class; «No», «No, gracias» and
   walking away cost nothing: the offer is dropped, the NPC's prompt is where it was, and the teacher does not ask again that day. Any other line withdraws the offer, so a later «sí» is
   the NPC's own question's. The player can also ask: «¿Me enseñas?» (the core has no intent for it, so `game/words.json` `classAnswers` lists the plain forms the game reads from the
   turn's text; a core gap, reported) or the Lessons page's **Ask for a class** button (P key), which sends the beacon to the teacher and starts the class on the next talk. A class owns
@@ -133,17 +133,17 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
   and `teno` for `tengo` a `conj.irregular` one, and the step goes on either way (fail-forward).
 - **Sessions.** A lesson has a `session` in `lessons.json` (default 1) and is offered only once the play session has reached it; the session is the save's day (a load keeps it; only a sleep moves it).
   A lesson of a later session also has an English `objective` that names it: the objective area shows it (and the beacon points at the lesson's NPC) while the lesson is unlocked and not begun.
-  `--session <n>` starts a run as play session n (`--session 2 --screenshot x.png --frames 120` shows session 2 opening at the camp: `Session 2: go to the village and talk to the villager to start
-  the lesson “Personas”`, with the beacon on the villager). It only names the session: a lesson that comes `after` another still waits for it, so `--session 4` points at session 3's lesson.
+  `--session <n>` starts a run as play session n (`--session 2 --screenshot x.png --frames 120` shows session 2 opening at the camp: `Session 2: go to the village and talk to the mayor to start
+  the lesson “Personas”`, with the beacon on the mayor). It only names the session: a lesson that comes `after` another still waits for it, so `--session 4` points at session 3's lesson.
   `--skip-to-session <n>` (V12c, a test aid) starts a new game where a learner who did sessions 1 to n-1 would stand, so session n's own lesson is open ("The next session" below). Since village-plan V10 a lesson may also name the lesson it comes `after`, and is offered only once that one is done: sessions 4 to 10
   (`--session 4` to `--session 10`) unlock `el-pueblo` after `ayer-y-manana`, `numeros-y-pan` after `el-pueblo`, `gente-del-pueblo` after `numeros-y-pan`, `como-es` after `gente-del-pueblo`,
   `ayer-en-el-pueblo` after `como-es`, `manana-en-el-pueblo` after `ayer-en-el-pueblo` and `el-mercado` after `manana-en-el-pueblo` ("The village: sessions 4 to 10" below), so `--session n`
   alone opens no village lesson; `--skip-to-session n` (2 to 10) does. `--lesson-run <id>` starts a lesson whatever came before.
-- **Personas** (session 2, the villager then the shopkeeper, 22 steps since village-plan V10 added its two `review` steps, `autoStart`): él, ella, usted, nosotros, ustedes and ellos of `querer`, `tener`, `necesitar`, `ser`, `estar` and `ir`. The learner
+- **Personas** (session 2, the mayor then the shopkeeper, 22 steps since village-plan V10 added its two `review` steps, `autoStart`): él, ella, usted, nosotros, ustedes and ellos of `querer`, `tener`, `necesitar`, `ser`, `estar` and `ir`. The learner
   says what Luna wants, what we need and what we want and answers the shopkeeper's `usted` questions about themself; the other forms are heard (listen steps) and listed once. A step may name its NPC
-  (`npc`), and a `do` step may wait for the panel to open on an NPC (`at`): the walk from the villager to the stall. While such a step waits the objective says `Walk to the stall and talk to the
-  shopkeeper`. The villager's and the shopkeeper's lines are in pools named `guide.lesson.villager.*` and `guide.lesson.shop.*` (the voices follow the prefix; `--host-pools 'guide.*'` counts them).
-  `--session 2 --lesson-run personas` runs it with typed answers, walking from the mountain ledge to the villager and then the stall.
+  (`npc`), and a `do` step may wait for the panel to open on an NPC (`at`): the walk from the mayor to the stall. While such a step waits the objective says `Walk to the stall and talk to the
+  shopkeeper`. The mayor's and the shopkeeper's lines are in pools named `personas.*` (CL09: `<lesson>.<name>`; the lesson's `speakers` table gives each pool its NPC's voice; `scripts/lib/host-pools.sh` lists each lesson's `<id>.*` for the content lint).
+  `--session 2 --lesson-run personas` runs it with typed answers, walking from the mountain ledge to the mayor and then the stall.
 - **The forms a lesson teaches.** `lessons.json` declares them (`verbs`: lemma, person 1 to 3, number sg or pl, tense): the yo and tú of the three verbs (`first-words`) and the third person singular, the
   first and the third person plural of the verbs it uses (`personas`, 12 forms: only those heard, said or named; the conjugation of `ir` waits for session 3). A test checks each is a word the learner meets in the lesson and that the core's morphology knows it; the book's conjugation
   tables (S28) read them.
@@ -161,12 +161,12 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
 
 ## Yesterday and tomorrow, the tense check (S27, D-game-19)
 
-- **Ayer y mañana** (session 3, the villager then the shopkeeper, 21 steps with V10's two `review` steps, `autoStart`): the present of `ir` (voy, vas, va, vamos, van, listed once), the near future with `ir a` + an infinitive
+- **Ayer y mañana** (session 3, the mayor then the shopkeeper, 21 steps with V10's two `review` steps, `autoStart`): the present of `ir` (voy, vas, va, vamos, van, listed once), the near future with `ir a` + an infinitive
   (`Voy a comer pan.`, `Vamos a comer fruta.`, `Mañana voy a ir al río.`; `Ellos van a comer pan.` is heard) and a few preterite forms, yo and tú (comí, bebí, fui; comiste, bebiste, fuiste), with the time words
-  `hoy`, `ayer` and `mañana`. The villager covers today and tomorrow, a walk to the stall (the same short walk as Personas) leads to the shopkeeper, who asks about yesterday: `¿Qué comiste ayer?`,
+  `hoy`, `ayer` and `mañana`. The mayor covers today and tomorrow, a walk to the stall (the same short walk as Personas) leads to the shopkeeper, who asks about yesterday: `¿Qué comiste ayer?`,
   `¿Fuiste al río ayer?`, `¿Bebiste agua ayer?` and, last, `¿Qué vas a hacer mañana?`. The answers are statements about an action in any tense (the intent `state_action`), so nothing is handed over.
   The lesson of the newest session comes first at an NPC (a learner who reaches session 3 without session 2's `personas` is offered `ayer-y-manana`, and `personas` after it).
-  `--session 3 --lesson-run ayer-y-manana` runs it with typed answers, walking from the mountain ledge to the villager and then the stall.
+  `--session 3 --lesson-run ayer-y-manana` runs it with typed answers, walking from the mountain ledge to the mayor and then the stall.
 - **The tense of the answer's verb.** A step may declare `tense` (`pres`, `pret`, `ir-a` or, since V16, `fut`; below) with a `tenseRetry` line, next to S26's `person`. The runner reads the answer's finite verbs from the turn's word readings:
   for `pret` and `pres` one finite verb with that tense is enough; for `ir-a` it looks for a form of `ir` in the present, then `a`, then an infinitive (`voy a comer`; `vamos` is read as an imperative or a present, both count;
   `iba a comer` is a past, V16).
@@ -228,7 +228,7 @@ to 10, `a2`). Each lesson uses its verbs in the present, the preterite and the n
 doing, the report). Phase B, in a line a lesson:
 
 - **7, "¿Cómo es?"** (León, then the stall and the river, 20 steps): adjectives after their noun and `gustar` in the present and the past; the water order.
-- **8, "Ayer en el pueblo"** (the villager, then Domingo and Mar, 18 steps): the preterite in every person and `tener que`; no order.
+- **8, "Ayer en el pueblo"** (the mayor, then Domingo and Mar, 18 steps): the preterite in every person and `tener que`; no order.
 - **9, "Mañana en el pueblo"** (Luz, then Domingo and Mar, 14 steps): the simple future against `ir a`; no order.
 - **10, "El mercado"** (Luz, then León and the stall, 22 steps): 11 to 20, a total, `más … que`, `poder` and selling; no order. The series ends here.
 
@@ -252,11 +252,11 @@ prompts (70); speech lines in two files each, in `speech/<speaker>/` and `speech
 battery by play session: 31 items in sessions 1 to 3 (the pilot's), then 39, 47, 55, 63, 71, 79 and 87 in sessions 4 to 10 (eight a lesson; the same).
 
 
-- **The people.** Seven NPCs for the lessons (the innkeeper Rosa, `Posadera`, joined the roster after them in Y06 with no lesson: she offers the inn's free room, `pf_dora`, provisional), in the order of `game/npcs.json`: the guide Luna, the shopkeeper (`Tendero`), the villager Tomás (`Alcalde` since Y11: the mayor, who gives the stake and sells the plot from day 2), the fisher Mar (`Pescador`),
+- **The people.** Seven NPCs for the lessons (the innkeeper Rosa, `Posadera`, joined the roster after them in Y06 with no lesson: she offers the inn's free room, `pf_dora`, provisional), in the order of `game/npcs.json`: the guide Luna, the shopkeeper (`Tendero`), the mayor Tomás (`Alcalde` since Y11: the mayor, who gives the stake and sells the plot from day 2), the fisher Mar (`Pescador`),
   the baker Luz (`Panadera`), the smith Domingo (`Herrero`) and the farmer León (`Granjero`). An NPC is data alone (`game/npcs/<id>.json`, schema 2, V01: its
   prompts by state, its opening, its voice, its key words; `content/README.md`, "Adding an NPC"). The four new voices are provisional (D-game-22 (d): the
   fisher `em_santa` at 0.9, the baker `if_sara`, the smith `im_nicola`, the farmer `pm_santa`; `docs/game/speech-checklist.md`; the voice trial is in git history).
-- **Directions** (V02). The fisher and the villager point the beacon at the place the learner names (`¿Dónde está la panadería?`: the scene's labels, then a
+- **Directions** (V02). The fisher and the mayor point the beacon at the place the learner names (`¿Dónde está la panadería?`: the scene's labels, then a
   catalogue noun; any other word is "No sé dónde está."); every answer logs `place_asked` and the arrival at the arrow logs `beacon_reached`.
 - **Coins, apples and the axe** (V03, V05): `moneda`, `manzana` and `hacha` are items with their icons and held sprites; the axe fells a trunk in a quarter of
   the time. An **order** is an objective shown and counted from its play session, delivered by walking up with the goods: the panel opens, the goods go, the
@@ -267,10 +267,10 @@ battery by play session: 31 items in sessions 1 to 3 (the pilot's), then 39, 47,
   phrase `quiero-dos-panes` though nothing changes hands: the Spanish was right and practised the pattern (V20, handover 9.3 D (f)).
 - **El pueblo** (session 4, after `ayer-y-manana`, the fisher at the bridge, 24 steps): `¿Dónde está…?`, `¿Está lejos?`, `¿Hay un pozo…?`, and the walk itself in
   three times (`Voy a la panadería.`, `Voy a comprar pan.`, back at the bridge `Sí, fui a la panadería.`): the arrow to the bakery and the smithy, the
-  villager at the signpost, then back to the fisher, who asks for fruit (`fruit-for-mar`).
+  mayor at the signpost, then back to the fisher, who asks for fruit (`fruit-for-mar`).
 - **Números y pan** (session 5, after `el-pueblo`, the baker then the stall, 23 steps): the numbers to ten, plurals, `¿Cuánto cuesta?`, `Quiero dos panes, por
   favor.`, and the oven order in three times (`Voy a buscar madera.`, `Tengo cuatro monedas.`, `Compré dos panes.`: the regular `-ar` preterite).
-- **Gente del pueblo** (session 6, after `numeros-y-pan`, the villager, the smith and the farmer, 28 steps): `¿Cómo te llamas?`, `¿Qué haces?`, `Es el herrero.`,
+- **Gente del pueblo** (session 6, after `numeros-y-pan`, the mayor, the smith and the farmer, 28 steps): `¿Cómo te llamas?`, `¿Qué haces?`, `Es el herrero.`,
   `Vivo en el campamento.`, and the smith in the third person in three times (`Domingo trabaja en la herrería.`, `Va a hacer un hacha.`, `Domingo hizo un
   hacha.`) around the axe order.
 - **¿Cómo es?** (session 7, after `gente-del-pueblo`, the farmer then the stall on the way to the river and back, 20 steps; the first `a2` lesson, phase B):
@@ -278,8 +278,8 @@ battery by play session: 31 items in sessions 1 to 3 (the pilot's), then 39, 47,
   manzanas rojas.` (one coin an apple: with no coins the farmer says `Necesitas más monedas.`), and the water order in three times (`Voy a buscar agua.`, the walk
   to the river, `Sí, fui al río.`) with `gustar` in the past (`Sí, me gustó el pan de Luz.`). The order gives three apples for a bottle of water; it names its
   lesson, so a learner who carries the bottle filled in session 1 says the plan and goes to the river before the farmer takes it.
-- **Ayer en el pueblo** (session 8, after `como-es`, the villager, the smith and the fisher, 18 steps, `a2`; V14): the preterite in every person and `tener que`
-  (`state_obligation`). The villager tells the day before and the learner retells it in the third person (`Luz hizo pan.`, `Mar pescó en el río.`) and the
+- **Ayer en el pueblo** (session 8, after `como-es`, the mayor, the smith and the fisher, 18 steps, `a2`; V14): the preterite in every person and `tener que`
+  (`state_obligation`). The mayor tells the day before and the learner retells it in the third person (`Luz hizo pan.`, `Mar pescó en el río.`) and the
   first plural (`Fuimos al río.`, true: session 7's walk ended on Mar's bank); at the smithy the third plural (`Ellos comieron pan.`) and `Tengo que ir al
   río.`; at the river Mar's sale retold (`Luz compró pescado.`). No order and no sale: a learner arrives with no coins, three apples, two loaves and the axe,
   and leaves with them. The listener's name is taken out of a line before the core reads it, at its start, after any greeting or at its end (`Luz, quiero
@@ -306,7 +306,7 @@ battery by play session: 31 items in sessions 1 to 3 (the pilot's), then 39, 47,
   `Greeting.cs`, as `Vocative.cs` takes the listener's name out): the core reads one intent per line, so the game reads the line and then its rest. The typed and
   spoken paths and the host's `--transcript` read a line in one place, `LineReading.cs` (V19).
 - **Runs.** `--session 4 --lesson-run el-pueblo`, `--session 5 --lesson-run numeros-y-pan` and `--session 6 --lesson-run gente-del-pueblo` run them with typed
-  answers, `--skip-to-session 7 --lesson-run como-es` the farmer's, `--skip-to-session 8 --lesson-run ayer-en-el-pueblo` the villager's, and `--skip-to-session 9
+  answers, `--skip-to-session 7 --lesson-run como-es` the farmer's, `--skip-to-session 8 --lesson-run ayer-en-el-pueblo` the mayor's, and `--skip-to-session 9
   --lesson-run manana-en-el-pueblo` and `--skip-to-session 10 --lesson-run el-mercado` the baker's. The scripted runs r18 (the bakery purchase), r19 (asking the
   way), r22 (the market: wood sold, bread bought, the total) and r23 (the future in free talk and the book's future column) cover them
   (`docs/game/scripted-runs.md`). To play a village lesson by hand, `--skip-to-session n` (4 to 10) starts at it with the sessions before counted as done ("The
@@ -326,14 +326,14 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --session 4 --lesson
 ```
 
 **The learner's route through phase B** (V09, played on 2026-11-01): from `--skip-to-session 7`, each lesson with typed answers, free talk with each of its
-NPCs, then a sleep at the fire. Each session opens on its lesson: the objective names it and its NPC (`Session 8: go to the square and talk to the villager to
+NPCs, then a sleep at the fire. Each session opens on its lesson: the objective names it and its NPC (`Session 8: go to the square and talk to the mayor to
 start the lesson “Ayer en el pueblo”`), the beacon points at the NPC and the morning toast shows; the Lessons page names the NPC under the lesson (`next: talk
 to Aldeano` in session 8, `BookPagesTests`), far down its 192 lines. The four lessons ran to their ends (como-es 18 steps done, ayer-en-el-pueblo 17,
 manana-en-el-pueblo 13, el-mercado 20; the rest were reviews with nothing due, and in the market the wood and the apples, which a scripted run cannot fetch:
 the beacon's tree is out of `--interact`'s reach, where a learner cuts any trunk). After session 10 the objective says every lesson is done and the Lessons
 page that the series ends. Of phase B's 27 said lines, 18 are understood in free talk by the NPC who taught them (all of León's; Domingo's `Ellos comieron
 pan.` and futures; Luz's `Mañana compraré pan.` and the sale) and 9 are not, since the open prompt does not take the intent (`Es grande.` and `Compré tres
-manzanas.` at the stall, the villager's three, `Tengo que ir al río.` at Domingo, `Luz compró pescado.` and `Luz hará pan.` at Mar, `Tienes veinte panes.` at
+manzanas.` at the stall, the mayor's three, `Tengo que ir al río.` at Domingo, `Luz compró pescado.` and `Luz hará pan.` at Mar, `Tienes veinte panes.` at
 Luz); the route tried 15 of them, each as the prompts predict. One bug was found and fixed: a skipped game left the shopkeeper as if never met, so in session
 7 his key words stood alone again and his next visit handed over a second bottle as a fail-forward, logging a use of `pedir-agua` the learner never made
 (`SessionSkip`, `SessionSkipTests`). The rest is in the list below.
@@ -352,8 +352,8 @@ ticks (the open points below): sessions 4 to 7 and 7 to 9 by a sleep at the fire
 - **Free talk, taught lines:** 11 of 11 were understood by the NPC who taught them (`Voy a la panadería.`, `Tengo cuatro monedas.`, `Es el herrero.`,
   `Vivo en el campamento.`, `La manzana es roja.`, `Luz hizo pan.`, `Ellos comieron pan.`, `Mañana compraré pan.`, `Luz hará pan.`, `Tienes veinte panes.`,
   `¿Cuánto es todo?`).
-- **Free talk, untaught lines:** 6 of 11 were understood and 5 were not. `Hoy hace sol.` is understood at the villager, the smith and the fisher, `Hace calor.`
-  at Luz and `Hoy compro fruta.` at Luz; `Me gusta el río.` gets «No te entendí» at the villager and at the smith, `Tengo un hacha.` at León (twice),
+- **Free talk, untaught lines:** 6 of 11 were understood and 5 were not. `Hoy hace sol.` is understood at the mayor, the smith and the fisher, `Hace calor.`
+  at Luz and `Hoy compro fruta.` at Luz; `Me gusta el río.` gets «No te entendí» at the mayor and at the smith, `Tengo un hacha.` at León (twice),
   `Tengo dos manzanas.` at Mar. A true sentence of a kind the NPC takes is understood whether or not it was taught; the rest is not.
 - **Free talk, the weather question (E07):** «¿Qué tiempo hace?» (`ask_weather`) is answered by every NPC with the weather the world has, not V29's fixed
   «Hoy hace sol.»: «Hoy hace sol.» in sunny weather by day, «Hace buen tiempo.» on a clear night, «Hoy está nublado.» and «Hoy llueve.» (the line follows the
@@ -394,12 +394,12 @@ in the same run.
   line says `Session complete: go to bed to start session 2`, and when the work ends away from the fire (a lesson completed in the village) the beacon
   goes to the bed. When no later session has a lesson (after session 10, the last) it says `Every lesson so far is done: practise any of them again in the book (J), or
   talk to the people of the village`; the fire still lets the player sleep, which lifts the spacing gaps. From session 2, while a lesson is under way or left, it
-  says `Next: talk to the villager for the lesson “Personas”`. These lines come after a lesson's own line, a replay, a review and a new lesson, and over an order,
+  says `Next: talk to the mayor for the lesson “Personas”`. These lines come after a lesson's own line, a replay, a review and a new lesson, and over an order,
   as the new lesson's line does, except that an open order keeps its own line rather than `Every lesson so far is done`.
 - **`--sleep`** is a script step: it closes the panels and sleeps as the player's E at a sleep place would, at the place the player stands at or, away from every place,
   wherever the player stands (a script needs no walk; the console says `wherever the player stood` and no last place is recorded); refused with a console line at the inn's bed before the room is given, when a
   lesson step waits or the run is a playtest. The scripted run r20-sleep reaches session 1's ending the short way (the camp, the shopkeeper's bottle on a second visit, the river by
-  `--teleport`, Rosa's room, the walk to the bed), shows the card, sleeps, and shows session 2's objective, the beacon on the villager (no prompt: Personas is left) and the book's Lessons page;
+  `--teleport`, Rosa's room, the walk to the bed), shows the card, sleeps, and shows session 2's objective, the beacon on the mayor (no prompt: Personas is left) and the book's Lessons page;
   r40-inn plays the same day as a player does (the walk to the river and the inn on foot), r30 sleeps at Luna's fire instead.
 
 **`--skip-to-session <n>`** (a test aid, `SessionSkip`): a new game starts as play session n (from 2 to the last session that has a lesson, 10) where a learner
@@ -430,17 +430,17 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --skip-to-session 4 
 
 ## Day two offers land (Y09 to Y12)
 
-From play session 2 the tracker shows a second checklist, **Mi terreno** (`objectives/my-land.json`: `estaca`, `terreno`, `campamento`, `fuego`). It is a checklist, not a lesson: it never holds sleep back and does not end a session, and no lesson step waits for it. The mayor, Tomás, the villager of `game/npcs.json`, runs it with his own agent states:
+From play session 2 the tracker shows a second checklist, **Mi terreno** (`objectives/my-land.json`: `estaca`, `terreno`, `campamento`, `fuego`). It is a checklist, not a lesson: it never holds sleep back and does not end a session, and no lesson step waits for it. The mayor, Tomás, the mayor of `game/npcs.json`, runs it with his own agent states:
 
-- **The stake.** While the player holds no stake and owns no plot he opens a talk with the offer of the stake (`offer_stake`, the state `offering_stake`; «sí» gives it, `villager.give_stake`), and a request answers the same (`Quiero una estaca, por favor.`). At the purchase he keeps the stake (Y15), and once the land is owned he gives no second one.
+- **The stake.** While the player holds no stake and owns no plot he opens a talk with the offer of the stake (`offer_stake`, the state `offering_stake`; «sí» gives it, `mayor.give_stake`), and a request answers the same (`Quiero una estaca, por favor.`). At the purchase he keeps the stake (Y15), and once the land is owned he gives no second one.
   The stake (`estaca`) is used with the right click on the ground: it marks the pending plot round that column, an outline in amber (broken rail) with `Plot 10 × 10 · price 10 coins`; in the village, on a road or at Luna's camp it is refused with a line saying why
   (`land.json`'s protected regions; `Protected, Village` on the console).
 - **The plot.** Once a plot is marked he offers it (`offer_plot`, `offering_plot`: «El terreno cuesta diez monedas. ¿Lo quieres?»); `Quiero un terreno, por favor.` or «sí» buys it. With fewer than ten coins the miss is `cant_pay`
-  («Necesitas diez monedas. Vende madera a Luz.», nothing changes and the pending plot stays); with enough, the coins go out, the camp kit (`equipo`) comes in and `plot_bought` is raised in one step (`villager.buy_plot`). The owned plot shows its outline in white with a green flag at each corner (`Your land`).
+  («Necesitas diez monedas. Vende madera a Luz.», nothing changes and the pending plot stays); with enough, the coins go out, the camp kit (`equipo`) comes in and `plot_bought` is raised in one step (`mayor.buy_plot`). The owned plot shows its outline in white with a green flag at each corner (`Your land`).
   Coins come from the village's orders and the market (the smith buys wood) or, for a run, `--give moneda`.
 - **The camp.** The kit's right click on the owned ground sets up a camp (`campamento`), a torch on its ring lights the fire (`fuego`), and a night at the bedroll or the lit ring ends the session "at your camp". Holding the gather button on the camp packs it back into the kit.
 
-There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/villager.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
+There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, `fuego`, `equipo`) are word cards shown the first time the item or the step arrives, and the mayor's lines are data (`agents/mayor.json`, pools `villager_land_*`). One plot and one camp per player (settlement-plan).
 
 ## Lesson 4, «En la tienda» (Z07, D-game-38 phase 2)
 
@@ -448,7 +448,7 @@ There is no lesson for any of it: the words (`estaca`, `terreno`, `campamento`, 
 its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 4 as built"). The `do` step `s4-ask` waits for
 `item_given` at the shopkeeper; «Quiero comprar pan», «Quiero pan, por favor» and «Necesito pan» all read `request_item {pan}`. The
 same-day replay is covered by `GiftRequired`: the loaf is given while the step waits and not counted twice; outside the lesson a second
-loaf is refused («Hoy no tengo más pan.»). The stall's free-talk prompt `stall-need` does not allow `deny` (it made «no quiero comprar
+loaf is refused («Hoy no tengo más pan.»). The stall's free-talk prompt `shopkeeper.need` does not allow `deny` (it made «no quiero comprar
 pan» unknown). The book's order is now `first-words`, `first-class`, `tengo-y-necesito`, `en-la-tienda`, `el-pueblo`, `numeros-y-pan`,
 `gente-del-pueblo`, `personas`, `como-es`, `ayer-y-manana` (kept until Z12 folds it and Z14 deletes it), `ayer-en-el-pueblo`,
 `manana-en-el-pueblo`, `el-mercado`, `en-la-panaderia`; `requiredLessons` gains `en-la-tienda`.
@@ -475,10 +475,10 @@ bake offer «¿Quieres hacer pan?» shows before the class's first line (older t
 
 ## Lesson 7, «Gente del pueblo» (Z10, D-game-38 phase 2)
 
-`gente-del-pueblo` (the villager, then Domingo; `after: numeros-y-pan`, session 5, level a1) replaces the old 28-step lesson with 17
+`gente-del-pueblo` (the mayor, then Domingo; `after: numeros-y-pan`, session 5, level a1) replaces the old 28-step lesson with 17
 steps; its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Lesson 7 as built"). The axe order `axe-handle` is
 given inside the lesson (`lessonStep: g5-order`, session 5) with Z08's cases; Domingo may still offer it in free talk before the class
-(the class is offered at the villager), and then `g5-order` is skipped. `g3-what` expects the third person (`person`), so «quiero madera»
+(the class is offered at the mayor), and then `g5-order` is skipped. `g3-what` expects the third person (`person`), so «quiero madera»
 or «Domingo quieres madera» there is retried.
 
 **`holdShop` (Z10).** An `answer` step flag: the learner's line is the step's answer, not a purchase, so the shop's miss answers
@@ -502,7 +502,7 @@ comes first and the offer comes back in a later talk. Nor is it made while a rep
 
 ## Lessons 8 and 9, «Personas» and «¿Cómo es?» (Z11, D-game-38 phase 2)
 
-`personas` (the villager, then Pablo; session 6, level a1, 13 steps) teaches the nosotros forms of the spine («Queremos», «Tenemos»,
+`personas` (the mayor, then Pablo; session 6, level a1, 13 steps) teaches the nosotros forms of the spine («Queremos», «Tenemos»,
 «Necesitamos», `person` checked) and «¿Hay pan?» at the stall; `como-es` (León; session 7, level a2, 15 steps) teaches «me gusta» with a
 noun and «mucho», and adjectives («rojas y grandes»). Their steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7
 ("Lessons 8 and 9 as built"). Lesson 9 gives the `water-for-plants` order inside the lesson (`lessonStep: c4-plan`).
@@ -593,14 +593,14 @@ review (the same request line and answer rules as a due phrase), with the Englis
 Not done (R02 as written in the backlog): the retry is not asked one rung lower on the support ladder, and a "miss" at a phrase is not queued (only "no sé").
 
 ```bash
-# S17's route with a "no sé" at the villager's first talk, then a second talk: the villager asks the river question again with the English note (the
+# S17's route with a "no sé" at the mayor's first talk, then a second talk: the mayor asks the river question again with the English note (the
 # console prints second_try_asked and second_try_answered); the closing card, with its summary, is in the last PNG (--size 800x600 for the small window)
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --session-dir /tmp/x04/session --lesson-run first-words --shot /tmp/x04/lesson.png \
   --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
   --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
   --talk shopkeeper --say "quiero agua, por favor" --shot /tmp/x04/stall.png --say "sí, por favor" \
-  --talk villager --say "no sé" --shot /tmp/x04/no-se.png --leave \
-  --talk villager --say "¿dónde está el río?" --shot /tmp/x04/second-try.png \
+  --talk mayor --say "no sé" --shot /tmp/x04/no-se.png --leave \
+  --talk mayor --say "¿dónde está el río?" --shot /tmp/x04/second-try.png \
   --walk-to 234,222 --interact 233,34,222 --look 180,-14 --shot /tmp/x04/river.png \
   --talk guide --say "sí, por favor" --walk-to 153,109 --look 330,-12 --place antorcha@153,74,105 --wait 1 \
   --screenshot /tmp/x04/summary-card.png --frames 90

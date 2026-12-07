@@ -76,7 +76,7 @@ public sealed class ContentSchemaTests
         // village-plan V07: every item names the lesson it belongs to, or null for none; the battery may say its core sessions.
         var schema = await JsonSchema.FromFileAsync(Path.Combine(SchemaFolder, "checks.schema.json"));
         static string Checks(string version, string lesson, string core = "") =>
-            $$"""{ "schemaVersion": {{version}}, {{core}} "items": [ { "id": "say.x", "kind": "production", "phrase": "pedir-agua", {{lesson}} "prompt": "stall-need", "intent": "request_item" } ] }""";
+            $$"""{ "schemaVersion": {{version}}, {{core}} "items": [ { "id": "say.x", "kind": "production", "phrase": "pedir-agua", {{lesson}} "prompt": "shopkeeper.need", "intent": "request_item" } ] }""";
 
         Assert.Empty(schema.Validate(Checks("2", "\"lesson\": \"first-words\",", "\"coreSessions\": 3,")));
         Assert.Empty(schema.Validate(Checks("2", "\"lesson\": null,")));
@@ -106,7 +106,7 @@ public sealed class ContentSchemaTests
     {
         // V01: game/npcs/<id>.json says what the NPC does that was code (the prompts by state, the opening, the voice); a file of schema 1 lacks them.
         var schema = await JsonSchema.FromFileAsync(Path.Combine(SchemaFolder, "npc.schema.json"));
-        static string Npc(string schemaVersion = "2", string prompts = "\"prompts\": { \"idle\": \"fisher-open\" },", string opening = "{ \"event\": \"fisher.greet\", \"when\": \"first\" }", string voice = "{ \"speaker\": 53, \"name\": \"em_santa\", \"speed\": 0.9 }") =>
+        static string Npc(string schemaVersion = "2", string prompts = "\"prompts\": { \"idle\": \"fisher.open\" },", string opening = "{ \"event\": \"fisher.greet\", \"when\": \"first\" }", string voice = "{ \"speaker\": 53, \"name\": \"em_santa\", \"speed\": 0.9 }") =>
             $$"""{ "schemaVersion": {{schemaVersion}}, "id": "fisher", "label": "Pescador", "figure": "fisher", {{prompts}} "opening": {{opening}}, "voice": {{voice}} }""";
         Assert.Empty(schema.Validate(Npc()));
         Assert.Empty(schema.Validate(Npc(opening: "{ \"when\": \"never\" }", voice: "{ \"speaker\": 28, \"name\": \"ef_dora\" }")));
@@ -125,7 +125,7 @@ public sealed class ContentSchemaTests
         // V02: give_item takes a count (a number, or qty: the number the learner said), and the beacon goes to a place of the scene or to the place a slot names.
         var schema = await JsonSchema.FromFileAsync(Path.Combine(SchemaFolder, "host-events.schema.json"));
         static string File(string action, string version = "2") =>
-            $$"""{ "schemaVersion": {{version}}, "events": [ { "npc": "villager", "event": "villager.do", "action": {{action}} } ] }""";
+            $$"""{ "schemaVersion": {{version}}, "events": [ { "npc": "mayor", "event": "mayor.do", "action": {{action}} } ] }""";
         Assert.Empty(schema.Validate(File("""{ "kind": "give_item", "item": "bread", "count": 2 }""")));
         Assert.Empty(schema.Validate(File("""{ "kind": "give_item", "item": "bread", "count": "qty" }""")));
         Assert.Empty(schema.Validate(File("""{ "kind": "point_at_place", "place": "stall" }""")));
@@ -164,8 +164,8 @@ public sealed class ContentSchemaTests
     public async Task ADoStepMayPointAtAPlaceOfTheScene()
     {
         var schema = await JsonSchema.FromFileAsync(Path.Combine(SchemaFolder, "lesson.schema.json"));
-        Assert.Empty(schema.Validate("""{ "schemaVersion": 2, "id": "a", "npc": "villager", "level": "a1", "steps": [{ "id": "s", "type": "do", "pointPlace": "stall", "trigger": { "event": "beacon_reached", "detail": "stall" } }] }"""));
-        Assert.NotEmpty(schema.Validate("""{ "schemaVersion": 2, "id": "a", "npc": "villager", "level": "a1", "steps": [{ "id": "s", "type": "do", "pointPlace": "", "trigger": { "event": "beacon_reached" } }] }"""));
+        Assert.Empty(schema.Validate("""{ "schemaVersion": 2, "id": "a", "npc": "mayor", "level": "a1", "steps": [{ "id": "s", "type": "do", "pointPlace": "stall", "trigger": { "event": "beacon_reached", "detail": "stall" } }] }"""));
+        Assert.NotEmpty(schema.Validate("""{ "schemaVersion": 2, "id": "a", "npc": "mayor", "level": "a1", "steps": [{ "id": "s", "type": "do", "pointPlace": "", "trigger": { "event": "beacon_reached" } }] }"""));
     }
 
     [Fact]

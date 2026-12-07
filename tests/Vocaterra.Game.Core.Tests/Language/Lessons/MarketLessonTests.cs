@@ -137,8 +137,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             Assert.Contains(lesson.Steps, s => s.Line is { } line && row.AudioLineIds.Contains(line.LineId, StringComparer.Ordinal));
         }
 
-        Assert.Equal(["farmer_total.1"], sheet.Find("quince-monedas")!.AudioLineIds);
-        Assert.Equal(["farmer_pay.1"], sheet.Find("te-compro-fruta")!.AudioLineIds);
+        Assert.Equal(["farmer.total.1"], sheet.Find("quince-monedas")!.AudioLineIds);
+        Assert.Equal(["farmer.pay.1"], sheet.Find("te-compro-fruta")!.AudioLineIds);
 
         // The do steps: the trees, back to the bakery, the field, the purchase, the stall. No order: the sale and the purchase are the session's exchange.
         var walks = lesson.Steps.Where(static s => s.Type == LessonStepType.Do).ToList();
@@ -433,8 +433,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         var data = TestGame.Data;
         Assert.Equal(
             ("baker", "farmer", "shopkeeper", "farmer", "baker"),
-            (SpeechSpeakers.OfPool("guide.lesson.baker.fifteen", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.farmer.market", data.Npcs),
-             SpeechSpeakers.OfPool("guide.lesson.shop.market", data.Npcs), SpeechSpeakers.OfPool("farmer_total", data.Npcs), SpeechSpeakers.OfPool("baker_buy", data.Npcs)));
+            (SpeechSpeakers.OfPool("el-mercado.fifteen", data.Npcs), SpeechSpeakers.OfPool("el-mercado.farmer_market", data.Npcs),
+             SpeechSpeakers.OfPool("el-mercado.shopkeeper_market", data.Npcs), SpeechSpeakers.OfPool("farmer.total", data.Npcs), SpeechSpeakers.OfPool("baker.buy", data.Npcs)));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), data.HostEvents.Of("baker", "baker.buy_wood"));
     }
 }

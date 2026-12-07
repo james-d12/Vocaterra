@@ -2,7 +2,7 @@
   "$schema": "../../../schema/lesson.schema.json",
   "schemaVersion": 2,
   "id": "gente-del-pueblo",
-  "npc": "villager",
+  "npc": "mayor",
   "level": "a1",
   "autoStart": false,
   "after": "numeros-y-pan",
@@ -21,13 +21,25 @@
       "tense": "pres"
     }
   ],
+  "speakers": {
+    "gente-del-pueblo.need": "mayor",
+    "gente-del-pueblo.order": "smith",
+    "gente-del-pueblo.plan": "smith",
+    "gente-del-pueblo.smith": "mayor",
+    "gente-del-pueblo.today": "mayor",
+    "gente-del-pueblo.want": "smith",
+    "gente-del-pueblo.wants": "mayor",
+    "gente-del-pueblo.what": "mayor",
+    "gente-del-pueblo.who": "mayor",
+    "gente-del-pueblo.your_name": "mayor"
+  },
   "steps": [
     {
       "id": "g1-name",
       "type": "answer",
       "phrase": "me-llamo-player",
-      "prompt": "lesson-my-name",
-      "line": "guide.lesson.villager.your_name.1",
+      "prompt": "first-words.my_name",
+      "line": "gente-del-pueblo.your_name.1",
       "build": true,
       "person": "1sg"
     },
@@ -37,38 +49,38 @@
       "candidates": [
         {
           "phrase": "necesito-pan",
-          "line": "guide.lesson.villager.need.1"
+          "line": "gente-del-pueblo.need.1"
         },
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.villager.today.1"
+          "line": "gente-del-pueblo.today.1"
         }
       ]
     },
     {
       "id": "g2-smith",
       "type": "model",
-      "line": "guide.lesson.villager.smith.1"
+      "line": "gente-del-pueblo.smith.1"
     },
     {
       "id": "g2-who",
       "type": "answer",
       "phrase": "es-el-herrero",
-      "prompt": "lesson-who",
-      "line": "guide.lesson.villager.who.1",
+      "prompt": "gente-del-pueblo.who",
+      "line": "gente-del-pueblo.who.1",
       "person": "3sg"
     },
     {
       "id": "g3-wants",
       "type": "model",
-      "line": "guide.lesson.villager.wants.1"
+      "line": "gente-del-pueblo.wants.1"
     },
     {
       "id": "g3-what",
       "type": "answer",
       "phrase": "domingo-quiere-madera",
-      "prompt": "lesson-she",
-      "line": "guide.lesson.villager.what.1",
+      "prompt": "gente-del-pueblo.she",
+      "line": "gente-del-pueblo.what.1",
       "build": true,
       "person": "3sg"
     },
@@ -86,8 +98,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "como-te-llamas",
-      "prompt": "smith-open",
-      "line": "smith_greet.1",
+      "prompt": "smith.open",
+      "line": "smith.greet.1",
       "person": "2sg"
     },
     {
@@ -95,8 +107,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "mucho-gusto-said",
-      "prompt": "lesson-hello",
-      "line": "smith_name.1",
+      "prompt": "first-words.hello",
+      "line": "smith.name.1",
       "build": true
     },
     {
@@ -104,8 +116,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "quiero-el-hacha-por-favor",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.smith.want.1",
+      "prompt": "first-class.want",
+      "line": "gente-del-pueblo.want.1",
       "person": "1sg",
       "holdShop": true
     },
@@ -114,16 +126,16 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "si-por-favor",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.smith.order.1"
+      "prompt": "first-class.offer",
+      "line": "gente-del-pueblo.order.1"
     },
     {
       "id": "g5-plan",
       "type": "answer",
       "npc": "smith",
       "phrase": "voy-a-buscar-madera",
-      "prompt": "lesson-wood-plan",
-      "line": "guide.lesson.smith.plan.1",
+      "prompt": "numeros-y-pan.wood_plan",
+      "line": "gente-del-pueblo.plan.1",
       "build": true,
       "person": "1sg",
       "tense": "ir-a"
@@ -153,15 +165,15 @@
       "type": "repeat",
       "npc": "smith",
       "phrase": "gracias",
-      "prompt": "lesson-thanks"
+      "prompt": "tengo-y-necesito.thanks"
     },
     {
       "id": "g6-bye",
       "type": "answer",
       "npc": "smith",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "smith_bye.1"
+      "prompt": "first-words.bye",
+      "line": "smith.bye.1"
     },
     {
       "id": "g6-recap",

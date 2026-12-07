@@ -160,19 +160,19 @@ public sealed class ScenarioScriptTests
             Talk("shopkeeper"),
             Say("quiero agua, por favor"),
             Move(VoxelStep.WalkTo(60, 52)),
-            Talk("villager"),
-            new ScriptStep(ScriptStepKind.Shot, Value: "villager.png"),
+            Talk("mayor"),
+            new ScriptStep(ScriptStepKind.Shot, Value: "mayor.png"),
         };
         using var run = new Harness(steps);
 
         run.Go();
 
         Assert.Equal(1, run.Closes); // the walk closed the shopkeeper's panel, as Esc would; the second talk found it closed
-        Assert.Equal("villager", run.Dialogue.Npc);
+        Assert.Equal("mayor", run.Dialogue.Npc);
         Assert.Equal("Tomás (Alcalde)", run.Dialogue.NpcName);
         Assert.Equal("Hola.", Assert.Single(run.Dialogue.Lines).Text); // the shopkeeper's page is gone
         Assert.Single(run.Shots);
-        Assert.StartsWith("villager.png@", run.Shots[0], StringComparison.Ordinal);
+        Assert.StartsWith("mayor.png@", run.Shots[0], StringComparison.Ordinal);
         Assert.Equal(1, run.Session.Simulation.Inventory.Count(ItemId.Bottle)); // what the shopkeeper gave stays
         Assert.Contains(run.Session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.TalkClosed, Npc: "shopkeeper" });
     }
@@ -180,12 +180,12 @@ public sealed class ScenarioScriptTests
     [Fact]
     public void TalkingStraightToAnotherNpcClosesTheOpenPanelFirst()
     {
-        using var run = new Harness([Talk("shopkeeper"), Talk("villager")]);
+        using var run = new Harness([Talk("shopkeeper"), Talk("mayor")]);
 
         run.Go();
 
         Assert.Equal(1, run.Closes);
-        Assert.Equal("villager", run.Dialogue.Npc);
+        Assert.Equal("mayor", run.Dialogue.Npc);
         Assert.Equal(2, run.Openings.Count);
     }
 
@@ -248,7 +248,7 @@ public sealed class ScenarioScriptTests
     {
         string Digest()
         {
-            using var run = new Harness([Talk("villager"), Say("¿dónde está el río?")]);
+            using var run = new Harness([Talk("mayor"), Say("¿dónde está el río?")]);
             run.Go();
             return run.Session.Simulation.ComputeStateDigest() + "|" + string.Join('|', run.Session.Events.Select(static e => e.Text)) + "|" + run.Session.Conversation.Context.HostStateHash;
         }

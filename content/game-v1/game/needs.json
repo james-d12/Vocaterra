@@ -72,7 +72,7 @@
   ],
   "gifts": [
     { "npc": "shopkeeper", "item": "bread", "per": "day" },
-    { "npc": "villager", "item": "bread", "per": "day" },
+    { "npc": "mayor", "item": "bread", "per": "day" },
     { "npc": "guide", "item": "water-bottle", "per": "day" }
   ],
   "planting": {

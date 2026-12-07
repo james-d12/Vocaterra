@@ -23,7 +23,7 @@ public sealed class BookPagesTests
 
     private static InputEntry Entry(long id, string text, IReadOnlyList<GuideWord> words, InputSource source = InputSource.Voice, string? npc = "guide",
         InputPlace place = InputPlace.Dialogue, string? unit = null, bool communicated = true, IReadOnlyList<GuideError>? errors = null, string intent = "ask_directions") =>
-        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, npc, "guide-open", place, unit, intent, communicated, false, errors ?? [], words);
+        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, npc, "guide.open", place, unit, intent, communicated, false, errors ?? [], words);
 
     private static GuideWord Word(string text, string lemma, string pos, int start, string? person = null, string? number = null, string? tense = null,
         string? mood = null, string? gender = null) =>
@@ -363,13 +363,13 @@ public sealed class BookPagesTests
         Assert.Equal("meet Luna first", LessonLines(session, "first-class").Why.Aside); // her first class: Luna is not met yet
 
         (title, why) = LessonLines(session, "personas");
-        Assert.Equal("meet Tomás first", why.Aside); // the villager by his name (#52); the day opens nothing (L01)
+        Assert.Equal("meet Tomás first", why.Aside); // the mayor by his name (#52); the day opens nothing (L01)
         Assert.Equal(BookTone.Unseen, title.Tone);
         Assert.Equal(BookMark.Wait, title.Mark);
         Assert.Equal("meet Mar first", LessonLines(session, "el-pueblo").Why.Aside);
 
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         _ = session.OpenTalk("fisher");
         (title, why) = LessonLines(session, "personas");
         Assert.Equal("open: ask Tomás", why.Aside);
@@ -383,7 +383,7 @@ public sealed class BookPagesTests
     [Fact]
     public void InSessionEightEveryOpenClassIsOnOfferAtItsTeacherAndNoneIsNext()
     {
-        // The learner's route into session 8, as --skip-to-session 8 builds it: ¿Cómo es? completed in session 7, the villager met; Ayer en el pueblo is open, not "next".
+        // The learner's route into session 8, as --skip-to-session 8 builds it: ¿Cómo es? completed in session 7, the mayor met; Ayer en el pueblo is open, not "next".
         var session = TestGame.NewSessionWithShippedLessons();
         SessionSkip.Apply(session, 8);
 
@@ -412,7 +412,7 @@ public sealed class BookPagesTests
         var (title, _) = LessonLines(session, "personas");
         Assert.StartsWith("in progress: ", title.Aside, StringComparison.Ordinal);
         Assert.Equal(BookMark.Half, title.Mark); // under way: no wait text
-        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 7, "villager"), session.Lessons.WaitOf("ayer-y-manana")); // Z07: the old lesson waits in the book after ¿Cómo es?, session 7
+        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 7, "mayor"), session.Lessons.WaitOf("ayer-y-manana")); // Z07: the old lesson waits in the book after ¿Cómo es?, session 7
     }
 
     [Fact]
@@ -444,7 +444,7 @@ public sealed class BookPagesTests
     {
         Assert.NotNull(English.Value);
         InputEntry At(long id, int session, string text, bool communicated, bool held = false, IReadOnlyList<GuideError>? errors = null, string intent = "ask_directions") =>
-            new(id, session, id, InputSource.Voice, text, "guide", "guide-open", InputPlace.Dialogue, null, intent, communicated, held, errors ?? [], []);
+            new(id, session, id, InputSource.Voice, text, "guide", "guide.open", InputPlace.Dialogue, null, intent, communicated, held, errors ?? [], []);
         var error = new GuideError("agreement", "el", "la", new TextSpan(0, 3));
         var recent = new[]
         {
@@ -470,7 +470,7 @@ public sealed class BookPagesTests
     [Fact]
     public void AHeldLineIsShownAsUncertainInEnglish()
     {
-        var held = new InputEntry(1, 1, 0, InputSource.Voice, "quiero", "guide", "guide-open", InputPlace.Dialogue, null, "ask_directions", false, true, [], []);
+        var held = new InputEntry(1, 1, 0, InputSource.Voice, "quiero", "guide", "guide.open", InputPlace.Dialogue, null, "ask_directions", false, true, [], []);
         var lines = BookPages.Said([held], English.Value, []);
         Assert.Equal(English.Value.FeedbackFor(held)[0], lines.Last().Text);
         Assert.Equal(BookMark.Dot, lines.First(static l => l.Kind == BookLineKind.Entry).Mark);

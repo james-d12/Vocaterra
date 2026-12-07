@@ -186,15 +186,15 @@
   "decision": {
     "agent": {
       "next": {
-        "agentId": "villager",
+        "agentId": "mayor",
         "stateId": "idle",
         "interactionCounter": 8
       },
       "actions": [
         {
-          "dialogueIntent": "villager_give",
-          "hostEvent": "villager.give",
-          "variantIndex": 0
+          "dialogueIntent": "mayor.give",
+          "hostEvent": "mayor.give",
+          "variantIndex": 1
         }
       ]
     },
@@ -247,13 +247,13 @@
   "response": {
     "lines": [
       {
-        "lineId": "feedback.recast.1",
-        "text": "Sí, «yo quiero dos espadas». ¡Muy bien!",
+        "lineId": "feedback.recast.2",
+        "text": "Claro, «yo quiero dos espadas». Muy bien.",
         "isRecast": true
       },
       {
-        "lineId": "villager_give.1",
-        "text": "Aquí tienes.",
+        "lineId": "mayor.give.2",
+        "text": "Toma.",
         "isRecast": false
       }
     ]
@@ -262,8 +262,8 @@
   "repair": null,
   "replay": {
     "clipHash": "6c745422b842acff0e81cf27cc255fcc508a67ac1a0837c2480c62646b7d5100",
-    "promptId": "villager-open",
-    "hostStateHash": "e13cf8b1167ddd4cee1ad85262ae39f9790734115bf26ab46d8923c2d9ec18db",
+    "promptId": "mayor.open",
+    "hostStateHash": "84f13b41e2984294176eaa8da9f234965c0cffd3ac9a8676982280a28ecebac2",
     "versions": {
       "contentHash": "<bundle-hash>",
       "modelHashes": {

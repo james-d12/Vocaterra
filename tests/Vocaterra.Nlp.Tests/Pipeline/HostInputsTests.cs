@@ -11,7 +11,7 @@ namespace Vocaterra.Nlp.Pipeline.Tests;
 /// <summary>Tests for the host inputs of an utterance: <see cref="ConversationContext.HostSlots"/> and <see cref="ConversationContext.ExtraSkills"/>.</summary>
 public sealed class HostInputsTests
 {
-    // Two variants of the villager's give reply (the pool has two) and of the conjugation recast, each reading host slots through the same formatters verdict
+    // Two variants of the mayor's give reply (the pool has two) and of the conjugation recast, each reading host slots through the same formatters verdict
     // slots use.
     private static readonly string[] OfferReplies =
     [
@@ -26,7 +26,7 @@ public sealed class HostInputsTests
         _bundle = FixtureBundle.Create(
             pools =>
             {
-                TwoPhaseTests.SetVariants(pools, "villager_give", OfferReplies);
+                TwoPhaseTests.SetVariants(pools, "mayor.give", OfferReplies);
                 TwoPhaseTests.SetVariants(
                     pools,
                     "feedback.recast.conj.person",
@@ -49,8 +49,8 @@ public sealed class HostInputsTests
     {
         return ConversationContext.Create(
             42,
-            "villager",
-            new AgentState("villager", "idle", 0),
+            "mayor",
+            new AgentState("mayor", "idle", 0),
             new StoredTimestamp(1_700_000_000),
             LearnerModel.New(),
             null,
@@ -76,7 +76,7 @@ public sealed class HostInputsTests
     {
         var result = Run(Context(FullHost()));
 
-        var reply = result.Response.Lines.Single(static line => line.LineId.StartsWith("villager_give", StringComparison.Ordinal));
+        var reply = result.Response.Lines.Single(static line => line.LineId.StartsWith("mayor.give", StringComparison.Ordinal));
         Assert.Contains("el árbol, a la derecha, a un metro.", reply.Text, StringComparison.Ordinal);
     }
 
@@ -130,7 +130,7 @@ public sealed class HostInputsTests
         var recast = withoutLandmark.Response.Lines.Single(static line => line.IsRecast);
         Assert.StartsWith("feedback.recast.", recast.LineId, StringComparison.Ordinal);
         Assert.DoesNotContain("conj.person", recast.LineId, StringComparison.Ordinal);
-        Assert.Contains(withoutLandmark.Response.Lines, static line => line.LineId.StartsWith("villager_give", StringComparison.Ordinal));
+        Assert.Contains(withoutLandmark.Response.Lines, static line => line.LineId.StartsWith("mayor.give", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -199,7 +199,7 @@ public sealed class HostInputsTests
         var plain = Context();
         var explicitEmpty = Context(SlotMap.Empty, []);
         var learner = LearnerModel.New();
-        var legacy = CanonicalJson.Hash(new LegacySnapshot(42, "villager", new AgentState("villager", "idle", 0), new StoredTimestamp(1_700_000_000), learner, new SortedDictionary<string, int>(StringComparer.Ordinal)));
+        var legacy = CanonicalJson.Hash(new LegacySnapshot(42, "mayor", new AgentState("mayor", "idle", 0), new StoredTimestamp(1_700_000_000), learner, new SortedDictionary<string, int>(StringComparer.Ordinal)));
 
         Assert.Equal(legacy, plain.HostStateHash);
         Assert.Equal(legacy, explicitEmpty.HostStateHash);

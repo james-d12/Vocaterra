@@ -24,34 +24,34 @@ public class ClausePersonLinesTests
 
     public static TheoryData<string, string, string> Lines => new()
     {
-        { "lesson-want", "Quiero comprar pan, pero no tengo monedas.", "state_want neg []" },
-        { "lesson-want", "quiero comprar pan, pero no tengo monedas", "state_want neg []" },
-        { "lesson-want", "quieres comprar pan, pero no tengo monedas", "state_want neg []" },
-        { "lesson-want", "Quieres comprar pan, pero no tengo monedas.", "state_want neg []" },
-        { "lesson-want", "quiero comprar pan, pero no tienes monedas", "state_want neg []" },
-        { "lesson-want", "yo quieres pan y tengo agua", "state_want - [quieres>quiero]" },
-        { "lesson-want", "no necesito comprar las veintidós prácticas pero no tienes cantidad", "state_want neg []" },
-        { "lesson-want", "quiero pan y tengo agua", "state_want - []" },
-        { "lesson-want", "tengo agua y quiero pan", "state_want - []" },
-        { "lesson-want", "quiero pan, ¿y tú?", "state_want - []" },
-        { "lesson-want", "¿tienes agua? quiero pan", "state_want - []" },
-        { "stall-need", "quiero pan, pero no tengo monedas", "state_have neg []" },
-        { "stall-need", "quieres pan, pero no tengo monedas", "state_have neg []" },
-        { "stall-need", "quiero pan, pero no tienes monedas", "state_have neg []" },
-        { "stall-need", "tengo pan, ¿tienes agua?", "state_have - []" },
-        { "stall-need", "quiero dos espadas", "request_item - []" },
-        { "lesson-want", "yo quieres agua", "state_want - [quieres>quiero]" },
-        { "lesson-want", "quiero agua, por favor", "state_want - []" },
+        { "first-class.want", "Quiero comprar pan, pero no tengo monedas.", "state_want neg []" },
+        { "first-class.want", "quiero comprar pan, pero no tengo monedas", "state_want neg []" },
+        { "first-class.want", "quieres comprar pan, pero no tengo monedas", "state_want neg []" },
+        { "first-class.want", "Quieres comprar pan, pero no tengo monedas.", "state_want neg []" },
+        { "first-class.want", "quiero comprar pan, pero no tienes monedas", "state_want neg []" },
+        { "first-class.want", "yo quieres pan y tengo agua", "state_want - [quieres>quiero]" },
+        { "first-class.want", "no necesito comprar las veintidós prácticas pero no tienes cantidad", "state_want neg []" },
+        { "first-class.want", "quiero pan y tengo agua", "state_want - []" },
+        { "first-class.want", "tengo agua y quiero pan", "state_want - []" },
+        { "first-class.want", "quiero pan, ¿y tú?", "state_want - []" },
+        { "first-class.want", "¿tienes agua? quiero pan", "state_want - []" },
+        { "shopkeeper.need", "quiero pan, pero no tengo monedas", "state_have neg []" },
+        { "shopkeeper.need", "quieres pan, pero no tengo monedas", "state_have neg []" },
+        { "shopkeeper.need", "quiero pan, pero no tienes monedas", "state_have neg []" },
+        { "shopkeeper.need", "tengo pan, ¿tienes agua?", "state_have - []" },
+        { "shopkeeper.need", "quiero dos espadas", "request_item - []" },
+        { "first-class.want", "yo quieres agua", "state_want - [quieres>quiero]" },
+        { "first-class.want", "quiero agua, por favor", "state_want - []" },
     };
 
     /// <summary>
-    /// M107 (O14, seed 2Lndju2Lj-B4): «no sabe por favor» at <c>lesson-wellbeing</c> reads an intent that carries its own negation, so the verdict reports no negation (Z01b);
+    /// M107 (O14, seed 2Lndju2Lj-B4): «no sabe por favor» at <c>first-words.wellbeing</c> reads an intent that carries its own negation, so the verdict reports no negation (Z01b);
     /// the fuzz's by-hand composition had left <c>InherentNegation</c> out and saw <c>negated</c> true.
     /// </summary>
     [Fact]
     public void AnIntentThatCarriesItsOwnNegationReportsNoNegation()
     {
-        var spec = TestSupport.Bundle.Prompts["lesson-wellbeing"];
+        var spec = TestSupport.Bundle.Prompts["first-words.wellbeing"];
         var result = TestSupport.Pipeline("no sabe por favor", spec.Mode).Evaluate(TestSupport.Clip(), spec, TestSupport.Context(agentId: "innkeeper"));
         var carries = TestSupport.Bundle.Intents.Find(result.Verdict.Intent.Value)?.InherentNegation == true;
         Assert.Equal("dont_know True False", $"{result.Verdict.Intent.Value} {carries} {result.Verdict.Negated}");

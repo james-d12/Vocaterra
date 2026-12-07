@@ -12,7 +12,7 @@ namespace Vocaterra.Game.Core.Language.Phrases;
 /// <param name="Phrase">The Spanish phrase (<c>Quiero agua, por favor.</c>).</param>
 /// <param name="Meaning">The English meaning (<c>I want water, please.</c>).</param>
 /// <param name="Glosses">The word glosses (<c>quiero = I want</c>), possibly none.</param>
-/// <param name="AudioLineId">The bundle line id of the phrase's model audio (<c>shop_help_ask.1</c>), or <see langword="null"/>.</param>
+/// <param name="AudioLineId">The bundle line id of the phrase's model audio (<c>shopkeeper.help_ask.1</c>), or <see langword="null"/>.</param>
 /// <param name="EnglishShown">Whether the English (the meaning, the glosses and the explanation) is drawn now: at the first rung of the ladder, and on every rung once the help key was pressed (S16, D-game-13).</param>
 /// <param name="Explanation">The short English explanation of the phrase from the game's English text (<c>game/english.json</c>), or <see langword="null"/> when it has none.</param>
 public sealed record SupportCard(string PhraseId, string Phrase, string Meaning, IReadOnlyList<string> Glosses, string? AudioLineId, bool EnglishShown = true, string? Explanation = null)

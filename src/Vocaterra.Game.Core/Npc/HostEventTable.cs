@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Npc;
 
 /// <summary>
 /// What each NPC host event does in the world (content-plan 3.6, C08), read from <c>game/host-events.json</c>: the shopkeeper's <c>stall.give_water</c> gives the
-/// bottle, the villager's <c>villager.point</c> points the beacon at the place the learner asked for. The core's agents raise the host events; the game gives each
+/// bottle, the mayor's <c>mayor.point</c> points the beacon at the place the learner asked for. The core's agents raise the host events; the game gives each
 /// one its action. An event the file does not map changes nothing. The field is <c>action</c>, because the core's <c>effects/effects.json</c> already says "effect"
 /// for another thing. Schema 2 (village-plan V02) gave <c>give_item</c> a count and added the pointing at a place and at the place a slot names; V03 added
 /// <c>take_item</c> and <c>sell</c>.

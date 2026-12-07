@@ -246,7 +246,7 @@ public sealed class CorrectSentenceFuzzTests(ITestOutputHelper output)
     /// words alone, with no grammar of any prompt: for a correct sentence nothing but <c>vocab.unknown</c> on a name only a <c>[WORD]</c> of a grammar reads (no
     /// lexicon has it). Errors are compared by tag and span. A pronunciation tag is not grammar and is left out on both sides, as in O3's first check (the grader
     /// scores no pronunciation, so none arises). Since M75 there is no exception (a widening): M72 had to admit the derived <c>vocab.wrong</c> of M67's near miss
-    /// (within the fuzzy budget for the line's own length), about one sentence in 2,000 (<c>rápido por favor</c> at <c>lesson-had</c>, 4 edits from the alias
+    /// (within the fuzzy budget for the line's own length), about one sentence in 2,000 (<c>rápido por favor</c> at <c>ayer-y-manana.had</c>, 4 edits from the alias
     /// <c>ayuda por favor</c>), and M75's near miss, one word of a slip pair from the nearest answer phrase, names a word only where the sentence missed it. Before
     /// M72 the derived <c>vocab.wrong</c> fell on such a sentence at every prompt whose answers it missed.
     /// </summary>

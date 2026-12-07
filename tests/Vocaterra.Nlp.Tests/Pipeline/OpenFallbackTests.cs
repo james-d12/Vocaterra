@@ -30,7 +30,7 @@ public class OpenFallbackTests
         var recognizer = new ScriptedWordRecognizer(Constrained(string.Empty), open);
         var services = TestSupport.Services(open.Transcript, RecognitionMode.Constrained);
         services = services.WithRecognizers(recognizer, services.PhonemeRecognizer);
-        return new UtterancePipeline(services, options).Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith-open"]);
+        return new UtterancePipeline(services, options).Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith.open"]);
     }
 
     private static (UtterancePipeline Pipeline, ScriptedWordRecognizer Recognizer) Build(string constrained, string open, PipelineOptions? options, bool phonemes = false)
@@ -55,9 +55,9 @@ public class OpenFallbackTests
     }
 
     [Theory]
-    [InlineData("smith-open", "hola")]
-    [InlineData("stall-offer", "sí")]
-    [InlineData("baker-open", "quiero dos panes por favor")]
+    [InlineData("smith.open", "hola")]
+    [InlineData("shopkeeper.offer", "sí")]
+    [InlineData("baker.open", "quiero dos panes por favor")]
     public void AFirstReadingThatIsTakenDecodesOnce(string promptId, string heard)
     {
         var analysis = Analyze(promptId, heard, "me gusta el río", On, out var recognizer);
@@ -71,7 +71,7 @@ public class OpenFallbackTests
     [Fact]
     public void AnOffPromptFreeReadingIsTakenAsOffPromptAndMarkedOpen()
     {
-        var analysis = Analyze("smith-open", string.Empty, "me gusta el río", On, out var recognizer);
+        var analysis = Analyze("smith.open", string.Empty, "me gusta el río", On, out var recognizer);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Equal([RecognitionMode.Constrained, RecognitionMode.Open], recognizer.Requests.Select(static r => r.Mode));
@@ -83,8 +83,8 @@ public class OpenFallbackTests
     }
 
     [Theory]
-    [InlineData("smith-open", "mañana voy a comprar pan", "state_action")]
-    [InlineData("baker-open", "tengo dos manzanas", "state_have")]
+    [InlineData("smith.open", "mañana voy a comprar pan", "state_action")]
+    [InlineData("baker.open", "tengo dos manzanas", "state_have")]
     public void AnAllowedIntentOutsideTheAnswerRowsBecomesUnderstood(string promptId, string spoken, string intent)
     {
         // The constrained decode drops the line as [unk]; without the fallback it is not understood, with it the line is read as the typed line is.
@@ -112,7 +112,7 @@ public class OpenFallbackTests
     [InlineData("hoy llueve mucho")]
     public void TheFreePassReadsAHeardLineAsTheSameTextTypedIsRead(string text)
     {
-        foreach (var promptId in new[] { "fisher-open", "baker-open", "smith-open", "farmer-open", "stall-need", "stall-offer", "guide-offer" })
+        foreach (var promptId in new[] { "fisher.open", "baker.open", "smith.open", "farmer.open", "shopkeeper.need", "shopkeeper.offer", "guide.offer" })
         {
             var prompt = TestSupport.Bundle.Prompts[promptId];
             var typed = TestSupport.Pipeline(text, RecognitionMode.Open).Analyze(TestSupport.Clip(), prompt).Verdict;
@@ -137,8 +137,8 @@ public class OpenFallbackTests
     [Fact]
     public void AFreeReadingThatIsNotTakenKeepsTheFirstVerdict()
     {
-        var kept = Analyze("smith-open", string.Empty, "el gato duerme", On, out var recognizer);
-        var plain = Analyze("smith-open", string.Empty, "el gato duerme", null, out _);
+        var kept = Analyze("smith.open", string.Empty, "el gato duerme", On, out var recognizer);
+        var plain = Analyze("smith.open", string.Empty, "el gato duerme", null, out _);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Null(kept.Verdict.OffPromptIntent);
@@ -153,7 +153,7 @@ public class OpenFallbackTests
     public void ALineHeardOnlyAsUnknownsIsReadAgainFreely()
     {
         // Every word of the constrained decode is [unk], so nothing is left of it after cleaning; the free decode has the words.
-        var analysis = Analyze("smith-open", "[unk] [unk]", "tengo un hacha", On, out var recognizer);
+        var analysis = Analyze("smith.open", "[unk] [unk]", "tengo un hacha", On, out var recognizer);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.True(analysis.Verdict.Communicated);
@@ -175,9 +175,9 @@ public class OpenFallbackTests
     }
 
     [Theory]
-    [InlineData("smith-open", "", "me gusta el río")]
-    [InlineData("smith-open", "hola", "me gusta el río")]
-    [InlineData("smith-open", "[unk]", "mañana voy a comprar pan")]
+    [InlineData("smith.open", "", "me gusta el río")]
+    [InlineData("smith.open", "hola", "me gusta el río")]
+    [InlineData("smith.open", "[unk]", "mañana voy a comprar pan")]
     public void WithTheOptionOffTheRecognizerIsCalledOnceAndTheFirstReadingStands(string promptId, string constrained, string open)
     {
         var analysis = Analyze(promptId, constrained, open, null, out var recognizer);
@@ -200,7 +200,7 @@ public class OpenFallbackTests
         services = services.WithRecognizers(recognizer, null);
         var pipeline = new UtterancePipeline(services, On);
 
-        var analysis = pipeline.Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith-open"]);
+        var analysis = pipeline.Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith.open"]);
 
         Assert.Equal(1, recognizer.CallCount);
         Assert.Equal(new IntentId("state_like"), analysis.Verdict.OffPromptIntent);
@@ -212,7 +212,7 @@ public class OpenFallbackTests
         var (live, _) = Build(string.Empty, "tengo un hacha", On, phonemes: true);
         var context = TestSupport.Context(agentId: "smith");
         var clip = TestSupport.Clip();
-        var trace = live.Trace(clip, TestSupport.Bundle.Prompts["smith-open"], context);
+        var trace = live.Trace(clip, TestSupport.Bundle.Prompts["smith.open"], context);
         var envelope = ReplayEnvelope.From(trace, context);
         using var writer = new StringWriter();
         new ReplayLog(writer).Append(envelope);
@@ -233,7 +233,7 @@ public class OpenFallbackTests
     {
         var (live, _) = Build(string.Empty, "el gato duerme", On);
         var context = TestSupport.Context(agentId: "smith");
-        var trace = live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith-open"], context);
+        var trace = live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith.open"], context);
         var envelope = ReplayEnvelope.From(trace, context);
 
         Assert.Equal(RecognitionMode.Constrained, envelope.Asr.Mode);
@@ -251,7 +251,7 @@ public class OpenFallbackTests
         var (on, _) = Build(string.Empty, "el gato duerme", On);
         var (off, _) = Build(string.Empty, "el gato duerme", null);
         var context = TestSupport.Context(agentId: "smith");
-        var prompt = TestSupport.Bundle.Prompts["smith-open"];
+        var prompt = TestSupport.Bundle.Prompts["smith.open"];
 
         Assert.Equal(CanonicalJson.Serialize(off.Trace(TestSupport.Clip(), prompt, context)), CanonicalJson.Serialize(on.Trace(TestSupport.Clip(), prompt, context)));
     }
@@ -333,7 +333,7 @@ public class OpenFallbackTests
         services = services.WithRecognizers(recognizer, services.PhonemeRecognizer);
         var strict = new PipelineOptions { OpenRecognitionFallback = true, OpenPassWordFloor = 1.0 };
 
-        var analysis = new UtterancePipeline(services, strict).Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith-open"]);
+        var analysis = new UtterancePipeline(services, strict).Analyze(TestSupport.Clip(), TestSupport.Bundle.Prompts["smith.open"]);
 
         Assert.True(analysis.Verdict.Communicated);
         Assert.Equal(1, recognizer.CallCount);

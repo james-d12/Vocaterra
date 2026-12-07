@@ -12,7 +12,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
 /// The lesson "Ayer y mañana" of session 3 (S27, D-game-19): the near future with <c>ir a</c> and an infinitive, a few preterite forms, the time words, the present of <c>ir</c>;
-/// its walk from the villager to the shopkeeper, the tense check of its answer steps (next to S26's person check), the forms it declares (the near future as a periphrastic form),
+/// its walk from the mayor to the shopkeeper, the tense check of its answer steps (next to S26's person check), the forms it declares (the near future as a periphrastic form),
 /// and the fix that a lesson miss is not credited as a use of the phrase.
 /// </summary>
 public sealed class TenseLessonTests(ITestOutputHelper output)
@@ -21,20 +21,20 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    private static VoxelSession SessionThreeAtVillager()
+    private static VoxelSession SessionThreeAtMayor()
     {
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // «Ayer y mañana» comes after «¿Cómo es?» since Z07: the whole chain before it is counted done
         session.Day = 7;
         session.Sitting = 7;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         return session;
     }
 
     private static VoxelSession AtStep(string stepId)
     {
-        var session = SessionThreeAtVillager();
+        var session = SessionThreeAtMayor();
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             if (step.Id == "f3-walk")
@@ -57,17 +57,17 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     // ---- The lesson
 
     [Fact]
-    public void AyerYMananaIsTheVillagersLessonOfSessionThreeWithTheShopkeeperAsItsSecondNpc()
+    public void AyerYMananaIsTheMayorsLessonOfSessionThreeWithTheShopkeeperAsItsSecondNpc()
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("villager", 7, false), (lesson.Npc, lesson.Session, lesson.AutoStart)); // Z07: after ¿Cómo es? in the book, session 7
+        Assert.Equal(("mayor", 7, false), (lesson.Npc, lesson.Session, lesson.AutoStart)); // Z07: after ¿Cómo es? in the book, session 7
         Assert.Contains("Ayer y mañana", lesson.Objective, StringComparison.Ordinal); // the objective names it
         Assert.StartsWith("Session 7", lesson.Objective, StringComparison.Ordinal);
-        Assert.Equal(["villager", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
+        Assert.Equal(["mayor", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
         Assert.Equal(["voy-a-comer-pan", "vamos-a-comer-fruta", "ayer-comi-fruta", "ayer-fui-al-rio", "ayer-bebi-agua", "voy-a-ir-al-rio"], lesson.TaughtPhrases);
         var walk = Assert.Single(lesson.Steps, static s => s.Type == LessonStepType.Do);
-        Assert.Equal(("talk_opened", "shopkeeper", "tienda"), (walk.Event, walk.At, walk.Point)); // the walk from the villager to the stall
+        Assert.Equal(("talk_opened", "shopkeeper", "tienda"), (walk.Event, walk.At, walk.Point)); // the walk from the mayor to the stall
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 24); // the lesson stays within ten minutes (the S26 lessons have 20 and 37 steps)
         foreach (var step in lesson.Steps.Where(static s => s.Line is not null))
@@ -117,7 +117,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonsDoStepIsInTheTrackerOnlyWhenTheLessonStripDoesNotShowIt()
     {
-        var session = SessionThreeAtVillager();
+        var session = SessionThreeAtMayor();
         while (session.Lessons.Current is { } step && step.Id != "f3-walk")
         {
             _ = LessonDriver.DoStep(session);
@@ -130,9 +130,9 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheLessonRunsFromTheVillagerToTheShopkeeperWithTypedAnswersAndEveryStepEndsDone()
+    public void TheLessonRunsFromTheMayorToTheShopkeeperWithTypedAnswersAndEveryStepEndsDone()
     {
-        var session = SessionThreeAtVillager();
+        var session = SessionThreeAtMayor();
         Assert.True(session.Lessons.Engaged);
         Assert.Equal("f0-intro", session.Lessons.Current!.Id);
         var done = new List<LessonDriver.Done>();
@@ -172,8 +172,8 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
             Assert.Empty(d.Turn.HostEvents); // a statement about an action hands nothing over
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
-        Assert.Equal(["villager", "villager", "shopkeeper", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
-        Assert.Equal("ayer-en-el-pueblo", session.Lessons.OfferFor("villager")!.LessonId); // the villager's next class of the series (Z07: Personas was done before this lesson)
+        Assert.Equal(["mayor", "mayor", "shopkeeper", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
+        Assert.Equal("ayer-en-el-pueblo", session.Lessons.OfferFor("mayor")!.LessonId); // the mayor's next class of the series (Z07: Personas was done before this lesson)
         Assert.Equal(6, session.Events.OfType<PhraseUse>().Count(static u => u.Kind != PhraseUseKind.DontKnow && u.PhraseId is "voy-a-comer-pan" or "vamos-a-comer-fruta" or "ayer-comi-fruta" or "ayer-fui-al-rio" or "ayer-bebi-agua" or "voy-a-ir-al-rio"));
     }
 
@@ -304,7 +304,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         const string Plain = """
             { "schemaVersion": 1, "lessons": [ { "id": "t", "npc": "guide", "level": "a1", "title": "T", "english": "E", "steps": [
-              { "id": "say", "type": "repeat", "phrase": "voy-a-comer-pan", "prompt": "lesson-plan", "english": "Say it." },
+              { "id": "say", "type": "repeat", "phrase": "voy-a-comer-pan", "prompt": "ayer-y-manana.plan", "english": "Say it." },
               { "id": "end", "type": "explain", "english": "Done." } ] } ] }
             """;
         var session = TestGame.NewSession(lessons: TestGame.Lessons(Plain));
@@ -467,7 +467,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         string Lesson(string extra, string step) =>
             "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", " + extra + " \"steps\": [ " + step + " ] } ] }";
-        const string Say = "{ \"id\": \"a\", \"type\": \"repeat\", \"phrase\": \"voy-a-comer-pan\", \"prompt\": \"lesson-plan\", \"english\": \"E\", ";
+        const string Say = "{ \"id\": \"a\", \"type\": \"repeat\", \"phrase\": \"voy-a-comer-pan\", \"prompt\": \"ayer-y-manana.plan\", \"english\": \"E\", ";
 
         Assert.Equal("ir-a", Assert.Single(TestGame.Lessons(Lesson("", Say + "\"tense\": \"ir-a\" }")).Lessons).Steps[0].Tense);
         Assert.Contains("tense", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("", Say + "\"tense\": \"future\" }"))).Message, StringComparison.Ordinal);
@@ -479,7 +479,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     // ---- Replay and the save
 
     [Fact]
-    public void TheLessonCanBePractisedAgainAtTheVillager()
+    public void TheLessonCanBePractisedAgainAtTheMayor()
     {
         var session = AtStep("f3-walk");
         session.EndTalk();
@@ -493,11 +493,11 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         session.EndTalk();
         Assert.True(session.Lessons.RequestReplay(LessonId));
         Assert.Equal("Practise again: talk to the mayor to start “Ayer y mañana”", session.Lessons.ReplayHud);
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
 
         Assert.Equal("f0-intro", session.Lessons.Current!.Id);
-        Assert.Equal("villager", session.Lessons.CurrentNpc);
+        Assert.Equal("mayor", session.Lessons.CurrentNpc);
         Assert.True(session.Lessons.IsDone(LessonId));
     }
 
@@ -506,7 +506,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // the chain before «Ayer y mañana» (Z07) counted done
-        session.MarkMet("villager");
+        session.MarkMet("mayor");
         session.Day = 7; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
         session.Sitting = 7;
         session.BeginPlaySession();
@@ -518,8 +518,8 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         Assert.Equal(LessonId, loaded.Lessons.OpenClass()!.Id);
         Assert.Null(loaded.Pointer); // no beacon to a class's teacher (L01), and Personas' walk to the stall ended at the stall (#43: it pointed at a far roof before)
 
-        Stage.TeleportToNpc(loaded, "villager");
-        _ = loaded.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(loaded, "mayor");
+        _ = loaded.OpenTalkForClass("mayor");
         for (var i = 0; i < 6; i++)
         {
             _ = LessonDriver.DoStep(loaded);
@@ -548,10 +548,10 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
 
         Assert.All(added, id => Assert.NotNull(sheet.Find(id)));
         var speech = TestGame.Speech.ToDictionary(static l => l.LineId, StringComparer.Ordinal);
-        Assert.Equal("villager", speech["guide.lesson.villager.plan.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["guide.lesson.shop.ate.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["prompt.lesson-tomorrow"].Speaker);
-        Assert.Equal("villager", speech["prompt.lesson-plan-we"].Speaker);
+        Assert.Equal("mayor", speech["ayer-y-manana.plan.1"].Speaker);
+        Assert.Equal("shopkeeper", speech["ayer-y-manana.ate.1"].Speaker);
+        Assert.Equal("shopkeeper", speech["prompt.ayer-y-manana.tomorrow"].Speaker);
+        Assert.Equal("mayor", speech["prompt.ayer-y-manana.plan_we"].Speaker);
         Assert.All(PendingSpeech.Ids, id => Assert.True(speech.ContainsKey(id), id));
     }
 
@@ -560,15 +560,15 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
     {
         var prompts = TestGame.Bundle.Prompts;
 
-        foreach (var id in new[] { "lesson-plan", "lesson-plan-we", "lesson-ate", "lesson-went", "lesson-had", "lesson-tomorrow" })
+        foreach (var id in new[] { "ayer-y-manana.plan", "ayer-y-manana.plan_we", "ayer-y-manana.ate", "ayer-y-manana.went", "ayer-y-manana.had", "ayer-y-manana.tomorrow" })
         {
             Assert.Contains("state_action", prompts[id].AllowedIntentIds);
             Assert.DoesNotContain("request_item", prompts[id].AllowedIntentIds); // nothing is handed over
             Assert.DoesNotContain("state_have", prompts[id].AllowedIntentIds);
         }
 
-        Assert.Equal("villager", prompts["lesson-plan"].AgentId);
-        Assert.Equal("shopkeeper", prompts["lesson-ate"].AgentId);
+        Assert.Equal("mayor", prompts["ayer-y-manana.plan"].AgentId);
+        Assert.Equal("shopkeeper", prompts["ayer-y-manana.ate"].AgentId);
     }
 
     [Fact]

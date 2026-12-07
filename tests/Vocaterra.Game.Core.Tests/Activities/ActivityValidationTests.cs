@@ -12,7 +12,7 @@ namespace Vocaterra.Game.Core.Tests.Activities;
 /// </summary>
 public sealed class ActivityValidationTests
 {
-    // The sheet's does rows, each with its Spanish, and the NPC's audio line the bundle has (shop_need.1 is in the speech index).
+    // The sheet's does rows, each with its Spanish, and the NPC's audio line the bundle has (shopkeeper.need.1 is in the speech index).
     private static readonly (string Id, string Spanish)[] DoesRows =
     [
         ("pon-la-madera", "Pon la madera en la mesa."),
@@ -23,7 +23,7 @@ public sealed class ActivityValidationTests
     ];
 
     // The sheet: the does rows (their audio lines as given) and any extra rows the test adds.
-    private static string Sheet(string audio = "[\"shop_need.1\"]", params string[] extra)
+    private static string Sheet(string audio = "[\"shopkeeper.need.1\"]", params string[] extra)
     {
         var rows = DoesRows.Select(row => $$"""{ "id": "{{row.Id}}", "says": "does", "spanish": "{{row.Spanish}}", "audioLineIds": {{audio}} }""")
             .Concat(extra);
@@ -31,7 +31,7 @@ public sealed class ActivityValidationTests
     }
 
     private static string Row(string id, string says, string spanish) =>
-        $$"""{ "id": "{{id}}", "says": "{{says}}", "spanish": "{{spanish}}", "audioLineIds": ["shop_need.1"] }""";
+        $$"""{ "id": "{{id}}", "says": "{{says}}", "spanish": "{{spanish}}", "audioLineIds": ["shopkeeper.need.1"] }""";
 
     private const string Stations = """
         { "schemaVersion": 1, "stations": [
@@ -199,7 +199,7 @@ public sealed class ActivityValidationTests
         Expect(Procedure(steps: DefaultSteps.Replace("\"pon-la-madera\"", "\"ayuda\"", StringComparison.Ordinal)),
             "names the row 'ayuda', which is not a row of the phrase sheet");
         Expect(Procedure(steps: DefaultSteps.Replace("\"pon-la-madera\"", "\"hola-test\"", StringComparison.Ordinal)),
-            "names the row 'hola-test', which is a 'hears' row, not a does row", Sheet("[\"shop_need.1\"]", Row("hola-test", "hears", "Hola.")));
+            "names the row 'hola-test', which is a 'hears' row, not a does row", Sheet("[\"shopkeeper.need.1\"]", Row("hola-test", "hears", "Hola.")));
         Expect(Procedure(), "whose audio line 'nowhere.9' is not in the speech index", Sheet("[\"nowhere.9\"]"));
         Expect(Procedure(), "names the does row 'pon-la-madera', which names no audio line", Sheet("[]"));
     }

@@ -41,7 +41,7 @@ public sealed class ObjectiveBookTests
         Assert.Equal([null, "plot-owned", "camp-placed", "camp-fire-lit"], land.Steps.Select(static s => s.Restore)); // the stake counts the bag; the purchase, the camp and its fire are worked out again from the saved land, the saved camp and the world
         Assert.Equal(["item_picked_up", "plot_bought", "camp_placed", "fire_lit"], land.Steps.Select(static s => s.Trigger.Event));
         Assert.Equal("camp.fire", land.Steps[3].Trigger.Detail); // Y12: the placed ring, not Luna's firering
-        Assert.Equal(("innkeeper_night", "camp.guide", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon));
+        Assert.Equal(("innkeeper.night", "camp.guide", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon));
         Assert.Equal([ItemId.Book], Book.Grants);
 
         var camp = Book.Find("camp")!;
@@ -183,14 +183,14 @@ public sealed class ObjectiveBookTests
     public void AnOrderToNoNpcOrToAnNpcThatCannotThankForItIsAProblem()
     {
         var toMiller = ObjectiveBook.Parse("o.json", """{ "schemaVersion": 1, "id": "flour", "deliverTo": "miller", "deliver": [ { "item": "wood", "count": 1 } ] }""", "flour", TestGame.Nouns);
-        var toVillager = ObjectiveBook.Parse("o.json", """{ "schemaVersion": 1, "id": "bread-run", "deliverTo": "villager", "deliver": [ { "item": "bread", "count": 1 } ] }""", "bread-run", TestGame.Nouns);
-        var data = TestGame.Data.WithObjectives(ObjectiveBook.Of([.. Book.Objectives, toMiller, toVillager], Book.ClosingPool, Book.Grants, Book.BeaconStart));
+        var toMayor = ObjectiveBook.Parse("o.json", """{ "schemaVersion": 1, "id": "bread-run", "deliverTo": "mayor", "deliver": [ { "item": "bread", "count": 1 } ] }""", "bread-run", TestGame.Nouns);
+        var data = TestGame.Data.WithObjectives(ObjectiveBook.Of([.. Book.Objectives, toMiller, toMayor], Book.ClosingPool, Book.Grants, Book.BeaconStart));
 
         var problems = GameDataValidator.Validate(data);
 
         Assert.Contains("game/objectives/flour.json: the order is brought to 'miller', which is not one of the NPCs.", problems);
-        Assert.Contains("game/objectives/bread-run.json: the order is brought to 'villager', and the state 'idle' of agents/villager.json does not take 'villager.delivered' to thank the player.", problems);
-        Assert.Contains("game/objectives/bread-run.json: the order is brought to 'villager', and the state 'pointing' of agents/villager.json does not take 'villager.delivered' to thank the player.", problems);
+        Assert.Contains("game/objectives/bread-run.json: the order is brought to 'mayor', and the state 'idle' of agents/mayor.json does not take 'mayor.delivered' to thank the player.", problems);
+        Assert.Contains("game/objectives/bread-run.json: the order is brought to 'mayor', and the state 'pointing' of agents/mayor.json does not take 'mayor.delivered' to thank the player.", problems);
         Assert.DoesNotContain(problems, static p => p.Contains("waits at the NPC 'miller'", StringComparison.Ordinal)); // the order's own step is not named twice
     }
 

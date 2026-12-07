@@ -1,0 +1,14 @@
+{
+  "npcs": { "villager": "mayor" },
+  "pools": {
+    "farewell_reply": "guide.farewell",
+    "guide.lesson.baker.offer": "baker.class_offer",
+    "guide.lesson.farmer.offer": "farmer.class_offer",
+    "guide.lesson.fisher.offer": "fisher.class_offer",
+    "guide.lesson.guide.offer": "guide.class_offer",
+    "guide.lesson.shop.offer": "shopkeeper.class_offer",
+    "guide.lesson.villager.offer": "mayor.class_offer"
+  },
+  "shared": {},
+  "prompts": {}
+}

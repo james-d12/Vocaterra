@@ -14,7 +14,7 @@ using Vocaterra.Nlp.Content;
 namespace Vocaterra.Host;
 
 /// <summary>One string of the game's Spanish, as the grammar check's strings file names it.</summary>
-/// <param name="Id">A stable id: the source file and the key inside it (for example <c>dialogue:guide.lesson.hello.1</c>).</param>
+/// <param name="Id">A stable id: the source file and the key inside it (for example <c>dialogue:first-words.hello.1</c>).</param>
 /// <param name="Text">The Spanish, in NFC.</param>
 /// <param name="Kind">npc (authored speech), learner (what the learner says) or template (a line with <c>{slot}</c>s, rendered by the core).</param>
 /// <param name="Errors">The expected error tags of a learner-error example or of an intent example (empty for "no error expected"); null for a plain string.</param>

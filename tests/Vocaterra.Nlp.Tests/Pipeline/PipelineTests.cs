@@ -67,7 +67,7 @@ public class PipelineTests
         Assert.Contains("yo quiero dos espadas", recast.Text, StringComparison.OrdinalIgnoreCase);
         Assert.True(result.Response.Lines[0].IsRecast, "A recast is spoken before the reply.");
         Assert.Equal(2, result.Response.Lines.Count);
-        Assert.StartsWith("villager_give.", result.Response.Lines[1].LineId, StringComparison.Ordinal);
+        Assert.StartsWith("mayor.give.", result.Response.Lines[1].LineId, StringComparison.Ordinal);
         Assert.Equal("idle", result.Decision.Agent!.Next.StateId);
         Assert.Equal(FeedbackType.Recast, result.Decision.Feedback.Items[0].Type);
     }
@@ -170,7 +170,7 @@ public class PipelineTests
             Assert.Empty(result.Verdict.Errors);
             var line = Assert.Single(result.Response.Lines);
             var variant = Assert.Single(result.Decision.Agent!.Actions).VariantIndex;
-            Assert.Equal($"villager_give.{variant + 1}", line.LineId);
+            Assert.Equal($"mayor.give.{variant + 1}", line.LineId);
             lineIds.Add(line.LineId);
         }
 
@@ -566,7 +566,7 @@ public class PipelineTests
         var context = TestSupport.Context(state: "none", agentId: "player");
 
         var result = TestSupport.Pipeline("quiero agua por favor", RecognitionMode.Constrained, bundle: TestSupport.EffectsBundle)
-            .Evaluate(TestSupport.Clip(), Prompt("stall-need"), context);
+            .Evaluate(TestSupport.Clip(), Prompt("shopkeeper.need"), context);
 
         Assert.Equal("request_item", result.Verdict.Intent.Value);
         Assert.Equal("agua", result.Verdict.Slots["item"]);
@@ -585,7 +585,7 @@ public class PipelineTests
         var context = TestSupport.Context(state: "none", agentId: "player");
 
         var result = TestSupport.Pipeline(transcript, RecognitionMode.Constrained, bundle: TestSupport.EffectsBundle)
-            .Evaluate(TestSupport.Clip(), Prompt("stall-need"), context);
+            .Evaluate(TestSupport.Clip(), Prompt("shopkeeper.need"), context);
 
         Assert.Equal("request_item", result.Verdict.Intent.Value);
         Assert.Equal(item, result.Verdict.Slots["item"]);
@@ -615,14 +615,14 @@ public class PipelineTests
     }
 
     [Theory]
-    [InlineData("quiero agua", "villager_give.", "idle")]
-    [InlineData("dónde está el río", "villager_point.", "pointing")]
-    [InlineData("hola", "villager_greet.", "idle")]
-    [InlineData("gracias", "villager_thank.", "idle")]
-    [InlineData("adiós", "villager_bye.", "idle")]
-    public void TheVillagerAnswersEachIntentFromItsInitialIdleState(string transcript, string replyPool, string nextState)
+    [InlineData("quiero agua", "mayor.give.", "idle")]
+    [InlineData("dónde está el río", "mayor.point.", "pointing")]
+    [InlineData("hola", "mayor.greet.", "idle")]
+    [InlineData("gracias", "mayor.thank.", "idle")]
+    [InlineData("adiós", "mayor.bye.", "idle")]
+    public void TheMayorAnswersEachIntentFromItsInitialIdleState(string transcript, string replyPool, string nextState)
     {
-        var machine = TestSupport.Bundle.Agents["villager"];
+        var machine = TestSupport.Bundle.Agents["mayor"];
         var context = TestSupport.Context(state: machine.InitialState().StateId);
 
         var result = TestSupport.Pipeline(transcript).Evaluate(TestSupport.Clip(), Prompt(TestSupport.OpenPrompt), context);
@@ -653,7 +653,7 @@ public class PipelineTests
     public void ThePlaceholderAnswerSetIdIsNeverSpokenAsAnExpectedForm()
     {
         var counts = new Dictionary<string, int> { [ErrorTags.VocabWrong] = 4 };
-        var prompt = Prompt("lesson-what");
+        var prompt = Prompt("first-class.what");
 
         // A near miss of the answer qué es esto that a keyword rule understood (esto): since M67 the only understood line with a derived vocab.wrong
         // (quiero madera at the stall, which a grammar understands, has none any more). Since M75 the error names the answer's word, qué, not the set.
@@ -711,8 +711,8 @@ public class PipelineTests
     [Fact]
     public void ThePromptsOwnGrammarsAreOptional()
     {
-        // "necesito dos panes" is no phrase of the answer set of stall-need, but the intent grammars still read it (they are optional extras to the set).
-        var constrained = Prompt("stall-need");
+        // "necesito dos panes" is no phrase of the answer set of shopkeeper.need, but the intent grammars still read it (they are optional extras to the set).
+        var constrained = Prompt("shopkeeper.need");
 
         var result = TestSupport.Pipeline("necesito dos panes", RecognitionMode.Constrained)
             .Evaluate(TestSupport.Clip(), constrained, TestSupport.Context());

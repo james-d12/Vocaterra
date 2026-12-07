@@ -1,8 +1,8 @@
 {
   "moduleId": "small-talk",
   "transitions": [
-    { "on": { "intent": "ask_weather", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_sun", "variantPoolId": "{npc}_sun" }] },
-    { "on": { "intent": "ask_activity", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_job", "variantPoolId": "{npc}_job" }] },
-    { "on": { "intent": "ask_name", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}_name", "variantPoolId": "{npc}_name" }] }
+    { "on": { "intent": "ask_weather", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.sun", "variantPoolId": "small_talk.sun" }] },
+    { "on": { "intent": "ask_activity", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.job", "variantPoolId": "{npc}.job" }] },
+    { "on": { "intent": "ask_name", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.name", "variantPoolId": "{npc}.name" }] }
   ]
 }

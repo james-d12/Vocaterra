@@ -15,8 +15,8 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// </summary>
 public sealed class InnkeeperTests
 {
-    private const string Offer = "inn-offer";
-    private const string Given = "inn-given";
+    private const string Offer = "innkeeper.offer";
+    private const string Given = "innkeeper.given";
 
     private static VoxelSession AtTheCounter()
     {
@@ -45,7 +45,7 @@ public sealed class InnkeeperTests
 
         Assert.True(opening.HostTurn);
         Assert.Equal(["¡Hola! Soy Rosa. ¿Cómo te llamas?"], opening.Lines);
-        Assert.Equal("inn-meet", opening.Prompt);
+        Assert.Equal("innkeeper.meet", opening.Prompt);
         Assert.False(session.LodgingGiven);
 
         var turn = session.Say("me llamo Sam");
@@ -181,7 +181,7 @@ public sealed class InnkeeperTests
     {
         var problems = GameDataValidator.Validate(TestGame.Data);
 
-        Assert.DoesNotContain(problems, static p => p.Contains("innkeeper", StringComparison.Ordinal) || p.Contains("inn-offer", StringComparison.Ordinal) || p.Contains("inn-given", StringComparison.Ordinal));
+        Assert.DoesNotContain(problems, static p => p.Contains("innkeeper", StringComparison.Ordinal) || p.Contains("innkeeper.offer", StringComparison.Ordinal) || p.Contains("innkeeper.given", StringComparison.Ordinal));
         var npc = TestGame.Data.Npcs.Find("innkeeper")!;
         Assert.Equal("Posadera", npc.Label);
         Assert.Equal(NpcEffectKind.GrantLodging, TestGame.Data.HostEvents.Of("innkeeper", "innkeeper.room").Kind);

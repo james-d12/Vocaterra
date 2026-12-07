@@ -75,7 +75,7 @@ public sealed class LoadKeepsDayTests
         var credit = CreditRules.FullTyped;
         session.Day = 3;
         session.Sitting = 3;
-        var use = new PhraseUse(60_000, 1_000, "pedir-agua", PhraseUseKind.Supported, "shopkeeper", "stall-need", "quiero agua, por favor", null, InputKind.Spoken, true, SupportLevel.None, null);
+        var use = new PhraseUse(60_000, 1_000, "pedir-agua", PhraseUseKind.Supported, "shopkeeper", "shopkeeper.need", "quiero agua, por favor", null, InputKind.Spoken, true, SupportLevel.None, null);
         _ = session.PhraseProgress.Apply(use, credit);
         var text = SaveGame.Save(session);
 

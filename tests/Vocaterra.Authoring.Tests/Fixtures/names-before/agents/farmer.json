@@ -1,0 +1,86 @@
+{
+  "agentId": "farmer",
+  "initialState": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "transitions": [
+        { "on": { "intent": "ask_wellbeing", "communicated": true }, "to": "idle", "actions": ["farmer_well"] },
+        { "on": { "intent": "ask_weather", "communicated": true }, "to": "idle", "actions": ["farmer_sun"] },
+        { "on": { "intent": "ask_directions", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_point", "hostEvent": "farmer.point" }] },
+        { "onHostEvent": "farmer.unknown_place", "to": "idle", "actions": ["farmer_unknown_place"] },
+        { "include": "repeat-and-weather", "with": { "to": "idle" } },
+        { "include": "acknowledgements", "with": { "to": "idle" } },
+        { "onHostEvent": "farmer.delivered", "to": "idle", "actions": [{ "dialogueIntent": "farmer_delivered", "hostEvent": "farmer.give_apples" }] },
+        { "onHostEvent": "farmer.order_ready", "to": "receiving", "actions": ["farmer_receive"] },
+        { "onHostEvent": "farmer.offer_order", "to": "offering_order", "actions": ["farmer_offer_order"] },
+        { "onHostEvent": "farmer.cant_pay", "to": "idle", "actions": ["farmer_cant_pay"] },
+        { "include": "wont-trade", "with": { "to": "idle" } },
+        { "onHostEvent": "farmer.none_asked", "to": "idle", "actions": ["guide.lesson.farmer.how_many"] },
+        { "onHostEvent": "farmer.none_offered", "to": "idle", "actions": ["farmer_none_offered"] },
+        { "onHostEvent": "farmer.no_room", "to": "idle", "actions": ["farmer_no_room"] },
+        { "include": "introductions", "with": { "to": "idle" } },
+        { "on": { "intent": "request_item", "communicated": true, "negated": true }, "to": "idle", "actions": ["farmer_refuse"] },
+        { "on": { "intent": "request_item", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_sell", "hostEvent": "farmer.sell_apples" }] },
+        { "on": { "intent": "offer_item", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_buy", "hostEvent": "farmer.buy_fruit" }] },
+        { "on": { "intent": "ask_price", "communicated": true }, "to": "idle", "actions": ["farmer_price"] },
+        { "on": { "intent": "ask_total", "communicated": true }, "to": "idle", "actions": ["farmer_total", "farmer_unit"] },
+        { "on": { "intent": "ask_pay", "communicated": true }, "to": "idle", "actions": ["farmer_pay"] },
+        { "on": { "intent": "describe", "communicated": true }, "to": "idle", "actions": ["farmer_true"] },
+        { "on": { "intent": "state_like", "communicated": true }, "to": "idle", "actions": ["farmer_nice"] },
+        { "on": { "intent": "state_action", "communicated": true, "negated": true }, "to": "idle", "actions": ["farmer_refuse"] },
+        { "on": { "intent": "state_action", "communicated": true }, "to": "idle", "actions": ["farmer_nice"] },
+        { "on": { "intent": "ask_help", "communicated": true }, "to": "idle", "actions": ["farmer_help"] },
+        { "on": { "intent": "dont_know", "communicated": true }, "to": "idle", "actions": ["farmer_help"] },
+        { "include": "thanks-farewell-wellbeing", "with": { "to": "idle" } },
+        { "on": { "communicated": false }, "to": "idle", "actions": ["not_understood"] }
+      ],
+      "fallback": { "actions": ["not_understood"] }
+    },
+    {
+      "id": "receiving",
+      "transitions": [
+        { "include": "hand-over-receiving", "with": { "to": "receiving" } },
+        { "onHostEvent": "farmer.delivered", "to": "idle", "actions": [{ "dialogueIntent": "farmer_delivered", "hostEvent": "farmer.give_apples" }] },
+        { "include": "courtesy-closing", "with": { "to": "receiving" } }
+      ],
+      "fallback": { "actions": ["not_understood"] }
+    },
+    {
+      "id": "offering_order",
+      "transitions": [
+        { "include": "order-reply", "with": { "to": "offering_order" } },
+        { "on": { "intent": "ask_weather", "communicated": true }, "to": "idle", "actions": ["farmer_sun"] },
+        { "on": { "intent": "ask_directions", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_point", "hostEvent": "farmer.point" }] },
+        { "onHostEvent": "farmer.unknown_place", "to": "offering_order", "actions": ["farmer_unknown_place"] },
+        { "on": { "intent": "ask_repeat", "communicated": true }, "to": "offering_order", "actions": [{ "dialogueIntent": "farmer_again", "hostEvent": "guide.repeat" }] },
+        { "on": { "intent": "ask_slower", "communicated": true }, "to": "offering_order", "actions": [{ "dialogueIntent": "farmer_slower", "hostEvent": "guide.repeat_slow" }] },
+        { "on": { "intent": "state_weather", "communicated": true }, "to": "idle", "actions": ["farmer_yes"] },
+        { "onHostEvent": "farmer.weather", "to": "idle", "actions": ["farmer_weather"] },
+        { "onHostEvent": "farmer.understood", "to": "idle", "actions": ["farmer_understood"] },
+        { "onHostEvent": "farmer.true", "to": "idle", "actions": ["farmer_true"] },
+        { "onHostEvent": "farmer.delivered", "to": "idle", "actions": [{ "dialogueIntent": "farmer_delivered", "hostEvent": "farmer.give_apples" }] },
+        { "onHostEvent": "farmer.order_ready", "to": "receiving", "actions": ["farmer_receive"] },
+        { "onHostEvent": "farmer.cant_pay", "to": "idle", "actions": ["farmer_cant_pay"] },
+        { "include": "wont-trade", "with": { "to": "idle" } },
+        { "onHostEvent": "farmer.none_asked", "to": "idle", "actions": ["guide.lesson.farmer.how_many"] },
+        { "onHostEvent": "farmer.none_offered", "to": "idle", "actions": ["farmer_none_offered"] },
+        { "onHostEvent": "farmer.no_room", "to": "idle", "actions": ["farmer_no_room"] },
+        { "include": "introductions", "with": { "to": "idle" } },
+        { "on": { "intent": "request_item", "communicated": true, "negated": true }, "to": "offering_order", "actions": ["farmer_refuse"] },
+        { "on": { "intent": "request_item", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_sell", "hostEvent": "farmer.sell_apples" }] },
+        { "on": { "intent": "offer_item", "communicated": true }, "to": "idle", "actions": [{ "dialogueIntent": "farmer_buy", "hostEvent": "farmer.buy_fruit" }] },
+        { "on": { "intent": "ask_price", "communicated": true }, "to": "idle", "actions": ["farmer_price"] },
+        { "on": { "intent": "ask_total", "communicated": true }, "to": "idle", "actions": ["farmer_total", "farmer_unit"] },
+        { "on": { "intent": "ask_pay", "communicated": true }, "to": "idle", "actions": ["farmer_pay"] },
+        { "on": { "intent": "describe", "communicated": true }, "to": "idle", "actions": ["farmer_true"] },
+        { "on": { "intent": "state_like", "communicated": true }, "to": "idle", "actions": ["farmer_nice"] },
+        { "on": { "intent": "state_action", "communicated": true, "negated": true }, "to": "offering_order", "actions": ["farmer_refuse"] },
+        { "on": { "intent": "state_action", "communicated": true }, "to": "idle", "actions": ["farmer_nice"] },
+        { "include": "wellbeing-thanks-farewell", "with": { "to": "idle" } },
+        { "on": { "communicated": false }, "to": "offering_order", "actions": ["not_understood"] }
+      ],
+      "fallback": { "actions": ["not_understood"] }
+    }
+  ]
+}

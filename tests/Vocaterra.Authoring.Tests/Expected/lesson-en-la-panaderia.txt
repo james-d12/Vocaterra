@@ -7,11 +7,11 @@ lesson en-la-panaderia: En la panadería: at the bakery
 1. k0-review [review]
    text: Luz asks something you have answered before. Answer her.
    baker says: ¿Qué quieres?  (What do you want?)
-   prompt: baker-open
+   prompt: baker.open
    phrase: quiero-dos-panes
    accepted: Quiero dos panes, por favor. | quiero dos panes | dos panes, por favor | quiero un pan, por favor
-   may ask: quiero-dos-panes at baker-open, after baker says: ¿Qué quieres?
-   may ask: vendo-madera at baker-open, after baker says: ¿Qué quieres?
+   may ask: quiero-dos-panes at baker.open, after baker says: ¿Qué quieres?
+   may ask: vendo-madera at baker.open, after baker says: ¿Qué quieres?
    notes: attempts 2
 
 2. k0-intro [explain]
@@ -24,7 +24,7 @@ lesson en-la-panaderia: En la panadería: at the bakery
 4. k1-answer [answer]
    text: She asks what you are going to do today. Say it with voy a and the infinitive hacer (to make): “Voy a hacer pan”.
    baker says: ¿Qué vas a hacer hoy?  (What are you going to do today?)
-   prompt: lesson-bake-plan
+   prompt: en-la-panaderia.bake_plan
    phrase: voy-a-hacer-pan
    accepted: Voy a hacer pan. | yo voy a hacer pan | voy a hacer el pan | hoy voy a hacer pan | voy a hacer pan hoy | mañana voy a hacer pan
    help: Say: Voy a hacer pan. It means I am going to make bread.
@@ -66,7 +66,7 @@ lesson en-la-panaderia: En la panadería: at the bakery
 9. k4-report [answer]
    text: She asks what you did (hiciste, you did). Tell her, in the past: “Hice pan”.
    baker says: ¿Qué hiciste?  (What did you do?)
-   prompt: lesson-made-bread
+   prompt: en-la-panaderia.made_bread
    phrase: hice-pan
    accepted: Hice pan. | yo hice pan | hice el pan | hoy hice pan | ayer hice pan | hice pan hoy
    help: Say: Hice pan. It means I made bread.
@@ -82,7 +82,7 @@ lesson en-la-panaderia: En la panadería: at the bakery
 11. k5-flour [answer] at shopkeeper
    text: He asks what you need. Flour (harina) is for your next bread: “Quiero harina”. It costs a coin.
    shopkeeper says: ¿Qué necesitas?  (What do you need?)
-   prompt: stall-need
+   prompt: shopkeeper.need
    phrase: quiero-harina
    accepted: Quiero harina. | quiero la harina | necesito harina | quiero harina, por favor | harina, por favor | me das harina | me da harina
    help: Say: Quiero harina. It means I want flour.
@@ -92,7 +92,7 @@ lesson en-la-panaderia: En la panadería: at the bakery
 12. k5-sell [answer] at shopkeeper
    text: Now sell him a loaf. He asks what you need again; say what you are doing: “Vendo pan” (I am selling bread). He pays a coin for each loaf.
    shopkeeper says: ¿Qué necesitas?  (What do you need?)
-   prompt: stall-need
+   prompt: shopkeeper.need
    phrase: vendo-pan
    accepted: Vendo pan. | yo vendo pan | te vendo pan | le vendo pan | vendo un pan | vendo dos panes
    help: Say: Vendo pan. It means I am selling bread. You need bread in your bag; a bake gives you two or three.
@@ -102,10 +102,10 @@ lesson en-la-panaderia: En la panadería: at the bakery
 13. k6-review [review] at shopkeeper
    text: He asks something you have answered before. Answer him.
    shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?  (Hello! What did you buy at the market?)
-   prompt: lesson-market
+   prompt: el-mercado.market
    phrase: compre-tres-manzanas
    accepted: Compré tres manzanas. | yo compré tres manzanas | hoy compré tres manzanas | compré manzanas
-   may ask: compre-tres-manzanas at lesson-market, after shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?
+   may ask: compre-tres-manzanas at el-mercado.market, after shopkeeper says: ¡Hola! ¿Qué compraste en el mercado?
    notes: attempts 2
 
 14. k7-recap [recap] at shopkeeper

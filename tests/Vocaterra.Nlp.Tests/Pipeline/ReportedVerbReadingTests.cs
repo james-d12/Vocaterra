@@ -19,11 +19,11 @@ public class ReportedVerbReadingTests
     }
 
     [Theory]
-    [InlineData("¿qué hace Domingo?", "farmer-open", "hace", "3", "sg")]
-    [InlineData("¿qué hace Domingo?", "smith-open", "hace", "3", "sg")]
-    [InlineData("¿qué hace?", "farmer-open", "hace", "3", "sg")]
-    [InlineData("¿qué haces?", "farmer-open", "haces", "2", "sg")]
-    [InlineData("va a hace un hacha", "lesson-will-make", "hace", "3", "sg")]
+    [InlineData("¿qué hace Domingo?", "farmer.open", "hace", "3", "sg")]
+    [InlineData("¿qué hace Domingo?", "smith.open", "hace", "3", "sg")]
+    [InlineData("¿qué hace?", "farmer.open", "hace", "3", "sg")]
+    [InlineData("¿qué haces?", "farmer.open", "haces", "2", "sg")]
+    [InlineData("va a hace un hacha", "mayor.lesson_will_make", "hace", "3", "sg")]
     public void HaceWhereNoTimeFollowsIsReportedAsTheVerb(string transcript, string promptId, string word, string person, string number)
     {
         var reading = WordOf(transcript, promptId, word).Reading!;
@@ -34,7 +34,7 @@ public class ReportedVerbReadingTests
     [Fact]
     public void HaceBeforeAPhraseOfTimeIsReportedAsThePreposition()
     {
-        var reading = WordOf("hace dos días comí pan", "villager-open", "hace").Reading!;
+        var reading = WordOf("hace dos días comí pan", "mayor.open", "hace").Reading!;
 
         Assert.Equal(("prep", "hace"), (reading.Pos, reading.Lemma));
     }

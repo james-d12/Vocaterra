@@ -5,12 +5,12 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 
 /// <summary>
 /// M70 (QA-language-4): <c>gustar</c> and <c>encantar</c> agree with the thing liked, and the one who likes is a dative pronoun. Before M70 <c>me gusto el pan</c> and
-/// <c>yo gusto el pan</c> were clean (the game praised them at <c>lesson-like-bread</c>); each mistake below gave no error, and the clean neighbours are tests as
+/// <c>yo gusto el pan</c> were clean (the game praised them at <c>farmer.lesson_like_bread</c>); each mistake below gave no error, and the clean neighbours are tests as
 /// well. Runs on the bundle's lexicon, with the game's <c>state_like</c> grammar where it says so.
 /// </summary>
 public class LikingVerbTests
 {
-    // The game's grammar of intent state_like, as the prompts lesson-like-bread and farmer-open match it.
+    // The game's grammar of intent state_like, as the prompts farmer.lesson_like_bread and farmer.open match it.
     private const string LikeGrammar = "(ayer|hoy)? (sí|no)? me [VERB:gustar] (mucho)? [ART] [NOUN:item] (de (luz|domingo|mar|león))? (ayer|hoy)?";
 
     private static readonly LinguisticAnalyzer Analyzer = new(TestSupport.Bundle.Lexicon, SpanishLanguagePack.Instance);

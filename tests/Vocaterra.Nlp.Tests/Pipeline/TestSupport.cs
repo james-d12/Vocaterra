@@ -16,8 +16,8 @@ namespace Vocaterra.Nlp.Pipeline.Tests;
 /// <summary>Locations and builders shared by the pipeline tests.</summary>
 internal static class TestSupport
 {
-    /// <summary>The open-mode prompt of the villager in <c>content/game-v1</c>; the worked example below answers it.</summary>
-    public const string OpenPrompt = "villager-open";
+    /// <summary>The open-mode prompt of the mayor in <c>content/game-v1</c>; the worked example below answers it.</summary>
+    public const string OpenPrompt = "mayor.open";
 
     /// <summary>
     /// The design document's worked example in the words of the bundle: a wrong verb form and a noun left singular after a number, said to an open
@@ -28,9 +28,9 @@ internal static class TestSupport
     /// <summary>The worked example from the high-level design. No prompt of the game answers <c>tener</c> openly, so it runs with <see cref="HldPrompt"/>.</summary>
     public const string HldWorkedExample = "yo tiene dos espada";
 
-    /// <summary>The open prompt for the design document's sentence: <c>state_have</c> (the verb <c>tener</c> with an item and a quantity), the villager, any place word as answer set.</summary>
+    /// <summary>The open prompt for the design document's sentence: <c>state_have</c> (the verb <c>tener</c> with an item and a quantity), the mayor, any place word as answer set.</summary>
     public static PromptSpec HldPrompt { get; } = new(
-        "hld-offer-open", RecognitionMode.Open, Difficulty.Beginner, "places-basic", ["state_have"], "villager", [], "¿Qué tienes?");
+        "hld-offer-open", RecognitionMode.Open, Difficulty.Beginner, "places-basic", ["state_have"], "mayor", [], "¿Qué tienes?");
 
     /// <summary>
     /// An open prompt with no agent that allows <c>request_item</c> and <c>state_have</c>: the player talks to no one, so the pipeline voices only feedback
@@ -97,12 +97,12 @@ internal static class TestSupport
         return new AsrResult(transcript, [new AsrHypothesis(transcript, 1.0)], [], 1.0, modelHash, mode);
     }
 
-    /// <summary>A fixed conversation context for the villager; its start state <c>idle</c> answers a request.</summary>
+    /// <summary>A fixed conversation context for the mayor; its start state <c>idle</c> answers a request.</summary>
     public static ConversationContext Context(
         string state = "idle",
         long counter = 0,
         ulong seed = 42,
-        string agentId = "villager",
+        string agentId = "mayor",
         IReadOnlyDictionary<string, int>? repeats = null)
     {
         return ConversationContext.Create(seed, agentId, new AgentState(agentId, state, counter), new StoredTimestamp(1_700_000_000), LearnerModel.New(), repeats);

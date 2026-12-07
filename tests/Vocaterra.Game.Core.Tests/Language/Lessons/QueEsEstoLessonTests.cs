@@ -172,7 +172,7 @@ public sealed class QueEsEstoLessonTests
     [InlineData("q5-want-wood", "sí")]
     public void ABareSiIsNotAWishAndCreditsNeitherWantStep(string stepId, string said)
     {
-        // At the prompt lesson-want a bare «sí» is confirm, not the step's state_want, so the step is not credited (pinned, Z04).
+        // At the prompt first-class.want a bare «sí» is confirm, not the step's state_want, so the step is not credited (pinned, Z04).
         var session = AtStep(stepId);
 
         var turn = session.Say(said);
@@ -247,7 +247,7 @@ public sealed class QueEsEstoLessonTests
 
         Assert.Equal("que-tal", session.Lessons.Current!.Phrase);
         Assert.True(session.Lessons.Current.Build);
-        Assert.DoesNotContain(lesson.Steps, static s => s.Phrase is "me-llamo-player" || s.Line?.LineId == "guide.lesson.your_name.1");
+        Assert.DoesNotContain(lesson.Steps, static s => s.Phrase is "me-llamo-player" || s.Line?.LineId == "first-words.your_name.1");
 
         var turn = session.Say("qué tal");
 

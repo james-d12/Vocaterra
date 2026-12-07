@@ -28,7 +28,7 @@ public sealed class OffPromptTests
             ["baker"] = "Te entiendo. ¿Quieres pan?",
             ["farmer"] = "Te entiendo. ¿Quieres manzanas?",
             ["fisher"] = "Te entiendo. ¿Buscas un lugar?",
-            ["villager"] = "Te entiendo. ¿Qué buscas?",
+            ["mayor"] = "Te entiendo. ¿Qué buscas?",
             ["guide"] = "Te entiendo. ¿Qué quieres aprender?",
             ["shopkeeper"] = "Te entiendo. ¿Quieres comprar algo?",
             ["innkeeper"] = "Te entiendo. La habitación es gratis.",
@@ -68,7 +68,7 @@ public sealed class OffPromptTests
     [InlineData("baker", "Tienes veinte panes.", "Sí, es verdad.")]
     [InlineData("baker", "Usted tiene muchas manzanas.", "Sí, es verdad.")]
     [InlineData("smith", "Haces hachas.", "Sí, es verdad.")]
-    [InlineData("villager", "Eres el herrero.", "Sí, es verdad.")]
+    [InlineData("mayor", "Eres el herrero.", "Sí, es verdad.")]
     [InlineData("baker", "Tengo veinte panes.", "¡Qué bien!")]
     [InlineData("baker", "Ella tiene veinte panes.", "¡Qué bien!")]
     [InlineData("fisher", "Voy con usted al río.", "¡Qué bien!")]
@@ -86,14 +86,15 @@ public sealed class OffPromptTests
     [InlineData("smith")]
     [InlineData("fisher")]
     [InlineData("farmer")]
-    [InlineData("villager")]
+    [InlineData("mayor")]
     [InlineData("shopkeeper")]
     public void EveryNpcWhoSaysQueBienHasASiEsVerdadPoolInItsVoice(string npc)
     {
-        var prefix = npc == "shopkeeper" ? "shop" : npc;
-        var pool = Assert.Single(TestGame.Bundle.Dialogue.Pools.Values, p => p.PoolId == prefix + "_true");
+        // CL09: «Sí, es verdad.» is the shared small_talk.true; each NPC's agent says it and plays it in its own voice (the base recording or its copy).
+        var pool = Assert.Single(TestGame.Bundle.Dialogue.Pools.Values, p => p.PoolId == "small_talk.true");
         Assert.Equal("Sí, es verdad.", Assert.Single(pool.Variants).Text);
-        Assert.Contains(TestGame.Data.Speech, l => l.LineId == prefix + "_true.1" && l.Speaker == npc);
+        Assert.Contains(TestGame.Bundle.Agents[npc].Definition.States.SelectMany(static s => s.Transitions).SelectMany(static t => t.Actions), a => a.VariantPoolId == "small_talk.true");
+        Assert.Contains(TestGame.Data.Speech, l => l.LineId.StartsWith("small_talk.true.1", StringComparison.Ordinal) && l.Text == "Sí, es verdad." && l.Speaker == npc);
     }
 
     // No intent of the catalog takes this line since M78 (the core reads «la tienda está en el pueblo» as describe, so it is no longer the unknown example).
@@ -137,7 +138,7 @@ public sealed class OffPromptTests
     public void AtALessonStepALineTheStepDoesNotTakeKeepsTheRepairAndItsCountsClimb()
     {
         var npcs = NewNpcs();
-        var step = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: "lesson-like-apples");
+        var step = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: "farmer.lesson_like_apples");
 
         var first = npcs.Say("smith", "tengo dos manzanas", step, Now, "hash");
         var second = npcs.Say("smith", "tengo dos manzanas", step, Now, "hash");

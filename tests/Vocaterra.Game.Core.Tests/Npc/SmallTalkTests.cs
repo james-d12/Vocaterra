@@ -137,7 +137,7 @@ public sealed class SmallTalkTests
     [InlineData("bien, gracias", "muy-bien")]
     public void TheSmallTalkPhrasesAreCreditedAtEveryNpc(string line, string phrase)
     {
-        // PR #48: ¿qué tal? and muy bien are rows of the phrase sheet; said to any NPC they are a use of the row (the villager's prompt practises them, the others
+        // PR #48: ¿qué tal? and muy bien are rows of the phrase sheet; said to any NPC they are a use of the row (the mayor's prompt practises them, the others
         // credit them by their intent, PhraseIds.For), whatever the prompt's grammar holds.
         foreach (var npc in TestGame.Data.Npcs.All.Select(static n => n.Id))
         {

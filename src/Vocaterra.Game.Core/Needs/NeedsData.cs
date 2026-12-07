@@ -169,7 +169,7 @@ public sealed record RegrowRule(string Block, string After);
 public sealed record PlantingRule(string Item, string Block, string GrownBlock, int RadiusBlocks, int MaxBushes);
 
 /// <summary>A gift an NPC gives once a day (N06, design 9.6). A gift a lesson step requires is always given.</summary>
-/// <param name="Npc">The NPC's agent id (<c>shopkeeper</c>, <c>villager</c>, <c>guide</c>).</param>
+/// <param name="Npc">The NPC's agent id (<c>shopkeeper</c>, <c>mayor</c>, <c>guide</c>).</param>
 /// <param name="Item">The item's key (<c>bread</c>): the NPC's host event that gives it is the gift.</param>
 /// <param name="Per">How often: <c>day</c>, once between two nights.</param>
 public sealed record GiftRule(string Npc, string Item, string Per)
