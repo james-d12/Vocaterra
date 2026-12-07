@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 12:05 UTC (PR #93 merged, with #94 and #95; CLm3 launched)
+Updated: 2026-12-07 12:45 UTC (CLm3 gated and merged: the branch has `main` up to PR #95)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -23,12 +23,10 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   branches removed. **No agent or gate of this workstream is running.**
 - **CLm2 is done:** gated and merged at `ce5aeafc` (16,990 passed, timing 24, no flaky), recorded; worktree and branch removed. The
   branch now has `main` up to PR #90 (`11fc67d2`) and the M120 to M124 numbering; content hash `9fedc105…`.
-- **CLm3 is running (2026-12-07):** merge of `origin/main` at `d574523d` (PRs #93 Z11/Z11b, #94 dev-velocity, #95 phase 5; 14
-  conflicts in the trial merge). Agent: general-purpose, Sonnet 5.5 medium, worktree `.claude/worktrees/clm3` (in the main checkout's
-  `.claude/worktrees/`), branch `CLm3-main-merge` (from `1b87842d`), brief `.claude/briefs/clm3-main-merge.md` in this worktree; it saves
-  its report as `.claude/briefs/clm3-report.md` in its own worktree. If its report is lost: inspect the worktree (`git log`, `git status`),
-  commit any work as a WIP snapshot and relaunch with the same brief, saying what is done. A first launch was stopped at once (the
-  worktree had been created at a nested path by mistake; moved, merge aborted, relaunched).
+- **CLm3 is done (2026-12-07):** `origin/main` at `d574523d` (PRs #93 to #95) merged; merge `a81da2a9`, gated with main's gate
+  `--pr` (17,119 passed, fuzz 149/149, 1 flaky timing test), recorded; worktree and branch removed. Content hash `7cccc40b…`. The
+  branch now carries main's process: briefs gitignored, `merge-gate.sh --scope/--pr`, `scripts/worktree-pool.sh`, the handover kept at
+  session boundaries. **No agent or gate of this workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -37,8 +35,9 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Unfinished and blocked
 
-- **Still blocked on the Z series:** Z09 and Z10 (and Z11 to Z14, which also edit content) are not in `main`. CL07 to CL09, CL12 to
-  CL14, CL19 and CL20 rewrite or move content; the plan (section 4) holds them until Z10 is in `main`.
+- **Unblocked since CLm3:** Z10 and Z11 are in `main`, so CL07 to CL09, CL12 to CL14, CL19 and CL20 (which rewrite or move content)
+  may start. Z12 runs in another session (`.claude/worktrees/slot-1`) and needs a CLm4 merge when it reaches `main`; CL07 and CL08 are
+  re-runnable migrations, re-run at that merge.
 - **For CL12** (from CL11; `grammar --layout` is done, CL21): speech playback reads WAVs from a folder, so a layout maps `speech/` whole; `tests/Shared/GameBundleLocator.cs`,
   `Repo.cs` and `TempBundle` read from disk; the `--content` help texts still say "bundle folder".
 - **For CL08:** four tests read dialogue, prompt or answer-set files directly (CL03's entry in `docs/game/findings.md`); only 50 of 86
@@ -69,9 +68,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. CLm3 (running): verify its report, gate `GATE_TARGET=feature/content-layers scripts/merge-gate.sh --pr "CLm3:CLm3-main-merge"`,
-   spot-check, record, push, read CI on PR #91. From then on the branch carries main's new process (briefs gitignored, gate scopes,
-   worktree pool, handover at session boundaries).
-2. Then brief CL07 and CL08 (together; forms from `.claude/briefs/cl02-agent-shorthand.md` and `cl03-answer-defaults.md`; CL08's
+1. Read CI on PR #91 after CLm3's push (`gh run list --branch feature/content-layers`).
+2. Brief CL07 and CL08 (together; forms from `.claude/briefs/cl02-agent-shorthand.md` and `cl03-answer-defaults.md`; CL08's
    brief names the four tests in CL03's findings), then CL09.
 3. Read CI on PR #91 after each push.

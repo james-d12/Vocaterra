@@ -327,3 +327,16 @@ Facts that shape the plan. Each one names its source; the core's own findings st
 - **FLAKY again: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (2026-12-05).** In the first CLm2 gate (the
   feature branch alone) it threw `OutOfMemoryException` in `VoxelGrid.BlocksOfKind` (`List.AddWithResize`) and passed alone. The third
   time (T9, CL03, now); always under a shared machine. Worth a look: `BlocksOfKind` builds an unbounded list of a whole grid's blocks.
+- **CLm3, PRs #93 to #95 merged in (2026-12-07, D-game-41).** `origin/main` at `d574523d` (Z11 and Z11b; dev-velocity phases 1 to 5)
+  merged, 14 files in conflict. Main's structure kept and the series' changes carried into it: CL01's locator in `LaunchOptions.Usage.cs`
+  (main's partial split), the locator, layout handling and `author` in main's `content.sh`, `merge-gate.sh` and `prerender-speech.sh`.
+  Main's single-process `gate-check` reads the bundle through the bundle source and takes `--layout` like `validate`, `hash` and
+  `grammar` (`RunOfflineOnBundle` takes the layout source; test `GateCheckTakesTheLayout_AndGivesTheVerdictOfTheFolder`); no new core id.
+  `ci.yml`: the authoring tests join the "Game, WorldPreview and Authoring" job, and the gate's `game` scope runs them too; CI's
+  `gate-check` step still names `content/game-v1` (CI is not layout-mapped). `water-for-plants.json` took main's text, CL06's prose
+  script moved 1 field. The path guard flagged nothing in main's new code. Two authoring expected outputs moved (`lesson-list`,
+  `refs-en-la-panaderia`) and were re-recorded; the goldens and the save digest did not move. Content hash `7cccc40b…`. Speech: 989
+  lines, nothing to render. Merged first (`a81da2a9`, the merge replaces the gate), then gated with main's gate `--pr`: 17,119 passed,
+  9 skipped; timing 23 and 1 flaky; fuzz 149/149; licence scans passed. All assemblies 976 s (1,191 s at the last gate).
+- **FLAKY: `ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` (2026-12-07).** Failed in CLm3's timing step and passed
+  alone; another session's build ran beside the gate.

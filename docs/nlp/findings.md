@@ -180,3 +180,7 @@ this file. What is still open is collected in [open-items](../open-items.md).
   iterations once hit an OutOfMemoryException in the loader's `File.ReadAllBytes`; the same mutation alone rejects correctly 20 of 20
   times and the repeated run passed, so it is the long four-thread run's memory (182 MB of speech bytes per verified load), not a loader
   defect. Gated (`5e7fdc2c`): 16,442 passed, no flaky.
+- **A greeting before a request drops the request (2026-12-07, found in CLm3's spot-check; the same on `main`).** At `villager-open`,
+  `hola, quiero pan por favor` resolves to `greet` (Rules, confidence 0.9) with no slots, and the reply is `¡Hola! ¿Qué buscas?`;
+  `quiero pan por favor` alone resolves to `request_item` with `item: pan`. A learner who greets first, as natural speech does, has to
+  repeat the request. Not planned; for the owner.
