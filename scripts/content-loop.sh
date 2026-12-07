@@ -11,11 +11,12 @@
 # own first step: it refuses to start there (the VOCATERRA_LIMITED variable limited.sh sets, or limited.sh's lock inherited as an open file).
 # The LanguageTool server is started with scripts/languagetool.sh, outside limited.sh (its own scope is its cap).
 #
-# Usage: scripts/content-loop.sh [--grammar] [--speech] [--record] [--tier fast|full|none]
-#   --grammar  start the local LanguageTool server, check the strings the cache lacks and prune the entries no string uses (--prune), check that
-#              a cache rebuilt from nothing equals it (CI's languagetool job), print every new finding (read each: fix the content or add a waiver
-#              with its reason), and stop the server, even on a failure. Without it, new Spanish (a cache miss) stops the loop at step 1.
-#              Needs scripts/fetch-tools.sh once, and 4 GB of free memory.
+# Usage: scripts/content-loop.sh [--grammar] [--verify-rebuild] [--speech] [--record] [--tier fast|full|none]
+#   --grammar         start the local LanguageTool server, check the strings the cache lacks and prune the entries no string uses (--prune),
+#                     print every new finding (read each: fix the content or add a waiver with its reason), and stop the server, even on a failure.
+#                     Without it, new Spanish (a cache miss) stops the loop at step 1. Needs scripts/fetch-tools.sh once, and 4 GB of free memory.
+#   --verify-rebuild  with --grammar, also delete the cache and rebuild every string from scratch (CI's languagetool parity check). Off by
+#                     default during inner-loop iteration so incremental edits finish in seconds; CI still runs the full rebuild.
 #   --speech   prerender the lines the renderer's --check names (its summary first), then refresh again (the manifest after the new WAVs, the
 #              provenance, the strings). Without it, lines to render stop the loop at step 3.
 #   --record   off by default: re-record the end-to-end goldens and the identity baseline, and print what moved (the git diff --stat and the
@@ -62,18 +63,21 @@ FUZZ_FILTER="FullyQualifiedName~.CorrectSentenceFuzzTests.|FullyQualifiedName~.M
 FINDING='^(error|warning|info|waived) [a-z]+\.[a-z.-]+ '
 
 usage() {
-  echo "usage: scripts/content-loop.sh [--grammar] [--speech] [--record] [--tier fast|full|none]   (never under scripts/limited.sh)" >&2
+  echo "usage: scripts/content-loop.sh [--grammar] [--verify-rebuild] [--speech] [--record] [--tier fast|full|none]   (never under scripts/limited.sh)" >&2
   echo "       the options and the steps are in the script's header" >&2
   exit "$1"
 }
 
+CONFIG="${VOCATERRA_CONFIG:-Release}"
 grammar=0
+verify_rebuild=0
 speech=0
 record=0
 tier=fast
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --grammar) grammar=1 ;;
+    --verify-rebuild) verify_rebuild=1 ;;
     --speech) speech=1 ;;
     --record) record=1 ;;
     --tier) tier="${2:-}"; shift ;;
@@ -329,6 +333,16 @@ step_grammar() {
     head -n 60 "$LOGDIR/grammar-new-findings.txt" | sed 's/^/  /' >>"$BLOCKS"
     [ "$fresh" -gt 60 ] && block "  (+$((fresh - 60)) more in $LOGDIR/grammar-new-findings.txt)"
   fi
+  if [ "$verify_rebuild" -eq 0 ]; then
+    stop_languagetool
+    verdict="$(grep -E '^grammar: [0-9]+ errors' "$LOGDIR/$prune" | tail -n 1 | sed -E 's/^grammar: //; s/, [0-9]+ unchecked$//')"
+    if [ "$rc" -ne 0 ]; then
+      fail "$cache; $fresh new findings; $verdict (unwaived)" \
+        "read the new findings above: fix the content or add a waiver with its reason to $WAIVERS, then run it again with --grammar" $log $prune
+    fi
+    end_step passed "$cache; $fresh new findings; $verdict (pass --verify-rebuild for full cache parity)" $log $prune
+    return
+  fi
   # CI's languagetool job: the cache rebuilt from nothing must equal the one that is committed (here, the one just pruned).
   progress "grammar: the cache rebuilt from nothing"
   cp "$CACHE" "$LOGDIR/cache.pruned.json"
@@ -416,7 +430,7 @@ step_build() {
   fi
   begin build
   local log=05-build.log
-  if ! run $log "$L" dotnet build Vocaterra.sln -warnaserror -m:4 -v:q -nologo; then
+  if ! run $log "$L" dotnet build Vocaterra.sln -c "$CONFIG" -warnaserror -m:4 -v:q -nologo; then
     block "build: the first errors (the whole output is in $LOGDIR/$log):"
     grep -E ': (error|warning) ' "$LOGDIR/$log" | sort -u | head -n 10 | sed 's/^/  /' >>"$BLOCKS"
     fail "the build failed" "fix the errors above, then run the loop again" $log
@@ -509,7 +523,7 @@ step_goldens() {
   git diff --stat -- "$GOLDEN_DATA" | sed 's/^/  /' >>"$BLOCKS"
   cat "$LOGDIR/goldens-moved-lines.txt" >>"$BLOCKS"
   # The tests read the goldens from their output folder: build again to copy them, then check them as recorded.
-  if ! run $build "$L" dotnet build "$GOLDEN_PROJECT" -warnaserror -m:4 -v:q -nologo || ! run $check scripts/test.sh project Vocaterra.Nlp.Golden.Tests --no-build; then
+  if ! run $build "$L" dotnet build "$GOLDEN_PROJECT" -c "$CONFIG" -warnaserror -m:4 -v:q -nologo || ! run $check scripts/test.sh project Vocaterra.Nlp.Golden.Tests --no-build; then
     fail "recorded ($moved), but the check after it failed" "read $LOGDIR/$check, then run the loop again" $log $build $check
   fi
   end_step passed "recorded: $moved; checked again" $log $build $check

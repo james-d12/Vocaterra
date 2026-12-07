@@ -12,6 +12,7 @@ namespace Vocaterra.Game.Tests.Graphics.World;
 /// What the renderer draws of a streamed world (B07): a chunk is listed, and so meshed, only when all 26 chunks round it are resident (a chunk that is not reads as air, which would draw a wall at the seam of
 /// a half-loaded world); the distance is measured across, so a peak stays in view while its foot is; the list is capped; and meshing never generates.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class StreamedViewSetTests
 {
     private sealed class GeneratingSource(VoxelGrid grid) : IBlockSource

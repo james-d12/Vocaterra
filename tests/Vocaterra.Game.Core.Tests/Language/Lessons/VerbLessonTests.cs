@@ -12,8 +12,8 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The verbs in the lessons (S26, D-game-19; Luna's two classes since Z04): the want, have and need steps of the guide's classes (yo of querer, tener and necesitar, tú of tener), the lesson "Personas" of session 2 with the villager and the shopkeeper
-/// (él, ella, usted, nosotros, ustedes and ellos of six verbs), the unlocking of lessons by play session, the replay of a completed lesson, the save of all of it, and the verb forms each lesson
+/// The verbs in the lessons (S26, D-game-19; Luna's two classes since Z04): the want, have and need steps of the guide's classes (yo of querer, tener and necesitar, tú of tener) (the lesson "Personas" has its own
+/// class, PersonasLessonTests), the unlocking of lessons by play session, the replay of a completed lesson, the save of all of it, and the verb forms each lesson
 /// declares that it teaches (the conjugation tables of S28 read them).
 /// </summary>
 public sealed class VerbLessonTests(ITestOutputHelper output)
@@ -25,17 +25,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalkForClass("guide");
         Assert.Equal("first-class", session.Lessons.Active?.Id);
-        return session;
-    }
-
-    private static VoxelSession SessionTwoAtVillager()
-    {
-        var session = TestGame.NewSessionWithShippedLessons();
-        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
-        session.Day = 6;
-        session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
         return session;
     }
 
@@ -127,151 +116,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         var turn = session.Say("sí yo teno madera");
 
         Assert.Contains(turn.Errors, static e => e.Tag == "conj.irregular");
-    }
-
-    // ---- Session 2: Personas
-
-    [Fact]
-    public void PersonasIsTheVillagersLessonOfSessionTwoWithTheShopkeeperAsItsSecondNpc()
-    {
-        var personas = Book.Find("personas")!;
-
-        Assert.Equal(("villager", 6, false), (personas.Npc, personas.Session, personas.AutoStart)); // Z07: Personas shares session 6 with Gente del pueblo, which it follows
-        Assert.Contains("Personas", personas.Objective, StringComparison.Ordinal); // the objective names it
-        Assert.Equal(["villager", "shopkeeper"], personas.Steps.Select(personas.NpcOf).Distinct());
-        Assert.Equal(["quiero-madera", "ella-quiere-fruta", "necesitamos-agua", "necesito-pan", "tengo-botella", "queremos-pan"], personas.TaughtPhrases); // the first is the reminder of session 1
-        var walk = Assert.Single(personas.Steps, static s => s.Type == LessonStepType.Do);
-        Assert.Equal(("talk_opened", "shopkeeper", "tienda"), (walk.Event, walk.At, walk.Point)); // the walk from the villager to the stall
-        Assert.Equal(LessonStepType.Recap, personas.Steps[^1].Type);
-        foreach (var unit in new[] { "p1", "p2", "p3", "p4" })
-        {
-            Assert.Contains(personas.Steps, s => s.Id.StartsWith(unit + "-", StringComparison.Ordinal));
-        }
-
-        // every line is said by the NPC the step is said at; the shopkeeper's steps use usted and ustedes, the villager's do not
-        foreach (var step in personas.Steps.Where(static s => s.Line is not null))
-        {
-            Assert.Equal(personas.NpcOf(step), step.Line!.Speaker);
-        }
-
-        var shopLines = string.Join(" ", personas.Steps.Where(s => personas.NpcOf(s) == "shopkeeper" && s.Line is not null).Select(static s => s.Line!.Text));
-        Assert.Contains("usted", shopLines, StringComparison.Ordinal);
-        Assert.Contains("ustedes", shopLines, StringComparison.Ordinal);
-        Assert.DoesNotContain("vosotros", JsonOf(personas), StringComparison.OrdinalIgnoreCase);
-    }
-
-    [Fact]
-    public void PersonasRunsFromTheVillagerToTheShopkeeperWithTypedAnswersAndEveryStepEndsDone()
-    {
-        var session = SessionTwoAtVillager();
-        Assert.True(session.Lessons.Engaged);
-        Assert.Equal("p1-intro", session.Lessons.Current!.Id); // the name question (p0-hello, Z04b) is a review step: nothing is due in a new game
-        var done = new List<LessonDriver.Done>();
-
-        while (session.Lessons.Current is { } step && step.Id != "p2-walk")
-        {
-            done.Add(LessonDriver.DoStep(session));
-        }
-
-        // The walk to the stall: the panel closes, the lesson waits (engaged, with its short line), and only the shopkeeper's panel moves it on.
-        Assert.Equal("p2-walk", session.Lessons.Current!.Id);
-        Assert.Equal("Walk to the stall and talk to the shopkeeper", session.Lessons.HudLine);
-        session.EndTalk();
-        Assert.True(session.Lessons.Engaged);
-        Stage.TeleportToNpc(session, "guide");
-        _ = session.OpenTalkForClass("guide");
-        Assert.Equal("p2-walk", session.Lessons.Current!.Id); // another NPC's panel does not end the step
-        session.EndTalk();
-        Stage.TeleportToNpc(session, "shopkeeper");
-        var opening = session.OpenTalkForClass("shopkeeper");
-        Assert.Empty(opening.Lines); // the shopkeeper's lesson speaks first
-        Assert.Equal("p3-intro", session.Lessons.Current!.Id);
-        Assert.Equal("shopkeeper", session.Lessons.CurrentNpc);
-        Assert.Equal(StepOutcome.Done, session.Lessons.OutcomesOf("personas")[^1].Outcome);
-
-        while (session.Lessons.StatusOf("personas") == LessonStatus.InProgress)
-        {
-            done.Add(LessonDriver.DoStep(session));
-        }
-
-        foreach (var d in done)
-        {
-            output.WriteLine($"{d.Id,-14} {d.Type,-8} {d.Sent,-22} {d.Turn?.Intent,-12} {d.Outcome}");
-        }
-
-        Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("personas"));
-        Assert.Equal(6, session.Lessons.Record.Single(static r => r.LessonId == "personas").CompletedSession);
-        Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
-        var turns = done.Where(static d => d.Turn is not null).ToList();
-        Assert.Equal(["Quiero madera", "Ella quiere fruta", "Necesitamos agua", "Necesito pan", "Tengo una botella", "Queremos pan"], turns.Select(static d => d.Sent));
-        Assert.Equal(["state_want", "state_want", "state_want", "state_want", "state_have", "state_want"], turns.Select(static d => d.Turn!.Intent));
-        Assert.All(turns, static d =>
-        {
-            Assert.True(d.Turn!.Communicated, d.Id);
-            Assert.Empty(d.Turn.Errors);
-            Assert.Empty(d.Turn.HostEvents); // the stall hands nothing over, and the villager gives nothing
-            Assert.True(d.Turn.LessonHandled, d.Id);
-        });
-        Assert.Equal(["villager", "villager", "villager", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
-        Assert.Null(session.Lessons.OfferFor("villager")); // personas is done: the villager's next class, the old Ayer y mañana, waits for ¿Cómo es? since Z07 (L01)
-    }
-
-    [Fact]
-    public void TheWalkToTheStallPointsTheBeaconAtTheStallNotAtTheNearestRoof()
-    {
-        // Issue #43: the step's point, tienda, is also the noun of every roof block (the stall's awning), so the nearest block of the noun was a house's roof. A word a
-        // label of the scene shows names that place first, as an NPC's directions do (village-plan V02).
-        var session = SessionTwoAtVillager();
-        while (session.Lessons.Current is { } step && step.Id != "p2-walk")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
-
-        Assert.Equal(("stall", "tienda"), (session.Pointer!.Point, session.Pointer.Place));
-        var stall = session.Scene.Point("stall");
-        Assert.Equal((stall.X, stall.Z), (session.Pointer.Target.X, session.Pointer.Target.Z));
-    }
-
-    [Fact]
-    public void TheStallsAndTheVillagersOwnPhraseCardsStayDownWhilePersonasRunsAndOnlyARepeatStepShowsItsCard()
-    {
-        var session = SessionTwoAtVillager();
-        Assert.Empty(session.Support.Cards); // not the villager's "¿Dónde está el río?"
-        while (session.Lessons.Current is { } step && step.Id != "p1-say-she")
-        {
-            Assert.Empty(session.Support.Cards);
-            _ = LessonDriver.DoStep(session);
-        }
-
-        Assert.Equal(["ella-quiere-fruta"], session.Support.Cards.Select(static c => c.PhraseId)); // a repeat step has its card up
-        _ = LessonDriver.DoStep(session);
-        while (session.Lessons.Current is { } step && step.Id != "p2-walk")
-        {
-            Assert.Empty(session.Support.Cards); // an answer step has none, and the explain, model and listen steps ask for no phrase
-            _ = LessonDriver.DoStep(session);
-        }
-
-        session.EndTalk();
-        Stage.TeleportToNpc(session, "shopkeeper");
-        _ = session.OpenTalkForClass("shopkeeper");
-        Assert.Empty(session.Support.Cards); // not the stall's "Quiero agua, por favor."
-        Assert.Equal("p3-intro", session.Lessons.Current!.Id);
-    }
-
-    [Fact]
-    public void ThePersonSlipsOfPersonasAreGradedByTheCore()
-    {
-        var session = SessionTwoAtVillager();
-        while (session.Lessons.Current is { } step && step.Id != "p1-say-she")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
-
-        var turn = session.Say("ella quiero fruta");
-
-        Assert.Equal("state_want", turn.Intent);
-        Assert.Contains(turn.Errors, static e => e.Tag == "conj.person");
-        Assert.Equal("p2-intro", session.Lessons.Current!.Id);
     }
 
     // ---- Sessions
@@ -383,32 +227,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void PersonasCanBePractisedAgainAtTheVillager()
-    {
-        var session = SessionTwoAtVillager();
-        while (session.Lessons.Current is { } step && step.Id != "p2-walk")
-        {
-            _ = LessonDriver.DoStep(session);
-        }
-
-        session.EndTalk();
-        Stage.TeleportToNpc(session, "shopkeeper");
-        _ = session.OpenTalkForClass("shopkeeper");
-        while (session.Lessons.StatusOf("personas") == LessonStatus.InProgress)
-        {
-            _ = LessonDriver.DoStep(session);
-        }
-
-        session.EndTalk();
-        Assert.True(session.Lessons.RequestReplay("personas"));
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
-
-        Assert.Equal("p1-intro", session.Lessons.Current!.Id);
-        Assert.Equal("villager", session.Lessons.CurrentNpc);
-    }
-
-    [Fact]
     public void AReplayUnderWayAndAReplayAskedForSurviveASaveAndALoad()
     {
         var session = AtGuide();
@@ -475,20 +293,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void PersonasDeclaresTheOtherPersonsOfSixVerbsInThePresent()
-    {
-        var forms = Book.Find("personas")!.TaughtVerbs;
-
-        // only the forms that are heard, said or named: él, ella, usted (3 sg); nosotros (1 pl); ustedes, ellos (3 pl). The conjugation of ir comes in session 3.
-        Assert.Equal(
-            ["querer 1 pl", "querer 3 pl", "tener 3 sg", "tener 1 pl", "tener 3 pl", "necesitar 3 sg", "necesitar 1 pl", "ser 3 sg", "ser 1 pl", "estar 3 sg", "ir 1 pl"],
-            forms.Select(static f => $"{f.Lemma} {f.Person} {f.Number}"));
-        Assert.All(forms, static f => Assert.Equal("pres", f.Tense));
-
-        Assert.DoesNotContain(forms, static f => f is { Person: "2", Number: "pl" }); // no vosotros
-    }
-
-    [Fact]
     public void EveryDeclaredFormIsAWordTheLearnerMeetsInItsLesson()
     {
         foreach (var lesson in Book.Lessons)
@@ -532,25 +336,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
     // ---- The person of the answer's verb (S26 part 2)
 
-    private static VoxelSession AtStep(string stepId)
-    {
-        var session = SessionTwoAtVillager();
-        while (session.Lessons.Current is { } step && step.Id != stepId)
-        {
-            if (step.Id == "p2-walk")
-            {
-                session.EndTalk();
-                Stage.TeleportToNpc(session, "shopkeeper");
-                _ = session.OpenTalkForClass("shopkeeper");
-                continue;
-            }
-
-            _ = LessonDriver.DoStep(session);
-        }
-
-        return session;
-    }
-
     private static void AssertMissThenDone(VoxelSession session, string wrong, string right, string stepId, string next, string ending)
     {
         var turn = session.Say(wrong);
@@ -584,30 +369,6 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         var session = TengoNecesitoLessonTests.AtStep("t1-have-wood");
 
         AssertMissThenDone(session, "tienes madera", "tengo madera", "t1-have-wood", "t1-no-water", "tengo means I have");
-    }
-
-    [Fact]
-    public void YoForElIsAMissAtQueQuiereLuna()
-    {
-        var session = AtStep("p1-say-she");
-
-        AssertMissThenDone(session, "quiero fruta", "ella quiere fruta", "p1-say-she", "p2-intro", "-e");
-    }
-
-    [Fact]
-    public void YoForNosotrosIsAMissAtQueNecesitamos()
-    {
-        var session = AtStep("p2-ask-we");
-
-        AssertMissThenDone(session, "necesito agua", "necesitamos agua", "p2-ask-we", "p2-they", "-amos");
-    }
-
-    [Fact]
-    public void YoForNosotrosIsAMissAtTheShopkeepersUstedesQuestionToo()
-    {
-        var session = AtStep("p4-say-we");
-
-        AssertMissThenDone(session, "quiero pan", "queremos pan", "p4-say-we", "p4-they", "-amos");
     }
 
     [Fact]
@@ -645,14 +406,9 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var expected = new Dictionary<string, string>
         {
-            ["quiero-madera"] = "1sg",
             ["tengo-fruta"] = "1sg",
             ["necesito-agua"] = "1sg",
-            ["ella-quiere-fruta"] = "3sg",
-            ["necesitamos-agua"] = "1pl",
             ["necesito-pan"] = "1sg",
-            ["tengo-botella"] = "1sg",
-            ["queremos-pan"] = "1pl",
         };
 
         foreach (var step in Book.Lessons.SelectMany(static l => l.Steps).Where(s => s.Type is LessonStepType.Repeat or LessonStepType.Answer && expected.ContainsKey(s.Phrase!))) // a review step judges no person (X06)
@@ -674,8 +430,8 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
         var added = new[]
         {
-            "que-quieres", "quiero-madera", "tienes-fruta", "tengo-fruta", "necesito-agua",
-            "que-quiere-luna", "ella-quiere-fruta", "necesitamos-agua", "que-necesita-usted", "necesito-pan", "tengo-botella", "que-quieren-ustedes", "queremos-pan",
+            "que-quieres", "tienes-fruta", "tengo-fruta", "necesito-agua",
+            "que-quiere-luna", "que-necesita-usted", "necesito-pan",
         };
 
         Assert.All(added, id => Assert.NotNull(sheet.Find(id)));
@@ -694,16 +450,12 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.Contains("state_want", prompts["lesson-usted"].AllowedIntentIds);
         Assert.DoesNotContain("request_item", prompts["lesson-usted"].AllowedIntentIds); // a request at the stall would hand over water
-        Assert.Contains("state_have", prompts["lesson-bottle"].AllowedIntentIds);
         Assert.Contains("state_want", prompts["lesson-want"].AllowedIntentIds);
         Assert.DoesNotContain("request_item", prompts["lesson-want"].AllowedIntentIds); // at Luna and at the villager nothing is handed over either
         Assert.Equal("villager", prompts["lesson-she"].AgentId);
-        Assert.Equal("shopkeeper", prompts["lesson-ustedes"].AgentId);
     }
 
     private static string Show(TaughtVerbForm form) => string.Create(CultureInfo.InvariantCulture, $"{form.Lemma} {form.Person} {form.Number} {form.Tense}");
-
-    private static string JsonOf(LessonDefinition lesson) => LessonText(lesson);
 
     // Everything a lesson shows or says: the Spanish of its lines and phrases, and its English (which quotes the forms), one string of words between spaces.
     private static string LessonText(LessonDefinition lesson)

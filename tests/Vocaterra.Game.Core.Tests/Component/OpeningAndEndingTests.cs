@@ -100,7 +100,7 @@ public sealed class OpeningAndEndingTests
         session.Sitting = 6;
         Stage.TeleportToNpc(session, "villager");
         _ = session.OpenTalkForClass("villager");
-        while (session.Lessons.Current is { Id: not "p2-walk" })
+        while (session.Lessons.Current is { Id: not "p3-walk" })
         {
             _ = LessonDriver.DoStep(session);
         }

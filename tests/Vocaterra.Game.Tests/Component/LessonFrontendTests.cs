@@ -26,6 +26,7 @@ namespace Vocaterra.Game.Tests.Component;
 /// help and "no sé" buttons in a lesson, the English feedback after a turn on the panel, the new launch options, the lesson lines of the session log, and the
 /// font's coverage of every word of the English. No window is opened: the layers only draw what these classes lay out.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class LessonFrontendTests
 {
     private static readonly DateTimeOffset Stamp = DateTimeOffset.Parse("2026-10-22T09:30:00+01:00", System.Globalization.CultureInfo.InvariantCulture);
@@ -213,10 +214,10 @@ public sealed class LessonFrontendTests
         run.Go(120000);
 
         var done = run.Log.Where(static l => l.StartsWith("  event: lesson personas step ", StringComparison.Ordinal) && (l.EndsWith(" done", StringComparison.Ordinal) || l.Contains(" done (", StringComparison.Ordinal))).ToList();
-        Assert.Equal(20, done.Count);
-        Assert.Contains("  event: lesson personas completed (done 20, skipped 2, moved on 0)", run.Log); // its two review steps (X06) have nothing due in a new game
+        Assert.Equal(12, done.Count);
+        Assert.Contains("  event: lesson personas completed (done 12, skipped 1, moved on 0)", run.Log); // its one review step (X06) has nothing due in a new game
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("personas"));
-        Assert.Equal(["quiero-madera", "ella-quiere-fruta", "necesitamos-agua", "necesito-pan", "tengo-botella", "queremos-pan"], run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
+        Assert.Equal(["queremos-pan-y-agua", "tenemos-fruta", "necesitamos-monedas", "tengo-que-comprar-pan", "bien-gracias", "hay-pan", "no-gracias", "adios"], run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).ToList();
         Assert.Equal("villager", opened[0]);
         Assert.Contains("shopkeeper", opened); // the run walked from the villager to the stall

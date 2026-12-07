@@ -13,6 +13,7 @@ public sealed class BundleFixture
     public GameData Data { get; }
 }
 
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class WorldPreviewTests : IClassFixture<BundleFixture>, IDisposable
 {
     private readonly GameData _data;

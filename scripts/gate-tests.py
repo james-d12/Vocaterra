@@ -1,4 +1,4 @@
-"""The merge gate's test helpers (B29a): python3 -I scripts/gate-tests.py failed|report ...
+"""The merge gate's test helpers (B29a): python3 -I scripts/gate-tests.py failed|report|fast-check ...
 
   failed TRX_DIR        prints one line per failed test of the TRX files under TRX_DIR: PROJECT<TAB>CLASS.METHOD, where PROJECT is the test project's name
                         (tests/PROJECT/PROJECT.csproj) and CLASS.METHOD is the full name `dotnet test --filter "FullyQualifiedName=..."` takes (a theory's
@@ -7,6 +7,8 @@
                         prints each assembly's wall time and its slowest class's time next to the last gate's (the newest other
                         timing-*.json in DIR), writes this run's numbers to FILE (timing-<stamp>.json) and warns, never fails, when the
                         suite's time grew by more than 10 percent or a class took more than 5 minutes. With no earlier report it prints the times alone.
+  fast-check TRX_DIR [--limit S]
+                        warns when any test class in a fast-tier run exceeds S seconds (default 15 s), so slow tests do not silently creep back into fast.
 """
 import glob
 import json
@@ -158,11 +160,36 @@ def report(args):
             json.dump({"total": total, "assemblies": data}, handle, indent=1)
 
 
+def fast_check(args):
+    directory = args[0]
+    limit = 15.0
+    if len(args) >= 3 and args[1] == "--limit":
+        limit = float(args[2])
+    slow = []
+    for trx in trx_files(directory):
+        parsed = parse(trx)
+        if not parsed:
+            continue
+        assembly, _, results = parsed
+        per_class = defaultdict(float)
+        for cls, _, _, secs, _ in results:
+            per_class[cls] += secs
+        for cls, secs in per_class.items():
+            if secs > limit:
+                slow.append((secs, assembly, cls))
+    if slow:
+        print(f"WARNING: {len(slow)} class(es) in fast tier exceeded {limit:.0f} s (consider [Trait(TestSpeed.Trait, TestSpeed.Slow)]):")
+        for secs, assembly, cls in sorted(slow, reverse=True)[:10]:
+            print(f"  {secs:6.1f} s  {assembly}  {cls}")
+
+
 def main():
     if len(sys.argv) >= 3 and sys.argv[1] == "failed":
         failed(sys.argv[2])
     elif len(sys.argv) >= 3 and sys.argv[1] == "report":
         report(sys.argv[2:])
+    elif len(sys.argv) >= 3 and sys.argv[1] == "fast-check":
+        fast_check(sys.argv[2:])
     else:
         sys.exit(__doc__)
 

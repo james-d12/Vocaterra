@@ -9,6 +9,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Tests.Streaming;
 
 /// <summary>B45: far work (the ring's footprints and the far view's tiles) waits for the near view at a start and after a jump, then goes on; the ring's copy of resident chunks is made on its worker, with the same bytes and the same refusal of edited chunks.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class NearFirstGateTests(ITestOutputHelper output)
 {
     private static readonly FarViewSettings Wide = new(2048, MaxTiles: 400, TreeLevels: 1, RealRadius: 192);

@@ -15,11 +15,9 @@ public sealed class TwoPhaseTests
     public void EvaluateEqualsPhaseTwoOfPhaseOneForEveryExampleOnEveryAllowingPrompt()
     {
         var bundle = TestSupport.Bundle;
-        var recognizer = new SwitchableRecognizer();
-        var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, bundle));
         var context = TestSupport.Context();
         var clip = TestSupport.Clip();
-        var compared = 0;
+        var pairs = new List<(Vocaterra.Nlp.Core.Prompts.PromptSpec Prompt, string Sentence)>();
 
         foreach (var prompt in bundle.Prompts.Values.OrderBy(static p => p.PromptId, StringComparer.Ordinal))
         {
@@ -28,9 +26,26 @@ public sealed class TwoPhaseTests
                 : bundle.Intents.Intents.Where(i => prompt.AllowedIntentIds.Contains(i.Id.Value)).SelectMany(static i => i.Examples);
             foreach (var sentence in sentences.Distinct(StringComparer.Ordinal))
             {
-                recognizer.Transcript = sentence;
-                var direct = Outcome(() => pipeline.Evaluate(clip, prompt, context));
-                var twoPhase = Outcome(() => pipeline.Complete(pipeline.Analyze(clip, prompt), context));
+                pairs.Add((prompt, sentence));
+            }
+        }
+
+        var compared = 0;
+        var options = new ParallelOptions { MaxDegreeOfParallelism = Math.Min(Environment.ProcessorCount, 6) };
+        Parallel.ForEach(
+            pairs,
+            options,
+            () =>
+            {
+                var recognizer = new SwitchableRecognizer();
+                var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, bundle));
+                return (Recognizer: recognizer, Pipeline: pipeline);
+            },
+            (pair, _, state) =>
+            {
+                state.Recognizer.Transcript = pair.Sentence;
+                var direct = Outcome(() => state.Pipeline.Evaluate(clip, pair.Prompt, context));
+                var twoPhase = Outcome(() => state.Pipeline.Complete(state.Pipeline.Analyze(clip, pair.Prompt), context));
 
                 Assert.Equal(direct.Error, twoPhase.Error);
                 if (direct.Result is { } expected)
@@ -39,10 +54,12 @@ public sealed class TwoPhaseTests
                     Assert.Equal(TestSupport.Json(expected), TestSupport.Json(actual));
                     Assert.Equal(expected, actual);
                     Assert.Equal(expected.Replay.HostStateHash, actual.Replay.HostStateHash);
-                    compared++;
+                    Interlocked.Increment(ref compared);
                 }
-            }
-        }
+
+                return state;
+            },
+            static _ => { });
 
         Assert.True(compared > 100, $"only {compared} comparisons ran");
     }

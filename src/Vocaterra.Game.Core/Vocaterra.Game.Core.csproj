@@ -17,6 +17,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Vocaterra.Game.Tests" />
     <InternalsVisibleTo Include="Vocaterra.Game.Core.Tests" />
+    <InternalsVisibleTo Include="Vocaterra.World.Tests" />
     <InternalsVisibleTo Include="Vocaterra.WorldPreview" />
     <!-- The authoring library (CL05) reads the content without the validator's throw (GameData.Read), to list every problem. -->
     <InternalsVisibleTo Include="Vocaterra.Authoring" />

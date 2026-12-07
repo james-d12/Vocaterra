@@ -14,6 +14,7 @@ namespace Vocaterra.Game.Core.Tests.Save;
 /// and says why. The fixture <c>save-v14-generator5.json</c> was captured from a streamed world of seed 23141209312903129 by the generator before G04 (version 5, so the file has no generator version): it holds planks and a torch 14 blocks from a river of 6 409 nodes
 /// (the river that G04 widened and moved the banks of), planks and a torch 260 blocks away on dry ground, and one gathered trunk 120 blocks off.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class GeneratorMigrationTests(ITestOutputHelper output)
 {
     private const ulong Seed = 23141209312903129UL;

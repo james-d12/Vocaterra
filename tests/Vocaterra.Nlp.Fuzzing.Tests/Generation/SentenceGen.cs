@@ -88,8 +88,10 @@ public static class SentenceGen
         var normalized = PipelineHarness.Normalize(sentence.Text);
         if (!normalized.Tokens.Select(static t => t.Text).SequenceEqual(sentence.Tokens.Select(static t => t.Norm), StringComparer.Ordinal))
         {
-            // Two numerals that sit close together can legitimately merge into one number ("treinta y cuatro"); anything else is a disagreement.
-            if (numeralIndexes.Zip(numeralIndexes.Skip(1)).Any(static pair => pair.Second - pair.First <= 2))
+            // Two numerals that sit close together can legitimately merge into one number ("treinta y cuatro"), and a numeral followed by "y" + "un/una/uno"
+            // merges the same way ("treinta y un" -> 31, seed fh6XiusbtjJ2); anything else is a genuine normalizer/realiser disagreement.
+            if (numeralIndexes.Zip(numeralIndexes.Skip(1)).Any(static pair => pair.Second - pair.First <= 2)
+                || numeralIndexes.Any(i => i + 2 < sentence.Tokens.Count && sentence.Tokens[i + 1].Norm == "y" && IsUno(i + 2)))
             {
                 diagnostics?.Count("skip:close-numerals");
                 diagnostics?.Count(FuzzDiagnostics.RejectedPrefix + "close-numerals");

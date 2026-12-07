@@ -20,9 +20,10 @@
     <ProjectReference Include="..\..\src\Vocaterra.Game.Core\Vocaterra.Game.Core.csproj" />
   </ItemGroup>
 
-  <!-- The repository's root, as the other game test projects find it. -->
+  <!-- The repository's root and speed traits, as the other game test projects find them. -->
   <ItemGroup>
     <Compile Include="..\Vocaterra.Game.Core.Tests\TestSupport\Repo.cs" Link="TestSupport\Repo.cs" />
+    <Compile Include="..\Vocaterra.Game.Core.Tests\TestSupport\TestSpeed.cs" Link="TestSupport\TestSpeed.cs" />
   </ItemGroup>
 
 </Project>

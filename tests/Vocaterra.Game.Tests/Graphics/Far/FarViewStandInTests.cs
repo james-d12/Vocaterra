@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Graphics.Far;
 using Vocaterra.Game.Streaming;
 using Xunit.Abstractions;
@@ -5,6 +6,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Tests.Graphics.Far;
 
 /// <summary>B35: on a fresh world the fine leaves of the inner ring get their level-4 ancestor asked for at once and ahead of the fine tiles, so the ring is covered within seconds.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class FarViewStandInTests(ITestOutputHelper output) : FarViewTestsBase(output)
 {
     private static readonly FarViewSettings Wide = new(2048, MaxTiles: 400, TreeLevels: 1);

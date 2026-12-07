@@ -38,40 +38,33 @@ in `docs/nlp/api.md` updates that record.
 
 ## The milestone loop
 
+Aim for **3–6 cohesive milestones per feature** rather than 15–25 micro-milestones, and reserve series-scoped IDs (or non-overlapping ID blocks) at series creation so parallel branches never collide on sequential `M`-numbers.
+
 1. **Brief** from [the template](../../docs/process/milestone-briefs.md), with its content block for a content milestone. Point at files
-   and sections rather than retyping them. Name the commit prefix: the series letter and number (`M`, `G`, `P`, `S`, `X`, `R`, `C`, `V`,
-   `W`), for example `V29: `.
-2. **Launch** with `subagent_type: general-purpose` and the model and effort from "Models" below. Give it its own worktree
-   (`isolation: worktree`, or `git worktree add -b <branch> .claude/worktrees/<id> <feature branch>` when disk is short). The agent
-   commits its milestone branch often and never pushes it: only the feature branch goes to the remote (owner, 2026-11-05: "Local
-   branches are fine, but we dont need to push those ones to remote"; it replaces the 2026-10-30 rule of pushing every milestone branch).
+   and sections rather than retyping them. Keep briefs and agent reports local in `.claude/briefs/` (gitignored — do not commit them).
+2. **Launch** with `subagent_type: general-purpose` and the model and effort from "Models" below. Prefer acquiring a warm slot from the
+   reusable worktree pool (`scripts/worktree-pool.sh acquire <branch> origin/<feature branch>`) so incremental Release builds take 3–6 s
+   instead of 45–60 s cold builds. The agent commits its milestone branch locally and never pushes it; only the feature branch goes to origin.
 3. **Verify the report cheaply** before merging: the branch exists and is clean, `git diff --stat <merge-base>..<branch>` matches the
    report, no unexplained deletions, nothing under `.github/workflows/` unless its brief names it, no edits to either plan or decision
    register, nothing under `bin/`, `obj/` or `artifacts/`, and no game milestone edited the core (or a core milestone the game) unless its
-   brief said so. `content/game-v1` is the one shared file set (R02): a milestone that edits it ran the whole suite.
-4. **Gate:** `GATE_TARGET=<feature branch> scripts/merge-gate.sh "<label>:<branch>"` from that branch's checkout, in the background. It
-   merges `--no-ff` and runs as one limited.sh command (one slot): a Release build with warnings as errors, the suite without the fuzz
-   suite and the timing tests (with models when the shared folder exists), the timing tests as their own step, format, the bundle
-   validation, the grammar replay and the licence scans, with logs in `.claude/gate-logs/`. A failed test is re-run alone and labelled
-   FLAKY or FAILED: record each FLAKY test from `.claude/gate-logs/flaky-<stamp>.txt` as a finding; a FAILED one is investigated from
-   the saved log, never waved through. Read the printed test-time report for a warning. The gate runs the target's own copy of
-   `merge-gate.sh`: a milestone that changes the gate is merged first and then gated (the "already merged" case).
+   brief said so.
+4. **Gate (single pass, batched when possible):** `GATE_TARGET=<feature branch> scripts/merge-gate.sh "<label>:<branch>" [...]` from that
+   branch's checkout, in the background. Batch 2–4 ready branches into one gate call (split only on failure). Intermediate merges default to
+   `--scope auto` (runs affected assemblies + `fuzz-core` on NLP/content edits + single-process `ContentBuilder gate-check`); run `--pr`
+   once before opening or merging the pull request (full suite + timing + full fuzz + licence scans). A failed test is re-run alone and
+   labelled FLAKY or FAILED: record each FLAKY test as a finding; investigate FAILED ones from the log.
 5. **Spot-check behaviour**, not just tests: the host demo commands (game plan section 6), the core's demo line and the milestone's own
-   lines. For a core change, also a few natural, correct learner lines at the NPCs' prompts (names, greetings, `usted`/`ustedes`): M59's
-   first build flagged the correct `Luz quiero pan` because its brief asked for an error to be flagged.
-6. **Record:** the milestone's status in its plan and its findings in the findings log (`docs/game/findings.md`, `docs/nlp/findings.md`), any decision in its register, and `docs/open-items.md` when an item opens or closes; the shared notes the milestone's report supplies
-   (`README.md`, `docs/game/running.md`, `docs/game/architecture.md`: agents no longer edit them, so they stop conflicting; the
-   throughput study's item 6, D-game-34 item 57); commit with the attribution trailers and `git push origin <feature branch>`.
-7. **Clean up:** `git worktree remove --force` and `git branch -D`. The owner deletes merged remote branches; the permission check
-   refuses remote deletes.
-8. **Update the handover** of the workstream (see "Writing a handover"): what was gated, what runs now and where, what is next; commit
-   and push it with the record or right after. Do the same after every launch and every owner decision, so a crash or a fresh session
-   loses nothing (owner, 2026-11-05).
+   lines. For a core change, also try a few natural, correct learner lines at the NPCs' prompts.
+6. **Record (single commit per batch, no duplication):** update the milestone's status in **one** place (its active series plan; do not
+   duplicate status summaries across `implementation-plan.md`, `findings.md`, `lessons.md`, `open-items.md` and handovers on every milestone),
+   append only real findings or open gaps to `findings.md`, apply any shared notes (`README.md`, `running.md`, `architecture.md`) supplied by
+   the report, commit once with attribution trailers and `git push origin <feature branch>`.
+7. **Clean up:** release the pool slot (`scripts/worktree-pool.sh release <slot>`) and `git branch -D <branch>`.
+8. **Update the handover at session boundaries:** update the workstream handover at session end, before a pause, or when a PR finishes —
+   NOT after every individual launch or gate.
 9. **Report to the owner:** outcome first, bugs found, numbers that change a decision, open decisions.
-10. **QA (optional):** after a front-end, content or language milestone, launch `subagent_type: qa` on the feature branch's checkout with
-   one area in the prompt (`.claude/agents/qa.md`); it counts as one of the two building agents. Add one row per bug to the triage table in
-   `docs/qa-reports/README.md`, log the confirmed bugs in the findings log and plan the fixes as milestones; when a milestone fixes a bug,
-   set its row to `fixed` with the milestone id.
+10. **QA (optional):** after a feature batch, launch `subagent_type: qa` on the feature branch's checkout with one area in the prompt.
 
 ## Models
 
@@ -105,12 +98,12 @@ swap). On 2026-11-05 the owner allowed two agents at once, "so long as it's with
   command's peak memory. A command over a cap is killed inside its scope (exit 137 or 143); the fix is lower parallelism or a rerun when
   the other slot is free, never a higher cap without the owner. `VOCATERRA_HEAVY_SLOTS=1` restores one at a time. Builds use `-m:4`, tests `-m:2`. `scripts/test.sh` and `scripts/content-loop.sh` call it themselves; it is
   re-entrant (M67).
-- **Test tiers** (`docs/process/test-performance-plan.md`): `scripts/test.sh fast` for every step, `scripts/test.sh full` at a milestone
-  (Release; it leaves out the fuzz suite and the timing tests), `scripts/test.sh timing` when a milestone changes performance or a timing
-  test. The gate runs the suite as `full` does and then the timing tests as their own step; the fuzz suite runs in CI only (D-game-34
-  item 58), and CI runs everything. A test that takes more than a few seconds alone, needs a model or starts a process is marked
-  `[Trait(TestSpeed.Trait, TestSpeed.Slow)]`; a test that holds code to a CPU budget is in the `TimingCollection` and carries
-  `[Trait(TestSpeed.Category, TestSpeed.Timing)]`.
+- **Test tiers** (`docs/process/test-performance-plan.md`): `scripts/test.sh fast` (~20–30 s) for every step, `scripts/test.sh project <name>`
+  for touched areas, `scripts/test.sh fuzz-core` (~15–25 s) for core/content changes, `scripts/test.sh full` (Release; excludes timing, fuzz
+  and offline benchmarks), `scripts/test.sh timing` for CPU budgets, and `scripts/test.sh benchmark` for offline ASR corpus benchmarks
+  (`OpenFallbackMeasurementTests`). Subagents do not run `scripts/test.sh full` — the merge gate runs the authoritative test pass once.
+  A test class over ~15 s alone, needing a model or starting a process is marked `[Trait(TestSpeed.Trait, TestSpeed.Slow)]`; CPU-budget tests
+  carry `[Trait(TestSpeed.Category, TestSpeed.Timing)]`; offline measurement corpora carry `[Trait(TestSpeed.Category, TestSpeed.Benchmark)]`.
 - **Check before every launch and every gate**: `free -h` (at least 4 GB available, swap under half used), `uptime` (1-minute load under
   16), `df -h /home` (at least 10 GB free), `pgrep -fc 'MSBuild.dll|VBCSCompiler|testhost'` (0 when nothing runs). Stop orphaned build
   servers with `dotnet build-server shutdown`. If the machine is not clear, wait or tell the owner; do not launch.
@@ -131,29 +124,15 @@ than this machine, so a timing test needs a wide margin (M60). The owner's CI re
 
 ## Writing a handover
 
-Every workstream in progress has one open handover in `docs/handovers/`, and it is **kept current** (owner, 2026-11-05: "after any
-milestone or any completion of work ... update the handover document with the details ... in case the computer crashes or we need to
-clear and start a new agent"): rewrite it in place, with its `Updated:` line, after every gate, every launch or stop of an agent, every
-owner decision and before a pause. Write a new handover (and move the old one to `done/`) when you pick up a workstream from an earlier
-session, when the owner asks, or before ending a session; link it in the final report. A fresh session starts from it ("Start of a
-session" above), so it must name every running agent with its worktree, branch and brief, and say how to resume each if its report is lost.
+Every workstream in progress has at most one open handover in `docs/handovers/`. Update it at **session end, before a pause, or when a PR
+completes** (or when the owner asks) — not after every individual launch or gate. `ls docs/handovers/*.md` IS the open index (no manual
+index table in `docs/handovers/README.md`).
 
-- Name it `YYYY-MM-DD-HHMM-<slug>.md`, using the actual creation time in **UTC** (`date -u +%Y-%m-%d-%H%M`) and a short lowercase
-  kebab-case slug naming the workstream. Example: `2026-11-03-1430-village-followups.md`. If the name already exists, append `-2`, `-3`;
-  never overwrite another session's handover; edit only the open one you keep current. A handover in `done/` is frozen.
-- **Open or done.** The top of `docs/handovers/` holds only open handovers: work with next steps still to do, at most one per workstream.
-  When you write a handover for a workstream, `git mv` the one you picked up into `docs/handovers/done/` in the same change; when a
-  workstream's work is finished (merged, or dropped by the owner), move its last handover there too. Search for the moved file's name and
-  repair links and literal paths to it, then run the doc-link test before pushing (`scripts/test.sh project tests/Vocaterra.Nlp.Tests`
-  with `--filter MarkdownLinkTests`, or `scripts/limited.sh dotnet test tests/Vocaterra.Nlp.Tests -m:2 --filter MarkdownLinkTests`): a move
-  on 2026-11-05 left one stale link that a later sync caught.
-- Follow the template in [docs/handovers/README.md](../../docs/handovers/README.md) and update its index (open first, then done).
-  Include the branch, HEAD commit, worktree, uncommitted work, completed and unfinished work, checks actually run and their results,
-  blockers and owner decisions, and the ordered next steps. Name any surviving agents or processes and how to resume or stop them.
-- Make it usable without the conversation: link the plans, decisions, briefs and evidence, and separate authorised work from proposals.
-  Mark skipped checks as not run; do not imply a gate, push or merge happened unless verified.
-- Session state goes only in a handover: never as a dated section of this file, a plan, a README or a research report. Milestone statuses
-  stay in the plans and owner decisions in the registers; link them.
+- Name it `YYYY-MM-DD-HHMM-<slug>.md` in UTC (`date -u +%Y-%m-%d-%H%M`). Move superseded or finished handovers to `docs/handovers/done/`
+  with `git mv`, repair any links to them, and verify with `scripts/test.sh project tests/Vocaterra.Nlp.Tests --filter MarkdownLinkTests`.
+- Follow the template in [docs/handovers/README.md](../../docs/handovers/README.md): branch, HEAD, worktree, uncommitted work, completed
+  and remaining work, checks actually run, blockers/owner decisions, and ordered next steps.
+- Session state goes only in a handover; milestone statuses stay in the active series plan.
 
 ## Writing to the owner (owner, 2026-11-02)
 

@@ -19,6 +19,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// retold. Every step that teaches the future declares <c>tense: fut</c> (V16): the near future and a present with a time word are credited with the step's note. No order
 /// and no sale: a learner who followed sessions 4 to 8 has no coins, and nothing changes hands.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class TomorrowLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "manana-en-el-pueblo";
@@ -448,7 +449,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("comprarás", CellState.Taught, 0), At(comprar, "2", "sg"));
         Assert.Equal(new ConjugationCell("comprará", CellState.Taught, 0), At(comprar, "3", "sg"));
         Assert.Equal(new ConjugationCell(null, CellState.Locked, 0), At(comprar, "1", "pl"));
-        Assert.Equal("future", TestGame.Data.Locale.Ui(comprar.Columns[^1].TitleId));
+        Assert.Equal("future", TestGame.Data.Locale.Ui(comprar.Columns.Single(static c => c.Tense == TaughtVerbForm.SimpleFuture).TitleId));
 
         Assert.Equal(new ConjugationCell("iré", CellState.Used, 1), At(BookPages.VerbTable(session, "ir")!, "1", "sg"));
         Assert.Equal(new ConjugationCell("buscaré", CellState.Used, 1), At(BookPages.VerbTable(session, "buscar")!, "1", "sg"));

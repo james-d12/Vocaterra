@@ -12,6 +12,7 @@ namespace Vocaterra.Game.Tests.Graphics.World;
 /// Meshing off the game thread (B21): the meshes the workers build are the meshes of the blocks, an edit during a build is never shown from the old blocks, an edit near the eye shows in its own frame, and an edit costs
 /// the view a handful of lookups, not a pass over it.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class ChunkMeshPipelineTests
 {
     private static VoxelChunkCoord ChunkOf(Vector3 eye) => VoxelChunkCoord.FromBlock((int)MathF.Floor(eye.X), (int)MathF.Floor(eye.Y), (int)MathF.Floor(eye.Z));

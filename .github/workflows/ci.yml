@@ -17,15 +17,16 @@ env:
   DOTNET_NOLOGO: 1
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  VOCATERRA_CONFIG: Release
 
 jobs:
-  build-and-test:
+  build-and-content:
+    name: Build, Format, Content & Licence Gate
     runs-on: ubuntu-latest
-    # B30: the whole suite (Debug, no models) took 43 min on 4 cores (taskset -c 0-3) on a development machine at load 18 shared with other builds, with the build 5 min (docs/game/building-and-testing.md);
-    # the timeout is well over 1.5 times that. The CPU-time budgets are multiplied by 4 when CI=true.
-    # B29a: the build and the tests are Release (about 3 times faster than Debug on the development machine, so the job is far inside the timeout); the
-    # CPU budgets are set from Release times. CI runs every test, the fuzz suite and the timing tests included: the merge gate leaves both out.
-    timeout-minutes: 120
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v5
 
@@ -39,28 +40,198 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
 
-      - name: Restore
-        run: dotnet restore Vocaterra.sln
+      - name: Restore & Build (Release, -warnaserror)
+        run: |
+          dotnet restore Vocaterra.sln
+          dotnet build Vocaterra.sln -c Release -warnaserror --no-restore
 
-      - name: Build
-        run: dotnet build Vocaterra.sln -c Release -warnaserror --no-restore
+      - name: Format check
+        run: dotnet format Vocaterra.sln --verify-no-changes --no-restore
 
-      # VOCATERRA_MODELS_DIR is unset, so the model-gated tests skip.
-      - name: Test
-        run: >
-          dotnet test Vocaterra.sln -c Release --no-build
-          --logger trx --results-directory TestResults
+      - name: Content & offline grammar gate (single-process Release)
+        run: |
+          scripts/content.sh gate-check content/game-v1 \
+            --level a2 --fail-on-level --strict --host-pools 'guide.*' \
+            --cefr-report-level a1 \
+            --strings content/grammar/game-v1-strings.jsonl --offline
+          dotnet src/Vocaterra.Host/bin/Release/net10.0/Vocaterra.Host.dll \
+            --content content/game-v1 --validate-content
 
-      - name: Grammar check (cached LanguageTool results)
-        run: >
-          scripts/content.sh grammar content/game-v1
-          --strings content/grammar/game-v1-strings.jsonl --strings-only --offline --strict
+      - name: Licence scan (offline)
+        run: |
+          bash scripts/license-scan.sh --offline
+          bash scripts/license-scan.sh --offline --target tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
+          for proj in src/Vocaterra.Game/Vocaterra.Game.csproj src/Vocaterra.Host/Vocaterra.Host.csproj tools/Vocaterra.SpeechRender/Vocaterra.SpeechRender.csproj; do
+            bash scripts/license-scan.sh --offline --target "$proj"
+          done
+
+  test-nlp-and-fuzz:
+    name: Tests (NLP, Es, Golden, Host & Fuzz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build NLP & Host test projects
+        run: |
+          for p in \
+            tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj \
+            tests/Vocaterra.Nlp.Es.Tests/Vocaterra.Nlp.Es.Tests.csproj \
+            tests/Vocaterra.Nlp.Golden.Tests/Vocaterra.Nlp.Golden.Tests.csproj \
+            tests/Vocaterra.Nlp.Fuzzing.Tests/Vocaterra.Nlp.Fuzzing.Tests.csproj \
+            tests/Vocaterra.Host.Tests/Vocaterra.Host.Tests.csproj; do
+            dotnet build "$p" -c Release -warnaserror
+          done
+
+      - name: Test NLP, Es, Golden, Host & Fuzz
+        run: |
+          for p in \
+            tests/Vocaterra.Nlp.Tests/Vocaterra.Nlp.Tests.csproj \
+            tests/Vocaterra.Nlp.Es.Tests/Vocaterra.Nlp.Es.Tests.csproj \
+            tests/Vocaterra.Nlp.Golden.Tests/Vocaterra.Nlp.Golden.Tests.csproj \
+            tests/Vocaterra.Nlp.Fuzzing.Tests/Vocaterra.Nlp.Fuzzing.Tests.csproj \
+            tests/Vocaterra.Host.Tests/Vocaterra.Host.Tests.csproj; do
+            dotnet test "$p" -c Release --no-build --filter "Category!=Benchmark" \
+              --logger trx --results-directory TestResults
+          done
 
       - name: Upload test results
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: test-results
+          name: test-results-nlp
+          path: TestResults/
+          retention-days: 7
+
+  test-game-core-world:
+    name: Tests (World)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build Vocaterra.World.Tests
+        run: dotnet build tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj -c Release -warnaserror
+
+      - name: Test Vocaterra.World.Tests
+        run: >
+          dotnet test tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
+          -c Release --no-build --filter "Category!=Timing&Category!=Benchmark"
+          --logger trx --results-directory TestResults
+
+      - name: Test Vocaterra.World.Tests Timing (serial, CI=true 4x budgets)
+        run: >
+          dotnet test tests/Vocaterra.World.Tests/Vocaterra.World.Tests.csproj
+          -c Release --no-build --filter "Category=Timing"
+          --logger trx --results-directory TestResults
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-world
+          path: TestResults/
+          retention-days: 7
+
+  test-game-core-app:
+    name: Tests (Game.Core & Timing)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build Game.Core.Tests
+        run: dotnet build tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj -c Release -warnaserror
+
+      - name: Test Game.Core.Tests
+        run: >
+          dotnet test tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
+          -c Release --no-build --filter "Category!=Timing&Category!=Benchmark"
+          --logger trx --results-directory TestResults
+
+      - name: Test Game.Core Timing (serial, CI=true 4x budgets)
+        run: >
+          dotnet test tests/Vocaterra.Game.Core.Tests/Vocaterra.Game.Core.Tests.csproj
+          -c Release --no-build --filter "Category=Timing"
+          --logger trx --results-directory TestResults
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-game-core-app
+          path: TestResults/
+          retention-days: 7
+
+  test-game-and-tools:
+    name: Tests (Game & WorldPreview)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build & Test Game, WorldPreview and Authoring
+        run: |
+          for p in \
+            tests/Vocaterra.Game.Tests/Vocaterra.Game.Tests.csproj \
+            tests/Vocaterra.WorldPreview.Tests/Vocaterra.WorldPreview.Tests.csproj \
+            tests/Vocaterra.Authoring.Tests/Vocaterra.Authoring.Tests.csproj; do
+            dotnet build "$p" -c Release -warnaserror
+            dotnet test "$p" -c Release --no-build --filter "Category!=Benchmark" \
+              --logger trx --results-directory TestResults
+          done
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-game
           path: TestResults/
           retention-days: 7
 
@@ -69,7 +240,6 @@ jobs:
   languagetool:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Explicit bash runs with pipefail, so tee does not hide a failing check.
     defaults:
       run:
         shell: bash
@@ -99,7 +269,7 @@ jobs:
 
       - name: Write the strings
         run: >
-          dotnet run --project src/Vocaterra.Host --
+          dotnet run --project src/Vocaterra.Host -c Release --
           --content content/game-v1 --grammar-strings content/grammar/game-v1-strings.jsonl
 
       # Deleting the cache sends every string to the server, so the committed results are rechecked too.

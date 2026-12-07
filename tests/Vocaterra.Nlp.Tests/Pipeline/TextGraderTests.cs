@@ -1,5 +1,7 @@
 using Vocaterra.Nlp.Content;
+using Vocaterra.Nlp.Core.Audio;
 using Vocaterra.Nlp.Core.Prompts;
+using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Response.Templates;
 
@@ -23,26 +25,62 @@ public class TextGraderTests
     [Trait(TestSpeed.Trait, TestSpeed.Slow)]
     public void EveryExampleOfEveryAllowedPromptGetsThePipelinesVerdict()
     {
-        var checkedPairs = 0;
-        foreach (var intent in TestSupport.Bundle.Intents.Intents)
+        var bundle = TestSupport.Bundle;
+        var clip = TestSupport.Clip();
+        var pairs = new List<(PromptSpec Prompt, string Example)>();
+        foreach (var intent in bundle.Intents.Intents)
         {
-            foreach (var prompt in TestSupport.Bundle.Prompts.Values.Where(p => p.AllowedIntentIds.Contains(intent.Id.Value)))
+            foreach (var prompt in bundle.Prompts.Values.Where(p => p.AllowedIntentIds.Contains(intent.Id.Value)))
             {
                 foreach (var example in intent.Examples)
                 {
-                    var pipeline = TestSupport.Pipeline(example, prompt.Mode);
-                    var context = TestSupport.Context(agentId: prompt.AgentId ?? "player");
-                    var expected = pipeline.Evaluate(TestSupport.Clip(), prompt, context).Verdict;
-
-                    var actual = Grader.Grade(example, prompt);
-
-                    Assert.Equal(TestSupport.Json(WithoutVersions(expected)), TestSupport.Json(WithoutVersions(actual)));
-                    checkedPairs++;
+                    pairs.Add((prompt, example));
                 }
             }
         }
 
+        // Parallelize across threads with thread-local reusable pipelines and graders to avoid constructing thousands of pipelines serially.
+        var checkedPairs = 0;
+        var options = new ParallelOptions { MaxDegreeOfParallelism = Math.Min(Environment.ProcessorCount, 6) };
+        Parallel.ForEach(
+            pairs,
+            options,
+            () =>
+            {
+                var recognizer = new ThreadRecognizer();
+                var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, bundle));
+                var grader = new TextGrader(bundle);
+                return (Recognizer: recognizer, Pipeline: pipeline, Grader: grader);
+            },
+            (pair, _, state) =>
+            {
+                state.Recognizer.Transcript = pair.Example;
+                state.Recognizer.Mode = pair.Prompt.Mode;
+                var context = TestSupport.Context(agentId: pair.Prompt.AgentId ?? "player");
+                var expected = state.Pipeline.Evaluate(clip, pair.Prompt, context).Verdict;
+                var actual = state.Grader.Grade(pair.Example, pair.Prompt);
+
+                Assert.Equal(TestSupport.Json(WithoutVersions(expected)), TestSupport.Json(WithoutVersions(actual)));
+                Interlocked.Increment(ref checkedPairs);
+                return state;
+            },
+            static _ => { });
+
         Assert.True(checkedPairs > 90, $"only {checkedPairs} pairs were compared");
+    }
+
+    private sealed class ThreadRecognizer : IWordRecognizer
+    {
+        public string Transcript { get; set; } = string.Empty;
+
+        public RecognitionMode Mode { get; set; } = RecognitionMode.Open;
+
+        public string ModelHash => "scripted-test";
+
+        public AsrResult Recognize(PcmClip clip, RecognitionRequest request)
+        {
+            return TestSupport.Asr(Transcript, Mode, ModelHash);
+        }
     }
 
     [Fact]
