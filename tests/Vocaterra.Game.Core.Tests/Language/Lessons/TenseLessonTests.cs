@@ -160,7 +160,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal(7, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
         var turns = done.Where(static d => d.Turn is not null).ToList();
         Assert.Equal(["Voy a comer pan", "Vamos a comer fruta", "Ayer comí fruta", "Ayer fui al río", "Ayer bebí agua", "Mañana voy a ir al río"], turns.Select(static d => d.Sent));
@@ -507,14 +507,14 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // the chain before «Ayer y mañana» (Z07) counted done
         session.MarkMet("villager");
-        session.Day = 7; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
-        session.Sitting = 7;
+        session.Day = 8; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
+        session.Sitting = 8;
         session.BeginPlaySession();
         var text = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
 
-        Assert.Equal(7, loaded.Day);
+        Assert.Equal(8, loaded.Day);
         Assert.Equal(LessonId, loaded.Lessons.OpenClass()!.Id);
         Assert.Null(loaded.Pointer); // no beacon to a class's teacher (L01), and Personas' walk to the stall ended at the stall (#43: it pointed at a far roof before)
 

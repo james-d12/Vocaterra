@@ -271,7 +271,7 @@
       "phrase": "no-tengo-agua",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-have",
-      "intent": "state_obligation"
+      "intent": "state_have"
     },
     {
       "id": "say.necesito-agua",
@@ -296,7 +296,7 @@
       "phrase": "si-tengo-madera",
       "lesson": "tengo-y-necesito",
       "prompt": "lesson-have",
-      "intent": "state_obligation"
+      "intent": "state_have"
     },
     {
       "id": "hear.hay-agua",
@@ -542,7 +542,7 @@
       "phrase": "no-tengo-cuatro-monedas",
       "lesson": "numeros-y-pan",
       "prompt": "lesson-coins",
-      "intent": "state_obligation"
+      "intent": "state_have"
     },
     {
       "id": "say.si-puedo-buscar-madera",

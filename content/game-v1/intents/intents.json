@@ -623,8 +623,9 @@
         { "lemmas": ["beber"], "requiresSlots": ["item"], "slotFromNoun": "item" },
         { "lemmas": ["comprar"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
-      "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan"]},
+      "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan", "ayer fui a la panadería y compré pan"]},
       "examples": [
+        "ayer fui a la panadería y compré pan",
         {"text": "puedo buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
         {"text": "quiero buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
         {"text": "necesito buscar madera", "errors": [], "prompt": "lesson-wood-plan"},
@@ -1311,6 +1312,7 @@
       "keywordRules": [
         { "lemmas": ["tener", "que"], "requiresSlots": [] }
       ],
+      "lint": {"allowRuleOnly": ["ayer tuve que ir a la panadería"]},
       "examples": [
         {"text": "tengo que comprar pan", "errors": [], "prompt": "lesson-must-buy"},
         {"text": "yo tengo que comprar pan", "errors": [], "prompt": "lesson-must-buy"},
@@ -1327,6 +1329,7 @@
         {"text": "yo tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
         {"text": "yo tuviste que ir a la panadería", "errors": ["conj.person"], "prompt": "lesson-ayer-why"},
         "tengo que ir a la panadería",
+        "ayer tuve que ir a la panadería",
         "mañana tengo que ir a la herrería",
         "tengo que comprar pan",
         "tengo que buscar madera",

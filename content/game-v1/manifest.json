@@ -101,7 +101,7 @@
 {"path":"feedback/feedback-policy.json","sha256":"63e3ac7e5a4e7c95ca2d26212ae2536622e606be07cc2117f89cdb34f4da9dcf","bytes":492},
 {"path":"game/actions.json","sha256":"c61e638e2c2f4bf3c137786950668ffdc22526cc9ccccb32d1ef1100213f198d","bytes":728},
 {"path":"game/biomes.json","sha256":"673ef6b6e55be12876413c6617f639fec2b97c61a65adc5d549be8c129ceb94b","bytes":5763},
-{"path":"game/checks.json","sha256":"6f9dc0fbaaf6404f749bbfc2cd4296b8d7688c8bd7377b39e68bf5fbb8a9ce8d","bytes":27198},
+{"path":"game/checks.json","sha256":"3fc2def704e156cceccd242b011c8515f3ede36cc09fcc0c0af17e1f421be57b","bytes":27180},
 {"path":"game/controls.json","sha256":"c2e01ce1c3b53fa3c6fd971f5e54f20c7cf9702eee5c9c932ae3fd18ed31800b","bytes":1040},
 {"path":"game/damage.json","sha256":"895753cd09a261894cd2f2a0e3bb8fb37c86eb0407f8f4b5251281ac33f1d45a","bytes":702},
 {"path":"game/day.json","sha256":"7b21f1b9cd2460c5cf9f3e029d0c826f88b883ab5ce34fd0a8cd94f983bc5508","bytes":830},
@@ -145,7 +145,7 @@
 {"path":"game/objectives/my-land.json","sha256":"a0781e14d5f7de33bccb40d0ef42061ce34afd31953056bf99ef2a1c1b64f8e8","bytes":1688},
 {"path":"game/objectives/oven-wood.json","sha256":"d82fa5752970e9a16984e99d16776a9834b7de2a8ac17e560b459f6110ecb94f","bytes":1541},
 {"path":"game/objectives/water-for-plants.json","sha256":"289180f35ad706a94f3fae4cc1a9b9f7837ab3b5d40490264d9c29c52d930211","bytes":1538},
-{"path":"game/phrases.json","sha256":"cdc1e1863f918f6bcfd6aa9055e1e9522003869d1b2d2fa245ad4f993b2e65a0","bytes":45098},
+{"path":"game/phrases.json","sha256":"3bf04ed41ad152585af635cf1588c98aade643facda6292ce908581dae196b0c","bytes":44908},
 {"path":"game/procedures.json","sha256":"b187eeef5cb34f6c8a93e5e2d163413327ca45d0fba4a7a13c1b90cd1a08f133","bytes":206},
 {"path":"game/procedures/pan.json","sha256":"3b3a011555bb79537f48d60bbced70c6dbd6d73ab6d5159954826382839e0d54","bytes":1262},
 {"path":"game/recipes.json","sha256":"bc591b663b15b0166d3e275e78e07e9139237de697af18ebe475796c347bea4f","bytes":6254},
@@ -159,7 +159,7 @@
 {"path":"game/words.json","sha256":"55b3e0e75cc1537b7a1336ea5a7418e129c1a92fef0d5606248149f40a5e4f30","bytes":5777},
 {"path":"game/world-options.json","sha256":"3282e00837aaaa73c427f0fc6c5a4b20913a65044b2edd10490139b32606efbc","bytes":3000},
 {"path":"game/world.json","sha256":"6c6627e523bd9d95c5fbc9300ad2712f0985b09010921c77e5a9ef42073b0b1d","bytes":11456},
-{"path":"intents/intents.json","sha256":"5043b68537f9eb0c3f4336ab41ebe32bbeca918ec882b0b24c41efb579b581e2","bytes":98475},
+{"path":"intents/intents.json","sha256":"0b0418389d7c5716af8eedce144222c6477c8ceaa79db296d1bc7e8abb92c7e4","bytes":98682},
 {"path":"lexicon/game.json","sha256":"c0cf11cf8d6dee049f93b176df4128b4e95f6d15f5664aa945939bdf200ad4f8","bytes":7580},
 {"path":"lexicon/seed.json","sha256":"c6d3c0348339015ab9693cfcb9089935fddd997f5cf2d1d64237e4ae8ed11eb0","bytes":119541},
 {"path":"lexicon/supplement.json","sha256":"81743d1358124d9b75f367c6b7d5e6c26b676eb9d9c426e3816cba2d1629d0c1","bytes":1225},
@@ -2184,4 +2184,4 @@
 {"path":"speech/villager/villager_wont_sell.1.wav","sha256":"3265f9782c9ad6140cb0111fff9faa2deaf07a0c6ebb5b798f8df03c9d25b1b9","bytes":67244},
 {"path":"speech/villager/villager_yes.1.slow.wav","sha256":"c89db269d94d9525b8b6e1294b6edfef8682dfd5fb5522ac7d2de7539b546c42","bytes":38444},
 {"path":"speech/villager/villager_yes.1.wav","sha256":"b7de709cd242f8181619ba356c6a8223d9a489231b934e1ee81f522f1d0442a3","bytes":30044}
-],"bundleHash":"e71e2bda6a05e8309ffd4a4d76ef4e14d063a24ba98c96701f33f26728aa17d0"}
+],"bundleHash":"b57bb7d118ccecd397ffda05853e9e988cf49afd17cbadcae8a3d6c6086c1886"}
