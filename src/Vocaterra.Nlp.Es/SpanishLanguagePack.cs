@@ -22,6 +22,19 @@ public sealed class SpanishLanguagePack : ILanguagePack
     // The Spanish polite phrase, once: the grammar defaults and the linter both read it from here (M33).
     private static readonly string[] PolitePhrase = ["por", "favor"];
 
+    // The greetings a line may open with (M113); a grammar matches the clause after one, and after the name that may follow it.
+    private static readonly string[][] LeadingGreetings =
+    [
+        ["hola"],
+        ["buenas"],
+        ["buenos", "días"],
+        ["buenos", "día"],
+        ["buenas", "días"],
+        ["buenas", "tardes"],
+        ["buenas", "noches"],
+        ["buen", "día"],
+    ];
+
     // The article and numeral homographs of the linter (un, una: the indefinite article and the numeral one), once.
     private static readonly string[] ArticleNumeralHomographs = ["un", "una"];
 
@@ -50,7 +63,7 @@ public sealed class SpanishLanguagePack : ILanguagePack
     public IG2p? G2p { get; } = new SpanishG2pAdapter();
 
     /// <inheritdoc />
-    public GrammarDefaults GrammarDefaults { get; } = new(true, WordClasses.SubjectPronounLemmas, PolitePhrase);
+    public GrammarDefaults GrammarDefaults { get; } = new(true, WordClasses.SubjectPronounLemmas, PolitePhrase) { LeadingGreetings = LeadingGreetings, SubjectConjunctions = ["y", "e"] };
 
     /// <inheritdoc />
     public LintVocabulary Lint { get; } = new(WordClasses.SubjectPronounLemmas, PolitePhrase, ArticleNumeralHomographs);

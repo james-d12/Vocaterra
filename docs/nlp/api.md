@@ -60,7 +60,7 @@ ContentBundle german = ContentLoader.Load("content/my-german-bundle", options);
   `manifest.json: language '...' is not a well-formed BCP-47 language tag ...` or `manifest.json: no language pack is registered for language '...'
   (registered: ...)`, with or without hash verification.
 - **`ILanguagePack`** (text side, M32): `LanguageId`, `Normalizer`, `Folding`, `Numbers`, `PhoneticKey`, `Punctuation`, `G2p` (null when pronunciation
-  scoring is off for the language), `GrammarDefaults`, `Lint` and `RepairFallback`. `SpanishLanguagePack.Instance` (project `Vocaterra.Nlp.Es` since M53) wraps the static Spanish classes
+  scoring is off for the language), `GrammarDefaults` (M113: its init properties `LeadingGreetings` and `SubjectConjunctions`, empty by default, and the computed `MaxLeadingTokens` and `MaxSubjectTokens`), `Lint` and `RepairFallback`. `SpanishLanguagePack.Instance` (project `Vocaterra.Nlp.Es` since M53) wraps the static Spanish classes
   (`SpanishTextNormalizer`, `SpanishNumbers`, `SpanishPhoneticKey`, `SpanishG2p`, ...); the
   pipeline and the content tools call through the pack (M33, below). The analysis-side members (`LexiconProfile`, `ErrorTags`, `CreateMorphology`,
   `CreateAnalysisRules`, `CreateTemplateFunctions`) joined in M34 (see "The analysis side of the pack").

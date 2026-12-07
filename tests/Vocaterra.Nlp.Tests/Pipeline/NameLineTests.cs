@@ -40,7 +40,7 @@ public class NameLineTests
 
     [Theory]
     [InlineData("Pedro", "unknown", false)]
-    [InlineData("hola, soy pedro", "greet", true)]
+    [InlineData("hola, soy pedro", "ask_name", true)] // M113: the greeting before an introduction no longer takes the line
     [InlineData("hola pedro", "greet", true)]
     [InlineData("me llamo pedro", "ask_name", true)]
     public void TheIntentAndCommunicationOfTheNameLines(string line, string intent, bool communicated)

@@ -216,7 +216,7 @@ grammar `[NOUN:spell]` would also take, so `gracias` is a thank and not a spell)
 beats one that needed a slip's second reading (M58; a grammar is matched over those readings only when it matches nothing without them); and then the
 prompt's own grammar, then the first found.
 
-**The slot-grammar DSL.** A grammar is a sequence of these elements, matched against the whole utterance. Every grammar also allows a leading subject pronoun and a trailing `por favor`, both optional.
+**The slot-grammar DSL.** A grammar is a sequence of these elements, matched against the whole utterance. Every grammar also allows, all optional, a leading greeting with a name after it (`hola`, `buenas tardes, Luz`; M113, a line of the clause and a greeting is read as the clause: the greeting and its name bind to no element, the name counts as one explicit element), a leading subject pronoun or two subjects joined by `y` or `e` (a pronoun or a name on each side: `Luz y Mar comieron pan`, `Mar y yo fuimos a la panadería`; M113, so the names are no item) and a trailing `por favor`. The greeting words and the conjunctions are the language pack's (`GrammarDefaults.LeadingGreetings`, `SubjectConjunctions`); a greeting alone is the content's own `greet` grammar.
 
 | Element | Matches | Slot value |
 | --- | --- | --- |

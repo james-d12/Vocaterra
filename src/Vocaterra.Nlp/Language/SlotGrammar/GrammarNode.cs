@@ -33,5 +33,18 @@ internal sealed record OptionalNode(GrammarNode Inner) : GrammarNode;
 /// <summary>The implicit optional leading subject pronoun every grammar allows.</summary>
 internal sealed record DefaultSubjectNode : GrammarNode;
 
+/// <summary>The conjunction, and a name that is a word of the lexicon, of the implicit compound subject <c>Luz y Mar</c> (M113); the pronouns are <see cref="DefaultSubjectNode"/>.</summary>
+internal sealed record DefaultCompoundSubjectNode : GrammarNode;
+
+/// <summary>
+/// The name after a leading greeting (M113, <c>buenas tardes, Luz</c>), bound by the implicit <see cref="DefaultGreetingNode"/>. It is a name, as a <see cref="WordNode"/>
+/// is, and it counts as an explicit element that names its word, so a grammar that reads the line with the name as the greeting's does not lose it to one that reads the
+/// same word as a literal subject (<c>luz quiero pan</c> in <c>state_want</c>).
+/// </summary>
+internal sealed record VocativeNode : GrammarNode;
+
+/// <summary>The implicit optional leading greeting (and the name that may follow it) every grammar allows (M113).</summary>
+internal sealed record DefaultGreetingNode : GrammarNode;
+
 /// <summary>The implicit optional trailing <c>por favor</c> every grammar allows.</summary>
 internal sealed record DefaultPoliteNode : GrammarNode;

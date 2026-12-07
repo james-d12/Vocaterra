@@ -1248,7 +1248,7 @@
 {"id":"g2p-golden-0793","source":"g2p-golden","text":"ellos son de México","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"ellos son de méxico"}
 {"id":"g2p-golden-0794","source":"g2p-golden","text":"soy de España","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"soy de españa"}
 {"id":"g2p-golden-0795","source":"g2p-golden","text":"somos de Colombia","analysisTags":["vocab.unknown"],"verdictTags":["vocab.unknown"],"communicated":false,"recast":"somos de colombia"}
-{"id":"g2p-golden-0796","source":"g2p-golden","text":"Buenas tardes, señor.","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"buenas tardes señor"}
+{"id":"g2p-golden-0796","source":"g2p-golden","text":"Buenas tardes, señor.","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes señor"}
 {"id":"g2p-golden-0797","source":"g2p-golden","text":"¡Hola! ¿Qué tal?","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola qué tal"}
 {"id":"g2p-golden-0798","source":"g2p-golden","text":"¿Cuántos años tienes?","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"cuántos años tienes"}
 {"id":"g2p-golden-0799","source":"g2p-golden","text":"tengo veinte años","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"tengo veinte años"}
