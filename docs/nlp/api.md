@@ -345,7 +345,7 @@ How a prompt combines with it:
 order: the intents of all intent files are one catalog (each file `{ "schemaVersion": 1, "intents": [ ... ] }`), the prompts of all prompt files one list, the pools of all
 dialogue files one catalog. A bundle needs at least one file of each kind (with none, the loader says `<the usual file>: required file is missing.`). The effect table (`effects/effects.json`) is optional (M122): a bundle without it has an empty table, and a present file is validated as any other. An id that two files define
 (an intent id, a prompt id, a pool key, and across dialogue files a pool id or a line id) is refused naming both files: `dialogue/b.json: pool 'x' is already defined in
-dialogue/a.json.` The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
+dialogue/a.json.` A file in a subfolder that repeats the file name of another (a shared answer list, an answer set, a behaviour module) is refused the same way (M127). The usual single files (`intents/intents.json`, `prompts/prompts.json`, `dialogue/dialogue.json`) are no different from any other name. A file that cannot be read
 is named in the problem; a fault that only the files together have is named with the folder. The path constants are `ContentPaths.IntentFolder`, `PromptFolder`,
 `DialogueFolder` and `SharedAnswerFolder`.
 

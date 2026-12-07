@@ -5,35 +5,6 @@ using Vocaterra.Nlp.Language.Matching;
 namespace Vocaterra.Nlp.Content;
 
 /// <summary>
-/// A shared answer list (CL03, M121): answers that several answer sets repeat, kept once in <c>answer-sets/shared/&lt;listId&gt;.json</c> and included by name.
-/// An answer of a list that leaves out <c>dialects</c> takes the dialects of the set that includes it, so in <see cref="Answers"/> an empty
-/// <see cref="Answer.Dialects"/> means "the including set's".
-/// </summary>
-/// <param name="ListId">The list's id; it equals the file name.</param>
-/// <param name="Answers">The answers, in order.</param>
-public sealed record SharedAnswerList(string ListId, IReadOnlyList<Answer> Answers)
-{
-    /// <summary>Reads a list file with no include of its own: <c>{ "listId": "...", "answers": [ { "answerId", "canonical", "aliases"?, "dialects"? } ] }</c>.</summary>
-    /// <exception cref="JsonException">The text is not a list, or holds an include (use <see cref="AnswerSetShorthand.Expand"/> for lists that include lists).</exception>
-    public static SharedAnswerList FromJson(string json)
-    {
-        ArgumentNullException.ThrowIfNull(json);
-        if (ShorthandJson.Parse(json) is not JsonObject root || ShorthandJson.AsString(root["listId"]) is not { Length: > 0 } listId || root["answers"] is not JsonArray answers)
-        {
-            throw new JsonException("A shared answer list is an object with listId and answers.");
-        }
-
-        if (answers.Any(static node => node is JsonObject obj && obj.ContainsKey("include")))
-        {
-            throw new JsonException("This reader takes a list without includes.");
-        }
-
-        var set = AnswerSet.FromJson(new JsonObject { ["answerSetId"] = listId, ["answers"] = answers.DeepClone() }.ToJsonString());
-        return new SharedAnswerList(listId, set.Answers);
-    }
-}
-
-/// <summary>
 /// The answer-set shorthand (CL03, M121): an answer-set file that leaves out what repeats, and loads to exactly the set the long form loads to.
 /// <list type="bullet">
 /// <item><c>"dialects": [...]</c> beside <c>answerSetId</c> is the dialect list of every answer that writes none of its own; an answer's own <c>dialects</c>

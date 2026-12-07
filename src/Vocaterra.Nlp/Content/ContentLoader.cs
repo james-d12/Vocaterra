@@ -502,6 +502,7 @@ public static partial class ContentLoader
         where T : class
     {
         var builder = ImmutableSortedDictionary.CreateBuilder<string, T>(StringComparer.Ordinal);
+        var owners = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var path in files.InFolder(folder, extension))
         {
             var item = ParseText(files, path, text => parse(path, text), problems);
@@ -515,6 +516,10 @@ public static partial class ContentLoader
             if (!string.Equals(id, stem, StringComparison.Ordinal))
             {
                 problems.Add($"{path}: {idName} '{id}' must equal the file name '{stem}'.");
+            }
+            else if (!owners.TryAdd(id, path))
+            {
+                problems.Add($"{path}: {idName} '{id}' is already defined in {owners[id]}.");
             }
             else
             {
