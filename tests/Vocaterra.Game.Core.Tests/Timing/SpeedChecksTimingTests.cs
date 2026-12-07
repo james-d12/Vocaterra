@@ -2,7 +2,6 @@ using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Game.Core.Tests.World.Generation.Procedural;
 using Vocaterra.Game.Core.Tests.World.Regions;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World.Climate;
@@ -103,7 +102,7 @@ public sealed class SpeedChecksTimingTests(ITestOutputHelper output)
     public void Given_AFreshModel_When_AColumnOfAnUnreadLandmassIsAskedForDry_Then_TheCpuTimeIsWithinBudget()
     {
         // The game loop must never wait for a landmass (up to a second): the dry look-up reads nothing, so it is quick. Each attempt takes a fresh model.
-        var world = DrainageNetworkTestsBase.World;
+        var world = TestGame.Data.WorldGen;
         var climate = new ClimateSampler(world, 7);
         var reach = new HeightModel(world, 7).Reaches(3000, 7400, 3500, 7900).OrderByDescending(static r => r.Area).First();
         var (x, z) = (reach.FromX, reach.FromZ);

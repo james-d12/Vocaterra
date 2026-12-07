@@ -16,9 +16,10 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <!-- M77: IDE rules run in the build, so IDE0005 (unused using, set to warning in .editorconfig) fails -warnaserror. The compiler reports
          IDE0005 only when the project generates its XML documentation file, so every project does (the core's src/ libraries already did, and
-         ship it). The group below mutes the XML-doc warnings for the others. -->
-    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+         ship it). The group below mutes the XML-doc warnings for the others. Inner-loop dev builds can pass -p:VocaterraFastBuild=true to
+         skip code-style analyzers and XML-doc generation; the merge gate and CI always run with them enabled. -->
+    <EnforceCodeStyleInBuild Condition="'$(VocaterraFastBuild)' != 'true'">true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile Condition="'$(VocaterraFastBuild)' != 'true'">true</GenerateDocumentationFile>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <IsPackable>false</IsPackable>
     <!-- The core is the engine project Vocaterra.Nlp (src/Vocaterra.Nlp, ADR 0012), its tests and tools (Vocaterra.Nlp.*). MSBuild has no

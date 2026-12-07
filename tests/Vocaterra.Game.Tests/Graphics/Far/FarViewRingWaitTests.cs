@@ -7,6 +7,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Tests.Graphics.Far;
 
 /// <summary>B38: a fine leaf over footprints the ring has yet to make real waits for them, behind its stand-in, and is built once from the real data.</summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class FarViewRingWaitTests(ITestOutputHelper output) : FarViewTestsBase(output)
 {
     private static readonly FarViewSettings Wide = new(2048, MaxTiles: 400, TreeLevels: 1, RealRadius: 192);

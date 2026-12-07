@@ -16,6 +16,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// the river (Luz compró pescado): the preterite in the persons the series still lacked (él and ella, nosotros, ellos) on verbs met before, and <c>tener que</c> with an
 /// infinitive (the new intent <c>state_obligation</c>). No order and no sale: a learner who followed sessions 4 to 7 has no coins, and nothing changes hands.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class YesterdayLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "ayer-en-el-pueblo";
@@ -26,7 +27,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     // has no coins and the farmer's three apples.
     private static VoxelSession SessionEightAtVillager()
     {
-        var session = FarmLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
+        var session = ComoEsLessonTests.AtStep("(after the last step)"); // no step has this id: ¿Cómo es? runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("como-es"));
         session.Lessons.CountAsCompleted("ayer-y-manana", 7); // «Ayer en el pueblo» comes after «Ayer y mañana» since Z07 (its slot after «¿Cómo es?»): counted done, not played
         session.EndTalk();
@@ -80,7 +81,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         // Six phrases the learner says and two review steps (session 7's report at the start, session 4's plan at the end): eight said, the ceiling of a lesson.
         Assert.Equal(["luz-hizo-pan", "mar-pesco-en-el-rio", "fuimos-al-rio", "ellos-comieron-pan", "tengo-que-ir", "luz-compro-pescado"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["fui-al-rio", "hola"], ["voy-a-comprar-pan"]],
+            [["ayer-fui-al-rio", "hola"], ["voy-a-comprar-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 15, 26);
@@ -179,7 +180,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
     [Fact]
     public void TheLessonIsNotOfferedBeforeComoEsIsDoneNorBeforeSessionEight()
     {
-        var early = FarmLessonTests.AtStep("(after the last step)");
+        var early = ComoEsLessonTests.AtStep("(after the last step)");
         early.EndTalk();
         Assert.Equal(7, early.Day);
         Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId); // ¿Cómo es? done, but it is still session 7
@@ -234,10 +235,10 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         Assert.Equal(8, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The reviews: session 7's report, asked by the villager (session 4's plan, asked by Mar, is not due: lesson 7 reviewed it).
-        var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal(("a0-review", "Sí, fui al río", "villager", true), (reviews[0].Id, reviews[0].Sent, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
-        Assert.Single(reviews); // Z10: lesson 7's opening review asked «Voy a comprar pan» (or «Necesito pan») in this run, with no days between the sessions, so Mar's review is not due and is skipped
+        // The reviews (Z11): «Ayer fui al río» is lesson 10's, counted done and not played in this run, and nothing before it credited it, so the villager's opening review has nothing due; neither has
+        // Mar's (session 4's plan, which lesson 7 reviewed, with no days between the sessions): both are skipped.
+        Assert.DoesNotContain(done, static d => d.Type == "review");
+        Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a0-review").Outcome);
         Assert.Equal(StepOutcome.Skipped, session.Lessons.OutcomesOf(LessonId).Single(static o => o.StepId == "a5-review").Outcome);
 
         var turns = done.Where(static d => d.Turn is not null && d.Type != "review").ToList();

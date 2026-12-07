@@ -99,7 +99,7 @@ public sealed partial class MarkdownLinkTests
         {
             var name = Path.GetFileName(child);
             if (SkippedFolders.Contains(name, StringComparer.Ordinal)
-                || (relative == ".claude" && name is "worktrees" or "gate-logs")
+                || (relative == ".claude" && name is "worktrees" or "gate-logs" or "briefs" or "test-timings" or "content-loop")
                 || (relative == "." && name == "models"))
             {
                 continue;

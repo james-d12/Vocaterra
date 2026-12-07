@@ -22,6 +22,9 @@ public static class Program
     /// <summary>Exit code for a malformed command line.</summary>
     public const int ExitUsage = 2;
 
+    /// <summary>Process-wide lexicon cache (keyed by SHA-256 of lexicon files) so repeated in-process invocations (tests, gate-check) skip re-parsing the 4.5 MB lexicon.</summary>
+    internal static readonly LexiconCache SharedLexicons = new(capacity: 8);
+
     private const string Usage =
         """
         Vocaterra.Nlp.ContentBuilder - build-time content pipeline
@@ -73,6 +76,11 @@ public static class Program
                                                              SHA-256, line counts, parameters and the importer version
           lexicon-report <bundleDir>                         list each lexicon file of the bundle, how the files overlap and what the
                                                              merged lexicon holds
+          gate-check <bundleDir> [--layout <file>] [--level a1|a2] [--fail-on-level] [--strict] [--host-pools p*,q]
+                     [--cefr-report-level a1|a2] [--strings <jsonl>] [--offline]
+                                                             load the bundle once (with full hash verification) and run validate, lint,
+                                                             cefr-check (failing on missing ceiling lemmas), optional informational
+                                                             cefr-check report, and optional offline strict grammar check in one process
         """;
 
     /// <summary>Process entry point.</summary>
@@ -126,6 +134,10 @@ public static class Program
                     httpHandler),
                 "import-lexicon" => ImportLexicon(new ArgumentList(args, 1, ["--max", "--frequency", "--top", "--sidecar", "--sources", "--hand-authored"]), output, error),
                 "lexicon-report" => LexiconReportCommand(new ArgumentList(args, 1, []), output, error),
+                "gate-check" => GateCheck(
+                    new ArgumentList(args, 1, ["--layout", "--level", "--host-pools", "--cefr-report-level", "--strings", "--cache", "--waivers", "--grammar-level"], ["--strict", "--fail-on-level", "--offline"]),
+                    output,
+                    error),
                 _ => throw new UsageException($"Unknown command '{command}'."),
             };
         }
@@ -268,8 +280,10 @@ public static class Program
     }
 
     // The bundle a command reads: the folder, or with --layout the layout over it (the folder is then the content root).
+    // The shared lexicon cache (main's gate-check, PR #94) serves every command, so in-process runs skip re-parsing the lexicon.
     private static ContentBundle LoadBundle(ArgumentList arguments, string dir, ContentLoadOptions? options)
     {
+        options = (options ?? new ContentLoadOptions()) with { LexiconCache = SharedLexicons };
         return arguments.Option("--layout") is { } layout
             ? SpanishContent.Load(LayoutSource.Open(layout, dir), options)
             : SpanishContent.Load(dir, options);
@@ -424,6 +438,111 @@ public static class Program
 
         output.Write(LexiconReport.Format(LexiconReport.Build(dir)));
         return ExitOk;
+    }
+
+    private static int GateCheck(ArgumentList arguments, TextWriter output, TextWriter error)
+    {
+        var dir = arguments.Positional(0, "bundleDir", exactly: 1);
+        var level = arguments.Option("--level")?.ToLowerInvariant();
+        if (level is not (null or "a1" or "a2"))
+        {
+            throw new UsageException("gate-check takes --level a1 or --level a2.");
+        }
+
+        if (arguments.Flag("--fail-on-level") && level is null)
+        {
+            throw new UsageException("--fail-on-level needs --level a1|a2.");
+        }
+
+        var reportLevel = arguments.Option("--cefr-report-level")?.ToLowerInvariant();
+        if (reportLevel is not (null or "a1" or "a2"))
+        {
+            throw new UsageException("gate-check takes --cefr-report-level a1 or a2.");
+        }
+
+        ContentBundle bundle;
+        IBundleSource? layered = null;
+        try
+        {
+            // With --layout the folder is the content root (ADR 0013, CL21), read through the layout as validate, lint and grammar read it.
+            var options = new ContentLoadOptions { LexiconCache = SharedLexicons };
+            if (arguments.Option("--layout") is { } layout)
+            {
+                layered = LayoutSource.Open(layout, dir);
+                bundle = SpanishContent.Load(layered, options);
+            }
+            else
+            {
+                bundle = SpanishContent.Load(dir, options);
+            }
+        }
+        catch (ContentValidationException ex)
+        {
+            error.WriteLine(ex.Message);
+            return ExitInvalid;
+        }
+
+        var ok = true;
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"OK: bundle '{bundle.Manifest.BundleId}' {bundle.Manifest.ContentVersion}, {bundle.Manifest.Files.Count} files, hash {bundle.ContentHash}"));
+        var baseLint = ContentLinter.Lint(bundle);
+        output.Write(baseLint.Format(LintSeverity.Warning));
+
+        if (level is not null)
+        {
+            output.WriteLine($"== lint --strict --level {level} --fail-on-level");
+            var ceilingLint = ContentLinter.Lint(bundle, new LintOptions
+            {
+                Level = level,
+                FailOnLevel = arguments.Flag("--fail-on-level"),
+                HostPools = SplitList(arguments.Option("--host-pools")),
+            });
+            output.Write(ceilingLint.Format());
+            if (!ceilingLint.Passes(arguments.Flag("--strict")))
+            {
+                ok = false;
+                error.WriteLine($"gate-check: FAIL (lint --level {level})");
+            }
+
+            output.WriteLine($"== cefr-check {level}");
+            var cefrCeiling = CefrChecker.Check(bundle, level);
+            output.Write(CefrChecker.Format(cefrCeiling));
+            if (cefrCeiling.Missing.Count > 0 || (cefrCeiling.Prompts is { Missing.Count: > 0 }))
+            {
+                ok = false;
+                error.WriteLine($"gate-check: FAIL (cefr-check {level} lists a lemma above {level.ToUpperInvariant()})");
+            }
+        }
+
+        if (reportLevel is not null)
+        {
+            output.WriteLine($"== cefr-check {reportLevel} (report)");
+            output.Write(CefrChecker.Format(CefrChecker.Check(bundle, reportLevel)));
+        }
+
+        if (arguments.Option("--strings") is { } stringsPath)
+        {
+            output.WriteLine("== grammar (offline, cached)");
+            var grammarRc = GrammarCommand.RunOfflineOnBundle(
+                bundle,
+                dir,
+                stringsPath,
+                arguments.Option("--cache"),
+                arguments.Option("--waivers"),
+                arguments.Option("--grammar-level") ?? "picky",
+                arguments.Flag("--strict"),
+                output,
+                error,
+                layered);
+            if (grammarRc != ExitOk)
+            {
+                ok = false;
+                error.WriteLine("gate-check: FAIL (grammar)");
+            }
+        }
+
+        return ok ? ExitOk : ExitInvalid;
     }
 }
 

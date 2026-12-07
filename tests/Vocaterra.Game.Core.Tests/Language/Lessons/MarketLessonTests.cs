@@ -19,6 +19,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// <c>mañana venderé fruta</c>) and sells three; the shopkeeper at the stall hears the report (<c>compré tres manzanas</c>). The market told in the three times, the review
 /// of the series. A learner arrives with no coins (V14, V17): the coins of the purchase are the wood's, sold to Luz.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class MarketLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "el-mercado";
@@ -110,7 +111,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             ["tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas"],
             lesson.TaughtPhrases);
         Assert.Equal(
-            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["es-grande"]],
+            [["manana-comprare-pan", "mar-pesco-en-el-rio"], ["hay-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);

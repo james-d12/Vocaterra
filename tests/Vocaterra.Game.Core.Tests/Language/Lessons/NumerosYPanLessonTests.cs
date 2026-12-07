@@ -16,6 +16,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// name that is not the default), Luz's questions, the build steps, the negation, the person, the verb (<c>puedo</c> against <c>voy a</c>, the <c>lemma</c> flag), the order the class gives at its
 /// seventh step and what the class does when the order is already taken, done, put off or the wood already carried, the coins either way, and the baker's own answers outside the lesson.
 /// </summary>
+[Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
 {
     private const string LessonId = "numeros-y-pan";
@@ -34,7 +35,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = ElPuebloLessonTests.AtStep("(after the last step)", player); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
-        session.Day = day; // the lesson's own session is 4; a learner a session late (day 5) has El pueblo's plan due as the class's first review (b1-how), on time it is not due yet
+        session.Day = day; // the lesson's own session is 4; on time El pueblo's plan is due at session 4 as the class's first review (b1-how asks it), and a learner a session late (day 5) gets the same review
         session.Sitting = day;
         if (wood > 0)
         {
@@ -253,6 +254,16 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = SessionFourAtBaker();
         Assert.Equal(LessonId, session.Lessons.Active!.Id);
         Assert.True(session.Lessons.Engaged);
+    }
+
+    [Fact]
+    public void TakenOnTimeAtSessionFourTheClassAsksElPueblosPlanAsItsFirstReview()
+    {
+        // Z11b (the owner's «Add a due phrase»): El pueblo's plan (voy-a-comprar-pan) was credited in session 3, so at session 4 it is due (the sitting changed, no gap),
+        // and b1-how asks it. The late case (day 5) is the test below; the spacing rules are unchanged.
+        var session = SessionFourAtBaker();
+        var first = session.Lessons.Current!;
+        Assert.Equal(("b1-how", "voy-a-comprar-pan", "¡Hola! ¿Qué vas a hacer hoy?"), (first.Id, first.Phrase, first.Line!.Text));
     }
 
     [Theory]

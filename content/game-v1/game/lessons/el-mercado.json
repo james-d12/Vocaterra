@@ -206,8 +206,8 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "es-grande",
-          "line": "guide.lesson.shop.big.1"
+          "phrase": "hay-pan",
+          "line": "guide.lesson.shop.look.1"
         }
       ]
     },

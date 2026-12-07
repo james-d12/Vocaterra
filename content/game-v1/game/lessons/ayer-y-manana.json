@@ -105,16 +105,16 @@
       "type": "review",
       "candidates": [
         {
-          "phrase": "quiero-madera",
-          "line": "guide.lesson.villager.want.1"
+          "phrase": "queremos-pan-y-agua",
+          "line": "guide.lesson.villager.eat_we.1"
         },
         {
-          "phrase": "necesitamos-agua",
-          "line": "guide.lesson.villager.we.1"
+          "phrase": "tenemos-fruta",
+          "line": "guide.lesson.villager.home.1"
         },
         {
-          "phrase": "ella-quiere-fruta",
-          "line": "guide.lesson.villager.luna.1"
+          "phrase": "necesitamos-monedas",
+          "line": "guide.lesson.villager.coins.1"
         }
       ]
     },
@@ -179,12 +179,12 @@
           "line": "guide.lesson.shop.need.1"
         },
         {
-          "phrase": "queremos-pan",
-          "line": "guide.lesson.shop.all.1"
+          "phrase": "hay-pan",
+          "line": "guide.lesson.shop.look.1"
         },
         {
-          "phrase": "tengo-botella",
-          "line": "guide.lesson.shop.bottle.1"
+          "phrase": "quiero-agua-por-favor",
+          "line": "guide.lesson.shop.water.1"
         }
       ]
     },

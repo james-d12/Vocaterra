@@ -41,6 +41,7 @@ public sealed class VoskAndKokoroFactAttribute : FactAttribute
 /// part of the repository); only the first run speaks every line. This test is M80's (the pipeline with the M84 trigger off); the other part of the class is M84's.
 /// </summary>
 [Collection(NativeRuntimeCollection.Name)]
+[Trait(TestSpeed.Category, TestSpeed.Benchmark)]
 public sealed partial class OpenFallbackMeasurementTests(ITestOutputHelper output)
 {
     private const double ConfidenceFloor = 0.55;

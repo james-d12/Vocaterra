@@ -22,7 +22,7 @@
 #   `talk <npc> [--script <file>]` and `lesson [<id>]`. It is the game's tool, beside the core's ContentBuilder: every other verb still goes to that.
 #   `scripts/content.sh author help` prints its usage. `talk` and `check --watch` are interactive: run them in a terminal.
 #
-# Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [tool options]
+# Usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [tool options]
 #        scripts/content.sh refresh
 #        scripts/content.sh author <command> [options]
 #   bundleDir defaults to content/game-v1 (relative to the repository root). Options after it are passed on, for example
@@ -44,7 +44,7 @@ cd "$ROOT"
 source "$ROOT/scripts/lib/content-paths.sh"
 
 usage() {
-  echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar [bundleDir] [options]" >&2
+  echo "usage: scripts/content.sh validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check [bundleDir] [options]" >&2
   echo "       scripts/content.sh refresh" >&2
   echo "       scripts/content.sh author <check|refs|graph|talk|lesson|help> [options]" >&2
   exit 2
@@ -55,20 +55,38 @@ if [ "$1" = "author" ]; then
   exec dotnet run --project "$ROOT/tools/Vocaterra.Authoring.Cli" -- "${@:2}"
 fi
 case "$1" in
-  validate|hash|cefr-check|lint|pack|verify-pack|grammar|refresh) ;;
+  validate|hash|cefr-check|lint|pack|verify-pack|grammar|gate-check|refresh) ;;
   *) echo "scripts/content.sh: unknown command '$1'" >&2; usage ;;
 esac
+CONFIG="${VOCATERRA_CONFIG:-Release}"
 PROJECT="$ROOT/tools/Vocaterra.Nlp.ContentBuilder"
 HOST="$ROOT/src/Vocaterra.Host"
+BUILDER_DLL="$PROJECT/bin/$CONFIG/net10.0/Vocaterra.Nlp.ContentBuilder.dll"
+HOST_DLL="$HOST/bin/$CONFIG/net10.0/Vocaterra.Host.dll"
+tool() {
+  if [ "${VOCATERRA_CONTENT_BUILD:-0}" != "1" ] && [ -f "$BUILDER_DLL" ]; then
+    dotnet "$BUILDER_DLL" "$@"
+  else
+    dotnet run --project "$PROJECT" -c "$CONFIG" -- "$@"
+  fi
+}
+host() {
+  if [ "${VOCATERRA_CONTENT_BUILD:-0}" != "1" ] && [ -f "$HOST_DLL" ]; then
+    dotnet "$HOST_DLL" "$@"
+  else
+    dotnet run --project "$HOST" -c "$CONFIG" -- "$@"
+  fi
+}
 if [ "$1" != "refresh" ]; then
   BUNDLE="${2:-$CONTENT_BUNDLE_DIR}"
   # CL11: a content root with a layout.json is read through it (--layout, ADR 0013) by the commands that take the option, unless the caller gave one.
   LAYOUT_ARGS=()
   case "$1" in
-    validate|hash|pack|lint|cefr-check)
+    validate|hash|pack|lint|cefr-check|gate-check)
       if [ -f "$BUNDLE/layout.json" ] && [[ " ${*:3} " != *" --layout "* ]]; then LAYOUT_ARGS=(--layout "$BUNDLE/layout.json"); fi ;;
   esac
-  exec dotnet run --project "$PROJECT" -- "$1" "$BUNDLE" "${@:3}" "${LAYOUT_ARGS[@]}"
+  tool "$1" "$BUNDLE" "${@:3}" "${LAYOUT_ARGS[@]}"
+  exit $?
 fi
 
 # ---- refresh: every step after an edit, in order; the first failure stops it.
@@ -77,7 +95,6 @@ LOCALE="$CONTENT_LOCALE_ARG" # the locale folder, or the content root under a lo
 LAYOUT=("${CONTENT_LAYOUT_ARGS[@]}")
 LOCALE_LAYOUT=("${CONTENT_LOCALE_LAYOUT_ARGS[@]}")
 STRINGS="$CONTENT_GRAMMAR_STRINGS_PATH"
-tool() { dotnet run --project "$PROJECT" -- "$@"; }
 step() { printf '\n== refresh: %s\n' "$*"; }
 
 step "manifest of $GAME"
@@ -126,10 +143,10 @@ step "cefr-check a1 (a report for the owner: the lemmas above A1; it never fails
 tool cefr-check "$GAME" --level a1 "${LAYOUT[@]}"
 
 step "the game's own checks (the host's --validate-content: every game file, the checks between them, and each lesson's level)"
-dotnet run --project "$HOST" -- --content "$GAME" --validate-content
+host --content "$GAME" --validate-content
 
 step "grammar strings"
-dotnet run --project "$HOST" -- --content "$GAME" --grammar-strings "$STRINGS"
+host --content "$GAME" --grammar-strings "$STRINGS"
 step "grammar check (offline, from the committed cache)"
 if ! tool grammar "$GAME" --strings "$STRINGS" --strings-only --offline --strict; then
   cat >&2 <<'EOF'

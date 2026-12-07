@@ -812,40 +812,40 @@
         { "lineId": "guide.lesson.need.1", "text": "¿Qué necesitas?" }
       ]
     },
-    "guide.lesson.villager.she": {
-      "poolId": "guide.lesson.villager.she",
-      "variants": [
-        { "lineId": "guide.lesson.villager.she.1", "text": "Luna es la guía. Ella es mi amiga." }
-      ]
-    },
     "guide.lesson.villager.luna": {
       "poolId": "guide.lesson.villager.luna",
       "variants": [
         { "lineId": "guide.lesson.villager.luna.1", "text": "¿Qué quiere Luna?" }
       ]
     },
-    "guide.lesson.villager.we": {
-      "poolId": "guide.lesson.villager.we",
+    "guide.lesson.villager.eat_we": {
+      "poolId": "guide.lesson.villager.eat_we",
       "variants": [
-        { "lineId": "guide.lesson.villager.we.1", "text": "¿Qué necesitamos?" }
+        { "lineId": "guide.lesson.villager.eat_we.1", "text": "¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?" }
       ]
     },
-    "guide.lesson.villager.they": {
-      "poolId": "guide.lesson.villager.they",
+    "guide.lesson.villager.home": {
+      "poolId": "guide.lesson.villager.home",
       "variants": [
-        { "lineId": "guide.lesson.villager.they.1", "text": "Ellos tienen pan." }
+        { "lineId": "guide.lesson.villager.home.1", "text": "Bien. Yo tengo fruta en casa. ¿Qué tenemos?" }
       ]
     },
-    "guide.lesson.villager.be": {
-      "poolId": "guide.lesson.villager.be",
+    "guide.lesson.villager.coins": {
+      "poolId": "guide.lesson.villager.coins",
       "variants": [
-        { "lineId": "guide.lesson.villager.be.1", "text": "Tú y yo somos amigos." }
+        { "lineId": "guide.lesson.villager.coins.1", "text": "Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?" }
       ]
     },
-    "guide.lesson.villager.go": {
-      "poolId": "guide.lesson.villager.go",
+    "guide.lesson.villager.must": {
+      "poolId": "guide.lesson.villager.must",
       "variants": [
-        { "lineId": "guide.lesson.villager.go.1", "text": "Vamos a la tienda." }
+        { "lineId": "guide.lesson.villager.must.1", "text": "Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer?" }
+      ]
+    },
+    "guide.lesson.villager.shop": {
+      "poolId": "guide.lesson.villager.shop",
+      "variants": [
+        { "lineId": "guide.lesson.villager.shop.1", "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
       ]
     },
     "guide.lesson.shop.how": {
@@ -908,40 +908,10 @@
         { "lineId": "guide.lesson.shop.need.1", "text": "¿Qué necesita usted?" }
       ]
     },
-    "guide.lesson.shop.bottle": {
-      "poolId": "guide.lesson.shop.bottle",
-      "variants": [
-        { "lineId": "guide.lesson.shop.bottle.1", "text": "¿Tiene usted una botella?" }
-      ]
-    },
-    "guide.lesson.shop.all": {
-      "poolId": "guide.lesson.shop.all",
-      "variants": [
-        { "lineId": "guide.lesson.shop.all.1", "text": "¿Qué quieren ustedes?" }
-      ]
-    },
-    "guide.lesson.shop.they": {
-      "poolId": "guide.lesson.shop.they",
-      "variants": [
-        { "lineId": "guide.lesson.shop.they.1", "text": "Ellos quieren agua." }
-      ]
-    },
     "guide.lesson.villager.your_name": {
       "poolId": "guide.lesson.villager.your_name",
       "variants": [
         { "lineId": "guide.lesson.villager.your_name.1", "text": "¡Hola! ¿Cómo te llamas?" }
-      ]
-    },
-    "guide.lesson.villager.want": {
-      "poolId": "guide.lesson.villager.want",
-      "variants": [
-        { "lineId": "guide.lesson.villager.want.1", "text": "¿Qué quieres?" }
-      ]
-    },
-    "guide.lesson.villager.where": {
-      "poolId": "guide.lesson.villager.where",
-      "variants": [
-        { "lineId": "guide.lesson.villager.where.1", "text": "Ella está en el campamento." }
       ]
     },
     "guide.lesson.villager.goes": {
@@ -1415,7 +1385,13 @@
     "guide.lesson.shop.bread": {
       "poolId": "guide.lesson.shop.bread",
       "variants": [
-        { "lineId": "guide.lesson.shop.bread.1", "text": "Sí, hay pan. Es pan de Luz." }
+        { "lineId": "guide.lesson.shop.bread.1", "text": "Sí, hay pan. Cuesta dos monedas." }
+      ]
+    },
+    "guide.lesson.shop.look": {
+      "poolId": "guide.lesson.shop.look",
+      "variants": [
+        { "lineId": "guide.lesson.shop.look.1", "text": "¿Qué buscas?" }
       ]
     },
     "smith_hello": {
@@ -1678,13 +1654,43 @@
     "guide.lesson.farmer.like": {
       "poolId": "guide.lesson.farmer.like",
       "variants": [
-        { "lineId": "guide.lesson.farmer.like.1", "text": "¿Te gusta el pan?" }
+        { "lineId": "guide.lesson.farmer.like.1", "text": "¿Te gusta la manzana?" }
       ]
     },
-    "guide.lesson.farmer.like_apples": {
-      "poolId": "guide.lesson.farmer.like_apples",
+    "guide.lesson.farmer.name_q": {
+      "poolId": "guide.lesson.farmer.name_q",
       "variants": [
-        { "lineId": "guide.lesson.farmer.like_apples.1", "text": "¿Y te gustan las manzanas?" }
+        { "lineId": "guide.lesson.farmer.name_q.1", "text": "¡Hola! ¿Cómo te llamas?" }
+      ]
+    },
+    "guide.lesson.farmer.how": {
+      "poolId": "guide.lesson.farmer.how",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.how.1", "text": "¡Hola otra vez! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.farmer.much": {
+      "poolId": "guide.lesson.farmer.much",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.much.1", "text": "¿Te gusta mucho o un poco?" }
+      ]
+    },
+    "guide.lesson.farmer.need": {
+      "poolId": "guide.lesson.farmer.need",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.need.1", "text": "¿Qué necesitas?" }
+      ]
+    },
+    "guide.lesson.farmer.have": {
+      "poolId": "guide.lesson.farmer.have",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.have.1", "text": "¿Qué tienes?" }
+      ]
+    },
+    "guide.lesson.farmer.thirst": {
+      "poolId": "guide.lesson.farmer.thirst",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.thirst.1", "text": "¿Quieres agua?" }
       ]
     },
     "guide.lesson.farmer.how_many": {
@@ -1693,46 +1699,22 @@
         { "lineId": "guide.lesson.farmer.how_many.1", "text": "¿Cuántas manzanas quieres?" }
       ]
     },
+    "guide.lesson.farmer.want": {
+      "poolId": "guide.lesson.farmer.want",
+      "variants": [
+        { "lineId": "guide.lesson.farmer.want.1", "text": "¿Quieres una manzana?" }
+      ]
+    },
     "guide.lesson.farmer.water": {
       "poolId": "guide.lesson.farmer.water",
       "variants": [
         { "lineId": "guide.lesson.farmer.water.1", "text": "Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?" }
       ]
     },
-    "guide.lesson.farmer.went": {
-      "poolId": "guide.lesson.farmer.went",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.went.1", "text": "¿Fuiste al río?" }
-      ]
-    },
-    "guide.lesson.farmer.ate": {
-      "poolId": "guide.lesson.farmer.ate",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.ate.1", "text": "Ayer comí pan de Luz. ¡Me gustó mucho!" }
-      ]
-    },
-    "guide.lesson.farmer.liked": {
-      "poolId": "guide.lesson.farmer.liked",
-      "variants": [
-        { "lineId": "guide.lesson.farmer.liked.1", "text": "¿Te gustó el pan de Luz?" }
-      ]
-    },
     "guide.lesson.farmer.end": {
       "poolId": "guide.lesson.farmer.end",
       "variants": [
         { "lineId": "guide.lesson.farmer.end.1", "text": "¡Hablas muy bien español!" }
-      ]
-    },
-    "guide.lesson.shop.big": {
-      "poolId": "guide.lesson.shop.big",
-      "variants": [
-        { "lineId": "guide.lesson.shop.big.1", "text": "Mira este pan. ¿Cómo es?" }
-      ]
-    },
-    "guide.lesson.shop.luz": {
-      "poolId": "guide.lesson.shop.luz",
-      "variants": [
-        { "lineId": "guide.lesson.shop.luz.1", "text": "El pan es de Luz, de la panadería." }
       ]
     },
     "guide.lesson.villager.river": {

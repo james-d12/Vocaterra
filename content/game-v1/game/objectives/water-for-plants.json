@@ -2,7 +2,7 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "water-for-plants",
-  "about": "The farmer's order (VILLAGE_PLAN 3.4, V13): from play session 7, a bottle of water brought to León... (notes: content/notes/game/objectives/water-for-plants.md)",
+  "about": "The farmer's order (VILLAGE_PLAN 3.4, V13; the lesson since Z11): from play session 7, a bottle of... (notes: content/notes/game/objectives/water-for-plants.md)",
   "session": 7,
   "deliverTo": "farmer",
   "deliver": [
@@ -10,5 +10,5 @@
   ],
   "handOver": { "nouns": ["agua", "botella"] },
   "lesson": "como-es",
-  "lessonStep": "c3-plan"
+  "lessonStep": "c4-plan"
 }
