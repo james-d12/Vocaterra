@@ -5425,7 +5425,6 @@
 {"id":"dialogue:guide.lesson.baker.not_yet.1","stages":{"render":"4b8b5276be2efda1"}}
 {"id":"dialogue:guide.lesson.baker.offer.1","stages":{"render":"f61ff2da19d73401"}}
 {"id":"dialogue:guide.lesson.baker.order.1","stages":{"render":"43b231584f2a7170"}}
-{"id":"dialogue:guide.lesson.baker.pay.1","stages":{"render":"46032b685cb1b284"}}
 {"id":"dialogue:guide.lesson.baker.plan.1","stages":{"render":"3f9669fd74bf25d4"}}
 {"id":"dialogue:guide.lesson.baker.proc_agua.1","stages":{"render":"e849469543f2b584"}}
 {"id":"dialogue:guide.lesson.baker.proc_chunk_horno.1","stages":{"render":"c4d4d0545cf030f4"}}
@@ -5436,7 +5435,6 @@
 {"id":"dialogue:guide.lesson.baker.proc_masa.1","stages":{"render":"2b0cb994561b020f"}}
 {"id":"dialogue:guide.lesson.baker.proc_mezcla.1","stages":{"render":"012a1155a8e9f5dd"}}
 {"id":"dialogue:guide.lesson.baker.proc_sacar.1","stages":{"render":"43a1f29c3ab15a8a"}}
-{"id":"dialogue:guide.lesson.baker.sell.1","stages":{"render":"b22e0c6809c91519"}}
 {"id":"dialogue:guide.lesson.baker.tomorrow.1","stages":{"render":"3778e3c5a77d8dd0"}}
 {"id":"dialogue:guide.lesson.baker.total.1","stages":{"render":"5b4993fcdfcd1f05"}}
 {"id":"dialogue:guide.lesson.baker.twenty.1","stages":{"render":"5decf5263df6838d"}}
@@ -5446,14 +5444,11 @@
 {"id":"dialogue:guide.lesson.es_madera.1","stages":{"render":"2de9fdfa0b57b61a"}}
 {"id":"dialogue:guide.lesson.farmer.apple.1","stages":{"render":"3598ed9898358ea1"}}
 {"id":"dialogue:guide.lesson.farmer.apples.1","stages":{"render":"f1b268e0bad68cfc"}}
-{"id":"dialogue:guide.lesson.farmer.cheaper.1","stages":{"render":"f031ceb9e54bf234"}}
-{"id":"dialogue:guide.lesson.farmer.dear.1","stages":{"render":"ceadf325eb18947f"}}
 {"id":"dialogue:guide.lesson.farmer.end.1","stages":{"render":"1627688b08c47b35"}}
 {"id":"dialogue:guide.lesson.farmer.have.1","stages":{"render":"a674aa7031df142e"}}
 {"id":"dialogue:guide.lesson.farmer.how.1","stages":{"render":"ba6aacd6b5061fd5"}}
 {"id":"dialogue:guide.lesson.farmer.how_many.1","stages":{"render":"f7172ce632d5f909"}}
 {"id":"dialogue:guide.lesson.farmer.like.1","stages":{"render":"82aa44c40f12e0be"}}
-{"id":"dialogue:guide.lesson.farmer.market.1","stages":{"render":"40cdc02111c9a4e4"}}
 {"id":"dialogue:guide.lesson.farmer.much.1","stages":{"render":"0535cec8e2894631"}}
 {"id":"dialogue:guide.lesson.farmer.name_q.1","stages":{"render":"561a0d1d9cf72f5f"}}
 {"id":"dialogue:guide.lesson.farmer.need.1","stages":{"render":"6ff24d0780505b4c"}}
@@ -5463,7 +5458,6 @@
 {"id":"dialogue:guide.lesson.farmer.thirst.1","stages":{"render":"521370ebcb2133b9"}}
 {"id":"dialogue:guide.lesson.farmer.want.1","stages":{"render":"57dbb8246d018871"}}
 {"id":"dialogue:guide.lesson.farmer.water.1","stages":{"render":"1a9e254fd8db46ff"}}
-{"id":"dialogue:guide.lesson.farmer.will_sell.1","stages":{"render":"e146b4557f58323e"}}
 {"id":"dialogue:guide.lesson.fast.1","stages":{"render":"9d4a857979b54b1e"}}
 {"id":"dialogue:guide.lesson.fine.1","stages":{"render":"6beb90b5c2722844"}}
 {"id":"dialogue:guide.lesson.fisher.bread.1","stages":{"render":"ce64ff70abdc3bf1"}}
@@ -5514,7 +5508,6 @@
 {"id":"dialogue:guide.lesson.shop.have.1","stages":{"render":"8c65da249087a89a"}}
 {"id":"dialogue:guide.lesson.shop.how.1","stages":{"render":"da4137b08f3a21fa"}}
 {"id":"dialogue:guide.lesson.shop.look.1","stages":{"render":"cdeef36869890fc0"}}
-{"id":"dialogue:guide.lesson.shop.market.1","stages":{"render":"9ff07564f326873c"}}
 {"id":"dialogue:guide.lesson.shop.more.1","stages":{"render":"f35d2b94998bcf53"}}
 {"id":"dialogue:guide.lesson.shop.name.1","stages":{"render":"f1612d3a8c51f34c"}}
 {"id":"dialogue:guide.lesson.shop.need.1","stages":{"render":"91b649cb0e12bb11"}}
