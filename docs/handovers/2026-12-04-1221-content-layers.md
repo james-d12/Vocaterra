@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 21:30 UTC (PR #91 conflicts with main after PR #99; CLm5 running)
+Updated: 2026-12-07 23:00 UTC (CLm5 merged; #91 conflict-free; ready once CI is green)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -49,10 +49,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **PR #91 conflicts with `main`:** PR #99 (Z13, lesson 11 in the old names; core M112, which changed `ContentLoader` and
   `ContentManifest`) reached `main` at `a7665ff9`, so CI no longer runs on #91. Description rewritten and a review guide posted
   (comment 7493454073); still draft.
-- **CLm5 is running (2026-12-07 21:30 UTC):** merge `origin/main` at `a7665ff9`, the core loader merged by hand with the bundle
-  source, lesson 11's names converted by hand (no migration tools since CL23). Sonnet 5.5 medium, worktree `.claude/worktrees/clm5`,
-  branch `CLm5-main-merge`, brief `.claude/briefs/clm5-main-merge.md`, report `.claude/briefs/clm5-report.md` in its worktree. If lost:
-  inspect, WIP-commit, relaunch saying what is done. Gate `--pr`.
+- **CLm5 is done:** merge `7cddb447` (gated `--pr`: 17,294 passed, fuzz 150); content hash `9e8cb938…`; no conflict with `main` at
+  `a7665ff9`. **No agent or gate of this workstream is running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -94,8 +92,7 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. CLm5: verify, gate `--pr`, spot-check lesson 11's prompts under their new names, record, push; read CI on #91 (it runs again once the
-   conflict is gone); then `gh pr ready 91` and tell the owner.
+1. Read CI on #91 for the CLm5 record's push; when green, `gh pr ready 91` and tell the owner.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
