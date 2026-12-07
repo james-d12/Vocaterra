@@ -183,4 +183,14 @@ this file. What is still open is collected in [open-items](../open-items.md).
 - **A greeting before a request drops the request (2026-12-07, found in CLm3's spot-check; the same on `main`).** At `villager-open`,
   `hola, quiero pan por favor` resolves to `greet` (Rules, confidence 0.9) with no slots, and the reply is `¡Hola! ¿Qué buscas?`;
   `quiero pan por favor` alone resolves to `request_item` with `item: pan`. A learner who greets first, as natural speech does, has to
-  repeat the request. Not planned; for the owner.
+  repeat the request. The same for two social intents: `gracias, adiós` resolves to `unknown`, while `gracias` and `adiós` alone
+  resolve. Not planned; for the owner.
+- **M125, the core's tests reach agents through the long form (2026-12-07; the game's CL07).** `TempBundle.ExpandAgents` (`tests/Shared`)
+  loads the temporary copy and writes each agent's expanded definition back as long-form JSON, whichever form the file is in; the tests and
+  `PipelineHarness` call it before editing. The content fuzz catalog (`ContentMutationGen`) walks the long-form agents without the behaviour
+  modules (a mutation of a module no agent includes is accepted by design), so `Shared.BaseHash` is no longer the repository bundle's and
+  its assert was dropped. **Gap:** the content fuzz no longer mutates the agent files as shipped (the shorthand and `behaviours/`); the
+  shorthand's parsing keeps its own tests (M120). Also fixed CL08's 3 `ContentSchemaFuzzTests` failures (game findings). The OOM flake
+  of M110 hit `ContentSchemaFuzzTests` in 3 of about 8 runs while M125 was in progress, then 0 of 4 after (peak 1.8 GB against the 1.5 GB
+  managed heap limit); still intermittent. No oracle weakened, no loader defect. Gated with CL07 (merge `f525ce88`).
+

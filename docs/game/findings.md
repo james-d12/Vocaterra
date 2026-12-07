@@ -357,3 +357,21 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   and prompt-default ids; `IdIndexImpliedTests`, which also checks that every loaded line and prompt id has a definition). Hash
   `a9260f57…`. Gated (merge `ffd28d69`): 17,151 passed, 9 skipped; timing 24; no flaky. The gate's 21 percent test-time warning (976 s to
   1,178 s) is in world and voxel classes CL08 did not touch, with M125 and another session building beside it: load.
+- **CL07, the agents in behaviour modules (2026-12-07, D-game-41), with core M125.** `content migrate agents [--check]` (authoring CLI,
+  `AgentMigration.cs`; `scripts/content.sh migrate agents`) writes each agent with the core's `AgentShorthand.Convert`; 11 modules in
+  `content/game-v1/behaviours/` (with a README and provenance). The 8 agent files went from 1,574 to 983 lines, mostly from dropping
+  `variantPools` and writing bare action ids. The proof (`AgentMigrationTests`, today's long-form agents kept as `Fixtures/agents-before/`):
+  every migrated agent loads to the same definition; a rerun and `--check` are clean. Limits: the converter writes no `anyState`, and an
+  include covers only a contiguous run (transition order must stay); the shopkeeper's pools take `npc: shop` but its host events are
+  `shopkeeper.*`, so modules with `{npc}.event` cannot match it. Two modules differ only in order (`thanks-farewell-wellbeing`,
+  `wellbeing-thanks-farewell`): CL09's naming pass. With the agents in shorthand, 23 core tests and 2 fuzz tests that edited agents as
+  long-form JSON failed: core M125 (tests only) reaches them through `TempBundle.ExpandAgents`. The first gate (`--pr`) then failed 2 slow
+  game tests (`WeatherAnswerBundleTests`, the same long-form edit), which no agent's `fast` run included; fixed (`?.`, the loader derives
+  the pool) and re-gated. Lesson: a content-shape milestone runs the whole test projects that read content, not `fast`.
+- **CL08 broke the content fuzz on the feature branch (2026-12-07).** `ContentSchemaFuzzTests` (slow; not in `fast`, `fuzz-core` or the
+  gate's default scope) failed 3 cases once `prompts.json` became an object; CI runs 47828301913 and 47832410094 on PR #91 failed. Fixed in
+  M125 (fuzz paths through `prompts/`; tolerance `("answer-sets/", "dialects", Optional)`, documented). Gate content-shape milestones with
+  `--pr` so the whole fuzz suite runs.
+- **CL07 and M125 gated (merge `f525ce88`):** 17,178 passed, 9 skipped; timing 24; no flaky. Content hash `622177d1…`. The `--pr` run
+  before the fix had fuzz 149/149 and the licence scans passed.
+
