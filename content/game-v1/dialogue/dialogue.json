@@ -711,6 +711,60 @@
         { "text": "Muy bien. La tienda está allí. ¡Hasta luego!" }
       ]
     },
+    "guide.lesson.villager.ayer_how": {
+      "poolId": "guide.lesson.villager.ayer_how",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_how.1", "text": "¡Hola! ¿Qué tal?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_model": {
+      "poolId": "guide.lesson.villager.ayer_model",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_model.1", "text": "Ayer fui a la tienda. Quería pan, pero no tenía monedas." }
+      ]
+    },
+    "guide.lesson.villager.ayer_bought": {
+      "poolId": "guide.lesson.villager.ayer_bought",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_bought.1", "text": "¿Y tú? ¿Qué compraste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_where": {
+      "poolId": "guide.lesson.villager.ayer_where",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_where.1", "text": "¿Adónde fuiste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_ate": {
+      "poolId": "guide.lesson.villager.ayer_ate",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_ate.1", "text": "¿Y qué comiste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_why": {
+      "poolId": "guide.lesson.villager.ayer_why",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_why.1", "text": "¿Y qué tuviste que hacer ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_day": {
+      "poolId": "guide.lesson.villager.ayer_day",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_day.1", "text": "Dime, ¿qué hiciste ayer?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_thirst": {
+      "poolId": "guide.lesson.villager.ayer_thirst",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_thirst.1", "text": "¿Qué quieres beber?" }
+      ]
+    },
+    "guide.lesson.villager.ayer_have": {
+      "poolId": "guide.lesson.villager.ayer_have",
+      "variants": [
+        { "lineId": "guide.lesson.villager.ayer_have.1", "text": "¿Qué tienes?" }
+      ]
+    },
     "en-la-tienda.how": {
       "variants": [
         { "text": "¡Hola! ¿Qué tal?" }

@@ -34,7 +34,7 @@ public sealed class PhraseSheetLookupTests
                 "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera",
                 "que-quieres", "quiero-madera", "tienes-fruta", "tengo-fruta", "necesito-agua",
                 "que-quiere-luna", "que-necesita-usted", "necesito-pan",
-                "que-vas-a-comer", "voy-a-comer-pan", "que-vamos-a-comer", "vamos-a-comer-fruta", "que-comiste-ayer", "ayer-comi-fruta", "fuiste-al-rio-ayer", "ayer-fui-al-rio", "bebiste-agua-ayer", "ayer-bebi-agua", "que-vas-a-hacer", "voy-a-ir-al-rio",
+                "que-vas-a-comer", "voy-a-comer-pan", "que-vamos-a-comer", "vamos-a-comer-fruta", "que-comiste-ayer", "ayer-comi-fruta", "fuiste-al-rio-ayer", "ayer-fui-al-rio", "bebiste-agua-ayer", "ayer-bebi-agua", "ayer-compre-pan", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan", "ayer-queria-pan", "que-vas-a-hacer", "voy-a-ir-al-rio",
                 "que-buscas", "donde-esta-la-panaderia", "esta-a-la-izquierda", "donde-esta-la-herreria", "esta-lejos", "esta-cerca", "hay-tres-casas", "hay-un-pozo", "adonde-vas", "voy-a-la-panaderia",
                 "que-vas-a-hacer-alli", "voy-a-comprar-pan", "el-letrero", "fuiste-a-la-panaderia", "fui-a-la-panaderia",
                 "cuantos-panes", "tengo-cinco-panes", "quiero-pan-por-favor", "no-tengo-cuatro-monedas", "si-puedo-buscar-madera", "quiero-dos-panes", "cuanto-cuesta", "voy-a-buscar-madera",

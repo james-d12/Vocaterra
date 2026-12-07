@@ -6614,6 +6614,15 @@
 {"id":"dialogue:guide.identify.found.3","stages":{"render":"e393c3b5def7faa5"}}
 {"id":"dialogue:guide.identify.none.1","stages":{"render":"115fbe0300976ae5"}}
 {"id":"dialogue:guide.identify.none.2","stages":{"render":"16ac364f662f897d"}}
+{"id":"dialogue:guide.lesson.villager.ayer_ate.1","stages":{"render":"f33942e24246cbbd"}}
+{"id":"dialogue:guide.lesson.villager.ayer_bought.1","stages":{"render":"8a1160d0db819172"}}
+{"id":"dialogue:guide.lesson.villager.ayer_day.1","stages":{"render":"7abf3bf1ded61237"}}
+{"id":"dialogue:guide.lesson.villager.ayer_have.1","stages":{"render":"a674aa7031df142e"}}
+{"id":"dialogue:guide.lesson.villager.ayer_how.1","stages":{"render":"da4137b08f3a21fa"}}
+{"id":"dialogue:guide.lesson.villager.ayer_model.1","stages":{"render":"9bc4a526caaf7236"}}
+{"id":"dialogue:guide.lesson.villager.ayer_thirst.1","stages":{"render":"c8925fd7f0352aec"}}
+{"id":"dialogue:guide.lesson.villager.ayer_where.1","stages":{"render":"d4068b3b39380721"}}
+{"id":"dialogue:guide.lesson.villager.ayer_why.1","stages":{"render":"d17b6d87ef7e4f43"}}
 {"id":"dialogue:guide.it_is.1","stages":{"render":"70d492e17117e125"}}
 {"id":"dialogue:guide.it_is.2","stages":{"render":"b864d08c3a0e3f9f"}}
 {"id":"dialogue:guide.it_is.3","stages":{"render":"9fbac2e21a4f15c1"}}

@@ -623,8 +623,9 @@
         { "lemmas": ["beber"], "requiresSlots": ["item"], "slotFromNoun": "item" },
         { "lemmas": ["comprar"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
-      "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan"]},
+      "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan", "ayer fui a la panadería y compré pan"]},
       "examples": [
+        "ayer fui a la panadería y compré pan",
         {"text": "puedo buscar madera", "errors": [], "prompt": "numeros-y-pan.wood_plan"},
         {"text": "quiero buscar madera", "errors": [], "prompt": "numeros-y-pan.wood_plan"},
         {"text": "necesito buscar madera", "errors": [], "prompt": "numeros-y-pan.wood_plan"},
@@ -884,7 +885,26 @@
         {"text": "hice el pan", "errors": [], "prompt": "en-la-panaderia.made_bread"},
         {"text": "hoy hice pan", "errors": [], "prompt": "en-la-panaderia.made_bread"},
         {"text": "ayer hice pan", "errors": [], "prompt": "en-la-panaderia.made_bread"},
-        {"text": "hice pan hoy", "errors": [], "prompt": "en-la-panaderia.made_bread"}
+        {"text": "hice pan hoy", "errors": [], "prompt": "en-la-panaderia.made_bread"},
+        {"text": "ayer compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "yo compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "compré pan ayer", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "sí, compré pan", "errors": [], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer compro pan", "errors": ["conj.tense"], "prompt": "lesson-ayer-bought"},
+        {"text": "ayer fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "yo fui a la panadería", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "fui a la panadería ayer", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "ayer fui al río", "errors": [], "prompt": "lesson-ayer-went"},
+        {"text": "ayer voy a la panadería", "errors": ["conj.tense"], "prompt": "lesson-ayer-went"},
+        {"text": "yo fuiste a la panadería", "errors": ["conj.person"], "prompt": "lesson-ayer-went"},
+        {"text": "ayer comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "yo comí una manzana", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "comí una manzana ayer", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer comí fruta", "errors": [], "prompt": "lesson-ayer-ate"},
+        {"text": "ayer como una manzana", "errors": ["conj.tense"], "prompt": "lesson-ayer-ate"}
       ]
     },
     {
@@ -1292,6 +1312,7 @@
       "keywordRules": [
         { "lemmas": ["tener", "que"], "requiresSlots": [] }
       ],
+      "lint": {"allowRuleOnly": ["ayer tuve que ir a la panadería"]},
       "examples": [
         {"text": "tengo que comprar pan", "errors": [], "prompt": "personas.must_buy"},
         {"text": "yo tengo que comprar pan", "errors": [], "prompt": "personas.must_buy"},
@@ -1304,7 +1325,11 @@
         {"text": "tengo que ir al río hoy", "errors": [], "prompt": "ayer-en-el-pueblo.must_go"},
         {"text": "yo tiene que ir al río", "errors": ["conj.person"], "prompt": "ayer-en-el-pueblo.must_go"},
         {"text": "yo tienes que ir al río", "errors": ["conj.person"], "prompt": "ayer-en-el-pueblo.must_go"},
+        {"text": "tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "yo tuve que ir a la panadería", "errors": [], "prompt": "lesson-ayer-why"},
+        {"text": "yo tuviste que ir a la panadería", "errors": ["conj.person"], "prompt": "lesson-ayer-why"},
         "tengo que ir a la panadería",
+        "ayer tuve que ir a la panadería",
         "mañana tengo que ir a la herrería",
         "tengo que comprar pan",
         "tengo que buscar madera",

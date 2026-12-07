@@ -512,6 +512,8 @@ can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a fr
 
 **Z11b (2026-12-07).** `como-es` no longer has its own «thanks» step: `c5-thanks` (a model step that said «¡Gracias! Toma tres manzanas.» again after the delivery) is gone, so the delivery's reply is the only one; the lesson is 14 steps. The Lessons page's «meet León first» is true and kept: the class opens on the first talk with León (that talk marks him met), as `el-pueblo` opens on Mar's. Lesson 6's review `b1-how` asks `voy-a-comprar-pan` on time at session 4: it was credited at El pueblo's `r10-plan` in session 3, and the sitting change makes it due with no gap.
 
+**Lesson 10 `ayer` (Z12, 2026-12-07).** The villager, a2, session 8, 11 steps (7 said); five new items ayer, compré, comí, fui, tuve; the past said in the first person, each answer with `person: 1sg` and `tense: pret`; «tuve» is said in «tuve que ir» (the owner, 2026-12-07) and «quería», «tenía» are heard only. A present without a time word is a lesson miss with the tense retry; with «ayer» the core flags `conj.tense` (a slip) and the step goes on. The step's tense check reads the first verb only. A lesson id may be an ordinary Spanish word: `NoLessonIdsInSourceTests` exempts «ayer» in the Spanish pack.
+
 ## The person retry in a two-clause line (Z07b)
 
 Since core M105 flags a second-person verb beside a first-person clause as `conj.person`, `LessonRunner.WrongPerson` counts such an error
