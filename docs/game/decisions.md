@@ -1214,6 +1214,11 @@ puts wanting and having in the imperfect). Asked, the owner chose "Natural lines
 «Ayer tuve que ir a la panadería» (on lesson 8's «tengo que»), which replaces «Ayer no tuve monedas»; the villager's heard lines are
 natural Spanish («Ayer quería pan, pero no tenía monedas»); `necesité` is dropped.
 
+**Lesson 10's budget, fixed in Z14 (owner, 2026-12-07).** Verifying Z13 found that `LessonBudgetTests.RewrittenLessons` listed neither
+lesson 10 `ayer` nor lesson 11, so neither was held to its budget; lesson 11 was brought within it in Z13 and listed. Lesson 10 counts 8 new
+items (ayer, compré, fui, a, comí, tuve, que, ir) and 11 steps, against at most 5 and at least 12. Asked, the owner chose "Fix in Z14":
+Z14 cuts lesson 10 to 5 new items within the natural-lines decision above, adds a step and lists `ayer` in `RewrittenLessons`.
+
 ## D-game-39: a readable interface font, and new defaults (decided, 2026-11-30)
 
 *Numbered D-game-39 because `feature/lessons` holds D-game-38.*
