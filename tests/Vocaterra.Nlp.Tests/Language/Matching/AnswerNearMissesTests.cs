@@ -34,9 +34,9 @@ public class AnswerNearMissesTests
     [Theory]
     [InlineData("smith-open", "quiero hacer un hacha")] // an added word: no answer phrase has four words one slip away
     [InlineData("lesson-will-go", "pasado mañana iré al río con Mar")] // pasado added to the answer's mañana iré al río con Mar
-    [InlineData("lesson-had", "rápido por favor")] // one word from the alias ayuda por favor, but rápido and ayuda are content words far apart
+    [InlineData("lesson-coins", "rápido por favor")] // one word from the alias ayuda por favor, but rápido and ayuda are content words far apart
     [InlineData("baker-open", "buenas tardes luz")] // a greeting and the listener's name: a word added to buenas tardes
-    [InlineData("lesson-ate", "no quise")] // one word from no sé, but quise and sé are verbs far apart
+    [InlineData("lesson-ayer-went", "no quise")] // one word from no sé, but quise and sé are verbs far apart
     public void ACorrectLineThatIsNotOneSlipFromTheNearestAnswerIsNoNearMiss(string prompt, string line)
     {
         // Each was tagged vocab.wrong by M67's rule (within the fuzzy budget for the line's own length), and scored 0.4 while the agent praised it.

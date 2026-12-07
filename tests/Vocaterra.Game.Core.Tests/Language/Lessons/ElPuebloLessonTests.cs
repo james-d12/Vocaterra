@@ -586,14 +586,10 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     // ---- The review steps X06 left undone (village-plan 2.8)
 
     [Fact]
-    public void PersonasAndAyerYMananaEachAskTwoEarlierPhrasesAgainAtTheirNpcs()
+    public void PersonasAsksAnEarlierPhraseAgainAtTheShopkeeper()
     {
         var personas = Book.Find("personas")!;
-        var ayer = Book.Find("ayer-y-manana")!;
 
         Assert.Equal([("p4-need", "shopkeeper")], personas.Steps.Where(static s => s.Type == LessonStepType.Review).Select(s => (s.Id, personas.NpcOf(s))));
-        Assert.Equal([("f0-review", "villager"), ("y0-review", "shopkeeper")], ayer.Steps.Where(static s => s.Type == LessonStepType.Review).Select(s => (s.Id, ayer.NpcOf(s))));
-        Assert.Equal(["queremos-pan-y-agua", "tenemos-fruta", "necesitamos-monedas"], ayer.Steps.Single(static s => s.Id == "f0-review").Candidates!.Select(static c => c.Phrase)); // session 2's, at the villager
-        Assert.Equal(["necesito-pan", "hay-pan", "quiero-agua-por-favor"], ayer.Steps.Single(static s => s.Id == "y0-review").Candidates!.Select(static c => c.Phrase)); // and at the stall
     }
 }

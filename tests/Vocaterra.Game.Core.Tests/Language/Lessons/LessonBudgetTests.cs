@@ -9,12 +9,19 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonBudgetTests(ITestOutputHelper output)
 {
     /// <summary>The lessons the Z series has rewritten to the budget; each content milestone adds its lesson's id here.</summary>
-    private static readonly string[] RewrittenLessons = ["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer-en-el-pueblo", "manana-en-el-pueblo"];
+    private static readonly string[] RewrittenLessons = ["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo"];
 
     // Lesson 5 carries six new items (the brief of Z08: dónde está, la, panadería, voy a, del, pueblo); the budget of its place allows five, the rest is unchanged.
     // Lesson 7 carries six (Z10: cómo te llamas, Domingo, el, hacha, herrero, quiere): the owner's draft had eight; the sixth is the name Domingo in «Domingo quiere madera», which the third
     // person with a named subject needs (the owner allowed the sixth, 2026-12-04).
-    private static LessonBudget BudgetOf(LessonMeasure row) => row.Id is "el-pueblo" or "gente-del-pueblo" ? LessonBudget.For(row.Position) with { MaxNewItems = 6 } : LessonBudget.For(row.Position);
+    // Lesson 10 carries eight (Z12: ayer, compré, fui, a, comí, tuve, que, ir): the five it teaches and the words they need (the owner's decision "Lesson 10's budget", 2026-12-07, MaxNewItems = 8);
+    // Z14 part A gave it a twelfth step (y2-more, with no new item), the minimum of its place, so it is held to every other limit of the budget too.
+    private static LessonBudget BudgetOf(LessonMeasure row) => row.Id switch
+    {
+        "el-pueblo" or "gente-del-pueblo" => LessonBudget.For(row.Position) with { MaxNewItems = 6 },
+        "ayer" => LessonBudget.For(row.Position) with { MaxNewItems = 8 },
+        _ => LessonBudget.For(row.Position),
+    };
 
     [Fact]
     public void EveryRewrittenLessonKeepsTheBudgetOfItsPlace()

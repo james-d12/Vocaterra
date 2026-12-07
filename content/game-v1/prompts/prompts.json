@@ -300,66 +300,6 @@
     "text": "¿Qué quieren ustedes?"
   },
   {
-    "promptId": "lesson-plan",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-plan",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "villager",
-    "slotGrammarIds": [],
-    "text": "¿Qué vas a comer mañana?"
-  },
-  {
-    "promptId": "lesson-plan-we",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-plan-we",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "villager",
-    "slotGrammarIds": [],
-    "text": "¿Qué vamos a comer?"
-  },
-  {
-    "promptId": "lesson-ate",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-ate",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "shopkeeper",
-    "slotGrammarIds": [],
-    "text": "¿Qué comiste ayer?"
-  },
-  {
-    "promptId": "lesson-went",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-went",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "shopkeeper",
-    "slotGrammarIds": [],
-    "text": "¿Fuiste al río ayer?"
-  },
-  {
-    "promptId": "lesson-had",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-had",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "shopkeeper",
-    "slotGrammarIds": [],
-    "text": "¿Bebiste agua ayer?"
-  },
-  {
-    "promptId": "lesson-tomorrow",
-    "mode": "Constrained",
-    "difficulty": "Beginner",
-    "answerSetId": "lesson-tomorrow",
-    "allowedIntentIds": ["state_action", "ask_help", "dont_know"],
-    "agentId": "shopkeeper",
-    "slotGrammarIds": [],
-    "text": "¿Qué vas a hacer mañana?"
-  },
-  {
     "promptId": "fisher-open",
     "mode": "Constrained",
     "difficulty": "Beginner",
@@ -988,6 +928,16 @@
     "agentId": "villager",
     "slotGrammarIds": [],
     "text": "¿Qué compraste ayer?"
+  },
+  {
+    "promptId": "lesson-ayer-more",
+    "mode": "Constrained",
+    "difficulty": "Beginner",
+    "answerSetId": "lesson-ayer-more",
+    "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+    "agentId": "villager",
+    "slotGrammarIds": [],
+    "text": "¿Y qué más compraste?"
   },
   {
     "promptId": "lesson-ayer-went",

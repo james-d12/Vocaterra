@@ -103,7 +103,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Contains("El mercado", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("El mercado", lesson.ShortTitle);
         Assert.Equal(["baker", "farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
-        Assert.Same(lesson, Book.Lessons[^3]); // the last of the village; W10's optional class and the old Ayer y mañana (until Z14) follow it
+        Assert.Same(lesson, Book.Lessons[^2]); // the last of the book; W10's optional class follows it (Z14: the old Ayer y mañana is deleted)
         Assert.Equal(11, SessionSkip.LastSession(Book));
 
         // Nine phrases the learner says and two review steps (sessions 9 and 8 at the start, sessions 5 and 7 at the stall at the end).
@@ -410,14 +410,13 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("puedo", CellState.Used, 1), At(BookPages.VerbTable(session, "poder")!, "pres", "1", "sg"));
         Assert.Equal("pago", At(BookPages.VerbTable(session, "pagar")!, "pres", "1", "sg").Text);
 
-        session.Lessons.CountAsCompleted("ayer-y-manana", 13); // Z13: the old lesson is the last of the book
         session.Lessons.CountAsCompleted("en-la-panaderia", 12); // W10: the optional bakery class, counted as done too, so that every lesson is
         // Every lesson is done: the page says so first, and no lesson says next: to a lesson that does not exist.
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
-        Assert.Equal("Every lesson of the village is done, all 15: the series ends here. Practise any of them again with its button below.", lines[0].Text);
+        Assert.Equal("Every lesson of the village is done, all 14: the series ends here. Practise any of them again with its button below.", lines[0].Text);
         Assert.Equal(BookTone.Gold, lines[0].Tone);
         Assert.DoesNotContain(lines, static l => l.Text.StartsWith("next:", StringComparison.Ordinal) || l.Text.StartsWith("open:", StringComparison.Ordinal));
-        Assert.Equal(15, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
+        Assert.Equal(14, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
     }
 
     private static ConjugationCell At(ConjugationTable table, string tense, string person, string number)

@@ -370,51 +370,6 @@
       "correct": 0
     },
     {
-      "id": "hear.que-vas-a-comer",
-      "kind": "comprehension",
-      "phrase": "que-vas-a-comer",
-      "lesson": "ayer-y-manana",
-      "line": "guide.lesson.villager.plan.1",
-      "spanish": "¿Qué vas a comer mañana?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "hear.que-comiste-ayer",
-      "kind": "comprehension",
-      "phrase": "que-comiste-ayer",
-      "lesson": "ayer-y-manana",
-      "line": "guide.lesson.shop.ate.1",
-      "spanish": "¿Qué comiste ayer?",
-      "options": [
-        {},
-        {},
-        {}
-      ],
-      "correct": 0
-    },
-    {
-      "id": "say.voy-a-comer-pan",
-      "kind": "production",
-      "phrase": "voy-a-comer-pan",
-      "lesson": "ayer-y-manana",
-      "prompt": "lesson-plan",
-      "intent": "state_action",
-      "lemma": "ir"
-    },
-    {
-      "id": "say.ayer-comi-fruta",
-      "kind": "production",
-      "phrase": "ayer-comi-fruta",
-      "lesson": "ayer-y-manana",
-      "prompt": "lesson-ate",
-      "intent": "state_action"
-    },
-    {
       "id": "hear.que-buscas",
       "kind": "comprehension",
       "phrase": "que-buscas",

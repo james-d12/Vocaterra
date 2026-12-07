@@ -74,7 +74,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(50, phaseB); // Z13b: lesson 12 says eight rows now (a greeting, four futures, three goodbyes; it said four); Z13: the book renumbered (lessons 11, 12, the market and the bakery class are sessions 9 to 12: the window of sessions 7 to 10 now holds Ayer, this lesson and lesson 12 beside ¿Cómo es?); Z12: Ayer adds seven (How are you, five past answers, goodbye); phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7; Z11: the ¿Cómo es? re-cut says one row fewer)
+        Assert.Equal(45, phaseB); // Z14: ayer-y-manana is deleted (six rows it alone taught went) and ayer gained compre-agua; Z13b: lesson 12 says eight rows now (a greeting, four futures, three goodbyes; it said four); Z13: the book renumbered (lessons 11, 12, the market and the bakery class are sessions 9 to 12: the window of sessions 7 to 10 now holds Ayer, this lesson and lesson 12 beside ¿Cómo es?); Z12: Ayer adds seven (How are you, five past answers, goodbye); phase B's said rows, sessions 7 to 10 (V09's measure; Z07 moved Ayer y mañana's six into session 7; Z11: the ¿Cómo es? re-cut says one row fewer)
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 

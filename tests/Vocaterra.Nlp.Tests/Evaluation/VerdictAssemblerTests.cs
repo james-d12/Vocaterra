@@ -539,7 +539,7 @@ public class VerdictAssemblerTests
     public void WithoutANearMissAnUnderstoodLineHasNoDerivedTagWhateverTheDistance(int distance)
     {
         // M75 replaces M67's rule (the distance to the nearest answer within the fuzzy budget for the line's own length) with the near miss: quiero hacer un hacha
-        // at smith-open (an added word) and rápido por favor at lesson-had (content words far apart) were within that budget and lost 0.6 as correct Spanish.
+        // at smith-open (an added word) and rápido por favor at lesson-coins (content words far apart) were within that budget and lost 0.6 as correct Spanish.
         var inputs = NearMissInputs() with
         {
             Intent = Fixtures.Intent("ask_what", IntentRung.Rules),
