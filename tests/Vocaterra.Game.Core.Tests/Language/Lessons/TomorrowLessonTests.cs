@@ -87,7 +87,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         // against the new future).
         Assert.Equal(["manana-comprare-pan", "buscare-madera", "ire-al-rio", "luz-hara-pan"], lesson.TaughtPhrases);
         Assert.Equal(
-            [["hola"], ["luz-compro-pescado", "voy-a-comprar-pan"]],
+            [["hola"], ["domingo-compro-madera", "voy-a-comprar-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.InRange(lesson.Steps.Count, 12, 26);

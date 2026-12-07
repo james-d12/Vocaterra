@@ -295,12 +295,6 @@
       "matches": []
     },
     {
-      "key": "0656f235b170b8565cb96f30ed479783946e2bcf5e1575b575fd5a2b6a02903e",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Mar pescó en el río",
-      "matches": []
-    },
-    {
       "key": "06578e231eb2cb94ae7f4523f73a944dafe0ab65e10cf5edb7669f5d1cdf462e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la mesa",
@@ -2347,12 +2341,6 @@
       "key": "29960dfb7ddcc6809a11b3d167ab27565a202dddde962418bb446b223d9b1007",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes repetir por favor",
-      "matches": []
-    },
-    {
-      "key": "2999b85162b15def97cd6e59c56dff4dd0240d0780d8ecc29fcb0ddb66b290bc",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Luz compra pescado",
       "matches": []
     },
     {
@@ -5231,12 +5219,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "58c8670bacfa23ac9b1053017e27b2f4572182e69e4d9a895390fc3b06eeb02c",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Ayer Mar pesca en el río",
-      "matches": []
     },
     {
       "key": "58c935787fff6357ba9608945adfd0e3a84e895475c7d31aeb85e5f2110da60c",

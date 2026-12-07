@@ -33,8 +33,9 @@ public sealed class SessionSkipTests
         { 6, "personas", "villager" },
         { 7, "como-es", "farmer" },
         { 8, "ayer", "villager" },
-        { 9, "manana-en-el-pueblo", "baker" },
-        { 10, "el-mercado", "baker" },
+        { 9, "ayer-en-el-pueblo", "villager" }, // Z13: lessons 11 and 12 are sessions 9 and 10, the market 11
+        { 10, "manana-en-el-pueblo", "baker" },
+        { 11, "el-mercado", "baker" },
     };
 
     [Theory]

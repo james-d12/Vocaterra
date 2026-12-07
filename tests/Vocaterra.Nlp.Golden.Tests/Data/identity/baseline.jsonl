@@ -6577,7 +6577,6 @@
 {"id":"dialogue:guide.lesson.farmer.will_sell.1","stages":{"render":"e146b4557f58323e"}}
 {"id":"dialogue:guide.lesson.fast.1","stages":{"render":"9d4a857979b54b1e"}}
 {"id":"dialogue:guide.lesson.fine.1","stages":{"render":"6beb90b5c2722844"}}
-{"id":"dialogue:guide.lesson.fisher.bought.1","stages":{"render":"6293e88b5368f0d7"}}
 {"id":"dialogue:guide.lesson.fisher.bread.1","stages":{"render":"ce64ff70abdc3bf1"}}
 {"id":"dialogue:guide.lesson.fisher.buy.1","stages":{"render":"085a466abedebd16"}}
 {"id":"dialogue:guide.lesson.fisher.day.1","stages":{"render":"ca859f8ad124e015"}}

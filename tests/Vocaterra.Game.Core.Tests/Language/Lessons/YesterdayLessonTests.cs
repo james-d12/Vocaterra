@@ -89,7 +89,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             [["ayer-compre-pan", "ayer-fui-a-la-panaderia"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
         Assert.Equal(
-            ["comprar 3 sg pret", "hacer 3 sg pret", "ir 3 sg pret", "ir 1 pl pret", "ir 3 pl pret", "comer 3 pl pret", "pescar 3 sg pret", "vender 3 sg pret"],
+            ["comprar 3 sg pret", "hacer 3 sg pret", "ir 3 sg pret", "ir 1 pl pret", "comer 3 pl pret", "pescar 3 sg pret", "vender 3 sg pret"],
             lesson.TaughtVerbs.Select(static v => $"{v.Lemma} {v.Person} {v.Number} {v.Tense}"));
         Assert.Equal(["a0-how", "a1-mar", "a2-bye", "a3-bye", "a4-bye"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
 

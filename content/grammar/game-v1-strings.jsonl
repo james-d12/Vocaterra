@@ -228,7 +228,6 @@
 {"id":"dialogue:guide.lesson.farmer.will_sell.1","text":"¿Y qué venderás mañana?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.bought.1","text":"¿Qué compró Luz ayer?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.buy.1","text":"¿Quieres comprar algo?","kind":"npc"}
 {"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.","kind":"npc"}
@@ -4627,12 +4626,6 @@
 {"id":"PHRASES.md:mar-fue-al-rio.variant3","text":"ayer Mar fue al río","kind":"learner"}
 {"id":"PHRASES.md:mar-fue-al-rio.variant4","text":"Mar fue al río ayer","kind":"learner"}
 {"id":"PHRASES.md:mar-fue-al-rio.error","text":"ayer Mar va al río","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.text","text":"Mar pescó en el río.","kind":"learner"}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.variant1","text":"pescó en el río","kind":"learner"}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.variant2","text":"él pescó en el río","kind":"learner"}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.variant3","text":"ayer Mar pescó en el río","kind":"learner"}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.variant4","text":"Mar pescó en el río ayer","kind":"learner"}
-{"id":"PHRASES.md:mar-pesco-en-el-rio.error","text":"ayer Mar pesca en el río","kind":"learner","errors":["conj.tense"]}
 {"id":"PHRASES.md:adonde-fueron.text","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú? ¿Adónde fuiste con Mar?","kind":"npc"}
 {"id":"PHRASES.md:fuimos-al-rio.text","text":"Fuimos al río.","kind":"learner"}
 {"id":"PHRASES.md:fuimos-al-rio.variant1","text":"nosotros fuimos al río","kind":"learner"}
@@ -4654,13 +4647,6 @@
 {"id":"PHRASES.md:domingo-compro-madera.variant3","text":"ayer Domingo compró madera","kind":"learner"}
 {"id":"PHRASES.md:domingo-compro-madera.variant4","text":"Domingo compró madera ayer","kind":"learner"}
 {"id":"PHRASES.md:domingo-compro-madera.error","text":"ayer Domingo compra madera","kind":"learner","errors":["conj.tense"]}
-{"id":"PHRASES.md:que-compro-luz.text","text":"¿Qué compró Luz ayer?","kind":"npc"}
-{"id":"PHRASES.md:luz-compro-pescado.text","text":"Luz compró pescado.","kind":"learner"}
-{"id":"PHRASES.md:luz-compro-pescado.variant1","text":"compró pescado","kind":"learner"}
-{"id":"PHRASES.md:luz-compro-pescado.variant2","text":"ella compró pescado","kind":"learner"}
-{"id":"PHRASES.md:luz-compro-pescado.variant3","text":"ayer Luz compró pescado","kind":"learner"}
-{"id":"PHRASES.md:luz-compro-pescado.variant4","text":"Luz compró pescado ayer","kind":"learner"}
-{"id":"PHRASES.md:luz-compro-pescado.error","text":"ayer Luz compra pescado","kind":"learner","errors":["conj.tense"]}
 {"id":"PHRASES.md:que-haras-manana.text","text":"¿Qué harás mañana?","kind":"npc"}
 {"id":"PHRASES.md:manana-comprare-pan.text","text":"Mañana compraré pan.","kind":"learner"}
 {"id":"PHRASES.md:manana-comprare-pan.variant1","text":"compraré pan","kind":"learner"}

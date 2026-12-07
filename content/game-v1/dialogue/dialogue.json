@@ -1825,12 +1825,6 @@
         { "lineId": "guide.lesson.smith.bye.1", "text": "¡Gracias! Mar está en el río. ¡Hasta luego!" }
       ]
     },
-    "guide.lesson.fisher.bought": {
-      "poolId": "guide.lesson.fisher.bought",
-      "variants": [
-        { "lineId": "guide.lesson.fisher.bought.1", "text": "¿Qué compró Luz ayer?" }
-      ]
-    },
     "guide.lesson.fisher.domingo": {
       "poolId": "guide.lesson.fisher.domingo",
       "variants": [

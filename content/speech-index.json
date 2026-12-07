@@ -7850,28 +7850,6 @@
       "Sha256": "50621f780653d0371bfd74f2b2f8d44f7d689962f3dd4582ced1f91e0f79822a",
       "Bytes": 33644
     },
-    "speech/fisher/guide.lesson.fisher.bought.1.slow.wav": {
-      "Text": "\u00BFQu\u00E9 compr\u00F3 Luz ayer?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.71999997,
-      "Rate": 24000,
-      "ModelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "Sha256": "1524dc967a6cc8e37996b8b584c0e8e8f2d6d59541e4608de53b1ed4e3a2ef49",
-      "Bytes": 99976
-    },
-    "speech/fisher/guide.lesson.fisher.bought.1.wav": {
-      "Text": "\u00BFQu\u00E9 compr\u00F3 Luz ayer?",
-      "Speaker": "fisher",
-      "SpeakerId": 53,
-      "Voice": "em_santa",
-      "Speed": 0.9,
-      "Rate": 24000,
-      "ModelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "Sha256": "bdccaabf8b9be4c34e8bd52b120adc1eedb422a466075ae9ebe8fb685989a0ec",
-      "Bytes": 80740
-    },
     "speech/fisher/guide.lesson.fisher.bread.1.slow.wav": {
       "Text": "Y hay pan en la panader\u00EDa.",
       "Speaker": "fisher",
@@ -12448,28 +12426,6 @@
       "Sha256": "ce3a1b5a7e5f923078f26dc68df14ab6bfb706b7695dd7baca7776682a877f76",
       "Bytes": 84044
     },
-    "speech/guide/phrase.luz-compro-pescado.slow.wav": {
-      "Text": "Luz compr\u00F3 pescado.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "7719e619dfa6bbbcb8de09a185c5634cfd896977093e952801f39c8b4a298a50",
-      "Bytes": 95248
-    },
-    "speech/guide/phrase.luz-compro-pescado.wav": {
-      "Text": "Luz compr\u00F3 pescado.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "a39cc791849e1aad57dbb3a79d2dee0716abf45d0e86c55331fbfdbc2d136578",
-      "Bytes": 76844
-    },
     "speech/guide/phrase.luz-hara-pan.slow.wav": {
       "Text": "Luz har\u00E1 pan.",
       "Speaker": "guide",
@@ -12579,28 +12535,6 @@
       "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
       "Sha256": "2aa3885310c73d879a9de046869b519e3fffa0070649f243fbba635f2814ab86",
       "Bytes": 62444
-    },
-    "speech/guide/phrase.mar-pesco-en-el-rio.slow.wav": {
-      "Text": "Mar pesc\u00F3 en el r\u00EDo.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 0.8,
-      "Rate": 24000,
-      "ModelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "Sha256": "1aa236dff36e9ea9f8a7542675442d081cc24ccac468deb94ae622de1994ee72",
-      "Bytes": 82406
-    },
-    "speech/guide/phrase.mar-pesco-en-el-rio.wav": {
-      "Text": "Mar pesc\u00F3 en el r\u00EDo.",
-      "Speaker": "guide",
-      "SpeakerId": 28,
-      "Voice": "ef_dora",
-      "Speed": 1,
-      "Rate": 24000,
-      "ModelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "Sha256": "92de3e414d050b9448e85ff8e9dd831987f698e1ac6ae3cd47de84a5f6e3e0e9",
-      "Bytes": 73244
     },
     "speech/guide/phrase.mas-barato-que.slow.wav": {
       "Text": "La manzana es m\u00E1s barata que el pan.",
