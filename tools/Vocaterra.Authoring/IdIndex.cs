@@ -60,7 +60,8 @@ public sealed partial class IdIndex
         new("agent state", InFolder(ContentPaths.AgentFolder), "$.states[*].id"),
         new("dialogue pool", Is(ContentPaths.Dialogue), "$.pools.*", IsKey: true),
         new("dialogue line", Is(ContentPaths.Dialogue), "$.pools.*.variants[*].lineId"),
-        new("prompt", Is(ContentPaths.Prompts), "$[*].promptId"),
+        new("prompt", InFolder(ContentPaths.PromptFolder), "$[*].promptId"),
+        new("prompt", InFolder(ContentPaths.PromptFolder), "$.prompts[*].promptId"), // the object form of CL08: { "defaults", "prompts" }
         new("answer set", InFolder(ContentPaths.AnswerSetFolder), "$.answerSetId"),
         new("intent", Is(ContentPaths.Intents), "$.intents[*].intentId"),
         new("npc", InFolder(GameFiles.NpcsFolder), "$.id"),
@@ -88,6 +89,8 @@ public sealed partial class IdIndex
     private readonly List<IdDefinition> _definitions = [];
     private readonly Dictionary<string, List<Occurrence>> _occurrences = new(StringComparer.Ordinal);
     private readonly List<(string Key, Occurrence Where)> _localeKeys = [];
+    private readonly List<(string File, string Path, string ListId)> _includes = [];
+    private readonly Dictionary<string, List<(string AnswerId, string Path)>> _sharedAnswers = new(StringComparer.Ordinal);
 
     private IdIndex()
     {
@@ -120,6 +123,7 @@ public sealed partial class IdIndex
             index.ReadFolder(locale, GameContentPaths.LocaleFolderName + "/");
         }
 
+        index.ResolveIncludes();
         return index;
     }
 
@@ -231,6 +235,7 @@ public sealed partial class IdIndex
             using (document)
             {
                 Walk(document.RootElement, prefix + relative, "$", "$", property: null);
+                ReadShapes(document.RootElement, prefix + relative);
             }
         }
     }
@@ -250,6 +255,11 @@ public sealed partial class IdIndex
                     if (member.Name is "$schema")
                     {
                         continue;
+                    }
+
+                    if (member.Name == "include" && member.Value.ValueKind == JsonValueKind.String && file.StartsWith(ContentPaths.AnswerSetFolder, StringComparison.Ordinal))
+                    {
+                        _includes.Add((file, path, member.Value.GetString()!)); // an include stands for its shared list's answers (see ResolveIncludes)
                     }
 
                     var childPath = path + Segment(member.Name);
@@ -296,6 +306,97 @@ public sealed partial class IdIndex
 
                 Note(text, file, path, normalized, isKey: false);
                 break;
+        }
+    }
+
+    // What CL03's defaults imply, read from the file itself: a dialogue line without its lineId is defined where it stands, as <poolId>.<n> (n from 1 in the pool,
+    // the core's rule); a shared list defines its answers; a prompts file's defaults define the entries that the prompts without their own list take.
+    private void ReadShapes(JsonElement root, string file)
+    {
+        if (root.ValueKind != JsonValueKind.Object)
+        {
+            return;
+        }
+
+        if (file.StartsWith(ContentPaths.DialogueFolder, StringComparison.Ordinal) && root.TryGetProperty("pools", out var pools) && pools.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var pool in pools.EnumerateObject())
+            {
+                if (pool.Value.ValueKind != JsonValueKind.Object || !pool.Value.TryGetProperty("variants", out var variants) || variants.ValueKind != JsonValueKind.Array)
+                {
+                    continue;
+                }
+
+                var poolId = pool.Value.TryGetProperty("poolId", out var written) && written.ValueKind == JsonValueKind.String ? written.GetString()! : pool.Name;
+                var index = 0;
+                foreach (var line in variants.EnumerateArray())
+                {
+                    if (line.ValueKind == JsonValueKind.Object && !line.TryGetProperty("lineId", out _))
+                    {
+                        var path = "$.pools" + Segment(pool.Name) + ".variants[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                        _definitions.Add(new IdDefinition("dialogue line (lineId implied)", poolId + "." + (index + 1).ToString(CultureInfo.InvariantCulture), file, path));
+                    }
+
+                    index++;
+                }
+            }
+        }
+
+        if (file.StartsWith(ContentPaths.SharedAnswerFolder, StringComparison.Ordinal) && root.TryGetProperty("listId", out var listId) && listId.ValueKind == JsonValueKind.String
+            && root.TryGetProperty("answers", out var answers) && answers.ValueKind == JsonValueKind.Array)
+        {
+            var list = new List<(string AnswerId, string Path)>();
+            var index = 0;
+            foreach (var answer in answers.EnumerateArray())
+            {
+                if (answer.ValueKind == JsonValueKind.Object && answer.TryGetProperty("answerId", out var answerId) && answerId.ValueKind == JsonValueKind.String)
+                {
+                    var path = "$.answers[" + index.ToString(CultureInfo.InvariantCulture) + "].answerId";
+                    _definitions.Add(new IdDefinition("shared answer", answerId.GetString()!, file, path));
+                    list.Add((answerId.GetString()!, path));
+                }
+
+                index++;
+            }
+
+            _sharedAnswers[listId.GetString()!] = list;
+        }
+
+        if (file.StartsWith(ContentPaths.PromptFolder, StringComparison.Ordinal) && root.TryGetProperty("defaults", out var defaults) && defaults.ValueKind == JsonValueKind.Object)
+        {
+            foreach (var member in new[] { "allowedIntentIds", "slotGrammarIds" })
+            {
+                if (!defaults.TryGetProperty(member, out var entries) || entries.ValueKind != JsonValueKind.Array)
+                {
+                    continue;
+                }
+
+                var index = 0;
+                foreach (var entry in entries.EnumerateArray())
+                {
+                    if (entry.ValueKind == JsonValueKind.String)
+                    {
+                        _definitions.Add(new IdDefinition("prompt default", entry.GetString()!, file, "$.defaults." + member + "[" + index.ToString(CultureInfo.InvariantCulture) + "]"));
+                    }
+
+                    index++;
+                }
+            }
+        }
+    }
+
+    // An include stands for the answers of its shared list: the list defines them (ReadShapes) and the including set uses them at the include.
+    private void ResolveIncludes()
+    {
+        foreach (var (file, path, listId) in _includes)
+        {
+            if (_sharedAnswers.TryGetValue(listId, out var answers))
+            {
+                foreach (var (answerId, _) in answers)
+                {
+                    AddOccurrence(answerId, file, path);
+                }
+            }
         }
     }
 
