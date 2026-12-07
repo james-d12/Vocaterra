@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 2020 of the 2020 files have no mark (guide 674, villager 252, baker 236, shopkeeper 208, farmer 200, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2014 of the 2014 files have no mark (guide 670, villager 252, baker 236, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -767,8 +767,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.fast.1 | speech/guide/guide.lesson.fast.1.wav | guide | 1.0 | Mira. La madera es para la antorcha. |  |
 | guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.slow.wav | guide | 0.8 | Muy bien, gracias. |  |
 | guide.lesson.fine.1 | speech/guide/guide.lesson.fine.1.wav | guide | 1.0 | Muy bien, gracias. |  |
-| guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
-| guide.lesson.fisher.bought.1 | speech/fisher/guide.lesson.fisher.bought.1.wav | fisher | 0.9 | ¿Qué compró Luz ayer? |  |
 | guide.lesson.fisher.bread.1 | speech/fisher/guide.lesson.fisher.bread.1.slow.wav | fisher | 0.72 | Y hay pan en la panadería. |  |
 | guide.lesson.fisher.bread.1 | speech/fisher/guide.lesson.fisher.bread.1.wav | fisher | 0.9 | Y hay pan en la panadería. |  |
 | guide.lesson.fisher.buy.1 | speech/fisher/guide.lesson.fisher.buy.1.slow.wav | fisher | 0.72 | ¿Quieres comprar algo? |  |
@@ -1373,8 +1371,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.wav | guide | 1.0 | Iré al río. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.slow.wav | guide | 0.8 | La manzana es grande. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.wav | guide | 1.0 | La manzana es grande. |  |
-| phrase.luz-compro-pescado | speech/guide/phrase.luz-compro-pescado.slow.wav | guide | 0.8 | Luz compró pescado. |  |
-| phrase.luz-compro-pescado | speech/guide/phrase.luz-compro-pescado.wav | guide | 1.0 | Luz compró pescado. |  |
 | phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.slow.wav | guide | 0.8 | Luz hará pan. |  |
 | phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.wav | guide | 1.0 | Luz hará pan. |  |
 | phrase.luz-hizo-pan | speech/guide/phrase.luz-hizo-pan.slow.wav | guide | 0.8 | Luz hizo pan. |  |
@@ -1385,8 +1381,6 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.wav | guide | 1.0 | Mañana venderé fruta. |  |
 | phrase.mar-fue-al-rio | speech/guide/phrase.mar-fue-al-rio.slow.wav | guide | 0.8 | Mar fue al río. |  |
 | phrase.mar-fue-al-rio | speech/guide/phrase.mar-fue-al-rio.wav | guide | 1.0 | Mar fue al río. |  |
-| phrase.mar-pesco-en-el-rio | speech/guide/phrase.mar-pesco-en-el-rio.slow.wav | guide | 0.8 | Mar pescó en el río. |  |
-| phrase.mar-pesco-en-el-rio | speech/guide/phrase.mar-pesco-en-el-rio.wav | guide | 1.0 | Mar pescó en el río. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.slow.wav | guide | 0.8 | La manzana es más barata que el pan. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.wav | guide | 1.0 | La manzana es más barata que el pan. |  |
 | phrase.mas-despacio | speech/guide/phrase.mas-despacio.slow.wav | guide | 0.8 | Más despacio, por favor. |  |

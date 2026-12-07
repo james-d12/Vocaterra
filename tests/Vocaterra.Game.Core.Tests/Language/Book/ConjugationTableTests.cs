@@ -168,12 +168,12 @@ public sealed class ConjugationTableTests
         var morphology = TestGame.Bundle.SpanishMorphology();
 
         var before = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(before, 8); // Ayer en el pueblo is next, not begun
+        SessionSkip.Apply(before, 9); // Ayer en el pueblo is next, not begun
         var early = ConjugationTable.Build(ir, [], BookPages.TaughtForms(before), morphology, null, TestGame.Data.Words);
         Assert.DoesNotContain("tener-que", early.Columns.Select(static c => c.Tense));
 
         var after = TestGame.NewSessionWithShippedLessons();
-        SessionSkip.Apply(after, 9); // Ayer en el pueblo is done
+        SessionSkip.Apply(after, 10); // Ayer en el pueblo is done
         var table = ConjugationTable.Build(ir, [], BookPages.TaughtForms(after), morphology, null, TestGame.Data.Words);
         // Z13: «tengo que ir al río» left lesson 11 (the form is lesson 8's, with comprar), and no lesson declares «ir» in tener que: the column waits for the owner's call (reported in Z13).
         Assert.DoesNotContain("tener-que", table.Columns.Select(static c => c.Tense));

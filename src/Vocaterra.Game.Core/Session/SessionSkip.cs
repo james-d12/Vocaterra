@@ -34,8 +34,8 @@ public static class SessionSkip
     /// <param name="Price">The price of one, in coins.</param>
     public sealed record Purchase(string Npc, ItemId Item, int Count, int Price);
 
-    /// <summary>The last play session the skip goes to: 10, the market (V15). The bakery class of session 11 (W10) is optional and needs the bread the bake makes, so it is reached by playing.</summary>
-    public const int MarketSession = 10;
+    /// <summary>The last play session the skip goes to: 11, the market (V15; Z13 renumbered it from 10). The bakery class of session 12 (W10) is optional and needs the bread the bake makes, so it is reached by playing.</summary>
+    public const int MarketSession = 11;
 
     /// <summary>The last play session that has a lesson and that the skip goes to (<see cref="MarketSession"/> at most).</summary>
     /// <param name="lessons">The game's lessons.</param>

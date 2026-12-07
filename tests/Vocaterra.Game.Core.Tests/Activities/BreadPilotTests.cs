@@ -251,7 +251,8 @@ public sealed class BreadPilotTests
     {
         var session = new VoxelSession(Data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
-        SessionSkip.Apply(session, 12); // sessions 1 to 11 counted as done: el-mercado is done and Luz is met, so the class is open (Z13: session 12)
+        SessionSkip.Apply(session, 11); // sessions 1 to 10 counted as done, and Luz is met
+        session.Lessons.CountAsCompleted("el-mercado", 11); // the class comes after the market (Z13: session 12), so the market is counted too and the class is open
         session.Day = 13;
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
@@ -268,7 +269,7 @@ public sealed class BreadPilotTests
         Assert.Equal(("baker", 12, false, "el-mercado", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.Equal(["voy-a-hacer-pan", "hice-pan", "quiero-harina", "vendo-pan"], lesson.TaughtPhrases);
         Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], book.Lessons.Take(14).Select(static l => l.Session)); // Z13: sessions 1 to 12, ayer-y-manana (13) at the end until Z14
-        Assert.DoesNotContain(book.Lessons.Take(14), static l => l.Steps.Any(s => s.Phrase is "voy-a-hacer-pan" or "hice-pan" or "quiero-harina" or "vendo-pan"));
+        Assert.DoesNotContain(book.Lessons.Where(static l => l.Id != "en-la-panaderia"), static l => l.Steps.Any(s => s.Phrase is "voy-a-hacer-pan" or "hice-pan" or "quiero-harina" or "vendo-pan"));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
     }
 

@@ -1345,12 +1345,6 @@
       "matches": []
     },
     {
-      "key": "17ee16c4e583e0f288ae7cb950c7add965f7bb94455557ee658bf69d49e476e8",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Mar pescó en el río.",
-      "matches": []
-    },
-    {
       "key": "17f1ac74f3fc17e4fb0864cada01f28ae1d5de6d639b67e8ba10246a14f9f776",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Yo puedo pagar con fruta?",
@@ -14815,12 +14809,6 @@
       "key": "f7eb083c6d2848b73aa7253aa2ccd497da7250d0b68e535135973f38d3ca7a1e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Palabras nuevas",
-      "matches": []
-    },
-    {
-      "key": "f7fb2cf5011e3b72dfa010e59ada75285ba5563a2ce3fafa129532513741f553",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Luz compró pescado.",
       "matches": []
     },
     {

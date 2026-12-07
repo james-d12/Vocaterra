@@ -240,9 +240,9 @@ public sealed class SessionSkipTests
     [Fact]
     public void OnlyANewGameIsSkippedAndOnlyToASessionThatHasALesson()
     {
-        Assert.Equal(10, SessionSkip.LastSession(TestGame.Data.Lessons)); // V15: the market is the last the skip goes to (W10's bakery class, session 11, is reached by playing)
+        Assert.Equal(11, SessionSkip.LastSession(TestGame.Data.Lessons)); // V15: the market is the last the skip goes to (Z13: session 11; W10's bakery class, session 12, is reached by playing)
         Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(1));
-        Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(11));
+        Assert.Throws<ArgumentOutOfRangeException>(() => SkippedTo(12));
 
         var played = TestGame.NewSessionWithShippedLessons();
         played.Step([]);

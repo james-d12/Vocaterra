@@ -128,7 +128,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
             ["a4-bought"] = "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?",
         };
 
-        Assert.Equal(expected, lesson.Steps.Where(static s => s.Line is not null && s.Id != "a4-bye").ToDictionary(static s => s.Id, static s => s.Line!.Text));
+        Assert.Equal(expected, lesson.Steps.Where(static s => s.Line is not null && s.Type != LessonStepType.Review && s.Id != "a4-bye").ToDictionary(static s => s.Id, static s => s.Line!.Text));
 
         // Every said form is heard in an earlier line: the news says hizo, compró and fue; the villager says comieron before the learner does, and fuimos in the line that asks for it.
         var news = lesson.Steps.Single(static s => s.Id == "a1-news").Line!.Text;

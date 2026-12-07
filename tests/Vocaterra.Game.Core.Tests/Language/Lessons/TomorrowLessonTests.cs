@@ -33,8 +33,8 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         var session = YesterdayLessonTests.AtStep("(after the last step)"); // no step has this id: Ayer en el pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("ayer-en-el-pueblo"));
         session.EndTalk();
-        session.Day = 9;
-        session.Sitting = 9;
+        session.Day = 10;
+        session.Sitting = 10;
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
         return session;
@@ -76,8 +76,8 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
 
-        Assert.Equal(("baker", 9, false, "ayer-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 9", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("baker", 10, false, "ayer-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.StartsWith("Session 10", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the baker at the bakery
         Assert.Contains("Mañana en el pueblo", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Mañana en el pueblo", lesson.ShortTitle);
@@ -136,7 +136,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
 
         // The day of tomorrow is the mirror of session 8's day of yesterday, told by Mar, who speaks of himself in the first person.
         Assert.Equal("¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río.", steps.Single(static s => s.Id == "m3-day").Line!.Text);
-        Assert.Contains("Mar pescó en el río", Book.Find("ayer-en-el-pueblo")!.Steps.Single(static s => s.Id == "a1-day").Line!.Text, StringComparison.Ordinal);
+        Assert.Contains("Mar fue al río", Book.Find("ayer-en-el-pueblo")!.Steps.Single(static s => s.Id == "a1-news").Line!.Text, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -180,7 +180,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         // it there, and the same lesson at a1 fails on each fut step and each fut form it declares.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
         Assert.Equal(
-            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2], // Z07: the old Ayer y mañana (a1) waits in the book after ¿Cómo es? (a2) until Z14
+            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A1], // Z07: the old Ayer y mañana (a1) waits in the book after ¿Cómo es? (a2) until Z14
             Book.Lessons.Select(static l => l.Level));
 
         // The shipped book with this lesson's level changed (its reviews and its after need the lessons before it).
@@ -233,12 +233,12 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
     {
         var early = YesterdayLessonTests.AtStep("(after the last step)");
         early.EndTalk();
-        Assert.Equal(8, early.Day);
+        Assert.Equal(9, early.Day);
         Assert.Equal(LessonId, early.Lessons.OfferFor("baker")?.LessonId); // Ayer en el pueblo done and Luz met: the class is on offer, though the day is only 8 (L01)
 
         var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 9; // the day opens nothing: Luz is not met, and Mañana en el pueblo waits for session 8's lesson (after)
-        skipped.Sitting = 9;
+        skipped.Day = 10; // the day opens nothing: Luz is not met, and Mañana en el pueblo waits for session 8's lesson (after)
+        skipped.Sitting = 10;
         Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("baker")?.LessonId);
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
@@ -283,7 +283,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal(9, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
+        Assert.Equal(10, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
         // The reviews: since Z09 Luz's first (m0-review) has only «Hola» left (it was the report «Compré dos panes» before lesson 6 was re-cut) and the earlier lessons of these tests never
@@ -456,7 +456,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(new ConjugationCell("hará", CellState.Used, 1), At(BookPages.VerbTable(session, "hacer")!, "3", "sg"));
         Assert.Equal(new ConjugationCell("tendré", CellState.Taught, 0), At(BookPages.VerbTable(session, "tener")!, "1", "sg"));
         Assert.Null(BookPages.VerbTable(session, "trabajar")); // Z10: Gente del pueblo no longer teaches trabaja, so the book has no trabajar table until a lesson says it
-        Assert.Equal(new ConjugationCell("pescará", CellState.Taught, 0), At(BookPages.VerbTable(session, "pescar")!, "3", "sg"));
+        Assert.Null(BookPages.VerbTable(session, "pescar")); // Z13: pescó is only heard in lesson 11 now, so the book has no pescar table until a lesson says it (as trabajar)
     }
 
     private static ConjugationCell At(ConjugationTable table, string person, string number)

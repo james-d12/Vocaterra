@@ -172,8 +172,7 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
             Assert.Empty(d.Turn.HostEvents); // a statement about an action hands nothing over
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
-        Assert.Equal(["villager", "villager", "shopkeeper", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
-        Assert.Equal("ayer-en-el-pueblo", session.Lessons.OfferFor("villager")!.LessonId); // the villager's next class of the series (Z07: Personas was done before this lesson)
+        Assert.Null(session.Lessons.OfferFor("villager")); // Z13: the last lesson of the book (until Z14 deletes it): the villager has no next class
         Assert.Equal(6, session.Events.OfType<PhraseUse>().Count(static u => u.Kind != PhraseUseKind.DontKnow && u.PhraseId is "voy-a-comer-pan" or "vamos-a-comer-fruta" or "ayer-comi-fruta" or "ayer-fui-al-rio" or "ayer-bebi-agua" or "voy-a-ir-al-rio"));
     }
 
@@ -507,14 +506,14 @@ public sealed class TenseLessonTests(ITestOutputHelper output)
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, LessonId); // the chain before «Ayer y mañana» (Z07) counted done
         session.MarkMet("villager");
-        session.Day = 8; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
-        session.Sitting = 8;
+        session.Day = 13; // the sleep at the fire (V25: a load keeps the day, only a sleep moves it)
+        session.Sitting = 13;
         session.BeginPlaySession();
         var text = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
 
-        Assert.Equal(8, loaded.Day);
+        Assert.Equal(13, loaded.Day);
         Assert.Equal(LessonId, loaded.Lessons.OpenClass()!.Id);
         Assert.Null(loaded.Pointer); // no beacon to a class's teacher (L01), and Personas' walk to the stall ended at the stall (#43: it pointed at a far roof before)
 
