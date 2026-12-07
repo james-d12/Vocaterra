@@ -6635,7 +6635,7 @@
 {"id":"dialogue:guide.lesson.shop.water.1","stages":{"render":"521370ebcb2133b9"}}
 {"id":"dialogue:guide.lesson.shop.went.1","stages":{"render":"4c5aec5d406fe5c5"}}
 {"id":"dialogue:guide.lesson.shop.you.1","stages":{"render":"fbfdb8bf65699ec5"}}
-{"id":"dialogue:guide.lesson.smith.ate.1","stages":{"render":"49144a20afc653d9"}}
+{"id":"dialogue:guide.lesson.smith.ate.1","stages":{"render":"a8d123d7088d64d9"}}
 {"id":"dialogue:guide.lesson.smith.bye.1","stages":{"render":"c4a2cebec5b7dcb3"}}
 {"id":"dialogue:guide.lesson.smith.go.1","stages":{"render":"e6072a230035a396"}}
 {"id":"dialogue:guide.lesson.smith.order.1","stages":{"render":"567ea9ca0cde7a80"}}
@@ -6659,14 +6659,14 @@
 {"id":"dialogue:guide.lesson.villager.ayer_where.1","stages":{"render":"d4068b3b39380721"}}
 {"id":"dialogue:guide.lesson.villager.ayer_why.1","stages":{"render":"d17b6d87ef7e4f43"}}
 {"id":"dialogue:guide.lesson.villager.coins.1","stages":{"render":"17862fd1a87ab15c"}}
-{"id":"dialogue:guide.lesson.villager.day.1","stages":{"render":"dfc3cac84c6aa53f"}}
+{"id":"dialogue:guide.lesson.villager.day.1","stages":{"render":"6b4322767db37b5e"}}
 {"id":"dialogue:guide.lesson.villager.eat.1","stages":{"render":"4f8acb7191d64485"}}
 {"id":"dialogue:guide.lesson.villager.eat_we.1","stages":{"render":"d8d927f8e2da6779"}}
 {"id":"dialogue:guide.lesson.villager.goes.1","stages":{"render":"84a8235c26367b89"}}
 {"id":"dialogue:guide.lesson.villager.home.1","stages":{"render":"fa1d576f0e835c23"}}
 {"id":"dialogue:guide.lesson.villager.luna.1","stages":{"render":"aaaa15827550dfd7"}}
 {"id":"dialogue:guide.lesson.villager.luz.1","stages":{"render":"a260f6a420c63a10"}}
-{"id":"dialogue:guide.lesson.villager.mar.1","stages":{"render":"479120a373b7c13f"}}
+{"id":"dialogue:guide.lesson.villager.mar.1","stages":{"render":"572e3b548f6fd277"}}
 {"id":"dialogue:guide.lesson.villager.must.1","stages":{"render":"5dadcac2967edb50"}}
 {"id":"dialogue:guide.lesson.villager.need.1","stages":{"render":"0e9b8dec974fe351"}}
 {"id":"dialogue:guide.lesson.villager.offer.1","stages":{"render":"3dcb75f9f55ccc19"}}
@@ -6680,7 +6680,7 @@
 {"id":"dialogue:guide.lesson.villager.today.1","stages":{"render":"ba7f1fc637b548bc"}}
 {"id":"dialogue:guide.lesson.villager.wants.1","stages":{"render":"ba0fa2c92269027f"}}
 {"id":"dialogue:guide.lesson.villager.what.1","stages":{"render":"bdeb46f3f1be5d81"}}
-{"id":"dialogue:guide.lesson.villager.where_went.1","stages":{"render":"a7e133f6ae5270b3"}}
+{"id":"dialogue:guide.lesson.villager.where_went.1","stages":{"render":"4ec82c6c27a9514d"}}
 {"id":"dialogue:guide.lesson.villager.who.1","stages":{"render":"07493ce1096d7f76"}}
 {"id":"dialogue:guide.lesson.villager.your_name.1","stages":{"render":"561a0d1d9cf72f5f"}}
 {"id":"dialogue:guide.lesson.want.1","stages":{"render":"14fe4ea784d9be11"}}
