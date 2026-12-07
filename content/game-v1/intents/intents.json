@@ -8,7 +8,7 @@
         "hola [NOUN]?",
         "(buenos|buenas) (día|días|tardes|noches) [NOUN]?",
         "buen día [NOUN]?",
-        "buenas [NOUN]?",
+        "buenas",
         "(mucho gusto|encantado|encantada) [WORD]?"
       ],
       "keywordRules": [
