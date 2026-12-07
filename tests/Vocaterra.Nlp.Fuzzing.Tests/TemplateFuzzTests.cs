@@ -25,6 +25,10 @@ public sealed partial class TemplateFuzzTests(ITestOutputHelper output)
 
     private static readonly Regex PluralIf = PluralIfPattern();
 
+    // Quantities that IsOne reads as one (the engine reads the same three), and plural ones, including zero.
+    private static readonly string[] SingularQuantities = ["1", "01", "uno"];
+    private static readonly string[] PluralQuantities = ["2", "0", "dos"];
+
     [Fact]
     public void EveryTemplate_RendersCleanText_ForSlotMapsThatHoldItsPlaceholders()
     {
@@ -67,10 +71,25 @@ public sealed partial class TemplateFuzzTests(ITestOutputHelper output)
             iter: iterations,
             threads: 1);
 
+        // The random pass alone may draw no quantity of one (about a quarter of the draws): this pass makes both numbers certain.
+        CheckPluralIfInBothNumbers(engine, diagnostics);
         output.WriteLine("Template diagnostics:\n" + diagnostics.Report());
         Assert.True(
             diagnostics.Get("plural-if:plural") > 0 && diagnostics.Get("plural-if:singular") > 0,
             "The plural-if agreement was not exercised in both numbers; does the bundle still use plural-if?\n" + diagnostics.Report());
+    }
+
+    [Fact]
+    public void PluralIfTemplates_AreFoundInTheBundle_AndEachIsRenderedInBothNumbers()
+    {
+        var templates = PluralIfTemplates();
+        Assert.NotEmpty(templates);
+
+        var diagnostics = new FuzzDiagnostics();
+        CheckPluralIfInBothNumbers(Harness.Bundle.TemplateEngine, diagnostics);
+        Assert.True(
+            diagnostics.Get("plural-if:singular") >= templates.Length && diagnostics.Get("plural-if:plural") >= templates.Length,
+            $"Each of the {templates.Length} plural-if templates should count in both numbers.\n" + diagnostics.Report());
     }
 
     [Fact]
@@ -224,6 +243,42 @@ public sealed partial class TemplateFuzzTests(ITestOutputHelper output)
 
             diagnostics.Count(plural ? "plural-if:plural" : "plural-if:singular");
         }
+    }
+
+    // Every plural-if template of the bundle, rendered with each quantity of SingularQuantities and of PluralQuantities through the same checks as
+    // the random pass (clean text, agreement). The slot map is seeded by the template and the quantity, so the pass is the same on every run.
+    private static void CheckPluralIfInBothNumbers(TemplateEngine engine, FuzzDiagnostics diagnostics)
+    {
+        foreach (var template in PluralIfTemplates())
+        {
+            foreach (var quantity in SingularQuantities.Concat(PluralQuantities))
+            {
+                var slots = SlotMapGen.For(template, Harness.Words, new SeededRng(DeterministicHash.Seed64(template.LineId, quantity)));
+                foreach (Match match in PluralIf.Matches(template.Text))
+                {
+                    slots = slots.With(match.Groups["qty"].Value, quantity);
+                }
+
+                var context = new { template = template.Text, lineId = template.LineId, quantity, slots = slots.ToDictionary(static p => p.Key, static p => p.Value) };
+                string text;
+                try
+                {
+                    text = engine.Render(template, slots);
+                }
+                catch (Exception ex)
+                {
+                    throw Determinism.Fail(Oracle, $"Render with quantity '{quantity}' threw {ex.GetType().Name}: {ex.Message}", context);
+                }
+
+                CheckCleanText(template, text, false, context);
+                CheckPluralAgreement(template, slots, text, context, diagnostics);
+            }
+        }
+    }
+
+    private static DialogueTemplate[] PluralIfTemplates()
+    {
+        return Harness.Bundle.Dialogue.Pools.Values.SelectMany(static p => p.Variants).Where(static t => PluralIf.IsMatch(t.Text)).ToArray();
     }
 
     private static bool IsOne(string quantity)
