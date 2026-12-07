@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-07 17:30 UTC (CLm4 merged; PR #91 to be marked ready once CI is green)
+Updated: 2026-12-07 18:00 UTC (PR #91 ready for review, CI green on 7c00bb2b; waiting for the owner's merge)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -80,8 +80,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. Read CI on PR #91 for the CLm4 record's push.
-2. Mark PR #91 ready for review (`gh pr ready 91`), with a short summary of the series so far, and tell the owner.
+1. PR #91 is ready for review (CI run 47873674526 green; description rewritten). Wait for the owner's merge.
+2. Keep #91 green until then: no new work on `feature/content-layers`; a later `main` merge only if #91 conflicts (CLm5).
 3. After the owner merges #91: a new branch from `main` (new worktree) for CL22 (docs, Haiku), then CL20 (recordings out of the hash),
    then CL12 (the layout move, per-course layout and manifest), then CL13, CL14 (with the game layer's language, rule 2), CL19, CL17.
 4. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
