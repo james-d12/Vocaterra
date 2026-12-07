@@ -132,7 +132,7 @@
 {"path":"game/lessons.json","sha256":"c1f2ddcd23c3e4b6cccc3ed51fdec1e05d60c165664f773838b4d5af0b4cd229","bytes":549},
 {"path":"game/lessons/ayer-en-el-pueblo.json","sha256":"ff60cd55d018728914535b0da3f051d5881d1c75bd830085bbfb4799d4e12e5b","bytes":4736},
 {"path":"game/lessons/ayer-y-manana.json","sha256":"9d90e0d3c401f2c669d30871b42db76e5529fef94c6754277a931ff6ea126128","bytes":5479},
-{"path":"game/lessons/ayer.json","sha256":"9f481e72508a6a34c7eb6ee546efc924cfa4e5e1f3eca375131a3e15f048fcdc","bytes":3218},
+{"path":"game/lessons/ayer.json","sha256":"00b98a11a94239e6643836bfed2e8ecad9deefad6966ddf6a9ca63f3d0539c68","bytes":3228},
 {"path":"game/lessons/como-es.json","sha256":"bca96a0bb8f25807c16eb2b6c933a2d93399c2e0a354365db800f3ce2e37cf8d","bytes":3487},
 {"path":"game/lessons/el-mercado.json","sha256":"f14475c044cf6b9dc9798100ad9c9cb166941277a3c7fb2fc31e2a4047651b2b","bytes":5030},
 {"path":"game/lessons/el-pueblo.json","sha256":"b674df90e20d0a31c900f72a3f0fc69efce038f4fb377cf63fc560c6db20ef03","bytes":2706},
@@ -2204,4 +2204,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"252b8423a104d1929a20b5367eed80c277124e8c1d03573ef02beaae30e83a7a"}
+],"bundleHash":"78ada10566aef9a54a0437afd6f4ff69095477bc1494f9f7e5bd097d7ba3cf75"}
