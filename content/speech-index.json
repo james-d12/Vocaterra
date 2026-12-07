@@ -15728,7 +15728,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.again.1.slow.wav": {
       "text": "\u00A1Hola otra vez! \u00BFQu\u00E9 tal?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15739,7 +15739,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.again.1.wav": {
       "text": "\u00A1Hola otra vez! \u00BFQu\u00E9 tal?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -15750,7 +15750,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.day.1.slow.wav": {
       "text": "Ayer por la ma\u00F1ana Luz hizo pan y Domingo compr\u00F3 madera. Mar fue a la panader\u00EDa, compr\u00F3 pan y luego pesc\u00F3 en el r\u00EDo.",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15761,7 +15761,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.day.1.wav": {
       "text": "Ayer por la ma\u00F1ana Luz hizo pan y Domingo compr\u00F3 madera. Mar fue a la panader\u00EDa, compr\u00F3 pan y luego pesc\u00F3 en el r\u00EDo.",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -15772,7 +15772,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.luz.1.slow.wav": {
       "text": "Por la tarde, Luz y Mar comieron pan en la plaza. \u00BFTe acuerdas? \u00BFQu\u00E9 hizo Luz por la ma\u00F1ana?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15783,7 +15783,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.luz.1.wav": {
       "text": "Por la tarde, Luz y Mar comieron pan en la plaza. \u00BFTe acuerdas? \u00BFQu\u00E9 hizo Luz por la ma\u00F1ana?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -15794,7 +15794,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.mar.1.slow.wav": {
       "text": "\u00BFY Mar? \u00BFAd\u00F3nde fue primero?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15805,7 +15805,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.mar.1.wav": {
       "text": "\u00BFY Mar? \u00BFAd\u00F3nde fue primero?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -15838,7 +15838,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.smith_waits.1.slow.wav": {
       "text": "Bueno, Domingo te busca. Est\u00E1 en la herrer\u00EDa. \u00A1Hasta luego!",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15849,7 +15849,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.smith_waits.1.wav": {
       "text": "Bueno, Domingo te busca. Est\u00E1 en la herrer\u00EDa. \u00A1Hasta luego!",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -15860,7 +15860,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.where_went.1.slow.wav": {
       "text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fuisteis?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -15871,7 +15871,7 @@
     },
     "speech/mayor/ayer-en-el-pueblo.where_went.1.wav": {
       "text": "Ayer Luz y yo fuimos a la tienda. \u00BFY t\u00FA y Mar? \u00BFAd\u00F3nde fuisteis?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
@@ -17532,7 +17532,7 @@
     },
     "speech/mayor/prompt.ayer-en-el-pueblo.mar_went.slow.wav": {
       "text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
@@ -17543,7 +17543,7 @@
     },
     "speech/mayor/prompt.ayer-en-el-pueblo.mar_went.wav": {
       "text": "\u00BFY Mar? \u00BFAd\u00F3nde fue?",
-      "speaker": "villager",
+      "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
