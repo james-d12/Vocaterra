@@ -795,7 +795,7 @@ public static class GameDataValidator
         {
             if (Hold(item.Phrase, item.Prompt, item.Slot, item.Word) is { } problem)
             {
-                problems.Add($"game/checks.json: the item '{item.Id}' {problem}.");
+                problems.Add($"{GameFiles.Checks}: the item '{item.Id}' {problem}.");
             }
         }
     }
