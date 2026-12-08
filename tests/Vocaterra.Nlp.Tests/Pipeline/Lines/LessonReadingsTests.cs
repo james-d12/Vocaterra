@@ -50,6 +50,9 @@ public class LessonReadingsTests
         { "baker-open", "me llamo mateo", "ask_name name=mateo - comm []" },
         { "farmer-open", "me llamo mateo", "ask_name name=mateo - comm []" },
         { "villager-open", "me llamo mateo", "ask_name name=mateo - comm []" },
+
+        // M115: «buenas tardes» opens the line as one greeting, so a name and «por favor» after it do not make the line a request for «tardes» (O7, seed 9b58SDMSLkA1).
+        { "smith-receive", "buenas tardes amor por favor", "greet  - comm []" },
     };
 
     [Theory]

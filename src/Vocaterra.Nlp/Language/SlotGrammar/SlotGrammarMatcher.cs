@@ -301,9 +301,20 @@ public static class SlotGrammarMatcher
                 case DefaultGreetingNode:
                     // M113: a greeting at the start of the line, and the name that may follow it, are bound to no element of the pattern (they count no token as explicit and
                     // no word as literal; the name is the one exception, it counts as an explicit element that names its word), so the clause after them is read as it is without them.
+                    // M115: only the longest greeting that reads at the position opens the line: «buenas» alone, with «tardes» as the name after it, is no reading of «buenas
+                    // tardes» (a noun reading of a greeting's own word made the analyzer, which sees every reading, and the resolver, which sees the resolved ones, disagree).
+                    var longest = 0;
                     foreach (var greeting in _greetings)
                     {
-                        if (position + greeting.Count > _tokens.Count || !MatchesWords(greeting, position))
+                        if (greeting.Count > longest && position + greeting.Count <= _tokens.Count && MatchesWords(greeting, position))
+                        {
+                            longest = greeting.Count;
+                        }
+                    }
+
+                    foreach (var greeting in _greetings)
+                    {
+                        if (greeting.Count != longest || position + greeting.Count > _tokens.Count || !MatchesWords(greeting, position))
                         {
                             continue;
                         }
