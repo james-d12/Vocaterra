@@ -302,9 +302,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
 
         // Dropping or retyping a field the loader does not require may leave a loadable bundle, but only on the documented list of fields.
-        var reason = KnownTolerances.AcceptedContentField(mutation.File, mutation.Path)
-            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedHostVoicedPool(mutation.File, mutation.Path, Harness.Bundle.Agents.Values) : null)
-            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedGrammarlessIntent(mutation.File, mutation.Path, catalog.OriginalJson("intents/intents.json")) : null);
+        var reason = ToleranceFor(mutation, catalog);
         if (reason is null)
         {
             throw Determinism.Fail(Oracle, $"The loader accepted a {mutation.Kind} mutation of {mutation.File} /{string.Join('/', mutation.Path)}, which is not a documented optional field (KnownTolerances).", mutation);
@@ -314,7 +312,17 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         diagnostics.Count($"accepted-as:{reason}");
     }
 
-    private static void DeleteQuietly(string directory)
+    // Why an accepted mutation is tolerated (the documented optional fields, the host-voiced pools, the grammarless intents), or null when it is not.
+    internal static KnownTolerances.ContentFieldReason? ToleranceFor(ContentMutation mutation, ContentMutationGen catalog)
+    {
+        return KnownTolerances.AcceptedContentField(mutation.File, mutation.Path)
+            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedHostVoicedPool(mutation.File, mutation.Path, Harness.Bundle.Agents.Values) : null)
+            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedGrammarlessIntent(mutation.File, mutation.Path, catalog.OriginalJson("intents/intents.json")) : null);
+    }
+
+    internal static ContentLoadOptions SharedLoadOptions => LoadOptions;
+
+    internal static void DeleteQuietly(string directory)
     {
         try
         {

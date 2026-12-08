@@ -225,6 +225,18 @@ public static class KnownTolerances
         ("prompts/prompts.json", "prompts/*/slotGrammarIds/*", ContentFieldReason.Optional),
         ("prompts/prompts.json", "defaults/slotGrammarIds", ContentFieldReason.Optional),
         ("prompts/prompts.json", "prompts/*/text", ContentFieldReason.Optional),
+        // M128 (the sweep ContentSweepTests, and CI on #91, seed cLhDCMR4PtW6): fields that are optional by design and that the random draw reached only by chance.
+        // An agent fallback's `to` is `AgentFallback.To = null`: the fallback then stays in the current state.
+        ("agents/", "states/*/fallback/to", ContentFieldReason.Optional),
+
+        // The prompt defaults of the file (CL08) are the fallback of every prompt that writes no value; the defaults themselves may leave any of them out (the
+        // prompts then take the record's own default, as `prompts/*/mode` and `prompts/*/difficulty` do above).
+        ("prompts/prompts.json", "defaults/mode", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "defaults/difficulty", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "defaults/allowedIntentIds", ContentFieldReason.Optional),
+
+        // The manifest's support language is `string? SupportLanguage = null`: recorded and passed through, never interpreted and not hashed.
+        ("manifest.json", "supportLanguage", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedBy", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedOn", ContentFieldReason.Optional),
 

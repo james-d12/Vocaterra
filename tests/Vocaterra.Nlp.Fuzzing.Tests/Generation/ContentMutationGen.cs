@@ -211,6 +211,9 @@ public sealed class ContentMutationGen
     /// <summary>A generator over mutations of this catalog: the seed picks the kind, the file, the place and the new value.</summary>
     public Gen<ContentMutation> Draws => Gen.ULong.Select(seed => Build(new SeededRng(seed)));
 
+    /// <summary>Every place of the catalog's structural files where a property can be removed (file and path), in file and document order.</summary>
+    public IReadOnlyList<(string File, string[] Path)> RemovalPlaces => _candidates[ContentMutationKind.RemoveProperty];
+
     /// <summary>The directory the catalog was read from.</summary>
     public string Directory { get; }
 
