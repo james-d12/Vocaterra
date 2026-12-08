@@ -60,7 +60,7 @@ Facts every session needs:
 - **The prototype (D-game-8):** the owner's brief `docs/game/design/prototype-brief.md` (source: the `.docx` in `docs/game/design/sources/`) and its plan
   `docs/game/scenario-plan.md`, milestones S0 to S12 (branch `S<nn>-<name>`, prefix `S<nn>:`): a 3D first-person voxel slice on MonoGame,
   merged into `main` until 2026-10-22 (`feature/prototype` is retired); new work goes to a feature branch, never `main`. Content gate from S5, at the
-  A2 ceiling since V08 (D-game-22 (b)): `scripts/content.sh lint content/game-v1 --strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh)"`
+  A2 ceiling since V08 (D-game-22 (b)): `scripts/content.sh lint content/game-v1 --strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh content/game-v1)"`
   clean, each lesson held to its own `level` (`a1` | `a2`) by the host's `--validate-content`, `content/PHRASES.md` the source of truth
   (D-game-10, D-game-12).
 - **Day, night and weather (D-game-31):** `docs/game/weather-plan.md`, milestones E00 to E08 (prefix `E<nn>:`), built on `feature/weather`

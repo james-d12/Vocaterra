@@ -431,3 +431,14 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `6e36e67c…`), `content/notes/README.md` and two schema examples no longer name removed tools or `villager`. Batched gate `--pr` (merges
   `52a7407a`, `90faa081`, `4399bb68`): 17,364 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky. Test time 882 s to
   1,078 s (+22 %: #98's new tests and a machine load of about 15 from other sessions).
+- **CL25, PR #91's third review (2026-12-08).** An outside review found five bugs, all from this branch. (2) `SpeechLines.BaseSpeaker`
+  called `First` on roster NPCs while `IsSharedByNpcs` counted agents, so two agents without an NPC entry naming one pool (normal while
+  authoring) crashed `GameData.Load` uncaught in every program. Now a pool is shared only when two of its users are the guide or roster
+  NPCs, and `BaseSpeaker` falls back to the guide; the validator already reports "the agent '…' has no NPC file" (3 tests,
+  `SpeechNpcLessAgentsTests`). Speech unchanged (0 to render). (3) The gate, `content.sh` and CI called `scripts/lib/host-pools.sh` without
+  the bundle they lint, so it read whatever `VOCATERRA_CONTENT_DIR` named, and a missing file gave an empty list; each caller now passes
+  its bundle, and a folder without `manifest.json` exits 1 (the two game files stay optional; layouts are not followed, noted in the
+  script). Same host-pools list on `content/game-v1`. (1) went to core M129; (4) and (5), `LayoutSource` symlink loops and repeated trailing
+  slashes, are unreachable without a layout file and are recorded in the series plan's status section. Gated with M129 (see
+  `docs/nlp/findings.md`). Spot-check: the demo line, `hola, buenos días` at `mayor.open`, `quiero pan` at `shopkeeper.need`, `gracias` at
+  `farmer.open` as before (`quiero pan` at the yes-no prompt `shopkeeper.offer` is unknown by design).

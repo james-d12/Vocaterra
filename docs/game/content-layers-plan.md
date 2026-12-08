@@ -4,8 +4,8 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23, CL24, CLm1 to CLm6, core
-M120 to M127. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
+**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23 to CL25, CLm1 to CLm6, core
+M120 to M129. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
 `ddefed4f`); PR #91 leaves draft. Parked until a second language is real: CL12 to CL18, CL22. Standalone, not scheduled: CL19, CL20. On
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3).
@@ -162,8 +162,8 @@ content/
 | (M127) | Core: M126's dead code (`PromptShorthand.ListNode`, `SharedAnswerList`), a stale comment, duplicate shared-list and catalog file names reported as problems instead of overwritten or thrown (core plan) | M126 | S | Haiku 5.5 | done 2026-12-08 (merge `90faa081`) |
 | CL23 | The trim (owner, 2026-12-07 evening): CL05's authoring library, CLI and tests, the `migrate` and `author` commands, their fixtures and `scripts/migrations/` removed; `grammar --layout`'s default cache and waivers path and `content.sh`'s missing `--layout` for `grammar` fixed; the rename's garbled comments and two script nits fixed; the briefs this branch committed untracked | CLm4 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `da6f7eca`, gated `--pr`: 17,234 passed, fuzz 150; 15,850 lines removed) |
 | (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | done 2026-12-07 (merge `ddefed4f`, gated `--pr`: 17,198 passed, fuzz 150; timing re-run 24/24) |
-| CL25 | PR #91's third review: the speech lines no longer crash when two agents without an NPC entry name one pool (`SpeechLines.BaseSpeaker`); every `--host-pools` caller passes the bundle it lints and `host-pools.sh` fails on a missing bundle | CL24 | S | Haiku 5.5 | in progress (2026-12-08, `.claude/worktrees/cl25`) |
-| (M129) | Core: the agent shorthand fills in an object action's `variantPoolId` only when the agent leaves `variantPools` out, so a long-form file loads as before (PR #91's third review; core plan) | CL24 | S | Sonnet 5.5, medium | in progress (2026-12-08, `.claude/worktrees/m129`) |
+| CL25 | PR #91's third review: the speech lines no longer crash when two agents without an NPC entry name one pool (`SpeechLines.BaseSpeaker`); every `--host-pools` caller passes the bundle it lints and `host-pools.sh` fails on a missing bundle | CL24 | S | Haiku 5.5 | done 2026-12-08 (merge `efd9b031`, gated `--pr` with M129) |
+| (M129) | Core: the agent shorthand fills in an object action's `variantPoolId` only when the agent leaves `variantPools` out, so a long-form file loads as before (PR #91's third review; core plan) | CL24 | S | Sonnet 5.5, medium | done 2026-12-08 (merge `362e4fee`) |
 
 ### 4.1 Order and what can run alongside the Z series
 

@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 11:50 UTC (#91's third review: M129 and CL25 running; #91 back in draft)
+Updated: 2026-12-08 12:25 UTC (M129 and CL25 gated and merged; waiting for two green CI runs before #91 leaves draft)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -63,13 +63,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   pool; (3) the gate, `content.sh` and CI call `host-pools.sh` without the bundle, and it turns a missing file into an empty list. (4) and
   (5), `LayoutSource` symlink loops and repeated trailing slashes, are unreachable without a layout file: recorded in the series plan's
   status section for when the seam is used. **#91 is back in draft.**
-- **Running now:** **M129** (core, finding 1; Sonnet 5.5 medium) in `/home/james/Dev/Vocaterra/.claude/worktrees/m129`, branch
-  `M129-shorthand-variant-default`, brief `.claude/briefs/m129-shorthand-variant-default.md`; **CL25** (findings 2 and 3; Haiku 5.5) in
-  `/home/james/Dev/Vocaterra/.claude/worktrees/cl25`, branch `CL25-review-fixes`, brief `.claude/briefs/cl25-review-fixes.md`. Both cut from
-  `bb76d661`. If a report is lost: read the branch's commits and the uncommitted `.claude/briefs/<id>-report.md` in its worktree, then
-  gate both in one call (`GATE_TARGET=feature/content-layers scripts/merge-gate.sh --pr "M129:M129-shorthand-variant-default"
-  "CL25:CL25-review-fixes"`; CL25 edits `merge-gate.sh`: if the gate refuses or runs the old copy, merge CL25 first, the "already merged"
-  case).
+- **M129 and CL25 are done:** gated `--pr` together (merges `362e4fee`, `efd9b031`): 17,372 passed, fuzz 151; one timing test failed under
+  load and passed alone (24/24); content hash unchanged `6e36e67c…`; recorded; worktrees and branches removed. **Nothing running.**
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -111,8 +106,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. Verify, gate (`--pr`, batched), spot-check (a long-form agent's draws unchanged; the demo line) and record M129 and CL25; push; wait for
-   **two** green CI runs, then mark #91 ready. Merge `main` in again (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
+1. Wait for **two** green CI runs on #91 (this push's run, then a re-run), then mark #91 ready (`gh pr ready 91`). Merge `main` in again
+   (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt

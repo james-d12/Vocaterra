@@ -222,3 +222,12 @@ this file. What is still open is collected in [open-items](../open-items.md).
   the manifest's `supportLanguage`); no loader finding. A 20,000-iteration content fuzz run was clean (35 min). The first gate failed only
   on `WallClockRulesTests` (the sweep printed its time with a `Stopwatch`); fixed. Gated `--pr` (merge `2c8ff3e9`): 17,364 passed, 9
   skipped; timing 24; fuzz 151.
+- **M129, the shorthand's variant default kept out of the long form (2026-12-08, PR #91's third review, the game's D-game-41).** An outside
+  review found that `AgentShorthand.NormalizeActions` filled in `variantPoolId = dialogueIntent` for any object action that left it out,
+  even in an agent listing its own `variantPools`: a long-form file could then be refused (pool not in the list) or draw a variant it never
+  drew (pool in the list), shifting every later seeded draw. No committed agent had the pattern, so no test caught it; lesson content
+  written on `main` would have. The default now applies only when the agent leaves `variantPools` out (missing or null); included modules
+  follow the agent's case. `CatalogLoaderTests.AnAgentWhoseActionsLeaveOutVariantPoolIdLoadsToTheSameAgentWhenThePoolsExist` had pinned the
+  old behaviour (it stripped `variantPoolId` under an explicit list) and now strips `variantPools` too. Five new tests. Gated `--pr` with the
+  game's CL25 (merges `362e4fee`, `efd9b031`): 17,372 passed, 9 skipped; fuzz 151; one timing test
+  (`StreamedWorldTimeTests`, CPU per chunk) failed under other sessions' load (suite time +35 %) and passed in a re-run alone, 24/24.
