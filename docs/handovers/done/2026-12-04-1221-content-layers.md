@@ -5,7 +5,7 @@ Updated: 2026-12-08 14:50 UTC (closed: PR #91 merged into `main` at `f29f036f`)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
-Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content-layers.md) (CL01 to CL06, CL10 and CL11, all done)
+Previous handover: [2026-12-02-1357-content-layers](2026-12-02-1357-content-layers.md) (CL01 to CL06, CL10 and CL11, all done)
 
 **Closed 2026-12-08:** the owner merged PR #91 (`f29f036f`). The parked rows (CL12 to CL18, CL22), the standalone CL19 and CL20, and the
 two `LayoutSource` bugs to fix before the layout seam is used are in the series plan; the unplanned findings (two-intent lines, `docs/nlp/`
