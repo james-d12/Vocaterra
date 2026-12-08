@@ -191,15 +191,15 @@ public class OffPromptLineTests
     // it a near miss with vocab.wrong over «nosotros» (expected «nos»). A subject pronoun and a clitic play different parts in a clause (the subject of the verb, its
     // object or reflexive), so one is no slip of the other; a correct line gets no wrong word at a prompt that does not take it, with or without the comma.
     [Theory]
-    [InlineData("nosotros vemos", "smith-open")]
-    [InlineData("nosotros, vemos", "smith-open")]
-    [InlineData("nosotros, vemos", "farmer-open")]
-    [InlineData("nosotros, vemos", "baker-proc")]
-    [InlineData("nosotros, vemos", "lesson-bye")]
-    [InlineData("nosotros, comemos", "baker-proc")]
-    [InlineData("yo, veo", "baker-proc")]
-    [InlineData("ellos, ven", "baker-proc")]
-    [InlineData("nosotros, vemos el pan", "baker-proc")]
+    [InlineData("nosotros vemos", "smith.open")]
+    [InlineData("nosotros, vemos", "smith.open")]
+    [InlineData("nosotros, vemos", "farmer.open")]
+    [InlineData("nosotros, vemos", "baker.proc")]
+    [InlineData("nosotros, vemos", "first-words.bye")]
+    [InlineData("nosotros, comemos", "baker.proc")]
+    [InlineData("yo, veo", "baker.proc")]
+    [InlineData("ellos, ven", "baker.proc")]
+    [InlineData("nosotros, vemos el pan", "baker.proc")]
     public void ASubjectPronounIsNoNearMissOfAClitic(string transcript, string promptId)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -209,7 +209,7 @@ public class OffPromptLineTests
 
     // The slip pairs the tag is for stay: a clitic for a clitic, a subject pronoun for a subject pronoun.
     [Theory]
-    [InlineData("me vemos", "lesson-bye", "me", "nos")]
+    [InlineData("me vemos", "first-words.bye", "me", "nos")]
     public void ASlipOfOneClitForAnotherStillNamesItsWord(string transcript, string promptId, string actual, string expected)
     {
         var error = Assert.Single(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);

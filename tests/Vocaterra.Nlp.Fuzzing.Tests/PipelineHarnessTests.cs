@@ -52,7 +52,7 @@ public sealed class PipelineHarnessTests
     [Fact]
     public void ACommaBetweenNoAndTheVerbIsNoNegationWithTheBreaksTheAnalysisOptionsCapture()
     {
-        var prompt = Harness.Prompt("lesson-mar-fished");
+        var prompt = Harness.Prompt("ayer-en-el-pueblo.mar_fished");
         var verdict = Harness.NewPipeline("Y?O NO, ¿SÉ", prompt.Mode, phonemes: false).Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("nobody", "idle")).Verdict;
         var withBreaks = SpanishTextNormalizer.Normalize("no, sé", NormalizationOptions.Analysis);
         var without = PipelineHarness.Normalize("no, sé");
