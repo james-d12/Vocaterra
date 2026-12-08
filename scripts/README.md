@@ -65,7 +65,7 @@ and the one lock `limited.sh` holds would make the loop wait for ever on its own
 `limited.sh` sets `VOCATERRA_LIMITED=1` for its command, and the loop also sees the lock inherited as an open file.
 
 In order, it runs: 1 `content.sh refresh`; 2 with `--grammar`, the LanguageTool steps (start the server, check the strings the cache lacks with
-`--prune`, check that a cache rebuilt from nothing equals it as CI's `languagetool` job does, print every new finding, stop the server, even on a
+`--prune`, check that a cache rebuilt from nothing equals it as CI's `grammar-check` job does, print every new finding, stop the server, even on a
 failure); 3 the renderer's `--check` and, with `--speech`, the render of the new or changed lines and a second refresh; 4 nothing to write
 (B29c: no test pins the bundle hash); 5 the build with `-warnaserror -m:4`; 6 the end-to-end goldens and the
 identity baseline, checked, or with `--record` (off by default) recorded, with the `git diff --stat` and the changed entries per file printed;

@@ -341,7 +341,7 @@ step_grammar() {
     end_step passed "$cache; $fresh new findings; $verdict (pass --verify-rebuild for full cache parity)" $log $prune
     return
   fi
-  # CI's languagetool job: the cache rebuilt from nothing must equal the one that is committed (here, the one just pruned).
+  # CI's grammar-check job: the cache rebuilt from nothing must equal the one that is committed (here, the one just pruned).
   progress "grammar: the cache rebuilt from nothing"
   cp "$CACHE" "$LOGDIR/cache.pruned.json"
   rm -f "$CACHE"
@@ -363,7 +363,7 @@ step_grammar() {
       "read the new findings above: fix the content or add a waiver with its reason to $WAIVERS, then run it again with --grammar" $log $prune $rebuild
   fi
   if [ "$equal" -eq 0 ]; then
-    fail "the cache rebuilt from nothing differs from the pruned one (CI's languagetool job would fail); the rebuilt one is kept" \
+    fail "the cache rebuilt from nothing differs from the pruned one (CI's grammar-check job would fail); the rebuilt one is kept" \
       "read $LOGDIR/02-grammar-rebuild.diff (a result that is not the same twice is a LanguageTool or cache fault), then run it again with --grammar" \
       $log $prune $rebuild
   fi
