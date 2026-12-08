@@ -64,9 +64,9 @@ the learner model and the repeat counts.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and by hand: the job `build-and-test` builds with `-warnaserror`, runs the whole
-suite without the speech models (`VOCATERRA_MODELS_DIR` unset, so the model-gated tests skip) and replays the grammar check from the committed cache; the
-job `languagetool` checks the strings against a live LanguageTool server. Neither runs the content gate's lint at A2 or its CEFR check (the merge gate does).
+`.github/workflows/ci.yml` runs on pushes to `main`, on pull requests and by hand: the job `build-and-content` builds with `-warnaserror`, checks the format,
+the content and the licences and replays the grammar check from the committed cache; four test jobs run the whole suite without the speech models
+(`VOCATERRA_MODELS_DIR` unset, so the model-gated tests skip); the job `grammar-check` checks the strings against a live LanguageTool server. Neither runs the content gate's lint at A2 or its CEFR check (the merge gate does).
 
 **CI's case, measured at V24** (2026-11-02, `VOCATERRA_MODELS_DIR` set to an empty folder, `scripts/test.sh full`): 8091 passed, 45 skipped, 0 failed (137 s).
 With the models, the same tree: 8133 passed, 3 skipped (150 s; before this milestone 8133 and 3). The six tests that time themselves, measured alone on this

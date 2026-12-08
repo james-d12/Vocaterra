@@ -55,7 +55,7 @@ LanguageTool version, the settings and the text) and `game-v1-waivers.json` (eac
 waiver with no reason is refused). Findings are warnings (agreement, spelling, grammar), info (style, and the learner-error oracle's facts) or
 errors (a string with no cached result). The English support text is not checked (the owner's decision).
 
-**Refreshing the cache after a content change.** `scripts/content-loop.sh --grammar` (V18) runs steps 1 to 5 and the check CI's `languagetool`
+**Refreshing the cache after a content change.** `scripts/content-loop.sh --grammar` (V18) runs steps 1 to 5 and the check CI's `grammar-check`
 job makes (below) in one command, prints every new finding and stops the server even on a failure; it is the edit loop of
 [content/README.md](../../content/README.md) ("The edit loop"), and the way to refresh the cache. Step 4 is still yours: read each finding it
 prints. By hand, from the repository root:
@@ -69,10 +69,10 @@ prints. By hand, from the repository root:
 5. Stop the server (`scripts/languagetool.sh stop`), run the offline command above (it must exit 0), and commit the strings, the cache and the
    waivers with the content change. The gate runs the offline command only and never needs the server.
 
-CI runs the check twice, as two parallel jobs of `ci.yml` on every push to `main` and every pull request. The `build-and-test` job runs the
-offline command. The `languagetool` job starts the pinned LanguageTool on the runner, writes the strings again, checks every string with an
+CI runs the check twice, as two parallel jobs of `ci.yml` on every push to `main` and every pull request. The `build-and-content` job runs the
+offline command. The `grammar-check` job (Grammar Check (LanguageTool)) starts the pinned LanguageTool on the runner, writes the strings again, checks every string with an
 empty cache, and fails when the result differs from the committed `content/grammar/` files or has an unwaived warning. On a failure, its
-`grammar-refresh` artifact holds the refreshed strings and cache; review the diff and commit them, which stands in for steps 1 to 3 when no
+`grammar-refresh` artifact holds the refreshed strings and cache, and its job summary lists the files that changed; review the diff and commit them, which stands in for steps 1 to 3 when no
 local server is at hand.
 
 Since S4 the catalogue holds only the nouns of the 3D world (the ores, tools and furniture of the 2D slice are gone), and the recipes are the
