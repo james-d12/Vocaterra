@@ -45,11 +45,30 @@ public sealed record SlotGrammarMatch(SlotGrammar Grammar, IReadOnlyList<SlotVal
     public int NamedTokenCount => Bindings.Count(static b => b.Nodes.Any(static n => n is LiteralNode or VocativeNode or TypedNode { Lemma: not null }));
 
     /// <summary>
-    /// True when <paramref name="candidate"/> beats <paramref name="best"/> among grammars: more tokens consumed by explicit elements, or on a tie more tokens
+    /// M116: the tokens the match reads as the line's clause: for a line that opens with a greeting, the tokens after the greeting that explicit elements consumed, not the
+    /// greeting's own words (a grammar that spells the greeting counts them as explicit, a leading greeting taken as a default does not) and not a vocative (the one
+    /// token right after the greeting, last among the explicit ones, that a typed element without a slot or a name took: <c>hola [NOUN]?</c> over <c>hola, amigo</c>);
+    /// for any other line the tokens of the explicit elements. The intent rung compares it before the explicit count, so a greeting grammar does not keep a line whose
+    /// words another intent reads (<c>buenos días, gracias</c> is a thanks).
+    /// </summary>
+    public int ClauseTokenCount => _clauseTokens ?? ExplicitTokenCount;
+
+    private int? _clauseTokens;
+
+    internal SlotGrammarMatch WithClause(int clauseTokens) => this with { _clauseTokens = clauseTokens };
+
+    /// <summary>
+    /// True when <paramref name="candidate"/> beats <paramref name="best"/> among grammars: more tokens read as the line's clause (<see cref="ClauseTokenCount"/>;
+    /// for a line without a leading greeting the tokens of the explicit elements), then more tokens consumed by explicit elements, or on a tie more tokens
     /// bound to literal words (a phrase such as <c>gracias</c> is more specific than a bare noun, which the spell grammar would also take), and otherwise not.
     /// </summary>
     internal static bool Beats(SlotGrammarMatch candidate, SlotGrammarMatch best)
     {
+        if (candidate.ClauseTokenCount != best.ClauseTokenCount)
+        {
+            return candidate.ClauseTokenCount > best.ClauseTokenCount;
+        }
+
         return candidate.ExplicitTokenCount > best.ExplicitTokenCount
             || (candidate.ExplicitTokenCount == best.ExplicitTokenCount && candidate.LiteralTokenCount > best.LiteralTokenCount);
     }
@@ -107,6 +126,19 @@ public static class SlotGrammarMatcher
     /// <summary>The search for the best parse alone, without the check of <see cref="TokenFacts.CanMatch"/> first (a test compares the two).</summary>
     internal static SlotGrammarMatch? SearchOnly(TokenFacts facts, SlotGrammar grammar) => SearchWithSteps(facts, grammar, out _, out _);
 
+    // M116: the explicit tokens after the greeting (the first greetingTokens tokens), before the polite phrase (clauseEnd), that are not its vocative; see SlotGrammarMatch.ClauseTokenCount.
+    private static int ClauseTokens(IReadOnlyList<TokenBinding> bindings, int greetingTokens, int clauseEnd)
+    {
+        var explicitAfter = bindings.Where(b => b.TokenIndex >= greetingTokens && b.TokenIndex < clauseEnd && b.Nodes.Any(static n => n is LiteralNode or TypedNode or WordNode or VocativeNode)).ToList();
+        if (explicitAfter.Count > 0 && explicitAfter.Max(static b => b.TokenIndex) == greetingTokens
+            && explicitAfter.Single().Nodes.All(static n => n is VocativeNode or WordNode or TypedNode { Slot: null }))
+        {
+            return explicitAfter.Count - 1;
+        }
+
+        return explicitAfter.Count;
+    }
+
     /// <summary>The search for the best parse together with deterministic backtracking step count and truncation flag (T9).</summary>
     internal static SlotGrammarMatch? SearchWithSteps(TokenFacts facts, SlotGrammar grammar, out int steps, out bool truncated)
     {
@@ -135,7 +167,26 @@ public static class SlotGrammarMatcher
         search.Step(frame, 0, null, 0);
         steps = search.Steps;
         truncated = search.Truncated;
-        return search.Best is { } best ? new SlotGrammarMatch(grammar, best.Slots, best.Score) { Bindings = search.Bindings } : null;
+        if (search.Best is not { } best)
+        {
+            return null;
+        }
+
+        var match = new SlotGrammarMatch(grammar, best.Slots, best.Score) { Bindings = search.Bindings };
+        if (facts.GreetingTokens == 0)
+        {
+            return match;
+        }
+
+        // The trailing polite phrase is no part of the clause, whether the grammar spells it or the default takes it.
+        var polite = defaults.TrailingPoliteWords;
+        var clauseEnd = tokens.Count;
+        if (polite.Count > 0 && polite.Count <= tokens.Count - facts.GreetingTokens && Enumerable.Range(0, polite.Count).All(k => typed.MatchesLiteral(tokens[tokens.Count - polite.Count + k], polite[k])))
+        {
+            clauseEnd -= polite.Count;
+        }
+
+        return match.WithClause(ClauseTokens(match.Bindings, facts.GreetingTokens, clauseEnd));
     }
 
     private sealed record Frame(GrammarNode Node, Frame? Next)
@@ -492,10 +543,20 @@ internal sealed class TokenFacts
 
         // M113: a line that opens with a greeting may take more tokens than the pattern's own elements, the implicit pronoun and the polite phrase hold.
         _opensWithGreeting = _snapshot.Length > 0 && language.GrammarDefaults.LeadingGreetings.Any(greeting => typed.MatchesLiteral(_snapshot[0], greeting[0]));
+        foreach (var greeting in language.GrammarDefaults.LeadingGreetings)
+        {
+            if (greeting.Count > GreetingTokens && greeting.Count <= _snapshot.Length && Enumerable.Range(0, greeting.Count).All(k => typed.MatchesLiteral(_snapshot[k], greeting[k])))
+            {
+                GreetingTokens = greeting.Count;
+            }
+        }
     }
 
     /// <summary>The tokens.</summary>
     public IReadOnlyList<AnalyzedToken> Tokens { get; }
+
+    /// <summary>M116: how many tokens the longest leading greeting of the language takes at the start of the line; 0 when the line opens with none.</summary>
+    internal int GreetingTokens { get; }
 
     /// <summary>1 when the line opens with a greeting, whose name (the vocative, M113) is one more explicit, literal and named token than a grammar's own bounds count; else 0.</summary>
     public int VocativeBound => _opensWithGreeting ? 1 : 0;

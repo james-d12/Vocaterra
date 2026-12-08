@@ -309,9 +309,9 @@ public sealed class IntentResolver
     }
 
     // What the rung's order and M74's rule compare of a match: the tokens consumed by explicit elements, those bound to literal words, and those whose word is named.
-    private readonly record struct MatchScore(int Explicit, int Literal, int Named)
+    private readonly record struct MatchScore(int Explicit, int Literal, int Named, int Clause)
     {
-        public static MatchScore Of(SlotGrammarMatch match) => new(match.ExplicitTokenCount, match.LiteralTokenCount, match.NamedTokenCount);
+        public static MatchScore Of(SlotGrammarMatch match) => new(match.ExplicitTokenCount, match.LiteralTokenCount, match.NamedTokenCount, match.ClauseTokenCount);
 
         // False when no match of the grammar over that many tokens can beat a match of this score: it cannot consume more tokens with explicit elements, nor as
         // many with more of them bound to literal words. The grammar's bound on literal words does not count the trailing polite phrase (M83: the matcher binds its
@@ -319,7 +319,10 @@ public sealed class IntentResolver
         public bool CanBeBeatenBy(SlotGrammar grammar, int tokens, int politeWords, int vocativeWords)
         {
             var explicitTokens = Math.Min(grammar.MaxTokens + vocativeWords, tokens);
-            return explicitTokens > Explicit || (explicitTokens == Explicit && Math.Min(grammar.MaxLiteralTokens + politeWords + vocativeWords, tokens) > Literal);
+
+            // M116: a match with more clause tokens beats one with more explicit tokens (a greeting grammar's own words and its name do not count as the clause); no match
+            // reads more clause tokens than the grammar's explicit tokens.
+            return explicitTokens > Clause || (explicitTokens == Explicit && Math.Min(grammar.MaxLiteralTokens + politeWords + vocativeWords, tokens) > Literal);
         }
     }
 
