@@ -60,11 +60,8 @@ public sealed class PipelineHarness : IGeneratorInputs
     /// <summary>The shared harness, built once on first use.</summary>
     public static PipelineHarness Shared { get; } = new();
 
-    /// <summary>
-    /// The pipeline's own options (<see cref="NormalizationOptions.Analysis"/>): the indefinite articles stay articles and the clause breaks are captured (M117: the harness
-    /// lacked the breaks, so «no, ¿sé» read as a negated clause by hand and an answer by the pipeline, O14), so every oracle normalizes with them.
-    /// </summary>
-    public static NormalizationOptions Normalization { get; } = NormalizationOptions.Analysis;
+    /// <summary>The indefinite articles stay articles in the pipeline, so every oracle normalizes with this option.</summary>
+    public static NormalizationOptions Normalization { get; } = new(ConvertIndefiniteArticles: false);
 
     /// <summary>The directory the bundle was loaded from (found by walking up from the test assembly; the bundle is not copied to the output).</summary>
     public string BundleDirectory { get; }

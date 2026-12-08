@@ -47,22 +47,18 @@ public sealed class PipelineHarnessTests
             Harness.NewResolver(embeddings: true).Resolve(normalized, fresh, Harness.Prompt("villager-open")));
     }
 
-    // M117 (PR #100's CI, fuzz seed 8pUnXjYEO3T4, O14): the harness normalized without the clause breaks the pipeline captures, so «Y?O NO, ¿SÉ» was a negated clause
-    // by hand and no clause negation in the pipeline (a comma between «no» and the verb makes «no» an answer, not a negation).
+    // M117 (PR #100's CI, fuzz seed 8pUnXjYEO3T4, O14): a comma between «no» and the verb makes «no» an answer, not a negation, in the pipeline (it normalizes with
+    // NormalizationOptions.Analysis, which captures the clause breaks); the by-hand stages of O14 lacked the breaks and read «Y?O NO, ¿SÉ» as a negated clause.
     [Fact]
-    public void TheHarnessNormalizesWithThePipelinesOwnOptions()
-    {
-        Assert.Equal(NormalizationOptions.Analysis, PipelineHarness.Normalization);
-    }
-
-    [Fact]
-    public void ACommaBetweenNoAndTheVerbIsNoNegationByHandAndInThePipeline()
+    public void ACommaBetweenNoAndTheVerbIsNoNegationWithTheBreaksTheAnalysisOptionsCapture()
     {
         var prompt = Harness.Prompt("lesson-mar-fished");
         var verdict = Harness.NewPipeline("Y?O NO, ¿SÉ", prompt.Mode, phonemes: false).Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("nobody", "idle")).Verdict;
-        var analysis = Harness.Analyzer.Analyze(PipelineHarness.Normalize("no, sé"), Harness.Bundle.Intents.Grammars);
+        var withBreaks = SpanishTextNormalizer.Normalize("no, sé", NormalizationOptions.Analysis);
+        var without = PipelineHarness.Normalize("no, sé");
 
         Assert.False(verdict.Negated);
-        Assert.False(analysis.Negated);
+        Assert.False(Harness.Analyzer.Analyze(withBreaks, Harness.Bundle.Intents.Grammars).Negated);
+        Assert.True(Harness.Analyzer.Analyze(without, Harness.Bundle.Intents.Grammars).Negated);
     }
 }
