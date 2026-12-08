@@ -2,6 +2,7 @@ using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Taxonomy;
 using Vocaterra.Nlp.Fuzzing.Tests.Oracles;
+using Vocaterra.Nlp.Language.Normalization;
 
 namespace Vocaterra.Nlp.Fuzzing.Tests;
 
@@ -44,5 +45,20 @@ public sealed class PipelineHarnessTests
         Assert.Equal(
             Harness.NewResolver(embeddings: true).Resolve(normalized, shared, Harness.Prompt("villager-open")),
             Harness.NewResolver(embeddings: true).Resolve(normalized, fresh, Harness.Prompt("villager-open")));
+    }
+
+    // M117 (PR #100's CI, fuzz seed 8pUnXjYEO3T4, O14): a comma between «no» and the verb makes «no» an answer, not a negation, in the pipeline (it normalizes with
+    // NormalizationOptions.Analysis, which captures the clause breaks); the by-hand stages of O14 lacked the breaks and read «Y?O NO, ¿SÉ» as a negated clause.
+    [Fact]
+    public void ACommaBetweenNoAndTheVerbIsNoNegationWithTheBreaksTheAnalysisOptionsCapture()
+    {
+        var prompt = Harness.Prompt("lesson-mar-fished");
+        var verdict = Harness.NewPipeline("Y?O NO, ¿SÉ", prompt.Mode, phonemes: false).Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("nobody", "idle")).Verdict;
+        var withBreaks = SpanishTextNormalizer.Normalize("no, sé", NormalizationOptions.Analysis);
+        var without = PipelineHarness.Normalize("no, sé");
+
+        Assert.False(verdict.Negated);
+        Assert.False(Harness.Analyzer.Analyze(withBreaks, Harness.Bundle.Intents.Grammars).Negated);
+        Assert.True(Harness.Analyzer.Analyze(without, Harness.Bundle.Intents.Grammars).Negated);
     }
 }

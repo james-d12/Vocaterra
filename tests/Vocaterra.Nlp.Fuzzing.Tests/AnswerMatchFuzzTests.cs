@@ -271,6 +271,10 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
         return null;
     }
 
+    private static readonly HashSet<string> SubjectPronounWords = new(["yo", "tú", "él", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras", "ellos", "ellas", "ustedes"], StringComparer.Ordinal);
+
+    private static readonly HashSet<string> CliticWords = new(["me", "te", "se", "lo", "la", "los", "las", "le", "nos", "os", "les"], StringComparer.Ordinal);
+
     private static SlipPair? SlipPairModel(string word, string answerWord, Difficulty difficulty)
     {
         var a = Accents.Strip(word);
@@ -285,6 +289,12 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
         if (QuestionWords.Contains(Accents.Strip(word)) && QuestionWords.Contains(Accents.Strip(answerWord)))
         {
             return SlipPair.QuestionWord;
+        }
+
+        // M117: a subject pronoun and a clitic play different parts in a clause, so one is no slip of the other.
+        if (SubjectPronounWords.Contains(word) != SubjectPronounWords.Contains(answerWord) && (CliticWords.Contains(word) || CliticWords.Contains(answerWord)))
+        {
+            return null;
         }
 
         foreach (var (pos, pair) in new[] { ("art", SlipPair.Article), ("prep", SlipPair.Preposition), ("pron", SlipPair.Pronoun) })
