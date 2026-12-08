@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 06:00 UTC (#91 ready for review: CI run 47957587320 green twice on 56b83a5b; waiting for the owner's merge)
+Updated: 2026-12-08 11:50 UTC (#91's third review: M129 and CL25 running; #91 back in draft)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -57,6 +57,19 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 - **CI on #91 failed (run 47942413302, the handover-only push `f4301dc1`):** the content fuzz drew a removal of
   `agents/baker.json /states/0/fallback/to`, optional in the core, not in `KnownTolerances`; random per run, so earlier runs passed by luck.
   **#91 is back in draft.** **M128 is done** (merge `2c8ff3e9`, 17,364 passed, fuzz 151; 5 rows; a 20,000-run clean). Nothing running.
+- **#91's third review (2026-12-08, an outside AI review pasted by the owner):** five findings, the three that can happen now verified by
+  reading the code: (1) `AgentShorthand.NormalizeActions` fills in `variantPoolId` even under an explicit `variantPools`, so a long-form
+  agent can be refused or its draws shift; (2) `SpeechLines.BaseSpeaker`'s `First` throws when two agents without an NPC entry share a
+  pool; (3) the gate, `content.sh` and CI call `host-pools.sh` without the bundle, and it turns a missing file into an empty list. (4) and
+  (5), `LayoutSource` symlink loops and repeated trailing slashes, are unreachable without a layout file: recorded in the series plan's
+  status section for when the seam is used. **#91 is back in draft.**
+- **Running now:** **M129** (core, finding 1; Sonnet 5.5 medium) in `/home/james/Dev/Vocaterra/.claude/worktrees/m129`, branch
+  `M129-shorthand-variant-default`, brief `.claude/briefs/m129-shorthand-variant-default.md`; **CL25** (findings 2 and 3; Haiku 5.5) in
+  `/home/james/Dev/Vocaterra/.claude/worktrees/cl25`, branch `CL25-review-fixes`, brief `.claude/briefs/cl25-review-fixes.md`. Both cut from
+  `bb76d661`. If a report is lost: read the branch's commits and the uncommitted `.claude/briefs/<id>-report.md` in its worktree, then
+  gate both in one call (`GATE_TARGET=feature/content-layers scripts/merge-gate.sh --pr "M129:M129-shorthand-variant-default"
+  "CL25:CL25-review-fixes"`; CL25 edits `merge-gate.sh`: if the gate refuses or runs the old copy, merge CL25 first, the "already merged"
+  case).
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -98,8 +111,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. #91 is ready for review (CI run 47957587320 green on both attempts, `56b83a5b`). Wait for the owner's merge; merge `main` in again
-   (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
+1. Verify, gate (`--pr`, batched), spot-check (a long-form agent's draws unchanged; the demo line) and record M129 and CL25; push; wait for
+   **two** green CI runs, then mark #91 ready. Merge `main` in again (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt

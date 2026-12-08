@@ -10,6 +10,13 @@ M120 to M127. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Conve
 2026-12-07 the owner took in four points of an outside review (checked in
 [2026-12-07-review-of-content-layers-review](../research/2026-12-07-review-of-content-layers-review.md); rules 2, 3, 4 and 6, section 2, rows CL12 to CL17, CL20, CL22, 4.3).
 
+**Before the layout seam is used (PR #91's third review, 2026-12-08):** two bugs in `src/Vocaterra.Nlp/Content/LayoutSource.cs`, unreachable
+while no `content/layout.json` exists, are fixed before CL12 or any parked row resumes: `WalkInto` follows folder symlinks without recording
+visited folders, so a link to a parent recurses to an uncatchable stack overflow and one real file can be listed under two paths, slipping
+past the "one physical file mapped twice" check (which compares path strings); and a physical folder written with repeated trailing
+slashes (`game/npcs//`) is walked trimmed but cut at its untrimmed length in `MatchFolder`, so `baker/behaviour.json` becomes
+`agents/aker/behaviour.json` without an error. Also: `scripts/lib/host-pools.sh` reads the bundle's folders directly, not through a layout.
+
 ## 1. The goal
 
 **What the owner asked for:**
@@ -155,6 +162,8 @@ content/
 | (M127) | Core: M126's dead code (`PromptShorthand.ListNode`, `SharedAnswerList`), a stale comment, duplicate shared-list and catalog file names reported as problems instead of overwritten or thrown (core plan) | M126 | S | Haiku 5.5 | done 2026-12-08 (merge `90faa081`) |
 | CL23 | The trim (owner, 2026-12-07 evening): CL05's authoring library, CLI and tests, the `migrate` and `author` commands, their fixtures and `scripts/migrations/` removed; `grammar --layout`'s default cache and waivers path and `content.sh`'s missing `--layout` for `grammar` fixed; the rename's garbled comments and two script nits fixed; the briefs this branch committed untracked | CLm4 | M | Sonnet 5.5, medium | done 2026-12-07 (merge `da6f7eca`, gated `--pr`: 17,234 passed, fuzz 150; 15,850 lines removed) |
 | (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | done 2026-12-07 (merge `ddefed4f`, gated `--pr`: 17,198 passed, fuzz 150; timing re-run 24/24) |
+| CL25 | PR #91's third review: the speech lines no longer crash when two agents without an NPC entry name one pool (`SpeechLines.BaseSpeaker`); every `--host-pools` caller passes the bundle it lints and `host-pools.sh` fails on a missing bundle | CL24 | S | Haiku 5.5 | in progress (2026-12-08, `.claude/worktrees/cl25`) |
+| (M129) | Core: the agent shorthand fills in an object action's `variantPoolId` only when the agent leaves `variantPools` out, so a long-form file loads as before (PR #91's third review; core plan) | CL24 | S | Sonnet 5.5, medium | in progress (2026-12-08, `.claude/worktrees/m129`) |
 
 ### 4.1 Order and what can run alongside the Z series
 
