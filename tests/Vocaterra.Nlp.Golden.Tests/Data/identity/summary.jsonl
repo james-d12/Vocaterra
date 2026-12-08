@@ -6413,3 +6413,45 @@
 {"id":"hand-m114-0064","source":"hand-m114","text":"voy a buscar el madera","analysisTags":["gender.agree"],"verdictTags":["gender.agree"],"communicated":true,"recast":"voy a buscar la madera"}
 {"id":"hand-m114-0065","source":"hand-m114","text":"ayuda","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"ayuda"}
 {"id":"hand-m114-0066","source":"hand-m114","text":"no sé","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"no sé"}
+{"id":"hand-m116-0001","source":"hand-m116","text":"buenos días, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días gracias"}
+{"id":"hand-m116-0002","source":"hand-m116","text":"buenas tardes, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes gracias"}
+{"id":"hand-m116-0003","source":"hand-m116","text":"buenos días, pan por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días pan por favor"}
+{"id":"hand-m116-0004","source":"hand-m116","text":"buenas tardes, agua por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes agua por favor"}
+{"id":"hand-m116-0005","source":"hand-m116","text":"hola, agua por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola agua por favor"}
+{"id":"hand-m116-0006","source":"hand-m116","text":"buenas tardes, dos panes por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes dos panes por favor"}
+{"id":"hand-m116-0007","source":"hand-m116","text":"hola, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola gracias"}
+{"id":"hand-m116-0008","source":"hand-m116","text":"buenas tardes, Luz","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes luz"}
+{"id":"hand-m116-0009","source":"hand-m116","text":"buenos días, León","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días león"}
+{"id":"hand-m116-0010","source":"hand-m116","text":"hola, Luna","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola luna"}
+{"id":"hand-m116-0011","source":"hand-m116","text":"hola amigo","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola amigo"}
+{"id":"hand-m116-0012","source":"hand-m116","text":"buenas tardes, señor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes señor"}
+{"id":"hand-m116-0013","source":"hand-m116","text":"buenas tardes amor por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes amor por favor"}
+{"id":"hand-m116-0014","source":"hand-m116","text":"buenas tardes amor por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes amor por favor"}
+{"id":"hand-m116-0015","source":"hand-m116","text":"Hola, quiero vender madera","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola quiero vender madera"}
+{"id":"hand-m116-0016","source":"hand-m116","text":"buenos días","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días"}
+{"id":"hand-m116-0017","source":"hand-m116","text":"buenas","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas"}
+{"id":"hand-m116-0018","source":"hand-m116","text":"buen día","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día"}
+{"id":"hand-m116-0019","source":"hand-m116","text":"buenos día","analysisTags":["noun.number"],"verdictTags":["noun.number"],"communicated":true,"recast":"buenos días"}
+{"id":"hand-m116-0020","source":"hand-m116","text":"buen día, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día gracias"}
+{"id":"hand-m116-0021","source":"hand-m116","text":"buen día, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día gracias"}
+{"id":"hand-m116-0022","source":"hand-m116","text":"buen día, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día gracias"}
+{"id":"hand-m116-0023","source":"hand-m116","text":"buen día, pan por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día pan por favor"}
+{"id":"hand-m116-0024","source":"hand-m116","text":"buen día, dos panes por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día dos panes por favor"}
+{"id":"hand-m116-0025","source":"hand-m116","text":"buen día, agua por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día agua por favor"}
+{"id":"hand-m116-0026","source":"hand-m116","text":"buen día, Luna","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día luna"}
+{"id":"hand-m116-0027","source":"hand-m116","text":"buen día, Luz","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día luz"}
+{"id":"hand-m116-0028","source":"hand-m116","text":"buen día, león","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día león"}
+{"id":"hand-m116-0029","source":"hand-m116","text":"hola, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola gracias"}
+{"id":"hand-m116-0030","source":"hand-m116","text":"hola, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola gracias"}
+{"id":"hand-m116-0031","source":"hand-m116","text":"hola, pan por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola pan por favor"}
+{"id":"hand-m116-0032","source":"hand-m116","text":"hola, pan por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola pan por favor"}
+{"id":"hand-m116-0033","source":"hand-m116","text":"hola, pan","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola pan"}
+{"id":"hand-m116-0034","source":"hand-m116","text":"hola, señor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola señor"}
+{"id":"hand-m116-0035","source":"hand-m116","text":"hola, pan","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola pan"}
+{"id":"hand-m116-0036","source":"hand-m116","text":"hola, Luz","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola luz"}
+{"id":"hand-m116-0037","source":"hand-m116","text":"buenos días, agua por favor","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días agua por favor"}
+{"id":"hand-m116-0038","source":"hand-m116","text":"buenos días, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenos días gracias"}
+{"id":"hand-m116-0039","source":"hand-m116","text":"buenas tardes, gracias","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes gracias"}
+{"id":"hand-m116-0040","source":"hand-m116","text":"hola, cómo estás","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"hola cómo estás"}
+{"id":"hand-m116-0041","source":"hand-m116","text":"buenas tardes, qué tal","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buenas tardes qué tal"}
+{"id":"hand-m116-0042","source":"hand-m116","text":"buen día, cómo estás","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"buen día cómo estás"}
