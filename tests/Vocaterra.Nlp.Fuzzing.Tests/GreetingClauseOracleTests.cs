@@ -14,12 +14,12 @@ public sealed class GreetingClauseOracleTests
     [Fact]
     public void TheCaseOfSeed3tUKeoyI3DI7_HolaRondaSerpientesPorFavor()
     {
-        LanguageOracles.ResolverCase(FuzzLanguage.Spanish, "hola ronda serpientes por favor", Prompt("lesson-we-have"));
+        LanguageOracles.ResolverCase(FuzzLanguage.Spanish, "hola ronda serpientes por favor", Prompt("personas.we_have"));
     }
 
     [Fact]
     public void TheCaseOfSeedA4PbH_ugJk_1_BuenDiaDesaparecidoPorFavor()
     {
-        LanguageOracles.ResolverCase(FuzzLanguage.Spanish, "buen día desaparecido por favor", Prompt("lesson-apple-want", "dont_know", "request_item", "ask_repeat", "ask_slower", "ask_help"));
+        LanguageOracles.ResolverCase(FuzzLanguage.Spanish, "buen día desaparecido por favor", Prompt("como-es.apple_want", "dont_know", "request_item", "ask_repeat", "ask_slower", "ask_help"));
     }
 }
