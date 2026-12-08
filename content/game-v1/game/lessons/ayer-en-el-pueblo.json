@@ -111,7 +111,8 @@
       "line": "guide.lesson.villager.mar.1",
       "build": true,
       "person": "3sg",
-      "tense": "pret"
+      "tense": "pret",
+      "word": "panadería"
     },
     {
       "id": "a2-went",
@@ -120,7 +121,8 @@
       "prompt": "lesson-we-went",
       "line": "guide.lesson.villager.where_went.1",
       "person": "1pl",
-      "tense": "pret"
+      "tense": "pret",
+      "word": "panadería"
     },
     {
       "id": "a2-bye",

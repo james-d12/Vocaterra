@@ -163,6 +163,9 @@ public static class LessonLevels
 /// <param name="LemmaRetry">The English line shown when the answer's finite verb has another lemma than <see cref="Lemma"/>, or <see langword="null"/> for the step's retry line.</param>
 /// <param name="AlsoOn">For <c>do</c> (Z06b): further triggers that also complete the step (a way forward when <see cref="Trigger"/> cannot happen, such as a gift that is used up); empty for none.</param>
 /// <param name="FutureNote">For a <c>fut</c> step (V16): the English note shown after a plan said with <c>ir a</c> (<c>voy a comprar pan</c>) or in the present with a future-time word (<c>mañana compro pan</c>), which is right Spanish and is credited; it names the form the lesson practises. <see langword="null"/> for the step with no note.</param>
+/// <param name="Slot">For <c>repeat</c> and <c>answer</c> (Z16): a slot value the answer must have beyond its intent, <c>name=value</c> (<c>qty=15</c>), where the core's reading has the slot; or <see langword="null"/> to judge none. The step's own phrase must have it.</param>
+/// <param name="Word">For <c>repeat</c> and <c>answer</c> (Z16): a lemma one word of the answer must have beyond its intent (<c>barato</c>), where the reading has no slot for it; or <see langword="null"/> to judge none. The step's own phrase must have it.</param>
+/// <param name="ValueRetry">The English line shown when the answer has the right intent and not the <see cref="Slot"/> value or the <see cref="Word"/> (it names the value), or <see langword="null"/> for the step's retry line.</param>
 public sealed record LessonStep(
     string Id,
     LessonStepType Type,
@@ -197,7 +200,10 @@ public sealed record LessonStep(
     IReadOnlyList<Trigger>? AlsoOn = null,
     string? PointWhile = null,
     bool HoldShop = false,
-    string? Meeting = null)
+    string? Meeting = null,
+    string? Slot = null,
+    string? Word = null,
+    string? ValueRetry = null)
 {
     /// <summary>The attempts a step allows when the file says nothing: one try and one retry, then the lesson moves on.</summary>
     public const int DefaultAttempts = 2;
@@ -332,7 +338,7 @@ public sealed record LessonDefinition(
 /// <para>The file is <c>{ "schemaVersion": 1, "lessons": [ { "id", "npc", "level", "autoStart"?, "after"?, "steps": [ ... ] } ] }</c>. It carries ids only: every word the
 /// learner reads is the support language's, in the locale (content-plan C03): the lesson's <c>lesson.&lt;id&gt;.title</c> and <c>.text</c> (and <c>.summary</c>, <c>.objective</c>),
 /// and each step's <c>lesson.&lt;id&gt;.&lt;step&gt;.text</c> (and <c>.help</c>, <c>.retry</c>, <c>.translation</c>, <c>.option.&lt;n&gt;</c>, <c>.hud</c>, <c>.personRetry</c>,
-/// <c>.tenseRetry</c>, <c>.lemmaRetry</c>, <c>.negationRetry</c>, <c>.presentNote</c>, <c>.futureNote</c>). A step has an <c>id</c> and a <c>type</c> always, and optionally <c>attempts</c> (1 to 5, default 2) and <c>npc</c> (S26: the
+/// <c>.tenseRetry</c>, <c>.lemmaRetry</c>, <c>.negationRetry</c>, <c>.valueRetry</c>, <c>.presentNote</c>, <c>.futureNote</c>). A step has an <c>id</c> and a <c>type</c> always, and optionally <c>attempts</c> (1 to 5, default 2) and <c>npc</c> (S26: the
 /// NPC the step is said at, when the lesson moves from one NPC to another), plus:</para>
 /// <list type="bullet">
 /// <item><c>explain</c>: nothing more.</item>
@@ -761,6 +767,18 @@ public sealed class LessonBook
             throw Bad(lesson, $"step '{id}' expects the verb '{lemma}': \"lemma\" goes with a repeat, answer or review step");
         }
 
+        var slot = Optional(element, "slot");
+        var word = Optional(element, "word");
+        if ((slot is not null || word is not null) && type is not (LessonStepType.Repeat or LessonStepType.Answer))
+        {
+            throw Bad(lesson, $"step '{id}' expects a slot value or a word: \"slot\" and \"word\" go with a repeat or answer step");
+        }
+
+        if (slot is not null && AnswerReadings.SplitSlot(slot) is null)
+        {
+            throw Bad(lesson, $"step '{id}' has \"slot\": \"{slot}\"; it is name=value (qty=15)");
+        }
+
         var alsoOn = new List<Trigger>();
         if (element.TryGetProperty("alsoOn", out var alsoElement))
         {
@@ -799,7 +817,7 @@ public sealed class LessonBook
             throw Bad(lesson, $"step '{id}' points the beacon at the noun '{point}' and at the place '{pointPlace}'; a do step points at one of them");
         }
 
-        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile, holdShop, meeting);
+        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile, holdShop, meeting, slot, word, slot is null && word is null ? null : Say("valueRetry"));
     }
 
     // The candidates of a review step (X06, R07): each names a phrase, the NPC's line that asks it (its meaning is the line's own, line.<id> in the locale) and
@@ -861,7 +879,7 @@ public sealed class LessonBook
     /// <param name="field">The field.</param>
     public static string LessonId(string lesson, string field) => "lesson." + lesson + "." + field;
 
-    /// <summary>The locale id of a step's text: <c>lesson.&lt;id&gt;.&lt;step&gt;.&lt;field&gt;</c> (text, translation, help, retry, personRetry, tenseRetry, lemmaRetry, negationRetry, presentNote, futureNote, hud, option.&lt;n&gt;).</summary>
+    /// <summary>The locale id of a step's text: <c>lesson.&lt;id&gt;.&lt;step&gt;.&lt;field&gt;</c> (text, translation, help, retry, personRetry, tenseRetry, lemmaRetry, negationRetry, valueRetry, presentNote, futureNote, hud, option.&lt;n&gt;).</summary>
     /// <param name="lesson">The lesson's id.</param>
     /// <param name="step">The step's id.</param>
     /// <param name="field">The field.</param>

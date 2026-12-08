@@ -288,4 +288,63 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         Assert.True(note.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 45, note);
         Assert.Contains("ayer", lesson.Steps[^1].English, StringComparison.OrdinalIgnoreCase);
     }
+
+    // ---- General behaviour of the form checks, kept from the retired TenseLessonTests (Z16)
+
+    private static IEnumerable<PhraseUse> Uses(VoxelSession session, string phrase) =>
+        session.Events.OfType<PhraseUse>().Where(e => e.PhraseId == phrase);
+
+    [Fact]
+    public void AWrongTenseMissIsNotCreditedAsAUseOfThePhraseAndTheRightAnswerIs()
+    {
+        var session = AtStep("y2-bought");
+        var before = Uses(session, "ayer-compre-pan").Count();
+        var progressBefore = session.PhraseProgress.RecordOf("ayer-compre-pan");
+
+        _ = session.Say("compro pan");
+
+        Assert.Equal("y2-bought", session.Lessons.Current!.Id); // a miss
+        Assert.Equal(before, Uses(session, "ayer-compre-pan").Count());
+        Assert.Equal(progressBefore, session.PhraseProgress.RecordOf("ayer-compre-pan")); // the phrase's progress did not move
+
+        _ = session.Say("Ayer compré pan");
+
+        Assert.Equal(before + 1, Uses(session, "ayer-compre-pan").Count());
+    }
+
+    [Fact]
+    public void ASlipTheCoreFlagsIsStillAUseOfThePhraseButNotACorrectOne()
+    {
+        var session = AtStep("y2-bought");
+
+        _ = session.Say("ayer compro pan");
+
+        var use = Assert.Single(Uses(session, "ayer-compre-pan"));
+        Assert.False(use.Correct);
+    }
+
+    [Fact]
+    public void AnAnswerOutsideAnyLessonStepIsNeverHeldBack()
+    {
+        var session = AtStep("y2-bought");
+        session.EndTalk();
+        Stage.TeleportToNpc(session, "shopkeeper");
+        _ = session.OpenTalkForClass("shopkeeper");
+
+        _ = session.Say("quiero agua, por favor");
+
+        Assert.Single(Uses(session, "pedir-agua"));
+    }
+
+    [Fact]
+    public void TheTenseOfAStepMustBeOneTheGameKnows()
+    {
+        static string Lesson(string step) =>
+            "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", \"steps\": [ " + step + " ] } ] }";
+        const string Say = "{ \"id\": \"a\", \"type\": \"repeat\", \"phrase\": \"voy-a-comprar-pan\", \"prompt\": \"lesson-plan-there\", \"english\": \"E\", ";
+
+        Assert.Equal("ir-a", Assert.Single(TestGame.Lessons(Lesson(Say + "\"tense\": \"ir-a\" }")).Lessons).Steps[0].Tense);
+        Assert.Contains("tense", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson(Say + "\"tense\": \"future\" }"))).Message, StringComparison.Ordinal);
+        Assert.Contains("tense", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("{ \"id\": \"a\", \"type\": \"explain\", \"english\": \"E\", \"tense\": \"pres\" }"))).Message, StringComparison.Ordinal);
+    }
 }

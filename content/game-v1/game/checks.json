@@ -449,7 +449,8 @@
       "phrase": "quiero-dos-panes",
       "lesson": "numeros-y-pan",
       "prompt": "baker-open",
-      "intent": "request_item"
+      "intent": "request_item",
+      "slot": "qty=2"
     },
     {
       "id": "say.no-tengo-cuatro-monedas",
@@ -615,7 +616,7 @@
       "phrase": "adonde-fueron",
       "lesson": "ayer-en-el-pueblo",
       "line": "guide.lesson.villager.where_went.1",
-      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?",
+      "spanish": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?",
       "options": [{}, {}, {}],
       "correct": 0
     },
@@ -633,7 +634,8 @@
       "phrase": "fuimos-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-we-went",
-      "intent": "state_action"
+      "intent": "state_action",
+      "word": "panadería"
     },
     {
       "id": "say.comieron-pan",
@@ -649,7 +651,8 @@
       "phrase": "fue-a-la-panaderia",
       "lesson": "ayer-en-el-pueblo",
       "prompt": "lesson-mar-went",
-      "intent": "state_action"
+      "intent": "state_action",
+      "word": "panadería"
     },
     {
       "id": "say.domingo-compro-madera",
@@ -721,7 +724,8 @@
       "phrase": "ire-a-la-panaderia",
       "lesson": "manana-en-el-pueblo",
       "prompt": "lesson-will-go",
-      "intent": "state_action"
+      "intent": "state_action",
+      "word": "panadería"
     },
     {
       "id": "say.hare-pan",
@@ -757,7 +761,8 @@
       "phrase": "quiero-vender-madera",
       "lesson": "el-mercado",
       "prompt": "lesson-sell",
-      "intent": "offer_item"
+      "intent": "offer_item",
+      "slot": "item=madera"
     },
     {
       "id": "say.es-barato",
@@ -765,7 +770,8 @@
       "phrase": "es-barato",
       "lesson": "el-mercado",
       "prompt": "lesson-dear",
-      "intent": "describe"
+      "intent": "describe",
+      "word": "barato"
     },
     {
       "id": "say.es-caro",
@@ -773,7 +779,8 @@
       "phrase": "es-caro",
       "lesson": "el-mercado",
       "prompt": "lesson-dear",
-      "intent": "describe"
+      "intent": "describe",
+      "word": "caro"
     },
     {
       "id": "hear.mezcla",

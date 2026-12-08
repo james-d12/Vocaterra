@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer_*` and `guide.lesson.farmer.*`, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper_*` and `guide.lesson.innkeeper.*`, and its prompts |
 
-**To hear:** 1998 of the 1998 files have no mark (guide 666, villager 244, baker 240, farmer 204, shopkeeper 194, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1978 of the 1978 files have no mark (guide 666, villager 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -955,8 +955,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.lesson.villager.wants.1 | speech/villager/guide.lesson.villager.wants.1.wav | villager | 1.0 | Domingo hace hachas. Necesita madera. |  |
 | guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.slow.wav | villager | 0.8 | ¿Qué quiere Domingo? |  |
 | guide.lesson.villager.what.1 | speech/villager/guide.lesson.villager.what.1.wav | villager | 1.0 | ¿Qué quiere Domingo? |  |
-| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis? |  |
-| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.wav | villager | 1.0 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis? |  |
+| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.slow.wav | villager | 0.8 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron? |  |
+| guide.lesson.villager.where_went.1 | speech/villager/guide.lesson.villager.where_went.1.wav | villager | 1.0 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.slow.wav | villager | 0.8 | ¿Quién es Domingo? |  |
 | guide.lesson.villager.who.1 | speech/villager/guide.lesson.villager.who.1.wav | villager | 1.0 | ¿Quién es Domingo? |  |
 | guide.lesson.villager.your_name.1 | speech/villager/guide.lesson.villager.your_name.1.slow.wav | villager | 0.8 | ¡Hola! ¿Cómo te llamas? |  |
