@@ -1,3 +1,5 @@
+using Vocaterra.Game.Core.Content;
+
 namespace Vocaterra.Game.Core.Atmosphere;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace Vocaterra.Game.Core.Atmosphere;
 /// </summary>
 internal static class DayValidator
 {
-    private const string File = DayData.RelativePath;
+    private const string File = GameFiles.Day;
 
     /// <summary>Every problem of the cycle, in a fixed order; empty when the values hold together.</summary>
     /// <param name="day">The cycle.</param>

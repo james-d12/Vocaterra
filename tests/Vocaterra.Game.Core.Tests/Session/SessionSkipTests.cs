@@ -29,11 +29,11 @@ public sealed class SessionSkipTests
         { 2, "en-la-tienda", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
         { 3, "el-pueblo", "fisher" },
         { 4, "numeros-y-pan", "baker" },
-        { 5, "gente-del-pueblo", "villager" },
-        { 6, "personas", "villager" },
+        { 5, "gente-del-pueblo", "mayor" },
+        { 6, "personas", "mayor" },
         { 7, "como-es", "farmer" },
-        { 8, "ayer", "villager" },
-        { 9, "ayer-en-el-pueblo", "villager" }, // Z13: lessons 11 and 12 are sessions 9 and 10, the market 11
+        { 8, "ayer", "mayor" },
+        { 9, "ayer-en-el-pueblo", "mayor" }, // Z13: lessons 11 and 12 are sessions 9 and 10, the market 11
         { 10, "manana-en-el-pueblo", "baker" },
         { 11, "el-mercado", "baker" },
     };

@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.World.Underground;
@@ -55,5 +56,5 @@ internal sealed class UndergroundWorld
     /// <param name="name">The block's name.</param>
     /// <exception cref="ArgumentException">The game has no such block.</exception>
     internal static BlockId BlockNamed(string name) =>
-        BlockDefinition.FromName(name)?.Id ?? throw new ArgumentException($"game/underground.json names the block '{name}', which the game does not have.", nameof(name));
+        BlockDefinition.FromName(name)?.Id ?? throw new ArgumentException($"{GameFiles.Underground} names the block '{name}', which the game does not have.", nameof(name));
 }

@@ -50,8 +50,8 @@ public sealed class LessonRunnerTests
     private static string LessonWith(string steps, string extra = "\"autoStart\": false") =>
         "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", " + extra + ", \"steps\": [ " + steps + " ] } ] }";
 
-    private const string Repeat = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide-open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\" }";
-    private const string Answer = "{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide-open\", \"line\": \"guide_offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\" }";
+    private const string Repeat = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide.open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\" }";
+    private const string Answer = "{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide.open\", \"line\": \"guide.offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\" }";
     private const string Explain = "{ \"id\": \"read\", \"type\": \"explain\", \"english\": \"Read this.\" }";
 
     // ---- The sample, from the offer to the end.
@@ -85,7 +85,7 @@ public sealed class LessonRunnerTests
         var view = session.Lessons.View!;
         Assert.Equal((1, 2, LessonStepType.Repeat, "Say it", "Hola."), (view.StepNumber, view.StepCount, view.Type, view.Heading, view.Spanish));
         Assert.Equal("Say hello to the guide. “Hola” is how you greet anyone.", view.English);
-        Assert.Equal("guide-open", session.Lessons.ActivePrompt);
+        Assert.Equal("guide.open", session.Lessons.ActivePrompt);
         var card = Assert.Single(session.Support.Cards);
         Assert.Equal("hola", card.PhraseId);
         Assert.True(card.EnglishShown); // the first rung: the English under the Spanish
@@ -94,7 +94,7 @@ public sealed class LessonRunnerTests
         var hello = session.Say("hola");
 
         Assert.True(hello.Communicated);
-        Assert.Equal("guide-open", hello.Prompt);
+        Assert.Equal("guide.open", hello.Prompt);
         view = session.Lessons.View!;
         Assert.Equal((2, LessonStepType.Answer, "¡Claro! Aquí tienes.", "Of course! Here you are."), (view.StepNumber, view.Type, view.Spanish, view.Translation));
         Assert.Empty(session.Support.Cards); // an answer step shows no card: it is the test
@@ -392,14 +392,14 @@ public sealed class LessonRunnerTests
     [Fact]
     public void ARepeatOrAnswerStepIsEvaluatedAtTheBundlePromptItNamesNotTheNpcsOwn()
     {
-        var villagers = Repeat.Replace("\"prompt\": \"guide-open\"", "\"prompt\": \"villager-open\"", StringComparison.Ordinal);
+        var villagers = Repeat.Replace("\"prompt\": \"guide.open\"", "\"prompt\": \"mayor.open\"", StringComparison.Ordinal);
         var session = AtGuide(LessonWith(villagers + "," + Explain));
         _ = session.Lessons.Start("t");
 
-        Assert.Equal("villager-open", session.Lessons.ActivePrompt);
+        Assert.Equal("mayor.open", session.Lessons.ActivePrompt);
         var turn = session.Say("hola");
 
-        Assert.Equal(("guide", "villager-open"), (turn.Npc, turn.Prompt)); // the guide's turn, at the prompt the lesson step names
+        Assert.Equal(("guide", "mayor.open"), (turn.Npc, turn.Prompt)); // the guide's turn, at the prompt the lesson step names
         Assert.Equal("read", session.Lessons.Current!.Id);
         Assert.Null(session.Lessons.ActivePrompt); // an explain step waits on no turn
     }
@@ -407,7 +407,7 @@ public sealed class LessonRunnerTests
     [Fact]
     public void ASlipInThePhraseIsTheTrackersBusinessAndTheStepStillEnds()
     {
-        var session = AtGuide(LessonWith("{ \"id\": \"ask\", \"type\": \"repeat\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"english\": \"Ask for water.\" }," + Explain));
+        var session = AtGuide(LessonWith("{ \"id\": \"ask\", \"type\": \"repeat\", \"phrase\": \"pedir-agua\", \"prompt\": \"shopkeeper.need\", \"english\": \"Ask for water.\" }," + Explain));
         _ = session.Lessons.Start("t");
 
         var turn = session.Say("yo quieres agua, por favor");
@@ -498,7 +498,7 @@ public sealed class LessonRunnerTests
         Assert.Null(session.Lessons.ActivePrompt);
         Assert.True(session.Lessons.OfferFor("guide")!.Resume);
         var ordinary = session.Say("¿dónde está el río?");
-        Assert.Equal(("ask_directions", "guide-open"), (ordinary.Intent, ordinary.Prompt));
+        Assert.Equal(("ask_directions", "guide.open"), (ordinary.Intent, ordinary.Prompt));
         Assert.Equal("say-gracias", session.Lessons.Current!.Id); // untouched
 
         Assert.True(session.Lessons.Start("sample")); // resumes where it stopped
@@ -524,7 +524,7 @@ public sealed class LessonRunnerTests
         _ = session.OpenTalk("guide");
         Assert.True(session.Lessons.Engaged);
         Assert.Equal(2, session.Lessons.StepNumber);
-        Assert.Equal("guide-open", session.Lessons.ActivePrompt);
+        Assert.Equal("guide.open", session.Lessons.ActivePrompt);
     }
 
     [Fact]

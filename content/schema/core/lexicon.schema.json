@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lexicon/*.json",
+  "description": "A lexicon file (LexiconFileReader, LexiconSchema, LexiconProfile.V1 = the Spanish profile): readings of word forms, each with its lemma, its part of speech and its features. Every lexicon/*.json except the sidecars (*.source.json) is read and the files are unioned; an entry the files repeat is one reading. The hand-authored files are game.json, seed.json and supplement.json; wiktionary-es.json is imported (see wiktionary-es.source.json).",
+  "type": "object",
+  "required": ["schemaVersion", "entries"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "enum": [1], "description": "The lexicon schema version the loader reads (1)." },
+    "generated_by": { "type": ["string", "null"], "description": "Who or what wrote the file (hand-authored, or the importer's name)." },
+    "entries": { "type": "array", "items": { "$ref": "#/definitions/entry" }, "description": "The readings. Entries that agree in form, lemma, part of speech and features are stored once." }
+  },
+  "definitions": {
+    "entry": {
+      "type": "object",
+      "required": ["form", "lemma", "pos", "features"],
+      "additionalProperties": true,
+      "properties": {
+        "form": { "type": "string", "pattern": "\\S", "description": "The word as it is written (non-blank)." },
+        "lemma": { "type": "string", "pattern": "\\S", "description": "The dictionary form the form belongs to (non-blank). A numeral's lemma is a digit string." },
+        "pos": {
+          "type": "string",
+          "enum": ["noun", "verb", "adj", "art", "pron", "num", "prep", "conj", "adv", "interj"],
+          "description": "The part of speech: noun, verb, adj (adjective), art (article), pron (pronoun), num (numeral), prep (preposition), conj (conjunction), adv (adverb), interj (interjection)."
+        },
+        "features": { "$ref": "#/definitions/features" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The grammatical features of the reading. A feature the language does not use must be left out or null: the Spanish profile refuses any other value. An entry without features writes {}.",
+      "properties": {
+        "person": { "type": ["string", "null"], "enum": ["1", "2", "3", null], "description": "The grammatical person of a verb form or pronoun." },
+        "number": { "type": ["string", "null"], "enum": ["sg", "pl", null], "description": "singular (sg) or plural (pl)." },
+        "tense": { "type": ["string", "null"], "enum": ["pres", "pret", "impf", "fut", "cond", null], "description": "The tense of a verb form: present, preterite, imperfect, future, conditional." },
+        "mood": { "type": ["string", "null"], "enum": ["ind", "subj", "imp", null], "description": "The mood of a verb form: indicative, subjunctive, imperative." },
+        "gender": { "type": ["string", "null"], "enum": ["m", "f", null], "description": "masculine (m) or feminine (f)." },
+        "case": { "type": "null", "description": "Not used by Spanish: the profile refuses a value. Leave it out or null." },
+        "verbForm": { "type": "null", "description": "Not used by Spanish: the profile refuses a value. Leave it out or null." },
+        "declension": { "type": "null", "description": "Not used by Spanish: the profile refuses a value. Leave it out or null." },
+        "particle": { "type": "null", "description": "Not used by Spanish: the profile refuses a value. Leave it out or null." },
+        "register": { "type": "null", "description": "Not used by Spanish: the profile refuses a value. Leave it out or null." }
+      }
+    }
+  }
+}

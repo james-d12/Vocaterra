@@ -37,7 +37,7 @@ public sealed class VoxelSessionTests
         Assert.Equal("río", turn.Pointer.Place);
         Assert.Equal(BlockId.Water, scene.Grid.GetBlock(turn.Pointer.Target.X, turn.Pointer.Target.Y, turn.Pointer.Target.Z));
 
-        // The same answer as the scene's places give from the spawn (PR #48, as the villager's directions and a lesson's point since #43): the river is the water its
+        // The same answer as the scene's places give from the spawn (PR #48, as the mayor's directions and a lesson's point since #43): the river is the water its
         // point lies in, the nearest of it the walk over its blocks reaches (WorldFacts.NearestOfNounJoinedTo), not the nearest water of any body (a well's), with its
         // distance and its direction.
         var facts = WorldFacts.Live(scene.Grid, TestGame.Nouns, TestGame.Data.Words.Directions);

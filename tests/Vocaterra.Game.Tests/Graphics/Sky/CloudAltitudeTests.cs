@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Atmosphere;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Graphics.Sky;
 
@@ -7,7 +8,7 @@ namespace Vocaterra.Game.Tests.Graphics.Sky;
 /// <summary>The clouds' height is data (B14, <c>cloudAltitude</c> of <c>game/weather.json</c>): the value the sky is generated at is the value the file holds.</summary>
 public sealed class CloudAltitudeTests
 {
-    private static WeatherData Shipped => WeatherData.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "weather.json")));
+    private static WeatherData Shipped => WeatherData.Parse(File.ReadAllText(Repo.Bundle(GameFiles.Weather)));
 
     private static (float Low, float High) Range(float altitude)
     {

@@ -1,5 +1,7 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Words;
+using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Architecture;
 
@@ -91,7 +93,7 @@ public sealed class SpanishLiteralGuardTests
     private static HashSet<string> DataWords()
     {
         var words = new HashSet<string>(StringComparer.Ordinal);
-        var parsed = GameWords.Parse(File.ReadAllText(Path.Combine(Root(), "content", "game-v1", "game", "words.json")));
+        var parsed = GameWords.Parse(File.ReadAllText(Repo.Bundle(GameFiles.Words)));
         foreach (var (_, text) in parsed.All().Concat(parsed.MatchingEntries())) // the matching lists too (T02b): the words a line is read by
         {
             var whole = Normal(text);
@@ -136,16 +138,5 @@ public sealed class SpanishLiteralGuardTests
             .Where(static f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
                 && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal));
 
-    private static string Root()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "content", "game-v1", "manifest.json")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new DirectoryNotFoundException("content/game-v1 was not found above the test output folder.");
-    }
+    private static string Root() => Repo.Root;
 }

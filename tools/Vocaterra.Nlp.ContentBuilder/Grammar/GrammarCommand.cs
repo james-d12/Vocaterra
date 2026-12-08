@@ -54,18 +54,25 @@ internal static class GrammarCommand
         }
 
         var fullDir = Path.GetFullPath(dir);
-        var folder = Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar");
-        var name = Path.GetFileName(fullDir);
-        var cachePath = arguments.Option("--cache") ?? Path.Combine(folder, name + "-cache.json");
-        var waiversPath = arguments.Option("--waivers") ?? Path.Combine(folder, name + "-waivers.json");
         var server = arguments.Option("--server") ?? DefaultServer;
         var settings = LanguageToolClient.SettingsFor(level);
 
         ContentBundle bundle;
+        IBundleSource? layered = null;
         try
         {
             // Hashes are not verified, so the check runs while content is being edited; run validate before shipping.
-            bundle = SpanishContent.Load(dir, new ContentLoadOptions { VerifyHashes = false, LexiconCache = Program.SharedLexicons });
+            var options = new ContentLoadOptions { VerifyHashes = false, LexiconCache = Program.SharedLexicons };
+            if (arguments.Option("--layout") is { } layout)
+            {
+                // With a layout the folder is the content root (ADR 0013); the cache and waivers stay where the folder form keeps them.
+                layered = LayoutSource.Open(layout, dir);
+                bundle = SpanishContent.Load(layered, options);
+            }
+            else
+            {
+                bundle = SpanishContent.Load(dir, options);
+            }
         }
         catch (ContentValidationException ex)
         {
@@ -75,6 +82,7 @@ internal static class GrammarCommand
 
         try
         {
+            var (cachePath, waiversPath) = DefaultPaths(fullDir, layered is not null ? bundle.Manifest.BundleId : null, arguments.Option("--cache"), arguments.Option("--waivers"));
             var items = Collect(bundle, arguments, stringsOnly);
             var waivers = GrammarWaivers.Load(waiversPath, mustExist: arguments.Option("--waivers") is not null);
             var cache = GrammarCache.Load(cachePath);
@@ -92,7 +100,7 @@ internal static class GrammarCommand
                 }
             }
 
-            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath));
+            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath), layered);
             return Report(findings, format, arguments.Flag("--strict"), output);
         }
         catch (GrammarInputException ex)
@@ -100,6 +108,17 @@ internal static class GrammarCommand
             error.WriteLine(ex.Message);
             return Program.ExitInvalid;
         }
+    }
+
+    /// <summary>
+    /// The cache and waivers files: the options when given, else <c>grammar/&lt;name&gt;-cache.json</c> and <c>-waivers.json</c> in the folder form's place
+    /// beside the bundle. With a layout the folder is the content root, so the place is the root's own <c>grammar</c> folder and the name is the bundle's id.
+    /// </summary>
+    private static (string Cache, string Waivers) DefaultPaths(string fullDir, string? layoutBundleId, string? cacheOption, string? waiversOption)
+    {
+        var folder = layoutBundleId is null ? Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar") : Path.Combine(fullDir, "grammar");
+        var name = layoutBundleId ?? Path.GetFileName(fullDir);
+        return (cacheOption ?? Path.Combine(folder, name + "-cache.json"), waiversOption ?? Path.Combine(folder, name + "-waivers.json"));
     }
 
     /// <summary>Runs the offline strings-only grammar replay against an already-loaded bundle (used by <c>gate-check</c> to avoid loading the lexicon twice).</summary>
@@ -112,18 +131,15 @@ internal static class GrammarCommand
         string level,
         bool strict,
         TextWriter output,
-        TextWriter error)
+        TextWriter error,
+        IBundleSource? layered = null)
     {
         if (level is not ("picky" or "default"))
         {
             throw new UsageException("grammar takes --level picky or --level default.");
         }
 
-        var fullDir = Path.GetFullPath(dir);
-        var folder = Path.Combine(Path.GetDirectoryName(fullDir)!, "grammar");
-        var name = Path.GetFileName(fullDir);
-        var cachePath = cacheOption ?? Path.Combine(folder, name + "-cache.json");
-        var waiversPath = waiversOption ?? Path.Combine(folder, name + "-waivers.json");
+        var (cachePath, waiversPath) = DefaultPaths(Path.GetFullPath(dir), layered is not null ? bundle.Manifest.BundleId : null, cacheOption, waiversOption);
         var settings = LanguageToolClient.SettingsFor(level);
 
         try
@@ -137,7 +153,7 @@ internal static class GrammarCommand
             var waivers = GrammarWaivers.Load(waiversPath, mustExist: waiversOption is not null);
             var cache = GrammarCache.Load(cachePath);
             var results = ReplayCache(items, cache, settings);
-            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath));
+            var findings = BuildFindings(results, waivers, Path.GetFileName(waiversPath), layered);
             return Report(findings, "text", strict, output);
         }
         catch (GrammarInputException ex)
@@ -273,7 +289,11 @@ internal static class GrammarCommand
         return match.IssueType is "style" or "typographical" or "whitespace" ? LintSeverity.Info : LintSeverity.Warning;
     }
 
-    private static List<LintFinding> BuildFindings(List<(GrammarItem Item, IReadOnlyList<LtMatch>? Matches)> results, GrammarWaivers waivers, string waiversName)
+    private static List<LintFinding> BuildFindings(
+        List<(GrammarItem Item, IReadOnlyList<LtMatch>? Matches)> results,
+        GrammarWaivers waivers,
+        string waiversName,
+        IBundleSource? layered)
     {
         var pending = new List<Pending>();
         foreach (var (item, matches) in results)
@@ -334,12 +354,27 @@ internal static class GrammarCommand
                 $"the waiver for {waiver.Describe()} matches no finding; remove it or fix its id or text"));
         }
 
+        // The order is the virtual order (a layout gives the same report as the folder); only the text names the physical file.
         return [.. findings
             .OrderBy(static f => f.Path, StringComparer.Ordinal)
             .ThenBy(static f => f.CheckId, StringComparer.Ordinal)
             .ThenBy(static f => string.Join("\u001f", f.Ids), StringComparer.Ordinal)
             .ThenBy(static f => f.Message, StringComparer.Ordinal)
-            .ThenBy(static f => f.Severity)];
+            .ThenBy(static f => f.Severity)
+            .Select(finding => layered is null ? finding : finding with { Path = PhysicalLabel(layered, finding.Path) })];
+    }
+
+    // A virtual path of the layout is written as 'physical/path.json (as virtual/path.json)' (ADR 0013, point 4); any other path (the waivers file, a JSONL
+    // file) is written as it is.
+    private static string PhysicalLabel(IBundleSource source, string path)
+    {
+        if (!source.Paths.Contains(path, StringComparer.Ordinal))
+        {
+            return path;
+        }
+
+        var physical = source.PhysicalName(path);
+        return string.Equals(physical, path, StringComparison.Ordinal) ? path : $"{physical} (as {path})";
     }
 
     /// <summary>

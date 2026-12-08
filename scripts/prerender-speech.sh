@@ -8,7 +8,7 @@
 #
 # Speakers: each NPC's voice comes from its file, game/npcs/<id>.json `voice` (village-plan V01): the Kokoro speaker id and voice name, the
 # speed of the normal recordings, and an optional `gain` that scales the samples of a voice the model renders louder or quieter (V11). The
-# guide 28 ef_dora also speaks the word cards, the model answers and every pool of no other NPC; the shopkeeper is 29 em_alex and the villager
+# guide 28 ef_dora also speaks the word cards, the model answers and every pool of no other NPC; the shopkeeper is 29 em_alex and the mayor
 # 53 em_santa (the core's Kokoro voice table, docs/nlp/api.md section 6); the fisher (em_santa at 0.9), the baker (if_sara, gain 0.32), the
 # smith (im_nicola, gain 0.6) and the farmer (pm_santa) have provisional voices from the V06 voice trial (D-game-22 (d); the trial is in git history).
 # Re-runnable: a file whose text, speaker, voice, speed, gain, rate and bytes match the index is skipped, so a changed `voice` renders only
@@ -27,10 +27,12 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1
 export DOTNET_NOLOGO=1
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# The content paths (CL01, CL11): the bundle folder, or the content root with its layout.json (content.sh and the renderer both read it).
+source "$ROOT/scripts/lib/content-paths.sh"
 export VOCATERRA_MODELS_DIR="${VOCATERRA_MODELS_DIR:-$HOME/.local/share/vocaterra/models}"
 
 CONFIG="${VOCATERRA_CONFIG:-Release}"
-BUNDLE="content/game-v1"
+BUNDLE="$CONTENT_BUNDLE_DIR"
 TOOL="$ROOT/tools/Vocaterra.SpeechRender"
 TOOL_DLL="$TOOL/bin/$CONFIG/net10.0/Vocaterra.SpeechRender.dll"
 
@@ -51,10 +53,10 @@ for arg in "$@"; do
 done
 
 # 1. The renderer loads the bundle and checks its hashes, so the manifest must match the files on disk first.
-scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
+scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 # 2. Render (the speech folder is written, the index and the checklist are rewritten, provenance gets the speech items).
 run_tool "$@"
 # 3. Hash the bundle with the new files, then validate it.
-scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
+scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 scripts/content.sh validate "$BUNDLE"
 echo "speech: done; the listening table is docs/game/speech-checklist.md"

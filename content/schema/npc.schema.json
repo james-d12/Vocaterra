@@ -117,7 +117,7 @@
         "event": {
           "type": "string",
           "minLength": 1,
-          "description": "The host event the game raises to the agent when the talk opens (villager.greet); a state of agents/<id>.json takes it with onHostEvent. A state that does not take it opens with the prompt's text."
+          "description": "The host event the game raises to the agent when the talk opens (mayor.greet); a state of agents/<id>.json takes it with onHostEvent. A state that does not take it opens with the prompt's text."
         },
         "when": {
           "enum": [

@@ -21,14 +21,14 @@ public sealed class NegationStepTests
 
     private const string Retry = "Retry line.";
 
-    // The phrases the tests add to the shipped sheet: the learner says them at lesson-have, where the core reads state_have.
+    // The phrases the tests add to the shipped sheet: the learner says them at tengo-y-necesito.have, where the core reads state_have.
     private static readonly (string Id, string Spanish)[] Extra =
     [
         ("tengo-agua", "Tengo agua."),
         ("madera-pero-no-agua", "Tengo madera, pero no tengo agua."),
     ];
 
-    private static string Lesson(string phrase, string prompt = "lesson-have") => $$"""
+    private static string Lesson(string phrase, string prompt = "tengo-y-necesito.have") => $$"""
         { "schemaVersion": 1, "lessons": [ { "id": "neg", "npc": "guide", "level": "a1", "title": "Negation", "english": "Negation.", "autoStart": false, "steps": [
           { "id": "say", "type": "repeat", "phrase": "{{phrase}}", "prompt": "{{prompt}}", "attempts": 3, "english": "Say it.", "retry": "{{Retry}}" },
           { "id": "end", "type": "explain", "english": "Done." } ] } ] }
@@ -38,11 +38,11 @@ public sealed class NegationStepTests
     private static VoxelSession Session(string lesson, string? negationRetry = NegationRetry)
     {
         var strings = new Dictionary<string, string>(StringComparer.Ordinal);
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!;
         var rows = root["phrases"]!.AsArray();
         foreach (var (id, spanish) in Extra)
         {
-            rows.Add(JsonNode.Parse($$"""{ "id": "{{id}}", "says": "says", "spanish": "{{spanish}}", "intent": "state_have", "prompt": "lesson-have", "variants": [], "audioLineIds": [] }"""));
+            rows.Add(JsonNode.Parse($$"""{ "id": "{{id}}", "says": "says", "spanish": "{{spanish}}", "intent": "state_have", "prompt": "tengo-y-necesito.have", "variants": [], "audioLineIds": [] }"""));
             strings[LocaleIdOf(id, "meaning")] = spanish;
             strings[LocaleIdOf(id, "card")] = spanish + " = I have";
         }
@@ -167,7 +167,7 @@ public sealed class NegationStepTests
     [InlineData("no quiero")] // an answer particle followed by a want: a «no» whatever its negation
     public void ANoStepCreditsNoAndNoQuiero(string said)
     {
-        var session = Session(Lesson("no", prompt: "lesson-yesno"));
+        var session = Session(Lesson("no", prompt: "first-class.yesno"));
 
         _ = session.Say(said);
 
@@ -179,7 +179,7 @@ public sealed class NegationStepTests
     [Fact]
     public void ANoSeStepCreditsNoSe()
     {
-        var session = Session(Lesson("no-se", prompt: "villager-open"));
+        var session = Session(Lesson("no-se", prompt: "mayor.open"));
 
         _ = session.Say("no sé");
 
@@ -191,13 +191,13 @@ public sealed class NegationStepTests
     [Fact]
     public void APhraseWithNoIntentIsNotCompared()
     {
-        // «No, está cerca. La montaña está lejos.» (esta-cerca, shipped at lesson-far) has no intent, so the core's reading of it is not compared: any line agrees.
+        // «No, está cerca. La montaña está lejos.» (esta-cerca, shipped at fisher.lesson_far) has no intent, so the core's reading of it is not compared: any line agrees.
         // «No tengo agua.» is compared at its own prompt, where the affirmative line differs.
         var session = Session(Lesson("no-tengo-agua"));
         var turn = session.Say("tengo agua");
 
-        Assert.True(session.Lessons.NegationAgrees(turn, "esta-cerca", "lesson-far"));
-        Assert.False(session.Lessons.NegationAgrees(turn, "no-tengo-agua", "lesson-have"));
+        Assert.True(session.Lessons.NegationAgrees(turn, "esta-cerca", "fisher.lesson_far"));
+        Assert.False(session.Lessons.NegationAgrees(turn, "no-tengo-agua", "tengo-y-necesito.have"));
     }
 
     [Fact]

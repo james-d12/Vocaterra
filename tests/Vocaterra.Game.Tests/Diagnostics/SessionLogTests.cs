@@ -217,7 +217,7 @@ public sealed class SessionLogTests
         var lines = Lines(session);
         var turn = lines.Single(static l => l.GetProperty("type").GetString() == "turn");
         Assert.Equal("shopkeeper", turn.GetProperty("npc").GetString());
-        Assert.Equal("stall-need", turn.GetProperty("prompt").GetString());
+        Assert.Equal("shopkeeper.need", turn.GetProperty("prompt").GetString());
         Assert.Equal("typed", turn.GetProperty("input").GetString());
         Assert.Equal("quiero agua, por favor", turn.GetProperty("transcript").GetString());
         Assert.Equal("request_item", turn.GetProperty("intent").GetString());

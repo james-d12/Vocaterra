@@ -296,8 +296,6 @@ public sealed record UndergroundData(
     LiningSpec? Linings = null,
     SurfaceRockSpec? SurfaceRock = null)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/underground.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -308,7 +306,7 @@ public sealed record UndergroundData(
     public static UndergroundData? Load(ContentBundle bundle)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        return bundle.TryReadHostFile(RelativePath, out _) ? Parse(GameData.HostText(bundle, RelativePath)) : null;
+        return bundle.TryReadHostFile(GameFiles.Underground, out _) ? Parse(GameData.HostText(bundle, GameFiles.Underground)) : null;
     }
 
     /// <summary>Builds the underground from the file's text. The shape is checked here; the values are <see cref="UndergroundValidator"/>'s.</summary>
@@ -323,7 +321,7 @@ public sealed record UndergroundData(
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Underground} must have schemaVersion {SchemaVersion}.");
             }
 
             var strata = root.GetProperty("strata");
@@ -361,7 +359,7 @@ public sealed record UndergroundData(
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Underground} is malformed: {ex.Message}", ex);
         }
     }
 

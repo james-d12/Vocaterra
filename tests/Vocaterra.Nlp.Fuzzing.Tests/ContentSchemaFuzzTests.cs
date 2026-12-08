@@ -78,8 +78,8 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "kind"], "\"\""),
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "effectId"], "\"\""),
             new(ContentMutationKind.EmptyRequiredString, ContentPaths.Effects, ["effects", "0", "intent"], "\"\""),
-            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["0", "promptId"], "\"\""),
-            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["0", "text"], "\"\""),
+            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["prompts", "0", "promptId"], "\"\""),
+            new(ContentMutationKind.EmptyRequiredString, ContentPaths.Prompts, ["prompts", "0", "text"], "\"\""),
         };
     }
 
@@ -97,6 +97,43 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         finally
         {
             DeleteQuietly(directory);
+        }
+    }
+
+    // M120: `variantPools` is optional (the loader derives it from the dialogue), but a pool that is listed must have the size of its dialogue pool; the places
+    // below it are not on the tolerance list, and these are checked on their own.
+    [Theory]
+    [InlineData("baker")]
+    [InlineData("mayor")]
+    public void DroppingVariantPools_IsAccepted_AndAListedPoolWithoutACountIsRefused(string agent)
+    {
+        var file = $"agents/{agent}.json";
+        Assert.Equal(KnownTolerances.ContentFieldReason.Optional, KnownTolerances.AcceptedContentField(file, ["variantPools"]));
+        Assert.Null(KnownTolerances.AcceptedContentField(file, ["variantPools", "0"]));
+        Assert.Null(KnownTolerances.AcceptedContentField(file, ["variantPools", "0", "count"]));
+        foreach (var (mutation, accepted) in new[]
+        {
+            (new ContentMutation(ContentMutationKind.RemoveProperty, file, ["variantPools"], string.Empty), true),
+            (new ContentMutation(ContentMutationKind.RemoveProperty, file, ["variantPools", "0", "count"], string.Empty), false),
+        })
+        {
+            var directory = ContentMutationGen.Shared.Materialize(mutation);
+            try
+            {
+                if (accepted)
+                {
+                    Assert.Equal(agent, ContentLoader.Load(directory, LoadOptions).Agents[agent].AgentId);
+                }
+                else
+                {
+                    var ex = Assert.Throws<ContentValidationException>(() => ContentLoader.Load(directory, LoadOptions));
+                    Assert.Contains(ex.Problems, problem => problem.StartsWith(file + ":", StringComparison.Ordinal));
+                }
+            }
+            finally
+            {
+                DeleteQuietly(directory);
+            }
         }
     }
 
@@ -148,7 +185,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
             }
         }
 
-        Assert.Equal(Harness.Bundle.ContentHash, ContentMutationGen.Shared.BaseHash);
+        // M125: the shared catalog carries the agents in long form, so its hash is no longer the repository bundle's (the first loop pins it to its own files).
         Assert.NotEmpty(ContentLoader.Load(ContentMutationGen.WithEffects.Directory, LoadOptions).Effects.Effects);
     }
 
@@ -265,9 +302,7 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         }
 
         // Dropping or retyping a field the loader does not require may leave a loadable bundle, but only on the documented list of fields.
-        var reason = KnownTolerances.AcceptedContentField(mutation.File, mutation.Path)
-            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedHostVoicedPool(mutation.File, mutation.Path, Harness.Bundle.Agents.Values) : null)
-            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedGrammarlessIntent(mutation.File, mutation.Path, catalog.OriginalJson("intents/intents.json")) : null);
+        var reason = ToleranceFor(mutation, catalog);
         if (reason is null)
         {
             throw Determinism.Fail(Oracle, $"The loader accepted a {mutation.Kind} mutation of {mutation.File} /{string.Join('/', mutation.Path)}, which is not a documented optional field (KnownTolerances).", mutation);
@@ -277,7 +312,17 @@ public sealed class ContentSchemaFuzzTests(ITestOutputHelper output)
         diagnostics.Count($"accepted-as:{reason}");
     }
 
-    private static void DeleteQuietly(string directory)
+    // Why an accepted mutation is tolerated (the documented optional fields, the host-voiced pools, the grammarless intents), or null when it is not.
+    internal static KnownTolerances.ContentFieldReason? ToleranceFor(ContentMutation mutation, ContentMutationGen catalog)
+    {
+        return KnownTolerances.AcceptedContentField(mutation.File, mutation.Path)
+            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedHostVoicedPool(mutation.File, mutation.Path, Harness.Bundle.Agents.Values) : null)
+            ?? (mutation.Kind == ContentMutationKind.RemoveProperty ? KnownTolerances.AcceptedGrammarlessIntent(mutation.File, mutation.Path, catalog.OriginalJson("intents/intents.json")) : null);
+    }
+
+    internal static ContentLoadOptions SharedLoadOptions => LoadOptions;
+
+    internal static void DeleteQuietly(string directory)
     {
         try
         {

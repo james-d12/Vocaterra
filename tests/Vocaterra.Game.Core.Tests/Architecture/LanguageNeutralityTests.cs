@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Es;
 
@@ -66,16 +67,5 @@ public sealed class LanguageNeutralityTests
             .Where(static f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)
                 && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}", StringComparison.Ordinal));
 
-    private static string Root()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "content", "game-v1", "manifest.json")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new DirectoryNotFoundException("content/game-v1 was not found above the test output folder.");
-    }
+    private static string Root() => Repo.Root;
 }

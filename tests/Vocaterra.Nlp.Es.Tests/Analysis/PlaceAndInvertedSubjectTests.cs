@@ -12,7 +12,7 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 /// </summary>
 public class PlaceAndInvertedSubjectTests
 {
-    // The game's directions and price grammars, so the words are bound as at the villager's and the farmer's prompts.
+    // The game's directions and price grammars, so the words are bound as at the mayor's and the farmer's prompts.
     private const string DirectionsGrammar = "dónde [VERB:estar] [ART]? [NOUN:place]";
     private const string PriceGrammar = "cuánto [VERB:costar] [ART]? [NUM:qty]? [NOUN:item]?";
 

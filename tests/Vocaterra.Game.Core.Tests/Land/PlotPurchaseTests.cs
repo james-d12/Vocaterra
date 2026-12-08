@@ -19,9 +19,9 @@ namespace Vocaterra.Game.Core.Tests.Land;
 /// </summary>
 public sealed class PlotPurchaseTests
 {
-    private const string Mayor = "villager";
-    private const string StakePrompt = "mayor-stake";
-    private const string SalePrompt = "mayor-sell";
+    private const string Mayor = "mayor";
+    private const string StakePrompt = "mayor.stake";
+    private const string SalePrompt = "mayor.sell";
     private static readonly (int X, int Z) Corner = LandTestScene.NorthPlot;
 
     private static Scene Pristine(ulong seed = LandTestScene.Seed) => TestGame.Route(seed);
@@ -31,7 +31,7 @@ public sealed class PlotPurchaseTests
     {
         var session = TestGame.NewSessionWithShippedLessons(LandTestScene.Seed, CreditRules.FullTyped);
         SessionSkip.Apply(session, 2);
-        Stage.CountBookBefore(session, "personas"); // Z07: the villager's first class is Personas, after Gente del pueblo; the chain before it is counted done
+        Stage.CountBookBefore(session, "personas"); // Z07: the mayor's first class is Personas, after Gente del pueblo; the chain before it is counted done
         session.Day = 6;
         session.Sitting = 6;
         Stage.TeleportToNpc(session, Mayor);
@@ -82,7 +82,7 @@ public sealed class PlotPurchaseTests
 
         Assert.True(turn.Communicated);
         Assert.Equal("idle", turn.AgentState);
-        Assert.Contains("villager.give_stake", turn.HostEvents);
+        Assert.Contains("mayor.give_stake", turn.HostEvents);
         Assert.Contains("Pon la estaca", string.Join(' ', turn.Replies), StringComparison.Ordinal);
         Assert.Equal(1, Count(session, ItemId.Stake));
         Assert.False(session.LandOffered);
@@ -91,7 +91,7 @@ public sealed class PlotPurchaseTests
     }
 
     [Fact]
-    public void Given_SessionOne_When_TheMayorsTalkOpens_Then_HeIsTheVillagerHeWasAndOffersNothing()
+    public void Given_SessionOne_When_TheMayorsTalkOpens_Then_HeIsTheMayorHeWasAndOffersNothing()
     {
         var session = TestGame.NewSession(LandTestScene.Seed);
         Stage.TeleportToNpc(session, Mayor);
@@ -99,7 +99,7 @@ public sealed class PlotPurchaseTests
         var opening = session.OpenTalk(Mayor);
 
         Assert.Equal(["Hola."], opening.Lines);
-        Assert.Equal("villager-open", opening.Prompt);
+        Assert.Equal("mayor.open", opening.Prompt);
         Assert.False(session.LandOffered);
     }
 
@@ -135,7 +135,7 @@ public sealed class PlotPurchaseTests
         Assert.False(again.Say("zzz qqq").FailForward);
         Assert.True(again.Say("azul").FailForward);
         Assert.Equal(1, Count(again, ItemId.Stake));
-        Assert.Equal(new NpcPatienceRule(2, 1, "villager.stake_give", StakePrompt, false), TestGame.Data.Npcs.Find(Mayor)!.Patience);
+        Assert.Equal(new NpcPatienceRule(2, 1, "mayor.stake_give", StakePrompt, false), TestGame.Data.Npcs.Find(Mayor)!.Patience);
     }
 
     [Fact]
@@ -192,7 +192,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("sí");
 
-        Assert.Equal("villager.no_plot", LastHostEvent(session));
+        Assert.Equal("mayor.no_plot", LastHostEvent(session));
         Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
         Assert.Empty(turn.Replies);
         Assert.Equal(before, Snapshot(session));
@@ -207,7 +207,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("Quiero un terreno, por favor.");
 
-        Assert.Equal("villager.no_stake", LastHostEvent(session));
+        Assert.Equal("mayor.no_stake", LastHostEvent(session));
         Assert.Equal(["Primero necesitas una estaca. Toma."], turn.FollowUp);
         Assert.Equal(1, Count(session, ItemId.Stake));
         Assert.Equal(12, Count(session, ItemId.Coin));
@@ -225,7 +225,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("Quiero la tierra.");
 
-        Assert.Equal("villager.no_plot", LastHostEvent(session));
+        Assert.Equal("mayor.no_plot", LastHostEvent(session));
         Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
         Assert.Equal(before, Snapshot(session));
     }
@@ -238,7 +238,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("sí");
 
-        Assert.Equal("villager.cant_pay", LastHostEvent(session));
+        Assert.Equal("mayor.cant_pay", LastHostEvent(session));
         Assert.Equal(["Necesitas diez monedas. Vende madera a Luz."], turn.FollowUp);
         Assert.Empty(turn.Replies); // «El terreno es tuyo» is not said
         Assert.Equal(before, Snapshot(session));
@@ -350,7 +350,7 @@ public sealed class PlotPurchaseTests
         var moved = AtTheSale(12);
         var cell = (X: Corner.X + 2, Z: Corner.Z + 2);
         _ = moved.Scene.Grid.SetBlock(cell.X, LandRules.GroundOf(moved.Scene.Grid, cell.X, cell.Z).Y, cell.Z, BlockId.Stone);
-        Assert.False(moved.SellPlot(Mayor, TestGame.Data.HostEvents.Of(Mayor, "villager.buy_plot"), "test"));
+        Assert.False(moved.SellPlot(Mayor, TestGame.Data.HostEvents.Of(Mayor, "mayor.buy_plot"), "test"));
         Assert.Equal(1, Count(moved, ItemId.Stake));
     }
 
@@ -396,7 +396,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("sí");
 
-        Assert.Equal("villager.no_room", LastHostEvent(session));
+        Assert.Equal("mayor.no_room", LastHostEvent(session));
         Assert.Equal(["Tu bolsa está llena. No hay lugar para el equipo."], turn.FollowUp);
         Assert.Equal(before, Snapshot(session));
         Assert.Equal(axes, Count(session, TestItems.Axe));
@@ -445,7 +445,7 @@ public sealed class PlotPurchaseTests
         Assert.Equal(after, Snapshot(session));
 
         var asked = session.Say("Quiero un terreno, por favor.");
-        Assert.Equal("villager.already_owned", LastHostEvent(session));
+        Assert.Equal("mayor.already_owned", LastHostEvent(session));
         Assert.Equal(["El terreno ya es tuyo."], asked.FollowUp);
         Assert.Equal(after, Snapshot(session));
 
@@ -467,7 +467,7 @@ public sealed class PlotPurchaseTests
 
         _ = session.Say("sí");
 
-        Assert.Equal("villager.already_owned", LastHostEvent(session));
+        Assert.Equal("mayor.already_owned", LastHostEvent(session));
         Assert.Equal(before, Snapshot(session));
         Assert.Equal(0, Bought(session));
     }
@@ -492,7 +492,7 @@ public sealed class PlotPurchaseTests
         var opening = loaded.OpenTalk(Mayor);
         Assert.Equal(["Hola."], opening.Lines);
         _ = loaded.Say("Quiero un terreno, por favor.");
-        Assert.Equal("villager.already_owned", LastHostEvent(loaded));
+        Assert.Equal("mayor.already_owned", LastHostEvent(loaded));
         Assert.Equal((after.Coins, after.Kits), (Count(loaded, ItemId.Coin), Count(loaded, ItemId.CampKit)));
         Assert.Equal(0, Bought(loaded));
     }
@@ -529,7 +529,7 @@ public sealed class PlotPurchaseTests
 
         var turn = session.Say("sí");
 
-        Assert.Equal("villager.no_plot", LastHostEvent(session));
+        Assert.Equal("mayor.no_plot", LastHostEvent(session));
         Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
         Assert.Equal(before, Snapshot(session));
         Assert.Null(session.OwnedPlot);
@@ -539,7 +539,7 @@ public sealed class PlotPurchaseTests
     public void Given_TheWorldMovesBetweenTheTurnAndItsApplication_When_TheSessionSells_Then_OwnPlotRefusesAndTheCoinsStay()
     {
         var session = AtTheSale(12);
-        var effect = TestGame.Data.HostEvents.Of(Mayor, "villager.buy_plot");
+        var effect = TestGame.Data.HostEvents.Of(Mayor, "mayor.buy_plot");
         var (x, z) = (Corner.X + 2, Corner.Z + 2);
         var ground = LandRules.GroundOf(session.Scene.Grid, x, z).Y;
         _ = session.Scene.Grid.SetBlock(x, ground, z, BlockId.Stone);
@@ -558,7 +558,7 @@ public sealed class PlotPurchaseTests
     {
         // the session's exchange on its own: coins 10 out, the plot owned, the kit in, plot_bought once, the kit logged as a gift
         var session = AtTheSale(10);
-        var effect = TestGame.Data.HostEvents.Of(Mayor, "villager.buy_plot");
+        var effect = TestGame.Data.HostEvents.Of(Mayor, "mayor.buy_plot");
 
         Assert.True(session.SellPlot(Mayor, effect, "test"));
         Assert.False(session.SellPlot(Mayor, effect, "test")); // a second call finds the land owned: no second payment or kit
@@ -610,10 +610,10 @@ public sealed class PlotPurchaseTests
     public void Given_TheShippedBundle_When_ItIsValidated_Then_TheMayorsSaleOffersAndMissesAreAllThereAndTheKindIsKnown()
     {
         Assert.Contains("sell_plot", HostEventTable.Kinds);
-        Assert.Equal(NpcEffectKind.SellPlot, TestGame.Data.HostEvents.Of(Mayor, "villager.buy_plot").Kind);
-        Assert.Equal(ItemId.CampKit, TestGame.Data.HostEvents.Of(Mayor, "villager.buy_plot").Item);
+        Assert.Equal(NpcEffectKind.SellPlot, TestGame.Data.HostEvents.Of(Mayor, "mayor.buy_plot").Kind);
+        Assert.Equal(ItemId.CampKit, TestGame.Data.HostEvents.Of(Mayor, "mayor.buy_plot").Item);
         Assert.Equal(Mayor, TestGame.Data.HostEvents.NpcWith(NpcEffectKind.SellPlot));
-        Assert.Equal(ItemId.Stake, TestGame.Data.HostEvents.Of(Mayor, "villager.give_stake").Item);
+        Assert.Equal(ItemId.Stake, TestGame.Data.HostEvents.Of(Mayor, "mayor.give_stake").Item);
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
     }
 
@@ -636,7 +636,7 @@ public sealed class PlotPurchaseTests
     [Fact]
     public void Given_ASellPlotRowWithNoItem_When_TheTableIsParsed_Then_ItIsRefused()
     {
-        const string Table = """{ "schemaVersion": 2, "events": [ { "npc": "villager", "event": "villager.buy_plot", "action": { "kind": "sell_plot" } } ] }""";
+        const string Table = """{ "schemaVersion": 2, "events": [ { "npc": "mayor", "event": "mayor.buy_plot", "action": { "kind": "sell_plot" } } ] }""";
 
         _ = Assert.Throws<InvalidDataException>(() => HostEventTable.Parse(Table, TestItems.Catalogue));
     }
@@ -658,9 +658,9 @@ public sealed class PlotPurchaseTests
         var entry = TestGame.Data.Npcs.Find(Mayor)!;
 
         Assert.Equal("Alcalde", entry.Label);
-        Assert.Equal("mayor-stake", entry.Prompts[NpcHostEvents.StakeOfferState]);
-        Assert.Equal("mayor-sell", entry.Prompts[NpcHostEvents.PlotOfferState]);
+        Assert.Equal("mayor.stake", entry.Prompts[NpcHostEvents.StakeOfferState]);
+        Assert.Equal("mayor.sell", entry.Prompts[NpcHostEvents.PlotOfferState]);
         Assert.Equal("The mayor", TestGame.Locale.NpcName(Mayor));
-        Assert.Contains("quiero-un-terreno", entry.Focus["mayor-sell"]);
+        Assert.Contains("quiero-un-terreno", entry.Focus["mayor.sell"]);
     }
 }

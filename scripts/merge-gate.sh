@@ -31,6 +31,8 @@ CONFIG="${VOCATERRA_CONFIG:-Release}"
 L="$(cd "$(dirname "$0")" && pwd)/limited.sh"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
 
 SCOPE="${GATE_SCOPE:-auto}"
 PR_MODE="${GATE_PR_MODE:-0}"
@@ -261,23 +263,23 @@ if [ "$SCOPE" = "docs" ] || { [ "$SCOPE" = "game" ] && ! has_match '^(content/|s
 else
   # Single-process Release ContentBuilder gate-check: loads the 4.5 MB lexicon ONCE and runs validate, strict A2 lint, A2 CEFR ceiling,
   # A1 CEFR report, and offline strict grammar replay in one pass (~6-10 s instead of ~85 s across 5 Debug dotnet-run calls).
-  GATE_ARGS=(content/game-v1)
-  if [ -f content/PHRASES.md ]; then
-    GATE_ARGS+=(--level a2 --fail-on-level --strict --host-pools 'guide.*' --cefr-report-level a1)
+  GATE_ARGS=("$CONTENT_GATE_BUNDLE_ARG" "${CONTENT_GATE_LAYOUT_ARGS[@]}")
+  if [ -f "$CONTENT_PHRASES_REL" ]; then
+    GATE_ARGS+=(--level a2 --fail-on-level --strict --host-pools "$(scripts/lib/host-pools.sh "$CONTENT_GATE_BUNDLE_ARG")" --cefr-report-level a1)
   fi
-  if [ -f content/grammar/game-v1-cache.json ]; then
-    GATE_ARGS+=(--strings content/grammar/game-v1-strings.jsonl --offline)
+  if [ -f "$CONTENT_GRAMMAR_CACHE_REL" ]; then
+    GATE_ARGS+=(--strings "$CONTENT_GRAMMAR_STRINGS_REL" --offline)
   fi
   "$L" env VOCATERRA_CONFIG="$CONFIG" bash scripts/content.sh gate-check "${GATE_ARGS[@]}" > "$CONTENTLOG" 2>&1
   content_rc=$?
   grep -E "^(OK:|lint:|cefr |grammar:|gate-check:)" "$CONTENTLOG" | tail -12
-  if [ -f content/PHRASES.md ]; then
+  if [ -f "$CONTENT_PHRASES_REL" ]; then
     HOST_DLL="$ROOT/src/Vocaterra.Host/bin/$CONFIG/net10.0/Vocaterra.Host.dll"
     echo "== the game's validator (--validate-content)" >> "$CONTENTLOG"
     if [ -f "$HOST_DLL" ]; then
-      "$L" dotnet "$HOST_DLL" --content content/game-v1 --validate-content >> "$CONTENTLOG" 2>&1
+      "$L" dotnet "$HOST_DLL" --content "$CONTENT_GATE_BUNDLE_ARG" --validate-content >> "$CONTENTLOG" 2>&1
     else
-      "$L" dotnet run --project src/Vocaterra.Host -c "$CONFIG" --no-build -- --content content/game-v1 --validate-content >> "$CONTENTLOG" 2>&1
+      "$L" dotnet run --project src/Vocaterra.Host -c "$CONFIG" --no-build -- --content "$CONTENT_GATE_BUNDLE_ARG" --validate-content >> "$CONTENTLOG" 2>&1
     fi
     if [ "$?" -eq 0 ]; then
       echo "content gate: --validate-content clean"

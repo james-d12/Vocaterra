@@ -18,7 +18,7 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 
 /// <summary>
 /// The NPC conversations of S6 through the real core: the opening as a host turn in the replay record, the shopkeeper's bottle and bread, the
-/// villager's beacon on the river, the fail-forward that withholds nothing, and the transfer moment. Each test teleports the player next to the
+/// mayor's beacon on the river, the fail-forward that withholds nothing, and the transfer moment. Each test teleports the player next to the
 /// NPC (the walking is tested by <see cref="RouteRunTests"/>) and types the lines.
 /// </summary>
 public sealed class NpcServiceTests
@@ -46,13 +46,13 @@ public sealed class NpcServiceTests
         var shop = session.OpenTalk("shopkeeper");
         Assert.True(shop.HostTurn);
         Assert.Equal(["¿Qué necesitas?"], shop.Lines);
-        Assert.Equal("stall-need", shop.Prompt);
+        Assert.Equal("shopkeeper.need", shop.Prompt);
         Assert.Equal("asking", session.Conversation.ContextOf("shopkeeper").AgentState.StateId);
 
-        Stage.TeleportToNpc(session, "villager");
-        var villager = session.OpenTalk("villager");
-        Assert.True(villager.HostTurn);
-        Assert.Equal(["Hola."], villager.Lines);
+        Stage.TeleportToNpc(session, "mayor");
+        var mayor = session.OpenTalk("mayor");
+        Assert.True(mayor.HostTurn);
+        Assert.Equal(["Hola."], mayor.Lines);
 
         Stage.TeleportToNpc(session, "guide");
         var guide = session.OpenTalk("guide");
@@ -83,7 +83,7 @@ public sealed class NpcServiceTests
 
         Assert.Equal("request_item", turn.Intent);
         Assert.Equal("shopkeeper", turn.Npc);
-        Assert.Equal("stall-need", turn.Prompt);
+        Assert.Equal("shopkeeper.need", turn.Prompt);
         Assert.Contains("stall.give_water", turn.HostEvents);
         Assert.False(turn.FailForward);
         Assert.Contains(turn.Replies[0], GiveLines);
@@ -120,16 +120,16 @@ public sealed class NpcServiceTests
     }
 
     [Fact]
-    public void TheVillagerPointsTheBeaconAtTheNearestRiverBlock()
+    public void TheMayorPointsTheBeaconAtTheNearestRiverBlock()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
 
         var turn = session.Say("¿dónde está el río?");
 
         Assert.Equal("ask_directions", turn.Intent);
-        Assert.Equal(["villager.point"], turn.HostEvents);
+        Assert.Equal(["mayor.point"], turn.HostEvents);
         var pointer = session.Pointer;
         Assert.NotNull(pointer);
         Assert.Equal("río", pointer.Place);
@@ -138,9 +138,9 @@ public sealed class NpcServiceTests
         Assert.Equal(Stage.NearestRiver(session), pointer.Target.ToBlock());
         Assert.True(session.RiverPointedOut);
         var beacon = Assert.Single(WorldEventsOf(session, WorldEvents.BeaconSet));
-        Assert.Equal("villager", beacon.Npc);
+        Assert.Equal("mayor", beacon.Npc);
         var use = Assert.Single(Phrases(session));
-        Assert.Equal((PhraseIds.WhereIsTheRiver, PhraseUseKind.Supported, "villager", "río"), (use.PhraseId, use.Kind, use.Npc, use.Detail)); // S8: the card was up
+        Assert.Equal((PhraseIds.WhereIsTheRiver, PhraseUseKind.Supported, "mayor", "río"), (use.PhraseId, use.Kind, use.Npc, use.Detail)); // S8: the card was up
     }
 
     [Fact]
@@ -227,7 +227,7 @@ public sealed class NpcServiceTests
         Assert.Contains(second.Lines[0], GiveLines);
         Assert.Equal("¿Quieres pan?", second.Lines[1]);
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Bottle));
-        Assert.Equal("stall-offer", second.Prompt);
+        Assert.Equal("shopkeeper.offer", second.Prompt);
         Assert.Equal(PhraseUseKind.FailForward, Phrases(session).Single().Kind);
         Assert.Equal(["shopkeeper.ask", "shopkeeper.give"], session.Conversation.Records.Select(static r => r.HostTurn!.HostEvent));
     }
@@ -268,34 +268,34 @@ public sealed class NpcServiceTests
     }
 
     [Fact]
-    public void TheVillagerGreetsAsAHostTurnOnEveryVisitEvenAfterPointing()
+    public void TheMayorGreetsAsAHostTurnOnEveryVisitEvenAfterPointing()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         _ = session.Say("¿dónde está el río?");
-        Assert.Equal("pointing", session.Conversation.ContextOf("villager").AgentState.StateId);
+        Assert.Equal("pointing", session.Conversation.ContextOf("mayor").AgentState.StateId);
         session.EndTalk();
 
-        var again = session.OpenTalk("villager");
+        var again = session.OpenTalk("mayor");
 
         Assert.True(again.HostTurn);
         Assert.Equal(["Hola."], again.Lines);
-        Assert.Equal("pointing", session.Conversation.ContextOf("villager").AgentState.StateId);
-        Assert.Equal(["villager.greet", "villager.greet"], session.Conversation.Records.Select(static r => r.HostTurn?.HostEvent).OfType<string>());
+        Assert.Equal("pointing", session.Conversation.ContextOf("mayor").AgentState.StateId);
+        Assert.Equal(["mayor.greet", "mayor.greet"], session.Conversation.Records.Select(static r => r.HostTurn?.HostEvent).OfType<string>());
     }
 
     [Fact]
     public void ThePanelStateFollowsTheAgentStateForThePrompt()
     {
         var session = AtStall(out _);
-        Assert.Equal("stall-need", session.Conversation.PromptOf("shopkeeper"));
+        Assert.Equal("shopkeeper.need", session.Conversation.PromptOf("shopkeeper"));
         _ = session.Say("quiero agua, por favor");
-        Assert.Equal("stall-offer", session.Conversation.PromptOf("shopkeeper"));
+        Assert.Equal("shopkeeper.offer", session.Conversation.PromptOf("shopkeeper"));
         Assert.Equal("¿Quieres pan?", session.Conversation.PromptTextOf("shopkeeper"));
-        Assert.Equal("villager-open", session.Conversation.PromptOf("villager"));
-        Assert.Equal("guide-open", session.Conversation.PromptOf("guide"));
-        Assert.Equal("guide-review", session.Conversation.PromptOf("guide", review: true));
+        Assert.Equal("mayor.open", session.Conversation.PromptOf("mayor"));
+        Assert.Equal("guide.open", session.Conversation.PromptOf("guide"));
+        Assert.Equal("guide.review", session.Conversation.PromptOf("guide", review: true));
     }
 
     [Fact]
@@ -312,7 +312,7 @@ public sealed class NpcServiceTests
         Assert.Equal("árbol", session.Pointer!.Place);
         Assert.Equal("pointing", session.Conversation.GuideState.StateId);
         Assert.Equal("idle", session.Conversation.ContextOf("shopkeeper").AgentState.StateId); // the others did not move
-        Assert.Equal("idle", session.Conversation.ContextOf("villager").AgentState.StateId);
+        Assert.Equal("idle", session.Conversation.ContextOf("mayor").AgentState.StateId);
     }
 
     [Fact]
@@ -323,7 +323,7 @@ public sealed class NpcServiceTests
         _ = session.Say("zzz qqq");
 
         Assert.Equal(2, session.Conversation.ContextOf("shopkeeper").RepeatCountsByTag["not_communicated"]);
-        Assert.Empty(session.Conversation.ContextOf("villager").RepeatCountsByTag);
+        Assert.Empty(session.Conversation.ContextOf("mayor").RepeatCountsByTag);
         Assert.Empty(session.Conversation.Context.RepeatCountsByTag);
     }
 
@@ -379,7 +379,7 @@ public sealed class NpcServiceTests
         // the fruit); V11 the baker's two (she sells bread, and pays for the wood); V12 the smith's one (he gives the axe for the order); V13 the farmer's two (he sells
         // apples at a coin each, and gives three for the water); V15 the three buyers' (the baker and the smith buy wood, the farmer fruit, a coin each).
         // W08 adds the baker's six as the teacher at a station: the repeat, the slow recording and the help, the missing ingredients, the recipe taught and the accepted offer to bake.
-        Assert.Equal(33, table.Mapped().Count); // Z06d: baker.point, farmer.point, innkeeper.point, shopkeeper.point, smith.point; Y11: villager.give_stake and villager.buy_plot; W10: stall.sell_goods (the flour, then the cloth, leather and clothes, I08a) and stall.buy_bread; Y06: innkeeper.room; I08a: smith.sell_iron
+        Assert.Equal(33, table.Mapped().Count); // Z06d: baker.point, farmer.point, innkeeper.point, shopkeeper.point, smith.point; Y11: mayor.give_stake and mayor.buy_plot; W10: stall.sell_goods (the flour, then the cloth, leather and clothes, I08a) and stall.buy_bread; Y06: innkeeper.room; I08a: smith.sell_iron
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), table.Of("baker", "baker.buy_wood"));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), table.Of("smith", "smith.buy_wood"));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Berry, 1), table.Of("farmer", "farmer.buy_fruit"));
@@ -391,8 +391,8 @@ public sealed class NpcServiceTests
         Assert.Equal(NpcEffectKind.GiveItem, table.Of("shopkeeper", "stall.give_water").Kind);
         Assert.Equal(ItemId.Bottle, table.Of("shopkeeper", "stall.give_water").Item);
         Assert.Equal(TestItems.Bread, table.Of("shopkeeper", "stall.give_bread").Item);
-        Assert.Equal(TestItems.Bread, table.Of("villager", "villager.give").Item);
-        Assert.Equal(NpcEffect.PointAtSlotNamed("place"), table.Of("villager", "villager.point")); // V02: the place the learner names (it was point_at_noun río)
+        Assert.Equal(TestItems.Bread, table.Of("mayor", "mayor.give").Item);
+        Assert.Equal(NpcEffect.PointAtSlotNamed("place"), table.Of("mayor", "mayor.point")); // V02: the place the learner names (it was point_at_noun río)
         Assert.Equal(ItemId.WaterBottle, table.Of("guide", "guide.give_water").Item);
         Assert.Equal(NpcEffect.PointAtSlotNamed("place"), table.Of("fisher", "fisher.point"));
         Assert.Equal(NpcEffect.PointAtSlotNamed("item"), table.Of("fisher", "fisher.show")); // ¿Hay un pozo?: the noun after hay

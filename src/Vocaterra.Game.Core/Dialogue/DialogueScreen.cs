@@ -109,7 +109,7 @@ public sealed class DialogueScreen : IScreen
     public bool FreesMouse => true;
 
     /// <summary>
-    /// Opens the panel on an NPC: its opening is a core host turn when its state has one (the shopkeeper's question, the villager's hello, the
+    /// Opens the panel on an NPC: its opening is a core host turn when its state has one (the shopkeeper's question, the mayor's hello, the
     /// guide's transfer offer), otherwise its prompt's text, and the guide's review question when one is due. The key that opened the panel
     /// (<paramref name="openedBy"/>: T or E) is swallowed by the text event; T opens the text box at once.
     /// </summary>

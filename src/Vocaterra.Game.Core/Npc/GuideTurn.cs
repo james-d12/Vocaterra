@@ -119,7 +119,7 @@ public enum NameCheck
 /// <param name="Player">The tile under the middle of the player's body (the origin of every direction the guide gives).</param>
 /// <param name="Cursor">The tile under the mouse pointer, or <see langword="null"/> when there is none.</param>
 /// <param name="PointerActive">Whether an arrow from an earlier question is still on screen (the help line then says to follow it).</param>
-/// <param name="Review">Whether the line answers the guide's review question: it is evaluated on the <c>guide-review</c> prompt and <paramref name="Cursor"/> is the tile she pointed at.</param>
+/// <param name="Review">Whether the line answers the guide's review question: it is evaluated on the <c>guide.review</c> prompt and <paramref name="Cursor"/> is the tile she pointed at.</param>
 /// <param name="WeatherKey">The dialogue key of the weather at the moment of the turn (<c>AtmosphereSnapshot.Say</c>, E07), which picks the pool of an NPC's answer to «¿Qué tiempo hace?» (<see cref="NpcEntry.WeatherAnswers"/>); <see langword="null"/> when the world has none (the plain answer then stands).</param>
 /// <param name="PromptOverride">The prompt to evaluate the line on instead of the NPC's own (S8: the guide's phrase review is answered on the prompt the phrase was taught at, so the core recognizes its intent); <see langword="null"/> for an ordinary turn.</param>
 /// <param name="Facts">The world as the guide sees it for this turn: a copy of the blocks around the player taken when the line was submitted (<see cref="WorldFacts.Snapshot"/>), so the turn does not read a world that keeps changing under the worker thread; <see langword="null"/> uses the facts the guide was built with.</param>
@@ -167,8 +167,8 @@ public sealed record PlotFacts(bool Owned, bool Marked, int Price);
 /// <param name="Words">The line's normalized words with the resolver's readings (<see cref="GuideWord.From(PipelineResult)"/>), or <see langword="null"/> for a turn built by hand.</param>
 /// <param name="Input">How the line arrived (typed, spoken, or sent by a button); the word counts apply the credit of this kind (<see cref="CreditRules"/>).</param>
 /// <param name="Confidence">For a spoken line, how sure Vosk was of the words (0 to 1, the mean of its per-word confidences without the <c>[unk]</c> marks, <see cref="UncertaintyRule.MeanWordConfidence"/>); <see langword="null"/> for a typed line or a button.</param>
-/// <param name="Npc">The NPC the line was said to (<c>guide</c>, <c>shopkeeper</c>, <c>villager</c>); the type's name is the guide's from S3, when she was the only one.</param>
-/// <param name="Prompt">The prompt the line was evaluated on (<c>stall-need</c>).</param>
+/// <param name="Npc">The NPC the line was said to (<c>guide</c>, <c>shopkeeper</c>, <c>mayor</c>); the type's name is the guide's from S3, when she was the only one.</param>
+/// <param name="Prompt">The prompt the line was evaluated on (<c>shopkeeper.need</c>).</param>
 /// <param name="RepairKind">The core's repair step after an unclear line (ask again, slow repeat, offer choices, give up), or <see langword="null"/> for a line that was understood.</param>
 /// <param name="FollowUp">What the NPC says after the rest because of a host decision, not the player's line (the shopkeeper's fail-forward line), or <see langword="null"/>.</param>
 /// <param name="FailForward">Whether the game carried on without the player's phrase: the shopkeeper handed over the bottle after the exchange ran out (<c>stall.give_water</c> is among <paramref name="HostEvents"/>).</param>

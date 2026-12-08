@@ -79,13 +79,13 @@ public class ContentLoaderTests
     {
         using var bundle = new TempBundle();
         bundle.Touch("prompts/prompts.json");
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
         bundle.Delete("answer-sets/places-basic.json");
 
         var exception = LoadFails(bundle.Directory);
 
         Assert.Contains(exception.Problems, p => p.StartsWith("prompts/prompts.json: hash mismatch", StringComparison.Ordinal));
-        Assert.Contains(exception.Problems, p => p.StartsWith("effects/effects.json: hash mismatch", StringComparison.Ordinal));
+        Assert.Contains(exception.Problems, p => p.StartsWith("evaluation/evaluation-config.json: hash mismatch", StringComparison.Ordinal));
         Assert.Contains(exception.Problems, p => p.StartsWith("answer-sets/places-basic.json: file is missing", StringComparison.Ordinal));
         foreach (var problem in exception.Problems)
         {
@@ -93,6 +93,29 @@ public class ContentLoaderTests
         }
 
         Assert.StartsWith("Content bundle is invalid (", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheBundleLoadsWithoutAnEffectsFile()
+    {
+        // M122: effects/effects.json is optional. The game's bundle has none, and its effect table is empty.
+        Assert.False(File.Exists(Path.Combine(TestSupport.BundleDir, "effects", "effects.json")));
+
+        var loaded = SpanishContent.Load(TestSupport.BundleDir, new ContentLoadOptions { VerifyHashes = true });
+
+        Assert.Empty(loaded.Effects.Effects);
+    }
+
+    [Fact]
+    public void APresentEffectsFileIsValidatedAsBefore()
+    {
+        using var bundle = new TempBundle();
+        bundle.WriteWithProvenance("effects/effects.json", """{ "effects": [ { "effectId": "e1", "intent": "no_such_intent", "kind": "trade_price", "curve": [ { "correctness": 0, "value": 1 }, { "correctness": 1, "value": 2 } ] } ] }""");
+        bundle.Rehash();
+
+        var problems = LoadFails(bundle.Directory).Problems;
+
+        Assert.Contains(problems, p => p.StartsWith("effects/effects.json: effect 'e1' references unknown intent 'no_such_intent'", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -265,12 +288,12 @@ public class ContentLoaderTests
     public void ABomAtTheStartOfAFileIsTolerated()
     {
         using var bundle = new TempBundle();
-        var text = bundle.Read("effects/effects.json");
-        File.WriteAllBytes(bundle.PathOf("effects/effects.json"), [.. new byte[] { 0xEF, 0xBB, 0xBF }, .. Encoding.UTF8.GetBytes(text)]);
+        var text = bundle.Read("evaluation/evaluation-config.json");
+        File.WriteAllBytes(bundle.PathOf("evaluation/evaluation-config.json"), [.. new byte[] { 0xEF, 0xBB, 0xBF }, .. Encoding.UTF8.GetBytes(text)]);
 
         var loaded = SpanishContent.Load(bundle.Directory);
 
-        Assert.Equal(TestSupport.Bundle.Effects, loaded.Effects);
+        Assert.Equal(TestSupport.Bundle.EvaluationConfig, loaded.EvaluationConfig);
     }
 
     public static TheoryData<string, string> Damages()
@@ -284,12 +307,12 @@ public class ContentLoaderTests
             { "answer-set-renamed", "answerSetId 'hellos' must equal the file name 'yes-no'" },
             { "agent-renamed", "references unknown agent 'guide'" },
             { "agent-renamed", "agentId 'agent' must equal the file name 'guide'" },
-            { "dialogue-pool-renamed", "says unknown dialogue intent 'villager_thank'" },
+            { "dialogue-pool-renamed", "says unknown dialogue intent 'mayor.thank'" },
             { "dialogue-no-not-understood", "needs a 'not_understood' pool" },
             { "template-unknown-modifier", "line 'guide.point.found.1' of 'guide.point.found' does not render" },
             { "template-unclosed-brace", "does not render" },
-            { "template-unknown-slot", "line 'villager_thank.1' of 'villager_thank' does not render" },
-            { "variant-pool-too-big", "variant pool 'farewell_reply' has 9 variants but dialogue intent 'farewell_reply' only has 3" },
+            { "template-unknown-slot", "line 'mayor.thank.1' of 'mayor.thank' does not render" },
+            { "variant-pool-too-big", "variant pool 'guide.farewell' has 9 variants but dialogue intent 'guide.farewell' only has 3" },
             { "transition-to-undefined-state", "undefined state 'nowhere'" },
             { "negated-on-host-event", "host-event transition of state" },
             { "effect-unknown-intent", "effect 'fx_effect' references unknown intent 'gone'" },
@@ -297,19 +320,20 @@ public class ContentLoaderTests
             { "negative-epsilon", "evaluation/evaluation-config.json: " },
             { "zero-min-repeat", "feedback/feedback-policy.json: " },
             { "duplicate-answer-id", "answer-sets/yes-no.json: Duplicate answerId 'yes'" },
-            { "empty-prompt-text", "prompt 'guide-offer' has a text that is empty or has leading or trailing whitespace" },
-            { "blank-prompt-text", "prompt 'guide-offer' has a text that is empty or has leading or trailing whitespace" },
-            { "padded-prompt-text", "prompt 'guide-offer' has a text that is empty or has leading or trailing whitespace" },
+            { "empty-prompt-text", "prompt 'guide.offer' has a text that is empty or has leading or trailing whitespace" },
+            { "blank-prompt-text", "prompt 'guide.offer' has a text that is empty or has leading or trailing whitespace" },
+            { "padded-prompt-text", "prompt 'guide.offer' has a text that is empty or has leading or trailing whitespace" },
         };
     }
 
     // Each damage edits the parsed JSON of the bundle, so it keeps working when the lessons change the text of a file; it breaks only when the structure it names goes.
     private static void Damage(TempBundle bundle, string name)
     {
+        bundle.ExpandAgents(); // the cases below edit agents as long-form JSON, whichever form the bundle's agent files are in
         switch (name)
         {
             case "prompt-unknown-slot-grammar":
-                bundle.EditJson("prompts/prompts.json", root => root[0]!["slotGrammarIds"] = new JsonArray("no such grammar"));
+                bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["slotGrammarIds"] = new JsonArray("no such grammar"));
                 break;
             case "intent-renamed":
                 bundle.EditJson("intents/intents.json", root => Intent(root, "greet")["intentId"] = "hello");
@@ -321,7 +345,7 @@ public class ContentLoaderTests
                 bundle.EditJson("agents/guide.json", root => root["agentId"] = "agent");
                 break;
             case "dialogue-pool-renamed":
-                bundle.EditJson("dialogue/dialogue.json", root => RenamePool(root, "villager_thank", "villager_gone"));
+                bundle.EditJson("dialogue/dialogue.json", root => RenamePool(root, "mayor.thank", "villager_gone"));
                 break;
             case "dialogue-no-not-understood":
                 bundle.EditJson("dialogue/dialogue.json", root => RenamePool(root, "not_understood", "not_heard"));
@@ -333,23 +357,23 @@ public class ContentLoaderTests
                 bundle.EditJson("dialogue/dialogue.json", root => SetLine(root, "guide.point.found", 1, "Mira: {place:article(def} está aquí."));
                 break;
             case "template-unknown-slot":
-                bundle.EditJson("dialogue/dialogue.json", root => SetLine(root, "villager_thank", 0, "Hola {nobody:bogus}."));
+                bundle.EditJson("dialogue/dialogue.json", root => SetLine(root, "mayor.thank", 0, "Hola {nobody:bogus}."));
                 break;
             case "variant-pool-too-big":
                 bundle.EditJson(
                     "agents/guide.json",
-                    root => root["variantPools"]!.AsArray().Single(pool => pool!["id"]!.GetValue<string>() == "farewell_reply")!["count"] = 9);
+                    root => root["variantPools"]!.AsArray().Single(pool => pool!["id"]!.GetValue<string>() == "guide.farewell")!["count"] = 9);
                 break;
             case "transition-to-undefined-state":
-                bundle.EditJson("agents/villager.json", root => root["states"]![0]!["transitions"]!.AsArray().First(t => t!["to"] is not null)!["to"] = "nowhere");
+                bundle.EditJson("agents/mayor.json", root => root["states"]![0]!["transitions"]!.AsArray().First(t => t!["to"] is not null)!["to"] = "nowhere");
                 break;
             case "negated-on-host-event":
                 bundle.EditJson(
-                    "agents/villager.json",
+                    "agents/mayor.json",
                     root => root["states"]![0]!["transitions"]!.AsArray().Add(JsonNode.Parse("{\"onHostEvent\":\"fx_ping\",\"on\":{\"negated\":true},\"to\":\"idle\",\"actions\":[]}")));
                 break;
             case "effect-unknown-intent":
-                bundle.Write(
+                bundle.WriteWithProvenance(
                     "effects/effects.json",
                     "{\"effects\":[{\"effectId\":\"fx_effect\",\"intent\":\"gone\",\"kind\":\"k\",\"curve\":[{\"correctness\":0,\"value\":0},{\"correctness\":1,\"value\":1}],\"requiresCommunicated\":true}]}");
                 break;
@@ -366,13 +390,13 @@ public class ContentLoaderTests
                 bundle.EditJson("answer-sets/yes-no.json", root => root["answers"]![1]!["answerId"] = "yes");
                 break;
             case "empty-prompt-text":
-                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide-offer")["text"] = string.Empty);
+                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide.offer")["text"] = string.Empty);
                 break;
             case "blank-prompt-text":
-                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide-offer")["text"] = "   ");
+                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide.offer")["text"] = "   ");
                 break;
             case "padded-prompt-text":
-                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide-offer")["text"] = " " + PromptNamed(root, "guide-offer")["text"]!.GetValue<string>());
+                bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide.offer")["text"] = " " + PromptNamed(root, "guide.offer")["text"]!.GetValue<string>());
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(name), name, null);
@@ -386,7 +410,7 @@ public class ContentLoaderTests
 
     private static JsonNode PromptNamed(JsonNode root, string id)
     {
-        return root.AsArray().Single(node => node!["promptId"]!.GetValue<string>() == id)!;
+        return CatalogLoaderTests.PromptArray(root).Single(node => node!["promptId"]!.GetValue<string>() == id)!;
     }
 
     private static void RenamePool(JsonNode root, string from, string to)
@@ -420,13 +444,13 @@ public class ContentLoaderTests
     public void APromptTextIsOptionalAndIsLoaded()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide-offer")["text"] = null);
+        bundle.EditJson("prompts/prompts.json", root => PromptNamed(root, "guide.offer")["text"] = null);
         bundle.Rehash();
 
         var loaded = SpanishContent.Load(bundle.Directory);
 
-        Assert.Null(loaded.Prompts["guide-offer"].Text);
-        Assert.False(string.IsNullOrWhiteSpace(TestSupport.Bundle.Prompts["guide-offer"].Text));
+        Assert.Null(loaded.Prompts["guide.offer"].Text);
+        Assert.False(string.IsNullOrWhiteSpace(TestSupport.Bundle.Prompts["guide.offer"].Text));
     }
 
     [Fact]
@@ -443,17 +467,17 @@ public class ContentLoaderTests
     public void ADuplicatePromptIdIsReported()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root[0]!["promptId"] = root[1]!["promptId"]!.GetValue<string>());
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["promptId"] = CatalogLoaderTests.PromptArray(root)[1]!["promptId"]!.GetValue<string>());
         bundle.Rehash();
 
-        Assert.Contains(LoadFails(bundle.Directory).Problems, p => p.Contains("Duplicate promptId 'guide-open'", StringComparison.Ordinal));
+        Assert.Contains(LoadFails(bundle.Directory).Problems, p => p.Contains("Duplicate promptId 'guide.open'", StringComparison.Ordinal));
     }
 
     [Fact]
     public void AnUnknownEnumNameIsReported()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root[0]!["mode"] = "Sideways");
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root)[0]!["mode"] = "Sideways");
         bundle.Rehash();
 
         Assert.Contains(LoadFails(bundle.Directory).Problems, p => p.StartsWith("prompts/prompts.json: ", StringComparison.Ordinal));

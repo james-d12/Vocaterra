@@ -9,7 +9,7 @@ Everything the game says, shows and builds its world from, outside the code. The
 | --- | --- | --- |
 | `game-v1/` | The content bundle: the core's files and the game's files, in the target language (Spanish), with ids for everything the learner reads in their own language. Its `manifest.json` pins the sha256 of every file; a save records the bundle's hash. | yes, by its manifest |
 | `locale/` | The learner's support language (L1): `locales.json` and one folder per locale (`en/` only), every string by its id. Outside game-v1's hash, so an edit here touches no save, fixture or golden; game-v1's `supportLanguage` names the default locale. | yes, by its own manifest |
-| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. | no |
+| `schema/` | The JSON Schemas of the game's files (draft-07), for editors and for one test. The core's formats are in `schema/core/` (CL04: one schema per format, mapped to editors by glob in `core/mappings.json`; see `schema/README.md`). | no |
 | `grammar/` | The grammar check's strings, its committed LanguageTool cache and its waivers (`docs/game/content.md`). | no |
 | `PHRASES.md` | The phrase sheet's source of truth (D-game-10); `PhraseSheetTests` keeps `game-v1/game/phrases.json` in step with it. | no |
 | `speech-index.json` | What each pre-rendered WAV of `game-v1/speech/<speaker>/` (the word cards in `speech/cards/`) says, and how it was rendered. | no |
@@ -98,6 +98,12 @@ Everything the game says, shows and builds its world from, outside the code. The
 - **Changing a format.** Change the loader, the schema and the files together. A field the loader reads but the schema lacks fails the test
   for the file that uses it.
 
+## Design prose: `notes/` (CL06)
+
+A design text longer than one line of 160 characters (an `about`, `notes` or `description` in `game-v1/`) does not stay in the hashed data:
+its prose lives in `content/notes/<the data file's path>.md`, listed in `content/notes/README.md`, and the data file keeps one short line that
+points there. Edit the prose in the note; the bundle hash does not move. `ProseLengthTests` refuses a longer string in the bundle; the move is by hand.
+
 ## The edit loop
 
 1. Edit the files (the schema checks them in the editor).
@@ -107,7 +113,7 @@ Everything the game says, shows and builds its world from, outside the code. The
    each heavy step, and refuses to start under it. In order, it:
    1. runs `scripts/content.sh refresh` (below);
    2. with `--grammar`, starts the local LanguageTool server, checks the strings the cache lacks and prunes the entries no string uses, checks
-      that a cache rebuilt from nothing equals it (CI's `languagetool` job), prints every new finding, and stops the server, even on a failure
+      that a cache rebuilt from nothing equals it (CI's `grammar-check` job), prints every new finding, and stops the server, even on a failure
       (`docs/game/content.md`, "Refreshing the cache"). Read each finding it prints: fix the content, or add a waiver with its reason to
       `grammar/game-v1-waivers.json`. Without `--grammar`, new Spanish stops the loop at step 1;
    3. asks the renderer which speech files are new or changed (`scripts/prerender-speech.sh --check`) and, with `--speech`, renders them and
@@ -130,7 +136,7 @@ Everything the game says, shows and builds its world from, outside the code. The
    - rewrites `game-v1/manifest.json` and `locale/manifest.json`;
    - lists any file with no provenance item;
    - validates;
-   - runs the gate's lint at the bundle's ceiling, A2 (`--strict --level a2 --fail-on-level --host-pools 'guide.*'`: a lemma above A2 in a
+   - runs the gate's lint at the bundle's ceiling, A2 (`--strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh content/game-v1)"`, the list of the pools the host says: `guide.*`, `<lesson id>.*` for each lesson, `<npc>.class_offer`; a lemma above A2 in a
      dialogue line, a prompt's text or an answer set's canonical answer fails), then `cefr-check` at A2, which fails on any lemma it lists, and
      at A1, a report of what is above A1 that never fails (village-plan 3.9, D-game-22 (b));
    - runs the game's own checks between its files (`dotnet run --project src/Vocaterra.Host -- --validate-content`): a phrase, line, prompt,
@@ -141,6 +147,11 @@ Everything the game says, shows and builds its world from, outside the code. The
    listening checklist), and the re-recorded goldens in a commit of their own. Run the whole suite (`scripts/test.sh full`,
    or the loop with `--tier full`) before the milestone ends. The core's tests run on `game-v1` too (R02), so a failing core test is the signal
    that the edit broke something the core relies on.
+
+## Tools
+
+There is no authoring CLI: CL05 built one and CL23 removed it before the pull request (D-game-41, last paragraph). The edit loop's verbs are the core's
+(`scripts/content.sh validate|lint|hash|grammar|...`) and `scripts/content.sh refresh`.
 
 ## Items (I01)
 
@@ -159,8 +170,7 @@ side and running it, since the hash is computed from the files.
 
 ## Adding things
 
-These steps are by hand. An authoring CLI that does them (`new npc|objective|lesson`, `refs <id>` to find an id's uses, and `check`) is
-specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not built.
+These steps are by hand; there is no authoring CLI (D-game-41, [the content-layers plan](../docs/game/content-layers-plan.md)).
 
 - **A trigger.** A tip, a lesson's `do` step and an objective's step wait for a trigger: `{ "event": "<world event>", "npc": "<agent>", "detail":
   "<exact detail>" }` (only `event` is required; a tip may also wait for `start` or `aimed_npc`). The events are `WorldEvents` (`Event/WorldEvent.cs`), and the
@@ -209,12 +219,12 @@ specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not 
 - **An item and its word (the stake, Y10).** An item is a row of `game/items.json` ("Adding an item" below: the steps for the row, the picture, the noun, the word and the shop). Two worked examples: the stake (`estaca`: in neither of the core's lists, so it joins the end of `cefr/a1.txt` with its reason and
   `lexicon/game.json` with its forms, `estaca`, `estacas`, feminine; it reads in the request forms, `Quiero una estaca`, `¿Me das una estaca?`: `request_item`, slot `estaca`; a bare «una estaca» is `unknown`, as «una manzana» is) and the camp kit (`camp-kit`, stack of one): its noun is `equipo` (A2, in the
   lexicon; `{"lemma": "equipo", "items": ["camp-kit"], "labels": {"camp-kit": "equipo de campamento"}}`), so the inventory and the word card read «equipo de campamento» and the line says «Toma el equipo»; `tienda` stays the stall's word.
-- **The mayor and the plot (Y11).** Tomás, `villager`, is the `alcalde` (`label` «Alcalde», `npc.villager.role` "The mayor"; `alcalde` and `terreno` joined the end of `cefr/a1.txt` like `estaca`, but not `lexicon/game.json`: the Wiktionary import already has both as nouns, and `GeneratedLexiconTests.TheImportLeavesTheHandAuthoredWordsAlone` refuses a hand-authored entry for a lemma the import defines; `terreno` is a catalogue
-  noun with no item so a request for it can be answered). His agent keeps `idle` and `pointing` and has two states for a yes-or-no question, `offering_stake` (prompt `mayor-stake`) and `offering_plot` (prompt `mayor-sell`), the shape of an order's offer:
-  from the play session the checklist `my-land` is shown from (day 2), when the talk opens, `villager.offer_stake` while the player has no stake and no plot, and `villager.offer_plot` once a plot is marked (`LandOfferAt`; a stale offer is
-  taken back silently by `villager.offer_gone`). «Sí» in the first raises `villager.give_stake` (`give_item` of the stake; no second stake is given while one is held or once land is owned; the sale takes the stake from the bag with the coins, Y15); his `patience` (prompt `mayor-stake`, two misses, one after help) gives it
-  after «no sé» or two missed lines. «Sí» or a request for the plot in the second raises `villager.buy_plot` (the kind `sell_plot`, `{"item": "camp-kit"}`: the price is `game/land.json`'s). A request for `terreno` or `tierra` at any state goes
-  through his `villager.give` row (`instead: {"terreno": "sell_plot", "tierra": "sell_plot"}`). The sale's misses are `villager.already_owned`, `no_plot` (a stake in the bag, nothing marked or the marked plot no longer passes the land rules),
+- **The mayor and the plot (Y11).** Tomás, `mayor`, is the `alcalde` (`label` «Alcalde», `npc.mayor.role` "The mayor"; `alcalde` and `terreno` joined the end of `cefr/a1.txt` like `estaca`, but not `lexicon/game.json`: the Wiktionary import already has both as nouns, and `GeneratedLexiconTests.TheImportLeavesTheHandAuthoredWordsAlone` refuses a hand-authored entry for a lemma the import defines; `terreno` is a catalogue
+  noun with no item so a request for it can be answered). His agent keeps `idle` and `pointing` and has two states for a yes-or-no question, `offering_stake` (prompt `mayor.stake`) and `offering_plot` (prompt `mayor.sell`), the shape of an order's offer:
+  from the play session the checklist `my-land` is shown from (day 2), when the talk opens, `mayor.offer_stake` while the player has no stake and no plot, and `mayor.offer_plot` once a plot is marked (`LandOfferAt`; a stale offer is
+  taken back silently by `mayor.offer_gone`). «Sí» in the first raises `mayor.give_stake` (`give_item` of the stake; no second stake is given while one is held or once land is owned; the sale takes the stake from the bag with the coins, Y15); his `patience` (prompt `mayor.stake`, two misses, one after help) gives it
+  after «no sé» or two missed lines. «Sí» or a request for the plot in the second raises `mayor.buy_plot` (the kind `sell_plot`, `{"item": "camp-kit"}`: the price is `game/land.json`'s). A request for `terreno` or `tierra` at any state goes
+  through his `mayor.give` row (`instead: {"terreno": "sell_plot", "tierra": "sell_plot"}`). The sale's misses are `mayor.already_owned`, `no_plot` (a stake in the bag, nothing marked or the marked plot no longer passes the land rules),
   `no_stake` (none: his answer gives one), `cant_pay` and `no_room`; the validator wants a state that takes each, the two offers in the initial state and the two offering states with a prompt that takes «sí» and «no». «No sé» at the sale
   gets help, never the land: the coins are the game's rule, not the language's. The checklist `my-land` («Mi terreno», `"session": 2`: it never ends a session, so it never holds sleep back) has the step `stake` (the stake in the bag, counted
   as the camp's wood is), `buy` (`plot_bought`, restored from `systems.land.owned` by the hook `plot-owned`), `camp` (`camp_placed`, noun `campamento`, restored by `camp-placed` from the save's camp) and `fire` (`fire_lit` with the detail `camp.fire`,
@@ -245,7 +255,7 @@ specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not 
   - `point_at_slot` (`slot`, `"place"`): the beacon goes to the place a slot of the learner's line names. The word is looked up among the scene's labels
     (`tienda` is the stall; of several points with one label, the nearest: `casa`); a labelled place made of its word's blocks is its nearest block joined to its point (the river,
     `río`: its water, not the well's, V04); a catalogue noun no label shows is its nearest block (`árbol`); any other word is no place. Then the NPC does not say the line of the action
-    that pointed (`Mira, está allí.`) and is raised `<npc>.unknown_place` as a host turn, so its agent needs that transition (`villager.unknown_place`:
+    that pointed (`Mira, está allí.`) and is raised `<npc>.unknown_place` as a host turn, so its agent needs that transition (`mayor.unknown_place`:
     `No sé dónde está.`; the validator checks one state takes it). Every answer logs `place_asked` with the place found (`stall`, `river`, `árbol`) or
     `unknown`.
   - `take_item` (`item`, and `count` as for `give_item`): the NPC takes the items, all of them or none; logged as `item_taken` (`madera, request`).
@@ -314,22 +324,23 @@ specified for later in `docs/game/content-plan.md` section 3.8 (C10); it is not 
   nothing more is asked of the learner (D-game-8, D-game-9): the goods are taken (`item_taken`, `madera, order`), the NPC's agent is raised
   `<npc>.delivered` as the talk's opening (its thanks, in its own pool and voice), the host event of that line is the reward (a `give_item` in
   `host-events.json`: `baker.pay`, four coins), `order_delivered` is logged (the NPC; the detail is the order's id) and the order is done. So the agent
-  needs `{ "onHostEvent": "baker.delivered", "to": ..., "actions": [{ "dialogueIntent": "baker_delivered", "hostEvent": "baker.pay", ... }] }` in **every**
+  needs `{ "onHostEvent": "baker.delivered", "to": ..., "actions": [{ "dialogueIntent": "baker.delivered", "hostEvent": "baker.pay", ... }] }` in **every**
   state (the validator checks), and the line and its gloss as any NPC line. Without all the goods the talk opens as usual and nothing is taken.
 - **An NPC.** See "Adding an NPC" below: since schema 2 (V01) an NPC needs data only.
 - **An NPC line.** Add it to `game-v1/dialogue/dialogue.json` (the core's file) and its gloss to `locale/en/lines.json` (`line.<lineId>`). The line
-  speaks with the voice of the NPC whose pool it is in (`<id>_*`, or `guide.lesson.<id>.*` for a lesson line; every other pool is the guide's).
+  speaks with the voice of the NPC whose pool it is in (`<id>.*`; a lesson line, `<lesson>.<name>`, the NPC its lesson's `speakers` table names; the shared `small_talk.*` and every other pool are the guide's).
+  Every dialogue pool, line, gloss and recording is named `<owner>.<name>` (D-game-41): the owner is an NPC id, a lesson id or a shared module (`small_talk.thanks`); a prompt follows it (`mayor.open`).
 
 ## Adding an NPC
 
 An NPC is data alone since schema 2 of `game/npcs/<id>.json` (village-plan V01): no code names it. A fisher, `fisher`, takes these files, in this order (the
 fisher Mar of the lesson `el-pueblo`, village-plan V10, was added exactly so; his files are the worked example, and the baker Luz of `numeros-y-pan`, V11, with
-her purchase and her order, is the second; the smith Domingo and the farmer León of `gente-del-pueblo`, V12, are two more, met in the villager's lesson; the innkeeper Rosa, Y06, has no lesson: an offer on a yes-or-no prompt, `patience` and a host event that grants the room, like the shopkeeper's bottle):
+her purchase and her order, is the second; the smith Domingo and the farmer León of `gente-del-pueblo`, V12, are two more, met in the mayor's lesson; the innkeeper Rosa, Y06, has no lesson: an offer on a yes-or-no prompt, `patience` and a host event that grants the room, like the shopkeeper's bottle):
 
 1. **The core's agent and prompts** (`game-v1/agents/fisher.json`, `game-v1/prompts/prompts.json`): the agent's states and transitions, with an
    `onHostEvent` transition for the event it opens a talk with (`fisher.greet`) in each state that greets; one prompt per state it waits in
-   (`fisher-open`, ...), each with `"agentId": "fisher"`, an answer set and the allowed intents. Its lines go in `game-v1/dialogue/dialogue.json`
-   as pools named `fisher_*` (its own) and `guide.lesson.fisher.*` (its lesson lines, which the content lint counts as the game's).
+   (`fisher.open`, ...), each with `"agentId": "fisher"`, an answer set and the allowed intents. Its lines go in `game-v1/dialogue/dialogue.json`
+   as pools named `fisher.*` (its own) and `<lesson>.*` (its lesson lines, which the lesson's `speakers` table gives to the NPC, and which the content lint counts as the game's through `--host-pools`).
 2. **`game-v1/game/npcs/fisher.json`** (`npc.schema.json`, schema 2):
 
    ```json
@@ -340,8 +351,8 @@ her purchase and her order, is the second; the smith Domingo and the farmer Leó
      "label": "Pescador",
      "name": "Mar",
      "figure": "fisher",
-     "focus": { "fisher-open": [ "donde-esta-la-panaderia", "donde-esta-la-herreria" ] },
-     "prompts": { "idle": "fisher-open", "pointing": "fisher-more" },
+     "focus": { "fisher.open": [ "donde-esta-la-panaderia", "donde-esta-la-herreria" ] },
+     "prompts": { "idle": "fisher.open", "pointing": "fisher-more" },
      "opening": { "event": "fisher.greet", "when": "always" },
      "voice": { "speaker": 53, "name": "em_santa", "speed": 0.9 }
    }
@@ -352,7 +363,7 @@ her purchase and her order, is the second; the smith Domingo and the farmer Leó
      of the sentence, and no grammar has room for it. A name a preposition or an article binds (`el pan de Luz`) or another joins (`Luz y Mar comieron pan`) stays.
    - `prompts`: by state of the agent, the prompt the NPC waits on there; a state not listed waits on the initial state's, which must be listed.
      The key `review` is no state: it names the prompt of the guide's review question (only the guide has one).
-   - `opening`: `always` raises the event at every talk (the villager's "Hola."), `first` at the first talk only, while the agent is in its
+   - `opening`: `always` raises the event at every talk (the mayor's "Hola."), `first` at the first talk only, while the agent is in its
      initial state (the shopkeeper's "¿Qué necesitas?"), `never` opens with the prompt's text (the guide; no `event`).
    - `voice`: the Kokoro speaker id and the voice's name (`docs/nlp/api.md` section 6: 28 `ef_dora`, 29 `em_alex`, 53 `em_santa`), and the speed of
      the normal recordings (the slow ones are 0.8 of it). The renderer records every line of the NPC with it. The other voices of the model that read
@@ -365,20 +376,19 @@ her purchase and her order, is the second; the smith Domingo and the farmer Leó
      the owner has heard them (D-game-22 (d); the checklist's preface lists them).
    - `keyWords` (optional): catalogue nouns whose cards the NPC shows alone before its first question (the shopkeeper's `agua` and `pan`). The save
      keeps one flag, so the key words are taught once a game, at the first NPC that has them.
-   - `poolPrefix` (optional): the name its pools carry when it is not the id (the shopkeeper's pools are `shop_*` and `guide.lesson.shop.*`).
    - `focus` (needed where a prompt it waits on is the home of rows): the learner phrases each such prompt practises (their home, with a scaffold to
-     fade), from the rows of `game/phrases.json` whose `prompt` it is (`fisher-open`: his two directions; the baker's `baker-open`: `quiero-dos-panes`,
+     fade), from the rows of `game/phrases.json` whose `prompt` it is (`fisher.open`: his two directions; the baker's `baker.open`: `quiero-dos-panes`,
      `cuanto-cuesta`, `hay-pan`). Outside a lesson the panel shows their cards, and a turn of one of their intents is credited to that phrase; of two with
-     one intent (the fisher's), the one that names the place asked; and of one that names another place than the turn asks about (the villager's `¿Dónde está el
+     one intent (the fisher's), the one that names the place asked; and of one that names another place than the turn asks about (the mayor's `¿Dónde está el
      río?` for `¿dónde está la panadería?`, V14), the row another NPC practises that names it (a transfer), else none. A prompt that is the home of no row may practise another NPC's (the farmer's
-     `farmer-open` takes the smith's `como-te-llamas` and `que-haces`; a phrase at home with two NPCs is no transfer at either). Its lesson prompts need
+     `farmer.open` takes the smith's `como-te-llamas` and `que-haces`; a phrase at home with two NPCs is no transfer at either). Its lesson prompts need
      none: each step names its own phrase. Without a focus a turn is still credited to the prompt's own row (village-plan V12b; before it the baker's
      `quiero dos panes` was the stall's `pedir-agua`), but no card shows; the validator refuses that (below).
 3. **`game-v1/game/npcs.json`**: its id **at the end** (the saves keep the NPCs in this order).
 4. **The scene placement**: `game/scene.json` `npcs` (where it stands and faces).
 5. **The locale role**: `npc.fisher.role` in `locale/en/ui.json`, and each new line's gloss in `locale/en/lines.json`.
 6. **The figure**: the figure key is drawn by `Graphics/Figures/NpcFigures.cs` (its colours, geometry and face cell); the keys drawn are `guide`,
-   `shopkeeper`, `villager` and, since village-plan V05, `fisher`, `baker`, `smith` and `farmer`, and, since Y06, `innkeeper`. A key the game does not draw yet gets a plain grey
+   `shopkeeper`, `mayor` and, since village-plan V05, `fisher`, `baker`, `smith` and `farmer`, and, since Y06, `innkeeper`. A key the game does not draw yet gets a plain grey
    figure until a milestone adds it.
 7. **What its host events do** in the world (`game/host-events.json`; an event not listed changes nothing), a provenance item for each new file,
    the recordings (`scripts/prerender-speech.sh`, which reads the voice from the NPC file), and the refresh.
@@ -437,7 +447,7 @@ a noun on neither CEFR list joins the world-words block of `cefr/a1.txt` with it
 
 **A noun said in the plural for one thing** (`los pantalones`, `los zapatos`: a pair) has `"plural": true`: its lemma stays the singular the lexicon knows (`pantalón`, `zapato`, which is what a line's slot and a price list name), its articles and word card are the plural's, and its item's `labels` entry gives the plural for the slots and the tooltip.
 
-**What the shops sell.** Pablo's `stall.sell_goods` is one `sell` row with `prices` for the flour, the cloth, the leather, the seven clothes, the five accessories and the two bags; the shopkeeper's `stall.give_water` sends each of those nouns to it through `instead`, so «Quiero una camisa» is the same path as «Quiero harina». Domingo's `smith.sell_goods` is the same kind of row (`"slot": "item"`, `prices`) for the iron, the four armour pieces, the shield, the lantern and the torch, reached from his `state_want` (a line that names anything else is answered by `smith.wont_sell`, which says the axe's offer as before). Misses are the NPC's own pools (`shop_cant_pay`, `shop_none_asked`, `shop_wont_sell`; `smith_cant_pay`, `smith_none_asked`); their lines name no item, so a new good needs no new line, only a price and a line in the stock list the `shop_hay` and `smith_none_asked` lines speak.
+**What the shops sell.** Pablo's `stall.sell_goods` is one `sell` row with `prices` for the flour, the cloth, the leather, the seven clothes, the five accessories and the two bags; the shopkeeper's `stall.give_water` sends each of those nouns to it through `instead`, so «Quiero una camisa» is the same path as «Quiero harina». Domingo's `smith.sell_goods` is the same kind of row (`"slot": "item"`, `prices`) for the iron, the four armour pieces, the shield, the lantern and the torch, reached from his `state_want` (a line that names anything else is answered by `smith.wont_sell`, which says the axe's offer as before). Misses are the NPC's own pools (`shopkeeper.cant_pay`, `shopkeeper.none_asked`, `shopkeeper.wont_sell`; `smith.cant_pay`, `smith.none_asked`); their lines name no item, so a new good needs no new line, only a price and a line in the stock list the `shopkeeper.hay` and `smith.none_asked` lines speak.
 
 **The second half of the gear (I08b).** Ids 110 to 122: four iron armour pieces (`helmet`, `cuirass`, `greaves`, `boots`: tag `armour`, `stats.armour` 2, 5, 3, 2, a `look` colour for the one part each covers), five accessories (`ring` maxStamina +20, `bracelet` walkSpeed ×1.10, `belt` hungerDrain ×0.75, `necklace` thirstDrain ×0.75, `amulet` light 5: tag `accessory`, no look; a factor key is the plain factor, `StatRules`), the `shield` (armour 3) and the `lantern` (light 12) in the off-hand (tag `offhand`) and the two bags (`sack` capacity 10, `backpack` 20: tag `bag`, `wear` `back`). The `torch` (id 21) gains `wear: offhand`, the tag `offhand` and `light` 9 and still stacks to 99 and places from the bag (placing takes from the bag, never from the worn slot; wear one by holding the stack and right-clicking the off-hand slot). `greba` and `bota` are plural nouns (`las grebas`, `las botas`); `botas` names the armour only, since the clothes' feet are `los zapatos`. The art is `BlockArtCarried`.
 
@@ -503,7 +513,7 @@ A complete recipe, in the order that keeps each check green. The worked example 
 4. **The lexicon.** The word needs a noun reading with a gender in the core's lexicon. Most are in the Wiktionary import already (`lexicon/wiktionary-es.json`: search for `"lemma":"gorra"`); if the validator says the lexicon lacks it, add the singular and plural to `game-v1/lexicon/world.json` (`{"form":"gorra","lemma":"gorra","pos":"noun","features":{"number":"sg","gender":"f"}}` and the plural). Do not add a lemma the import already defines (`GeneratedLexiconTests.TheImportLeavesTheHandAuthoredWordsAlone`).
 5. **The CEFR world words.** If the lemma is on neither the A1 nor the A2 list, add it to the marked block at the end of `game-v1/cefr/a1.txt` with a one-line reason above it (`# gorra: a flat cap, worn on the head; in neither of the core's lists.`). Lessons and phrases stay at the A2 ceiling; a world word the player handles is the exception.
 6. **A recipe** in `game-v1/game/recipes.json`: `{ "output": "gorra", "count": 1, "ingredients": [{ "item": "tela", "count": 2 }], "station": "mesa" }`. The output and every ingredient are nouns, the station `mesa` (workbench) or `fuego`. **A repair row** beside it, for an item with a `durability`: `{ "output": "gorra", "repairs": true, "count": 1, "ingredients": [{ "item": "tela", "count": 1 }], "station": "mesa" }` (one repair row per noun, exactly one material, at the workbench; the crafting panel lists it only while the item is worn).
-7. **Selling it** through an NPC (Pablo, `shopkeeper`, sells clothes, materials, accessories and bags; Domingo, `smith`, the iron, armour, the shield, the lantern and the torch): (a) the price in the seller's `sell` row in `game/host-events.json`, keyed by the noun lemma (`"gorra": 3`, in `stall.sell_goods` or `smith.sell_goods`); (b) for Pablo, the noun in the `instead` map of `stall.give_water` (`"gorra": "sell_goods"`), which sends the request to the sale; Domingo's request is his `state_want` line, so he needs no map entry; (c) the answer the learner may say, one entry in the seller's answer set (`answer-sets/supplies.json` for Pablo, `answer-sets/people-smith.json` for Domingo): `{"answerId": "flat-cap", "canonical": "quiero una gorra por favor", "aliases": ["quiero una gorra", "una gorra por favor", ...], "dialects": ["es-MX", "es-CO", "es-AR"]}`; (d) add the noun to the stock line the seller says when asked what there is (`shop_hay`, `smith_none_asked` in `dialogue/dialogue.json`, with its gloss in `locale/en/lines.json`). The misses (`cant_pay`, `none_asked`, `wont_sell`, `no_room`) are the NPC's own lines and name no item.
+7. **Selling it** through an NPC (Pablo, `shopkeeper`, sells clothes, materials, accessories and bags; Domingo, `smith`, the iron, armour, the shield, the lantern and the torch): (a) the price in the seller's `sell` row in `game/host-events.json`, keyed by the noun lemma (`"gorra": 3`, in `stall.sell_goods` or `smith.sell_goods`); (b) for Pablo, the noun in the `instead` map of `stall.give_water` (`"gorra": "sell_goods"`), which sends the request to the sale; Domingo's request is his `state_want` line, so he needs no map entry; (c) the answer the learner may say, one entry in the seller's answer set (`answer-sets/supplies.json` for Pablo, `answer-sets/people-smith.json` for Domingo): `{"answerId": "flat-cap", "canonical": "quiero una gorra por favor", "aliases": ["quiero una gorra", "una gorra por favor", ...], "dialects": ["es-MX", "es-CO", "es-AR"]}`; (d) add the noun to the stock line the seller says when asked what there is (`shopkeeper.hay`, `smith.none_asked` in `dialogue/dialogue.json`, with its gloss in `locale/en/lines.json`). The misses (`cant_pay`, `none_asked`, `wont_sell`, `no_room`) are the NPC's own lines and name no item.
 8. **Starting in it** (optional): list the name in `game/session.json`'s `wears` to put it on a new game, or in `grants` to put it in the bag.
 9. **The loop.** `scripts/content-loop.sh --grammar --speech` (above) validates, checks the grammar and the CEFR lint, renders the noun's two word-card recordings (`speech/cards/card.<lemma>.wav` and `.slow.wav`) and the new lines, rehashes the bundle (`manifest.json`) and runs the tests. A new noun moves the pinned noun count in `GameDataTests` and `NounCatalogTests` and, with it, `SpeechLinesTests`' counts: change the numbers and name the new word in the comment. Then `scripts/test.sh full`. After an edit by hand without the loop, `scripts/rehash-bundle.sh` writes the hash.
 10. **Try it:** `dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --equip gorra --inventory --screenshot /tmp/x.png` (the item given and worn; the panel shows its icon, a wear bar and the stats line), `--third-person` for the avatar, `--give moneda` and `--talk shopkeeper --say "quiero una gorra, por favor"` for the shop.
@@ -569,7 +579,7 @@ it is not in the bundle.
      hours); the sunny kind says `sun` by day and `fair` at night.
 
 2. **The three things each NPC with `weatherAnswers` needs for every key.** The seven NPCs that answer «¿Qué tiempo hace?» are the farmer, the
-   fisher, the baker, the shopkeeper, the smith, the villager and the guide. For each of them, for the key `fog` (`smith` as the example):
+   fisher, the baker, the shopkeeper, the smith, the mayor and the guide. For each of them, for the key `fog` (`smith` as the example):
    - **a dialogue pool** `smith_fog` in `game-v1/dialogue/dialogue.json`, in the NPC's Spanish:
 
      ```json

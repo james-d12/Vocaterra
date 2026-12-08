@@ -1,5 +1,10 @@
 # German as a second language to learn: what the game and the core would need
 
+> **Status (2026-12-02): partly answered by D-game-41.** The CL series ([the content-layers plan](../game/content-layers-plan.md)) makes
+> the language learnt and the interface language pluggable, without adding German. That settles section 8's decisions 2 (the bundle
+> shape, as layers) and 3 (one save profile per language, CL15). Decisions 1 and 4 to 7 stay open. T01, T02 and T02b are in `main`, and
+> CL13 and CL15 redo T03 and T04. Pull request #51 was closed unmerged on 2026-11-30.
+
 Research report, 2026-11-04, written on `feature/typo-slip` at `4dad3977`. It answers the owner's request: "Come up with a plan … about
 adding German as a language that can be learnt in this game. What would need to change, and if there are any difficulties in adding
 another language to learn instead of just Spanish. Any issues or things that make adding another language like German harder, propose

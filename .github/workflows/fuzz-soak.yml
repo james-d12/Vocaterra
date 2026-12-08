@@ -1,0 +1,94 @@
+# The long soak of the NLP fuzz suite: every night, and on demand from the Actions tab (or `gh workflow run fuzz-soak.yml -f minutes=60`).
+# scripts/fuzz-soak.sh runs tests/Vocaterra.Nlp.Fuzzing.Tests again and again, each pass with fresh CsCheck seeds, until the time budget is
+# spent or a pass fails. A failure writes its CsCheck seed and test name to the job summary; replay it with the seed input below, or locally
+# with `scripts/fuzz-soak.sh --depth <depth> --seed <seed> --filter 'FullyQualifiedName~<class>'`. CI's own test-nlp-and-fuzz job (ci.yml) keeps
+# running the suite once at its default depth on every push and pull request.
+name: Fuzz soak
+
+on:
+  schedule:
+    # 02:17 UTC every night (off the hour, when GitHub's scheduler is busiest). Schedules run on the default branch only.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Time budget in minutes (1 to 330)"
+        required: false
+        default: "120"
+      depth:
+        description: "Iterations per oracle group: default (the suite's own), soak (about 17x) or deep (about 67x)"
+        required: false
+        type: choice
+        options: [soak, deep, default]
+        default: soak
+      filter:
+        description: "Optional dotnet test filter, e.g. FullyQualifiedName~PipelineFuzzTests"
+        required: false
+        default: ""
+      seed:
+        description: "Optional CsCheck seed to replay (one pass)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# One soak at a time; a second one waits rather than cancelling a run that may be hours in.
+concurrency:
+  group: fuzz-soak
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: 1
+  VOCATERRA_CONFIG: Release
+
+jobs:
+  fuzz-soak:
+    name: Fuzz soak
+    # Forks do not run the nightly schedule.
+    if: github.event_name != 'schedule' || github.repository == 'james-d12/Vocaterra'
+    runs-on: ubuntu-latest
+    # GitHub-hosted jobs stop at 360 minutes; the script caps its budget at 330 to leave room for the build and the upload.
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Directory.Packages.props', 'Directory.Build.props', '**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build the fuzz suite (Release, -warnaserror)
+        run: dotnet build tests/Vocaterra.Nlp.Fuzzing.Tests/Vocaterra.Nlp.Fuzzing.Tests.csproj -c Release -warnaserror
+
+      # Inputs reach the script through the environment, never pasted into the command line.
+      - name: Soak
+        env:
+          SOAK_MINUTES: ${{ inputs.minutes || '120' }}
+          SOAK_DEPTH: ${{ inputs.depth || 'soak' }}
+          SOAK_FILTER: ${{ inputs.filter || '' }}
+          SOAK_SEED: ${{ inputs.seed || '' }}
+        run: |
+          args=(--no-build --minutes "$SOAK_MINUTES" --depth "$SOAK_DEPTH" --results "$RUNNER_TEMP/fuzz-soak")
+          [ -n "$SOAK_FILTER" ] && args+=(--filter "$SOAK_FILTER")
+          [ -n "$SOAK_SEED" ] && args+=(--seed "$SOAK_SEED")
+          scripts/fuzz-soak.sh "${args[@]}"
+
+      - name: Upload logs and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-soak-${{ github.run_id }}
+          path: ${{ runner.temp }}/fuzz-soak/
+          if-no-files-found: ignore
+          retention-days: 14

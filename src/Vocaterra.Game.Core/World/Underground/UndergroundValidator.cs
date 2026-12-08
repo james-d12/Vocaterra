@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.World.Underground;
@@ -12,7 +13,7 @@ namespace Vocaterra.Game.Core.World.Underground;
 /// </summary>
 internal static partial class UndergroundValidator
 {
-    private const string File = UndergroundData.RelativePath;
+    private const string File = GameFiles.Underground;
     private static readonly int[] Divisors = [1, 2, 4, 8, 16];
     private static readonly string[] LiningFaces = ["floor", "wall", "ceiling", "any"];
     private static readonly string[] LiningZones = ["any", "damp", "wet"];

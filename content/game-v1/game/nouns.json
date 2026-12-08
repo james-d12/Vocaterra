@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/nouns.schema.json",
   "schemaVersion": 1,
-  "generated_by": "hand-authored",
+  "generatedBy": "hand-authored",
   "nouns": [
     { "lemma": "árbol", "items": [], "blocks": ["trunk", "leaves", "spruce-trunk", "spruce-leaves", "birch-trunk", "birch-leaves"] },
     { "lemma": "hierba", "items": ["tall-grass"], "blocks": ["grass", "tall-grass"] },

@@ -14,7 +14,7 @@ using Vocaterra.Nlp.Content;
 namespace Vocaterra.Host;
 
 /// <summary>One string of the game's Spanish, as the grammar check's strings file names it.</summary>
-/// <param name="Id">A stable id: the source file and the key inside it (for example <c>dialogue:guide.lesson.hello.1</c>).</param>
+/// <param name="Id">A stable id: the source file and the key inside it (for example <c>dialogue:first-words.hello.1</c>).</param>
 /// <param name="Text">The Spanish, in NFC.</param>
 /// <param name="Kind">npc (authored speech), learner (what the learner says) or template (a line with <c>{slot}</c>s, rendered by the core).</param>
 /// <param name="Errors">The expected error tags of a learner-error example or of an intent example (empty for "no error expected"); null for a plain string.</param>
@@ -50,22 +50,32 @@ public static class GrammarStringsExtractor
     /// </summary>
     public static IReadOnlyList<GrammarStringLine> Extract(GameData data, string bundleDirectory)
     {
-        ArgumentNullException.ThrowIfNull(data);
         ArgumentException.ThrowIfNullOrEmpty(bundleDirectory);
+        return Extract(data, GameContentPaths.PhrasesPath(bundleDirectory), GameContentPaths.SpeechIndexPath(bundleDirectory));
+    }
+
+    /// <summary>The same strings, with the phrase sheet and the speech index found through the opened content root (CL11).</summary>
+    public static IReadOnlyList<GrammarStringLine> Extract(GameData data, GameContentRoot content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return Extract(data, content.PhrasesPath, content.SpeechIndexPath);
+    }
+
+    private static IReadOnlyList<GrammarStringLine> Extract(GameData data, string phrasesPath, string speechIndexPath)
+    {
+        ArgumentNullException.ThrowIfNull(data);
         var bundle = data.Bundle;
-        var contentDirectory = Directory.GetParent(Path.GetFullPath(bundleDirectory))?.FullName
-            ?? throw new InvalidOperationException($"{bundleDirectory} has no parent folder for the content sheets.");
 
         var lines = new List<GrammarStringLine>();
         AddDialogue(lines, bundle);
         AddPrompts(lines, bundle);
         AddAnswerSets(lines, bundle);
         AddIntents(lines, bundle);
-        AddPhraseSheet(lines, Path.Combine(contentDirectory, "PHRASES.md"));
+        AddPhraseSheet(lines, phrasesPath);
         AddChecks(lines, data);
         AddWords(lines, data);
         AddNpcs(lines, data);
-        AddSpeechIndex(lines, Path.Combine(contentDirectory, "speech-index.json"));
+        AddSpeechIndex(lines, speechIndexPath);
 
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var line in lines)
@@ -94,9 +104,15 @@ public static class GrammarStringsExtractor
     }
 
     /// <summary>Extracts the strings and writes them to <paramref name="outputPath"/> (UTF-8, no byte order mark). Returns the lines written.</summary>
-    public static IReadOnlyList<GrammarStringLine> Write(GameData data, string bundleDirectory, string outputPath)
+    public static IReadOnlyList<GrammarStringLine> Write(GameData data, string bundleDirectory, string outputPath) =>
+        WriteLines(Extract(data, bundleDirectory), outputPath);
+
+    /// <summary>Extracts the strings through the opened content root and writes them to <paramref name="outputPath"/>.</summary>
+    public static IReadOnlyList<GrammarStringLine> Write(GameData data, GameContentRoot content, string outputPath) =>
+        WriteLines(Extract(data, content), outputPath);
+
+    private static IReadOnlyList<GrammarStringLine> WriteLines(IReadOnlyList<GrammarStringLine> lines, string outputPath)
     {
-        var lines = Extract(data, bundleDirectory);
         var directory = Path.GetDirectoryName(Path.GetFullPath(outputPath));
         if (!string.IsNullOrEmpty(directory))
         {
@@ -230,9 +246,9 @@ public static class GrammarStringsExtractor
     {
         var known = lines.Select(static line => line.Text).ToHashSet(StringComparer.Ordinal);
         var document = ReadJson(indexPath);
-        foreach (var file in document.RootElement.GetProperty("Files").EnumerateObject().OrderBy(static file => file.Name, StringComparer.Ordinal))
+        foreach (var file in document.RootElement.GetProperty("files").EnumerateObject().OrderBy(static file => file.Name, StringComparer.Ordinal))
         {
-            var text = file.Value.GetProperty("Text").GetString()!.Normalize(NormalizationForm.FormC);
+            var text = file.Value.GetProperty("text").GetString()!.Normalize(NormalizationForm.FormC);
             if (known.Add(text))
             {
                 var name = Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(file.Name));

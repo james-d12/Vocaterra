@@ -27,7 +27,7 @@ public sealed class TriggerTests
         Assert.False(fruit.Matches(World(WorldEvents.ItemPickedUp, detail: "Fruta"))); // and not without case
         Assert.False(fruit.Matches(World(WorldEvents.ItemPickedUp)));
         Assert.True(atStall.Matches(World(WorldEvents.TalkOpened, "shopkeeper")));
-        Assert.False(atStall.Matches(World(WorldEvents.TalkOpened, "villager")));
+        Assert.False(atStall.Matches(World(WorldEvents.TalkOpened, "mayor")));
         Assert.False(atStall.Matches(World(WorldEvents.TalkOpened)));
     }
 

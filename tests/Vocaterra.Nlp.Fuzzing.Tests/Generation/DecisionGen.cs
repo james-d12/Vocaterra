@@ -34,8 +34,8 @@ public sealed record ReviewScript(long Start, double DesiredRetention, int Maxim
 public static class DecisionGen
 {
     private static readonly string[] Intents = ["request_item", "state_have", "ask_directions", "confirm", "greet", "unknown", "zzz"];
-    private static readonly string[] Dialogue = ["villager_greet", "villager_give", "not_understood", "shop_bye", "idle_chat", "zzz"];
-    private static readonly string[] Events = ["villager.give", "villager.point", "quest.start", "shop.open"];
+    private static readonly string[] Dialogue = ["mayor.greet", "mayor.give", "not_understood", "shopkeeper.bye", "idle_chat", "zzz"];
+    private static readonly string[] Events = ["mayor.give", "mayor.point", "quest.start", "shop.open"];
     private static readonly string[] Patterns = ["*", "conj.*", "gender.*", "noun.*", "pron.*", "vocab.*", "ser_estar", "word_order", "conj.person", "pron.r", "vocab.unknown", "zzz.*", "zzz"];
 
     /// <summary>Verdict-independent agent cases: the machine, a state it declares, a counter and a world seed.</summary>
@@ -105,7 +105,7 @@ public static class DecisionGen
                     {
                         Transitions =
                         [
-                            new AgentTransition(new AgentCondition(), definition.States[0].Id, [new AgentActionDefinition("villager_greet", null, null)]),
+                            new AgentTransition(new AgentCondition(), definition.States[0].Id, [new AgentActionDefinition("mayor.greet", null, null)]),
                             .. definition.States[0].Transitions,
                         ],
                     },
@@ -125,7 +125,7 @@ public static class DecisionGen
                 4 => (definition with { States = [first with { Transitions = [new AgentTransition(new AgentCondition(), "nowhere", []), .. first.Transitions] }, .. definition.States.Skip(1)] }, "transition to an undefined state"),
                 5 => (definition with { VariantPools = [new VariantPoolDefinition("poolx", 0), .. definition.VariantPools ?? []] }, "variant pool of size 0"),
                 6 => (definition with { VariantPools = [new VariantPoolDefinition("poolx", 2), new VariantPoolDefinition("poolx", 3), .. definition.VariantPools ?? []] }, "duplicate variant pool"),
-                7 => (definition with { States = [first with { Transitions = [new AgentTransition(new AgentCondition(), first.Id, [new AgentActionDefinition("villager_greet", null, "missing-pool")]), .. first.Transitions] }, .. definition.States.Skip(1)] }, "undefined variant pool"),
+                7 => (definition with { States = [first with { Transitions = [new AgentTransition(new AgentCondition(), first.Id, [new AgentActionDefinition("mayor.greet", null, "missing-pool")]), .. first.Transitions] }, .. definition.States.Skip(1)] }, "undefined variant pool"),
                 8 => (definition with { States = [first with { Transitions = [new AgentTransition(new AgentCondition(AnyErrorTag: ["a*b"]), first.Id, []), .. first.Transitions] }, .. definition.States.Skip(1)] }, "malformed error-tag pattern"),
                 _ => (definition with { States = [first with { Transitions = [new AgentTransition(new AgentCondition(NoErrorTag: []), first.Id, []), .. first.Transitions] }, .. definition.States.Skip(1)] }, "empty noErrorTag list"),
             };

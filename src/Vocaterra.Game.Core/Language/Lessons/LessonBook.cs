@@ -342,7 +342,7 @@ public sealed record LessonDefinition(
 /// NPC the step is said at, when the lesson moves from one NPC to another), plus:</para>
 /// <list type="bullet">
 /// <item><c>explain</c>: nothing more.</item>
-/// <item><c>model</c>: <c>line</c> (a speech id such as <c>phrase.hola</c> or <c>guide_greet.1</c>); its translation is the locale's.</item>
+/// <item><c>model</c>: <c>line</c> (a speech id such as <c>phrase.hola</c> or <c>guide.greet.1</c>); its translation is the locale's.</item>
 /// <item><c>listen</c>: <c>line</c> and <c>correct</c> (the index of the right one of the locale's two to four options).</item>
 /// <item><c>repeat</c>: <c>phrase</c> (a row the learner says) and optionally <c>prompt</c> (default: the row's).</item>
 /// <item><c>answer</c>: <c>phrase</c>, <c>line</c> and optionally <c>prompt</c>.</item>
@@ -360,8 +360,6 @@ public sealed record LessonDefinition(
 /// </remarks>
 public sealed class LessonBook
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/lessons.json";
 
     private readonly List<LessonDefinition> _lessons;
     private readonly Dictionary<string, IReadOnlyList<LessonDefinition>> _teachers = new(StringComparer.Ordinal);
@@ -390,7 +388,7 @@ public sealed class LessonBook
     public LessonDefinition? Find(string id) => _lessons.FirstOrDefault(l => string.Equals(l.Id, id, StringComparison.Ordinal));
 
     /// <summary>The folder of the lesson files inside the bundle folder: one file per lesson, <c>game/lessons/&lt;id&gt;.json</c> (C06).</summary>
-    public const string Folder = "game/lessons/";
+    public const string Folder = GameFiles.LessonsFolder;
 
     /// <summary>A lesson file's schema version: 2 since village-plan V08 (the lesson's <c>level</c>).</summary>
     public const int SchemaVersion = 2;
@@ -412,17 +410,17 @@ public sealed class LessonBook
         var ids = new List<string>();
         try
         {
-            using var index = JsonDocument.Parse(GameData.HostText(bundle, RelativePath));
+            using var index = JsonDocument.Parse(GameData.HostText(bundle, GameFiles.Lessons));
             if (index.RootElement.GetProperty("schemaVersion").GetInt32() != 2)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion 2 (the index of the lesson files).");
+                throw new InvalidDataException($"{GameFiles.Lessons} must have schemaVersion 2 (the index of the lesson files).");
             }
 
             ids.AddRange(index.RootElement.GetProperty("lessons").EnumerateArray().Select(static e => e.GetString() ?? string.Empty));
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Lessons} is malformed: {ex.Message}", ex);
         }
 
         var files = new List<string>();
@@ -449,7 +447,7 @@ public sealed class LessonBook
         var unlisted = bundle.HostFilePaths.Where(path => path.StartsWith(Folder, StringComparison.Ordinal) && !ids.Contains(path[Folder.Length..^".json".Length], StringComparer.Ordinal)).ToList();
         if (unlisted.Count > 0)
         {
-            throw new InvalidDataException($"{RelativePath} does not list the lesson file {string.Join(", ", unlisted)}.");
+            throw new InvalidDataException($"{GameFiles.Lessons} does not list the lesson file {string.Join(", ", unlisted)}.");
         }
 
         return Parse("{ \"schemaVersion\": 1, \"lessons\": [" + string.Join(",", files) + "] }", sheet, speech, bundle.Prompts, locale, npcs);
@@ -477,7 +475,7 @@ public sealed class LessonBook
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != 1)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion 1.");
+                throw new InvalidDataException($"{GameFiles.Lessons} must have schemaVersion 1.");
             }
 
             var lessons = new List<LessonDefinition>();
@@ -488,7 +486,7 @@ public sealed class LessonBook
                 var lesson = ParseLesson(element, sheet, speech, prompts, locale, npcs, ids, taughtBefore);
                 if (!ids.Add(lesson.Id))
                 {
-                    throw new InvalidDataException($"{RelativePath}: the lesson id '{lesson.Id}' is used twice.");
+                    throw new InvalidDataException($"{GameFiles.Lessons}: the lesson id '{lesson.Id}' is used twice.");
                 }
 
                 lessons.Add(lesson);
@@ -499,7 +497,7 @@ public sealed class LessonBook
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Lessons} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -686,7 +684,7 @@ public sealed class LessonBook
                     throw Bad(lesson, $"step '{id}' is a do step with no trigger (the world event it waits for)");
                 }
 
-                trigger = Trigger.Parse(triggerElement, WorldEvents.All, $"{RelativePath}: the lesson '{lesson}', step '{id}'");
+                trigger = Trigger.Parse(triggerElement, WorldEvents.All, $"{GameFiles.Lessons}: the lesson '{lesson}', step '{id}'");
                 if (trigger.Npc is { } waitedAt && !npcs.Contains(waitedAt, StringComparer.Ordinal))
                 {
                     throw Bad(lesson, $"step '{id}' waits at '{waitedAt}', which is not one of the NPCs ({string.Join(", ", npcs)})");
@@ -789,7 +787,7 @@ public sealed class LessonBook
 
             foreach (var item in alsoElement.EnumerateArray())
             {
-                var also = Trigger.Parse(item, WorldEvents.All, $"{RelativePath}: the lesson '{lesson}', step '{id}' alsoOn");
+                var also = Trigger.Parse(item, WorldEvents.All, $"{GameFiles.Lessons}: the lesson '{lesson}', step '{id}' alsoOn");
                 if (also.Npc is { } alsoAt && !npcs.Contains(alsoAt, StringComparer.Ordinal))
                 {
                     throw Bad(lesson, $"step '{id}' also waits at '{alsoAt}', which is not one of the NPCs ({string.Join(", ", npcs)})");
@@ -872,7 +870,7 @@ public sealed class LessonBook
         speech.FirstOrDefault(l => string.Equals(l.LineId, lineId, StringComparison.Ordinal))
         ?? throw Bad(lesson, $"step '{step}' plays the line '{lineId}', which has no pre-rendered speech line in the bundle");
 
-    private static InvalidDataException Bad(string lesson, string problem) => new($"{RelativePath}: the lesson '{lesson}' {problem}.");
+    private static InvalidDataException Bad(string lesson, string problem) => new($"{GameFiles.Lessons}: the lesson '{lesson}' {problem}.");
 
     /// <summary>The locale id of a lesson's own text: <c>lesson.&lt;id&gt;.&lt;field&gt;</c> (title, text, summary, objective).</summary>
     /// <param name="lesson">The lesson's id.</param>
@@ -907,7 +905,7 @@ public sealed class LessonBook
     {
         if (!element.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(value.GetString()))
         {
-            throw new InvalidDataException($"{RelativePath}: the text '{name}' is missing or empty{(element.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String ? $" (in '{id.GetString()}')" : string.Empty)}.");
+            throw new InvalidDataException($"{GameFiles.Lessons}: the text '{name}' is missing or empty{(element.TryGetProperty("id", out var id) && id.ValueKind == JsonValueKind.String ? $" (in '{id.GetString()}')" : string.Empty)}.");
         }
 
         return value.GetString()!;

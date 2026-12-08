@@ -10,13 +10,12 @@ namespace Vocaterra.Game.Core.Npc;
 /// <param name="Label">The NPC's target-language role (<c>Guía</c>, <c>Tendero</c>), shown in brackets after its name (<see cref="Title"/>); an NPC with no name is called by it (<see cref="Called"/>).</param>
 /// <param name="Name">The NPC's own name (<c>Luna</c>), or <see langword="null"/> for an NPC known by its label.</param>
 /// <param name="Figure">The key of the NPC's figure (its colours, its geometry and its face are drawn by the game, keyed by it).</param>
-/// <param name="Focus">The phrases each of the NPC's prompts practises, by prompt (<c>stall-need</c> gives <c>pedir-agua</c>): the phrases that are at home with this NPC.</param>
+/// <param name="Focus">The phrases each of the NPC's prompts practises, by prompt (<c>shopkeeper.need</c> gives <c>pedir-agua</c>): the phrases that are at home with this NPC.</param>
 public sealed record NpcEntry(string Id, string Label, string? Name, string Figure, IReadOnlyDictionary<string, IReadOnlyList<string>> Focus)
 {
     /// <summary>The key of <c>prompts</c> that names the review question's prompt; it is no state of an agent.</summary>
     public const string ReviewKey = "review";
 
-    private readonly string? _poolPrefix;
 
     /// <summary>What the NPC is called: their name, or their label when they have none (the beacon shows it, C08; <c>{npc:&lt;id&gt;}</c> in the support language, C04).</summary>
     public string Called => Name ?? Label;
@@ -25,12 +24,12 @@ public sealed record NpcEntry(string Id, string Label, string? Name, string Figu
     public string Title => Name is null ? Label : $"{Name} ({Label})";
 
     /// <summary>
-    /// The prompt the NPC waits on in each state of its agent (<c>idle</c>: <c>stall-need</c>, <c>offering</c>: <c>stall-offer</c>); a state not listed waits on the
+    /// The prompt the NPC waits on in each state of its agent (<c>idle</c>: <c>shopkeeper.need</c>, <c>offering</c>: <c>shopkeeper.offer</c>); a state not listed waits on the
     /// initial state's (<see cref="PromptIn"/>). Empty for an NPC whose file names none, which the validator reports.
     /// </summary>
     public IReadOnlyDictionary<string, string> Prompts { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-    /// <summary>The prompt of the guide's review question (<c>guide-review</c>; <c>prompts.review</c> in the file), or <see langword="null"/> for an NPC that asks none.</summary>
+    /// <summary>The prompt of the guide's review question (<c>guide.review</c>; <c>prompts.review</c> in the file), or <see langword="null"/> for an NPC that asks none.</summary>
     public string? ReviewPrompt { get; init; }
 
     /// <summary>How the NPC opens a talk (<see cref="NpcOpeningRule.Never"/> when the file says nothing).</summary>
@@ -43,8 +42,8 @@ public sealed record NpcEntry(string Id, string Label, string? Name, string Figu
     public NpcVoiceSpec? Voice { get; init; }
 
     /// <summary>
-    /// The pools an NPC says only while a lesson step is answered, by the pool it says in free talk instead (V21b: <c>farmer_total</c>, fifteen apples for fifteen coins, is
-    /// the table the market lesson teaches; outside it León says <c>farmer_unit</c>, the price of one). The agent's transition says both, and the game keeps the one that fits
+    /// The pools an NPC says only while a lesson step is answered, by the pool it says in free talk instead (V21b: <c>farmer.total</c>, fifteen apples for fifteen coins, is
+    /// the table the market lesson teaches; outside it León says <c>farmer.unit</c>, the price of one). The agent's transition says both, and the game keeps the one that fits
     /// (<see cref="NpcTurnRules.Compose"/>). Empty for most.
     /// </summary>
     public IReadOnlyDictionary<string, string> FreeTalkPools { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -70,13 +69,6 @@ public sealed record NpcEntry(string Id, string Label, string? Name, string Figu
     /// <summary>The key words (catalogue nouns) whose cards the NPC shows alone before its first question (the shopkeeper's <c>agua</c>, <c>pan</c>); empty for most.</summary>
     public IReadOnlyList<string> KeyWords { get; init; } = [];
 
-    /// <summary>The name the NPC's dialogue pools carry (<c>shop</c> for the shopkeeper's <c>shop_*</c> and <c>guide.lesson.shop.*</c>); its id unless the file says otherwise.</summary>
-    public string PoolPrefix
-    {
-        get => _poolPrefix ?? Id;
-        init => _poolPrefix = value;
-    }
-
     /// <summary>
     /// The prompt the NPC waits on in a state: the review prompt while the review question is open (for an NPC that has one), else the state's own prompt, else the
     /// prompt of the agent's initial state; <see langword="null"/> when the file names neither.
@@ -97,16 +89,36 @@ public sealed record NpcEntry(string Id, string Label, string? Name, string Figu
     }
 
     /// <summary>
-    /// Whether a dialogue pool is this NPC's, so its lines speak with its voice: <c>&lt;poolPrefix&gt;_*</c> (<c>villager_hello</c>) and the lesson lines
-    /// <c>guide.lesson.&lt;poolPrefix&gt;.*</c> (named so for the content lint, S26).
+    /// Whether a dialogue pool is this NPC's by its name, so its lines speak with its voice: <c>&lt;id&gt;.*</c> (<c>mayor.hello</c>, CL09's convention: the owner is the first level).
+    /// A lesson's pool (<c>&lt;lesson&gt;.*</c>) is the speaker's by the lesson's <c>speakers</c> table, which <see cref="NpcRoster.OwnerOfPool"/> reads.
     /// </summary>
     /// <param name="poolId">The pool id.</param>
     public bool OwnsPool(string poolId)
     {
         ArgumentNullException.ThrowIfNull(poolId);
-        return poolId.StartsWith(PoolPrefix + "_", StringComparison.Ordinal) || poolId.StartsWith(NpcRoster.LessonPoolPrefix + PoolPrefix + ".", StringComparison.Ordinal);
+        return poolId.StartsWith(Id + ".", StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// Whether an acknowledgement pool of this NPC's file (<see cref="AcknowledgementPools"/>) is its own and not the core's <c>answer_accepted</c>: the NPC's own «nice»
+    /// (a shared small-talk pool, <c>small_talk.nice</c>, since CL09) gives way to «Sí, es verdad.» when the line was about the listener (V28).
+    /// </summary>
+    /// <param name="poolId">The pool id, one of the file's acknowledgement pools.</param>
+    public static bool IsOwnAcknowledgement(string poolId)
+    {
+        ArgumentNullException.ThrowIfNull(poolId);
+        return !string.Equals(poolId, ReservedAcknowledgement, StringComparison.Ordinal);
+    }
+
+    /// <summary>The core's own acknowledgement pool (the reserved <c>answer_accepted</c>), which no NPC owns.</summary>
+    public const string ReservedAcknowledgement = "answer_accepted";
 }
+
+/// <summary>One row of a lesson's <c>speakers</c> table (CL09): the lesson, the pool it owns (<c>&lt;lesson&gt;.&lt;name&gt;</c>) and the NPC who says it.</summary>
+/// <param name="Lesson">The lesson's id (its file's).</param>
+/// <param name="Pool">The pool's id.</param>
+/// <param name="Npc">The speaking NPC's id.</param>
+public sealed record LessonSpeaker(string Lesson, string Pool, string Npc);
 
 /// <summary>
 /// A reply that says a word of the learner's line back (V29: «Sí, hace frío.»): when the verdict's <paramref name="Slot"/> holds one of <paramref name="Values"/>, the NPC says
@@ -128,24 +140,23 @@ public sealed record SlotReply(string Slot, string Event, IReadOnlyList<string> 
 public sealed class NpcRoster
 {
     /// <summary>The index of the NPC files inside the bundle folder.</summary>
-    public const string IndexPath = "game/npcs.json";
+    public const string IndexPath = GameFiles.Npcs;
 
     /// <summary>The folder of the NPC files inside the bundle folder.</summary>
-    public const string Folder = "game/npcs/";
+    public const string Folder = GameFiles.NpcsFolder;
 
     /// <summary>The schema version of an NPC file.</summary>
     public const int SchemaVersion = 2;
-
-    /// <summary>The pool-id prefix of the NPCs' lesson lines (S26): <c>guide.lesson.&lt;poolPrefix&gt;.*</c> is the NPC's, named so the content lint counts it as the game's own pool.</summary>
-    public const string LessonPoolPrefix = "guide.lesson.";
 
     /// <summary>The largest gain a voice may take (<see cref="NpcVoiceSpec.Gain"/>, village-plan V11): a voice is brought down or up to the others' level, not made to clip.</summary>
     public const float MaxGain = 4.0f;
 
     private readonly Dictionary<string, NpcEntry> _byId;
 
-    private NpcRoster(IReadOnlyList<NpcEntry> npcs)
+    private NpcRoster(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null, IReadOnlyList<LessonSpeaker>? entries = null)
     {
+        LessonSpeakerEntries = entries ?? [];
+        LessonSpeakers = lessonSpeakers ?? new Dictionary<string, string>(StringComparer.Ordinal);
         All = npcs;
         Ids = npcs.Select(static n => n.Id).ToList();
         _byId = npcs.ToDictionary(static n => n.Id, StringComparer.Ordinal);
@@ -161,6 +172,18 @@ public sealed class NpcRoster
         Homes = homes;
         ScaffoldPhrases = homes.Keys.ToList();
     }
+
+    /// <summary>
+    /// The pools a lesson's file gives to a speaker (CL09): a lesson's pool is named <c>&lt;lesson&gt;.&lt;name&gt;</c>, and the NPC who says it is in the lesson's data
+    /// (<c>"speakers": { "&lt;pool&gt;": "&lt;npc&gt;" }</c>), not in the pool's name. A pool of no lesson table and no NPC is the guide's.
+    /// </summary>
+    public IReadOnlyDictionary<string, string> LessonSpeakers { get; }
+
+    /// <summary>Every row of every lesson's speakers table, in the lessons' order (the validator checks that a pool is in one lesson's table only, and starts with its id).</summary>
+    public IReadOnlyList<LessonSpeaker> LessonSpeakerEntries { get; }
+
+    /// <summary>The owner of the small-talk pools every NPC shares (<c>small_talk.sun</c>): no NPC and no lesson may have this id (<see cref="GameDataValidator"/>).</summary>
+    public const string SharedPoolOwner = "small_talk";
 
     /// <summary>The NPCs, in the index's order.</summary>
     public IReadOnlyList<NpcEntry> All { get; }
@@ -178,12 +201,12 @@ public sealed class NpcRoster
     /// <param name="id">The agent id.</param>
     public NpcEntry? Find(string id) => _byId.TryGetValue(id, out var npc) ? npc : null;
 
-    /// <summary>The NPC whose dialogue pool this is (<see cref="NpcEntry.OwnsPool"/>), the first in the index's order, or <see langword="null"/> for a pool of no NPC.</summary>
+    /// <summary>The NPC whose dialogue pool this is (<see cref="NpcEntry.OwnsPool"/>, or the speaker a lesson's file gives it, <see cref="LessonSpeakers"/>), or <see langword="null"/> for a pool of no NPC.</summary>
     /// <param name="poolId">The pool id.</param>
     public NpcEntry? OwnerOfPool(string poolId)
     {
         ArgumentNullException.ThrowIfNull(poolId);
-        return All.FirstOrDefault(npc => npc.OwnsPool(poolId));
+        return All.FirstOrDefault(npc => npc.OwnsPool(poolId)) ?? (LessonSpeakers.TryGetValue(poolId, out var speaker) ? Find(speaker) : null);
     }
 
     /// <summary>What an NPC is called (<see cref="NpcEntry.Called"/>: <c>Luz</c>), or the id itself for an NPC the data does not have: the name the English notes use.</summary>
@@ -260,13 +283,53 @@ public sealed class NpcRoster
             throw new InvalidDataException($"{IndexPath} does not list the NPC file {string.Join(", ", unlisted)}.");
         }
 
-        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList());
+        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList(), ReadLessonSpeakers(bundle, out var entries), entries);
+    }
+
+    // The lessons' speakers tables (CL09): game/lessons/<id>.json "speakers": { "<pool>": "<npc>" }, in the book's order. A bundle with no lessons has none.
+    private static Dictionary<string, string> ReadLessonSpeakers(ContentBundle bundle, out List<LessonSpeaker> entries)
+    {
+        var speakers = new Dictionary<string, string>(StringComparer.Ordinal);
+        entries = [];
+        if (!bundle.HostFilePaths.Contains(GameFiles.Lessons, StringComparer.Ordinal))
+        {
+            return speakers;
+        }
+
+        try
+        {
+            using var index = JsonDocument.Parse(GameData.HostText(bundle, GameFiles.Lessons));
+            foreach (var lesson in index.RootElement.GetProperty("lessons").EnumerateArray().Select(static e => e.GetString() ?? string.Empty))
+            {
+                var path = GameFiles.LessonsFolder + lesson + ".json";
+                if (!bundle.HostFilePaths.Contains(path, StringComparer.Ordinal))
+                {
+                    continue;
+                }
+
+                using var file = JsonDocument.Parse(GameData.HostText(bundle, path));
+                if (file.RootElement.TryGetProperty("speakers", out var table))
+                {
+                    foreach (var pool in table.EnumerateObject())
+                    {
+                        speakers[pool.Name] = pool.Value.GetString() ?? string.Empty;
+                        entries.Add(new LessonSpeaker(lesson, pool.Name, pool.Value.GetString() ?? string.Empty));
+                    }
+                }
+            }
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
+        {
+            throw new InvalidDataException($"{GameFiles.Lessons} is malformed: {ex.Message}", ex);
+        }
+
+        return speakers;
     }
 
     /// <summary>
     /// Builds one NPC from its file's text: <c>{ "schemaVersion": 2, "id", "label", "name"?, "figure", "focus"?: { "&lt;prompt&gt;": [ "&lt;phrase&gt;" ] },
     /// "prompts": { "&lt;state&gt;" | "review": "&lt;prompt&gt;" }, "opening": { "event"?, "when": "always" | "first" | "never" }, "voice": { "speaker", "name", "speed"? },
-    /// "keyWords"?: [ "&lt;noun&gt;" ], "poolPrefix"? }</c>. What needs another file (a prompt that is no bundle prompt, an event no state takes) or is missing
+    /// "keyWords"?: [ "&lt;noun&gt;" ] }</c>. What needs another file (a prompt that is no bundle prompt, an event no state takes) or is missing
     /// (no prompts, no voice, a voice with no name) is left to the validator, which reports every problem at once.
     /// </summary>
     /// <param name="path">The file's path, for the messages.</param>
@@ -318,7 +381,6 @@ public sealed class NpcRoster
             }
 
             var name = root.TryGetProperty("name", out var nameElement) ? nameElement.GetString() : null;
-            var pools = root.TryGetProperty("poolPrefix", out var poolsElement) ? poolsElement.GetString() : null;
             var entry = new NpcEntry(id, Text(root, "label", path), string.IsNullOrWhiteSpace(name) ? null : name, Text(root, "figure", path), focus)
             {
                 Prompts = prompts,
@@ -332,7 +394,7 @@ public sealed class NpcRoster
                 WeatherAnswers = root.TryGetProperty("weatherAnswers", out var weatherAnswers) ? weatherAnswers.EnumerateArray().Select(static p => p.GetString() ?? string.Empty).ToList() : [],
                 KeyWords = root.TryGetProperty("keyWords", out var keyWords) ? keyWords.EnumerateArray().Select(static w => w.GetString() ?? string.Empty).ToList() : [],
             };
-            return string.IsNullOrWhiteSpace(pools) ? entry : entry with { PoolPrefix = pools };
+            return entry;
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
@@ -342,7 +404,9 @@ public sealed class NpcRoster
 
     /// <summary>A roster of these NPCs (the tests' own).</summary>
     /// <param name="npcs">The NPCs, in order.</param>
-    internal static NpcRoster Of(IReadOnlyList<NpcEntry> npcs) => new(npcs);
+    /// <param name="lessonSpeakers">The lessons' speakers tables, if the test has any.</param>
+    /// <param name="entries">The rows of the lessons' speakers tables, if the test has any.</param>
+    internal static NpcRoster Of(IReadOnlyList<NpcEntry> npcs, IReadOnlyDictionary<string, string>? lessonSpeakers = null, IReadOnlyList<LessonSpeaker>? entries = null) => new(npcs, lessonSpeakers, entries);
 
     // { "slot", "event", "values": [ "<value>" ] }
     private static SlotReply SlotReplyOf(JsonElement reply, string path) =>

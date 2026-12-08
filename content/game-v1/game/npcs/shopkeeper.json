@@ -6,17 +6,17 @@
   "name": "Pablo",
   "figure": "shopkeeper",
   "focus": {
-    "stall-need": [
+    "shopkeeper.need": [
       "pedir-agua"
     ],
-    "stall-offer": [
+    "shopkeeper.offer": [
       "si-por-favor",
       "no-gracias"
     ]
   },
   "prompts": {
-    "idle": "stall-need",
-    "offering": "stall-offer"
+    "idle": "shopkeeper.need",
+    "offering": "shopkeeper.offer"
   },
   "opening": {
     "event": "shopkeeper.ask",
@@ -26,17 +26,16 @@
     "misses": 4,
     "afterHelp": 2,
     "event": "shopkeeper.give",
-    "prompt": "stall-need",
+    "prompt": "shopkeeper.need",
     "once": true
   },
   "keyWords": [
     "agua",
     "pan"
   ],
-  "poolPrefix": "shop",
   "acknowledgementPools": [
     "answer_accepted",
-    "shop_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

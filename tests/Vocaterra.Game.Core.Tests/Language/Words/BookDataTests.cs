@@ -95,7 +95,7 @@ public sealed class BookDataTests
     }
 
     private static InputEntry Entry(long id, string text, IReadOnlyList<GuideWord> words) =>
-        new(id, 1, GuideSession.DefaultStartedAt + id, InputSource.Typed, text, NpcService.GuideAgent, "guide-open", InputPlace.Dialogue, null, "ask_directions", true, false, [], words);
+        new(id, 1, GuideSession.DefaultStartedAt + id, InputSource.Typed, text, NpcService.GuideAgent, "guide.open", InputPlace.Dialogue, null, "ask_directions", true, false, [], words);
 
     private static GuideWord Word(string text, string lemma, string person, string number, string tense, string mood) =>
         new(text, new TextSpan(0, text.Length), lemma, "verb", WordRole.Word, person, number, tense, mood, null);

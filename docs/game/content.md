@@ -10,11 +10,11 @@ diverges from the core's sample and is not re-synced). The core's former sample 
 was the starting point: the generic intents (`confirm`, `deny`, `farewell`, `thank`), their dialogue pools and the first feedback pools were
 copied from it, reworded where they failed the game's A1 check, and stay credited to the sample (Apache-2.0) in `ATTRIBUTION.md`. Everything
 added since is the game's own, hand-authored: the guide (agent `guide`, intents `ask_directions`, `ask_what` and `ask_help`, prompt
-`guide-open`, the reply pools and the host-line pools the game renders itself), `answer-sets/places-basic.json` and `lexicon/world.json`, and
-since S5 the prototype's stall and village: the agents `shopkeeper` and `villager`, the intents `request_item` and `dont_know`, the answer set
-`supplies`, the prompts `stall-need`, `stall-offer`, `villager-open` and `guide-offer`; and since phase A of the village plan (V10 to V12) the
+`guide.open`, the reply pools and the host-line pools the game renders itself), `answer-sets/places-basic.json` and `lexicon/world.json`, and
+since S5 the prototype's stall and village: the agents `shopkeeper` and `mayor`, the intents `request_item` and `dont_know`, the answer set
+`supplies`, the prompts `shopkeeper.need`, `shopkeeper.offer`, `mayor.open` and `guide.offer`; and since phase A of the village plan (V10 to V12) the
 agents `fisher`, `baker`, `smith` and `farmer`, the intents `ask_far`, `ask_availability`, `ask_price`, `ask_name` and `ask_activity`, the answer sets
-`places-village`, `supplies-bakery`, `people-smith` and `people-farmer`, and the prompts `fisher-open`, `baker-open`, `smith-open` and `farmer-open`
+`places-village`, `supplies-bakery`, `people-smith` and `people-farmer`, and the prompts `fisher.open`, `baker.open`, `smith.open` and `farmer.open`
 (with each lesson's `lesson-*` prompts and answer sets). The blacksmith and the spells left the bundle in S5 (they went with the core's former sample). **The phrase sheet [content/PHRASES.md](../../content/PHRASES.md) is the source of truth for the Spanish the learner is
 taught** (decision D-game-10): every row is checked against the bundle by `tests/Vocaterra.Host.Tests/PhraseSheetTests.cs`. Since R02 this is the repository's only bundle: the
 core's tests, its fuzz suite and its demo CLI run on it, so an edit of the game's content re-runs the core suite, and a core test that fails is the signal that the
@@ -35,10 +35,10 @@ tú?», `ask_directions` (`<npc>.point`, with `unknown_place` for a place it doe
 `guide.repeat` / `guide.repeat_slow`, and the game says the NPC's last line again, slowly for «más despacio»). `SmallTalkTests`
 (`tests/Vocaterra.Game.Core.Tests/Npc/SmallTalkTests.cs`) keeps it so.
 
-**NPCs answer «no» (Z07b, 2026-12-02).** Every NPC has a `<npc>_refuse` pool (`shop_refuse` for the stall: the `shop_` prefix gives
-the speech its voice). A state that answers `request_item`, `state_want` or `state_action` (and `state_have` with praise) lists a
+**NPCs answer «no» (Z07b, 2026-12-02).** Every NPC has a `<npc>.refuse` pool (`shopkeeper.refuse` for the stall: the NPC id
+gives the speech its voice). A state that answers `request_item`, `state_want` or `state_action` (and `state_have` with praise) lists a
 `negated: true` twin before the plain transition (core M106), with the refuse pool and no host event, so «no quiero pan» is not served
-as «quiero pan». `stall-need` allows `deny` («no», «no, gracias» → «Está bien.»). `NegatedReplyTests` keeps it so.
+as «quiero pan». `shopkeeper.need` allows `deny` («no», «no, gracias» → «Está bien.»). `NegatedReplyTests` keeps it so.
 
 **The grammar check (S23, core M30, D10).** The review chain is lint, `cefr-check`, grammar, then the Opus pass (D-game-12). The grammar step
 sends every Spanish string the player hears or says to a LanguageTool server on this machine (never the public API) and reads the answers back
@@ -55,7 +55,7 @@ LanguageTool version, the settings and the text) and `game-v1-waivers.json` (eac
 waiver with no reason is refused). Findings are warnings (agreement, spelling, grammar), info (style, and the learner-error oracle's facts) or
 errors (a string with no cached result). The English support text is not checked (the owner's decision).
 
-**Refreshing the cache after a content change.** `scripts/content-loop.sh --grammar` (V18) runs steps 1 to 5 and the check CI's `languagetool`
+**Refreshing the cache after a content change.** `scripts/content-loop.sh --grammar` (V18) runs steps 1 to 5 and the check CI's `grammar-check`
 job makes (below) in one command, prints every new finding and stops the server even on a failure; it is the edit loop of
 [content/README.md](../../content/README.md) ("The edit loop"), and the way to refresh the cache. Step 4 is still yours: read each finding it
 prints. By hand, from the repository root:
@@ -69,10 +69,10 @@ prints. By hand, from the repository root:
 5. Stop the server (`scripts/languagetool.sh stop`), run the offline command above (it must exit 0), and commit the strings, the cache and the
    waivers with the content change. The gate runs the offline command only and never needs the server.
 
-CI runs the check twice, as two parallel jobs of `ci.yml` on every push to `main` and every pull request. The `build-and-test` job runs the
-offline command. The `languagetool` job starts the pinned LanguageTool on the runner, writes the strings again, checks every string with an
+CI runs the check twice, as two parallel jobs of `ci.yml` on every push to `main` and every pull request. The `build-and-content` job runs the
+offline command. The `grammar-check` job (Grammar Check (LanguageTool)) starts the pinned LanguageTool on the runner, writes the strings again, checks every string with an
 empty cache, and fails when the result differs from the committed `content/grammar/` files or has an unwaived warning. On a failure, its
-`grammar-refresh` artifact holds the refreshed strings and cache; review the diff and commit them, which stands in for steps 1 to 3 when no
+`grammar-refresh` artifact holds the refreshed strings and cache, and its job summary lists the files that changed; review the diff and commit them, which stands in for steps 1 to 3 when no
 local server is at hand.
 
 Since S4 the catalogue holds only the nouns of the 3D world (the ores, tools and furniture of the 2D slice are gone), and the recipes are the

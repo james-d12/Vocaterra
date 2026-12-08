@@ -18,7 +18,8 @@
       ]
     },
     "about": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 160
     },
     "coreSessions": {
       "type": "integer",

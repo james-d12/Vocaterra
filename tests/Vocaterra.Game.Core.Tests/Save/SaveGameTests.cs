@@ -31,7 +31,7 @@ public sealed class SaveGameTests
         SaveGame.Load(text, TestGame.Data, Pristine, credit: credit ?? CreditRules.FullTyped, bumpSession: bump);
 
     private static PhraseUse Use(string phrase, PhraseUseKind kind, long time) =>
-        new(time * 60, time, phrase, kind, "shopkeeper", "stall-need", "quiero agua, por favor", null, InputKind.Spoken, true, SupportLevel.None, null);
+        new(time * 60, time, phrase, kind, "shopkeeper", "shopkeeper.need", "quiero agua, por favor", null, InputKind.Spoken, true, SupportLevel.None, null);
 
     [Fact]
     public void EveryPartOfTheGameSurvivesASaveAndALoad()

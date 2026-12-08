@@ -13,10 +13,7 @@ namespace Vocaterra.Game.Core.Tip;
 public static class TipBook
 {
     /// <summary>The tips' file inside the bundle folder.</summary>
-    public const string TipsPath = "game/tips.json";
-
-    /// <summary>The controls' file inside the bundle folder.</summary>
-    public const string ControlsPath = "game/controls.json";
+    public const string TipsPath = GameFiles.Tips;
 
     /// <summary>The longest a tip may wait after its trigger, in seconds.</summary>
     public const int MaxDelaySeconds = 300;
@@ -34,7 +31,7 @@ public static class TipBook
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <param name="locale">The support language.</param>
     /// <exception cref="InvalidDataException">The file is missing or malformed, or a line's text is not in the locale.</exception>
-    public static IReadOnlyList<ControlHelp> LoadControls(ContentBundle bundle, LocaleText locale) => ParseControls(GameData.HostText(bundle, ControlsPath), locale);
+    public static IReadOnlyList<ControlHelp> LoadControls(ContentBundle bundle, LocaleText locale) => ParseControls(GameData.HostText(bundle, GameFiles.Controls), locale);
 
     /// <summary>Builds the tips from the file's text: <c>{ "schemaVersion": 1, "tips": [ { "id", "trigger": { "event", "npc"?, "detail"? }, "delay"? } ] }</c>.</summary>
     /// <param name="json">The contents of <c>game/tips.json</c>.</param>
@@ -71,10 +68,10 @@ public static class TipBook
     {
         ArgumentNullException.ThrowIfNull(json);
         ArgumentNullException.ThrowIfNull(locale);
-        return Read(ControlsPath, json, "controls", element =>
+        return Read(GameFiles.Controls, json, "controls", element =>
         {
-            var id = Text(ControlsPath, element, "id");
-            return new ControlHelp(id, Required(locale, ControlsPath, "control." + id + ".keys"), Required(locale, ControlsPath, "control." + id + ".text"));
+            var id = Text(GameFiles.Controls, element, "id");
+            return new ControlHelp(id, Required(locale, GameFiles.Controls, "control." + id + ".keys"), Required(locale, GameFiles.Controls, "control." + id + ".text"));
         });
     }
 

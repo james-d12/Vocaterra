@@ -60,7 +60,7 @@ public sealed class ContentBundle
     // The verified bytes of every host-owned file, kept from the load: the load read each file once and checked it against the manifest, and nothing is read from disk again.
     private readonly IReadOnlyDictionary<string, ReadOnlyMemory<byte>> _hostFiles;
 
-    // The host-owned binary files (pre-rendered speech): hashed as a stream by the load, not kept in memory; a read takes them from disk and checks the digest of the load.
+    // The host-owned binary files (pre-rendered speech): hashed as a stream by the load, not kept in memory; a read takes them from the source and checks the digest of the load.
     private readonly IReadOnlyDictionary<string, StreamedHostFile> _streamedHostFiles;
 
     /// <summary>The manifest the bundle was verified against.</summary>
@@ -132,7 +132,7 @@ public sealed class ContentBundle
     /// </summary>
     /// <remarks>
     /// The bytes are the ones the load hashed against the manifest: a text file is kept in memory from the load, so the read does not touch the disk and cannot
-    /// return bytes that changed after the load. Any other file (the pre-rendered speech) was hashed as a stream and is not held; its read takes the file from disk
+    /// return bytes that changed after the load. Any other file (the pre-rendered speech) was hashed as a stream and is not held; its read takes the file from the source
     /// and returns it only while it still has the length and SHA-256 of the load, so a changed or removed file returns false. A bundle loaded with hash
     /// verification off returns false for every path.
     /// </remarks>
@@ -157,8 +157,8 @@ public sealed class ContentBundle
     }
 }
 
-/// <summary>A host-owned binary file that the load hashed as a stream: where it is, and the SHA-256 and length the load found.</summary>
-internal sealed record StreamedHostFile(string FullPath, string Sha256, long Bytes)
+/// <summary>A host-owned binary file that the load hashed as a stream: the source it comes from and its path there, and the SHA-256 and length the load found.</summary>
+internal sealed record StreamedHostFile(IBundleSource Source, string VirtualPath, string Sha256, long Bytes)
 {
     /// <summary>Reads the file and returns it only when it still has the digest of the load (a file changed, removed or unreadable since returns false).</summary>
     public bool TryRead(out ReadOnlyMemory<byte> bytes)
@@ -166,7 +166,7 @@ internal sealed record StreamedHostFile(string FullPath, string Sha256, long Byt
         bytes = default;
         try
         {
-            var data = File.ReadAllBytes(FullPath);
+            var data = Source.ReadBytes(VirtualPath);
             if (data.LongLength != Bytes || !string.Equals(DeterministicHash.Sha256Hex(data), Sha256, StringComparison.Ordinal))
             {
                 return false;

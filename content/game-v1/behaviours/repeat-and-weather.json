@@ -1,0 +1,13 @@
+{
+  "moduleId": "repeat-and-weather",
+  "transitions": [
+    { "on": { "intent": "ask_repeat", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.again", "hostEvent": "guide.repeat", "variantPoolId": "{npc}.again" }] },
+    { "on": { "intent": "ask_slower", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "{npc}.slower", "hostEvent": "guide.repeat_slow", "variantPoolId": "{npc}.slower" }] },
+    { "on": { "intent": "state_weather", "communicated": true }, "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.yes", "variantPoolId": "small_talk.yes" }] },
+    { "onHostEvent": "{npc}.weather", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.weather", "variantPoolId": "small_talk.weather" }] },
+    { "onHostEvent": "{npc}.sun", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.sun", "variantPoolId": "small_talk.sun" }] },
+    { "onHostEvent": "{npc}.cloudy", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.cloudy", "variantPoolId": "small_talk.cloudy" }] },
+    { "onHostEvent": "{npc}.rain", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.rain", "variantPoolId": "small_talk.rain" }] },
+    { "onHostEvent": "{npc}.fair", "to": "{to}", "actions": [{ "dialogueIntent": "small_talk.fair", "variantPoolId": "small_talk.fair" }] }
+  ]
+}

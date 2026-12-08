@@ -1,105 +1,154 @@
 {"id":"dialogue:answer_accepted.1","text":"¡Muy bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.2","text":"¡Bien!","kind":"npc"}
 {"id":"dialogue:answer_accepted.3","text":"¡Eso es!","kind":"npc"}
-{"id":"dialogue:baker_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:baker_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
-{"id":"dialogue:baker_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:baker_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:baker_cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
-{"id":"dialogue:baker_cant_sell.1","text":"No tienes madera.","kind":"npc"}
-{"id":"dialogue:baker_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:baker_delivered.1","text":"¡Gracias! Toma cuatro monedas.","kind":"npc"}
-{"id":"dialogue:baker_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:baker_gift_used.1","text":"Hoy no tengo más.","kind":"npc"}
-{"id":"dialogue:baker_give_missing.1","text":"Toma. Aquí tienes.","kind":"npc"}
-{"id":"dialogue:baker_greet.1","text":"¿Qué quieres?","kind":"npc"}
-{"id":"dialogue:baker_has_all.1","text":"Ya tienes todo.","kind":"npc"}
-{"id":"dialogue:baker_hay.1","text":"Aquí hay pan. ¿Cuántos panes quieres?","kind":"npc"}
-{"id":"dialogue:baker_hello.1","text":"¡Hola!","kind":"npc"}
-{"id":"dialogue:baker_help.1","text":"Puedes decir: «Quiero dos panes, por favor».","kind":"npc"}
-{"id":"dialogue:baker_helping.1","text":"Te ayudo.","kind":"npc"}
-{"id":"dialogue:baker_job.1","text":"Hago pan. Trabajo en la panadería.","kind":"npc"}
-{"id":"dialogue:baker_listen.1","text":"Escucha.","kind":"npc"}
-{"id":"dialogue:baker_name.1","text":"Me llamo Luz.","kind":"npc"}
-{"id":"dialogue:baker_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:baker_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
-{"id":"dialogue:baker_none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
-{"id":"dialogue:baker_offer_bake.1","text":"¿Quieres hacer pan?","kind":"npc"}
-{"id":"dialogue:baker_offer_order.1","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
-{"id":"dialogue:baker_ok.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:baker_order_yes.1","text":"¡Gracias! Hay árboles cerca del pueblo.","kind":"npc"}
-{"id":"dialogue:baker_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:baker_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:baker_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
-{"id":"dialogue:baker_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:baker_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"dialogue:baker_receive_help.1","text":"Puedes decir: «Aquí tienes cinco bloques de madera».","kind":"npc"}
-{"id":"dialogue:baker_refuse.1","text":"Vale. Si quieres pan, aquí estoy.","kind":"npc"}
-{"id":"dialogue:baker_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:baker_sell.1","text":"Aquí tienes el pan. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:baker_sell.2","text":"Toma tu pan. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:baker_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:baker_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:baker_teach_go.1","text":"¡Vamos!","kind":"npc"}
-{"id":"dialogue:baker_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:baker_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:baker_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:baker_understood.1","text":"Te entiendo. ¿Quieres pan?","kind":"npc"}
-{"id":"dialogue:baker_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:baker_wait.1","text":"Primero, la lección. Luego, las monedas.","kind":"npc"}
-{"id":"dialogue:baker_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:baker_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:baker_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
-{"id":"dialogue:baker_wont_sell.1","text":"Solo vendo pan.","kind":"npc"}
-{"id":"dialogue:baker_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"dialogue:farewell_reply.1","text":"¡Adiós, amigo! Hasta luego.","kind":"npc"}
-{"id":"dialogue:farewell_reply.2","text":"Hasta luego. ¡Buen día!","kind":"npc"}
-{"id":"dialogue:farewell_reply.3","text":"¡Nos vemos, amigo!","kind":"npc"}
-{"id":"dialogue:farmer_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:farmer_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
-{"id":"dialogue:farmer_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:farmer_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:farmer_cant_pay.1","text":"Necesitas más monedas. Una manzana cuesta una moneda.","kind":"npc"}
-{"id":"dialogue:farmer_cant_sell.1","text":"No tienes fruta.","kind":"npc"}
-{"id":"dialogue:farmer_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:farmer_delivered.1","text":"¡Gracias! Toma tres manzanas.","kind":"npc"}
-{"id":"dialogue:farmer_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:farmer_greet.1","text":"¡Hola! Este es mi campo.","kind":"npc"}
-{"id":"dialogue:farmer_hello.1","text":"¡Hola!","kind":"npc"}
-{"id":"dialogue:farmer_help.1","text":"Puedes preguntar: «¿Qué haces?».","kind":"npc"}
-{"id":"dialogue:farmer_job.1","text":"Soy el granjero. Trabajo en el campo.","kind":"npc"}
-{"id":"dialogue:farmer_name.1","text":"Me llamo León.","kind":"npc"}
-{"id":"dialogue:farmer_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:farmer_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
-{"id":"dialogue:farmer_none_offered.1","text":"¿Cuántas frutas me vendes?","kind":"npc"}
-{"id":"dialogue:farmer_offer_order.1","text":"Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.","kind":"npc"}
-{"id":"dialogue:farmer_ok.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:farmer_order_yes.1","text":"¡Gracias! El río está cerca.","kind":"npc"}
-{"id":"dialogue:farmer_pay.1","text":"Aquí se paga con monedas. Pero yo te compro fruta.","kind":"npc"}
-{"id":"dialogue:farmer_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:farmer_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:farmer_price.1","text":"Una manzana cuesta una moneda.","kind":"npc"}
-{"id":"dialogue:farmer_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:farmer_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"dialogue:farmer_receive_help.1","text":"Puedes decir: «Aquí tienes el agua».","kind":"npc"}
-{"id":"dialogue:farmer_refuse.1","text":"Vale. Si quieres manzanas, aquí estoy.","kind":"npc"}
-{"id":"dialogue:farmer_refuse.2","text":"Bueno, está bien.","kind":"npc"}
-{"id":"dialogue:farmer_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:farmer_sell.2","text":"Toma. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:farmer_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:farmer_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:farmer_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:farmer_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:farmer_total.1","text":"Quince manzanas, quince monedas.","kind":"npc"}
-{"id":"dialogue:farmer_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:farmer_understood.1","text":"Te entiendo. ¿Quieres manzanas?","kind":"npc"}
-{"id":"dialogue:farmer_unit.1","text":"Una manzana, una moneda.","kind":"npc"}
-{"id":"dialogue:farmer_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:farmer_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:farmer_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:farmer_wont_buy.1","text":"No compro eso. Compro fruta del bosque.","kind":"npc"}
-{"id":"dialogue:farmer_wont_sell.1","text":"Solo vendo manzanas.","kind":"npc"}
-{"id":"dialogue:farmer_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.again.1","text":"¡Hola otra vez! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.bye.1","text":"¡Gracias! Mar está en el río. ¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.day.1","text":"Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.domingo.1","text":"¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.luz.1","text":"Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.mar.1","text":"¿Y Mar? ¿Adónde fue primero?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.river.1","text":"¡Hola! ¿Fuiste al río ayer?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.smith_ate.1","text":"¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.smith_waits.1","text":"Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.tomorrow.1","text":"¿Y tú? ¿Qué vas a hacer mañana?","kind":"npc"}
+{"id":"dialogue:ayer-en-el-pueblo.where_went.1","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_ate.1","text":"¿Y qué comiste ayer?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_bought.1","text":"¿Y tú? ¿Qué compraste ayer?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_day.1","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_have.1","text":"¿Qué tienes?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_model.1","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
+{"id":"dialogue:ayer.ayer_more.1","text":"¿Y qué más compraste?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_thirst.1","text":"¿Qué quieres beber?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_where.1","text":"¿Adónde fuiste ayer?","kind":"npc"}
+{"id":"dialogue:ayer.ayer_why.1","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
+{"id":"dialogue:baker.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:baker.buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
+{"id":"dialogue:baker.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:baker.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:baker.cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
+{"id":"dialogue:baker.cant_sell.1","text":"No tienes madera.","kind":"npc"}
+{"id":"dialogue:baker.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:baker.delivered.1","text":"¡Gracias! Toma cuatro monedas.","kind":"npc"}
+{"id":"dialogue:baker.gift_used.1","text":"Hoy no tengo más.","kind":"npc"}
+{"id":"dialogue:baker.give_missing.1","text":"Toma. Aquí tienes.","kind":"npc"}
+{"id":"dialogue:baker.greet.1","text":"¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:baker.has_all.1","text":"Ya tienes todo.","kind":"npc"}
+{"id":"dialogue:baker.hay.1","text":"Aquí hay pan. ¿Cuántos panes quieres?","kind":"npc"}
+{"id":"dialogue:baker.hello.1","text":"¡Hola!","kind":"npc"}
+{"id":"dialogue:baker.help.1","text":"Puedes decir: «Quiero dos panes, por favor».","kind":"npc"}
+{"id":"dialogue:baker.helping.1","text":"Te ayudo.","kind":"npc"}
+{"id":"dialogue:baker.job.1","text":"Hago pan. Trabajo en la panadería.","kind":"npc"}
+{"id":"dialogue:baker.lesson_not_yet.1","text":"Todavía no.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_agua.1","text":"Echa el agua en el bol.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_chunk_horno.1","text":"Haz el pan en el horno.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_chunk_masa.1","text":"Haz la masa.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_goal.1","text":"Haz pan.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_harina.1","text":"Pon la harina en el bol.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_madera.1","text":"Pon la madera en el horno.","kind":"npc"}
+{"id":"dialogue:baker.lesson_proc_masa.1","text":"Pon la masa en el horno.","kind":"npc"}
+{"id":"dialogue:baker.listen.1","text":"Escucha.","kind":"npc"}
+{"id":"dialogue:baker.name.1","text":"Me llamo Luz.","kind":"npc"}
+{"id":"dialogue:baker.none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
+{"id":"dialogue:baker.offer_bake.1","text":"¿Quieres hacer pan?","kind":"npc"}
+{"id":"dialogue:baker.offer_order.1","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
+{"id":"dialogue:baker.order_yes.1","text":"¡Gracias! Hay árboles cerca del pueblo.","kind":"npc"}
+{"id":"dialogue:baker.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:baker.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:baker.price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
+{"id":"dialogue:baker.receive_help.1","text":"Puedes decir: «Aquí tienes cinco bloques de madera».","kind":"npc"}
+{"id":"dialogue:baker.refuse.1","text":"Vale. Si quieres pan, aquí estoy.","kind":"npc"}
+{"id":"dialogue:baker.refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:baker.sell.1","text":"Aquí tienes el pan. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:baker.sell.2","text":"Toma tu pan. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:baker.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:baker.teach_go.1","text":"¡Vamos!","kind":"npc"}
+{"id":"dialogue:baker.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:baker.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:baker.understood.1","text":"Te entiendo. ¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:baker.wait.1","text":"Primero, la lección. Luego, las monedas.","kind":"npc"}
+{"id":"dialogue:baker.wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
+{"id":"dialogue:baker.wont_sell.1","text":"Solo vendo pan.","kind":"npc"}
+{"id":"dialogue:como-es.apple.1","text":"¿Cómo es la manzana?","kind":"npc"}
+{"id":"dialogue:como-es.apples.1","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
+{"id":"dialogue:como-es.end.1","text":"¡Hablas muy bien español!","kind":"npc"}
+{"id":"dialogue:como-es.have.1","text":"¿Qué tienes?","kind":"npc"}
+{"id":"dialogue:como-es.how.1","text":"¡Hola otra vez! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:como-es.like.1","text":"¿Te gusta la manzana?","kind":"npc"}
+{"id":"dialogue:como-es.much.1","text":"¿Te gusta mucho o un poco?","kind":"npc"}
+{"id":"dialogue:como-es.name_q.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:como-es.need.1","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:como-es.thirst.1","text":"¿Quieres agua?","kind":"npc"}
+{"id":"dialogue:como-es.want.1","text":"¿Quieres una manzana?","kind":"npc"}
+{"id":"dialogue:como-es.water.1","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
+{"id":"dialogue:el-mercado.baker_market.1","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
+{"id":"dialogue:el-mercado.coat.1","text":"¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo.","kind":"npc"}
+{"id":"dialogue:el-mercado.coat_bye.1","text":"Sí, es más caro que el pan. ¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:el-mercado.coat_price.1","text":"Diez monedas. ¿Es caro o barato?","kind":"npc"}
+{"id":"dialogue:el-mercado.fifteen.1","text":"Once, doce, trece, catorce, quince.","kind":"npc"}
+{"id":"dialogue:el-mercado.mar.1","text":"¿Y qué hizo Mar ayer?","kind":"npc"}
+{"id":"dialogue:el-mercado.more.1","text":"¡Cinco más del horno! ¿Cuántos panes tengo ahora?","kind":"npc"}
+{"id":"dialogue:el-mercado.need.1","text":"Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?","kind":"npc"}
+{"id":"dialogue:el-mercado.pay.1","text":"Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:el-mercado.price.1","text":"¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?","kind":"npc"}
+{"id":"dialogue:el-mercado.twenty.1","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
+{"id":"dialogue:el-pueblo.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
+{"id":"dialogue:el-pueblo.buy.1","text":"¿Quieres comprar algo?","kind":"npc"}
+{"id":"dialogue:el-pueblo.going.1","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
+{"id":"dialogue:el-pueblo.left.1","text":"En el pueblo, mira la torre. La panadería está a la izquierda.","kind":"npc"}
+{"id":"dialogue:el-pueblo.meet.1","text":"¡Hola! Me llamo Mar. ¿Y tú?","kind":"npc"}
+{"id":"dialogue:el-pueblo.order.1","text":"Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.","kind":"npc"}
+{"id":"dialogue:el-pueblo.plan.1","text":"¿Qué vas a hacer allí?","kind":"npc"}
+{"id":"dialogue:el-pueblo.right.1","text":"Y la herrería está a la derecha.","kind":"npc"}
+{"id":"dialogue:el-pueblo.seek.1","text":"Mucho gusto. ¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:en-la-panaderia.bake.1","text":"Hoy vamos a hacer pan. ¿Me ayudas?","kind":"npc"}
+{"id":"dialogue:en-la-panaderia.bake_plan.1","text":"¿Qué vas a hacer hoy?","kind":"npc"}
+{"id":"dialogue:en-la-panaderia.made.1","text":"¿Qué hiciste?","kind":"npc"}
+{"id":"dialogue:en-la-panaderia.proc_mezcla.1","text":"Mezcla con la cuchara.","kind":"npc"}
+{"id":"dialogue:en-la-panaderia.proc_sacar.1","text":"Saca el pan del horno.","kind":"npc"}
+{"id":"dialogue:en-la-tienda.buy.1","text":"¿Quieres comprar pan?","kind":"npc"}
+{"id":"dialogue:en-la-tienda.gift.1","text":"No hay problema. Hoy el pan es para ti.","kind":"npc"}
+{"id":"dialogue:en-la-tienda.got.1","text":"Ahora tienes pan.","kind":"npc"}
+{"id":"dialogue:en-la-tienda.have.1","text":"Tengo agua y pan.","kind":"npc"}
+{"id":"dialogue:en-la-tienda.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:en-la-tienda.more.1","text":"¿Algo más?","kind":"npc"}
+{"id":"dialogue:en-la-tienda.name.1","text":"Me llamo Pablo. ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:en-la-tienda.nice.1","text":"Mucho gusto.","kind":"npc"}
+{"id":"dialogue:en-la-tienda.water.1","text":"¿Quieres agua?","kind":"npc"}
+{"id":"dialogue:farmer.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:farmer.buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
+{"id":"dialogue:farmer.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:farmer.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:farmer.cant_pay.1","text":"Necesitas más monedas. Una manzana cuesta una moneda.","kind":"npc"}
+{"id":"dialogue:farmer.cant_sell.1","text":"No tienes fruta.","kind":"npc"}
+{"id":"dialogue:farmer.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:farmer.delivered.1","text":"¡Gracias! Toma tres manzanas.","kind":"npc"}
+{"id":"dialogue:farmer.greet.1","text":"¡Hola! Este es mi campo.","kind":"npc"}
+{"id":"dialogue:farmer.hello.1","text":"¡Hola!","kind":"npc"}
+{"id":"dialogue:farmer.help.1","text":"Puedes preguntar: «¿Qué haces?».","kind":"npc"}
+{"id":"dialogue:farmer.job.1","text":"Soy el granjero. Trabajo en el campo.","kind":"npc"}
+{"id":"dialogue:farmer.lesson_how_many.1","text":"¿Cuántas manzanas quieres?","kind":"npc"}
+{"id":"dialogue:farmer.name.1","text":"Me llamo León.","kind":"npc"}
+{"id":"dialogue:farmer.none_offered.1","text":"¿Cuántas frutas me vendes?","kind":"npc"}
+{"id":"dialogue:farmer.offer_order.1","text":"Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.","kind":"npc"}
+{"id":"dialogue:farmer.order_yes.1","text":"¡Gracias! El río está cerca.","kind":"npc"}
+{"id":"dialogue:farmer.pay.1","text":"Aquí se paga con monedas. Pero yo te compro fruta.","kind":"npc"}
+{"id":"dialogue:farmer.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:farmer.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:farmer.price.1","text":"Una manzana cuesta una moneda.","kind":"npc"}
+{"id":"dialogue:farmer.receive_help.1","text":"Puedes decir: «Aquí tienes el agua».","kind":"npc"}
+{"id":"dialogue:farmer.refuse.1","text":"Vale. Si quieres manzanas, aquí estoy.","kind":"npc"}
+{"id":"dialogue:farmer.refuse.2","text":"Bueno, está bien.","kind":"npc"}
+{"id":"dialogue:farmer.sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:farmer.sell.2","text":"Toma. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:farmer.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:farmer.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:farmer.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:farmer.total.1","text":"Quince manzanas, quince monedas.","kind":"npc"}
+{"id":"dialogue:farmer.understood.1","text":"Te entiendo. ¿Quieres manzanas?","kind":"npc"}
+{"id":"dialogue:farmer.unit.1","text":"Una manzana, una moneda.","kind":"npc"}
+{"id":"dialogue:farmer.wont_buy.1","text":"No compro eso. Compro fruta del bosque.","kind":"npc"}
+{"id":"dialogue:farmer.wont_sell.1","text":"Solo vendo manzanas.","kind":"npc"}
 {"id":"dialogue:feedback.explicit_correction.1","text":"Se dice «{expected}», no «{actual}».","kind":"template"}
 {"id":"dialogue:feedback.explicit_correction.2","text":"Se dice así: «{expected}».","kind":"template"}
 {"id":"dialogue:feedback.hint.1","text":"Casi. Piensa otra vez.","kind":"npc"}
@@ -115,41 +164,65 @@
 {"id":"dialogue:feedback.recast.conj.person.2","text":"Mira, ¿{verb:conj(2,sg,pres)} {qty:words(item)} {item:plural-if(qty)}? Se dice «{verb:conj(1,sg,pres)} {qty:words(item)} {item:plural-if(qty)}».","kind":"template"}
 {"id":"dialogue:feedback.slow_repeat.1","text":"Di «ayuda» y te ayudo.","kind":"npc"}
 {"id":"dialogue:feedback.slow_repeat.2","text":"Si necesitas ayuda, di «ayuda».","kind":"npc"}
-{"id":"dialogue:fisher_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:fisher_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:fisher_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:fisher_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:fisher_delivered.1","text":"¡Gracias! Toma dos monedas.","kind":"npc"}
-{"id":"dialogue:fisher_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:fisher_far.1","text":"¿Lejos? ¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:fisher_greet.1","text":"¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:fisher_hello.1","text":"¡Hola!","kind":"npc"}
-{"id":"dialogue:fisher_help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
-{"id":"dialogue:fisher_job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
-{"id":"dialogue:fisher_name.1","text":"Me llamo Mar.","kind":"npc"}
-{"id":"dialogue:fisher_near.1","text":"No, está cerca.","kind":"npc"}
-{"id":"dialogue:fisher_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:fisher_offer_order.1","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
-{"id":"dialogue:fisher_ok.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:fisher_order_yes.1","text":"¡Gracias! Hay fruta en el campamento de Luna.","kind":"npc"}
-{"id":"dialogue:fisher_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:fisher_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:fisher_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:fisher_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"dialogue:fisher_receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
-{"id":"dialogue:fisher_refuse.1","text":"Vale. Aquí estoy.","kind":"npc"}
-{"id":"dialogue:fisher_refuse.2","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:fisher_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:fisher_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:fisher_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:fisher_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:fisher_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:fisher_understood.1","text":"Te entiendo. ¿Buscas un lugar?","kind":"npc"}
-{"id":"dialogue:fisher_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:fisher_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:fisher_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:fisher_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:first-class.es_agua.1","text":"Es agua.","kind":"npc"}
+{"id":"dialogue:first-class.es_fruta.1","text":"Es una fruta.","kind":"npc"}
+{"id":"dialogue:first-class.es_madera.1","text":"Es madera.","kind":"npc"}
+{"id":"dialogue:first-class.is_water.1","text":"¿Es agua?","kind":"npc"}
+{"id":"dialogue:first-class.is_wood.1","text":"¿Es madera?","kind":"npc"}
+{"id":"dialogue:first-class.offer.1","text":"¿Quieres fruta?","kind":"npc"}
+{"id":"dialogue:first-class.want.1","text":"¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:first-class.want_wood.1","text":"¿Quieres madera?","kind":"npc"}
+{"id":"dialogue:first-words.bye.1","text":"¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:first-words.fine.1","text":"Muy bien, gracias.","kind":"npc"}
+{"id":"dialogue:first-words.hello.1","text":"¡Hola!","kind":"npc"}
+{"id":"dialogue:first-words.name.1","text":"Me llamo Luna.","kind":"npc"}
+{"id":"dialogue:first-words.nice.1","text":"¡Mucho gusto!","kind":"npc"}
+{"id":"dialogue:first-words.task.1","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"dialogue:first-words.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
+{"id":"dialogue:first-words.your_name.1","text":"¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:fisher.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:fisher.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:fisher.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:fisher.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:fisher.delivered.1","text":"¡Gracias! Toma dos monedas.","kind":"npc"}
+{"id":"dialogue:fisher.far.1","text":"¿Lejos? ¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:fisher.greet.1","text":"¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:fisher.hello.1","text":"¡Hola!","kind":"npc"}
+{"id":"dialogue:fisher.help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
+{"id":"dialogue:fisher.job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
+{"id":"dialogue:fisher.lesson_hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
+{"id":"dialogue:fisher.lesson_near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
+{"id":"dialogue:fisher.lesson_went.1","text":"¿Fuiste a la panadería?","kind":"npc"}
+{"id":"dialogue:fisher.name.1","text":"Me llamo Mar.","kind":"npc"}
+{"id":"dialogue:fisher.near.1","text":"No, está cerca.","kind":"npc"}
+{"id":"dialogue:fisher.offer_order.1","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
+{"id":"dialogue:fisher.order_yes.1","text":"¡Gracias! Hay fruta en el campamento de Luna.","kind":"npc"}
+{"id":"dialogue:fisher.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:fisher.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:fisher.receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
+{"id":"dialogue:fisher.refuse.1","text":"Vale. Aquí estoy.","kind":"npc"}
+{"id":"dialogue:fisher.refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:fisher.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:fisher.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:fisher.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:fisher.understood.1","text":"Te entiendo. ¿Buscas un lugar?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.need.1","text":"¿Qué necesitas ahora?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.order.1","text":"¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.plan.1","text":"¡Muy bien! ¿Qué vas a hacer ahora?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.smith.1","text":"Mira, allí está Domingo, en la herrería.","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.today.1","text":"¿Y qué vas a hacer hoy?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.want.1","text":"¿Qué quieres?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.wants.1","text":"Domingo hace hachas. Necesita madera.","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.what.1","text":"¿Qué quiere Domingo?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.who.1","text":"¿Quién es Domingo?","kind":"npc"}
+{"id":"dialogue:gente-del-pueblo.your_name.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:guide.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:guide.again.2","text":"¡Claro! Te lo digo otra vez.","kind":"npc"}
 {"id":"dialogue:guide.camp.inn.1","text":"¡Muy bien! Ahora ve a la posada.","kind":"npc"}
+{"id":"dialogue:guide.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:guide.craft.1","text":"¡Claro! Mira.","kind":"npc"}
+{"id":"dialogue:guide.craft.2","text":"A ver, te digo.","kind":"npc"}
+{"id":"dialogue:guide.craft.3","text":"Sí, te ayudo.","kind":"npc"}
 {"id":"dialogue:guide.craft.lack.many.1","text":"Te faltan {lack}.","kind":"template"}
 {"id":"dialogue:guide.craft.lack.one.1","text":"Te falta {lack}.","kind":"template"}
 {"id":"dialogue:guide.craft.none.1","text":"Eso no se puede hacer.","kind":"npc"}
@@ -159,10 +232,27 @@
 {"id":"dialogue:guide.craft.recipe.1","text":"Para {thing:article(indef)} necesitas {need}.","kind":"template"}
 {"id":"dialogue:guide.craft.station.none.1","text":"No necesitas nada más.","kind":"npc"}
 {"id":"dialogue:guide.craft.station.use.1","text":"Usa {station:article(def)}.","kind":"template"}
+{"id":"dialogue:guide.farewell.1","text":"¡Adiós, amigo! Hasta luego.","kind":"npc"}
+{"id":"dialogue:guide.farewell.2","text":"Hasta luego. ¡Buen día!","kind":"npc"}
+{"id":"dialogue:guide.farewell.3","text":"¡Nos vemos, amigo!","kind":"npc"}
+{"id":"dialogue:guide.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
+{"id":"dialogue:guide.find.1","text":"A ver, busco.","kind":"npc"}
+{"id":"dialogue:guide.find.2","text":"¡Claro! Busco.","kind":"npc"}
+{"id":"dialogue:guide.find.3","text":"Un minuto, busco.","kind":"npc"}
 {"id":"dialogue:guide.find.have.many.1","text":"Tienes {count:words(thing)} {thing:plural-if(count)}.","kind":"template"}
 {"id":"dialogue:guide.find.have.mass.1","text":"Tienes {count:words(m)} {unit:plural-if(count)} de {thing}.","kind":"template"}
 {"id":"dialogue:guide.find.have.one.1","text":"Tienes {thing:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.find.source.1","text":"{material:article(def):cap} sale de {source:article(def):plural-if(many)}.","kind":"template"}
+{"id":"dialogue:guide.gift_used.1","text":"Hoy ya no tengo agua.","kind":"npc"}
+{"id":"dialogue:guide.greet.1","text":"¡Hola! Soy la guía.","kind":"npc"}
+{"id":"dialogue:guide.greet.2","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:guide.greet.3","text":"Hola. ¿Quieres agua?","kind":"npc"}
+{"id":"dialogue:guide.greet_again.1","text":"Hola otra vez. ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:guide.greet_again.2","text":"¡Hola! ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide.have_fruit.1","text":"¿Tienes una fruta?","kind":"npc"}
+{"id":"dialogue:guide.help.1","text":"¡Claro, te ayudo!","kind":"npc"}
+{"id":"dialogue:guide.help.2","text":"Sí, te ayudo.","kind":"npc"}
+{"id":"dialogue:guide.help.3","text":"Con gusto, te ayudo.","kind":"npc"}
 {"id":"dialogue:guide.help.ask.1","text":"Pregunta: ¿dónde está el árbol?","kind":"npc"}
 {"id":"dialogue:guide.help.ask.2","text":"Pregunta por una cosa. ¿Dónde está la piedra?","kind":"npc"}
 {"id":"dialogue:guide.help.walk.1","text":"Camina hasta la flecha.","kind":"npc"}
@@ -172,169 +262,36 @@
 {"id":"dialogue:guide.identify.found.3","text":"Aquí hay {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.identify.none.1","text":"No sé qué es.","kind":"npc"}
 {"id":"dialogue:guide.identify.none.2","text":"Busca una cosa y pregunta otra vez.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.bake.1","text":"Hoy vamos a hacer pan. ¿Me ayudas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.bake_plan.1","text":"¿Qué vas a hacer hoy?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.count.1","text":"Uno, dos, tres, cuatro, cinco. Tengo cinco panes.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.fifteen.1","text":"Once, doce, trece, catorce, quince.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.fresh.1","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.go.1","text":"¡Gracias! ¿Qué vas a hacer ahora?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.got.1","text":"¡Muy bien! Ahora tienes dos panes.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.help.1","text":"Necesito madera para el horno. ¿Puedes buscar madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.how_many.1","text":"¿Cuántos panes quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.made.1","text":"¿Qué hiciste?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.mar.1","text":"¿Y qué hizo Mar ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.market.1","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.more.1","text":"¡Cinco más del horno! ¿Cuántos panes tengo ahora?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.need.1","text":"Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.next.1","text":"Mañana hay más pan. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.not_yet.1","text":"Todavía no.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.order.1","text":"Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.plan.1","text":"¡Hola! ¿Qué vas a hacer hoy?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_agua.1","text":"Echa el agua en el bol.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_chunk_horno.1","text":"Haz el pan en el horno.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_chunk_masa.1","text":"Haz la masa.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_goal.1","text":"Haz pan.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_harina.1","text":"Pon la harina en el bol.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_madera.1","text":"Pon la madera en el horno.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_masa.1","text":"Pon la masa en el horno.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_mezcla.1","text":"Mezcla con la cuchara.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.proc_sacar.1","text":"Saca el pan del horno.","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.tomorrow.1","text":"¿Qué harás mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.total.1","text":"Dos panes, cuatro monedas. ¿Tienes cuatro monedas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.baker.twenty.1","text":"Dieciséis, diecisiete, dieciocho, diecinueve, veinte.","kind":"npc"}
-{"id":"dialogue:guide.lesson.bye.1","text":"¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.es_agua.1","text":"Es agua.","kind":"npc"}
-{"id":"dialogue:guide.lesson.es_fruta.1","text":"Es una fruta.","kind":"npc"}
-{"id":"dialogue:guide.lesson.es_madera.1","text":"Es madera.","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.apple.1","text":"¿Cómo es la manzana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.apples.1","text":"Mira mis manzanas. Son rojas y grandes.","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.end.1","text":"¡Hablas muy bien español!","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.have.1","text":"¿Qué tienes?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.how.1","text":"¡Hola otra vez! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.how_many.1","text":"¿Cuántas manzanas quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.like.1","text":"¿Te gusta la manzana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.much.1","text":"¿Te gusta mucho o un poco?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.name_q.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.need.1","text":"¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.pay.1","text":"Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.price.1","text":"¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.thirst.1","text":"¿Quieres agua?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.want.1","text":"¿Quieres una manzana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.farmer.water.1","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fast.1","text":"Mira. La madera es para la antorcha.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fine.1","text":"Muy bien, gracias.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.bread.1","text":"Y hay pan en la panadería.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.buy.1","text":"¿Quieres comprar algo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.day.1","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.domingo.1","text":"¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.going.1","text":"Y con las monedas, ¿adónde vas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.left.1","text":"En el pueblo, mira la torre. La panadería está a la izquierda.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.make.1","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.meet.1","text":"¡Hola! Me llamo Mar. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.order.1","text":"Tengo hambre. ¿Puedes buscar tres frutas? Te doy dos monedas.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.plan.1","text":"¿Qué vas a hacer allí?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.right.1","text":"Y la herrería está a la derecha.","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.seek.1","text":"Mucho gusto. ¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.tomorrow.1","text":"¿Y tú? ¿Qué vas a hacer mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.fisher.went.1","text":"¿Fuiste a la panadería?","kind":"npc"}
-{"id":"dialogue:guide.lesson.guide.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.have.1","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
-{"id":"dialogue:guide.lesson.have_fruit.1","text":"¿Tienes una fruta?","kind":"npc"}
-{"id":"dialogue:guide.lesson.hay_agua.1","text":"No, no tengo agua. Hay agua en el pueblo.","kind":"npc"}
-{"id":"dialogue:guide.lesson.hello.1","text":"¡Hola!","kind":"npc"}
-{"id":"dialogue:guide.lesson.is_water.1","text":"¿Es agua?","kind":"npc"}
-{"id":"dialogue:guide.lesson.is_wood.1","text":"¿Es madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.1","text":"Esto es madera.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.2","text":"Esto es una fruta.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.3","text":"Esto es agua.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.4","text":"Esto es una botella.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.5","text":"Esto es una mesa.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.6","text":"Esto es una antorcha.","kind":"npc"}
-{"id":"dialogue:guide.lesson.it_is.7","text":"Esto es una piedra.","kind":"npc"}
-{"id":"dialogue:guide.lesson.look.1","text":"Mira.","kind":"npc"}
-{"id":"dialogue:guide.lesson.name.1","text":"Me llamo Luna.","kind":"npc"}
-{"id":"dialogue:guide.lesson.necesitas_madera.1","text":"¿Necesitas madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.need.1","text":"¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.nice.1","text":"¡Mucho gusto!","kind":"npc"}
-{"id":"dialogue:guide.lesson.offer.1","text":"¿Quieres fruta?","kind":"npc"}
-{"id":"dialogue:guide.lesson.que_tienes.1","text":"¿Qué tienes?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.bread.1","text":"Sí, hay pan. Cuesta dos monedas.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.buy.1","text":"¿Quieres comprar pan?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.coat.1","text":"¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.coat_bye.1","text":"Sí, es más caro que el pan. ¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.coat_price.1","text":"Diez monedas. ¿Es caro o barato?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.gift.1","text":"No hay problema. Hoy el pan es para ti.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.got.1","text":"Ahora tienes pan.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.have.1","text":"Tengo agua y pan.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.look.1","text":"¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.more.1","text":"¿Algo más?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.name.1","text":"Me llamo Pablo. ¿Cómo te llamas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.need.1","text":"¿Qué necesita usted?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.nice.1","text":"Mucho gusto.","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.shop.water.1","text":"¿Quieres agua?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.ate.1","text":"¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.bye.1","text":"¡Gracias! Mar está en el río. ¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.go.1","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.order.1","text":"¡Muy bien! Necesito dos bloques de madera y dos monedas. ¿Está bien?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.plan.1","text":"¡Muy bien! ¿Qué vas a hacer ahora?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.want.1","text":"¿Qué quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.smith.wood.1","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.take.1","text":"Toma una fruta.","kind":"npc"}
-{"id":"dialogue:guide.lesson.task.1","text":"Necesitas madera, frutas y agua.","kind":"npc"}
-{"id":"dialogue:guide.lesson.tengo_madera.1","text":"Tengo madera.","kind":"npc"}
-{"id":"dialogue:guide.lesson.tienes_agua.1","text":"¿Tienes agua?","kind":"npc"}
-{"id":"dialogue:guide.lesson.tienes_madera.1","text":"¿Tienes madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.again.1","text":"¡Hola otra vez! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_ate.1","text":"¿Y qué comiste ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_bought.1","text":"¿Y tú? ¿Qué compraste ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_day.1","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_have.1","text":"¿Qué tienes?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_model.1","text":"Ayer fui a la tienda. Quería pan, pero no tenía monedas.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_more.1","text":"¿Y qué más compraste?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_thirst.1","text":"¿Qué quieres beber?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_where.1","text":"¿Adónde fuiste ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.ayer_why.1","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.coins.1","text":"Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.day.1","text":"Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.eat_we.1","text":"¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.home.1","text":"Bien. Yo tengo fruta en casa. ¿Qué tenemos?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.luna.1","text":"¿Qué quiere Luna?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.luz.1","text":"Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.mar.1","text":"¿Y Mar? ¿Adónde fue primero?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.must.1","text":"Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.need.1","text":"¿Qué necesitas ahora?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.offer.1","text":"¿Una clase hoy? ¿Sí o no?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.river.1","text":"¡Hola! ¿Fuiste al río ayer?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.shop.1","text":"Muy bien. La tienda está allí. ¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.sign.1","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.smith.1","text":"Mira, allí está Domingo, en la herrería.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.smith_waits.1","text":"Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.today.1","text":"¿Y qué vas a hacer hoy?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.wants.1","text":"Domingo hace hachas. Necesita madera.","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.what.1","text":"¿Qué quiere Domingo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.where_went.1","text":"Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.who.1","text":"¿Quién es Domingo?","kind":"npc"}
-{"id":"dialogue:guide.lesson.villager.your_name.1","text":"¡Hola! ¿Cómo te llamas?","kind":"npc"}
-{"id":"dialogue:guide.lesson.want.1","text":"¿Qué quieres?","kind":"npc"}
-{"id":"dialogue:guide.lesson.want_wood.1","text":"¿Quieres madera?","kind":"npc"}
-{"id":"dialogue:guide.lesson.welcome.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:guide.lesson.your_name.1","text":"¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:guide.it_is.1","text":"Esto es madera.","kind":"npc"}
+{"id":"dialogue:guide.it_is.2","text":"Esto es una fruta.","kind":"npc"}
+{"id":"dialogue:guide.it_is.3","text":"Esto es agua.","kind":"npc"}
+{"id":"dialogue:guide.it_is.4","text":"Esto es una botella.","kind":"npc"}
+{"id":"dialogue:guide.it_is.5","text":"Esto es una mesa.","kind":"npc"}
+{"id":"dialogue:guide.it_is.6","text":"Esto es una antorcha.","kind":"npc"}
+{"id":"dialogue:guide.it_is.7","text":"Esto es una piedra.","kind":"npc"}
+{"id":"dialogue:guide.job.1","text":"Soy la guía. Te ayudo.","kind":"npc"}
+{"id":"dialogue:guide.lesson_look.1","text":"Mira.","kind":"npc"}
+{"id":"dialogue:guide.look.1","text":"Miro bien.","kind":"npc"}
+{"id":"dialogue:guide.look.2","text":"A ver qué es.","kind":"npc"}
+{"id":"dialogue:guide.look.3","text":"¡Mira, mira!","kind":"npc"}
+{"id":"dialogue:guide.name.1","text":"A ver si es eso.","kind":"npc"}
+{"id":"dialogue:guide.name.2","text":"Mira bien.","kind":"npc"}
+{"id":"dialogue:guide.name.3","text":"Vamos a ver.","kind":"npc"}
 {"id":"dialogue:guide.name.correct.1","text":"¡Eso es! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.correct.2","text":"¡Muy bien! Es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.none.1","text":"Mira una cosa y dime qué es.","kind":"npc"}
 {"id":"dialogue:guide.name.none.2","text":"No sé qué es. Mira algo.","kind":"npc"}
 {"id":"dialogue:guide.name.wrong.1","text":"No, es {target:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.name.wrong.2","text":"Casi. Mira: es {target:article(indef)}.","kind":"template"}
+{"id":"dialogue:guide.offer.1","text":"¿Quieres agua?","kind":"npc"}
+{"id":"dialogue:guide.offer_help.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
+{"id":"dialogue:guide.offer_no.1","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:guide.offer_no.2","text":"Bueno.","kind":"npc"}
+{"id":"dialogue:guide.offer_yes.1","text":"¡Claro! Aquí tienes.","kind":"npc"}
+{"id":"dialogue:guide.offer_yes.2","text":"Toma.","kind":"npc"}
+{"id":"dialogue:guide.point.1","text":"A ver, miro.","kind":"npc"}
+{"id":"dialogue:guide.point.2","text":"Un minuto, miro.","kind":"npc"}
+{"id":"dialogue:guide.point.3","text":"¡Claro! Miro.","kind":"npc"}
 {"id":"dialogue:guide.point.found.1","text":"{place:article(def):cap} está {direction}, a {count:words(m)} {unit:plural-if(count)}.","kind":"template"}
 {"id":"dialogue:guide.point.found.2","text":"Mira: {place:article(def)} está {direction}, a {count:words(m)} {unit:plural-if(count)}.","kind":"template"}
 {"id":"dialogue:guide.point.found.3","text":"{place:article(def):cap} está allí, {direction}, a {count:words(m)} {unit:plural-if(count)}.","kind":"template"}
@@ -343,6 +300,8 @@
 {"id":"dialogue:guide.point.none.1","text":"No veo {place:article(indef)} cerca.","kind":"template"}
 {"id":"dialogue:guide.point.none.2","text":"Aquí no hay {place:article(indef)}.","kind":"template"}
 {"id":"dialogue:guide.point.none.3","text":"No hay {place:article(indef)} cerca.","kind":"template"}
+{"id":"dialogue:guide.refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide.refuse.2","text":"Está bien. Aquí estoy.","kind":"npc"}
 {"id":"dialogue:guide.review.ask.1","text":"Mira. ¿Qué es esto?","kind":"npc"}
 {"id":"dialogue:guide.review.ask.2","text":"A ver, ¿qué es esto?","kind":"npc"}
 {"id":"dialogue:guide.review.ask.3","text":"¿Qué es esto? Mira bien.","kind":"npc"}
@@ -352,327 +311,292 @@
 {"id":"dialogue:guide.review.phrase.pedir_agua.1","text":"¿Qué necesitas?","kind":"npc"}
 {"id":"dialogue:guide.review.phrase.si_por_favor.1","text":"¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide.sleep.not_sleepy.1","text":"No tengo sueño.","kind":"npc"}
+{"id":"dialogue:guide.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:guide.slower.2","text":"¡Claro! Te lo digo más despacio.","kind":"npc"}
+{"id":"dialogue:guide.thank.1","text":"¡Con gusto, amigo!","kind":"npc"}
+{"id":"dialogue:guide.thank.2","text":"¡De nada!","kind":"npc"}
+{"id":"dialogue:guide.thank.3","text":"¡De nada, amigo!","kind":"npc"}
 {"id":"dialogue:guide.uncertain.1","text":"No te entendí bien. ¿Lo dices otra vez?","kind":"npc"}
 {"id":"dialogue:guide.uncertain.2","text":"No te entendí bien. ¿Me lo dices otra vez?","kind":"npc"}
-{"id":"dialogue:guide_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:guide_again.2","text":"¡Claro! Te lo digo otra vez.","kind":"npc"}
-{"id":"dialogue:guide_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:guide_craft.1","text":"¡Claro! Mira.","kind":"npc"}
-{"id":"dialogue:guide_craft.2","text":"A ver, te digo.","kind":"npc"}
-{"id":"dialogue:guide_craft.3","text":"Sí, te ayudo.","kind":"npc"}
-{"id":"dialogue:guide_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:guide_find.1","text":"A ver, busco.","kind":"npc"}
-{"id":"dialogue:guide_find.2","text":"¡Claro! Busco.","kind":"npc"}
-{"id":"dialogue:guide_find.3","text":"Un minuto, busco.","kind":"npc"}
-{"id":"dialogue:guide_gift_used.1","text":"Hoy ya no tengo agua.","kind":"npc"}
-{"id":"dialogue:guide_greet.1","text":"¡Hola! Soy la guía.","kind":"npc"}
-{"id":"dialogue:guide_greet.2","text":"¡Hola! ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide_greet.3","text":"Hola. ¿Quieres agua?","kind":"npc"}
-{"id":"dialogue:guide_greet_again.1","text":"Hola otra vez. ¿Qué tal?","kind":"npc"}
-{"id":"dialogue:guide_greet_again.2","text":"¡Hola! ¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:guide_help.1","text":"¡Claro, te ayudo!","kind":"npc"}
-{"id":"dialogue:guide_help.2","text":"Sí, te ayudo.","kind":"npc"}
-{"id":"dialogue:guide_help.3","text":"Con gusto, te ayudo.","kind":"npc"}
-{"id":"dialogue:guide_job.1","text":"Soy la guía. Te ayudo.","kind":"npc"}
-{"id":"dialogue:guide_look.1","text":"Miro bien.","kind":"npc"}
-{"id":"dialogue:guide_look.2","text":"A ver qué es.","kind":"npc"}
-{"id":"dialogue:guide_look.3","text":"¡Mira, mira!","kind":"npc"}
-{"id":"dialogue:guide_name.1","text":"A ver si es eso.","kind":"npc"}
-{"id":"dialogue:guide_name.2","text":"Mira bien.","kind":"npc"}
-{"id":"dialogue:guide_name.3","text":"Vamos a ver.","kind":"npc"}
-{"id":"dialogue:guide_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:guide_offer.1","text":"¿Quieres agua?","kind":"npc"}
-{"id":"dialogue:guide_offer_help.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
-{"id":"dialogue:guide_offer_no.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:guide_offer_no.2","text":"Bueno.","kind":"npc"}
-{"id":"dialogue:guide_offer_yes.1","text":"¡Claro! Aquí tienes.","kind":"npc"}
-{"id":"dialogue:guide_offer_yes.2","text":"Toma.","kind":"npc"}
-{"id":"dialogue:guide_point.1","text":"A ver, miro.","kind":"npc"}
-{"id":"dialogue:guide_point.2","text":"Un minuto, miro.","kind":"npc"}
-{"id":"dialogue:guide_point.3","text":"¡Claro! Miro.","kind":"npc"}
-{"id":"dialogue:guide_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:guide_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:guide_refuse.2","text":"Está bien. Aquí estoy.","kind":"npc"}
-{"id":"dialogue:guide_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:guide_slower.2","text":"¡Claro! Te lo digo más despacio.","kind":"npc"}
-{"id":"dialogue:guide_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:guide_thank.1","text":"¡Con gusto, amigo!","kind":"npc"}
-{"id":"dialogue:guide_thank.2","text":"¡De nada!","kind":"npc"}
-{"id":"dialogue:guide_thank.3","text":"¡De nada, amigo!","kind":"npc"}
-{"id":"dialogue:guide_understood.1","text":"Te entiendo. ¿Qué quieres aprender?","kind":"npc"}
-{"id":"dialogue:guide_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:guide_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:guide_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"dialogue:innkeeper_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:innkeeper_bye.1","text":"¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:innkeeper_bye.2","text":"¡Nos vemos!","kind":"npc"}
-{"id":"dialogue:innkeeper_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:innkeeper_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:innkeeper_free.1","text":"La habitación es gratis. ¿Quieres una habitación?","kind":"npc"}
-{"id":"dialogue:innkeeper_give.1","text":"Está bien. La habitación es gratis. Tu cama está allí.","kind":"npc"}
-{"id":"dialogue:innkeeper_help.1","text":"Puedes decir: «Quiero una habitación, por favor».","kind":"npc"}
-{"id":"dialogue:innkeeper_help_given.1","text":"Puedes decir: «Buenas noches» o «Gracias».","kind":"npc"}
-{"id":"dialogue:innkeeper_job.1","text":"Trabajo en la posada.","kind":"npc"}
-{"id":"dialogue:innkeeper_meet.1","text":"¡Hola! Soy Rosa. ¿Cómo te llamas?","kind":"npc"}
-{"id":"dialogue:innkeeper_meet_go.1","text":"Bien. ¿Quieres una habitación?","kind":"npc"}
-{"id":"dialogue:innkeeper_meet_help.1","text":"Yo me llamo Rosa. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:innkeeper_met.1","text":"¡Mucho gusto! ¿Quieres una habitación?","kind":"npc"}
-{"id":"dialogue:innkeeper_name.1","text":"Me llamo Rosa.","kind":"npc"}
-{"id":"dialogue:innkeeper_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:innkeeper_night.1","text":"Buenas noches. Tu cama está allí.","kind":"npc"}
-{"id":"dialogue:innkeeper_night.2","text":"¡Buenas noches!","kind":"npc"}
-{"id":"dialogue:innkeeper_no.1","text":"Está bien. La habitación es gratis.","kind":"npc"}
-{"id":"dialogue:innkeeper_no.2","text":"Bueno. La habitación es gratis.","kind":"npc"}
-{"id":"dialogue:innkeeper_offer.1","text":"¡Hola! ¿Quieres una habitación?","kind":"npc"}
-{"id":"dialogue:innkeeper_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:innkeeper_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:innkeeper_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:innkeeper_refuse.1","text":"Vale. Si quieres una habitación, aquí estoy.","kind":"npc"}
-{"id":"dialogue:innkeeper_refuse.2","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:innkeeper_room.1","text":"¡Claro! La habitación es gratis. Tu cama está allí.","kind":"npc"}
-{"id":"dialogue:innkeeper_room.2","text":"¡Muy bien! La habitación es gratis. Tu cama está allí.","kind":"npc"}
-{"id":"dialogue:innkeeper_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:innkeeper_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:innkeeper_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:innkeeper_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:innkeeper_understood.1","text":"Te entiendo. La habitación es gratis.","kind":"npc"}
-{"id":"dialogue:innkeeper_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:innkeeper_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:innkeeper_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:innkeeper_yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:guide.understood.1","text":"Te entiendo. ¿Qué quieres aprender?","kind":"npc"}
+{"id":"dialogue:guide.welcome.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:innkeeper.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:innkeeper.bye.1","text":"¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:innkeeper.bye.2","text":"¡Nos vemos!","kind":"npc"}
+{"id":"dialogue:innkeeper.free.1","text":"La habitación es gratis. ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper.give.1","text":"Está bien. La habitación es gratis. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper.help.1","text":"Puedes decir: «Quiero una habitación, por favor».","kind":"npc"}
+{"id":"dialogue:innkeeper.help_given.1","text":"Puedes decir: «Buenas noches» o «Gracias».","kind":"npc"}
+{"id":"dialogue:innkeeper.job.1","text":"Trabajo en la posada.","kind":"npc"}
+{"id":"dialogue:innkeeper.meet.1","text":"¡Hola! Soy Rosa. ¿Cómo te llamas?","kind":"npc"}
+{"id":"dialogue:innkeeper.meet_go.1","text":"Bien. ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper.meet_help.1","text":"Yo me llamo Rosa. ¿Y tú?","kind":"npc"}
+{"id":"dialogue:innkeeper.met.1","text":"¡Mucho gusto! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper.name.1","text":"Me llamo Rosa.","kind":"npc"}
+{"id":"dialogue:innkeeper.night.1","text":"Buenas noches. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper.night.2","text":"¡Buenas noches!","kind":"npc"}
+{"id":"dialogue:innkeeper.no.1","text":"Está bien. La habitación es gratis.","kind":"npc"}
+{"id":"dialogue:innkeeper.no.2","text":"Bueno. La habitación es gratis.","kind":"npc"}
+{"id":"dialogue:innkeeper.offer.1","text":"¡Hola! ¿Quieres una habitación?","kind":"npc"}
+{"id":"dialogue:innkeeper.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:innkeeper.refuse.1","text":"Vale. Si quieres una habitación, aquí estoy.","kind":"npc"}
+{"id":"dialogue:innkeeper.refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:innkeeper.room.1","text":"¡Claro! La habitación es gratis. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper.room.2","text":"¡Muy bien! La habitación es gratis. Tu cama está allí.","kind":"npc"}
+{"id":"dialogue:innkeeper.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:innkeeper.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:innkeeper.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:innkeeper.understood.1","text":"Te entiendo. La habitación es gratis.","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.day.1","text":"¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí.","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.fresh.1","text":"¡Qué bien! Mañana tendré pan fresco.","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.go.1","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.make.1","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.tomorrow.1","text":"¿Qué harás mañana?","kind":"npc"}
+{"id":"dialogue:manana-en-el-pueblo.wood.1","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
+{"id":"dialogue:mayor.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:mayor.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:mayor.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:mayor.class_offer.1","text":"¿Una clase hoy? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:mayor.gift_used.1","text":"Hoy no tengo más pan.","kind":"npc"}
+{"id":"dialogue:mayor.give.1","text":"Aquí tienes.","kind":"npc"}
+{"id":"dialogue:mayor.give.2","text":"Toma.","kind":"npc"}
+{"id":"dialogue:mayor.greet.1","text":"¡Hola! ¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:mayor.hello.1","text":"Hola.","kind":"npc"}
+{"id":"dialogue:mayor.help.1","text":"Puedes preguntar: «¿Dónde está el río?».","kind":"npc"}
+{"id":"dialogue:mayor.job.1","text":"Soy el alcalde. Trabajo en el pueblo.","kind":"npc"}
+{"id":"dialogue:mayor.land_cant_pay.1","text":"Necesitas diez monedas. Vende madera a Luz.","kind":"npc"}
+{"id":"dialogue:mayor.land_help_sell.1","text":"Puedes decir: «Quiero un terreno, por favor».","kind":"npc"}
+{"id":"dialogue:mayor.land_help_stake.1","text":"Puedes decir: «Sí, por favor».","kind":"npc"}
+{"id":"dialogue:mayor.land_no.1","text":"Está bien. Vuelve cuando quieras.","kind":"npc"}
+{"id":"dialogue:mayor.land_no_plot.1","text":"Primero pon la estaca en el campo.","kind":"npc"}
+{"id":"dialogue:mayor.land_no_room.1","text":"Tu bolsa está llena. No hay lugar para el equipo.","kind":"npc"}
+{"id":"dialogue:mayor.land_no_stake.1","text":"Primero necesitas una estaca. Toma.","kind":"npc"}
+{"id":"dialogue:mayor.land_owned.1","text":"El terreno ya es tuyo.","kind":"npc"}
+{"id":"dialogue:mayor.land_plot_offer.1","text":"El terreno cuesta diez monedas. ¿Lo quieres?","kind":"npc"}
+{"id":"dialogue:mayor.land_price.1","text":"El terreno cuesta diez monedas. ¿Quieres el terreno?","kind":"npc"}
+{"id":"dialogue:mayor.land_sold.1","text":"¡Muy bien! El terreno es tuyo. Toma el equipo.","kind":"npc"}
+{"id":"dialogue:mayor.land_sold.2","text":"¡Claro! El terreno es tuyo. Toma el equipo.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_gave.1","text":"Está bien. Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_given.1","text":"¡Muy bien! Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_given.2","text":"¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.","kind":"npc"}
+{"id":"dialogue:mayor.land_stake_offer.1","text":"Hola. ¿Quieres un terreno? Necesitas una estaca.","kind":"npc"}
+{"id":"dialogue:mayor.lesson_luna.1","text":"¿Qué quiere Luna?","kind":"npc"}
+{"id":"dialogue:mayor.lesson_sign.1","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
+{"id":"dialogue:mayor.name.1","text":"Me llamo Tomás.","kind":"npc"}
+{"id":"dialogue:mayor.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:mayor.point.2","text":"Está allí, mira.","kind":"npc"}
+{"id":"dialogue:mayor.refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:mayor.refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:mayor.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:mayor.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:mayor.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:mayor.understood.1","text":"Te entiendo. ¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:mayor.wont_sell.1","text":"Solo tengo pan.","kind":"npc"}
 {"id":"dialogue:not_understood.1","text":"No te entendí. ¿Me lo dices otra vez?","kind":"npc"}
 {"id":"dialogue:not_understood.2","text":"Perdón, ¿qué dices?","kind":"npc"}
-{"id":"dialogue:shop_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:shop_buy.1","text":"¡Gracias! Aquí tienes.","kind":"npc"}
-{"id":"dialogue:shop_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:shop_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:shop_cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
-{"id":"dialogue:shop_cant_sell.1","text":"No tienes pan.","kind":"npc"}
-{"id":"dialogue:shop_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:shop_deny.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:shop_deny.2","text":"Bueno.","kind":"npc"}
-{"id":"dialogue:shop_done.1","text":"¡Hasta luego!","kind":"npc"}
-{"id":"dialogue:shop_done.2","text":"¡Nos vemos!","kind":"npc"}
-{"id":"dialogue:shop_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:shop_gift_used.1","text":"Hoy no tengo más pan.","kind":"npc"}
-{"id":"dialogue:shop_give.1","text":"Toma la botella. El agua está en el río.","kind":"npc"}
-{"id":"dialogue:shop_give.2","text":"Aquí tienes la botella. El agua está en el río.","kind":"npc"}
-{"id":"dialogue:shop_give_bread.1","text":"Aquí tienes el pan.","kind":"npc"}
-{"id":"dialogue:shop_give_bread.2","text":"Toma el pan.","kind":"npc"}
-{"id":"dialogue:shop_hay.1","text":"Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
-{"id":"dialogue:shop_help_ask.1","text":"Puedes decir: «Quiero agua, por favor».","kind":"npc"}
-{"id":"dialogue:shop_help_offer.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
-{"id":"dialogue:shop_job.1","text":"Vendo cosas en la tienda.","kind":"npc"}
-{"id":"dialogue:shop_name.1","text":"Me llamo Pablo.","kind":"npc"}
-{"id":"dialogue:shop_need.1","text":"¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:shop_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:shop_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
-{"id":"dialogue:shop_none_asked.1","text":"¿Cuánto quieres?","kind":"npc"}
-{"id":"dialogue:shop_none_offered.1","text":"¿Cuántos panes me vendes?","kind":"npc"}
-{"id":"dialogue:shop_offer.1","text":"¿Quieres pan?","kind":"npc"}
-{"id":"dialogue:shop_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:shop_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:shop_price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
-{"id":"dialogue:shop_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:shop_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
-{"id":"dialogue:shop_refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:shop_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:shop_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:shop_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:shop_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:shop_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:shop_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:shop_understood.1","text":"Te entiendo. ¿Quieres comprar algo?","kind":"npc"}
-{"id":"dialogue:shop_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:shop_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:shop_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:shop_wont_buy.1","text":"No, gracias. Solo compro pan.","kind":"npc"}
-{"id":"dialogue:shop_wont_sell.1","text":"No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
-{"id":"dialogue:shop_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"dialogue:smith_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:smith_buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
-{"id":"dialogue:smith_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:smith_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:smith_cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
-{"id":"dialogue:smith_cant_sell.1","text":"No tienes madera.","kind":"npc"}
-{"id":"dialogue:smith_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:smith_delivered.1","text":"¡Gracias! Toma el hacha.","kind":"npc"}
-{"id":"dialogue:smith_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:smith_greet.1","text":"¡Hola! Esta es mi herrería.","kind":"npc"}
-{"id":"dialogue:smith_hello.1","text":"¡Hola!","kind":"npc"}
-{"id":"dialogue:smith_help.1","text":"Puedes preguntar: «¿Cómo te llamas?».","kind":"npc"}
-{"id":"dialogue:smith_job.1","text":"Soy el herrero. Trabajo con fuego y madera.","kind":"npc"}
-{"id":"dialogue:smith_name.1","text":"Me llamo Domingo.","kind":"npc"}
-{"id":"dialogue:smith_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:smith_no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
-{"id":"dialogue:smith_none_asked.1","text":"Hay hierro, armadura, escudos, faroles y antorchas. ¿Cuánto quieres?","kind":"npc"}
-{"id":"dialogue:smith_none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
-{"id":"dialogue:smith_offer.1","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
-{"id":"dialogue:smith_ok.1","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:smith_order_yes.1","text":"¡Muy bien! Te hago un hacha.","kind":"npc"}
-{"id":"dialogue:smith_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:smith_point.2","text":"Está por allí, mira.","kind":"npc"}
-{"id":"dialogue:smith_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:smith_receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"dialogue:smith_receive_help.1","text":"Puedes decir: «Aquí tienes la madera y las monedas».","kind":"npc"}
-{"id":"dialogue:smith_refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
-{"id":"dialogue:smith_refuse.2","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:smith_sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
-{"id":"dialogue:smith_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:smith_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:smith_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:smith_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:smith_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:smith_understood.1","text":"Te entiendo. Yo hago hachas.","kind":"npc"}
-{"id":"dialogue:smith_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:smith_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:smith_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:smith_wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
-{"id":"dialogue:smith_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"dialogue:villager_again.1","text":"Claro. Otra vez.","kind":"npc"}
-{"id":"dialogue:villager_bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
-{"id":"dialogue:villager_bye.2","text":"Hasta luego.","kind":"npc"}
-{"id":"dialogue:villager_cloudy.1","text":"Hoy está nublado.","kind":"npc"}
-{"id":"dialogue:villager_fair.1","text":"Hace buen tiempo.","kind":"npc"}
-{"id":"dialogue:villager_gift_used.1","text":"Hoy no tengo más pan.","kind":"npc"}
-{"id":"dialogue:villager_give.1","text":"Aquí tienes.","kind":"npc"}
-{"id":"dialogue:villager_give.2","text":"Toma.","kind":"npc"}
-{"id":"dialogue:villager_greet.1","text":"¡Hola! ¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:villager_hello.1","text":"Hola.","kind":"npc"}
-{"id":"dialogue:villager_help.1","text":"Puedes preguntar: «¿Dónde está el río?».","kind":"npc"}
-{"id":"dialogue:villager_job.1","text":"Soy el alcalde. Trabajo en el pueblo.","kind":"npc"}
-{"id":"dialogue:villager_land_cant_pay.1","text":"Necesitas diez monedas. Vende madera a Luz.","kind":"npc"}
-{"id":"dialogue:villager_land_help_sell.1","text":"Puedes decir: «Quiero un terreno, por favor».","kind":"npc"}
-{"id":"dialogue:villager_land_help_stake.1","text":"Puedes decir: «Sí, por favor».","kind":"npc"}
-{"id":"dialogue:villager_land_no.1","text":"Está bien. Vuelve cuando quieras.","kind":"npc"}
-{"id":"dialogue:villager_land_no_plot.1","text":"Primero pon la estaca en el campo.","kind":"npc"}
-{"id":"dialogue:villager_land_no_room.1","text":"Tu bolsa está llena. No hay lugar para el equipo.","kind":"npc"}
-{"id":"dialogue:villager_land_no_stake.1","text":"Primero necesitas una estaca. Toma.","kind":"npc"}
-{"id":"dialogue:villager_land_owned.1","text":"El terreno ya es tuyo.","kind":"npc"}
-{"id":"dialogue:villager_land_plot_offer.1","text":"El terreno cuesta diez monedas. ¿Lo quieres?","kind":"npc"}
-{"id":"dialogue:villager_land_price.1","text":"El terreno cuesta diez monedas. ¿Quieres el terreno?","kind":"npc"}
-{"id":"dialogue:villager_land_sold.1","text":"¡Muy bien! El terreno es tuyo. Toma el equipo.","kind":"npc"}
-{"id":"dialogue:villager_land_sold.2","text":"¡Claro! El terreno es tuyo. Toma el equipo.","kind":"npc"}
-{"id":"dialogue:villager_land_stake_gave.1","text":"Está bien. Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
-{"id":"dialogue:villager_land_stake_given.1","text":"¡Muy bien! Toma la estaca. Pon la estaca en el campo.","kind":"npc"}
-{"id":"dialogue:villager_land_stake_given.2","text":"¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.","kind":"npc"}
-{"id":"dialogue:villager_land_stake_offer.1","text":"Hola. ¿Quieres un terreno? Necesitas una estaca.","kind":"npc"}
-{"id":"dialogue:villager_name.1","text":"Me llamo Tomás.","kind":"npc"}
-{"id":"dialogue:villager_nice.1","text":"¡Qué bien!","kind":"npc"}
-{"id":"dialogue:villager_point.1","text":"Mira, está allí.","kind":"npc"}
-{"id":"dialogue:villager_point.2","text":"Está allí, mira.","kind":"npc"}
-{"id":"dialogue:villager_rain.1","text":"Hoy llueve.","kind":"npc"}
-{"id":"dialogue:villager_refuse.1","text":"Vale. ¿Qué necesitas?","kind":"npc"}
-{"id":"dialogue:villager_refuse.2","text":"Está bien.","kind":"npc"}
-{"id":"dialogue:villager_slower.1","text":"Claro. Más despacio.","kind":"npc"}
-{"id":"dialogue:villager_sun.1","text":"Hoy hace sol.","kind":"npc"}
-{"id":"dialogue:villager_thank.1","text":"De nada.","kind":"npc"}
-{"id":"dialogue:villager_thank.2","text":"¡Con gusto!","kind":"npc"}
-{"id":"dialogue:villager_true.1","text":"Sí, es verdad.","kind":"npc"}
-{"id":"dialogue:villager_understood.1","text":"Te entiendo. ¿Qué buscas?","kind":"npc"}
-{"id":"dialogue:villager_unknown_place.1","text":"No sé dónde está.","kind":"npc"}
-{"id":"dialogue:villager_weather.1","text":"Sí, hace {weather}.","kind":"template"}
-{"id":"dialogue:villager_well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
-{"id":"dialogue:villager_wont_sell.1","text":"Solo tengo pan.","kind":"npc"}
-{"id":"dialogue:villager_yes.1","text":"¡Sí!","kind":"npc"}
-{"id":"prompts:baker-offer","text":"¿Quieres hacer pan?","kind":"npc"}
-{"id":"prompts:baker-open","text":"¿Qué quieres?","kind":"npc"}
-{"id":"prompts:baker-order-offer","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
-{"id":"prompts:baker-proc","text":"¿Qué quieres?","kind":"npc"}
-{"id":"prompts:baker-receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"prompts:farmer-open","text":"¡Hola! Este es mi campo.","kind":"npc"}
-{"id":"prompts:farmer-order-offer","text":"Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.","kind":"npc"}
-{"id":"prompts:farmer-receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"prompts:fisher-open","text":"¿Qué buscas?","kind":"npc"}
-{"id":"prompts:fisher-order-offer","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
-{"id":"prompts:fisher-receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"prompts:guide-offer","text":"¿Quieres agua?","kind":"npc"}
-{"id":"prompts:guide-open","text":"¡Hola! Soy la guía. ¿En qué te ayudo?","kind":"npc"}
-{"id":"prompts:guide-review","text":"¿Qué es esto?","kind":"npc"}
-{"id":"prompts:inn-given","text":"Buenas noches.","kind":"npc"}
-{"id":"prompts:inn-meet","text":"¿Cómo te llamas?","kind":"npc"}
-{"id":"prompts:inn-offer","text":"¿Quieres una habitación?","kind":"npc"}
-{"id":"prompts:lesson-apple","text":"¿Cómo es la manzana?","kind":"npc"}
-{"id":"prompts:lesson-apple-want","text":"¿Quieres una manzana?","kind":"npc"}
-{"id":"prompts:lesson-ayer-ate","text":"¿Qué comiste ayer?","kind":"npc"}
-{"id":"prompts:lesson-ayer-bought","text":"¿Qué compraste ayer?","kind":"npc"}
-{"id":"prompts:lesson-ayer-day","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
-{"id":"prompts:lesson-ayer-more","text":"¿Y qué más compraste?","kind":"npc"}
-{"id":"prompts:lesson-ayer-went","text":"¿Adónde fuiste ayer?","kind":"npc"}
-{"id":"prompts:lesson-ayer-why","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
-{"id":"prompts:lesson-bake-plan","text":"¿Qué vas a hacer hoy?","kind":"npc"}
-{"id":"prompts:lesson-big","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
-{"id":"prompts:lesson-bottle","text":"¿Tiene usted una botella?","kind":"npc"}
-{"id":"prompts:lesson-bought","text":"¿Qué compraste?","kind":"npc"}
-{"id":"prompts:lesson-bye","text":"¡Hasta luego!","kind":"npc"}
-{"id":"prompts:lesson-coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
-{"id":"prompts:lesson-dear","text":"¿Es caro o es barato?","kind":"npc"}
-{"id":"prompts:lesson-domingo-bought","text":"¿Y Domingo? ¿Qué compró ayer?","kind":"npc"}
-{"id":"prompts:lesson-far","text":"Y la herrería está a la derecha.","kind":"npc"}
-{"id":"prompts:lesson-going","text":"¿Adónde vas?","kind":"npc"}
-{"id":"prompts:lesson-have","text":"¿Tienes una fruta?","kind":"npc"}
-{"id":"prompts:lesson-hay","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
-{"id":"prompts:lesson-hay-pan","text":"¿Qué buscas?","kind":"npc"}
-{"id":"prompts:lesson-hello","text":"¡Hola!","kind":"npc"}
-{"id":"prompts:lesson-like","text":"¿Te gusta la manzana?","kind":"npc"}
-{"id":"prompts:lesson-like-apples","text":"¿Y te gustan las manzanas?","kind":"npc"}
-{"id":"prompts:lesson-like-bread","text":"¿Te gusta el pan?","kind":"npc"}
-{"id":"prompts:lesson-like-much","text":"¿Te gusta mucho o un poco?","kind":"npc"}
-{"id":"prompts:lesson-liked","text":"¿Te gustó el pan de Luz?","kind":"npc"}
-{"id":"prompts:lesson-lives","text":"¿Dónde vives?","kind":"npc"}
-{"id":"prompts:lesson-loaves","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
-{"id":"prompts:lesson-luz-bought","text":"¿Qué compró Luz ayer?","kind":"npc"}
-{"id":"prompts:lesson-luz-made","text":"¿Qué hizo Luz ayer?","kind":"npc"}
-{"id":"prompts:lesson-luz-will","text":"¿Qué hará Luz mañana?","kind":"npc"}
-{"id":"prompts:lesson-made","text":"¿Qué hizo Domingo?","kind":"npc"}
-{"id":"prompts:lesson-made-bread","text":"¿Qué hiciste?","kind":"npc"}
-{"id":"prompts:lesson-mar-fished","text":"¿Y qué hizo Mar?","kind":"npc"}
-{"id":"prompts:lesson-mar-went","text":"¿Y Mar? ¿Adónde fue?","kind":"npc"}
-{"id":"prompts:lesson-must-buy","text":"¿Qué tienes que hacer?","kind":"npc"}
-{"id":"prompts:lesson-must-go","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
-{"id":"prompts:lesson-my-name","text":"¿Cómo te llamas?","kind":"npc"}
-{"id":"prompts:lesson-name","text":"Me llamo Luna.","kind":"npc"}
-{"id":"prompts:lesson-name-it","text":"¿Qué es esto?","kind":"npc"}
-{"id":"prompts:lesson-need","text":"¿Qué necesitas?","kind":"npc"}
-{"id":"prompts:lesson-offer","text":"¿Quieres fruta?","kind":"npc"}
-{"id":"prompts:lesson-place","text":"¿Algo más?","kind":"npc"}
-{"id":"prompts:lesson-plan-there","text":"¿Qué vas a hacer allí?","kind":"npc"}
-{"id":"prompts:lesson-price","text":"Tengo agua y pan.","kind":"npc"}
-{"id":"prompts:lesson-sell","text":"Necesito madera para el horno. ¿Qué quieres hacer?","kind":"npc"}
-{"id":"prompts:lesson-she","text":"¿Qué quiere Luna?","kind":"npc"}
-{"id":"prompts:lesson-sign","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
-{"id":"prompts:lesson-task","text":"Necesitas madera, frutas y agua.","kind":"npc"}
-{"id":"prompts:lesson-thanks","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
-{"id":"prompts:lesson-they-ate","text":"¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?","kind":"npc"}
-{"id":"prompts:lesson-unstuck","text":"Mira. ¿Qué es esto?","kind":"npc"}
-{"id":"prompts:lesson-usted","text":"¿Qué necesita usted?","kind":"npc"}
-{"id":"prompts:lesson-ustedes","text":"¿Qué quieren ustedes?","kind":"npc"}
-{"id":"prompts:lesson-want","text":"¿Qué quieres?","kind":"npc"}
-{"id":"prompts:lesson-water-plan","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"prompts:lesson-water-went","text":"¿Fuiste al río?","kind":"npc"}
-{"id":"prompts:lesson-we","text":"¿Qué necesitamos?","kind":"npc"}
-{"id":"prompts:lesson-we-have","text":"¿Qué queremos?","kind":"npc"}
-{"id":"prompts:lesson-we-went","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}
-{"id":"prompts:lesson-wellbeing","text":"¿Qué tal?","kind":"npc"}
-{"id":"prompts:lesson-went-there","text":"¿Fuiste a la panadería?","kind":"npc"}
-{"id":"prompts:lesson-what","text":"Mira.","kind":"npc"}
-{"id":"prompts:lesson-who","text":"¿Quién es Domingo?","kind":"npc"}
-{"id":"prompts:lesson-will-bake","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
-{"id":"prompts:lesson-will-buy","text":"¿Qué harás mañana?","kind":"npc"}
-{"id":"prompts:lesson-will-fetch","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
-{"id":"prompts:lesson-will-go","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
-{"id":"prompts:lesson-will-make","text":"¿Qué va a hacer Domingo?","kind":"npc"}
-{"id":"prompts:lesson-wood-plan","text":"Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?","kind":"npc"}
-{"id":"prompts:lesson-works","text":"¿Dónde trabaja Domingo?","kind":"npc"}
-{"id":"prompts:lesson-yesno","text":"¿Es madera?","kind":"npc"}
-{"id":"prompts:mayor-sell","text":"¿Quieres el terreno?","kind":"npc"}
-{"id":"prompts:mayor-stake","text":"¿Quieres un terreno?","kind":"npc"}
-{"id":"prompts:smith-open","text":"¡Hola! Esta es mi herrería.","kind":"npc"}
-{"id":"prompts:smith-order-offer","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
-{"id":"prompts:smith-receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
-{"id":"prompts:stall-need","text":"¿Qué necesitas?","kind":"npc"}
-{"id":"prompts:stall-offer","text":"¿Quieres pan?","kind":"npc"}
-{"id":"prompts:villager-open","text":"Hola.","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.count.1","text":"Uno, dos, tres, cuatro, cinco. Tengo cinco panes.","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.go.1","text":"¡Gracias! ¿Qué vas a hacer ahora?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.got.1","text":"¡Muy bien! Ahora tienes dos panes.","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.help.1","text":"Necesito madera para el horno. ¿Puedes buscar madera?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.how.1","text":"¡Hola! ¿Qué tal?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.how_many.1","text":"¿Cuántos panes quieres?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.next.1","text":"Mañana hay más pan. ¿Qué vas a hacer?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.order.1","text":"Cinco bloques de madera. Te doy cuatro monedas. ¿Está bien?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.plan.1","text":"¡Hola! ¿Qué vas a hacer hoy?","kind":"npc"}
+{"id":"dialogue:numeros-y-pan.total.1","text":"Dos panes, cuatro monedas. ¿Tienes cuatro monedas?","kind":"npc"}
+{"id":"dialogue:personas.bread.1","text":"Sí, hay pan. Cuesta dos monedas.","kind":"npc"}
+{"id":"dialogue:personas.coins.1","text":"Pero el pan y el agua cuestan monedas. ¿Qué necesitamos?","kind":"npc"}
+{"id":"dialogue:personas.eat_we.1","text":"¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?","kind":"npc"}
+{"id":"dialogue:personas.home.1","text":"Bien. Yo tengo fruta en casa. ¿Qué tenemos?","kind":"npc"}
+{"id":"dialogue:personas.look.1","text":"¿Qué buscas?","kind":"npc"}
+{"id":"dialogue:personas.must.1","text":"Yo tengo que ir a casa. ¿Y tú? ¿Qué tienes que hacer?","kind":"npc"}
+{"id":"dialogue:personas.shop.1","text":"Muy bien. La tienda está allí. ¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:shopkeeper.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:shopkeeper.buy.1","text":"¡Gracias! Aquí tienes.","kind":"npc"}
+{"id":"dialogue:shopkeeper.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:shopkeeper.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:shopkeeper.cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
+{"id":"dialogue:shopkeeper.cant_sell.1","text":"No tienes pan.","kind":"npc"}
+{"id":"dialogue:shopkeeper.class_offer.1","text":"¿Quieres una clase? ¿Sí o no?","kind":"npc"}
+{"id":"dialogue:shopkeeper.deny.1","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:shopkeeper.deny.2","text":"Bueno.","kind":"npc"}
+{"id":"dialogue:shopkeeper.done.1","text":"¡Hasta luego!","kind":"npc"}
+{"id":"dialogue:shopkeeper.done.2","text":"¡Nos vemos!","kind":"npc"}
+{"id":"dialogue:shopkeeper.gift_used.1","text":"Hoy no tengo más pan.","kind":"npc"}
+{"id":"dialogue:shopkeeper.give.1","text":"Toma la botella. El agua está en el río.","kind":"npc"}
+{"id":"dialogue:shopkeeper.give.2","text":"Aquí tienes la botella. El agua está en el río.","kind":"npc"}
+{"id":"dialogue:shopkeeper.give_bread.1","text":"Aquí tienes el pan.","kind":"npc"}
+{"id":"dialogue:shopkeeper.give_bread.2","text":"Toma el pan.","kind":"npc"}
+{"id":"dialogue:shopkeeper.hay.1","text":"Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
+{"id":"dialogue:shopkeeper.help_ask.1","text":"Puedes decir: «Quiero agua, por favor».","kind":"npc"}
+{"id":"dialogue:shopkeeper.help_offer.1","text":"Puedes decir: «Sí, por favor» o «No, gracias».","kind":"npc"}
+{"id":"dialogue:shopkeeper.job.1","text":"Vendo cosas en la tienda.","kind":"npc"}
+{"id":"dialogue:shopkeeper.lesson_need.1","text":"¿Qué necesita usted?","kind":"npc"}
+{"id":"dialogue:shopkeeper.name.1","text":"Me llamo Pablo.","kind":"npc"}
+{"id":"dialogue:shopkeeper.need.1","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:shopkeeper.none_asked.1","text":"¿Cuánto quieres?","kind":"npc"}
+{"id":"dialogue:shopkeeper.none_offered.1","text":"¿Cuántos panes me vendes?","kind":"npc"}
+{"id":"dialogue:shopkeeper.offer.1","text":"¿Quieres pan?","kind":"npc"}
+{"id":"dialogue:shopkeeper.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:shopkeeper.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:shopkeeper.price.1","text":"El pan cuesta dos monedas.","kind":"npc"}
+{"id":"dialogue:shopkeeper.refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:shopkeeper.refuse.2","text":"Bueno. ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:shopkeeper.sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:shopkeeper.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:shopkeeper.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:shopkeeper.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:shopkeeper.understood.1","text":"Te entiendo. ¿Quieres comprar algo?","kind":"npc"}
+{"id":"dialogue:shopkeeper.wont_buy.1","text":"No, gracias. Solo compro pan.","kind":"npc"}
+{"id":"dialogue:shopkeeper.wont_sell.1","text":"No tengo eso. Tengo agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.","kind":"npc"}
+{"id":"dialogue:small_talk.cloudy.1","text":"Hoy está nublado.","kind":"npc"}
+{"id":"dialogue:small_talk.fair.1","text":"Hace buen tiempo.","kind":"npc"}
+{"id":"dialogue:small_talk.nice.1","text":"¡Qué bien!","kind":"npc"}
+{"id":"dialogue:small_talk.no_room.1","text":"Tu bolsa está llena.","kind":"npc"}
+{"id":"dialogue:small_talk.ok.1","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:small_talk.rain.1","text":"Hoy llueve.","kind":"npc"}
+{"id":"dialogue:small_talk.receive.1","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
+{"id":"dialogue:small_talk.sun.1","text":"Hoy hace sol.","kind":"npc"}
+{"id":"dialogue:small_talk.true.1","text":"Sí, es verdad.","kind":"npc"}
+{"id":"dialogue:small_talk.unknown_place.1","text":"No sé dónde está.","kind":"npc"}
+{"id":"dialogue:small_talk.weather.1","text":"Sí, hace {weather}.","kind":"template"}
+{"id":"dialogue:small_talk.well.1","text":"Bien, gracias. ¿Y tú?","kind":"npc"}
+{"id":"dialogue:small_talk.yes.1","text":"¡Sí!","kind":"npc"}
+{"id":"dialogue:smith.again.1","text":"Claro. Otra vez.","kind":"npc"}
+{"id":"dialogue:smith.buy.1","text":"¡Gracias! Aquí tienes tus monedas.","kind":"npc"}
+{"id":"dialogue:smith.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
+{"id":"dialogue:smith.bye.2","text":"Hasta luego.","kind":"npc"}
+{"id":"dialogue:smith.cant_pay.1","text":"Necesitas más monedas.","kind":"npc"}
+{"id":"dialogue:smith.cant_sell.1","text":"No tienes madera.","kind":"npc"}
+{"id":"dialogue:smith.delivered.1","text":"¡Gracias! Toma el hacha.","kind":"npc"}
+{"id":"dialogue:smith.greet.1","text":"¡Hola! Esta es mi herrería.","kind":"npc"}
+{"id":"dialogue:smith.hello.1","text":"¡Hola!","kind":"npc"}
+{"id":"dialogue:smith.help.1","text":"Puedes preguntar: «¿Cómo te llamas?».","kind":"npc"}
+{"id":"dialogue:smith.job.1","text":"Soy el herrero. Trabajo con fuego y madera.","kind":"npc"}
+{"id":"dialogue:smith.name.1","text":"Me llamo Domingo.","kind":"npc"}
+{"id":"dialogue:smith.none_asked.1","text":"Hay hierro, armadura, escudos, faroles y antorchas. ¿Cuánto quieres?","kind":"npc"}
+{"id":"dialogue:smith.none_offered.1","text":"¿Cuántos bloques de madera me vendes?","kind":"npc"}
+{"id":"dialogue:smith.offer.1","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
+{"id":"dialogue:smith.order_yes.1","text":"¡Muy bien! Te hago un hacha.","kind":"npc"}
+{"id":"dialogue:smith.point.1","text":"Mira, está allí.","kind":"npc"}
+{"id":"dialogue:smith.point.2","text":"Está por allí, mira.","kind":"npc"}
+{"id":"dialogue:smith.receive_help.1","text":"Puedes decir: «Aquí tienes la madera y las monedas».","kind":"npc"}
+{"id":"dialogue:smith.refuse.1","text":"Vale. Si quieres algo, aquí estoy.","kind":"npc"}
+{"id":"dialogue:smith.refuse.2","text":"Está bien.","kind":"npc"}
+{"id":"dialogue:smith.sell.1","text":"Aquí tienes. ¡Gracias!","kind":"npc"}
+{"id":"dialogue:smith.slower.1","text":"Claro. Más despacio.","kind":"npc"}
+{"id":"dialogue:smith.thank.1","text":"De nada.","kind":"npc"}
+{"id":"dialogue:smith.thank.2","text":"¡Con gusto!","kind":"npc"}
+{"id":"dialogue:smith.understood.1","text":"Te entiendo. Yo hago hachas.","kind":"npc"}
+{"id":"dialogue:smith.wont_buy.1","text":"No, gracias. Solo compro madera.","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.have.1","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.hay_agua.1","text":"No, no tengo agua. Hay agua en el pueblo.","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.necesitas_madera.1","text":"¿Necesitas madera?","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.need.1","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.que_tienes.1","text":"¿Qué tienes?","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.take.1","text":"Toma una fruta.","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.tengo_madera.1","text":"Tengo madera.","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.tienes_agua.1","text":"¿Tienes agua?","kind":"npc"}
+{"id":"dialogue:tengo-y-necesito.tienes_madera.1","text":"¿Tienes madera?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.domingo_bought","text":"¿Y Domingo? ¿Qué compró ayer?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.luz_bought","text":"¿Qué compró Luz ayer?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.luz_made","text":"¿Qué hizo Luz ayer?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.mar_fished","text":"¿Y qué hizo Mar?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.mar_went","text":"¿Y Mar? ¿Adónde fue?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.must_go","text":"Mar fue al río y te busca. ¿Adónde tienes que ir?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.they_ate","text":"¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar?","kind":"npc"}
+{"id":"prompts:ayer-en-el-pueblo.we_went","text":"¿Y Mar y tú? ¿Adónde fueron ayer?","kind":"npc"}
+{"id":"prompts:ayer.ayer_ate","text":"¿Qué comiste ayer?","kind":"npc"}
+{"id":"prompts:ayer.ayer_bought","text":"¿Qué compraste ayer?","kind":"npc"}
+{"id":"prompts:ayer.ayer_day","text":"Dime, ¿qué hiciste ayer?","kind":"npc"}
+{"id":"prompts:ayer.ayer_more","text":"¿Y qué más compraste?","kind":"npc"}
+{"id":"prompts:ayer.ayer_went","text":"¿Adónde fuiste ayer?","kind":"npc"}
+{"id":"prompts:ayer.ayer_why","text":"¿Y qué tuviste que hacer ayer?","kind":"npc"}
+{"id":"prompts:baker.lesson_bought","text":"¿Qué compraste?","kind":"npc"}
+{"id":"prompts:baker.offer","text":"¿Quieres hacer pan?","kind":"npc"}
+{"id":"prompts:baker.open","text":"¿Qué quieres?","kind":"npc"}
+{"id":"prompts:baker.order_offer","text":"¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.","kind":"npc"}
+{"id":"prompts:baker.proc","text":"¿Qué quieres?","kind":"npc"}
+{"id":"prompts:baker.receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
+{"id":"prompts:como-es.apple","text":"¿Cómo es la manzana?","kind":"npc"}
+{"id":"prompts:como-es.apple_want","text":"¿Quieres una manzana?","kind":"npc"}
+{"id":"prompts:como-es.like","text":"¿Te gusta la manzana?","kind":"npc"}
+{"id":"prompts:como-es.like_much","text":"¿Te gusta mucho o un poco?","kind":"npc"}
+{"id":"prompts:como-es.water_plan","text":"Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer?","kind":"npc"}
+{"id":"prompts:el-mercado.dear","text":"¿Es caro o es barato?","kind":"npc"}
+{"id":"prompts:el-mercado.loaves","text":"¡Hoy hay mercado! ¿Cuántos panes tengo?","kind":"npc"}
+{"id":"prompts:el-mercado.sell","text":"Necesito madera para el horno. ¿Qué quieres hacer?","kind":"npc"}
+{"id":"prompts:el-pueblo.going","text":"¿Adónde vas?","kind":"npc"}
+{"id":"prompts:el-pueblo.place","text":"¿Algo más?","kind":"npc"}
+{"id":"prompts:el-pueblo.plan_there","text":"¿Qué vas a hacer allí?","kind":"npc"}
+{"id":"prompts:en-la-panaderia.bake_plan","text":"¿Qué vas a hacer hoy?","kind":"npc"}
+{"id":"prompts:en-la-panaderia.made_bread","text":"¿Qué hiciste?","kind":"npc"}
+{"id":"prompts:en-la-tienda.price","text":"Tengo agua y pan.","kind":"npc"}
+{"id":"prompts:en-la-tienda.usted","text":"¿Qué necesita usted?","kind":"npc"}
+{"id":"prompts:farmer.lesson_like_apples","text":"¿Y te gustan las manzanas?","kind":"npc"}
+{"id":"prompts:farmer.lesson_like_bread","text":"¿Te gusta el pan?","kind":"npc"}
+{"id":"prompts:farmer.lesson_liked","text":"¿Te gustó el pan de Luz?","kind":"npc"}
+{"id":"prompts:farmer.lesson_water_went","text":"¿Fuiste al río?","kind":"npc"}
+{"id":"prompts:farmer.open","text":"¡Hola! Este es mi campo.","kind":"npc"}
+{"id":"prompts:farmer.order_offer","text":"Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.","kind":"npc"}
+{"id":"prompts:farmer.receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
+{"id":"prompts:first-class.name_it","text":"¿Qué es esto?","kind":"npc"}
+{"id":"prompts:first-class.offer","text":"¿Quieres fruta?","kind":"npc"}
+{"id":"prompts:first-class.want","text":"¿Qué quieres?","kind":"npc"}
+{"id":"prompts:first-class.what","text":"Mira.","kind":"npc"}
+{"id":"prompts:first-class.yesno","text":"¿Es madera?","kind":"npc"}
+{"id":"prompts:first-words.bye","text":"¡Hasta luego!","kind":"npc"}
+{"id":"prompts:first-words.hello","text":"¡Hola!","kind":"npc"}
+{"id":"prompts:first-words.my_name","text":"¿Cómo te llamas?","kind":"npc"}
+{"id":"prompts:first-words.unstuck","text":"Mira. ¿Qué es esto?","kind":"npc"}
+{"id":"prompts:first-words.wellbeing","text":"¿Qué tal?","kind":"npc"}
+{"id":"prompts:fisher.lesson_far","text":"Y la herrería está a la derecha.","kind":"npc"}
+{"id":"prompts:fisher.lesson_hay","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
+{"id":"prompts:fisher.lesson_went_there","text":"¿Fuiste a la panadería?","kind":"npc"}
+{"id":"prompts:fisher.open","text":"¿Qué buscas?","kind":"npc"}
+{"id":"prompts:fisher.order_offer","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
+{"id":"prompts:fisher.receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
+{"id":"prompts:gente-del-pueblo.she","text":"¿Qué quiere Luna?","kind":"npc"}
+{"id":"prompts:gente-del-pueblo.who","text":"¿Quién es Domingo?","kind":"npc"}
+{"id":"prompts:guide.lesson_name","text":"Me llamo Luna.","kind":"npc"}
+{"id":"prompts:guide.lesson_task","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"prompts:guide.offer","text":"¿Quieres agua?","kind":"npc"}
+{"id":"prompts:guide.open","text":"¡Hola! Soy la guía. ¿En qué te ayudo?","kind":"npc"}
+{"id":"prompts:guide.review","text":"¿Qué es esto?","kind":"npc"}
+{"id":"prompts:innkeeper.given","text":"Buenas noches.","kind":"npc"}
+{"id":"prompts:innkeeper.meet","text":"¿Cómo te llamas?","kind":"npc"}
+{"id":"prompts:innkeeper.offer","text":"¿Quieres una habitación?","kind":"npc"}
+{"id":"prompts:manana-en-el-pueblo.luz_will","text":"¿Qué hará Luz mañana?","kind":"npc"}
+{"id":"prompts:manana-en-el-pueblo.will_bake","text":"¿Y tú? ¿Qué harás mañana?","kind":"npc"}
+{"id":"prompts:manana-en-el-pueblo.will_buy","text":"¿Qué harás mañana?","kind":"npc"}
+{"id":"prompts:manana-en-el-pueblo.will_fetch","text":"¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana?","kind":"npc"}
+{"id":"prompts:manana-en-el-pueblo.will_go","text":"¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás?","kind":"npc"}
+{"id":"prompts:mayor.lesson_made","text":"¿Qué hizo Domingo?","kind":"npc"}
+{"id":"prompts:mayor.lesson_sign","text":"El letrero dice: tienda, río, montaña.","kind":"npc"}
+{"id":"prompts:mayor.lesson_we","text":"¿Qué necesitamos?","kind":"npc"}
+{"id":"prompts:mayor.lesson_will_make","text":"¿Qué va a hacer Domingo?","kind":"npc"}
+{"id":"prompts:mayor.lesson_works","text":"¿Dónde trabaja Domingo?","kind":"npc"}
+{"id":"prompts:mayor.open","text":"Hola.","kind":"npc"}
+{"id":"prompts:mayor.sell","text":"¿Quieres el terreno?","kind":"npc"}
+{"id":"prompts:mayor.stake","text":"¿Quieres un terreno?","kind":"npc"}
+{"id":"prompts:numeros-y-pan.coins","text":"¿Cuántas monedas tienes?","kind":"npc"}
+{"id":"prompts:numeros-y-pan.wood_plan","text":"Necesito cinco bloques de madera para el horno. Te pago cuatro monedas. ¿Qué vas a hacer?","kind":"npc"}
+{"id":"prompts:personas.hay_pan","text":"¿Qué buscas?","kind":"npc"}
+{"id":"prompts:personas.must_buy","text":"¿Qué tienes que hacer?","kind":"npc"}
+{"id":"prompts:personas.we_have","text":"¿Qué queremos?","kind":"npc"}
+{"id":"prompts:shopkeeper.lesson_big","text":"Mira este pan. ¿Cómo es?","kind":"npc"}
+{"id":"prompts:shopkeeper.lesson_bottle","text":"¿Tiene usted una botella?","kind":"npc"}
+{"id":"prompts:shopkeeper.lesson_ustedes","text":"¿Qué quieren ustedes?","kind":"npc"}
+{"id":"prompts:shopkeeper.need","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"prompts:shopkeeper.offer","text":"¿Quieres pan?","kind":"npc"}
+{"id":"prompts:smith.lesson_lives","text":"¿Dónde vives?","kind":"npc"}
+{"id":"prompts:smith.open","text":"¡Hola! Esta es mi herrería.","kind":"npc"}
+{"id":"prompts:smith.order_offer","text":"¿Quieres un hacha? Necesito dos bloques de madera y dos monedas.","kind":"npc"}
+{"id":"prompts:smith.receive","text":"¡Hola! ¿Qué tienes para mí?","kind":"npc"}
+{"id":"prompts:tengo-y-necesito.have","text":"¿Tienes una fruta?","kind":"npc"}
+{"id":"prompts:tengo-y-necesito.need","text":"¿Qué necesitas?","kind":"npc"}
+{"id":"prompts:tengo-y-necesito.thanks","text":"¡Muy bien! Tienes una fruta.","kind":"npc"}
 {"id":"answer-sets/baker-proc:again","text":"otra vez por favor","kind":"learner"}
 {"id":"answer-sets/baker-proc:again.alias1","text":"otra vez","kind":"learner"}
 {"id":"answer-sets/baker-proc:again.alias2","text":"repite por favor","kind":"learner"}
@@ -4888,8 +4812,8 @@
 {"id":"npcs/shopkeeper.json:name","text":"Pablo","kind":"npc"}
 {"id":"npcs/shopkeeper.json:keyWords[0]","text":"agua","kind":"npc"}
 {"id":"npcs/shopkeeper.json:keyWords[1]","text":"pan","kind":"npc"}
-{"id":"npcs/villager.json:label","text":"Alcalde","kind":"npc"}
-{"id":"npcs/villager.json:name","text":"Tomás","kind":"npc"}
+{"id":"npcs/mayor.json:label","text":"Alcalde","kind":"npc"}
+{"id":"npcs/mayor.json:name","text":"Tomás","kind":"npc"}
 {"id":"npcs/fisher.json:label","text":"Pescador","kind":"npc"}
 {"id":"npcs/fisher.json:name","text":"Mar","kind":"npc"}
 {"id":"npcs/baker.json:label","text":"Panadera","kind":"npc"}
@@ -4900,17 +4824,17 @@
 {"id":"npcs/farmer.json:name","text":"León","kind":"npc"}
 {"id":"npcs/innkeeper.json:label","text":"Posadera","kind":"npc"}
 {"id":"npcs/innkeeper.json:name","text":"Rosa","kind":"npc"}
-{"id":"speech:baker_weather.1.buen-tiempo","text":"Sí, hace buen tiempo.","kind":"npc"}
-{"id":"speech:baker_weather.1.calor","text":"Sí, hace calor.","kind":"npc"}
-{"id":"speech:baker_weather.1.fresco","text":"Sí, hace fresco.","kind":"npc"}
-{"id":"speech:baker_weather.1.frio","text":"Sí, hace frío.","kind":"npc"}
-{"id":"speech:baker_weather.1.mal-tiempo","text":"Sí, hace mal tiempo.","kind":"npc"}
-{"id":"speech:baker_weather.1.mucho-calor","text":"Sí, hace mucho calor.","kind":"npc"}
-{"id":"speech:baker_weather.1.mucho-frio","text":"Sí, hace mucho frío.","kind":"npc"}
-{"id":"speech:baker_weather.1.mucho-sol","text":"Sí, hace mucho sol.","kind":"npc"}
-{"id":"speech:baker_weather.1.mucho-viento","text":"Sí, hace mucho viento.","kind":"npc"}
-{"id":"speech:baker_weather.1.sol","text":"Sí, hace sol.","kind":"npc"}
-{"id":"speech:baker_weather.1.viento","text":"Sí, hace viento.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.buen-tiempo.baker","text":"Sí, hace buen tiempo.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.calor.baker","text":"Sí, hace calor.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.fresco.baker","text":"Sí, hace fresco.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.frio.baker","text":"Sí, hace frío.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.mal-tiempo.baker","text":"Sí, hace mal tiempo.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.mucho-calor.baker","text":"Sí, hace mucho calor.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.mucho-frio.baker","text":"Sí, hace mucho frío.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.mucho-sol.baker","text":"Sí, hace mucho sol.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.mucho-viento.baker","text":"Sí, hace mucho viento.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.sol.baker","text":"Sí, hace sol.","kind":"npc"}
+{"id":"speech:small_talk.weather.1.viento.baker","text":"Sí, hace viento.","kind":"npc"}
 {"id":"speech:card.abrigo","text":"el abrigo","kind":"npc"}
 {"id":"speech:card.agua","text":"el agua","kind":"npc"}
 {"id":"speech:card.amuleto","text":"el amuleto","kind":"npc"}

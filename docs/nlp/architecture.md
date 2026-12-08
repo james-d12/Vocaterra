@@ -90,7 +90,7 @@ Nothing is published. `ContentBuilder pack <bundleDir> <out.zip>` archives a bun
 | `tests/golden/` | Golden learner audio manifest and recording protocol; the audio itself is gitignored |
 | `models/` | `manifest.json` and a README are committed; the model files are fetched and gitignored |
 | `scripts/` | `fetch-models.sh`, `fetch-lexicon-sources.sh`, `license-scan.sh` and its allowlist and overrides ([scripts/README.md](../../scripts/README.md)) |
-| `.github/workflows/ci.yml` | CI: the `build-and-test` and `languagetool` jobs, on Linux x64 |
+| `.github/workflows/ci.yml` | CI: the build, test and `grammar-check` jobs, on Linux x64 |
 | `docs/nlp/` | [api.md](api.md), [pipeline.md](pipeline.md), [replay.md](replay.md), [lexicon.md](lexicon.md), [cli-examples.md](cli-examples.md) and the architecture decision records in `docs/nlp/adr/` |
 | `docs/nlp/diagrams/` | The draw.io system overview and how to open it ([README](diagrams/README.md)) |
 | `docs/archive/nlp/history/` | [high-level-docs.md](../archive/nlp/history/high-level-docs.md), the original design note (2026-10-18), kept for history |

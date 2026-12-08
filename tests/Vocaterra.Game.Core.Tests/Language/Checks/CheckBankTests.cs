@@ -21,7 +21,7 @@ public sealed class CheckBankTests
         """{"id":"hear.x","kind":"comprehension","phrase":"pedir-agua","lesson":null,"line":"phrase.pedir-agua","spanish":"Quiero agua, por favor.","question":"?","options":[{"label":"a"},{"label":"b"},{"label":"c"}],"correct":0}""";
 
     private const string Production =
-        """{"id":"say.x","kind":"production","phrase":"pedir-agua","lesson":null,"situation":"You want water.","prompt":"stall-need","intent":"request_item"}""";
+        """{"id":"say.x","kind":"production","phrase":"pedir-agua","lesson":null,"situation":"You want water.","prompt":"shopkeeper.need","intent":"request_item"}""";
 
     private static string Battery(params string[] items) => """{"schemaVersion":2,"items":[""" + string.Join(",", items) + "]}";
 
@@ -58,7 +58,7 @@ public sealed class CheckBankTests
     [Fact]
     public void EveryItemBelongsToALessonOrIsOneOfTheFreeRunsEight()
     {
-        // village-plan V07: read from each item's phrase and the lessons' steps. Eight belong to no lesson: the stall's exchange and the villager's directions of the
+        // village-plan V07: read from each item's phrase and the lessons' steps. Eight belong to no lesson: the stall's exchange and the mayor's directions of the
         // first session's free run (que-necesitas, quieres-pan, pedir-agua, no-gracias, donde-esta-el-rio), which no lesson's step practises.
         var bank = RouteScene.DataOf(TestGame.Bundle).Checks;
         Assert.Equal(3, bank.CoreSessions);
@@ -177,7 +177,7 @@ public sealed class CheckBankTests
     [Fact]
     public void AProductionItemIsGradedAtAPromptTheBundleHas()
     {
-        var json = Battery(Production.Replace("\"stall-need\"", "\"no-such-prompt\"", StringComparison.Ordinal));
+        var json = Battery(Production.Replace("\"shopkeeper.need\"", "\"no-such-prompt\"", StringComparison.Ordinal));
 
         Assert.Contains(Problems(json), static p => p.Contains("no-such-prompt", StringComparison.Ordinal));
     }

@@ -11,10 +11,10 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// <summary>
 /// The NPCs understand what they teach (village-plan V20, handover 9.3 D (a)). Every row a lesson's learner says (the phrase of each <c>repeat</c> and <c>answer</c> step),
 /// said in free talk to the NPC the step is said to, at the prompt that NPC waits on in its first state (its open prompt), is understood: the row's intent, communicated,
-/// and an answer of the NPC's that is not "No te entendí". V09 measured 9 of phase B's 27 rows that their own NPC did not understand: the open prompts of the villager,
+/// and an answer of the NPC's that is not "No te entendí". V09 measured 9 of phase B's 27 rows that their own NPC did not understand: the open prompts of the mayor,
 /// the fisher and the stall took no statements, and Domingo's no <c>tener que</c>. A yes or a no (<c>confirm</c>, <c>deny</c>) answers a question, which an open prompt
-/// has not asked: those rows are said where the NPC asks one (the guide's offer, <c>guide-offer</c>). A want said to an NPC who gives things (<c>Necesito pan.</c> at the
-/// stall, <c>Quiero madera.</c> to the villager) is a request, as it was before (S6): <c>request_item</c> stands for a <c>state_want</c> row.
+/// has not asked: those rows are said where the NPC asks one (the guide's offer, <c>guide.offer</c>). A want said to an NPC who gives things (<c>Necesito pan.</c> at the
+/// stall, <c>Quiero madera.</c> to the mayor) is a request, as it was before (S6): <c>request_item</c> stands for a <c>state_want</c> row.
 /// </summary>
 public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
 {
@@ -25,10 +25,10 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
     // The yes-or-no question an NPC waits on: its offer of a lesson's thing, or (Mar, whose class gives his order at its fourth step, Z08) the offer of his order.
     private static string OfferPrompt(IReadOnlyDictionary<string, string> prompts) => prompts.TryGetValue("offering", out var offering) ? offering : prompts[NpcHostEvents.OrderOfferState];
 
-    // Core gaps, reported and not patched in the game (Z10): a named third-person subject at an open prompt. «Domingo quiere madera.» is graded at the lesson's own prompt (lesson-she,
-    // state_want), but at the villager's open prompt it reads unknown, because the name before the verb is not read as the subject there. The row's turn is pinned to today's reading below,
+    // Core gaps, reported and not patched in the game (Z10): a named third-person subject at an open prompt. «Domingo quiere madera.» is graded at the lesson's own prompt (gente-del-pueblo.she,
+    // state_want), but at the mayor's open prompt it reads unknown, because the name before the verb is not read as the subject there. The row's turn is pinned to today's reading below,
     // so a core change that fixes it shows here; the lesson step needs no fix.
-    // Z11: the we-forms at the villager's open prompt: «Queremos pan y agua» and «Tenemos fruta» read unknown there (the lesson prompt lesson-we-have takes them), and «Tengo que comprar pan»
+    // Z11: the we-forms at the mayor's open prompt: «Queremos pan y agua» and «Tenemos fruta» read unknown there (the lesson prompt personas.we_have takes them), and «Tengo que comprar pan»
     // reads state_action, not state_obligation. Each gap is pinned to today's reading: (intent, communicated).
     private static readonly Dictionary<string, (string Intent, bool Communicated)> CoreGaps = new(StringComparer.Ordinal)
     {
@@ -36,7 +36,7 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
         ["personas/p1-want"] = ("unknown", false),
         ["personas/p1-have"] = ("unknown", false),
         ["personas/p2-must"] = ("state_action", true),
-        ["ayer/y4-why"] = ("state_action", true), // as personas/p2-must: at the villager's open prompt «tengo que» reads state_action, with or without «ayer» (Z12)
+        ["ayer/y4-why"] = ("state_action", true), // as personas/p2-must: at the mayor's open prompt «tengo que» reads state_action, with or without «ayer» (Z12)
     };
 
     private static bool Takes(string intent, string? row) =>

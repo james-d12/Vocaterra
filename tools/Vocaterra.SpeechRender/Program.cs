@@ -17,7 +17,7 @@ namespace Vocaterra.SpeechRender;
 /// <summary>
 /// Renders the bundle's speakable lines with Kokoro (S9): <c>&lt;lineId&gt;.wav</c> at the speaker's speed (1.0) and <c>&lt;lineId&gt;.slow.wav</c> at 0.8 of it,
 /// in the bundle's <c>speech/</c> folder, as 16-bit mono PCM. A speaker is an NPC, and its Kokoro speaker id, voice name and speed are its NPC file's
-/// <c>voice</c> (village-plan V01; they were fixed here): the guide 28 <c>ef_dora</c>, the shopkeeper 29 <c>em_alex</c>, the villager 53 <c>em_santa</c>, and the
+/// <c>voice</c> (village-plan V01; they were fixed here): the guide 28 <c>ef_dora</c>, the shopkeeper 29 <c>em_alex</c>, the mayor 53 <c>em_santa</c>, and the
 /// village's fisher, baker, smith and farmer in the provisional voices of the trial (D-game-22 (d)), with a <c>gain</c> for a voice the model renders louder
 /// (village-plan V11). A speaker with no NPC file or no voice stops the run before anything is rendered.
 /// </summary>
@@ -43,8 +43,7 @@ internal static class Program
     /// <summary>The speed of the <c>.slow</c> file (Más despacio), as a fraction of the speaker's own speed (0.8 of 1.0 for every voice so far).</summary>
     private const float SlowFactor = 0.8f;
 
-    private const string DefaultBundle = "content/game-v1";
-    private const string DefaultIndex = "content/speech-index.json";
+    private const string DefaultBundle = GameContentPaths.RelativeBundleDirectory;
     private const string DefaultChecklist = "docs/game/speech-checklist.md";
     private const string DefaultTrial = "docs/game/voice-trial";
     private const string TrialFileName = "trial.json";
@@ -52,7 +51,7 @@ internal static class Program
     private const string GeneratedByModelOutput = "model-output";
     private const string ChecklistMarksHeader = "ok / cut-off / mismatch";
 
-    private static readonly JsonSerializerOptions IndexJson = new() { WriteIndented = true };
+    private static readonly JsonSerializerOptions IndexJson = new() { WriteIndented = true, PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     private static readonly JsonSerializerOptions TrialJson = new(JsonSerializerDefaults.Web);
 
     /// <summary>
@@ -90,8 +89,9 @@ internal static class Program
             return RenderTrial(Path.GetFullPath(trialFolder));
         }
 
-        var bundleDir = Path.GetFullPath(Option(args, "--bundle") ?? DefaultBundle);
-        var indexPath = Path.GetFullPath(Option(args, "--index") ?? DefaultIndex);
+        var bundleDir = Path.GetFullPath(Option(args, "--bundle") ?? GameContentPaths.LocateBundle() ?? DefaultBundle);
+        var content = GameContentPaths.Open(bundleDir);
+        var indexPath = Path.GetFullPath(Option(args, "--index") ?? content.SpeechIndexPath);
         var checklistPath = Path.GetFullPath(Option(args, "--checklist") ?? DefaultChecklist);
         var rate = int.TryParse(Option(args, "--rate") ?? NativeRate.ToString(CultureInfo.InvariantCulture), NumberStyles.None, CultureInfo.InvariantCulture, out var parsedRate)
             ? parsedRate
@@ -104,8 +104,8 @@ internal static class Program
             return 2;
         }
 
-        var bundle = GameBundle.Load(bundleDir);
-        var data = GameData.Load(bundle, LocaleBundle.Load(LocaleBundle.DirectoryBeside(bundleDir)).Text(LocaleBundle.DefaultCode));
+        var bundle = GameLanguages.Load(content.Bundle);
+        var data = GameData.Load(bundle, LocaleBundle.Load(content.OpenLocale()).Text(LocaleBundle.DefaultCode));
         var lines = data.Speech;
         if (UnvoicedSpeaker(lines, data.Npcs) is { } unvoiced)
         {
@@ -113,7 +113,7 @@ internal static class Program
             return 2;
         }
 
-        var speechDir = Path.Combine(bundleDir, SpeechLines.FolderName);
+        var speechDir = content.PhysicalFolder(SpeechLines.FolderName + "/");
         Directory.CreateDirectory(speechDir);
 
         var index = LoadIndex(indexPath);
@@ -191,7 +191,7 @@ internal static class Program
 
         WriteIndex(indexPath, new IndexFile(1, SpeechEngine.KokoroModelId, kept));
         WriteChecklist(checklistPath, checklist, newRecordings, data.Npcs, LoadTrial(Path.GetFullPath(Option(args, "--trial-folder") ?? DefaultTrial)));
-        WriteProvenance(Path.Combine(bundleDir, "provenance.json"), kept);
+        WriteProvenance(content.Physical("provenance.json"), kept);
         Console.WriteLine($"speech folder: {speechDir} ({ReadableSize(FolderBytes(speechDir))})");
         return 0;
     }
@@ -339,7 +339,7 @@ internal static class Program
             return new IndexFile(1, SpeechEngine.KokoroModelId, new SortedDictionary<string, IndexEntry>(StringComparer.Ordinal));
         }
 
-        var loaded = JsonSerializer.Deserialize<IndexFile>(File.ReadAllText(path, Encoding.UTF8))
+        var loaded = JsonSerializer.Deserialize<IndexFile>(File.ReadAllText(path, Encoding.UTF8), IndexJson)
             ?? throw new InvalidDataException($"The speech index '{path}' is empty.");
         return loaded with { Files = new SortedDictionary<string, IndexEntry>(loaded.Files, StringComparer.Ordinal) };
     }
@@ -459,7 +459,7 @@ internal static class Program
             var voice = npc.Voice!;
             var says = npc.Id == SpeechSpeakers.Guide
                 ? "every pool no other NPC has, its prompts, the word cards and the model answers"
-                : $"the pools `{npc.PoolPrefix}_*` and `guide.lesson.{npc.PoolPrefix}.*`, and its prompts";
+                : $"the pools `{npc.Id}.*` and the lesson pools its lessons give it, and its prompts";
             var gain = voice.Gain == 1.0f ? string.Empty : $", gain {Speed(voice.Gain)}";
             builder.Append(CultureInfo.InvariantCulture, $"| {npc.Id} ({npc.Called}) | `{voice.Name}`{gain} | {voice.Speaker} | {Speed(voice.Speed)} ({Speed(voice.Speed * SlowFactor)}) | {says} |\n");
         }
@@ -474,7 +474,7 @@ internal static class Program
         builder.Append("**Provisional voices** (village-plan V06, D-game-22 (d)). The voices below were chosen from the voice trial and their NPCs' lines recorded\n");
         builder.Append($"in them before the owner heard them: hear each in the trial, `{DefaultTrial}/` (its README; the trial is at the model's own level,\n");
         builder.Append("the recordings carry the gain of the table above), then the NPC's rows. A voice the owner rejects is changed in the NPC's file,\n");
-        builder.Append("`content/game-v1/game/npcs/<id>.json` (`voice`: `speaker`, `name`, `speed`, and `gain` for a voice louder or quieter than the Spanish\n");
+        builder.Append($"`{GameContentPaths.RelativeBundleDirectory}/{GameFiles.NpcsFolder}<id>.json` (`voice`: `speaker`, `name`, `speed`, and `gain` for a voice louder or quieter than the Spanish\n");
         builder.Append("three), and `scripts/limited.sh scripts/prerender-speech.sh` renders that NPC's lines again: the speech index records each file's voice, so\n");
         builder.Append("only its files are rendered (`--force` renders every file and is not needed), and their rows lose their marks. The bundle's hash moves, so\n");
         builder.Append("the content loop follows (`content/README.md`, \"The edit loop\"). A voice is listed here while the trial's `trial.json` names its NPC.\n\n");

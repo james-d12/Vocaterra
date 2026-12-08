@@ -46,8 +46,8 @@ public class ForcedRowsTests
     {
         // V31 at the shopkeeper: «me gusta el río» was heard «me cuesta el río», all of it, with confidence; the reading (ask_price) is taken, no answer row.
         var forced = Heard("me cuesta el río", RecognitionMode.Constrained);
-        var plain = Analyze("stall-need", forced, Heard("me gusta el río", RecognitionMode.Open), null, out _);
-        var analysis = Analyze("stall-need", forced, Heard("me gusta el río", RecognitionMode.Open), On, out var recognizer);
+        var plain = Analyze("shopkeeper.need", forced, Heard("me gusta el río", RecognitionMode.Open), null, out _);
+        var analysis = Analyze("shopkeeper.need", forced, Heard("me gusta el río", RecognitionMode.Open), On, out var recognizer);
 
         Assert.Equal("ask_price", Intent(plain.Verdict));
         Assert.Equal(2, recognizer.CallCount);
@@ -62,7 +62,7 @@ public class ForcedRowsTests
     {
         // V31 at the baker: «el río es grande» was heard «es gracias» (one short word of the clip's second); the row is taken, the words cover a quarter of the speech.
         var forced = Heard("no gracias", RecognitionMode.Constrained, seconds: 0.25);
-        var analysis = Analyze("stall-offer", forced, Heard("el río es grande", RecognitionMode.Open), On, out var recognizer);
+        var analysis = Analyze("shopkeeper.offer", forced, Heard("el río es grande", RecognitionMode.Open), On, out var recognizer);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Equal(RecognitionMode.Open, analysis.Asr.Mode);
@@ -73,11 +73,11 @@ public class ForcedRowsTests
     // ---- The signals, one by one -------------------------------------------------------------------------------------------------
 
     [Theory]
-    [InlineData("stall-need", "me cuesta el río", true)]      // taken through the intent catalog: no answer row
-    [InlineData("stall-need", "río es grande", true)]         // a near miss of the row «es grande»: Fuzzy
-    [InlineData("baker-open", "quiero dos panes por favor", false)] // the row, heard whole
-    [InlineData("smith-open", "hola", false)]
-    [InlineData("stall-offer", "no gracias", false)]
+    [InlineData("shopkeeper.need", "me cuesta el río", true)]      // taken through the intent catalog: no answer row
+    [InlineData("shopkeeper.need", "río es grande", true)]         // a near miss of the row «es grande»: Fuzzy
+    [InlineData("baker.open", "quiero dos panes por favor", false)] // the row, heard whole
+    [InlineData("smith.open", "hola", false)]
+    [InlineData("shopkeeper.offer", "no gracias", false)]
     public void ALooseAnswerMatchFiresTheTriggerAndAnExactOneDoesNot(string promptId, string heard, bool fires)
     {
         var analysis = Analyze(promptId, Heard(heard, RecognitionMode.Constrained), Heard("el gato duerme", RecognitionMode.Open), On with { OpenPassMinCoverage = 0.0 }, out var recognizer);
@@ -90,7 +90,7 @@ public class ForcedRowsTests
     public void TheLooseMatchTriggerCanBeSwitchedOff()
     {
         var forced = Heard("me cuesta el río", RecognitionMode.Constrained);
-        var analysis = Analyze("stall-need", forced, Heard("me gusta el río", RecognitionMode.Open), On with { OpenPassOnLooseMatch = false, OpenPassMinCoverage = 0.0 }, out var recognizer);
+        var analysis = Analyze("shopkeeper.need", forced, Heard("me gusta el río", RecognitionMode.Open), On with { OpenPassOnLooseMatch = false, OpenPassMinCoverage = 0.0 }, out var recognizer);
 
         Assert.Equal(1, recognizer.CallCount);
         Assert.Equal("ask_price", Intent(analysis.Verdict));
@@ -105,7 +105,7 @@ public class ForcedRowsTests
     public void WordsThatLeaveMostOfTheSpeechUnusedFireTheTriggerOnAnExactRow(double seconds, bool fires)
     {
         var heard = Heard("no gracias", RecognitionMode.Constrained, seconds);
-        var analysis = Analyze("stall-offer", heard, Heard("el río es grande", RecognitionMode.Open), On with { OpenPassOnLooseMatch = false }, out var recognizer);
+        var analysis = Analyze("shopkeeper.offer", heard, Heard("el río es grande", RecognitionMode.Open), On with { OpenPassOnLooseMatch = false }, out var recognizer);
 
         Assert.Equal(fires ? 2 : 1, recognizer.CallCount);
         Assert.Equal(fires, analysis.Asr.Mode == RecognitionMode.Open);
@@ -127,7 +127,7 @@ public class ForcedRowsTests
 
     private static int CallsFor(AsrResult heard, AsrResult open, PipelineOptions options)
     {
-        Analyze("stall-offer", heard, open, options, out var recognizer);
+        Analyze("shopkeeper.offer", heard, open, options, out var recognizer);
         return recognizer.CallCount;
     }
 
@@ -150,7 +150,7 @@ public class ForcedRowsTests
 
     private static int CallsFor(AsrResult heard, AsrResult open, PipelineOptions options, PcmClip clip)
     {
-        Analyze("stall-offer", heard, open, options, out var recognizer, clip);
+        Analyze("shopkeeper.offer", heard, open, options, out var recognizer, clip);
         return recognizer.CallCount;
     }
 
@@ -172,7 +172,7 @@ public class ForcedRowsTests
         // «dónde está el río» is the row, said over the clip's first quarter; the free decode hears a place question as well: the same intent, so the first stands.
         var first = Heard("dónde está el río", RecognitionMode.Constrained, 0.25);
         var open = Heard("dónde está la panadería", RecognitionMode.Open);
-        var analysis = Analyze("fisher-open", first, open, On, out var recognizer);
+        var analysis = Analyze("fisher.open", first, open, On, out var recognizer);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Equal(RecognitionMode.Constrained, analysis.Asr.Mode);
@@ -186,7 +186,7 @@ public class ForcedRowsTests
     {
         var forced = Heard("me cuesta el río", RecognitionMode.Constrained);
         var gato = Heard("el gato duerme", RecognitionMode.Open);
-        var analysis = Analyze("stall-need", forced, gato, On, out var recognizer);
+        var analysis = Analyze("shopkeeper.need", forced, gato, On, out var recognizer);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Equal("ask_price", Intent(analysis.Verdict));
@@ -200,9 +200,9 @@ public class ForcedRowsTests
         var forced = Heard("me cuesta el río", RecognitionMode.Constrained);
         var weak = new AsrResult("me gusta el río", [new AsrHypothesis("me gusta el río", 1.0)], Heard("me gusta el río", RecognitionMode.Open).Words.Select(static (w, i) => i == 2 ? w with { Confidence = 0.4 } : w).ToList(), 1.0, "scripted-test", RecognitionMode.Open);
 
-        Assert.Equal("ask_price", Intent(Analyze("stall-need", forced, weak, On, out _).Verdict));
-        Assert.Equal("state_like", Intent(Analyze("stall-need", forced, weak, On with { OpenPassWordFloor = 0.4 }, out _).Verdict));
-        Assert.Equal("state_like", Intent(Analyze("stall-need", forced, weak, On with { OpenPassWordFloor = 0.0 }, out _).Verdict));
+        Assert.Equal("ask_price", Intent(Analyze("shopkeeper.need", forced, weak, On, out _).Verdict));
+        Assert.Equal("state_like", Intent(Analyze("shopkeeper.need", forced, weak, On with { OpenPassWordFloor = 0.4 }, out _).Verdict));
+        Assert.Equal("state_like", Intent(Analyze("shopkeeper.need", forced, weak, On with { OpenPassWordFloor = 0.0 }, out _).Verdict));
     }
 
     [Fact]
@@ -211,8 +211,8 @@ public class ForcedRowsTests
         // A fuzzy match of the right row (the learner's slip) fires the trigger; the free decode hears the same words, so the intent is the same and the row stands.
         var heard = Heard("quiero dos pan por favor", RecognitionMode.Constrained);
         var open = Heard("quiero dos panes por favor", RecognitionMode.Open);
-        var analysis = Analyze("baker-open", heard, open, On, out var recognizer);
-        var plain = Analyze("baker-open", heard, open, null, out _);
+        var analysis = Analyze("baker.open", heard, open, On, out var recognizer);
+        var plain = Analyze("baker.open", heard, open, null, out _);
 
         Assert.Equal(2, recognizer.CallCount);
         Assert.Equal(RecognitionMode.Constrained, analysis.Asr.Mode);
@@ -220,10 +220,10 @@ public class ForcedRowsTests
     }
 
     [Theory]
-    [InlineData("baker-open", "quiero dos panes por favor")]
-    [InlineData("smith-open", "hola")]
-    [InlineData("stall-offer", "no gracias")]
-    [InlineData("farmer-open", "cuánto cuesta")]
+    [InlineData("baker.open", "quiero dos panes por favor")]
+    [InlineData("smith.open", "hola")]
+    [InlineData("shopkeeper.offer", "no gracias")]
+    [InlineData("farmer.open", "cuánto cuesta")]
     public void AnAnswerRowHeardWholeDecodesOnceAndIsTheOptionOffResultByteForByte(string promptId, string row)
     {
         var heard = Heard(row, RecognitionMode.Constrained);
@@ -270,8 +270,8 @@ public class ForcedRowsTests
         var untaken = Heard(string.Empty, RecognitionMode.Constrained);
         var open = Heard("me gusta el río", RecognitionMode.Open);
 
-        Assert.Equal(1, CallsOf("stall-need", forced, open, OnlyUntaken));
-        Assert.Equal(2, CallsOf("stall-need", untaken, open, OnlyUntaken));
+        Assert.Equal(1, CallsOf("shopkeeper.need", forced, open, OnlyUntaken));
+        Assert.Equal(2, CallsOf("shopkeeper.need", untaken, open, OnlyUntaken));
     }
 
     private static int CallsOf(string promptId, AsrResult heard, AsrResult open, PipelineOptions options)
@@ -281,8 +281,8 @@ public class ForcedRowsTests
     }
 
     [Theory]
-    [InlineData("stall-need", "me cuesta el río")]
-    [InlineData("stall-offer", "no gracias")]
+    [InlineData("shopkeeper.need", "me cuesta el río")]
+    [InlineData("shopkeeper.offer", "no gracias")]
     public void WithTheFallbackOffNothingChangesWhateverTheSignalsSay(string promptId, string heard)
     {
         var forced = Heard(heard, RecognitionMode.Constrained, 0.1);
@@ -319,7 +319,7 @@ public class ForcedRowsTests
         var services = TestSupport.Services("x", RecognitionMode.Constrained, phonemes: true);
         var live = new UtterancePipeline(services.WithRecognizers(recognizer, services.PhonemeRecognizer), On);
         var context = TestSupport.Context(agentId: "stall");
-        var trace = live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["stall-need"], context);
+        var trace = live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["shopkeeper.need"], context);
         var envelope = ReplayEnvelope.From(trace, context);
 
         Assert.Equal(RecognitionMode.Open, envelope.Asr.Mode);
@@ -339,7 +339,7 @@ public class ForcedRowsTests
         var services = TestSupport.Services("x", RecognitionMode.Constrained);
         var live = new UtterancePipeline(services.WithRecognizers(recognizer, null), On);
         var context = TestSupport.Context(agentId: "stall");
-        var envelope = ReplayEnvelope.From(live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["stall-need"], context), context);
+        var envelope = ReplayEnvelope.From(live.Trace(TestSupport.Clip(), TestSupport.Bundle.Prompts["shopkeeper.need"], context), context);
 
         Assert.Equal(RecognitionMode.Constrained, envelope.Asr.Mode);
         foreach (var options in new PipelineOptions?[] { On, null })

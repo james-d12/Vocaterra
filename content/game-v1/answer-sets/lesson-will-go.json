@@ -1,23 +1,12 @@
 {
   "answerSetId": "lesson-will-go",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "river",
       "canonical": "iré al río",
-      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "iré al río mañana", "la semana que viene iré al río", "pasado mañana iré al río", "el próximo día iré al río", "voy a ir al río", "iré a la panadería", "yo iré a la panadería", "sí, iré a la panadería", "mañana iré a la panadería", "iré a la panadería mañana", "la semana que viene iré a la panadería", "pasado mañana iré a la panadería", "voy a ir a la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo iré al río", "sí, iré al río", "mañana iré al río", "iré al río mañana", "la semana que viene iré al río", "pasado mañana iré al río", "el próximo día iré al río", "voy a ir al río", "iré a la panadería", "yo iré a la panadería", "sí, iré a la panadería", "mañana iré a la panadería", "iré a la panadería mañana", "la semana que viene iré a la panadería", "pasado mañana iré a la panadería", "voy a ir a la panadería"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }

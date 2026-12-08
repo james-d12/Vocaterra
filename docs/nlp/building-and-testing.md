@@ -65,6 +65,10 @@ VOCATERRA_FUZZ_ITERATIONS=50000 VOCATERRA_FUZZ_ITERATIONS_GRAMMAR=50000 VOCATERR
 VOCATERRA_FUZZ_ITERATIONS_PIPELINE=3000 VOCATERRA_FUZZ_ITERATIONS_CONTENT=5000 dotnet test tests/Vocaterra.Nlp.Fuzzing.Tests
 ```
 
+`scripts/fuzz-soak.sh` repeats the suite with fresh seeds until a time budget is spent (`--minutes`, `--depth default|soak|deep`, `--filter`,
+`--seed`). The `Fuzz soak` workflow (`.github/workflows/fuzz-soak.yml`) runs it every night for 120 minutes and on demand from the Actions tab;
+its job summary names each failing test with its seed.
+
 A failing run prints a CsCheck seed. Replay that exact case with the same project:
 
 ```bash

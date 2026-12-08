@@ -15,13 +15,24 @@
       "tense": "ir-a"
     }
   ],
+  "speakers": {
+    "el-pueblo.bread": "fisher",
+    "el-pueblo.buy": "fisher",
+    "el-pueblo.going": "fisher",
+    "el-pueblo.left": "fisher",
+    "el-pueblo.meet": "fisher",
+    "el-pueblo.order": "fisher",
+    "el-pueblo.plan": "fisher",
+    "el-pueblo.right": "fisher",
+    "el-pueblo.seek": "fisher"
+  },
   "steps": [
     {
       "id": "r1-meet",
       "type": "answer",
       "phrase": "me-llamo-player",
-      "prompt": "lesson-my-name",
-      "line": "guide.lesson.fisher.meet.1",
+      "prompt": "first-words.my_name",
+      "line": "el-pueblo.meet.1",
       "build": true,
       "person": "1sg"
     },
@@ -29,8 +40,8 @@
       "id": "r2-seek",
       "type": "answer",
       "phrase": "necesito-monedas-pero-no-tengo",
-      "prompt": "lesson-need",
-      "line": "guide.lesson.fisher.seek.1",
+      "prompt": "tengo-y-necesito.need",
+      "line": "el-pueblo.seek.1",
       "build": true,
       "person": "1sg"
     },
@@ -38,8 +49,8 @@
       "id": "r3-buy",
       "type": "answer",
       "phrase": "si-quiero-comprar-pan",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.fisher.buy.1",
+      "prompt": "first-class.want",
+      "line": "el-pueblo.buy.1",
       "build": true,
       "person": "1sg"
     },
@@ -47,25 +58,25 @@
       "id": "r4-order",
       "type": "answer",
       "phrase": "si-por-favor",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.fisher.order.1"
+      "prompt": "first-class.offer",
+      "line": "el-pueblo.order.1"
     },
     {
       "id": "r5-thanks",
       "type": "model",
-      "line": "fisher_order_yes.1"
+      "line": "fisher.order_yes.1"
     },
     {
       "id": "r6-where",
       "type": "answer",
       "phrase": "donde-esta-la-panaderia",
-      "prompt": "lesson-place",
-      "line": "guide.lesson.fisher.bread.1"
+      "prompt": "el-pueblo.place",
+      "line": "el-pueblo.bread.1"
     },
     {
       "id": "r7-left",
       "type": "listen",
-      "line": "guide.lesson.fisher.left.1",
+      "line": "el-pueblo.left.1",
       "correct": 0,
       "holdEnglish": true
     },
@@ -73,15 +84,15 @@
       "id": "r8-right",
       "type": "answer",
       "phrase": "gracias",
-      "prompt": "lesson-thanks",
-      "line": "guide.lesson.fisher.right.1"
+      "prompt": "tengo-y-necesito.thanks",
+      "line": "el-pueblo.right.1"
     },
     {
       "id": "r9-going",
       "type": "answer",
       "phrase": "voy-a-la-panaderia-del-pueblo",
-      "prompt": "lesson-going",
-      "line": "guide.lesson.fisher.going.1",
+      "prompt": "el-pueblo.going",
+      "line": "el-pueblo.going.1",
       "build": true,
       "person": "1sg"
     },
@@ -89,8 +100,8 @@
       "id": "r10-plan",
       "type": "answer",
       "phrase": "voy-a-comprar-pan",
-      "prompt": "lesson-plan-there",
-      "line": "guide.lesson.fisher.plan.1",
+      "prompt": "el-pueblo.plan_there",
+      "line": "el-pueblo.plan.1",
       "build": true,
       "person": "1sg",
       "tense": "ir-a"
@@ -99,8 +110,8 @@
       "id": "r11-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "fisher_bye.1"
+      "prompt": "first-words.bye",
+      "line": "fisher.bye.1"
     },
     {
       "id": "r12-recap",

@@ -24,8 +24,6 @@ public sealed record PlayerLightData(
     double DarkAtDaylight,
     double OffAtDaylight)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/light.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -33,7 +31,7 @@ public sealed record PlayerLightData(
     /// <summary>Reads the light's numbers from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static PlayerLightData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static PlayerLightData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Light));
 
     /// <summary>Builds the data from the file's text. The shape is checked here; the numbers are <see cref="Problems"/>'.</summary>
     /// <param name="json">The contents of <c>game/light.json</c>.</param>
@@ -47,7 +45,7 @@ public sealed record PlayerLightData(
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Light} must have schemaVersion {SchemaVersion}.");
             }
 
             var colour = root.GetProperty("colour");
@@ -62,7 +60,7 @@ public sealed record PlayerLightData(
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Light} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -81,7 +79,7 @@ public sealed record PlayerLightData(
         Check(OffAtDaylight, 0, 1, "offAtDaylight", problems);
         if (DarkAtDaylight >= OffAtDaylight)
         {
-            problems.Add($"{RelativePath}: darkAtDaylight ({DarkAtDaylight}) must be below offAtDaylight ({OffAtDaylight}).");
+            problems.Add($"{GameFiles.Light}: darkAtDaylight ({DarkAtDaylight}) must be below offAtDaylight ({OffAtDaylight}).");
         }
 
         return problems;
@@ -91,7 +89,7 @@ public sealed record PlayerLightData(
     {
         if (!double.IsFinite(value) || value < min || value > max)
         {
-            problems.Add($"{RelativePath}: {name} must be a number from {min} to {max}.");
+            problems.Add($"{GameFiles.Light}: {name} must be a number from {min} to {max}.");
         }
     }
 }

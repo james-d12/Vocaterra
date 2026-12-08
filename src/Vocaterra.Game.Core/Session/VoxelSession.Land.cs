@@ -224,7 +224,7 @@ public sealed partial class VoxelSession
 
     /// <summary>
     /// The offer the NPC who sells the plot opens the talk with (Y11): the stake while the player has none and no plot, marked or owned; the plot once one is marked. Only from the play session the
-    /// land's checklist is shown from (day 2: before it the mayor is the villager he was). <see langword="null"/> for any other NPC, and when there is nothing to offer.
+    /// land's checklist is shown from (day 2: before it the mayor is still only the villager he was). <see langword="null"/> for any other NPC, and when there is nothing to offer.
     /// </summary>
     /// <param name="npc">The NPC the panel opens on.</param>
     protected override string? LandOfferAt(string npc)

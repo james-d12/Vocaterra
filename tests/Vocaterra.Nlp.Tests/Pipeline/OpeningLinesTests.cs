@@ -27,33 +27,33 @@ public class OpeningLinesTests
     // Naming a thing without an article (a mass noun takes none), with it, and in the negative; the wrong article is graded as before.
     public static TheoryData<string, string, string, bool, string[], string[]> Naming => new()
     {
-        { "guide-open", "es madera", "name_object", true, ["object=madera"], [] },
-        { "guide-review", "es madera", "name_object", true, ["object=madera"], [] },
-        { "guide-open", "es agua", "name_object", true, ["object=agua"], [] },
-        { "villager-open", "es agua", "name_object", true, ["object=agua"], [] },
-        { "guide-open", "esto es madera", "name_object", true, ["object=madera"], [] },
-        { "guide-review", "esto es madera", "name_object", true, ["object=madera"], [] },
-        { "guide-open", "eso es agua", "name_object", true, ["object=agua"], [] },
-        { "guide-open", "no es agua", "name_object", true, ["object=agua"], [] },
-        { "guide-open", "no es madera", "name_object", true, ["object=madera"], [] },
-        { "guide-review", "no es una fruta", "name_object", true, ["object=fruta"], [] },
-        { "guide-open", "es la madera", "name_object", true, ["object=madera"], [] },
-        { "guide-open", "es una fruta", "name_object", true, ["object=fruta"], [] },
-        { "guide-open", "es un agua", "name_object", true, ["object=agua"], [] },
-        { "guide-open", "es el fruta", "name_object", true, ["object=fruta"], ["gender.agree=la"] },
-        { "guide-open", "es una árbol", "name_object", true, ["object=árbol"], ["gender.agree=un"] },
+        { "guide.open", "es madera", "name_object", true, ["object=madera"], [] },
+        { "guide.review", "es madera", "name_object", true, ["object=madera"], [] },
+        { "guide.open", "es agua", "name_object", true, ["object=agua"], [] },
+        { "mayor.open", "es agua", "name_object", true, ["object=agua"], [] },
+        { "guide.open", "esto es madera", "name_object", true, ["object=madera"], [] },
+        { "guide.review", "esto es madera", "name_object", true, ["object=madera"], [] },
+        { "guide.open", "eso es agua", "name_object", true, ["object=agua"], [] },
+        { "guide.open", "no es agua", "name_object", true, ["object=agua"], [] },
+        { "guide.open", "no es madera", "name_object", true, ["object=madera"], [] },
+        { "guide.review", "no es una fruta", "name_object", true, ["object=fruta"], [] },
+        { "guide.open", "es la madera", "name_object", true, ["object=madera"], [] },
+        { "guide.open", "es una fruta", "name_object", true, ["object=fruta"], [] },
+        { "guide.open", "es un agua", "name_object", true, ["object=agua"], [] },
+        { "guide.open", "es el fruta", "name_object", true, ["object=fruta"], ["gender.agree=la"] },
+        { "guide.open", "es una árbol", "name_object", true, ["object=árbol"], ["gender.agree=un"] },
     };
 
     // An article-less name is for a mass noun: a word that is also an adjective after «es» is a description, not a naming.
     public static TheoryData<string, string, string, bool, string[], string[]> NotNamings => new()
     {
-        { "villager-open", "ella es alta", "unknown", false, [], [] },
-        { "villager-open", "luz es alta", "unknown", false, [], [] },
-        { "villager-open", "es grande", "unknown", false, [], [] },
-        { "villager-open", "esto es caro", "unknown", false, [], [] },
-        { "guide-open", "es mi casa", "unknown", false, [], [] },
-        { "farmer-open", "es grande", "describe", true, [], [] },
-        { "farmer-open", "la manzana es roja", "describe", true, ["object=manzana"], [] },
+        { "mayor.open", "ella es alta", "unknown", false, [], [] },
+        { "mayor.open", "luz es alta", "unknown", false, [], [] },
+        { "mayor.open", "es grande", "unknown", false, [], [] },
+        { "mayor.open", "esto es caro", "unknown", false, [], [] },
+        { "guide.open", "es mi casa", "unknown", false, [], [] },
+        { "farmer.open", "es grande", "describe", true, [], [] },
+        { "farmer.open", "la manzana es roja", "describe", true, ["object=manzana"], [] },
     };
 
     [Theory]
@@ -69,11 +69,11 @@ public class OpeningLinesTests
     // The questions stay questions, whatever the new statements read as.
     public static TheoryData<string, string, string, bool, string[], string[]> Questions => new()
     {
-        { "guide-open", "qué es esto", "ask_what", true, [], [] },
-        { "guide-open", "qué es eso", "ask_what", true, [], [] },
-        { "guide-review", "cómo se llama esto", "ask_what", true, [], [] },
-        { "guide-open", "cómo se llama eso", "ask_what", true, [], [] },
-        { "guide-open", "y esto", "ask_what", true, [], [] },
+        { "guide.open", "qué es esto", "ask_what", true, [], [] },
+        { "guide.open", "qué es eso", "ask_what", true, [], [] },
+        { "guide.review", "cómo se llama esto", "ask_what", true, [], [] },
+        { "guide.open", "cómo se llama eso", "ask_what", true, [], [] },
+        { "guide.open", "y esto", "ask_what", true, [], [] },
     };
 
     [Theory]
@@ -84,10 +84,10 @@ public class OpeningLinesTests
     // At a prompt that allows deny and not name_object, the negative stays a plain no.
     public static TheoryData<string, string, string, bool, string[], string[]> YesNo => new()
     {
-        { "lesson-yesno", "no es agua", "deny", true, [], [] },
-        { "lesson-yesno", "no es madera", "deny", true, [], [] },
-        { "lesson-yesno", "no", "deny", true, [], [] },
-        { "lesson-yesno", "sí", "confirm", true, [], [] },
+        { "first-class.yesno", "no es agua", "deny", true, [], [] },
+        { "first-class.yesno", "no es madera", "deny", true, [], [] },
+        { "first-class.yesno", "no", "deny", true, [], [] },
+        { "first-class.yesno", "sí", "confirm", true, [], [] },
     };
 
     [Theory]
@@ -98,20 +98,20 @@ public class OpeningLinesTests
     // «Mucho gusto» and «encantado», said by anyone, are a greeting; liking something stays state_like.
     public static TheoryData<string, string, string, bool, string[], string[]> Pleasantries => new()
     {
-        { "farmer-open", "mucho gusto", "greet", true, [], [] },
-        { "smith-open", "mucho gusto", "greet", true, [], [] },
-        { "guide-open", "mucho gusto", "greet", true, [], [] },
-        { "villager-open", "mucho gusto", "greet", true, [], [] },
-        { "villager-open", "encantado", "greet", true, [], [] },
-        { "villager-open", "encantada", "greet", true, [], [] },
-        { "smith-open", "encantado", "greet", true, [], [] },
-        { "farmer-open", "encantada", "greet", true, [], [] },
-        { "guide-open", "mucho gusto luna", "greet", true, [], [] },
-        { "farmer-open", "mucho gusto luz", "greet", true, [], [] },
-        { "villager-open", "encantado luna", "greet", true, [], [] },
-        { "farmer-open", "me gusta el pan", "state_like", true, ["item=pan"], [] },
-        { "farmer-open", "me gustan las manzanas", "state_like", true, ["item=manzana"], [] },
-        { "farmer-open", "me gustó el pan", "state_like", true, ["item=pan"], [] },
+        { "farmer.open", "mucho gusto", "greet", true, [], [] },
+        { "smith.open", "mucho gusto", "greet", true, [], [] },
+        { "guide.open", "mucho gusto", "greet", true, [], [] },
+        { "mayor.open", "mucho gusto", "greet", true, [], [] },
+        { "mayor.open", "encantado", "greet", true, [], [] },
+        { "mayor.open", "encantada", "greet", true, [], [] },
+        { "smith.open", "encantado", "greet", true, [], [] },
+        { "farmer.open", "encantada", "greet", true, [], [] },
+        { "guide.open", "mucho gusto luna", "greet", true, [], [] },
+        { "farmer.open", "mucho gusto luz", "greet", true, [], [] },
+        { "mayor.open", "encantado luna", "greet", true, [], [] },
+        { "farmer.open", "me gusta el pan", "state_like", true, ["item=pan"], [] },
+        { "farmer.open", "me gustan las manzanas", "state_like", true, ["item=manzana"], [] },
+        { "farmer.open", "me gustó el pan", "state_like", true, ["item=pan"], [] },
     };
 
     [Theory]
@@ -122,21 +122,21 @@ public class OpeningLinesTests
     // «Soy» with a name reads like «me llamo»; «soy» with an article, a place, an adjective or a state keeps the reading it had.
     public static TheoryData<string, string, string, bool, string[], string[]> SoyWithAName => new()
     {
-        { "farmer-open", "soy james", "ask_name", true, ["name=james"], [] },
-        { "farmer-open", "yo soy ana", "ask_name", true, ["name=ana"], [] },
-        { "smith-open", "soy siobhan", "ask_name", true, ["name=siobhan"], [] },
-        { "smith-open", "soy sam", "ask_name", true, ["name=sam"], [] },
-        { "farmer-open", "soy maría", "ask_name", true, ["name=maría"], [] },
-        { "farmer-open", "me llamo james", "ask_name", true, ["name=james"], [] },
-        { "farmer-open", "me llamo siobhan", "ask_name", true, ["name=siobhan"], [] },
-        { "farmer-open", "me llamo", "ask_name", true, [], [] },
-        { "farmer-open", "soy", "unknown", false, [], [] },
-        { "villager-open", "soy el herrero", "name_object", true, ["object=herrero"], [] },
-        { "guide-open", "soy el granjero", "name_object", true, ["object=granjero"], [] },
-        { "lesson-who", "soy el herrero", "name_object", true, ["object=herrero"], [] },
-        { "farmer-open", "soy alto", "describe", true, [], [] },
-        { "farmer-open", "soy cansado", "describe", true, [], ["ser_estar=estoy"] },
-        { "farmer-open", "estoy bien", "state_wellbeing", true, [], [] },
+        { "farmer.open", "soy james", "ask_name", true, ["name=james"], [] },
+        { "farmer.open", "yo soy ana", "ask_name", true, ["name=ana"], [] },
+        { "smith.open", "soy siobhan", "ask_name", true, ["name=siobhan"], [] },
+        { "smith.open", "soy sam", "ask_name", true, ["name=sam"], [] },
+        { "farmer.open", "soy maría", "ask_name", true, ["name=maría"], [] },
+        { "farmer.open", "me llamo james", "ask_name", true, ["name=james"], [] },
+        { "farmer.open", "me llamo siobhan", "ask_name", true, ["name=siobhan"], [] },
+        { "farmer.open", "me llamo", "ask_name", true, [], [] },
+        { "farmer.open", "soy", "unknown", false, [], [] },
+        { "mayor.open", "soy el herrero", "name_object", true, ["object=herrero"], [] },
+        { "guide.open", "soy el granjero", "name_object", true, ["object=granjero"], [] },
+        { "gente-del-pueblo.who", "soy el herrero", "name_object", true, ["object=herrero"], [] },
+        { "farmer.open", "soy alto", "describe", true, [], [] },
+        { "farmer.open", "soy cansado", "describe", true, [], ["ser_estar=estoy"] },
+        { "farmer.open", "estoy bien", "state_wellbeing", true, [], [] },
     };
 
     [Theory]
@@ -147,14 +147,14 @@ public class OpeningLinesTests
     // «¿Y tú?» alone is the question back, where the prompt allows it; «y tú» after an answer still is.
     public static TheoryData<string, string, string, bool, string[], string[]> AndYou => new()
     {
-        { "farmer-open", "y tú", "ask_wellbeing", true, [], [] },
-        { "farmer-open", "¿y tú?", "ask_wellbeing", true, [], [] },
-        { "smith-open", "y usted", "ask_wellbeing", true, [], [] },
-        { "villager-open", "y tú", "ask_wellbeing", true, [], [] },
-        { "guide-open", "y tú", "ask_wellbeing", true, [], [] },
-        { "farmer-open", "bien gracias y tú", "ask_wellbeing", true, [], [] },
-        { "farmer-open", "muy bien y tú", "ask_wellbeing", true, [], [] },
-        { "farmer-open", "qué tal", "ask_wellbeing", true, [], [] },
+        { "farmer.open", "y tú", "ask_wellbeing", true, [], [] },
+        { "farmer.open", "¿y tú?", "ask_wellbeing", true, [], [] },
+        { "smith.open", "y usted", "ask_wellbeing", true, [], [] },
+        { "mayor.open", "y tú", "ask_wellbeing", true, [], [] },
+        { "guide.open", "y tú", "ask_wellbeing", true, [], [] },
+        { "farmer.open", "bien gracias y tú", "ask_wellbeing", true, [], [] },
+        { "farmer.open", "muy bien y tú", "ask_wellbeing", true, [], [] },
+        { "farmer.open", "qué tal", "ask_wellbeing", true, [], [] },
     };
 
     [Theory]
@@ -165,14 +165,14 @@ public class OpeningLinesTests
     // The natural lines of the NPC prompts keep the reading they had.
     public static TheoryData<string, string, string, bool, string[], string[]> Unchanged => new()
     {
-        { "villager-open", "hola", "greet", true, [], [] },
-        { "villager-open", "buenos días", "greet", true, [], [] },
-        { "villager-open", "hola luna", "greet", true, [], [] },
-        { "farmer-open", "me llamo domingo", "ask_name", true, ["name=domingo"], [] },
-        { "smith-open", "cómo te llamas", "ask_name", true, [], [] },
-        { "guide-open", "quiero agua por favor", "state_want", true, ["item=agua"], [] },
-        { "guide-open", "no tengo pan", "state_have", true, ["item=pan"], [] },
-        { "guide-open", "tengo madera", "state_have", true, ["item=madera"], [] },
+        { "mayor.open", "hola", "greet", true, [], [] },
+        { "mayor.open", "buenos días", "greet", true, [], [] },
+        { "mayor.open", "hola luna", "greet", true, [], [] },
+        { "farmer.open", "me llamo domingo", "ask_name", true, ["name=domingo"], [] },
+        { "smith.open", "cómo te llamas", "ask_name", true, [], [] },
+        { "guide.open", "quiero agua por favor", "state_want", true, ["item=agua"], [] },
+        { "guide.open", "no tengo pan", "state_have", true, ["item=pan"], [] },
+        { "guide.open", "tengo madera", "state_have", true, ["item=madera"], [] },
     };
 
     [Theory]
@@ -187,7 +187,7 @@ public class OpeningLinesTests
 /// </summary>
 public class HostPhraseTests
 {
-    private const string Constrained = "lesson-yesno";
+    private const string Constrained = "first-class.yesno";
 
     private static (ScriptedWordRecognizer Recognizer, UtterancePipeline Pipeline) Scripted(RecognitionMode mode)
     {
@@ -257,7 +257,7 @@ public class HostPhraseTests
     public void AnOpenRecognitionIgnoresThem()
     {
         var (recognizer, pipeline) = Scripted(RecognitionMode.Open);
-        var prompt = Prompt("villager-open");
+        var prompt = Prompt("mayor.open");
 
         pipeline.Analyze(TestSupport.Clip(), prompt, ["me llamo sam"]);
 

@@ -19,17 +19,17 @@ public class OffPromptLineTests
 
     // The orchestrator's table of 2026-11-02 and its kind: before M72 each constrained row was vocab.wrong (expected '') at 0.4, and none said what it meant.
     [Theory]
-    [InlineData("usted hace hachas muy buenas", "smith-open", "describe")] // M78: a compliment is describe
-    [InlineData("la tienda está en el pueblo", "baker-open", "describe")] // M78: a location statement is describe
-    [InlineData("tengo un hacha", "farmer-open", "state_have")]
-    [InlineData("tengo dos manzanas", "fisher-open", "state_have")]
-    [InlineData("me gusta el río", "smith-open", "state_like")]
-    [InlineData("me gusta el río", "villager-open", "state_like")]
-    [InlineData("el río es grande", "baker-open", "describe")]
-    [InlineData("la panadería está cerca", "smith-open", null)]
-    [InlineData("me gusta el pan", "fisher-open", "state_like")]
-    [InlineData("dónde está la panadería", "farmer-receive", "ask_directions")] // Z06d: every free-talk prompt takes it now; the order prompt does not
-    [InlineData("Dos panes son caros", "farmer-open", null)]
+    [InlineData("usted hace hachas muy buenas", "smith.open", "describe")] // M78: a compliment is describe
+    [InlineData("la tienda está en el pueblo", "baker.open", "describe")] // M78: a location statement is describe
+    [InlineData("tengo un hacha", "farmer.open", "state_have")]
+    [InlineData("tengo dos manzanas", "fisher.open", "state_have")]
+    [InlineData("me gusta el río", "smith.open", "state_like")]
+    [InlineData("me gusta el río", "mayor.open", "state_like")]
+    [InlineData("el río es grande", "baker.open", "describe")]
+    [InlineData("la panadería está cerca", "smith.open", null)]
+    [InlineData("me gusta el pan", "fisher.open", "state_like")]
+    [InlineData("dónde está la panadería", "farmer.receive", "ask_directions")] // Z06d: every free-talk prompt takes it now; the order prompt does not
+    [InlineData("Dos panes son caros", "farmer.open", null)]
     public void ACorrectLineThePromptDoesNotTakeHasNoErrorAndCarriesItsIntent(string transcript, string promptId, string? offPrompt)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -43,14 +43,14 @@ public class OffPromptLineTests
 
     // The clean neighbours: the same kinds of line at a prompt that takes them are understood, with no off-prompt intent.
     [Theory]
-    [InlineData("tengo un hacha", "smith-open", "state_have")]
-    [InlineData("tengo un hacha", "baker-open", "state_have")]
-    [InlineData("me gustan las manzanas", "farmer-open", "state_like")]
-    [InlineData("dónde está la panadería", "fisher-open", "ask_directions")]
-    [InlineData("el pan es bonito", "farmer-open", "describe")]
-    [InlineData("quiero dos panes por favor", "baker-open", "request_item")]
-    [InlineData("la tienda está en el pueblo", "farmer-open", "describe")] // M78: it was unknown at every prompt, and the NPC said «No te entendí»
-    [InlineData("tú pescas mucho", "fisher-open", "state_action")] // M78: a statement about the listener's activity
+    [InlineData("tengo un hacha", "smith.open", "state_have")]
+    [InlineData("tengo un hacha", "baker.open", "state_have")]
+    [InlineData("me gustan las manzanas", "farmer.open", "state_like")]
+    [InlineData("dónde está la panadería", "fisher.open", "ask_directions")]
+    [InlineData("el pan es bonito", "farmer.open", "describe")]
+    [InlineData("quiero dos panes por favor", "baker.open", "request_item")]
+    [InlineData("la tienda está en el pueblo", "farmer.open", "describe")] // M78: it was unknown at every prompt, and the NPC said «No te entendí»
+    [InlineData("tú pescas mucho", "fisher.open", "state_action")] // M78: a statement about the listener's activity
     public void TheSameKindOfLineAtAPromptThatTakesItIsUnderstood(string transcript, string promptId, string intent)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -61,7 +61,7 @@ public class OffPromptLineTests
         Assert.Null(verdict.OffPromptIntent);
     }
 
-    // M108 (PR #89's CI, fuzz seed chQrXCoqiBH1): «y tú» is one pronoun from the alias «y esto» of lesson-what, which made it a near miss with vocab.wrong over «tú»
+    // M108 (PR #89's CI, fuzz seed chQrXCoqiBH1): «y tú» is one pronoun from the alias «y esto» of first-class.what, which made it a near miss with vocab.wrong over «tú»
     // although the catalog reads it as ask_wellbeing. A line understood as another intent is correct and off the prompt, at every prompt that has an expected word.
     [Theory]
     [InlineData("y tú")]
@@ -83,7 +83,7 @@ public class OffPromptLineTests
     [Fact]
     public void YTuAtLessonWhatIsOffPromptWithNoError()
     {
-        var verdict = Evaluate("y tú", "lesson-what").Verdict;
+        var verdict = Evaluate("y tú", "first-class.what").Verdict;
 
         Assert.Empty(verdict.Errors);
         Assert.Equal(1.0, verdict.Correctness);
@@ -94,7 +94,7 @@ public class OffPromptLineTests
     public void ANearMissOfAnAnswerKeepsItsTag()
     {
         // cuál es esto for qué es esto (M67): a keyword rule understood it, and it misses the answer by one question word for another (M75), which the tag names.
-        var verdict = Evaluate("cuál es esto", "lesson-what").Verdict;
+        var verdict = Evaluate("cuál es esto", "first-class.what").Verdict;
 
         Assert.Equal(new ErrorTag(ErrorTags.VocabWrong, new TextSpan(0, 4), "qué", "cuál"), Assert.Single(verdict.Errors));
         Assert.Null(verdict.OffPromptIntent);
@@ -115,10 +115,10 @@ public class OffPromptLineTests
     // A lesson step's miss, a line that answers another question, is still not communicated: the step's prompt does not take its intent (the game retries it,
     // V14). Before M72 each had vocab.wrong.
     [Theory]
-    [InlineData("quiero madera", "lesson-have", "request_item")]
-    [InlineData("tengo una fruta", "lesson-like-bread", "state_have")]
-    [InlineData("voy al río", "lesson-coins", "state_action")]
-    [InlineData("me gusta el pan", "lesson-hello", "state_like")]
+    [InlineData("quiero madera", "tengo-y-necesito.have", "request_item")]
+    [InlineData("tengo una fruta", "farmer.lesson_like_bread", "state_have")]
+    [InlineData("voy al río", "numeros-y-pan.coins", "state_action")]
+    [InlineData("me gusta el pan", "first-words.hello", "state_like")]
     public void ALessonStepsMissIsStillNotCommunicated(string transcript, string promptId, string offPrompt)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -129,7 +129,7 @@ public class OffPromptLineTests
         Assert.Equal(new IntentId(offPrompt), verdict.OffPromptIntent);
     }
 
-    // (c) hace frío at smith-open resolved ask_activity by a keyword rule on hacer alone, so Domingo answered a remark about the weather with his job. The rule
+    // (c) hace frío at smith.open resolved ask_activity by a keyword rule on hacer alone, so Domingo answered a remark about the weather with his job. The rule
     // now needs qué with hacer: the weather is no question about work at any prompt, taken or off the prompt.
     [Theory]
     [InlineData("hace frío")]
@@ -151,12 +151,12 @@ public class OffPromptLineTests
 
     // The clean neighbours of (c): a question about work is still one, by the grammar or by the rule (qué tú hace, a person error the rule alone reads).
     [Theory]
-    [InlineData("¿Qué haces?", "smith-open")]
-    [InlineData("qué haces", "farmer-open")]
-    [InlineData("qué hace usted", "smith-open")]
-    [InlineData("¿En qué trabajas?", "smith-open")]
-    [InlineData("qué tú hace", "smith-open")]
-    [InlineData("y tú qué haces", "smith-open")]
+    [InlineData("¿Qué haces?", "smith.open")]
+    [InlineData("qué haces", "farmer.open")]
+    [InlineData("qué hace usted", "smith.open")]
+    [InlineData("¿En qué trabajas?", "smith.open")]
+    [InlineData("qué tú hace", "smith.open")]
+    [InlineData("y tú qué haces", "smith.open")]
     public void AQuestionAboutWorkIsStillAskActivity(string line, string promptId)
     {
         Assert.Equal(new IntentId("ask_activity"), Evaluate(line, promptId).Verdict.Intent);
@@ -165,7 +165,7 @@ public class OffPromptLineTests
     [Fact]
     public void AQuestionAboutWorkAtAPromptThatDoesNotTakeItIsOffThePrompt()
     {
-        var verdict = Evaluate("¿qué haces?", "baker-receive").Verdict;
+        var verdict = Evaluate("¿qué haces?", "baker.receive").Verdict;
 
         Assert.Equal(IntentId.Unknown, verdict.Intent);
         Assert.Equal(new IntentId("ask_activity"), verdict.OffPromptIntent);
@@ -174,7 +174,7 @@ public class OffPromptLineTests
     [Fact]
     public void TheTwoPhaseEvaluationAndTheTextGraderGiveTheSameOffPromptVerdict()
     {
-        var prompt = TestSupport.Bundle.Prompts["smith-open"];
+        var prompt = TestSupport.Bundle.Prompts["smith.open"];
         var pipeline = TestSupport.Pipeline("me gusta el río", prompt.Mode);
         var context = TestSupport.Context(agentId: "smith");
 

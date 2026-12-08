@@ -130,7 +130,7 @@ public class ManifestTests
     {
         using var bundle = new TempBundle();
         var before = ContentManifest.Compute(bundle.Directory);
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
 
         var changed = bundle.Rehash();
 

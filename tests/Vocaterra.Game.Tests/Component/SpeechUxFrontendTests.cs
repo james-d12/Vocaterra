@@ -49,7 +49,7 @@ public sealed class SpeechUxFrontendTests
     }
 
     // A spoken turn at the stall as the worker would give it (Vosk's words: the transcript, and what the NPC understood).
-    private static GuideTurn Spoken(string line, string intent = "request_item", bool communicated = true, bool uncertain = false, string prompt = "stall-need", double? confidence = 0.95, IReadOnlyList<string>? choices = null, RepairKind? repair = null) => new(
+    private static GuideTurn Spoken(string line, string intent = "request_item", bool communicated = true, bool uncertain = false, string prompt = "shopkeeper.need", double? confidence = 0.95, IReadOnlyList<string>? choices = null, RepairKind? repair = null) => new(
         line,
         intent,
         communicated,
@@ -84,7 +84,7 @@ public sealed class SpeechUxFrontendTests
     {
         focus = new InputFocus();
         var dialogue = new DialogueModel(focus, "¡Hola! Soy la guía.", RouteScene.Shipped, Sheet.Value);
-        dialogue.Open(new NpcOpening("shopkeeper", "stall-need", ["¿Qué necesitas?"], true, [], false), "Tendero");
+        dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         return dialogue;
     }
 
@@ -188,7 +188,7 @@ public sealed class SpeechUxFrontendTests
         Assert.Equal("pedir-agua", dialogue.Heard.ExpectedId);
 
         // It stays through the next turn until a spoken one replaces it; a typed turn clears it (nothing was heard).
-        _ = dialogue.Complete(Applied(Spoken("no gracias", intent: "deny", prompt: "stall-offer")));
+        _ = dialogue.Complete(Applied(Spoken("no gracias", intent: "deny", prompt: "shopkeeper.offer")));
         Assert.Equal("Heard: «no gracias» · Expected: «No, gracias.»", dialogue.Heard!.Text(RouteScene.Shipped.Locale));
         dialogue.BeginLine("Ayuda");
         _ = dialogue.Complete(Applied(Spoken("ayuda") with { Input = InputKind.Button }));
@@ -200,7 +200,7 @@ public sealed class SpeechUxFrontendTests
     {
         var dialogue = OpenPanel(out _);
 
-        _ = dialogue.Complete(Applied(Spoken("no gracia", intent: "unknown", communicated: false, uncertain: true, prompt: "stall-offer", repair: RepairKind.AskAgain)));
+        _ = dialogue.Complete(Applied(Spoken("no gracia", intent: "unknown", communicated: false, uncertain: true, prompt: "shopkeeper.offer", repair: RepairKind.AskAgain)));
         Assert.Equal("Heard: «no gracia» · Expected: «No, gracias.»", dialogue.Heard!.Text(RouteScene.Shipped.Locale));
 
         _ = dialogue.Complete(Applied(Spoken(string.Empty, intent: "unknown", communicated: false, uncertain: true, confidence: 0.0, repair: RepairKind.AskAgain))); // only [unk]: speech that was no words
@@ -215,15 +215,15 @@ public sealed class SpeechUxFrontendTests
     {
         var focus = new InputFocus();
         var dialogue = new DialogueModel(focus, "Hola.", RouteScene.Shipped, Sheet.Value);
-        dialogue.Open(new NpcOpening("villager", "villager-open", ["Hola."], true, [], false), "Aldeano");
+        dialogue.Open(new NpcOpening("mayor", "mayor.open", ["Hola."], true, [], false), "Aldeano");
 
-        _ = dialogue.Complete(Applied(Spoken("dónde está el río", intent: "ask_directions", prompt: "villager-open")));
+        _ = dialogue.Complete(Applied(Spoken("dónde está el río", intent: "ask_directions", prompt: "mayor.open")));
         Assert.Equal("Heard: «dónde está el río» · Expected: «¿Dónde está el río?»", dialogue.Heard!.Text(RouteScene.Shipped.Locale));
 
-        _ = dialogue.Complete(Applied(Spoken("buenos días", intent: "greet", prompt: "villager-open")));
+        _ = dialogue.Complete(Applied(Spoken("buenos días", intent: "greet", prompt: "mayor.open")));
         Assert.Equal("Heard: «buenos días» · Expected: «Hola.»", dialogue.Heard!.Text(RouteScene.Shipped.Locale));
 
-        _ = dialogue.Complete(Applied(Spoken("gola", intent: "unknown", communicated: false, uncertain: true, prompt: "villager-open", repair: RepairKind.AskAgain)));
+        _ = dialogue.Complete(Applied(Spoken("gola", intent: "unknown", communicated: false, uncertain: true, prompt: "mayor.open", repair: RepairKind.AskAgain)));
         Assert.Equal("Heard: «gola» · Expected: «Hola.»", dialogue.Heard!.Text(RouteScene.Shipped.Locale));
     }
 

@@ -44,12 +44,12 @@ Facts every session needs:
   suite and a failing core test is wanted feedback. After `hash` (or `scripts/rehash-bundle.sh`, which runs `hash` and `validate`; a `manifest.json` conflict is resolved by taking either
   side and running it, B29c), run the whole suite; re-record the end-to-end goldens if the edit moved them
   (`VOCATERRA_RECORD_GOLDEN=1 dotnet test tests/Vocaterra.Nlp.Golden.Tests`). The save fixture `tests/Vocaterra.Game.Core.Tests/Fixtures/save-v10.json` pins no bundle hash (a placeholder; the tests read it with the current hash through `SaveFixture.Read`); its `stateDigest` depends only on `world.json`, `biomes.json` and `underground.json`. A content edit touches the content and `manifest.json` only. No core test pins the hash (`docs/nlp/changing-the-core.md`). Core demo:
-  `dotnet run --project tools/Vocaterra.Nlp.Cli -- eval --transcript "yo quiere dos espada" --prompt villager-open --content content/game-v1`.
+  `dotnet run --project tools/Vocaterra.Nlp.Cli -- eval --transcript "yo quiere dos espada" --prompt mayor.open --content content/game-v1`.
 - **Never push to `main` or merge into it** (owner, 2026-10-23). Work lands on a feature branch and is pushed there; the owner merges
   feature branches into `main` by pull request.
 - **Merge gate:** `GATE_TARGET=<feature branch> scripts/merge-gate.sh [--scope auto|full|nlp|game|world|docs] [--full|--pr] "<label>:<branch>" [...]`, run from that feature branch's checkout (it refuses `main`); logs land in `.claude/gate-logs/`. It holds one `limited.sh` slot for the whole run, skips `dotnet restore` and `license-scan.sh` when project/package files did not change, runs `ContentBuilder gate-check` in one Release process (validate, strict A2 lint, CEFR checks and offline grammar replay in one lexicon load), auto-scopes intermediate feature merges (`--scope auto`), and runs full + timing + fuzz + licence scans once before a PR with `--pr`. Multiple ready branches can be batched in one gate call. A failed test is re-run alone and labelled FLAKY or FAILED. Subagents do NOT run `scripts/test.sh full` before handoff — they iterate on `scripts/test.sh fast` + touched test projects/classes (plus `scripts/test.sh fuzz-core` for core/content changes), and the gate runs once on the merged tree.
 - **Worktree pool:** use `scripts/worktree-pool.sh acquire <branch> <base>` and `release <slot>` to reuse persistent worktrees with warm Release `bin/`/`obj/` caches (3–6 s incremental builds instead of 45–60 s cold builds).
-- **CI is `.github/workflows/ci.yml`:** parallel matrix jobs (`build-and-content`, `test-nlp-and-fuzz`, `test-game-core-world`, `test-game-core-app`, `test-game-and-tools`, and `languagetool`) on pushes to `main`, pull requests and manual runs, with `CI=true` multiplying CPU budgets by 4. The token has the workflow scope (2026-10-31), so workflow edits land on a feature branch like any other change.
+- **CI is `.github/workflows/ci.yml`:** parallel matrix jobs (`build-and-content`, `test-nlp-and-fuzz`, `test-game-core-world`, `test-game-core-app`, `test-game-and-tools`, and `grammar-check`, the live LanguageTool check) on pushes to `main`, pull requests and manual runs, with `CI=true` multiplying CPU budgets by 4. The long fuzz soak is its own workflow, `.github/workflows/fuzz-soak.yml` (nightly at 02:17 UTC and on demand: `scripts/fuzz-soak.sh`, the suite repeated with fresh CsCheck seeds for a time budget; its summary names each failure's seed). The token has the workflow scope (2026-10-31), so workflow edits land on a feature branch like any other change.
 - **Engine (D-game-1):** MonoGame for the prototype; engine code lives only in `src/Vocaterra.Game`, never in `Vocaterra.Host` or
   `Vocaterra.Game.Core` (which references no package; its `ArchitectureRulesTests` gate it). Core holds the game's logic, Game the drawing,
   the devices, the layers and the host (`docs/process/code-guidelines.md`, `docs/game/architecture.md`). Assets are CC0 only (D-game-5).
@@ -60,7 +60,7 @@ Facts every session needs:
 - **The prototype (D-game-8):** the owner's brief `docs/game/design/prototype-brief.md` (source: the `.docx` in `docs/game/design/sources/`) and its plan
   `docs/game/scenario-plan.md`, milestones S0 to S12 (branch `S<nn>-<name>`, prefix `S<nn>:`): a 3D first-person voxel slice on MonoGame,
   merged into `main` until 2026-10-22 (`feature/prototype` is retired); new work goes to a feature branch, never `main`. Content gate from S5, at the
-  A2 ceiling since V08 (D-game-22 (b)): `scripts/content.sh lint content/game-v1 --strict --level a2 --fail-on-level --host-pools 'guide.*'`
+  A2 ceiling since V08 (D-game-22 (b)): `scripts/content.sh lint content/game-v1 --strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh content/game-v1)"`
   clean, each lesson held to its own `level` (`a1` | `a2`) by the host's `--validate-content`, `content/PHRASES.md` the source of truth
   (D-game-10, D-game-12).
 - **Day, night and weather (D-game-31):** `docs/game/weather-plan.md`, milestones E00 to E08 (prefix `E<nn>:`), built on `feature/weather`
@@ -72,6 +72,9 @@ Facts every session needs:
   worktree `.claude/worktrees/lessons` (2026-11-30): the lessons rebuilt round a small spine of phrases, verbs and nouns reused throughout
   (after Paul Noble's courses), the player's name picked on the New game page and said in the first lesson. Every rewritten lesson is held to
   the plan's budgets (section 3.2) by the Z05 check.
+- **Content names (CL09, D-game-41):** every dialogue pool, line, gloss and recording is `<owner>.<name>`, the owner an NPC id (the NPC
+  once called `villager` is `mayor`), a lesson id (its `speakers` table gives the NPC) or the shared module `small_talk`; prompts follow
+  (`mayor.open`).
 - **Content as data (D-game-21):** `docs/game/content-plan.md`, milestones C01 to C10 (prefix `C<nn>:`), all committed straight to
   `feature/content` (no milestone branches) and gated there: JSON Schemas, one `GameData` load, the L1 locale bundle `content/locale/` (outside game-v1's hash), objectives and NPCs as data.
   Closed on 2026-10-29: C01 to C08 are done (PR #16), C09 is assessed, and C10, the authoring CLI, is specified in the plan's section 3.8.

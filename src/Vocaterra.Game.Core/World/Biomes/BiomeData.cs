@@ -14,8 +14,6 @@ namespace Vocaterra.Game.Core.World.Biomes;
 /// <param name="Rows">The rows, in file order.</param>
 public sealed record BiomeData(int DitherTemperature, int DitherHumidity, IReadOnlyList<BiomeRow> Rows)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/biomes.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -32,7 +30,7 @@ public sealed record BiomeData(int DitherTemperature, int DitherHumidity, IReadO
     /// <summary>Reads the biomes from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static BiomeData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static BiomeData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Biomes));
 
     /// <summary>Builds the biomes from the file's text. The shape is checked here; the values are <see cref="BiomeValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/biomes.json</c>.</param>
@@ -46,7 +44,7 @@ public sealed record BiomeData(int DitherTemperature, int DitherHumidity, IReadO
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Biomes} must have schemaVersion {SchemaVersion}.");
             }
 
             var dither = root.GetProperty("dither");
@@ -55,7 +53,7 @@ public sealed record BiomeData(int DitherTemperature, int DitherHumidity, IReadO
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Biomes} is malformed: {ex.Message}", ex);
         }
     }
 

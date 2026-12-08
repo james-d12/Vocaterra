@@ -19,9 +19,9 @@ public sealed class NameAndBuildStepTests
 {
     private const string Names = """
         { "schemaVersion": 1, "lessons": [ { "id": "names", "npc": "smith", "level": "a1", "title": "Names for {player}", "english": "Tell the smith your name, {player}.", "autoStart": false, "steps": [
-          { "id": "say-name", "type": "answer", "phrase": "me-llamo-player", "prompt": "smith-open", "line": "smith_name.1", "translation": "I am called Domingo. And you, {player}?", "english": "Say: my name is {player}.", "help": "Say: Me llamo {player}.", "retry": "Not quite, {player}. Say: Me llamo, and your name.", "person": "1sg", "personRetry": "That is you: say me llamo, {player}." },
-          { "id": "say-hello-name", "type": "answer", "phrase": "hola-me-llamo-player", "prompt": "smith-open", "line": "smith_name.1", "translation": "I am called Domingo. And you?", "english": "Greet him and say your name.", "retry": "Greet him, then say your name." },
-          { "id": "build-name", "type": "repeat", "phrase": "me-llamo-player", "prompt": "smith-open", "english": "Build it: my name is {player}.", "help": "It is: Me llamo {player}." },
+          { "id": "say-name", "type": "answer", "phrase": "me-llamo-player", "prompt": "smith.open", "line": "smith.name.1", "translation": "I am called Domingo. And you, {player}?", "english": "Say: my name is {player}.", "help": "Say: Me llamo {player}.", "retry": "Not quite, {player}. Say: Me llamo, and your name.", "person": "1sg", "personRetry": "That is you: say me llamo, {player}." },
+          { "id": "say-hello-name", "type": "answer", "phrase": "hola-me-llamo-player", "prompt": "smith.open", "line": "smith.name.1", "translation": "I am called Domingo. And you?", "english": "Greet him and say your name.", "retry": "Greet him, then say your name." },
+          { "id": "build-name", "type": "repeat", "phrase": "me-llamo-player", "prompt": "smith.open", "english": "Build it: my name is {player}.", "help": "It is: Me llamo {player}." },
           { "id": "sum", "type": "recap", "english": "You said:" }
         ] } ] }
         """;
@@ -36,7 +36,7 @@ public sealed class NameAndBuildStepTests
             ["phrase.hola-me-llamo-player.card"] = "hola = hello · me llamo = I am called",
         };
         var locale = TestGame.Locale.With(strings).WithPlayer(player);
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!;
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!;
         // «Me llamo {player}.» and «Hola, me llamo {player}.» are rows of the shipped sheet since Z03; the fixture lessons say them at the smith's prompt.
         var sheet = PhraseSheet.Parse(root.ToJsonString(), locale);
         var data = TestGame.Data.WithLocale(locale).WithPhrases(sheet);
@@ -174,7 +174,7 @@ public sealed class NameAndBuildStepTests
 
     // ---- The build step.
 
-    private const string BuildHola = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide-open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\", \"retry\": \"Not quite. Say: Hola.\", \"build\": true }";
+    private const string BuildHola = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide.open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\", \"retry\": \"Not quite. Say: Hola.\", \"build\": true }";
 
     private static string Lesson(string steps) =>
         "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", \"autoStart\": false, \"steps\": [ " + steps + " ] } ] }";
@@ -238,7 +238,7 @@ public sealed class NameAndBuildStepTests
     [Fact]
     public void ABuildStepIsDoneByTheRightPhraseAndTheNextStepShowsAsItAlwaysDoes()
     {
-        var session = AtGuide(Lesson(BuildHola + "," + "{ \"id\": \"say2\", \"type\": \"repeat\", \"phrase\": \"gracias\", \"prompt\": \"guide-open\", \"english\": \"Say thanks.\" }"));
+        var session = AtGuide(Lesson(BuildHola + "," + "{ \"id\": \"say2\", \"type\": \"repeat\", \"phrase\": \"gracias\", \"prompt\": \"guide.open\", \"english\": \"Say thanks.\" }"));
         Assert.True(session.Lessons.Start("t"));
 
         _ = session.Say("hola");
@@ -250,19 +250,19 @@ public sealed class NameAndBuildStepTests
     [Fact]
     public void ABuildAnswerStepStillShowsTheNpcsLine()
     {
-        var session = AtGuide(Lesson("{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide-open\", \"line\": \"guide_offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\", \"build\": true }"));
+        var session = AtGuide(Lesson("{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide.open\", \"line\": \"guide.offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\", \"build\": true }"));
         Assert.True(session.Lessons.Start("t"));
 
         var view = session.Lessons.View!;
 
         Assert.Equal("Thank her.", view.English);
-        Assert.Equal(TestGame.Speech.Single(static l => l.LineId == "guide_offer_yes.1").Text, view.Spanish);
+        Assert.Equal(TestGame.Speech.Single(static l => l.LineId == "guide.offer_yes.1").Text, view.Spanish);
         Assert.Equal("Of course! Here you are.", view.Translation);
     }
 
     [Theory]
     [InlineData("{ \"id\": \"read\", \"type\": \"explain\", \"english\": \"Read.\", \"build\": true }", "goes with a repeat or answer step")]
-    [InlineData("{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide-open\", \"english\": \"Say.\", \"build\": \"yes\" }", "true or false")]
+    [InlineData("{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide.open\", \"english\": \"Say.\", \"build\": \"yes\" }", "true or false")]
     public void ABuildFlagThatDoesNotHoldIsALoadError(string step, string problem)
     {
         var ex = Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson(step)));

@@ -8,9 +8,9 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// Lesson 10, «Ayer» (Z12, D-game-38): the villager in the square, the first lesson in the past. He tells his yesterday in natural Spanish (heard only: «quería», «tenía»), and the learner says
+/// Lesson 10, «Ayer» (Z12, D-game-38): the mayor in the square, the first lesson in the past. He tells his yesterday in natural Spanish (heard only: «quería», «tenía»), and the learner says
 /// what they did, each report true after lessons 4 to 9: bought bread (compré), went to the bakery (fui), ate an apple (comí), had to go (tuve que, built on lesson 8's «tengo que»). Through the
-/// real core, step by step: the eleven steps, the villager's lines, the tense and person checks, the build steps, the credits with a typed name and the recap.
+/// real core, step by step: the eleven steps, the mayor's lines, the tense and person checks, the build steps, the credits with a typed name and the recap.
 /// </summary>
 public sealed class AyerLessonTests(ITestOutputHelper output)
 {
@@ -23,7 +23,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // ¿Cómo es? done in session 7, then the talk with the villager in session 8: the lesson is on offer and runs as a class.
+    // ¿Cómo es? done in session 7, then the talk with the mayor in session 8: the lesson is on offer and runs as a class.
     private static VoxelSession SessionEightAtVillager(string player = "Mateo")
     {
         var session = ComoEsLessonTests.AtStep("(after the last step)", player: player);
@@ -31,8 +31,8 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         session.EndTalk();
         session.Day = 8;
         session.Sitting = 8;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         Assert.Equal(LessonId, session.Lessons.Active?.Id);
         return session;
     }
@@ -54,7 +54,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("villager", 8, false, "como-es", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("mayor", 8, false, "como-es", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.Equal(["ayer-compre-pan", "compre-agua", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan", "adios"], lesson.TaughtPhrases.Where(static p => p != "bien-gracias"));
         Assert.Equal(["y1-how", "y2-more", "y4-why", "y4-day", "y5-bye"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id)); // the first three past phrases are new: shown with their Spanish; y2-more recombines compré and agua (Z14)
@@ -64,7 +64,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         Assert.Equal(
             [["necesito-pan", "tengo-madera", "quiero-agua-por-favor"], ["voy-a-comprar-pan", "tengo-que-comprar-pan"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
-        Assert.All(lesson.Steps.Where(static s => s.Line is not null), static s => Assert.Equal("villager", s.Line!.Speaker));
+        Assert.All(lesson.Steps.Where(static s => s.Line is not null), static s => Assert.Equal("mayor", s.Line!.Speaker));
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
     }
 
@@ -126,7 +126,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         var early = TestGame.NewSessionWithShippedLessons();
         early.Day = 8;
         early.Sitting = 8;
-        Assert.Null(early.Lessons.OfferFor("villager")); // session 8 reached without ¿Cómo es?: Ayer waits for it (after)
+        Assert.Null(early.Lessons.OfferFor("mayor")); // session 8 reached without ¿Cómo es?: Ayer waits for it (after)
         Assert.Equal(LessonStatus.NotStarted, early.Lessons.StatusOf(LessonId));
 
         var session = SessionEightAtVillager();
@@ -165,7 +165,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
             Assert.True(d.Turn!.Communicated, d.Id);
             Assert.Empty(d.Turn.Errors);
             Assert.True(d.Turn.LessonHandled, d.Id);
-            Assert.Equal("villager", d.Turn.Npc);
+            Assert.Equal("mayor", d.Turn.Npc);
         });
 
         foreach (var phrase in new[] { "ayer-compre-pan", "compre-agua", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan" })
@@ -341,7 +341,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
     {
         static string Lesson(string step) =>
             "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", \"steps\": [ " + step + " ] } ] }";
-        const string Say = "{ \"id\": \"a\", \"type\": \"repeat\", \"phrase\": \"voy-a-comprar-pan\", \"prompt\": \"lesson-plan-there\", \"english\": \"E\", ";
+        const string Say = "{ \"id\": \"a\", \"type\": \"repeat\", \"phrase\": \"voy-a-comprar-pan\", \"prompt\": \"el-pueblo.plan_there\", \"english\": \"E\", ";
 
         Assert.Equal("ir-a", Assert.Single(TestGame.Lessons(Lesson(Say + "\"tense\": \"ir-a\" }")).Lessons).Steps[0].Tense);
         Assert.Contains("tense", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson(Say + "\"tense\": \"future\" }"))).Message, StringComparison.Ordinal);

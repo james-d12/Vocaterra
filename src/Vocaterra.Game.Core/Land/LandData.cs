@@ -42,8 +42,6 @@ public sealed record LandData(
     int PlotPrice,
     int MaxSlope)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/land.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -51,7 +49,7 @@ public sealed record LandData(
     /// <summary>Reads the rules from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static LandData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static LandData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Land));
 
     /// <summary>Builds the rules from the file's text. The shape is checked here; the values are <see cref="LandValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/land.json</c>.</param>
@@ -65,7 +63,7 @@ public sealed record LandData(
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Land} must have schemaVersion {SchemaVersion}.");
             }
 
             var sites = root.GetProperty("protectedSites").EnumerateArray()
@@ -89,7 +87,7 @@ public sealed record LandData(
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Land} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -98,6 +96,6 @@ public sealed record LandData(
     private static Protection ProtectionOf(JsonElement element)
     {
         var name = Text(element, "protection");
-        return ProtectionNames.Parse(name) ?? throw new InvalidDataException($"{RelativePath}: the protection '{name}' is none of village, camp, road.");
+        return ProtectionNames.Parse(name) ?? throw new InvalidDataException($"{GameFiles.Land}: the protection '{name}' is none of village, camp, road.");
     }
 }

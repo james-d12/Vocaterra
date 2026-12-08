@@ -176,7 +176,7 @@ public sealed class ExpectedValueStepTests
 
     private const string Lesson = """
         { "schemaVersion": 1, "lessons": [ { "id": "t", "npc": "guide", "level": "a2", "title": "T", "english": "E", "steps": [
-          { "id": "a", "type": "repeat", "phrase": "tienes-quince-panes", "prompt": "lesson-loaves", "english": "E"__EXTRA__ } ] } ] }
+          { "id": "a", "type": "repeat", "phrase": "tienes-quince-panes", "prompt": "el-mercado.loaves", "english": "E"__EXTRA__ } ] } ] }
         """;
 
     [Theory]
@@ -224,7 +224,7 @@ public sealed class ExpectedValueStepTests
     public void AStepExpectingWhatItsPhraseLacksIsRejected(string field, string value, string problem)
     {
         var phrase = field == "word" ? "es-barato" : "tienes-quince-panes";
-        var prompt = field == "word" ? "lesson-dear" : "lesson-loaves";
+        var prompt = field == "word" ? "el-mercado.dear" : "el-mercado.loaves";
         var lesson = $$"""
             { "schemaVersion": 1, "lessons": [ { "id": "t", "npc": "guide", "level": "a2", "title": "T", "english": "E", "steps": [
               { "id": "a", "type": "repeat", "phrase": "{{phrase}}", "prompt": "{{prompt}}", "english": "E", "{{field}}": "{{value}}" } ] } ] }

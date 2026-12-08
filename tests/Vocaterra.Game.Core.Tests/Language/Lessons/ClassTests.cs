@@ -11,7 +11,7 @@ public sealed class ClassTests
 {
     private const string OfferText = "¿Una clase hoy? ¿Sí o no?";
 
-    // Day 2 at the villager: the introduction done, the villager met on day 1. The player holds a stake (Y11): the mayor offers the stake first from day 2 while the player has none,
+    // Day 2 at the mayor: the introduction done, the mayor met on day 1. The player holds a stake (Y11): the mayor offers the stake first from day 2 while the player has none,
     // and then the class (PlotPurchaseTests); these tests are about the class alone.
     private static VoxelSession DayTwo()
     {
@@ -20,7 +20,7 @@ public sealed class ClassTests
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
         session.Day = 6;
         session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
         return session;
     }
 
@@ -42,19 +42,19 @@ public sealed class ClassTests
     {
         var session = DayTwo();
 
-        var opening = session.OpenTalk("villager");
+        var opening = session.OpenTalk("mayor");
 
         Assert.NotEmpty(opening.Lines); // his own greeting and trade prompt come as before
-        Assert.Equal("personas", session.Lessons.OfferStandingAt("villager"));
+        Assert.Equal("personas", session.Lessons.OfferStandingAt("mayor"));
         Assert.Equal([OfferText], session.Lessons.TakeLines());
-        Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "guide.lesson.villager.offer.1");
+        Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "mayor.class_offer.1");
         Assert.Null(session.Lessons.Active);
         Assert.False(session.Lessons.Engaged);
-        Assert.Equal(opening.Prompt, session.Conversation.PromptOf("villager"));
+        Assert.Equal(opening.Prompt, session.Conversation.PromptOf("mayor"));
     }
 
     [Fact]
-    public void AfterASleepTheVillagerOffersTheClassAndNoGraciasDeclinesIt()
+    public void AfterASleepTheMayorOffersTheClassAndNoGraciasDeclinesIt()
     {
         var session = Vocaterra.Game.Core.Tests.Save.SleepTests.EndedFirstSession();
         SaveGame.Sleep(session, SaveGame.Capture(session));
@@ -63,8 +63,8 @@ public sealed class ClassTests
 
         _ = session.OpenTalk("shopkeeper");
 
-        Assert.Equal("en-la-tienda", session.Lessons.OfferStandingAt("shopkeeper")); // Z07: the villager's first class is no longer open on day 2; the stall's is
-        Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "guide.lesson.shop.offer.1" && c.Npc == "shopkeeper"); // his offer is in his own voice (his poolPrefix is shop)
+        Assert.Equal("en-la-tienda", session.Lessons.OfferStandingAt("shopkeeper")); // Z07: the mayor's first class is no longer open on day 2; the stall's is
+        Assert.Contains(session.Support.TakeCues(), static c => c.LineId == "shopkeeper.class_offer.1" && c.Npc == "shopkeeper"); // his offer is in his own voice (his poolPrefix is shop)
         var turn = session.Say("No, gracias.");
         Assert.True(turn.LessonHandled);
         Assert.Null(session.Lessons.Active);
@@ -74,23 +74,23 @@ public sealed class ClassTests
     public void NoCostsNothingTheTradePromptStaysAndTheTeacherDoesNotAskAgainThatDay()
     {
         var session = DayTwo();
-        var opening = session.OpenTalk("villager");
+        var opening = session.OpenTalk("mayor");
 
         var turn = session.Say("No, gracias.");
 
         Assert.True(turn.LessonHandled); // the class took the line: the NPC's ordinary reply is not shown
         Assert.Null(session.Lessons.Active);
-        Assert.Null(session.Lessons.OfferStandingAt("villager"));
-        Assert.Equal(opening.Prompt, session.Conversation.PromptOf("villager")); // the NPC's prompt is where it was
+        Assert.Null(session.Lessons.OfferStandingAt("mayor"));
+        Assert.Equal(opening.Prompt, session.Conversation.PromptOf("mayor")); // the NPC's prompt is where it was
         session.EndTalk();
 
-        _ = session.OpenTalk("villager"); // the same day: no second offer
-        Assert.Null(session.Lessons.OfferStandingAt("villager"));
+        _ = session.OpenTalk("mayor"); // the same day: no second offer
+        Assert.Null(session.Lessons.OfferStandingAt("mayor"));
         session.EndTalk();
 
         session.Day = 3; // another day: the offer comes again, and Sí takes it
-        _ = session.OpenTalk("villager");
-        Assert.Equal("personas", session.Lessons.OfferStandingAt("villager"));
+        _ = session.OpenTalk("mayor");
+        Assert.Equal("personas", session.Lessons.OfferStandingAt("mayor"));
         var yes = session.Say("Sí");
         Assert.True(yes.LessonHandled);
         Assert.True(session.Lessons.Engaged);
@@ -101,7 +101,7 @@ public sealed class ClassTests
     public void Given_AClassOfferStanding_When_TheLearnerSaysSi_Then_TheVerdictIsConfirmUnderstoodAndTheClassStarts()
     {
         var session = DayTwo();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
 
         var turn = session.Say("Sí");
 
@@ -115,12 +115,12 @@ public sealed class ClassTests
     public void AnyOtherLineWithdrawsTheOfferSoALaterSiIsTheNpcsOwn()
     {
         var session = DayTwo();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
 
         var turn = session.Say("¿dónde está el río?");
 
         Assert.False(turn.LessonHandled);
-        Assert.Null(session.Lessons.OfferStandingAt("villager"));
+        Assert.Null(session.Lessons.OfferStandingAt("mayor"));
         _ = session.Say("Sí");
         Assert.Null(session.Lessons.Active); // no class was taken by it
     }
@@ -129,7 +129,7 @@ public sealed class ClassTests
     public void AskingMeEnsenasStartsTheClassWithoutAnOfferStanding()
     {
         var session = DayTwo();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         _ = session.Say("No");
         Assert.Null(session.Lessons.Active);
 
@@ -144,23 +144,23 @@ public sealed class ClassTests
     public void TheListsAskForClassStartsItAtItsTeacherAndEscPausesAndFreesTheNpc()
     {
         var session = DayTwo();
-        Assert.False(session.Lessons.RequestReplay("personas")); // the villager is not met: the page shows no button
-        _ = session.OpenTalk("villager");
+        Assert.False(session.Lessons.RequestReplay("personas")); // the mayor is not met: the page shows no button
+        _ = session.OpenTalk("mayor");
         session.EndTalk();
         Assert.True(session.Lessons.RequestReplay("personas")); // the Lessons page's "Ask for a class"
         Assert.Equal("personas", session.Lessons.ReplayPending);
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         Assert.True(session.Lessons.Engaged);
-        Assert.True(session.Lessons.OwnsConversation("villager"));
+        Assert.True(session.Lessons.OwnsConversation("mayor"));
 
         session.EndTalk(); // Esc
 
         Assert.Equal("personas", session.Lessons.Active?.Id);
         Assert.False(session.Lessons.Engaged);
-        Assert.False(session.Lessons.OwnsConversation("villager")); // the NPC is free
-        Assert.Equal("personas", session.Lessons.OfferFor("villager")?.LessonId); // and it is offered again
-        _ = session.OpenTalk("villager");
-        Assert.Equal("personas", session.Lessons.OfferStandingAt("villager"));
+        Assert.False(session.Lessons.OwnsConversation("mayor")); // the NPC is free
+        Assert.Equal("personas", session.Lessons.OfferFor("mayor")?.LessonId); // and it is offered again
+        _ = session.OpenTalk("mayor");
+        Assert.Equal("personas", session.Lessons.OfferStandingAt("mayor"));
         _ = session.Say("Sí");
         Assert.True(session.Lessons.Engaged); // it resumes where it stopped
     }
@@ -204,7 +204,7 @@ public sealed class ClassTests
     public void AnEngagedClassInASaveLoadsPaused()
     {
         var session = DayTwo();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         Assert.True(session.Lessons.Start("personas"));
         var text = SaveGame.Save(session);
 

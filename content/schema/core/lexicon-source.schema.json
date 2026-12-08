@@ -1,0 +1,285 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lexicon/<name>.source.json",
+  "description": "The sidecar of an imported lexicon (LexiconSourceInfo, Vocaterra.Nlp.Content): what the importer read (the sources, with their URLs, checksums, sizes and licences), its parameters, and its report. The sidecar holds no entries; the loader checks its counts against the lexicon file it describes. The importer writes it: edit the import, not the sidecar.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "importerVersion",
+    "generatedFile",
+    "sources",
+    "parameters",
+    "report"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1
+      ],
+      "description": "The sidecar schema version the loader reads (1)."
+    },
+    "importerVersion": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The version of the importer that wrote the lexicon file."
+    },
+    "generatedFile": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The lexicon file this sidecar describes, in lexicon/ (wiktionary-es.json)."
+    },
+    "outputEntries": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "The number of entries the generated file holds."
+    },
+    "outputLemmas": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "The number of distinct lemmas the generated file holds."
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/source"
+      },
+      "description": "The input files the import read, each with its checksum and licence."
+    },
+    "parameters": {
+      "$ref": "#/definitions/parameters"
+    },
+    "report": {
+      "$ref": "#/definitions/report"
+    }
+  },
+  "definitions": {
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "file",
+        "url",
+        "sha256",
+        "retrievedOn",
+        "license"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The source's id, as the parameters name it (frequency-es-50k)."
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The file's name in the importer's input folder."
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Where the file was downloaded from."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The SHA-256 of the file, in lower-case hex."
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The file's size in bytes."
+        },
+        "lines": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The file's number of lines."
+        },
+        "retrievedOn": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "The date the file was downloaded, YYYY-MM-DD."
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The licence of the file's content (CC-BY-SA-4.0 ...). The attribution notice carries it."
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "required": [
+        "top",
+        "maxEntries",
+        "frequencySourceId",
+        "handAuthoredFiles"
+      ],
+      "additionalProperties": true,
+      "description": "The importer's settings: how many of the most frequent words it kept, the cap on entries, the frequency source, and the hand-authored files whose lemmas it left alone.",
+      "properties": {
+        "top": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "How many of the most frequent lemmas were considered."
+        },
+        "maxEntries": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The cap on the number of entries (null for none)."
+        },
+        "frequencySourceId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The id of the source that gave the frequencies."
+        },
+        "handAuthoredFiles": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The hand-authored lexicon files. A lemma one of them defines keeps its readings, and verbs still add their forms."
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "kaikkiLinesRead",
+        "spanishEntries",
+        "importedEntries",
+        "skippedEntries",
+        "skippedByReason",
+        "frequencyWords",
+        "pluralLookalikeLemmas",
+        "lemmasConsidered",
+        "lemmasWithFrequency",
+        "lemmasKept",
+        "lemmasDroppedNoFrequency",
+        "lemmasDroppedUnattestedHeadWord",
+        "lemmasDroppedBelowCutoff",
+        "cutoffFrequency",
+        "entriesByPartOfSpeech",
+        "lemmasByPartOfSpeech"
+      ],
+      "additionalProperties": true,
+      "description": "What the import did, counted: the lines read, the entries kept and skipped (by reason), the lemmas kept and dropped, and the counts per part of speech.",
+      "properties": {
+        "kaikkiLinesRead": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lines read from the Wiktionary dump."
+        },
+        "spanishEntries": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lines that are Spanish entries."
+        },
+        "importedEntries": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Entries written to the lexicon file."
+        },
+        "skippedEntries": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Entries not written; skippedByReason says why."
+        },
+        "skippedByReason": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "The skipped entries counted by reason."
+        },
+        "frequencyWords": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Words in the frequency list."
+        },
+        "pluralLookalikeLemmas": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas that look like plurals of another lemma."
+        },
+        "lemmasConsidered": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas considered for import."
+        },
+        "lemmasWithFrequency": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas with a frequency in the list."
+        },
+        "lemmasKept": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas imported."
+        },
+        "lemmasDroppedNoFrequency": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas dropped for having no frequency."
+        },
+        "lemmasDroppedUnattestedHeadWord": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas dropped for a head word no source attests."
+        },
+        "lemmasDroppedBelowCutoff": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Lemmas dropped for falling below the frequency cutoff."
+        },
+        "cutoffFrequency": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The frequency below which lemmas were dropped."
+        },
+        "entriesByPartOfSpeech": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Entries written, by part of speech."
+        },
+        "lemmasByPartOfSpeech": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Lemmas kept, by part of speech."
+        }
+      }
+    }
+  }
+}

@@ -11,7 +11,7 @@ using Vocaterra.Game.Core.World;
 
 namespace Vocaterra.Game.Core.Tests.Needs;
 
-/// <summary>Food that grows back, and fair gifts (N06, design 9.6): a picked berry bush grows back after the next night, the stall's and the villager's bread and the guide's water are given once per day.</summary>
+/// <summary>Food that grows back, and fair gifts (N06, design 9.6): a picked berry bush grows back after the next night, the stall's and the mayor's bread and the guide's water are given once per day.</summary>
 public sealed class RenewalTests
 {
     private const string Fallback = "Hasta luego.";
@@ -161,38 +161,38 @@ public sealed class RenewalTests
     // The gifts ---------------------------------------------------------------------------------------------------------------------------------------
 
     [Fact]
-    public void TheVillagersBreadIsGivenOnceADayAndAnotherAskIsAnsweredWithAPoliteNo()
+    public void TheMayorsBreadIsGivenOnceADayAndAnotherAskIsAnsweredWithAPoliteNo()
     {
-        var session = At("villager");
+        var session = At("mayor");
         var first = session.Say("quiero pan, por favor");
-        Assert.Contains("villager.give", first.HostEvents);
+        Assert.Contains("mayor.give", first.HostEvents);
         Assert.Equal(1, Count(session, TestItems.Bread));
 
         var second = session.Say("quiero pan, por favor");
 
-        Assert.DoesNotContain("villager.give", second.HostEvents);
+        Assert.DoesNotContain("mayor.give", second.HostEvents);
         Assert.Equal(1, Count(session, TestItems.Bread));
-        Assert.Contains("Hoy no tengo más pan.", Lines(second)); // N05: the villager's own line
+        Assert.Contains("Hoy no tengo más pan.", Lines(second)); // N05: the mayor's own line
         Assert.DoesNotContain(Lines(second), static line => line is "Aquí tienes." or "Toma.");
-        Assert.Equal(["villager:bread"], session.GiftsGivenToday);
+        Assert.Equal(["mayor:bread"], session.GiftsGivenToday);
     }
 
     [Fact]
-    public void ANightMakesTheVillagersBreadAvailableAgain()
+    public void ANightMakesTheMayorsBreadAvailableAgain()
     {
-        var session = At("villager");
+        var session = At("mayor");
         _ = session.Say("quiero pan, por favor");
-        Revisit(session, "villager");
+        Revisit(session, "mayor");
         _ = session.Say("quiero pan, por favor");
         Assert.Equal(1, Count(session, TestItems.Bread));
 
         Night(session);
-        Revisit(session, "villager");
+        Revisit(session, "mayor");
         var third = session.Say("quiero pan, por favor");
 
-        Assert.Contains("villager.give", third.HostEvents);
+        Assert.Contains("mayor.give", third.HostEvents);
         Assert.Equal(2, Count(session, TestItems.Bread));
-        Assert.Equal(["villager:bread"], session.GiftsGivenToday);
+        Assert.Equal(["mayor:bread"], session.GiftsGivenToday);
     }
 
     [Fact]
@@ -226,7 +226,7 @@ public sealed class RenewalTests
 
         Assert.Equal(NpcHostEvents.GiftUsed, water.GiftMiss("guide", slots, new Inventory(TestItems.Catalogue), TestGame.Data.Nouns, closed));
         Assert.Null(water.GiftMiss("guide", slots, new Inventory(TestItems.Catalogue), TestGame.Data.Nouns, new HashSet<string>()));
-        Assert.Null(water.GiftMiss("villager", slots, new Inventory(TestItems.Catalogue), TestGame.Data.Nouns, closed)); // the key is the NPC's and the item's
+        Assert.Null(water.GiftMiss("mayor", slots, new Inventory(TestItems.Catalogue), TestGame.Data.Nouns, closed)); // the key is the NPC's and the item's
         Assert.Null(NpcEffect.Give(ItemId.Coin, 2).GiftMiss("fisher", slots, new Inventory(TestItems.Catalogue), TestGame.Data.Nouns, closed)); // a payment is no gift
         Assert.NotNull(Needs.GiftOf("guide", "water-bottle"));
         Assert.Null(Needs.GiftOf("fisher", "coin"));
@@ -250,7 +250,7 @@ public sealed class RenewalTests
     [Fact]
     public void WithTheNeedsOffEveryGiftIsGivenEveryTime()
     {
-        var session = At("villager");
+        var session = At("mayor");
         session.NeedsEnabled = false;
 
         _ = session.Say("quiero pan, por favor");
@@ -264,25 +264,25 @@ public sealed class RenewalTests
     public void AGiftALessonStepRequiresIsNotClosedInThatStepWhateverTheDaysCount()
     {
         var data = TestGame.Data;
-        // The shipped bread lesson's texts, with one step: the villager gives the bread (its real do step waits for a sale at the baker).
+        // The shipped bread lesson's texts, with one step: the mayor gives the bread (its real do step waits for a sale at the baker).
         const string book = """
-            { "schemaVersion": 1, "lessons": [ { "id": "numeros-y-pan", "npc": "villager", "level": "a1", "session": 1, "steps": [
-              { "id": "b12-buy", "type": "do", "npc": "villager", "trigger": { "event": "item_given", "npc": "villager", "detail": "pan, request" } }
+            { "schemaVersion": 1, "lessons": [ { "id": "numeros-y-pan", "npc": "mayor", "level": "a1", "session": 1, "steps": [
+              { "id": "b12-buy", "type": "do", "npc": "mayor", "trigger": { "event": "item_given", "npc": "mayor", "detail": "pan, request" } }
             ] } ] }
             """;
         var lessons = LessonBook.Parse(book, data.Phrases, data.Speech, data.Bundle.Prompts, data.Locale, data.Npcs.Ids);
         var session = NewSession(lessons);
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         _ = session.Say("quiero pan, por favor");
-        Assert.True(session.GiftClosed("villager", TestItems.Bread)); // given today, and no lesson asks for it
-        Assert.Contains("villager:bread", session.GiftsGivenToday);
+        Assert.True(session.GiftClosed("mayor", TestItems.Bread)); // given today, and no lesson asks for it
+        Assert.Contains("mayor:bread", session.GiftsGivenToday);
         session.EndTalk();
 
         Assert.True(session.Lessons.Start("numeros-y-pan"));
         Assert.True(session.Lessons.Engaged);
 
-        Assert.False(session.GiftClosed("villager", TestItems.Bread)); // the lesson's step waits for the villager's gift: it is given, whatever the day's count
+        Assert.False(session.GiftClosed("mayor", TestItems.Bread)); // the lesson's step waits for the mayor's gift: it is given, whatever the day's count
         Assert.False(session.GiftClosed("shopkeeper", TestItems.Bread)); // and only that NPC's
     }
 
@@ -291,17 +291,17 @@ public sealed class RenewalTests
     [Fact]
     public void TheGiftsGivenTodayRoundTripThroughASaveAndANightClearsThem()
     {
-        var session = At("villager");
+        var session = At("mayor");
         _ = session.Say("quiero pan, por favor");
         var document = SaveGame.Capture(session);
-        Assert.Equal(["villager:bread"], document.Systems!.Gifts!);
+        Assert.Equal(["mayor:bread"], document.Systems!.Gifts!);
 
         var loaded = SaveGame.Restore(document, TestGame.Data, Pristine());
-        Assert.Equal(["villager:bread"], loaded.GiftsGivenToday);
-        Stage.TeleportToNpc(loaded, "villager");
-        _ = loaded.OpenTalk("villager");
+        Assert.Equal(["mayor:bread"], loaded.GiftsGivenToday);
+        Stage.TeleportToNpc(loaded, "mayor");
+        _ = loaded.OpenTalk("mayor");
         var refused = loaded.Say("quiero pan, por favor"); // the use survived the load
-        Assert.DoesNotContain("villager.give", refused.HostEvents);
+        Assert.DoesNotContain("mayor.give", refused.HostEvents);
 
         Night(loaded);
         Assert.Empty(loaded.GiftsGivenToday);
@@ -321,7 +321,7 @@ public sealed class RenewalTests
     public void TheShippedRulesAreTheDesignsAndHoldTogether()
     {
         Assert.Equal([("berry-bush", "night")], Needs.Regrowth.Select(static r => (r.Block, r.After)).ToArray());
-        Assert.Equal([("shopkeeper", "bread"), ("villager", "bread"), ("guide", "water-bottle")], Needs.Gifts.Select(static g => (g.Npc, g.Item)).ToArray());
+        Assert.Equal([("shopkeeper", "bread"), ("mayor", "bread"), ("guide", "water-bottle")], Needs.Gifts.Select(static g => (g.Npc, g.Item)).ToArray());
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
     }
 
@@ -330,11 +330,11 @@ public sealed class RenewalTests
     [Fact]
     public void TheValidatorRefusesARuleWithAnItemAnNpcOrABlockThatDoesNotExist()
     {
-        Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("villager", "moon-cheese", "day")] }), static p => p.Contains("'moon-cheese'", StringComparison.Ordinal) && p.Contains("does not exist", StringComparison.Ordinal));
+        Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("mayor", "moon-cheese", "day")] }), static p => p.Contains("'moon-cheese'", StringComparison.Ordinal) && p.Contains("does not exist", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("dragon", "bread", "day")] }), static p => p.Contains("'dragon', which is not an NPC", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("fisher", "bread", "day")] }), static p => p.Contains("fisher gives no 'bread'", StringComparison.Ordinal));
-        Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("villager", "bread", "week")] }), static p => p.Contains("per 'week'", StringComparison.Ordinal));
-        Assert.Contains(Problems(Needs with { Gifts = [.. Needs.Gifts, new GiftRule("villager", "bread", "day")] }), static p => p.Contains("listed twice", StringComparison.Ordinal));
+        Assert.Contains(Problems(Needs with { Gifts = [new GiftRule("mayor", "bread", "week")] }), static p => p.Contains("per 'week'", StringComparison.Ordinal));
+        Assert.Contains(Problems(Needs with { Gifts = [.. Needs.Gifts, new GiftRule("mayor", "bread", "day")] }), static p => p.Contains("listed twice", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { Regrowth = [new RegrowRule("moon-bush", "night")] }), static p => p.Contains("'moon-bush', which is not a block", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { Regrowth = [new RegrowRule("planks", "night")] }), static p => p.Contains("cannot gather", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { Regrowth = [new RegrowRule("berry-bush", "never")] }), static p => p.Contains("after 'never'", StringComparison.Ordinal));
@@ -343,7 +343,7 @@ public sealed class RenewalTests
     [Fact]
     public void TheRulesAreOptionalInTheFile()
     {
-        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, NeedsData.RelativePath))!.AsObject();
+        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Needs))!.AsObject();
         _ = json.Remove("regrowth");
         _ = json.Remove("gifts");
 
@@ -358,7 +358,7 @@ public sealed class RenewalTests
     {
         static (string, string) Play()
         {
-            var session = At("villager");
+            var session = At("mayor");
             var cell = Pick(session);
             _ = session.Say("quiero pan, por favor");
             Night(session);

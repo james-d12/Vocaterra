@@ -96,7 +96,7 @@ public sealed class TwoPhaseTests
     [Fact]
     public void HostSlotsComputedFromPhaseOneWordsRenderInThePhaseTwoReply()
     {
-        var bundle = EditedBundle(pools => SetVariants(pools, "villager_give", "Qué {noun} tan buena, {mood}.", "Qué {noun} tan buena, {mood}. ¡Toma!"));
+        var bundle = EditedBundle(pools => SetVariants(pools, "mayor.give", "Qué {noun} tan buena, {mood}.", "Qué {noun} tan buena, {mood}. ¡Toma!"));
         var recognizer = new SwitchableRecognizer { Transcript = TestSupport.WorkedExample };
         var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, bundle));
         var prompt = bundle.Prompts[TestSupport.OpenPrompt];
@@ -107,7 +107,7 @@ public sealed class TwoPhaseTests
         var result = pipeline.Complete(analysis, TestSupport.Context(), host, ["word.espada", "intent.request_item"]);
 
         Assert.Equal("espada", noun);
-        var reply = result.Response.Lines.Single(static line => line.LineId.StartsWith("villager_give", StringComparison.Ordinal));
+        var reply = result.Response.Lines.Single(static line => line.LineId.StartsWith("mayor.give", StringComparison.Ordinal));
         Assert.Contains("espada tan buena, bien.", reply.Text, StringComparison.Ordinal);
         Assert.NotNull(result.Decision.Learner.Find("word.espada"));
         Assert.Equal(1, recognizer.Calls);
@@ -121,7 +121,7 @@ public sealed class TwoPhaseTests
     [Fact]
     public void ThePhaseOneVerdictSlotWinsOverAHostSlotOfTheSameName()
     {
-        var bundle = EditedBundle(pools => SetVariants(pools, "villager_give", "Una {item}.", "Una {item}."));
+        var bundle = EditedBundle(pools => SetVariants(pools, "mayor.give", "Una {item}.", "Una {item}."));
         var recognizer = new SwitchableRecognizer { Transcript = TestSupport.WorkedExample };
         var pipeline = new UtterancePipeline(new PipelineServices(recognizer, null, null, null, bundle));
         var analysis = pipeline.Analyze(TestSupport.Clip(), bundle.Prompts[TestSupport.OpenPrompt]);
@@ -254,6 +254,11 @@ internal static class FixtureBundle
     public static ContentBundle Create(Action<JsonObject>? editPools, string? agentId = null, Action<JsonObject>? editAgent = null)
     {
         using var copy = new TempBundle(rehash: false);
+        if (editAgent is not null)
+        {
+            copy.ExpandAgents();
+        }
+
         if (editPools is not null)
         {
             copy.EditJson("dialogue/dialogue.json", root => editPools(root["pools"]!.AsObject()));

@@ -204,7 +204,7 @@ public sealed class LessonFrontendTests
     }
 
     [Fact]
-    public void ALessonRunStepDoesPersonasFromTheVillagerToTheStallAndTheShopkeeper()
+    public void ALessonRunStepDoesPersonasFromTheMayorToTheStallAndTheShopkeeper()
     {
         var shipped = TestGame.Data.Lessons;
         using var run = new Harness([new(ScriptStepKind.LessonRun, Value: "personas")], shipped);
@@ -219,8 +219,8 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("personas"));
         Assert.Equal(["queremos-pan-y-agua", "tenemos-fruta", "necesitamos-monedas", "tengo-que-comprar-pan", "bien-gracias", "hay-pan", "no-gracias", "adios"], run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).ToList();
-        Assert.Equal("villager", opened[0]);
-        Assert.Contains("shopkeeper", opened); // the run walked from the villager to the stall
+        Assert.Equal("mayor", opened[0]);
+        Assert.Contains("shopkeeper", opened); // the run walked from the mayor to the stall
         Assert.Equal(0, run.Session.Simulation.Inventory.Count(ItemId.Bottle)); // the stall handed nothing over: the statements are no requests
     }
 
@@ -262,7 +262,7 @@ public sealed class LessonFrontendTests
     [Trait(TestSpeed.Trait, TestSpeed.Slow)]
     public void ALessonRunAfterOneThatEndedAtAnotherNpcWalksToItsOwnNpc()
     {
-        // village-plan V12: Números y pan ended at the stall with the panel open (Z09: it ends at the bakery now), and Gente del pueblo starts at the villager. The run closes the
+        // village-plan V12: Números y pan ended at the stall with the panel open (Z09: it ends at the bakery now), and Gente del pueblo starts at the mayor. The run closes the
         // panel and walks to him; it typed "Es el herrero" at the shopkeeper for ever, where the line is not the lesson's.
         var shipped = TestGame.Data.Lessons;
         using var run = new Harness([new(ScriptStepKind.LessonRun, Value: "numeros-y-pan"), new(ScriptStepKind.LessonRun, Value: "gente-del-pueblo")], shipped);
@@ -275,7 +275,7 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("gente-del-pueblo"));
         Assert.DoesNotContain(run.Log, static l => l.Contains("(shopkeeper,", StringComparison.Ordinal) && l.Contains("\"Es el herrero\"", StringComparison.Ordinal));
         var opened = run.Session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.TalkOpened).Select(static e => e.Npc).Distinct();
-        Assert.Equal(["baker", "villager", "smith"], opened); // the bakery, then the square and the smithy (Z10: lesson 7 no longer walks to the field)
+        Assert.Equal(["baker", "mayor", "smith"], opened); // the bakery, then the square and the smithy (Z10: lesson 7 no longer walks to the field)
     }
 
     [Fact]
@@ -334,8 +334,8 @@ public sealed class LessonFrontendTests
           { "id": "read", "type": "explain", "english": "Read this." },
           { "id": "hear", "type": "model", "line": "phrase.hola", "translation": "Hello.", "english": "Listen." },
           { "id": "pick", "type": "listen", "line": "phrase.hola", "translation": "Hello.", "english": "What does she say?", "options": ["Goodbye", "Hello", "Thank you"], "correct": 1 },
-          { "id": "say", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say it." },
-          { "id": "reply", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." },
+          { "id": "say", "type": "repeat", "phrase": "hola", "prompt": "guide.open", "english": "Say it." },
+          { "id": "reply", "type": "answer", "phrase": "gracias", "prompt": "guide.open", "line": "guide.offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." },
           { "id": "get", "type": "do", "trigger": { "event": "item_picked_up", "detail": "fruta" }, "english": "Pick a fruit." },
           { "id": "sum", "type": "recap", "english": "Well done." } ] } ] }
         """;
@@ -441,10 +441,10 @@ public sealed class LessonFrontendTests
         session.Day = 6;
         session.Sitting = 6;
         _ = session.Simulation.GrantItems(ItemId.Stake, 1); // Y11: with no stake the mayor offers it before the class
-        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("villager").Feet, session.Simulation.Player.FeetBlock)!.Value);
+        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("mayor").Feet, session.Simulation.Player.FeetBlock)!.Value);
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
         var lesson = new LessonFrontend(session, dialogue, _ => { });
-        var opening = session.OpenTalk("villager");
+        var opening = session.OpenTalk("mayor");
         lesson.Pump(); // a frame before the panel is open: the line is kept
         dialogue.Open(opening, "Alcalde", session.ReviewLine);
 
@@ -513,16 +513,16 @@ public sealed class LessonFrontendTests
         dialogue.Close();
         session.EndTalk();
         Assert.True(session.Lessons.Engaged); // an autoStart lesson stays engaged when the panel closes
-        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("villager").Feet, session.Simulation.Player.FeetBlock)!.Value);
+        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("mayor").Feet, session.Simulation.Player.FeetBlock)!.Value);
 
-        dialogue.Open(session.OpenTalk("villager"), "Aldeano");
+        dialogue.Open(session.OpenTalk("mayor"), "Aldeano");
 
         Assert.Equal((null, null), lesson.State());
         Assert.False(lesson.Handles(LessonKey.K));
-        Assert.False(session.Lessons.HandlesHelp); // the help button is the villager's own
+        Assert.False(session.Lessons.HandlesHelp); // the help button is the mayor's own
         var before = dialogue.Lines.Count;
         lesson.Pump();
-        Assert.Equal(before, dialogue.Lines.Count); // the lesson adds nothing to the villager's page
+        Assert.Equal(before, dialogue.Lines.Count); // the lesson adds nothing to the mayor's page
     }
 
     [Fact]
@@ -682,7 +682,7 @@ public sealed class LessonFrontendTests
             DialoguePanel.SupportPrefix(RouteScene.Shipped.Locale), SupportLayer.EnglishOnHelp(RouteScene.Shipped.Locale), RouteScene.Shipped.Locale.Ui("phraseHelpEnglishAndCard"), "Lesson · A first hello · step 1 of 2 · Say it", "[Enter] [K] [L] [H] [1] [2] [3] [4]",
         };
         // The support language's strings (the locale, C03) and the lessons' own file (its Spanish).
-        foreach (var file in Directory.GetFiles(Repo.Path("content", "locale", "en"), "*.json").Append(Repo.Path("content", "game-v1", "game", "lessons.json")))
+        foreach (var file in Directory.GetFiles(Repo.Locale("en"), "*.json").Append(Repo.Bundle(GameFiles.Lessons)))
         {
             using var document = JsonDocument.Parse(File.ReadAllText(file));
             CollectStrings(document.RootElement, strings);

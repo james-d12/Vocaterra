@@ -1,23 +1,12 @@
 {
   "answerSetId": "lesson-mar-went",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "said",
       "canonical": "mar fue a la panadería",
-      "aliases": ["fue a la panadería", "ella fue a la panadería", "él fue a la panadería", "ayer mar fue a la panadería", "mar fue a la panadería ayer", "fue a la panadería ayer", "mar fue al río", "fue al río", "ella fue al río", "ayer mar fue al río", "mar fue al río ayer"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["fue a la panadería", "ella fue a la panadería", "él fue a la panadería", "ayer mar fue a la panadería", "mar fue a la panadería ayer", "fue a la panadería ayer", "mar fue al río", "fue al río", "ella fue al río", "ayer mar fue al río", "mar fue al río ayer"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know" }
   ]
 }

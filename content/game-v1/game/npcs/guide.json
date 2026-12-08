@@ -7,16 +7,16 @@
   "figure": "guide",
   "focus": {},
   "prompts": {
-    "idle": "guide-open",
-    "offering": "guide-offer",
-    "review": "guide-review"
+    "idle": "guide.open",
+    "offering": "guide.offer",
+    "review": "guide.review"
   },
   "opening": {
     "when": "never"
   },
   "acknowledgementPools": [
     "answer_accepted",
-    "guide_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

@@ -60,7 +60,7 @@ public sealed class TomorrowSpokenTests(ITestOutputHelper output)
         _ = session.SubmitSpeak("Luz, mañana compraré pan.");
         var turn = Drain(session).Turn!;
 
-        output.WriteLine($"baker-open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"baker.open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("state_action", true), (turn.Intent, turn.Communicated));
         Assert.Empty(turn.Errors);
         Assert.Contains("compraré", turn.Line, StringComparison.OrdinalIgnoreCase);

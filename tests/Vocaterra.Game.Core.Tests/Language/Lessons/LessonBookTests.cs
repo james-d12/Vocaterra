@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Session;
@@ -18,8 +19,8 @@ public sealed class LessonBookTests
           { "id": "read", "type": "explain", "english": "Read this." },
           { "id": "hear", "type": "model", "line": "phrase.hola", "translation": "Hello.", "english": "Listen." },
           { "id": "pick", "type": "listen", "line": "phrase.hola", "translation": "Hello.", "english": "What does she say?", "options": ["Hello", "Goodbye", "Thank you"], "correct": 0 },
-          { "id": "say", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say it." },
-          { "id": "reply", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." },
+          { "id": "say", "type": "repeat", "phrase": "hola", "prompt": "guide.open", "english": "Say it." },
+          { "id": "reply", "type": "answer", "phrase": "gracias", "prompt": "guide.open", "line": "guide.offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." },
           { "id": "get", "type": "do", "trigger": { "event": "item_picked_up", "detail": "fruta" }, "english": "Pick a fruit." },
           { "id": "sum", "type": "recap", "english": "Well done." } ] } ] }
         """;
@@ -164,7 +165,7 @@ public sealed class LessonBookTests
         Assert.Equal((3, 0, "phrase.hola", "Hello."), (listen.Options.Count, listen.Correct, listen.Line!.LineId, listen.Translation));
         Assert.Equal("guide", listen.Line.Speaker);
         var say = lesson.Steps[3];
-        Assert.Equal(("hola", "guide-open", LessonStep.DefaultAttempts), (say.Phrase, say.Prompt, say.Attempts));
+        Assert.Equal(("hola", "guide.open", LessonStep.DefaultAttempts), (say.Phrase, say.Prompt, say.Attempts));
         Assert.Equal(("item_picked_up", "fruta"), (lesson.Steps[5].Event, lesson.Steps[5].Detail));
         Assert.True(say.WaitsOnTurn);
         Assert.False(lesson.Steps[5].WaitsOnTurn);
@@ -176,14 +177,14 @@ public sealed class LessonBookTests
         var book = Book(Lesson("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"pedir-agua\", \"english\": \"Ask.\", \"attempts\": 1 }"));
 
         var step = Assert.Single(book.Lessons[0].Steps);
-        Assert.Equal(("stall-need", 1), (step.Prompt, step.Attempts));
+        Assert.Equal(("shopkeeper.need", 1), (step.Prompt, step.Attempts));
     }
 
     [Theory]
     [InlineData("{ \"id\": \"s\", \"type\": \"dance\", \"english\": \"x\" }", "dance")]
     [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"no-such\", \"english\": \"x\" }", "not in the phrase sheet")]
     [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"que-necesitas\", \"english\": \"x\" }", "does not say")]
-    [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"lesson-usted\", \"english\": \"x\" }", "does not allow the intent")]
+    [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"en-la-tienda.usted\", \"english\": \"x\" }", "does not allow the intent")]
     [InlineData("{ \"id\": \"s\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"nowhere\", \"english\": \"x\" }", "the bundle does not have")]
     [InlineData("{ \"id\": \"s\", \"type\": \"model\", \"line\": \"nowhere.1\", \"translation\": \"x\", \"english\": \"x\" }", "no pre-rendered speech line")]
     [InlineData("{ \"id\": \"s\", \"type\": \"model\", \"line\": \"phrase.hola\", \"english\": \"x\" }", "translation")]
@@ -208,8 +209,8 @@ public sealed class LessonBookTests
     public void AnAnswerStepMayHoldTheShopAndNoOtherStepDoesByDefault()
     {
         var book = Book(Lesson(
-            "{ \"id\": \"a\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\", \"holdShop\": true },"
-            + "{ \"id\": \"b\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"stall-need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\" }"));
+            "{ \"id\": \"a\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"shopkeeper.need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\", \"holdShop\": true },"
+            + "{ \"id\": \"b\", \"type\": \"answer\", \"phrase\": \"pedir-agua\", \"prompt\": \"shopkeeper.need\", \"line\": \"phrase.hola\", \"translation\": \"x\", \"english\": \"x\" }"));
 
         Assert.Equal([true, false], book.Lessons[0].Steps.Select(static s => s.HoldShop));
     }
@@ -234,12 +235,12 @@ public sealed class LessonBookTests
     {
         var bundle = TestGame.Bundle;
 
-        Assert.True(bundle.TryReadHostFile(LessonBook.RelativePath, out _));
-        Assert.Contains(LessonBook.RelativePath, bundle.HostFilePaths);
+        Assert.True(bundle.TryReadHostFile(GameFiles.Lessons, out _));
+        Assert.Contains(GameFiles.Lessons, bundle.HostFilePaths);
         Assert.DoesNotContain("game/english.json", bundle.HostFilePaths); // the support language left the bundle (C03)
         var provenance = File.ReadAllText(Path.Combine(GameBundle.ResolveDirectory(), "provenance.json"));
         Assert.Contains("\"path\": \"game/lessons.json\", \"generatedBy\": \"hand-authored\"", provenance, StringComparison.Ordinal);
-        Assert.DoesNotContain("english", File.ReadAllText(Repo.Path("content", "game-v1", "game", "lessons.json")).Split('"').Where(static token => token is "english" or "title" or "translation" or "help" or "retry"));
+        Assert.DoesNotContain("english", File.ReadAllText(Repo.Bundle(GameFiles.Lessons)).Split('"').Where(static token => token is "english" or "title" or "translation" or "help" or "retry"));
         Assert.Equal("Hola: your first words with Luna", TestGame.Locale.Text(LessonBook.LessonId("first-words", "title")));
     }
 }

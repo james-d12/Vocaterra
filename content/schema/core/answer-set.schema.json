@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "answer-sets/<answerSetId>.json",
+  "description": "An answer set (AnswerSet, AnswerSetShorthand, CL03): the answers a prompt's utterance is matched against. Every .json file directly under answer-sets/ is an answer set (its id is answerSetId); the folder answer-sets/shared/ holds shared lists (shared-answers.schema.json), not sets. Shorthand: a set-level dialects list, and includes of shared lists.",
+  "type": "object",
+  "required": [
+    "answerSetId",
+    "answers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "answerSetId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The set's id; the prompts name it in answerSetId."
+    },
+    "dialects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The dialects of every answer that writes none of its own (an answer's own dialects, [] included, wins)."
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/answerOrInclude"
+      },
+      "description": "The answers, in the order written; an include expands in place."
+    }
+  },
+  "definitions": {
+    "answer": {
+      "description": "One answer: the canonical phrasing the learner's utterance is matched against, with its aliases (other accepted phrasings) and the dialects it is taken in. The loader reads the members below and ignores others.",
+      "type": "object",
+      "required": [
+        "answerId",
+        "canonical"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "answerId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The answer's id, unique within the answer set after the includes are expanded. The intents and feedback name answers by it."
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The phrasing the answer is matched against, in the target language."
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Other phrasings the same answer accepts. Left out, none."
+        },
+        "dialects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The dialects (language tags such as es-MX) the answer is taken in. An answer that writes none takes its answer set's dialects (or the shared list's, when it came from one); [] is a value: no dialect."
+        }
+      }
+    },
+    "include": {
+      "description": "An include: the answers of the shared list answer-sets/shared/<listId>.json, in place and in order.",
+      "type": "object",
+      "required": [
+        "include"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "include": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The list's id: the file name of answer-sets/shared/<listId>.json. The loader refuses an unknown list and an include cycle."
+        }
+      }
+    },
+    "answerOrInclude": {
+      "description": "An answer, or an include of a shared list.",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/answer"
+        },
+        {
+          "$ref": "#/definitions/include"
+        }
+      ]
+    }
+  }
+}

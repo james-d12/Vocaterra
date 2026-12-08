@@ -41,7 +41,7 @@ public class EffectsFixtureTests
     private static ContentBundle BundleWithEffects()
     {
         using var copy = new TempBundle();
-        copy.Write("effects/effects.json", Table);
+        copy.WriteWithProvenance("effects/effects.json", Table);
         return copy.Load();
     }
 
@@ -88,7 +88,7 @@ public class EffectsFixtureTests
     {
         using var copy = new TempBundle();
         var before = copy.Rehash().BundleHash;
-        copy.Write("effects/effects.json", Table);
+        copy.WriteWithProvenance("effects/effects.json", Table);
 
         var after = copy.Rehash().BundleHash;
         var bundle = copy.Load(verifyHashes: true);

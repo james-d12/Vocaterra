@@ -27,7 +27,7 @@ public sealed class WeatherAnswerBundleTests
         var turn = npcs.Say("baker", "¿qué tiempo hace?", new GuideScene(new GuideCell(0, 0, 0), WeatherKey: "mist"), new StoredTimestamp(GuideSession.DefaultStartedAt + 5), "hash");
 
         Assert.Equal(["Hay niebla."], turn.Replies);
-        Assert.DoesNotContain(GameDataValidator.Validate(Complete.Value), static p => p.StartsWith("game/npcs/baker.json", StringComparison.Ordinal) || p.StartsWith("game/weather.json", StringComparison.Ordinal)); // the other six NPCs have no pool for mist: the rule names them
+        Assert.DoesNotContain(GameDataValidator.Validate(Complete.Value), static p => p.StartsWith("game/npcs/baker.json", StringComparison.Ordinal) || p.StartsWith(GameFiles.Weather, StringComparison.Ordinal)); // the other six NPCs have no pool for mist: the rule names them
     }
 
     [Fact]
@@ -64,7 +64,7 @@ public sealed class WeatherAnswerBundleTests
                 }
             }
 
-            Edit(copy, "game/weather.json", root =>
+            Edit(copy, GameFiles.Weather, root =>
             {
                 var kinds = root["kinds"]!.AsArray();
                 var mist = new JsonObject
@@ -96,7 +96,8 @@ public sealed class WeatherAnswerBundleTests
                 }));
                 Edit(copy, "agents/baker.json", root =>
                 {
-                    root["variantPools"]!.AsArray().Add(new JsonObject { ["id"] = "baker_mist", ["count"] = 1 });
+                    // The agents are in the shorthand (CL07), which leaves `variantPools` out (the loader derives them from the dialogue); a long-form file lists them.
+                    root["variantPools"]?.AsArray().Add(new JsonObject { ["id"] = "baker_mist", ["count"] = 1 });
                     var idle = root["states"]!.AsArray().First(static s => s!["id"]!.GetValue<string>() == "idle")!;
                     idle["transitions"]!.AsArray().Add(JsonNode.Parse("""{ "onHostEvent": "baker.mist", "to": "idle", "actions": [{ "dialogueIntent": "baker_mist", "variantPoolId": "baker_mist" }] }"""));
                 });

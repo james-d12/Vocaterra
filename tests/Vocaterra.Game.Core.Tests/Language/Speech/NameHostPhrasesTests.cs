@@ -61,7 +61,7 @@ public sealed class NameHostPhrasesTests
 
         var turn = Speak(session, "smith");
 
-        Assert.Contains("ask_name", TestGame.Bundle.Prompts["smith-open"].AllowedIntentIds);
+        Assert.Contains("ask_name", TestGame.Bundle.Prompts["smith.open"].AllowedIntentIds);
         var grammar = Constrained(recognizer).GrammarPhrases;
         Assert.Contains("me llamo " + player.ToLowerInvariant(), grammar);
         Assert.Contains("soy " + player.ToLowerInvariant(), grammar);
@@ -71,12 +71,12 @@ public sealed class NameHostPhrasesTests
     [Fact]
     public void ATurnAtAPromptThatDoesNotAllowAskNameGivesTheRecognizerNoName()
     {
-        var prompt = TestGame.Bundle.Prompts["smith-receive"]; // Z06d: every free-talk prompt allows ask_name; the order's receiving prompt does not
+        var prompt = TestGame.Bundle.Prompts["smith.receive"]; // Z06d: every free-talk prompt allows ask_name; the order's receiving prompt does not
         Assert.DoesNotContain("ask_name", prompt.AllowedIntentIds);
         var recognizer = new Hears("quiero pan", string.Empty);
         using var session = AtNpc("smith", recognizer);
 
-        _ = Speak(session, "smith", new GuideScene(TestGame.ViewpointOf(session)) { PromptOverride = "smith-receive" });
+        _ = Speak(session, "smith", new GuideScene(TestGame.ViewpointOf(session)) { PromptOverride = "smith.receive" });
 
         var grammar = Constrained(recognizer).GrammarPhrases;
         Assert.DoesNotContain("me llamo sam", grammar);
@@ -99,9 +99,9 @@ public sealed class NameHostPhrasesTests
     [Fact]
     public void TheHostPhrasesAreBuiltOnceAndOnlyAtAPromptThatAllowsAskName()
     {
-        var smith = TestGame.Bundle.Prompts["smith-open"];
+        var smith = TestGame.Bundle.Prompts["smith.open"];
         Assert.Equal(["me llamo Sam", "soy Sam"], SpokenUtteranceEvaluator.HostPhrasesFor(smith, PlayerNames.Default));
         Assert.Equal(["me llamo Ana", "soy Ana"], SpokenUtteranceEvaluator.HostPhrasesFor(smith, "Ana"));
-        Assert.Empty(SpokenUtteranceEvaluator.HostPhrasesFor(TestGame.Bundle.Prompts["smith-receive"], PlayerNames.Default));
+        Assert.Empty(SpokenUtteranceEvaluator.HostPhrasesFor(TestGame.Bundle.Prompts["smith.receive"], PlayerNames.Default));
     }
 }

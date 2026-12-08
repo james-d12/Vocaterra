@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "feedback/feedback-policy.json",
+  "description": "The feedback policy (FeedbackPolicy, Vocaterra.Nlp.Decision.Feedback): which kind of feedback each error gets, by how many times the learner has made it. Each error of a verdict gets the type of the most specific matching rule (an exact tag over a family over *, then the narrower repeat range, then a rule that names the difficulty, then the earlier rule). At most two items are kept per plan. A verdict the learner was not understood on gets notCommunicatedType.",
+  "type": "object",
+  "required": [
+    "rules"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/rule"
+      },
+      "description": "The rule table in declaration order. A rule that matches no error gives no item."
+    },
+    "notCommunicatedType": {
+      "type": "string",
+      "enum": [
+        "Recast",
+        "Hint",
+        "ExplicitCorrection",
+        "ModelPronunciation",
+        "SlowRepeat"
+      ],
+      "description": "The feedback type of a verdict that was not communicated. Left out, SlowRepeat."
+    }
+  },
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "required": [
+        "tagPattern",
+        "minRepeat",
+        "maxRepeat",
+        "type"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "tagPattern": {
+          "type": "string",
+          "pattern": "^(\\*|[^*\\s]+\\.\\*|[^*\\s]+)$",
+          "description": "The error tags the rule covers: * (any tag), a family with a trailing .* (pron.* is every pronunciation tag), or an exact tag (conj.tense)."
+        },
+        "minRepeat": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The lowest count of the learner's repeats of the tag the rule applies to (the current occurrence counts as 1)."
+        },
+        "maxRepeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "description": "The highest count it applies to; must not be below minRepeat (use 2147483647 for no limit)."
+        },
+        "difficulty": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Beginner",
+            "Intermediate",
+            "Advanced",
+            null
+          ],
+          "description": "The difficulty the rule is for; null (or left out) for any difficulty. A rule that names a difficulty beats one that does not, when the rest ties."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Recast",
+            "Hint",
+            "ExplicitCorrection",
+            "ModelPronunciation",
+            "SlowRepeat"
+          ],
+          "description": "The kind of feedback the rule gives."
+        }
+      }
+    }
+  }
+}

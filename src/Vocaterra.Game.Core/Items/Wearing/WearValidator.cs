@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items.Crafting;
 
 namespace Vocaterra.Game.Core.Items.Wearing;
@@ -21,7 +22,7 @@ public static class WearValidator
         {
             if (sources.Find(item.Durability!.Source) is null)
             {
-                problems.Add($"{ItemCatalogue.RelativePath}: '{item.Name}' wears by the source '{item.Durability.Source}', which is not one of {string.Join(", ", sources.Ids)}.");
+                problems.Add($"{GameFiles.Items}: '{item.Name}' wears by the source '{item.Durability.Source}', which is not one of {string.Join(", ", sources.Ids)}.");
             }
         }
 
@@ -30,17 +31,17 @@ public static class WearValidator
             var name = entry.Output.Lemma;
             if (items.Find(entry.Rule.Output) is { Durability: null })
             {
-                problems.Add($"{RecipeBook.RelativePath}: the repair row for '{name}' repairs an item that has no durability.");
+                problems.Add($"{GameFiles.Recipes}: the repair row for '{name}' repairs an item that has no durability.");
             }
 
             if (entry.Rule.Ingredients.Count != 1)
             {
-                problems.Add($"{RecipeBook.RelativePath}: the repair row for '{name}' must use exactly one material.");
+                problems.Add($"{GameFiles.Recipes}: the repair row for '{name}' must use exactly one material.");
             }
 
             if (entry.Rule.Station is null)
             {
-                problems.Add($"{RecipeBook.RelativePath}: the repair row for '{name}' names no station (repairs are done at the workbench).");
+                problems.Add($"{GameFiles.Recipes}: the repair row for '{name}' names no station (repairs are done at the workbench).");
             }
         }
 
