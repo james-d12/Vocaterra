@@ -1,0 +1,12 @@
+{
+  "answerSetId": "lesson-ayer-more",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "said",
+      "canonical": "compré agua",
+      "aliases": ["ayer compré agua", "yo compré agua", "compré agua ayer", "sí compré agua"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

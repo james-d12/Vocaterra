@@ -380,7 +380,7 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal(
             [
                 "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo",
-                "el-mercado", "en-la-panaderia", "ayer-y-manana",
+                "el-mercado", "en-la-panaderia",
             ],
             book.Lessons.Select(static l => l.Id));
         var after = book.Lessons.ToDictionary(static l => l.Id, static l => l.After);
@@ -389,7 +389,7 @@ public sealed class EnLaTiendaLessonTests
         Assert.Equal("numeros-y-pan", after["gente-del-pueblo"]);
         Assert.Equal("gente-del-pueblo", after["personas"]);
         Assert.Equal("personas", after["como-es"]);
-        Assert.Equal("en-la-panaderia", after["ayer-y-manana"]); // Z13: the old lesson moved to the end of the book; Z14 deletes it
+        Assert.Equal("manana-en-el-pueblo", after["el-mercado"]);
         Assert.Equal("como-es", after["ayer"]);
         Assert.Equal("ayer", after["ayer-en-el-pueblo"]);
         Assert.Equal("el-mercado", after["en-la-panaderia"]);
@@ -415,8 +415,10 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo"], required.Take(5));
         Assert.Contains("personas", required);
-        Assert.Contains("ayer-y-manana", required); // until Z14 deletes it
-        Assert.Equal(15, required.Count); // all fifteen (Ayer, lesson 10, since Z12), the optional bakery class too until Z14 takes it out
+        Assert.Equal(
+            ["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado"],
+            required); // Z14: lessons 1 to 13 in book order; ayer-y-manana is deleted and the bakery class is optional
+        Assert.DoesNotContain("en-la-panaderia", required);
     }
 
     [Fact]

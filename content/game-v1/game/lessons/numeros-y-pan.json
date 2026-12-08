@@ -71,7 +71,8 @@
       "prompt": "baker.open",
       "line": "numeros-y-pan.how_many.1",
       "person": "1sg",
-      "holdShop": true
+      "holdShop": true,
+      "slot": "qty=2"
     },
     {
       "id": "b5-coins",

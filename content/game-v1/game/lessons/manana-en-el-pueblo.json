@@ -149,7 +149,8 @@
       "prompt": "manana-en-el-pueblo.will_go",
       "line": "manana-en-el-pueblo.go.1",
       "person": "1sg",
-      "tense": "fut"
+      "tense": "fut",
+      "word": "panadería"
     },
     {
       "id": "m2-bye",

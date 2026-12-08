@@ -38,7 +38,7 @@
           "line": "baker.greet.1"
         },
         {
-          "phrase": "vendo-madera",
+          "phrase": "quiero-vender-madera",
           "line": "baker.greet.1"
         }
       ]
@@ -133,9 +133,9 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "compre-tres-manzanas",
-          "prompt": "el-mercado.market",
-          "line": "el-mercado.shopkeeper_market.1"
+          "phrase": "quiero-agua-por-favor",
+          "prompt": "first-class.want",
+          "line": "en-la-tienda.water.1"
         }
       ]
     },

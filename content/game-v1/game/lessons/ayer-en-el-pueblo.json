@@ -124,7 +124,8 @@
       "line": "ayer-en-el-pueblo.mar.1",
       "build": true,
       "person": "3sg",
-      "tense": "pret"
+      "tense": "pret",
+      "word": "panadería"
     },
     {
       "id": "a2-went",
@@ -133,7 +134,8 @@
       "prompt": "ayer-en-el-pueblo.we_went",
       "line": "ayer-en-el-pueblo.where_went.1",
       "person": "1pl",
-      "tense": "pret"
+      "tense": "pret",
+      "word": "panadería"
     },
     {
       "id": "a2-bye",

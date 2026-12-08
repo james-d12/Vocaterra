@@ -890,6 +890,18 @@ public sealed partial class LessonRunner
             return ($"wrong verb: said {saidLemma}, expected {lemma}", step.LemmaRetry);
         }
 
+        // Z16: the value the phrase is told apart by when the intent does not see it (quince panes and veinte panes are both state_have; caro and barato both describe): a slot value
+        // the reading has («qty=15»), or a word it has not (the lemma barato).
+        if (step.Slot is { } slotSpec && AnswerReadings.WrongSlot(turn.Slots, slotSpec) is { } saidSlot)
+        {
+            return ($"wrong value: said {saidSlot}, expected {slotSpec}", step.ValueRetry);
+        }
+
+        if (step.Word is { } wantedWord && AnswerReadings.WrongWord(turn.Words, wantedWord) is { } saidWord)
+        {
+            return ($"wrong word: {saidWord}", step.ValueRetry);
+        }
+
         // Z02c: the line with the other negation than the phrase («tengo agua» for «no tengo agua»). The phrase's own reading at the step's prompt is the reference.
         if (step.Phrase is { } phrase && !NegationAgrees(turn, phrase, step.Prompt ?? turn.Prompt))
         {

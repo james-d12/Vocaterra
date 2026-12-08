@@ -7,56 +7,44 @@
   "autoStart": false,
   "after": "manana-en-el-pueblo",
   "session": 11,
-  "verbs": [
-    {
-      "lemma": "vender",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "pagar",
-      "person": "1",
-      "number": "sg",
-      "tense": "pres"
-    },
-    {
-      "lemma": "vender",
-      "person": "1",
-      "number": "sg",
-      "tense": "ir-a"
-    },
-    {
-      "lemma": "vender",
-      "person": "1",
-      "number": "sg",
-      "tense": "fut"
-    },
-    {
-      "lemma": "vender",
-      "person": "2",
-      "number": "sg",
-      "tense": "fut"
-    }
-  ],
   "speakers": {
     "el-mercado.baker_market": "baker",
-    "el-mercado.cheaper": "farmer",
-    "el-mercado.dear": "farmer",
-    "el-mercado.farmer_market": "farmer",
+    "el-mercado.coat": "shopkeeper",
+    "el-mercado.coat_bye": "shopkeeper",
+    "el-mercado.coat_price": "shopkeeper",
     "el-mercado.fifteen": "baker",
     "el-mercado.mar": "baker",
-    "el-mercado.pay": "baker",
-    "el-mercado.sell": "baker",
-    "el-mercado.shopkeeper_market": "shopkeeper",
-    "el-mercado.twenty": "baker",
-    "el-mercado.will_sell": "farmer"
+    "el-mercado.more": "baker",
+    "el-mercado.need": "baker",
+    "el-mercado.pay": "farmer",
+    "el-mercado.price": "farmer",
+    "el-mercado.twenty": "baker"
   },
   "steps": [
+    {
+      "id": "k0-how",
+      "type": "answer",
+      "phrase": "bien-gracias",
+      "prompt": "first-words.wellbeing",
+      "line": "numeros-y-pan.how.1",
+      "build": true
+    },
     {
       "id": "k0-review",
       "type": "review",
       "candidates": [
+        {
+          "phrase": "quiero-dos-panes",
+          "line": "numeros-y-pan.how_many.1"
+        },
+        {
+          "phrase": "no-tengo-cuatro-monedas",
+          "line": "numeros-y-pan.total.1"
+        },
+        {
+          "phrase": "voy-a-comprar-pan",
+          "line": "numeros-y-pan.next.1"
+        },
         {
           "phrase": "manana-comprare-pan",
           "line": "manana-en-el-pueblo.tomorrow.1"
@@ -68,14 +56,20 @@
       ]
     },
     {
-      "id": "k0-intro",
-      "type": "explain"
-    },
-    {
       "id": "k1-fifteen",
       "type": "listen",
       "line": "el-mercado.fifteen.1",
       "correct": 0
+    },
+    {
+      "id": "k1-loaves",
+      "type": "answer",
+      "phrase": "tienes-quince-panes",
+      "prompt": "el-mercado.loaves",
+      "line": "el-mercado.baker_market.1",
+      "person": "2sg",
+      "tense": "pres",
+      "slot": "qty=15"
     },
     {
       "id": "k1-twenty",
@@ -84,30 +78,25 @@
       "correct": 0
     },
     {
-      "id": "k1-loaves",
+      "id": "k1-more",
       "type": "answer",
       "phrase": "tienes-veinte-panes",
       "prompt": "el-mercado.loaves",
-      "line": "el-mercado.baker_market.1",
+      "line": "el-mercado.more.1",
       "person": "2sg",
-      "tense": "pres"
+      "tense": "pres",
+      "slot": "qty=20"
     },
     {
-      "id": "k2-sell",
+      "id": "k2-help",
       "type": "answer",
-      "phrase": "quiero-vender-madera",
-      "prompt": "el-mercado.sell",
-      "line": "el-mercado.sell.1",
-      "person": "1sg",
-      "tense": "pres"
+      "phrase": "si-puedo-buscar-madera",
+      "prompt": "numeros-y-pan.wood_plan",
+      "line": "el-mercado.need.1",
+      "lemma": "poder"
     },
     {
-      "id": "k2-pay",
-      "type": "model",
-      "line": "el-mercado.pay.1"
-    },
-    {
-      "id": "k3-wood",
+      "id": "k2-wood",
       "type": "do",
       "point": "árbol",
       "trigger": {
@@ -116,7 +105,7 @@
       }
     },
     {
-      "id": "k3-back",
+      "id": "k2-back",
       "type": "do",
       "pointPlace": "npc.baker",
       "trigger": {
@@ -127,9 +116,18 @@
     {
       "id": "k3-sell",
       "type": "answer",
-      "phrase": "vendo-madera",
-      "prompt": "baker.open",
-      "line": "baker.greet.1"
+      "phrase": "quiero-vender-madera",
+      "prompt": "el-mercado.sell",
+      "line": "baker.greet.1",
+      "slot": "item=madera"
+    },
+    {
+      "id": "k3-bye",
+      "type": "answer",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "baker.bye.1",
+      "build": true
     },
     {
       "id": "k4-walk",
@@ -141,60 +139,27 @@
       }
     },
     {
-      "id": "k4-all",
+      "id": "k4-cheap",
       "type": "answer",
       "npc": "farmer",
-      "phrase": "cuanto-es-todo",
-      "prompt": "farmer.open",
-      "line": "el-mercado.farmer_market.1"
-    },
-    {
-      "id": "k4-dear",
-      "type": "answer",
-      "npc": "farmer",
-      "phrase": "es-muy-caro",
+      "phrase": "es-barato",
       "prompt": "el-mercado.dear",
-      "line": "el-mercado.dear.1",
-      "person": "3sg"
+      "line": "el-mercado.price.1",
+      "person": "3sg",
+      "word": "barato"
     },
     {
-      "id": "k5-cheaper",
+      "id": "k4-buy",
       "type": "answer",
       "npc": "farmer",
-      "phrase": "mas-barato-que",
-      "prompt": "el-mercado.cheaper",
-      "line": "el-mercado.cheaper.1",
-      "person": "3sg"
+      "phrase": "quiero-una-manzana-roja-por-favor",
+      "prompt": "farmer.open",
+      "line": "el-mercado.pay.1",
+      "build": true,
+      "person": "1sg"
     },
     {
-      "id": "k5-fruit",
-      "type": "repeat",
-      "npc": "farmer",
-      "phrase": "puedo-pagar-con-fruta",
-      "prompt": "farmer.open"
-    },
-    {
-      "id": "k5-tomorrow",
-      "type": "answer",
-      "npc": "farmer",
-      "phrase": "manana-vendere-fruta",
-      "prompt": "el-mercado.will_sell",
-      "line": "el-mercado.will_sell.1",
-      "person": "1sg",
-      "tense": "fut"
-    },
-    {
-      "id": "k6-buy",
-      "type": "do",
-      "npc": "farmer",
-      "trigger": {
-        "event": "item_given",
-        "npc": "farmer",
-        "detail": "manzana, request"
-      }
-    },
-    {
-      "id": "k7-walk",
+      "id": "k5-walk",
       "type": "do",
       "npc": "farmer",
       "pointPlace": "stall",
@@ -204,33 +169,35 @@
       }
     },
     {
-      "id": "k7-bought",
+      "id": "k5-ask",
       "type": "answer",
       "npc": "shopkeeper",
-      "phrase": "compre-tres-manzanas",
-      "prompt": "el-mercado.market",
-      "line": "el-mercado.shopkeeper_market.1",
-      "person": "1sg",
-      "tense": "pret"
+      "phrase": "cuanto-cuesta",
+      "prompt": "en-la-tienda.price",
+      "line": "el-mercado.coat.1",
+      "build": true
     },
     {
-      "id": "k8-review",
-      "type": "review",
+      "id": "k5-dear",
+      "type": "answer",
       "npc": "shopkeeper",
-      "candidates": [
-        {
-          "phrase": "hay-pan",
-          "line": "personas.look.1"
-        }
-      ]
+      "phrase": "es-caro",
+      "prompt": "el-mercado.dear",
+      "line": "el-mercado.coat_price.1",
+      "person": "3sg",
+      "word": "caro"
     },
     {
-      "id": "k8-table",
-      "type": "explain",
-      "npc": "shopkeeper"
+      "id": "k5-bye",
+      "type": "answer",
+      "npc": "shopkeeper",
+      "phrase": "adios",
+      "prompt": "first-words.bye",
+      "line": "el-mercado.coat_bye.1",
+      "build": true
     },
     {
-      "id": "k8-recap",
+      "id": "k6-recap",
       "type": "recap",
       "npc": "shopkeeper"
     }

@@ -130,26 +130,6 @@
       "aliases": ["nosotros queremos pan", "queremos pan, por favor", "necesitamos pan"]
     },
     {
-      "answerId": "ayer-comi-fruta",
-      "canonical": "ayer comí fruta",
-      "aliases": ["comí fruta", "yo comí fruta", "ayer comí pan", "comí pan", "comí fruta ayer", "ayer comí una fruta", "ayer comí frutas"]
-    },
-    {
-      "answerId": "ayer-fui-al-rio",
-      "canonical": "ayer fui al río",
-      "aliases": ["fui al río", "sí, fui al río", "yo fui al río", "ayer fui a la tienda", "sí, ayer fui al río", "fui al río ayer", "sí, fui al río ayer"]
-    },
-    {
-      "answerId": "ayer-bebi-agua",
-      "canonical": "ayer bebí agua",
-      "aliases": ["bebí agua", "sí, bebí agua", "sí, ayer bebí agua", "yo bebí agua", "bebí agua ayer"]
-    },
-    {
-      "answerId": "voy-a-ir-al-rio",
-      "canonical": "mañana voy a ir al río",
-      "aliases": ["voy a ir al río", "yo voy a ir al río", "mañana voy a ir a la tienda", "voy a ir al río mañana"]
-    },
-    {
       "answerId": "es-grande",
       "canonical": "es grande",
       "aliases": ["el pan es grande", "sí, es grande", "es muy grande"]

@@ -161,12 +161,11 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
 
 ## Yesterday and tomorrow, the tense check (S27, D-game-19)
 
-- **Ayer y mañana** (session 3, the mayor then the shopkeeper, 21 steps with V10's two `review` steps, `autoStart`): the present of `ir` (voy, vas, va, vamos, van, listed once), the near future with `ir a` + an infinitive
-  (`Voy a comer pan.`, `Vamos a comer fruta.`, `Mañana voy a ir al río.`; `Ellos van a comer pan.` is heard) and a few preterite forms, yo and tú (comí, bebí, fui; comiste, bebiste, fuiste), with the time words
-  `hoy`, `ayer` and `mañana`. The mayor covers today and tomorrow, a walk to the stall (the same short walk as Personas) leads to the shopkeeper, who asks about yesterday: `¿Qué comiste ayer?`,
-  `¿Fuiste al río ayer?`, `¿Bebiste agua ayer?` and, last, `¿Qué vas a hacer mañana?`. The answers are statements about an action in any tense (the intent `state_action`), so nothing is handed over.
-  The lesson of the newest session comes first at an NPC (a learner who reaches session 3 without session 2's `personas` is offered `ayer-y-manana`, and `personas` after it).
-  `--session 3 --lesson-run ayer-y-manana` runs it with typed answers, walking from the mountain ledge to the mayor and then the stall.
+- **Ayer y mañana** was deleted in Z14 (2026-12-07); its forms are taught in lessons 5, 6, 8 and 10 (`docs/game/curriculum-plan.md` 3.7). The tense check below stays.
+- **A value the intent does not see (Z16).** A step may declare `slot` (`qty=15`, `item=madera`: a slot value the core reads from the answer) or `word` (`barato`: a lemma one word of the answer must have, where the reading has no slot for it), with a
+  `valueRetry` line (`lesson.<id>.<step>.valueRetry`). An answer with the right intent and another value (`tienes veinte panes` for `tienes quince panes`, `es caro` for `es barato`) is a miss with that retry line, not a use of the phrase; a slot
+  the answer lacks is the other value, so use `word` where an answer may leave the slot out (a place said without `a la`). A check item in `game/checks.json` carries the same two fields, graded without a retry line. The validator rejects a `slot` or
+  `word` its own phrase's Spanish does not hold.
 - **The tense of the answer's verb.** A step may declare `tense` (`pres`, `pret`, `ir-a` or, since V16, `fut`; below) with a `tenseRetry` line, next to S26's `person`. The runner reads the answer's finite verbs from the turn's word readings:
   for `pret` and `pres` one finite verb with that tense is enough; for `ir-a` it looks for a form of `ir` in the present, then `a`, then an infinitive (`voy a comer`; `vamos` is read as an imperative or a present, both count;
   `iba a comer` is a past, V16).
@@ -515,6 +514,13 @@ can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a fr
 **Lesson 10 `ayer` (Z12, 2026-12-07).** The villager, a2, session 8, 11 steps (7 said); five new items ayer, compré, comí, fui, tuve; the past said in the first person, each answer with `person: 1sg` and `tense: pret`; «tuve» is said in «tuve que ir» (the owner, 2026-12-07) and «quería», «tenía» are heard only. A present without a time word is a lesson miss with the tense retry; with «ayer» the core flags `conj.tense` (a slip) and the step goes on. The step's tense check reads the first verb only. A lesson id may be an ordinary Spanish word: `NoLessonIdsInSourceTests` exempts «ayer» in the Spanish pack.
 
 **Lessons 11 and 12 (Z13, 2026-12-07).** «Ayer en el pueblo» (`ayer-en-el-pueblo`, villager, smith, fisher, session 9): the village's yesterday in the third person and «nosotros» (hizo, fue, fuimos, comieron, compró), each fact heard from an NPC before the learner retells it with another person; checks `person` and `tense: pret`. «Mañana en el pueblo» (`manana-en-el-pueblo`, baker, smith, fisher, session 10): the one-word future (compraré, buscaré, iré, haré) next to «voy a»; each answer `person: 1sg, tense: fut`; «voy a» and a present with a time word are credited with the `futureNote`. (Lesson 10 counts 8 new items by `LessonMetrics`, not five; the owner allowed them.)
+
+**Lesson 13 and the book's end (Z14, 2026-12-07).** «El mercado» (`el-mercado`, the baker, the farmer and the shopkeeper, session 11,
+19 steps, 5 new items: quince, veinte, vender, caro, barato): counts to 15 and 20 («Tienes quince panes»), a real sale of wood («Quiero
+vender madera»), a real purchase of an apple after «Es barato», and «¿Cuánto cuesta?» / «Es caro» at Pablo's coat; the recap greets the
+player by name. `--skip-to-session 11 --lesson-run el-mercado` runs it (about 7 to 9 minutes). `ayer-y-manana` is deleted;
+`requiredLessons` lists lessons 1 to 13 and the pass opens after them; `en-la-panaderia` (the bakery class) is optional. Lesson 10
+`ayer` gained `y2-more` («Compré agua.», 12 steps).
 
 ## The person retry in a two-clause line (Z07b)
 

@@ -5,7 +5,7 @@
     {
       "answerId": "river",
       "canonical": "fuimos al río",
-      "aliases": ["nosotros fuimos al río", "ayer fuimos al río", "fuimos al río ayer", "sí fuimos al río", "mar y yo fuimos al río", "ayer mar y yo fuimos al río", "mar y yo fuimos al río ayer", "tú y yo fuimos al río", "ayer tú y yo fuimos al río", "tú y yo fuimos al río ayer", "luz y yo fuimos al río", "ayer luz y yo fuimos al río", "luz y yo fuimos al río ayer"]
+      "aliases": ["nosotros fuimos al río", "ayer fuimos al río", "fuimos al río ayer", "sí fuimos al río", "mar y yo fuimos al río", "ayer mar y yo fuimos al río", "mar y yo fuimos al río ayer", "tú y yo fuimos al río", "ayer tú y yo fuimos al río", "tú y yo fuimos al río ayer", "luz y yo fuimos al río", "ayer luz y yo fuimos al río", "luz y yo fuimos al río ayer", "fuimos a la panadería", "nosotros fuimos a la panadería", "ayer fuimos a la panadería", "fuimos a la panadería ayer", "sí fuimos a la panadería", "mar y yo fuimos a la panadería", "ayer mar y yo fuimos a la panadería", "mar y yo fuimos a la panadería ayer", "tú y yo fuimos a la panadería", "luz y yo fuimos a la panadería"]
     },
     { "include": "help-dont-know" }
   ]

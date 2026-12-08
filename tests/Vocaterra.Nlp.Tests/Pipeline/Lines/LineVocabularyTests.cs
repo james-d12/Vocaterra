@@ -8,17 +8,17 @@ public class LineVocabularyTests
     {
         { "farmer.open", "¿cuántos son todo?", "ask_total", true, ["noun.number=cuánto", "conj.person=es"] }, // M75: no answer phrase is one slip away; the grammar errors name the words
         { "mayor.open", "tengo diez anos", "unknown", false, ["vocab.unknown"] },
-        { "el-mercado.market", "compré three manzanas", "state_action", true, ["vocab.unknown=tres"] },
+        { "shopkeeper.need", "compré three manzanas", "state_action", true, ["vocab.unknown=tres"] },
         { "manana-en-el-pueblo.will_go", "mañana iré al glorp", "state_action", true, ["vocab.unknown=río"] },
         { "manana-en-el-pueblo.will_go", "glorp iré al río", "state_action", false, ["vocab.unknown"] },
-        { "el-mercado.market", "compré tres glorps", "unknown", false, ["vocab.unknown"] },
+        { "shopkeeper.need", "compré tres glorps", "unknown", false, ["vocab.unknown"] },
         { "first-words.hello", "me llamo ana", "unknown", false, [] }, // M78: a name after me llamo is no unknown word, at any prompt
         { "first-words.hello", "hola me llamo marta", "greet", true, [] },
         { "first-words.hello", "Pedro", "unknown", false, [] }, // M78: a lone capitalised word of a free line is a name
         { "first-words.hello", "soy pedro", "unknown", false, [] },
         { "first-words.hello", "hola, soy pedro", "greet", true, [] },
         { "first-words.hello", "hola pedro", "greet", true, [] },
-        { "smith.open", "buenos días pedro", "unknown", false, [] }, // no intent takes a name after buenos días, but it is no unknown word
+        { "smith.open", "buenos días pedro", "unknown", false, [] }, // no intent takes a name the lexicon lacks after buenos días, but it is no unknown word
         { "first-words.hello", "quiero pedro", "unknown", false, ["vocab.unknown"] }, // M78: an unknown word anywhere else stays unknown
         { "first-words.hello", "hace pedro", "unknown", false, ["vocab.unknown"] },
         { "manana-en-el-pueblo.will_go", "pasado mañana iré al río con Mar", "state_action", true, [] }, // M75: correct Spanish, a word added to the answer: no near miss

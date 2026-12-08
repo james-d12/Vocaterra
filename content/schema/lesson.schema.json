@@ -195,6 +195,16 @@
           "pattern": "^[123](sg|pl)$",
           "description": "repeat, answer: the person of the verb the step expects (its retry line is the locale's lesson.<id>.<step>.personRetry)."
         },
+        "slot": {
+          "type": "string",
+          "pattern": "^[^=]+=[^=]+$",
+          "description": "repeat, answer (Z16): a slot value the answer must have beyond its intent, name=value (qty=15), where the core reads the slot; the step's phrase must have it (its retry line is the locale's lesson.<id>.<step>.valueRetry)."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "description": "repeat, answer (Z16): a lemma one word of the answer must have beyond its intent (barato), where the reading has no slot for it; the step's phrase must have it (retry line: valueRetry)."
+        },
         "lemma": {
           "type": "string",
           "minLength": 1,

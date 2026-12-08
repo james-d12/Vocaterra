@@ -112,6 +112,7 @@ public static class GameDataValidator
         CheckRenewal(data, problems);
         CheckPlanting(data, problems);
         CheckLessonLevels(data, problems);
+        CheckExpectedValues(data, problems);
         CheckActivities(data, problems);
         return problems;
     }
@@ -231,7 +232,7 @@ public static class GameDataValidator
             allowed.UnionWith(new[] { "title", "text", "summary", "objective" }.Select(field => LessonBook.LessonId(lesson.Id, field)));
             foreach (var step in lesson.Steps)
             {
-                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "presentNote", "futureNote", "hud" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
+                allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "valueRetry", "presentNote", "futureNote", "hud" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
                 allowed.UnionWith(Enumerable.Range(1, LessonBook.MaxOptions).Select(n => LessonBook.StepId(lesson.Id, step.Id, "option." + n.ToString(CultureInfo.InvariantCulture))));
             }
         }
@@ -748,6 +749,53 @@ public static class GameDataValidator
                 {
                     problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' has pointWhile '{step.PointWhile}', which is not a step of an objective.");
                 }
+            }
+        }
+    }
+
+    // Z16: a step (or a check item) that expects a slot value or a word beyond its intent expects what its own phrase holds: the phrase's Spanish, read at the step's prompt, has that slot
+    // value (qty=15) or a word of that lemma (barato). Otherwise the step could never be answered with its own phrase.
+    private static void CheckExpectedValues(GameData data, List<string> problems)
+    {
+        TypedUtteranceEvaluator? reader = null;
+        string? Hold(string phraseId, string promptId, string? slot, string? word)
+        {
+            if (data.Phrases.Find(phraseId) is not { } row || !data.Bundle.Prompts.TryGetValue(promptId, out var prompt))
+            {
+                return null; // the missing phrase or prompt is another check's problem
+            }
+
+            reader ??= new TypedUtteranceEvaluator(data.Bundle);
+            var analysis = reader.Analyze(row.Spanish, prompt);
+            if (slot is not null && AnswerReadings.WrongSlot(analysis.Verdict.Slots, slot) is { } said)
+            {
+                return $"expects the slot value {slot}, and its phrase '{phraseId}' (“{row.Spanish}”) reads {said} there";
+            }
+
+            if (word is not null && AnswerReadings.WrongWord(analysis.Words is { } resolved ? GuideWord.From(resolved) : null, word) is not null)
+            {
+                return $"expects the word '{word}', and its phrase '{phraseId}' (“{row.Spanish}”) has none of that lemma";
+            }
+
+            return null;
+        }
+
+        foreach (var lesson in data.Lessons.Lessons)
+        {
+            foreach (var step in lesson.Steps.Where(static step => step.Phrase is not null && (step.Slot is not null || step.Word is not null)))
+            {
+                if (Hold(step.Phrase!, step.Prompt ?? string.Empty, step.Slot, step.Word) is { } problem)
+                {
+                    problems.Add($"{LessonBook.Folder}{lesson.Id}.json: the step '{step.Id}' {problem}.");
+                }
+            }
+        }
+
+        foreach (var item in data.Checks.Where(static item => item.Kind == CheckItemKind.Production && (item.Slot is not null || item.Word is not null)))
+        {
+            if (Hold(item.Phrase, item.Prompt, item.Slot, item.Word) is { } problem)
+            {
+                problems.Add($"game/checks.json: the item '{item.Id}' {problem}.");
             }
         }
     }

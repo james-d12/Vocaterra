@@ -7,17 +7,17 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
 /// The spine verb a step expects (Z06b, G3: <c>lemma</c> and <c>lemmaRetry</c>) and the other triggers that complete a <c>do</c> step (<c>alsoOn</c>). The lessons are built
-/// here, not in <c>content/game-v1</c>; the lines are read at <c>ayer-y-manana.plan</c>, where «quiero», «puedo» and «voy a» followed by an infinitive all read <c>state_action</c>.
+/// here, not in <c>content/game-v1</c>; the lines are read at <c>el-pueblo.plan_there</c>, where «quiero», «puedo» and «voy a» followed by an infinitive all read <c>state_action</c>.
 /// </summary>
 public sealed class LemmaAndAlsoOnStepTests
 {
-    private const string LemmaRetry = "Use the verb poder: Puedo comer pan.";
+    private const string LemmaRetry = "Use the verb poder: Puedo comprar pan.";
 
     private const string Retry = "Retry line.";
 
     private static string Lesson(string? lemma) => $$"""
         { "schemaVersion": 1, "lessons": [ { "id": "spine", "npc": "guide", "level": "a1", "title": "Spine", "english": "Spine.", "autoStart": false, "steps": [
-          { "id": "say", "type": "repeat", "phrase": "voy-a-comer-pan", "prompt": "ayer-y-manana.plan", "attempts": 3, "english": "Say it.", "retry": "{{Retry}}"{{(lemma is null ? string.Empty : $", \"lemma\": \"{lemma}\"")}} },
+          { "id": "say", "type": "repeat", "phrase": "voy-a-comprar-pan", "prompt": "el-pueblo.plan_there", "attempts": 3, "english": "Say it.", "retry": "{{Retry}}"{{(lemma is null ? string.Empty : $", \"lemma\": \"{lemma}\"")}} },
           { "id": "end", "type": "explain", "english": "Done." } ] } ] }
         """;
 
@@ -41,14 +41,14 @@ public sealed class LemmaAndAlsoOnStepTests
     private static bool Credited(VoxelSession session) => session.Lessons.Current is { Id: "end" };
 
     [Theory]
-    [InlineData("poder", "puedo comer pan", true)]
-    [InlineData("poder", "voy a comer pan", false)]
-    [InlineData("poder", "quiero comer pan", false)]
-    [InlineData("ir", "voy a comer pan", true)]
-    [InlineData("ir", "puedo comer pan", false)]
-    [InlineData("querer", "quiero comer pan", true)]
-    [InlineData("querer", "voy a comer pan", false)]
-    [InlineData("querer", "puedo comer pan", false)]
+    [InlineData("poder", "puedo comprar pan", true)]
+    [InlineData("poder", "voy a comprar pan", false)]
+    [InlineData("poder", "quiero comprar pan", false)]
+    [InlineData("ir", "voy a comprar pan", true)]
+    [InlineData("ir", "puedo comprar pan", false)]
+    [InlineData("querer", "quiero comprar pan", true)]
+    [InlineData("querer", "voy a comprar pan", false)]
+    [InlineData("querer", "puedo comprar pan", false)]
     public void AStepWithALemmaCreditsOnlyThatSpineVerb(string lemma, string said, bool credited)
     {
         var session = Session(Lesson(lemma));
@@ -63,18 +63,18 @@ public sealed class LemmaAndAlsoOnStepTests
     public void AWrongVerbShowsTheLemmaRetryOrTheOrdinaryRetry()
     {
         var session = Session(Lesson("poder"));
-        _ = session.Say("voy a comer pan");
+        _ = session.Say("voy a comprar pan");
         Assert.Equal(LemmaRetry, session.Lessons.View!.Hint);
 
         var plain = Session(Lesson("poder"), lemmaRetry: null);
-        _ = plain.Say("voy a comer pan");
+        _ = plain.Say("voy a comprar pan");
         Assert.Equal(Retry, plain.Lessons.View!.Hint);
     }
 
     [Theory]
-    [InlineData("puedo comer pan")]
-    [InlineData("voy a comer pan")]
-    [InlineData("quiero comer pan")]
+    [InlineData("puedo comprar pan")]
+    [InlineData("voy a comprar pan")]
+    [InlineData("quiero comprar pan")]
     public void AStepWithoutALemmaIsUnchanged(string said)
     {
         var session = Session(Lesson(null));

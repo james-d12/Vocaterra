@@ -377,7 +377,7 @@ public sealed class BookPagesTests
         Assert.Equal("personas", title.Practise); // the "Ask for a class" button
         Assert.True(title.Ask);
         Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer").Why.Aside); // Z12: lesson 10 comes after ¿Cómo es?
-        Assert.Equal("after “En la panadería”", LessonLines(session, "ayer-y-manana").Why.Aside); // Z13: the old lesson waits at the end of the book
+        Assert.Equal("meet Luz first", LessonLines(session, "en-la-panaderia").Why.Aside); // Z14: the optional class waits at the end of the book (for the baker, whom the player has not met here)
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
     }
 
@@ -413,7 +413,7 @@ public sealed class BookPagesTests
         var (title, _) = LessonLines(session, "personas");
         Assert.StartsWith("in progress: ", title.Aside, StringComparison.Ordinal);
         Assert.Equal(BookMark.Half, title.Mark); // under way: no wait text
-        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 13, "mayor"), session.Lessons.WaitOf("ayer-y-manana")); // Z13: the old lesson waits at the end of the book, session 13
+        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 12, "baker"), session.Lessons.WaitOf("en-la-panaderia")); // Z14: the optional class waits at the end of the book, session 12
     }
 
     [Fact]

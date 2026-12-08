@@ -40,6 +40,7 @@
     "ayer.ayer_have": "mayor",
     "ayer.ayer_how": "mayor",
     "ayer.ayer_model": "mayor",
+    "ayer.ayer_more": "mayor",
     "ayer.ayer_thirst": "mayor",
     "ayer.ayer_where": "mayor",
     "ayer.ayer_why": "mayor"
@@ -82,6 +83,16 @@
       "phrase": "ayer-compre-pan",
       "prompt": "ayer.ayer_bought",
       "line": "ayer.ayer_bought.1",
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
+      "id": "y2-more",
+      "type": "answer",
+      "phrase": "compre-agua",
+      "prompt": "ayer.ayer_more",
+      "line": "ayer.ayer_more.1",
+      "build": true,
       "person": "1sg",
       "tense": "pret"
     },

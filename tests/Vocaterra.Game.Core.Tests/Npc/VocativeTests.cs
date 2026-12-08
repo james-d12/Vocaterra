@@ -185,7 +185,7 @@ public sealed class VocativeTests
         Assert.Equal("a3-bye", session.Lessons.Current!.Id);
 
         var mar = YesterdayLessonTests.AtStep("a1-mar");
-        var told = mar.Say("Mar fue al río"); // said to the mayor: Mar is the subject
+        var told = mar.Say("Mar fue a la panadería"); // said to the mayor: Mar is the subject (and the bakery is where he went: Z16)
         Assert.Contains(told.Words!, static w => w.Text == "mar");
         Assert.Equal("a2-went", mar.Lessons.Current!.Id);
     }

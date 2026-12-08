@@ -120,6 +120,16 @@ public sealed class CheckGrader
             return false;
         }
 
+        if (item.Slot is { } slot && AnswerReadings.WrongSlot(verdict.Slots, slot) is not null)
+        {
+            return false;
+        }
+
+        if (item.Word is { } word && AnswerReadings.WrongWord(words, word) is not null)
+        {
+            return false;
+        }
+
         return item.Lemma is not { } lemma || AnswerReadings.WrongLemma(errors, words, lemma, null) is null;
     }
 
