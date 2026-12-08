@@ -2,7 +2,9 @@
 
 Asked for by the owner on `main` at `0ecd58ac` (2026-12-07): a general, repository-wide architectural review identifying Critical and High issues across overall code structure, assembly/module boundaries, `Vocaterra.Game.Core`, `Vocaterra.Game` (rendering, OpenGL interop, streaming/LOD, UI), `Vocaterra.Nlp` and `Vocaterra.Nlp.Es`, `Vocaterra.Host`, `content/game-v1`, build/packaging/CI, and `docs/` governance. It builds on — without duplicating — the two narrower prior reviews: [the 2026-11-16 codebase review](2026-11-16-codebase-review.md) (`feature/biomes` world/LOD/rendering slice) and [the 2026-12-04 NLP architecture review](2026-12-04-nlp-architecture-review.md) (`Vocaterra.Nlp` / `Vocaterra.Nlp.Es` internals).
 
-Every finding below was verified directly against `main` at `0ecd58ac`. Section 7 records the owner's architectural decisions confirmed on 2026-12-07, and Section 8 details the OpenGL 4.5/4.6 Core migration scope.
+Every finding below was verified directly against `main` at `0ecd58ac`. Section 7 records the owner's architectural decisions confirmed on 2026-12-07 and updated on 2026-12-08, and Section 8 preserves the OpenGL 4.5/4.6 Core migration analysis as parked reference.
+
+> **Status update (2026-12-08, `main` at `f29f036f`):** Since `0ecd58ac`, **C2** (182 MiB WAV RAM pinning) was **resolved** in PR #99 (M112, `24b4d88d`), **H2**'s active runtime bugs and pipeline/linter drift were **resolved** in PR #98 (`94a4e77d`, `feature/nlp-tightening`), and **H1** was **partially addressed** in PR #91 (`f29f036f`, `feature/content-layers` — `IBundleSource`/`LayoutSource` seam and `-p:VocaterraLexiconSeed` merged; physical layer split CL12–CL18 parked). On **2026-12-08**, the owner also revised **Decision 1 (Rendering)**: **keep MonoGame**, retire only the duplicate MonoGame chunk/far-terrain fallback so Silk.NET OpenGL is the single terrain backend, and park Section 8's wholesale migration off MonoGame.
 
 ---
 
@@ -23,23 +25,23 @@ Every finding below was verified directly against `main` at `0ecd58ac`. Section 
 
 ### Overall Verdict: High Structural Strain Across Four Seams
 
-Rapid growth (~373k total LOC) across ~15 feature series without structural refactoring has accumulated **5 Critical** and **7 High** architectural issues across four seams:
+Rapid growth (~373k total LOC) across ~15 feature series without structural refactoring had accumulated **5 Critical** and **7 High** architectural issues at `0ecd58ac` (**4 Critical** and **7 High** remain open or partial at `f29f036f`) across four seams:
 
-1. **Packaging, Licensing & Memory Architecture:** `Vocaterra.Nlp` directly bundles ~1.18 GB of native ML/ASR/TTS runtimes (including statically linked **GPL-3.0 `espeak-ng`**) inside an Apache-2.0 library, forcing 6-project DLL-collision hacks, while `ContentLoader` eagerly reads and permanently pins **182.12 MiB of unused `speech/*.wav` files** in RAM on every load.
+1. **Packaging & Licensing Architecture:** `Vocaterra.Nlp` directly bundles ~1.18 GB of native ML/ASR/TTS runtimes (including statically linked **GPL-3.0 `espeak-ng`**) inside an Apache-2.0 library, forcing 6-project DLL-collision hacks. *(The companion memory issue — `ContentLoader` pinning 182.12 MiB of unused `speech/*.wav` files in RAM — was resolved in PR #99 / M112.)*
 2. **Monolithic Collapse & God Classes in Game Core:** `Vocaterra.Game.Core` (93k LOC) has **no internal layering tests**; **29 of 33 top-level folders form a single cyclic Strongly Connected Component (SCC)**, anchored by a **6,010-LOC `VoxelSession : GuideSession` partial-class hierarchy** (30 files, 65 fields).
 3. **Runtime Reliability, Concurrency & UI/Rendering Fragility:** Real concurrency races in `TurnWorker`/`NpcService`, GPU texture and world-graph memory leaks across Title ↔ World transitions, silent worker-thread exception swallowing, unprotected dual-backend Silk.NET OpenGL state sharing, and split immediate-mode UI layout math causing a **verified live unclickable-button bug** in `StationLayer`.
-4. **Documentation & Governance Breakdown:** Authoritative agent and developer docs (`README.md`, `CLAUDE.md`, `.claude/agents/orchestrator.md`, `docs/game/architecture.md`, `docs/process/code-guidelines.md`) directly contradict each other and the codebase; the active specification is trapped inside a **32.3 MB binary `.docx`**; and all **10 findings from the 2026-12-04 NLP review remain open** on `main`.
+4. **Documentation & Governance Breakdown:** Authoritative agent and developer docs (`README.md`, `CLAUDE.md`, `.claude/agents/orchestrator.md`, `docs/game/architecture.md`, `docs/process/code-guidelines.md`) directly contradict each other and the codebase; the active specification is trapped inside a **32.3 MB binary `.docx`**; and structural Spanish leaks plus the disambiguation decision from the 2026-12-04 NLP review remain open on `main` (runtime bugs were fixed in PR #98).
 
 ```mermaid
 flowchart TD
-    subgraph ACTUAL["Current Dependency & Coupling Reality (0ecd58ac)"]
+    subgraph ACTUAL["Current Dependency & Coupling Reality (f29f036f)"]
         Game["Vocaterra.Game (46k LOC)<br/>MonoGame 3.8.6 + Silk.NET GL + Vosk/ORT/Sherpa hacks"]
         Host["Vocaterra.Host (1k LOC)<br/>CLI + CI Validator + Grammar Extractor"]
         WP["Vocaterra.WorldPreview (3.4k LOC)<br/>Read-only PNG heightmap tool"]
         GCore["Vocaterra.Game.Core (93k LOC)<br/>29/33 folders in 1 cycle + 6k-LOC Session"]
-        NlpEs["Vocaterra.Nlp.Es (7k LOC)<br/>Embeds content/game-v1/lexicon/seed.json"]
+        NlpEs["Vocaterra.Nlp.Es (7k LOC)<br/>Embeds content/game-v1/lexicon/seed.json (default)"]
         Nlp["Vocaterra.Nlp (27k LOC)<br/>Apache-2.0 engine + Vosk + OnnxRuntime +<br/>sherpa-onnx (GPL-3.0 espeak-ng)"]
-        Bundle[("content/game-v1 (188 MiB)<br/>Core NLP + Game Data + 182 MiB WAVs<br/>(pinned in RAM by ContentLoader)")]
+        Bundle[("content/game-v1 (188 MiB)<br/>Core NLP + Game Data + 182 MiB WAVs<br/>(WAVs stream-hashed since M112)")]
     end
 
     Game --> GCore
@@ -50,7 +52,7 @@ flowchart TD
     GCore --> NlpEs
     NlpEs --> Nlp
     NlpEs -.->|compile-time embed| Bundle
-    GCore -.->|loads all 188 MiB| Bundle
+    GCore -.->|loads bundle| Bundle
     Nlp -.->|tests/goldens/fuzz| Bundle
 ```
 
@@ -58,20 +60,20 @@ flowchart TD
 
 ## 2. Severity-Ranked Summary Matrix
 
-| ID | Severity | Area | Finding |
-| --- | --- | --- | --- |
-| **C1** | **CRITICAL** | Build / Licensing / NLP | `Vocaterra.Nlp` directly bundles ~1.18 GB of native ML runtimes including GPL-3.0 `espeak-ng`, forcing 6-project DLL-collision hacks |
-| **C2** | **CRITICAL** | Content / Memory | `ContentLoader` eagerly reads, hashes, and permanently pins **182.12 MiB** of unused `speech/*.wav` files in RAM |
-| **C3** | **CRITICAL** | Game Core Structure | `Vocaterra.Game.Core` (93k LOC) has 29/33 folders in a single cycle (SCC) and a 6,010-LOC `VoxelSession : GuideSession` monolith |
-| **C4** | **CRITICAL** | Concurrency / Lifecycle | `TurnWorker`/`NpcService` thread-safety races, GPU/world-graph memory leaks on Title ↔ World reload, and silent worker exception swallowing |
-| **C5** | **CRITICAL** | Docs & Governance | Contradictory onboarding/agent rules, factually wrong entry docs, nonexistent files cited, and active spec trapped in a 32.3 MB `.docx` |
-| **H1** | **HIGH** | Core/Game Boundary | R02 single-bundle coupling (`content/game-v1`) breaks core independence (`Vocaterra.Nlp.Es` compile dep, 45% identity churn, 238 manifest commits) |
-| **H2** | **HIGH** | NLP Core | All 10 findings from the 2026-12-04 NLP review (including 6 active runtime bugs & reflexive clitic bug) remain 100% open on `main` |
-| **H3** | **HIGH** | Rendering / GL | Dual MonoGame + Silk.NET GLSL backend with feature/order divergence, ~52 `glGet*`/frame, missing `try/finally`, 3× VRAM atlas duplication |
-| **H4** | **HIGH** | UI Architecture | Split immediate-mode layout/hit-test architecture causes a **live unclickable-button bug** (`StationLayer` vs `StationHitAt`) and render-phase state mutation |
-| **H5** | **HIGH** | Persistence / Scaling | Zero save-schema migration (`v14` only), 47-param `SaveDocument`, `SaveGame.Sleep` full-diff/double-hash hack, per-turn full-world `StateDigest` |
-| **H6** | **HIGH** | CI & Architecture Guards | Linux-x64-only CI, 61 model/GL tests permanently skipped, un-isolated NLP timing tests, partial license scan, 49-LOC frontend guard with dead code |
-| **H7** | **HIGH** | Docs Structure / Git | Severe living-doc bloat (`architecture.md` 116 KB, `decisions.md` corrupted), 11 fragmented series plans (600 KB), stale handovers, 55+ MB binary/ignored git bloat |
+| ID | Severity | Status (2026-12-08) | Area | Finding |
+| --- | --- | --- | --- | --- |
+| **C1** | **CRITICAL** | **Open** | Build / Licensing / NLP | `Vocaterra.Nlp` directly bundles ~1.18 GB of native ML runtimes including GPL-3.0 `espeak-ng`, forcing 6-project DLL-collision hacks |
+| **C2** | **CRITICAL** | **Resolved** (PR #99 / M112) | Content / Memory | `ContentLoader` eagerly read, hashed, and permanently pinned **182.12 MiB** of unused `speech/*.wav` files in RAM |
+| **C3** | **CRITICAL** | **Open** | Game Core Structure | `Vocaterra.Game.Core` (93k LOC) has 29/33 folders in a single cycle (SCC) and a 6,010-LOC `VoxelSession : GuideSession` monolith |
+| **C4** | **CRITICAL** | **Open** | Concurrency / Lifecycle | `TurnWorker`/`NpcService` thread-safety races, GPU/world-graph memory leaks on Title ↔ World reload, and silent worker exception swallowing |
+| **C5** | **CRITICAL** | **Open** | Docs & Governance | Contradictory onboarding/agent rules, factually wrong entry docs, nonexistent files cited, and active spec trapped in a 32.3 MB `.docx` |
+| **H1** | **HIGH** | **Partial** (PR #91 seam merged; split parked) | Core/Game Boundary | R02 single-bundle coupling (`content/game-v1`) breaks core independence (`Vocaterra.Nlp.Es` default compile dep, 45% identity churn, 238 manifest commits) |
+| **H2** | **HIGH** | **Partial** (PR #98 fixed runtime bugs) | NLP Core | Structural Spanish leaks in `Vocaterra.Nlp` and disambiguation strategy from the 2026-12-04 NLP review remain open (active runtime bugs fixed in PR #98) |
+| **H3** | **HIGH** | **Open** | Rendering / GL | Dual MonoGame + Silk.NET GLSL terrain backend with feature/order divergence, ~52 `glGet*`/frame, missing `try/finally`, 3× VRAM atlas duplication |
+| **H4** | **HIGH** | **Open** | UI Architecture | Split immediate-mode layout/hit-test architecture causes a **live unclickable-button bug** (`StationLayer` vs `StationHitAt`) and render-phase state mutation |
+| **H5** | **HIGH** | **Open** | Persistence / Scaling | Zero save-schema migration (`v14` only), 47-param `SaveDocument`, `SaveGame.Sleep` full-diff/double-hash hack, per-turn full-world `StateDigest` |
+| **H6** | **HIGH** | **Open** | CI & Architecture Guards | Linux-x64-only CI, 61 model/GL tests permanently skipped, un-isolated NLP timing tests, partial license scan, 49-LOC frontend guard with dead code |
+| **H7** | **HIGH** | **Open** | Docs Structure / Git | Severe living-doc bloat (`architecture.md` 116 KB, `decisions.md` corrupted), 11 fragmented series plans (600 KB), stale handovers, 55+ MB binary/ignored git bloat |
 
 ---
 
@@ -87,15 +89,11 @@ flowchart TD
   - Pure-text consumers (`Vocaterra.Nlp.ContentBuilder`, `Vocaterra.Nlp.Cli`, `Vocaterra.Host`, `Vocaterra.Game.Core`, and even the read-only PNG map tool `Vocaterra.WorldPreview`) inherit all three native graphs.
 - **Fix:** Extract the 5 native adapters into optional adapter assemblies (`Vocaterra.Nlp.Asr.Vosk`, `Vocaterra.Nlp.Onnx`, `Vocaterra.Nlp.SherpaOnnx`), keeping `Vocaterra.Nlp` 100% pure managed Apache-2.0, and enforce binary/model GPL checks in `scripts/license-scan.sh`.
 
-### C2. `ContentLoader` Eagerly Reads, SHA-256 Hashes, and Permanently Pins 182.12 MiB of Unused Speech WAVs in RAM
+### C2. [RESOLVED] `ContentLoader` Eagerly Reads, SHA-256 Hashes, and Permanently Pins 182.12 MiB of Unused Speech WAVs in RAM
 
-- **Where:** [`src/Vocaterra.Nlp/Content/ContentLoader.cs`](../../src/Vocaterra.Nlp/Content/ContentLoader.cs) (lines 88–105, 573–587), [`src/Vocaterra.Nlp/Content/ContentBundle.cs`](../../src/Vocaterra.Nlp/Content/ContentBundle.cs) (lines 53–58), [`src/Vocaterra.Game.Core/Sound/NpcVoice.cs`](../../src/Vocaterra.Game.Core/Sound/NpcVoice.cs) (lines 59–63), [`tests/Vocaterra.Nlp.Tests/Content/GeneratedLexiconTests.cs`](../../tests/Vocaterra.Nlp.Tests/Content/GeneratedLexiconTests.cs) (lines 177–188).
-- **Evidence & Impact:**
-  - `content/game-v1/manifest.json` tracks **2,185 files = 188.04 MiB**, of which **2,016 `speech/*.wav` files account for 182.12 MiB (96.85%)**.
-  - `BundleFiles` calls `File.ReadAllBytes` on every file in the bundle up front (`ContentLoader.cs:583`), and `HostFiles()` copies every non-loader-owned file — all 2,016 WAVs plus 60 small `game/*.json` files — into `ContentBundle._hostFiles`, **pinning 182+ MiB in managed heap/LOH permanently**.
-  - **Zero callers read WAVs via `ContentBundle.TryReadHostFile`:** `NpcVoice` and `SpeechStore` read audio directly from disk via `speechDirectory`.
-  - Every game launch, `Vocaterra.Host`, `ContentBuilder`, `Cli`, and NLP test process pays this I/O and memory tax unconditionally. `GeneratedLexiconLoadTimeTests` loads the bundle 3× (564 MiB hashed), forcing its CPU budget from 300 ms → 1,082 ms → 1,280 ms. This scales linearly worse with every new lesson and NPC.
-- **Fix:** Stream-hash binary/media assets during verification without retaining them in `ContentBundle._hostFiles` (or split pre-rendered speech assets out of the core NLP JSON bundle manifest; verify whether `feature/content-layers` already addresses this).
+- **Status (2026-12-08):** **Resolved in PR #99 (M112, commit `24b4d88d`).** `ContentLoader` now stream-hashes binary host files (`StreamedHostFiles`) without retaining them in `ContentBundle._hostFiles`, reading them on demand from the bundle source instead of pinning 182+ MiB in RAM.
+- **Where (original finding):** [`src/Vocaterra.Nlp/Content/ContentLoader.cs`](../../src/Vocaterra.Nlp/Content/ContentLoader.cs) (lines 96–120), [`src/Vocaterra.Nlp/Content/ContentBundle.cs`](../../src/Vocaterra.Nlp/Content/ContentBundle.cs), [`src/Vocaterra.Game.Core/Sound/NpcVoice.cs`](../../src/Vocaterra.Game.Core/Sound/NpcVoice.cs) (lines 59–63), [`tests/Vocaterra.Nlp.Tests/Content/GeneratedLexiconTests.cs`](../../tests/Vocaterra.Nlp.Tests/Content/GeneratedLexiconTests.cs).
+- **Original Evidence & Impact:** `content/game-v1/manifest.json` tracked 2,185 files = 188.04 MiB, of which 2,016 `speech/*.wav` files accounted for 182.12 MiB (96.85%). `BundleFiles` read all bytes up front and `HostFiles()` pinned all 2,016 WAVs in `ContentBundle._hostFiles` permanently even though zero callers read WAVs through `TryReadHostFile`.
 
 ### C3. `Vocaterra.Game.Core` Monolithic Collapse: 29 of 33 Folders in One Cycle + 6,010-LOC Session God-Hierarchy
 
@@ -150,23 +148,24 @@ flowchart TD
 
 ## 4. High Findings
 
-### H1. R02 Single-Bundle Coupling (`content/game-v1`) Breaks Core Independence
+### H1. [PARTIAL] R02 Single-Bundle Coupling (`content/game-v1`) Breaks Core Independence
 
-- **Where:** [`src/Vocaterra.Nlp.Es/Vocaterra.Nlp.Es.csproj`](../../src/Vocaterra.Nlp.Es/Vocaterra.Nlp.Es.csproj) (line 30), [`tests/Vocaterra.Nlp.Golden.Tests/Data/identity/baseline.jsonl`](../../tests/Vocaterra.Nlp.Golden.Tests/Data/identity/baseline.jsonl), [`content/game-v1/manifest.json`](../../content/game-v1/manifest.json).
-- **Evidence:** `Vocaterra.Nlp.Es.csproj:30` embeds `../../content/game-v1/lexicon/seed.json` at compile time, preventing the Spanish pack from building without the game bundle. **45% (41 of 91)** of commits touching the NLP `identity/baseline.jsonl` are game/lesson edits (7 re-records during Z09–Z12 since Dec 4 alone); **35** NLP test files hardcode game prompt/agent IDs (`villager-open`, `lesson-*`, `baker-*`); `manifest.json` (308 KB) and `provenance.json` (512 KB) have churned **238 times**.
-- **Status / Fix:** Tracked on `feature/content-layers` (owner, Section 7); confirm that branch also moves `seed.json` into `src/Vocaterra.Nlp.Es/Data/` and decouples core unit/golden/fuzz suites from game-content churn.
+- **Where:** [`src/Vocaterra.Nlp.Es/Vocaterra.Nlp.Es.csproj`](../../src/Vocaterra.Nlp.Es/Vocaterra.Nlp.Es.csproj) (lines 30–34), [`tests/Vocaterra.Nlp.Golden.Tests/Data/identity/baseline.jsonl`](../../tests/Vocaterra.Nlp.Golden.Tests/Data/identity/baseline.jsonl), [`content/game-v1/manifest.json`](../../content/game-v1/manifest.json).
+- **Evidence:** `Vocaterra.Nlp.Es.csproj:31` still defaults `VocaterraLexiconSeed` to `../../content/game-v1/lexicon/seed.json` at compile time (now overridable via `-p:VocaterraLexiconSeed=<path>`), preventing a standalone Spanish pack build without an override. **45% (41 of 91)** of commits touching the NLP `identity/baseline.jsonl` are game/lesson edits; **35** NLP test files hardcode game prompt/agent IDs (`villager-open`, `lesson-*`, `baker-*`); `manifest.json` (311 KB) and `provenance.json` (522 KB) churn on every game/lesson edit.
+- **Status / Fix (2026-12-08):** **Partially addressed in PR #91 (`feature/content-layers`, merged at `f29f036f`)**, which introduced the `IBundleSource`/`LayoutSource` seam ([ADR 0013](../nlp/adr/0013-bundle-source-and-layout.md)), `<owner>.<name>` naming, and the `-p:VocaterraLexiconSeed` property. However, the physical file split (CL12–CL18, CL22) was intentionally parked to keep PR #91 scoped, so `content/game-v1` remains one physical tree and core tests still couple to game content until the physical split and `seed.json` relocation into `src/Vocaterra.Nlp.Es/Data/` are resumed.
 
-### H2. Unresolved NLP Core Architecture & Active Runtime Bugs (All Dec 4 Findings Still Open)
+### H2. [PARTIAL] Unresolved NLP Core Structural Leaks & Disambiguation Strategy (Runtime Bugs Fixed in PR #98)
 
-- **Where:** [2026-12-04 NLP architecture review](2026-12-04-nlp-architecture-review.md), [`src/Vocaterra.Nlp/Language/Analysis/ReadingResolver.cs`](../../src/Vocaterra.Nlp/Language/Analysis/ReadingResolver.cs) (line 617), [`src/Vocaterra.Nlp.Es/Analysis/WordClasses.cs`](../../src/Vocaterra.Nlp.Es/Analysis/WordClasses.cs) (line 26), [`src/Vocaterra.Nlp/Pipeline/UtterancePipeline.Response.cs`](../../src/Vocaterra.Nlp/Pipeline/UtterancePipeline.Response.cs) (lines 145–207), [`src/Vocaterra.Nlp/Content/ContentLinter.cs`](../../src/Vocaterra.Nlp/Content/ContentLinter.cs) (line 49), [`src/Vocaterra.Nlp/Language/Analysis/IAnalysisRules.cs`](../../src/Vocaterra.Nlp/Language/Analysis/IAnalysisRules.cs) (lines 20–188).
-- **Evidence:** Zero commits touched `src/Vocaterra.Nlp` or `src/Vocaterra.Nlp.Es` between `46570ab2` and `0ecd58ac`. All findings I1–I10 remain live on `main`, including active runtime bugs (`ApplyActions` raw-index insert risk after skipped pools, `CanonicalOf` ignoring active prompt `AnswerSet` across 40+ reused `answerId`s, `WordClasses.Clitics` omitting `se/os/la/los/las`, and `ContentLinter`/`SpanishIdentityTests` normalizing without `CaptureBreaks: true`), plus Spanish leaks in `Vocaterra.Nlp` (`IAnalysisRules`'s 26 mostly Spanish predicates, `ReadingResolver.cs:617` `"y" or "e" or "o" or "u"`, `ErrorTags.SerEstar`, `DefaultLanguage = "es"`, `PackageTags` `"spanish"`).
-- **Status / Fix:** Disambiguation strategy (Dec 4 **D**) stays inside the NLP review track until decided (owner, Section 7); the concrete bug/parity fixes (Dec 4 **F** / I10) can land independently.
+- **Where:** [2026-12-04 NLP architecture review](2026-12-04-nlp-architecture-review.md), [`src/Vocaterra.Nlp/Language/Analysis/ReadingResolver.cs`](../../src/Vocaterra.Nlp/Language/Analysis/ReadingResolver.cs) (line 623), [`src/Vocaterra.Nlp/Language/Analysis/IAnalysisRules.cs`](../../src/Vocaterra.Nlp/Language/Analysis/IAnalysisRules.cs) (lines 20–188).
+- **Status / Evidence (2026-12-08):**
+  - **Resolved in PR #98 (`94a4e77d`, `feature/nlp-tightening`):** Passes 1–2 fixed all active runtime bugs and linter/pipeline drift flagged in the Dec 4 review — complete `WordClasses.Clitics` (`se/os/la/los/las`), `ApplyActions` insertion offset, active-`AnswerSet` `CanonicalOf` lookup, open-ASR fallback on answer-only prompts, unified `NormalizationOptions.Analysis` across pipeline/grader/linter, `AnswerAlignment`/`AnswerCorrections` parity, `AccentRestoration` reuse, clause-scoped `CheckTense`, opt-in `AnalysisTrace`, and `ResolvedWord.InQuestion` replacing `LessonRunner`'s string scanner.
+  - **Still open on `main`:** Structural Spanish leaks inside `Vocaterra.Nlp` (`IAnalysisRules`'s 26+ Spanish-specific predicates, `ReadingResolver.cs:623` `"y" or "e" or "o" or "u"`, `ErrorTags.SerEstar`, `DefaultLanguage = "es"`, `PackageTags` `"spanish"`) and the disambiguation architecture decision (Dec 4 **D**), which remains tracked inside [2026-12-04-nlp-architecture-review.md](2026-12-04-nlp-architecture-review.md) until agreed (Section 7).
 
 ### H3. Fragile Dual Rendering Architecture & Unprotected MonoGame/Silk.NET GL State Sharing
 
 - **Where:** [`src/Vocaterra.Game/Graphics/Gl/GlChunkPass.cs`](../../src/Vocaterra.Game/Graphics/Gl/GlChunkPass.cs) (lines 174–598), [`src/Vocaterra.Game/Graphics/Gl/GlStateSaver.cs`](../../src/Vocaterra.Game/Graphics/Gl/GlStateSaver.cs) (lines 72–111), [`src/Vocaterra.Game/Graphics/Gl/GlLoader.cs`](../../src/Vocaterra.Game/Graphics/Gl/GlLoader.cs) (lines 14–62), [`src/Vocaterra.Game/Graphics/World/VoxelRenderer.Draw.cs`](../../src/Vocaterra.Game/Graphics/World/VoxelRenderer.Draw.cs) (lines 148–437), [`src/Vocaterra.Game/Graphics/World/VoxelRenderer.Meshing.cs`](../../src/Vocaterra.Game/Graphics/World/VoxelRenderer.Meshing.cs) (lines 602–676), [`src/Vocaterra.Game/Graphics/Far/FarTerrainRenderer.cs`](../../src/Vocaterra.Game/Graphics/Far/FarTerrainRenderer.cs) (lines 180–326).
 - **Evidence:** Two full chunk/far-terrain rendering backends (MonoGame `BasicEffect`/`AlphaTestEffect` vs. raw Silk.NET GLSL 330) coexist across `ChunkGpu` (11 GPU buffer fields per chunk), `FarTile`, `VoxelRenderer.Draw`, and `FarTerrainRenderer` — with divergent features and **divergent render order** (`DrawChunksGl` draws figures *before* opaque chunks; `DrawChunksEffects` draws them *after*). `GlStateSaver` issues ~52 synchronous `glGet*`/`glIsEnabled` calls/frame across two scopes with **no `try`/`finally`** protection; `TryAddFarTextures` (`GlChunkPass.cs:534–539`) checks cumulative `ClearedErrors` and returns `false` *after* mutating `_farAtlas`/`_noise`; `Texture2D.GetData()` duplicates the block atlas **3× in VRAM** and water/noise textures **2×**; `GlLoader.TryLoad` runs 3× when `--stream-stats` is on; and per-chunk draws re-bind `VertexAttribPointer` 3–4× on a single shared VAO.
-- **Fix:** Near-term: retire the pre-GL-3.3 MonoGame effects fallback for chunks/far terrain and harden `GlChunkPass` (`try/finally`, fix `TryAddFarTextures`, share one `GL` instance, cache uniforms). Medium-term: migrate off MonoGame to pure Silk.NET + OpenGL 4.5/4.6 Core (Section 8).
+- **Fix (updated 2026-12-08):** **Keep MonoGame** (windowing, input, audio, 2D UI, sky/figures/overlays) and **retire the legacy MonoGame `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback** so `Silk.NET.OpenGL` (`GlChunkPass`) is the single terrain rendering backend. Harden the MonoGame ↔ Silk.NET GL interop (`try/finally` around `GlStateSaver`, fix `TryAddFarTextures`, share one `GL` instance, upload terrain textures directly to GL where MonoGame `SpriteBatch` doesn't need them to remove redundant VRAM copies, cache uniforms, and reduce per-chunk VAO/attrib churn). Wholesale replacement of MonoGame (Section 8) is parked.
 
 ### H4. Immediate-Mode UI Coupling Causing a Verified Live Hit-Test Bug & Render-Phase State Mutation
 
@@ -221,10 +220,10 @@ flowchart TD
 
 ### Phase 1 — Immediate Safety, Correctness & Legal Hygiene (1–2 Weeks)
 
-1. **Fix live bugs & concurrency/leak hazards (C4, H2, H3, H4):**
-   - Fix `VoxelGame.StationHitAt` (H4), `TurnWorker` reload/warmup busy tracking & catch-all exception handling, `FontProvider` disposal, `CrashHandler.Detach()`, `MicrophoneCapture` unsubscribe, double-save on exit, and `GlStateSaver` `try/finally` + `TryAddFarTextures`.
-   - Land Dec 4 recommendation **F** (I10 runtime bugs: `ApplyActions`, `CanonicalOf`, `WordClasses.Clitics`, normalization/linter/identity parity).
-2. **Stop 182 MiB WAV RAM pinning (C2):** Exclude `speech/*.wav` from `ContentBundle._hostFiles` (stream-hash during validation instead of holding 182 MiB in RAM; verify alignment with `feature/content-layers`).
+1. **Fix live bugs & concurrency/leak hazards (C4, H3, H4):**
+   - Fix `VoxelGame.StationHitAt` (H4), `TurnWorker` reload/warmup busy tracking & catch-all exception handling, `EndTalk()` `_handOverDue`, `FontProvider` disposal, `CrashHandler.Detach()`, `MicrophoneCapture` unsubscribe, double-save on exit, `FileLodPersistence`/`JobPool.Failure`/`ChunkMeshPipeline.Failure`, and `GlStateSaver` `try/finally` + `TryAddFarTextures`.
+   - ~~Land Dec 4 recommendation **F** (I10 runtime bugs: `ApplyActions`, `CanonicalOf`, `WordClasses.Clitics`, normalization/linter/identity parity).~~ *(Done in PR #98, `94a4e77d`.)*
+2. ~~**Stop 182 MiB WAV RAM pinning (C2):** Exclude `speech/*.wav` from `ContentBundle._hostFiles` (stream-hash during validation instead of holding 182 MiB in RAM).~~ *(Done in PR #99 / M112, `24b4d88d`.)*
 3. **Extract native ML adapters out of `Vocaterra.Nlp` (C1):** Split the 5 native adapter files into optional adapter assemblies; delete the 6-project `ExcludeAssets="native"` / `NativeOnnxRuntimes.cs` hacks; add GPL binary & `espeak-ng-data` checks to `scripts/license-scan.sh` and scan `Vocaterra.sln`.
 4. **Fix CI & solution nits (H6, M):** Isolate NLP `Category=Timing` in `ci.yml`, fix `Vocaterra.sln` tool nesting, remove unconditional `GenerateDocumentationFile` in `Game`/`Game.Core` csprojs.
 
@@ -236,28 +235,30 @@ flowchart TD
 6. **Break the `Vocaterra.Game.Core` monolith (C3):**
    - Add `Vocaterra.Game.Core` internal `LayeringTests` immediately to stop new cycles.
    - Extract `Vocaterra.World` (pure integer `Mathematics`/`Voxel`/`World`, zero NLP deps — decoupling `WorldPreview`), move `*Screen`/`*Panel`/`*Hud` out of domain folders, inject `ILanguagePack` at entrypoints instead of referencing `Vocaterra.Nlp.Es` in `Game.Core`, and decompose `VoxelSession : GuideSession` (6,010 LOC) into cohesive services.
-7. **Near-term rendering cleanup (H3):** Retire the MonoGame `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback and keep GLSL `GlChunkPass` as the single terrain renderer until the Silk.NET OpenGL 4.5/4.6 Core migration (Section 8).
+7. **Consolidate terrain rendering onto one backend while keeping MonoGame (H3):** Retire the legacy MonoGame `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback and keep `Silk.NET.OpenGL` (`GlChunkPass`) as the single terrain renderer inside MonoGame (cleaning up `ChunkGpu`/atlas duplication, per-chunk VAO churn, and GL state interop).
 
 ### Phase 3 — Medium-Term Architectural Evolvability
 
-8. **OpenGL 4.5/4.6 Core migration off MonoGame (Section 8):** Replace MonoGame DesktopGL with pure Silk.NET (`Silk.NET.SDL` + `Silk.NET.OpenGL` 4.5/4.6 Core + `Silk.NET.OpenAL`) behind a thin 2D quad batcher for `FontStashSharp` / UI, then incrementally adopt DSA, reversed-Z depth, persistent buffers, and `MultiDrawElementsIndirect` / compute culling.
-9. **Save & UI convergence (H4, H5):** Single-pass immutable screen layout snapshots (shared by draw and hit-test); real versioned `SaveDocument` migrations, incremental chunk digests, and an explicit `Sleep` transient reset.
-10. **NLP Core evolution (H2):** Handled under the [2026-12-04 NLP architecture review](2026-12-04-nlp-architecture-review.md) track once its open owner decisions are agreed.
+8. **Save & UI convergence (H4, H5):** Single-pass immutable screen layout snapshots (shared by draw and hit-test); real versioned `SaveDocument` migrations, incremental chunk digests, and an explicit `Sleep` transient reset.
+9. **NLP Core & content boundary evolution (H1, H2):** Resume physical content-layer separation (CL12–CL18, `seed.json` move) when ready; handle remaining Spanish core leaks and disambiguation strategy under the [2026-12-04 NLP architecture review](2026-12-04-nlp-architecture-review.md) track once owner decisions are agreed.
+10. ~~**OpenGL 4.5/4.6 Core migration off MonoGame (Section 8):**~~ **Parked (2026-12-08).** MonoGame is retained; revisit Section 8 only if future rendering work requires OpenGL 4.5/4.6 Core features unavailable under MonoGame's GL context.
 
 ---
 
-## 7. Confirmed Owner Architectural Decisions (2026-12-07)
+## 7. Confirmed Owner Architectural Decisions (2026-12-07, updated 2026-12-08)
 
-1. **Target platforms & rendering backend (D-game-1 + H3):** **Linux + Windows desktop** are the two main target platforms for now; **Godot is dropped** (remove from all docs, `D-game-1`, and `open-items.md`). Adopt a two-step rendering path:
-   - *Near-term:* Retire the MonoGame `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback and harden `GlChunkPass`.
-   - *Medium-term (when unlocking B19 / modern voxel rendering):* Migrate off MonoGame to pure **Silk.NET (`Silk.NET.SDL` + `Silk.NET.OpenGL` 4.5/4.6 Core + `Silk.NET.OpenAL`)** (Section 8).
-2. **NLP disambiguation strategy (Dec 4 D + H2):** Remains tracked inside [2026-12-04-nlp-architecture-review.md](2026-12-04-nlp-architecture-review.md) until agreed; leave outside this review's immediate action list.
+1. **Target platforms & rendering backend (D-game-1 + H3, updated 2026-12-08):** **Linux + Windows desktop** are the two main target platforms for now; **Godot is dropped** (remove from all docs, `D-game-1`, and `open-items.md`). **Keep MonoGame** for the application shell, windowing, input, audio, and 2D UI (`SpriteBatch` / `FontStashSharp.MonoGame`), while consolidating terrain rendering onto **one backend**:
+   - Retire MonoGame's legacy `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback and keep the existing `Silk.NET.OpenGL` (`GlChunkPass`) path as the single terrain backend, hardened for clean MonoGame interop (`try/finally`, single `GL` instance, reduced VRAM duplication and state churn).
+   - **Wholesale migration off MonoGame to pure Silk.NET (`Silk.NET.SDL` + `Silk.NET.OpenAL` + custom 2D batcher) is parked** (Section 8 kept as future reference only).
+2. **NLP disambiguation strategy (Dec 4 D + H2):** Remains tracked inside [2026-12-04-nlp-architecture-review.md](2026-12-04-nlp-architecture-review.md) until agreed; concrete runtime bugs (Dec 4 **F**) landed in PR #98 (`94a4e77d`).
 3. **Active specification format (C5):** **Markdown is the source of truth.** Migrate the active specification out of `docs/game/design/sources/Vocaterra_Adaptation_Design_Document.docx` (32.3 MB) into versioned Markdown under `docs/game/design/`.
-4. **Core/Game content split (H1 / R02):** Already in progress on `feature/content-layers` (verify whether that branch also resolves `C2`'s 182 MiB `speech/*.wav` RAM retention in `ContentLoader` and `Vocaterra.Nlp.Es`'s compile-time `seed.json` reference).
+4. **Core/Game content split (H1 / R02, updated 2026-12-08):** PR #91 (`feature/content-layers`) merged at `f29f036f` with the `IBundleSource`/`LayoutSource` seam (ADR 0013) and `-p:VocaterraLexiconSeed` override; physical file splitting (CL12–CL18, CL22) is parked. `C2`'s 182 MiB `speech/*.wav` RAM retention was resolved separately in PR #99 (M112, `24b4d88d`).
 
 ---
 
-## 8. Rendering Backend Analysis & OpenGL 4.5/4.6 Core Migration Scope
+## 8. Rendering Backend Analysis & OpenGL 4.5/4.6 Core Migration Scope *(Parked Reference)*
+
+> **Status (2026-12-08): Parked / Reference Only.** The owner decided to **keep MonoGame** and consolidate only terrain rendering onto the existing `Silk.NET.OpenGL` path (retiring MonoGame's `BasicEffect`/`AlphaTestEffect` chunk & far-terrain fallback). The analysis below is preserved in case Vocaterra later needs OpenGL 4.5/4.6 Core features (compute shaders, SSBOs, MDI, DSA) that MonoGame's GL context cannot provide.
 
 ### Why MonoGame 3.8.6 (`DesktopGL` or `DesktopGL4`) Does Not Reach OpenGL 4.6 Core
 
