@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2016 of the 2016 files have no mark (guide 672, mayor 252, baker 236, shopkeeper 208, farmer 200, fisher 170, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1978 of the 1978 files have no mark (guide 666, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -73,54 +73,28 @@ whose text changed or whose file was recorded again differently is listed again 
 | answer_accepted.3.shopkeeper | speech/shopkeeper/answer_accepted.3.shopkeeper.wav | shopkeeper | 1.0 | ¡Eso es! |  |
 | answer_accepted.3.smith | speech/smith/answer_accepted.3.smith.slow.wav | smith | 0.8 | ¡Eso es! |  |
 | answer_accepted.3.smith | speech/smith/answer_accepted.3.smith.wav | smith | 1.0 | ¡Eso es! |  |
-| ayer-en-el-pueblo.bought.1 | speech/fisher/ayer-en-el-pueblo.bought.1.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
-| ayer-en-el-pueblo.bought.1 | speech/fisher/ayer-en-el-pueblo.bought.1.wav | fisher | 0.9 | ¿Qué compró Luz ayer? |  |
-| ayer-en-el-pueblo.day.1 | speech/mayor/ayer-en-el-pueblo.day.1.slow.wav | mayor | 0.8 | Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río. |  |
-| ayer-en-el-pueblo.day.1 | speech/mayor/ayer-en-el-pueblo.day.1.wav | mayor | 1.0 | Ayer Luz hizo pan. Domingo trabajó en la herrería. Mar pescó en el río. |  |
-| ayer-en-el-pueblo.luz.1 | speech/mayor/ayer-en-el-pueblo.luz.1.slow.wav | mayor | 0.8 | ¿Qué hizo Luz ayer? |  |
-| ayer-en-el-pueblo.luz.1 | speech/mayor/ayer-en-el-pueblo.luz.1.wav | mayor | 1.0 | ¿Qué hizo Luz ayer? |  |
-| ayer-en-el-pueblo.mar.1 | speech/mayor/ayer-en-el-pueblo.mar.1.slow.wav | mayor | 0.8 | ¿Y qué hizo Mar? |  |
-| ayer-en-el-pueblo.mar.1 | speech/mayor/ayer-en-el-pueblo.mar.1.wav | mayor | 1.0 | ¿Y qué hizo Mar? |  |
-| ayer-en-el-pueblo.mayor_ate.1 | speech/mayor/ayer-en-el-pueblo.mayor_ate.1.slow.wav | mayor | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
-| ayer-en-el-pueblo.mayor_ate.1 | speech/mayor/ayer-en-el-pueblo.mayor_ate.1.wav | mayor | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. |  |
-| ayer-en-el-pueblo.morning.1 | speech/mayor/ayer-en-el-pueblo.morning.1.slow.wav | mayor | 0.8 | Por la mañana, Luz y yo fuimos a la tienda. |  |
-| ayer-en-el-pueblo.morning.1 | speech/mayor/ayer-en-el-pueblo.morning.1.wav | mayor | 1.0 | Por la mañana, Luz y yo fuimos a la tienda. |  |
-| ayer-en-el-pueblo.must.1 | speech/smith/ayer-en-el-pueblo.must.1.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
-| ayer-en-el-pueblo.must.1 | speech/smith/ayer-en-el-pueblo.must.1.wav | smith | 1.0 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
+| ayer-en-el-pueblo.again.1 | speech/mayor/ayer-en-el-pueblo.again.1.slow.wav | mayor | 0.8 | ¡Hola otra vez! ¿Qué tal? |  |
+| ayer-en-el-pueblo.again.1 | speech/mayor/ayer-en-el-pueblo.again.1.wav | mayor | 1.0 | ¡Hola otra vez! ¿Qué tal? |  |
+| ayer-en-el-pueblo.bye.1 | speech/smith/ayer-en-el-pueblo.bye.1.slow.wav | smith | 0.8 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
+| ayer-en-el-pueblo.bye.1 | speech/smith/ayer-en-el-pueblo.bye.1.wav | smith | 1.0 | ¡Gracias! Mar está en el río. ¡Hasta luego! |  |
+| ayer-en-el-pueblo.day.1 | speech/mayor/ayer-en-el-pueblo.day.1.slow.wav | mayor | 0.8 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río. |  |
+| ayer-en-el-pueblo.day.1 | speech/mayor/ayer-en-el-pueblo.day.1.wav | mayor | 1.0 | Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río. |  |
+| ayer-en-el-pueblo.domingo.1 | speech/fisher/ayer-en-el-pueblo.domingo.1.slow.wav | fisher | 0.72 | ¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer? |  |
+| ayer-en-el-pueblo.domingo.1 | speech/fisher/ayer-en-el-pueblo.domingo.1.wav | fisher | 0.9 | ¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer? |  |
+| ayer-en-el-pueblo.luz.1 | speech/mayor/ayer-en-el-pueblo.luz.1.slow.wav | mayor | 0.8 | Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana? |  |
+| ayer-en-el-pueblo.luz.1 | speech/mayor/ayer-en-el-pueblo.luz.1.wav | mayor | 1.0 | Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana? |  |
+| ayer-en-el-pueblo.mar.1 | speech/mayor/ayer-en-el-pueblo.mar.1.slow.wav | mayor | 0.8 | ¿Y Mar? ¿Adónde fue primero? |  |
+| ayer-en-el-pueblo.mar.1 | speech/mayor/ayer-en-el-pueblo.mar.1.wav | mayor | 1.0 | ¿Y Mar? ¿Adónde fue primero? |  |
 | ayer-en-el-pueblo.river.1 | speech/mayor/ayer-en-el-pueblo.river.1.slow.wav | mayor | 0.8 | ¡Hola! ¿Fuiste al río ayer? |  |
 | ayer-en-el-pueblo.river.1 | speech/mayor/ayer-en-el-pueblo.river.1.wav | mayor | 1.0 | ¡Hola! ¿Fuiste al río ayer? |  |
-| ayer-en-el-pueblo.smith_ate.1 | speech/smith/ayer-en-el-pueblo.smith_ate.1.slow.wav | smith | 0.8 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
-| ayer-en-el-pueblo.smith_ate.1 | speech/smith/ayer-en-el-pueblo.smith_ate.1.wav | smith | 1.0 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
-| ayer-en-el-pueblo.smith_waits.1 | speech/mayor/ayer-en-el-pueblo.smith_waits.1.slow.wav | mayor | 0.8 | Domingo te busca. Está en la herrería. |  |
-| ayer-en-el-pueblo.smith_waits.1 | speech/mayor/ayer-en-el-pueblo.smith_waits.1.wav | mayor | 1.0 | Domingo te busca. Está en la herrería. |  |
-| ayer-en-el-pueblo.sold.1 | speech/fisher/ayer-en-el-pueblo.sold.1.slow.wav | fisher | 0.72 | ¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más. |  |
-| ayer-en-el-pueblo.sold.1 | speech/fisher/ayer-en-el-pueblo.sold.1.wav | fisher | 0.9 | ¡Hola! Ayer le vendí pescado a Luz. Mañana va a comprar más. |  |
+| ayer-en-el-pueblo.smith_ate.1 | speech/smith/ayer-en-el-pueblo.smith_ate.1.slow.wav | smith | 0.8 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza? |  |
+| ayer-en-el-pueblo.smith_ate.1 | speech/smith/ayer-en-el-pueblo.smith_ate.1.wav | smith | 1.0 | ¡Hola! Ayer compré madera para el hacha. Oye, ¿qué comieron Luz y Mar en la plaza? |  |
+| ayer-en-el-pueblo.smith_waits.1 | speech/mayor/ayer-en-el-pueblo.smith_waits.1.slow.wav | mayor | 0.8 | Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego! |  |
+| ayer-en-el-pueblo.smith_waits.1 | speech/mayor/ayer-en-el-pueblo.smith_waits.1.wav | mayor | 1.0 | Bueno, Domingo te busca. Está en la herrería. ¡Hasta luego! |  |
 | ayer-en-el-pueblo.tomorrow.1 | speech/fisher/ayer-en-el-pueblo.tomorrow.1.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
 | ayer-en-el-pueblo.tomorrow.1 | speech/fisher/ayer-en-el-pueblo.tomorrow.1.wav | fisher | 0.9 | ¿Y tú? ¿Qué vas a hacer mañana? |  |
-| ayer-en-el-pueblo.where_went.1 | speech/mayor/ayer-en-el-pueblo.where_went.1.slow.wav | mayor | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
-| ayer-en-el-pueblo.where_went.1 | speech/mayor/ayer-en-el-pueblo.where_went.1.wav | mayor | 1.0 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
-| ayer-y-manana.ate.1 | speech/shopkeeper/ayer-y-manana.ate.1.slow.wav | shopkeeper | 0.8 | ¿Qué comiste ayer? |  |
-| ayer-y-manana.ate.1 | speech/shopkeeper/ayer-y-manana.ate.1.wav | shopkeeper | 1.0 | ¿Qué comiste ayer? |  |
-| ayer-y-manana.ayer.1 | speech/shopkeeper/ayer-y-manana.ayer.1.slow.wav | shopkeeper | 0.8 | Ayer comí pan. |  |
-| ayer-y-manana.ayer.1 | speech/shopkeeper/ayer-y-manana.ayer.1.wav | shopkeeper | 1.0 | Ayer comí pan. |  |
-| ayer-y-manana.eat.1 | speech/mayor/ayer-y-manana.eat.1.slow.wav | mayor | 0.8 | Ellos van a comer pan. |  |
-| ayer-y-manana.eat.1 | speech/mayor/ayer-y-manana.eat.1.wav | mayor | 1.0 | Ellos van a comer pan. |  |
-| ayer-y-manana.goes.1 | speech/mayor/ayer-y-manana.goes.1.slow.wav | mayor | 0.8 | Hoy vas a la tienda. |  |
-| ayer-y-manana.goes.1 | speech/mayor/ayer-y-manana.goes.1.wav | mayor | 1.0 | Hoy vas a la tienda. |  |
-| ayer-y-manana.had.1 | speech/shopkeeper/ayer-y-manana.had.1.slow.wav | shopkeeper | 0.8 | ¿Bebiste agua ayer? |  |
-| ayer-y-manana.had.1 | speech/shopkeeper/ayer-y-manana.had.1.wav | shopkeeper | 1.0 | ¿Bebiste agua ayer? |  |
-| ayer-y-manana.need.1 | speech/shopkeeper/ayer-y-manana.need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesita usted? |  |
-| ayer-y-manana.need.1 | speech/shopkeeper/ayer-y-manana.need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
-| ayer-y-manana.plan.1 | speech/mayor/ayer-y-manana.plan.1.slow.wav | mayor | 0.8 | ¿Qué vas a comer mañana? |  |
-| ayer-y-manana.plan.1 | speech/mayor/ayer-y-manana.plan.1.wav | mayor | 1.0 | ¿Qué vas a comer mañana? |  |
-| ayer-y-manana.plan_we.1 | speech/mayor/ayer-y-manana.plan_we.1.slow.wav | mayor | 0.8 | ¿Qué vamos a comer? |  |
-| ayer-y-manana.plan_we.1 | speech/mayor/ayer-y-manana.plan_we.1.wav | mayor | 1.0 | ¿Qué vamos a comer? |  |
-| ayer-y-manana.tomorrow.1 | speech/shopkeeper/ayer-y-manana.tomorrow.1.slow.wav | shopkeeper | 0.8 | ¿Qué vas a hacer mañana? |  |
-| ayer-y-manana.tomorrow.1 | speech/shopkeeper/ayer-y-manana.tomorrow.1.wav | shopkeeper | 1.0 | ¿Qué vas a hacer mañana? |  |
-| ayer-y-manana.went.1 | speech/shopkeeper/ayer-y-manana.went.1.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
-| ayer-y-manana.went.1 | speech/shopkeeper/ayer-y-manana.went.1.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
-| ayer-y-manana.you.1 | speech/shopkeeper/ayer-y-manana.you.1.slow.wav | shopkeeper | 0.8 | Ayer fuiste al río. |  |
-| ayer-y-manana.you.1 | speech/shopkeeper/ayer-y-manana.you.1.wav | shopkeeper | 1.0 | Ayer fuiste al río. |  |
+| ayer-en-el-pueblo.where_went.1 | speech/mayor/ayer-en-el-pueblo.where_went.1.slow.wav | mayor | 0.8 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron? |  |
+| ayer-en-el-pueblo.where_went.1 | speech/mayor/ayer-en-el-pueblo.where_went.1.wav | mayor | 1.0 | Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron? |  |
 | ayer.ayer_ate.1 | speech/mayor/ayer.ayer_ate.1.slow.wav | mayor | 0.8 | ¿Y qué comiste ayer? |  |
 | ayer.ayer_ate.1 | speech/mayor/ayer.ayer_ate.1.wav | mayor | 1.0 | ¿Y qué comiste ayer? |  |
 | ayer.ayer_bought.1 | speech/mayor/ayer.ayer_bought.1.slow.wav | mayor | 0.8 | ¿Y tú? ¿Qué compraste ayer? |  |
@@ -133,6 +107,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | ayer.ayer_how.1 | speech/mayor/ayer.ayer_how.1.wav | mayor | 1.0 | ¡Hola! ¿Qué tal? |  |
 | ayer.ayer_model.1 | speech/mayor/ayer.ayer_model.1.slow.wav | mayor | 0.8 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
 | ayer.ayer_model.1 | speech/mayor/ayer.ayer_model.1.wav | mayor | 1.0 | Ayer fui a la tienda. Quería pan, pero no tenía monedas. |  |
+| ayer.ayer_more.1 | speech/mayor/ayer.ayer_more.1.slow.wav | mayor | 0.8 | ¿Y qué más compraste? |  |
+| ayer.ayer_more.1 | speech/mayor/ayer.ayer_more.1.wav | mayor | 1.0 | ¿Y qué más compraste? |  |
 | ayer.ayer_thirst.1 | speech/mayor/ayer.ayer_thirst.1.slow.wav | mayor | 0.8 | ¿Qué quieres beber? |  |
 | ayer.ayer_thirst.1 | speech/mayor/ayer.ayer_thirst.1.wav | mayor | 1.0 | ¿Qué quieres beber? |  |
 | ayer.ayer_where.1 | speech/mayor/ayer.ayer_where.1.slow.wav | mayor | 0.8 | ¿Adónde fuiste ayer? |  |
@@ -415,26 +391,26 @@ whose text changed or whose file was recorded again differently is listed again 
 | como-es.water.1 | speech/farmer/como-es.water.1.wav | farmer | 1.0 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
 | el-mercado.baker_market.1 | speech/baker/el-mercado.baker_market.1.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | el-mercado.baker_market.1 | speech/baker/el-mercado.baker_market.1.wav | baker | 1.0 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
-| el-mercado.cheaper.1 | speech/farmer/el-mercado.cheaper.1.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| el-mercado.cheaper.1 | speech/farmer/el-mercado.cheaper.1.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| el-mercado.dear.1 | speech/farmer/el-mercado.dear.1.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
-| el-mercado.dear.1 | speech/farmer/el-mercado.dear.1.wav | farmer | 1.0 | ¿Es caro o es barato? |  |
-| el-mercado.farmer_market.1 | speech/farmer/el-mercado.farmer_market.1.slow.wav | farmer | 0.8 | ¡Hola! Hoy hay mercado. Tengo quince manzanas. |  |
-| el-mercado.farmer_market.1 | speech/farmer/el-mercado.farmer_market.1.wav | farmer | 1.0 | ¡Hola! Hoy hay mercado. Tengo quince manzanas. |  |
+| el-mercado.coat.1 | speech/shopkeeper/el-mercado.coat.1.slow.wav | shopkeeper | 0.8 | ¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. |  |
+| el-mercado.coat.1 | speech/shopkeeper/el-mercado.coat.1.wav | shopkeeper | 1.0 | ¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. |  |
+| el-mercado.coat_bye.1 | speech/shopkeeper/el-mercado.coat_bye.1.slow.wav | shopkeeper | 0.8 | Sí, es más caro que el pan. ¡Hasta luego! |  |
+| el-mercado.coat_bye.1 | speech/shopkeeper/el-mercado.coat_bye.1.wav | shopkeeper | 1.0 | Sí, es más caro que el pan. ¡Hasta luego! |  |
+| el-mercado.coat_price.1 | speech/shopkeeper/el-mercado.coat_price.1.slow.wav | shopkeeper | 0.8 | Diez monedas. ¿Es caro o barato? |  |
+| el-mercado.coat_price.1 | speech/shopkeeper/el-mercado.coat_price.1.wav | shopkeeper | 1.0 | Diez monedas. ¿Es caro o barato? |  |
 | el-mercado.fifteen.1 | speech/baker/el-mercado.fifteen.1.slow.wav | baker | 0.8 | Once, doce, trece, catorce, quince. |  |
 | el-mercado.fifteen.1 | speech/baker/el-mercado.fifteen.1.wav | baker | 1.0 | Once, doce, trece, catorce, quince. |  |
 | el-mercado.mar.1 | speech/baker/el-mercado.mar.1.slow.wav | baker | 0.8 | ¿Y qué hizo Mar ayer? |  |
 | el-mercado.mar.1 | speech/baker/el-mercado.mar.1.wav | baker | 1.0 | ¿Y qué hizo Mar ayer? |  |
-| el-mercado.pay.1 | speech/baker/el-mercado.pay.1.slow.wav | baker | 0.8 | Te pago una moneda por cada bloque de madera. |  |
-| el-mercado.pay.1 | speech/baker/el-mercado.pay.1.wav | baker | 1.0 | Te pago una moneda por cada bloque de madera. |  |
-| el-mercado.sell.1 | speech/baker/el-mercado.sell.1.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
-| el-mercado.sell.1 | speech/baker/el-mercado.sell.1.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
-| el-mercado.shopkeeper_market.1 | speech/shopkeeper/el-mercado.shopkeeper_market.1.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
-| el-mercado.shopkeeper_market.1 | speech/shopkeeper/el-mercado.shopkeeper_market.1.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
+| el-mercado.more.1 | speech/baker/el-mercado.more.1.slow.wav | baker | 0.8 | ¡Cinco más del horno! ¿Cuántos panes tengo ahora? |  |
+| el-mercado.more.1 | speech/baker/el-mercado.more.1.wav | baker | 1.0 | ¡Cinco más del horno! ¿Cuántos panes tengo ahora? |  |
+| el-mercado.need.1 | speech/baker/el-mercado.need.1.slow.wav | baker | 0.8 | Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera? |  |
+| el-mercado.need.1 | speech/baker/el-mercado.need.1.wav | baker | 1.0 | Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera? |  |
+| el-mercado.pay.1 | speech/farmer/el-mercado.pay.1.slow.wav | farmer | 0.8 | Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres? |  |
+| el-mercado.pay.1 | speech/farmer/el-mercado.pay.1.wav | farmer | 1.0 | Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres? |  |
+| el-mercado.price.1 | speech/farmer/el-mercado.price.1.slow.wav | farmer | 0.8 | ¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato? |  |
+| el-mercado.price.1 | speech/farmer/el-mercado.price.1.wav | farmer | 1.0 | ¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato? |  |
 | el-mercado.twenty.1 | speech/baker/el-mercado.twenty.1.slow.wav | baker | 0.8 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
 | el-mercado.twenty.1 | speech/baker/el-mercado.twenty.1.wav | baker | 1.0 | Dieciséis, diecisiete, dieciocho, diecinueve, veinte. |  |
-| el-mercado.will_sell.1 | speech/farmer/el-mercado.will_sell.1.slow.wav | farmer | 0.8 | ¿Y qué venderás mañana? |  |
-| el-mercado.will_sell.1 | speech/farmer/el-mercado.will_sell.1.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | el-pueblo.bread.1 | speech/fisher/el-pueblo.bread.1.slow.wav | fisher | 0.72 | Y hay pan en la panadería. |  |
 | el-pueblo.bread.1 | speech/fisher/el-pueblo.bread.1.wav | fisher | 0.9 | Y hay pan en la panadería. |  |
 | el-pueblo.buy.1 | speech/fisher/el-pueblo.buy.1.slow.wav | fisher | 0.72 | ¿Quieres comprar algo? |  |
@@ -975,18 +951,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | innkeeper.thank.2 | speech/innkeeper/innkeeper.thank.2.wav | innkeeper | 1.0 | ¡Con gusto! |  |
 | innkeeper.understood.1 | speech/innkeeper/innkeeper.understood.1.slow.wav | innkeeper | 0.8 | Te entiendo. La habitación es gratis. |  |
 | innkeeper.understood.1 | speech/innkeeper/innkeeper.understood.1.wav | innkeeper | 1.0 | Te entiendo. La habitación es gratis. |  |
-| manana-en-el-pueblo.day.1 | speech/fisher/manana-en-el-pueblo.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
-| manana-en-el-pueblo.day.1 | speech/fisher/manana-en-el-pueblo.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan. Domingo trabajará en la herrería. Y yo pescaré en el río. |  |
+| manana-en-el-pueblo.day.1 | speech/fisher/manana-en-el-pueblo.day.1.slow.wav | fisher | 0.72 | ¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí. |  |
+| manana-en-el-pueblo.day.1 | speech/fisher/manana-en-el-pueblo.day.1.wav | fisher | 0.9 | ¡Hola! Mañana Luz hará pan, Domingo trabajará en la herrería y yo pescaré aquí. |  |
 | manana-en-el-pueblo.fresh.1 | speech/baker/manana-en-el-pueblo.fresh.1.slow.wav | baker | 0.8 | ¡Qué bien! Mañana tendré pan fresco. |  |
 | manana-en-el-pueblo.fresh.1 | speech/baker/manana-en-el-pueblo.fresh.1.wav | baker | 1.0 | ¡Qué bien! Mañana tendré pan fresco. |  |
-| manana-en-el-pueblo.go.1 | speech/smith/manana-en-el-pueblo.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| manana-en-el-pueblo.go.1 | speech/smith/manana-en-el-pueblo.go.1.wav | smith | 1.0 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| manana-en-el-pueblo.luz_will.1 | speech/fisher/manana-en-el-pueblo.luz_will.1.slow.wav | fisher | 0.72 | ¿Qué hará Luz mañana? |  |
-| manana-en-el-pueblo.luz_will.1 | speech/fisher/manana-en-el-pueblo.luz_will.1.wav | fisher | 0.9 | ¿Qué hará Luz mañana? |  |
+| manana-en-el-pueblo.go.1 | speech/smith/manana-en-el-pueblo.go.1.slow.wav | smith | 0.8 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
+| manana-en-el-pueblo.go.1 | speech/smith/manana-en-el-pueblo.go.1.wav | smith | 1.0 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
+| manana-en-el-pueblo.make.1 | speech/fisher/manana-en-el-pueblo.make.1.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué harás mañana? |  |
+| manana-en-el-pueblo.make.1 | speech/fisher/manana-en-el-pueblo.make.1.wav | fisher | 0.9 | ¿Y tú? ¿Qué harás mañana? |  |
 | manana-en-el-pueblo.tomorrow.1 | speech/baker/manana-en-el-pueblo.tomorrow.1.slow.wav | baker | 0.8 | ¿Qué harás mañana? |  |
 | manana-en-el-pueblo.tomorrow.1 | speech/baker/manana-en-el-pueblo.tomorrow.1.wav | baker | 1.0 | ¿Qué harás mañana? |  |
-| manana-en-el-pueblo.wood.1 | speech/smith/manana-en-el-pueblo.wood.1.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| manana-en-el-pueblo.wood.1 | speech/smith/manana-en-el-pueblo.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
+| manana-en-el-pueblo.wood.1 | speech/smith/manana-en-el-pueblo.wood.1.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| manana-en-el-pueblo.wood.1 | speech/smith/manana-en-el-pueblo.wood.1.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
 | mayor.again.1 | speech/mayor/mayor.again.1.slow.wav | mayor | 0.8 | Claro. Otra vez. |  |
 | mayor.again.1 | speech/mayor/mayor.again.1.wav | mayor | 1.0 | Claro. Otra vez. |  |
 | mayor.bye.1 | speech/mayor/mayor.bye.1.slow.wav | mayor | 0.8 | ¡Adiós! Hasta luego. |  |
@@ -1141,18 +1117,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.aqui-tienes-la-madera-y-las-monedas | speech/guide/phrase.aqui-tienes-la-madera-y-las-monedas.wav | guide | 1.0 | Aquí tienes la madera y las monedas. |  |
 | phrase.aqui-tienes-tres-frutas | speech/guide/phrase.aqui-tienes-tres-frutas.slow.wav | guide | 0.8 | Aquí tienes tres frutas. |  |
 | phrase.aqui-tienes-tres-frutas | speech/guide/phrase.aqui-tienes-tres-frutas.wav | guide | 1.0 | Aquí tienes tres frutas. |  |
-| phrase.ayer-bebi-agua | speech/guide/phrase.ayer-bebi-agua.slow.wav | guide | 0.8 | Ayer bebí agua. |  |
-| phrase.ayer-bebi-agua | speech/guide/phrase.ayer-bebi-agua.wav | guide | 1.0 | Ayer bebí agua. |  |
-| phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.slow.wav | guide | 0.8 | Ayer comí fruta. |  |
-| phrase.ayer-comi-fruta | speech/guide/phrase.ayer-comi-fruta.wav | guide | 1.0 | Ayer comí fruta. |  |
 | phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.slow.wav | guide | 0.8 | Ayer comí una manzana. |  |
 | phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.wav | guide | 1.0 | Ayer comí una manzana. |  |
 | phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.slow.wav | guide | 0.8 | Ayer compré pan. |  |
 | phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.wav | guide | 1.0 | Ayer compré pan. |  |
 | phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.slow.wav | guide | 0.8 | Ayer fui a la panadería. |  |
 | phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.wav | guide | 1.0 | Ayer fui a la panadería. |  |
-| phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.slow.wav | guide | 0.8 | Ayer fui al río. |  |
-| phrase.ayer-fui-al-rio | speech/guide/phrase.ayer-fui-al-rio.wav | guide | 1.0 | Ayer fui al río. |  |
 | phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.slow.wav | guide | 0.8 | Ayer fui a la panadería y compré pan. |  |
 | phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.wav | guide | 1.0 | Ayer fui a la panadería y compré pan. |  |
 | phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.slow.wav | guide | 0.8 | Ayer tuve que ir a la panadería. |  |
@@ -1161,10 +1131,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
-| phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera para Luz. |  |
-| phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera para Luz. |  |
+| phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera. |  |
+| phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera. |  |
+| phrase.comieron-pan | speech/guide/phrase.comieron-pan.slow.wav | guide | 0.8 | Comieron pan. |  |
+| phrase.comieron-pan | speech/guide/phrase.comieron-pan.wav | guide | 1.0 | Comieron pan. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.wav | guide | 1.0 | ¿Cómo te llamas? |  |
+| phrase.compre-agua | speech/guide/phrase.compre-agua.slow.wav | guide | 0.8 | Compré agua. |  |
+| phrase.compre-agua | speech/guide/phrase.compre-agua.wav | guide | 1.0 | Compré agua. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.slow.wav | guide | 0.8 | Compré tres manzanas. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.wav | guide | 1.0 | Compré tres manzanas. |  |
 | phrase.cuanto-cuesta | speech/guide/phrase.cuanto-cuesta.slow.wav | guide | 0.8 | ¿Cuánto cuesta? |  |
@@ -1173,6 +1147,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.cuanto-cuesta-el-terreno | speech/guide/phrase.cuanto-cuesta-el-terreno.wav | guide | 1.0 | ¿Cuánto cuesta el terreno? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.slow.wav | guide | 0.8 | ¿Cuánto es todo? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.wav | guide | 1.0 | ¿Cuánto es todo? |  |
+| phrase.domingo-compro-madera | speech/guide/phrase.domingo-compro-madera.slow.wav | guide | 0.8 | Domingo compró madera. |  |
+| phrase.domingo-compro-madera | speech/guide/phrase.domingo-compro-madera.wav | guide | 1.0 | Domingo compró madera. |  |
 | phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.slow.wav | guide | 0.8 | Domingo quiere madera. |  |
 | phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.wav | guide | 1.0 | Domingo quiere madera. |  |
 | phrase.donde-esta-el-rio | speech/guide/phrase.donde-esta-el-rio.slow.wav | guide | 0.8 | ¿Dónde está el río? |  |
@@ -1181,10 +1157,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.donde-esta-la-herreria | speech/guide/phrase.donde-esta-la-herreria.wav | guide | 1.0 | ¿Dónde está la herrería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.slow.wav | guide | 0.8 | ¿Dónde está la panadería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.wav | guide | 1.0 | ¿Dónde está la panadería? |  |
-| phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.slow.wav | guide | 0.8 | Ellos comieron pan. |  |
-| phrase.ellos-comieron-pan | speech/guide/phrase.ellos-comieron-pan.wav | guide | 1.0 | Ellos comieron pan. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.slow.wav | guide | 0.8 | Es agua. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.wav | guide | 1.0 | Es agua. |  |
+| phrase.es-barato | speech/guide/phrase.es-barato.slow.wav | guide | 0.8 | Es barato. |  |
+| phrase.es-barato | speech/guide/phrase.es-barato.wav | guide | 1.0 | Es barato. |  |
+| phrase.es-caro | speech/guide/phrase.es-caro.slow.wav | guide | 0.8 | Es caro. |  |
+| phrase.es-caro | speech/guide/phrase.es-caro.wav | guide | 1.0 | Es caro. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.wav | guide | 1.0 | Es el herrero. |  |
 | phrase.es-madera-said | speech/guide/phrase.es-madera-said.slow.wav | guide | 0.8 | Es madera. |  |
@@ -1195,12 +1173,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.wav | guide | 1.0 | Es una fruta. |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.slow.wav | guide | 0.8 | ¿Está lejos? |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.wav | guide | 1.0 | ¿Está lejos? |  |
+| phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.slow.wav | guide | 0.8 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.wav | guide | 1.0 | Fue a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.wav | guide | 1.0 | Sí, fui a la panadería. |  |
-| phrase.fuimos-al-rio | speech/guide/phrase.fuimos-al-rio.slow.wav | guide | 0.8 | Fuimos al río. |  |
-| phrase.fuimos-al-rio | speech/guide/phrase.fuimos-al-rio.wav | guide | 1.0 | Fuimos al río. |  |
+| phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.slow.wav | guide | 0.8 | Fuimos a la panadería. |  |
+| phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.wav | guide | 1.0 | Fuimos a la panadería. |  |
 | phrase.gracias | speech/guide/phrase.gracias.slow.wav | guide | 0.8 | Gracias. |  |
 | phrase.gracias | speech/guide/phrase.gracias.wav | guide | 1.0 | Gracias. |  |
+| phrase.hare-pan | speech/guide/phrase.hare-pan.slow.wav | guide | 0.8 | Haré pan. |  |
+| phrase.hare-pan | speech/guide/phrase.hare-pan.wav | guide | 1.0 | Haré pan. |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.slow.wav | guide | 0.8 | ¿Hay pan? |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.wav | guide | 1.0 | ¿Hay pan? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.slow.wav | guide | 0.8 | ¿Hay un pozo en el pueblo? |  |
@@ -1209,24 +1191,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hay-una-habitacion | speech/guide/phrase.hay-una-habitacion.wav | guide | 1.0 | ¿Hay una habitación? |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.slow.wav | guide | 0.8 | Hice pan. |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.wav | guide | 1.0 | Hice pan. |  |
+| phrase.hizo-pan | speech/guide/phrase.hizo-pan.slow.wav | guide | 0.8 | Hizo pan. |  |
+| phrase.hizo-pan | speech/guide/phrase.hizo-pan.wav | guide | 1.0 | Hizo pan. |  |
 | phrase.hola | speech/guide/phrase.hola.slow.wav | guide | 0.8 | Hola. |  |
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
-| phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.slow.wav | guide | 0.8 | Iré al río. |  |
-| phrase.ire-al-rio | speech/guide/phrase.ire-al-rio.wav | guide | 1.0 | Iré al río. |  |
+| phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.slow.wav | guide | 0.8 | Iré a la panadería. |  |
+| phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.wav | guide | 1.0 | Iré a la panadería. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.slow.wav | guide | 0.8 | La manzana es grande. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.wav | guide | 1.0 | La manzana es grande. |  |
-| phrase.luz-compro-pescado | speech/guide/phrase.luz-compro-pescado.slow.wav | guide | 0.8 | Luz compró pescado. |  |
-| phrase.luz-compro-pescado | speech/guide/phrase.luz-compro-pescado.wav | guide | 1.0 | Luz compró pescado. |  |
-| phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.slow.wav | guide | 0.8 | Luz hará pan. |  |
-| phrase.luz-hara-pan | speech/guide/phrase.luz-hara-pan.wav | guide | 1.0 | Luz hará pan. |  |
-| phrase.luz-hizo-pan | speech/guide/phrase.luz-hizo-pan.slow.wav | guide | 0.8 | Luz hizo pan. |  |
-| phrase.luz-hizo-pan | speech/guide/phrase.luz-hizo-pan.wav | guide | 1.0 | Luz hizo pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.slow.wav | guide | 0.8 | Mañana compraré pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.wav | guide | 1.0 | Mañana compraré pan. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.slow.wav | guide | 0.8 | Mañana venderé fruta. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.wav | guide | 1.0 | Mañana venderé fruta. |  |
-| phrase.mar-pesco-en-el-rio | speech/guide/phrase.mar-pesco-en-el-rio.slow.wav | guide | 0.8 | Mar pescó en el río. |  |
-| phrase.mar-pesco-en-el-rio | speech/guide/phrase.mar-pesco-en-el-rio.wav | guide | 1.0 | Mar pescó en el río. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.slow.wav | guide | 0.8 | La manzana es más barata que el pan. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.wav | guide | 1.0 | La manzana es más barata que el pan. |  |
 | phrase.mas-despacio | speech/guide/phrase.mas-despacio.slow.wav | guide | 0.8 | Más despacio, por favor. |  |
@@ -1323,14 +1299,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.wav | guide | 1.0 | Tengo madera y fruta. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.slow.wav | guide | 0.8 | Tengo que comprar pan. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.wav | guide | 1.0 | Tengo que comprar pan. |  |
-| phrase.tengo-que-ir | speech/guide/phrase.tengo-que-ir.slow.wav | guide | 0.8 | Tengo que ir al río. |  |
-| phrase.tengo-que-ir | speech/guide/phrase.tengo-que-ir.wav | guide | 1.0 | Tengo que ir al río. |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
+| phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.slow.wav | guide | 0.8 | Tienes quince panes. |  |
+| phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.wav | guide | 1.0 | Tienes quince panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.slow.wav | guide | 0.8 | Tienes veinte panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.wav | guide | 1.0 | Tienes veinte panes. |  |
-| phrase.vamos-a-comer-fruta | speech/guide/phrase.vamos-a-comer-fruta.slow.wav | guide | 0.8 | Vamos a comer fruta. |  |
-| phrase.vamos-a-comer-fruta | speech/guide/phrase.vamos-a-comer-fruta.wav | guide | 1.0 | Vamos a comer fruta. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.slow.wav | guide | 0.8 | Vendo madera. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.wav | guide | 1.0 | Vendo madera. |  |
 | phrase.vendo-pan | speech/guide/phrase.vendo-pan.slow.wav | guide | 0.8 | Vendo pan. |  |
@@ -1339,48 +1313,38 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.voy-a-buscar-agua | speech/guide/phrase.voy-a-buscar-agua.wav | guide | 1.0 | Voy a buscar agua. |  |
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.slow.wav | guide | 0.8 | Voy a buscar madera. |  |
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.wav | guide | 1.0 | Voy a buscar madera. |  |
-| phrase.voy-a-comer-pan | speech/guide/phrase.voy-a-comer-pan.slow.wav | guide | 0.8 | Voy a comer pan. |  |
-| phrase.voy-a-comer-pan | speech/guide/phrase.voy-a-comer-pan.wav | guide | 1.0 | Voy a comer pan. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.slow.wav | guide | 0.8 | Voy a comprar pan. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.wav | guide | 1.0 | Voy a comprar pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.slow.wav | guide | 0.8 | Voy a hacer pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.wav | guide | 1.0 | Voy a hacer pan. |  |
-| phrase.voy-a-ir-al-rio | speech/guide/phrase.voy-a-ir-al-rio.slow.wav | guide | 0.8 | Mañana voy a ir al río. |  |
-| phrase.voy-a-ir-al-rio | speech/guide/phrase.voy-a-ir-al-rio.wav | guide | 1.0 | Mañana voy a ir al río. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.slow.wav | guide | 0.8 | Voy a la panadería. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.wav | guide | 1.0 | Voy a la panadería. |  |
 | phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.slow.wav | guide | 0.8 | Voy a la panadería del pueblo. |  |
 | phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.wav | guide | 1.0 | Voy a la panadería del pueblo. |  |
+| prompt.ayer-en-el-pueblo.domingo_bought | speech/fisher/prompt.ayer-en-el-pueblo.domingo_bought.slow.wav | fisher | 0.72 | ¿Y Domingo? ¿Qué compró ayer? |  |
+| prompt.ayer-en-el-pueblo.domingo_bought | speech/fisher/prompt.ayer-en-el-pueblo.domingo_bought.wav | fisher | 0.9 | ¿Y Domingo? ¿Qué compró ayer? |  |
 | prompt.ayer-en-el-pueblo.luz_bought | speech/fisher/prompt.ayer-en-el-pueblo.luz_bought.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
 | prompt.ayer-en-el-pueblo.luz_bought | speech/fisher/prompt.ayer-en-el-pueblo.luz_bought.wav | fisher | 0.9 | ¿Qué compró Luz ayer? |  |
 | prompt.ayer-en-el-pueblo.luz_made | speech/mayor/prompt.ayer-en-el-pueblo.luz_made.slow.wav | mayor | 0.8 | ¿Qué hizo Luz ayer? |  |
 | prompt.ayer-en-el-pueblo.luz_made | speech/mayor/prompt.ayer-en-el-pueblo.luz_made.wav | mayor | 1.0 | ¿Qué hizo Luz ayer? |  |
 | prompt.ayer-en-el-pueblo.mar_fished | speech/mayor/prompt.ayer-en-el-pueblo.mar_fished.slow.wav | mayor | 0.8 | ¿Y qué hizo Mar? |  |
 | prompt.ayer-en-el-pueblo.mar_fished | speech/mayor/prompt.ayer-en-el-pueblo.mar_fished.wav | mayor | 1.0 | ¿Y qué hizo Mar? |  |
+| prompt.ayer-en-el-pueblo.mar_went | speech/mayor/prompt.ayer-en-el-pueblo.mar_went.slow.wav | mayor | 0.8 | ¿Y Mar? ¿Adónde fue? |  |
+| prompt.ayer-en-el-pueblo.mar_went | speech/mayor/prompt.ayer-en-el-pueblo.mar_went.wav | mayor | 1.0 | ¿Y Mar? ¿Adónde fue? |  |
 | prompt.ayer-en-el-pueblo.must_go | speech/smith/prompt.ayer-en-el-pueblo.must_go.slow.wav | smith | 0.8 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
 | prompt.ayer-en-el-pueblo.must_go | speech/smith/prompt.ayer-en-el-pueblo.must_go.wav | smith | 1.0 | Mar fue al río y te busca. ¿Adónde tienes que ir? |  |
 | prompt.ayer-en-el-pueblo.they_ate | speech/smith/prompt.ayer-en-el-pueblo.they_ate.slow.wav | smith | 0.8 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
 | prompt.ayer-en-el-pueblo.they_ate | speech/smith/prompt.ayer-en-el-pueblo.they_ate.wav | smith | 1.0 | ¡Hola! Ayer trabajé todo el día. ¿Qué comieron Luz y Mar? |  |
 | prompt.ayer-en-el-pueblo.we_went | speech/mayor/prompt.ayer-en-el-pueblo.we_went.slow.wav | mayor | 0.8 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
 | prompt.ayer-en-el-pueblo.we_went | speech/mayor/prompt.ayer-en-el-pueblo.we_went.wav | mayor | 1.0 | ¿Y Mar y tú? ¿Adónde fueron ayer? |  |
-| prompt.ayer-y-manana.ate | speech/shopkeeper/prompt.ayer-y-manana.ate.slow.wav | shopkeeper | 0.8 | ¿Qué comiste ayer? |  |
-| prompt.ayer-y-manana.ate | speech/shopkeeper/prompt.ayer-y-manana.ate.wav | shopkeeper | 1.0 | ¿Qué comiste ayer? |  |
-| prompt.ayer-y-manana.had | speech/shopkeeper/prompt.ayer-y-manana.had.slow.wav | shopkeeper | 0.8 | ¿Bebiste agua ayer? |  |
-| prompt.ayer-y-manana.had | speech/shopkeeper/prompt.ayer-y-manana.had.wav | shopkeeper | 1.0 | ¿Bebiste agua ayer? |  |
-| prompt.ayer-y-manana.plan | speech/mayor/prompt.ayer-y-manana.plan.slow.wav | mayor | 0.8 | ¿Qué vas a comer mañana? |  |
-| prompt.ayer-y-manana.plan | speech/mayor/prompt.ayer-y-manana.plan.wav | mayor | 1.0 | ¿Qué vas a comer mañana? |  |
-| prompt.ayer-y-manana.plan_we | speech/mayor/prompt.ayer-y-manana.plan_we.slow.wav | mayor | 0.8 | ¿Qué vamos a comer? |  |
-| prompt.ayer-y-manana.plan_we | speech/mayor/prompt.ayer-y-manana.plan_we.wav | mayor | 1.0 | ¿Qué vamos a comer? |  |
-| prompt.ayer-y-manana.tomorrow | speech/shopkeeper/prompt.ayer-y-manana.tomorrow.slow.wav | shopkeeper | 0.8 | ¿Qué vas a hacer mañana? |  |
-| prompt.ayer-y-manana.tomorrow | speech/shopkeeper/prompt.ayer-y-manana.tomorrow.wav | shopkeeper | 1.0 | ¿Qué vas a hacer mañana? |  |
-| prompt.ayer-y-manana.went | speech/shopkeeper/prompt.ayer-y-manana.went.slow.wav | shopkeeper | 0.8 | ¿Fuiste al río ayer? |  |
-| prompt.ayer-y-manana.went | speech/shopkeeper/prompt.ayer-y-manana.went.wav | shopkeeper | 1.0 | ¿Fuiste al río ayer? |  |
 | prompt.ayer.ayer_ate | speech/mayor/prompt.ayer.ayer_ate.slow.wav | mayor | 0.8 | ¿Qué comiste ayer? |  |
 | prompt.ayer.ayer_ate | speech/mayor/prompt.ayer.ayer_ate.wav | mayor | 1.0 | ¿Qué comiste ayer? |  |
 | prompt.ayer.ayer_bought | speech/mayor/prompt.ayer.ayer_bought.slow.wav | mayor | 0.8 | ¿Qué compraste ayer? |  |
 | prompt.ayer.ayer_bought | speech/mayor/prompt.ayer.ayer_bought.wav | mayor | 1.0 | ¿Qué compraste ayer? |  |
 | prompt.ayer.ayer_day | speech/mayor/prompt.ayer.ayer_day.slow.wav | mayor | 0.8 | Dime, ¿qué hiciste ayer? |  |
 | prompt.ayer.ayer_day | speech/mayor/prompt.ayer.ayer_day.wav | mayor | 1.0 | Dime, ¿qué hiciste ayer? |  |
+| prompt.ayer.ayer_more | speech/mayor/prompt.ayer.ayer_more.slow.wav | mayor | 0.8 | ¿Y qué más compraste? |  |
+| prompt.ayer.ayer_more | speech/mayor/prompt.ayer.ayer_more.wav | mayor | 1.0 | ¿Y qué más compraste? |  |
 | prompt.ayer.ayer_went | speech/mayor/prompt.ayer.ayer_went.slow.wav | mayor | 0.8 | ¿Adónde fuiste ayer? |  |
 | prompt.ayer.ayer_went | speech/mayor/prompt.ayer.ayer_went.wav | mayor | 1.0 | ¿Adónde fuiste ayer? |  |
 | prompt.ayer.ayer_why | speech/mayor/prompt.ayer.ayer_why.slow.wav | mayor | 0.8 | ¿Y qué tuviste que hacer ayer? |  |
@@ -1407,18 +1371,12 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.como-es.like_much | speech/farmer/prompt.como-es.like_much.wav | farmer | 1.0 | ¿Te gusta mucho o un poco? |  |
 | prompt.como-es.water_plan | speech/farmer/prompt.como-es.water_plan.slow.wav | farmer | 0.8 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
 | prompt.como-es.water_plan | speech/farmer/prompt.como-es.water_plan.wav | farmer | 1.0 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
-| prompt.el-mercado.cheaper | speech/farmer/prompt.el-mercado.cheaper.slow.wav | farmer | 0.8 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
-| prompt.el-mercado.cheaper | speech/farmer/prompt.el-mercado.cheaper.wav | farmer | 1.0 | Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato? |  |
 | prompt.el-mercado.dear | speech/farmer/prompt.el-mercado.dear.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
 | prompt.el-mercado.dear | speech/farmer/prompt.el-mercado.dear.wav | farmer | 1.0 | ¿Es caro o es barato? |  |
 | prompt.el-mercado.loaves | speech/baker/prompt.el-mercado.loaves.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | prompt.el-mercado.loaves | speech/baker/prompt.el-mercado.loaves.wav | baker | 1.0 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
-| prompt.el-mercado.market | speech/shopkeeper/prompt.el-mercado.market.slow.wav | shopkeeper | 0.8 | ¡Hola! ¿Qué compraste en el mercado? |  |
-| prompt.el-mercado.market | speech/shopkeeper/prompt.el-mercado.market.wav | shopkeeper | 1.0 | ¡Hola! ¿Qué compraste en el mercado? |  |
 | prompt.el-mercado.sell | speech/baker/prompt.el-mercado.sell.slow.wav | baker | 0.8 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
 | prompt.el-mercado.sell | speech/baker/prompt.el-mercado.sell.wav | baker | 1.0 | Necesito madera para el horno. ¿Qué quieres hacer? |  |
-| prompt.el-mercado.will_sell | speech/farmer/prompt.el-mercado.will_sell.slow.wav | farmer | 0.8 | ¿Y qué venderás mañana? |  |
-| prompt.el-mercado.will_sell | speech/farmer/prompt.el-mercado.will_sell.wav | farmer | 1.0 | ¿Y qué venderás mañana? |  |
 | prompt.el-pueblo.going | speech/fisher/prompt.el-pueblo.going.slow.wav | fisher | 0.72 | ¿Adónde vas? |  |
 | prompt.el-pueblo.going | speech/fisher/prompt.el-pueblo.going.wav | fisher | 0.9 | ¿Adónde vas? |  |
 | prompt.el-pueblo.place | speech/fisher/prompt.el-pueblo.place.slow.wav | fisher | 0.72 | ¿Algo más? |  |
@@ -1501,12 +1459,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.innkeeper.offer | speech/innkeeper/prompt.innkeeper.offer.wav | innkeeper | 1.0 | ¿Quieres una habitación? |  |
 | prompt.manana-en-el-pueblo.luz_will | speech/fisher/prompt.manana-en-el-pueblo.luz_will.slow.wav | fisher | 0.72 | ¿Qué hará Luz mañana? |  |
 | prompt.manana-en-el-pueblo.luz_will | speech/fisher/prompt.manana-en-el-pueblo.luz_will.wav | fisher | 0.9 | ¿Qué hará Luz mañana? |  |
+| prompt.manana-en-el-pueblo.will_bake | speech/fisher/prompt.manana-en-el-pueblo.will_bake.slow.wav | fisher | 0.72 | ¿Y tú? ¿Qué harás mañana? |  |
+| prompt.manana-en-el-pueblo.will_bake | speech/fisher/prompt.manana-en-el-pueblo.will_bake.wav | fisher | 0.9 | ¿Y tú? ¿Qué harás mañana? |  |
 | prompt.manana-en-el-pueblo.will_buy | speech/baker/prompt.manana-en-el-pueblo.will_buy.slow.wav | baker | 0.8 | ¿Qué harás mañana? |  |
 | prompt.manana-en-el-pueblo.will_buy | speech/baker/prompt.manana-en-el-pueblo.will_buy.wav | baker | 1.0 | ¿Qué harás mañana? |  |
-| prompt.manana-en-el-pueblo.will_fetch | speech/smith/prompt.manana-en-el-pueblo.will_fetch.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| prompt.manana-en-el-pueblo.will_fetch | speech/smith/prompt.manana-en-el-pueblo.will_fetch.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás? |  |
-| prompt.manana-en-el-pueblo.will_go | speech/smith/prompt.manana-en-el-pueblo.will_go.slow.wav | smith | 0.8 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
-| prompt.manana-en-el-pueblo.will_go | speech/smith/prompt.manana-en-el-pueblo.will_go.wav | smith | 1.0 | ¡Muy bien! Mar pescará en el río toda la tarde. ¿Adónde irás ahora? |  |
+| prompt.manana-en-el-pueblo.will_fetch | speech/smith/prompt.manana-en-el-pueblo.will_fetch.slow.wav | smith | 0.8 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| prompt.manana-en-el-pueblo.will_fetch | speech/smith/prompt.manana-en-el-pueblo.will_fetch.wav | smith | 1.0 | ¡Hola! Luz necesita madera para el horno. ¿Qué harás mañana? |  |
+| prompt.manana-en-el-pueblo.will_go | speech/smith/prompt.manana-en-el-pueblo.will_go.slow.wav | smith | 0.8 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
+| prompt.manana-en-el-pueblo.will_go | speech/smith/prompt.manana-en-el-pueblo.will_go.wav | smith | 1.0 | ¡Muy bien! Mar tiene madera en el río. ¿Y luego adónde irás? |  |
 | prompt.mayor.lesson_made | speech/mayor/prompt.mayor.lesson_made.slow.wav | mayor | 0.8 | ¿Qué hizo Domingo? |  |
 | prompt.mayor.lesson_made | speech/mayor/prompt.mayor.lesson_made.wav | mayor | 1.0 | ¿Qué hizo Domingo? |  |
 | prompt.mayor.lesson_sign | speech/mayor/prompt.mayor.lesson_sign.slow.wav | mayor | 0.8 | El letrero dice: tienda, río, montaña. |  |
@@ -1597,6 +1557,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | shopkeeper.help_offer.1 | speech/shopkeeper/shopkeeper.help_offer.1.wav | shopkeeper | 1.0 | Puedes decir: «Sí, por favor» o «No, gracias». |  |
 | shopkeeper.job.1 | speech/shopkeeper/shopkeeper.job.1.slow.wav | shopkeeper | 0.8 | Vendo cosas en la tienda. |  |
 | shopkeeper.job.1 | speech/shopkeeper/shopkeeper.job.1.wav | shopkeeper | 1.0 | Vendo cosas en la tienda. |  |
+| shopkeeper.lesson_need.1 | speech/shopkeeper/shopkeeper.lesson_need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesita usted? |  |
+| shopkeeper.lesson_need.1 | speech/shopkeeper/shopkeeper.lesson_need.1.wav | shopkeeper | 1.0 | ¿Qué necesita usted? |  |
 | shopkeeper.name.1 | speech/shopkeeper/shopkeeper.name.1.slow.wav | shopkeeper | 0.8 | Me llamo Pablo. |  |
 | shopkeeper.name.1 | speech/shopkeeper/shopkeeper.name.1.wav | shopkeeper | 1.0 | Me llamo Pablo. |  |
 | shopkeeper.need.1 | speech/shopkeeper/shopkeeper.need.1.slow.wav | shopkeeper | 0.8 | ¿Qué necesitas? |  |

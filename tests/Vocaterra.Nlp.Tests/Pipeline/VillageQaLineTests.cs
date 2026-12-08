@@ -58,8 +58,8 @@ public class VillageQaLineTests
     [Theory]
     [InlineData("manana compraré pan", "manana-en-el-pueblo.will_buy")]
     [InlineData("mañana compraré pan", "manana-en-el-pueblo.will_buy")]
-    [InlineData("manana venderé fruta", "el-mercado.will_sell")]
-    [InlineData("mañana venderé fruta", "el-mercado.will_sell")]
+    [InlineData("manana venderé fruta", "farmer.open")]
+    [InlineData("mañana venderé fruta", "farmer.open")]
     public void ATypedNForNTildeIsNoErrorAndKeepsTheIntent(string transcript, string promptId)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -81,7 +81,7 @@ public class VillageQaLineTests
     // Accepted with no deduction, as before M70, and now with a note that names the accented form (before M70: no note; ayer compre pan gave conj.tense compré).
     [Theory]
     [InlineData("compre dos panes", "baker.lesson_bought", "compre|compré|Tense")]
-    [InlineData("compre tres manzanas", "el-mercado.market", "compre|compré|Tense")]
+    [InlineData("compre tres manzanas", "shopkeeper.need", "compre|compré|Tense")]
     [InlineData("luz compro pescado", "ayer-en-el-pueblo.luz_bought", "compro|compró|Tense")]
     [InlineData("mar pesco en el río", "ayer-en-el-pueblo.mar_fished", "pesco|pescó|Tense")]
     [InlineData("ayer compre pan", "mayor.open", "compre|compré|Tense")]
@@ -152,7 +152,7 @@ public class VillageQaLineTests
     // Before M70: compré three manzanas gave vocab.unknown expected compré and the recast «compré compré manzanas»; mañana iré al glorp gave expected iré and
     // «mañana iré al iré». The recast is the core's (RecastBuilder); the line around it is the bundle's dialogue.
     [Theory]
-    [InlineData("compré three manzanas", "el-mercado.market", "vocab.unknown|three|tres", "compré tres manzanas")]
+    [InlineData("compré three manzanas", "shopkeeper.need", "vocab.unknown|three|tres", "compré tres manzanas")]
     [InlineData("mañana iré al glorp", "manana-en-el-pueblo.will_go", "vocab.unknown|glorp|río", "mañana iré al río")]
     public void TheUnknownWordIsNamedAndTakesTheAnswersWordAtItsPlace(string transcript, string promptId, string errors, string recast)
     {

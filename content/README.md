@@ -113,7 +113,7 @@ points there. Edit the prose in the note; the bundle hash does not move. `ProseL
    each heavy step, and refuses to start under it. In order, it:
    1. runs `scripts/content.sh refresh` (below);
    2. with `--grammar`, starts the local LanguageTool server, checks the strings the cache lacks and prunes the entries no string uses, checks
-      that a cache rebuilt from nothing equals it (CI's `languagetool` job), prints every new finding, and stops the server, even on a failure
+      that a cache rebuilt from nothing equals it (CI's `grammar-check` job), prints every new finding, and stops the server, even on a failure
       (`docs/game/content.md`, "Refreshing the cache"). Read each finding it prints: fix the content, or add a waiver with its reason to
       `grammar/game-v1-waivers.json`. Without `--grammar`, new Spanish stops the loop at step 1;
    3. asks the renderer which speech files are new or changed (`scripts/prerender-speech.sh --check`) and, with `--speech`, renders them and

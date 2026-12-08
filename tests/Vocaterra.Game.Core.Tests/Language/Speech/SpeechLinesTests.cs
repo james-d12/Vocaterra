@@ -112,7 +112,7 @@ public sealed class SpeechLinesTests
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(413, pools.Count); // Z13: lesson 11 and 12 (main: 489; the villager pools ate and morning, the smith must and the fisher sold and luz_will went; again, bye, domingo and make came)
+        Assert.Equal(404, pools.Count); // Z14 and Z15 (main): ayer-y-manana deleted (ten pools went), lesson 10 gained ayer_more, the old lesson 13's pools went and its new ones came (17 went, 8 came: 413 before); Z13: lesson 11 and 12 (main: 489; the villager pools ate and morning, the smith must and the fisher sold and luz_will went; again, bye, domingo and make came)
         foreach (var pool in pools)
         {
             var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
@@ -122,7 +122,7 @@ public sealed class SpeechLinesTests
             Assert.Equal((pool, expected), (pool, speaker));
         }
 
-        Assert.Equal([("baker", 65), ("farmer", 45), ("fisher", 35), ("guide", 105), ("innkeeper", 21), ("mayor", 64), ("shopkeeper", 48), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 35), ("guide", 105), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]

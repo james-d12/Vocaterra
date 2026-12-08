@@ -220,48 +220,6 @@
       "text": "¿Qué quieren ustedes?"
     },
     {
-      "promptId": "ayer-y-manana.plan",
-      "answerSetId": "lesson-plan",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "mayor",
-      "text": "¿Qué vas a comer mañana?"
-    },
-    {
-      "promptId": "ayer-y-manana.plan_we",
-      "answerSetId": "lesson-plan-we",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "mayor",
-      "text": "¿Qué vamos a comer?"
-    },
-    {
-      "promptId": "ayer-y-manana.ate",
-      "answerSetId": "lesson-ate",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "shopkeeper",
-      "text": "¿Qué comiste ayer?"
-    },
-    {
-      "promptId": "ayer-y-manana.went",
-      "answerSetId": "lesson-went",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "shopkeeper",
-      "text": "¿Fuiste al río ayer?"
-    },
-    {
-      "promptId": "ayer-y-manana.had",
-      "answerSetId": "lesson-had",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "shopkeeper",
-      "text": "¿Bebiste agua ayer?"
-    },
-    {
-      "promptId": "ayer-y-manana.tomorrow",
-      "answerSetId": "lesson-tomorrow",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "shopkeeper",
-      "text": "¿Qué vas a hacer mañana?"
-    },
-    {
       "promptId": "fisher.open",
       "answerSetId": "places-village",
       "allowedIntentIds": ["state_want", "ask_directions", "ask_far", "ask_availability", "state_action", "greet", "ask_wellbeing", "thank", "farewell", "ask_help", "dont_know", "ask_how", "state_weather", "ask_weather", "state_wellbeing", "ask_activity", "ask_name", "ask_repeat", "ask_slower"],
@@ -591,27 +549,6 @@
       "text": "¿Es caro o es barato?"
     },
     {
-      "promptId": "el-mercado.cheaper",
-      "answerSetId": "lesson-cheaper",
-      "allowedIntentIds": ["describe"],
-      "agentId": "farmer",
-      "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?"
-    },
-    {
-      "promptId": "el-mercado.will_sell",
-      "answerSetId": "lesson-will-sell",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "farmer",
-      "text": "¿Y qué venderás mañana?"
-    },
-    {
-      "promptId": "el-mercado.market",
-      "answerSetId": "lesson-market",
-      "allowedIntentIds": ["state_action"],
-      "agentId": "shopkeeper",
-      "text": "¡Hola! ¿Qué compraste en el mercado?"
-    },
-    {
       "promptId": "en-la-panaderia.bake_plan",
       "answerSetId": "lesson-bake-plan",
       "allowedIntentIds": ["state_action"],
@@ -722,6 +659,13 @@
       "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
       "text": "¿Qué compraste ayer?"
+    },
+    {
+      "promptId": "ayer.ayer_more",
+      "answerSetId": "lesson-ayer-more",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "mayor",
+      "text": "¿Y qué más compraste?"
     },
     {
       "promptId": "ayer.ayer_went",

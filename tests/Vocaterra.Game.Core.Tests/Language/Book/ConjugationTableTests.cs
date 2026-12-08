@@ -39,7 +39,7 @@ public sealed class ConjugationTableTests
         new(text, new TextSpan(start, text.Length), lemma, "verb", WordRole.Word, person, number, tense, mood);
 
     private static InputEntry Entry(long id, string text, IReadOnlyList<GuideWord> words, InputSource source = InputSource.Typed, InputPlace place = InputPlace.Lesson, bool held = false) =>
-        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, "mayor", "p", place, "ayer-y-manana/f2-we", "state_action", true, held, [], words);
+        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, "mayor", "p", place, "ayer/y2-bought", "state_action", true, held, [], words);
 
     // "voy a comer pan": the core reads voy as ir, 1 sg, present; "a" is a preposition; comer is the infinitive.
     private static InputEntry VoyAComer(long id, InputSource source = InputSource.Typed, InputPlace place = InputPlace.Lesson, bool held = false) =>

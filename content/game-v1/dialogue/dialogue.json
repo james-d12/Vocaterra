@@ -726,6 +726,11 @@
         { "text": "¿Y tú? ¿Qué compraste ayer?" }
       ]
     },
+    "ayer.ayer_more": {
+      "variants": [
+        { "text": "¿Y qué más compraste?" }
+      ]
+    },
     "ayer.ayer_where": {
       "variants": [
         { "text": "¿Adónde fuiste ayer?" }
@@ -801,7 +806,7 @@
         { "text": "¿Algo más?" }
       ]
     },
-    "ayer-y-manana.need": {
+    "shopkeeper.lesson_need": {
       "variants": [
         { "text": "¿Qué necesita usted?" }
       ]
@@ -809,56 +814,6 @@
     "gente-del-pueblo.your_name": {
       "variants": [
         { "text": "¡Hola! ¿Cómo te llamas?" }
-      ]
-    },
-    "ayer-y-manana.goes": {
-      "variants": [
-        { "text": "Hoy vas a la tienda." }
-      ]
-    },
-    "ayer-y-manana.plan": {
-      "variants": [
-        { "text": "¿Qué vas a comer mañana?" }
-      ]
-    },
-    "ayer-y-manana.plan_we": {
-      "variants": [
-        { "text": "¿Qué vamos a comer?" }
-      ]
-    },
-    "ayer-y-manana.eat": {
-      "variants": [
-        { "text": "Ellos van a comer pan." }
-      ]
-    },
-    "ayer-y-manana.ayer": {
-      "variants": [
-        { "text": "Ayer comí pan." }
-      ]
-    },
-    "ayer-y-manana.ate": {
-      "variants": [
-        { "text": "¿Qué comiste ayer?" }
-      ]
-    },
-    "ayer-y-manana.went": {
-      "variants": [
-        { "text": "¿Fuiste al río ayer?" }
-      ]
-    },
-    "ayer-y-manana.had": {
-      "variants": [
-        { "text": "¿Bebiste agua ayer?" }
-      ]
-    },
-    "ayer-y-manana.you": {
-      "variants": [
-        { "text": "Ayer fuiste al río." }
-      ]
-    },
-    "ayer-y-manana.tomorrow": {
-      "variants": [
-        { "text": "¿Qué vas a hacer mañana?" }
       ]
     },
     "fisher.hello": {
@@ -1449,7 +1404,7 @@
     },
     "ayer-en-el-pueblo.where_went": {
       "variants": [
-        { "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fuisteis?" }
+        { "text": "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?" }
       ]
     },
     "ayer-en-el-pueblo.smith_waits": {
@@ -1622,39 +1577,39 @@
         { "text": "¡Hoy hay mercado! ¿Cuántos panes tengo?" }
       ]
     },
-    "el-mercado.sell": {
+    "el-mercado.more": {
       "variants": [
-        { "text": "Necesito madera para el horno. ¿Qué quieres hacer?" }
+        { "text": "¡Cinco más del horno! ¿Cuántos panes tengo ahora?" }
+      ]
+    },
+    "el-mercado.need": {
+      "variants": [
+        { "text": "Necesito madera para el horno. Te pago una moneda por cada bloque. ¿Puedes buscar madera?" }
+      ]
+    },
+    "el-mercado.price": {
+      "variants": [
+        { "text": "¡Hola otra vez! Hoy hay mercado y tengo quince manzanas. Una manzana cuesta una moneda. ¿Es caro o barato?" }
       ]
     },
     "el-mercado.pay": {
       "variants": [
-        { "text": "Te pago una moneda por cada bloque de madera." }
+        { "text": "Sí, una manzana es más barata que un pan. Aquí se paga con monedas. Y yo también compro fruta. ¿Qué quieres?" }
       ]
     },
-    "el-mercado.farmer_market": {
+    "el-mercado.coat": {
       "variants": [
-        { "text": "¡Hola! Hoy hay mercado. Tengo quince manzanas." }
+        { "text": "¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo." }
       ]
     },
-    "el-mercado.dear": {
+    "el-mercado.coat_price": {
       "variants": [
-        { "text": "¿Es caro o es barato?" }
+        { "text": "Diez monedas. ¿Es caro o barato?" }
       ]
     },
-    "el-mercado.cheaper": {
+    "el-mercado.coat_bye": {
       "variants": [
-        { "text": "Una manzana cuesta una moneda, y un pan, dos. ¿Qué es más barato?" }
-      ]
-    },
-    "el-mercado.will_sell": {
-      "variants": [
-        { "text": "¿Y qué venderás mañana?" }
-      ]
-    },
-    "el-mercado.shopkeeper_market": {
-      "variants": [
-        { "text": "¡Hola! ¿Qué compraste en el mercado?" }
+        { "text": "Sí, es más caro que el pan. ¡Hasta luego!" }
       ]
     },
     "baker.wont_sell": {

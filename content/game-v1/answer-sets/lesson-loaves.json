@@ -7,6 +7,11 @@
       "canonical": "tienes veinte panes",
       "aliases": ["tú tienes veinte panes", "sí, tienes veinte panes", "veinte panes", "tengo veinte panes"]
     },
+    {
+      "answerId": "loaves-fifteen",
+      "canonical": "tienes quince panes",
+      "aliases": ["tú tienes quince panes", "sí, tienes quince panes", "quince panes", "tengo quince panes"]
+    },
     { "include": "help-dont-know" }
   ]
 }

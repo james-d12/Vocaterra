@@ -191,7 +191,7 @@ public sealed class NpcRosterTests
             [
                 "game/npcs/baker.json: the prompt 'baker.open' is the home of quiero-dos-panes, cuanto-cuesta, hay-pan, vendo-madera (game/phrases.json), and the focus names none of them there.",
                 "game/npcs/smith.json: the prompt 'smith.open' is the home of como-te-llamas, que-haces (game/phrases.json), and the focus names none of them there.",
-                "game/npcs/farmer.json: the prompt 'farmer.open' is the home of quiero-una-manzana-roja-por-favor, cuanto-es-todo, puedo-pagar-con-fruta (game/phrases.json), and the focus names none of them there.",
+                "game/npcs/farmer.json: the prompt 'farmer.open' is the home of quiero-una-manzana-roja-por-favor, cuanto-es-todo, mas-barato-que, puedo-pagar-con-fruta, manana-vendere-fruta (game/phrases.json), and the focus names none of them there.",
             ],
             problems);
         Assert.Empty(GameDataValidator.Validate(TestGame.Data)); // the shipped seven: the guide's prompts are no row's home, the mayor names the river question and, since PR #48, the small talk

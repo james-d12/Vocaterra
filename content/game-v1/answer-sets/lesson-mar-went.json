@@ -4,8 +4,8 @@
   "answers": [
     {
       "answerId": "said",
-      "canonical": "mar fue al río",
-      "aliases": ["fue al río", "ella fue al río", "ayer mar fue al río", "mar fue al río ayer"]
+      "canonical": "mar fue a la panadería",
+      "aliases": ["fue a la panadería", "ella fue a la panadería", "él fue a la panadería", "ayer mar fue a la panadería", "mar fue a la panadería ayer", "fue a la panadería ayer", "mar fue al río", "fue al río", "ella fue al río", "ayer mar fue al río", "mar fue al río ayer"]
     },
     { "include": "help-dont-know" }
   ]

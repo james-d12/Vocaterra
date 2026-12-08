@@ -4,20 +4,19 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
+using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Nlp.Es;
 using Xunit.Abstractions;
 
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// The lesson "El mercado" of session 10 (village-plan V15, 3.5), an <c>a2</c> lesson and the last of the village: market day. The baker Luz at the bakery counts her loaves
-/// to twenty and buys the learner's wood (<c>quiero vender madera</c>, then <c>vendo madera</c>: the new intent <c>offer_item</c> and the host's <c>buy</c>); the farmer
-/// León at the field shows his fifteen apples (<c>¿cuánto es todo?</c>, <c>es muy caro</c>, <c>la manzana es más barata que el pan</c>, <c>¿puedo pagar con fruta?</c>,
-/// <c>mañana venderé fruta</c>) and sells three; the shopkeeper at the stall hears the report (<c>compré tres manzanas</c>). The market told in the three times, the review
-/// of the series. A learner arrives with no coins (V14, V17): the coins of the purchase are the wood's, sold to Luz.
+/// The lesson "El mercado" (lesson 13, session 11, Z14 part B), an <c>a2</c> lesson and the last of the book: market day. The baker Luz counts her loaves (the numbers 11 to 20 are
+/// <c>listen</c> steps; <c>tienes quince panes</c>, <c>tienes veinte panes</c>), buys the learner's wood (<c>quiero vender madera</c>: the intent <c>offer_item</c> and the host's <c>buy</c>);
+/// the farmer León asks if an apple at a coin is dear or cheap (<c>es barato</c>) and sells one; the shopkeeper Pablo shows a coat at ten coins (<c>¿cuánto cuesta?</c>, <c>es caro</c>).
+/// A learner arrives with no coins (V14, V17): the coin of the apple is the wood's, sold to Luz. Five new items: quince, veinte, vender, caro, barato.
 /// </summary>
 [Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class MarketLessonTests(ITestOutputHelper output)
@@ -29,9 +28,9 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Mañana en el pueblo done in session 9 (El mercado comes after it), then session 10 at the bakery: the baker's lesson starts by itself. A learner who followed
+    // Mañana en el pueblo done in session 10 (El mercado comes after it), then session 11 at the bakery: the baker's lesson starts by itself. A learner who followed
     // sessions 4 to 9 has no coins, the farmer's three apples, the two loaves of session 5 and the axe.
-    private static VoxelSession SessionTenAtBakery()
+    private static VoxelSession SessionElevenAtBakery()
     {
         var session = TomorrowLessonTests.AtStep("(after the last step)"); // no step has this id: Mañana en el pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("manana-en-el-pueblo"));
@@ -44,7 +43,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     // The lesson as a learner who gets everything right does it, up to the step with this id.
-    internal static VoxelSession AtStep(string stepId) => Through(SessionTenAtBakery(), stepId);
+    internal static VoxelSession AtStep(string stepId) => Through(SessionElevenAtBakery(), stepId);
 
     private static VoxelSession Through(VoxelSession session, string stepId, List<LessonDriver.Done>? done = null)
     {
@@ -60,7 +59,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     // One step: a talk the step waits for (the walks back to the baker, to the farmer and to the stall) is opened at that NPC; the wood is collected at the trees (three
-    // pieces, as the axe gathers them); the apples are bought with the line the step names; every other step is the driver's.
+    // pieces, as the axe gathers them); every other step is the driver's (the sale and the apple are answer steps).
     private static LessonDriver.Done? Walk(VoxelSession session, LessonStep step)
     {
         if (step is { Type: LessonStepType.Do, Event: WorldEvents.TalkOpened, At: { } npc })
@@ -78,12 +77,6 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             return LessonDriver.DoStep(session);
         }
 
-        if (step is { Type: LessonStepType.Do, Event: WorldEvents.ItemGiven })
-        {
-            var turn = session.Say("Quiero tres manzanas"); // the purchase itself: the do step waits for the apples León gives
-            return new LessonDriver.Done(step.Id, "do", "Quiero tres manzanas", StepOutcome.Done, turn.GuideLines, turn);
-        }
-
         return LessonDriver.DoStep(session);
     }
 
@@ -92,29 +85,36 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
 
     // ---- The lesson
 
+    private static readonly string[] StepIds =
+    [
+        "k0-how", "k0-review", "k1-fifteen", "k1-loaves", "k1-twenty", "k1-more", "k2-help", "k2-wood", "k2-back", "k3-sell", "k3-bye",
+        "k4-walk", "k4-cheap", "k4-buy", "k5-walk", "k5-ask", "k5-dear", "k5-bye", "k6-recap",
+    ];
+
     [Fact]
-    public void ElMercadoIsTheBakersA2LessonOfSessionTenAfterMananaEnElPuebloWithTheFarmerAndTheShopkeeper()
+    public void ElMercadoIsTheBakersA2LessonOfSessionElevenAfterMananaEnElPuebloWithTheFarmerAndTheShopkeeper()
     {
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(("baker", 11, false, "manana-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 11", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("El mercado", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("El mercado", lesson.ShortTitle);
+        Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.Equal(["baker", "farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
-        Assert.Same(lesson, Book.Lessons[^3]); // the last of the village; W10's optional class and the old Ayer y mañana (until Z14) follow it
+        Assert.Same(lesson, Book.Lessons[^2]); // the last of the book; the optional bakery class follows it
         Assert.Equal(11, SessionSkip.LastSession(Book));
 
-        // Nine phrases the learner says and two review steps (sessions 9 and 8 at the start, sessions 5 and 7 at the stall at the end).
+        // The learner says eleven lines (a greeting, two counts, the plan, the sale, three prices and the apple, two goodbyes); the review at the start has five.
         Assert.Equal(
-            ["tienes-veinte-panes", "quiero-vender-madera", "vendo-madera", "cuanto-es-todo", "es-muy-caro", "mas-barato-que", "puedo-pagar-con-fruta", "manana-vendere-fruta", "compre-tres-manzanas"],
-            lesson.TaughtPhrases);
+            ["bien-gracias", "tienes-quince-panes", "tienes-veinte-panes", "si-puedo-buscar-madera", "quiero-vender-madera", "adios", "es-barato", "quiero-una-manzana-roja-por-favor", "cuanto-cuesta", "es-caro", "adios"],
+            lesson.Steps.Where(static s => s.Type is LessonStepType.Answer or LessonStepType.Repeat).Select(static s => s.Phrase!));
         Assert.Equal(
-            [["manana-comprare-pan", "fue-a-la-panaderia"], ["hay-pan"]],
-            lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
+            ["quiero-dos-panes", "no-tengo-cuatro-monedas", "voy-a-comprar-pan", "manana-comprare-pan", "fue-a-la-panaderia"],
+            lesson.Steps.Single(static s => s.Type == LessonStepType.Review).Candidates!.Select(static c => c.Phrase));
+        Assert.Equal(["k0-how", "k3-bye", "k4-buy", "k5-ask", "k5-bye"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
-        Assert.InRange(lesson.Steps.Count, 12, 26);
+        Assert.InRange(lesson.Steps.Count, 12, 20);
         foreach (var step in lesson.Steps)
         {
             if (step.Line is { } line)
@@ -128,83 +128,73 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             }
         }
 
-        // The heard rows are the lines of its steps, or the NPC's answers to the learner's questions (the total and the payment, León's own pools).
+        // A step that builds does not print its Spanish in its English cue (the build rule).
         var sheet = TestGame.Data.Phrases;
-        foreach (var id in new[] { "once-a-quince", "dieciseis-a-veinte", "cuantos-panes-tengo", "te-pago-una-moneda", "tengo-quince-manzanas", "es-caro-o-barato", "que-es-mas-barato", "que-venderas-manana", "que-compraste-en-el-mercado" })
+        foreach (var step in lesson.Steps.Where(static s => s.Build))
+        {
+            var spanish = sheet.Find(step.Phrase!)!.Spanish.TrimEnd('.', '¿', '?', '!');
+            Assert.DoesNotContain(spanish, step.English, StringComparison.OrdinalIgnoreCase);
+        }
+
+        // The heard rows are lines of its steps.
+        foreach (var id in new[] { "once-a-quince", "dieciseis-a-veinte", "cuantos-panes-tengo", "manzanas-del-mercado", "mas-barata-que-un-pan", "aqui-hay-de-todo" })
         {
             var row = sheet.Find(id)!;
             Assert.Equal("hears", row.Says);
             Assert.Contains(lesson.Steps, s => s.Line is { } line && row.AudioLineIds.Contains(line.LineId, StringComparer.Ordinal));
         }
 
-        Assert.Equal(["farmer.total.1"], sheet.Find("quince-monedas")!.AudioLineIds);
-        Assert.Equal(["farmer.pay.1"], sheet.Find("te-compro-fruta")!.AudioLineIds);
-
-        // The do steps: the trees, back to the bakery, the field, the purchase, the stall. No order: the sale and the purchase are the session's exchange.
+        // The do steps: the trees, back to the bakery, the field, the stall. The sale and the apple are the answer steps' own exchange.
         var walks = lesson.Steps.Where(static s => s.Type == LessonStepType.Do).ToList();
         Assert.Equal(
             [
                 (null, WorldEvents.ItemPickedUp, null, "madera"),
                 ("npc.baker", WorldEvents.TalkOpened, "baker", null),
                 ("npc.farmer", WorldEvents.TalkOpened, "farmer", null),
-                (null, WorldEvents.ItemGiven, "farmer", "manzana, request"),
                 ("stall", WorldEvents.TalkOpened, "shopkeeper", null),
             ],
             walks.Select(static s => ((string?)s.PointPlace, s.Event!, s.At, s.Detail)));
-        Assert.Equal("árbol", walks[0].Point);
         Assert.All(walks, static s => Assert.False(string.IsNullOrWhiteSpace(s.Hud), s.Id));
         Assert.DoesNotContain(TestGame.Data.Objectives.Objectives, static o => o.Lesson == LessonId);
 
-        // The numbers 11 to 20 are heard in Luz's count and León's table and said in a quantity.
+        // The numbers 11 to 20 are heard in Luz's count and said in a quantity; the lesson has one short English note on the first new form and no explain step.
         var steps = lesson.Steps.ToList();
         Assert.Equal("Once, doce, trece, catorce, quince.", steps.Single(static s => s.Id == "k1-fifteen").Line!.Text);
         Assert.Equal("Dieciséis, diecisiete, dieciocho, diecinueve, veinte.", steps.Single(static s => s.Id == "k1-twenty").Line!.Text);
-        Assert.Equal("Tienes veinte panes.", sheet.Find("tienes-veinte-panes")!.Spanish);
-        Assert.Contains("quince manzanas", steps.Single(static s => s.Id == "k4-all").Line!.Text, StringComparison.Ordinal);
-        Assert.Contains("venderé fruta", steps.Single(static s => s.Id == "k8-table").English, StringComparison.Ordinal);
-        Assert.Contains("every lesson is done", steps.Single(static s => s.Id == "k8-recap").English, StringComparison.Ordinal);
+        Assert.Equal(["Tienes quince panes.", "Tienes veinte panes.", "Es barato.", "Es caro."], new[] { "tienes-quince-panes", "tienes-veinte-panes", "es-barato", "es-caro" }.Select(id => sheet.Find(id)!.Spanish));
+        Assert.DoesNotContain(lesson.Steps, static s => s.Type == LessonStepType.Explain);
+        Assert.DoesNotContain("every lesson is done", steps[^1].English, StringComparison.Ordinal); // the optional bakery class still follows (Z16)
+        Assert.Contains("optional bakery class", steps[^1].English, StringComparison.Ordinal);
+        Assert.All(steps, s => Assert.True(s.English.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length <= 45, s.Id));
     }
 
     [Fact]
-    public void ItsStepsDeclareTheirPersonAndTenseAndItsVerbsAreTheFormsTaughtAndHeard()
+    public void ItsStepsDeclareTheirPersonAndItTeachesNoNewVerbForm()
     {
         var lesson = Book.Find(LessonId)!;
         var expected = new Dictionary<string, (string? Person, string? Tense)>
         {
-            ["tienes-veinte-panes"] = ("2sg", "pres"),
-            ["quiero-vender-madera"] = ("1sg", "pres"),
-            ["vendo-madera"] = (null, null), // said at Luz's open prompt, where it sells
-            ["cuanto-es-todo"] = (null, null),
-            ["es-muy-caro"] = ("3sg", null),
-            ["mas-barato-que"] = ("3sg", null),
-            ["puedo-pagar-con-fruta"] = (null, null),
-            ["manana-vendere-fruta"] = ("1sg", TaughtVerbForm.SimpleFuture),
-            ["compre-tres-manzanas"] = ("1sg", "pret"),
+            ["k1-loaves"] = ("2sg", "pres"),
+            ["k1-more"] = ("2sg", "pres"),
+            ["k4-cheap"] = ("3sg", null),
+            ["k4-buy"] = ("1sg", null),
+            ["k5-dear"] = ("3sg", null),
         };
-
-        var steps = lesson.Steps.Where(static s => s.Type is LessonStepType.Answer or LessonStepType.Repeat).ToList();
-        Assert.Equal(expected.Count, steps.Count);
-        foreach (var step in steps)
+        foreach (var step in lesson.Steps.Where(static s => s.Type is LessonStepType.Answer or LessonStepType.Repeat))
         {
-            Assert.Equal(expected[step.Phrase!], (step.Person, step.Tense));
+            var want = expected.GetValueOrDefault(step.Id);
+            Assert.Equal(want, (step.Person, step.Tense));
             Assert.Equal(step.Tense is not null, step.TenseRetry is not null);
         }
 
-        var future = steps.Single(static s => s.Tense == TaughtVerbForm.SimpleFuture);
-        Assert.StartsWith("That is right too. Here we practise “venderé”", future.FutureNote, StringComparison.Ordinal);
-
-        // The forms it declares for the book, each declared by one lesson only (VerbLessonTests): vendo and puedo now (pago heard), voy a vender and venderé, venderás heard.
-        // The lexicon has every one; compré and quiero belong to earlier lessons.
-        var morphology = TestGame.Bundle.SpanishMorphology();
-        Assert.Equal(
-            ["vendo", "pago", "voy a vender", "venderé", "venderás"],
-            lesson.TaughtVerbs.Select(v => v.Text(morphology, TestGame.Data.Words.NearFuture)));
+        Assert.Equal("poder", lesson.Steps.Single(static s => s.Id == "k2-help").Lemma);
+        Assert.Empty(lesson.TaughtVerbs); // tienes is lesson 1's form (each form belongs to one lesson); vender is only said in the infinitive
     }
 
     [Fact]
     public void ItIsAnA2LessonAndTheValidatorPassesIt()
     {
-        // Its words are A1 but cada (A2, Luz's price for each block of wood); it is a2 for its grammar too: the simple future of venderé.
+        // Its words are A1 but cada and the numbers (A2, Luz's price and her count, heard); it is a2.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
         Assert.Equal(LessonLevels.A2, Book.Find(LessonId)!.Level);
     }
@@ -214,11 +204,10 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         var lesson = Book.Find(LessonId)!;
         var sheet = TestGame.Data.Phrases;
-        var session = SessionTenAtBakery();
+        var session = SessionElevenAtBakery();
         foreach (var step in lesson.Steps.Where(static s => s.Phrase is not null && s.Type != LessonStepType.Review))
         {
             var row = sheet.Find(step.Phrase!)!;
-            Assert.Equal(row.Prompt, step.Prompt);
             Assert.Contains(row.Intent!, TestGame.Bundle.Prompts[step.Prompt!].AllowedIntentIds);
             session = Through(session, step.Id);
 
@@ -232,27 +221,26 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheLessonIsNotOfferedBeforeMananaEnElPuebloIsDoneNorBeforeSessionTen()
+    public void TheLessonIsNotOfferedBeforeMananaEnElPuebloIsDone()
     {
         var early = TomorrowLessonTests.AtStep("(after the last step)");
         early.EndTalk();
-        Assert.Equal(10, early.Day);
-        Assert.Equal(LessonId, early.Lessons.OfferFor("baker")?.LessonId); // Mañana en el pueblo done and Luz met: the class is on offer, though the day is only 9 (L01)
+        Assert.Equal(LessonId, early.Lessons.OfferFor("baker")?.LessonId); // Mañana en el pueblo done and Luz met: the class is on offer
 
         var skipped = TestGame.NewSessionWithShippedLessons();
-        skipped.Day = 11; // the day opens nothing: Luz is not met, and El mercado waits for session 9's lesson (after)
+        skipped.Day = 11; // the day opens nothing: Luz is not met, and El mercado waits for the lesson before it (after)
         skipped.Sitting = 11;
         Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("baker")?.LessonId);
 
-        var session = SessionTenAtBakery();
+        var session = SessionElevenAtBakery();
         Assert.Equal(LessonId, session.Lessons.Active!.Id);
         Assert.True(session.Lessons.Engaged);
     }
 
     [Fact]
-    public void TheLessonRunsFromTheBakeryToTheFieldAndTheStallAndTheApplesArePaidWithTheWoodsCoins()
+    public void TheLessonRunsFromTheBakeryToTheFieldAndTheStallAndTheAppleIsPaidWithTheWoodsCoin()
     {
-        var session = SessionTenAtBakery();
+        var session = SessionElevenAtBakery();
         var bag = session.Simulation.Inventory;
         Assert.Equal((0, 3, 2, 1), (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread), bag.Count(TestItems.Axe))); // no coins (V14, V17)
         var earlier = session.Events.Count;
@@ -261,14 +249,14 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         while (session.Lessons.StatusOf(LessonId) == LessonStatus.InProgress)
         {
             var step = session.Lessons.Current!;
-            if (step.Id == "k3-wood")
+            if (step.Id == "k2-wood")
             {
                 Assert.Equal("Collect wood (madera) to sell to Luz", session.Lessons.HudLine);
             }
 
             if (step.Id == "k4-walk")
             {
-                Assert.Equal(Wood, bag.Count(ItemId.Coin)); // the wood sold to Luz: a coin a piece
+                Assert.Equal(Wood, bag.Count(ItemId.Coin)); // the wood sold to Luz: a coin a piece (her line says so: «te pago una moneda por cada bloque»)
             }
 
             if (Walk(session, step) is { } d)
@@ -286,45 +274,37 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal(11, session.Lessons.Record.Single(static r => r.LessonId == LessonId).CompletedSession);
         Assert.All(done, static d => Assert.Equal(StepOutcome.Done, d.Outcome));
 
-        // The plan said with no wood in the bag: Luz says so, and nothing changes hands; the sale, back with the wood, pays a coin a piece.
-        var plan = done.Single(static d => d.Id == "k2-sell").Turn!;
-        Assert.Equal(("offer_item", true), (plan.Intent, plan.Communicated));
-        Assert.Equal(["No tienes madera."], plan.FollowUp);
+        // The sale: the wood is taken and the coins given, as the world works (the price is the host event's: one coin a block).
         var sale = done.Single(static d => d.Id == "k3-sell").Turn!;
         Assert.Equal(("offer_item", "baker"), (sale.Intent, sale.Npc));
         Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemTaken, Npc: "baker", Detail: "madera, request" });
         Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemGiven, Npc: "baker", Detail: "moneda, request" });
 
-        // León's answers: the total of his table and the payment, as the world works.
-        Assert.Equal(["Quince manzanas, quince monedas."], done.Single(static d => d.Id == "k4-all").Turn!.Replies);
-        Assert.Equal(["Aquí se paga con monedas. Pero yo te compro fruta."], done.Single(static d => d.Id == "k5-fruit").Turn!.Replies);
+        // The apple: the farmer sells it for a coin, as his line says (an apple costs one coin, cheaper than the loaf at two).
+        Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemGiven, Npc: "farmer", Detail: "manzana, request" });
 
-        // The three times of the market, and the reviews.
         var turns = done.Where(static d => d.Turn is not null && d.Type is "answer" or "repeat").ToList();
         Assert.All(turns, static d =>
         {
             Assert.True(d.Turn!.Communicated, d.Id);
             Assert.Empty(d.Turn.Errors);
         });
-        Assert.Equal(["baker", "baker", "baker", "farmer", "farmer", "farmer", "farmer", "farmer", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
-        var reviews = done.Where(static d => d.Type == "review").ToList();
-        Assert.Equal(("k0-review", "baker", true), (reviews[0].Id, reviews[0].Turn!.Npc, reviews[0].Turn!.Communicated));
-        Assert.Equal(("k8-review", "shopkeeper", true), (reviews[1].Id, reviews[1].Turn!.Npc, reviews[1].Turn!.Communicated));
+        Assert.Equal(["baker", "baker", "baker", "baker", "baker", "baker", "farmer", "farmer", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
+        var review = done.Single(static d => d.Type == "review");
+        Assert.Equal(("k0-review", "baker", true), (review.Id, review.Turn!.Npc, review.Turn!.Communicated));
 
-        // The coin path: no coins in; three wood sold for three coins; three apples bought for them. Out: no coins, six apples, two loaves and the axe.
-        Assert.Equal((0, 6, 2, 1, 0), (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread), bag.Count(TestItems.Axe), bag.Count(ItemId.Wood)));
-        Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemGiven, Npc: "farmer", Detail: "manzana, request" });
+        // The coin path: no coins in; three wood sold for three coins; one apple bought for one. Out: two coins, four apples, two loaves and the axe.
+        Assert.Equal((2, 4, 2, 1, 0), (bag.Count(ItemId.Coin), bag.Count(TestItems.Apple), bag.Count(TestItems.Bread), bag.Count(TestItems.Axe), bag.Count(ItemId.Wood)));
     }
 
     [Fact]
-    public void FromASkipToSessionTenALearnerWithNoCoinsFinishesTheLesson()
+    public void FromASkipToSessionElevenALearnerWithNoCoinsFinishesTheLessonAndTheRecapNamesThePlayer()
     {
-        // --skip-to-session 10: a new game where a learner who did sessions 1 to 9 stands, with no coins (V14, V17). The objective names the bakery and the beacon is on Luz.
-        var session = TestGame.NewSessionWithShippedLessons();
+        // --skip-to-session 11: a new game where a learner who did sessions 1 to 10 stands, with no coins (V14, V17), under a typed name.
+        var session = new VoxelSession(TestGame.Data.ForPlayer("Ana"), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         SessionSkip.Apply(session, 11);
         Assert.True(session.Lessons.IsUnlocked(session.Lessons.Book.Find(LessonId)!)); // open at Luz, not forced on the objective or the beacon (L01)
         Assert.Equal(LessonStatus.NotStarted, session.Lessons.StatusOf(LessonId));
-        Assert.NotEqual("baker", session.Pointer?.Point);
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Coin));
         Stage.TeleportToNpc(session, "baker");
         _ = session.OpenTalkForClass("baker");
@@ -333,31 +313,16 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         _ = Through(session, "(after the last step)");
 
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
-        Assert.Equal((0, 6), (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(TestItems.Apple)));
+        Assert.Equal((2, 4), (session.Simulation.Inventory.Count(ItemId.Coin), session.Simulation.Inventory.Count(TestItems.Apple)));
+        Assert.Contains("Well done, Ana.", session.Lessons.Book.Find(LessonId)!.Steps[^1].English, StringComparison.Ordinal);
     }
 
-    // ---- The tenses at their steps (V16's machinery, used as it is)
-
-    [Fact]
-    public void TheNearFutureAtTheFutStepIsCreditedWithItsNote()
-    {
-        var session = AtStep("k5-tomorrow");
-        var note = session.Lessons.Book.Find(LessonId)!.Steps.Single(static s => s.Id == "k5-tomorrow").FutureNote;
-
-        var turn = session.Say("mañana voy a vender fruta");
-
-        Assert.True(turn.Communicated);
-        Assert.Empty(turn.Errors);
-        Assert.Equal("near future for a plan, credited", Done(session, "k5-tomorrow").Detail);
-        Assert.Equal(note, session.Lessons.View!.Hint);
-    }
+    // ---- Person, number and the core's slips at their steps
 
     [Theory]
-    [InlineData("k5-tomorrow", "vendí fruta", "wrong tense: said pret, expected fut", "“venderé”")] // right Spanish with no time word: the core says nothing of the tense
-    [InlineData("k5-tomorrow", "vendo fruta", "wrong tense: said pres, expected fut", "“venderé”")]
-    [InlineData("k7-bought", "compro tres manzanas", "wrong tense: said pres, expected pret", "“compré”")]
-    [InlineData("k1-loaves", "tengo veinte panes", "wrong person: said 1sg, expected 2sg", "“tienes”")]
-    public void ARightPhraseInAnotherTenseOrPersonIsAMissWithTheStepsRetry(string stepId, string said, string reason, string hint)
+    [InlineData("k1-loaves", "tengo quince panes", "wrong person: said 1sg, expected 2sg", "“tienes”")]
+    [InlineData("k1-more", "tengo veinte panes", "wrong person: said 1sg, expected 2sg", "“tienes”")]
+    public void ARightPhraseInAnotherPersonIsAMissWithTheStepsRetry(string stepId, string said, string reason, string hint)
     {
         var session = AtStep(stepId);
         var attempts = session.Lessons.Attempts;
@@ -372,12 +337,28 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     }
 
     [Theory]
-    [InlineData("k5-tomorrow", "mañana vendí fruta", "conj.tense", "voy a vender")] // a future marker with a past verb (M49)
-    [InlineData("k5-tomorrow", "yo venderás fruta", "conj.person", "venderé")]
-    [InlineData("k7-bought", "compré tres manzana", "noun.number", "manzanas")]
-    [InlineData("k4-dear", "la manzana es muy caro", "gender.agree", "cara")] // M62: a predicate adjective agrees with its subject past muy
-    [InlineData("k5-cheaper", "la manzana es más barato que el pan", "gender.agree", "barata")] // and in a comparison
-    [InlineData("k2-sell", "yo quieres vender madera", "conj.person", "quiero")]
+    [InlineData("hola, quiero vender madera")]
+    [InlineData("buenos días, luz, quiero vender madera")]
+    public void AGreetingBeforeTheSaleIsCreditedAsTheSale(string said)
+    {
+        // M113: the greeting (and the baker's name) before the request leave the request's reading, so the step is the sale and the baker takes the wood.
+        var session = AtStep("k3-sell");
+        var earlier = session.Events.Count;
+
+        var turn = session.Say(said);
+
+        Assert.Equal("offer_item", turn.Intent);
+        Assert.True(turn.Communicated, said);
+        Assert.NotEqual("k3-sell", session.Lessons.Current?.Id);
+        Assert.NotNull(Done(session, "k3-sell")); // the step is done, not a retry
+        Assert.Contains(session.Events.Skip(earlier).OfType<WorldEvent>(), static e => e is { Name: WorldEvents.ItemTaken, Npc: "baker", Detail: "madera, request" });
+    }
+
+    [Theory]
+    [InlineData("k1-loaves", "tienes quince pan", "noun.number", "panes")]
+    [InlineData("k4-cheap", "la manzana es barato", "gender.agree", "barata")] // M62: a predicate adjective agrees with its subject
+    [InlineData("k5-dear", "el abrigo es cara", "gender.agree", "caro")]
+    [InlineData("k3-sell", "yo quieres vender madera", "conj.person", "quiero")]
     public void ASlipIsTheCoresAndTheStepGoesOn(string stepId, string said, string tag, string expected)
     {
         var session = AtStep(stepId);
@@ -389,12 +370,23 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         Assert.Equal("with a slip", Done(session, stepId).Detail);
     }
 
+    [Theory]
+    [InlineData("k1-more", "no, no tienes veinte panes")]
+    [InlineData("k5-dear", "no es caro")]
+    public void ANoWhereTheStepAsksForAnAnswerIsAMissAndTheStepStays(string stepId, string said)
+    {
+        var session = AtStep(stepId);
+
+        _ = session.Say(said);
+
+        Assert.Equal(stepId, session.Lessons.Current!.Id);
+    }
+
     // ---- The book
 
     [Fact]
-    public void TheBookShowsVenderAndPoderAndTheLessonsPageSaysTheSeriesIsDone()
+    public void TheLessonsPageSaysTheSeriesIsDoneOnceTheOptionalClassIsCountedToo()
     {
-        // From --skip-to-session 10 (the earlier lessons counted as completed in their sessions), the market played through: every lesson is done.
         var session = TestGame.NewSessionWithShippedLessons();
         SessionSkip.Apply(session, 11);
         Stage.TeleportToNpc(session, "baker");
@@ -402,30 +394,12 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         _ = Through(session, "(after the last step)");
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf(LessonId));
 
-        var vender = BookPages.VerbTable(session, "vender")!;
-        Assert.Equal(new ConjugationCell("vendo", CellState.Used, 1), At(vender, "pres", "1", "sg")); // said at Luz's, the sale
-        Assert.Equal(new ConjugationCell("venderé", CellState.Used, 1), At(vender, TaughtVerbForm.SimpleFuture, "1", "sg"));
-        Assert.Equal(new ConjugationCell("venderás", CellState.Taught, 0), At(vender, TaughtVerbForm.SimpleFuture, "2", "sg"));
-        Assert.Equal("voy a vender", At(vender, TaughtVerbForm.NearFuture, "1", "sg").Text);
-        Assert.Equal(new ConjugationCell("puedo", CellState.Used, 1), At(BookPages.VerbTable(session, "poder")!, "pres", "1", "sg"));
-        Assert.Equal("pago", At(BookPages.VerbTable(session, "pagar")!, "pres", "1", "sg").Text);
-
-        session.Lessons.CountAsCompleted("ayer-y-manana", 13); // Z13: the old lesson is the last of the book
         session.Lessons.CountAsCompleted("en-la-panaderia", 12); // W10: the optional bakery class, counted as done too, so that every lesson is
-        // Every lesson is done: the page says so first, and no lesson says next: to a lesson that does not exist.
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
-        Assert.Equal("Every lesson of the village is done, all 15: the series ends here. Practise any of them again with its button below.", lines[0].Text);
+        Assert.Equal("Every lesson of the village is done, all 14: the series ends here. Practise any of them again with its button below.", lines[0].Text);
         Assert.Equal(BookTone.Gold, lines[0].Tone);
         Assert.DoesNotContain(lines, static l => l.Text.StartsWith("next:", StringComparison.Ordinal) || l.Text.StartsWith("open:", StringComparison.Ordinal));
-        Assert.Equal(15, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
-    }
-
-    private static ConjugationCell At(ConjugationTable table, string tense, string person, string number)
-    {
-        var row = table.Rows.Single(r => r.Person == person && r.Number == number);
-        var column = table.Columns.ToList().FindIndex(c => c.Tense == tense);
-        Assert.True(column >= 0, $"the {tense} column of {table.Lemma} is not shown");
-        return row.Cells[column];
+        Assert.Equal(14, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
     }
 
     [Fact]
@@ -433,9 +407,10 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         var data = TestGame.Data;
         Assert.Equal(
-            ("baker", "farmer", "shopkeeper", "farmer", "baker"),
-            (SpeechSpeakers.OfPool("el-mercado.fifteen", data.Npcs), SpeechSpeakers.OfPool("el-mercado.farmer_market", data.Npcs),
-             SpeechSpeakers.OfPool("el-mercado.shopkeeper_market", data.Npcs), SpeechSpeakers.OfPool("farmer.total", data.Npcs), SpeechSpeakers.OfPool("baker.buy", data.Npcs)));
+            ("baker", "baker", "farmer", "farmer", "shopkeeper", "shopkeeper", "shopkeeper", "baker"),
+            (SpeechSpeakers.OfPool("el-mercado.more", data.Npcs), SpeechSpeakers.OfPool("el-mercado.need", data.Npcs), SpeechSpeakers.OfPool("el-mercado.price", data.Npcs),
+             SpeechSpeakers.OfPool("el-mercado.pay", data.Npcs), SpeechSpeakers.OfPool("el-mercado.coat", data.Npcs), SpeechSpeakers.OfPool("el-mercado.coat_price", data.Npcs),
+             SpeechSpeakers.OfPool("el-mercado.coat_bye", data.Npcs), SpeechSpeakers.OfPool("baker.buy", data.Npcs)));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), data.HostEvents.Of("baker", "baker.buy_wood"));
     }
 }

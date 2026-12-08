@@ -82,6 +82,10 @@ re-recorded there. A refactor that changes a hash has changed Spanish behaviour,
 behaviour change (a bug fix) re-records the baseline in its own commit, the way goldens are re-recorded, and says so in its message.
 `scripts/identity-check.sh <base-ref>` checks the gate rules that go with it (bundle hash unchanged; no data or content file changed).
 
+**Inputs are never deleted.** When a prompt leaves the bundle, each input that named it moves to a live prompt: its id, text and source stay, only
+its `prompt` changes, and the baseline is re-recorded in its own commit. `SpanishIdentityTests` fails when `corpus.jsonl` has fewer lines than
+its committed count or names a prompt the bundle no longer has. (M114: Z14 deleted 1,115 inputs with their prompts; they came back from git history.)
+
 ## Privacy
 
 - Audio is **local only**: `golden/audio/` is gitignored, and nothing in this repository uploads recordings. Do not attach them to

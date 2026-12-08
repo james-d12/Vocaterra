@@ -374,6 +374,23 @@ one chunk (the owner, D-game-38). The past («fui al río») left lesson 9 for l
 
 **Lesson 12 as built (Z13, 2026-12-07).** `manana-en-el-pueblo` (Luz, Domingo, Mar; a2, `after: ayer-en-el-pueblo`, session 10, 14 steps; the player speaks in 9, 64%, 4 build steps). New items exactly mañana, compraré, iré, buscaré, haré; reuse 86%; spine 5 tokens of 4 verbs. «¿Qué harás mañana?» / «Mañana compraré pan» (Luz), «Buscaré madera» and «Iré a la panadería» (Domingo: Luz's oven needs wood), Mar's day told (hará, trabajará, pescaré heard), «Haré pan» (a plan). Every future answer checks `person` 1sg and `tense: fut`; «voy a» and a present with a time word are credited with the `futureNote`. Listed in `RewrittenLessons`. The book after it: `el-mercado` (session 11), `en-la-panaderia`, `ayer-y-manana` (Z14 deletes it).
 
+**Lesson 13 as built (Z14, 2026-12-07).** `el-mercado` (Luz, León, Pablo; a2, `after: manana-en-el-pueblo`, session 11, 19 steps; the
+player speaks in 12, 63%; 5 build steps; reuse 90%; spine 8 tokens of 4 verbs; longest English 43 words). New items exactly quince,
+veinte, vender, caro and barato. Steps: k0-how, k0-review, k1-fifteen, k1-loaves, k1-twenty, k1-more, k2-help, k2-wood, k2-back,
+k3-sell, k3-bye, k4-walk, k4-cheap, k4-buy, k5-walk, k5-ask, k5-dear, k5-bye, k6-recap. Luz counts her loaves to 15 and 20 and the
+learner says «Tienes quince panes» and «Tienes veinte panes»; the learner fetches wood and sells it («Quiero vender madera», one coin a
+block); León's apple costs one coin («Es barato», then «Quiero una manzana roja, por favor» buys one); Pablo's coat costs ten («¿Cuánto
+cuesta?», «Es caro»). Every price told is the game's own (wood 1, apple 1, bread 2, coat 10). Changes from the draft: «tienes … panes»
+instead of «tengo quince manzanas»; vender said once and no `vendo`; `me gustan` and «Puedo pagar con fruta» (false in the game) cut;
+Pablo's coat scene added; no `verbs` declared (`tener` 2sg pres belongs to an earlier lesson). An Opus review passed every learner line
+before the speech was rendered. Report: `.claude/briefs/z14b-report.md` (local).
+
+**The book's end as built (Z14, 2026-12-07).** `ayer-y-manana` is deleted (its prompts with it); `requiredLessons` holds the thirteen
+lessons of the book, and the pass opens with `en-la-panaderia` not done (`PassLockTests`). `en-la-panaderia` is optional after
+`el-mercado`; its two review steps now name phrases earlier lessons teach (`quiero-vender-madera`, `quiero-agua-por-favor`). Lesson 10
+`ayer` has 12 steps (`y2-more`, «Compré agua.») and is listed in `RewrittenLessons` with `MaxNewItems = 8` (the owner, 2026-12-07).
+Lessons 10 to 13 are all held to the budget by `LessonBudgetTests`.
+
 ## 7. Progress
 
 | Date | What |
