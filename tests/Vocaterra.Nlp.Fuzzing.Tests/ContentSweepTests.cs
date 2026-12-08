@@ -19,7 +19,6 @@ public sealed class ContentSweepTests(ITestOutputHelper output)
     {
         var gaps = new ConcurrentBag<string>();
         var loaded = 0;
-        var started = System.Diagnostics.Stopwatch.StartNew();
         foreach (var catalog in new[] { ContentMutationGen.Shared, ContentMutationGen.WithEffects })
         {
             var isFixture = catalog == ContentMutationGen.WithEffects;
@@ -60,7 +59,7 @@ public sealed class ContentSweepTests(ITestOutputHelper output)
                 });
         }
 
-        output.WriteLine($"{loaded} loads in {started.Elapsed.TotalSeconds:F0} s");
+        output.WriteLine($"{loaded} loads");
         Assert.True(gaps.IsEmpty, "The loader accepts the removal of these properties and KnownTolerances does not list them (add a row, or it is a loader gap):\n" + string.Join('\n', gaps.Order(StringComparer.Ordinal)));
     }
 
