@@ -120,7 +120,7 @@ EOF
 step "validate"
 tool validate "$GAME" "${LAYOUT[@]}"
 step "lint (the gate's arguments: at A2, the bundle's ceiling, with --fail-on-level, so a lemma above A2 anywhere fails)"
-tool lint "$GAME" --strict --level a2 --fail-on-level --host-pools "$("$ROOT/scripts/lib/host-pools.sh")" "${LAYOUT[@]}"
+tool lint "$GAME" --strict --level a2 --fail-on-level --host-pools "$("$ROOT/scripts/lib/host-pools.sh" "$GAME")" "${LAYOUT[@]}"
 # cefr-check only prints (the core's tool exits 0 whatever it lists), so at the ceiling a lemma it lists fails the step here.
 step "cefr-check a2 (the ceiling: a lemma it lists fails)"
 ceiling="$(tool cefr-check "$GAME" --level a2 "${LAYOUT[@]}")"

@@ -265,7 +265,7 @@ else
   # A1 CEFR report, and offline strict grammar replay in one pass (~6-10 s instead of ~85 s across 5 Debug dotnet-run calls).
   GATE_ARGS=("$CONTENT_GATE_BUNDLE_ARG" "${CONTENT_GATE_LAYOUT_ARGS[@]}")
   if [ -f "$CONTENT_PHRASES_REL" ]; then
-    GATE_ARGS+=(--level a2 --fail-on-level --strict --host-pools "$(scripts/lib/host-pools.sh)" --cefr-report-level a1)
+    GATE_ARGS+=(--level a2 --fail-on-level --strict --host-pools "$(scripts/lib/host-pools.sh "$CONTENT_GATE_BUNDLE_ARG")" --cefr-report-level a1)
   fi
   if [ -f "$CONTENT_GRAMMAR_CACHE_REL" ]; then
     GATE_ARGS+=(--strings "$CONTENT_GRAMMAR_STRINGS_REL" --offline)
