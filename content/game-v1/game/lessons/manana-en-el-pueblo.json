@@ -141,7 +141,8 @@
       "prompt": "lesson-will-go",
       "line": "guide.lesson.smith.go.1",
       "person": "1sg",
-      "tense": "fut"
+      "tense": "fut",
+      "word": "panadería"
     },
     {
       "id": "m2-bye",

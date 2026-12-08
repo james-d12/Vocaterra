@@ -33,23 +33,42 @@ public sealed record SlotGrammarMatch(SlotGrammar Grammar, IReadOnlyList<SlotVal
     /// The positions of the tokens that every best parse binds only to <c>[WORD]</c> elements: names. The analyzer does not call them unknown words and the
     /// reading resolver gives them no word class for the agreement checks.
     /// </summary>
-    internal IReadOnlySet<int> WordTokens => new HashSet<int>(Bindings.Where(static b => b.Nodes.All(static n => n is WordNode)).Select(static b => b.TokenIndex));
+    internal IReadOnlySet<int> WordTokens => new HashSet<int>(Bindings.Where(static b => b.Nodes.All(static n => n is WordNode or VocativeNode)).Select(static b => b.TokenIndex));
 
     /// <summary>How many of the consumed tokens the best parses bind to a literal word (a phrase of the grammar, not a class of word); public since M74.</summary>
-    public int LiteralTokenCount => Bindings.Count(static b => b.Nodes.Any(static n => n is LiteralNode));
+    public int LiteralTokenCount => Bindings.Count(static b => b.Nodes.Any(static n => n is LiteralNode or VocativeNode));
 
     /// <summary>
     /// How many of the consumed tokens the best parses bind to an element that names the word: a literal word or a verb of a named lemma (<c>[VERB:hacer]</c>), not
     /// a class of word alone (<c>[NOUN:item]</c>) or a name. The intent resolver compares it across intents (M74).
     /// </summary>
-    public int NamedTokenCount => Bindings.Count(static b => b.Nodes.Any(static n => n is LiteralNode or TypedNode { Lemma: not null }));
+    public int NamedTokenCount => Bindings.Count(static b => b.Nodes.Any(static n => n is LiteralNode or VocativeNode or TypedNode { Lemma: not null }));
 
     /// <summary>
-    /// True when <paramref name="candidate"/> beats <paramref name="best"/> among grammars: more tokens consumed by explicit elements, or on a tie more tokens
+    /// M116: the tokens the match reads as the line's clause: for a line that opens with a greeting, the tokens after the greeting that explicit elements consumed, not the
+    /// greeting's own words (a grammar that spells the greeting counts them as explicit, a leading greeting taken as a default does not) and not a vocative (the one
+    /// token right after the greeting, last among the explicit ones, that a typed element without a slot or a name took: <c>hola [NOUN]?</c> over <c>hola, amigo</c>);
+    /// for any other line the tokens of the explicit elements. The intent rung compares it before the explicit count, so a greeting grammar does not keep a line whose
+    /// words another intent reads (<c>buenos días, gracias</c> is a thanks).
+    /// </summary>
+    public int ClauseTokenCount => _clauseTokens ?? ExplicitTokenCount;
+
+    private int? _clauseTokens;
+
+    internal SlotGrammarMatch WithClause(int clauseTokens) => this with { _clauseTokens = clauseTokens };
+
+    /// <summary>
+    /// True when <paramref name="candidate"/> beats <paramref name="best"/> among grammars: more tokens read as the line's clause (<see cref="ClauseTokenCount"/>;
+    /// for a line without a leading greeting the tokens of the explicit elements), then more tokens consumed by explicit elements, or on a tie more tokens
     /// bound to literal words (a phrase such as <c>gracias</c> is more specific than a bare noun, which the spell grammar would also take), and otherwise not.
     /// </summary>
     internal static bool Beats(SlotGrammarMatch candidate, SlotGrammarMatch best)
     {
+        if (candidate.ClauseTokenCount != best.ClauseTokenCount)
+        {
+            return candidate.ClauseTokenCount > best.ClauseTokenCount;
+        }
+
         return candidate.ExplicitTokenCount > best.ExplicitTokenCount
             || (candidate.ExplicitTokenCount == best.ExplicitTokenCount && candidate.LiteralTokenCount > best.LiteralTokenCount);
     }
@@ -107,14 +126,32 @@ public static class SlotGrammarMatcher
     /// <summary>The search for the best parse alone, without the check of <see cref="TokenFacts.CanMatch"/> first (a test compares the two).</summary>
     internal static SlotGrammarMatch? SearchOnly(TokenFacts facts, SlotGrammar grammar) => SearchWithSteps(facts, grammar, out _, out _);
 
+    // M116: the explicit tokens after the greeting (the first greetingTokens tokens), before the polite phrase (clauseEnd), that are not its vocative; see SlotGrammarMatch.ClauseTokenCount.
+    private static int ClauseTokens(IReadOnlyList<TokenBinding> bindings, int greetingTokens, int clauseEnd)
+    {
+        var explicitAfter = bindings.Where(b => b.TokenIndex >= greetingTokens && b.TokenIndex < clauseEnd && b.Nodes.Any(static n => n is LiteralNode or TypedNode or WordNode or VocativeNode)).ToList();
+        if (explicitAfter.Count > 0 && explicitAfter.Max(static b => b.TokenIndex) == greetingTokens
+            && explicitAfter.Single().Nodes.All(static n => n is VocativeNode or WordNode or TypedNode { Slot: null }))
+        {
+            return explicitAfter.Count - 1;
+        }
+
+        return explicitAfter.Count;
+    }
+
     /// <summary>The search for the best parse together with deterministic backtracking step count and truncation flag (T9).</summary>
     internal static SlotGrammarMatch? SearchWithSteps(TokenFacts facts, SlotGrammar grammar, out int steps, out bool truncated)
     {
         var tokens = facts.Tokens;
         var defaults = facts.Language.GrammarDefaults;
         var typed = facts.Typed;
-        var search = new Search(tokens, defaults.TrailingPoliteWords, typed);
-        var nodes = new List<GrammarNode>(grammar.Nodes.Count + 2);
+        var search = new Search(tokens, defaults.TrailingPoliteWords, defaults.LeadingGreetings, defaults.SubjectConjunctions, typed);
+        var nodes = new List<GrammarNode>(grammar.Nodes.Count + 3);
+        if (defaults.LeadingGreetings.Count > 0)
+        {
+            nodes.Add(new OptionalNode(new DefaultGreetingNode()));
+        }
+
         if (defaults.OptionalSubjectPronoun)
         {
             nodes.Add(new OptionalNode(new DefaultSubjectNode()));
@@ -130,7 +167,26 @@ public static class SlotGrammarMatcher
         search.Step(frame, 0, null, 0);
         steps = search.Steps;
         truncated = search.Truncated;
-        return search.Best is { } best ? new SlotGrammarMatch(grammar, best.Slots, best.Score) { Bindings = search.Bindings } : null;
+        if (search.Best is not { } best)
+        {
+            return null;
+        }
+
+        var match = new SlotGrammarMatch(grammar, best.Slots, best.Score) { Bindings = search.Bindings };
+        if (facts.GreetingTokens == 0)
+        {
+            return match;
+        }
+
+        // The trailing polite phrase is no part of the clause, whether the grammar spells it or the default takes it.
+        var polite = defaults.TrailingPoliteWords;
+        var clauseEnd = tokens.Count;
+        if (polite.Count > 0 && polite.Count <= tokens.Count - facts.GreetingTokens && Enumerable.Range(0, polite.Count).All(k => typed.MatchesLiteral(tokens[tokens.Count - polite.Count + k], polite[k])))
+        {
+            clauseEnd -= polite.Count;
+        }
+
+        return match.WithClause(ClauseTokens(match.Bindings, facts.GreetingTokens, clauseEnd));
     }
 
     private sealed record Frame(GrammarNode Node, Frame? Next)
@@ -164,10 +220,19 @@ public static class SlotGrammarMatcher
 
         private readonly TypedMatching _typed;
 
-        public Search(IReadOnlyList<AnalyzedToken> tokens, IReadOnlyList<string> politeWords, TypedMatching typed)
+        // The greetings a line may open with, word by word (M113), and the node the vocative name that may follow one is bound to.
+        private readonly IReadOnlyList<IReadOnlyList<string>> _greetings;
+        private readonly IReadOnlyList<string> _conjunctions;
+        private static readonly GrammarNode CompoundNode = new DefaultCompoundSubjectNode();
+        private static readonly GrammarNode SubjectName = new WordNode(null, true);
+        private static readonly GrammarNode Vocative = new VocativeNode();
+
+        public Search(IReadOnlyList<AnalyzedToken> tokens, IReadOnlyList<string> politeWords, IReadOnlyList<IReadOnlyList<string>> greetings, IReadOnlyList<string> conjunctions, TypedMatching typed)
         {
             _tokens = tokens;
             _typed = typed;
+            _greetings = greetings;
+            _conjunctions = conjunctions;
             _politeWords = [.. politeWords];
             _politeNodes = [.. _politeWords.Select(static word => (GrammarNode)new LiteralNode(word))];
         }
@@ -181,12 +246,24 @@ public static class SlotGrammarMatcher
         // The elements that matched each token position, over every complete parse that ties for the best score.
         public IReadOnlyList<TokenBinding> Bindings => [.. _alternatives.OrderBy(static pair => pair.Key).Select(static pair => new TokenBinding(pair.Key, pair.Value))];
 
-        // True when the tokens from the position on read the trailing polite phrase word by word (the caller checked that they are there).
-        private bool MatchesPolite(int position)
+        // The capture of a part of a compound subject: a pronoun as the implicit subject, a word the lexicon lacks as a name (no unknown word), any other as the
+        // compound's own element, which leaves its readings as they are for the agreement checks.
+        private Capture SubjectPart(int position, Capture? captures)
         {
-            for (var k = 0; k < _politeWords.Length; k++)
+            var token = _tokens[position];
+            GrammarNode node = _typed.IsSubjectPronoun(token) ? new DefaultSubjectNode() : token.Readings.Count == 0 ? SubjectName : CompoundNode;
+            return new Capture(position, node, null, captures);
+        }
+
+        // True when the tokens from the position on read the trailing polite phrase word by word (the caller checked that they are there).
+        private bool MatchesPolite(int position) => MatchesWords(_politeWords, position);
+
+        // True when the tokens from the position on read the words one by one (the caller checked that the tokens are there).
+        private bool MatchesWords(IReadOnlyList<string> words, int position)
+        {
+            for (var k = 0; k < words.Count; k++)
             {
-                if (!_typed.MatchesLiteral(_tokens[position + k], _politeWords[k]))
+                if (!_typed.MatchesLiteral(_tokens[position + k], words[k]))
                 {
                     return false;
                 }
@@ -259,6 +336,52 @@ public static class SlotGrammarMatcher
                     if (position < _tokens.Count && _typed.IsSubjectPronoun(_tokens[position]))
                     {
                         Step(rest, position + 1, new Capture(position, frame.Node, null, captures), score);
+                    }
+
+                    // M113: two subjects joined by a conjunction (a name or a pronoun on each side) take the place of the one pronoun, and bind to no element of the pattern.
+                    if (_conjunctions.Count > 0 && position + 2 < _tokens.Count && _conjunctions.Any(word => _typed.MatchesLiteral(_tokens[position + 1], word))
+                        && _typed.CanBeSubjectPart(_tokens[position]) && _typed.CanBeSubjectPart(_tokens[position + 2]))
+                    {
+                        var joined = SubjectPart(position, captures);
+                        joined = new Capture(position + 1, CompoundNode, null, joined);
+                        joined = SubjectPart(position + 2, joined);
+                        Step(rest, position + 3, joined, score);
+                    }
+
+                    break;
+                case DefaultGreetingNode:
+                    // M113: a greeting at the start of the line, and the name that may follow it, are bound to no element of the pattern (they count no token as explicit and
+                    // no word as literal; the name is the one exception, it counts as an explicit element that names its word), so the clause after them is read as it is without them.
+                    // M115: only the longest greeting that reads at the position opens the line: «buenas» alone, with «tardes» as the name after it, is no reading of «buenas
+                    // tardes» (a noun reading of a greeting's own word made the analyzer, which sees every reading, and the resolver, which sees the resolved ones, disagree).
+                    var longest = 0;
+                    foreach (var greeting in _greetings)
+                    {
+                        if (greeting.Count > longest && position + greeting.Count <= _tokens.Count && MatchesWords(greeting, position))
+                        {
+                            longest = greeting.Count;
+                        }
+                    }
+
+                    foreach (var greeting in _greetings)
+                    {
+                        if (greeting.Count != longest || position + greeting.Count > _tokens.Count || !MatchesWords(greeting, position))
+                        {
+                            continue;
+                        }
+
+                        var greeted = captures;
+                        for (var k = 0; k < greeting.Count; k++)
+                        {
+                            greeted = new Capture(position + k, frame.Node, null, greeted);
+                        }
+
+                        var afterGreeting = position + greeting.Count;
+                        Step(rest, afterGreeting, greeted, score);
+                        if (afterGreeting < _tokens.Count && _typed.CanBeVocative(_tokens[afterGreeting]))
+                        {
+                            Step(rest, afterGreeting + 1, new Capture(afterGreeting, Vocative, null, greeted), score + 1);
+                        }
                     }
 
                     break;
@@ -389,6 +512,7 @@ internal sealed class TokenFacts
     private readonly HashSet<string> _positions = new(StringComparer.Ordinal);
     private readonly bool _name;
     private readonly bool _properName;
+    private readonly bool _opensWithGreeting;
 
     private TokenFacts(IReadOnlyList<AnalyzedToken> tokens, ILanguagePack language, IAnalysisRules rules, TypedMatching typed)
     {
@@ -416,10 +540,26 @@ internal sealed class TokenFacts
             _name |= typed.CanBeName(token);
             _properName |= typed.CanBeProperName(token);
         }
+
+        // M113: a line that opens with a greeting may take more tokens than the pattern's own elements, the implicit pronoun and the polite phrase hold.
+        _opensWithGreeting = _snapshot.Length > 0 && language.GrammarDefaults.LeadingGreetings.Any(greeting => typed.MatchesLiteral(_snapshot[0], greeting[0]));
+        foreach (var greeting in language.GrammarDefaults.LeadingGreetings)
+        {
+            if (greeting.Count > GreetingTokens && greeting.Count <= _snapshot.Length && Enumerable.Range(0, greeting.Count).All(k => typed.MatchesLiteral(_snapshot[k], greeting[k])))
+            {
+                GreetingTokens = greeting.Count;
+            }
+        }
     }
 
     /// <summary>The tokens.</summary>
     public IReadOnlyList<AnalyzedToken> Tokens { get; }
+
+    /// <summary>M116: how many tokens the longest leading greeting of the language takes at the start of the line; 0 when the line opens with none.</summary>
+    internal int GreetingTokens { get; }
+
+    /// <summary>1 when the line opens with a greeting, whose name (the vocative, M113) is one more explicit, literal and named token than a grammar's own bounds count; else 0.</summary>
+    public int VocativeBound => _opensWithGreeting ? 1 : 0;
 
     /// <summary>The language whose grammar defaults and folding apply.</summary>
     public ILanguagePack Language { get; }
@@ -462,7 +602,7 @@ internal sealed class TokenFacts
     public bool CanMatch(SlotGrammar grammar)
     {
         var defaults = Language.GrammarDefaults;
-        var extra = (defaults.OptionalSubjectPronoun ? 1 : 0) + defaults.TrailingPoliteWords.Count;
+        var extra = defaults.MaxSubjectTokens + defaults.TrailingPoliteWords.Count + (_opensWithGreeting ? defaults.MaxLeadingTokens : 0);
         if (_snapshot.Length < grammar.MinTokens || _snapshot.Length > grammar.MaxTokens + extra)
         {
             return false;
@@ -572,6 +712,20 @@ internal sealed class TypedMatching
     public bool CanBeProperName(AnalyzedToken token)
     {
         return IsWord(token) && token.Readings.All(static r => r.Pos == LexiconSchema.Noun);
+    }
+
+    /// <summary>True when the token can be a part of a compound subject (M113): a subject pronoun, or a name (<see cref="CanBeProperName"/>: <c>Luz y Mar</c>).</summary>
+    public bool CanBeSubjectPart(AnalyzedToken token) => IsSubjectPronoun(token) || CanBeProperName(token);
+
+    /// <summary>
+    /// True when the token can be the name that follows a greeting (M113, <c>buenas tardes, Luz</c>): a word of letters with a noun reading (a given name the lexicon holds
+    /// as a noun, also one that is an adjective too: <c>rosa</c>), as the <c>[NOUN]</c> of <c>hola [NOUN]?</c> takes it. A word the lexicon lacks is not one: it stays an unknown
+    /// word (a name nobody knows is the host's to take out, or the pack's name position after the words that introduce one), and a verb or an adverb is the clause; the
+    /// search tries the name and the clause both, and a parse that takes a word as the name fails on the rest of the line.
+    /// </summary>
+    public bool CanBeVocative(AnalyzedToken token)
+    {
+        return IsWord(token) && token.Readings.Any(static r => r.Pos == LexiconSchema.Noun);
     }
 
     public bool TryMatch(AnalyzedToken token, TypedNode node, out string value)

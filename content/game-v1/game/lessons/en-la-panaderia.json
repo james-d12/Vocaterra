@@ -31,7 +31,7 @@
           "line": "baker_greet.1"
         },
         {
-          "phrase": "vendo-madera",
+          "phrase": "quiero-vender-madera",
           "line": "baker_greet.1"
         }
       ]
@@ -126,9 +126,9 @@
       "npc": "shopkeeper",
       "candidates": [
         {
-          "phrase": "compre-tres-manzanas",
-          "prompt": "lesson-market",
-          "line": "guide.lesson.shop.market.1"
+          "phrase": "quiero-agua-por-favor",
+          "prompt": "lesson-want",
+          "line": "guide.lesson.shop.water.1"
         }
       ]
     },

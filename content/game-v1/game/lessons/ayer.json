@@ -75,6 +75,16 @@
       "tense": "pret"
     },
     {
+      "id": "y2-more",
+      "type": "answer",
+      "phrase": "compre-agua",
+      "prompt": "lesson-ayer-more",
+      "line": "guide.lesson.villager.ayer_more.1",
+      "build": true,
+      "person": "1sg",
+      "tense": "pret"
+    },
+    {
       "id": "y2-where",
       "type": "answer",
       "phrase": "ayer-fui-a-la-panaderia",

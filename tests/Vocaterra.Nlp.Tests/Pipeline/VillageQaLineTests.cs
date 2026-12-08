@@ -58,8 +58,8 @@ public class VillageQaLineTests
     [Theory]
     [InlineData("manana compraré pan", "lesson-will-buy")]
     [InlineData("mañana compraré pan", "lesson-will-buy")]
-    [InlineData("manana venderé fruta", "lesson-will-sell")]
-    [InlineData("mañana venderé fruta", "lesson-will-sell")]
+    [InlineData("manana venderé fruta", "farmer-open")]
+    [InlineData("mañana venderé fruta", "farmer-open")]
     public void ATypedNForNTildeIsNoErrorAndKeepsTheIntent(string transcript, string promptId)
     {
         var verdict = Evaluate(transcript, promptId).Verdict;
@@ -81,7 +81,7 @@ public class VillageQaLineTests
     // Accepted with no deduction, as before M70, and now with a note that names the accented form (before M70: no note; ayer compre pan gave conj.tense compré).
     [Theory]
     [InlineData("compre dos panes", "lesson-bought", "compre|compré|Tense")]
-    [InlineData("compre tres manzanas", "lesson-market", "compre|compré|Tense")]
+    [InlineData("compre tres manzanas", "stall-need", "compre|compré|Tense")]
     [InlineData("luz compro pescado", "lesson-luz-bought", "compro|compró|Tense")]
     [InlineData("mar pesco en el río", "lesson-mar-fished", "pesco|pescó|Tense")]
     [InlineData("ayer compre pan", "villager-open", "compre|compré|Tense")]
@@ -152,7 +152,7 @@ public class VillageQaLineTests
     // Before M70: compré three manzanas gave vocab.unknown expected compré and the recast «compré compré manzanas»; mañana iré al glorp gave expected iré and
     // «mañana iré al iré». The recast is the core's (RecastBuilder); the line around it is the bundle's dialogue.
     [Theory]
-    [InlineData("compré three manzanas", "lesson-market", "vocab.unknown|three|tres", "compré tres manzanas")]
+    [InlineData("compré three manzanas", "stall-need", "vocab.unknown|three|tres", "compré tres manzanas")]
     [InlineData("mañana iré al glorp", "lesson-will-go", "vocab.unknown|glorp|río", "mañana iré al río")]
     public void TheUnknownWordIsNamedAndTakesTheAnswersWordAtItsPlace(string transcript, string promptId, string errors, string recast)
     {

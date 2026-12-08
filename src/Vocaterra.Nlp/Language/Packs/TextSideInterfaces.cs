@@ -130,7 +130,28 @@ public interface IG2p
 /// <param name="OptionalSubjectPronoun">True when a grammar may be preceded by an explicit subject pronoun it does not list.</param>
 /// <param name="SubjectPronouns">The subject pronoun lemmas, in the order the language lists them.</param>
 /// <param name="TrailingPoliteWords">The words of the optional trailing polite phrase (Spanish: <c>por</c>, <c>favor</c>); empty when there is none.</param>
-public sealed record GrammarDefaults(bool OptionalSubjectPronoun, IReadOnlyList<string> SubjectPronouns, IReadOnlyList<string> TrailingPoliteWords);
+public sealed record GrammarDefaults(bool OptionalSubjectPronoun, IReadOnlyList<string> SubjectPronouns, IReadOnlyList<string> TrailingPoliteWords)
+{
+    /// <summary>
+    /// The greetings a line may open with, each as its words in order (M113; Spanish: <c>hola</c>, <c>buenos días</c>, <c>buenas tardes</c>). Every grammar allows one of them
+    /// at the start of the line, and a name after it (the vocative: <c>buenas tardes, Luz</c>), before the pattern's own elements, so a greeting that opens a request or a
+    /// statement leaves the clause's own reading. Empty (the default) when the language has none; a greeting alone is the content's own <c>greet</c> grammar.
+    /// </summary>
+    public IReadOnlyList<IReadOnlyList<string>> LeadingGreetings { get; init; } = [];
+
+    /// <summary>
+    /// The words that join the two parts of a compound subject (M113; Spanish: <c>y</c>, <c>e</c>). Every grammar that allows a leading subject pronoun then allows two
+    /// subjects joined by one of them in its place, each a subject pronoun or a name (<c>Luz y Mar comieron pan</c>, <c>Mar y yo fuimos a la panadería</c>), so the names
+    /// are not the line's items. Empty (the default) when the language has none.
+    /// </summary>
+    public IReadOnlyList<string> SubjectConjunctions { get; init; } = [];
+
+    /// <summary>The most tokens the implicit subject may take: one pronoun, or two subjects and their conjunction when the language has <see cref="SubjectConjunctions"/>.</summary>
+    public int MaxSubjectTokens => OptionalSubjectPronoun ? (SubjectConjunctions.Count > 0 ? 3 : 1) : 0;
+
+    /// <summary>The most tokens a greeting and its name may take at the start of a line (0 when the language lists no greeting).</summary>
+    public int MaxLeadingTokens => LeadingGreetings.Count == 0 ? 0 : LeadingGreetings.Max(static greeting => greeting.Count) + 1;
+}
 
 /// <summary>The closed word lists the content linter checks against.</summary>
 /// <param name="SubjectPronouns">The subject pronouns a grammar example may begin with.</param>

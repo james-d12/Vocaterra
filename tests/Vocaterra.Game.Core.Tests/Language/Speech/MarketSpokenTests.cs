@@ -10,7 +10,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Speech;
 
 /// <summary>
 /// The phrases El mercado asks the learner to say (village-plan V15), spoken: Kokoro says each at its step and Vosk hears it through the worker at the step's prompt (the round
-/// trip every content milestone runs once, village-plan section 4). The numbers from 11 to 20, venderé, puedo and barato must be heard; a word the recognizer cannot hear
+/// trip every content milestone runs once, village-plan section 4). The numbers from 11 to 20, vender, caro and barato must be heard; a word the recognizer cannot hear
 /// would fail here, and would go to the learner's hearing side or to a typed-only variant. And a greeting before a request, with the baker's name, is heard and answered as
 /// the request (V15). Skipped without the models.
 /// </summary>
@@ -19,15 +19,13 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
 {
     private static readonly (string Step, string Spoken, string Intent, string[] MustHear)[] Said =
     [
-        ("k1-loaves", "Tienes veinte panes.", "state_have", ["tienes", "veinte", "panes"]),
-        ("k2-sell", "Quiero vender madera.", "offer_item", ["quiero", "vender", "madera"]),
-        ("k3-sell", "Vendo madera.", "offer_item", ["vendo", "madera"]),
-        ("k4-all", "¿Cuánto es todo?", "ask_total", ["cuánto", "todo"]),
-        ("k4-dear", "Es muy caro.", "describe", ["muy", "caro"]),
-        ("k5-cheaper", "La manzana es más barata que el pan.", "describe", ["manzana", "más", "barata", "que", "pan"]),
-        ("k5-fruit", "¿Puedo pagar con fruta?", "ask_pay", ["puedo", "pagar", "fruta"]),
-        ("k5-tomorrow", "Mañana venderé fruta.", "state_action", ["mañana", "venderé", "fruta"]),
-        ("k7-bought", "Compré tres manzanas.", "state_action", ["compré", "tres", "manzanas"]),
+        ("k1-loaves", "Tienes quince panes.", "state_have", ["tienes", "quince", "panes"]),
+        ("k1-more", "Tienes veinte panes.", "state_have", ["tienes", "veinte", "panes"]),
+        ("k3-sell", "Quiero vender madera.", "offer_item", ["quiero", "vender", "madera"]),
+        ("k4-cheap", "Es barato.", "describe", ["barato"]),
+        ("k4-buy", "Quiero una manzana roja, por favor.", "request_item", ["quiero", "manzana", "roja"]),
+        ("k5-ask", "¿Cuánto cuesta?", "ask_price", ["cuánto", "cuesta"]),
+        ("k5-dear", "Es caro.", "describe", ["caro"]),
     ];
 
     private static readonly string[] Numbers = ["once", "doce", "trece", "catorce", "quince", "dieciséis", "diecisiete", "dieciocho", "diecinueve", "veinte"];

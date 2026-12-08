@@ -195,7 +195,7 @@ internal static class ReadingResolver
         // The slot grammar matched the word through one of its readings as typed, so its reading is decided.
         private static bool GrammarBinds(SlotGrammarMatch? match, int index)
         {
-            return match is not null && match.Bindings.Any(b => b.TokenIndex == index && !b.Nodes.All(static node => node is WordNode));
+            return match is not null && match.Bindings.Any(b => b.TokenIndex == index && !b.Nodes.All(static node => node is WordNode or VocativeNode));
         }
 
         // ---- Step 1: grammar bindings ----------------------------------------------------------------------------------------------
@@ -222,7 +222,7 @@ internal static class ReadingResolver
 
                 // A word the best parses read in different ways (two optional elements that compete for it) keeps every reading that one of them accepts.
                 var nodes = binding.Nodes;
-                if (nodes.All(static node => node is WordNode))
+                if (nodes.All(static node => node is WordNode or VocativeNode))
                 {
                     continue;
                 }
@@ -239,7 +239,7 @@ internal static class ReadingResolver
                 TypedNode typed => _typed.MatchesTyped(reading, typed),
 
                 // A name in a tied parse: the word may be the name whatever its readings are, so the other tied elements decide.
-                WordNode => true,
+                WordNode or VocativeNode => true,
 
                 // A literal spelled like the word (lanza, muestra, tardes) says nothing about its part of speech: the author wrote a form, not a reading. A literal that
                 // matched through a lemma (querer for quiero) keeps the readings of that lemma.

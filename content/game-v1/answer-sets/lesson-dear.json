@@ -4,7 +4,7 @@
     {
       "answerId": "dear",
       "canonical": "es muy caro",
-      "aliases": ["es caro", "sí, es muy caro", "es barato", "la manzana es muy cara", "es muy barato"],
+      "aliases": ["es caro", "sí, es muy caro", "es barato", "sí, es caro", "sí, es barato", "el abrigo es caro", "la manzana es barata", "la manzana es muy cara", "es muy barato"],
       "dialects": ["es-MX", "es-CO", "es-AR"]
     },
     {
