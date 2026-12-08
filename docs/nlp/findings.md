@@ -213,3 +213,12 @@ this file. What is still open is collected in [open-items](../open-items.md).
   caller and are gone. A second shared answer list, answer set, behaviour module or agent with the same id in a nested folder was silently
   overwritten (shared lists) or threw `ArgumentException` (the others); each is now a content problem naming both files (three tests in
   `CatalogLoaderTests`). Merge `90faa081`.
+- **M128, the content fuzz's tolerance gaps closed (2026-12-08, the game's D-game-41).** CI on PR #91 failed at random (run 47942413302,
+  seed `cLhDCMR4PtW6`): the content fuzz draws 500 new mutations per run, and the series' shorter content let it reach fields it rarely hit,
+  one gap per run (CLm5 had added the prompt rows after seed `fce9K_0fXa58`). A deterministic sweep test, `ContentSweepTests`, now removes
+  one representative of every property pattern of the bundle (1,474 patterns plus 8 in the effects fixture; about 50 s; `RemoveProperty`
+  only, `ChangeKind` would be about six times the loads) and fails on any accepted removal `KnownTolerances` does not list. It found 5 gaps,
+  all optional by design (`agents/ states/*/fallback/to`; the prompt file's `defaults/mode`, `defaults/difficulty`, `defaults/allowedIntentIds`;
+  the manifest's `supportLanguage`); no loader finding. A 20,000-iteration content fuzz run was clean (35 min). The first gate failed only
+  on `WallClockRulesTests` (the sweep printed its time with a `Stopwatch`); fixed. Gated `--pr` (merge `2c8ff3e9`): 17,364 passed, 9
+  skipped; timing 24; fuzz 151.
