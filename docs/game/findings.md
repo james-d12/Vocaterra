@@ -445,3 +445,19 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   slashes, are unreachable without a layout file and are recorded in the series plan's status section. Gated with M129 (see
   `docs/nlp/findings.md`). Spot-check: the demo line, `hola, buenos días` at `mayor.open`, `quiero pan` at `shopkeeper.need`, `gracias` at
   `farmer.open` as before (`quiero pan` at the yes-no prompt `shopkeeper.offer` is unknown by design).
+- **CLm7, `main` merged in after PRs #100 and #101 (2026-12-08).** `origin/main` at `b33dd3a3` (Z14 to Z16 with core M113 to M117; the
+  fuzz soak workflow), all in the old names, merged with 117 conflicting files and converted to the CL09 names by hand (the rule: `main`
+  decides what exists and what it says, the branch how it is written). `ayer-y-manana` is deleted with its pools, prompts, answer sets and
+  64 recordings; lesson 13 `el-mercado` gained `el-mercado.{more,need,price,pay,coat,coat_price,coat_bye}`, lesson 10 `ayer.ayer_more`; the
+  pass lock ends at `el-mercado`. Two names chosen: `shopkeeper.lesson_need` (main's `guide.lesson.shop.need`, still used by
+  `el-mercado`'s shopkeeper) and `ayer.ayer_more`. Identity: all 6,457 corpus inputs kept (108 new from `main`); against main's baseline
+  every input keeps every stage hash but `pipeline` (it holds the prompt id), and main's 577 render lines map onto the branch's 501
+  (the `small_talk` merges) with no render hash moved. The `save-v14` digest differs from main's because the branch's `world.json` bytes
+  do. One code fix: main's new check message literal `"game/checks.json"` now reads `GameFiles.Checks` (`ContentPathGuardTests`). As in
+  CLm4 to CLm6, two NPC replies pick a different variant of the same pool (the draw is seeded by the pool id). **Lesson:** the merge
+  silently dropped one of main's commits, `a6bcebc2` (the `languagetool` CI job renamed `grammar-check`; 8 files left at the branch's
+  side, no conflict marker), found by the orchestrator's check that every non-speech file `main` changed since the merge base differs from
+  the pre-merge branch; re-applied (`b74b1f4d`) and `CLAUDE.md`'s CI line fixed in the record. Run that check after every hand-resolved
+  merge. Gated `--pr` (merge `749af8da`): 17,410 passed, 9 skipped; timing 24; fuzz 151; no flaky; content hash `bc481e46…`. Spot-check:
+  the demo, `buenas tardes, Luz` (greet), `tienes quince panes` at `el-mercado.loaves` (state_have pan/15), `el pan es barato`
+  (describe), `compré madera también` at `ayer.ayer_more`, `quiero pan` at `shopkeeper.need`.

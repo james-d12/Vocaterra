@@ -818,7 +818,7 @@ section 5), which replace M27b and M27c.
 | CLm6 | `main` merged in (PR #98, NLP tightening) | CLm5 | S/M | Sonnet 5.5, medium | done 2026-12-08 (merge `52a7407a`) |
 | CL24 | Stale docs and schema text after CL09 and CL23 (PR #91 review) | CL23 | S | Haiku 5.5 | done 2026-12-08 (merge `4399bb68`) |
 | CL25 | Speech-line crash and `--host-pools` bundle argument (PR #91 third review; core M129 beside it) | CL24 | S | Haiku 5.5 | done 2026-12-08 (merge `efd9b031`) |
-| CLm7 | `main` merged in (PRs #100, #101), names converted by hand | CL25 | M/L | Sonnet 5.5, high | in progress (2026-12-08) |
+| CLm7 | `main` merged in (PRs #100, #101), names converted by hand | CL25 | M/L | Sonnet 5.5, high | done 2026-12-08 (merge `749af8da`) |
 
 ## 5. Findings log
 

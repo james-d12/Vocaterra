@@ -4,7 +4,7 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23 to CL25, CLm1 to CLm6, core
+**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23 to CL25, CLm1 to CLm7, core
 M120 to M129. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
 `ddefed4f`); PR #91 leaves draft. Parked until a second language is real: CL12 to CL18, CL22. Standalone, not scheduled: CL19, CL20. On
 2026-12-07 the owner took in four points of an outside review (checked in
@@ -164,7 +164,7 @@ content/
 | (M126) | Core: `Convert()` (agents, dialogue, answer sets, prompts) and the unused `anyState` out of `Vocaterra.Nlp`; `Expand()` stays (core plan) | CL23 | S | Haiku 5.5 | done 2026-12-07 (merge `ddefed4f`, gated `--pr`: 17,198 passed, fuzz 150; timing re-run 24/24) |
 | CL25 | PR #91's third review: the speech lines no longer crash when two agents without an NPC entry name one pool (`SpeechLines.BaseSpeaker`); every `--host-pools` caller passes the bundle it lints and `host-pools.sh` fails on a missing bundle | CL24 | S | Haiku 5.5 | done 2026-12-08 (merge `efd9b031`, gated `--pr` with M129) |
 | (M129) | Core: the agent shorthand fills in an object action's `variantPoolId` only when the agent leaves `variantPools` out, so a long-form file loads as before (PR #91's third review; core plan) | CL24 | S | Sonnet 5.5, medium | done 2026-12-08 (merge `362e4fee`) |
-| CLm7 | `main` merged in (PRs #100 and #101: lesson 13 rewritten, `ayer-y-manana` and the old lesson 13's content deleted, Z16's slot and word checks, core M113 to M117, the fuzz soak), main's content converted to the branch's names by hand (owner, 2026-12-08: "merge from main, we have conflicts") | CL25 | M/L | Sonnet 5.5, high | in progress (2026-12-08, `.claude/worktrees/clm7`) |
+| CLm7 | `main` merged in (PRs #100 and #101: lesson 13 rewritten, `ayer-y-manana` and the old lesson 13's content deleted, Z16's slot and word checks, core M113 to M117, the fuzz soak), main's content converted to the branch's names by hand (owner, 2026-12-08: "merge from main, we have conflicts") | CL25 | M/L | Sonnet 5.5, high | done 2026-12-08 (merge `749af8da`, gated `--pr`: 17,410 passed, timing 24, fuzz 151) |
 
 ### 4.1 Order and what can run alongside the Z series
 
