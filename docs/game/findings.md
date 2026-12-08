@@ -461,3 +461,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   merge. Gated `--pr` (merge `749af8da`): 17,410 passed, 9 skipped; timing 24; fuzz 151; no flaky; content hash `bc481e46…`. Spot-check:
   the demo, `buenas tardes, Luz` (greet), `tienes quince panes` at `el-mercado.loaves` (state_have pan/15), `el pan es barato`
   (describe), `compré madera también` at `ayer.ayer_more`, `quiero pan` at `shopkeeper.need`.
+- **Flaky timing test in the core's M140 `--pr` gate (2026-12-08, `feature/nlp-testing`, merge `068dae98`).**
+  `Voxel.ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` failed in the serial timing step and passed alone (FLAKY); the change
+  under gate touched only core tests, and the same test passed in the previous `--pr` gate an hour earlier. Load on the machine was about 10
+  (another session's tests). Watch it: a second FLAKY makes it a milestone (CPU time instead of wall time, or a wider budget).
