@@ -29,7 +29,11 @@
         {"text": "encantado", "errors": [], "prompt": "villager-open"},
         {"text": "encantada", "errors": [], "prompt": "villager-open"},
         {"text": "mucho gusto, Luna", "errors": [], "prompt": "villager-open"}, {"text": "mucho gusto, Pablo", "errors": [], "prompt": "villager-open"},
-        {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"}
+        {"text": "encantado, Luna", "errors": [], "prompt": "villager-open"},
+        {"text": "buenas tardes, señor", "errors": [], "prompt": "villager-open"},
+        {"text": "buen día, Luna", "errors": [], "prompt": "villager-open"},
+        {"text": "hola, Luz", "errors": [], "prompt": "stall-need"},
+        {"text": "hola, pan", "errors": [], "prompt": "stall-need"}
       ]
     },
     {

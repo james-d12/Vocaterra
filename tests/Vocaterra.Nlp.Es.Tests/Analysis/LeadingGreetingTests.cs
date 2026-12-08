@@ -60,4 +60,41 @@ public class LeadingGreetingTests
         Assert.Null(Fixtures.Analyze("tengo hola dos espadas", Pattern).MatchedGrammarId);
         Assert.Null(Fixtures.Analyze("hola hola tengo dos espadas", Pattern).MatchedGrammarId);
     }
+
+    private const string Greet = "(buenos|buenas) (día|días|tardes|noches) [NOUN]?";
+    private const string HolaGreet = "hola [NOUN]?";
+    private const string Thanks = "gracias";
+    private const string Request = "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor";
+
+    [Theory]
+    [InlineData("buenos días gracias", Thanks)]
+    [InlineData("buenas tardes gracias", Thanks)]
+    [InlineData("hola gracias", Thanks)]
+    [InlineData("buenos días pan por favor", Request)]
+    [InlineData("buenas tardes agua por favor", Request)]
+    [InlineData("hola agua por favor", Request)]
+    [InlineData("buenas tardes dos panes por favor", Request)]
+    public void AGreetingBeforeWordsAnotherGrammarReadsIsTheLeadingGreetingOfThatGrammar(string line, string expected)
+    {
+        // M116: the greeting grammar's optional [NOUN] takes any noun, so a clause after the greeting must not keep the line as a greeting; the grammar that reads the
+        // clause wins whichever order the grammars come in.
+        Assert.Equal(expected, Fixtures.Analyze(line, Greet, HolaGreet, Thanks, Request).MatchedGrammarId);
+        Assert.Equal(expected, Fixtures.Analyze(line, Request, Thanks, HolaGreet, Greet).MatchedGrammarId);
+    }
+
+    [Theory]
+    [InlineData("buenas tardes luz", Greet)]
+    [InlineData("buenos días león", Greet)]
+    [InlineData("buenas tardes señor", Greet)]
+    [InlineData("hola luz", HolaGreet)]
+    [InlineData("hola amigo", HolaGreet)]
+    [InlineData("hola pan", HolaGreet)]
+    [InlineData("buenos días", Greet)]
+    [InlineData("hola", HolaGreet)]
+    public void AGreetingWithOnlyANameOrAFormOfAddressAfterItStaysAGreeting(string line, string expected)
+    {
+        // The word after the greeting is a vocative when no other grammar reads it (a bare noun is no request without «por favor»), whichever order the grammars come in.
+        Assert.Equal(expected, Fixtures.Analyze(line, Greet, HolaGreet, Thanks, Request).MatchedGrammarId);
+        Assert.Equal(expected, Fixtures.Analyze(line, Request, Thanks, HolaGreet, Greet).MatchedGrammarId);
+    }
 }

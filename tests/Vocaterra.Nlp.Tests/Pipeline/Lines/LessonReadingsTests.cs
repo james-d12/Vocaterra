@@ -53,6 +53,29 @@ public class LessonReadingsTests
 
         // M115: «buenas tardes» opens the line as one greeting, so a name and «por favor» after it do not make the line a request for «tardes» (O7, seed 9b58SDMSLkA1).
         { "smith-receive", "buenas tardes amor por favor", "greet  - comm []" },
+
+        // M116: a greeting followed by words another intent reads is read as that intent (the greeting taken as the leading greeting); greet keeps the line only when
+        // a name or a form of address is all that follows it.
+        { "villager-open", "buenos días, gracias", "thank  - comm []" },
+        { "villager-open", "buenas tardes, gracias", "thank  - comm []" },
+        { "villager-open", "buen día, gracias", "thank  - comm []" },
+        { "villager-open", "hola, gracias", "thank  - comm []" },
+        { "stall-need", "buenos días, pan por favor", "request_item item=pan - comm []" },
+        { "villager-open", "buenas tardes, agua por favor", "request_item item=agua - comm []" },
+        { "stall-need", "hola, agua por favor", "request_item item=agua - comm []" },
+        { "baker-open", "buenas tardes, dos panes por favor", "request_item item=pan,qty=2 - comm []" },
+        { "baker-open", "buenas tardes, Luz", "greet  - comm []" },
+        { "farmer-open", "buenos días, León", "greet  - comm []" },
+        { "villager-open", "hola, Luna", "greet  - comm []" },
+        { "villager-open", "hola amigo", "greet  - comm []" },
+        { "villager-open", "buenas tardes, señor", "greet  - comm []" },
+        { "villager-open", "buenos días", "greet  - comm []" },
+        { "villager-open", "buenas", "greet  - comm []" },
+        { "villager-open", "buen día", "greet  - comm []" },
+        { "villager-open", "buenos día", "greet  - comm [noun.number=días]" },
+        { "stall-need", "hola, pan", "greet  - comm []" },
+        { "stall-need", "hola, señor", "greet  - comm []" },
+        { "lesson-sell", "Hola, quiero vender madera", "offer_item item=madera - comm []" },
     };
 
     [Theory]
@@ -64,7 +87,8 @@ public class LessonReadingsTests
     public void OnlyTheLongestGreetingOpensTheLine_SoTheAnalyzerAndTheResolverAgree()
     {
         // M115 (the O7 seed 9b58SDMSLkA1): «buenas» alone, with «tardes» as the name after it and «amor» as an adjective, read the request grammar's
-        // [NOUN:item] [ADJ]? por favor in the analyzer while the resolver read the greeting. The greeting grammar wins whichever order the grammars come in.
+        // [NOUN:item] [ADJ]? por favor in the analyzer while the resolver read the greeting. One grammar wins whichever order the grammars come in. M116: with the two grammars alone it is the request, whose clause «amor por favor» the greeting grammar's name
+        // does not count (at a prompt that allows no request, «smith-receive» above, the line is still the greeting).
         const string Greet = "(buenos|buenas) (día|días|tardes|noches) [NOUN]?";
         const string Request = "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor";
         var bundle = TestSupport.Bundle;
@@ -73,7 +97,7 @@ public class LessonReadingsTests
         var grammars = bundle.Intents.Intents.SelectMany(static i => i.Grammars).Where(static g => g.Pattern is Greet or Request).ToArray();
 
         Assert.Equal(2, grammars.Length);
-        Assert.Equal(Greet, analyzer.Analyze(normalized, grammars).MatchedGrammarId);
-        Assert.Equal(Greet, analyzer.Analyze(normalized, [.. grammars.Reverse()]).MatchedGrammarId);
+        Assert.Equal(Request, analyzer.Analyze(normalized, grammars).MatchedGrammarId);
+        Assert.Equal(Request, analyzer.Analyze(normalized, [.. grammars.Reverse()]).MatchedGrammarId);
     }
 }

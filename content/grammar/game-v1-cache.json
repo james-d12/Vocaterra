@@ -963,6 +963,12 @@
       "matches": []
     },
     {
+      "key": "11dc55ce0d66acab904e5042bddfcf734b883928fffe1c0fb77ffa106093385d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, Luz",
+      "matches": []
+    },
+    {
       "key": "121e1f11715b8e3cea5db0211ed6033f78e01a3a7e5b4ce74a3c33b0400273e7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Gracias! Toma tres manzanas.",
@@ -2620,6 +2626,12 @@
       ]
     },
     {
+      "key": "2ebdb7ea9d9be416acd66f9acf74362a014450cd7696e23c065a1c8530969787",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buen día, Luna",
+      "matches": []
+    },
+    {
       "key": "2ec058dfb6f2f7f6d8d3e139010e4304d10ec3d52687835de9e688727ded7756",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es grande",
@@ -3381,6 +3393,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "3b4d6fd57cd2086ff9c67459d16c545f722f9ccc29b5f723927e55932d79027e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hola, pan",
+      "matches": []
     },
     {
       "key": "3b73843592529711c431add7eed76032c41075b0c8fdb1e78a955b5c1a12a9fa",
@@ -14412,6 +14430,12 @@
       "key": "f333f65e187cafddbca357c9b009c8fb2d70ef222b65b5e5bf8302adf27a8936",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te vendo dos frutas",
+      "matches": []
+    },
+    {
+      "key": "f340495009c10bf9e90af83cc45c367949655ac978310abbef9faa31781b081c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Buenas tardes, señor",
       "matches": []
     },
     {

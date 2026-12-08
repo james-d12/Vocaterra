@@ -3513,6 +3513,10 @@
 {"id":"intents:greet.ex13","text":"mucho gusto, Luna","kind":"learner","errors":[]}
 {"id":"intents:greet.ex14","text":"mucho gusto, Pablo","kind":"learner","errors":[]}
 {"id":"intents:greet.ex15","text":"encantado, Luna","kind":"learner","errors":[]}
+{"id":"intents:greet.ex16","text":"buenas tardes, señor","kind":"learner","errors":[]}
+{"id":"intents:greet.ex17","text":"buen día, Luna","kind":"learner","errors":[]}
+{"id":"intents:greet.ex18","text":"hola, Luz","kind":"learner","errors":[]}
+{"id":"intents:greet.ex19","text":"hola, pan","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex0","text":"aquí tienes la madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex1","text":"aquí tienes cinco bloques de madera","kind":"learner","errors":[]}
 {"id":"intents:hand_over.ex2","text":"sí, aquí tienes la madera","kind":"learner","errors":[]}

@@ -6413,3 +6413,45 @@
 {"id": "hand-m114-0064", "source": "hand-m114", "text": "voy a buscar el madera", "prompt": "lesson-wood-plan"}
 {"id": "hand-m114-0065", "source": "hand-m114", "text": "ayuda", "prompt": "lesson-wood-plan"}
 {"id": "hand-m114-0066", "source": "hand-m114", "text": "no sé", "prompt": "lesson-wood-plan"}
+{"id": "hand-m116-0001", "source": "hand-m116", "text": "buenos días, gracias", "prompt": "villager-open"}
+{"id": "hand-m116-0002", "source": "hand-m116", "text": "buenas tardes, gracias", "prompt": "villager-open"}
+{"id": "hand-m116-0003", "source": "hand-m116", "text": "buenos días, pan por favor", "prompt": "stall-need"}
+{"id": "hand-m116-0004", "source": "hand-m116", "text": "buenas tardes, agua por favor", "prompt": "villager-open"}
+{"id": "hand-m116-0005", "source": "hand-m116", "text": "hola, agua por favor", "prompt": "stall-need"}
+{"id": "hand-m116-0006", "source": "hand-m116", "text": "buenas tardes, dos panes por favor", "prompt": "baker-open"}
+{"id": "hand-m116-0007", "source": "hand-m116", "text": "hola, gracias", "prompt": "villager-open"}
+{"id": "hand-m116-0008", "source": "hand-m116", "text": "buenas tardes, Luz", "prompt": "baker-open"}
+{"id": "hand-m116-0009", "source": "hand-m116", "text": "buenos días, León", "prompt": "farmer-open"}
+{"id": "hand-m116-0010", "source": "hand-m116", "text": "hola, Luna", "prompt": "villager-open"}
+{"id": "hand-m116-0011", "source": "hand-m116", "text": "hola amigo", "prompt": "villager-open"}
+{"id": "hand-m116-0012", "source": "hand-m116", "text": "buenas tardes, señor", "prompt": "villager-open"}
+{"id": "hand-m116-0013", "source": "hand-m116", "text": "buenas tardes amor por favor", "prompt": "smith-receive"}
+{"id": "hand-m116-0014", "source": "hand-m116", "text": "buenas tardes amor por favor", "prompt": "baker-open"}
+{"id": "hand-m116-0015", "source": "hand-m116", "text": "Hola, quiero vender madera", "prompt": "lesson-sell"}
+{"id": "hand-m116-0016", "source": "hand-m116", "text": "buenos días", "prompt": "villager-open"}
+{"id": "hand-m116-0017", "source": "hand-m116", "text": "buenas", "prompt": "villager-open"}
+{"id": "hand-m116-0018", "source": "hand-m116", "text": "buen día", "prompt": "villager-open"}
+{"id": "hand-m116-0019", "source": "hand-m116", "text": "buenos día", "prompt": "villager-open"}
+{"id": "hand-m116-0020", "source": "hand-m116", "text": "buen día, gracias", "prompt": "villager-open"}
+{"id": "hand-m116-0021", "source": "hand-m116", "text": "buen día, gracias", "prompt": "stall-need"}
+{"id": "hand-m116-0022", "source": "hand-m116", "text": "buen día, gracias", "prompt": "baker-open"}
+{"id": "hand-m116-0023", "source": "hand-m116", "text": "buen día, pan por favor", "prompt": "stall-need"}
+{"id": "hand-m116-0024", "source": "hand-m116", "text": "buen día, dos panes por favor", "prompt": "baker-open"}
+{"id": "hand-m116-0025", "source": "hand-m116", "text": "buen día, agua por favor", "prompt": "villager-open"}
+{"id": "hand-m116-0026", "source": "hand-m116", "text": "buen día, Luna", "prompt": "villager-open"}
+{"id": "hand-m116-0027", "source": "hand-m116", "text": "buen día, Luz", "prompt": "baker-open"}
+{"id": "hand-m116-0028", "source": "hand-m116", "text": "buen día, león", "prompt": "farmer-open"}
+{"id": "hand-m116-0029", "source": "hand-m116", "text": "hola, gracias", "prompt": "stall-need"}
+{"id": "hand-m116-0030", "source": "hand-m116", "text": "hola, gracias", "prompt": "baker-open"}
+{"id": "hand-m116-0031", "source": "hand-m116", "text": "hola, pan por favor", "prompt": "villager-open"}
+{"id": "hand-m116-0032", "source": "hand-m116", "text": "hola, pan por favor", "prompt": "baker-open"}
+{"id": "hand-m116-0033", "source": "hand-m116", "text": "hola, pan", "prompt": "stall-need"}
+{"id": "hand-m116-0034", "source": "hand-m116", "text": "hola, señor", "prompt": "stall-need"}
+{"id": "hand-m116-0035", "source": "hand-m116", "text": "hola, pan", "prompt": "villager-open"}
+{"id": "hand-m116-0036", "source": "hand-m116", "text": "hola, Luz", "prompt": "baker-open"}
+{"id": "hand-m116-0037", "source": "hand-m116", "text": "buenos días, agua por favor", "prompt": "stall-need"}
+{"id": "hand-m116-0038", "source": "hand-m116", "text": "buenos días, gracias", "prompt": "baker-open"}
+{"id": "hand-m116-0039", "source": "hand-m116", "text": "buenas tardes, gracias", "prompt": "farmer-open"}
+{"id": "hand-m116-0040", "source": "hand-m116", "text": "hola, cómo estás", "prompt": "villager-open"}
+{"id": "hand-m116-0041", "source": "hand-m116", "text": "buenas tardes, qué tal", "prompt": "villager-open"}
+{"id": "hand-m116-0042", "source": "hand-m116", "text": "buen día, cómo estás", "prompt": "villager-open"}
