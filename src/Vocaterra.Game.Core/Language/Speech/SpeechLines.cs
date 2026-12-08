@@ -228,12 +228,28 @@ public static class SpeechLines
         poolId is "answer_accepted" or "not_understood" || poolId.StartsWith("feedback.", StringComparison.Ordinal) || string.Equals(poolId, NpcService.UncertainPool, StringComparison.Ordinal);
 
     // The voice of a small-talk pool's base line (CL09): the guide's when its agent names the pool, else the first NPC (in the index's order) whose agent does.
-    private static string BaseSpeaker(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs) =>
-        users[poolId].Contains(SpeechSpeakers.Guide) ? SpeechSpeakers.Guide : npcs.All.First(n => users[poolId].Contains(n.Id)).Id;
+    // It cannot throw: when no user is the guide or a roster NPC (a new agent before its NPC file), the guide's voice says it.
+    private static string BaseSpeaker(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs)
+    {
+        if (!users.TryGetValue(poolId, out var named))
+        {
+            return SpeechSpeakers.Guide;
+        }
 
-    // A small-talk pool (CL09): no NPC owns it, two or more agents name it, and it is not one of the core's.
-    private static bool IsSharedByNpcs(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs) =>
-        !IsReserved(poolId) && npcs.OwnerOfPool(poolId) is null && users.TryGetValue(poolId, out var named) && named.Count > 1;
+        return named.Contains(SpeechSpeakers.Guide) ? SpeechSpeakers.Guide : npcs.All.FirstOrDefault(n => named.Contains(n.Id))?.Id ?? SpeechSpeakers.Guide;
+    }
+
+    // A small-talk pool (CL09): no NPC owns it, it is not one of the core's, and two or more of its users are the guide or a roster NPC.
+    // Agents with no NPC file yet (a new agent before its NPC file) do not make a pool shared: they are not voices the game can record.
+    private static bool IsSharedByNpcs(string poolId, Dictionary<string, HashSet<string>> users, NpcRoster npcs)
+    {
+        if (IsReserved(poolId) || npcs.OwnerOfPool(poolId) is not null || !users.TryGetValue(poolId, out var named))
+        {
+            return false;
+        }
+
+        return named.Count(agent => string.Equals(agent, SpeechSpeakers.Guide, StringComparison.Ordinal) || npcs.Find(agent) is not null) > 1;
+    }
 
     // The pools more than one agent says (answer_accepted, not_understood), the core's feedback pools and the host's unsure-recognition pool: said by whoever speaks,
     // so the guide's voice would be wrong.
