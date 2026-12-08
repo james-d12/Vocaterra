@@ -234,11 +234,13 @@ jobs:
           path: TestResults/
           retention-days: 7
 
-  # Rebuilds content/grammar/ against a live LanguageTool server (docs/game/content.md, "The grammar check"). On a failure, commit the
-  # files from the grammar-refresh artifact, fix the content, or add a waiver.
-  languagetool:
+  # Rebuilds content/grammar/ against a live LanguageTool server (docs/game/content.md, "The grammar check"); build-and-content replays the
+  # committed cache offline. On a failure, commit the files from the grammar-refresh artifact, fix the content, or add a waiver.
+  grammar-check:
+    name: Grammar Check (LanguageTool)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # About 4 minutes (a cold LanguageTool download adds 1 or 2).
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash
@@ -288,14 +290,28 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The strings diff is the readable one; the cache diff follows from it and is in the grammar-refresh artifact.
       - name: Compare with the committed strings and cache
         if: success() || failure()
         run: |
-          if ! git diff --exit-code --stat -- content/grammar/; then
-            git diff -- content/grammar/ | head -n 400
+          if ! git diff --quiet -- content/grammar/; then
+            git diff --stat -- content/grammar/
+            git diff -- content/grammar/game-v1-strings.jsonl | head -n 200
+            {
+              echo '### content/grammar/ is out of date'
+              echo 'Commit the files from the `grammar-refresh` artifact (or run `scripts/content-loop.sh --grammar` locally).'
+              echo
+              echo '| File | Lines added | Lines removed |'
+              echo '|---|---|---|'
+              git diff --numstat -- content/grammar/ | awk '{ printf "| `%s` | %s | %s |\n", $3, $1, $2 }'
+            } >> "$GITHUB_STEP_SUMMARY"
             echo "::error::content/grammar/ is out of date; review the grammar-refresh artifact and commit its files"
             exit 1
           fi
+
+      - name: Show the LanguageTool server log
+        if: failure()
+        run: tail -n 50 ~/.local/share/vocaterra/tools/lt-server.log || true
 
       - name: Upload the refreshed grammar files
         if: failure()
