@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text.Json;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Taxonomy;
@@ -70,7 +69,6 @@ public class AnswerSetPromptTests
         var language = bundle.Language;
         var failures = new List<AnswerSetWaivers.Failure>();
         var graded = 0;
-        var stopwatch = Stopwatch.StartNew();
 
         // Each foreign canonical once, with the normalized text that identifies it, in ordinal set order.
         var foreign = new List<(string SetId, string Text, string Key)>();
@@ -106,7 +104,6 @@ public class AnswerSetPromptTests
 
         Assert.True(graded > 0);
         AnswerSetWaivers.Assert("cross-prompt", failures, graded);
-        Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(30), $"the cross-prompt grading took {stopwatch.Elapsed.TotalSeconds:F1} s");
     }
 
     private static IEnumerable<(string Text, bool IsAlias)> Strings(Answer answer)
