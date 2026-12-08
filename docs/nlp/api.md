@@ -274,7 +274,8 @@ order of the state is the order written, to the module's transitions with every 
 **The action default (CL03, M121).** An object action may leave out `variantPoolId`: it is then the action's `dialogueIntent` when the dialogue has a pool of that
 id, and none when it has not. `"variantPoolId": null` says none whatever the dialogue has, and a given id is kept. This is for the author who writes
 `{ "dialogueIntent": "baker_thank", "hostEvent": "wave" }`; an action that names no pool must be written with an explicit `null` where the dialogue has the
-pool, because a pool adds a draw and moves every later variant. (Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
+pool, because a pool adds a draw and moves every later variant. The default applies only when the agent file also leaves out `variantPools` (M129); an agent that lists its own `variantPools` is in the long form, where a missing `variantPoolId` means none (a bare-string action is still the pair), so a long-form file loads as it always did.
+(Before CL03 a missing `variantPoolId` always meant none; `content/game-v1` has no such action.)
 
 **`variantPools` derived.** An agent may leave out `variantPools`. The loader derives them from the actions: each `variantPoolId` an action names, with the count of
 the dialogue pool of that action's `dialogueIntent`, ordered by id (the order of the list never reaches a behaviour: the machine only looks pools up by id).

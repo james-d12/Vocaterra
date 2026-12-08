@@ -172,6 +172,60 @@ public class AgentShorthandTests
         Assert.Equal(new AgentActionDefinition("not_understood", null, "not_understood"), state.Fallback!.Actions.Single());
     }
 
+    private const string WaveAction = """{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ { "dialogueIntent": "baker_bye", "hostEvent": "wave" } ] } ] }""";
+
+    [Fact]
+    public void ExplicitVariantPoolsWithoutTheActionsPoolLeaveTheActionWithNoVariant()
+    {
+        var agent = Agent(WaveAction, """ "variantPools": [ { "id": "baker_hello", "count": 1 } ], """);
+
+        var definition = Expand(agent);
+
+        Assert.Equal(new AgentActionDefinition("baker_bye", "wave", null), definition.States[0].Transitions.Single().Actions.Single());
+        Assert.Equal("baker_hello:1", Pools(definition));
+    }
+
+    [Fact]
+    public void ExplicitVariantPoolsThatListThePoolStillLeaveTheActionWithNoDraw()
+    {
+        var agent = Agent(WaveAction, """ "variantPools": [ { "id": "baker_bye", "count": 2 } ], """);
+
+        var definition = Expand(agent);
+
+        Assert.Equal(new AgentActionDefinition("baker_bye", "wave", null), definition.States[0].Transitions.Single().Actions.Single());
+        Assert.Equal("baker_bye:2", Pools(definition));
+    }
+
+    [Fact]
+    public void WithoutVariantPoolsTheActionDefaultAndThePoolsAreDerived()
+    {
+        var definition = Expand(Agent(WaveAction));
+
+        Assert.Equal(new AgentActionDefinition("baker_bye", "wave", "baker_bye"), definition.States[0].Transitions.Single().Actions.Single());
+        Assert.Equal("baker_bye:2", Pools(definition));
+    }
+
+    [Fact]
+    public void ABareStringActionIsThePairUnderExplicitVariantPools()
+    {
+        var agent = Agent("""{ "id": "idle", "transitions": [ { "onHostEvent": "baker.hi", "to": "idle", "actions": [ "baker_bye" ] } ] }""", """ "variantPools": [ { "id": "baker_bye", "count": 2 } ], """);
+
+        Assert.Equal(new AgentActionDefinition("baker_bye", null, "baker_bye"), Expand(agent).States[0].Transitions.Single().Actions.Single());
+    }
+
+    [Fact]
+    public void AnIncludedModuleFollowsTheAgentsVariantPoolsCase()
+    {
+        var module = """{ "moduleId": "bye", "transitions": [ { "on": { "intent": "bye" }, "to": "idle", "actions": [ { "dialogueIntent": "baker_bye", "hostEvent": "wave" } ] } ] }""";
+        var states = """{ "id": "idle", "transitions": [ { "include": "bye" } ] }""";
+
+        var listed = Expand(Agent(states, """ "variantPools": [ { "id": "baker_bye", "count": 2 } ], """), Modules(module));
+        var derived = Expand(Agent(states), Modules(module));
+
+        Assert.Null(listed.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+        Assert.Equal("baker_bye", derived.States[0].Transitions.Single().Actions.Single().VariantPoolId);
+    }
+
     [Fact]
     public void VariantPoolsAreDerivedFromTheDialogueInOrdinalOrder()
     {

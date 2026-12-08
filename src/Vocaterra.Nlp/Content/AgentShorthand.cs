@@ -16,8 +16,9 @@ namespace Vocaterra.Nlp.Content;
 /// <c>{npc}</c> or includes other modules, and otherwise it is the enclosing include's (the agent's id at the top). <c>{agent}</c> is always the agent's id,
 /// and a <c>with</c> key that the module never uses is refused.</item>
 /// <item>An action may be a string, a pool id: <c>"baker_thank"</c> is <c>{ "dialogueIntent": "baker_thank", "variantPoolId": "baker_thank" }</c>.</item>
-/// <item>An object action may leave out <c>variantPoolId</c>: it is then the <c>dialogueIntent</c> when the dialogue has a pool of that id, and none when it has not;
-/// <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M121).</item>
+/// <item>An object action may leave out <c>variantPoolId</c> only in an agent that also leaves out <c>variantPools</c>: it is then the <c>dialogueIntent</c> when the
+/// dialogue has a pool of that id, and none when it has not; an agent that lists its own <c>variantPools</c> keeps the long form, where a missing <c>variantPoolId</c>
+/// is none. <c>"variantPoolId": null</c> says none whatever the dialogue has (CL03, M121, M129).</item>
 /// <item><c>variantPools</c> may be left out: the pools are the ones the actions name, each as large as the dialogue pool of its action, in ordinal order.</item>
 /// </list>
 /// Expansion is pure: the same text, modules and dialogue always give the same definition.
@@ -204,9 +205,10 @@ public static partial class AgentShorthand
         }
     }
 
-    // A string action becomes the pair; an object action that leaves out variantPoolId gets its dialogueIntent when the dialogue has a pool of that id
-    // (an explicit null stays null, and with no dialogue to ask nothing is added: an action that names no pool keeps none).
-    private static void NormalizeActions(JsonNode? holder, DialogueCatalog? dialogue)
+    // A string action becomes the pair. An object action that leaves out variantPoolId gets its dialogueIntent when the dialogue has a pool of that id, but only
+    // when fillDefault is set (the agent file leaves variantPools out, so the pools are derived); an agent that lists variantPools is in the long form, where a
+    // missing variantPoolId means none (M129). An explicit null stays null, and with no dialogue to ask nothing is added.
+    private static void NormalizeActions(JsonNode? holder, DialogueCatalog? dialogue, bool fillDefault)
     {
         if (holder is JsonObject obj && obj["actions"] is JsonArray actions)
         {
@@ -216,7 +218,8 @@ public static partial class AgentShorthand
                 {
                     actions[i] = new JsonObject { ["dialogueIntent"] = poolId, ["variantPoolId"] = poolId };
                 }
-                else if (dialogue is not null
+                else if (fillDefault
+                    && dialogue is not null
                     && actions[i] is JsonObject action
                     && !action.ContainsKey("variantPoolId")
                     && action["dialogueIntent"] is JsonValue intent
@@ -246,6 +249,9 @@ public static partial class AgentShorthand
                 return;
             }
 
+            // The file that owns variantPools decides: modules included here follow the agent's case (CheckModules has no dialogue, so it never fills in).
+            var fillDefault = root["variantPools"] is null;
+
             foreach (var node in states)
             {
                 if (node is not JsonObject state || state["transitions"] is not JsonArray transitions)
@@ -257,11 +263,11 @@ public static partial class AgentShorthand
                 var expanded = ExpandList(transitions, agentId, [], $"state '{stateId}'");
                 foreach (var transition in expanded)
                 {
-                    NormalizeActions(transition, dialogue);
+                    NormalizeActions(transition, dialogue, fillDefault);
                 }
 
                 state["transitions"] = new JsonArray(expanded.ToArray());
-                NormalizeActions(state["fallback"], dialogue);
+                NormalizeActions(state["fallback"], dialogue, fillDefault);
             }
         }
 

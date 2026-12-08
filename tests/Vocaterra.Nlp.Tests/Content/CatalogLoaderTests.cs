@@ -374,6 +374,7 @@ public class CatalogLoaderTests
             "agents/baker.json",
             root =>
             {
+                root.AsObject().Remove("variantPools"); // M129: the default applies only where the pools are derived
                 foreach (var state in root["states"]!.AsArray())
                 {
                     foreach (var transition in state!["transitions"]!.AsArray())
