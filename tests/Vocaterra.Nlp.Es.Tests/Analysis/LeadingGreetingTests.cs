@@ -60,16 +60,4 @@ public class LeadingGreetingTests
         Assert.Null(Fixtures.Analyze("tengo hola dos espadas", Pattern).MatchedGrammarId);
         Assert.Null(Fixtures.Analyze("hola hola tengo dos espadas", Pattern).MatchedGrammarId);
     }
-
-    [Fact]
-    public void OnlyTheLongestGreetingOpensTheLine()
-    {
-        // «buenas» alone, with «tardes» as the name after it, is no reading of «buenas tardes»: the greeting grammar and a noun grammar that ends in «por favor» (the
-        // [NOUN:item] taking «tardes») must not be told apart by the order they are given (M115, the O7 seed 9b58SDMSLkA1).
-        const string Greet = "(buenos|buenas) (día|días|tardes|noches) [NOUN]?";
-        const string Request = "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor";
-
-        Assert.Equal(Greet, Fixtures.Analyze("buenas tardes amor por favor", Greet, Request).MatchedGrammarId);
-        Assert.Equal(Greet, Fixtures.Analyze("buenas tardes amor por favor", Request, Greet).MatchedGrammarId);
-    }
 }

@@ -59,4 +59,21 @@ public class LessonReadingsTests
     [MemberData(nameof(Rows))]
     public void TheLinesTheLessonsMetAreReadAsTheyShouldBe(string prompt, string line, string expected) =>
         Assert.Equal($"{prompt} | {line} => {expected}", $"{prompt} | {line} => {Heard(Evaluate(prompt, line))}");
+
+    [Fact]
+    public void OnlyTheLongestGreetingOpensTheLine_SoTheAnalyzerAndTheResolverAgree()
+    {
+        // M115 (the O7 seed 9b58SDMSLkA1): «buenas» alone, with «tardes» as the name after it and «amor» as an adjective, read the request grammar's
+        // [NOUN:item] [ADJ]? por favor in the analyzer while the resolver read the greeting. The greeting grammar wins whichever order the grammars come in.
+        const string Greet = "(buenos|buenas) (día|días|tardes|noches) [NOUN]?";
+        const string Request = "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor";
+        var bundle = TestSupport.Bundle;
+        var normalized = bundle.Language.Normalizer.Normalize("buenas tardes amor por favor", Vocaterra.Nlp.Language.Tests.Intent.IntentFixtures.KeepArticles);
+        var analyzer = new Vocaterra.Nlp.Language.Analysis.LinguisticAnalyzer(bundle.Lexicon, bundle.LanguageMorphology, bundle.Language, bundle.AnalysisRules);
+        var grammars = bundle.Intents.Intents.SelectMany(static i => i.Grammars).Where(static g => g.Pattern is Greet or Request).ToArray();
+
+        Assert.Equal(2, grammars.Length);
+        Assert.Equal(Greet, analyzer.Analyze(normalized, grammars).MatchedGrammarId);
+        Assert.Equal(Greet, analyzer.Analyze(normalized, [.. grammars.Reverse()]).MatchedGrammarId);
+    }
 }
