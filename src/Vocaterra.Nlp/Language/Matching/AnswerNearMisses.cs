@@ -28,7 +28,8 @@ namespace Vocaterra.Nlp.Language.Matching;
 /// <item><description><see cref="SlipPair.Article"/>, <see cref="SlipPair.Preposition"/> and <see cref="SlipPair.Pronoun"/>: both have a lexicon reading of that
 /// part of speech (<see cref="LexiconSchema.Article"/>, <see cref="LexiconSchema.Preposition"/>, <see cref="LexiconSchema.Pronoun"/>); a pronoun pair needs a
 /// reading with a person on each side (M97: a personal pronoun, <c>me</c> for <c>te</c>; <c>tal</c>, a pronoun with no person that stands in <c>qué tal</c> where
-/// no personal pronoun does, is no slip of <c>me</c>: <c>que me</c> is no near miss of <c>qué tal</c>).</description></item>
+/// no personal pronoun does, is no slip of <c>me</c>: <c>que me</c> is no near miss of <c>qué tal</c>; M117: nor is a subject pronoun a slip of a clitic or the
+/// reverse, <c>nosotros vemos</c> is no near miss of <c>nos vemos</c>).</description></item>
 /// </list>
 /// <para>
 /// So <c>quiero hacer un hacha</c> (an added word), <c>pasado mañana iré al río con Mar</c> and <c>rápido por favor</c> (content words far apart) are no near miss
@@ -156,6 +157,12 @@ public static class AnswerNearMisses
         if (rules.IsQuestionWord(folding.Key(word)) && rules.IsQuestionWord(folding.Key(answerWord)))
         {
             return SlipPair.QuestionWord;
+        }
+
+        // M117: a subject pronoun and a clitic play different parts in a clause (nosotros vemos is a whole clause, nos vemos a farewell), so one is no slip of the other.
+        if (rules.IsSubjectPronoun(word) != rules.IsSubjectPronoun(answerWord) && (rules.IsClitic(word) || rules.IsClitic(answerWord)))
+        {
+            return null;
         }
 
         var readings = lexicon.Lookup(word);
