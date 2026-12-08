@@ -4,7 +4,7 @@ A plan written on 2026-12-02 at the owner's request, from a review of `content/`
 the reasons for each choice are in [the research report](../research/2026-12-02-content-structure.md). This document is the living
 plan: the target layout, the rules, the milestones and their progress.
 
-**Status (2026-12-07, evening):** trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23 to CL25, CLm1 to CLm7, core
+**Status (2026-12-08):** merged into `main` by PR #91 (`f29f036f`); trimmed and parked (owner, D-game-41 last paragraph). Done: CL00 to CL11, CL21, CL23 to CL25, CLm1 to CLm7, core
 M120 to M129. Done also: CL23 (the trim, merge `da6f7eca`) and core M126 (`Convert()` and `anyState` out, merge
 `ddefed4f`); PR #91 leaves draft. Parked until a second language is real: CL12 to CL18, CL22. Standalone, not scheduled: CL19, CL20. On
 2026-12-07 the owner took in four points of an outside review (checked in
