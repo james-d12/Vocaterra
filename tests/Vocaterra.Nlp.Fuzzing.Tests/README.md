@@ -301,20 +301,25 @@ code comments and here, with the reason:
   accepted mutation anywhere else fails. "Naming the mutated path" holds for those four kinds; removing or retyping a definition (an intent's
   grammars, an answer set's id) is reported in the file that uses it, so for those kinds any bundle file may be named.
 
-## Pushing even deeper for a one-off soak
+## Pushing even deeper: the soak
 
-Each oracle reads its iteration count from the environment variable above when it is set to a positive integer. There is no scheduled
-`fuzz-soak` CI job yet; run a deeper soak on demand with:
+Each oracle reads its iteration count from the environment variable above when it is set to a positive integer. A one-off deep run:
 
 ```bash
 VOCATERRA_FUZZ_ITERATIONS=50000 VOCATERRA_FUZZ_ITERATIONS_GRAMMAR=50000 VOCATERRA_FUZZ_ITERATIONS_SIGNAL=10000 \
 VOCATERRA_FUZZ_ITERATIONS_PIPELINE=3000 VOCATERRA_FUZZ_ITERATIONS_CONTENT=5000 dotnet test tests/Vocaterra.Nlp.Fuzzing.Tests
 ```
 
-On the development machine (4 cores) that soak takes **about 3 minutes** (176 s wall, all 49 tests green; the slowest facts are O13 at 2 min 17 s
-and O15 at 1 min 33 s). The CI job has a 60-minute limit and the counts are within the 30-minute target by a wide margin, so they were not lowered.
-The signal oracles are ten times their default rather than fifty because the audio and pronunciation facts are the ones whose cost per case is
-largest.
+`scripts/fuzz-soak.sh` turns that into a long soak: it runs the suite again and again, each pass with fresh CsCheck seeds, until a time budget
+is spent or a pass fails (`--minutes`, default 120; `--depth default|soak|deep`, default `soak`, the counts above; `deep` is four times them;
+`--filter` soaks one oracle; `--seed` replays one failure). Locally every pass goes through `scripts/limited.sh`. The `Fuzz soak` workflow
+(`.github/workflows/fuzz-soak.yml`) runs it every night at 02:17 UTC for 120 minutes at the soak depth, and on demand from the Actions tab
+or with `gh workflow run fuzz-soak.yml -f minutes=60 -f depth=deep`. Its job summary lists each pass and, for a failing one, the test name and
+the `Set seed` line; the logs and TRX files are the run's artifact.
+
+On the development machine (4 cores) one soak-depth pass took **about 3 minutes** when the job was first planned (M16b: 176 s wall, 49 tests;
+the slowest facts were O13 at 2 min 17 s and O15 at 1 min 33 s). The signal oracles are ten times their default rather than fifty because the
+audio and pronunciation facts are the ones whose cost per case is largest.
 
 ## Reproducing a failure
 
