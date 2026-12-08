@@ -2,6 +2,7 @@ using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Taxonomy;
 using Vocaterra.Nlp.Fuzzing.Tests.Oracles;
+using Vocaterra.Nlp.Language.Normalization;
 
 namespace Vocaterra.Nlp.Fuzzing.Tests;
 
@@ -44,5 +45,24 @@ public sealed class PipelineHarnessTests
         Assert.Equal(
             Harness.NewResolver(embeddings: true).Resolve(normalized, shared, Harness.Prompt("villager-open")),
             Harness.NewResolver(embeddings: true).Resolve(normalized, fresh, Harness.Prompt("villager-open")));
+    }
+
+    // M117 (PR #100's CI, fuzz seed 8pUnXjYEO3T4, O14): the harness normalized without the clause breaks the pipeline captures, so «Y?O NO, ¿SÉ» was a negated clause
+    // by hand and no clause negation in the pipeline (a comma between «no» and the verb makes «no» an answer, not a negation).
+    [Fact]
+    public void TheHarnessNormalizesWithThePipelinesOwnOptions()
+    {
+        Assert.Equal(NormalizationOptions.Analysis, PipelineHarness.Normalization);
+    }
+
+    [Fact]
+    public void ACommaBetweenNoAndTheVerbIsNoNegationByHandAndInThePipeline()
+    {
+        var prompt = Harness.Prompt("lesson-mar-fished");
+        var verdict = Harness.NewPipeline("Y?O NO, ¿SÉ", prompt.Mode, phonemes: false).Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("nobody", "idle")).Verdict;
+        var analysis = Harness.Analyzer.Analyze(PipelineHarness.Normalize("no, sé"), Harness.Bundle.Intents.Grammars);
+
+        Assert.False(verdict.Negated);
+        Assert.False(analysis.Negated);
     }
 }
