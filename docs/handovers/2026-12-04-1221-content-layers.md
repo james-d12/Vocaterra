@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 05:00 UTC (M128 merged; waiting for two green CI runs on #91)
+Updated: 2026-12-08 06:00 UTC (#91 ready for review: CI run 47957587320 green twice on 56b83a5b; waiting for the owner's merge)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -98,7 +98,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. **Two** consecutive green CI runs on #91 (the second by `gh run rerun`) before `gh pr ready 91` and telling the owner.
+1. #91 is ready for review (CI run 47957587320 green on both attempts, `56b83a5b`). Wait for the owner's merge; merge `main` in again
+   (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
