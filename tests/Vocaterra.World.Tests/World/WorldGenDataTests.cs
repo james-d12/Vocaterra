@@ -17,7 +17,7 @@ public sealed class WorldGenDataTests
     [Fact]
     public void Given_TheFile_When_ItIsParsed_Then_EveryPartIsRead()
     {
-        var world = WorldGenData.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "world.json")));
+        var world = WorldGenData.Parse(File.ReadAllText(Repo.Bundle(GameFiles.World)));
 
         Assert.Equal(Shipped.Vertical, world.Vertical); // the loaded file and the parsed text agree
         Assert.Equal(Shipped.Climate, world.Climate);
@@ -121,7 +121,7 @@ public sealed class WorldGenDataTests
     [Fact]
     public void Given_AFileWithNoCoastSection_When_ItIsParsed_Then_ThePeaksAndHillsAreTheSameEverywhere()
     {
-        var json = File.ReadAllText(Repo.Path("content", "game-v1", "game", "world.json"));
+        var json = File.ReadAllText(Repo.Bundle(GameFiles.World));
         var cut = json.IndexOf(",\n    \"coast\"", StringComparison.Ordinal);
         Assert.True(cut > 0);
         var end = json.IndexOf('}', cut) + 1;

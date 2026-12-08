@@ -13,7 +13,7 @@ using Vocaterra.Game.Core.World;
 namespace Vocaterra.Game.Core.Tests.Activities;
 
 /// <summary>
-/// The teacher in the loop (W08, design 10.14): Luz's agent in its <c>teaching</c> state at <c>baker-proc</c> while a procedure runs, what each line there does (the repeat, the slow
+/// The teacher in the loop (W08, design 10.14): Luz's agent in its <c>teaching</c> state at <c>baker.proc</c> while a procedure runs, what each line there does (the repeat, the slow
 /// recording, the help, the ingredients, the thanks), the daily grant of decision 20 and its save, the recipe taught, the offer to bake and its silence in a bundle with no procedure,
 /// and the station's talk reaching the teacher with the station still open. The procedure is the three-step test procedure of <see cref="ProcedureRig"/>, never the shipped bundle's.
 /// </summary>
@@ -83,13 +83,13 @@ public sealed class TeacherLoopTests
         Assert.True(rig.Open());
         Assert.Equal("baker", rig.Session.TeachingNpc);
         Assert.Equal("teaching", rig.TeacherState);
-        Assert.Equal("baker-proc", rig.Session.Conversation.PromptOf("baker")); // her prompt while the bake runs
+        Assert.Equal("baker.proc", rig.Session.Conversation.PromptOf("baker")); // her prompt while the bake runs
         Assert.Equal("baker", rig.Session.CurrentNpc); // the lines go to her
 
         rig.Station.Panel.Close();
         Assert.Null(rig.Session.TeachingNpc);
         Assert.Equal("idle", rig.TeacherState);
-        Assert.Equal("baker-open", rig.Session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.open", rig.Session.Conversation.PromptOf("baker"));
         Assert.Equal(NpcService.GuideAgent, rig.Session.CurrentNpc);
 
         Assert.True(rig.Open()); // the run is there to go on with: she listens again
@@ -131,7 +131,7 @@ public sealed class TeacherLoopTests
         Assert.Equal("ask_repeat", turn.Intent);
         Assert.Equal(["baker.proc_repeat"], turn.HostEvents);
         Assert.Equal("teaching", turn.AgentState);
-        Assert.Equal("baker-proc", turn.Prompt);
+        Assert.Equal("baker.proc", turn.Prompt);
         Assert.Equal(["Escucha."], rig.Talk.Answer);
         Assert.Equal(1, rig.Session.Procedures.Repeats);
         Assert.Equal(0, rig.Session.Procedures.Slowers);
@@ -196,7 +196,7 @@ public sealed class TeacherLoopTests
         var turn = Assert.Single(rig.Say("El cielo es azul."));
         Assert.False(turn.Communicated);
         Assert.Equal("teaching", rig.TeacherState);
-        Assert.Equal("baker-proc", rig.Session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.proc", rig.Session.Conversation.PromptOf("baker"));
     }
 
     [Fact]
@@ -367,12 +367,12 @@ public sealed class TeacherLoopTests
         _ = atOpen.Say("No, gracias.");
         atOpen.EndTalk();
         _ = atOpen.OpenTalk("baker");
-        Assert.Equal("baker-open", atOpen.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.open", atOpen.Conversation.PromptOf("baker"));
         var expected = atOpen.Say(line);
 
         var atOffer = NewSession();
         _ = atOffer.OpenTalk("baker");
-        Assert.Equal("baker-offer", atOffer.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.offer", atOffer.Conversation.PromptOf("baker"));
         var actual = atOffer.Say(line);
 
         Assert.True(expected.Communicated);
@@ -404,7 +404,7 @@ public sealed class TeacherLoopTests
         Assert.Equal(["¿Quieres hacer pan?"], opening.Lines);
         Assert.True(opening.HostTurn);
         Assert.Equal("offering_bake", session.Conversation.StateOf("baker"));
-        Assert.Equal("baker-offer", session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.offer", session.Conversation.PromptOf("baker"));
         Assert.Equal(["baker"], session.OffersMadeToday);
 
         var no = session.Say("No, gracias.");
@@ -458,7 +458,7 @@ public sealed class TeacherLoopTests
         Assert.True(station.Panel.IsOpen);
         Assert.Equal(1, station.View.Strip.Rung); // the first rung: audio, the Spanish and the English
         Assert.Equal("teaching", station.Session.Conversation.StateOf("baker"));
-        Assert.Equal("baker-proc", station.Session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.proc", station.Session.Conversation.PromptOf("baker"));
         Assert.NotNull(session); // (the first session is the one that proves the offer alone: see the test above)
     }
 
@@ -506,7 +506,7 @@ public sealed class TeacherLoopTests
         _ = loaded.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
         var opening = loaded.OpenTalk("baker");
         Assert.Equal("idle", loaded.Conversation.StateOf("baker"));
-        Assert.Equal("baker-open", opening.Prompt);
+        Assert.Equal("baker.open", opening.Prompt);
     }
 
     [Fact]

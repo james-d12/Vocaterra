@@ -31,7 +31,7 @@ public class NameLineTests
     [InlineData("mi nombre es pedro")]
     public void AnUnknownNameWhereANameIsSaidIsNoUnknownWord(string line)
     {
-        var verdict = Evaluate(line, "villager-open").Verdict;
+        var verdict = Evaluate(line, "mayor.open").Verdict;
 
         Assert.DoesNotContain(verdict.Errors, static error => error.Tag == ErrorTags.VocabUnknown);
         Assert.Empty(verdict.Errors);
@@ -45,7 +45,7 @@ public class NameLineTests
     [InlineData("me llamo pedro", "ask_name", true)]
     public void TheIntentAndCommunicationOfTheNameLines(string line, string intent, bool communicated)
     {
-        var verdict = Evaluate(line, "smith-open").Verdict;
+        var verdict = Evaluate(line, "smith.open").Verdict;
 
         Assert.Equal((intent, communicated), (verdict.Intent.Value, verdict.Communicated));
     }
@@ -61,7 +61,7 @@ public class NameLineTests
     [InlineData("hace dos días pedro")] // días after another word than buenos
     public void AnyOtherUnknownWordStaysUnknown(string line)
     {
-        var verdict = Evaluate(line, "villager-open").Verdict;
+        var verdict = Evaluate(line, "mayor.open").Verdict;
 
         Assert.Contains(verdict.Errors, static error => error.Tag == ErrorTags.VocabUnknown);
         Assert.True(verdict.Correctness < 1.0);
@@ -80,8 +80,8 @@ public class NameLineTests
     }
 
     [Theory]
-    [InlineData("hola pedro", "villager-open")]
-    [InlineData("soy pedro", "smith-open")]
+    [InlineData("hola pedro", "mayor.open")]
+    [InlineData("soy pedro", "smith.open")]
     public void TheTextGraderReadsTheNameAsThePipelineDoes(string line, string promptId)
     {
         var prompt = TestSupport.Bundle.Prompts[promptId];
@@ -97,8 +97,8 @@ public class NameLineTests
     [Fact]
     public void ANameSaidAtTheEndOfALineIsFlaggedByTheCoreAndTakenOutByTheHost()
     {
-        var atTheEnd = Evaluate("necesito ayuda domingo", "villager-open").Verdict;
-        var first = Evaluate("domingo, necesito ayuda", "villager-open").Verdict;
+        var atTheEnd = Evaluate("necesito ayuda domingo", "mayor.open").Verdict;
+        var first = Evaluate("domingo, necesito ayuda", "mayor.open").Verdict;
 
         Assert.Equal(ErrorTags.ConjTense, Assert.Single(atTheEnd.Errors).Tag);
         Assert.Empty(first.Errors);

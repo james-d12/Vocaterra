@@ -24,17 +24,17 @@ public sealed class HostTurnTests
                 TwoPhaseTests.SetVariants(pools, "guide_ask", "¿Qué es {target:article(def)}?", "¿Y {target:article(def)}, qué es?");
                 TwoPhaseTests.SetVariants(pools, "guide_hint", "Mira bien.", "Piénsalo.", "Con calma.");
             },
-            "villager",
-            villager =>
+            "mayor",
+            mayor =>
             {
-                var variantPools = villager["variantPools"]!.AsArray();
+                var variantPools = mayor["variantPools"]!.AsArray();
                 variantPools.Add(new JsonObject { ["id"] = "guide_ask_v", ["count"] = 2 });
-                var idle = villager["states"]!.AsArray().Single(static s => s!["id"]!.GetValue<string>() == "idle")!.AsObject();
+                var idle = mayor["states"]!.AsArray().Single(static s => s!["id"]!.GetValue<string>() == "idle")!.AsObject();
                 var transitions = idle["transitions"]!.AsArray();
                 transitions.Insert(0, JsonNode.Parse("""
                     {"onHostEvent":"guide.ask","to":"pointing","actions":[
                       {"dialogueIntent":"guide_ask","hostEvent":"ui.ask","variantPoolId":"guide_ask_v"},
-                      {"dialogueIntent":"guide_hint"}]}
+                      {"dialogueIntent":"guide_hint","variantPoolId":null}]}
                     """));
             });
         var services = new PipelineServices(new ScriptedWordRecognizer(TestSupport.Asr(TestSupport.WorkedExample)), null, null, null, _bundle);
@@ -45,8 +45,8 @@ public sealed class HostTurnTests
     {
         return ConversationContext.Create(
             42,
-            "villager",
-            new AgentState("villager", "idle", counter),
+            "mayor",
+            new AgentState("mayor", "idle", counter),
             new StoredTimestamp(1_700_000_000),
             Vocaterra.Nlp.Decision.Learning.LearnerModel.New(),
             new Dictionary<string, int> { ["conj.person"] = 2 },
@@ -92,7 +92,7 @@ public sealed class HostTurnTests
         Assert.Null(_pipeline.Advance("guide.unknown", Idle()));
 
         // "pointing" has no transition for the event either.
-        var trading = Idle() with { AgentState = new AgentState("villager", "pointing", 3) };
+        var trading = Idle() with { AgentState = new AgentState("mayor", "pointing", 3) };
         Assert.Null(_pipeline.Advance(Event, trading));
     }
 
@@ -115,7 +115,7 @@ public sealed class HostTurnTests
     [Fact]
     public void ALineNeedingAHostSlotTheContextLacksThrows()
     {
-        var context = ConversationContext.Create(42, "villager", new AgentState("villager", "idle", 0), new StoredTimestamp(0), Vocaterra.Nlp.Decision.Learning.LearnerModel.New());
+        var context = ConversationContext.Create(42, "mayor", new AgentState("mayor", "idle", 0), new StoredTimestamp(0), Vocaterra.Nlp.Decision.Learning.LearnerModel.New());
 
         Assert.Throws<TemplateException>(() => _pipeline.Advance(Event, context));
     }
@@ -150,7 +150,7 @@ public sealed class HostTurnTests
         var byHand = _pipeline.Evaluate(
             TestSupport.Clip(),
             prompt,
-            ConversationContext.Create(42, "villager", new AgentState("villager", "pointing", 1), context.Now, context.Learner, context.RepeatCountsByTag));
+            ConversationContext.Create(42, "mayor", new AgentState("mayor", "pointing", 1), context.Now, context.Learner, context.RepeatCountsByTag));
 
         Assert.Equal(byHand, result);
         Assert.Equal(2, result.Decision.Agent!.Next.InteractionCounter);
@@ -257,21 +257,21 @@ public sealed class HostTurnTests
     [Fact]
     public void TheGameAgentsHostEventTransitionsAreHandledByAdvanceAndNeverByAnUtterance()
     {
-        // The villager of the bundle has a host-event transition of its own ("villager.greet"); an event no state handles reports no step.
-        var villager = TestSupport.Bundle.Agents["villager"];
-        Assert.Contains(villager.Definition.States.SelectMany(static s => s.Transitions), static t => t.OnHostEvent == "villager.greet");
+        // The mayor of the bundle has a host-event transition of its own ("mayor.greet"); an event no state handles reports no step.
+        var mayor = TestSupport.Bundle.Agents["mayor"];
+        Assert.Contains(mayor.Definition.States.SelectMany(static s => s.Transitions), static t => t.OnHostEvent == "mayor.greet");
         var pipeline = new UtterancePipeline(TestSupport.Services("hola"));
 
-        var turn = pipeline.Advance("villager.greet", TestSupport.Context("idle"));
+        var turn = pipeline.Advance("mayor.greet", TestSupport.Context("idle"));
 
         Assert.NotNull(turn);
-        Assert.Equal("villager_hello", Assert.Single(turn.Agent.Actions).DialogueIntent);
+        Assert.Equal("mayor.hello", Assert.Single(turn.Agent.Actions).DialogueIntent);
         Assert.Equal(TestSupport.Bundle.ContentHash, turn.ContentHash);
         Assert.Null(pipeline.Advance(Event, TestSupport.Context("idle")));
 
         // An utterance, which no host event comes with, is answered by the intent transitions of the same state.
         var spoken = pipeline.Evaluate(TestSupport.Clip(), TestSupport.Bundle.Prompts[TestSupport.OpenPrompt], TestSupport.Context("idle"));
-        Assert.StartsWith("villager_greet.", Assert.Single(spoken.Response.Lines).LineId, StringComparison.Ordinal);
+        Assert.StartsWith("mayor.greet.", Assert.Single(spoken.Response.Lines).LineId, StringComparison.Ordinal);
     }
 
     [Fact]

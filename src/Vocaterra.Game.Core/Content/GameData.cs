@@ -44,7 +44,7 @@ namespace Vocaterra.Game.Core.Content;
 public sealed class GameData
 {
     /// <summary>The scene layout's path inside the bundle folder.</summary>
-    public const string ScenePath = "game/scene.json";
+    public const string ScenePath = GameFiles.Scene;
 
     private readonly Dictionary<string, List<SpeechLine>> _linesByPlainText;
 

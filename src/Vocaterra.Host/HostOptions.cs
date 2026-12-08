@@ -1,4 +1,5 @@
 using System.Globalization;
+using Vocaterra.Game.Core.Content;
 
 namespace Vocaterra.Host;
 
@@ -13,11 +14,11 @@ namespace Vocaterra.Host;
 public sealed record HostOptions(string ContentDirectory, string? PromptId, string? Transcript, bool ShowHelp, string? GrammarStringsOut = null, bool ValidateContent = false, IReadOnlyList<BagEntry>? Bag = null)
 {
     /// <summary>The bundle the host loads when none is named.</summary>
-    public const string DefaultContentDirectory = "content/game-v1";
+    public const string DefaultContentDirectory = GameContentPaths.RelativeBundleDirectory;
 
     /// <summary>The usage text printed by <c>--help</c> and after a malformed command line.</summary>
-    public const string Usage =
-        """
+    public static string Usage { get; } =
+        $"""
         Vocaterra host: a console host on the Vocaterra.Nlp packages.
 
         Usage:
@@ -29,7 +30,7 @@ public sealed record HostOptions(string ContentDirectory, string? PromptId, stri
         Options:
           --transcript "<text>"   evaluate one line and exit (needs --prompt)
           --prompt <id>           the prompt to evaluate on, or the prompt the loop starts on
-          --content <dir>         the content bundle (default content/game-v1 in the current directory, else the game's bundle found above the executable)
+          --content <dir>         the content bundle (default {DefaultContentDirectory} in the current directory, else the game's bundle found above the executable)
           --grammar-strings <file>  write the game's Spanish strings as JSON Lines for the grammar check, then exit
           --bag <item:count,...>  the bag a sale or a purchase is judged against, e.g. wood:4,coin:2 (default: none; the NPC then says its line whatever the learner holds)
           --validate-content      load every game file of the bundle and check them against each other, then exit (1 on a problem)

@@ -21,7 +21,7 @@ public sealed class TemperatureDataTests
 
     private static IReadOnlyList<string> Problems(TemperatureData data) => GameDataValidator.Validate(TestGame.Data.WithTemperature(data));
 
-    private static IReadOnlyList<string> Own(TemperatureData data) => Problems(data).Where(static p => p.StartsWith("game/temperature.json", StringComparison.Ordinal)).ToList();
+    private static IReadOnlyList<string> Own(TemperatureData data) => Problems(data).Where(static p => p.StartsWith(GameFiles.Temperature, StringComparison.Ordinal)).ToList();
 
     private static TemperatureData WithBands(params TemperatureBand[] bands) => Shipped with { Bands = bands };
 

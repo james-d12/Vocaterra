@@ -76,7 +76,7 @@ public abstract partial class GuideSession
 
     /// <summary>
     /// The player starts talking to an NPC (S6). The NPC opens with a core host turn when its state has one (the shopkeeper's "¿Qué necesitas?",
-    /// the villager's "Hola.", the guide's transfer offer), and with its prompt's text otherwise; the guide may instead open with her review
+    /// the mayor's "Hola.", the guide's transfer offer), and with its prompt's text otherwise; the guide may instead open with her review
     /// question (<see cref="BeginTalk"/>, returned in <see cref="Review"/>). What the opening's host events mean in the world is applied here
     /// (the shopkeeper's second visit hands over the bottle). When the player carries the goods of the NPC's order (village-plan V03), the opening is its
     /// thanks instead: the goods are taken, its reward given and <see cref="WorldEvents.OrderDelivered"/> logged. Later typed and spoken lines go to this NPC until
@@ -418,7 +418,7 @@ public abstract partial class GuideSession
             }
             else if (asked is null && !string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal) && Lessons.OwnsConversation(npc) && !opening.Delivered)
             {
-                opening = opening with { Lines = [] }; // the villager's or the shopkeeper's lesson speaks first (S26): the host turn's state change stays, its line is not said
+                opening = opening with { Lines = [] }; // the mayor's or the shopkeeper's lesson speaks first (S26): the host turn's state change stays, its line is not said
             }
         }
 

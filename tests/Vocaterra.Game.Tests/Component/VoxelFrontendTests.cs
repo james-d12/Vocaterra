@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Simulation;
@@ -348,9 +349,9 @@ public sealed class VoxelFrontendTests
     public void TheThreeNpcsAreDrawnWithDistinctColoursAndSpanishNames()
     {
         var figures = NpcFigures.FromScene(RouteScene(), Shipped.Npcs);
-        Assert.Equal(["guide", "shopkeeper", "villager"], figures.Select(static f => f.Name).ToList());
+        Assert.Equal(["guide", "shopkeeper", "mayor"], figures.Select(static f => f.Name).ToList());
         Assert.Equal(["Luna (Guía)", "Pablo (Tendero)", "Tomás (Alcalde)"], figures.Select(static f => f.Label).ToList());
-        Assert.Equal(["guide", "shopkeeper", "villager"], figures.Select(static f => f.Look).ToList()); // C08: game/npcs/<id>.json's figure
+        Assert.Equal(["guide", "shopkeeper", "mayor"], figures.Select(static f => f.Look).ToList()); // C08: game/npcs/<id>.json's figure
         var bodies = figures.Select(static f => NpcFigures.PartsOf(f.Look)[2].Colour).ToList(); // the body is the third part
         Assert.Equal(3, bodies.Distinct().Count());
         var heads = figures.Select(static f => NpcFigures.PartsOf(f.Look).Last().Colour).ToList();
@@ -379,7 +380,7 @@ public sealed class VoxelFrontendTests
     {
         // The face is the picture on the north face of the head box (S15): its four vertices are the 4th to 7th of the head part's six faces (north first). Seen from the
         // feet they must lie in the direction the figure faces: yaw 0 north (-z), 90 east (+x), 180 south, 270 west.
-        foreach (var name in new[] { "guide", "shopkeeper", "villager", NpcFigures.PlayerName })
+        foreach (var name in new[] { "guide", "shopkeeper", "mayor", NpcFigures.PlayerName })
         {
             var parts = NpcFigures.PartsOf(name);
             var headIndex = Array.FindIndex(parts, static p => p.Special is not null && p.SpecialFace == BlockFace.North && p.Group == FigureGroup.Head);
@@ -405,8 +406,8 @@ public sealed class VoxelFrontendTests
     [Fact]
     public void TheSameFigureAtAQuarterTurnIsTheSameShapeTurnedClockwiseAboutItsFeet()
     {
-        var north = NpcFigures.Build(new NpcFigure("villager", "Aldeano", new BlockPos(10, 10, 10), 0));
-        var east = NpcFigures.Build(new NpcFigure("villager", "Aldeano", new BlockPos(10, 10, 10), 1024));
+        var north = NpcFigures.Build(new NpcFigure("mayor", "Aldeano", new BlockPos(10, 10, 10), 0));
+        var east = NpcFigures.Build(new NpcFigure("mayor", "Aldeano", new BlockPos(10, 10, 10), 1024));
         Assert.Equal(north.VertexCount, east.VertexCount);
         var a = north.Vertices.ToArray();
         var b = east.Vertices.ToArray();
@@ -441,11 +442,11 @@ public sealed class VoxelFrontendTests
     [Fact]
     public void TheSceneLocatorPrefersTheNamedFileThenTheBundlesOwnScene()
     {
-        var bundle = Repo.Path("content", "game-v1");
+        var bundle = Repo.Bundle();
         var resolved = SceneLocator.Resolve(null, bundle);
         Assert.True(File.Exists(resolved));
-        Assert.EndsWith("game/scene.json", resolved.Replace('\\', '/'), StringComparison.Ordinal); // the bundle's own scene (S3)
-        var explicitFile = Repo.Path("content", "game-v1", "game", "scene.json");
+        Assert.EndsWith(GameFiles.Scene, resolved.Replace('\\', '/'), StringComparison.Ordinal); // the bundle's own scene (S3)
+        var explicitFile = Repo.Bundle(GameFiles.Scene);
         Assert.Equal(explicitFile, SceneLocator.Resolve(explicitFile, bundle));
         Assert.Throws<FileNotFoundException>(() => SceneLocator.Resolve(Repo.Path("content", "no-such-scene.json"), bundle));
         Assert.Throws<FileNotFoundException>(() => SceneLocator.Resolve(null, Path.Combine(Path.GetTempPath(), "vocaterra-no-bundle")));

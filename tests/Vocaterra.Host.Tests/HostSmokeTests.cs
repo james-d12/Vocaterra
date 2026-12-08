@@ -18,7 +18,7 @@ public sealed class HostSmokeTests
     {
         var session = new ConversationSession(GameContent.Bundle);
 
-        var result = session.Evaluate(DemoLine, "villager-open", Now);
+        var result = session.Evaluate(DemoLine, "mayor.open", Now);
 
         var tags = result.Verdict.Errors.Select(static error => error.Tag).Order(StringComparer.Ordinal).ToArray();
         Assert.Equal(new[] { "conj.person", "noun.number" }, tags);
@@ -35,7 +35,7 @@ public sealed class HostSmokeTests
         var kinds = new List<string>();
         for (var i = 0; i < 3; i++)
         {
-            kinds.Add(FeedbackKind(session.Evaluate(DemoLine, "villager-open", Now.AddSeconds(i * 10))));
+            kinds.Add(FeedbackKind(session.Evaluate(DemoLine, "mayor.open", Now.AddSeconds(i * 10))));
         }
 
         Assert.Equal(new[] { "recast", "hint", "hint" }, kinds);
@@ -53,7 +53,7 @@ public sealed class HostSmokeTests
     {
         var session = new ConversationSession(GameContent.Bundle);
 
-        var result = session.Evaluate("¿dónde está el río?", "villager-open", Now);
+        var result = session.Evaluate("¿dónde está el río?", "mayor.open", Now);
 
         Assert.Equal("ask_directions", result.Verdict.Intent.Value);
         Assert.Empty(result.Verdict.Errors);
@@ -65,7 +65,7 @@ public sealed class HostSmokeTests
     {
         var session = new ConversationSession(GameContent.Bundle);
 
-        var result = session.Evaluate("gracias", "villager-open", Now);
+        var result = session.Evaluate("gracias", "mayor.open", Now);
 
         Assert.Equal("thank", result.Verdict.Intent.Value);
         Assert.True(result.Verdict.Communicated);
@@ -78,12 +78,12 @@ public sealed class HostSmokeTests
         // The shopkeeper: a request gives the water and offers bread (offering), "sí, por favor" gives the bread (done).
         var session = new ConversationSession(GameContent.Bundle);
 
-        var asked = session.Evaluate("quiero agua, por favor", "stall-need", Now);
+        var asked = session.Evaluate("quiero agua, por favor", "shopkeeper.need", Now);
         Assert.Equal("request_item", asked.Verdict.Intent.Value);
         Assert.Equal("offering", asked.Decision.Agent?.Next.StateId);
         Assert.Equal(new[] { "stall.give_water" }, HostEventsOf(asked));
 
-        var confirmed = session.Evaluate("sí, por favor", "stall-offer", Now.AddSeconds(20));
+        var confirmed = session.Evaluate("sí, por favor", "shopkeeper.offer", Now.AddSeconds(20));
         Assert.Equal("confirm", confirmed.Verdict.Intent.Value);
         Assert.Equal("done", confirmed.Decision.Agent?.Next.StateId);
         Assert.Equal(new[] { "stall.give_bread" }, HostEventsOf(confirmed));
@@ -116,7 +116,7 @@ public sealed class HostSmokeTests
         };
         var session = new ConversationSession(GameContent.Bundle, repeatCountsByTag: atLimit);
 
-        var result = session.Evaluate(DemoLine, "villager-open", Now);
+        var result = session.Evaluate(DemoLine, "mayor.open", Now);
 
         Assert.Equal(new[] { "conj.person", "noun.number" }, result.Verdict.Errors.Select(static error => error.Tag).Order(StringComparer.Ordinal));
         Assert.Equal(int.MaxValue, session.Context.RepeatCountsByTag["conj.person"]);
@@ -127,16 +127,16 @@ public sealed class HostSmokeTests
     public void TheConversationCarriesRepeatCountsAndLearnerAcrossUtterances()
     {
         var session = new ConversationSession(GameContent.Bundle);
-        session.Evaluate(DemoLine, "villager-open", Now);
+        session.Evaluate(DemoLine, "mayor.open", Now);
 
-        var second = session.Evaluate(DemoLine, "villager-open", Now.AddSeconds(60));
+        var second = session.Evaluate(DemoLine, "mayor.open", Now.AddSeconds(60));
 
         Assert.Equal(2, session.Context.RepeatCountsByTag["conj.person"]);
         Assert.Equal(2, session.Context.RepeatCountsByTag["noun.number"]);
         Assert.Equal(second.Decision.Learner, session.Context.Learner);
 
         // A correct utterance carries no error tags, so the counts start again: they count errors in a row.
-        session.Evaluate("¿dónde está el río?", "villager-open", Now.AddSeconds(120));
+        session.Evaluate("¿dónde está el río?", "mayor.open", Now.AddSeconds(120));
         Assert.Empty(session.Context.RepeatCountsByTag);
     }
 }

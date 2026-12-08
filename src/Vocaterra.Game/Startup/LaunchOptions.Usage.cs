@@ -1,3 +1,5 @@
+using Vocaterra.Game.Core.Content;
+
 namespace Vocaterra.Game.Startup;
 
 public sealed partial record LaunchOptions
@@ -10,7 +12,7 @@ public sealed partial record LaunchOptions
         + "                          game/world-options.json (mountains, hills, ocean, continents, rivers; each row has its min, max, step and default); an unknown id or a value off the grid is refused, and the\n"
         + "                          message lists the ids or the grid. The same seed with other options is another world (its own far-view cache); a save keeps its options and --load restores them\n"
         + "                          (--terrain with --load must name the save's own)\n"
-        + "  --content <dir>         the content bundle folder (default: content/game-v1 found above the executable or the current directory)\n"
+        + "  --content <dir>         the content bundle folder (default: " + GameContentPaths.RelativeBundleDirectory + " found above the executable or the current directory)\n"
         + "  --locale <code>         the learner's support language, a locale of content/locale (default: the bundle's supportLanguage, en)\n"
         + "  --scene <file>          the scene layout (default: game/scene.json in the bundle; a file of its own skips the bundle's hash check)\n"
         + "  --screenshot <path>     run on a fixed clock, run the steps below in order, save the back buffer as a PNG and exit\n"
@@ -21,7 +23,7 @@ public sealed partial record LaunchOptions
         + "  --place <item>@<x,y,z>  place one item (madera, antorcha, wood, torch...) in this empty cell, within reach; a step\n"
         + "  --select <n>            select a hotbar slot, 1 to 10; a step\n"
         + "  --craft <item>          craft the recipe that makes the item (antorcha) with the mesa in reach; a step\n"
-        + "  --talk <npc>            walk up to the NPC (an id of game/npcs.json: guide, shopkeeper, villager, fisher, baker, smith, farmer), stop about two blocks away facing it and open the dialogue; a step\n"
+        + "  --talk <npc>            walk up to the NPC (an id of game/npcs.json: guide, shopkeeper, mayor, fisher, baker, smith, farmer), stop about two blocks away facing it and open the dialogue; a step\n"
         + "  --say <line>            type and send the line to the NPC the dialogue is open on (the guide when none is: walk to her and open it) and wait for the reply; a step\n"
         + "  --speak <line>          synthesize the line with Kokoro and say it to the NPC the dialogue is open on as if spoken (Vosk hears it); a step\n"
         + "  --wav <file>            say a recorded WAV file to the NPC the dialogue is open on (16-bit PCM, any rate); a step\n"
@@ -38,7 +40,7 @@ public sealed partial record LaunchOptions
         + "  --book-practise <id>    open the book on its Lessons page and press \"Practise again\" on the lesson (a completed one); it starts when the lesson's NPC is talked to; a step (S26)\n"
         + "  --session <n>           start the run as play session n (1 to 99), so the lessons of session n are unlocked: `--session 2` unlocks the shopkeeper's lesson `en-la-tienda` (Z07),\n"
         + "                          `--session 3` the fisher's lesson `el-pueblo` once `en-la-tienda` is done (`--lesson-run el-pueblo` runs it whatever came before; Z10 renumbered the sessions),\n"
-        + "                          `--session 4` the baker's lesson `numeros-y-pan` once `el-pueblo` is done, `--session 5` the villager's lesson `gente-del-pueblo` once `numeros-y-pan` is done,\n"
+        + "                          `--session 4` the baker's lesson `numeros-y-pan` once `el-pueblo` is done, `--session 5` the mayor's lesson `gente-del-pueblo` once `numeros-y-pan` is done,\n"
         + "                          `--session 6` `personas` after it, and so on to `--session 11` (`como-es`, `ayer`, `ayer-en-el-pueblo`, `manana-en-el-pueblo`, `el-mercado`, each after the one before)\n"
         + "  --skip-to-session <n>   a test aid: start a new game as play session n (2 up to the last session that has a lesson) as a learner who did everything before it:\n"
         + "                          the earlier sessions' lessons completed, session 1's camp done and its room at the inn given, the earlier orders delivered and paid, no practice counted;\n"

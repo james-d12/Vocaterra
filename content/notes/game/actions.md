@@ -1,0 +1,1 @@
+The actions of the stations (W05): the verbs a step may use for each pair of a use and a fixture. W10: the six pairs of the bread. Only the hand on the oven has two verbs (sacar, or abrir for the wrong one); every other pair has the one verb that does the job.

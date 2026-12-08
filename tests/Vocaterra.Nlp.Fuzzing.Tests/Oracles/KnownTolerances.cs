@@ -152,6 +152,11 @@ public static class KnownTolerances
         ("answer-sets/", "answers/*/aliases", ContentFieldReason.Optional),
         ("answer-sets/", "answers/*/dialects", ContentFieldReason.Optional),
         ("answer-sets/", "answers/*/dialects/*", ContentFieldReason.Optional),
+
+        // CL03 (M121): a pool may leave out its poolId (it is the pool's key) and a line its lineId (it is <poolId>.<n>), so neither is required of the file. A
+        // line id the default would repeat is still refused: the catalog checks the ids after the defaults.
+        ("dialogue/dialogue.json", "pools/*/poolId", ContentFieldReason.Optional),
+        ("dialogue/dialogue.json", "pools/*/variants/*/lineId", ContentFieldReason.Optional),
         ("dialogue/dialogue.json", "pools/answer_accepted", ContentFieldReason.Optional),
         ("dialogue/dialogue.json", "pools/feedback.*", ContentFieldReason.Optional),
         ("effects/effects.json", "effects/*/requiresCommunicated", ContentFieldReason.Optional),
@@ -193,6 +198,14 @@ public static class KnownTolerances
         ("lexicon/", "report/*", ContentFieldReason.SilentDefault),
         ("lexicon/", "report/*/*", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback", ContentFieldReason.Optional),
+
+        // M120: an agent may leave out `variantPools`; the loader derives each pool, with the size of the dialogue pool of the action that names it, so
+        // the pool list is optional. A pool that is listed must still be the size of its dialogue pool, so no entry below it is optional.
+        ("agents/", "variantPools", ContentFieldReason.Optional),
+
+        // CL08 (M121): an answer set's own `dialects` list is the default of the answers that write none, and an answer's `dialects` is optional (above), so
+        // leaving the set's out leaves the answers with their own (or none).
+        ("answer-sets/", "dialects", ContentFieldReason.Optional),
         ("agents/", "states/*/fallback/actions/*/variantPoolId", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/hostEvent", ContentFieldReason.Optional),
         ("agents/", "states/*/transitions/*/actions/*/variantPoolId", ContentFieldReason.Optional),
@@ -201,10 +214,29 @@ public static class KnownTolerances
 
         // M106: a transition's condition may name `negated` (true or false); absent, it matches a plain and a negated line alike (AgentCondition.Negated is null).
         ("agents/", "states/*/transitions/*/on/negated", ContentFieldReason.Optional),
-        ("prompts/prompts.json", "*/mode", ContentFieldReason.SilentDefault),
-        ("prompts/prompts.json", "*/difficulty", ContentFieldReason.SilentDefault),
-        ("prompts/prompts.json", "*/agentId", ContentFieldReason.Optional),
-        ("prompts/prompts.json", "*/text", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/mode", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "prompts/*/difficulty", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "prompts/*/agentId", ContentFieldReason.Optional),
+
+        // CL08 (M121): the prompt defaults of the file supply the intents and the slot grammars, so a prompt without its own list (or with fewer entries) is valid.
+        ("prompts/prompts.json", "prompts/*/allowedIntentIds", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/allowedIntentIds/*", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/slotGrammarIds", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/slotGrammarIds/*", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "defaults/slotGrammarIds", ContentFieldReason.Optional),
+        ("prompts/prompts.json", "prompts/*/text", ContentFieldReason.Optional),
+        // M128 (the sweep ContentSweepTests, and CI on #91, seed cLhDCMR4PtW6): fields that are optional by design and that the random draw reached only by chance.
+        // An agent fallback's `to` is `AgentFallback.To = null`: the fallback then stays in the current state.
+        ("agents/", "states/*/fallback/to", ContentFieldReason.Optional),
+
+        // The prompt defaults of the file (CL08) are the fallback of every prompt that writes no value; the defaults themselves may leave any of them out (the
+        // prompts then take the record's own default, as `prompts/*/mode` and `prompts/*/difficulty` do above).
+        ("prompts/prompts.json", "defaults/mode", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "defaults/difficulty", ContentFieldReason.SilentDefault),
+        ("prompts/prompts.json", "defaults/allowedIntentIds", ContentFieldReason.Optional),
+
+        // The manifest's support language is `string? SupportLanguage = null`: recorded and passed through, never interpreted and not hashed.
+        ("manifest.json", "supportLanguage", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedBy", ContentFieldReason.Optional),
         ("provenance.json", "items/*/approvedOn", ContentFieldReason.Optional),
 

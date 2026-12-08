@@ -50,6 +50,13 @@
       "minimum": 1,
       "description": "The play session it unlocks in (default 1); above 1 the locale needs its objective line (lesson.<id>.objective)."
     },
+    "speakers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/definitions/npc"
+      },
+      "description": "Who says each dialogue pool the lesson owns (a pool named <lesson id>.<name>), by pool id, when it is not the guide (CL09): the pool's name has the owner, the speaker is data."
+    },
     "verbs": {
       "type": "array",
       "items": {
@@ -69,7 +76,7 @@
     "npc": {
       "type": "string",
       "minLength": 1,
-      "description": "An NPC by its agent id (agents/<id>.json): guide, shopkeeper, villager."
+      "description": "An NPC by its agent id (agents/<id>.json): guide, shopkeeper, mayor."
     },
     "verbForm": {
       "type": "object",

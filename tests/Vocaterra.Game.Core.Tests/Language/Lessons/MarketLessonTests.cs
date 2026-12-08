@@ -408,9 +408,9 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         var data = TestGame.Data;
         Assert.Equal(
             ("baker", "baker", "farmer", "farmer", "shopkeeper", "shopkeeper", "shopkeeper", "baker"),
-            (SpeechSpeakers.OfPool("guide.lesson.baker.more", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.baker.need", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.farmer.price", data.Npcs),
-             SpeechSpeakers.OfPool("guide.lesson.farmer.pay", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.shop.coat", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.shop.coat_price", data.Npcs),
-             SpeechSpeakers.OfPool("guide.lesson.shop.coat_bye", data.Npcs), SpeechSpeakers.OfPool("baker_buy", data.Npcs)));
+            (SpeechSpeakers.OfPool("el-mercado.more", data.Npcs), SpeechSpeakers.OfPool("el-mercado.need", data.Npcs), SpeechSpeakers.OfPool("el-mercado.price", data.Npcs),
+             SpeechSpeakers.OfPool("el-mercado.pay", data.Npcs), SpeechSpeakers.OfPool("el-mercado.coat", data.Npcs), SpeechSpeakers.OfPool("el-mercado.coat_price", data.Npcs),
+             SpeechSpeakers.OfPool("el-mercado.coat_bye", data.Npcs), SpeechSpeakers.OfPool("baker.buy", data.Npcs)));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), data.HostEvents.Of("baker", "baker.buy_wood"));
     }
 }

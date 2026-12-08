@@ -22,7 +22,7 @@ public sealed record PassData(IReadOnlyList<string> RequiredLessons, string Rock
     /// <summary>Reads the section from the bundle's <c>game/world.json</c>.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The file is malformed or the section is incomplete.</exception>
-    public static PassData Load(Vocaterra.Nlp.Content.ContentBundle bundle) => Parse(GameData.HostText(bundle, WorldGenData.RelativePath));
+    public static PassData Load(Vocaterra.Nlp.Content.ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.World));
 
     /// <summary>Reads the section from the text of <c>game/world.json</c>; <see cref="None"/> when it has none.</summary>
     /// <param name="json">The file's text.</param>
@@ -45,7 +45,7 @@ public sealed record PassData(IReadOnlyList<string> RequiredLessons, string Rock
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{WorldGenData.RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.World} is malformed: {ex.Message}", ex);
         }
     }
 }

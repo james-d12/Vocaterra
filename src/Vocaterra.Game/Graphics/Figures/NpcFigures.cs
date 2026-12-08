@@ -48,7 +48,7 @@ public readonly record struct FigurePart(
     BlockFace SpecialFace = BlockFace.North);
 
 /// <summary>A non-player character as it is drawn: a figure of textured boxes (head, body, arms, legs, clothes) placed in the scene.</summary>
-/// <param name="Name">The scene's name for the NPC (<c>guide</c>, <c>shopkeeper</c>, <c>villager</c>).</param>
+/// <param name="Name">The scene's name for the NPC (<c>guide</c>, <c>shopkeeper</c>, <c>mayor</c>).</param>
 /// <param name="Label">The text shown over the head, in Spanish (<c>Luz (Panadera)</c>).</param>
 /// <param name="Feet">The block cell the figure's feet are in.</param>
 /// <param name="Yaw">The facing the scene gave it, in <see cref="Angles"/> steps (0 north, 1 024 east): where it stands when nobody is talking to it.</param>
@@ -82,10 +82,10 @@ public sealed record NpcFigure(string Name, string Label, BlockPos Feet, int Yaw
 
 /// <summary>
 /// The look of the figures, as textured boxes (S15): the guide Luna with long hair, a green jacket, a yellow scarf and a pack; the shopkeeper in a white
-/// shirt with rolled sleeves, a leather apron, a beard and a baker's hat; the villager in a blue tunic and a straw hat; and the player in a blue shirt (no pack of its own: a worn bag draws one, I09b)
+/// shirt with rolled sleeves, a leather apron, a beard and a baker's hat; the mayor in a blue tunic and a straw hat; and the player in a blue shirt (no pack of its own: a worn bag draws one, I09b)
 /// seen over the shoulder when F5 is pressed. village-plan V05 adds the village's four: the fisher in a blue coat, tall boots and a knitted
 /// cap, with a grey beard; the baker, a woman in a rose dress with flour-white sleeves, a white apron and a white cap; the smith in a rust shirt with rolled
-/// sleeves and a long dark apron, bareheaded, with a moustache; and the farmer in a green shirt and the villager's straw hat in tan. Y06 adds the innkeeper Rosa: a plum dress, a mustard shawl, silver hair pinned in a bun and a ring of keys. They are drawn in code
+/// sleeves and a long dark apron, bareheaded, with a moustache; and the farmer in a green shirt and the mayor's straw hat in tan. Y06 adds the innkeeper Rosa: a plum dress, a mustard shawl, silver hair pinned in a bun and a ring of keys. They are drawn in code
 /// (D-game-5): the faces, the cloth, the skin and the hair are cells of the block atlas (<see cref="BlockArtVillage"/>), tinted by the part's colour.
 /// </summary>
 public static class NpcFigures
@@ -141,14 +141,14 @@ public static class NpcFigures
         {
             "guide" => (C(52, 168, 92), C(120, 84, 50), C(78, 48, 28), BlockCell.FaceGuide),
             "shopkeeper" => (C(250, 244, 230), C(196, 164, 112), C(60, 40, 26), BlockCell.FaceShopkeeper),
-            "villager" => (C(58, 110, 224), C(108, 112, 124), C(176, 120, 60), BlockCell.FaceVillager),
+            "mayor" => (C(58, 110, 224), C(108, 112, 124), C(176, 120, 60), BlockCell.FaceMayor),
             PlayerName => (C(64, 112, 208), C(104, 72, 48), C(92, 56, 34), BlockCell.FacePlayer),
             "fisher" => (C(44, 78, 146), C(92, 84, 72), C(156, 156, 162), BlockCell.FaceFisher),
             "baker" => (C(204, 108, 104), C(126, 92, 70), C(150, 66, 34), BlockCell.FaceBaker),
             "smith" => (C(150, 72, 52), C(62, 58, 56), C(34, 28, 26), BlockCell.FaceSmith),
             "farmer" => (C(70, 146, 62), C(116, 94, 64), C(212, 174, 92), BlockCell.FaceFarmer),
             "innkeeper" => (C(122, 62, 132), C(70, 52, 78), C(188, 184, 190), BlockCell.FaceInnkeeper),
-            _ => (C(160, 160, 160), C(110, 110, 110), C(90, 90, 90), BlockCell.FaceVillager),
+            _ => (C(160, 160, 160), C(110, 110, 110), C(90, 90, 90), BlockCell.FaceMayor),
         };
         var rolled = name is "shopkeeper" or "smith";
         var sleeveBottom = rolled ? 17f : 14.5f;
@@ -190,7 +190,7 @@ public static class NpcFigures
                 parts.Add(new FigurePart(new Box(-4.9f, 32f, -4.9f, 4.9f, 33.4f, 4.9f), C(250, 250, 250), BlockCell.Cloth, FigureGroup.Head)); // the baker's band
                 parts.Add(new FigurePart(new Box(-5.4f, 33.4f, -5.4f, 5.4f, 38f, 5.4f), C(252, 252, 252), BlockCell.Cloth, FigureGroup.Head)); // and its puffed top
                 break;
-            case "villager":
+            case "mayor":
                 parts.Add(new FigurePart(new Box(-3.6f, 11f, -2.8f, 3.6f, 14f, -2.4f), C(220, 214, 196), BlockCell.Cloth, FigureGroup.Body)); // a pale shirt front
                 parts.Add(new FigurePart(new Box(-8f, 31.4f, -8f, 8f, 32.7f, 8f), C(238, 208, 76), BlockCell.Hair, FigureGroup.Head)); // the brim of the straw hat
                 parts.Add(new FigurePart(new Box(-5.1f, 32.7f, -5.1f, 5.1f, 36.4f, 5.1f), C(238, 208, 76), BlockCell.Hair, FigureGroup.Head)); // the crown
@@ -220,7 +220,7 @@ public static class NpcFigures
                 parts.Add(new FigurePart(new Box(-4.3f, 11.4f, -3.6f, 4.3f, 12.4f, -3.3f), C(40, 30, 24), BlockCell.Cloth, FigureGroup.Body)); // the apron's belt
                 break;
             case "farmer":
-                parts.Add(new FigurePart(new Box(-8f, 31.4f, -8f, 8f, 32.7f, 8f), StrawTan, BlockCell.Hair, FigureGroup.Head)); // the villager's straw hat, in tan: the brim
+                parts.Add(new FigurePart(new Box(-8f, 31.4f, -8f, 8f, 32.7f, 8f), StrawTan, BlockCell.Hair, FigureGroup.Head)); // the mayor's straw hat, in tan: the brim
                 parts.Add(new FigurePart(new Box(-5.1f, 32.7f, -5.1f, 5.1f, 36.4f, 5.1f), StrawTan, BlockCell.Hair, FigureGroup.Head)); // the crown
                 parts.Add(new FigurePart(new Box(-5.2f, 32.7f, -5.2f, 5.2f, 33.7f, 5.2f), C(120, 74, 40), BlockCell.Cloth, FigureGroup.Head)); // its band
                 break;

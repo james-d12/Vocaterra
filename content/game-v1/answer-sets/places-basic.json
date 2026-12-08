@@ -1,23 +1,21 @@
 {
   "answerSetId": "places-basic",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "tree",
       "canonical": "árbol",
-      "aliases": ["el árbol", "un árbol"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["el árbol", "un árbol"]
     },
     {
       "answerId": "stone",
       "canonical": "piedra",
-      "aliases": ["la piedra", "una piedra", "roca", "la roca"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["la piedra", "una piedra", "roca", "la roca"]
     },
     {
       "answerId": "river",
       "canonical": "río",
-      "aliases": ["el río", "un río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["el río", "un río"]
     }
   ]
 }

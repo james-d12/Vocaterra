@@ -47,8 +47,8 @@ public sealed class ConstrainedRecognitionTests(ITestOutputHelper output)
             (NpcService.StallOfferPrompt, "claro"),
             (NpcService.GuideOfferPrompt, "sí, por favor"),
             (NpcService.GuideOfferPrompt, "no, gracias"),
-            (NpcService.VillagerPrompt, "¿dónde está el río?"),
-            (NpcService.VillagerPrompt, "hola"),
+            (NpcService.MayorPrompt, "¿dónde está el río?"),
+            (NpcService.MayorPrompt, "hola"),
         })
         {
             var clip = engine.Synthesize(line, out _);

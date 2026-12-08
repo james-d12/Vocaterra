@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items.Crafting;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
@@ -12,7 +13,7 @@ public sealed class RecipeBookTests
     [Fact]
     public void TheFileIsInTheManifestAndHoldsTheWorkbenchRecipeOfThePrototype()
     {
-        Assert.True(TestGame.Bundle.TryReadHostFile(RecipeBook.RelativePath, out var bytes));
+        Assert.True(TestGame.Bundle.TryReadHostFile(GameFiles.Recipes, out var bytes));
         Assert.True(bytes.Length > 0);
         Assert.Equal(51, Book.Entries.Count); // (K09) the table by hand, (K05) the seven oak pieces at the workbench, (I07) a repair row for each of the 21 pieces that wear, the workbench torch, (N07) the roast apple at the fire, (I08a) the seven clothes and (I08b) the thirteen armour, accessory, off-hand and bag recipes at the workbench
         Assert.Equal("antorcha", Book.Entries[0].Output.Lemma);

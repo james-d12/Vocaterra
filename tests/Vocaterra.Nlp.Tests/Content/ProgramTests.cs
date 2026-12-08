@@ -32,14 +32,14 @@ public class ProgramTests
     {
         using var bundle = new TempBundle();
         bundle.Touch("prompts/prompts.json");
-        bundle.Delete("effects/effects.json");
+        bundle.Delete("evaluation/evaluation-config.json");
 
         var (code, output, error) = Run("validate", bundle.Directory);
 
         Assert.Equal(Program.ExitInvalid, code);
         Assert.Equal(string.Empty, output);
         Assert.Contains("prompts/prompts.json: hash mismatch", error, StringComparison.Ordinal);
-        Assert.Contains("effects/effects.json: file is missing", error, StringComparison.Ordinal);
+        Assert.Contains("evaluation/evaluation-config.json: file is missing", error, StringComparison.Ordinal);
         Assert.StartsWith("Content bundle is invalid (", error, StringComparison.Ordinal);
     }
 
@@ -114,7 +114,7 @@ public class ProgramTests
     {
         using var bundle = new TempBundle();
         var before = ContentManifest.FromJson(bundle.Read("manifest.json")).BundleHash;
-        bundle.Touch("effects/effects.json");
+        bundle.Touch("evaluation/evaluation-config.json");
         bundle.Write("extra/notes.txt", "new file");
         Assert.Equal(Program.ExitInvalid, Run("validate", bundle.Directory).Code);
 
@@ -224,7 +224,7 @@ public class ProgramTests
         var (code, output, _) = Run("cefr-check", bundle.Directory, "--level=a1");
 
         Assert.Equal(Program.ExitOk, code);
-        Assert.Contains("farewell_reply.1", output, StringComparison.Ordinal);
+        Assert.Contains("guide.farewell.1", output, StringComparison.Ordinal);
         Assert.Contains("not in the list", output, StringComparison.Ordinal);
         var loaded = SpanishContent.Load(bundle.Directory, new ContentLoadOptions { VerifyHashes = false });
         Assert.Equal(CefrChecker.Format(CefrChecker.Check(loaded, "a1")), output);
@@ -234,14 +234,14 @@ public class ProgramTests
     public void CefrCheckReportsPromptTextWithItsPromptId()
     {
         using var bundle = new TempBundle();
-        bundle.EditJson("prompts/prompts.json", root => root.AsArray().Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide-offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
+        bundle.EditJson("prompts/prompts.json", root => CatalogLoaderTests.PromptArray(root).Single(prompt => prompt!["promptId"]!.GetValue<string>() == "guide.offer")!["text"] = "¿Quieres agua? Tengo una zzxq.");
 
         var (code, output, error) = Run("cefr-check", bundle.Directory, "--level", "a1");
 
         Assert.Equal(Program.ExitOk, code);
         Assert.Equal(string.Empty, error);
         Assert.Contains("lemmas in prompt text, ", output, StringComparison.Ordinal);
-        Assert.Contains("  zzxq (not in lexicon): guide-offer\n", output, StringComparison.Ordinal);
+        Assert.Contains("  zzxq (not in lexicon): guide.offer\n", output, StringComparison.Ordinal);
         var loaded = SpanishContent.Load(bundle.Directory, new ContentLoadOptions { VerifyHashes = false });
         Assert.Equal(CefrChecker.Format(CefrChecker.Check(loaded, "a1")), output);
     }

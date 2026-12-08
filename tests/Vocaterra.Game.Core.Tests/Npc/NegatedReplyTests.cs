@@ -61,7 +61,7 @@ public sealed class NegatedReplyTests
 
                     var twin = state.Transitions.ToList().FindIndex(t => t.OnHostEvent is null && t.On.Intent == intent && t.On.Negated == true);
                     var reply = state.Transitions[plain].Actions[0].DialogueIntent;
-                    var chat = reply.EndsWith("_offer", StringComparison.Ordinal) || reply.EndsWith("_deny", StringComparison.Ordinal);
+                    var chat = reply.EndsWith(".offer", StringComparison.Ordinal) || reply.EndsWith(".deny", StringComparison.Ordinal);
                     Assert.True(chat || (twin >= 0 && twin < plain), $"The {npc}'s state '{state.Id}' answers '{intent}' ({reply}) with no negated twin before it.");
                 }
             }
@@ -83,7 +83,7 @@ public sealed class NegatedReplyTests
             {
                 checkedPoints++;
                 Assert.DoesNotContain(actions, static a => a.HostEvent is not null);
-                Assert.Equal((npc == "shopkeeper" ? "shop" : npc) + "_refuse", Assert.Single(actions).DialogueIntent);
+                Assert.Equal(npc + ".refuse", Assert.Single(actions).DialogueIntent);
                 Assert.True(verdict.Communicated, where);
             }
         }

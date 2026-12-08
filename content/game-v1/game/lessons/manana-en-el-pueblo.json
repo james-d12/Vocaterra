@@ -57,13 +57,21 @@
       "tense": "fut"
     }
   ],
+  "speakers": {
+    "manana-en-el-pueblo.day": "fisher",
+    "manana-en-el-pueblo.fresh": "baker",
+    "manana-en-el-pueblo.go": "smith",
+    "manana-en-el-pueblo.make": "fisher",
+    "manana-en-el-pueblo.tomorrow": "baker",
+    "manana-en-el-pueblo.wood": "smith"
+  },
   "steps": [
     {
       "id": "m0-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.baker.how.1",
+      "prompt": "first-words.wellbeing",
+      "line": "numeros-y-pan.how.1",
       "build": true
     },
     {
@@ -72,23 +80,23 @@
       "candidates": [
         {
           "phrase": "quiero-pan-por-favor",
-          "line": "baker_greet.1"
+          "line": "baker.greet.1"
         },
         {
           "phrase": "si-puedo-buscar-madera",
-          "line": "guide.lesson.baker.help.1"
+          "line": "numeros-y-pan.help.1"
         },
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.baker.next.1"
+          "line": "numeros-y-pan.next.1"
         },
         {
           "phrase": "voy-a-buscar-madera",
-          "line": "guide.lesson.baker.bake_plan.1"
+          "line": "en-la-panaderia.bake_plan.1"
         },
         {
           "phrase": "no-tengo-cuatro-monedas",
-          "line": "guide.lesson.baker.total.1"
+          "line": "numeros-y-pan.total.1"
         }
       ]
     },
@@ -96,22 +104,22 @@
       "id": "m1-buy",
       "type": "answer",
       "phrase": "manana-comprare-pan",
-      "prompt": "lesson-will-buy",
-      "line": "guide.lesson.baker.tomorrow.1",
+      "prompt": "manana-en-el-pueblo.will_buy",
+      "line": "manana-en-el-pueblo.tomorrow.1",
       "person": "1sg",
       "tense": "fut"
     },
     {
       "id": "m1-bread",
       "type": "model",
-      "line": "guide.lesson.baker.fresh.1"
+      "line": "manana-en-el-pueblo.fresh.1"
     },
     {
       "id": "m1-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "baker_bye.1",
+      "prompt": "first-words.bye",
+      "line": "baker.bye.1",
       "build": true
     },
     {
@@ -128,8 +136,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "buscare-madera",
-      "prompt": "lesson-will-fetch",
-      "line": "guide.lesson.smith.wood.1",
+      "prompt": "manana-en-el-pueblo.will_fetch",
+      "line": "manana-en-el-pueblo.wood.1",
       "person": "1sg",
       "tense": "fut"
     },
@@ -138,8 +146,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "ire-a-la-panaderia",
-      "prompt": "lesson-will-go",
-      "line": "guide.lesson.smith.go.1",
+      "prompt": "manana-en-el-pueblo.will_go",
+      "line": "manana-en-el-pueblo.go.1",
       "person": "1sg",
       "tense": "fut",
       "word": "panadería"
@@ -149,8 +157,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "smith_bye.1",
+      "prompt": "first-words.bye",
+      "line": "smith.bye.1",
       "build": true
     },
     {
@@ -167,7 +175,7 @@
       "id": "m3-day",
       "type": "listen",
       "npc": "fisher",
-      "line": "guide.lesson.fisher.day.1",
+      "line": "manana-en-el-pueblo.day.1",
       "correct": 0
     },
     {
@@ -175,8 +183,8 @@
       "type": "answer",
       "npc": "fisher",
       "phrase": "hare-pan",
-      "prompt": "lesson-will-bake",
-      "line": "guide.lesson.fisher.make.1",
+      "prompt": "manana-en-el-pueblo.will_bake",
+      "line": "manana-en-el-pueblo.make.1",
       "person": "1sg",
       "tense": "fut"
     },
@@ -185,8 +193,8 @@
       "type": "answer",
       "npc": "fisher",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "fisher_bye.2",
+      "prompt": "first-words.bye",
+      "line": "fisher.bye.2",
       "build": true
     },
     {

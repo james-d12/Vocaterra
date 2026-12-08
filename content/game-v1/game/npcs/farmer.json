@@ -6,24 +6,24 @@
   "name": "León",
   "figure": "farmer",
   "focus": {
-    "farmer-open": [
+    "farmer.open": [
       "como-te-llamas",
       "que-haces",
       "quiero-una-manzana-roja-por-favor",
       "cuanto-es-todo",
       "puedo-pagar-con-fruta"
     ],
-    "farmer-receive": [
+    "farmer.receive": [
       "aqui-tienes-el-agua"
     ]
   },
   "freeTalkPools": {
-    "farmer_total": "farmer_unit"
+    "farmer.total": "farmer.unit"
   },
   "prompts": {
-    "idle": "farmer-open",
-    "offering_order": "farmer-order-offer",
-    "receiving": "farmer-receive"
+    "idle": "farmer.open",
+    "offering_order": "farmer.order_offer",
+    "receiving": "farmer.receive"
   },
   "opening": {
     "event": "farmer.greet",
@@ -31,7 +31,7 @@
   },
   "acknowledgementPools": [
     "answer_accepted",
-    "farmer_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

@@ -1,5 +1,10 @@
 # Vocaterra Studio: a desktop editor for the game's content
 
+> **Status (2026-12-02): answered by D-game-41.** The owner chose an authoring CLI first and the Studio after, both on one library
+> ([the content-layers plan](../game/content-layers-plan.md)). CL05 and CL17 build the library and the CLI, in place of C10. CL18 plans
+> the Studio again for the new content layout, keeping this report's v1 scope and its principles. A canonical `fmt` replaces the in-place
+> writer of section 4.3. The review is [the content structure report](2026-12-02-content-structure.md).
+
 Research report, 2026-11-04, written on `feature/typo-slip` at `4dad3977`. It answers the owner's request: "come up with a plan" for "a
 creation kit or something to manage the creation of the game assets", so that "humans like me" can add content, since "currently all the
 content in `content/` has been AI generated". No code was changed and no `dotnet` command was run. The facts come from reading the source

@@ -47,7 +47,7 @@ public sealed partial class OpenFallbackMeasurementTests(ITestOutputHelper outpu
     private const double ConfidenceFloor = 0.55;
 
     // The seven constrained prompts free talk waits on (the study, finding 1).
-    private static readonly string[] Prompts = ["fisher-open", "baker-open", "smith-open", "farmer-open", "stall-need", "stall-offer", "guide-offer"];
+    private static readonly string[] Prompts = ["fisher.open", "baker.open", "smith.open", "farmer.open", "shopkeeper.need", "shopkeeper.offer", "guide.offer"];
 
     // Lines said at a prompt whose typed reading tells what they are: some the catalog takes off the prompt, some an allowed intent outside the rows, some no intent takes.
     private static readonly string[] Lines =

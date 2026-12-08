@@ -12,8 +12,8 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Component;
 
 /// <summary>
-/// The whole route headless (S6): gather, craft and place the torch, walk to the stall and ask for water, accept the bread, walk to the villager
-/// and ask for the river, follow the beacon, fill the bottle, see <c>agua 1/1</c>, go back to the guide for the transfer offer and ask the villager
+/// The whole route headless (S6): gather, craft and place the torch, walk to the stall and ask for water, accept the bread, walk to the mayor
+/// and ask for the river, follow the beacon, fill the bottle, see <c>agua 1/1</c>, go back to the guide for the transfer offer and ask the mayor
 /// for bread. It is the same sequence as the front-end's scripted run (<c>README.md</c>, the S6 line), played with the same session, the same
 /// worker-free turn path and a breadth-first walker, and it prints each turn, each game event and the objective's steps.
 /// </summary>
@@ -22,7 +22,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     /// <summary>What a full run did.</summary>
     private sealed record Run(VoxelSession Session, List<string> Log, string Digest);
 
-    private static Run PlayRoute(ulong seed = TestGame.Seed, bool askVillager = true)
+    private static Run PlayRoute(ulong seed = TestGame.Seed, bool askMayor = true)
     {
         var (session, _, _) = CampObjectiveTests.PlayCamp(seed);
         var log = new List<string> { $"objective: {session.Objective.Summary}" };
@@ -63,12 +63,12 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         Flush();
 
         BlockPos water;
-        if (askVillager)
+        if (askMayor)
         {
-            Talk("villager");
+            Talk("mayor");
             Say("¿dónde está el río?");
             session.EndTalk();
-            water = session.Pointer is { } pointer ? pointer.Target.ToBlock() : throw new InvalidOperationException("the villager set no beacon");
+            water = session.Pointer is { } pointer ? pointer.Target.ToBlock() : throw new InvalidOperationException("the mayor set no beacon");
             log.Add($"beacon: {session.Pointer!.Place} at {water.X},{water.Y},{water.Z}");
         }
         else
@@ -95,7 +95,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         session.EndTalk();
         Flush();
 
-        Talk("villager");
+        Talk("mayor");
         Say("quiero pan, por favor");
         session.EndTalk();
         Flush();
@@ -117,7 +117,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         var inventory = session.Simulation.Inventory;
         Assert.Equal(0, inventory.Count(ItemId.Bottle)); // the bottle was filled
         Assert.Equal(2, inventory.Count(ItemId.WaterBottle)); // the river's, and the guide's offer
-        Assert.Equal(2, inventory.Count(TestItems.Bread)); // the stall's, and the villager's
+        Assert.Equal(2, inventory.Count(TestItems.Bread)); // the stall's, and the mayor's
         Assert.True(session.RiverPointedOut);
 
         var uses = session.Events.OfType<PhraseUse>().Select(static u => $"{u.PhraseId}/{PhraseUseKindNames.Of(u.Kind)}/{u.Npc}").ToArray();
@@ -125,9 +125,9 @@ public sealed class RouteRunTests(ITestOutputHelper output)
             [
                 "pedir-agua/supported/shopkeeper",
                 "si-por-favor/supported/shopkeeper",
-                "donde-esta-el-rio/supported/villager",
+                "donde-esta-el-rio/supported/mayor",
                 "si-por-favor/transfer/guide",
-                "pedir-agua/transfer/villager",
+                "pedir-agua/transfer/mayor",
             ],
             uses);
         Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.FoundWithoutSpanish);
@@ -138,7 +138,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         Assert.Contains(WorldEvents.TransferOffered, names);
         Assert.True(names.IndexOf(WorldEvents.ObjectiveComplete) < names.IndexOf(WorldEvents.TransferOffered), "the offer comes after the objective");
         Assert.Contains(run.Log, static l => l == "objective: Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 1/1");
-        Assert.Contains(run.Log, static l => l == "talk: guide (host turn, guide-offer): ¿Quieres agua?");
+        Assert.Contains(run.Log, static l => l == "talk: guide (host turn, guide.offer): ¿Quieres agua?");
     }
 
     [Fact]
@@ -173,7 +173,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     [Fact]
     public void WalkingToTheRiverWithoutAskingIsAllowedAndLoggedAsFoundWithoutSpanish()
     {
-        var run = PlayRoute(askVillager: false);
+        var run = PlayRoute(askMayor: false);
         foreach (var line in run.Log)
         {
             output.WriteLine(line);
@@ -285,14 +285,14 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     public void TheStandOffPrefersTheSideThePlayerComesFrom()
     {
         var session = TestGame.NewSession();
-        var feet = session.Scene.Npc("villager").Feet;
+        var feet = session.Scene.Npc("mayor").Feet;
         var grid = session.Scene.Grid;
 
         var fromNorth = NpcStandOff.Choose(grid, feet, new BlockPos(feet.X, feet.Y, feet.Z - 20))!.Value;
         var fromSouth = NpcStandOff.Choose(grid, feet, new BlockPos(feet.X, feet.Y, feet.Z + 20))!.Value;
 
-        Assert.True(fromNorth.Z < feet.Z, "a player coming from the north stops north of the villager");
-        Assert.True(fromSouth.Z > feet.Z, "a player coming from the south stops south of the villager");
+        Assert.True(fromNorth.Z < feet.Z, "a player coming from the north stops north of the mayor");
+        Assert.True(fromSouth.Z > feet.Z, "a player coming from the south stops south of the mayor");
         Assert.Equal(fromNorth, NpcStandOff.Choose(grid, feet, new BlockPos(feet.X, feet.Y, feet.Z - 20))!.Value); // a pure function
     }
 }

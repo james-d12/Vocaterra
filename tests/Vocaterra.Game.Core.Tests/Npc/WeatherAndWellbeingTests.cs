@@ -47,7 +47,7 @@ public sealed class WeatherAndWellbeingTests
     public void EveryNpcAnswersWhatTheWeatherIsAndHowTheyAre(string npc)
     {
         Assert.Equal(["Hoy hace sol."], Free(NewNpcs(), npc, "¿qué tiempo hace?").Replies); // a world with no weather (E07: no key in the scene) keeps the plain answer of the transition
-        Assert.Equal(["Bien, gracias. ¿Y tú?"], Free(NewNpcs(), npc, "¿cómo estás?").Replies); // Z06d: every NPC asks back (before, only the villager did)
+        Assert.Equal(["Bien, gracias. ¿Y tú?"], Free(NewNpcs(), npc, "¿cómo estás?").Replies); // Z06d: every NPC asks back (before, only the mayor did)
     }
 
     /// <summary>E07: the held weather, the hour that makes it day or night, and the line every NPC answers with (the first kind by day and its night key, then the other two).</summary>
@@ -132,7 +132,7 @@ public sealed class WeatherAndWellbeingTests
     [Fact]
     public void ACraftQuestionAtTheSmithStaysOffThePromptBecauseAllowingItTakesQuieroHacerUnHachaFromStateWant()
     {
-        // V29, item 5: with ask_craft at smith-open the core reads «quiero hacer un hacha» (the want a lesson practises) as the craft question, so the smith keeps «Te entiendo.».
+        // V29, item 5: with ask_craft at smith.open the core reads «quiero hacer un hacha» (the want a lesson practises) as the craft question, so the smith keeps «Te entiendo.».
         Assert.Equal(["Te entiendo. Yo hago hachas."], Free(NewNpcs(), "smith", "¿cómo hago un hacha?").Replies);
         Assert.Equal("state_want", Free(NewNpcs(), "smith", "quiero hacer un hacha").Intent);
     }
@@ -147,7 +147,7 @@ public sealed class WeatherAndWellbeingTests
                 .SelectMany(static transition => transition.Actions)
                 .Select(static action => action.VariantPoolId)
                 .OfType<string>()
-                .Where(static pool => pool.EndsWith("_nice", StringComparison.Ordinal) || pool == "answer_accepted")
+                .Where(static pool => pool.EndsWith(".nice", StringComparison.Ordinal) || pool == "answer_accepted")
                 .Distinct(StringComparer.Ordinal);
 
             Assert.Equal(said.Order(StringComparer.Ordinal), npc.AcknowledgementPools.Order(StringComparer.Ordinal));

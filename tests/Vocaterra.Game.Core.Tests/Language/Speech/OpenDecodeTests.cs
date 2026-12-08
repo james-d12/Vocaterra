@@ -137,7 +137,7 @@ public sealed class OpenDecodeTests(ITestOutputHelper output)
     {
         var step = new ByMode("me gusta el río", 0.9);
         using var atStep = AtNpc("guide", step);
-        var onStep = Speak(atStep, "guide", new GuideScene(TestGame.ViewpointOf(atStep), PromptOverride: "lesson-like-apples"));
+        var onStep = Speak(atStep, "guide", new GuideScene(TestGame.ViewpointOf(atStep), PromptOverride: "farmer.lesson_like_apples"));
 
         Assert.Equal((1, 0), (step.Constrained, step.Open));
         Assert.False(onStep.HeardOpen);
@@ -155,7 +155,7 @@ public sealed class OpenDecodeTests(ITestOutputHelper output)
     {
         var recognizer = new ByMode("hola", 0.9);
         using var session = AtNpc("guide", recognizer);
-        _ = Speak(session, "guide"); // guide-open is open: one decode, whatever it hears
+        _ = Speak(session, "guide"); // guide.open is open: one decode, whatever it hears
         Assert.Equal((0, 1), (recognizer.Constrained, recognizer.Open));
 
         var constrainedHola = new Counting(new SpeechUxHola());
@@ -243,7 +243,7 @@ public sealed class OpenDecodeTests(ITestOutputHelper output)
     {
         // PR #48: «muy bien» is a phrase of the sheet but in no constrained grammar (#49: it pulled other answers onto it). At the stall's constrained prompt the
         // first decode hears nothing of it; the open decode hears it, the stall understands it, and the phrase is credited as a typed use.
-        var stall = TestGame.Bundle.Prompts["stall-need"];
+        var stall = TestGame.Bundle.Prompts["shopkeeper.need"];
         Assert.Equal(RecognitionMode.Constrained, stall.Mode);
         Assert.DoesNotContain(line, TestGame.Bundle.AnswerSets[stall.AnswerSetId].GrammarPhrases(TestGame.Bundle.Language));
 
@@ -318,7 +318,7 @@ public sealed class OpenDecodeTests(ITestOutputHelper output)
         using var engine = SpeechEngine.TryCreate(out _)!;
         var counting = new Counting(engine.Recognizer);
         using var session = AtNpc("guide", counting);
-        var scene = new GuideScene(TestGame.ViewpointOf(session), PromptOverride: "lesson-like-apples");
+        var scene = new GuideScene(TestGame.ViewpointOf(session), PromptOverride: "farmer.lesson_like_apples");
 
         var turn = session.Conversation.SaySpoken("guide", engine.Synthesize("me gusta el río", out _), scene, session.StoredTime, session.Simulation.ComputeStateDigest());
 

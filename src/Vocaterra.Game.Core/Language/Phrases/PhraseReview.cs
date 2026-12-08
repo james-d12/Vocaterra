@@ -8,7 +8,7 @@ namespace Vocaterra.Game.Core.Language.Phrases;
 /// prompt the phrase was taught at, so the core recognizes its intent.
 /// </summary>
 /// <param name="PhraseId">The phrase asked for (<c>pedir-agua</c>).</param>
-/// <param name="Prompt">The prompt the answer is evaluated on (<c>stall-need</c>).</param>
+/// <param name="Prompt">The prompt the answer is evaluated on (<c>shopkeeper.need</c>).</param>
 /// <param name="Request">What the guide says: the bundle's line <see cref="PhraseReviews.PoolOf"/> when it has one, otherwise a line of an existing pool (<see cref="FromBundle"/> is then false).</param>
 /// <param name="FromBundle">Whether the request is the bundle's dedicated review line rather than the placeholder.</param>
 public sealed record PhraseReview(string PhraseId, string Prompt, string Request, bool FromBundle);
@@ -17,7 +17,7 @@ public sealed record PhraseReview(string PhraseId, string Prompt, string Request
 /// How the guide asks a due phrase (S8). The bundle's pool <see cref="PoolOf"/> holds the request line when the content has it (for example
 /// <c>¿Qué necesitas?</c>); until then the placeholder is the phrase row's <c>reviewLine</c> (C08), a line the bundle already has that makes the same situation: the stall's own question for
 /// <c>pedir-agua</c> (the guide asks what the player needs, so the transfer is to a different speaker), the guide's offer for <c>sí, por favor</c>
-/// and <c>no, gracias</c>, and the villager's greeting question for the river question.
+/// and <c>no, gracias</c>, and the mayor's greeting question for the river question.
 /// </summary>
 public static class PhraseReviews
 {

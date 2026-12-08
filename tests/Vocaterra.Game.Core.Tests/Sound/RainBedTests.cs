@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Atmosphere;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Sound;
@@ -13,7 +14,7 @@ namespace Vocaterra.Game.Core.Tests.Sound;
 /// </summary>
 public sealed class RainBedTests
 {
-    private static readonly Lazy<AmbientPlaces> Real = new(() => AmbientPlaces.From(SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json"))));
+    private static readonly Lazy<AmbientPlaces> Real = new(() => AmbientPlaces.From(SceneLayout.Load(Repo.Bundle(GameFiles.Scene))));
 
     // The precipitation kind of the bundle's data: the tests never write its id.
     private static readonly string Kind = TestGame.Data.Weather.Kinds.Select(static k => k.Channels.PrecipitationKind).First(static p => p.Length > 0);

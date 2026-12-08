@@ -5,7 +5,6 @@ using Vocaterra.Game.Core.Damage;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Items.Crafting;
 using Vocaterra.Game.Core.Items.Gear;
 using Vocaterra.Game.Core.Land;
 using Vocaterra.Game.Core.Language.Checks;
@@ -88,6 +87,7 @@ public static class GameDataValidator
         CheckScene(data, problems);
         CheckWords(data, problems);
         CheckNpcs(data, problems);
+        CheckPoolOwners(data, problems);
         CheckHostActions(data, problems);
         CheckObjectives(data, problems);
         problems.AddRange(NeedsValidator.Validate(data.Needs, data.Items)); // N01: every food an item, every rate positive, the stages in order
@@ -121,7 +121,7 @@ public static class GameDataValidator
     // caller has the front-end's art) every icon key has a picture. The loaders resolve names to ids as they read, so what they kept is checked here against the catalogue itself.
     private static void CheckItems(GameData data, IReadOnlySet<string>? iconKeys, List<string> problems)
     {
-        const string File = ItemCatalogue.RelativePath;
+        const string File = GameFiles.Items;
         var items = data.Items;
         var names = new HashSet<string>(StringComparer.Ordinal);
         var ids = new HashSet<ItemId>();
@@ -155,16 +155,16 @@ public static class GameDataValidator
         {
             foreach (var item in noun.Items)
             {
-                Named($"{NounCatalog.RelativePath}: the noun '{noun.Lemma}'", item);
+                Named($"{GameFiles.Nouns}: the noun '{noun.Lemma}'", item);
             }
         }
 
         foreach (var recipe in data.Recipes.Entries)
         {
-            Named($"{RecipeBook.RelativePath}: the recipe for '{recipe.Output.Lemma}' makes it and", recipe.Rule.Output);
+            Named($"{GameFiles.Recipes}: the recipe for '{recipe.Output.Lemma}' makes it and", recipe.Rule.Output);
             foreach (var ingredient in recipe.Ingredients)
             {
-                Named($"{RecipeBook.RelativePath}: the recipe for '{recipe.Output.Lemma}' uses '{ingredient.Noun.Lemma}', which", ingredient.Item);
+                Named($"{GameFiles.Recipes}: the recipe for '{recipe.Output.Lemma}' uses '{ingredient.Noun.Lemma}', which", ingredient.Item);
             }
         }
 
@@ -173,7 +173,7 @@ public static class GameDataValidator
             var effect = data.HostEvents.Of(npc, hostEvent);
             if (effect.Kind is NpcEffectKind.GiveItem or NpcEffectKind.TakeItem or NpcEffectKind.SellPlot or NpcEffectKind.Sell or NpcEffectKind.Buy && effect.Prices is null)
             {
-                Named($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}'", effect.Item);
+                Named($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}'", effect.Item);
             }
         }
 
@@ -267,7 +267,7 @@ public static class GameDataValidator
 
     private static void CheckPhrases(GameData data, List<string> problems)
     {
-        const string File = "game/phrases.json";
+        const string File = GameFiles.Phrases;
         var dialogueLines = data.Bundle.Dialogue.Pools.Values.SelectMany(static pool => pool.Variants).Select(static v => v.LineId).ToHashSet(StringComparer.Ordinal);
         foreach (var row in data.Phrases.Rows)
         {
@@ -285,7 +285,7 @@ public static class GameDataValidator
 
     private static void CheckChecks(GameData data, List<string> problems)
     {
-        const string File = "game/checks.json";
+        const string File = GameFiles.Checks;
         var speech = data.Speech.Select(static line => line.LineId).ToHashSet(StringComparer.Ordinal);
         foreach (var item in data.Checks)
         {
@@ -344,7 +344,7 @@ public static class GameDataValidator
 
     private static void CheckWords(GameData data, List<string> problems)
     {
-        const string File = "game/words.json";
+        const string File = GameFiles.Words;
         foreach (var key in HudLineKeys(data).Where(key => data.Words.HudLine(key) is null))
         {
             problems.Add($"{File}: hudLines has no Spanish for '{key}' (a stage line of game/needs.json, or a line of the death screen and the needs list).");
@@ -421,6 +421,46 @@ public static class GameDataValidator
         }
     }
 
+    // CL09: a pool is <owner>.<name>, and the owner is an NPC, a lesson or the shared small talk: the three sets are apart, so a name has one meaning, and a lesson's table
+    // names only pools of its own, each in one table (or a later lesson's table would overwrite an earlier one's, and a pool would play the wrong voice).
+    private static void CheckPoolOwners(GameData data, List<string> problems)
+    {
+        var lessonIds = data.Lessons.Lessons.Select(static l => l.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var npc in data.Npcs.Ids.Where(lessonIds.Contains))
+        {
+            problems.Add($"{GameFiles.Npcs}: '{npc}' is the id of an NPC and of a lesson, so the owner of the pools named {npc}.* would be both.");
+        }
+
+        foreach (var owner in lessonIds.Concat(data.Npcs.Ids).Where(static id => string.Equals(id, NpcRoster.SharedPoolOwner, StringComparison.Ordinal)))
+        {
+            problems.Add($"{GameFiles.Npcs}: '{owner}' is the owner of the shared small-talk pools, and no NPC or lesson may have that id.");
+        }
+
+        foreach (var row in data.Npcs.LessonSpeakerEntries)
+        {
+            var file = $"{GameFiles.LessonsFolder}{row.Lesson}.json";
+            if (!row.Pool.StartsWith(row.Lesson + ".", StringComparison.Ordinal))
+            {
+                problems.Add($"{file}: the speakers table has '{row.Pool}', which does not start with the lesson's id '{row.Lesson}.'.");
+            }
+
+            if (data.Npcs.Find(row.Npc) is null)
+            {
+                problems.Add($"{file}: the speakers table says '{row.Pool}' is said by '{row.Npc}', which is not an NPC.");
+            }
+
+            if (!data.Bundle.Dialogue.Pools.ContainsKey(row.Pool))
+            {
+                problems.Add($"{file}: the speakers table names '{row.Pool}', which is not a dialogue pool.");
+            }
+        }
+
+        foreach (var group in data.Npcs.LessonSpeakerEntries.GroupBy(static r => r.Pool, StringComparer.Ordinal).Where(static g => g.Select(static r => r.Lesson).Distinct(StringComparer.Ordinal).Count() > 1))
+        {
+            problems.Add($"{GameFiles.LessonsFolder}: the pool '{group.Key}' is in the speakers table of more than one lesson ({string.Join(", ", group.Select(static r => r.Lesson).Distinct(StringComparer.Ordinal))}).");
+        }
+    }
+
     private static void CheckNpcs(GameData data, List<string> problems)
     {
         // C08: the NPCs of game/npcs.json are the core's agents, their focus is the phrases and prompts of the bundle, and every NPC a tip or a host event names
@@ -453,16 +493,11 @@ public static class GameDataValidator
                 var homes = data.Phrases.Rows.Where(row => string.Equals(row.Prompt, prompt, StringComparison.Ordinal) && data.Phrases.IsPractisable(row.Id)).Select(static row => row.Id).ToList();
                 if (homes.Count > 0 && !(npc.Focus.TryGetValue(prompt, out var focus) && focus.Any(homes.Contains)))
                 {
-                    problems.Add($"{file}: the prompt '{prompt}' is the home of {string.Join(", ", homes)} ({PhraseSheet.RelativePath}), and the focus names none of them there.");
+                    problems.Add($"{file}: the prompt '{prompt}' is the home of {string.Join(", ", homes)} ({GameFiles.Phrases}), and the focus names none of them there.");
                 }
             }
 
             CheckNpcBehaviour(data, npc, file, problems);
-        }
-
-        foreach (var group in data.Npcs.All.GroupBy(static npc => npc.PoolPrefix, StringComparer.Ordinal).Where(static group => group.Count() > 1))
-        {
-            problems.Add($"{NpcRoster.Folder}{group.Last().Id}.json: the pool prefix '{group.Key}' is also {group.First().Id}'s, so its pools would speak with one voice.");
         }
 
         foreach (var agent in data.Bundle.Agents.Keys.Where(agent => data.Npcs.Find(agent) is null).Order(StringComparer.Ordinal))
@@ -477,14 +512,14 @@ public static class GameDataValidator
 
         foreach (var (npc, hostEvent) in data.HostEvents.Mapped().Where(entry => data.Npcs.Find(entry.Npc) is null))
         {
-            problems.Add($"{HostEventTable.RelativePath}: '{hostEvent}' is raised by '{npc}', which is not one of the NPCs.");
+            problems.Add($"{GameFiles.HostEvents}: '{hostEvent}' is raised by '{npc}', which is not one of the NPCs.");
         }
 
         foreach (var (npc, hostEvent) in data.HostEvents.Mapped())
         {
             if (data.HostEvents.Of(npc, hostEvent) is { Kind: NpcEffectKind.PointAtNoun, Noun: var noun } && data.Nouns.ForLemma(noun) is null)
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' points at '{noun}', which is not a catalogue noun.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' points at '{noun}', which is not a catalogue noun.");
             }
         }
     }
@@ -494,7 +529,7 @@ public static class GameDataValidator
     // The camp's planting (N08, optional in needs.json): the item is an item, the block a block the regrowth grows from (the grown one has a rule), the radius and the count above 0.
     private static void CheckPlanting(GameData data, List<string> problems)
     {
-        const string File = NeedsData.RelativePath;
+        const string File = GameFiles.Needs;
         if (data.Needs.Planting is not { } planting)
         {
             return;
@@ -538,7 +573,7 @@ public static class GameDataValidator
 
     private static void CheckRenewal(GameData data, List<string> problems)
     {
-        const string File = NeedsData.RelativePath;
+        const string File = GameFiles.Needs;
         var seenBlocks = new HashSet<string>(StringComparer.Ordinal);
         foreach (var rule in data.Needs.Regrowth)
         {
@@ -592,7 +627,7 @@ public static class GameDataValidator
                 && data.HostEvents.Of(m.Npc, m.HostEvent) is { Kind: NpcEffectKind.GiveItem } effect && string.Equals(data.Items.Find(effect.Item)?.Name, gift.Item, StringComparison.Ordinal));
             if (!gives)
             {
-                problems.Add($"{File}: {gift.Npc} gives no '{gift.Item}' in {HostEventTable.RelativePath}, so there is no gift to limit.");
+                problems.Add($"{File}: {gift.Npc} gives no '{gift.Item}' in {GameFiles.HostEvents}, so there is no gift to limit.");
             }
 
             if (!TakenBySomeState(data, gift.Npc, NpcHostEvents.Of(gift.Npc, NpcHostEvents.GiftUsed)))
@@ -612,85 +647,85 @@ public static class GameDataValidator
             {
                 if (!TakenBySomeState(data, npc, NpcHostEvents.Of(npc, answer)))
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' answers '{noun}' with '{answer}' instead, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, answer)}'.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' answers '{noun}' with '{answer}' instead, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, answer)}'.");
                 }
             }
 
             foreach (var noun in (effect.Asked ?? []).Concat(effect.Instead?.Keys ?? []).Where(noun => data.Nouns.ForLemma(noun) is null))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' names '{noun}', which is not a catalogue noun.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' names '{noun}', which is not a catalogue noun.");
             }
 
             foreach (var noun in (effect.Prices?.Keys ?? []).Order(StringComparer.Ordinal)) // W04: a price list names catalogue nouns that name an item
             {
                 if (data.Nouns.ForLemma(noun) is not { } listed)
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' prices '{noun}', which is not a catalogue noun.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' prices '{noun}', which is not a catalogue noun.");
                 }
                 else if (listed.Items.Count == 0)
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' prices '{noun}', which names no item.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' prices '{noun}', which names no item.");
                 }
             }
 
             if (effect.Kind == NpcEffectKind.PointAtPlace && !places.Contains(effect.Place))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' points at the place '{effect.Place}', which is not a point of the scene.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' points at the place '{effect.Place}', which is not a point of the scene.");
             }
 
             if (effect.Kind == NpcEffectKind.GiveMissing && data.Bundle.Agents.ContainsKey(npc))
             {
                 foreach (var miss in new[] { NpcHostEvents.NothingMissing, NpcHostEvents.GiftUsed, NpcHostEvents.NoRoom }.Where(miss => !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, miss))))
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' gives the ingredients a run lacks, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, miss)}' to say why it gave none.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' gives the ingredients a run lacks, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, miss)}' to say why it gave none.");
                 }
             }
 
             if (effect is { Kind: NpcEffectKind.TeachRecipe or NpcEffectKind.StartProcedure, Procedure.Length: > 0 } && data.Procedures.Find(effect.Procedure) is null)
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' names the procedure '{effect.Procedure}', which is not one of the procedures.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' names the procedure '{effect.Procedure}', which is not one of the procedures.");
             }
 
             if (effect.Kind == NpcEffectKind.PointAtSlot && data.Bundle.Agents.ContainsKey(npc) && !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.UnknownPlace)))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' points at the place the learner names, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.UnknownPlace)}' to say it does not know one.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' points at the place the learner names, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.UnknownPlace)}' to say it does not know one.");
             }
 
             if (effect.Kind == NpcEffectKind.Sell && data.Bundle.Agents.ContainsKey(npc) && !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.CantPay)))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.CantPay)}' to say the coins are too few.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.CantPay)}' to say the coins are too few.");
             }
 
             if ((effect.Kind == NpcEffectKind.Sell || effect is { Kind: NpcEffectKind.GiveItem, Asked: not null }) && data.Bundle.Agents.ContainsKey(npc) && !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.WontSell)))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.WontSell)}' to say it sells another item.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.WontSell)}' to say it sells another item.");
             }
 
             if (effect.Kind == NpcEffectKind.Sell && data.Bundle.Agents.ContainsKey(npc) && !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.NoneAsked)))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoneAsked)}' to answer a request for none.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' sells, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoneAsked)}' to answer a request for none.");
             }
 
             if (effect.Kind is NpcEffectKind.Sell or NpcEffectKind.Buy && data.Bundle.Agents.ContainsKey(npc) && !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.NoRoom)))
             {
-                problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' {(effect.Kind == NpcEffectKind.Sell ? "sells" : "buys")}, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoRoom)}' to say the bag is full.");
+                problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' {(effect.Kind == NpcEffectKind.Sell ? "sells" : "buys")}, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoRoom)}' to say the bag is full.");
             }
 
             if (effect.Kind == NpcEffectKind.Buy && data.Bundle.Agents.ContainsKey(npc))
             {
                 if (!TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.CantSell)))
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.CantSell)}' to say the learner has none to sell.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.CantSell)}' to say the learner has none to sell.");
                 }
 
                 if (!TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.WontBuy)))
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.WontBuy)}' to say it does not buy another item.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.WontBuy)}' to say it does not buy another item.");
                 }
 
                 if (!TakenBySomeState(data, npc, NpcHostEvents.Of(npc, NpcHostEvents.NoneOffered)))
                 {
-                    problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoneOffered)}' to answer an offer of none.");
+                    problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' buys, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, NpcHostEvents.NoneOffered)}' to answer an offer of none.");
                 }
             }
 
@@ -760,7 +795,7 @@ public static class GameDataValidator
         {
             if (Hold(item.Phrase, item.Prompt, item.Slot, item.Word) is { } problem)
             {
-                problems.Add($"game/checks.json: the item '{item.Id}' {problem}.");
+                problems.Add($"{GameFiles.Checks}: the item '{item.Id}' {problem}.");
             }
         }
     }
@@ -946,12 +981,12 @@ public static class GameDataValidator
             .Where(miss => !TakenBySomeState(data, npc, NpcHostEvents.Of(npc, miss)));
         foreach (var miss in missing)
         {
-            problems.Add($"{HostEventTable.RelativePath}: {npc}'s '{hostEvent}' sells the plot, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, miss)}' to say why it did not.");
+            problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' sells the plot, and no state of agents/{npc}.json takes '{NpcHostEvents.Of(npc, miss)}' to say why it did not.");
         }
 
         var definition = machine.Definition;
         var initial = definition.States.FirstOrDefault(state => string.Equals(state.Id, definition.InitialState, StringComparison.Ordinal));
-        var file = $"{HostEventTable.RelativePath} ({npc}'s '{hostEvent}')";
+        var file = $"{GameFiles.HostEvents} ({npc}'s '{hostEvent}')";
         foreach (var (offer, stateId) in new[] { (NpcHostEvents.OfferStake, NpcHostEvents.StakeOfferState), (NpcHostEvents.OfferPlot, NpcHostEvents.PlotOfferState) })
         {
             var offered = NpcHostEvents.Of(npc, offer);
@@ -1074,7 +1109,7 @@ public static class GameDataValidator
         data.Bundle.Agents.TryGetValue(npc, out var machine)
         && machine.Definition.States.SelectMany(static state => state.Transitions).Any(t => string.Equals(t.OnHostEvent, hostEvent, StringComparison.Ordinal));
 
-    // Schema 2 (village-plan V01): what the NPC file says the NPC does. Before it, an NPC the code did not know waited on the villager's prompt and opened with his
+    // Schema 2 (village-plan V01): what the NPC file says the NPC does. Before it, an NPC the code did not know waited on the mayor's prompt and opened with his
     // greeting, with no error; now a missing or unknown prompt, an opening event no state takes and a voice with no name are problems.
     private static void CheckNpcBehaviour(GameData data, NpcEntry npc, string file, List<string> problems)
     {
@@ -1167,7 +1202,7 @@ public static class GameDataValidator
             {
                 if (kind.Say is not { } say)
                 {
-                    problems.Add($"game/weather.json: the kind '{kind.Id}' has no 'say', and {file} answers the weather ({string.Join(", ", npc.WeatherAnswers)}).");
+                    problems.Add($"{GameFiles.Weather}: the kind '{kind.Id}' has no 'say', and {file} answers the weather ({string.Join(", ", npc.WeatherAnswers)}).");
                     continue;
                 }
 
@@ -1199,7 +1234,7 @@ public static class GameDataValidator
 
     private static void CheckScene(GameData data, List<string> problems)
     {
-        const string File = "game/scene.json";
+        const string File = GameFiles.Scene;
         var placed = data.Scene.Npcs.Select(static npc => npc.Name).ToList();
         foreach (var name in placed.Where(name => !data.Npcs.Ids.Contains(name, StringComparer.Ordinal)))
         {
@@ -1222,7 +1257,7 @@ public static class GameDataValidator
             {
                 if (!placed.Contains(npc, StringComparer.Ordinal))
                 {
-                    problems.Add(string.Create(CultureInfo.InvariantCulture, $"game/lessons.json: the lesson '{lesson.Id}' is said at '{npc}', whom the scene does not place."));
+                    problems.Add(string.Create(CultureInfo.InvariantCulture, $"{GameFiles.Lessons}: the lesson '{lesson.Id}' is said at '{npc}', whom the scene does not place."));
                 }
             }
         }
@@ -1234,13 +1269,13 @@ public static class GameDataValidator
         var points = data.Scene.PointNames.ToHashSet(StringComparer.Ordinal);
         foreach (var place in data.Needs.SleepPlaces.Where(place => !points.Contains(place.Point)))
         {
-            problems.Add($"{NeedsData.RelativePath}: the sleep place '{place.Id}' stands at '{place.Point}', which is not a point of game/scene.json.");
+            problems.Add($"{GameFiles.Needs}: the sleep place '{place.Id}' stands at '{place.Point}', which is not a point of game/scene.json.");
         }
     }
 
     // W05 (design 10.7, 10.16): the procedures, their stations and their actions. Each problem names the file and the field at fault.
-    private const string StationsFile = "game/stations.json";
-    private const string ActionsFile = "game/actions.json";
+    private const string StationsFile = GameFiles.Stations;
+    private const string ActionsFile = GameFiles.Actions;
 
     /// <summary>The problems of the procedures, stations and actions alone (W05; the validator's tests build a procedure and read only its problems).</summary>
     /// <param name="data">The content.</param>

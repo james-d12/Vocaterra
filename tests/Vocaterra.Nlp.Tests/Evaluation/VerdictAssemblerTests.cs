@@ -539,7 +539,7 @@ public class VerdictAssemblerTests
     public void WithoutANearMissAnUnderstoodLineHasNoDerivedTagWhateverTheDistance(int distance)
     {
         // M75 replaces M67's rule (the distance to the nearest answer within the fuzzy budget for the line's own length) with the near miss: quiero hacer un hacha
-        // at smith-open (an added word) and rápido por favor at lesson-coins (content words far apart) were within that budget and lost 0.6 as correct Spanish.
+        // at smith.open (an added word) and rápido por favor at numeros-y-pan.coins (content words far apart) were within that budget and lost 0.6 as correct Spanish.
         var inputs = NearMissInputs() with
         {
             Intent = Fixtures.Intent("ask_what", IntentRung.Rules),
@@ -594,7 +594,7 @@ public class VerdictAssemblerTests
     [InlineData(true)]
     public void ALineThatResolvedNoIntentFarFromEveryOneOfSeveralAnswersGetsNoDerivedTag(bool answersKnown)
     {
-        // M72 (D-game-22, 2026-11-02): la tienda está en el pueblo at farmer-open, whose 24 answers name no single word, resolved no intent the prompt takes and was
+        // M72 (D-game-22, 2026-11-02): la tienda está en el pueblo at farmer.open, whose 24 answers name no single word, resolved no intent the prompt takes and was
         // scored 0.4 with vocab.wrong and an empty expected word. A correct line that is simply not among the answers has no word to name and is no near miss.
         var inputs = VocabInputs([Fixtures.Token("perro", 0, "noun")]) with
         {
@@ -671,7 +671,7 @@ public class VerdictAssemblerTests
     [Fact]
     public void ALineThePromptDidNotTakeCarriesItsOffPromptIntentAndStaysNotCommunicated()
     {
-        // M72: me gusta el río at smith-open resolves no intent the prompt allows; the catalog's state_like rides along, the intent and the flag stay as they were.
+        // M72: me gusta el río at smith.open resolves no intent the prompt allows; the catalog's state_like rides along, the intent and the flag stay as they were.
         var inputs = VocabInputs([Fixtures.Token("gusta", 3, "verb")]) with
         {
             Intent = Fixtures.UnknownIntent() with { OffPromptIntent = new IntentId("state_like") },
@@ -806,7 +806,7 @@ public class VerdictAssemblerTests
         return VocabInputs(tokens) with { Prompt = Fixtures.Prompt(RecognitionMode.Constrained, answerSetId: "animals") with { AllowedIntentIds = [] } };
     }
 
-    // M75: cuál es esto at lesson-what, a near miss of the answer qué es esto (the finder's cuál for qué, two question words), understood by a keyword rule.
+    // M75: cuál es esto at first-class.what, a near miss of the answer qué es esto (the finder's cuál for qué, two question words), understood by a keyword rule.
     private static VerdictInputs NearMissInputs()
     {
         return VocabInputs([Fixtures.Token("cuál", 0, "pron"), Fixtures.Token("es", 5, "verb"), Fixtures.Token("esto", 8, "pron")]) with

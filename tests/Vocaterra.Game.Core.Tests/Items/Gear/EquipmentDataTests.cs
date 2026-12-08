@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Gear;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -89,7 +90,7 @@ public sealed class EquipmentDataTests
     {
         var error = Assert.Throws<InvalidDataException>(() => EquipmentData.Parse(json));
 
-        Assert.Contains("game/equipment.json", error.Message, StringComparison.Ordinal);
+        Assert.Contains(GameFiles.Equipment, error.Message, StringComparison.Ordinal);
     }
 
     [Fact]

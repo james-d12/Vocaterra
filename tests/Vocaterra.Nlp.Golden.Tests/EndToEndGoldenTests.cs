@@ -20,7 +20,7 @@ namespace Vocaterra.Nlp.Golden.Tests;
 /// <summary>
 /// Two turns of the game's bundle, end to end, each compared with a committed golden file. The first is the design document's worked example in the
 /// bundle's words: scripted ASR hears "yo quiere dos espada" (a wrong verb form and a noun left singular after a number), a fake phoneme recognizer hears
-/// it pronounced correctly, and the villager recasts it and answers. The second is a state transition: the shopkeeper, offering bread, hears "sí, por favor"
+/// it pronounced correctly, and the mayor recasts it and answers. The second is a state transition: the shopkeeper, offering bread, hears "sí, por favor"
 /// and finishes the trade with its host event. The pipeline runs on the repository's one bundle, <c>content/game-v1</c>, so a lesson that moves what the
 /// core says here fails this test, and the milestone that changed the lesson records the golden again. Set <c>VOCATERRA_RECORD_GOLDEN=1</c> (or the deprecated
 /// <c>SLG_RECORD_GOLDEN=1</c>) to (re)record the files after an intended change. The bundle hash, which moves with every edit of the game, is not in the golden
@@ -28,7 +28,7 @@ namespace Vocaterra.Nlp.Golden.Tests;
 /// </summary>
 public class EndToEndGoldenTests
 {
-    private const string GoldenName = "e2e-villager-request.golden.json";
+    private const string GoldenName = "e2e-mayor-request.golden.json";
     private const string ConfirmGoldenName = "e2e-shopkeeper-confirm.golden.json";
     private const string HashPlaceholder = "<bundle-hash>";
     private const string RecordVariable = "VOCATERRA_RECORD_GOLDEN";
@@ -54,8 +54,8 @@ public class EndToEndGoldenTests
     {
         return ConversationContext.Create(
             20_261_018UL,
-            "villager",
-            new AgentState("villager", "idle", 7),
+            "mayor",
+            new AgentState("mayor", "idle", 7),
             new StoredTimestamp(1_792_000_000),
             LearnerModel.New(),
             new Dictionary<string, int>());
@@ -68,7 +68,7 @@ public class EndToEndGoldenTests
         var phones = SpanishG2p.Phonemize(Transcript, DialectConfig.LatinAmericanNeutral).Phones;
         fake.Returns(fake.FromPhones(phones));
         var pipeline = new UtterancePipeline(new PipelineServices(new ScriptedWordRecognizer(asr), fake, null, null, Bundle));
-        return pipeline.Evaluate(Clip(), Bundle.Prompts["villager-open"], Context());
+        return pipeline.Evaluate(Clip(), Bundle.Prompts["mayor.open"], Context());
     }
 
     [Fact]
@@ -90,14 +90,14 @@ public class EndToEndGoldenTests
     }
 
     [Fact]
-    public void TheVillagerRecastsTheSentenceAndGivesWhatWasAskedFor()
+    public void TheMayorRecastsTheSentenceAndGivesWhatWasAskedFor()
     {
         var result = Run();
 
         var recast = Assert.Single(result.Response.Lines, static line => line.IsRecast);
         Assert.Contains("dos espadas", recast.Text, StringComparison.Ordinal);
         Assert.Equal("idle", result.Decision.Agent!.Next.StateId);
-        Assert.Contains(result.Decision.Agent.Actions, static action => action.HostEvent == "villager.give");
+        Assert.Contains(result.Decision.Agent.Actions, static action => action.HostEvent == "mayor.give");
     }
 
     [Fact]
@@ -118,7 +118,7 @@ public class EndToEndGoldenTests
             LearnerModel.New(),
             new Dictionary<string, int>());
         var pipeline = new UtterancePipeline(new PipelineServices(new ScriptedWordRecognizer(asr), null, null, null, Bundle));
-        return pipeline.Evaluate(Clip(), Bundle.Prompts["stall-offer"], context);
+        return pipeline.Evaluate(Clip(), Bundle.Prompts["shopkeeper.offer"], context);
     }
 
     [Fact]

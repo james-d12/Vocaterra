@@ -111,6 +111,63 @@ this file. What is still open is collected in [open-items](../open-items.md).
   without weakening an oracle: the O10 reference model followed the old rule, and the generator drew a [NAME] («désé») that folds to a form
   of `dar`. Known: the second branch (the first content word at a one-answer prompt) could tag an off-prompt line with a lexicon content
   word; none found at `lesson-*` prompts. Gated (merge `d65b396a`): 16,285 passed, 9 skipped; timing 24; no flaky.
+- **M120, the agent shorthand (2026-12-02; the game's CL02, D-game-41).** Core and tests only; the bundle, its hash (`b1cbcda4…`) and the
+  goldens unchanged. The loader reads transition modules from a new folder `behaviours/` (`{ "moduleId", "transitions" }`), a positional
+  `{ "include": "<id>", "with": { ... } }` in a state's or a module's transitions, with `{npc}` (default: the agent's id) and `{agent}`
+  (always the agent's id, not settable), `anyState` (`start`, `end`, `except`), an action written as a bare pool id, and `variantPools`
+  derived from the dialogue when left out. `AgentShorthand.Convert`, `Expand` and `CheckModules` are public (`docs/nlp/api.md`); CL07
+  calls `Convert`. Proof (`AgentShorthandProofTests`): for all 8 agents `Expand(Convert(agent, modules))` equals the loaded definition as
+  canonical JSON, with no modules and with `weather`, `thanks` and `not-understood` modules built from the baker's transitions (130 to 123
+  for the baker, 7 fewer for each agent, since only the weather run collapses). *Findings:* (1) the long form's `variantPools` order is
+  neither first use nor sorted; the derived list is ordinal and the proof compares the lists sorted; the machine looks pools up by id, so
+  the order reaches no behaviour. (2) The shopkeeper's pools are `shop_*` but its host events are `shopkeeper.*`, hence `{agent}`. (3) A
+  given `variantPools` count must now equal its dialogue pool's size; a smaller count used to pass (none in the bundle). (4) The 270
+  repeats within agents are left for CL07 (`anyState` and larger modules). The fuzz tolerance is one entry, `agents/` `variantPools`
+  optional; dropping a listed pool's `count` is still refused. Not done, by design: `AgentStateMachine.FromJson` reads the long form only;
+  `ContentBundle` does not expose the modules (CL05's `graph` may want them); unknown keys in an agent file are still ignored. 70 new
+  tests; gated with CL01 on `feature/content-layers` (merge `60aa1a10`): 15,385 passed.
+- **M121, the catalog defaults (2026-12-02; the game's CL03, D-game-41).** Core and tests only; the bundle, its hash and the goldens
+  unchanged. Dialogue: `poolId` defaults to its key and `lineId` to `<poolId>.<n>`; an object action without `variantPoolId` takes its
+  `dialogueIntent` when a dialogue pool of that id exists (`"variantPoolId": null` for none). Answer sets: `dialects` once per set, inherited;
+  `{ "include": "<listId>" }` of `answer-sets/shared/<listId>.json`. Prompts: `{ "defaults": {...}, "prompts": [...] }`, file-local, lists
+  added to (own entries first), `"defaults": false` to opt out. Every `*.json` under `intents/`, `prompts/` and `dialogue/` is read in ordinal
+  path order; a duplicate id across files is refused naming both files; the catalogs are keyed by id, so file order reaches only the order
+  of reported problems. Converters `DialogueShorthand`, `AnswerSetShorthand` and `PromptShorthand` (`docs/nlp/api.md`). Proof
+  (`CatalogProofTests`): canonical equality after `Convert` and expansion, with nothing shared and with a shared «ayuda»/«no sé» list and
+  prompt defaults: 497 `lineId`, 413 `poolId`, 64 includes (128 answers written once), 294 dialect lists, and 86 `difficulty`, 83 `mode`, 86
+  `slotGrammarIds` and 100 intent entries saved; a split copy (3 dialogue, 2 prompt, 3 intent files) loads to the same catalogs. *Findings:*
+  (1) only 50 of 86 prompts end their intent list with `ask_help, dont_know`; the rest hold them mid-list, so CL08 drops the pair from all
+  of them only by reordering, which canonical equality counts. (2) An absent `variantPoolId` used to mean no pool; it now means the
+  intent's pool when one exists. One `HostTurnTests` fixture and two shorthand tests relied on the old meaning (fixed with an explicit
+  `null`); game-v1 has no such action. Not done: prompt defaults are per file (a split repeats them); the validator's prompt problems still
+  name `prompts/prompts.json`; a shared list's answer cannot tell an absent `dialects` from `[]`. Fuzz tolerances: `poolId` and `lineId`
+  optional, nothing else. About 90 new tests; gated (merge `eb66df64`): 15,471 passed.
+- **M123, the bundle source and the layout (2026-12-02; the game's CL10, ADR 0013).** `IBundleSource` (virtual paths in ordinal order, bytes,
+  the manifest, the physical name of a file) with `DirectorySource` (today's behaviour exactly) and `LayoutSource` (`layout.json`: file,
+  folder and `{name}` pattern mappings, `optional` ones). `ContentLoader.Load`, `ContentManifest.Compute` and `SpanishContent.Load` take a
+  source, the string overloads meaning a directory; ContentBuilder's `validate`, `hash`, `pack`, `lint` and `cefr-check` take `--layout`.
+  A prompts file may be an overlay (`"overlay": true`), merged by `promptId` in the catalog reader; a member given twice is refused.
+  *Decisions (ADR 0013):* the layout sits at the content root outside the virtual tree and is not hashed (a move changes the layout, never
+  the hash; a wrong layout fails as a manifest or file-hash mismatch); the manifest keeps virtual paths; problems read `physical (as
+  virtual)`; a composed prompt is hashed as its parts, so a pure move changes no hash and a split (CL14) changes it once. Proof: identity
+  layouts (one mapping per file, and one per folder) over game-v1 give the same files, bytes, manifest, hash and catalogs; a layered copy
+  keeps the hash; a dialogue split by NPC keeps the catalogs; split prompts compose to identical prompts; `hash --layout` reproduces the
+  manifest byte for byte. *Fixed in the milestone:* `LeavesRoot` threw on a missing folder (an optional mapping); a link problem was also
+  reported as "matches no file". Not done: `grammar` and `lexicon-report` take no `--layout` (they write a cache beside the bundle); the
+  link check could misjudge a symlinked parent of the root; the loader still reads every file into memory. 96 new tests, plus the schema
+  fixtures. Also found by CL04: `AgentShorthand.cs`'s class summary names an `npc` key on an include, which the loader refuses (`npc` goes
+  in `with`); the comment is to be corrected with the next core change there. Gated (merge `028955aa`): 15,685 passed.
+- **M122, the optional effects file (2026-12-02; inside the game's CL06).** The loader reads `effects/effects.json` through the bundle source
+  when present and otherwise uses an empty effect table; a present file is validated as before. game-v1's empty file and its provenance
+  item are deleted; `docs/nlp/api.md` and `changing-the-core.md` say the table is optional. The fuzz schema test passed with no new
+  tolerance. A CL10 test that damaged the effects file failed on the merge and was pointed at `game/items.json`. Gated with CL06 (merge
+  `97b999ed`): 15,842 passed.
+- **M124, `grammar --layout` (2026-12-04; the game's CL21, D-game-41).** `grammar <dir> --layout <file>` opens a `LayoutSource` and
+  loads through it, as `validate` and `hash` do; without `--layout` the old path runs. The cache and waivers stay in `<parent of
+  dir>/grammar/`, so a layout over the same content finds the same files. Findings keep the virtual order and name a layered file as
+  `physical (as virtual)` (ADR 0013). On `content/game-v1` with and without a layout that maps it whole, the offline reports are byte
+  for byte the same. Three new `GrammarTests`. `AgentShorthand`'s class summary now says when a `with` may give `npc` (only for a module
+  that uses `{npc}` or nests includes) and that an unused `with` key is refused. Gated (merge `dcd371a0`): 16,833 passed; timing 24.
 - **M109, fuzz seed `61TTfeS9PpZ1` (CI on PR #90, 2026-12-04).** The postverbal ConjPerson mutation (estar or an experiencer verb after a
   dative pronoun) built «gustamos» from the preterite «gustó»; that form is also the present 1pl, so no single correction exists, and the
   analyzer rightly answers `gusta` without a time word and `gustó` after «ayer». Fix in the generator: its form guard rejects any form with
@@ -123,9 +180,57 @@ this file. What is still open is collected in [open-items](../open-items.md).
   iterations once hit an OutOfMemoryException in the loader's `File.ReadAllBytes`; the same mutation alone rejects correctly 20 of 20
   times and the repeated run passed, so it is the long four-thread run's memory (182 MB of speech bytes per verified load), not a loader
   defect. Gated (`5e7fdc2c`): 16,442 passed, no flaky.
+- **A greeting before a request drops the request (2026-12-07, found in CLm3's spot-check; the same on `main`).** At `villager-open`,
+  `hola, quiero pan por favor` resolves to `greet` (Rules, confidence 0.9) with no slots, and the reply is `¡Hola! ¿Qué buscas?`;
+  `quiero pan por favor` alone resolves to `request_item` with `item: pan`. A learner who greets first, as natural speech does, has to
+  repeat the request. The same for two social intents: `gracias, adiós` resolves to `unknown`, while `gracias` and `adiós` alone
+  resolve. Not planned; for the owner.
+- **M125, the core's tests reach agents through the long form (2026-12-07; the game's CL07).** `TempBundle.ExpandAgents` (`tests/Shared`)
+  loads the temporary copy and writes each agent's expanded definition back as long-form JSON, whichever form the file is in; the tests and
+  `PipelineHarness` call it before editing. The content fuzz catalog (`ContentMutationGen`) walks the long-form agents without the behaviour
+  modules (a mutation of a module no agent includes is accepted by design), so `Shared.BaseHash` is no longer the repository bundle's and
+  its assert was dropped. **Gap:** the content fuzz no longer mutates the agent files as shipped (the shorthand and `behaviours/`); the
+  shorthand's parsing keeps its own tests (M120). Also fixed CL08's 3 `ContentSchemaFuzzTests` failures (game findings). The OOM flake
+  of M110 hit `ContentSchemaFuzzTests` in 3 of about 8 runs while M125 was in progress, then 0 of 4 after (peak 1.8 GB against the 1.5 GB
+  managed heap limit); still intermittent. No oracle weakened, no loader defect. Gated with CL07 (merge `f525ce88`).
+
 
 - **M111 (2026-12-07): O12's `plural-if` coverage depended on the seed; not a bug.** CI on PR #96 (run 47829180675) failed the final coverage assertion of `TemplateFuzzTests.EveryTemplate_RendersCleanText_ForSlotMapsThatHoldItsPlaceholders` (`plural-if:plural = 24`, singular 0). The engine's `IsPluralQuantity` and the test's `IsOne` agree on what is one, and no agreement was wrong: the random pass draws a quantity of one about one time in five, and an unlucky seed drew none in 24 renders (Z12's nine templates thinned the share). A deterministic pass now renders every `plural-if` template with `1`, `01`, `uno`, `2`, `0` and `dos` through the same checks, and a new fact asserts the bundle still has such templates; the random pass and the assertion are unchanged. Also found: `scripts/test.sh project <dir> --filter ...` excludes the Fuzz category unless the filter names `Category=Fuzz`.
+- **M126, `Convert()` and `anyState` out of the core (2026-12-07, the game's CL23, D-game-41).** `AgentShorthand.Convert.cs` and the
+  `Convert` methods of the dialogue, answer-set and prompt shorthands removed with their tests (1,404 lines out); `anyState` (never used
+  by content) removed, and an agent file holding it is now refused ("unknown key 'anyState' (anyState is not part of the agent
+  shorthand: write the transitions in each state)"); the schema marks it `"not": {}`. The proof tests keep the half that needs no
+  converter: every committed agent, dialogue, answer set and prompt file expands to the loaded definition. Gated `--pr` (merge
+  `ddefed4f`): 17,198 passed, 9 skipped; fuzz 150/150; hash unchanged. The gate's timing step failed 2 world-streaming budgets under
+  load (about 11, other sessions building; 1.0 ms against 0.8, then 3.46 ms against 2.6, different measurements each run) and flagged
+  `ChunkIndexTests` FLAKY again; M126 touches no world code, and a re-run of the timing tests alone passed 24/24.
 - **M112 (2026-12-07): the content schema fuzz (O15) ran out of heap as the bundle grew; the loader held every speech clip.** Z13's gate failed O15 with `OutOfMemoryException` under the fuzz project's 1.5 GiB heap limit once `content/game-v1` reached 193 MB (187 MB speech). Measured: one verified load allocated 216 MB and the bundle held 186 MB (every host file's bytes); each of the two `ContentMutationGen` catalogs held another 187 MB, and four mutations loaded at once. Fix: a binary host file is hashed as a stream and not held (one load now 34 MB allocated, 4 MB held; the game's own load benefits the same); `TryReadHostFile` re-reads such a file and checks it against the load's digest; the generator keeps only clip lengths. Oracle, mutation catalogue, iterations, threads and `HeapHardLimit` unchanged; the fuzz process peaks at 0.5 to 0.9 GB RSS. `docs/nlp/api.md` updated. Merge `6c020661`.
+- **M112 merged with the bundle source (2026-12-07, the game's CLm5).** Main's streamed hashing of binary host files runs through
+  `IBundleSource`: a folder source streams; a layout source reads each clip once while hashing and frees it, because `IBundleSource` has no
+  `OpenRead` (adding one is an ADR 0013 change, not made; the layout seam is frozen, D-game-41). `StreamedHostFile` holds the source and
+  virtual path and re-checks length and SHA-256 when read. M112's 6 `StreamedHostFileTests` pass.
+- **M127, the content loader after M126 (2026-12-08, PR #91's second review).** `PromptShorthand.ListNode` and `SharedAnswerList` had no
+  caller and are gone. A second shared answer list, answer set, behaviour module or agent with the same id in a nested folder was silently
+  overwritten (shared lists) or threw `ArgumentException` (the others); each is now a content problem naming both files (three tests in
+  `CatalogLoaderTests`). Merge `90faa081`.
+- **M128, the content fuzz's tolerance gaps closed (2026-12-08, the game's D-game-41).** CI on PR #91 failed at random (run 47942413302,
+  seed `cLhDCMR4PtW6`): the content fuzz draws 500 new mutations per run, and the series' shorter content let it reach fields it rarely hit,
+  one gap per run (CLm5 had added the prompt rows after seed `fce9K_0fXa58`). A deterministic sweep test, `ContentSweepTests`, now removes
+  one representative of every property pattern of the bundle (1,474 patterns plus 8 in the effects fixture; about 50 s; `RemoveProperty`
+  only, `ChangeKind` would be about six times the loads) and fails on any accepted removal `KnownTolerances` does not list. It found 5 gaps,
+  all optional by design (`agents/ states/*/fallback/to`; the prompt file's `defaults/mode`, `defaults/difficulty`, `defaults/allowedIntentIds`;
+  the manifest's `supportLanguage`); no loader finding. A 20,000-iteration content fuzz run was clean (35 min). The first gate failed only
+  on `WallClockRulesTests` (the sweep printed its time with a `Stopwatch`); fixed. Gated `--pr` (merge `2c8ff3e9`): 17,364 passed, 9
+  skipped; timing 24; fuzz 151.
+- **M129, the shorthand's variant default kept out of the long form (2026-12-08, PR #91's third review, the game's D-game-41).** An outside
+  review found that `AgentShorthand.NormalizeActions` filled in `variantPoolId = dialogueIntent` for any object action that left it out,
+  even in an agent listing its own `variantPools`: a long-form file could then be refused (pool not in the list) or draw a variant it never
+  drew (pool in the list), shifting every later seeded draw. No committed agent had the pattern, so no test caught it; lesson content
+  written on `main` would have. The default now applies only when the agent leaves `variantPools` out (missing or null); included modules
+  follow the agent's case. `CatalogLoaderTests.AnAgentWhoseActionsLeaveOutVariantPoolIdLoadsToTheSameAgentWhenThePoolsExist` had pinned the
+  old behaviour (it stripped `variantPoolId` under an explicit list) and now strips `variantPools` too. Five new tests. Gated `--pr` with the
+  game's CL25 (merges `362e4fee`, `efd9b031`): 17,372 passed, 9 skipped; fuzz 151; one timing test
+  (`StreamedWorldTimeTests`, CPU per chunk) failed under other sessions' load (suite time +35 %) and passed in a re-run alone, 24/24.
 - **M114 (2026-12-07): the identity corpus lost 1,115 inputs when a lesson's prompts were deleted.** Z14 part A deleted 1,115 of the 6,349 lines of `corpus.jsonl` (639 fuzz-correct, 416 fuzz-mutation, 59 intent examples, 1 CLI example) with `ayer-y-manana`'s six prompts; the draw is one-off, so only git held them (found by the review of PR #100). Restored from `a39e2c94^` with ids, texts and sources unchanged, each moved to a live prompt (future lines to `lesson-will-buy`, past lines to `lesson-ayer-went`/`-ate`/`-bought`/`-day`, the rest, mostly tenseless fuzz, to `villager-open`); 66 hand-written inputs (source `hand-m114`) for `lesson-ayer-more`, `lesson-loaves`, `lesson-dear`, `lesson-wood-plan`; baseline +1,181, 0 moved. Guard: `SpanishIdentityTests.NoInputIsDeletedAndEveryInputNamesALivePrompt` fails below 6,415 lines or on an input whose prompt is gone: move inputs, never delete them (`tests/golden/README.md`). Merge `d1943d86`.
 - **M113, the readings lessons 11 to 13 met (2026-12-07).** `GrammarDefaults.LeadingGreetings` / `SubjectConjunctions` (Spanish pack): every grammar takes an implicit leading greeting and, after it, a vocative name with a noun reading (`VocativeNode`: one explicit element naming its word, so a literal subject name does not beat the clause), and an implicit compound subject («Luz y Mar», «Mar y yo»; pronoun or name each side). So «Hola, quiero pan», «Buenos días, Luz, quiero pan» read as the request, «Luz y Mar comieron pan» has item `pan`. The verdict holds one intent: the greeting is not kept as a second act. greet takes a vocative after `hola`, `buenos días`, `buenas tardes/noches`, `buen día`; bare `buenas` stays bare (the fuzz suite drew «buenas saeta»). `state_action` and `describe` grammars take `(no)?` before the verb: «No haré pan», «No es caro» read with `Negated`. «Me llamo X» at open prompts stays `ask_name`, the name exchange; every NPC answers with its own name. Limits: a name the lexicon lacks stays an unknown word (not a vocative; the host removes names); NPCs treat a negated describe as plain (game follow-up: `negated: true` transitions); the identity baseline moved on the grammar ids (143 inputs). Merge `f889310e` (gated: 16,750 passed, timing 24, no flaky).
 - **M115 (2026-12-08): the leading greeting is longest-match.** Z16's `--pr` gate drew `IntentResolverFuzzTests` O7 seed `9b58SDMSLkA1`: with M113's leading greeting, «buenas» alone also opened «buenas tardes amor por favor», so «tardes» could be the vocative and request_item matched in the analyzer while the resolver read greet. Only the longest greeting phrase at the line start now opens it (`SlotGrammarMatcher`), so both read greet; one identity entry moved («¡Buenas Noches Por Favor!»). The gate labelled it FLAKY because the re-run drew other cases; a seeded fuzz failure is real until its seed passes. Merge `fb121e59`.

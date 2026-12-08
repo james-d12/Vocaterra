@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -23,18 +24,7 @@ internal static class VoxelTestSupport
     public static Scene BuildRoute(ulong seed) => RouteScene.Build(seed);
 
     /// <summary>The path of the draft route, found by walking up from the test output to the game's folder (the one that holds <c>content/game-v1</c>).</summary>
-    public static string RouteDraftPath()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "content", "game-v1", "manifest.json")))
-            {
-                return Path.Combine(directory.FullName, "content", "game-v1", "game", "scene.json");
-            }
-        }
-
-        throw new InvalidOperationException("content/game-v1 was not found above the test assembly.");
-    }
+    public static string RouteDraftPath() => Repo.Bundle(GameFiles.Scene);
 
     /// <summary>
     /// A flat scene of 64 x 32 x 64 blocks: stone from y 0 to <see cref="GroundTop"/>, air above; the spawn is at (32, 10, 32) facing north.

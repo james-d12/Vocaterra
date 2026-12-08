@@ -5,7 +5,7 @@ namespace Vocaterra.Game.Core.World.Pass;
 /// <summary>The checks of the <c>pass</c> section of <c>game/world.json</c> that need the other files (B08b): every required lesson exists, the rockfall is a named prop of the scene and the edge a site of it.</summary>
 internal static class PassValidator
 {
-    private const string File = WorldGenData.RelativePath;
+    private const string File = GameFiles.World;
 
     /// <summary>Every problem of the pass's data, in a fixed order; empty when it holds together.</summary>
     /// <param name="data">The game's content.</param>

@@ -184,7 +184,7 @@ public sealed class ReportTests
             Speech: "models found, speech ready",
             Microphone: "found"),
         [
-            new InputEntry(2, 2, 0, InputSource.Typed, "agua", "guide", "guide-open", InputPlace.Dialogue, null, "ask_water", true, false, [], []),
+            new InputEntry(2, 2, 0, InputSource.Typed, "agua", "guide", "guide.open", InputPlace.Dialogue, null, "ask_water", true, false, [], []),
             new InputEntry(
                 1,
                 2,
@@ -203,5 +203,5 @@ public sealed class ReportTests
         ],
         ["{\"type\":\"session_start\"}", "{\"type\":\"turn\"}"]);
 
-    private static InputEntry Turn(int id) => new(id, 1, 0, InputSource.Typed, $"line {id}", "guide", "guide-open", InputPlace.Dialogue, null, "other", true, false, [], []);
+    private static InputEntry Turn(int id) => new(id, 1, 0, InputSource.Typed, $"line {id}", "guide", "guide.open", InputPlace.Dialogue, null, "other", true, false, [], []);
 }

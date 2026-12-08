@@ -11,7 +11,7 @@ public enum PhraseUseKind
     /// <summary>The player answered the NPC's own question with the NPC's prompt and the help in view (the stall's "¿Qué necesitas?").</summary>
     Supported,
 
-    /// <summary>The player said it on their own, with no question from the NPC to answer (asking the villager where the river is).</summary>
+    /// <summary>The player said it on their own, with no question from the NPC to answer (asking the mayor where the river is).</summary>
     Unaided,
 
     /// <summary>The player answered after the NPC offered choices (the repair ladder's third step): a recognition signal, not production.</summary>
@@ -20,7 +20,7 @@ public enum PhraseUseKind
     /// <summary>The player said "no sé" or asked for help: the NPC gave the model answer. Never a failure.</summary>
     DontKnow,
 
-    /// <summary>The phrase was used with an NPC or in a situation other than the one it was taught in (the guide's "¿Quieres agua?", a request for bread at the villager).</summary>
+    /// <summary>The phrase was used with an NPC or in a situation other than the one it was taught in (the guide's "¿Quieres agua?", a request for bread at the mayor).</summary>
     Transfer,
 
     /// <summary>The exchange ended without the phrase and the game carried on anyway: the player got what they needed without producing it. Supported, not a success.</summary>
@@ -52,7 +52,7 @@ public static class PhraseUseKindNames
 /// <param name="PhraseId">The id of the sheet row (<c>pedir-agua</c>).</param>
 /// <param name="Kind">How it was used.</param>
 /// <param name="Npc">The NPC it was said to (<c>shopkeeper</c>).</param>
-/// <param name="Prompt">The prompt the turn answered (<c>stall-need</c>); empty for a fail-forward with no turn.</param>
+/// <param name="Prompt">The prompt the turn answered (<c>shopkeeper.need</c>); empty for a fail-forward with no turn.</param>
 /// <param name="Line">What the player said, as sent or heard; empty for a fail-forward with no line.</param>
 /// <param name="Detail">The slot that matters (the item asked for, the place), or <see langword="null"/>.</param>
 /// <param name="Input">How the line arrived (typed, spoken or a button); the phrase progress applies the credit of this kind (<see cref="CreditRules"/>, S8).</param>

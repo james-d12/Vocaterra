@@ -98,8 +98,8 @@ public sealed class OpeningAndEndingTests
         Stage.CountBookBefore(session, "personas"); // Luna's classes have no do step since Z04: the walk to the stall of «Personas» is the one (the chain before it counted done, Z07)
         session.Day = 6;
         session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         while (session.Lessons.Current is { Id: not "p3-walk" })
         {
             _ = LessonDriver.DoStep(session);
@@ -199,7 +199,7 @@ public sealed class OpeningAndEndingTests
         var session = TestGame.NewSession();
         var line = TestGame.Speech.Single(l => l.LineId == session.ClosingLineId);
 
-        Assert.Equal(("innkeeper_night.1", "innkeeper", "Buenas noches. Tu cama está allí."), (line.LineId, line.Speaker, line.Text));
+        Assert.Equal(("innkeeper.night.1", "innkeeper", "Buenas noches. Tu cama está allí."), (line.LineId, line.Speaker, line.Text));
         Assert.Equal(line.Text, session.ClosingLine);
         Assert.Equal("innkeeper", session.ClosingSpeaker);
     }

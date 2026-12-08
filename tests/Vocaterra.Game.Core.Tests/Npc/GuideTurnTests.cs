@@ -62,7 +62,7 @@ public sealed class GuideTurnTests(ITestOutputHelper output)
         // PR #48 follow-up of #43: tienda is also the noun of every roof block (the stall's awning), so the noun's nearest block was a house's roof. The guide finds the
         // place as the other NPCs' directions and a lesson's point do (ScenePlaces.Resolve): the label of the scene first, the stall.
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager"); // in the village, where a house's roof is nearer than the stall
+        Stage.TeleportToNpc(session, "mayor"); // in the village, where a house's roof is nearer than the stall
         var stall = session.Scene.Point("stall");
         var nearestOfNoun = TestGame.NearestOf(session, "tienda");
         Assert.Equal(BlockId.Roof, session.Scene.Grid.GetBlock(nearestOfNoun.X, nearestOfNoun.Y, nearestOfNoun.Z)); // what the guide pointed at before

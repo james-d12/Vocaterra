@@ -50,7 +50,7 @@ public sealed class ConversationSurfaceTests : IDisposable
         Input: spoken ? InputKind.Spoken : InputKind.Typed,
         Confidence: spoken ? 0.9 : null,
         Npc: "shopkeeper",
-        Prompt: "stall-need",
+        Prompt: "shopkeeper.need",
         Uncertain: uncertain)
     {
         OffPromptIntent = offPrompt,
@@ -67,7 +67,7 @@ public sealed class ConversationSurfaceTests : IDisposable
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns);
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
-        dialogue.Open(new NpcOpening("shopkeeper", "stall-need", ["¿Qué necesitas?"], true, [], false), "Tendero");
+        dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         return (dialogue, session);
     }
 
@@ -258,7 +258,7 @@ public sealed class ConversationSurfaceTests : IDisposable
         Say(dialogue, Turn("quiero agua", spoken: true));
         dialogue.ToggleExpanded();
         dialogue.Close();
-        dialogue.Open(new NpcOpening("shopkeeper", "stall-need", ["¿Qué necesitas?"], true, [], false), "Tendero");
+        dialogue.Open(new NpcOpening("shopkeeper", "shopkeeper.need", ["¿Qué necesitas?"], true, [], false), "Tendero");
         Assert.False(dialogue.Expanded);
     }
 

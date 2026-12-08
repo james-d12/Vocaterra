@@ -15,8 +15,8 @@ public sealed class NamePlatesTests
 {
     private static readonly NpcFigure Guide = new("guide", "Luna", new BlockPos(179, 42, 187), 0);
     private static readonly NpcFigure Baker = new("baker", "Panadera", new BlockPos(281, 38, 208), 0);
-    private static readonly NpcFigure Villager = new("villager", "Aldeano", new BlockPos(293, 37, 221), 0);
-    private static readonly IReadOnlyList<NpcFigure> All = [Guide, Baker, Villager];
+    private static readonly NpcFigure Mayor = new("mayor", "Aldeano", new BlockPos(293, 37, 221), 0);
+    private static readonly IReadOnlyList<NpcFigure> All = [Guide, Baker, Mayor];
 
     [Fact]
     public void NothingFacedAndNoBeaconShowsNoPlate() => Assert.Empty(NamePlates.Select(All, null, null, null));
@@ -28,19 +28,19 @@ public sealed class NamePlatesTests
     public void TheFacedNpcShowsOnePlate() => Assert.Equal([Baker], NamePlates.Select(All, Baker, null, null));
 
     [Fact]
-    public void TheBeaconsNpcShowsItsPlateFromFarAway() => Assert.Equal([Villager], NamePlates.Select(All, null, Villager.Feet, null));
+    public void TheBeaconsNpcShowsItsPlateFromFarAway() => Assert.Equal([Mayor], NamePlates.Select(All, null, Mayor.Feet, null));
 
     [Fact]
     public void TheFacedNpcThatIsTheBeaconsShowsOnePlate() => Assert.Equal([Baker], NamePlates.Select(All, Baker, Baker.Feet, null));
 
     [Fact]
-    public void AFacedNpcAndAnotherBeaconNpcShowTwoPlatesFacedFirst() => Assert.Equal([Baker, Villager], NamePlates.Select(All, Baker, Villager.Feet, null));
+    public void AFacedNpcAndAnotherBeaconNpcShowTwoPlatesFacedFirst() => Assert.Equal([Baker, Mayor], NamePlates.Select(All, Baker, Mayor.Feet, null));
 
     [Fact]
     public void ABeaconOnNoNpcShowsNoPlate() => Assert.Empty(NamePlates.Select(All, null, new BlockPos(176, 42, 186), null));
 
     [Fact]
-    public void TheSpeakerHasNoPlateBecauseTheBubbleHasHisName() => Assert.Equal([Villager], NamePlates.Select(All, Baker, Villager.Feet, "baker"));
+    public void TheSpeakerHasNoPlateBecauseTheBubbleHasHisName() => Assert.Equal([Mayor], NamePlates.Select(All, Baker, Mayor.Feet, "baker"));
 
     // V22's depth test is the graphics card's (the plate reads the depth buffer), so the proof is a picture: the baker's plate drawn from the square, and left out from the
     // north of the bakery, where the bakery is between the camera and her (the beacon is on her in both, the toast of the request gone after five seconds: the Lessons page's "Ask for a class" for El mercado sends it to her, so Select picks her in both). The test runs the game window, so it needs a

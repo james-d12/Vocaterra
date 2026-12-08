@@ -21,61 +21,61 @@ public class LessonReadingsTests
     public static TheoryData<string, string, string> Rows => new()
     {
         // The negated future and description (item 4), and their plain forms as before.
-        { "baker-open", "no haré pan", "state_action item=pan neg comm []" },
-        { "baker-open", "haré pan", "state_action item=pan - comm []" },
-        { "baker-open", "mañana no haré pan", "state_action item=pan neg comm []" },
-        { "lesson-will-bake", "no haré pan", "state_action item=pan neg comm []" },
-        { "farmer-open", "no es caro", "describe  neg comm []" },
-        { "farmer-open", "es caro", "describe  - comm []" },
-        { "farmer-open", "el pan no es caro", "describe object=pan neg comm []" },
-        { "lesson-dear", "no es caro", "describe  neg comm []" },
-        { "lesson-dear", "es caro", "describe  - comm []" },
-        { "baker-open", "no quiero pan", "request_item item=pan neg comm []" },
-        { "baker-open", "no tengo pan", "state_have item=pan neg comm []" },
+        { "baker.open", "no haré pan", "state_action item=pan neg comm []" },
+        { "baker.open", "haré pan", "state_action item=pan - comm []" },
+        { "baker.open", "mañana no haré pan", "state_action item=pan neg comm []" },
+        { "manana-en-el-pueblo.will_bake", "no haré pan", "state_action item=pan neg comm []" },
+        { "farmer.open", "no es caro", "describe  neg comm []" },
+        { "farmer.open", "es caro", "describe  - comm []" },
+        { "farmer.open", "el pan no es caro", "describe object=pan neg comm []" },
+        { "el-mercado.dear", "no es caro", "describe  neg comm []" },
+        { "el-mercado.dear", "es caro", "describe  - comm []" },
+        { "baker.open", "no quiero pan", "request_item item=pan neg comm []" },
+        { "baker.open", "no tengo pan", "state_have item=pan neg comm []" },
 
         // A compound subject (item 5): the names are the subject, the item is the noun after the verb.
-        { "lesson-they-ate", "luz y mar comieron pan", "state_action item=pan - comm []" },
-        { "lesson-they-ate", "mateo y luz comieron pan", "state_action item=pan - comm []" },
-        { "lesson-they-ate", "ellos comieron pan", "state_action item=pan - comm []" },
-        { "lesson-they-ate", "luz y mar comió pan", "state_action item=pan - comm [conj.person=comieron]" },
-        { "baker-open", "tú y yo comemos pan", "state_action item=pan - comm []" },
-        { "baker-open", "hola, mateo y luz comieron pan", "state_action item=pan - comm []" },
-        { "villager-open", "mar y yo fuimos a la panadería", "state_action place=panadería - comm []" },
+        { "ayer-en-el-pueblo.they_ate", "luz y mar comieron pan", "state_action item=pan - comm []" },
+        { "ayer-en-el-pueblo.they_ate", "mateo y luz comieron pan", "state_action item=pan - comm []" },
+        { "ayer-en-el-pueblo.they_ate", "ellos comieron pan", "state_action item=pan - comm []" },
+        { "ayer-en-el-pueblo.they_ate", "luz y mar comió pan", "state_action item=pan - comm [conj.person=comieron]" },
+        { "baker.open", "tú y yo comemos pan", "state_action item=pan - comm []" },
+        { "baker.open", "hola, mateo y luz comieron pan", "state_action item=pan - comm []" },
+        { "mayor.open", "mar y yo fuimos a la panadería", "state_action place=panadería - comm []" },
 
         // Not a compound subject: two items stay two items, and a line with no subject is read as before.
-        { "baker-open", "tengo pan y agua", "state_have item=pan - comm []" },
-        { "baker-open", "luz quiero pan", "unknown  - NOTcomm []" },
+        { "baker.open", "tengo pan y agua", "state_have item=pan - comm []" },
+        { "baker.open", "luz quiero pan", "unknown  - NOTcomm []" },
 
         // «Me llamo X» at an open prompt (item 3) is the name exchange.
-        { "baker-open", "me llamo mateo", "ask_name name=mateo - comm []" },
-        { "farmer-open", "me llamo mateo", "ask_name name=mateo - comm []" },
-        { "villager-open", "me llamo mateo", "ask_name name=mateo - comm []" },
+        { "baker.open", "me llamo mateo", "ask_name name=mateo - comm []" },
+        { "farmer.open", "me llamo mateo", "ask_name name=mateo - comm []" },
+        { "mayor.open", "me llamo mateo", "ask_name name=mateo - comm []" },
 
         // M115: «buenas tardes» opens the line as one greeting, so a name and «por favor» after it do not make the line a request for «tardes» (O7, seed 9b58SDMSLkA1).
-        { "smith-receive", "buenas tardes amor por favor", "greet  - comm []" },
+        { "smith.receive", "buenas tardes amor por favor", "greet  - comm []" },
 
         // M116: a greeting followed by words another intent reads is read as that intent (the greeting taken as the leading greeting); greet keeps the line only when
         // a name or a form of address is all that follows it.
-        { "villager-open", "buenos días, gracias", "thank  - comm []" },
-        { "villager-open", "buenas tardes, gracias", "thank  - comm []" },
-        { "villager-open", "buen día, gracias", "thank  - comm []" },
-        { "villager-open", "hola, gracias", "thank  - comm []" },
-        { "stall-need", "buenos días, pan por favor", "request_item item=pan - comm []" },
-        { "villager-open", "buenas tardes, agua por favor", "request_item item=agua - comm []" },
-        { "stall-need", "hola, agua por favor", "request_item item=agua - comm []" },
-        { "baker-open", "buenas tardes, dos panes por favor", "request_item item=pan,qty=2 - comm []" },
-        { "baker-open", "buenas tardes, Luz", "greet  - comm []" },
-        { "farmer-open", "buenos días, León", "greet  - comm []" },
-        { "villager-open", "hola, Luna", "greet  - comm []" },
-        { "villager-open", "hola amigo", "greet  - comm []" },
-        { "villager-open", "buenas tardes, señor", "greet  - comm []" },
-        { "villager-open", "buenos días", "greet  - comm []" },
-        { "villager-open", "buenas", "greet  - comm []" },
-        { "villager-open", "buen día", "greet  - comm []" },
-        { "villager-open", "buenos día", "greet  - comm [noun.number=días]" },
-        { "stall-need", "hola, pan", "greet  - comm []" },
-        { "stall-need", "hola, señor", "greet  - comm []" },
-        { "lesson-sell", "Hola, quiero vender madera", "offer_item item=madera - comm []" },
+        { "mayor.open", "buenos días, gracias", "thank  - comm []" },
+        { "mayor.open", "buenas tardes, gracias", "thank  - comm []" },
+        { "mayor.open", "buen día, gracias", "thank  - comm []" },
+        { "mayor.open", "hola, gracias", "thank  - comm []" },
+        { "shopkeeper.need", "buenos días, pan por favor", "request_item item=pan - comm []" },
+        { "mayor.open", "buenas tardes, agua por favor", "request_item item=agua - comm []" },
+        { "shopkeeper.need", "hola, agua por favor", "request_item item=agua - comm []" },
+        { "baker.open", "buenas tardes, dos panes por favor", "request_item item=pan,qty=2 - comm []" },
+        { "baker.open", "buenas tardes, Luz", "greet  - comm []" },
+        { "farmer.open", "buenos días, León", "greet  - comm []" },
+        { "mayor.open", "hola, Luna", "greet  - comm []" },
+        { "mayor.open", "hola amigo", "greet  - comm []" },
+        { "mayor.open", "buenas tardes, señor", "greet  - comm []" },
+        { "mayor.open", "buenos días", "greet  - comm []" },
+        { "mayor.open", "buenas", "greet  - comm []" },
+        { "mayor.open", "buen día", "greet  - comm []" },
+        { "mayor.open", "buenos día", "greet  - comm [noun.number=días]" },
+        { "shopkeeper.need", "hola, pan", "greet  - comm []" },
+        { "shopkeeper.need", "hola, señor", "greet  - comm []" },
+        { "el-mercado.sell", "Hola, quiero vender madera", "offer_item item=madera - comm []" },
     };
 
     [Theory]
@@ -88,7 +88,7 @@ public class LessonReadingsTests
     {
         // M115 (the O7 seed 9b58SDMSLkA1): «buenas» alone, with «tardes» as the name after it and «amor» as an adjective, read the request grammar's
         // [NOUN:item] [ADJ]? por favor in the analyzer while the resolver read the greeting. One grammar wins whichever order the grammars come in. M116: with the two grammars alone it is the request, whose clause «amor por favor» the greeting grammar's name
-        // does not count (at a prompt that allows no request, «smith-receive» above, the line is still the greeting).
+        // does not count (at a prompt that allows no request, «smith.receive» above, the line is still the greeting).
         const string Greet = "(buenos|buenas) (día|días|tardes|noches) [NOUN]?";
         const string Request = "[ART]? [NUM:qty]? [NOUN:item] [ADJ]? por favor";
         var bundle = TestSupport.Bundle;

@@ -1,0 +1,47 @@
+{
+  "listId": "again-slower-where-bakery-where-smithy-where-well-where-shop-where-river",
+  "answers": [
+    {
+      "answerId": "again",
+      "canonical": "otra vez por favor",
+      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "slower",
+      "canonical": "más despacio por favor",
+      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "where-bakery",
+      "canonical": "dónde está la panadería",
+      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "where-smithy",
+      "canonical": "dónde está la herrería",
+      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "where-well",
+      "canonical": "dónde está el pozo",
+      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "where-shop",
+      "canonical": "dónde está la tienda",
+      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "where-river",
+      "canonical": "dónde está el río",
+      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    }
+  ]
+}

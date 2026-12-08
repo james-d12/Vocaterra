@@ -6,18 +6,18 @@
   "name": "Domingo",
   "figure": "smith",
   "focus": {
-    "smith-open": [
+    "smith.open": [
       "como-te-llamas",
       "que-haces"
     ],
-    "smith-receive": [
+    "smith.receive": [
       "aqui-tienes-la-madera-y-las-monedas"
     ]
   },
   "prompts": {
-    "idle": "smith-open",
-    "offering_order": "smith-order-offer",
-    "receiving": "smith-receive"
+    "idle": "smith.open",
+    "offering_order": "smith.order_offer",
+    "receiving": "smith.receive"
   },
   "opening": {
     "event": "smith.greet",
@@ -25,7 +25,7 @@
   },
   "acknowledgementPools": [
     "answer_accepted",
-    "smith_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

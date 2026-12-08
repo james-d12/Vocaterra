@@ -1,0 +1,17 @@
+{
+  "listId": "name-job",
+  "answers": [
+    {
+      "answerId": "name",
+      "canonical": "cómo te llamas",
+      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    },
+    {
+      "answerId": "job",
+      "canonical": "qué haces",
+      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
+      "dialects": ["es-MX", "es-CO", "es-AR"]
+    }
+  ]
+}

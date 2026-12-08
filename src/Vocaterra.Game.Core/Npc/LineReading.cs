@@ -19,7 +19,7 @@ public static class LineReading
     /// <typeparam name="T">What one reading gives: the analysis of phase 1 (the game) or the core's whole result (the host).</typeparam>
     /// <param name="words">The game's words (the vocative's binders, the greetings).</param>
     /// <param name="line">What the learner typed.</param>
-    /// <param name="listener">The listener's name, or <see langword="null"/> for an NPC that has none (the villager, the shopkeeper).</param>
+    /// <param name="listener">The listener's name, or <see langword="null"/> for an NPC that has none (the mayor, the shopkeeper).</param>
     /// <param name="prompt">The prompt the line is said at.</param>
     /// <param name="read">Reads one line at the prompt.</param>
     /// <param name="verdictOf">The verdict of a reading.</param>

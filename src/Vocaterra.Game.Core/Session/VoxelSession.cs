@@ -21,10 +21,10 @@ namespace Vocaterra.Game.Core.Session;
 
 /// <summary>
 /// One running game of the 3D scene (the prototype's only world since S4): the voxel simulation over the bundle's scene, and the NPCs (the guide,
-/// the shopkeeper and the villager), the word counts, the arrow, the camp objective, the word cards and the turn worker around it (the shared part
+/// the shopkeeper and the mayor), the word counts, the arrow, the camp objective, the word cards and the turn worker around it (the shared part
 /// is <see cref="GuideSession"/>). The guide's facts are the blocks of the scene: the nearest block of a noun and its direction from where the
 /// player faces (<see cref="WorldFacts"/>). Since S6 the NPCs' host events act on this world (<see cref="NpcHostEvents"/>): the shopkeeper hands
-/// over the bottle, which the player fills at the river (the objective's water step), the villager points the beacon at the place the learner asked
+/// over the bottle, which the player fills at the river (the objective's water step), the mayor points the beacon at the place the learner asked
 /// for (since village-plan V02 through the scene's labels, <see cref="ScenePlaces"/>).
 /// </summary>
 /// <remarks>
@@ -368,7 +368,7 @@ public sealed partial class VoxelSession : GuideSession
     }
 
     /// <summary>
-    /// Whether an NPC has pointed the player at the river (the villager's answer, or the guide's) at any time so far. A player who fills the
+    /// Whether an NPC has pointed the player at the river (the mayor's answer, or the guide's) at any time so far. A player who fills the
     /// bottle without it found the river without Spanish, which the log notes (<see cref="WorldEvents.FoundWithoutSpanish"/>).
     /// </summary>
     public bool RiverPointedOut => _riverPointed;
@@ -417,7 +417,7 @@ public sealed partial class VoxelSession : GuideSession
     {
         if (Pointer is { Quiz: false } pointed && string.Equals(pointed.Place, Data.Words.Noun("river"), StringComparison.Ordinal))
         {
-            _riverPointed = true; // an NPC (the guide, or the villager through the table) has sent the player to the river
+            _riverPointed = true; // an NPC (the guide, or the mayor through the table) has sent the player to the river
         }
 
         var needsFromX = Simulation.Player.CenterX;

@@ -241,7 +241,7 @@ public sealed class SpokenModelTests(ITestOutputHelper output)
         output.WriteLine($"heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Summary}, {string.Join(' ', turn.GuideLines)}");
         Assert.Equal(InputKind.Spoken, turn.Input);
         Assert.Equal("shopkeeper", turn.Npc);
-        Assert.Equal("stall-need", turn.Prompt);
+        Assert.Equal("shopkeeper.need", turn.Prompt);
         Assert.Equal("request_item", turn.Intent);
         Assert.Contains("stall.give_water", turn.HostEvents);
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Bottle));

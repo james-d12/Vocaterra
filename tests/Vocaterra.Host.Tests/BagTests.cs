@@ -33,8 +33,8 @@ public sealed class BagTests
     [Fact]
     public void ThePurchaseWithNoCoinsGetsTheCantPayLineInPlaceOfTheSaleLine()
     {
-        var asBefore = Said("hola, quiero dos panes", "baker-open", null, out var none);
-        var broke = Said("hola, quiero dos panes", "baker-open", Bag(), out var exchange);
+        var asBefore = Said("hola, quiero dos panes", "baker.open", null, out var none);
+        var broke = Said("hola, quiero dos panes", "baker.open", Bag(), out var exchange);
 
         Assert.Empty(none!.Lines); // no bag: nothing the bag could miss (the report is the game's reply, V21b)
         Assert.NotNull(exchange);
@@ -46,8 +46,8 @@ public sealed class BagTests
     [Fact]
     public void ThePurchaseWithTheCoinsIsAsBefore()
     {
-        var asBefore = Said("hola, quiero dos panes", "baker-open", null, out _);
-        var paid = Said("hola, quiero dos panes", "baker-open", Bag((ItemId.Coin, 4)), out var exchange);
+        var asBefore = Said("hola, quiero dos panes", "baker.open", null, out _);
+        var paid = Said("hola, quiero dos panes", "baker.open", Bag((ItemId.Coin, 4)), out var exchange);
 
         Assert.Empty(exchange!.Lines);
         Assert.Equal(asBefore, paid);
@@ -56,8 +56,8 @@ public sealed class BagTests
     [Fact]
     public void ASaleWithNoWoodGetsTheNoWoodLineAndWithWoodNone()
     {
-        Said("vendo madera", "smith-open", Bag(), out var empty);
-        Said("vendo madera", "smith-open", Bag((ItemId.Wood, 4)), out var held);
+        Said("vendo madera", "smith.open", Bag(), out var empty);
+        Said("vendo madera", "smith.open", Bag((ItemId.Wood, 4)), out var held);
 
         Assert.NotNull(empty);
         Assert.Equal(["No tienes madera."], empty.Lines);

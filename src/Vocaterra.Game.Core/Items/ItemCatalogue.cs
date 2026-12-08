@@ -13,8 +13,6 @@ namespace Vocaterra.Game.Core.Items;
 /// </summary>
 public sealed partial class ItemCatalogue : IItemCatalogue
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/items.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -43,7 +41,7 @@ public sealed partial class ItemCatalogue : IItemCatalogue
     /// <summary>Reads the catalogue from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file does not describe the items.</exception>
-    public static ItemCatalogue Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static ItemCatalogue Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Items));
 
     /// <summary>Builds the catalogue from the file's text.</summary>
     /// <param name="json">The contents of <c>game/items.json</c>.</param>
@@ -57,7 +55,7 @@ public sealed partial class ItemCatalogue : IItemCatalogue
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Items} must have schemaVersion {SchemaVersion}.");
             }
 
             var rows = new List<ItemDefinition>();
@@ -70,7 +68,7 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         }
         catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException or FormatException or OverflowException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {e.Message}", e);
+            throw new InvalidDataException($"{GameFiles.Items} is malformed: {e.Message}", e);
         }
     }
 
@@ -88,37 +86,37 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (!NamePattern().IsMatch(row.Name))
             {
-                throw new InvalidDataException($"{RelativePath}: the item name '{row.Name}' is not a lowercase key (letters, digits and hyphens).");
+                throw new InvalidDataException($"{GameFiles.Items}: the item name '{row.Name}' is not a lowercase key (letters, digits and hyphens).");
             }
 
             if (!names.Add(row.Name))
             {
-                throw new InvalidDataException($"{RelativePath}: the item name '{row.Name}' is used twice.");
+                throw new InvalidDataException($"{GameFiles.Items}: the item name '{row.Name}' is used twice.");
             }
 
             if (!ids.Add(row.Id))
             {
-                throw new InvalidDataException($"{RelativePath}: the id {(ushort)row.Id} of '{row.Name}' is used twice.");
+                throw new InvalidDataException($"{GameFiles.Items}: the id {(ushort)row.Id} of '{row.Name}' is used twice.");
             }
 
             if (row.MaxStack < 1)
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' has a stack limit of {row.MaxStack}; it must be at least 1.");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' has a stack limit of {row.MaxStack}; it must be at least 1.");
             }
 
             if (string.IsNullOrEmpty(row.Icon))
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' has no icon key.");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' has no icon key.");
             }
 
             if (!ItemHeld.All.Contains(row.Held))
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' is held as '{row.Held}'; the kinds are {string.Join(", ", ItemHeld.All)}.");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' is held as '{row.Held}'; the kinds are {string.Join(", ", ItemHeld.All)}.");
             }
 
             if (row.Tool is { } tool && (tool.Speed < 1 || tool.Yield < 1))
             {
-                throw new InvalidDataException($"{RelativePath}: the tool of '{row.Name}' needs a speed and a yield of at least 1.");
+                throw new InvalidDataException($"{GameFiles.Items}: the tool of '{row.Name}' needs a speed and a yield of at least 1.");
             }
 
             CheckGear(row);
@@ -129,10 +127,10 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             var expected = KeyOf(member);
             var row = catalogue.Find(member)
-                ?? throw new InvalidDataException($"{RelativePath} has no row for the item {member} (id {(ushort)member}, name '{expected}'), which the code refers to.");
+                ?? throw new InvalidDataException($"{GameFiles.Items} has no row for the item {member} (id {(ushort)member}, name '{expected}'), which the code refers to.");
             if (!string.Equals(row.Name, expected, StringComparison.Ordinal))
             {
-                throw new InvalidDataException($"{RelativePath}: the row of id {(ushort)member} is named '{row.Name}', and the code's item {member} is '{expected}'.");
+                throw new InvalidDataException($"{GameFiles.Items}: the row of id {(ushort)member} is named '{row.Name}', and the code's item {member} is '{expected}'.");
             }
         }
 
@@ -146,12 +144,12 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (capacity is < 1 or > ItemDefinition.MaxCapacity)
             {
-                throw new InvalidDataException($"{RelativePath}: the capacity of '{row.Name}' is {capacity}; it must be from 1 to {ItemDefinition.MaxCapacity}.");
+                throw new InvalidDataException($"{GameFiles.Items}: the capacity of '{row.Name}' is {capacity}; it must be from 1 to {ItemDefinition.MaxCapacity}.");
             }
 
             if (!row.HasTag(ItemDefinition.BagTag) || !string.Equals(row.Wear, ItemDefinition.BagWear, StringComparison.Ordinal))
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' has a capacity, so it must carry the tag '{ItemDefinition.BagTag}' and be worn on the '{ItemDefinition.BagWear}'.");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' has a capacity, so it must carry the tag '{ItemDefinition.BagTag}' and be worn on the '{ItemDefinition.BagWear}'.");
             }
         }
 
@@ -159,40 +157,40 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (durability.Max < 1 || durability.Max > ItemDefinition.MaxDurability)
             {
-                throw new InvalidDataException($"{RelativePath}: the durability of '{row.Name}' is {durability.Max}; it must be from 1 to {ItemDefinition.MaxDurability}.");
+                throw new InvalidDataException($"{GameFiles.Items}: the durability of '{row.Name}' is {durability.Max}; it must be from 1 to {ItemDefinition.MaxDurability}.");
             }
 
             if (durability.Rate < 1 || durability.Rate > durability.Max)
             {
-                throw new InvalidDataException($"{RelativePath}: the durability rate of '{row.Name}' is {durability.Rate}; it must be from 1 to its maximum ({durability.Max}).");
+                throw new InvalidDataException($"{GameFiles.Items}: the durability rate of '{row.Name}' is {durability.Rate}; it must be from 1 to its maximum ({durability.Max}).");
             }
 
             if (!NamePattern().IsMatch(durability.Source))
             {
-                throw new InvalidDataException($"{RelativePath}: the durability source of '{row.Name}' is '{durability.Source}', which is not a lowercase key.");
+                throw new InvalidDataException($"{GameFiles.Items}: the durability source of '{row.Name}' is '{durability.Source}', which is not a lowercase key.");
             }
 
             if (row.MaxStack != 1)
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' has a durability, so it must stack to 1 (wear belongs to one item, not to a stack of many).");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' has a durability, so it must stack to 1 (wear belongs to one item, not to a stack of many).");
             }
         }
 
         if (row.Wear is not null && !NamePattern().IsMatch(row.Wear))
         {
-            throw new InvalidDataException($"{RelativePath}: the wear of '{row.Name}' is '{row.Wear}', which is not a lowercase key (letters, digits and hyphens).");
+            throw new InvalidDataException($"{GameFiles.Items}: the wear of '{row.Name}' is '{row.Wear}', which is not a lowercase key (letters, digits and hyphens).");
         }
 
         foreach (var (key, value) in row.Stats ?? new Dictionary<string, double>())
         {
             if (!StatKeys.IsWellFormed(key))
             {
-                throw new InvalidDataException($"{RelativePath}: '{row.Name}' has the stat key '{key}', which is not a stat key (a lowercase letter, then letters and digits).");
+                throw new InvalidDataException($"{GameFiles.Items}: '{row.Name}' has the stat key '{key}', which is not a stat key (a lowercase letter, then letters and digits).");
             }
 
             if (!double.IsFinite(value) || Math.Abs(value) > StatLimit)
             {
-                throw new InvalidDataException($"{RelativePath}: the stat '{key}' of '{row.Name}' is {value}; it must be a number from -{StatLimit} to {StatLimit}.");
+                throw new InvalidDataException($"{GameFiles.Items}: the stat '{key}' of '{row.Name}' is {value}; it must be a number from -{StatLimit} to {StatLimit}.");
             }
         }
 
@@ -200,7 +198,7 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (!NamePattern().IsMatch(part))
             {
-                throw new InvalidDataException($"{RelativePath}: the look of '{row.Name}' names the part '{part}', which is not a lowercase key (letters, digits and hyphens).");
+                throw new InvalidDataException($"{GameFiles.Items}: the look of '{row.Name}' names the part '{part}', which is not a lowercase key (letters, digits and hyphens).");
             }
         }
     }
@@ -221,11 +219,11 @@ public sealed partial class ItemCatalogue : IItemCatalogue
 
     private static ItemDefinition Row(JsonElement element)
     {
-        var name = element.GetProperty("name").GetString() ?? throw new InvalidDataException($"{RelativePath}: an item has no name.");
+        var name = element.GetProperty("name").GetString() ?? throw new InvalidDataException($"{GameFiles.Items}: an item has no name.");
         var id = element.GetProperty("id").GetInt32();
         if (id is < 0 or > ushort.MaxValue)
         {
-            throw new InvalidDataException($"{RelativePath}: the id {id} of '{name}' is not a number from 0 to {ushort.MaxValue}.");
+            throw new InvalidDataException($"{GameFiles.Items}: the id {id} of '{name}' is not a number from 0 to {ushort.MaxValue}.");
         }
 
         var held = element.TryGetProperty("held", out var heldElement) ? heldElement.GetString() ?? string.Empty : ItemHeld.Sprite;
@@ -238,7 +236,7 @@ public sealed partial class ItemCatalogue : IItemCatalogue
             var className = toolElement.GetProperty("class").GetString() ?? string.Empty;
             var material = Enum.GetValues<Material>().Where(static m => m != Material.None).Cast<Material?>()
                 .FirstOrDefault(m => string.Equals(m!.Value.ToString(), className, StringComparison.OrdinalIgnoreCase))
-                ?? throw new InvalidDataException($"{RelativePath}: the tool of '{name}' names an unknown material '{className}'.");
+                ?? throw new InvalidDataException($"{GameFiles.Items}: the tool of '{name}' names an unknown material '{className}'.");
             tool = new ToolSpec(material, toolElement.GetProperty("speed").GetInt32(), toolElement.TryGetProperty("yield", out var yield) ? yield.GetInt32() : 1);
         }
 
@@ -267,13 +265,13 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         if (!durability.TryGetProperty("max", out var max) || !max.TryGetInt32(out var maxValue)
             || !durability.TryGetProperty("source", out var source) || source.ValueKind != JsonValueKind.String)
         {
-            throw new InvalidDataException($"{RelativePath}: the durability of '{name}' needs a whole number 'max' and a 'source'.");
+            throw new InvalidDataException($"{GameFiles.Items}: the durability of '{name}' needs a whole number 'max' and a 'source'.");
         }
 
         var rate = 1;
         if (durability.TryGetProperty("rate", out var rateElement) && !rateElement.TryGetInt32(out rate))
         {
-            throw new InvalidDataException($"{RelativePath}: the durability rate of '{name}' is not a whole number.");
+            throw new InvalidDataException($"{GameFiles.Items}: the durability rate of '{name}' is not a whole number.");
         }
 
         return new DurabilitySpec(maxValue, source.GetString() ?? string.Empty, rate);
@@ -291,12 +289,12 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (stat.Value.ValueKind != JsonValueKind.Number)
             {
-                throw new InvalidDataException($"{RelativePath}: the stat '{stat.Name}' of '{name}' is not a number.");
+                throw new InvalidDataException($"{GameFiles.Items}: the stat '{stat.Name}' of '{name}' is not a number.");
             }
 
             if (!result.TryAdd(stat.Name, stat.Value.GetDouble()))
             {
-                throw new InvalidDataException($"{RelativePath}: '{name}' has the stat '{stat.Name}' twice.");
+                throw new InvalidDataException($"{GameFiles.Items}: '{name}' has the stat '{stat.Name}' twice.");
             }
         }
 
@@ -315,12 +313,12 @@ public sealed partial class ItemCatalogue : IItemCatalogue
         {
             if (!LookColour.TryParse(part.Value.ValueKind == JsonValueKind.String ? part.Value.GetString() : null, out var colour))
             {
-                throw new InvalidDataException($"{RelativePath}: the look of '{name}' gives the part '{part.Name}' the colour {part.Value}, which is not a colour (#rgb or #rrggbb).");
+                throw new InvalidDataException($"{GameFiles.Items}: the look of '{name}' gives the part '{part.Name}' the colour {part.Value}, which is not a colour (#rgb or #rrggbb).");
             }
 
             if (!parts.TryAdd(part.Name, colour))
             {
-                throw new InvalidDataException($"{RelativePath}: the look of '{name}' has the part '{part.Name}' twice.");
+                throw new InvalidDataException($"{GameFiles.Items}: the look of '{name}' has the part '{part.Name}' twice.");
             }
         }
 

@@ -10,28 +10,28 @@ using Vocaterra.Nlp.Pipeline;
 namespace Vocaterra.Game.Core.Tests.Npc;
 
 /// <summary>
-/// The host actions of village-plan V02 through the real core and the bundle's route: the villager points from the place the learner names (a label of the scene,
+/// The host actions of village-plan V02 through the real core and the bundle's route: the mayor points from the place the learner names (a label of the scene,
 /// the river as before, a catalogue noun, or a place he does not know, which he says as a host turn), every answer is logged as <c>place_asked</c>, and
 /// <c>give_item</c> gives the number asked for, capped at five.
 /// </summary>
 public sealed class HostActionTests
 {
-    private static VoxelSession AtVillager(GameData? data = null)
+    private static VoxelSession AtMayor(GameData? data = null)
     {
         var session = data is null
             ? TestGame.NewSession()
             : new VoxelSession(data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), lessons: TestGame.NoLessons);
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         return session;
     }
 
     private static IEnumerable<WorldEvent> WorldEventsOf(VoxelSession session, string name) => session.Events.OfType<WorldEvent>().Where(e => e.Name == name);
 
     [Fact]
-    public void AskedForTheShopTheVillagerPointsAtTheStallByItsLabel()
+    public void AskedForTheShopTheMayorPointsAtTheStallByItsLabel()
     {
-        var session = AtVillager();
+        var session = AtMayor();
 
         var turn = session.Say("¿dónde está la tienda?");
 
@@ -40,15 +40,15 @@ public sealed class HostActionTests
         Assert.Equal(new PointerMarker("tienda", session.Scene.Point("stall"), Point: "stall"), session.Pointer);
         Assert.Equal("stall", Assert.Single(WorldEventsOf(session, WorldEvents.PlaceAsked)).Detail);
         var set = Assert.Single(WorldEventsOf(session, WorldEvents.BeaconSet));
-        Assert.Equal(("villager", $"tienda at {session.Scene.Point("stall").X},{session.Scene.Point("stall").Y},{session.Scene.Point("stall").Z}"), (set.Npc, set.Detail));
+        Assert.Equal(("mayor", $"tienda at {session.Scene.Point("stall").X},{session.Scene.Point("stall").Y},{session.Scene.Point("stall").Z}"), (set.Npc, set.Detail));
         Assert.False(session.RiverPointedOut);
     }
 
     [Fact]
-    public void AskedForTheRiverTheVillagerStillPointsAtItsNearestWater()
+    public void AskedForTheRiverTheMayorStillPointsAtItsNearestWater()
     {
         // The S3 behaviour, unchanged by V02: the beacon on the nearest river block (NpcServiceTests holds the rest of it), now found through the label "río".
-        var session = AtVillager();
+        var session = AtMayor();
 
         _ = session.Say("¿dónde está el río?");
 
@@ -58,9 +58,9 @@ public sealed class HostActionTests
     }
 
     [Fact]
-    public void AskedForANounNoLabelShowsTheVillagerPointsAtItsNearestBlock()
+    public void AskedForANounNoLabelShowsTheMayorPointsAtItsNearestBlock()
     {
-        var session = AtVillager();
+        var session = AtMayor();
 
         _ = session.Say("¿dónde está el árbol?");
 
@@ -69,9 +69,9 @@ public sealed class HostActionTests
     }
 
     [Fact]
-    public void AskedForAPlaceTheVillageDoesNotHaveTheVillagerSaysHeDoesNotKnowAndPointsNowhere()
+    public void AskedForAPlaceTheVillageDoesNotHaveTheMayorSaysHeDoesNotKnowAndPointsNowhere()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         var records = session.Conversation.RecordCount;
 
         var turn = session.Say("¿dónde está la montaña?");
@@ -88,7 +88,7 @@ public sealed class HostActionTests
         // The answer is a core host turn in the replay record, after the utterance's.
         Assert.Equal(records + 2, session.Conversation.RecordCount);
         var answer = Assert.IsType<HostTurnEnvelope>(session.Conversation.Records[^1].HostTurn);
-        Assert.Equal("villager.unknown_place", answer.HostEvent);
+        Assert.Equal("mayor.unknown_place", answer.HostEvent);
     }
 
     [Theory]
@@ -98,20 +98,20 @@ public sealed class HostActionTests
     [InlineData("quiero nueve panes, por favor", 5)] // capped at five
     public void GiveItemWithTheLearnersNumberGivesThatManyUpToFive(string line, int expected)
     {
-        var session = AtVillager(WithVillagerGive(new JsonObject { ["kind"] = "give_item", ["item"] = "bread", ["count"] = "qty" }));
+        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "give_item", ["item"] = "bread", ["count"] = "qty" }));
 
         var turn = session.Say(line);
 
         Assert.Equal("request_item", turn.Intent);
         Assert.Equal(expected, session.Simulation.Inventory.Count(TestItems.Bread));
         var given = Assert.Single(WorldEventsOf(session, WorldEvents.ItemGiven));
-        Assert.Equal(("villager", "pan, request"), (given.Npc, given.Detail));
+        Assert.Equal(("mayor", "pan, request"), (given.Npc, given.Detail));
     }
 
     [Fact]
     public void GiveItemWithAFixedCountGivesThatManyWhateverTheLearnerAskedFor()
     {
-        var session = AtVillager(WithVillagerGive(new JsonObject { ["kind"] = "give_item", ["item"] = "bread", ["count"] = 3 }));
+        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "give_item", ["item"] = "bread", ["count"] = 3 }));
 
         _ = session.Say("quiero dos panes, por favor");
 
@@ -121,7 +121,7 @@ public sealed class HostActionTests
     [Fact]
     public void GiveItemGivesNothingWhenTheInventoryCannotTakeThemAll()
     {
-        var session = AtVillager(WithVillagerGive(new JsonObject { ["kind"] = "give_item", ["item"] = "book", ["count"] = 1 }));
+        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "give_item", ["item"] = "book", ["count"] = 1 }));
         for (var slot = 0; slot < session.Simulation.Inventory.SlotCount; slot++)
         {
             session.Simulation.Inventory.SetSlot(slot, new ItemStack(ItemId.Book, 1)); // every slot full: the book stacks one
@@ -136,25 +136,25 @@ public sealed class HostActionTests
     [Fact]
     public void TakeItemTakesThemAllOrNothing()
     {
-        // village-plan V03: an NPC takes items (here the villager's villager.give, mapped to take two wood); a player with fewer keeps what they have.
-        var session = AtVillager(WithVillagerGive(new JsonObject { ["kind"] = "take_item", ["item"] = "wood", ["count"] = 2 }));
+        // village-plan V03: an NPC takes items (here the mayor's mayor.give, mapped to take two wood); a player with fewer keeps what they have.
+        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "take_item", ["item"] = "wood", ["count"] = 2 }));
         _ = session.Simulation.GrantItems(ItemId.Wood, 3);
 
         _ = session.Say("quiero pan, por favor");
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Wood));
         var taken = Assert.Single(WorldEventsOf(session, WorldEvents.ItemTaken));
-        Assert.Equal(("villager", "madera, request"), (taken.Npc, taken.Detail));
+        Assert.Equal(("mayor", "madera, request"), (taken.Npc, taken.Detail));
 
         _ = session.Say("quiero pan, por favor"); // one left: nothing is taken
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Wood));
         Assert.Single(WorldEventsOf(session, WorldEvents.ItemTaken));
     }
 
-    // The bundle's content with the villager's villager.give mapped to another action.
-    private static GameData WithVillagerGive(JsonObject action)
+    // The bundle's content with the mayor's mayor.give mapped to another action.
+    private static GameData WithMayorGive(JsonObject action)
     {
-        var root = JsonNode.Parse(File.ReadAllText(Repo.Path("content", "game-v1", "game", "host-events.json")))!;
-        root["events"]!.AsArray().First(e => e!["event"]!.GetValue<string>() == "villager.give")!["action"] = action;
+        var root = JsonNode.Parse(File.ReadAllText(Repo.Bundle(GameFiles.HostEvents)))!;
+        root["events"]!.AsArray().First(e => e!["event"]!.GetValue<string>() == "mayor.give")!["action"] = action;
         return TestGame.Data.WithHostEvents(HostEventTable.Parse(root.ToJsonString(), TestItems.Catalogue));
     }
 }

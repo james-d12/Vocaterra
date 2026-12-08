@@ -110,7 +110,7 @@ public sealed class ContentMutationGen
     private readonly Dictionary<ContentMutationKind, (string File, string[] Path)[][]> _byFile = [];
     private readonly ContentMutationKind[] _kinds;
 
-    private ContentMutationGen(string directory, IReadOnlyCollection<string> hostFiles)
+    private ContentMutationGen(string directory, IReadOnlyCollection<string> hostFiles, bool expandAgents = false)
     {
         Directory = directory;
         var host = new HashSet<string>(hostFiles, StringComparer.Ordinal);
@@ -130,6 +130,12 @@ public sealed class ContentMutationGen
         foreach (var kind in Enum.GetValues<ContentMutationKind>())
         {
             _candidates[kind] = [];
+        }
+
+        if (expandAgents)
+        {
+            ExpandAgentFiles(directory);
+            SyncLengths();
         }
 
         _original = ContentManifest.FromJson(Encoding.UTF8.GetString(_files["manifest.json"]));
@@ -169,7 +175,12 @@ public sealed class ContentMutationGen
     }
 
     /// <summary>The repository's bundle, <c>content/game-v1</c>.</summary>
-    public static ContentMutationGen Shared { get; } = new(PipelineHarness.Shared.BundleDirectory, PipelineHarness.Shared.Bundle.HostFilePaths);
+    /// <remarks>
+    /// With every agent file in the in-memory catalog written as long-form JSON (M125: the repository's agents are in the agent shorthand since CL07, and the
+    /// walk names positions of the long form: <c>states/*/transitions/*/actions/*/variantPoolId</c>, <c>variantPools/*/count</c>). The manifest of the catalog
+    /// is recomputed for those files, so its <see cref="BaseHash"/> is no longer the repository bundle's; the speech clips are still those of the repository.
+    /// </remarks>
+    public static ContentMutationGen Shared { get; } = new(PipelineHarness.Shared.BundleDirectory, PipelineHarness.Shared.Bundle.HostFilePaths, expandAgents: true);
 
     /// <summary>
     /// The same walk over a copy of the bundle that carries the effects fixture (<see cref="PipelineHarness.EffectsJson"/>), because the game's own effect table is
@@ -181,7 +192,8 @@ public sealed class ContentMutationGen
     private static readonly Lazy<ContentMutationGen> WithEffectsLazy = new(() =>
     {
         var copy = new TempBundle(full: true);
-        copy.Write("effects/effects.json", PipelineHarness.EffectsJson);
+        copy.ExpandAgents(dropModules: true);
+        copy.WriteWithProvenance("effects/effects.json", PipelineHarness.EffectsJson);
         copy.Rehash();
         AppDomain.CurrentDomain.ProcessExit += (_, _) => copy.Dispose();
         return new ContentMutationGen(copy.Directory, PipelineHarness.Shared.Bundle.HostFilePaths);
@@ -198,6 +210,9 @@ public sealed class ContentMutationGen
 
     /// <summary>A generator over mutations of this catalog: the seed picks the kind, the file, the place and the new value.</summary>
     public Gen<ContentMutation> Draws => Gen.ULong.Select(seed => Build(new SeededRng(seed)));
+
+    /// <summary>Every place of the catalog's structural files where a property can be removed (file and path), in file and document order.</summary>
+    public IReadOnlyList<(string File, string[] Path)> RemovalPlaces => _candidates[ContentMutationKind.RemoveProperty];
 
     /// <summary>The directory the catalog was read from.</summary>
     public string Directory { get; }
@@ -287,6 +302,67 @@ public sealed class ContentMutationGen
         }
 
         return directory;
+    }
+
+    // Replaces each agent file of the catalog by the long form of its loaded definition, leaves out the behaviour modules (no agent includes one any more,
+    // and a mutation of a module nobody includes is accepted by design, which would be a tolerance for a file the walk should not reach) and their provenance
+    // items, and recomputes the manifest for the files that changed. Works whichever form the repository's agent files are in.
+    // After the agents are expanded (the modules gone, the agent files longer) the lengths follow the in-memory files; the speech clips keep the length they have on disk.
+    private void SyncLengths()
+    {
+        var clips = _lengths.Where(static pair => pair.Key.StartsWith("speech/", StringComparison.Ordinal)).ToList();
+        _lengths.Clear();
+        foreach (var (relative, length) in _files.Select(static pair => (pair.Key, (long)pair.Value.Length)).Concat(clips.Select(static pair => (pair.Key, pair.Value))).OrderBy(static pair => pair.Item1, StringComparer.Ordinal))
+        {
+            _lengths[relative] = length;
+        }
+    }
+
+    private void ExpandAgentFiles(string directory)
+    {
+        var bundle = SpanishContent.Load(directory, new ContentLoadOptions { VerifyHashes = false });
+        var manifest = ContentManifest.FromJson(Encoding.UTF8.GetString(_files["manifest.json"]));
+        var changed = new List<string>();
+        foreach (var relative in _files.Keys.Where(static f => f.StartsWith("agents/", StringComparison.Ordinal) && f.EndsWith(".json", StringComparison.Ordinal)).ToList())
+        {
+            var id = JsonNode.Parse(_files[relative])!["agentId"]!.GetValue<string>();
+            var text = TempBundle.LongFormAgent(bundle.Agents[id].Definition);
+            _files[relative] = new UTF8Encoding(false).GetBytes(text);
+            changed.Add(relative);
+        }
+
+        foreach (var module in _files.Keys.Where(static f => f.StartsWith("behaviours/", StringComparison.Ordinal)).ToList())
+        {
+            _files.Remove(module);
+        }
+
+        var provenance = Encoding.UTF8.GetString(_files["provenance.json"]).Split('\n').Where(static line => !line.Contains("\"behaviours/", StringComparison.Ordinal));
+        _files["provenance.json"] = new UTF8Encoding(false).GetBytes(string.Join('\n', provenance));
+        changed.Add("provenance.json");
+
+        var scratch = directory.TrimEnd('/') + "-expand-" + Environment.ProcessId;
+        var files = manifest.Files.Where(static file => !file.Path.StartsWith("behaviours/", StringComparison.Ordinal)).ToList();
+        try
+        {
+            foreach (var relative in changed)
+            {
+                var target = Path.Combine(scratch, relative);
+                System.IO.Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                File.WriteAllBytes(target, _files[relative]);
+                var digest = ContentManifest.Compute(scratch).Files.Single(file => file.Path == relative);
+                files = files.Select(file => file.Path == relative ? digest : file).ToList();
+                File.Delete(target);
+            }
+        }
+        finally
+        {
+            if (System.IO.Directory.Exists(scratch))
+            {
+                System.IO.Directory.Delete(scratch, recursive: true);
+            }
+        }
+
+        _files["manifest.json"] = Encoding.UTF8.GetBytes((manifest with { Files = files, BundleHash = ContentManifest.ComputeBundleHash(files) }).ToJson());
     }
 
     // A symbolic link to the original file; false where the platform or the account cannot make one (the caller then writes the bytes).

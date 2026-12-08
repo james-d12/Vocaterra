@@ -88,7 +88,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
             Assert.Empty(d.Turn.HostEvents); // the guide hands nothing over: it is a lesson, not a request
             Assert.Equal(StepOutcome.Done, d.Outcome);
         });
-        Assert.All(verbs, static d => Assert.Contains(d.Turn!.Prompt, new[] { "lesson-want", "lesson-have", "lesson-need" }));
+        Assert.All(verbs, static d => Assert.Contains(d.Turn!.Prompt, new[] { "first-class.want", "tengo-y-necesito.have", "tengo-y-necesito.need" }));
     }
 
     [Fact]
@@ -125,17 +125,17 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
 
         Assert.Equal(1, session.Day);
-        Assert.Null(session.Lessons.OfferFor("villager")); // not met: nothing is open (L01)
+        Assert.Null(session.Lessons.OfferFor("mayor")); // not met: nothing is open (L01)
         Assert.Null(session.Lessons.OpenClass());
-        var opening = session.OpenTalk("villager");
-        Assert.NotEmpty(opening.Lines); // the villager's own "Hola." (the river errand of session 1)
+        var opening = session.OpenTalk("mayor");
+        Assert.NotEmpty(opening.Lines); // the mayor's own "Hola." (the river errand of session 1)
         Assert.Null(session.Lessons.Active); // a class never starts by itself
         Assert.Equal(LessonStatus.NotStarted, session.Lessons.StatusOf("personas"));
-        Assert.Equal("personas", session.Lessons.OfferFor("villager")?.LessonId); // met: the first class of the series is on offer, on day 1 as on any day
-        Assert.Equal("guide.lesson.villager.offer.1", session.Support.TakeCues().Last().LineId);
+        Assert.Equal("personas", session.Lessons.OfferFor("mayor")?.LessonId); // met: the first class of the series is on offer, on day 1 as on any day
+        Assert.Equal("mayor.class_offer.1", session.Support.TakeCues().Last().LineId);
         Assert.Equal(["¿Una clase hoy? ¿Sí o no?"], session.Lessons.TakeLines());
     }
 
@@ -146,13 +146,13 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07
         session.Day = 6;
         session.Sitting = 6;
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         session.EndTalk();
         session.BeginPlaySession();
 
-        Assert.Equal("personas", session.Lessons.OfferFor("villager")!.LessonId);
+        Assert.Equal("personas", session.Lessons.OfferFor("mayor")!.LessonId);
         Assert.DoesNotContain("Personas", session.ObjectiveHud()[0].Text, StringComparison.Ordinal);
-        Assert.NotEqual("villager", session.Pointer?.Point);
+        Assert.NotEqual("mayor", session.Pointer?.Point);
     }
 
     [Fact]
@@ -329,7 +329,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Assert.Contains("twice", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson(
             "\"verbs\": [ { \"lemma\": \"ir\", \"person\": \"1\", \"number\": \"sg\", \"tense\": \"pres\" }, { \"lemma\": \"ir\", \"person\": \"1\", \"number\": \"sg\", \"tense\": \"pres\" } ],"))).Message, StringComparison.Ordinal);
         Assert.Contains("NPC", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("", "{ \"id\": \"a\", \"type\": \"explain\", \"english\": \"E\", \"npc\": \"miller\" }"))).Message, StringComparison.Ordinal);
-        Assert.Contains("spoken by", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("", "{ \"id\": \"a\", \"type\": \"model\", \"line\": \"shop_need.1\", \"translation\": \"T\", \"english\": \"E\" }"))).Message, StringComparison.Ordinal);
+        Assert.Contains("spoken by", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("", "{ \"id\": \"a\", \"type\": \"model\", \"line\": \"shopkeeper.need.1\", \"translation\": \"T\", \"english\": \"E\" }"))).Message, StringComparison.Ordinal);
         // C06: a do step's NPC is its trigger's npc; the old field "at" is refused, so a lesson cannot wait at an NPC by a name the matcher does not read.
         Assert.Contains("'at'", Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Lesson("", "{ \"id\": \"a\", \"type\": \"do\", \"trigger\": { \"event\": \"talk_opened\", \"at\": \"shopkeeper\" }, \"english\": \"E\" }"))).Message, StringComparison.Ordinal);
     }
@@ -387,7 +387,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         const string Plain = """
             { "schemaVersion": 1, "lessons": [ { "id": "t", "npc": "guide", "level": "a1", "title": "T", "english": "E", "steps": [
-              { "id": "say", "type": "repeat", "phrase": "quiero-madera", "prompt": "lesson-want", "english": "Say it." },
+              { "id": "say", "type": "repeat", "phrase": "quiero-madera", "prompt": "first-class.want", "english": "Say it." },
               { "id": "end", "type": "explain", "english": "Done." } ] } ] }
             """;
         var other = TestGame.NewSession(lessons: TestGame.Lessons(Plain));
@@ -436,10 +436,10 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(added, id => Assert.NotNull(sheet.Find(id)));
         var speech = TestGame.Speech.ToDictionary(static l => l.LineId, StringComparer.Ordinal);
-        Assert.Equal("villager", speech["guide.lesson.villager.luna.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["guide.lesson.shop.need.1"].Speaker);
-        Assert.Equal("guide", speech["guide.lesson.want.1"].Speaker);
-        Assert.Equal("shopkeeper", speech["prompt.lesson-usted"].Speaker);
+        Assert.Equal("mayor", speech["mayor.lesson_luna.1"].Speaker);
+        Assert.Equal("shopkeeper", speech["shopkeeper.lesson_need.1"].Speaker);
+        Assert.Equal("guide", speech["first-class.want.1"].Speaker);
+        Assert.Equal("shopkeeper", speech["prompt.en-la-tienda.usted"].Speaker);
         Assert.All(PendingSpeech.Ids, id => Assert.True(speech.ContainsKey(id), id));
     }
 
@@ -448,11 +448,11 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var prompts = TestGame.Bundle.Prompts;
 
-        Assert.Contains("state_want", prompts["lesson-usted"].AllowedIntentIds);
-        Assert.DoesNotContain("request_item", prompts["lesson-usted"].AllowedIntentIds); // a request at the stall would hand over water
-        Assert.Contains("state_want", prompts["lesson-want"].AllowedIntentIds);
-        Assert.DoesNotContain("request_item", prompts["lesson-want"].AllowedIntentIds); // at Luna and at the villager nothing is handed over either
-        Assert.Equal("villager", prompts["lesson-she"].AgentId);
+        Assert.Contains("state_want", prompts["en-la-tienda.usted"].AllowedIntentIds);
+        Assert.DoesNotContain("request_item", prompts["en-la-tienda.usted"].AllowedIntentIds); // a request at the stall would hand over water
+        Assert.Contains("state_want", prompts["first-class.want"].AllowedIntentIds);
+        Assert.DoesNotContain("request_item", prompts["first-class.want"].AllowedIntentIds); // at Luna and at the mayor nothing is handed over either
+        Assert.Equal("mayor", prompts["gente-del-pueblo.she"].AgentId);
     }
 
     private static string Show(TaughtVerbForm form) => string.Create(CultureInfo.InvariantCulture, $"{form.Lemma} {form.Person} {form.Number} {form.Tense}");

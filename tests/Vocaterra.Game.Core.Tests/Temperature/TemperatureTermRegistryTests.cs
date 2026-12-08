@@ -74,7 +74,7 @@ public sealed class TemperatureTermRegistryTests
     {
         var data = Shipped with { Terms = [.. Shipped.Terms, Spec("""{ "id": "tide", "tenths": 5 }""")] };
 
-        Assert.Contains(GameDataValidator.Validate(TestGame.Data.WithTemperature(data)), static p => p.StartsWith("game/temperature.json", StringComparison.Ordinal) && p.Contains("'tide'", StringComparison.Ordinal));
+        Assert.Contains(GameDataValidator.Validate(TestGame.Data.WithTemperature(data)), static p => p.StartsWith(GameFiles.Temperature, StringComparison.Ordinal) && p.Contains("'tide'", StringComparison.Ordinal));
     }
 
     [Fact]

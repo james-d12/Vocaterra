@@ -12,6 +12,17 @@ memory is short, and runs it in a systemd user scope with a 6 GB memory cap, no 
 killed the command. Use `-m:4` for builds and `-m:2` for tests. It sets `VOCATERRA_LIMITED=1` for its command, so a script that calls
 `limited.sh` itself (`content-loop.sh`) can refuse to run under it instead of waiting for ever on the lock.
 
+## lib/content-paths.sh
+
+`scripts/lib/content-paths.sh` is sourced by the scripts that read the game's content (`content.sh`, `content-loop.sh`, `rehash-bundle.sh`,
+`prerender-speech.sh`, `playtest-build.sh`, `merge-gate.sh`); it is never run. It is the shell's copy of the game's content locator (CL01,
+`GameContentPaths` in `Vocaterra.Game.Core`): the layout's names (`content`, `content/game-v1`, `content/locale`, `content/grammar`,
+`content/schema`, `content/PHRASES.md`, `content/speech-index.json`) are written there and nowhere else in the scripts. It sets two families of
+variables. The `_REL` ones are repository-relative and fixed (`CONTENT_BUNDLE_REL`, `CONTENT_LOCALE_REL`, `CONTENT_GRAMMAR_STRINGS_REL`, and
+so on); the merge gate uses only these, so it never follows an environment variable. `CONTENT_BUNDLE_DIR` is the bundle the scripts work on: the
+folder named by `VOCATERRA_CONTENT_DIR` when it is set (the variable the game's search honours), else `content/game-v1`; `CONTENT_LOCALE_DIR`,
+`CONTENT_GRAMMAR_DIR`, `CONTENT_PHRASES_PATH` and the others sit beside that folder. A layout move (CL12) changes this file.
+
 ## test.sh
 
 Runs the test suite, or a tier of it, as the gate does (the build with `-m:4`, the tests with `-m:2`, both through `limited.sh`):
@@ -49,11 +60,13 @@ Runs the language core's content tool on a game content bundle (default `content
 - `lint`, `grammar`, `pack` and `verify-pack` are passed through as [docs/nlp/tools.md](../docs/nlp/tools.md) describes.
 - `refresh` is the whole loop after an edit of the game's content ([content/README.md](../content/README.md), "The edit loop"). Its lint
   and CEFR checks are the gate's: the bundle's ceiling is A2 (village-plan 3.9, D-game-22 (b), V08), so the lint runs with
-  `--strict --level a2 --fail-on-level --host-pools 'guide.*'` and `cefr-check --level a2` fails on any lemma it lists, while
+  `--strict --level a2 --fail-on-level --host-pools "$(scripts/lib/host-pools.sh <bundle>)"` (the pools the host says, read from the bundle the lint checks, CL09 and CL25: `guide.*`, one `<lesson id>.*` per lesson and each NPC's `<npc>.class_offer`) and `cefr-check --level a2` fails on any lemma it lists, while
   `cefr-check --level a1` is a report of what is above A1 and never fails. Each lesson's own level is the host's `--validate-content`.
   `content-loop.sh` (below) runs it as its first step.
 
-The tool is the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
+- The authoring CLI (`author`, `migrate`) was built in CL05 to CL09 and removed in CL23 (D-game-41, last paragraph).
+
+The core's verbs run the `Vocaterra.Nlp.ContentBuilder` project under `tools/`, run from source with `dotnet run`, so it is always the core at the
 current commit. Needs bash and the .NET SDK (`~/.dotnet` is used when present).
 
 ## content-loop.sh

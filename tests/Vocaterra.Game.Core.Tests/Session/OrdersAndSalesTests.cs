@@ -148,7 +148,7 @@ public sealed class OrdersAndSalesTests
         Assert.False(opening.Delivered);
         Assert.Equal([Asks], opening.Lines);
         Assert.True(session.HandOverOpen);
-        Assert.Equal("baker-receive", session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.receive", session.Conversation.PromptOf("baker"));
         Assert.Equal(6, session.Simulation.Inventory.Count(ItemId.Wood));
         Assert.Contains(WorldEventsOf(session, WorldEvents.OrderAsked), static e => e.Npc == "baker" && e.Detail == "oven-wood");
         Assert.Contains("aqui-tienes-cinco-bloques", session.Support.Snapshot().InPlay); // the card of the line she waits for
@@ -164,7 +164,7 @@ public sealed class OrdersAndSalesTests
         Assert.Equal(4, session.Simulation.Inventory.Count(ItemId.Coin));
         Assert.Equal("baker.delivered", Assert.IsType<HostTurnEnvelope>(session.Conversation.Records[^1].HostTurn).HostEvent);
         Assert.Equal(records + 2, session.Conversation.RecordCount); // the learner's line, then her thanks
-        Assert.Equal("baker-open", session.Conversation.PromptOf("baker")); // she is back in her usual state
+        Assert.Equal("baker.open", session.Conversation.PromptOf("baker")); // she is back in her usual state
         var world = session.Events.OfType<WorldEvent>().Where(static e => e.Name is WorldEvents.ItemTaken or WorldEvents.ItemGiven or WorldEvents.OrderDelivered).ToList();
         Assert.Equal(
             [(WorldEvents.ItemTaken, "baker", "madera, order"), (WorldEvents.ItemGiven, "baker", "moneda, order"), (WorldEvents.OrderDelivered, "baker", "oven-wood")],
@@ -261,7 +261,7 @@ public sealed class OrdersAndSalesTests
         Assert.True(session.Simulation.TakeItems(ItemId.Wood, 5)); // the wood went elsewhere while she waited
         Assert.Equal([Hello], session.OpenTalk("baker").Lines);
         Assert.False(session.HandOverOpen);
-        Assert.Equal("baker-open", session.Conversation.PromptOf("baker"));
+        Assert.Equal("baker.open", session.Conversation.PromptOf("baker"));
         Assert.False(session.Objectives.Single(o => o.Id == "oven-wood").Complete);
     }
 

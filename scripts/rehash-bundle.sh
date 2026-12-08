@@ -3,7 +3,7 @@
 #
 #   scripts/rehash-bundle.sh
 #
-# It runs `scripts/content.sh hash content/game-v1 --bundle-id game-v1` (rewrites content/game-v1/manifest.json from the files on disk; the
+# It runs `scripts/content.sh hash content/game-v1 --bundle-id "$CONTENT_BUNDLE_ID"` (rewrites content/game-v1/manifest.json from the files on disk; the
 # bundle id is kept) and then `scripts/content.sh validate` (every file's hash and the cross-references), each through scripts/limited.sh, and
 # prints the bundle hash that manifest.json now holds. No test pins that hash any more (B29c: the save fixtures read the current bundle's hash),
 # so the edit touches the content and manifest.json only. For the content edit loop with the checks, the lint and the grammar, use
@@ -14,9 +14,16 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-BUNDLE=content/game-v1
+# The content paths (CL01): the bundle folder and the layout beside it.
+source "$ROOT/scripts/lib/content-paths.sh"
+BUNDLE="$CONTENT_BUNDLE_DIR"
 
-scripts/limited.sh scripts/content.sh hash "$BUNDLE" --bundle-id game-v1
+scripts/limited.sh scripts/content.sh hash "$BUNDLE" --bundle-id "$CONTENT_BUNDLE_ID"
 scripts/limited.sh scripts/content.sh validate "$BUNDLE"
 
-python3 -I -c 'import json, sys; print("bundle hash:", json.load(open(sys.argv[1], encoding="utf-8"))["bundleHash"])' "$BUNDLE/manifest.json"
+# The manifest is in the bundle folder, or where the layout file puts it (CL11; content.sh passes --layout itself when the content root has one).
+MANIFEST="$BUNDLE/manifest.json"
+if [ -n "$CONTENT_LAYOUT" ]; then
+  MANIFEST="$BUNDLE/$(python3 -I -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("manifest", "manifest.json"))' "$CONTENT_LAYOUT")"
+fi
+python3 -I -c 'import json, sys; print("bundle hash:", json.load(open(sys.argv[1], encoding="utf-8"))["bundleHash"])' "$MANIFEST"

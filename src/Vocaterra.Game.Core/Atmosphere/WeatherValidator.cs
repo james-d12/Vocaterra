@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 
 namespace Vocaterra.Game.Core.Atmosphere;
 
@@ -9,7 +10,7 @@ namespace Vocaterra.Game.Core.Atmosphere;
 /// </summary>
 internal static partial class WeatherValidator
 {
-    private const string File = WeatherData.RelativePath;
+    private const string File = GameFiles.Weather;
 
     /// <summary>Every problem of the weather, in a fixed order; empty when the values hold together.</summary>
     /// <param name="weather">The weather.</param>

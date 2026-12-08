@@ -6,7 +6,7 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 
 /// <summary>
 /// M64 (a), the review of <c>feature/village</c> (R1): the person check took the subject pronoun right before the verb as its subject, with no look at a <c>y</c> before it,
-/// so a coordinated subject was read as its last pronoun (<c>mar y yo fuimos al río</c> gave <c>conj.person</c> "fui", and the villager recast it into «Mar y yo fui al
+/// so a coordinated subject was read as its last pronoun (<c>mar y yo fuimos al río</c> gave <c>conj.person</c> "fui", and the mayor recast it into «Mar y yo fui al
 /// río»); M62's predicate check did the same (<c>él y yo somos altos</c> gave <c>noun.number</c> "alto"). A pronoun joined by <c>y</c> to members before it that open
 /// their clause now ends a plural subject: the first person plural when a member is of the first person, the second or the third plural when one is of the second, else
 /// the third plural. <c>y</c> that joins two clauses is left as it was. Each correct line gave a false error before M64; the clause coordinations and the flagged
@@ -50,7 +50,7 @@ public class CoordinatedSubjectTests
         Assert.Equal(string.Empty, Described(sentence));
     }
 
-    // Before M64: tú y yo somos amigos gave conj.person "soy" (the game's own line guide.lesson.villager.be.1); usted y yo vamos "voy"; luz y yo compramos "compro";
+    // Before M64: tú y yo somos amigos gave conj.person "soy" (the game's own line guide.lesson.mayor.be.1); usted y yo vamos "voy"; luz y yo compramos "compro";
     // él y yo somos altos "soy" and noun.number "alto"; ella y yo estamos cansadas "estoy" and noun.number "cansada"; ella y él son altos "es" and noun.number "alto";
     // tú y ella son altas and tú y ella sois altas "es"; ella y ella son altas "es"; nosotros y ellos somos amigos "son"; ella y yo somos amigas "soy".
     [Theory]

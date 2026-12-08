@@ -14,8 +14,8 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// </summary>
 public sealed class SecondTryTests
 {
-    private const string Repeat = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide-open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\" }";
-    private const string Answer = "{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide-open\", \"line\": \"guide_offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\" }";
+    private const string Repeat = "{ \"id\": \"say\", \"type\": \"repeat\", \"phrase\": \"hola\", \"prompt\": \"guide.open\", \"english\": \"Say hello.\", \"help\": \"Say: Hola.\" }";
+    private const string Answer = "{ \"id\": \"reply\", \"type\": \"answer\", \"phrase\": \"gracias\", \"prompt\": \"guide.open\", \"line\": \"guide.offer_yes.1\", \"translation\": \"Of course! Here you are.\", \"english\": \"Thank her.\" }";
 
     private static string LessonWith(string steps) =>
         "{ \"schemaVersion\": 1, \"lessons\": [ { \"id\": \"t\", \"npc\": \"guide\", \"level\": \"a1\", \"title\": \"T\", \"english\": \"E\", \"autoStart\": false, \"steps\": [ " + steps + " ] } ] }";
@@ -39,11 +39,11 @@ public sealed class SecondTryTests
         return all;
     }
 
-    private static VoxelSession AtVillager()
+    private static VoxelSession AtMayor()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         return session;
     }
 
@@ -74,7 +74,7 @@ public sealed class SecondTryTests
         var queue = new RetryQueue();
 
         Assert.True(queue.Schedule("pedir-agua", "shopkeeper"));
-        Assert.True(queue.Schedule("donde-esta-el-rio", "villager"));
+        Assert.True(queue.Schedule("donde-esta-el-rio", "mayor"));
         Assert.False(queue.Schedule("hola", "guide")); // the queue is full (MaxPending)
         Assert.Equal(["pedir-agua", "donde-esta-el-rio"], queue.Pending.Select(static p => p.PhraseId));
 
@@ -87,16 +87,16 @@ public sealed class SecondTryTests
     [Fact]
     public void ANoSeAtAPhraseIsAskedOnceMoreAtTheNextTalkWithItsNpcWithAnEnglishNote()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
 
         _ = session.Say("no sé");
 
-        Assert.Equal([new RetryItem("donde-esta-el-rio", "villager")], session.Retries.Pending);
+        Assert.Equal([new RetryItem("donde-esta-el-rio", "mayor")], session.Retries.Pending);
         Assert.Null(session.PhraseReview); // not asked in the talk it was said in
 
         session.EndTalk();
-        var opening = session.OpenTalk("villager");
+        var opening = session.OpenTalk("mayor");
 
         Assert.NotNull(opening);
         Assert.Equal("donde-esta-el-rio", session.PhraseReview!.PhraseId);
@@ -108,11 +108,11 @@ public sealed class SecondTryTests
     [Fact]
     public void TheSecondTryIsAnsweredAsAReviewAndLoggedAsRecovered()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
         _ = session.Say("no sé");
         session.EndTalk();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
 
         var answer = session.Say("¿dónde está el río?");
 
@@ -127,18 +127,18 @@ public sealed class SecondTryTests
     [Fact]
     public void TheSecondTryIsNeverAskedAgainInTheSession()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
         _ = session.Say("no sé");
         session.EndTalk();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
         _ = session.Say("no sé"); // a second "no sé" on the retry is not an answer, and the phrase is not queued again
 
         Assert.Empty(session.Retries.Pending);
         Assert.DoesNotContain(SecondTryEvents(session), static e => e.Name == WorldEvents.SecondTryAnswered);
 
         session.EndTalk();
-        _ = session.OpenTalk("villager");
+        _ = session.OpenTalk("mayor");
 
         Assert.Null(session.PhraseReview);
         Assert.Null(session.RetryNote);
@@ -148,7 +148,7 @@ public sealed class SecondTryTests
     [Fact]
     public void TheSecondTryWaitsForItsNpcAndIsNotAskedWhenAnotherNpcIsTalkedTo()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
         _ = session.Say("no sé");
         session.EndTalk();
@@ -163,7 +163,7 @@ public sealed class SecondTryTests
     [Fact]
     public void AyudaIsNotNoSeAndQueuesNothing()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
 
         _ = session.Say("ayuda");
@@ -185,7 +185,7 @@ public sealed class SecondTryTests
     public void ANoSeInACheckIsGradedAndNeverRetried()
     {
         using var session = TestGame.NewSession(credit: CreditRules.Default);
-        session.OpenTalk("villager");
+        session.OpenTalk("mayor");
         var worker = session.StartWorker(loadSpeech: false);
         Assert.True(worker.WaitUntilReady((int)HangGuard.Scale(30000)), HangGuard.Hung("The worker did not load", 30_000));
         var item = RouteScene.DataOf(TestGame.Bundle).Checks.Single(static i => i.Id == "say.donde-esta-el-rio");

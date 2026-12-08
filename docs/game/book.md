@@ -37,7 +37,7 @@ screen and takes the keyboard while it is open. Every title, tab, label and key 
   the rows with a speaker, the selected row stays on screen, **Enter** plays it and **Shift+Enter** plays its slow recording. The first such row is
   selected until the learner moves. An unmet noun (`¿?`) and a noun used outside the catalogue have no button, so nothing is given away; so do the verb
   forms. A phrase the learner only hears has no file of its own: its speaker plays the NPC line that speaks it (`¿Qué necesitas?` is the shopkeeper's
-  `shop_need.1`, `Me llamo Luna.` is `guide.lesson.name.1`; the mapping is the phrase sheet's `audioLineIds`).
+  `shopkeeper.need.1`, `Me llamo Luna.` is `first-words.name.1`; the mapping is the phrase sheet's `audioLineIds`).
   The sound goes through the voice (the sfx and ambient ducks under it; `--mute` keeps it silent), and each play that is accepted is a mark in the sound
   log: `000123 mark    speak card.madera slow`. The rules are in `Frontend/BookRecordings.cs` (which recording a row plays and the button's
   geometry), `Frontend/BookSpeechControls.cs` (the click, Enter, the arrows and the scripted step) and `Frontend/BookSpeaker.cs`; tested in `BookSpeechTests`.

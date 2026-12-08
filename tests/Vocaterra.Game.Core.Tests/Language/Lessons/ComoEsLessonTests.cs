@@ -815,11 +815,11 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
     public void LeonSpeaksTheLessonsLinesWithHisOwnVoiceAndHisFreeTalkAsksForTheRedApple()
     {
         var data = TestGame.Data;
-        foreach (var pool in new[] { "farmer_cant_pay", "guide.lesson.farmer.water", "guide.lesson.farmer.name_q", "guide.lesson.farmer.how", "guide.lesson.farmer.like", "guide.lesson.farmer.much", "guide.lesson.farmer.want" })
+        foreach (var pool in new[] { "farmer.cant_pay", "como-es.water", "como-es.name_q", "como-es.how", "como-es.like", "como-es.much", "como-es.want" })
         {
             Assert.Equal("farmer", SpeechSpeakers.OfPool(pool, data.Npcs));
         }
 
-        Assert.Contains("quiero-una-manzana-roja-por-favor", data.Npcs.FocusAt("farmer-open")); // his apples are at home at his open prompt (V12b)
+        Assert.Contains("quiero-una-manzana-roja-por-favor", data.Npcs.FocusAt("farmer.open")); // his apples are at home at his open prompt (V12b)
     }
 }

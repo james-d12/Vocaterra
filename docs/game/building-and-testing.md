@@ -46,10 +46,10 @@ names another):
 
 ```bash
 # one line, evaluated once and printed (the form the tests and scripts use)
-dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt stall-need
-# a number mistake (noun.number), and the stall's other prompt: stall-offer, then the villager: villager-open
-dotnet run --project src/Vocaterra.Host -- --transcript "quiero dos agua por favor" --prompt stall-need
-dotnet run --project src/Vocaterra.Host -- --transcript "¿dónde está el río?" --prompt villager-open
+dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor" --prompt shopkeeper.need
+# a number mistake (noun.number), and the stall's other prompt: shopkeeper.offer, then the mayor: mayor.open
+dotnet run --project src/Vocaterra.Host -- --transcript "quiero dos agua por favor" --prompt shopkeeper.need
+dotnet run --project src/Vocaterra.Host -- --transcript "¿dónde está el río?" --prompt mayor.open
 
 # the text loop: shows each prompt (and the agent's line, when the prompt has one), then reads a line;
 # /prompt <id> switches prompt, /quit leaves

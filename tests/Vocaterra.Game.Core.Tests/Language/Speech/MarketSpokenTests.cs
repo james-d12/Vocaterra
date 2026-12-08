@@ -59,12 +59,12 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
     [Trait(TestSpeed.Trait, TestSpeed.Slow)]
     public void TheNumbersFromElevenToTwentyAreHeardInARequest()
     {
-        // At the villager's open prompt (open recognition, no answer set to steer it), each number said in a quantity: the recognizer hears the number word.
+        // At the mayor's open prompt (open recognition, no answer set to steer it), each number said in a quantity: the recognizer hears the number word.
         using var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
 
         var missed = new List<string>();
@@ -98,7 +98,7 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
         _ = session.SubmitSpeak("Hola Luz, quiero dos panes.");
         var turn = Drain(session).Turn!;
 
-        output.WriteLine($"baker-open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"baker.open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("request_item", true), (turn.Intent, turn.Communicated));
         Assert.Equal(2, session.Simulation.Inventory.Count(TestItems.Bread));
     }
@@ -120,7 +120,7 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
         _ = session.SubmitSpeak("Buenos días, Luz, quiero dos panes.");
         var turn = Drain(session).Turn!;
 
-        output.WriteLine($"baker-open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"baker.open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("request_item", true), (turn.Intent, turn.Communicated));
         Assert.Equal(2, session.Simulation.Inventory.Count(TestItems.Bread));
     }
@@ -141,13 +141,13 @@ public sealed class MarketSpokenTests(ITestOutputHelper output)
 
         _ = session.SubmitSpeak("Buenas tardes, ¿cuánto cuesta el pan?");
         var price = Drain(session).Turn!;
-        output.WriteLine($"baker-open: heard '{price.Line}' ({price.Confidence:0.00}) -> {price.Intent}, errors [{string.Join(", ", price.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"baker.open: heard '{price.Line}' ({price.Confidence:0.00}) -> {price.Intent}, errors [{string.Join(", ", price.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("ask_price", true), (price.Intent, price.Communicated));
         Assert.Empty(price.Errors);
 
         _ = session.SubmitSpeak("Vendo tres bloques de madera.");
         var sale = Drain(session).Turn!;
-        output.WriteLine($"baker-open: heard '{sale.Line}' ({sale.Confidence:0.00}) -> {sale.Intent}, errors [{string.Join(", ", sale.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"baker.open: heard '{sale.Line}' ({sale.Confidence:0.00}) -> {sale.Intent}, errors [{string.Join(", ", sale.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("offer_item", true), (sale.Intent, sale.Communicated));
         Assert.Empty(sale.Errors);
         Assert.Equal((1, 3), (session.Simulation.Inventory.Count(ItemId.Wood), session.Simulation.Inventory.Count(ItemId.Coin)));

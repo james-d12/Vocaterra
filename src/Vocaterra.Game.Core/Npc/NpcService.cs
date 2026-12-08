@@ -86,7 +86,7 @@ public sealed class NpcCheckpoint
 }
 
 /// <summary>
-/// The conversations with the NPCs, one agent each (the NPCs of <c>game/npcs.json</c>: the guide, the shopkeeper, the villager and the village's fisher, baker,
+/// The conversations with the NPCs, one agent each (the NPCs of <c>game/npcs.json</c>: the guide, the shopkeeper, the mayor and the village's fisher, baker,
 /// smith and farmer, village-plan V10 to V12): a
 /// <see cref="ConversationContext"/> per agent, the opening line through <c>pipeline.Advance</c> (CR-015), and the turn in two phases
 /// (<c>Analyze</c> once, then <c>Complete</c> with the host's facts, CR-017). It generalises the guide's conversation of S3: her world lines
@@ -98,7 +98,7 @@ public sealed class NpcCheckpoint
 /// <b>A turn.</b> The line is analysed once (typed: the core's scripted recognizer; spoken: Vosk, one decode). The guide's turn then completes the
 /// analysis once to see which host events the verdict raises, computes the facts of her answer (the place, the direction, the recipe) and
 /// completes it again with those facts as host slots and the word skills as extra skills, so the learner is updated once and the replay record
-/// holds the inputs of her line; the shopkeeper and the villager say only slot-free lines and complete the analysis once. After <c>Next</c> the
+/// holds the inputs of her line; the shopkeeper and the mayor say only slot-free lines and complete the analysis once. After <c>Next</c> the
 /// agent's context takes the simulation's digest again, so the next turn starts from the state the world was in when the line was sent.
 /// </para>
 /// <para>
@@ -127,8 +127,8 @@ public sealed partial class NpcService
     /// <summary>The shopkeeper's agent id.</summary>
     public const string ShopkeeperAgent = "shopkeeper";
 
-    /// <summary>The villager's agent id.</summary>
-    public const string VillagerAgent = "villager";
+    /// <summary>The mayor's agent id.</summary>
+    public const string MayorAgent = "mayor";
 
     /// <summary>The agent id of the NPC who gives the player a room (the innkeeper, Y06); she is in <see cref="LodgingState"/> once the room is given, whoever gave it (Y08).</summary>
     public const string LodgingAgent = "innkeeper";
@@ -140,22 +140,22 @@ public sealed partial class NpcService
     // fail-forward counts misses at it). Which prompt an NPC waits on in a state is its NPC file's (NpcEntry.Prompts); the tests name the others.
 
     /// <summary>The bundle's prompt for talking to the guide.</summary>
-    public const string GuidePrompt = "guide-open";
+    public const string GuidePrompt = "guide.open";
 
     /// <summary>The bundle's prompt for the guide's review question ("¿Qué es esto?"): the answer to a review is evaluated on it.</summary>
-    public const string GuideReviewPrompt = "guide-review";
+    public const string GuideReviewPrompt = "guide.review";
 
     /// <summary>The bundle's prompt for the guide's transfer offer ("¿Quieres agua?").</summary>
-    public const string GuideOfferPrompt = "guide-offer";
+    public const string GuideOfferPrompt = "guide.offer";
 
     /// <summary>The bundle's prompt for the shopkeeper's opening question ("¿Qué necesitas?").</summary>
-    public const string StallNeedPrompt = "stall-need";
+    public const string StallNeedPrompt = "shopkeeper.need";
 
     /// <summary>The bundle's prompt for the shopkeeper's bread offer ("¿Quieres pan?").</summary>
-    public const string StallOfferPrompt = "stall-offer";
+    public const string StallOfferPrompt = "shopkeeper.offer";
 
-    /// <summary>The bundle's prompt for the villager.</summary>
-    public const string VillagerPrompt = "villager-open";
+    /// <summary>The bundle's prompt for the mayor.</summary>
+    public const string MayorPrompt = "mayor.open";
 
     /// <summary>The NPC agents, in the order of <c>game/npcs.json</c> (C08; the saves keep the NPCs in this order).</summary>
     public IReadOnlyList<string> AgentIds { get; }
@@ -385,7 +385,7 @@ public sealed partial class NpcService
 
     /// <summary>
     /// The player starts talking to an NPC. When the NPC's state has a transition for the opening event the game picks (the shopkeeper's
-    /// "¿Qué necesitas?", the villager's "Hola.", the guide's transfer offer), the NPC takes it through <c>pipeline.Advance</c> and the opening is
+    /// "¿Qué necesitas?", the mayor's "Hola.", the guide's transfer offer), the NPC takes it through <c>pipeline.Advance</c> and the opening is
     /// a core turn in <see cref="Records"/>; otherwise the opening is the prompt's text. Call it between turns, never while a turn is on the worker.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
@@ -569,7 +569,7 @@ public sealed partial class NpcService
         agent.Context = agent.Context with { Learner = agent.Context.Learner.StepSkills(skills, correct) };
     }
 
-    // The host event the NPC opens the talk with, or null when the prompt's text is the opening. The NPC file's rule decides (village-plan V01): the villager's
+    // The host event the NPC opens the talk with, or null when the prompt's text is the opening. The NPC file's rule decides (village-plan V01): the mayor's
     // "Hola." always, the shopkeeper's question at the first talk, the guide never.
     private static string? OpeningEvent(Agent agent, bool objectiveComplete)
     {

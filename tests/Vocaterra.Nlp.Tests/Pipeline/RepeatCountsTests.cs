@@ -114,12 +114,12 @@ public class RepeatCountsTests
         var next = context.Next(first, now);
 
         Assert.Equal(context.WorldSeed, next.WorldSeed);
-        Assert.Equal("villager", next.AgentId);
+        Assert.Equal("mayor", next.AgentId);
         Assert.Equal(first.Decision.Agent!.Next, next.AgentState);
         Assert.Equal(now, next.Now);
         Assert.Equal(first.Decision.Learner, next.Learner);
         Assert.Equal(Counts(("conj.person", 1), ("noun.number", 1)), next.RepeatCountsByTag);
-        Assert.Equal(ConversationContext.Create(context.WorldSeed, "villager", first.Decision.Agent!.Next, now, first.Decision.Learner, Counts(("conj.person", 1), ("noun.number", 1))), next);
+        Assert.Equal(ConversationContext.Create(context.WorldSeed, "mayor", first.Decision.Agent!.Next, now, first.Decision.Learner, Counts(("conj.person", 1), ("noun.number", 1))), next);
     }
 
     [Fact]
@@ -198,7 +198,7 @@ public class RepeatCountsTests
     {
         var pipeline = TestSupport.Pipeline(TestSupport.WorkedExample);
         var prompt = TestSupport.Bundle.Prompts[TestSupport.OpenPrompt];
-        var fresh = ConversationContext.Create(42, "villager", TestSupport.Context().AgentState, new StoredTimestamp(1_700_000_000), LearnerModel.New());
+        var fresh = ConversationContext.Create(42, "mayor", TestSupport.Context().AgentState, new StoredTimestamp(1_700_000_000), LearnerModel.New());
 
         var result = pipeline.Evaluate(TestSupport.Clip(), prompt, fresh);
 

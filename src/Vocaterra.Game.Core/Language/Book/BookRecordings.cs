@@ -5,7 +5,7 @@ namespace Vocaterra.Game.Core.Language.Book;
 
 /// <summary>
 /// Which recording a row of the book plays (S20b). A noun plays its word card (<c>card.madera</c>); a phrase plays its own recording (<c>phrase.hola</c>)
-/// when it has one, and otherwise the NPC line that already speaks it (the phrase sheet's <c>audioLineIds</c>, for example <c>shop_need.1</c> for
+/// when it has one, and otherwise the NPC line that already speaks it (the phrase sheet's <c>audioLineIds</c>, for example <c>shopkeeper.need.1</c> for
 /// <c>¿Qué necesitas?</c>). The ids are those of the bundle's speech folder; the set of available ids is given, so the resolution is a pure function
 /// and the tests can use the committed folder or a fixed set. Engine free.
 /// </summary>

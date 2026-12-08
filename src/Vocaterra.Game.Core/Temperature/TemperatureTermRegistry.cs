@@ -1,3 +1,5 @@
+using Vocaterra.Game.Core.Content;
+
 namespace Vocaterra.Game.Core.Temperature;
 
 /// <summary>
@@ -70,7 +72,7 @@ public sealed class TemperatureTermRegistry
         {
             if (!seen.Add(spec.Id))
             {
-                problems.Add($"{TemperatureData.RelativePath}: the term '{spec.Id}' is listed twice.");
+                problems.Add($"{GameFiles.Temperature}: the term '{spec.Id}' is listed twice.");
                 continue;
             }
 
@@ -80,7 +82,7 @@ public sealed class TemperatureTermRegistry
             }
             catch (InvalidDataException ex)
             {
-                problems.Add($"{TemperatureData.RelativePath}: {ex.Message}");
+                problems.Add($"{GameFiles.Temperature}: {ex.Message}");
             }
         }
 
