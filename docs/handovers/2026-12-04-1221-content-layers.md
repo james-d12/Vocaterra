@@ -1,7 +1,7 @@
 # Handover: content in layers (the CL series), 2026-12-04
 
 Created: 2026-12-04 12:21 UTC
-Updated: 2026-12-08 13:05 UTC (#91 ready: CI run 48057671537 green twice on 4b38a903; waiting for the owner's merge)
+Updated: 2026-12-08 13:00 UTC (#91 conflicts with main after PRs #100, #101: CLm7 running)
 Workstream: content in layers, the CL series (D-game-41), with core M120 to M124 (block M120 to M139)
 Branch: `feature/content-layers`, pushed to `origin`; HEAD: this handover's commit
 Worktree: `.claude/worktrees/content-layers`
@@ -65,6 +65,13 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
   status section for when the seam is used. **#91 is back in draft.**
 - **M129 and CL25 are done:** gated `--pr` together (merges `362e4fee`, `efd9b031`): 17,372 passed, fuzz 151; one timing test failed under
   load and passed alone (24/24); content hash unchanged `6e36e67c…`; recorded; worktrees and branches removed. **Nothing running.**
+- **PR #91 conflicts with `main` (2026-12-08):** PRs #100 (lessons, Z14 to Z16, core M113 to M117, all in the old names) and #101 (fuzz
+  soak workflow) reached `main` at `b33dd3a3`; a trial merge conflicts in 117 files. Owner: "ok merge from main, we have conflicts".
+  **Running now: CLm7** (Sonnet 5.5, high) in `/home/james/Dev/Vocaterra/.claude/worktrees/clm7`, branch `CLm7-main-merge` (cut from
+  `1031df90`), brief `.claude/briefs/clm7-main-merge.md` (main decides what exists, the branch how it is written; identity corpus kept
+  whole, baseline re-recorded and explained). If its report is lost: read the branch's commits and the uncommitted
+  `.claude/briefs/clm7-report.md` in the worktree, then gate `--pr` (`GATE_TARGET=feature/content-layers scripts/merge-gate.sh --pr
+  "CLm7:CLm7-main-merge"`). #91 is back in draft.
 - **Pull request:** a draft for `feature/content-layers` into `main` (see `gh pr list --head feature/content-layers`); PR #91. Its first CI run
   (47340229366) failed only in the fuzz suite (2 of 145), fixed by CLm1b; CI run 47394589866 after them was green.
 - **Other sessions' worktrees, leave alone:** `.claude/worktrees/lessons` (`feature/lessons`), `.claude/worktrees/z09`
@@ -106,8 +113,8 @@ Previous handover: [2026-12-02-1357-content-layers](done/2026-12-02-1357-content
 
 ## Next steps
 
-1. #91 is ready (CI run 48057671537 green on both attempts, `4b38a903`; description updated). Wait for the owner's merge; merge `main` in
-   again (CLm7, names converted by hand) only if #91 conflicts or the owner asks.
+1. CLm7: verify, gate `--pr`, spot-check (the brief's CLI lines against main's), record, push; then two green CI runs before #91 leaves
+   draft.
 2. For the lessons session (via the owner): Z14 part B is still being written in the old names on `feature/lessons`; whichever of #91 and
    the next lessons PR lands second converts the other's new content's names by hand.
 3. For the owner: the two-intent finding (`docs/nlp/findings.md`, 2026-12-07) is unplanned; `docs/nlp/` examples still name old prompt
