@@ -17,6 +17,7 @@ using Vocaterra.Nlp.Fuzzing.Tests.Oracles;
 using Vocaterra.Nlp.Language.Analysis;
 using Vocaterra.Nlp.Language.Intent;
 using Vocaterra.Nlp.Language.Matching;
+using Vocaterra.Nlp.Language.Normalization;
 using Vocaterra.Nlp.Pipeline;
 using Vocaterra.Nlp.Pronunciation;
 using Xunit.Abstractions;
@@ -618,6 +619,8 @@ public sealed class PipelineFuzzTests(ITestOutputHelper output)
 
     // ---- Agreement with the stages called by hand ------------------------------------------------------------------------------
 
+    // M117 (O14, seed 8pUnXjYEO3T4): the pipeline normalizes with NormalizationOptions.Analysis, which captures the clause breaks that decide whether «no, sé» is negated; the
+    // by-hand stages must use the same options (PipelineHarness.Normalization has no breaks, which the mutation oracles want for their noisy text).
     private static void CheckAgreementWithTheStagesByHand(PipelineCase c, PipelineTrace trace, UtterancePipeline pipeline, PcmClip clip, PromptSpec prompt)
     {
         var services = pipeline.Services;
@@ -625,14 +628,14 @@ public sealed class PipelineFuzzTests(ITestOutputHelper output)
         var asr = services.WordRecognizer.Recognize(clip, RecognitionRequest.Open(pipeline.Options.MaxAlternatives));
         var answerSet = bundle.AnswerSets[prompt.AnswerSetId];
 
-        var normalized = SpanishTextNormalizer.Normalize(asr.Transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal), PipelineHarness.Normalization);
-        var match = AnswerMatcher.Match(normalized, answerSet, prompt.Difficulty, SpanishLanguagePack.Instance, PipelineHarness.Normalization);
+        var normalized = SpanishTextNormalizer.Normalize(asr.Transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal), NormalizationOptions.Analysis);
+        var match = AnswerMatcher.Match(normalized, answerSet, prompt.Difficulty, SpanishLanguagePack.Instance, NormalizationOptions.Analysis);
         var analysis = AnswerCorrections.WithCanonicalWords(
             new LinguisticAnalyzer(bundle.Lexicon, bundle.SpanishMorphology(), SpanishLanguagePack.Instance).Analyze(normalized, GrammarsFor(bundle, prompt), NameFallbacks.For(prompt)),
             normalized,
             match,
             answerSet, SpanishLanguagePack.Instance,
-            PipelineHarness.Normalization);
+            NormalizationOptions.Analysis);
         var intent = prompt.AllowedIntentIds.Count == 0 ? NoIntent : new IntentResolver(bundle.Intents, SpanishLanguagePack.Instance, services.Embeddings).Resolve(normalized, analysis, prompt);
 
         PronunciationResult? pronunciation = null;
@@ -666,7 +669,7 @@ public sealed class PipelineFuzzTests(ITestOutputHelper output)
             services.Versions,
             [.. answerSet.Answers.Select(static answer => answer.Canonical)],
             NearMiss: match.Type == Vocaterra.Nlp.Core.Stages.MatchType.None && prompt.Mode == RecognitionMode.Constrained
-                ? AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, SpanishLanguagePack.Instance, bundle.Lexicon, bundle.AnalysisRules, PipelineHarness.Normalization)
+                ? AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, SpanishLanguagePack.Instance, bundle.Lexicon, bundle.AnalysisRules, NormalizationOptions.Analysis)
                 : null,
             InherentNegation: bundle.Intents.CarriesNegation(intent)));
 

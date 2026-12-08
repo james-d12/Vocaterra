@@ -561,7 +561,10 @@ public static class LanguageOracles
             throw Determinism.Fail(oracle, $"The resolved intent '{resolution.Intent}' is not one of the allowed intents.", context);
         }
 
-        var someGrammarMatches = grammars.Any(g => SlotGrammarMatcher.Match(analysis.Tokens, g, pack) is not null);
+        // M118: a grammar the analyzer matched counts too. The analysis keeps no reading for a name (the [WORD] names and, since M113, the name after a leading greeting:
+        // «hola ronda serpientes por favor» has «ronda» with none), so a match that needs the name's noun reading cannot be made again from analysis.Tokens; the resolver
+        // takes the analyzer's own match then (the same path as a match over a slip's readings, M58).
+        var someGrammarMatches = analysis.MatchedGrammarId is not null || grammars.Any(g => SlotGrammarMatcher.Match(analysis.Tokens, g, pack) is not null);
 
         // M74 widened O7: an intent the grammar rung decides is never one whose reading a grammar the prompt does not allow takes from it (below).
         var outside = language.Bundle.Intents.Intents.Where(i => !candidates.Contains(i))
@@ -640,10 +643,33 @@ public static class LanguageOracles
         }
     }
 
-    // M74's rule, modelled from the match's public counts: the outside match beats the allowed one in the rung's order and names more of the words.
+    /// <summary>
+    /// M118: O7's checks for one line at one prompt (the body of <see cref="Resolver"/> for a single case, without the embedding model and the fresh-resolver repeat), so a
+    /// failing seed can be pinned as a plain test.
+    /// </summary>
+    internal static void ResolverCase(FuzzLanguage language, string text, PromptSpec prompt, FuzzSentence? sentence = null)
+    {
+        var bundle = language.Bundle;
+        var resolver = new IntentResolver(bundle.Intents, language.Pack, null);
+        var normalized = language.Pack.Normalizer.Normalize(text, PipelineHarness.Normalization);
+        var candidates = CandidatesOf(language, prompt);
+        var grammars = candidates.SelectMany(static i => i.Grammars).DistinctBy(static g => g.Id).ToArray();
+        var analysis = NewAnalyzer(language).Analyze(normalized, grammars);
+        var context = new { text, prompt, matchedGrammar = analysis.MatchedGrammarId };
+        var resolution = resolver.Resolve(normalized, analysis, prompt);
+        var diagnostics = new FuzzDiagnostics();
+        CheckResolution("O7", language, resolution, false, candidates, grammars, analysis, sentence, context, diagnostics);
+        CheckOffPrompt("O7", resolver, false, resolution, prompt, normalized, analysis, candidates, context, diagnostics);
+    }
+
+    // M74's rule, modelled from the match's public counts: the outside match beats the allowed one in the rung's order and names more of the words. M118: the rung's
+    // order starts with the clause tokens (M116: the explicit tokens after a leading greeting, without the greeting's own words and its name; for a line without a
+    // greeting they are the explicit tokens), then the explicit tokens, then the literal ones.
     private static bool Outranks(SlotGrammarMatch outside, SlotGrammarMatch allowed) =>
-        (outside.ExplicitTokenCount > allowed.ExplicitTokenCount
-            || (outside.ExplicitTokenCount == allowed.ExplicitTokenCount && outside.LiteralTokenCount > allowed.LiteralTokenCount))
+        (outside.ClauseTokenCount > allowed.ClauseTokenCount
+            || (outside.ClauseTokenCount == allowed.ClauseTokenCount
+                && (outside.ExplicitTokenCount > allowed.ExplicitTokenCount
+                    || (outside.ExplicitTokenCount == allowed.ExplicitTokenCount && outside.LiteralTokenCount > allowed.LiteralTokenCount))))
         && outside.NamedTokenCount > allowed.NamedTokenCount;
 
     // M72 widened O7: the intent of a line the prompt does not take. It is null whenever the intent is known, and at a prompt with no allowed intent (every intent

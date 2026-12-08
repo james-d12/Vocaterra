@@ -186,4 +186,35 @@ public class OffPromptLineTests
         Assert.Equal(new IntentId("state_like"), graded.OffPromptIntent);
         Assert.Equal(once.Errors, graded.Errors);
     }
+
+    // M117 (PR #100's CI, fuzz seed bh8U80lzaDF4): «nosotros vemos» is one pronoun from «nos vemos», an alias of the farewell answer of several answer sets, which made
+    // it a near miss with vocab.wrong over «nosotros» (expected «nos»). A subject pronoun and a clitic play different parts in a clause (the subject of the verb, its
+    // object or reflexive), so one is no slip of the other; a correct line gets no wrong word at a prompt that does not take it, with or without the comma.
+    [Theory]
+    [InlineData("nosotros vemos", "smith.open")]
+    [InlineData("nosotros, vemos", "smith.open")]
+    [InlineData("nosotros, vemos", "farmer.open")]
+    [InlineData("nosotros, vemos", "baker.proc")]
+    [InlineData("nosotros, vemos", "first-words.bye")]
+    [InlineData("nosotros, comemos", "baker.proc")]
+    [InlineData("yo, veo", "baker.proc")]
+    [InlineData("ellos, ven", "baker.proc")]
+    [InlineData("nosotros, vemos el pan", "baker.proc")]
+    public void ASubjectPronounIsNoNearMissOfAClitic(string transcript, string promptId)
+    {
+        var verdict = Evaluate(transcript, promptId).Verdict;
+
+        Assert.DoesNotContain(verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
+    }
+
+    // The slip pairs the tag is for stay: a clitic for a clitic, a subject pronoun for a subject pronoun.
+    [Theory]
+    [InlineData("me vemos", "first-words.bye", "me", "nos")]
+    public void ASlipOfOneClitForAnotherStillNamesItsWord(string transcript, string promptId, string actual, string expected)
+    {
+        var error = Assert.Single(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
+
+        Assert.Equal(actual, error.Actual);
+        Assert.Equal(expected, error.Expected);
+    }
 }
