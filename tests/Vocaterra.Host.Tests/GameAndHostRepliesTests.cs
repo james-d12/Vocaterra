@@ -14,15 +14,15 @@ public sealed class GameAndHostRepliesTests
     private static readonly StoredTimestamp Now = new(1_760_000_000);
 
     [Theory]
-    [InlineData("smith", "smith-open", "xyzzy qwerty")]
-    [InlineData("farmer", "farmer-open", "la tienda está en el pueblo")]
-    [InlineData("smith", "smith-open", "me gusta el río")]
-    [InlineData("fisher", "fisher-open", "tengo dos manzanas")]
-    [InlineData("baker", "baker-open", "hace frío")]
-    [InlineData("baker", "baker-open", "¿qué tiempo hace?")]
-    [InlineData("villager", "villager-open", "llueve")]
-    [InlineData("fisher", "fisher-open", "¿cómo estás?")]
-    [InlineData("smith", "smith-open", "hola")]
+    [InlineData("smith", "smith.open", "xyzzy qwerty")]
+    [InlineData("farmer", "farmer.open", "la tienda está en el pueblo")]
+    [InlineData("smith", "smith.open", "me gusta el río")]
+    [InlineData("fisher", "fisher.open", "tengo dos manzanas")]
+    [InlineData("baker", "baker.open", "hace frío")]
+    [InlineData("baker", "baker.open", "¿qué tiempo hace?")]
+    [InlineData("mayor", "mayor.open", "llueve")]
+    [InlineData("fisher", "fisher.open", "¿cómo estás?")]
+    [InlineData("smith", "smith.open", "hola")]
     public void TheHostAndTheGameSayTheSameReply(string npc, string prompt, string line)
     {
         var hostSession = new ConversationSession(GameContent.Bundle, Seed);
@@ -38,10 +38,10 @@ public sealed class GameAndHostRepliesTests
     }
 
     [Theory]
-    [InlineData("hace frío", "smith-open", "Sí, hace frío.")]
-    [InlineData("llueve", "farmer-open", "¡Sí!")]
-    [InlineData("¿qué tiempo hace?", "baker-open", "Hoy hace sol.")]
-    [InlineData("¿cómo estás?", "fisher-open", "Bien, gracias. ¿Y tú?")]
+    [InlineData("hace frío", "smith.open", "Sí, hace frío.")]
+    [InlineData("llueve", "farmer.open", "¡Sí!")]
+    [InlineData("¿qué tiempo hace?", "baker.open", "Hoy hace sol.")]
+    [InlineData("¿cómo estás?", "fisher.open", "Bien, gracias. ¿Y tú?")]
     public void TheHostPrintsTheNewRepliesAsItsAgentLine(string line, string prompt, string reply)
     {
         var session = new ConversationSession(GameContent.Bundle);

@@ -2,7 +2,7 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "oven-wood",
-  "about": "The baker's order (VILLAGE_PLAN 3.4, V11): from play session 4, five wood brought to Luz at the bakery (the trees at the forest's edge); she pays four coins (baker.delivered, then baker.pay in game/host-events.json), which buy two of her loaves (bread is two coins, baker.sell_bread). Told by the lesson numeros-y-pan (puedo buscar madera, the job and its pay, then voy a buscar madera, the wood and the delivery): a learner who carries five wood already is paid only once the lesson reaches its step that waits for the delivery (lesson, V14). Asking in Spanish is the lesson's; since D-game-27 (issue #42, handOver) the learner hands the goods over in Spanish when the NPC asks for them, and «no sé» or two missed lines hand them over anyway. Since issue #54 the order is a task the player takes on: until it is given it is not shown, counted or delivered. When the talk opens, Luz offers it (baker_offer_order, a yes-or-no question at baker-order-offer); «sí» gives it, «no» puts it off until the next day. Its lesson gives it at b7-order, where Luz names the job and its pay and asks if that is all right (lessonStep, Z09); a player who took the order from her offer before the class was open, or did it, is not asked again.",
+  "about": "The baker's order (VILLAGE_PLAN 3.4, V11): from play session 4, five wood brought to Luz at the bakery... (notes: content/notes/game/objectives/oven-wood.md)",
   "session": 4,
   "deliverTo": "baker",
   "deliver": [

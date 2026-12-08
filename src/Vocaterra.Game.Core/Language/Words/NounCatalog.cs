@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Voxel;
@@ -53,8 +54,6 @@ public sealed record NounEntry(
 /// </remarks>
 public sealed class NounCatalog
 {
-    /// <summary>The catalogue's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/nouns.json";
 
     private readonly Dictionary<string, NounEntry> _byLemma;
     private readonly Dictionary<ItemId, NounEntry> _byItem;
@@ -110,7 +109,7 @@ public sealed class NounCatalog
     public IReadOnlySet<string> Articles { get; }
 
     /// <summary>
-    /// Builds the catalogue from the bundle's host file <see cref="RelativePath"/>, whose bytes are the ones the load hashed against the
+    /// Builds the catalogue from the bundle's host file <see cref="GameFiles.Nouns"/>, whose bytes are the ones the load hashed against the
     /// manifest.
     /// </summary>
     /// <param name="bundle">The bundle, loaded with hash verification (the file must be a host file of it).</param>
@@ -119,16 +118,16 @@ public sealed class NounCatalog
     public static NounCatalog Load(ContentBundle bundle, IItemCatalogue catalogue)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Nouns, out var bytes))
         {
             throw new InvalidDataException(
-                $"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+                $"The bundle has no host file {GameFiles.Nouns}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         return Parse(bundle, Encoding.UTF8.GetString(bytes.Span), catalogue);
     }
 
-    /// <summary>Builds the catalogue from the file's text (the same format as <see cref="RelativePath"/>).</summary>
+    /// <summary>Builds the catalogue from the file's text (the same format as <see cref="GameFiles.Nouns"/>).</summary>
     /// <exception cref="InvalidDataException">The text is malformed, names an unknown item or block, or names a lemma with no noun reading.</exception>
     /// <param name="bundle">The bundle (its lexicon and normaliser).</param>
     /// <param name="json">The file's text.</param>
@@ -142,7 +141,7 @@ public sealed class NounCatalog
         var root = document.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1)
         {
-            throw new InvalidDataException($"{RelativePath} must have schemaVersion 1.");
+            throw new InvalidDataException($"{GameFiles.Nouns} must have schemaVersion 1.");
         }
 
         var nouns = new List<NounEntry>();
@@ -156,7 +155,7 @@ public sealed class NounCatalog
             {
                 if (!claimedItems.Add(kind))
                 {
-                    throw new InvalidDataException($"{RelativePath} names item {kind} more than once.");
+                    throw new InvalidDataException($"{GameFiles.Nouns} names item {kind} more than once.");
                 }
             }
 
@@ -174,7 +173,7 @@ public sealed class NounCatalog
                     var kind = ItemNamed(catalogue, label.Name);
                     labels[kind] = items.Contains(kind) && label.Value.GetString() is { Length: > 0 } text
                         ? text
-                        : throw new InvalidDataException($"{RelativePath}: '{lemma}' labels '{label.Name}', which it does not name, or with no text.");
+                        : throw new InvalidDataException($"{GameFiles.Nouns}: '{lemma}' labels '{label.Name}', which it does not name, or with no text.");
                 }
             }
 
@@ -189,7 +188,7 @@ public sealed class NounCatalog
             {
                 if (!lemmas.Contains(source))
                 {
-                    throw new InvalidDataException($"{RelativePath}: '{noun.Lemma}' comes from '{source}', which is not a catalogue noun.");
+                    throw new InvalidDataException($"{GameFiles.Nouns}: '{noun.Lemma}' comes from '{source}', which is not a catalogue noun.");
                 }
             }
         }
@@ -234,10 +233,10 @@ public sealed class NounCatalog
         lemma is not null && pos == "noun" ? ForLemma(lemma) : null;
 
     private static ItemId ItemNamed(IItemCatalogue catalogue, string? name) =>
-        (name is null ? null : catalogue.Find(name))?.Id ?? throw new InvalidDataException($"{RelativePath} names an unknown item '{name}'.");
+        (name is null ? null : catalogue.Find(name))?.Id ?? throw new InvalidDataException($"{GameFiles.Nouns} names an unknown item '{name}'.");
 
     private static BlockId BlockNamed(string? name) =>
-        BlockDefinition.FromName(name)?.Id ?? throw new InvalidDataException($"{RelativePath} names an unknown block '{name}'.");
+        BlockDefinition.FromName(name)?.Id ?? throw new InvalidDataException($"{GameFiles.Nouns} names an unknown block '{name}'.");
 
     private static NounEntry Describe(
         ContentBundle bundle,
@@ -251,7 +250,7 @@ public sealed class NounCatalog
         var gender = bundle.Lexicon.EntriesForLemma(lemma)
             .Select(static e => e.ToFeatures())
             .FirstOrDefault(static f => f.Pos == "noun" && f.Gender is not null)?.Gender
-            ?? throw new InvalidDataException($"{RelativePath}: '{lemma}' has no noun reading with a gender in the lexicon.");
+            ?? throw new InvalidDataException($"{GameFiles.Nouns}: '{lemma}' has no noun reading with a gender in the lexicon.");
         var morphology = bundle.LanguageMorphology;
         var number = pluralOnly ? "pl" : "sg";
         return new NounEntry(

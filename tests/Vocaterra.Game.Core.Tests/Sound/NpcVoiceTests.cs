@@ -31,12 +31,12 @@ public sealed class NpcVoiceTests
         var logs = new List<string>();
         var voice = Voice(output, logs, muted: false);
 
-        voice.Say(NpcService.VillagerAgent, ["Hola.", "¡Hola! ¿Qué buscas?"]);
-        Assert.Equal(["villager_hello.1"], Played(logs));
+        voice.Say(NpcService.MayorAgent, ["Hola.", "¡Hola! ¿Qué buscas?"]);
+        Assert.Equal(["mayor.hello.1"], Played(logs));
 
         output.Finish();
         voice.Update();
-        Assert.Equal(["villager_hello.1", "villager_greet.1"], Played(logs));
+        Assert.Equal(["mayor.hello.1", "mayor.greet.1"], Played(logs));
 
         output.Finish();
         voice.Update();
@@ -53,7 +53,7 @@ public sealed class NpcVoiceTests
         voice.Play(SpeechSpeakers.Guide, "¿Quieres agua?", slow: false);
         voice.Play(SpeechSpeakers.Guide, "¿Quieres agua?", slow: true);
 
-        Assert.Equal(["guide.review.phrase.no_gracias.1", "guide.review.phrase.no_gracias.1.slow"], Played(logs)); // the first line with that text (S11 added two)
+        Assert.Equal(["guide.offer.1", "guide.offer.1.slow"], Played(logs)); // the first line with that text (CL09: the pool order changed with the names)
     }
 
     [Fact]
@@ -66,9 +66,9 @@ public sealed class NpcVoiceTests
         voice.Say(NpcService.ShopkeeperAgent, ["¿Qué necesitas?"]);
         voice.Say(NpcService.ShopkeeperAgent, ["¿Quieres pan?"]);
 
-        Assert.Equal(["shop_need.1", "shop_offer.1"], Played(logs));
+        Assert.Equal(["shopkeeper.need.1", "shopkeeper.offer.1"], Played(logs));
         Assert.Equal(1, output.Stops);
-        Assert.Contains("voice: cut off shop_need.1", logs);
+        Assert.Contains("voice: cut off shopkeeper.need.1", logs);
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public sealed class NpcVoiceTests
 
         Assert.Equal(1, voice.Missing);
         Assert.Empty(output.Clips);
-        Assert.Contains(logs, static line => line.StartsWith("voice: missing guide.review.phrase.no_gracias.1.wav", StringComparison.Ordinal));
+        Assert.Contains(logs, static line => line.StartsWith("voice: missing guide.offer.1.wav", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -150,9 +150,9 @@ public sealed class NpcVoiceTests
         var logs = new List<string>();
         var voice = Voice(output, logs, muted: false);
 
-        voice.Say(NpcService.VillagerAgent, ["Hola."]);
+        voice.Say(NpcService.MayorAgent, ["Hola."]);
 
-        Assert.Equal(["villager_hello.1"], Played(logs));
+        Assert.Equal(["mayor.hello.1"], Played(logs));
         Assert.Equal(0, voice.Missing);
         Assert.Single(output.Clips);
         Assert.True(output.Clips[0].Samples.Length > 0);
@@ -161,15 +161,15 @@ public sealed class NpcVoiceTests
     [Fact]
     public void AnNpcCopyWithNoFilePlaysTheGuidesFileOfTheSameLine()
     {
-        // V30: «Hola.» as the baker's copy of villager_hello.1, whose file is not in the folder: the villager's (the shared line's) file plays, and the voice counts the fall back.
-        var copy = new SpeechLine("villager_hello.1.baker", "baker", "Hola.", SpeechKind.NpcCopy);
+        // V30: «Hola.» as the baker's copy of mayor.hello.1, whose file is not in the folder: the mayor's (the shared line's) file plays, and the voice counts the fall back.
+        var copy = new SpeechLine("mayor.hello.1.baker", "baker", "Hola.", SpeechKind.NpcCopy);
         var output = new FakeOutput();
         var logs = new List<string>();
         var voice = new NpcVoice(Committed.Value.Speech, new SpeechIndex([.. Committed.Value.Lines, copy]), output, muted: false, logs.Add);
 
         voice.Say("baker", ["Hola."]);
 
-        Assert.Equal(["villager_hello.1"], Played(logs));
+        Assert.Equal(["mayor.hello.1"], Played(logs));
         Assert.Equal((1, 1, 0), (voice.FellBack, voice.Played, voice.Missing));
         Assert.Single(output.Clips);
     }
@@ -210,7 +210,7 @@ public sealed class NpcVoiceTests
             voice.Update();
         }
 
-        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shop_need.1"], Played(logs));
+        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shopkeeper.need.1"], Played(logs));
         Assert.Equal(0, output.Stops);
         Assert.False(voice.Busy);
     }
@@ -241,8 +241,8 @@ public sealed class NpcVoiceTests
         Assert.Equal(2, turn.GuideLines.Count);
         var played = Played(logs);
         Assert.Equal(3, played.Length);
-        Assert.StartsWith("shop_give.", played[0], StringComparison.Ordinal);
-        Assert.Equal(["shop_offer.1", "card.botella"], played[1..]);
+        Assert.StartsWith("shopkeeper.give.", played[0], StringComparison.Ordinal);
+        Assert.Equal(["shopkeeper.offer.1", "card.botella"], played[1..]);
         Assert.Equal(0, output.Stops);
         Assert.DoesNotContain(logs, static line => line.StartsWith("voice: cut off", StringComparison.Ordinal));
         Assert.False(voice.Busy);

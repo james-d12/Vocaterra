@@ -1,47 +1,22 @@
 {
   "answerSetId": "lesson-we-have",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "want",
       "canonical": "queremos pan y agua",
-      "aliases": ["nosotros queremos pan y agua", "queremos pan", "queremos agua"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["nosotros queremos pan y agua", "queremos pan", "queremos agua"]
     },
     {
       "answerId": "have",
       "canonical": "tenemos fruta",
-      "aliases": ["nosotros tenemos fruta", "tenemos una fruta", "tenemos frutas", "tenemos pan"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["nosotros tenemos fruta", "tenemos una fruta", "tenemos frutas", "tenemos pan"]
     },
     {
       "answerId": "need",
       "canonical": "necesitamos monedas",
-      "aliases": ["nosotros necesitamos monedas", "necesitamos una moneda", "necesitamos pan", "necesitamos agua"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["nosotros necesitamos monedas", "necesitamos una moneda", "necesitamos pan", "necesitamos agua"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know-again-slower" }
   ]
 }

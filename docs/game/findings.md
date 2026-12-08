@@ -177,6 +177,110 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   Z07c; for Z10, which re-cuts that lesson).
 - **CI on PR #89 green (2026-12-02, run 46965826329)** after Z07c, M107 and M108: `build-and-test` (with the fuzz suite) and
   `languagetool` passed. The run before (46955961356) had one fuzz failure left, fixed by M108.
+- **CL01, one content locator (2026-12-02, D-game-41).** The game finds its bundle through `GameContentPaths`
+  (`Vocaterra.Game.Core/Content`: `VOCATERRA_CONTENT_DIR` first, then the folders above the executable and the current directory, as
+  `GameBundle.Locate` did) and names its host files once, in `GameFiles` (33 entries; the 23 loaders' own `RelativePath` constants are
+  gone). The core's tests' `tests/Shared/GameBundleLocator.cs` now reads `VOCATERRA_CONTENT_DIR` first too (it ignored it). About 35 test
+  files and six scripts stopped spelling the path; the scripts source `scripts/lib/content-paths.sh`. The merge gate uses its
+  repository-relative names, so an environment variable never changes what the gate checks. Guards: `ContentPathGuardTests` (the bundle path
+  in a string literal only in the two locators, the guard itself and the core CLI's usage text) and `GameFilesTests` (every entry exists,
+  every JSON file under `game/` is listed). Still spelling the path, on purpose: `.github/workflows/ci.yml` and some docs (CL12 updates them).
+  The agent's full run failed one rule test (`ArchitectureRulesTests`' Environment allow-list named the old file), fixed and re-run alone.
+  Before and after identical: `prerender-speech.sh --check` (1,758 unchanged) and two host demos byte for byte; no file under `content/`.
+  Gated (merge `8baac6ec`): 15,318 passed, 9 skipped; timing 24; no flaky.
+- **CL02 (core M120), the agent shorthand (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: its every-state
+  rules read the loaded `AgentDefinition` (no raw agent JSON in the game), so they see the expanded agents. The first gate was killed at the
+  shared 16 GB memory cap (exit 143) while another session's full test run was going; it was re-run once that run ended, as the
+  machine rules say. Gated (merge `60aa1a10`): 15,385 passed, 9 skipped; timing 24; no flaky. The gate warned that the suite took 20
+  percent longer (1,027 s to 1,230 s). The growth was in classes the milestone did not touch (`ProceduralCurrentsTests` 253 s to 345 s,
+  `OpenFallbackMeasurementTests` 231 s to 340 s), under a load average near 30, so it is load, not the change.
+- **CL05, the authoring library and read-only CLI (2026-12-02, D-game-41).** `tools/Vocaterra.Authoring` (the library: `Workspace`,
+  `IdIndex`, `NpcGraph`, `LessonScript`, `TalkSession`; references Vocaterra.Game.Core only, no package) and `tools/Vocaterra.Authoring.Cli`
+  (`check [--watch]`, `refs <id>`, `graph <npc>` in Mermaid or text, `talk <npc> [--script]` on `NpcService` with the `--transcript` seed
+  and time, `lesson <id>`), run by `scripts/content.sh author <command>`; `content/README.md` has a "Tools" section. One line outside the
+  tools: `InternalsVisibleTo Vocaterra.Authoring` in Vocaterra.Game.Core, so `Workspace` lists every validator problem rather than the
+  load's first throw. Known limits: `refs` matches exact ids, keys and locale-key segments, not prose; `manifest.json`, `provenance.json`,
+  `speech/` and the imported lexicon are not indexed; `talk` runs in an empty world (a purchase answers "you need more coins"). The
+  expected outputs (`tests/Vocaterra.Authoring.Tests/Expected/`, re-recorded with `VOCATERRA_RECORD_GOLDEN=1`) move with CL07, CL09 and
+  CL12. The gate's licence scan does not cover the new projects (no packages beyond the test ones). Gated (merge `8a9283a2`): 15,404
+  passed, 9 skipped; timing 24; no flaky.
+- **CL03 (core M121), the catalog defaults (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For CL08: four tests read the
+  dialogue, prompt or answer-set files directly and will break when CL08 shortens or splits them (`FontTests` lines 70 and 81,
+  `FourthNpcTests` 132 to 137, `WeatherAnswerBundleTests` 92, `GrammarStringsExtractorTests` 156); its brief must name them. Gated (merge
+  `eb66df64`): 15,471 passed, 9 skipped; timing 24; one FLAKY: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` threw
+  `OutOfMemoryException` and passed alone. It is the test that threw the same exception under memory pressure in T9's run (above); the
+  machine was shared with other sessions' builds then (load 13 to 17). Not caused by CL03.
+- **CL06, housekeeping, with core M122 (2026-12-02, D-game-41).** Stopped by the owner before its first report, then finished on the owner's word
+  ("cl06 finish it"), paused and resumed once more. 29 `about` fields over 160 characters (35,742 characters) moved, word for word, into
+  `content/notes/game/` (listed in `content/notes/README.md`), by the re-runnable `scripts/migrations/cl06-prose-out.py` (a second run moves
+  nothing); the 20 `about` fields left are one line each. Guard `ProseLengthTests`: an `about`, `notes` or `description` with a line break
+  or over 160 characters fails, naming the file and path. M122: the core reads `effects/effects.json` through the source when present,
+  else an empty table; the file and its provenance item are deleted; no fuzz tolerance was needed. One key style: `generatedBy` in the
+  game's 14 files and schemas; camelCase keys in `content/speech-index.json` (SpeechRender, `GrammarStringsExtractor`); the core's lexicon
+  `generated_by` and `provenance.json` left as they are. The content hash is now `9ad3d227…` (was `b1cbcda4…`); the goldens did not
+  move; the save fixture's `stateDigest` moved once, since it hashes the raw bytes of `world.json`, `biomes.json` and `underground.json`.
+  `prerender-speech.sh --check`: 1,758 unchanged. *First gate FAILED* (one test, not flaky): CL10's
+  `BundleSourceProofTests.AProblemWithALayeredFileNamesThePhysicalFile` damaged `effects/effects.json`, which CL06 deleted: each branch
+  passed alone, the merge did not. The failed merge was dropped from the local feature branch (never pushed); the test now damages
+  `game/items.json`; no other test assumed the effects file. Once, a solution-wide run rejected `Vocaterra.Authoring.Tests.dll` as an
+  invalid argument; it passed alone and in the next runs (watch for it). Gated (merge `97b999ed`): 15,842 passed, 9 skipped; timing 24;
+  no flaky.
+- **CL04, JSON schemas for the core's formats (2026-12-02, D-game-41).** 14 draft-07 schemas in `content/schema/core/` (agent, behaviour,
+  intents, prompts, dialogue, answer set, shared answers, feedback policy, evaluation config, effects, lexicon, lexicon source sidecar,
+  provenance, manifest), each accepting the long form and the CL02 and CL03 shorthand, strict where the loader refuses unknown keys and open
+  where it ignores them, every property described. `mappings.json` maps globs to schemas (first match wins; no `$schema` key in the hashed
+  core files); `content/schema/README.md` gives the VS Code and JetBrains snippets (`.vscode/` is ignored by git). Guard `CoreSchemaTests`
+  (Game.Core.Tests, NJsonSchema): all 88 core JSON files of the bundle, the 4.7 MB Wiktionary lexicon included, validate in about 4 s,
+  plus valid and invalid fixtures for every shorthand form and loader refusal. *Found:* `AgentShorthand.cs`'s class summary names an `npc`
+  key on an include, which the loader refuses (`npc` goes in `with`): the comment is wrong; the prompts' `mode` and `difficulty` are
+  optional in the loader (the enum's first value), which the core's docs do not say; the lexicon's `case`, `verbForm`, `declension`,
+  `particle` and `register` are always null for Spanish. The evaluation config's schema requires every number, stricter than the loader
+  (a missing number reads as 0), on purpose. Gated (merge `1e8dbd38`): 15,588 passed, 9 skipped; timing 24; no flaky; the test-time warning
+  (975 s to 1,134 s) under a load of 10 to 17 from other sessions, the new tests taking about 4 s.
+- **CL10 (core M123), the bundle source and layout (2026-12-02).** The core's finding is in `docs/nlp/findings.md`. For the game: the
+  seam stops at the core; the game still finds files through `GameContentPaths` (CL11 makes it read through a source). CL10's prompt
+  overlay reached CL04's prompts schema in a follow-up on the same branch (the overlay form, nine invalid fixtures). Gated (merge
+  `028955aa`): 15,685 passed, 9 skipped; timing 24; no flaky.
+- **CL11, the game reads through the bundle source (2026-12-02, D-game-41).** `GameContentPaths.Open(path?)` is the one place that opens
+  the content: it returns a `GameContentRoot` (the root, the bundle source, the locale source, `Physical` and `PhysicalFolder` for tools
+  that write, the grammar, schema, phrases and speech-index paths). A root with `layout.json` opens as a `LayoutSource`; any other folder
+  is a bundle folder (`DirectorySource`) whose parent is the root. `VOCATERRA_CONTENT_DIR` now names the content root, and a bundle folder
+  still works. The host files were already read from the loaded bundle's verified bytes, so they follow the layout by virtual path. The
+  locale is a bundle of its own (its own manifest and hash), so it has its own optional `locale-layout.json` at the root, else
+  `content/locale`. `GameLanguages`, `LocaleBundle`, the host, `GameSetup`, `SceneLocator`, SpeechRender, the authoring tools and the world
+  preview take the source. The Spanish pack's seed is one MSBuild property, `VocaterraLexiconSeed`. The scripts pass `--layout` when a
+  layout exists; `merge-gate.sh` uses two fixed, repository-relative values (`CONTENT_GATE_BUNDLE_ARG`, `CONTENT_GATE_LAYOUT_ARGS`) that equal
+  the old arguments while no layout is committed. Guards: `GameContentSourceTests` (the real content, an identity layout and a layered copy
+  load the same hashes, core catalogs, host-file bytes and about 20 `GameData` catalogs) and `OnlyTheLocatorDecidesBetweenALayoutAndAFolder`.
+  Before and after identical: the host demos (two stall-need and one villager-open transcript, `--validate-content`, `--help`, the
+  3,920-line `--grammar-strings` output) and `prerender-speech.sh --check` (1,758 unchanged). **For CL12:** the content tool's `grammar`
+  takes no `--layout` (a core change before the move); `NpcVoice` and `SpeechStore` read WAVs from a folder, so a layout must map `speech/`
+  whole; `tests/Shared/GameBundleLocator.cs`, `Repo.cs` and `TempBundle` read files from disk and must follow; the `--content` help texts
+  still say "bundle folder". Gated (merge `81d2cd91`): 15,695 passed, 9 skipped; timing 24; no flaky.
+- **A recurring test-time warning (2026-12-02).** Three gates of the CL series warned that the suite grew 16 to 29 percent, each time in
+  classes the milestone did not touch, above all `OpenFallbackMeasurementTests` (231 s to 373 s) and `ProceduralCurrentsTests`, and each
+  time while another full suite shared the machine (load 10 to 17). The gate compares against the previous gate whatever the load; read the
+  warning with the load beside it.
+- **CLm1, the series renumbered and `main` merged in (2026-12-04, D-game-41).** The series' core milestones are M109 to M112 now (M120 to M123 since the second renumber, CLm2)
+  (were M105 to M108, which `main` gave the Z series): 41 files, every hit a CL one; commits before 2026-12-04 keep the old numbers.
+  Then `origin/main` at `46570ab2` (PRs #87 to #89: Z01 to Z08 with core M102 to M108, G01 to G04) merged, 13 files in conflict. What
+  the text merge missed: `AgentShorthand.Convert` dropped main's new `negated` condition (fixed); the agent and behaviour schemas lacked
+  `negated` and the intents schema main's `inherentNegation` (added); main's new code used `LessonBook`'s removed `RelativePath`
+  constant, which broke the build (now `GameFiles.Lessons` and `GameFiles.Phrases`). CL06's prose move ran on main's new `about` lines,
+  and main's `speech-index.json` took CL06's camelCase keys (`prerender-speech.sh --check`: 993 lines, nothing to render). Main renamed
+  the save fixture to `save-v14.json`; its `stateDigest` moved by CL06's key style, as v13's did. Four of CL05's authoring expected
+  outputs moved by main's content and were re-recorded; the goldens did not move. The content hash is `dd996bc1…`. Gated (merge
+  `371b74fd`): 16,830 passed, 9 skipped; timing 24; no flaky; the suite took 1,024 s against 932 s (more tests, no warning).
+- **CLm1b, CI's fuzz suite after CLm1 (2026-12-04).** PR #91's first CI run (47340229366) failed 2 of 145 fuzz tests
+  (`PipelineFuzzTests`, seeds `66FnNCjuBkt5` and `fI9t_HQUAFt5`): the fuzz bundle did not load ("state 'idle' uses undefined variant
+  pool 'fuzz_plain'" in every agent). A CL03 regression, not the merge's: since M121 an action's `variantPoolId` defaults to its
+  `dialogueIntent` when the dialogue has a pool of that name, and the harness's `{"dialogueIntent":"fuzz_plain"}`, meant to have no
+  pool, got one the agent does not list. The loader behaves as documented; the harness now writes `"variantPoolId": null`. The gates
+  never run the fuzz suite (D-game-34 item 58), so CL03's gate could not see it; this is the first CI run of the series. Gated (merge
+  `392543d5`): 16,830 passed; timing 24; fuzz suite 145/145 in the agent's run; the test-time warning (16 percent) came from CL21's
+  suite sharing the machine.
+- **CL21 (core M124), `grammar --layout` (2026-12-04).** Closes CL11's finding that `grammar` took no layout. The core's finding is in
+  `docs/nlp/findings.md`. Gated (merge `dcd371a0`): 16,833 passed; timing 24; no flaky.
 - **Z09, lesson 6 «Números y pan» (2026-12-04).** Resumed from its 2026-12-02 WIP; the resumed branch had 3 failing fast tests (missing
   intent examples, the v14 save fixture's phrase records, a count), fixed by the agent. Gated (merge `4d8c3dc8`): 16,351 passed, 9
   skipped; timing 24; no flaky; without models 16,300 passed. CLI: 39 said phrases and variants correct at their prompts, no core gap.
@@ -209,8 +313,151 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   (tests only). The Lessons page's «meet León first» note for `como-es` (from Z10) should be checked against the `meeting` flag.
 
 - **Z11b, small fixes (2026-12-07).** Merge `84bb93f8` (16,558 passed, timing 24, fuzz 147, no flaky). Lesson 9's thanks is said once: the step `c5-thanks` repeated the delivery's own reply (`farmer.delivered`) and is gone (14 steps). Z10b's finding that lesson 6's review `b1-how` is skipped on time did not reproduce: El pueblo (session 3) credits `voy-a-comprar-pan` at `r10-plan`, so at session 4 it is due and `b1-how` asks it; now pinned by `NumerosYPanLessonTests.TakenOnTimeAtSessionFourTheClassAsksElPueblosPlanAsItsFirstReview`, with no content change. The Lessons page's «meet {npc} first» (`ui.bookLessonMeet`) is true for `como-es` (the class opens on the first talk with León, which marks him met) and is kept; a test pins it. Not checked in a real play.
+- **CLm2, the series renumbered again and PR #90 merged in (2026-12-04 and 05, D-game-41).** `main` took M109 and M110 for the Z series'
+  fuzz fixes, so the series' core milestones moved to M120 to M124 and keep the block M120 to M139 (41 files, every hit a CL one). Then
+  `origin/main` at `11fc67d2` (PR #90: Z09 to Z11's lessons, core M109 and M110) merged, 11 files in conflict: three objectives took
+  main's text and sessions and CL06's prose script moved 3 fields to `content/notes/`; `speech-index.json` main's entries in camelCase
+  keys (989 lines, nothing to render); the save fixture kept this branch's `stateDigest`; `ContentSchemaFuzzTests` and
+  `KnownTolerances` kept both sides. Main added nothing to the core formats beyond what CLm1 carried. Five authoring expected outputs
+  moved by main's content and were re-recorded; the goldens did not move. Content hash `9fedc105…`. Fuzz suite 149/149 in the agent's
+  run. Paused by the owner before its last full run; the first gate on 2026-12-05 stopped on a conflict between the pause record and
+  CLm2's renumber in two documents (resolved on the branch), so it tested the feature branch alone. Gated (merge `ce5aeafc`): 16,990
+  passed, 9 skipped; timing 24; no flaky. The test-time warning (951 s to 1,191 s) compares with that branch-alone run, which had
+  158 fewer tests; `OpenFallbackMeasurementTests` took 301 s, over the 5-minute line, as it has hovered near it (253 to 312 s) all series.
+- **FLAKY again: `GuideTurnTests.TheCursorTileIsNamedWhenTheGuideIsAskedWhatThisIs` (2026-12-05).** In the first CLm2 gate (the
+  feature branch alone) it threw `OutOfMemoryException` in `VoxelGrid.BlocksOfKind` (`List.AddWithResize`) and passed alone. The third
+  time (T9, CL03, now); always under a shared machine. Worth a look: `BlocksOfKind` builds an unbounded list of a whole grid's blocks.
+- **CLm3, PRs #93 to #95 merged in (2026-12-07, D-game-41).** `origin/main` at `d574523d` (Z11 and Z11b; dev-velocity phases 1 to 5)
+  merged, 14 files in conflict. Main's structure kept and the series' changes carried into it: CL01's locator in `LaunchOptions.Usage.cs`
+  (main's partial split), the locator, layout handling and `author` in main's `content.sh`, `merge-gate.sh` and `prerender-speech.sh`.
+  Main's single-process `gate-check` reads the bundle through the bundle source and takes `--layout` like `validate`, `hash` and
+  `grammar` (`RunOfflineOnBundle` takes the layout source; test `GateCheckTakesTheLayout_AndGivesTheVerdictOfTheFolder`); no new core id.
+  `ci.yml`: the authoring tests join the "Game, WorldPreview and Authoring" job, and the gate's `game` scope runs them too; CI's
+  `gate-check` step still names `content/game-v1` (CI is not layout-mapped). `water-for-plants.json` took main's text, CL06's prose
+  script moved 1 field. The path guard flagged nothing in main's new code. Two authoring expected outputs moved (`lesson-list`,
+  `refs-en-la-panaderia`) and were re-recorded; the goldens and the save digest did not move. Content hash `7cccc40b…`. Speech: 989
+  lines, nothing to render. Merged first (`a81da2a9`, the merge replaces the gate), then gated with main's gate `--pr`: 17,119 passed,
+  9 skipped; timing 23 and 1 flaky; fuzz 149/149; licence scans passed. All assemblies 976 s (1,191 s at the last gate).
+- **FLAKY: `ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` (2026-12-07).** Failed in CLm3's timing step and passed
+  alone; another session's build ran beside the gate.
+- **CL08, the defaults migration (2026-12-07).** `content migrate defaults [--check]` (authoring CLI, `scripts/content.sh migrate defaults`)
+  rewrites `dialogue/`, `answer-sets/` and `prompts/` to CL03's defaults and writes the shared answer lists it needs. Measured on
+  `content/game-v1` (before, then after): dialogue 2,993 to 2,513 lines; answer sets 80 files and 3,340 lines to 80 files, 9 shared lists
+  (`answer-sets/shared/`, 96 includes) and 1,914 lines; prompts 982 to 699 lines and 98 prompts (50 of them lost `ask_help, dont_know`,
+  the rest keep their lists as written). Left out: 482 `poolId`, 579 `lineId`, 411 answer dialect lists. The file's defaults are
+  `mode` Constrained, `difficulty` Beginner, `allowedIntentIds` `ask_help, dont_know`, `slotGrammarIds` []. A run needs five sets to repeat it
+  before it becomes a shared list (a list costs a file). The proof (`DefaultsMigrationTests`): the committed bundle written back in the long form,
+  migrated, gives the same catalogs, the same bytes for dialogue, answer sets and prompts, and a second run plans nothing. The content hash changed
+  once. Four tests read or edited the raw files and needed the loader or the object shape of `prompts.json`; the core tests that edited the prompt
+  array now go through `CatalogLoaderTests.PromptArray`. The bundle has 98 prompts, not the 86 the CL03 finding counted.
+  Outside its brief: it edited the core's tests (`tests/Vocaterra.Nlp.Tests`: the `PromptArray` helper, `TestSupport.AddPrompt` writing
+  `"defaults": false`, one assertion in `CatalogLoaderTests` narrowed to the included list's own answer); test-only and mechanical, so
+  accepted by the orchestrator rather than split into a core milestone. Found in the spot-check: the authoring `IdIndex` read ids from raw
+  JSON, so `refs farmer_sun.1` said "defined: nowhere" once the `lineId` was implied; fixed on the branch (implied line, pool, shared-answer
+  and prompt-default ids; `IdIndexImpliedTests`, which also checks that every loaded line and prompt id has a definition). Hash
+  `a9260f57…`. Gated (merge `ffd28d69`): 17,151 passed, 9 skipped; timing 24; no flaky. The gate's 21 percent test-time warning (976 s to
+  1,178 s) is in world and voxel classes CL08 did not touch, with M125 and another session building beside it: load.
+- **CL07, the agents in behaviour modules (2026-12-07, D-game-41), with core M125.** `content migrate agents [--check]` (authoring CLI,
+  `AgentMigration.cs`; `scripts/content.sh migrate agents`) writes each agent with the core's `AgentShorthand.Convert`; 11 modules in
+  `content/game-v1/behaviours/` (with a README and provenance). The 8 agent files went from 1,574 to 983 lines, mostly from dropping
+  `variantPools` and writing bare action ids. The proof (`AgentMigrationTests`, today's long-form agents kept as `Fixtures/agents-before/`):
+  every migrated agent loads to the same definition; a rerun and `--check` are clean. Limits: the converter writes no `anyState`, and an
+  include covers only a contiguous run (transition order must stay); the shopkeeper's pools take `npc: shop` but its host events are
+  `shopkeeper.*`, so modules with `{npc}.event` cannot match it. Two modules differ only in order (`thanks-farewell-wellbeing`,
+  `wellbeing-thanks-farewell`): CL09's naming pass. With the agents in shorthand, 23 core tests and 2 fuzz tests that edited agents as
+  long-form JSON failed: core M125 (tests only) reaches them through `TempBundle.ExpandAgents`. The first gate (`--pr`) then failed 2 slow
+  game tests (`WeatherAnswerBundleTests`, the same long-form edit), which no agent's `fast` run included; fixed (`?.`, the loader derives
+  the pool) and re-gated. Lesson: a content-shape milestone runs the whole test projects that read content, not `fast`.
+- **CL08 broke the content fuzz on the feature branch (2026-12-07).** `ContentSchemaFuzzTests` (slow; not in `fast`, `fuzz-core` or the
+  gate's default scope) failed 3 cases once `prompts.json` became an object; CI runs 47828301913 and 47832410094 on PR #91 failed. Fixed in
+  M125 (fuzz paths through `prompts/`; tolerance `("answer-sets/", "dialects", Optional)`, documented). Gate content-shape milestones with
+  `--pr` so the whole fuzz suite runs.
+- **CL07 and M125 gated (merge `f525ce88`):** 17,178 passed, 9 skipped; timing 24; no flaky. Content hash `622177d1…`. The `--pr` run
+  before the fix had fuzz 149/149 and the licence scans passed.
+- **CL09, the names, shared small talk and the mayor (2026-12-07, D-game-41).** `content migrate names [--check]` (rules, plus the
+  exceptions table `content/notes/game/names.json`): every pool, line, gloss, recording, prompt and host event is `<owner>.<name>`
+  (owner, 2026-12-07); a lesson pool's speaker in the lesson's `speakers` table (game data, no core change); a pool no lesson uses is
+  `<npc>.lesson_<name>`, the guide's `guide.<name>`. 441 pools renamed; 13 families identical in at least 4 NPCs merged into
+  `small_talk.*` (89 old pools; 482 pools became 406), referenced explicitly (no fallback); near families (again, bye, hello, point,
+  slower, thank) stay per NPC; CL07's two order-only modules stay (merging them would reorder transitions). 543 glosses renamed, 146
+  merged away; 1,402 WAVs renamed, bytes unchanged (0 of 1,978 to render). 98 prompts renamed (`villager-open` → `mayor.open`); 4 host
+  events. `villager` → `mayor` in 47 source and 229 test files; no `src/Vocaterra.Nlp*` change; the save version unchanged. New:
+  the key parsing rule and its test, `CheckPoolOwners`, `scripts/lib/host-pools.sh` (the lint's host pools, used by `content.sh`,
+  `merge-gate.sh` and CI). **A declared draw change:** the core seeds each draw with the agent id, so four of the mayor's replies pick
+  another variant of the same pool (verdicts identical across 11 inputs; the shopkeeper's unchanged); the mayor golden and four tests
+  re-pinned; accepted by the orchestrator (a core change only to keep which equivalent line plays was not worth it). The golden
+  corpus's `pipeline` stage hash moved only because the prompt id is inside it. Not done: `docs/nlp/` examples still name old prompt ids
+  (`--prompt lesson-hello` in `cli-examples.md`, `replay.md`). The gate (`--pr`, merge `d16bb83d`): 17,191 passed, 9 skipped; timing 24;
+  fuzz 149/149; licence scans passed; it reported FAIL only because it ran its pre-merge copy of `merge-gate.sh` with the old
+  `--host-pools 'guide.*'` (145 lint warnings); the merged gate's `gate-check` re-run is clean (0 warnings). Test time 718 s to 868 s
+  (21 percent; `LintTests` 61 s to 78 s, the rest load). Content hash `6f052bb6…`.
 - **Z12, lesson 10 `ayer` (2026-12-07).** Merge `8fe3f2ec` (16,638 passed, timing 24, fuzz 147, no flaky). The first agent stopped half way; its work was kept and a second finished it. Z12's Opus review found the draft's preterites of states unnatural («Ayer no tuve monedas», «Ayer quise pan», «Ayer necesité agua»); the owner chose natural lines (D-game-38). Found: with a time word a wrong tense is only the core's `conj.tense` slip, so the lesson's tense retry fires only without one; the tense check reads the first verb only («Ayer fui a la panadería y compro pan» passes); the strict lint needs `lint.allowRuleOnly` for an example no slot grammar matches. Core gap pinned in `TaughtInFreeTalkTests.CoreGaps`: «Ayer tuve que ir a la panadería» reads `state_action` at `villager-open` (as `personas`' «tengo que»). `ayer` and `ayer-y-manana` share session 8 until Z14.
+- **CLm4, PRs #92 and #96 merged in (2026-12-07, D-game-41).** `origin/main` at `0ecd58ac` (Z12's lesson 10 `ayer`, Z11b, core M111;
+  the NLP review report). Main's new content taken in main's old form, then the three migrations run: `agents` changed nothing;
+  `defaults` 7 files; `names` 9 pools (`ayer.*`, speaker the mayor), 9 lines, 14 glosses, 5 prompts (`ayer.ayer_bought`, ...), 28 recordings,
+  9 lesson speakers. Two gaps the migration showed: (1) main's 5 new prompts named `agentId: villager`, which the loader refuses, so
+  `migrate defaults` could not load until they were changed to `mayor` by hand (own commit); `migrate names` should rename a retired
+  NPC id in every field before the others run; (2) `migrate names` read `guide.lesson.villager.*` as pools of `villager`: fixed in the
+  authoring library (retired NPC ids count as pool prefixes; `names.json` rows for names no longer in the bundle become aliases), with 7
+  exceptions rows added and **no unit test for the alias rule**. Future merges of old-name content may need more rows. The save fixture
+  took main's phrase records (`save-v14`'s digest moved); the end-to-end goldens did not move; two authoring expected outputs re-recorded.
+  Speech: 1,008 lines, 2,016 files, 0 to render. Content hash `b655f730…`. One findings conflict resolved by the orchestrator (both
+  entries kept). Gated `--pr` (merge `32ba368c`): 17,282 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky.
+  Test time 868 s to 1,002 s (main's 91 new tests and load).
+- **CL23, the trim (2026-12-07, owner, D-game-41 last paragraph).** The authoring library, CLI and tests (CL05), the three `migrate`
+  commands with their 700 KB of fixtures, `scripts/migrations/` and the names exceptions table removed: 97 files, 15,850 lines (code
+  4,313, tests and fixtures 10,121). Fixed: `grammar --layout` put its default cache and waivers beside the content root, not in
+  `content/grammar/<bundle id>-cache.json` (test `ALayoutKeepsTheDefaultCacheInTheContentRootsGrammarFolder`); `content.sh` did not pass
+  `--layout` to `grammar` or `refresh`'s grammar step; `host-pools.sh` read `CONTENT_BUNDLE_REL` though it documents
+  `VOCATERRA_CONTENT_DIR` (now `CONTENT_BUNDLE_DIR`); one comment the `villager` → `mayor` rename garbled (`VoxelSession.Land.cs`; the
+  other two were in the removed CLI); a duplicated comment. The 14 briefs this branch had committed are untracked. No content change
+  (hash `b655f730…` unchanged). Gated `--pr` (merge `da6f7eca`): 17,234 passed, 9 skipped; timing 24; fuzz 150/150; no flaky. Lesson
+  content written in the old forms still loads (the shorthand and defaults are optional); only the old names need converting, by hand.
 - **Z13, lessons 11 and 12 (2026-12-07).** Merge `2351f3c1` (gated `--pr` with M112: 16,728 passed, timing 23 and one flaky, fuzz 148). Two agents, one branch. **Budget miss:** `LessonBudgetTests.RewrittenLessons` listed neither lesson 10 nor 11, so part A's first lesson 11 (new 10, reuse 59%, spine 0) passed and its report said "within budget"; the orchestrator's check of the printed table caught it, part A re-cut it to 5 new items, and lessons 11 and 12 are now listed. Lesson 10 counts 8 new items (allowed by the owner). Found: a lesson's phrase ids follow its text, so a rewritten line moves rows, checks, save fixtures and tests; an NPC's question should name only what that NPC can know; `scripts/test.sh fast` skips the Slow and model-gated lesson tests, so part A's fix left `YesterdayLessonTests` and `YesterdaySpokenTests` stale (part B fixed them) and a display test (`NamePlatesTests`, a hard-coded `--skip-to-session 10`) failed the first gate; Vosk hears «Fue a la panadería» as «fue al al» at lesson 11's prompts (Z14 part A looks at the hearing list); the core reads neither negation («no haré pan» `unknown`) nor «Luz y Mar comieron pan» (`luz` as the item). The second gate failed O15 on memory (M112). Timing FLAKY: `ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` (passed alone; two agents building).
 - **Z14, lesson 13 and the book's end (2026-12-07).** Merge `0005071d` (gated `--pr`: 16,630 passed, timing 24, fuzz 148, no flaky). Two agents, one branch. Found: (1) a learner line that changes must change in its prompt's answer set too: the answer set is Vosk's hearing list (`UtterancePipeline.BuildRequest`), and lesson 11's prompts kept the river after Z13 moved the lines to the bakery, so «panadería» was heard as «al» (fixed); (2) `world.json`'s `about` text is part of the state digest, so editing it moves `save-v14.json`'s `stateDigest`; (3) `scripts/test.sh fast` skips `PassLockTests` (World.Tests): a change of `requiredLessons` needs that project run; (4) deleting a lesson's prompts moves identity-baseline `pipeline` hashes (111 here); (5) an optional lesson's review steps must name phrases an earlier lesson teaches (`en-la-panaderia` named untaught ones; fixed); (6) declaring a verb form another lesson already owns fails `VerbLessonTests`; (7) scripted-run PNGs and `sounds.log` gains are not byte-stable on an unchanged binary: compare the text outputs; (8) part A read `free` instead of `available` and skipped its game runs; part B ran them for both. Core gaps found and left: «Buenas tardes, Luz» at `baker-open` is `unknown`, «Me llamo Mateo» at the open prompts reads `ask_name`, «Hola, quiero vender madera» reads `greet` (`docs/open-items.md` section 4). Orphaned pools, rows and prompts of the old lesson 13 are kept (free talk and tests still name them); deleting them is a clean-up.
 - **Z15, the old lesson 13's unused content (2026-12-07).** Merge `4a3f0795`. Deleted 7 NPC pools, 6 heard rows and 3 prompts (`lesson-cheaper`, `lesson-will-sell`, `lesson-market`) with their answer sets and speech: pools 487 to 480, phrase rows 184 to 178, speech files 1998 to 1978, identity baseline 7 entries. Kept 7 said rows that free talk or a live answer set reaches (`vendo-madera`, `cuanto-es-todo`, `puedo-pagar-con-fruta` in the baker's and farmer's focus; `es-muy-caro`, `mas-barato-que`, `manana-vendere-fruta` in `people-farmer`; `compre-tres-manzanas` in `supplies`); their `prompt` field and 18 intent examples moved to `farmer-open` or `stall-need`. **Timing under load:** the gate's timing step failed `StreamedWorldTimeTests` (a column's band 2.8 to 4.4 ms against 2.6, a plan 0.8 against 0.8) with another agent building (load about 12); the pre-Z15 tree failed the same way at the same load, and the Z14 gate passed it at low load. A gate run beside a building agent can fail this budget; re-run the timing step when the machine is quiet. `ChunkIndexTests` digest cache FLAKY again.
 - **Z16, the review of PR #100 (2026-12-08).** Merge `99608e97`. Lessons graded by intent alone accepted a swapped value (quince for veinte, caro for barato, the river for the bakery): a step or check item now declares `slot` (`qty=15`, read from the core's slots) or `word` (a lemma from the word readings) with a `valueRetry` line; a wrong value is a miss, not a use of the phrase, and the validator holds each to its own phrase. Declared on lesson 13's `k1-loaves`, `k1-more`, `k4-cheap`, `k5-dear`, `k3-sell`, lesson 5 `b4-two`, lesson 11 `a1-mar` and `a2-went`, lesson 12 `m2-go` and seven checks; not on `b5-coins` («No tengo monedas» is right there). Three tests had pinned «al río» as right at lesson 11 (the bug); moved to the bakery. Also: the last recap names the optional bakery class; `k2-wood`'s text matches its trigger; `lesson-dear` hears «la manzana es barata»; the one vosotros line («¿Adónde fuisteis?») is «¿Adónde fueron?» (re-rendered; a test now scans dialogue and phrase rows for vosotros forms); `TenseLessonTests`' general tests moved to lesson 10. Found: `scripts/test.sh fast` leaves out `SpanishIdentityTests.TheHashesMatchTheFrozenBaseline`, so an agent that edits content must run `tests/Vocaterra.Nlp.Golden.Tests` whole (Z16's first `--pr` gate failed on it). A changed dialogue line also leaves its old entry in `content/grammar/game-v1-cache.json`, which only CI's `languagetool` job prunes; the agent's content loop does not (CI run 47954055317, fixed from its artifact).
+- **CLm5, PR #99 merged in (2026-12-07).** `origin/main` at `a7665ff9` (Z13's lessons 11 `ayer-en-el-pueblo` and 12
+  `manana-en-el-pueblo`, core M112). The first merge without the migration tools: main's content converted by hand to `<owner>.<name>`
+  (4 pools new, 4 gone, 9 changed; 3 prompts and 3 answer sets new; lessons' `speakers` tables; 14 recordings moved, 24 changed in place, 12
+  removed, none re-rendered; main's speech-index entries said speaker `villager`, which would have re-rendered 14 files, now `mayor`).
+  The CLI answers at each new prompt match `main`'s under the old ids (verdicts and lines; only `mayor.open`'s variant differs, CL09's
+  draw shift). Save `save-v14`'s digest moved; the end-to-end goldens did not. Two fuzz fixes: the fuzz catalog's lengths follow the expanded
+  agent files (M112 with M125), and five `KnownTolerances` rows for prompts without their own `allowedIntentIds` or `slotGrammarIds`
+  (CL08's defaults supply them; it had failed once on seed `fce9K_0fXa58`, latent since CL08). Content hash `9e8cb938…`. Gated `--pr`
+  (merge `7cddb447`): 17,294 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky. Seen in the spot-check, also on
+  `main`: `el domingo compré pan` at `ayer-en-el-pueblo.domingo_bought` fills the item slot with `domingo` (accepted, correctness 1).
+- **CLm6, CL24 and M127, gated together (2026-12-08; PR #91's second review).** CLm6 merged `origin/main` at `94a4e77d` (PR #98, NLP
+  tightening): only the identity baseline conflicted; re-recorded, its 2,743 moved stage hashes are exactly the (id, stage) pairs #98 moved
+  on `main` (the `pipeline` stage differs from main's on every entry only because the prompt id is inside it, CL09); one #98 test named an
+  old prompt id (`lesson-name-it` → `first-class.name_it`). CL24: `behaviours/README.md` (hashed, so the bundle hash moved to
+  `6e36e67c…`), `content/notes/README.md` and two schema examples no longer name removed tools or `villager`. Batched gate `--pr` (merges
+  `52a7407a`, `90faa081`, `4399bb68`): 17,364 passed, 9 skipped; timing 24; fuzz 150/150; licence scans passed; no flaky. Test time 882 s to
+  1,078 s (+22 %: #98's new tests and a machine load of about 15 from other sessions).
+- **CL25, PR #91's third review (2026-12-08).** An outside review found five bugs, all from this branch. (2) `SpeechLines.BaseSpeaker`
+  called `First` on roster NPCs while `IsSharedByNpcs` counted agents, so two agents without an NPC entry naming one pool (normal while
+  authoring) crashed `GameData.Load` uncaught in every program. Now a pool is shared only when two of its users are the guide or roster
+  NPCs, and `BaseSpeaker` falls back to the guide; the validator already reports "the agent '…' has no NPC file" (3 tests,
+  `SpeechNpcLessAgentsTests`). Speech unchanged (0 to render). (3) The gate, `content.sh` and CI called `scripts/lib/host-pools.sh` without
+  the bundle they lint, so it read whatever `VOCATERRA_CONTENT_DIR` named, and a missing file gave an empty list; each caller now passes
+  its bundle, and a folder without `manifest.json` exits 1 (the two game files stay optional; layouts are not followed, noted in the
+  script). Same host-pools list on `content/game-v1`. (1) went to core M129; (4) and (5), `LayoutSource` symlink loops and repeated trailing
+  slashes, are unreachable without a layout file and are recorded in the series plan's status section. Gated with M129 (see
+  `docs/nlp/findings.md`). Spot-check: the demo line, `hola, buenos días` at `mayor.open`, `quiero pan` at `shopkeeper.need`, `gracias` at
+  `farmer.open` as before (`quiero pan` at the yes-no prompt `shopkeeper.offer` is unknown by design).
+- **CLm7, `main` merged in after PRs #100 and #101 (2026-12-08).** `origin/main` at `b33dd3a3` (Z14 to Z16 with core M113 to M117; the
+  fuzz soak workflow), all in the old names, merged with 117 conflicting files and converted to the CL09 names by hand (the rule: `main`
+  decides what exists and what it says, the branch how it is written). `ayer-y-manana` is deleted with its pools, prompts, answer sets and
+  64 recordings; lesson 13 `el-mercado` gained `el-mercado.{more,need,price,pay,coat,coat_price,coat_bye}`, lesson 10 `ayer.ayer_more`; the
+  pass lock ends at `el-mercado`. Two names chosen: `shopkeeper.lesson_need` (main's `guide.lesson.shop.need`, still used by
+  `el-mercado`'s shopkeeper) and `ayer.ayer_more`. Identity: all 6,457 corpus inputs kept (108 new from `main`); against main's baseline
+  every input keeps every stage hash but `pipeline` (it holds the prompt id), and main's 577 render lines map onto the branch's 501
+  (the `small_talk` merges) with no render hash moved. The `save-v14` digest differs from main's because the branch's `world.json` bytes
+  do. One code fix: main's new check message literal `"game/checks.json"` now reads `GameFiles.Checks` (`ContentPathGuardTests`). As in
+  CLm4 to CLm6, two NPC replies pick a different variant of the same pool (the draw is seeded by the pool id). **Lesson:** the merge
+  silently dropped one of main's commits, `a6bcebc2` (the `languagetool` CI job renamed `grammar-check`; 8 files left at the branch's
+  side, no conflict marker), found by the orchestrator's check that every non-speech file `main` changed since the merge base differs from
+  the pre-merge branch; re-applied (`b74b1f4d`) and `CLAUDE.md`'s CI line fixed in the record. Run that check after every hand-resolved
+  merge. Gated `--pr` (merge `749af8da`): 17,410 passed, 9 skipped; timing 24; fuzz 151; no flaky; content hash `bc481e46…`. Spot-check:
+  the demo, `buenas tardes, Luz` (greet), `tienes quince panes` at `el-mercado.loaves` (state_have pan/15), `el pan es barato`
+  (describe), `compré madera también` at `ayer.ayer_more`, `quiero pan` at `shopkeeper.need`.

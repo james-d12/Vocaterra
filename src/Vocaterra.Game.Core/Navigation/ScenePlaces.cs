@@ -16,7 +16,7 @@ public sealed record FoundPlace(string Name, string Label, GuideCell Cell);
 /// <list type="number">
 /// <item>a word a label shows names the labelled point nearest the player (three houses show <c>casa</c>); when the word is also a catalogue noun of the block at
 /// that point, the place is made of those blocks (the river's point lies in its water) and the beacon goes to the nearest of the blocks joined to the point, as the
-/// villager's <c>point_at_noun</c> sent it to the river before V02 (since V04 the village's well holds water too, and is not the river);</item>
+/// mayor's <c>point_at_noun</c> sent it to the river before V02 (since V04 the village's well holds water too, and is not the river);</item>
 /// <item>a catalogue noun no label shows is the nearest block of the noun (<c>árbol</c>);</item>
 /// <item>any other word, or a noun the world has none of, is no place: the NPC answers <c>&lt;npc&gt;.unknown_place</c>.</item>
 /// </list>

@@ -44,7 +44,7 @@ public sealed class LearnerRecordTests
 
     // A history entry of the test's own (for the bound and the fold): a typed line with one noun or verb form.
     private static InputEntry Entry(long id, string text, IReadOnlyList<GuideWord> words, bool communicated = true, bool held = false, InputSource source = InputSource.Typed, IReadOnlyList<GuideError>? errors = null) =>
-        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, NpcService.GuideAgent, "guide-open", InputPlace.Dialogue, null, "ask_directions", communicated, held, errors ?? [], words);
+        new(id, 1, GuideSession.DefaultStartedAt + id, source, text, NpcService.GuideAgent, "guide.open", InputPlace.Dialogue, null, "ask_directions", communicated, held, errors ?? [], words);
 
     private static GuideWord Noun(string text, string lemma, int start, int length, string? gender = "f", string? number = "sg") =>
         new(text, new TextSpan(start, length), lemma, "noun", WordRole.Word, null, number, null, null, gender);
@@ -72,7 +72,7 @@ public sealed class LearnerRecordTests
         Assert.Equal(InputSource.Typed, entry.Source);
         Assert.Equal("quiero dos aguas", entry.Text);
         Assert.Equal("shopkeeper", entry.Npc);
-        Assert.Equal("stall-need", entry.Prompt);
+        Assert.Equal("shopkeeper.need", entry.Prompt);
         Assert.Equal(InputPlace.Dialogue, entry.Place);
         Assert.Null(entry.Unit);
         Assert.True(entry.Communicated);

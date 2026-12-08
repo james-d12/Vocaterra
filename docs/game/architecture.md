@@ -29,7 +29,11 @@ The host in `src/Vocaterra.Host` makes the calls of the core's API document, in 
 to the core). Each step below names the call in the host.
 
 1. **Load a bundle.** `SpanishContent.Load(directory)` (the core's `ContentLoader.Load` with the Spanish pack registered) verifies every file's hash and the cross-references, and returns the bundle with its
-   `ContentHash`. The game's bundle is `content/game-v1`. A bundle is hashed and its manifest rewritten by the core's content tool, through
+   `ContentHash`. The game's bundle is `content/game-v1`, found by `GameContentPaths.LocateBundle` (`VOCATERRA_CONTENT_DIR` first,
+   then the folders above the executable and the current directory); the host files the game reads are named once, in `GameFiles`
+   (`Vocaterra.Game.Core/Content`), and a test checks that every JSON file of the bundle's `game/` folder is in it (CL01). The content is opened once, by `GameContentPaths.Open`, as a
+   `GameContentRoot` (the bundle source, the locale source, the root's paths); loaders take the source, never a directory, and only the
+   locator reads `layout.json` (CL11). A bundle is hashed and its manifest rewritten by the core's content tool, through
    `scripts/content.sh`.
 2. **Build the services.** `PipelineServices` takes a word recognizer, an optional phoneme recognizer, an embedding model, a synthesizer and
    the bundle. The host uses the scripted recognizer (the typed line is the transcript), `FakeEmbeddingModel` and `SilentSynthesizer`, so no
@@ -221,7 +225,7 @@ its label, name and figure key, the phrases its prompts practise, and what it do
 its agent (a state not listed waits on the initial state's; the guide's `review` prompt), the host event it opens a talk with and when (`always`,
 `first`, `never`), its Kokoro voice (speaker id, name, speed), its key words and the prefix of its dialogue pools. `NpcService` takes the prompts and
 the opening from it (`PromptAfter`, the constructor's check of every prompt an NPC file names); `SpeechSpeakers.OfPool` gives a pool to the NPC whose
-prefix it carries (`<prefix>_*`, `guide.lesson.<prefix>.*`; every other pool is the guide's); the speech renderer (`tools/Vocaterra.SpeechRender`)
+owner it names (`<npc>.*`; a lesson pool by its lesson's `speakers` table; `small_talk.*` and every other pool are the guide's, CL09); the speech renderer (`tools/Vocaterra.SpeechRender`)
 records each speaker with its file's voice and stops on a speaker with none (and, with `--trial <folder>`, renders a voice trial from the folder's `trial.json`,
 village-plan V06; the V06 trial was deleted on 2026-11-03 and is in git history); `GuideSession` shows the talking NPC's key words; the phrase sheet answers
 an NPC's prompt that no row names with the rows of another NPC's prompt that accepts the same answers (the guide's offer, the stall's offer rows); and
@@ -229,6 +233,14 @@ an NPC's prompt that no row names with the rows of another NPC's prompt that acc
 of another agent, a state its agent lacks, an opening event no state takes and a voice with no name. What the data cannot say stays code, by id: the
 shopkeeper's fail-forward and later visits, and the guide's review, transfer offer and world lines. Adding an NPC is `content/README.md`'s "Adding
 an NPC".
+
+**Content names (CL09).** A dialogue pool is `<owner>.<name>` (an NPC id, a lesson id or `small_talk`); a line is `<poolId>.<n>`; a
+recording or gloss key is `<poolId>.<n>[.<slot value>][.<npc>]`: the pool id may hold dots, `n` is the first all-digit segment after it, a
+slot value is one `[a-z0-9-]` segment, and an NPC id last marks that NPC's voice copy (`SpeechFiles`; every key parses back to one line,
+slot and NPC, `EveryDialogueKeyParsesBackToExactlyOnePoolLineSlotValueAndNpc`). A lesson's `speakers` table names the NPC who says each of
+its pools (read by `NpcRoster.Load`); `GameDataValidator.CheckPoolOwners` refuses an owner that is two things at once and a speakers key
+outside its lesson or in two lessons. A shared pool is recorded once per NPC whose agent names it; one the guide does not say has its base
+recording in the voice of the first NPC in index order, so adding or reordering NPCs can ask for a new recording.
 
 **What the NPCs' host events do** (C08; `game/host-events.json` schema 2 since village-plan V02). The core's agents raise opaque host events; `HostEventTable`
 gives each (NPC, event) an action and `VoxelSession.ApplyHostEvents` carries it out on the game's thread, with the slots of the learner's line: `give_item` (a
@@ -397,7 +409,7 @@ Day one ends at the inn, day two offers land, and the land holds a camp (settlem
 | **The inn and the meadows** (Y04): the `inn` house with the `inn_rooms` stamp (two-block beds), the sites `meadow.north` and `meadow.south` where land is sold | `scene.json` | `World/Generation/` (the scene build), the land rules' eligible regions |
 | **Land rules** (Y09): where one may build and where a plot may lie | `land.json` | `Land/LandRules.cs`, `LandRegister.cs` (an `IBuildRules` the simulation asks), `LandValidator.cs`; the section "Land rules" above |
 | **The stake and the outline** (Y10): the stake marks the pending plot, the outline is drawn round it | item `stake`, `ui.json` plot lines | `Input/HeldItemUse.cs`, `VoxelSession.Land.cs` (`UseStake`, `SetPendingPlot`), `OverlayMeshes.PlotOutline` in Game; the section "The stake" above |
-| **The exchange** (Y11): the mayor gives the stake and sells the plot; coins, plot and camp kit change hands in one step that cannot half happen | `host-events.json` kinds `give_item` and `sell_plot` (`villager.give_stake`, `villager.sell_plot`), the villager's agent (`offering_stake`, `offering_plot`), `objectives/my-land.json` | `VoxelSession.SellPlot`, `NpcEffect.PlotMiss`, `GuideSession.LandOffer.cs`; the section "Buying the plot" above |
+| **The exchange** (Y11): the mayor gives the stake and sells the plot; coins, plot and camp kit change hands in one step that cannot half happen | `host-events.json` kinds `give_item` and `sell_plot` (`mayor.give_stake`, `mayor.sell_plot`), the villager's agent (`offering_stake`, `offering_plot`), `objectives/my-land.json` | `VoxelSession.SellPlot`, `NpcEffect.PlotMiss`, `GuideSession.LandOffer.cs`; the section "Buying the plot" above |
 | **The camp** (Y12): the kit sets up a fire ring, a tent and a bedroll on the owned plot, and can be packed back | `scene.json` stamp `camp` with its anchors, item `camp-kit` | `Land/CampPlan.cs`, `VoxelSession.Camp.cs`, `World/Layout/StampSpec.cs` (the turning); the section "The camp" above |
 
 The checklist `my-land` ("Mi terreno", from play session 2: `stake`, `buy`, `camp`, `fire`) never holds a session back; its steps are events (`item_picked_up`, `plot_bought`, `camp_placed`, `fire_lit` with the detail `camp.fire`), and `stake` counts the bag and one more once the plot is owned (`VoxelSession.HeldForSteps`: the mayor keeps the stake at the purchase, so the step stays done, in the run and after a load), and a load reads `buy`, `camp` and `fire` back from the save and the world (the restore hooks `plot-owned`, `camp-placed`, `camp-fire-lit`). The scripted runs that cover the series are r20 and r30 (the sleep), r40 to r43 (`scripted-runs.md`).
@@ -656,7 +668,7 @@ the same `NpcService` turn, and each turn records how it arrived (`GuideTurn.Inp
   hypotheses and confidence and the clip is decoded once.
 - **Free talk adds a second, open decode (V31, core M80).** `SpokenUtteranceEvaluator` holds two pipelines. The second has
   `OpenRecognitionFallback` on and is used only for a turn that is free talk (`GuideScene.PromptOverride` null and not `Review`) at one of
-  `SpokenUtteranceEvaluator.FreeTalkPrompts` (baker-open, smith-open, farmer-open, fisher-open, stall-need, stall-offer, guide-offer; the villager's and the
+  `SpokenUtteranceEvaluator.FreeTalkPrompts` (baker.open, smith.open, farmer.open, fisher.open, shopkeeper.need, shopkeeper.offer, guide.offer; the mayor's and the
   guide's open prompts decode once anyway). When the constrained decode's reading is not taken, the core decodes the clip again freely and keeps that
   reading if it is taken and its weakest word is at least the core's floor (`OpenPassWordFloor`, 0.5; the game adds no floor of its own). `LineReading` then
   reads `UtteranceAnalysis.OtherPass` the way it reads the first recognition (the vocative out, the greeting's rest) when the chosen reading is not taken, and

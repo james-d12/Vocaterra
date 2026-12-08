@@ -41,7 +41,7 @@ public sealed class BreadPilotTests
         {
             var phrase = Data.Phrases.Find(row)!;
             Assert.True(phrase.IsInstruction, row);
-            Assert.All(phrase.AudioLineIds, id => Assert.StartsWith("guide.lesson.baker.", id, StringComparison.Ordinal)); // Luz's voice
+            Assert.All(phrase.AudioLineIds, id => Assert.Equal("baker", Data.Speech.Single(line => line.LineId == id).Speaker)); // Luz's voice
             Assert.Contains(Data.Speech, line => line.LineId == phrase.AudioLineIds[0]);
         }
     }

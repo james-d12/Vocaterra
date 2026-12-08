@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "camp",
   "title": "Campamento",
-  "about": "The camp checklist (S5): the label of a step is its noun's lemma for a mass noun or a target of one, otherwise the plural (frutas). Once it is done the beacon points at the inn (session.json's innBeacon) and the guide sends the player there (Y07).",
+  "about": "The camp checklist (S5): the label of a step is its noun's lemma for a mass noun or a target of one,... (notes: content/notes/game/objectives/camp.md)",
   "steps": [
     {"id": "wood", "noun": "madera", "target": 5, "trigger": {"event": "item_picked_up", "detail": "madera"}},
     {"id": "berry", "noun": "fruta", "target": 3, "trigger": {"event": "item_picked_up", "detail": "fruta"}},

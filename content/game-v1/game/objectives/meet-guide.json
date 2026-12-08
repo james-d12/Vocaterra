@@ -2,7 +2,7 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "meet-guide",
-  "about": "Before the guide is met the HUD sends the player down the trail (objective.meet-guide.hud). The guide is met when the panel opens on her, or once the camp checklist has moved (alsoDoneBy); a loaded game has met her if a lesson was begun.",
+  "about": "Before the guide is met the HUD sends the player down the trail (objective.meet-guide.hud). (notes: content/notes/game/objectives/meet-guide.md)",
   "steps": [
     {"id": "met", "target": 1, "trigger": {"event": "guide_met"}, "restore": "lesson-begun"}
   ],

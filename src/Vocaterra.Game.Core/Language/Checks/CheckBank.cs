@@ -45,14 +45,14 @@ public sealed record CheckOption(string Label, string? Icon = null);
 /// <param name="Kind">Comprehension or production.</param>
 /// <param name="Phrase">The phrase sheet row the item is about (<c>pedir-agua</c>).</param>
 /// <param name="Question">The support-language question of a comprehension item (<c>You hear this. What does it mean?</c>); empty for production.</param>
-/// <param name="Line">The speech index id of the line the learner hears (<c>phrase.pedir-agua</c>, <c>prompt.stall-need</c>); empty for production.</param>
+/// <param name="Line">The speech index id of the line the learner hears (<c>phrase.pedir-agua</c>, <c>prompt.shopkeeper.need</c>); empty for production.</param>
 /// <param name="Spanish">The Spanish text of that line, for the panel; empty for production.</param>
 /// <param name="Options">The three options of a comprehension item, in the bundle's order; empty for production.</param>
 /// <param name="Correct">The index in <see cref="Options"/> that is right (bundle order).</param>
 /// <param name="Situation">The support-language situation of a production item; empty for comprehension.</param>
-/// <param name="Prompt">The prompt a production item is graded at (<c>stall-need</c>); empty for comprehension.</param>
+/// <param name="Prompt">The prompt a production item is graded at (<c>shopkeeper.need</c>); empty for comprehension.</param>
 /// <param name="Intent">The intent a production item must resolve to (<c>request_item</c>); empty for comprehension.</param>
-/// <param name="Lesson">The lesson the item belongs to (village-plan V07), or <see langword="null"/> for an item of no lesson (the free run's stall and villager).</param>
+/// <param name="Lesson">The lesson the item belongs to (village-plan V07), or <see langword="null"/> for an item of no lesson (the free run's stall and mayor).</param>
 /// <param name="Slot">Z16: a slot value a right answer has (<c>qty=15</c>), as a lesson step's <c>slot</c>; <see langword="null"/> for none.</param>
 /// <param name="Word">Z16: a lemma a right answer has (<c>barato</c>), as a lesson step's <c>word</c>; <see langword="null"/> for none.</param>
 /// <param name="Lemma">Z10b: for a production item whose phrase is told apart from another of the same intent by its verb (<c>puedo</c> from <c>voy a</c>), the lemma of the finite verb a right answer has, read as a lesson step's <c>lemma</c> is (<see cref="Lessons.AnswerReadings"/>); <see langword="null"/> for none.</param>
@@ -86,8 +86,6 @@ public sealed record CheckItem(
 /// </remarks>
 public sealed class CheckBank : IReadOnlyList<CheckItem>
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/checks.json";
 
     /// <summary>The file's schema version: 2 since village-plan V07 (an item's <c>lesson</c>, the battery's <c>coreSessions</c>).</summary>
     public const int SchemaVersion = 2;
@@ -140,9 +138,9 @@ public sealed class CheckBank : IReadOnlyList<CheckItem>
     public static CheckBank Load(ContentBundle bundle, LocaleText locale)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Checks, out var bytes))
         {
-            throw new InvalidDataException($"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+            throw new InvalidDataException($"The bundle has no host file {GameFiles.Checks}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         return Parse(Encoding.UTF8.GetString(bytes.Span), locale);

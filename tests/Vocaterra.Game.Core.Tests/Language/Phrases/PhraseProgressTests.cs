@@ -26,7 +26,7 @@ public sealed class PhraseProgressTests
         InputKind input = InputKind.Spoken,
         bool correct = true,
         string npc = "shopkeeper",
-        string prompt = "stall-need",
+        string prompt = "shopkeeper.need",
         IReadOnlyList<string>? inPlay = null) =>
         new(time * 60, time, phrase, kind, npc, prompt, "line", null, input, correct, SupportLevel.None, inPlay);
 
@@ -50,7 +50,7 @@ public sealed class PhraseProgressTests
 
         _ = progress.Apply(Use("pedir-agua", PhraseUseKind.Supported), Default);
         _ = progress.Apply(Use("hola", PhraseUseKind.Unaided, input: InputKind.Typed), Default);
-        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Transfer, npc: "guide", prompt: "guide-offer"), Default);
+        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Transfer, npc: "guide", prompt: "guide.offer"), Default);
 
         Assert.Equal((6, 0, 0), (progress.RecordOf("pedir-agua").Supported, progress.RecordOf("pedir-agua").Unaided, progress.RecordOf("pedir-agua").Transfer));
         Assert.Equal((0, 3, 0), (progress.RecordOf("hola").Supported, progress.RecordOf("hola").Unaided, progress.RecordOf("hola").Transfer)); // typed: half a use
@@ -123,8 +123,8 @@ public sealed class PhraseProgressTests
     public void TheGapAfterTheSecondCreditedUseIsAnHourAndANewSessionLiftsIt()
     {
         var progress = New();
-        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0, prompt: "stall-offer"), Default);
-        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0 + (11 * Minute), prompt: "stall-offer"), Default);
+        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0, prompt: "shopkeeper.offer"), Default);
+        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0 + (11 * Minute), prompt: "shopkeeper.offer"), Default);
 
         Assert.Equal(60 * Minute, progress.SecondsUntilNextCredit("si-por-favor", T0 + (11 * Minute), Default));
         progress.Session = 2;
@@ -171,7 +171,7 @@ public sealed class PhraseProgressTests
     {
         var progress = New();
 
-        _ = progress.Apply(Use("no-se", PhraseUseKind.DontKnow, input: InputKind.Button, prompt: "guide-open", npc: "guide"), Default);
+        _ = progress.Apply(Use("no-se", PhraseUseKind.DontKnow, input: InputKind.Button, prompt: "guide.open", npc: "guide"), Default);
 
         var record = progress.RecordOf("no-se");
         Assert.Equal((1, 0, SupportLevel.None), (record.DontKnow, record.Unaided, record.Level));
@@ -229,7 +229,7 @@ public sealed class PhraseProgressTests
         Assert.Empty(progress.DuePhrases(T0, Default)); // nothing credited yet
 
         _ = progress.Apply(Use("pedir-agua", PhraseUseKind.Supported, T0), Default); // card-and-audio, credited at T0
-        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0 + 60, prompt: "stall-offer"), Default);
+        _ = progress.Apply(Use("si-por-favor", PhraseUseKind.Supported, T0 + 60, prompt: "shopkeeper.offer"), Default);
 
         Assert.Empty(progress.DuePhrases(T0 + (5 * Minute), Default)); // inside the gap
         var due = progress.DuePhrases(T0 + (20 * Minute), Default);
@@ -251,8 +251,8 @@ public sealed class PhraseProgressTests
         [
             Use("pedir-agua", PhraseUseKind.Supported, T0),
             Use("no-se", PhraseUseKind.DontKnow, T0 + 5, InputKind.Button, inPlay: ["pedir-agua"]),
-            Use("si-por-favor", PhraseUseKind.Supported, T0 + 9, prompt: "stall-offer", input: InputKind.Typed),
-            Use("donde-esta-el-rio", PhraseUseKind.Unaided, T0 + 700, npc: "villager", prompt: "villager-open"),
+            Use("si-por-favor", PhraseUseKind.Supported, T0 + 9, prompt: "shopkeeper.offer", input: InputKind.Typed),
+            Use("donde-esta-el-rio", PhraseUseKind.Unaided, T0 + 700, npc: "mayor", prompt: "mayor.open"),
             Use("pedir-agua", PhraseUseKind.FailForward, T0 + 800),
         ];
         var a = New();

@@ -23,7 +23,7 @@ public sealed class SessionSummaryTests
         new(text, Span, lemma, pos, WordRole.Word, person, number, tense);
 
     private static InputEntry Line(long id, int session, params GuideWord[] words) =>
-        new(id, session, 0, InputSource.Typed, "line", "shopkeeper", "stall-need", InputPlace.Dialogue, null, "request_item", true, false, [], words);
+        new(id, session, 0, InputSource.Typed, "line", "shopkeeper", "shopkeeper.need", InputPlace.Dialogue, null, "request_item", true, false, [], words);
 
     private static LessonRecordRow Lesson(string id, string title) =>
         new(id, title, string.Empty, LessonStatus.InProgress, 3, [], null, 0, 0, 0, 0, []);
@@ -46,10 +46,10 @@ public sealed class SessionSummaryTests
             LessonStep("first-words", LessonEventKind.StepDone),
             LessonStep("first-words", LessonEventKind.LessonCompleted),
             LessonStep("personas", LessonEventKind.StepDone),
-            new PhraseUse(20, 1, "pedir-agua", PhraseUseKind.Unaided, "shopkeeper", "stall-need", "Quiero agua, por favor.", null, InputKind.Typed, true, SupportLevel.CardAndAudio),
-            new PhraseUse(21, 1, PhraseIds.DontKnow, PhraseUseKind.DontKnow, "villager", "villager-open", "no sé", null, InputKind.Button, true, SupportLevel.CardAndAudio, ["donde-esta-el-rio"]),
+            new PhraseUse(20, 1, "pedir-agua", PhraseUseKind.Unaided, "shopkeeper", "shopkeeper.need", "Quiero agua, por favor.", null, InputKind.Typed, true, SupportLevel.CardAndAudio),
+            new PhraseUse(21, 1, PhraseIds.DontKnow, PhraseUseKind.DontKnow, "mayor", "mayor.open", "no sé", null, InputKind.Button, true, SupportLevel.CardAndAudio, ["donde-esta-el-rio"]),
             new WorldEvent(23, 1, WorldEvents.ReviewAnswered, "guide", "pedir-agua, warm-up"), // X06: a phrase of an earlier session reviewed
-            new PhraseUse(22, 1, "si-por-favor", PhraseUseKind.Supported, "guide", "guide-offer", "Sí, por favor.", null, InputKind.Typed, false, SupportLevel.CardAndAudio),
+            new PhraseUse(22, 1, "si-por-favor", PhraseUseKind.Supported, "guide", "guide.offer", "Sí, por favor.", null, InputKind.Typed, false, SupportLevel.CardAndAudio),
         };
         var levels = new List<PhraseRecord>
         {
@@ -107,7 +107,7 @@ public sealed class SessionSummaryTests
         var facts = new SummaryFacts(
             1,
             [],
-            [new PhraseUse(5, 1, PhraseIds.DontKnow, PhraseUseKind.DontKnow, "villager", "villager-open", "no sé", null, InputKind.Button, true, SupportLevel.None, [PhraseIds.DontKnow])],
+            [new PhraseUse(5, 1, PhraseIds.DontKnow, PhraseUseKind.DontKnow, "mayor", "mayor.open", "no sé", null, InputKind.Button, true, SupportLevel.None, [PhraseIds.DontKnow])],
             [],
             session.Phrases,
             []);

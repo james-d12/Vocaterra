@@ -96,10 +96,10 @@ public sealed record ObjectiveSpec(
 public sealed class ObjectiveBook
 {
     /// <summary>The session file inside the bundle folder.</summary>
-    public const string SessionPath = "game/session.json";
+    public const string SessionPath = GameFiles.Session;
 
     /// <summary>The folder of the objective files inside the bundle folder.</summary>
-    public const string Folder = "game/objectives/";
+    public const string Folder = GameFiles.ObjectivesFolder;
 
     /// <summary>The restore hooks a step may name: <c>lesson-begun</c> (one once a lesson was begun), <c>lodging-given</c> (one once the player has been given lodging, Y07), <c>plot-owned</c> (one once the player owns land, Y11).</summary>
     public static IReadOnlyList<string> RestoreHooks { get; } = ["lesson-begun", "lodging-given", "plot-owned", "camp-placed", "camp-fire-lit"];
@@ -123,7 +123,7 @@ public sealed class ObjectiveBook
     /// <summary>The objectives, in the HUD's order.</summary>
     public IReadOnlyList<ObjectiveSpec> Objectives { get; }
 
-    /// <summary>The dialogue pool of the closing line, said when the session is complete (<c>innkeeper_night</c>: the innkeeper's, Y07).</summary>
+    /// <summary>The dialogue pool of the closing line, said when the session is complete (<c>innkeeper.night</c>: the innkeeper's, Y07).</summary>
     public string ClosingPool { get; }
 
     /// <summary>The items the learner starts with, one of each (the book, S20).</summary>

@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -121,7 +122,7 @@ public sealed class WorldStateDigestTests
     {
         var header = WorldStateHeader.For(TestGame.Bundle, 42);
 
-        Assert.Equal(["game/world.json", "game/biomes.json", "game/underground.json"], WorldStateHeader.GenerationFiles);
+        Assert.Equal([GameFiles.World, GameFiles.Biomes, GameFiles.Underground], WorldStateHeader.GenerationFiles);
         Assert.NotEqual(new byte[WorldStateHeader.DigestLength], header.GenerationDataHash);
         Assert.Equal(header.GenerationDataHash, WorldStateHeader.For(TestGame.Bundle, 7).GenerationDataHash); // the seed is its own field
     }
@@ -138,7 +139,7 @@ public sealed class WorldStateDigestTests
         Assert.Equal(without, Stripped(without)); // a file with none is hashed as it stands
         Assert.Equal(Stripped(withBeds.Replace("300", "999", StringComparison.Ordinal)), Stripped(withBeds));
         Assert.NotEqual(Stripped(withBeds.Replace("grass", "dirt", StringComparison.Ordinal)), Stripped(withBeds)); // anything else still counts
-        var shipped = File.ReadAllText(Repo.Path("content", "game-v1", "game", "biomes.json"));
+        var shipped = File.ReadAllText(Repo.Bundle(GameFiles.Biomes));
         Assert.Contains("\"ambient\"", shipped, StringComparison.Ordinal);
         Assert.DoesNotContain("ambient", Stripped(shipped), StringComparison.Ordinal);
         Assert.Contains("\"fillerDepth\"", Stripped(shipped), StringComparison.Ordinal);

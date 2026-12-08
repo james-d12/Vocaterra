@@ -6,22 +6,22 @@
   "name": "Luz",
   "figure": "baker",
   "focus": {
-    "baker-open": [
+    "baker.open": [
       "quiero-dos-panes",
       "cuanto-cuesta",
       "hay-pan",
       "vendo-madera"
     ],
-    "baker-receive": [
+    "baker.receive": [
       "aqui-tienes-cinco-bloques"
     ]
   },
   "prompts": {
-    "idle": "baker-open",
-    "offering_bake": "baker-offer",
-    "teaching": "baker-proc",
-    "offering_order": "baker-order-offer",
-    "receiving": "baker-receive"
+    "idle": "baker.open",
+    "offering_bake": "baker.offer",
+    "teaching": "baker.proc",
+    "offering_order": "baker.order_offer",
+    "receiving": "baker.receive"
   },
   "opening": {
     "event": "baker.greet",
@@ -29,7 +29,7 @@
   },
   "acknowledgementPools": [
     "answer_accepted",
-    "baker_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

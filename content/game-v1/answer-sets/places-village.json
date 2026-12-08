@@ -1,188 +1,129 @@
 {
   "answerSetId": "places-village",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "bakery",
       "canonical": "dónde está la panadería",
-      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la panadería por favor", "dónde queda la panadería", "busco la panadería"]
     },
     {
       "answerId": "smithy",
       "canonical": "dónde está la herrería",
-      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la herrería por favor", "dónde queda la herrería", "busco la herrería"]
     },
     {
       "answerId": "well",
       "canonical": "dónde está el pozo",
-      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el pozo por favor", "dónde queda el pozo", "busco el pozo", "hay un pozo", "hay un pozo en el pueblo", "hay un pozo aquí"]
     },
     {
       "answerId": "shop",
       "canonical": "dónde está la tienda",
-      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la tienda por favor", "dónde queda la tienda", "busco la tienda"]
     },
     {
       "answerId": "tower",
       "canonical": "dónde está la torre",
-      "aliases": ["dónde está la torre por favor", "dónde queda la torre", "busco la torre"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la torre por favor", "dónde queda la torre", "busco la torre"]
     },
     {
       "answerId": "river",
       "canonical": "dónde está el río",
-      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el río por favor", "dónde queda el río", "busco el río"]
     },
     {
       "answerId": "field",
       "canonical": "dónde está el campo",
-      "aliases": ["dónde está el campo por favor", "dónde queda el campo", "busco el campo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el campo por favor", "dónde queda el campo", "busco el campo"]
     },
     {
       "answerId": "house",
       "canonical": "dónde está la casa",
-      "aliases": ["dónde está la casa por favor", "dónde queda la casa", "busco la casa"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está la casa por favor", "dónde queda la casa", "busco la casa"]
     },
     {
       "answerId": "village",
       "canonical": "dónde está el pueblo",
-      "aliases": ["dónde está el pueblo por favor", "dónde queda el pueblo", "busco el pueblo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el pueblo por favor", "dónde queda el pueblo", "busco el pueblo"]
     },
     {
       "answerId": "lake",
       "canonical": "dónde está el lago",
-      "aliases": ["dónde está el lago por favor", "dónde queda el lago", "busco el lago"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el lago por favor", "dónde queda el lago", "busco el lago"]
     },
     {
       "answerId": "bridge",
       "canonical": "dónde está el puente",
-      "aliases": ["dónde está el puente por favor", "dónde queda el puente", "busco el puente"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el puente por favor", "dónde queda el puente", "busco el puente"]
     },
     {
       "answerId": "sign",
       "canonical": "dónde está el letrero",
-      "aliases": ["dónde está el letrero por favor", "dónde queda el letrero", "busco el letrero"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el letrero por favor", "dónde queda el letrero", "busco el letrero"]
     },
     {
       "answerId": "camp",
       "canonical": "dónde está el campamento",
-      "aliases": ["dónde está el campamento por favor", "dónde queda el campamento", "busco el campamento"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está el campamento por favor", "dónde queda el campamento", "busco el campamento"]
     },
     {
       "answerId": "own-camp",
       "canonical": "dónde está mi campamento",
-      "aliases": ["dónde está mi campamento por favor", "dónde queda mi campamento", "busco mi campamento"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["dónde está mi campamento por favor", "dónde queda mi campamento", "busco mi campamento"]
     },
     {
       "answerId": "far",
       "canonical": "está lejos",
-      "aliases": ["está muy lejos", "queda lejos", "está cerca", "está lejos la panadería", "está lejos la herrería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["está muy lejos", "queda lejos", "está cerca", "está lejos la panadería", "está lejos la herrería"]
     },
     {
       "answerId": "hello",
       "canonical": "hola",
-      "aliases": ["buenos días", "buenas tardes", "buen día"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["buenos días", "buenas tardes", "buen día"]
     },
-    {
-      "answerId": "thanks",
-      "canonical": "gracias",
-      "aliases": ["muchas gracias"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "bye",
-      "canonical": "adiós",
-      "aliases": ["hasta luego", "nos vemos", "hasta mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
+    { "include": "thanks-bye" },
+    { "include": "help-dont-know" },
     {
       "answerId": "voy-a-la-panaderia",
       "canonical": "voy a la panadería",
-      "aliases": ["yo voy a la panadería", "hoy voy a la panadería", "voy a la panadería hoy"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo voy a la panadería", "hoy voy a la panadería", "voy a la panadería hoy"]
     },
     {
       "answerId": "voy-a-comprar-pan",
       "canonical": "voy a comprar pan",
-      "aliases": ["yo voy a comprar pan", "voy a comprar el pan", "mañana voy a comprar pan", "luego voy a comprar pan", "voy a comprar pan mañana"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo voy a comprar pan", "voy a comprar el pan", "mañana voy a comprar pan", "luego voy a comprar pan", "voy a comprar pan mañana"]
     },
     {
       "answerId": "fui-a-la-panaderia",
       "canonical": "sí, fui a la panadería",
-      "aliases": ["fui a la panadería", "yo fui a la panadería", "hoy fui a la panadería"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["fui a la panadería", "yo fui a la panadería", "hoy fui a la panadería"]
     },
     {
       "answerId": "luz-compro-pescado",
       "canonical": "luz compró pescado",
-      "aliases": ["compró pescado", "ella compró pescado", "ayer Luz compró pescado", "luz compró pescado ayer"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["compró pescado", "ella compró pescado", "ayer Luz compró pescado", "luz compró pescado ayer"]
     },
     {
       "answerId": "hare-pan",
       "canonical": "haré pan",
-      "aliases": ["yo haré pan", "mañana haré pan", "haré pan mañana", "voy a hacer pan"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["yo haré pan", "mañana haré pan", "haré pan mañana", "voy a hacer pan"]
+    },
+    { "include": "wellbeing-name-job-again-slower" },
+    {
+      "answerId": "necesito-monedas-pero-no-tengo",
+      "canonical": "necesito monedas pero no tengo",
+      "aliases": ["yo necesito monedas pero no tengo", "necesito dinero pero no tengo"]
     },
     {
-      "answerId": "wellbeing",
-      "canonical": "qué tal",
-      "aliases": ["cómo estás", "cómo está usted", "hola, ¿qué tal?", "hola, ¿cómo estás?"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "answerId": "si-quiero-comprar-pan",
+      "canonical": "sí quiero comprar pan",
+      "aliases": ["quiero comprar pan", "yo quiero comprar pan"]
     },
     {
-      "answerId": "name",
-      "canonical": "cómo te llamas",
-      "aliases": ["cómo te llamas tú", "cómo se llama usted", "cómo tú te llamas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "job",
-      "canonical": "qué haces",
-      "aliases": ["qué haces tú", "qué hace usted", "qué tú haces", "en qué trabajas", "dónde trabajas"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {"answerId": "necesito-monedas-pero-no-tengo", "canonical": "necesito monedas pero no tengo", "aliases": ["yo necesito monedas pero no tengo", "necesito dinero pero no tengo"], "dialects": ["es-MX", "es-CO", "es-AR"]},
-    {"answerId": "si-quiero-comprar-pan", "canonical": "sí quiero comprar pan", "aliases": ["quiero comprar pan", "yo quiero comprar pan"], "dialects": ["es-MX", "es-CO", "es-AR"]},
-    {"answerId": "voy-a-la-panaderia-del-pueblo", "canonical": "voy a la panadería del pueblo", "aliases": ["yo voy a la panadería del pueblo", "voy al pueblo"], "dialects": ["es-MX", "es-CO", "es-AR"]}
+      "answerId": "voy-a-la-panaderia-del-pueblo",
+      "canonical": "voy a la panadería del pueblo",
+      "aliases": ["yo voy a la panadería del pueblo", "voy al pueblo"]
+    }
   ]
 }

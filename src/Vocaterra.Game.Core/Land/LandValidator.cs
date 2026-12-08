@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World.Layout;
 
@@ -10,7 +11,7 @@ namespace Vocaterra.Game.Core.Land;
 /// </summary>
 internal static class LandValidator
 {
-    private const string File = LandData.RelativePath;
+    private const string File = GameFiles.Land;
 
     /// <summary>Every problem of the rules, in a fixed order; empty when they hold together and name only what the scene has.</summary>
     /// <param name="land">The rules.</param>
@@ -97,7 +98,7 @@ internal static class LandValidator
     // with its foot beside it, the wake cell free to stand in with its head room), and a footprint, turned any way, that leaves a block of ground round it on the plot.
     private static List<string> CampProblems(LandData land, SceneLayout scene)
     {
-        const string SceneFile = "game/scene.json";
+        const string SceneFile = GameFiles.Scene;
         var problems = new List<string>();
         if (!scene.Stamps.TryGetValue(CampPlan.StampName, out var stamp))
         {

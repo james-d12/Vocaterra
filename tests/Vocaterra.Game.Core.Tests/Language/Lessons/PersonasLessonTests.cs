@@ -7,9 +7,9 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// Lesson 8, «Personas» (Z11, D-game-38): the learner and the villager are «nosotros» in the square (what we want, have and need, then what the learner alone has to do), then the learner goes to the
+/// Lesson 8, «Personas» (Z11, D-game-38): the learner and the mayor are «nosotros» in the square (what we want, have and need, then what the learner alone has to do), then the learner goes to the
 /// stall alone and asks Pablo if there is bread. Through the real core, step by step: the thirteen steps, what each said step credits, the person checks (the we-form against the I-form), the
-/// shop held at the step that asks «¿Hay pan?», and the lines of the villager and the stall.
+/// shop held at the step that asks «¿Hay pan?», and the lines of the mayor and the stall.
 /// </summary>
 public sealed class PersonasLessonTests(ITestOutputHelper output)
 {
@@ -22,23 +22,23 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Gente del pueblo done in session 6 (Personas comes after it), then the talk with the villager: his lesson starts by itself. The run of the earlier lessons is played, so the learner carries what
+    // Gente del pueblo done in session 6 (Personas comes after it), then the talk with the mayor: his lesson starts by itself. The run of the earlier lessons is played, so the learner carries what
     // they leave: no coins (the two went on the axe), two loaves and the axe.
-    private static VoxelSession SessionSixAtVillager(string player = "Mateo")
+    private static VoxelSession SessionSixAtMayor(string player = "Mateo")
     {
         var session = GenteDelPuebloLessonTests.AtStep("(after the last step)", player: player); // no step has this id: Gente del pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("gente-del-pueblo"));
         session.EndTalk();
         session.Day = 6;
         session.Sitting = 6;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         return session;
     }
 
     internal static VoxelSession AtStep(string stepId, string player = "Mateo")
     {
-        var session = SessionSixAtVillager(player);
+        var session = SessionSixAtMayor(player);
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             _ = Walk(session, step);
@@ -63,13 +63,13 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
     // ---- The lesson
 
     [Fact]
-    public void PersonasIsTheVillagersLessonOfSessionSixAfterGenteDelPuebloAndTheStallIsItsSecondNpc()
+    public void PersonasIsTheMayorsLessonOfSessionSixAfterGenteDelPuebloAndTheStallIsItsSecondNpc()
     {
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("villager", 6, false, "gente-del-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.Equal(["villager", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
+        Assert.Equal(("mayor", 6, false, "gente-del-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(["mayor", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());
         Assert.Contains("Personas", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.Contains("farmer", lesson.Steps[^1].English, StringComparison.Ordinal); // the recap names León, the next class's NPC
@@ -111,7 +111,7 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheVillagerAsksEachNosotrosQuestionAndNoLineSaysWhatTheNextAnswerRepeats()
+    public void TheMayorAsksEachNosotrosQuestionAndNoLineSaysWhatTheNextAnswerRepeats()
     {
         var lesson = Book.Find(LessonId)!;
         var expected = new Dictionary<string, string>
@@ -177,7 +177,7 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
     [InlineData("Sofía")]
     public void ThePlayerWalksTheWholeClassWithTypedAnswersAndEveryStepEndsDone(string player)
     {
-        var session = SessionSixAtVillager(player);
+        var session = SessionSixAtMayor(player);
         Assert.Equal(("p1-want", "¡Hola otra vez! Tú y yo vamos a comer. ¿Qué queremos?"), (session.Lessons.Current!.Id, session.Lessons.Current.Line!.Text));
 
         var done = new List<LessonDriver.Done>();
@@ -216,11 +216,11 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
             Assert.True(d.Turn!.Communicated, d.Id);
             Assert.Empty(d.Turn.Errors);
             Assert.True(d.Turn.LessonHandled, d.Id);
-            Assert.Empty(d.Turn.HostEvents); // the stall sells nothing in the class, and the villager gives nothing
+            Assert.Empty(d.Turn.HostEvents); // the stall sells nothing in the class, and the mayor gives nothing
         });
-        Assert.Equal(["villager", "villager", "villager", "villager", "shopkeeper", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
+        Assert.Equal(["mayor", "mayor", "mayor", "mayor", "shopkeeper", "shopkeeper", "shopkeeper", "shopkeeper"], turns.Select(static d => d.Turn!.Npc));
         Assert.Equal(0, session.Simulation.Inventory.Count(Vocaterra.Game.Core.Items.ItemId.Coin)); // the class changes no bag
-        Assert.Null(session.Lessons.OfferFor("villager")); // the next class, ¿Cómo es?, is León's
+        Assert.Null(session.Lessons.OfferFor("mayor")); // the next class, ¿Cómo es?, is León's
     }
 
     [Fact]
@@ -244,7 +244,7 @@ public sealed class PersonasLessonTests(ITestOutputHelper output)
     [Fact]
     public void ThePhraseCardsStayDownWhilePersonasRunsBecauseNoStepIsARepeat()
     {
-        var session = SessionSixAtVillager();
+        var session = SessionSixAtMayor();
         while (session.Lessons.Current is { } step)
         {
             Assert.Empty(session.Support.Cards);

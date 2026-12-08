@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Decision.ConversationAgents;
@@ -23,36 +24,47 @@ namespace Vocaterra.Nlp.Content;
 /// <remarks>
 /// Problems are collected, not thrown one at a time: a <see cref="ContentValidationException"/> lists everything wrong with the bundle.
 /// Cross-reference checks: every prompt's answer set, allowed intents, agent and slot grammar ids exist; every agent condition intent and dialogue
-/// intent exists, and each variant pool is no larger than the dialogue pool it draws from; every effect intent exists; the dialogue catalog
+/// intent exists, and each variant pool has exactly the size of the dialogue pool it draws from (an agent may leave its variantPools out, see <see cref="AgentShorthand"/>); every effect intent exists; the dialogue catalog
 /// has a <c>not_understood</c> pool; every dialogue template renders against a sample slot map (see <c>SampleSlots</c>) using the
 /// bundle's own lexicon; provenance covers every file, a language-model draft is approved by a person, and a model output (host-owned only) names its model.
 /// </remarks>
-public static class ContentLoader
+public static partial class ContentLoader
 {
-    /// <summary>Loads and validates the bundle in the directory; throws <see cref="ContentValidationException"/> listing every problem.</summary>
+    /// <summary>Loads and validates the bundle in the directory (a <see cref="DirectorySource"/>); throws <see cref="ContentValidationException"/> listing every problem.</summary>
     public static ContentBundle Load(string bundleDir, ContentLoadOptions? options = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(bundleDir);
-        options ??= ContentLoadOptions.Default;
         if (!Directory.Exists(bundleDir))
         {
             throw new ContentValidationException([$"Bundle directory '{bundleDir}' does not exist."]);
         }
 
+        return Load(new DirectorySource(bundleDir), options);
+    }
+
+    /// <summary>
+    /// Loads and validates the bundle a source presents: every file is read through the source, so the bundle may lie in layers (a <see cref="LayoutSource"/>);
+    /// the manifest, the hashes and the catalogs speak the virtual paths, and a problem names the physical file behind each (ADR 0013).
+    /// Throws <see cref="ContentValidationException"/> listing every problem.
+    /// </summary>
+    public static ContentBundle Load(IBundleSource source, ContentLoadOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        options ??= ContentLoadOptions.Default;
         var problems = new List<string>();
-        var manifest = ReadManifest(bundleDir, problems);
+        var manifest = ReadManifest(source, problems);
         if (manifest is null)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
         var language = ResolveLanguage(manifest, options, problems);
         if (language is null)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
-        var files = new BundleFiles(bundleDir);
+        var files = new BundleFiles(source);
         if (options.VerifyHashes)
         {
             VerifyHashes(manifest, files, problems);
@@ -63,7 +75,7 @@ public static class ContentLoader
         ContentValidator.Validate(parts, files, problems);
         if (problems.Count > 0)
         {
-            throw new ContentValidationException(problems);
+            throw Refused(source, problems);
         }
 
         return new ContentBundle(
@@ -105,7 +117,7 @@ public static class ContentLoader
         return hostFiles;
     }
 
-    // The host-owned binary files (the pre-rendered speech) were hashed as a stream and are not held in memory; the bundle reads one from disk on request and checks it
+    // The host-owned binary files (the pre-rendered speech) were hashed as a stream and are not held in memory; the bundle reads one from its source on request and checks it
     // against the digest of the load.
     private static Dictionary<string, StreamedHostFile> StreamedHostFiles(BundleFiles files, ContentLoadOptions options)
     {
@@ -120,7 +132,7 @@ public static class ContentLoader
             if (files.IsStreamed(path) && !ContentPaths.IsLoaderOwned(path))
             {
                 var digest = files.Digest(path);
-                streamed.Add(path, new StreamedHostFile(files.FullPath(path), digest.Sha256, digest.Bytes));
+                streamed.Add(path, new StreamedHostFile(files.Source, path, digest.Sha256, digest.Bytes));
             }
         }
 
@@ -146,10 +158,10 @@ public static class ContentLoader
         return pack;
     }
 
-    private static ContentManifest? ReadManifest(string bundleDir, List<string> problems)
+    private static ContentManifest? ReadManifest(IBundleSource source, List<string> problems)
     {
-        var path = Path.Combine(bundleDir, ContentPaths.Manifest);
-        if (!File.Exists(path))
+        var bytes = source.ReadManifest();
+        if (bytes is null)
         {
             problems.Add($"{ContentPaths.Manifest}: file is missing.");
             return null;
@@ -158,7 +170,7 @@ public static class ContentLoader
         ContentManifest manifest;
         try
         {
-            manifest = ContentManifest.FromJson(File.ReadAllText(path, Encoding.UTF8));
+            manifest = ContentManifest.FromJson(ContentFiles.DecodeText(bytes) ?? Encoding.UTF8.GetString(bytes));
         }
         catch (JsonException ex)
         {
@@ -173,6 +185,32 @@ public static class ContentLoader
         }
 
         return manifest;
+    }
+
+    // The exception for the problems found: each virtual path in them is followed by the physical file behind it when that differs (a layout source), so a
+    // problem names the file to edit. A directory source's problems are returned as they are.
+    private static ContentValidationException Refused(IBundleSource source, List<string> problems)
+    {
+        var moved = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var path in source.Paths.Append(ContentPaths.Manifest))
+        {
+            var physical = source.PhysicalName(path);
+            if (!string.Equals(physical, path, StringComparison.Ordinal))
+            {
+                moved.Add(path, physical);
+            }
+        }
+
+        if (moved.Count == 0 || problems.Count == 0)
+        {
+            return new ContentValidationException(problems);
+        }
+
+        var pattern = string.Join('|', moved.Keys.OrderByDescending(static key => key.Length).ThenBy(static key => key, StringComparer.Ordinal).Select(Regex.Escape));
+        var regex = new Regex(
+            "(?<![\\w/.-])(?:" + pattern + ")(?![\\w/-])",
+            RegexOptions.CultureInvariant);
+        return new ContentValidationException(problems.Select(problem => regex.Replace(problem, match => $"{moved[match.Value]} (as {match.Value})")));
     }
 
     private static void VerifyHashes(ContentManifest manifest, BundleFiles files, List<string> problems)
@@ -230,17 +268,26 @@ public static class ContentLoader
         var parts = new LoadedParts
         {
             Provenance = ParseRequired(files, ContentPaths.Provenance, ContentProvenance.FromJson, problems),
-            Intents = ParseRequired(files, ContentPaths.Intents, json => IntentCatalog.Load(json, language.Folding), problems),
-            Dialogue = ParseRequired(files, ContentPaths.Dialogue, DialogueCatalog.FromJson, problems),
+            Intents = ParseIntentFiles(files, language, problems),
+            Dialogue = ParseDialogueFiles(files, problems),
             FeedbackPolicy = ParseRequired(files, ContentPaths.FeedbackPolicy, FeedbackPolicy.FromJson, problems),
             EvaluationConfig = ParseRequired(files, ContentPaths.EvaluationConfig, ParseEvaluationConfig, problems),
-            Effects = ParseRequired(files, ContentPaths.Effects, EffectTable.FromJson, problems),
+            Effects = ParseOptional(files, ContentPaths.Effects, EffectTable.FromJson, problems) ?? new EffectTable([]),
         };
 
         parts.Lexicon = ParseLexicon(files, parts, options, language, problems);
-        parts.Prompts = ParseRequired(files, ContentPaths.Prompts, ParsePrompts, problems) ?? LoadedParts.EmptyMap<PromptSpec>();
-        parts.AnswerSets = ParseFolder(files, ContentPaths.AnswerSetFolder, ".json", AnswerSet.FromJson, static set => set.AnswerSetId, "answerSetId", problems);
-        parts.Agents = ParseFolder(files, ContentPaths.AgentFolder, ".json", AgentStateMachine.FromJson, static machine => machine.AgentId, "agentId", problems);
+        parts.Prompts = ParsePromptFiles(files, problems);
+        parts.AnswerSets = ParseAnswerSets(files, problems);
+        var modules = ParseFolder(files, ContentPaths.BehaviourFolder, ".json", BehaviourModule.FromJson, static module => module.ModuleId, "moduleId", problems);
+        problems.AddRange(AgentShorthand.CheckModules(modules));
+        parts.Agents = ParseFolder(
+            files,
+            ContentPaths.AgentFolder,
+            ".json",
+            (path, text) => new AgentStateMachine(AgentShorthand.Expand(text, modules, parts.Dialogue, path)),
+            static machine => machine.AgentId,
+            "agentId",
+            problems);
         parts.Cefr = ParseCefr(files, problems);
         return parts;
     }
@@ -378,30 +425,6 @@ public static class ContentLoader
         return lemmas.Count;
     }
 
-    private static ImmutableSortedDictionary<string, PromptSpec> ParsePrompts(string json)
-    {
-        var list = CanonicalJson.Deserialize<List<PromptSpec>>(json);
-        var builder = ImmutableSortedDictionary.CreateBuilder<string, PromptSpec>(StringComparer.Ordinal);
-        foreach (var prompt in list)
-        {
-            if ((object?)prompt is null
-                || string.IsNullOrWhiteSpace(prompt.PromptId)
-                || (object?)prompt.AnswerSetId is null
-                || (object?)prompt.AllowedIntentIds is null
-                || (object?)prompt.SlotGrammarIds is null)
-            {
-                throw new JsonException("Every prompt needs promptId, answerSetId, allowedIntentIds and slotGrammarIds.");
-            }
-
-            if (!builder.TryAdd(prompt.PromptId, prompt))
-            {
-                throw new JsonException($"Duplicate promptId '{prompt.PromptId}'.");
-            }
-        }
-
-        return builder.ToImmutable();
-    }
-
     private static EvaluationConfig ParseEvaluationConfig(string json)
     {
         var config = CanonicalJson.Deserialize<EvaluationConfig>(json);
@@ -464,10 +487,25 @@ public static class ContentLoader
         List<string> problems)
         where T : class
     {
+        return ParseFolder(files, folder, extension, (_, text) => parse(text), idOf, idName, problems);
+    }
+
+    // The parser also gets the file's path, for a problem that names more than the file (an agent's include of a module that does not exist).
+    private static ImmutableSortedDictionary<string, T> ParseFolder<T>(
+        BundleFiles files,
+        string folder,
+        string extension,
+        Func<string, string, T> parse,
+        Func<T, string> idOf,
+        string idName,
+        List<string> problems)
+        where T : class
+    {
         var builder = ImmutableSortedDictionary.CreateBuilder<string, T>(StringComparer.Ordinal);
+        var owners = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var path in files.InFolder(folder, extension))
         {
-            var item = ParseText(files, path, parse, problems);
+            var item = ParseText(files, path, text => parse(path, text), problems);
             if (item is null)
             {
                 continue;
@@ -478,6 +516,10 @@ public static class ContentLoader
             if (!string.Equals(id, stem, StringComparison.Ordinal))
             {
                 problems.Add($"{path}: {idName} '{id}' must equal the file name '{stem}'.");
+            }
+            else if (!owners.TryAdd(id, path))
+            {
+                problems.Add($"{path}: {idName} '{id}' is already defined in {owners[id]}.");
             }
             else
             {
@@ -500,6 +542,13 @@ public static class ContentLoader
         return ParseText(files, path, parse, problems);
     }
 
+    // An optional file (M122: effects/effects.json): absent is not a problem; a present file is parsed and validated like a required one.
+    private static T? ParseOptional<T>(BundleFiles files, string path, Func<string, T> parse, List<string> problems)
+        where T : class
+    {
+        return files.Contains(path) ? ParseText(files, path, parse, problems) : null;
+    }
+
     private static T? ParseText<T>(BundleFiles files, string path, Func<string, T> parse, List<string> problems)
         where T : class
     {
@@ -513,6 +562,12 @@ public static class ContentLoader
         try
         {
             return parse(text);
+        }
+        catch (ContentValidationException ex)
+        {
+            // Already worded as problems that name the file (and the state).
+            problems.AddRange(ex.Problems);
+            return null;
         }
         catch (Exception ex) when (IsContentError(ex))
         {
@@ -593,24 +648,24 @@ internal sealed class LoadedParts
 }
 
 /// <summary>
-/// The files of a bundle directory, addressed by relative path. Text files (every file the loader parses, and the host's JSON) are read into memory; any other file
+/// The files of a bundle source, addressed by virtual path. Text files (every file the loader parses, and the host's JSON) are read into memory; any other file
 /// (the pre-rendered speech, 190 MB and growing) is hashed as a stream and never held, so a load costs the text and one buffer, not the size of the bundle.
 /// </summary>
 internal sealed class BundleFiles
 {
     private readonly Dictionary<string, byte[]> _bytes = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ManifestFile?> _streamed = new(StringComparer.Ordinal);
-    private readonly string _root;
+    private readonly IBundleSource _source;
 
-    public BundleFiles(string bundleDir)
+    public BundleFiles(IBundleSource source)
     {
-        var paths = ContentFiles.Enumerate(bundleDir);
-        _root = Path.GetFullPath(bundleDir);
+        var paths = source.Paths;
+        _source = source;
         foreach (var path in paths)
         {
             if (ContentFiles.IsText(path))
             {
-                _bytes.Add(path, File.ReadAllBytes(Path.Combine(_root, path)));
+                _bytes.Add(path, source.ReadBytes(path));
             }
             else
             {
@@ -636,10 +691,8 @@ internal sealed class BundleFiles
         return _streamed.ContainsKey(path);
     }
 
-    public string FullPath(string path)
-    {
-        return Path.Combine(_root, path);
-    }
+    /// <summary>The source the files come from; a streamed file's bytes are read from it again when asked for.</summary>
+    public IBundleSource Source => _source;
 
     /// <summary>The manifest entry the file's bytes give; a streamed file is read once, in blocks, and its digest is kept.</summary>
     public ManifestFile Digest(string path)
@@ -654,7 +707,7 @@ internal sealed class BundleFiles
             return known;
         }
 
-        var digest = ContentFiles.DigestFile(path, FullPath(path));
+        var digest = ContentFiles.DigestSource(_source, path);
         _streamed[path] = digest;
         return digest;
     }
@@ -662,7 +715,7 @@ internal sealed class BundleFiles
     public byte[] Bytes(string path)
     {
         // A streamed file is not a file the loader parses; reading one whole is the rare, explicit case.
-        return _bytes.TryGetValue(path, out var data) ? data : File.ReadAllBytes(FullPath(path));
+        return _bytes.TryGetValue(path, out var data) ? data : _source.ReadBytes(path);
     }
 
     /// <summary>Returns the decoded text, or null when the file is not valid UTF-8.</summary>

@@ -169,7 +169,7 @@ public sealed record RegrowRule(string Block, string After);
 public sealed record PlantingRule(string Item, string Block, string GrownBlock, int RadiusBlocks, int MaxBushes);
 
 /// <summary>A gift an NPC gives once a day (N06, design 9.6). A gift a lesson step requires is always given.</summary>
-/// <param name="Npc">The NPC's agent id (<c>shopkeeper</c>, <c>villager</c>, <c>guide</c>).</param>
+/// <param name="Npc">The NPC's agent id (<c>shopkeeper</c>, <c>mayor</c>, <c>guide</c>).</param>
 /// <param name="Item">The item's key (<c>bread</c>): the NPC's host event that gives it is the gift.</param>
 /// <param name="Per">How often: <c>day</c>, once between two nights.</param>
 public sealed record GiftRule(string Npc, string Item, string Per)
@@ -218,8 +218,6 @@ public sealed record NeedsData(
     IReadOnlyList<GiftRule> Gifts,
     PlantingRule? Planting = null)
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/needs.json";
 
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
@@ -249,7 +247,7 @@ public sealed record NeedsData(
     /// <summary>Reads the needs from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static NeedsData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static NeedsData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Needs));
 
     /// <summary>Builds the needs from the file's text. The shape is checked here; the values are <see cref="GameDataValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/needs.json</c>.</param>
@@ -263,7 +261,7 @@ public sealed record NeedsData(
             var root = document.RootElement;
             if (Number(root, "schemaVersion") != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Needs} must have schemaVersion {SchemaVersion}.");
             }
 
             var drives = root.GetProperty("drives");
@@ -276,7 +274,7 @@ public sealed record NeedsData(
             var keepInBag = Text(death, "keepInBag");
             if (!DeathSpec.KnownKeepRules.Contains(keepInBag, StringComparer.Ordinal))
             {
-                throw new InvalidDataException($"{RelativePath}: death.keepInBag is '{keepInBag}'; the rules are {string.Join(", ", DeathSpec.KnownKeepRules)}.");
+                throw new InvalidDataException($"{GameFiles.Needs}: death.keepInBag is '{keepInBag}'; the rules are {string.Join(", ", DeathSpec.KnownKeepRules)}.");
             }
 
             return new NeedsData(
@@ -303,7 +301,7 @@ public sealed record NeedsData(
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Needs} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -350,7 +348,7 @@ public sealed record NeedsData(
     private static string Text(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(value.GetString())
             ? value.GetString()!
-            : throw new InvalidDataException($"{RelativePath}: the text '{name}' is missing or empty.");
+            : throw new InvalidDataException($"{GameFiles.Needs}: the text '{name}' is missing or empty.");
 
     /// <summary>A number as the data's text spells it, for a validator's message.</summary>
     internal static string Show(double value) => value.ToString("0.####", CultureInfo.InvariantCulture);

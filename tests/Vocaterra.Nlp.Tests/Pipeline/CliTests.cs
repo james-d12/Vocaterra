@@ -67,7 +67,8 @@ public class CliTests
         Assert.Equal(CliProgram.ExitOk, code);
         var replies = output.Split('\n').Where(static line => line.StartsWith("agent: ", StringComparison.Ordinal)).ToArray();
         Assert.Equal(2, replies.Length);
-        Assert.Equal("agent: Claro, «yo quiero dos espadas». Muy bien.", replies[0]);
+        // CL09: the draw is seeded by the agent's id, which is "mayor" now (it was "villager"): the recast pool's other variant, the same verdict.
+        Assert.Equal("agent: Sí, «yo quiero dos espadas». ¡Muy bien!", replies[0]);
         Assert.Contains(replies[1], new[] { "agent: Aquí tienes.", "agent: Toma." });
         Assert.DoesNotContain("qué dices", output, StringComparison.Ordinal);
     }
@@ -117,7 +118,7 @@ public class CliTests
     {
         using var bundle = TestSupport.CliBundle();
 
-        var (code, output, _) = Run("eval", "--transcript", "quiero agua por favor", "--prompt", "stall-need", "--content", bundle.Directory);
+        var (code, output, _) = Run("eval", "--transcript", "quiero agua por favor", "--prompt", "shopkeeper.need", "--content", bundle.Directory);
 
         Assert.Equal(CliProgram.ExitOk, code);
         var lines = output.TrimEnd('\n').Split('\n');
@@ -140,7 +141,7 @@ public class CliTests
     [Fact]
     public void EvalHonoursTheAgentStateAndRepeatCounts()
     {
-        // Seen once before, the second offence is a hint instead of a recast; the state is one the villager has.
+        // Seen once before, the second offence is a hint instead of a recast; the state is one the mayor has.
         var (code, output, _) = Run(Eval("--agent-state", "pointing", "--repeat", "conj.person=1"));
 
         Assert.Equal(CliProgram.ExitOk, code);
@@ -163,9 +164,9 @@ public class CliTests
     [Fact]
     public void EvalPrintsTheIntentOfALineThePromptDidNotTake()
     {
-        // M72: smith-open does not take state_like; the verdict carries it and the demo prints it. A line the prompt takes prints none.
-        var (code, output, _) = Run("eval", "--transcript", "me gusta el río", "--prompt", "smith-open", "--content", TestSupport.BundleDir);
-        var (_, taken, _) = Run("eval", "--transcript", "me gusta el río", "--prompt", "lesson-like-apples", "--content", TestSupport.BundleDir);
+        // M72: smith.open does not take state_like; the verdict carries it and the demo prints it. A line the prompt takes prints none.
+        var (code, output, _) = Run("eval", "--transcript", "me gusta el río", "--prompt", "smith.open", "--content", TestSupport.BundleDir);
+        var (_, taken, _) = Run("eval", "--transcript", "me gusta el río", "--prompt", "farmer.lesson_like_apples", "--content", TestSupport.BundleDir);
 
         Assert.Equal(CliProgram.ExitOk, code);
         using var verdict = JsonDocument.Parse(output.Split('\n')[0]);

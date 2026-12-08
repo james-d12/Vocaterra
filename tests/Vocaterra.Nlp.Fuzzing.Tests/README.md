@@ -232,7 +232,7 @@ code comments and here, with the reason:
     but `vocab.unknown` on a name only a `[WORD]` reads. Errors are compared by tag and span; a pronunciation tag is not grammar and is left out on both sides, as in
     O3's first check (the grader scores none). The one exception is the derived `vocab.wrong` of a near miss of an answer, which M72 keeps by the owner's rule: it
     is admitted only where the test's own model of that rule holds (no match, no grammar resolution, the answer matcher's distance within the budget for the line's
-    length) and is counted as `verdict-leg:near-miss-of-an-answer`. The third run found it (seed `3omMnHLFpnr3`: `rápido por favor`, correct, at `lesson-had`, 4
+    length) and is counted as `verdict-leg:near-miss-of-an-answer`. The third run found it (seed `3omMnHLFpnr3`: `rápido por favor`, correct, at `ayer-y-manana.had`, 4
     edits from the alias `ayuda por favor` within a budget of 4); about one graded sentence in 2 000 is such a near miss, reported as a finding on M67's
     heuristic. The test asserts that the leg grades sentences and, at the default depth, that some carry an off-prompt intent.
   - *O3 and O7, the weather and `¿cómo estás?` (M74, 2026-11-04; widenings and a documented rule change, no oracle narrowed).* (a) O7 follows the resolver's
@@ -241,7 +241,7 @@ code comments and here, with the reason:
     the prompt (counted as `catalog-reading:taken-off-the-prompt`), and otherwise it is the grammar's intent as before; it is widened by a check that no
     disallowed grammar outranks the grammar an intent was resolved by. (b) O3's verdict leg asserts that a sentence of `state_weather`, `ask_weather` or
     `ask_wellbeing` graded at a prompt that takes none of its intents is never taken by another intent's grammar: it is unknown and understood off the prompt as
-    one of its own intents unless an answer matched it or an allowed keyword rule took it (`¿qué tiempo hace?` at `smith-open`, `ask_activity`'s `qué` with
+    one of its own intents unless an answer matched it or an allowed keyword rule took it (`¿qué tiempo hace?` at `smith.open`, `ask_activity`'s `qué` with
     `hacer`, until the game allows `ask_weather` there) (`verdict-leg:m74-intent-off-prompt`, reached at the default depth). (c) The pattern tree, the realiser and O3's slot check know the group's slot of the DSL
     (`(frío|calor|buen tiempo):weather`): its value is the chosen alternative's words, literals as written in the grammar. (d) The matcher refuses before its
     search a grammar the line cannot match (token count, a required word, lemma, class or name missing); `SlotGrammarTests` checks over the bundle that it never
@@ -263,7 +263,7 @@ code comments and here, with the reason:
     budget, both question words of a list written in the test, or both with a lexicon reading as an article, a preposition or a pronoun), and names a word of the line
     and a non-empty word of the answer, on lines made from the sets' phrases (unchanged, one word changed for a lexicon word or a word of its closed class, a letter
     edited, a word added or dropped) and free text; every slip pair and a line with none are reached. (c) O3's verdict leg is strict again: M72 admitted the derived
-    `vocab.wrong` of M67's near miss where the test's model of that rule held (about one graded sentence in 2 000, `rápido por favor` at `lesson-had`), and M75's
+    `vocab.wrong` of M67's near miss where the test's model of that rule held (about one graded sentence in 2 000, `rápido por favor` at `ayer-y-manana.had`), and M75's
     near miss is no exception. At five times the default depth (10 000 recipes, 9 596 graded at a prompt that does not take them) no correct sentence got an
     error it does not contain. The pipeline oracle's verdicts by hand (O14, both languages) pass the near miss as the pipeline does.
 - **O8.** The dialect sites are `θ s z h ʎ ʝ ʃ ʒ` (the plan lists `θ s ʎ ʝ h`; the shipped dialects also produce the voiced `z` and the rioplatense `ʃ ʒ`).
@@ -611,7 +611,7 @@ weakened: each fix is at the source, or an independent model brought in line wit
   drew the tense at random, so it produced `ayer vas a la casa` and `mañana ... ayer` as "correct" sentences, and made the verb after `ir a` a conjugated form (`voy a
   coméis`). It now gives every verb the preterite after `ayer`, the present after `mañana`, skips a sentence with both markers, and makes the verb behind `ir a` an infinitive.
   The analyzer was right in each case. Regression: `OracleInfrastructureTests.SentencesOfPatternsWithTimeAdverbsAreCorrect`.
-- **O11's independent model of the agent step ignored host-event transitions** (`DecisionFuzzTests.ExpectedStep`; seed `emrSNsnDrkq5`, the bundle's villager). The documented rule
+- **O11's independent model of the agent step ignored host-event transitions** (`DecisionFuzzTests.ExpectedStep`; seed `emrSNsnDrkq5`, the bundle's mayor). The documented rule
   (CR-015) is that a transition waiting for a host event is never taken by a verdict, and `AgentStateMachine.Step` follows it; the model did not, because the sample bundle
   had no such transition. The model now skips them, and the random agent definitions of `DecisionGen` now include host-event transitions (one in five), so the rule is exercised.
 - **O14's aim at effects** (`PipelineGen.Aimed`): a prompt of the game allows many intents and few resolve an effect, so aiming at "a prompt that allows an effect intent" left
@@ -1007,7 +1007,7 @@ them explicitly (each is a skip or a restriction in the generator, counted in th
   [VERB:deportar] [PRON]?` gives `largáis suyo involucras deportar les`, built with `suyo` as `[ADJ:item]`; the analysis with that grammar yields no `item`. It
   reproduces with the seed alone.
 - **Found at M72 by O3's verdict leg; M67's rule, kept by the owner's choice** (the third of M72's runs at the default depth, CsCheck seed `3omMnHLFpnr3`). The
-  near-miss rule of the derived `vocab.wrong` tags a correct sentence that shares most of its letters with an answer: `rápido por favor` at `lesson-had` is 4 edits
+  near-miss rule of the derived `vocab.wrong` tags a correct sentence that shares most of its letters with an answer: `rápido por favor` at `ayer-y-manana.had` is 4 edits
   from the help row's alias `ayuda por favor`, within the budget of 4 for its 16 characters. The leg admits that one tag where its model of the rule holds and
   counts it (about one graded sentence in 2 000); measuring a near miss against the step's own answers only, or the word that differs, is for the owner.
 
@@ -1020,7 +1020,7 @@ them explicitly (each is a skip or a restriction in the generator, counted in th
   A reader takes it that way too. A noun that is also a determiner or quantifier adjective, right before another noun, is re-rolled (`skip:noun-reads-as-determiner`).
   Regression: `HomographRerollTests` (the case, why, and the neighbours).
 - **O3, a pronoun slip for `tal`** (an engine fix in `AnswerNearMisses`; CsCheck seed `9kz6LGNo8tf2`). `que me`, a correct fragment (`[[DET]? que [PRON]]`), graded at
-  `smith-receive`, got `vocab.wrong` on `me`, expected `tal`: the answer set has `qué tal`, and `tal` has a pronoun reading with no person, so `me` and `tal` were "both
+  `smith.receive`, got `vocab.wrong` on `me`, expected `tal`: the answer set has `qué tal`, and `tal` has a pronoun reading with no person, so `me` and `tal` were "both
   pronouns", a slip pair (M75). A pronoun pair now needs a reading with a person on each side (a personal pronoun: `me` for `te`). O6's independent model of the rule
   says the same. Regression: `AnswerNearMissesTests`.
 - **O14, `OpenFallback_...`'s coverage floor missed by chance** (a test fix, no oracle narrowed; failed in a gate with "the generator no longer reaches

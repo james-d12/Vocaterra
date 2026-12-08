@@ -68,7 +68,7 @@ public sealed class PlayerPlaceholderTests
     public void APhrasesSpanishAndItsVariantsCarryTheName()
     {
         var locale = TestGame.Locale.WithPlayer("Ana");
-        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, PhraseSheet.RelativePath))!; // «Me llamo {player}.» is a row of the shipped sheet since Z03
+        var root = JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Phrases))!; // «Me llamo {player}.» is a row of the shipped sheet since Z03
 
         var row = PhraseSheet.Parse(root.ToJsonString(), locale).Find("me-llamo-player")!;
 

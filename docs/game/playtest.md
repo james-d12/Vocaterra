@@ -122,7 +122,7 @@ took the same ticks and asked the same 31 items before and after it (V09).
    book's phrases page. Note the minute the lesson ends and whether the tester could say what the recap showed.
 6. **The run** (about 10 to 15 minutes after the lesson). The objective is the camp: five wood, three fruit, a torch (made at the workbench and
    placed on the rim of the guide's fire ring) and water in the bottle (filled at the river; the beacon points there). The people are a
-   shopkeeper at the stall (`¿Qué necesitas?`), a villager on the path, and the guide, who after the camp makes her transfer offer
+   shopkeeper at the stall (`¿Qué necesitas?`), a mayor on the path, and the guide, who after the camp makes her transfer offer
    (`¿Quieres agua?`). Four more stand in the world since the village grew (village-plan phase A): the fisher on the bridge's east landing, on the
    road to the village, the baker at the bakery, the smith at the smithy and the farmer at the field. They answer when talked to, but their lessons
    and orders start in sessions 4 to 7 (sessions 8 to 10 have lessons and no order): the objective never points at them and nothing in the first session needs them (a tester who asks the baker
@@ -273,7 +273,7 @@ From the brief (`docs/game/design/prototype-brief.md`). The report gives evidenc
 | Playable | Players finish without developer rescue; ASR failure never traps progress | Camp complete without a rescue (your notes, step 4.5); failed turns and timeouts; that no mic failure stopped the objective | Report "Completion", "failures"; notes "Rescues" |
 | Enjoyable | Players understand why they needed Spanish and show interest in another scenario | The debrief answers (questions 3 and 5); observer notes "Why Spanish was needed" and "Would play another part"; comments | Observer notes only: the script cannot measure it |
 | Learning signal | Players independently recall or understand several phrases after support is reduced | Post-check against pre-check, by kind (production and comprehension); the recall check the next day; support used (cards, Repetir, Ayuda, No sé) during the run | Report "Checks pre/post/recall", "Support used" |
-| Transfer | At least some target language works with a different NPC or changed context; a next-day check is preferable | Transfer uses (the guide's "¿Quieres agua?" answered after the camp); the villager and shopkeeper phrases in the post-check; the next-day recall | Report "Transfer uses", "Found without Spanish", the recall lines |
+| Transfer | At least some target language works with a different NPC or changed context; a next-day check is preferable | Transfer uses (the guide's "¿Quieres agua?" answered after the camp); the mayor and shopkeeper phrases in the post-check; the next-day recall | Report "Transfer uses", "Found without Spanish", the recall lines |
 | Content trust | Every prototype phrase, translation, accepted response and recording is checked together before testing | Provisional: the LLM review and the owner's listening pass (`content/PHRASES.md`, `docs/game/speech-checklist.md`); a native speaker's check is not done | Status stays **provisional** (D-game-12) until a speaker checks it |
 
 Read the gates separately, as the brief asks: a recall check that is weak with a fun game means improve the learning loop before the world;
@@ -285,7 +285,7 @@ Before any tester (the owner, once, end to end):
 
 1. Build the folder with `scripts/playtest-build.sh`; keep the output; it must end with `all checks passed`.
 2. Play one full session in the build folder as a beginner would: `./playtest.sh`, the mic check (or skip), the pre-check (36 items), the
-   opening at the cliff camp, the guide's lesson (about 5 to 8.5 minutes), the camp, the stall, the villager, the river, the guide's offer, the
+   opening at the cliff camp, the guide's lesson (about 5 to 8.5 minutes), the camp, the stall, the mayor, the river, the guide's offer, the
    ending (the room at the inn), the post-check (36 items, or F10), the thank-you (Esc). Also press J (the book), F5 (the view),
    F6 (save) and F8 (a report, Ctrl+Enter to save). Note any control you had to guess. The game measures the time of each part; do not time
    it by hand: `scripts/playtest-report.sh <folder>` prints, under "Durations", the whole session, the lesson, the walk (from the end of the
@@ -308,9 +308,9 @@ Before any tester (the owner, once, end to end):
   scripted route through the built folder, with the pre-check, the lesson, the camp and the post-check answered by script) reached session
   complete and saved, but a scripted run loads no recogniser, so the speech path is not checked by them. Real use with a microphone and a
   keyboard is the owner's step 2 above.
-- The lessons of sessions 2 to 10 (S26 and S27: "Personas" at the villager, "Ayer y mañana" at the villager and the shopkeeper; village-plan V10 to V12:
-  "El pueblo" at the fisher, "Números y pan" at the baker, "Gente del pueblo" at the villager, the smith and the farmer; phase B, V13 to V15: "¿Cómo es?" at
-  the farmer, "Ayer en el pueblo" at the villager, "Mañana en el pueblo" and "El mercado" at the baker) are in the build, but a
+- The lessons of sessions 2 to 10 (S26 and S27: "Personas" at the mayor, "Ayer y mañana" at the mayor and the shopkeeper; village-plan V10 to V12:
+  "El pueblo" at the fisher, "Números y pan" at the baker, "Gente del pueblo" at the mayor, the smith and the farmer; phase B, V13 to V15: "¿Cómo es?" at
+  the farmer, "Ayer en el pueblo" at the mayor, "Mañana en el pueblo" and "El mercado" at the baker) are in the build, but a
   `--playtest` load runs the recall battery and then ends (section 8), so a tester does not reach them in a playtest. Only the first session's lesson, the
   guide's, is part of the playtest, and the village lessons' check items are outside the pilot's battery (section 4, step 3). The book's Lessons page lists
   all ten, and a finished lesson has a "Practise again" button.
@@ -345,8 +345,8 @@ Not planned: written at V09 after phase B of the village plan and checked at V24
 - **The time.** A lesson takes about 6 to 10 minutes (the milestones' estimates: session 7 and 8 about 7 to 9, session 9 about 6 to 7, session 10 about 9 to
   10), plus the walks and the free talk: about 40 minutes for the four, before any check.
 - **The voices.** None of the speech files has been heard (section 12, step 5). Phase B's 222 are 70 the farmer's, 54 the guide's (the lessons' models
-  and cards), 30 the baker's, 22 each the smith's and the villager's, 14 the fisher's and 10 the shopkeeper's; the follow-ups' 148 (74 lines) are the
-  villager's 26 files, the farmer's 26, the shopkeeper's 26, the baker's 24, the smith's 24 and the fisher's 22: the NPCs' free-talk replies and the
+  and cards), 30 the baker's, 22 each the smith's and the mayor's, 14 the fisher's and 10 the shopkeeper's; the follow-ups' 148 (74 lines) are the
+  mayor's 26 files, the farmer's 26, the shopkeeper's 26, the baker's 24, the smith's 24 and the fisher's 22: the NPCs' free-talk replies and the
   feedback lines (`answer_accepted`, `not_understood`, `feedback.hint`, `hint.gender.agree`, `slow_repeat`) in each NPC's voice (V20, V21b).
 - **What to watch.** At each session's start, whether the objective and the beacon are followed to the lesson's NPC (the Lessons page opens at `next:`,
   `next: talk to Luz` in session 9); the walks inside a lesson (session 7 to the river and back, 8 and 9 from the village to the river, 10 from the bakery to

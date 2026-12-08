@@ -1,0 +1,1 @@
+The camp checklist (S5): the label of a step is its noun's lemma for a mass noun or a target of one, otherwise the plural (frutas). Once it is done the beacon points at the inn (session.json's innBeacon) and the guide sends the player there (Y07).

@@ -108,7 +108,7 @@ public sealed class PlantingTests
     [Fact]
     public void ThePlantingIsOptionalInTheFile()
     {
-        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, NeedsData.RelativePath))!.AsObject();
+        var json = System.Text.Json.Nodes.JsonNode.Parse(GameData.HostText(TestGame.Bundle, GameFiles.Needs))!.AsObject();
         _ = json.Remove("planting");
 
         var parsed = NeedsData.Parse(json.ToJsonString());

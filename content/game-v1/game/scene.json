@@ -326,7 +326,7 @@
   "npcs": [
     {"name": "guide", "site": "camp.guide", "dx": 3, "dz": 1, "facing": "west"},
     {"name": "shopkeeper", "site": "village", "dx": -5, "dz": -7, "facing": "west"},
-    {"name": "villager", "site": "village", "dx": 1, "dz": 3, "facing": "west"},
+    {"name": "mayor", "site": "village", "dx": 1, "dz": 3, "facing": "west"},
     // The fisher Mar (VILLAGE_PLAN V10) on the bank south of the bridge's east landing (the point npc.fisher), facing the river.
     {"name": "fisher", "site": "bridge.east", "dx": 2, "dz": 3, "facing": "west"},
     // The baker Luz (VILLAGE_PLAN V11) at the bakery's door, in front of her crate of loaves (the point npc.baker), facing the square.

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Vocaterra.Nlp.ContentBuilder;
 
 namespace Vocaterra.Nlp.Content.Tests;
@@ -420,5 +421,93 @@ public sealed class GrammarTests : IDisposable
         Assert.Equal(Program.ExitOk, result.Code);
         Assert.Contains(", 0 unchecked", result.Output, StringComparison.Ordinal);
         Assert.Matches(@"grammar: 0 errors, 0 warnings, \d+ info, \d+ waived, 0 unchecked", result.Output);
+    }
+
+    [Fact]
+    public void HelpListsLayoutForGrammar()
+    {
+        var help = Run(null, "help");
+
+        Assert.Equal(Program.ExitOk, help.Code);
+        Assert.Contains("grammar <bundleDir> [--layout <file>]", help.Output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void GrammarOnALayoutGivesTheFolderReport()
+    {
+        // Every string gets a finding, so the report covers every file of the bundle.
+        var fake = Rules(_ => [Agreement]);
+        var root = LayeredCopy();
+
+        var folder = Run(fake, "grammar", _bundle.Directory, "--cache", InFolder("folder.json"));
+        var layered = Run(fake, "grammar", root, "--layout", Path.Combine(root, "layout.json"), "--cache", InFolder("layered.json"));
+
+        Assert.Equal(folder.Code, layered.Code);
+        Assert.Contains("layers/dialogue/dialogue.json (as dialogue/dialogue.json)", layered.Output, StringComparison.Ordinal);
+        // Apart from the physical names, which only the layout's findings carry, the report is the folder's: same findings, order and summary.
+        var virtualOnly = Regex.Replace(layered.Output, @"layers/(\S+) \(as ([^)]+)\)", "$2");
+        Assert.Equal(folder.Output, virtualOnly);
+    }
+
+    [Fact]
+    public void ALayoutKeepsTheDefaultCacheInTheContentRootsGrammarFolder()
+    {
+        var root = LayeredCopy();
+        var bundleId = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "manifest.json"))).RootElement.GetProperty("bundleId").GetString()!;
+
+        var result = Run(Rules(_ => []), "grammar", root, "--layout", Path.Combine(root, "layout.json"));
+
+        Assert.Equal(Program.ExitOk, result.Code);
+        Assert.True(File.Exists(Path.Combine(root, "grammar", bundleId + "-cache.json")), "the cache belongs in <content root>/grammar/<bundle id>-cache.json");
+        Assert.False(Directory.Exists(Path.Combine(Path.GetDirectoryName(root)!, "grammar")), "the cache must not land beside the content root");
+    }
+
+    [Fact]
+    public void AProblemInALayoutNamesThePhysicalFile()
+    {
+        var root = LayeredCopy();
+        File.WriteAllText(Path.Combine(root, "layers", "dialogue", "dialogue.json"), "{ not json");
+
+        var result = Run(null, "grammar", root, "--layout", Path.Combine(root, "layout.json"), "--offline", "--cache", InFolder("broken.json"));
+
+        Assert.Equal(Program.ExitInvalid, result.Code);
+        Assert.Contains("layers/dialogue/dialogue.json (as dialogue/dialogue.json)", result.Error, StringComparison.Ordinal);
+    }
+
+    // A copy of the temporary bundle in layers: each top-level file and folder moves under 'layers/', the manifest stays at the content root, and
+    // layout.json maps every moved entry back to its virtual path.
+    private string LayeredCopy()
+    {
+        var root = InFolder("layered-" + Guid.NewGuid().ToString("N"));
+        var layers = Path.Combine(root, "layers");
+        Directory.CreateDirectory(layers);
+        var mappings = new List<string>();
+        foreach (var entry in Directory.GetFileSystemEntries(_bundle.Directory).OrderBy(Path.GetFileName, StringComparer.Ordinal))
+        {
+            var name = Path.GetFileName(entry);
+            if (name == "manifest.json")
+            {
+                File.Copy(entry, Path.Combine(root, name));
+            }
+            else if (Directory.Exists(entry))
+            {
+                foreach (var file in Directory.GetFiles(entry, "*", SearchOption.AllDirectories))
+                {
+                    var target = Path.Combine(layers, name, Path.GetRelativePath(entry, file));
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Copy(file, target);
+                }
+
+                mappings.Add($"{{ \"virtual\": \"{name}/\", \"physical\": \"layers/{name}/\" }}");
+            }
+            else
+            {
+                File.Copy(entry, Path.Combine(layers, name));
+                mappings.Add($"{{ \"virtual\": \"{name}\", \"physical\": \"layers/{name}\" }}");
+            }
+        }
+
+        File.WriteAllText(Path.Combine(root, "layout.json"), "{ \"schemaVersion\": 1, \"mappings\": [" + string.Join(", ", mappings) + "] }");
+        return root;
     }
 }

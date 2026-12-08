@@ -15,7 +15,7 @@ using Vocaterra.Nlp.Response.Speech;
 namespace Vocaterra.Game.Core.Tests.Npc;
 
 /// <summary>
-/// The prototype's NPCs in <c>content/game-v1</c> (S5): the shopkeeper at the stall, the villager, the guide's transfer offer, and their
+/// The prototype's NPCs in <c>content/game-v1</c> (S5): the shopkeeper at the stall, the mayor, the guide's transfer offer, and their
 /// prompts. Each exchange runs through the core, with a host turn (<c>Advance</c>) where the agent opens the conversation.
 /// </summary>
 public sealed class NpcAgentTests
@@ -25,15 +25,15 @@ public sealed class NpcAgentTests
     [Fact]
     public void TheBundleHoldsTheAgentsOfTheVillageAndTheirPrompts()
     {
-        // village-plan V10 added the fisher, his prompt (fisher-open) and El pueblo's (lesson-far to lesson-went-there, and the villager's lesson-sign); V11 the baker, her
-        // prompt (baker-open) and Números y pan's (lesson-wood-plan, lesson-coins, lesson-bought); V12 the smith and the farmer, their prompts (smith-open, farmer-open)
-        // and Gente del pueblo's (the villager's lesson-who, lesson-will-make, lesson-works and lesson-made, and the smith's lesson-lives); V13 ¿Cómo es?'s (the farmer's
-        // lesson-apple, lesson-like-bread, lesson-like-apples, lesson-water-plan, lesson-water-went and lesson-liked, and the shopkeeper's lesson-big); V17 Mañana en el
-        // pueblo's (the baker's lesson-will-buy, the smith's lesson-will-fetch and lesson-will-go, the fisher's lesson-luz-will); V15 El mercado's (the baker's lesson-loaves and lesson-sell, the farmer's lesson-dear, lesson-cheaper and
-        // lesson-will-sell, the shopkeeper's lesson-market); Y06 the innkeeper (inn-offer, inn-given; Z06c inn-meet); Y11 the mayor's two (mayor-stake, mayor-sell); issue #54 the four order offers (baker-order-offer, farmer-order-offer, fisher-order-offer, smith-order-offer).
-        Assert.Equal(["baker", "farmer", "fisher", "guide", "innkeeper", "shopkeeper", "smith", "villager"], TestGame.Bundle.Agents.Keys.Order(StringComparer.Ordinal));
+        // village-plan V10 added the fisher, his prompt (fisher.open) and El pueblo's (fisher.lesson_far to fisher.lesson_went_there, and the mayor's mayor.lesson_sign); V11 the baker, her
+        // prompt (baker.open) and Números y pan's (numeros-y-pan.wood_plan, numeros-y-pan.coins, baker.lesson_bought); V12 the smith and the farmer, their prompts (smith.open, farmer.open)
+        // and Gente del pueblo's (the mayor's gente-del-pueblo.who, mayor.lesson_will_make, mayor.lesson_works and mayor.lesson_made, and the smith's smith.lesson_lives); V13 ¿Cómo es?'s (the farmer's
+        // como-es.apple, farmer.lesson_like_bread, farmer.lesson_like_apples, como-es.water_plan, farmer.lesson_water_went and farmer.lesson_liked, and the shopkeeper's shopkeeper.lesson_big); V17 Mañana en el
+        // pueblo's (the baker's manana-en-el-pueblo.will_buy, the smith's manana-en-el-pueblo.will_fetch and manana-en-el-pueblo.will_go, the fisher's manana-en-el-pueblo.luz_will and, since Z13, manana-en-el-pueblo.will_bake); V15 El mercado's (the baker's el-mercado.loaves and el-mercado.sell, the farmer's el-mercado.dear, el-mercado.cheaper and
+        // el-mercado.will_sell, the shopkeeper's el-mercado.market); Y06 the innkeeper (innkeeper.offer, innkeeper.given; Z06c innkeeper.meet); Y11 the mayor's two (mayor.stake, mayor.sell); issue #54 the four order offers (baker.order_offer, farmer.order_offer, fisher.order_offer, smith.order_offer).
+        Assert.Equal(["baker", "farmer", "fisher", "guide", "innkeeper", "mayor", "shopkeeper", "smith"], TestGame.Bundle.Agents.Keys.Order(StringComparer.Ordinal));
         Assert.Equal(
-            ["baker-offer", "baker-open", "baker-order-offer", "baker-proc", "baker-receive", "farmer-open", "farmer-order-offer", "farmer-receive", "fisher-open", "fisher-order-offer", "fisher-receive", "guide-offer", "guide-open", "guide-review", "inn-given", "inn-meet", "inn-offer", "lesson-apple", "lesson-apple-want", "lesson-ayer-ate", "lesson-ayer-bought", "lesson-ayer-day", "lesson-ayer-more", "lesson-ayer-went", "lesson-ayer-why", "lesson-bake-plan", "lesson-big", "lesson-bottle", "lesson-bought", "lesson-bye", "lesson-coins", "lesson-dear", "lesson-domingo-bought", "lesson-far", "lesson-going", "lesson-have", "lesson-hay", "lesson-hay-pan", "lesson-hello", "lesson-like", "lesson-like-apples", "lesson-like-bread", "lesson-like-much", "lesson-liked", "lesson-lives", "lesson-loaves", "lesson-luz-bought", "lesson-luz-made", "lesson-luz-will", "lesson-made", "lesson-made-bread", "lesson-mar-fished", "lesson-mar-went", "lesson-must-buy", "lesson-must-go", "lesson-my-name", "lesson-name", "lesson-name-it", "lesson-need", "lesson-offer", "lesson-place", "lesson-plan-there", "lesson-price", "lesson-sell", "lesson-she", "lesson-sign", "lesson-task", "lesson-thanks", "lesson-they-ate", "lesson-unstuck", "lesson-usted", "lesson-ustedes", "lesson-want", "lesson-water-plan", "lesson-water-went", "lesson-we", "lesson-we-have", "lesson-we-went", "lesson-wellbeing", "lesson-went-there", "lesson-what", "lesson-who", "lesson-will-bake", "lesson-will-buy", "lesson-will-fetch", "lesson-will-go", "lesson-will-make", "lesson-wood-plan", "lesson-works", "lesson-yesno", "mayor-sell", "mayor-stake", "smith-open", "smith-order-offer", "smith-receive", "stall-need", "stall-offer", "villager-open"],
+            ["ayer-en-el-pueblo.domingo_bought", "ayer-en-el-pueblo.luz_bought", "ayer-en-el-pueblo.luz_made", "ayer-en-el-pueblo.mar_fished", "ayer-en-el-pueblo.mar_went", "ayer-en-el-pueblo.must_go", "ayer-en-el-pueblo.they_ate", "ayer-en-el-pueblo.we_went", "ayer.ayer_ate", "ayer.ayer_bought", "ayer.ayer_day", "ayer.ayer_more", "ayer.ayer_went", "ayer.ayer_why", "baker.lesson_bought", "baker.offer", "baker.open", "baker.order_offer", "baker.proc", "baker.receive", "como-es.apple", "como-es.apple_want", "como-es.like", "como-es.like_much", "como-es.water_plan", "el-mercado.dear", "el-mercado.loaves", "el-mercado.sell", "el-pueblo.going", "el-pueblo.place", "el-pueblo.plan_there", "en-la-panaderia.bake_plan", "en-la-panaderia.made_bread", "en-la-tienda.price", "en-la-tienda.usted", "farmer.lesson_like_apples", "farmer.lesson_like_bread", "farmer.lesson_liked", "farmer.lesson_water_went", "farmer.open", "farmer.order_offer", "farmer.receive", "first-class.name_it", "first-class.offer", "first-class.want", "first-class.what", "first-class.yesno", "first-words.bye", "first-words.hello", "first-words.my_name", "first-words.unstuck", "first-words.wellbeing", "fisher.lesson_far", "fisher.lesson_hay", "fisher.lesson_went_there", "fisher.open", "fisher.order_offer", "fisher.receive", "gente-del-pueblo.she", "gente-del-pueblo.who", "guide.lesson_name", "guide.lesson_task", "guide.offer", "guide.open", "guide.review", "innkeeper.given", "innkeeper.meet", "innkeeper.offer", "manana-en-el-pueblo.luz_will", "manana-en-el-pueblo.will_bake", "manana-en-el-pueblo.will_buy", "manana-en-el-pueblo.will_fetch", "manana-en-el-pueblo.will_go", "mayor.lesson_made", "mayor.lesson_sign", "mayor.lesson_we", "mayor.lesson_will_make", "mayor.lesson_works", "mayor.open", "mayor.sell", "mayor.stake", "numeros-y-pan.coins", "numeros-y-pan.wood_plan", "personas.hay_pan", "personas.must_buy", "personas.we_have", "shopkeeper.lesson_big", "shopkeeper.lesson_bottle", "shopkeeper.lesson_ustedes", "shopkeeper.need", "shopkeeper.offer", "smith.lesson_lives", "smith.open", "smith.order_offer", "smith.receive", "tengo-y-necesito.have", "tengo-y-necesito.need", "tengo-y-necesito.thanks"],
             TestGame.Bundle.Prompts.Keys.Order(StringComparer.Ordinal));
     }
 
@@ -42,10 +42,10 @@ public sealed class NpcAgentTests
     {
         var prompts = TestGame.Bundle.Prompts;
 
-        AssertPrompt(prompts["stall-need"], RecognitionMode.Constrained, "shopkeeper", "¿Qué necesitas?", "request_item");
-        AssertPrompt(prompts["stall-offer"], RecognitionMode.Constrained, "shopkeeper", "¿Quieres pan?", "confirm", "deny");
-        AssertPrompt(prompts["villager-open"], RecognitionMode.Open, "villager", "Hola.", "ask_directions", "request_item", "greet", "thank", "farewell");
-        AssertPrompt(prompts["guide-offer"], RecognitionMode.Constrained, "guide", "¿Quieres agua?", "confirm", "deny");
+        AssertPrompt(prompts["shopkeeper.need"], RecognitionMode.Constrained, "shopkeeper", "¿Qué necesitas?", "request_item");
+        AssertPrompt(prompts["shopkeeper.offer"], RecognitionMode.Constrained, "shopkeeper", "¿Quieres pan?", "confirm", "deny");
+        AssertPrompt(prompts["mayor.open"], RecognitionMode.Open, "mayor", "Hola.", "ask_directions", "request_item", "greet", "thank", "farewell");
+        AssertPrompt(prompts["guide.offer"], RecognitionMode.Constrained, "guide", "¿Quieres agua?", "confirm", "deny");
     }
 
     [Fact]
@@ -70,13 +70,13 @@ public sealed class NpcAgentTests
         Assert.Equal("asking", opening.Agent.Next.StateId);
         context = context.Next(opening, Start);
 
-        var asked = Say("quiero agua, por favor", "stall-need", ref context);
+        var asked = Say("quiero agua, por favor", "shopkeeper.need", ref context);
         Assert.Equal("request_item", asked.Verdict.Intent.Value);
         Assert.Equal("offering", context.AgentState.StateId);
         Assert.Equal(["stall.give_water"], HostEvents(asked));
         Assert.Equal("¿Quieres pan?", asked.Response.Lines[^1].Text);
 
-        var accepted = Say("sí, por favor", "stall-offer", ref context);
+        var accepted = Say("sí, por favor", "shopkeeper.offer", ref context);
         Assert.Equal("confirm", accepted.Verdict.Intent.Value);
         Assert.Equal("done", context.AgentState.StateId);
         Assert.Equal(["stall.give_bread"], HostEvents(accepted));
@@ -88,7 +88,7 @@ public sealed class NpcAgentTests
         var pipeline = Pipeline();
         var context = Context("shopkeeper", "offering");
 
-        var declined = Say("no, gracias", "stall-offer", ref context);
+        var declined = Say("no, gracias", "shopkeeper.offer", ref context);
 
         Assert.Equal("deny", declined.Verdict.Intent.Value);
         Assert.Equal("done", context.AgentState.StateId);
@@ -103,7 +103,7 @@ public sealed class NpcAgentTests
         var pipeline = Pipeline();
         var context = Context("shopkeeper", state);
 
-        var result = Say(line, "stall-need", ref context);
+        var result = Say(line, "shopkeeper.need", ref context);
 
         Assert.True(result.Verdict.Communicated);
         Assert.Equal(state, context.AgentState.StateId);
@@ -112,45 +112,46 @@ public sealed class NpcAgentTests
     }
 
     [Fact]
-    public void ALineTheVillagerDoesNotUnderstandKeepsTheStateAndOffersHelp()
+    public void ALineTheMayorDoesNotUnderstandKeepsTheStateAndOffersHelp()
     {
-        var context = Context("villager", "idle");
+        var context = Context("mayor", "idle");
 
-        var result = Say("está el río", "villager-open", ref context);
+        var result = Say("está el río", "mayor.open", ref context);
 
         Assert.False(result.Verdict.Communicated);
         Assert.Equal("idle", context.AgentState.StateId);
-        Assert.Equal("not_understood.1", result.Response.Lines[0].LineId);
-        Assert.Equal("No te entendí. ¿Me lo dices otra vez?", result.Response.Lines[0].Text);
+        // CL09: the draw is seeded by the agent's id, which the rename made "mayor" (it was "villager"), so the mayor's first draw is the pool's other variant.
+        Assert.Equal("not_understood.2", result.Response.Lines[0].LineId);
+        Assert.Equal("Perdón, ¿qué dices?", result.Response.Lines[0].Text);
         // The core plans the not-communicated feedback (SlowRepeat) only when the verdict has an expected form; "está el río" has none, so no
         // feedback line is said and in particular no hint.
         Assert.DoesNotContain(result.Response.Lines, static l => l.LineId.StartsWith("feedback.hint", StringComparison.Ordinal));
     }
 
     [Fact]
-    public void TheVillagerGreetsFirstPointsAtTheRiverAndGivesWhatIsAsked()
+    public void TheMayorGreetsFirstPointsAtTheRiverAndGivesWhatIsAsked()
     {
         var pipeline = Pipeline();
-        var context = Context("villager", "idle");
+        var context = Context("mayor", "idle");
 
-        var hello = pipeline.Advance("villager.greet", context);
+        var hello = pipeline.Advance("mayor.greet", context);
         Assert.NotNull(hello);
         Assert.Equal(["Hola."], hello.Response.Lines.Select(static l => l.Text));
         context = context.Next(hello, Start);
 
-        var asked = Say("¿dónde está el río?", "villager-open", ref context);
+        var asked = Say("¿dónde está el río?", "mayor.open", ref context);
         Assert.Equal("ask_directions", asked.Verdict.Intent.Value);
         Assert.Equal("pointing", context.AgentState.StateId);
-        Assert.Equal(["villager.point"], HostEvents(asked));
+        Assert.Equal(["mayor.point"], HostEvents(asked));
         Assert.Equal("place", Assert.Single(asked.Verdict.Slots.Keys));
         Assert.Equal("río", asked.Verdict.Slots["place"]);
 
-        var bread = Say("quiero pan, por favor", "villager-open", ref context);
+        var bread = Say("quiero pan, por favor", "mayor.open", ref context);
         Assert.Equal("request_item", bread.Verdict.Intent.Value);
         Assert.Equal("pan", bread.Verdict.Slots["item"]);
-        Assert.Equal(["villager.give"], HostEvents(bread));
+        Assert.Equal(["mayor.give"], HostEvents(bread));
 
-        var bye = Say("adiós", "villager-open", ref context);
+        var bye = Say("adiós", "mayor.open", ref context);
         Assert.Equal("idle", context.AgentState.StateId);
         Assert.Equal("farewell", bye.Verdict.Intent.Value);
     }
@@ -167,13 +168,13 @@ public sealed class NpcAgentTests
         Assert.Equal("offering", offer.Agent.Next.StateId);
 
         var yesContext = context.Next(offer, Start);
-        var yes = Say("sí, por favor", "guide-offer", ref yesContext);
+        var yes = Say("sí, por favor", "guide.offer", ref yesContext);
         Assert.Equal("confirm", yes.Verdict.Intent.Value);
         Assert.Equal("talking", yesContext.AgentState.StateId);
         Assert.Equal(["guide.give_water"], HostEvents(yes));
 
         var noContext = context.Next(offer, Start);
-        var no = Say("no, gracias", "guide-offer", ref noContext);
+        var no = Say("no, gracias", "guide.offer", ref noContext);
         Assert.Equal("deny", no.Verdict.Intent.Value);
         Assert.Equal("talking", noContext.AgentState.StateId);
         Assert.Empty(HostEvents(no));
@@ -195,7 +196,7 @@ public sealed class NpcAgentTests
     public void EveryNpcLineOfThePrototypeIsFreeOfSlotsSoItCanBePreRendered()
     {
         var bundle = TestGame.Bundle;
-        foreach (var agentId in new[] { "shopkeeper", "villager" })
+        foreach (var agentId in new[] { "shopkeeper", "mayor" })
         {
             foreach (var poolId in bundle.Agents[agentId].Definition.VariantPools!.Select(static p => p.Id).Where(pool => !bundle.Agents[agentId].Definition.States.SelectMany(static s => s.Transitions).Any(t => t.OnHostEvent is { } e && e.EndsWith(".weather", StringComparison.Ordinal) && t.Actions.Any(a => a.VariantPoolId == pool)))) // V29: the slot reply's template pool is recorded once per value
             {
@@ -207,7 +208,7 @@ public sealed class NpcAgentTests
             }
         }
 
-        foreach (var poolId in new[] { "guide_offer", "guide_offer_yes", "guide_offer_no", "guide_offer_help" })
+        foreach (var poolId in new[] { "guide.offer", "guide.offer_yes", "guide.offer_no", "guide.offer_help" })
         {
             Assert.True(bundle.Dialogue.TryGetPool(poolId, out var pool));
             Assert.All(pool.Variants, static v => Assert.DoesNotContain('{', v.Text));
@@ -241,7 +242,7 @@ public sealed class NpcAgentTests
         foreach (var line in lines)
         {
             var context = Context("shopkeeper", "idle");
-            var result = Say(line, "stall-need", ref context);
+            var result = Say(line, "shopkeeper.need", ref context);
             if (result.Verdict.Communicated)
             {
                 continue;
@@ -266,12 +267,12 @@ public sealed class NpcAgentTests
     [Fact]
     public void ARecastOfAQuestionKeepsItsWordsInQuotesAndShowsTheCorrectForm()
     {
-        var context = Context("villager", "idle");
-        var gender = Say("dónde está la río", "villager-open", ref context);
-        Assert.Equal("¡Eso es! «Dónde está el río».", gender.Response.Lines.Single(static l => l.IsRecast).Text);
+        var context = Context("mayor", "idle");
+        var gender = Say("dónde está la río", "mayor.open", ref context);
+        Assert.Equal("Sí, «dónde está el río». ¡Muy bien!", gender.Response.Lines.Single(static l => l.IsRecast).Text); // CL09: the draw follows the agent's id, now "mayor"
 
-        context = Context("villager", "idle");
-        var person = Say("yo quieres agua por favor", "villager-open", ref context);
+        context = Context("mayor", "idle");
+        var person = Say("yo quieres agua por favor", "mayor.open", ref context);
         var recast = person.Response.Lines.Single(static l => l.IsRecast).Text;
         Assert.Contains("quiero", recast, StringComparison.Ordinal);
         Assert.DoesNotContain("quieres", recast, StringComparison.Ordinal);

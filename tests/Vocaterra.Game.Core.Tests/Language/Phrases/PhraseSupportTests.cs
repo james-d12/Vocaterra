@@ -26,17 +26,17 @@ public sealed class PhraseSupportTests
         return session;
     }
 
-    private static VoxelSession AtVillager()
+    private static VoxelSession AtMayor()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalk("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalk("mayor");
         return session;
     }
 
     private static IEnumerable<PhraseUse> Phrases(VoxelSession session) => session.Events.OfType<PhraseUse>();
 
-    // The river question's card at the villager: since PR #48 his prompt also practises the small talk (¿Qué tal?, Muy bien.), whose cards keep their own rungs.
+    // The river question's card at the mayor: since PR #48 his prompt also practises the small talk (¿Qué tal?, Muy bien.), whose cards keep their own rungs.
     private static List<SupportCard> River(VoxelSession session) => session.Support.Cards.Where(static c => c.PhraseId == "donde-esta-el-rio").ToList();
 
     private static void Reopen(VoxelSession session, string npc, long skipSeconds)
@@ -56,9 +56,9 @@ public sealed class PhraseSupportTests
         Assert.Equal("Quiero agua, por favor.", card.Phrase);
         Assert.Equal("I want water, please.", card.Meaning);
         Assert.Equal(["quiero = I want", "agua = water", "por favor = please"], card.Glosses);
-        Assert.Equal("shop_help_ask.1", card.AudioLineId);
+        Assert.Equal("shopkeeper.help_ask.1", card.AudioLineId);
         var cue = Assert.Single(session.Support.TakeCues());
-        Assert.Equal(("shopkeeper", "shop_help_ask.1", "card", "Puedes decir: «Quiero agua, por favor»."), (cue.Npc, cue.LineId, cue.Reason, cue.Text));
+        Assert.Equal(("shopkeeper", "shopkeeper.help_ask.1", "card", "Puedes decir: «Quiero agua, por favor»."), (cue.Npc, cue.LineId, cue.Reason, cue.Text));
         var record = session.PhraseProgress.RecordOf("pedir-agua");
         Assert.Equal((1, SupportLevel.EnglishAndCard), (record.CardShown, record.Level));
         Assert.True(card.EnglishShown); // the first rung: the English under the Spanish
@@ -80,16 +80,16 @@ public sealed class PhraseSupportTests
         var record = session.PhraseProgress.RecordOf("pedir-agua");
         Assert.Equal((SupportLevel.CardAndAudio, 6, 1), (record.Level, record.Supported, record.CreditedUses));
         Assert.Equal(1, session.PhraseProgress.RecordOf("que-necesitas").Answered);
-        Assert.Equal("stall-offer", session.Conversation.PromptAfter("shopkeeper", turn.AgentState));
+        Assert.Equal("shopkeeper.offer", session.Conversation.PromptAfter("shopkeeper", turn.AgentState));
         Assert.Equal(["si-por-favor", "no-gracias"], session.Support.Cards.Select(static c => c.PhraseId)); // the bread offer: both answers
-        Assert.Equal(["shop_help_offer.1", "shop_help_offer.1"], session.Support.TakeCues().Select(static c => c.LineId));
+        Assert.Equal(["shopkeeper.help_offer.1", "shopkeeper.help_offer.1"], session.Support.TakeCues().Select(static c => c.LineId));
         Assert.Equal(1, session.PhraseProgress.RecordOf("quieres-pan").Heard);
     }
 
     [Fact]
     public void TheCardIsShownAtTheFirstTwoRungsTheEnglishOnlyAtTheFirstAndAudioOnlyHasTheReplayHookAndNoCard()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         var first = Assert.Single(River(session));
         Assert.Equal("donde-esta-el-rio", first.PhraseId);
         Assert.True(first.EnglishShown); // rung 1: English, card and audio
@@ -101,26 +101,26 @@ public sealed class PhraseSupportTests
         Assert.False(second.EnglishShown);
         Assert.False(session.Support.EnglishUp("donde-esta-el-rio"));
 
-        Reopen(session, "villager", 11 * Minute);
+        Reopen(session, "mayor", 11 * Minute);
 
         Assert.False(Assert.Single(River(session)).EnglishShown);
-        Assert.Contains(session.Support.TakeCues(), static c => c is { Reason: "card", LineId: "villager_help.1" }); // the card's audio plays when it appears
+        Assert.Contains(session.Support.TakeCues(), static c => c is { Reason: "card", LineId: "mayor.help.1" }); // the card's audio plays when it appears
         var supported = session.Say("¿dónde está el río?");
         Assert.True(supported.Communicated);
         Assert.Equal(PhraseUseKind.Supported, Phrases(session).Last().Kind); // the card was on offer
         Assert.Equal(SupportLevel.AudioOnly, session.PhraseProgress.LevelOf("donde-esta-el-rio"));
         Assert.Empty(River(session)); // the use stepped it down: the card goes with it
 
-        Reopen(session, "villager", 61 * Minute);
+        Reopen(session, "mayor", 61 * Minute);
 
         Assert.Empty(River(session));
         Assert.Equal(["donde-esta-el-rio"], session.Support.AudioOnly);
         var replay = session.Support.ReplayCue;
         Assert.NotNull(replay);
-        Assert.Equal("villager_help.1", replay.LineId);
+        Assert.Equal("mayor.help.1", replay.LineId);
         var cues = session.Support.TakeCues();
-        Assert.Contains(cues, static c => c is { Reason: "audio-only", LineId: "villager_help.1" }); // the sound plays when the prompt appears
-        Assert.DoesNotContain(cues, static c => c is { Reason: "card", LineId: "villager_help.1" });
+        Assert.Contains(cues, static c => c is { Reason: "audio-only", LineId: "mayor.help.1" }); // the sound plays when the prompt appears
+        Assert.DoesNotContain(cues, static c => c is { Reason: "card", LineId: "mayor.help.1" });
         Assert.Equal(2, session.PhraseProgress.RecordOf("donde-esta-el-rio").CardShown); // the first card and the second rung's; no card at audio-only
 
         var third = session.Say("¿dónde está el río?");
@@ -128,11 +128,11 @@ public sealed class PhraseSupportTests
         Assert.Equal(PhraseUseKind.Supported, Phrases(session).Last().Kind); // the audio was on offer
         Assert.Equal(SupportLevel.None, session.PhraseProgress.LevelOf("donde-esta-el-rio")); // the gap had passed: the last step down
 
-        Reopen(session, "villager", 0);
+        Reopen(session, "mayor", 0);
         Assert.Empty(River(session));
         Assert.Empty(session.Support.AudioOnly);
-        Assert.NotEqual("villager_help.1", session.Support.ReplayCue?.LineId); // the river's replay is gone (the small talk's cards keep theirs, PR #48)
-        Assert.DoesNotContain(session.Support.TakeCues(), static c => c is { Reason: "card" or "audio-only", LineId: "villager_help.1" });
+        Assert.NotEqual("mayor.help.1", session.Support.ReplayCue?.LineId); // the river's replay is gone (the small talk's cards keep theirs, PR #48)
+        Assert.DoesNotContain(session.Support.TakeCues(), static c => c is { Reason: "card" or "audio-only", LineId: "mayor.help.1" });
         _ = session.Say("¿dónde está el río?");
         Assert.Equal(PhraseUseKind.Unaided, Phrases(session).Last().Kind); // nothing was on offer
     }
@@ -140,16 +140,16 @@ public sealed class PhraseSupportTests
     [Fact]
     public void AnEarlyCorrectUseIsLoggedAndTheLevelDoesNotStepDownUntilTheGapHasPassed()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
-        Reopen(session, "villager", 5 * Minute); // inside the ten minutes
+        Reopen(session, "mayor", 5 * Minute); // inside the ten minutes
 
         _ = session.Say("¿dónde está el río?");
 
         Assert.Equal(SupportLevel.CardAndAudio, session.PhraseProgress.LevelOf("donde-esta-el-rio"));
         var record = session.PhraseProgress.RecordOf("donde-esta-el-rio");
         Assert.Equal((12, 1), (record.Supported, record.CreditedUses)); // both uses are counted, only the first earned a step (the English rung needs no gap, the card rung does)
-        Reopen(session, "villager", 6 * Minute); // eleven minutes since the first
+        Reopen(session, "mayor", 6 * Minute); // eleven minutes since the first
         _ = session.Say("¿dónde está el río?");
         Assert.Equal(SupportLevel.AudioOnly, session.PhraseProgress.LevelOf("donde-esta-el-rio"));
     }
@@ -157,13 +157,13 @@ public sealed class PhraseSupportTests
     [Fact]
     public void AyudaAtNothingShowsTheCardAgainAndTheNextUseCountsAsSupported()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
-        Reopen(session, "villager", 11 * Minute);
+        Reopen(session, "mayor", 11 * Minute);
         _ = session.Say("¿dónde está el río?"); // audio-only now
-        Reopen(session, "villager", 61 * Minute);
+        Reopen(session, "mayor", 61 * Minute);
         _ = session.Say("¿dónde está el río?"); // none now
-        Reopen(session, "villager", 0);
+        Reopen(session, "mayor", 0);
         Assert.Empty(River(session));
         var shownBefore = session.PhraseProgress.RecordOf("donde-esta-el-rio").CardShown;
 
@@ -181,7 +181,7 @@ public sealed class PhraseSupportTests
     [Fact]
     public void NoSeStepsTheLevelBackUpAndCountsOnThePhraseInPlay()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         _ = session.Say("¿dónde está el río?");
         Assert.Equal(SupportLevel.CardAndAudio, session.PhraseProgress.LevelOf("donde-esta-el-rio"));
 
@@ -189,7 +189,7 @@ public sealed class PhraseSupportTests
 
         var dont = Phrases(session).Last();
         Assert.Equal((PhraseIds.DontKnow, PhraseUseKind.DontKnow), (dont.PhraseId, dont.Kind));
-        Assert.Equal(["donde-esta-el-rio", "que-tal", "muy-bien"], dont.InPlay); // PR #48: the villager's small talk is in play too
+        Assert.Equal(["donde-esta-el-rio", "que-tal", "muy-bien"], dont.InPlay); // PR #48: the mayor's small talk is in play too
         var record = session.PhraseProgress.RecordOf("donde-esta-el-rio");
         Assert.Equal((1, SupportLevel.EnglishAndCard), (record.DontKnow, record.Level));
         var back = Assert.Single(River(session));
@@ -246,16 +246,16 @@ public sealed class PhraseSupportTests
     [Fact]
     public void TypedUsesEarnHalfCreditUnderTheDefaultRulesAndTwoCreditedUsesAreNeededToStepDown()
     {
-        var session = AtVillager();
+        var session = AtMayor();
         var typed = TestGame.NewSession(credit: CreditRules.Default);
-        Stage.TeleportToNpc(typed, "villager");
-        _ = typed.OpenTalk("villager");
+        Stage.TeleportToNpc(typed, "mayor");
+        _ = typed.OpenTalk("mayor");
 
         _ = typed.Say("¿dónde está el río?");
 
         var record = typed.PhraseProgress.RecordOf("donde-esta-el-rio");
         Assert.Equal((3, SupportLevel.EnglishAndCard), (record.Supported, record.Level));
-        Reopen(typed, "villager", 11 * Minute);
+        Reopen(typed, "mayor", 11 * Minute);
         _ = typed.Say("¿dónde está el río?");
         Assert.Equal((SupportLevel.CardAndAudio, 6), (typed.PhraseProgress.LevelOf("donde-esta-el-rio"), typed.PhraseProgress.RecordOf("donde-esta-el-rio").Supported));
         Assert.Equal(SupportLevel.EnglishAndCard, session.PhraseProgress.LevelOf("donde-esta-el-rio")); // the untouched session is unaffected
@@ -334,26 +334,26 @@ public sealed class PhraseSupportTests
     [Fact]
     public void TheKeyWordsAreTheTalkingNpcsOwnFromItsFile()
     {
-        // V01: the cards come from the NPC file's keyWords (they were words.json's, shown at the shopkeeper by id): the villager's file has none.
+        // V01: the cards come from the NPC file's keyWords (they were words.json's, shown at the shopkeeper by id): the mayor's file has none.
         var shipped = TestGame.NewSession();
-        Stage.TeleportToNpc(shipped, "villager");
-        Assert.Equal(["Hola."], shipped.OpenTalk("villager", teachKeyWords: true).Lines);
+        Stage.TeleportToNpc(shipped, "mayor");
+        Assert.Equal(["Hola."], shipped.OpenTalk("mayor", teachKeyWords: true).Lines);
         Assert.False(shipped.KeyWordsPending);
-        Assert.Empty(shipped.KeyWordsOf("villager"));
+        Assert.Empty(shipped.KeyWordsOf("mayor"));
 
         // Any NPC whose file names key words teaches them before its first question; a shopkeeper without them asks at once.
         var npcs = TestGame.Data.Npcs;
-        var roster = NpcRoster.Of([npcs.Find("guide")!, npcs.Find("shopkeeper")! with { KeyWords = [] }, npcs.Find("villager")! with { KeyWords = ["río"] }]);
+        var roster = NpcRoster.Of([npcs.Find("guide")!, npcs.Find("shopkeeper")! with { KeyWords = [] }, npcs.Find("mayor")! with { KeyWords = ["río"] }]);
         var session = new VoxelSession(TestGame.Data.WithNpcs(roster), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.Default, TestGame.NoLessons);
         Stage.TeleportToNpc(session, "shopkeeper");
         Assert.Equal(["¿Qué necesitas?"], session.OpenTalk("shopkeeper", teachKeyWords: true).Lines);
         session.EndTalk();
 
-        Stage.TeleportToNpc(session, "villager");
-        Assert.Empty(session.OpenTalk("villager", teachKeyWords: true).Lines);
+        Stage.TeleportToNpc(session, "mayor");
+        Assert.Empty(session.OpenTalk("mayor", teachKeyWords: true).Lines);
         Assert.True(session.KeyWordsPending);
         Assert.Equal(["el río"], session.KeyWordCards.Select(static c => c.Phrase));
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.KeyWordsShown, Npc: "villager", Detail: "río" });
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.KeyWordsShown, Npc: "mayor", Detail: "río" });
         session.FinishKeyWords();
         Assert.Equal(["Hola."], session.TakeOpening()!.Lines);
     }
@@ -412,8 +412,8 @@ public sealed class PhraseSupportTests
             _ = session.Say("quiero agua, por favor");
             _ = session.Say("sí, por favor");
             session.EndTalk();
-            Stage.TeleportToNpc(session, "villager");
-            _ = session.OpenTalk("villager");
+            Stage.TeleportToNpc(session, "mayor");
+            _ = session.OpenTalk("mayor");
             _ = session.Say("¿dónde está el río?");
             var skills = string.Join(',', session.Conversation.ContextOf("shopkeeper").Learner.Skills.Select(static s => $"{s.SkillId}:{s.Attempts}:{s.PKnown:0.0000}"));
             return (session.PhraseProgress.Records.ToList(), skills);
@@ -444,7 +444,7 @@ public sealed class PhraseSupportTests
 
         var review = session.PhraseReview;
         Assert.NotNull(review);
-        Assert.Equal(("pedir-agua", "stall-need", "¿Qué necesitas?", true), (review.PhraseId, review.Prompt, review.Request, review.FromBundle));
+        Assert.Equal(("pedir-agua", "shopkeeper.need", "¿Qué necesitas?", true), (review.PhraseId, review.Prompt, review.Request, review.FromBundle));
         Assert.Equal("¿Qué necesitas?", session.ReviewLine);
         Assert.Equal(["¡Hola! Soy la guía. ¿En qué te ayudo?"], opening.Lines);
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.PhraseReviewAsked, Detail: "pedir-agua" });
@@ -523,9 +523,9 @@ public sealed class PhraseSupportTests
 
     private static string Prompt(string phraseId) => phraseId switch
     {
-        "pedir-agua" => "stall-need",
-        "donde-esta-el-rio" => "villager-open",
-        _ => "stall-offer",
+        "pedir-agua" => "shopkeeper.need",
+        "donde-esta-el-rio" => "mayor.open",
+        _ => "shopkeeper.offer",
     };
 
     [Fact]

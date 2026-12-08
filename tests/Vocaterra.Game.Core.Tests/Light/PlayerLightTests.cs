@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Light;
 using Vocaterra.Game.Core.Stats;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -129,11 +130,11 @@ public sealed class PlayerLightTests
 
     [Fact]
     public void Given_TheShippedFile_When_ItIsValidatedAgainstItsSchema_Then_ItHasNoErrors() =>
-        Assert.Empty(Schema().Validate(File.ReadAllText(Repo.Path("content", "game-v1", "game", "light.json"))));
+        Assert.Empty(Schema().Validate(File.ReadAllText(Repo.Bundle(GameFiles.Light))));
 
     [Fact]
     public void Given_AFileWithAnUnknownKey_When_ItIsValidatedAgainstItsSchema_Then_ItIsRefused() =>
-        Assert.NotEmpty(Schema().Validate(File.ReadAllText(Repo.Path("content", "game-v1", "game", "light.json")).Replace("\"radiusBase\"", "\"flicker\": 1, \"radiusBase\"", StringComparison.Ordinal)));
+        Assert.NotEmpty(Schema().Validate(File.ReadAllText(Repo.Bundle(GameFiles.Light)).Replace("\"radiusBase\"", "\"flicker\": 1, \"radiusBase\"", StringComparison.Ordinal)));
 
-    private static NJsonSchema.JsonSchema Schema() => NJsonSchema.JsonSchema.FromFileAsync(Repo.Path("content", "schema", "light.schema.json")).GetAwaiter().GetResult();
+    private static NJsonSchema.JsonSchema Schema() => NJsonSchema.JsonSchema.FromFileAsync(Repo.Schema("light.schema.json")).GetAwaiter().GetResult();
 }

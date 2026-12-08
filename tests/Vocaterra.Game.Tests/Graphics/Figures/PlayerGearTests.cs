@@ -283,6 +283,6 @@ public sealed class PlayerGearTests
     public void Given_TheNpcFigures_When_TheyAreBuilt_Then_TheGuideKeepsItsPack()
     {
         Assert.Contains(NpcFigures.PartsOf("guide"), static p => p.Special == BlockCell.Backpack);
-        Assert.DoesNotContain(NpcFigures.PartsOf("villager"), static p => p.Special == BlockCell.Backpack);
+        Assert.DoesNotContain(NpcFigures.PartsOf("mayor"), static p => p.Special == BlockCell.Backpack);
     }
 }

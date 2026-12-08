@@ -55,12 +55,12 @@ public sealed class SellingTests
         Assert.Equal(NpcEffect.BuyAt(ItemId.Wood, 1), data.HostEvents.Of("smith", "smith.buy_wood"));
         Assert.Equal(NpcEffect.BuyAt(ItemId.Berry, 1), data.HostEvents.Of("farmer", "farmer.buy_fruit"));
         Assert.Empty(GameDataValidator.Validate(data)); // each buyer's agent takes <npc>.cant_sell and <npc>.wont_buy
-        foreach (var prompt in new[] { "baker-open", "smith-open", "farmer-open" })
+        foreach (var prompt in new[] { "baker.open", "smith.open", "farmer.open" })
         {
             Assert.Contains("offer_item", data.Bundle.Prompts[prompt].AllowedIntentIds);
         }
 
-        Assert.Contains("offer_item", data.Bundle.Prompts["stall-need"].AllowedIntentIds); // W10: the stall buys bread (a coin a loaf) and nothing else
+        Assert.Contains("offer_item", data.Bundle.Prompts["shopkeeper.need"].AllowedIntentIds); // W10: the stall buys bread (a coin a loaf) and nothing else
     }
 
     [Theory]

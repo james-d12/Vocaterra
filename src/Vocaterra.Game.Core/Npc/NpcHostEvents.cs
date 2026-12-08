@@ -90,7 +90,7 @@ public enum NpcEffectKind
 /// <param name="Instead">For a gift with <paramref name="Asked"/> (V21b): the catalogue nouns the NPC gives something else for, by the suffix of the host event it answers instead (the stall's <c>pan</c>: <c>give_bread</c>, so a request for bread gets the bread and no refusal).</param>
 /// <param name="Procedure">For <see cref="NpcEffectKind.TeachRecipe"/> and <see cref="NpcEffectKind.StartProcedure"/> (W08): the procedure's id, or empty for the one the NPC teaches (so a bundle with no procedure can map the event and nothing happens).</param>
 /// <param name="Prices">For <see cref="NpcEffectKind.Sell"/> and <see cref="NpcEffectKind.Buy"/> (W04, a price list): the price of one item in coins, by the catalogue noun the learner names in the <see cref="ItemSlot"/> slot (<c>pan</c>: 2, <c>harina</c>: 1); then <see cref="Item"/> and <see cref="Price"/> are unused and <see cref="For"/> gives the fixed effect of the item named. <see langword="null"/>: the one item and price of the entry.</param>
-/// <param name="Asked">For <see cref="NpcEffectKind.GiveItem"/> (V21): the catalogue nouns whose request the NPC answers with the gift (the stall's <c>agua</c> and <c>botella</c>, the villager's <c>pan</c>); a request for another noun is a miss, <c>&lt;npc&gt;.wont_sell</c>. <see langword="null"/>: the gift is not conditioned on the request.</param>
+/// <param name="Asked">For <see cref="NpcEffectKind.GiveItem"/> (V21): the catalogue nouns whose request the NPC answers with the gift (the stall's <c>agua</c> and <c>botella</c>, the mayor's <c>pan</c>); a request for another noun is a miss, <c>&lt;npc&gt;.wont_sell</c>. <see langword="null"/>: the gift is not conditioned on the request.</param>
 public sealed record NpcEffect(
     NpcEffectKind Kind,
     ItemId Item = ItemId.Wood,
@@ -282,7 +282,7 @@ public sealed record NpcEffect(
             }
 
             // V21b: the noun the NPC has something else for (the stall's bread) is answered by that gift, never by a refusal
-            return Instead is not null && slots.TryGetValue(ItemSlot, out var asked) && nouns.ForLemma(asked) is { } noun && Instead.TryGetValue(noun.Lemma, out var other) ? other : NpcHostEvents.WontSell; // V21: the stall and the villager give what they have, whatever else is asked for
+            return Instead is not null && slots.TryGetValue(ItemSlot, out var asked) && nouns.ForLemma(asked) is { } noun && Instead.TryGetValue(noun.Lemma, out var other) ? other : NpcHostEvents.WontSell; // V21: the stall and the mayor give what they have, whatever else is asked for
         }
 
         if (Kind == NpcEffectKind.Sell)
@@ -419,11 +419,11 @@ public static class NpcHostEvents
     /// <summary>The shopkeeper hands over the bread.</summary>
     public const string GiveBread = "stall.give_bread";
 
-    /// <summary>The villager points at the river.</summary>
-    public const string VillagerPoint = "villager.point";
+    /// <summary>The mayor points at the river.</summary>
+    public const string MayorPoint = "mayor.point";
 
-    /// <summary>The villager gives bread.</summary>
-    public const string VillagerGive = "villager.give";
+    /// <summary>The mayor gives bread.</summary>
+    public const string MayorGive = "mayor.give";
 
     /// <summary>The guide makes the transfer offer "¿Quieres agua?" (host turn).</summary>
     public const string GuideOffer = "guide.offer";
@@ -566,7 +566,7 @@ public static class NpcHostEvents
     /// <summary>The state of an NPC's agent file in which it listens at the teaching prompt (W08).</summary>
     public const string TeachingState = "teaching";
 
-    /// <summary>The host event <paramref name="what"/> of an NPC: <c>villager.unknown_place</c>.</summary>
+    /// <summary>The host event <paramref name="what"/> of an NPC: <c>mayor.unknown_place</c>.</summary>
     /// <param name="npc">The NPC's agent id.</param>
     /// <param name="what">What it answers: <see cref="UnknownPlace"/>, <see cref="CantPay"/>, <see cref="WontSell"/>, <see cref="CantSell"/>, <see cref="WontBuy"/>,
     /// <see cref="NoRoom"/>, <see cref="NoneAsked"/>, <see cref="NoneOffered"/> or <see cref="Delivered"/>.</param>

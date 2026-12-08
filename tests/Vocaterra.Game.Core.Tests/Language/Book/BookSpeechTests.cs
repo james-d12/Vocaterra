@@ -83,13 +83,13 @@ public sealed class BookSpeechTests
         // The seven phrases the learner only hears (no file of their own): the NPC line the phrase sheet names, with the same words.
         var heard = new (string Phrase, string Line)[]
         {
-            ("que-necesitas", "shop_need.1"),
-            ("quieres-pan", "shop_offer.1"),
-            ("me-llamo", "guide.lesson.name.1"),
-            ("es-madera", "guide.lesson.is_wood.1"),
-            ("quieres-fruta", "guide.lesson.offer.1"),
-            ("de-nada", "guide.lesson.welcome.1"),
-            ("necesitas-madera", "guide.lesson.task.1"),
+            ("que-necesitas", "shopkeeper.need.1"),
+            ("quieres-pan", "shopkeeper.offer.1"),
+            ("me-llamo", "first-words.name.1"),
+            ("es-madera", "first-class.is_wood.1"),
+            ("quieres-fruta", "first-class.offer.1"),
+            ("de-nada", "guide.welcome.1"),
+            ("necesitas-madera", "first-words.task.1"),
         };
         foreach (var (phrase, line) in heard)
         {
@@ -118,7 +118,7 @@ public sealed class BookSpeechTests
     public void ANounUsedOutsideTheCatalogueHasNoButton()
     {
         var record = new LearnerRecord();
-        record.Append(new InputEntry(1, 1, GuideSession.DefaultStartedAt + 1, InputSource.Voice, "fue el vaso", "guide", "guide-open", InputPlace.Dialogue, null, "ask_directions", true, false, [],
+        record.Append(new InputEntry(1, 1, GuideSession.DefaultStartedAt + 1, InputSource.Voice, "fue el vaso", "guide", "guide.open", InputPlace.Dialogue, null, "ask_directions", true, false, [],
             [new GuideWord("vaso", new TextSpan(7, 4), "vaso", "noun", WordRole.Word, null, "sg", null, null, "m")]));
         var words = new WordProgress(TestGame.Nouns);
         var lines = BookPages.Nouns(TestGame.Data.Locale, words, record.Nouns, Now, Definite, Sheet.Value, TestGame.Data.Words.Unseen, Committed());

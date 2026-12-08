@@ -10,7 +10,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 /// The simple future at a lesson step (village-plan 3.8, V16), before any lesson of the bundle has one (session 9, V17): a step may expect <c>fut</c>, the finite future
 /// (<c>compraré</c>) is its answer, and correct Spanish for the future is never a miss: the near future or a present with a future-time word is credited with the step's
 /// <c>futureNote</c>, and at an <c>ir-a</c> step the simple future is credited with its <c>presentNote</c>. The fixtures ask <c>voy-a-comprar-pan</c> at the fisher's
-/// <c>¿Qué vas a hacer allí?</c> (<c>lesson-plan-there</c>), whose intent, <c>state_action</c>, the core recognises in every tense.
+/// <c>¿Qué vas a hacer allí?</c> (<c>el-pueblo.plan_there</c>), whose intent, <c>state_action</c>, the core recognises in every tense.
 /// </summary>
 public sealed class SimpleFutureStepTests
 {
@@ -24,7 +24,7 @@ public sealed class SimpleFutureStepTests
 
     private static string Lesson(string tense, string level = "a2") => $$"""
         { "schemaVersion": 1, "lessons": [ { "id": "t", "npc": "guide", "level": "{{level}}", "title": "T", "english": "E", "steps": [
-          { "id": "say", "type": "repeat", "phrase": "voy-a-comprar-pan", "prompt": "lesson-plan-there", "person": "1sg", "tense": "{{tense}}", "attempts": 3, "english": "Say it.",
+          { "id": "say", "type": "repeat", "phrase": "voy-a-comprar-pan", "prompt": "el-pueblo.plan_there", "person": "1sg", "tense": "{{tense}}", "attempts": 3, "english": "Say it.",
             "personRetry": "Say it for yourself.", "tenseRetry": "{{(tense == "fut" ? FutureRetry : NearRetry)}}", "presentNote": "{{PresentNote}}", "futureNote": "{{FutureNote}}" },
           { "id": "end", "type": "explain", "english": "Done." } ] } ] }
         """;

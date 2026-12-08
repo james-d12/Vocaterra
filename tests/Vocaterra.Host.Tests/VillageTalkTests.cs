@@ -33,17 +33,17 @@ public sealed class VillageTalkTests
     [InlineData("ellos comieron pan")]
     public void AStatementAtTheSmithsOpenPromptIsAStatementAndErrorFree(string line)
     {
-        // smith-open takes state_action since V14 (his agent answers it as before), and his answer set holds the day's statements, so the core finds no wrong word.
-        var verdict = Evaluate(line, "smith-open", names: false).Verdict;
+        // smith.open takes state_action since V14 (his agent answers it as before), and his answer set holds the day's statements, so the core finds no wrong word.
+        var verdict = Evaluate(line, "smith.open", names: false).Verdict;
 
         Assert.Equal(("state_action", true), (verdict.Intent.Value, verdict.Communicated));
         Assert.Empty(verdict.Errors);
     }
 
     [Theory]
-    [InlineData("baker-open", "mañana voy a comprar pan")] // the orchestrator's case at M57: unknown and vocab.wrong before V17 (the prompt took no state_action)
-    [InlineData("baker-open", "mañana compraré pan")]
-    [InlineData("baker-open", "la semana que viene compraré pan")]
+    [InlineData("baker.open", "mañana voy a comprar pan")] // the orchestrator's case at M57: unknown and vocab.wrong before V17 (the prompt took no state_action)
+    [InlineData("baker.open", "mañana compraré pan")]
+    [InlineData("baker.open", "la semana que viene compraré pan")]
     public void APlanAtTheBakersOpenPromptIsAStatementAndErrorFree(string prompt, string line)
     {
         // V17: the baker's open prompt takes state_action (her agent answered it already), and her answer set holds the plans, so the core finds no wrong word. The
@@ -55,10 +55,10 @@ public sealed class VillageTalkTests
     }
 
     [Theory]
-    [InlineData("mañana compraré pan", "lesson-will-buy", "pan")] // the gate's demos
-    [InlineData("la semana que viene iré al río", "lesson-will-go", "río")] // a later marker, one phrase of the grammar since V17: before it, semana was the item
-    [InlineData("pasado mañana iré al río", "lesson-will-go", "río")]
-    [InlineData("la semana que viene compraré pan", "lesson-will-buy", "pan")]
+    [InlineData("mañana compraré pan", "manana-en-el-pueblo.will_buy", "pan")] // the gate's demos
+    [InlineData("la semana que viene iré al río", "manana-en-el-pueblo.will_go", "río")] // a later marker, one phrase of the grammar since V17: before it, semana was the item
+    [InlineData("pasado mañana iré al río", "manana-en-el-pueblo.will_go", "río")]
+    [InlineData("la semana que viene compraré pan", "manana-en-el-pueblo.will_buy", "pan")]
     public void TheSimpleFutureWithAMarkerIsAStatementAndErrorFree(string line, string prompt, string slot)
     {
         var verdict = Evaluate(line, prompt).Verdict;
@@ -74,7 +74,7 @@ public sealed class VillageTalkTests
     [InlineData("ayer compraré pan", "compré")]
     public void APastWithAFutureMarkerOrAFutureWithAPastOneIsTheCoresTenseError(string line, string expected)
     {
-        var verdict = Evaluate(line, "lesson-will-buy").Verdict;
+        var verdict = Evaluate(line, "manana-en-el-pueblo.will_buy").Verdict;
 
         Assert.Equal(("state_action", true, "pan"), (verdict.Intent.Value, verdict.Communicated, verdict.Slots["item"]));
         Assert.Equal(expected, Assert.Single(verdict.Errors, static e => e.Tag == "conj.tense").Expected);
@@ -103,33 +103,33 @@ public sealed class VillageTalkTests
     [Fact]
     public void TheHostDemoOfTheObligationAndOfTheFishersPastIsUnderstood()
     {
-        var must = Evaluate("tengo que ir a la panadería", "lesson-must-go").Verdict; // the gate's demo (the step's answer is the river: vocab.wrong names the place)
+        var must = Evaluate("tengo que ir a la panadería", "ayer-en-el-pueblo.must_go").Verdict; // the gate's demo (the step's answer is the river: vocab.wrong names the place)
         Assert.Equal(("state_obligation", true), (must.Intent.Value, must.Communicated));
 
-        var fished = Evaluate("Mar pescó en el río", "lesson-mar-fished").Verdict;
+        var fished = Evaluate("Mar pescó en el río", "ayer-en-el-pueblo.mar_fished").Verdict;
         Assert.Equal(("state_action", true), (fished.Intent.Value, fished.Communicated));
         Assert.Empty(fished.Errors);
     }
 
     [Theory]
-    [InlineData("baker-open", "Luz, quiero pan", "request_item", "pan")]
-    [InlineData("baker-open", "quiero pan, Luz", "request_item", "pan")]
-    [InlineData("baker-open", "Luz quiero dos panes", "request_item", "pan")]
-    [InlineData("fisher-open", "Mar, ¿dónde está la panadería?", "ask_directions", "panadería")]
-    [InlineData("fisher-open", "¿dónde está la herrería, Mar?", "ask_directions", "herrería")]
-    [InlineData("smith-open", "Domingo, necesito un hacha", "state_want", "hacha")]
-    [InlineData("smith-open", "Domingo, ¿cómo te llamas?", "ask_name", null)]
-    [InlineData("farmer-open", "León, quiero tres manzanas rojas", "request_item", "manzana")]
-    [InlineData("lesson-they-ate", "Domingo, ellos comieron pan", "state_action", "pan")]
-    [InlineData("lesson-luz-bought", "Mar, Luz compró pescado", "state_action", "pescado")]
-    [InlineData("baker-open", "Luz, mañana compraré pan", "state_action", "pan")] // V17: a plan at the baker's open prompt, the gate's demo
-    [InlineData("lesson-will-fetch", "Domingo, buscaré madera para Luz", "state_action", "madera")] // the smith's name goes, Luz's stays: para joins it to the line
-    [InlineData("lesson-luz-will", "Mar, Luz hará pan", "state_action", "pan")]
-    [InlineData("baker-open", "buenos días luz quiero pan", "request_item", "pan")] // V19, the review's R4: "No te entendí" before (the name after hola alone)
-    [InlineData("smith-open", "buenos días domingo vendo madera", "offer_item", "madera")] // a statement about Sunday before, recast «domingo vendo madera»
-    [InlineData("fisher-open", "buenas tardes mar ¿dónde está la panadería?", "ask_directions", "panadería")]
-    [InlineData("farmer-open", "buen día león quiero tres manzanas", "request_item", "manzana")] // vocab.wrong on león before
-    [InlineData("baker-open", "hola luz quiero pan", "request_item", "pan")]
+    [InlineData("baker.open", "Luz, quiero pan", "request_item", "pan")]
+    [InlineData("baker.open", "quiero pan, Luz", "request_item", "pan")]
+    [InlineData("baker.open", "Luz quiero dos panes", "request_item", "pan")]
+    [InlineData("fisher.open", "Mar, ¿dónde está la panadería?", "ask_directions", "panadería")]
+    [InlineData("fisher.open", "¿dónde está la herrería, Mar?", "ask_directions", "herrería")]
+    [InlineData("smith.open", "Domingo, necesito un hacha", "state_want", "hacha")]
+    [InlineData("smith.open", "Domingo, ¿cómo te llamas?", "ask_name", null)]
+    [InlineData("farmer.open", "León, quiero tres manzanas rojas", "request_item", "manzana")]
+    [InlineData("ayer-en-el-pueblo.they_ate", "Domingo, ellos comieron pan", "state_action", "pan")]
+    [InlineData("ayer-en-el-pueblo.luz_bought", "Mar, Luz compró pescado", "state_action", "pescado")]
+    [InlineData("baker.open", "Luz, mañana compraré pan", "state_action", "pan")] // V17: a plan at the baker's open prompt, the gate's demo
+    [InlineData("manana-en-el-pueblo.will_fetch", "Domingo, buscaré madera para Luz", "state_action", "madera")] // the smith's name goes, Luz's stays: para joins it to the line
+    [InlineData("manana-en-el-pueblo.luz_will", "Mar, Luz hará pan", "state_action", "pan")]
+    [InlineData("baker.open", "buenos días luz quiero pan", "request_item", "pan")] // V19, the review's R4: "No te entendí" before (the name after hola alone)
+    [InlineData("smith.open", "buenos días domingo vendo madera", "offer_item", "madera")] // a statement about Sunday before, recast «domingo vendo madera»
+    [InlineData("fisher.open", "buenas tardes mar ¿dónde está la panadería?", "ask_directions", "panadería")]
+    [InlineData("farmer.open", "buen día león quiero tres manzanas", "request_item", "manzana")] // vocab.wrong on león before
+    [InlineData("baker.open", "hola luz quiero pan", "request_item", "pan")]
     public void TheListenersNameSaidAsAVocativeIsReadAsTheLineWithoutIt(string prompt, string line, string intent, string? slot)
     {
         var verdict = Evaluate(line, prompt).Verdict;
@@ -146,38 +146,38 @@ public sealed class VillageTalkTests
     public void WithoutTheNamesTheCoreReadsTheVocativeAsAWordOfTheLine()
     {
         // Before V14: the baker's name before a request resolved no intent, and the fisher's was read as the sea, the place asked about.
-        Assert.Equal("unknown", Evaluate("Luz quiero pan", "baker-open", names: false).Verdict.Intent.Value);
-        Assert.Equal("mar", Evaluate("Mar dónde está la panadería", "fisher-open", names: false).Verdict.Slots["place"]);
+        Assert.Equal("unknown", Evaluate("Luz quiero pan", "baker.open", names: false).Verdict.Intent.Value);
+        Assert.Equal("mar", Evaluate("Mar dónde está la panadería", "fisher.open", names: false).Verdict.Slots["place"]);
 
         // A name that is no vocative stays: another NPC's name, a name joined to another, and a name a preposition governs.
-        Assert.Equal("pan", Evaluate("luz y mar comieron pan", "lesson-they-ate").Verdict.Slots["item"]); // M113: the two names are the subject (before it was the keyword rule's first noun, luz)
-        Assert.Equal(("state_action", true), (Evaluate("Luz hizo pan", "lesson-luz-made").Verdict.Intent.Value, Evaluate("Luz hizo pan", "lesson-luz-made").Verdict.Communicated));
-        Assert.Empty(Evaluate("sí, me gustó el pan de Luz", "lesson-liked").Verdict.Errors);
+        Assert.Equal("pan", Evaluate("luz y mar comieron pan", "ayer-en-el-pueblo.they_ate").Verdict.Slots["item"]); // M113: the two names are the subject (before it was the keyword rule's first noun, luz)
+        Assert.Equal(("state_action", true), (Evaluate("Luz hizo pan", "ayer-en-el-pueblo.luz_made").Verdict.Intent.Value, Evaluate("Luz hizo pan", "ayer-en-el-pueblo.luz_made").Verdict.Communicated));
+        Assert.Empty(Evaluate("sí, me gustó el pan de Luz", "farmer.lesson_liked").Verdict.Errors);
     }
 
     [Theory]
-    [InlineData("baker-open", "vendo madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V15: the gate's demos, a sale at the baker's open prompt
-    [InlineData("baker-open", "quiero vender madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("lesson-sell", "quiero vender madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("smith-open", "tengo madera para usted", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("farmer-open", "¿cuánto es todo?", "ask_total", "Quince manzanas, quince monedas.")]
-    [InlineData("farmer-open", "¿puedo pagar con fruta?", "ask_pay", "Aquí se paga con monedas. Pero yo te compro fruta.")]
-    [InlineData("baker-open", "hola, quiero dos panes", "request_item", "Toma tu pan. ¡Gracias!")] // a greeting before a request: the rest is answered (V15)
-    [InlineData("baker-open", "hola Luz quiero dos panes", "request_item", "Toma tu pan. ¡Gracias!")]
-    [InlineData("baker-open", "buenas tardes, ¿cuánto cuesta el pan?", "ask_price", "El pan cuesta dos monedas.")] // V15b: no vocab.wrong on the greeting
-    [InlineData("baker-open", "buen día, ¿cuánto cuesta el pan?", "ask_price", "El pan cuesta dos monedas.")]
-    [InlineData("farmer-open", "buenos días, ¿puedo pagar con fruta?", "ask_pay", "Aquí se paga con monedas. Pero yo te compro fruta.")]
-    [InlineData("baker-open", "vendo tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V15b: wood counted in blocks
-    [InlineData("baker-open", "te vendo tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("baker-open", "quiero vender tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("lesson-sell", "quiero vender tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("smith-open", "vendo dos bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("farmer-open", "vendo dos frutas", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V19: the answer to León's «¿Cuántas frutas me vendes?» (vocab.wrong on vendo before)
-    [InlineData("farmer-open", "te vendo tres frutas", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("farmer-open", "vendo una fruta", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
-    [InlineData("baker-open", "te vendo cuatro bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // the answer to «¿Cuántos bloques de madera me vendes?»
-    [InlineData("farmer-open", "quiero quince manzanas", "request_item", "Aquí tienes. ¡Gracias!")] // V19: no cap (the host has no bag; the game decides)
-    [InlineData("baker-open", "quiero cero panes", "request_item", "Aquí tienes el pan. ¡Gracias!")] // the host has no bag: the game answers none_asked
+    [InlineData("baker.open", "vendo madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V15: the gate's demos, a sale at the baker's open prompt
+    [InlineData("baker.open", "quiero vender madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("el-mercado.sell", "quiero vender madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("smith.open", "tengo madera para usted", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("farmer.open", "¿cuánto es todo?", "ask_total", "Quince manzanas, quince monedas.")]
+    [InlineData("farmer.open", "¿puedo pagar con fruta?", "ask_pay", "Aquí se paga con monedas. Pero yo te compro fruta.")]
+    [InlineData("baker.open", "hola, quiero dos panes", "request_item", "Toma tu pan. ¡Gracias!")] // a greeting before a request: the rest is answered (V15)
+    [InlineData("baker.open", "hola Luz quiero dos panes", "request_item", "Toma tu pan. ¡Gracias!")]
+    [InlineData("baker.open", "buenas tardes, ¿cuánto cuesta el pan?", "ask_price", "El pan cuesta dos monedas.")] // V15b: no vocab.wrong on the greeting
+    [InlineData("baker.open", "buen día, ¿cuánto cuesta el pan?", "ask_price", "El pan cuesta dos monedas.")]
+    [InlineData("farmer.open", "buenos días, ¿puedo pagar con fruta?", "ask_pay", "Aquí se paga con monedas. Pero yo te compro fruta.")]
+    [InlineData("baker.open", "vendo tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V15b: wood counted in blocks
+    [InlineData("baker.open", "te vendo tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("baker.open", "quiero vender tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("el-mercado.sell", "quiero vender tres bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("smith.open", "vendo dos bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("farmer.open", "vendo dos frutas", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // V19: the answer to León's «¿Cuántas frutas me vendes?» (vocab.wrong on vendo before)
+    [InlineData("farmer.open", "te vendo tres frutas", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("farmer.open", "vendo una fruta", "offer_item", "¡Gracias! Aquí tienes tus monedas.")]
+    [InlineData("baker.open", "te vendo cuatro bloques de madera", "offer_item", "¡Gracias! Aquí tienes tus monedas.")] // the answer to «¿Cuántos bloques de madera me vendes?»
+    [InlineData("farmer.open", "quiero quince manzanas", "request_item", "Aquí tienes. ¡Gracias!")] // V19: no cap (the host has no bag; the game decides)
+    [InlineData("baker.open", "quiero cero panes", "request_item", "Aquí tienes el pan. ¡Gracias!")] // the host has no bag: the game answers none_asked
     public void TheMarketsLinesAreTheirIntentsCommunicatedAndErrorFree(string prompt, string line, string intent, string reply)
     {
         var result = Evaluate(line, prompt);
@@ -188,15 +188,15 @@ public sealed class VillageTalkTests
     }
 
     [Theory]
-    [InlineData("baker-open", "¿cuánto costa el pan?", "ask_price", "conj.irregular", "cuesta")] // M58: the stand-in examples restored at V15
-    [InlineData("baker-open", "hay pans", "ask_availability", "noun.number", "panes")]
-    [InlineData("lesson-dear", "la manzana es muy caro", "describe", "gender.agree", "cara")] // M62
-    [InlineData("farmer-open", "la manzana es más barato que el pan", "describe", "gender.agree", "barata")]
-    [InlineData("farmer-open", "¿cuánto costa todo?", "ask_total", "conj.irregular", "cuesta")]
-    [InlineData("farmer-open", "¿podo pagar con fruta?", "ask_pay", "conj.irregular", "puedo")]
-    [InlineData("farmer-open", "mañana vendí fruta", "state_action", "conj.tense", "voy a vender")]
-    [InlineData("farmer-open", "yo venderás fruta", "state_action", "conj.person", "venderé")]
-    [InlineData("baker-open", "buenos días, ¿cuánto cuestan el pan?", "ask_price", "conj.person", "cuesta")] // V15b: the error after a greeting stays, alone
+    [InlineData("baker.open", "¿cuánto costa el pan?", "ask_price", "conj.irregular", "cuesta")] // M58: the stand-in examples restored at V15
+    [InlineData("baker.open", "hay pans", "ask_availability", "noun.number", "panes")]
+    [InlineData("el-mercado.dear", "la manzana es muy caro", "describe", "gender.agree", "cara")] // M62
+    [InlineData("farmer.open", "la manzana es más barato que el pan", "describe", "gender.agree", "barata")]
+    [InlineData("farmer.open", "¿cuánto costa todo?", "ask_total", "conj.irregular", "cuesta")]
+    [InlineData("farmer.open", "¿podo pagar con fruta?", "ask_pay", "conj.irregular", "puedo")]
+    [InlineData("farmer.open", "mañana vendí fruta", "state_action", "conj.tense", "voy a vender")]
+    [InlineData("farmer.open", "yo venderás fruta", "state_action", "conj.person", "venderé")]
+    [InlineData("baker.open", "buenos días, ¿cuánto cuestan el pan?", "ask_price", "conj.person", "cuesta")] // V15b: the error after a greeting stays, alone
     public void TheMarketsSlipsAreGradedAndTheIntentHolds(string prompt, string line, string intent, string tag, string expected)
     {
         var verdict = Evaluate(line, prompt).Verdict;
@@ -220,16 +220,16 @@ public sealed class VillageTalkTests
     public void SessionEightsAnswerWithASubjectScoresAsTheCanonicalOne(string line)
     {
         // «¿Y Mar y tú? ¿Adónde fueron ayer?» invites the subject; the core grades a coordinated subject right since M64, and the answer set holds the answers with one.
-        var verdict = Evaluate(line, "lesson-we-went").Verdict;
+        var verdict = Evaluate(line, "ayer-en-el-pueblo.we_went").Verdict;
 
         Assert.Equal(("state_action", true, 1.0), (verdict.Intent.Value, verdict.Communicated, verdict.Correctness));
         Assert.Empty(verdict.Errors);
     }
 
     [Theory]
-    [InlineData("baker-open", "vendí madera")] // the DSL has no tense: offer_item names the present, state_action takes vender's other forms
-    [InlineData("baker-open", "venderé madera")]
-    [InlineData("farmer-open", "venderé fruta")] // the farmer's open prompt takes state_action since V15, so a plan is no sale
+    [InlineData("baker.open", "vendí madera")] // the DSL has no tense: offer_item names the present, state_action takes vender's other forms
+    [InlineData("baker.open", "venderé madera")]
+    [InlineData("farmer.open", "venderé fruta")] // the farmer's open prompt takes state_action since V15, so a plan is no sale
     public void APastOrAFutureOfVenderIsAStatementNotAnOffer(string prompt, string line) =>
         Assert.Equal("state_action", Evaluate(line, prompt).Verdict.Intent.Value);
 }

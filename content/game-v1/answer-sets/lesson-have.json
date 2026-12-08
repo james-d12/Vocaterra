@@ -1,53 +1,27 @@
 {
   "answerSetId": "lesson-have",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
   "answers": [
     {
       "answerId": "have",
       "canonical": "tengo una fruta",
-      "aliases": ["sí tengo una fruta", "sí yo tengo una fruta", "yo tengo una fruta", "tengo fruta", "sí tengo fruta", "sí tengo una", "sí tengo", "tengo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["sí tengo una fruta", "sí yo tengo una fruta", "yo tengo una fruta", "tengo fruta", "sí tengo fruta", "sí tengo una", "sí tengo", "tengo"]
     },
     {
       "answerId": "have-wood",
       "canonical": "sí tengo madera",
-      "aliases": ["tengo madera", "sí yo tengo madera", "yo tengo madera", "tengo madera y fruta", "yo tengo madera y fruta"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["tengo madera", "sí yo tengo madera", "yo tengo madera", "tengo madera y fruta", "yo tengo madera y fruta"]
     },
     {
       "answerId": "have-not",
       "canonical": "no tengo agua",
-      "aliases": ["no no tengo agua", "no tengo madera", "tengo madera y fruta pero no tengo agua", "tengo madera pero no tengo agua", "yo no tengo agua"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["no no tengo agua", "no tengo madera", "tengo madera y fruta pero no tengo agua", "tengo madera pero no tengo agua", "yo no tengo agua"]
     },
     {
       "answerId": "you-have",
       "canonical": "tienes agua",
-      "aliases": ["tú tienes agua", "tienes madera"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
+      "aliases": ["tú tienes agua", "tienes madera"]
     },
-    {
-      "answerId": "help",
-      "canonical": "ayuda",
-      "aliases": ["ayuda por favor", "necesito ayuda", "me ayudas", "me puedes ayudar"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "dont-know",
-      "canonical": "no sé",
-      "aliases": ["no lo sé", "yo no sé", "no entiendo"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "again",
-      "canonical": "otra vez por favor",
-      "aliases": ["otra vez", "repite por favor", "repite", "puedes repetir", "puedes repetir por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    },
-    {
-      "answerId": "slower",
-      "canonical": "más despacio por favor",
-      "aliases": ["más despacio", "habla más despacio", "habla más despacio por favor", "despacio por favor", "despacio", "más lento", "más lento por favor"],
-      "dialects": ["es-MX", "es-CO", "es-AR"]
-    }
+    { "include": "help-dont-know-again-slower" }
   ]
 }

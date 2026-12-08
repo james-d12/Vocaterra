@@ -377,7 +377,7 @@ public sealed class BookSpreadTests
     private static IReadOnlyList<WordRow> VerbsOfAFixedRecord()
     {
         var record = new LearnerRecord();
-        record.Append(new InputEntry(1, 1, GuideSession.DefaultStartedAt + 1, InputSource.Typed, "bebí agua, voy", "guide", "guide-open", InputPlace.Dialogue, null, "state_action", true, false, [],
+        record.Append(new InputEntry(1, 1, GuideSession.DefaultStartedAt + 1, InputSource.Typed, "bebí agua, voy", "guide", "guide.open", InputPlace.Dialogue, null, "state_action", true, false, [],
         [
             new GuideWord("bebí", new TextSpan(0, 4), "beber", "verb", WordRole.Word, "1", "sg", "pret", "ind"),
             new GuideWord("voy", new TextSpan(11, 3), "ir", "verb", WordRole.Word, "1", "sg", "pres", "ind"),

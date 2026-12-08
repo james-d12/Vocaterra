@@ -143,7 +143,7 @@ public static class NpcTurnRules
     {
         ArgumentNullException.ThrowIfNull(hostEvents);
         var holdsBottle = bag is { } held && (held.Count(ItemId.Bottle) + held.Count(ItemId.WaterBottle)) > 0;
-        return lineId => holdsBottle && hostEvents.Contains(NpcHostEvents.GiveWater, StringComparer.Ordinal) && lineId.StartsWith("shop_give.", StringComparison.Ordinal);
+        return lineId => holdsBottle && hostEvents.Contains(NpcHostEvents.GiveWater, StringComparer.Ordinal) && lineId.StartsWith("shopkeeper.give.", StringComparison.Ordinal);
     }
 
     /// <summary>The stream of the draw of an off-prompt reply (V27), the same in the game and the host.</summary>
@@ -257,7 +257,7 @@ public static class NpcTurnRules
             else
             {
                 var acknowledgement = acknowledgementPools.FirstOrDefault(pool => line.LineId.StartsWith(pool + ".", StringComparison.Ordinal));
-                replies.Add(listenerPool is not null && acknowledgement is not null && npc!.OwnsPool(acknowledgement) ? ListenerReply(bundle!, listenerPool, worldSeed, counter, line.Text) : line.Text);
+                replies.Add(listenerPool is not null && acknowledgement is not null && NpcEntry.IsOwnAcknowledgement(acknowledgement) ? ListenerReply(bundle!, listenerPool, worldSeed, counter, line.Text) : line.Text);
                 acknowledgements.Add(acknowledgement is not null);
             }
         }

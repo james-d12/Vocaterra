@@ -166,7 +166,7 @@ internal static class WorldStart
 
         // The NPCs' pre-rendered voices (S9): the startup line counts the speakable lines' files; the playback never builds Kokoro.
         var speech = SpeechLines.Enumerate(bundle, session.Nouns, session.Phrases, session.Data.Npcs);
-        var speechDirectory = Path.Combine(setup.Directory, SpeechLines.FolderName);
+        var speechDirectory = setup.Content.PhysicalFolder(SpeechLines.FolderName + "/");
         Console.WriteLine(SpeechSummary.Of(speech, speechDirectory));
         var voice = new NpcVoice(speechDirectory, new SpeechIndex(speech), new DynamicSoundOutput(), options.Muted, Console.WriteLine);
         if (options.Muted)

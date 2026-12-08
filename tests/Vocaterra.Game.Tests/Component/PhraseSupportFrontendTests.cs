@@ -34,7 +34,7 @@ public sealed class PhraseSupportFrontendTests
     private static PhraseProgress NewProgress() => new(TestGame.Data.Phrases, 1, TestGame.Data.Npcs.ScaffoldPhrases);
 
     private static PhraseUse Use(string phrase, PhraseUseKind kind, long time, InputKind input = InputKind.Spoken, IReadOnlyList<string>? inPlay = null) =>
-        new(time * 60, time, phrase, kind, "shopkeeper", "stall-need", "line", null, input, true, SupportLevel.None, inPlay);
+        new(time * 60, time, phrase, kind, "shopkeeper", "shopkeeper.need", "line", null, input, true, SupportLevel.None, inPlay);
 
     private static LaunchOptions Parse(params string[] args)
     {
@@ -160,14 +160,14 @@ public sealed class PhraseSupportFrontendTests
         var player = new RecordingPlayer();
         var actions = new SpeechActionRunner(session, dialogue, player, () => null);
         var frontend = new SupportFrontend(session, dialogue, actions, _ => { });
-        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("villager").Feet, session.Simulation.Player.FeetBlock)!.Value);
-        dialogue.Open(session.OpenTalk("villager"), "Aldeano");
+        session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc("mayor").Feet, session.Simulation.Player.FeetBlock)!.Value);
+        dialogue.Open(session.OpenTalk("mayor"), "Aldeano");
         _ = frontend.Pump();
         _ = session.Say("¿dónde está el río?"); // english to card-and-audio
         session.EndTalk();
         dialogue.Close();
         session.SkipTime(11 * 60);
-        dialogue.Open(session.OpenTalk("villager"), "Aldeano");
+        dialogue.Open(session.OpenTalk("mayor"), "Aldeano");
         _ = frontend.Pump();
         _ = session.Say("¿dónde está el río?"); // card-and-audio to audio-only, after the gap
         session.EndTalk();
@@ -175,16 +175,16 @@ public sealed class PhraseSupportFrontendTests
         session.SkipTime(61 * 60);
         player.Played.Clear();
 
-        dialogue.Open(session.OpenTalk("villager"), "Aldeano");
+        dialogue.Open(session.OpenTalk("mayor"), "Aldeano");
         _ = frontend.Pump();
 
-        // PR #48: the villager's prompt also practises the small talk, whose cards (and their model answers) are still up.
-        Assert.Equal([("villager", "Puedes preguntar: «¿Dónde está el río?».", false), ("villager", "¿Qué tal?", false), ("villager", "Muy bien.", false)], player.Played);
+        // PR #48: the mayor's prompt also practises the small talk, whose cards (and their model answers) are still up.
+        Assert.Equal([("mayor", "Puedes preguntar: «¿Dónde está el río?».", false), ("mayor", "¿Qué tal?", false), ("mayor", "Muy bien.", false)], player.Played);
         Assert.DoesNotContain(session.Support.Cards, static c => c.PhraseId == "donde-esta-el-rio");
         Assert.NotEmpty(session.Support.AudioOnly); // the audio-only chip is up: no card, an audio-only phrase
         player.Played.Clear();
         Assert.True(actions.Perform(SpeechAction.Repeat));
-        Assert.Equal([("villager", "Hola.", false), ("villager", "Puedes preguntar: «¿Dónde está el río?».", false)], player.Played);
+        Assert.Equal([("mayor", "Hola.", false), ("mayor", "Puedes preguntar: «¿Dónde está el río?».", false)], player.Played);
     }
 
     private sealed class FakeOutput : IAudioOutput
@@ -242,7 +242,7 @@ public sealed class PhraseSupportFrontendTests
         }
 
         var played = logs.Where(static l => l.StartsWith("voice: ", StringComparison.Ordinal)).Select(static l => l["voice: ".Length..]).ToList();
-        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shop_need.1", "shop_help_ask.1"], played); // the two key words in his voice (#36), the question, then the model answer of the card
+        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shopkeeper.need.1", "shopkeeper.help_ask.1"], played); // the two key words in his voice (#36), the question, then the model answer of the card
         Assert.Equal((0, 0), (voice.Missing, voice.TextOnly));
     }
 
@@ -357,7 +357,7 @@ public sealed class PhraseSupportFrontendTests
         Assert.Single(run.Player.Played, static p => p.Line == "Puedes decir: «Quiero agua, por favor».");
         Assert.Equal(["el agua", "el pan"], run.Player.Played.Where(static p => p.Line.StartsWith("el ", StringComparison.Ordinal)).Select(static p => p.Line));
         Assert.Equal(PhraseUseKind.Supported, run.Session.Events.OfType<PhraseUse>().Single().Kind);
-        Assert.Contains(run.Log, static l => l.StartsWith("talk: shopkeeper (host turn, stall-need): ¿Qué necesitas?", StringComparison.Ordinal));
+        Assert.Contains(run.Log, static l => l.StartsWith("talk: shopkeeper (host turn, shopkeeper.need): ¿Qué necesitas?", StringComparison.Ordinal));
     }
 
     [Fact]

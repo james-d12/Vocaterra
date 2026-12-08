@@ -68,8 +68,6 @@ public sealed record PhraseRow(
 /// </remarks>
 public sealed class PhraseSheet
 {
-    /// <summary>The sheet's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/phrases.json";
 
     private readonly List<PhraseRow> _rows;
     private readonly IReadOnlyDictionary<string, string> _answeredAs;
@@ -96,9 +94,9 @@ public sealed class PhraseSheet
         ArgumentNullException.ThrowIfNull(bundle);
         ArgumentNullException.ThrowIfNull(npcs);
         ArgumentNullException.ThrowIfNull(nouns);
-        if (!bundle.TryReadHostFile(RelativePath, out var bytes))
+        if (!bundle.TryReadHostFile(GameFiles.Phrases, out var bytes))
         {
-            throw new InvalidDataException($"The bundle has no host file {RelativePath}: it is missing from the manifest, or the bundle was loaded without hash verification.");
+            throw new InvalidDataException($"The bundle has no host file {GameFiles.Phrases}: it is missing from the manifest, or the bundle was loaded without hash verification.");
         }
 
         var rows = Parse(Encoding.UTF8.GetString(bytes.Span), locale)._rows;
@@ -124,7 +122,7 @@ public sealed class PhraseSheet
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != 1)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion 1.");
+                throw new InvalidDataException($"{GameFiles.Phrases} must have schemaVersion 1.");
             }
 
             var rows = new List<PhraseRow>();
@@ -147,7 +145,7 @@ public sealed class PhraseSheet
                     spanish.Contains(LocaleText.PlayerPlaceholder, StringComparison.Ordinal));
                 if (!ids.Add(row.Id))
                 {
-                    throw new InvalidDataException($"{RelativePath}: the phrase id '{row.Id}' appears twice.");
+                    throw new InvalidDataException($"{GameFiles.Phrases}: the phrase id '{row.Id}' appears twice.");
                 }
 
                 rows.Add(row);
@@ -157,7 +155,7 @@ public sealed class PhraseSheet
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Phrases} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -178,7 +176,7 @@ public sealed class PhraseSheet
     /// with the rows of another NPC's prompt that accepts the same answers (village-plan V01): the guide's offer with the stall's offer rows (the sheet's
     /// <c>si-por-favor</c> and <c>no-gracias</c> work for both).
     /// </summary>
-    /// <param name="prompt">The prompt id (<c>stall-need</c>).</param>
+    /// <param name="prompt">The prompt id (<c>shopkeeper.need</c>).</param>
     public IReadOnlyList<PhraseRow> PhrasesAt(string prompt)
     {
         ArgumentNullException.ThrowIfNull(prompt);
@@ -189,7 +187,7 @@ public sealed class PhraseSheet
     /// <summary>
     /// The sheet's id of the phrase a communicated turn at a prompt used, by the sheet alone: the row the prompt teaches for the turn's intent (<see cref="PhrasesAt"/>,
     /// the rows whose home it is; <see cref="OfIntent"/> picks among several), else the fixed mapping of <see cref="PhraseIds.For"/>, which credits the stall's and the
-    /// river's phrases wherever they are said (a request is <c>pedir-agua</c> whatever the item: at the villager it is a transfer). A prompt's own row comes first
+    /// river's phrases wherever they are said (a request is <c>pedir-agua</c> whatever the item: at the mayor it is a transfer). A prompt's own row comes first
     /// (village-plan V12b): the baker's "quiero dos panes, por favor" was the stall's <c>pedir-agua</c> while her file named no focus, though her prompt teaches
     /// <c>quiero-dos-panes</c>. <see langword="null"/> for a turn that is none of the sheet's phrases (a question about a tree).
     /// </summary>
@@ -215,7 +213,7 @@ public sealed class PhraseSheet
 
     /// <summary>
     /// V12b's rule for one row (village-plan V14): in free talk, when the only row of the turn's intent among these (an NPC's focus, or the rows its prompt teaches) names
-    /// another place than the one the turn asks about, the phrase is the row practised elsewhere that names it, else none. The villager practises <c>¿Dónde está el
+    /// another place than the one the turn asks about, the phrase is the row practised elsewhere that names it, else none. The mayor practises <c>¿Dónde está el
     /// río?</c>, and <c>¿dónde está la panadería?</c> said to him is the fisher's <c>donde-esta-la-panaderia</c> (a transfer), not the river's; <c>¿dónde está la tienda?</c>,
     /// which no practised row names, is none of them, as at the fisher, whose two rows name neither. Returns whether the rule applies, with the phrase it gives.
     /// </summary>
@@ -485,7 +483,7 @@ public sealed class PhraseSheet
         phrase.Length == 0 ? phrase : string.Create(CultureInfo.InvariantCulture, $"{char.ToUpperInvariant(phrase[0])}{phrase[1..]}.");
 
     private static string Required(LocaleText locale, string id, string field) =>
-        locale.Find(LocaleId(id, field)) ?? throw new InvalidDataException($"{RelativePath}: the phrase '{id}' has no {field} in the locale {locale.Code} ({LocaleId(id, field)}).");
+        locale.Find(LocaleId(id, field)) ?? throw new InvalidDataException($"{GameFiles.Phrases}: the phrase '{id}' has no {field} in the locale {locale.Code} ({LocaleId(id, field)}).");
 
     private static string? Optional(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;

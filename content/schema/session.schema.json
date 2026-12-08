@@ -20,7 +20,8 @@
       ]
     },
     "about": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 160
     },
     "objectives": {
       "type": "array",

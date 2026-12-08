@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Architecture;
 
@@ -49,7 +50,8 @@ public sealed class ArchitectureRulesTests
         ["Save/SettingsFile.cs"] = "the global settings file (Q01): read whole, written through SaveFile into a folder it makes; the front-end gives the path",
         ["Worlds/WorldStore.cs"] = "the saves folder (Q01): one folder per world with its metadata file and its save, listed, made and deleted; the front-end gives the base folder",
         ["Content/LocaleBundle.cs"] = "loads the locale bundle from its folder, beside the game bundle",
-        ["Session/GameBundle.cs"] = "finds the game bundle's folder: the environment variable, then the folders above the program",
+        ["Content/GameContentRoot.cs"] = "opens the locale's source and finds the folder behind a virtual folder for a tool that writes (CL11)",
+        ["Content/GameContentPaths.cs"] = "finds the game bundle's folder: the environment variable, then the folders above the program (CL01: moved from Session/GameBundle.cs)",
         ["Language/Speech/SpeechEngine.cs"] = "finds the model store and the manifest (environment variables, the cache folder) and checks the model folders exist",
         ["Reporting/BuildCommit.cs"] = "reads the build's commit from the environment (a function the caller can replace in tests)",
         ["Sound/SoundMixer.cs"] = "opens the optional sound log the mixer is asked to write",
@@ -154,16 +156,5 @@ public sealed class ArchitectureRulesTests
 
     /// <summary>The repository root (it holds <c>Directory.Packages.props</c>): the first ancestor of the test
     /// output that holds <c>content/game-v1</c>.</summary>
-    private static string GameRoot()
-    {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "content", "game-v1", "manifest.json")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new DirectoryNotFoundException("content/game-v1 was not found above the test output folder.");
-    }
+    private static string GameRoot() => Repo.Root;
 }

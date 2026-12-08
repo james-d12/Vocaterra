@@ -101,13 +101,13 @@ public sealed class EquipmentValidatorTests
         Assert.Contains(problems, static p => p.Contains("'test-shirt' is worn on 'body'", StringComparison.Ordinal));
     }
 
-    private static JsonSchema Schema(string file) => JsonSchema.FromFileAsync(Repo.Path("content", "schema", file)).GetAwaiter().GetResult();
+    private static JsonSchema Schema(string file) => JsonSchema.FromFileAsync(Repo.Schema(file)).GetAwaiter().GetResult();
 
     private static int SchemaErrors(string file, string json) => Schema(file).Validate(json).Count;
 
     [Fact]
     public void Given_TheShippedFile_When_ItIsCheckedAgainstTheSchema_Then_ItPasses() =>
-        Assert.Equal(0, SchemaErrors("equipment.schema.json", File.ReadAllText(Repo.Path("content", "game-v1", "game", "equipment.json"))));
+        Assert.Equal(0, SchemaErrors("equipment.schema.json", File.ReadAllText(Repo.Bundle(GameFiles.Equipment))));
 
     [Theory]
     [InlineData("""{ "id": "a", "accepts": ["x"], "noDuplicates": false, "statsApply": true }""")] // neither slots nor count

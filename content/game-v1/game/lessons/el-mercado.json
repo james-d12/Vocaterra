@@ -7,13 +7,26 @@
   "autoStart": false,
   "after": "manana-en-el-pueblo",
   "session": 11,
+  "speakers": {
+    "el-mercado.baker_market": "baker",
+    "el-mercado.coat": "shopkeeper",
+    "el-mercado.coat_bye": "shopkeeper",
+    "el-mercado.coat_price": "shopkeeper",
+    "el-mercado.fifteen": "baker",
+    "el-mercado.mar": "baker",
+    "el-mercado.more": "baker",
+    "el-mercado.need": "baker",
+    "el-mercado.pay": "farmer",
+    "el-mercado.price": "farmer",
+    "el-mercado.twenty": "baker"
+  },
   "steps": [
     {
       "id": "k0-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.baker.how.1",
+      "prompt": "first-words.wellbeing",
+      "line": "numeros-y-pan.how.1",
       "build": true
     },
     {
@@ -22,38 +35,38 @@
       "candidates": [
         {
           "phrase": "quiero-dos-panes",
-          "line": "guide.lesson.baker.how_many.1"
+          "line": "numeros-y-pan.how_many.1"
         },
         {
           "phrase": "no-tengo-cuatro-monedas",
-          "line": "guide.lesson.baker.total.1"
+          "line": "numeros-y-pan.total.1"
         },
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.baker.next.1"
+          "line": "numeros-y-pan.next.1"
         },
         {
           "phrase": "manana-comprare-pan",
-          "line": "guide.lesson.baker.tomorrow.1"
+          "line": "manana-en-el-pueblo.tomorrow.1"
         },
         {
           "phrase": "fue-a-la-panaderia",
-          "line": "guide.lesson.baker.mar.1"
+          "line": "el-mercado.mar.1"
         }
       ]
     },
     {
       "id": "k1-fifteen",
       "type": "listen",
-      "line": "guide.lesson.baker.fifteen.1",
+      "line": "el-mercado.fifteen.1",
       "correct": 0
     },
     {
       "id": "k1-loaves",
       "type": "answer",
       "phrase": "tienes-quince-panes",
-      "prompt": "lesson-loaves",
-      "line": "guide.lesson.baker.market.1",
+      "prompt": "el-mercado.loaves",
+      "line": "el-mercado.baker_market.1",
       "person": "2sg",
       "tense": "pres",
       "slot": "qty=15"
@@ -61,15 +74,15 @@
     {
       "id": "k1-twenty",
       "type": "listen",
-      "line": "guide.lesson.baker.twenty.1",
+      "line": "el-mercado.twenty.1",
       "correct": 0
     },
     {
       "id": "k1-more",
       "type": "answer",
       "phrase": "tienes-veinte-panes",
-      "prompt": "lesson-loaves",
-      "line": "guide.lesson.baker.more.1",
+      "prompt": "el-mercado.loaves",
+      "line": "el-mercado.more.1",
       "person": "2sg",
       "tense": "pres",
       "slot": "qty=20"
@@ -78,8 +91,8 @@
       "id": "k2-help",
       "type": "answer",
       "phrase": "si-puedo-buscar-madera",
-      "prompt": "lesson-wood-plan",
-      "line": "guide.lesson.baker.need.1",
+      "prompt": "numeros-y-pan.wood_plan",
+      "line": "el-mercado.need.1",
       "lemma": "poder"
     },
     {
@@ -104,16 +117,16 @@
       "id": "k3-sell",
       "type": "answer",
       "phrase": "quiero-vender-madera",
-      "prompt": "lesson-sell",
-      "line": "baker_greet.1",
+      "prompt": "el-mercado.sell",
+      "line": "baker.greet.1",
       "slot": "item=madera"
     },
     {
       "id": "k3-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "baker_bye.1",
+      "prompt": "first-words.bye",
+      "line": "baker.bye.1",
       "build": true
     },
     {
@@ -130,8 +143,8 @@
       "type": "answer",
       "npc": "farmer",
       "phrase": "es-barato",
-      "prompt": "lesson-dear",
-      "line": "guide.lesson.farmer.price.1",
+      "prompt": "el-mercado.dear",
+      "line": "el-mercado.price.1",
       "person": "3sg",
       "word": "barato"
     },
@@ -140,8 +153,8 @@
       "type": "answer",
       "npc": "farmer",
       "phrase": "quiero-una-manzana-roja-por-favor",
-      "prompt": "farmer-open",
-      "line": "guide.lesson.farmer.pay.1",
+      "prompt": "farmer.open",
+      "line": "el-mercado.pay.1",
       "build": true,
       "person": "1sg"
     },
@@ -160,8 +173,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "cuanto-cuesta",
-      "prompt": "lesson-price",
-      "line": "guide.lesson.shop.coat.1",
+      "prompt": "en-la-tienda.price",
+      "line": "el-mercado.coat.1",
       "build": true
     },
     {
@@ -169,8 +182,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "es-caro",
-      "prompt": "lesson-dear",
-      "line": "guide.lesson.shop.coat_price.1",
+      "prompt": "el-mercado.dear",
+      "line": "el-mercado.coat_price.1",
       "person": "3sg",
       "word": "caro"
     },
@@ -179,8 +192,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "guide.lesson.shop.coat_bye.1",
+      "prompt": "first-words.bye",
+      "line": "el-mercado.coat_bye.1",
       "build": true
     },
     {

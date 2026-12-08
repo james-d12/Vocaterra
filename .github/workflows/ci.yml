@@ -51,7 +51,7 @@ jobs:
       - name: Content & offline grammar gate (single-process Release)
         run: |
           scripts/content.sh gate-check content/game-v1 \
-            --level a2 --fail-on-level --strict --host-pools 'guide.*' \
+            --level a2 --fail-on-level --strict --host-pools "$(scripts/lib/host-pools.sh content/game-v1)" \
             --cefr-report-level a1 \
             --strings content/grammar/game-v1-strings.jsonl --offline
           dotnet src/Vocaterra.Host/bin/Release/net10.0/Vocaterra.Host.dll \

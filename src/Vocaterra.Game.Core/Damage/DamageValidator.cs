@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Water;
 
 namespace Vocaterra.Game.Core.Damage;
@@ -9,7 +10,7 @@ namespace Vocaterra.Game.Core.Damage;
 /// </summary>
 internal static partial class DamageValidator
 {
-    private const string File = DamageData.RelativePath;
+    private const string File = GameFiles.Damage;
 
     /// <summary>Every problem of the causes and their modifiers, in file order; empty when they hold together.</summary>
     /// <param name="data">The damage data.</param>

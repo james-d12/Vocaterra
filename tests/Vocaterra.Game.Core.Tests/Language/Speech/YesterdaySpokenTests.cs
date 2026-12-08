@@ -53,18 +53,18 @@ public sealed class YesterdaySpokenTests(ITestOutputHelper output)
     public void FueronIsInTheRecognizersVocabulary()
     {
         // The learner hears fueron (¿Adónde fueron?) and says fuimos, so no step listens for it: at the step the recognizer is held to the step's answers and hears
-        // "Ellos fueron al río." as "fuimos al río" (V14's run). Where it listens to anything (the villager's open prompt), fueron is heard as said.
+        // "Ellos fueron al río." as "fuimos al río" (V14's run). Where it listens to anything (the mayor's open prompt), fueron is heard as said.
         using var session = TestGame.NewSessionWithShippedLessons();
         Stage.CountLunasClassesDone(session); // «Personas» comes after Luna's two classes (Z04)
         _ = session.TakeOrders(); // the orders are taken: this test is not about their offer (issue #54)
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
 
         _ = session.SubmitSpeak("Luz y Mar fueron al río.");
         var turn = Drain(session).Turn!;
 
-        output.WriteLine($"villager-open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}");
+        output.WriteLine($"mayor.open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}");
         Assert.Contains("fueron", turn.Line, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -81,7 +81,7 @@ public sealed class YesterdaySpokenTests(ITestOutputHelper output)
         _ = session.SubmitSpeak("Domingo, necesito un hacha.");
         var turn = Drain(session).Turn!;
 
-        output.WriteLine($"smith-open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
+        output.WriteLine($"smith.open: heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}, errors [{string.Join(", ", turn.Errors.Select(static e => e.Tag))}]");
         Assert.Equal(("state_want", true), (turn.Intent, turn.Communicated));
         Assert.Empty(turn.Errors);
         Assert.Contains("hacha", turn.Line, StringComparison.OrdinalIgnoreCase);

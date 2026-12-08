@@ -21,66 +21,66 @@
     {
       "id": "h2-hello",
       "type": "model",
-      "line": "guide.lesson.hello.1"
+      "line": "first-words.hello.1"
     },
     {
       "id": "h3-say-hello",
       "type": "repeat",
       "phrase": "hola",
-      "prompt": "lesson-hello"
+      "prompt": "first-words.hello"
     },
     {
       "id": "h4-her-name",
       "type": "model",
-      "line": "guide.lesson.name.1"
+      "line": "first-words.name.1"
     },
     {
       "id": "h5-your-name",
       "type": "answer",
       "phrase": "me-llamo-player",
-      "prompt": "lesson-my-name",
-      "line": "guide.lesson.your_name.1",
+      "prompt": "first-words.my_name",
+      "line": "first-words.your_name.1",
       "person": "1sg"
     },
     {
       "id": "h6-nice",
       "type": "model",
-      "line": "guide.lesson.nice.1"
+      "line": "first-words.nice.1"
     },
     {
       "id": "h7-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "line": "guide.review.phrase.muy_bien.1"
     },
     {
       "id": "h8-ask-how",
       "type": "repeat",
       "phrase": "que-tal",
-      "prompt": "lesson-wellbeing",
+      "prompt": "first-words.wellbeing",
       "build": true
     },
     {
       "id": "h9-fine",
       "type": "model",
-      "line": "guide.lesson.fine.1"
+      "line": "first-words.fine.1"
     },
     {
       "id": "h10-fast",
       "type": "model",
-      "line": "guide.lesson.task.1"
+      "line": "first-words.task.1"
     },
     {
       "id": "h11-again",
       "type": "repeat",
       "phrase": "otra-vez",
-      "prompt": "lesson-unstuck"
+      "prompt": "first-words.unstuck"
     },
     {
       "id": "h12-task",
       "type": "listen",
-      "line": "guide.lesson.task.1",
+      "line": "first-words.task.1",
       "correct": 0,
       "holdEnglish": true
     },
@@ -88,13 +88,13 @@
       "id": "h13-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "guide.lesson.bye.1"
+      "prompt": "first-words.bye",
+      "line": "first-words.bye.1"
     },
     {
       "id": "h14-camp",
       "type": "explain",
-      "line": "guide.lesson.village.1",
+      "line": "first-words.village.1",
       "pointPlace": "well",
       "pointWhile": "camp.water"
     },

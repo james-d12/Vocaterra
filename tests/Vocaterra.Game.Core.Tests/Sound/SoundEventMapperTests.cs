@@ -71,10 +71,10 @@ public sealed class SoundEventMapperTests
     // Two units, as lessons carried them before the Z series: a step's unit is the "u<n>-" prefix of its id.
     private const string TwoUnits = """
         { "schemaVersion": 1, "lessons": [ { "id": "units", "npc": "guide", "level": "a1", "title": "Two units", "english": "Two units.", "autoStart": false, "steps": [
-          { "id": "u1-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say hello.", "help": "Say: Hola.", "retry": "Say: Hola." },
-          { "id": "u1-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course!", "english": "Thank her.", "help": "Say: Gracias.", "retry": "Say: Gracias." },
-          { "id": "u2-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say hello again.", "help": "Say: Hola.", "retry": "Say: Hola." },
-          { "id": "u2-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course!", "english": "Thank her again.", "help": "Say: Gracias.", "retry": "Say: Gracias." }
+          { "id": "u1-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide.open", "english": "Say hello.", "help": "Say: Hola.", "retry": "Say: Hola." },
+          { "id": "u1-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide.open", "line": "guide.offer_yes.1", "translation": "Of course!", "english": "Thank her.", "help": "Say: Gracias.", "retry": "Say: Gracias." },
+          { "id": "u2-say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide.open", "english": "Say hello again.", "help": "Say: Hola.", "retry": "Say: Hola." },
+          { "id": "u2-say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide.open", "line": "guide.offer_yes.1", "translation": "Of course!", "english": "Thank her again.", "help": "Say: Gracias.", "retry": "Say: Gracias." }
         ] } ] }
         """;
 

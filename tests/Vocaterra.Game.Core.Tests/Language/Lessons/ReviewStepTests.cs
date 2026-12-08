@@ -16,8 +16,8 @@ public sealed class ReviewStepTests
     private static string Book(string candidates) => """
         { "schemaVersion": 1, "lessons": [
           { "id": "sample", "npc": "guide", "level": "a1", "title": "A first hello", "english": "E", "autoStart": false, "steps": [
-            { "id": "say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide-open", "english": "Say hello." },
-            { "id": "say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide-open", "line": "guide_offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." }
+            { "id": "say-hola", "type": "repeat", "phrase": "hola", "prompt": "guide.open", "english": "Say hello." },
+            { "id": "say-gracias", "type": "answer", "phrase": "gracias", "prompt": "guide.open", "line": "guide.offer_yes.1", "translation": "Of course! Here you are.", "english": "Thank her." }
           ] },
           { "id": "again", "npc": "guide", "level": "a1", "title": "Again", "english": "E", "autoStart": false, "steps": [
             { "id": "a-intro", "type": "explain", "english": "A reminder." },
@@ -27,7 +27,7 @@ public sealed class ReviewStepTests
         ] }
         """.Replace("CANDIDATES", candidates, StringComparison.Ordinal);
 
-    private const string Hola = "{ \"phrase\": \"hola\", \"line\": \"guide.lesson.hello.1\" }";
+    private const string Hola = "{ \"phrase\": \"hola\", \"line\": \"first-words.hello.1\" }";
 
     private static VoxelSession AtGuide(string candidates = Hola)
     {
@@ -46,16 +46,16 @@ public sealed class ReviewStepTests
 
         Assert.Equal(LessonStepType.Review, step.Type);
         Assert.True(step.WaitsOnTurn);
-        Assert.Equal(("hola", "villager-open", "¡Hola!"), (step.Phrase, step.Prompt, step.Line!.Text));
-        Assert.Equal(TestGame.Locale.Line("guide.lesson.hello.1"), step.Translation);
+        Assert.Equal(("hola", "mayor.open", "¡Hola!"), (step.Phrase, step.Prompt, step.Line!.Text));
+        Assert.Equal(TestGame.Locale.Line("first-words.hello.1"), step.Translation);
         Assert.Empty(book.Find("again")!.TaughtPhrases);
     }
 
     [Theory]
     [InlineData("", "non-empty \"candidates\"")]
-    [InlineData("{ \"phrase\": \"pedir-agua\", \"line\": \"guide.lesson.hello.1\" }", "no earlier lesson of the file teaches")]
-    [InlineData("{ \"phrase\": \"hola\", \"line\": \"villager_greet.1\" }", "is spoken by villager")]
-    [InlineData("{ \"phrase\": \"hola\", \"line\": \"guide.lesson.hello.1\" }, { \"phrase\": \"hola\", \"line\": \"guide.lesson.hello.1\" }", "twice")]
+    [InlineData("{ \"phrase\": \"pedir-agua\", \"line\": \"first-words.hello.1\" }", "no earlier lesson of the file teaches")]
+    [InlineData("{ \"phrase\": \"hola\", \"line\": \"mayor.greet.1\" }", "is spoken by mayor")]
+    [InlineData("{ \"phrase\": \"hola\", \"line\": \"first-words.hello.1\" }, { \"phrase\": \"hola\", \"line\": \"first-words.hello.1\" }", "twice")]
     public void AReviewStepThatDoesNotHoldTogetherIsALoadError(string candidates, string problem)
     {
         var ex = Assert.Throws<InvalidDataException>(() => TestGame.Lessons(Book(candidates)));
@@ -90,7 +90,7 @@ public sealed class ReviewStepTests
 
         var view = session.Lessons.View!;
         Assert.Equal((LessonStepType.Review, "Remember it", "¡Hola!"), (view.Type, view.Heading, view.Spanish));
-        Assert.Equal("villager-open", session.Lessons.ActivePrompt);
+        Assert.Equal("mayor.open", session.Lessons.ActivePrompt);
         Assert.Equal(new LessonFocus("hola", false, true), session.Lessons.Focus); // the help follows the phrase's own rung
 
         Assert.True(session.Say("hola").Communicated);
@@ -103,7 +103,7 @@ public sealed class ReviewStepTests
     [Fact]
     public void OfSeveralDueCandidatesTheMostOverdueIsAsked()
     {
-        const string Both = "{ \"phrase\": \"gracias\", \"line\": \"guide.lesson.have.1\" }, { \"phrase\": \"hola\", \"line\": \"guide.lesson.hello.1\" }";
+        const string Both = "{ \"phrase\": \"gracias\", \"line\": \"tengo-y-necesito.have.1\" }, { \"phrase\": \"hola\", \"line\": \"first-words.hello.1\" }";
         var session = AtGuide(Both);
         Assert.True(session.Lessons.Start("sample"));
         _ = session.Say("hola");

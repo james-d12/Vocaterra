@@ -13,7 +13,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
-/// Lesson 7, «Gente del pueblo» (Z10, D-game-38): the villager meets the learner (the name, who Domingo is, what he wants: the third person next to the learner's own «quiero»), then Domingo at
+/// Lesson 7, «Gente del pueblo» (Z10, D-game-38): the mayor meets the learner (the name, who Domingo is, what he wants: the third person next to the learner's own «quiero»), then Domingo at
 /// the smithy (the first name the learner asks, the axe asked for, the order told and given inside the class, the wood, the delivery, goodbye), through the real core, step by step: the seventeen
 /// steps, what each said step credits (with a player name that is not the default), the person and negation checks, the order cases (fresh, already taken, already delivered, put off, paused), the
 /// coins either way, the shop held at the step that asks for the axe, and the smith and the farmer outside the lesson.
@@ -30,10 +30,10 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
 
-    // Números y pan done in session 4 (Gente del pueblo comes after it), then session 5 at the villager: his lesson starts by itself. A learner who followed lessons 5 and 6 has two coins (two
+    // Números y pan done in session 4 (Gente del pueblo comes after it), then session 5 at the mayor: his lesson starts by itself. A learner who followed lessons 5 and 6 has two coins (two
     // from fruit-for-mar, four from oven-wood, four spent on two loaves) or none if the fruit was never delivered; the run of the earlier lessons in these tests brings no fruit to the fisher, so
     // the two coins are granted. With goods, the learner also carries the order's wood.
-    private static VoxelSession SessionFiveAtVillager(int coins = 2, int wood = 0, string player = "Mateo")
+    private static VoxelSession SessionFiveAtMayor(int coins = 2, int wood = 0, string player = "Mateo")
     {
         var session = NumerosYPanLessonTests.AtStep("(after the last step)", player: player, day: 5); // no step has this id: Números y pan runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("numeros-y-pan"));
@@ -51,15 +51,15 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
             Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, wood));
         }
 
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         return session;
     }
 
     // The lesson as a learner who gets everything right does it, up to the step with this id.
     internal static VoxelSession AtStep(string stepId, int coins = 2, string player = "Mateo")
     {
-        var session = SessionFiveAtVillager(coins, player: player);
+        var session = SessionFiveAtMayor(coins, player: player);
         while (session.Lessons.Current is { } step && step.Id != stepId)
         {
             _ = Walk(session, step);
@@ -109,17 +109,17 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     // ---- The lesson
 
     [Fact]
-    public void GenteDelPuebloIsTheVillagersLessonOfSessionFiveAfterNumerosYPanAndThenTheSmithsAndTheLearnerSpeaksInElevenOfItsSeventeenSteps()
+    public void GenteDelPuebloIsTheMayorsLessonOfSessionFiveAfterNumerosYPanAndThenTheSmithsAndTheLearnerSpeaksInElevenOfItsSeventeenSteps()
     {
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("villager", 5, false, "numeros-y-pan", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Equal(("mayor", 5, false, "numeros-y-pan", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
         Assert.StartsWith("Session 5", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the villager in the square, who shows the smith
+        Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the mayor in the square, who shows the smith
         Assert.Contains("Gente del pueblo", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("smith", Book.Find("numeros-y-pan")!.Steps[^1].English, StringComparison.Ordinal); // and Números y pan's recap names the smithy as what comes next
-        Assert.Equal(["villager", "smith"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // the villager, then Domingo: no walk to the farmer
+        Assert.Equal(["mayor", "smith"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // the mayor, then Domingo: no walk to the farmer
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.Equal(11, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer or LessonStepType.Review));
         Assert.Equal(["g1-name", "g3-what", "g4-nice", "g5-plan"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
@@ -136,7 +136,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         {
             if (step.Line is { } line)
             {
-                Assert.Equal(lesson.NpcOf(step), line.Speaker); // the speaker of each line its NPC (V01's rule): the villager's and Domingo's own voices
+                Assert.Equal(lesson.NpcOf(step), line.Speaker); // the speaker of each line its NPC (V01's rule): the mayor's and Domingo's own voices
             }
 
             foreach (var candidate in step.Candidates ?? [])
@@ -171,7 +171,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheVillagerAndDomingoAskAndSayEachLineOfTheLessonAndNoLineSaysWhatTheNextAnswerRepeats()
+    public void TheMayorAndDomingoAskAndSayEachLineOfTheLessonAndNoLineSaysWhatTheNextAnswerRepeats()
     {
         var lesson = Book.Find(LessonId)!;
         var expected = new Dictionary<string, string>
@@ -192,7 +192,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         Assert.Equal("Domingo hace hachas. Necesita madera.", lesson.Steps.Single(static s => s.Id == "g3-wants").Line!.Text);
         Assert.Equal(["¿Qué necesitas ahora?", "¿Y qué vas a hacer hoy?"], lesson.Steps[1].Candidates!.Select(static c => c.Line.Text));
 
-        // The owner's no-echo rule (Z04b): what the villager says before a question is not the answer to it, and no said line is contained in the next.
+        // The owner's no-echo rule (Z04b): what the mayor says before a question is not the answer to it, and no said line is contained in the next.
         Assert.DoesNotContain("herrero", lesson.Steps.Single(static s => s.Id == "g2-smith").Line!.Text, StringComparison.Ordinal); // «Es el herrero» is the learner's to find
         Assert.DoesNotContain("quiere", lesson.Steps.Single(static s => s.Id == "g3-wants").Line!.Text, StringComparison.Ordinal); // the heard verb is necesita; quiere is said
         var session = TestGame.NewSessionWithShippedLessons();
@@ -252,15 +252,15 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var early = TestGame.NewSessionWithShippedLessons();
         early.Day = 4;
         early.Sitting = 4;
-        Assert.NotEqual(LessonId, early.Lessons.OfferFor("villager")?.LessonId);
+        Assert.NotEqual(LessonId, early.Lessons.OfferFor("mayor")?.LessonId);
 
         var skipped = TestGame.NewSessionWithShippedLessons();
         skipped.Day = 5; // session 5 reached without session 4's lesson: Gente del pueblo waits for it (after)
         skipped.Sitting = 5;
-        Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("villager")?.LessonId);
+        Assert.NotEqual(LessonId, skipped.Lessons.OfferFor("mayor")?.LessonId);
         Assert.Equal(LessonStatus.NotStarted, skipped.Lessons.StatusOf(LessonId));
 
-        var session = SessionFiveAtVillager();
+        var session = SessionFiveAtMayor();
         Assert.Equal(LessonId, session.Lessons.Active!.Id);
         Assert.True(session.Lessons.Engaged);
     }
@@ -272,7 +272,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     {
         // The coins the learner brings are two (the fruit order's pay) or none; the class is true either way: Domingo names the price, the order is given, and with no coins the delivery waits
         // (below), so this walk gives the missing two at the delivery, as the fruit order's pay would.
-        var session = SessionFiveAtVillager(coins, player: player);
+        var session = SessionFiveAtMayor(coins, player: player);
         Assert.Equal(("g1-name", "¡Hola! ¿Cómo te llamas?"), (session.Lessons.Current!.Id, session.Lessons.Current.Line!.Text));
         Assert.Equal(coins, session.Simulation.Inventory.Count(ItemId.Coin));
 
@@ -335,8 +335,8 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
             Assert.Empty(d.Turn.Errors);
             Assert.True(d.Turn.LessonHandled, d.Id);
         });
-        Assert.Equal(["villager", "villager", "villager", "smith", "smith", "smith", "smith", "smith", "smith", "smith"], turns.Select(static d => d.Turn!.Npc));
-        Assert.Equal(player.ToLowerInvariant(), turns[0].Turn!.Slots["name"].ToLowerInvariant()); // the name the learner typed is the name the villager heard
+        Assert.Equal(["mayor", "mayor", "mayor", "smith", "smith", "smith", "smith", "smith", "smith", "smith"], turns.Select(static d => d.Turn!.Npc));
+        Assert.Equal(player.ToLowerInvariant(), turns[0].Turn!.Slots["name"].ToLowerInvariant()); // the name the learner typed is the name the mayor heard
 
         // The order and the axe in the log, and no sale ever raised for the learner's request of the axe.
         var world = session.Events.OfType<WorldEvent>().ToList();
@@ -386,11 +386,11 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheVillagerAsksTheLearnersNameInTheDefaultAndInAnotherName()
+    public void TheMayorAsksTheLearnersNameInTheDefaultAndInAnotherName()
     {
         foreach (var player in new[] { "Mateo", "Sofía" })
         {
-            var session = SessionFiveAtVillager(player: player);
+            var session = SessionFiveAtMayor(player: player);
             var turn = session.Say($"Me llamo {player}");
 
             Assert.Equal("ask_name", turn.Intent);
@@ -571,7 +571,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         return session;
     }
 
-    // The class opened at the villager in session 5 on a session where Números y pan is done by count (the free-talk cases begin before it).
+    // The class opened at the mayor in session 5 on a session where Números y pan is done by count (the free-talk cases begin before it).
     private static VoxelSession OpenTheClass(VoxelSession session)
     {
         session.Lessons.CountAsCompleted("en-la-tienda", 2);
@@ -579,8 +579,8 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         session.Lessons.CountAsCompleted("numeros-y-pan", 4);
         session.Day = 5;
         session.Sitting = 5;
-        Stage.TeleportToNpc(session, "villager");
-        _ = session.OpenTalkForClass("villager");
+        Stage.TeleportToNpc(session, "mayor");
+        _ = session.OpenTalkForClass("mayor");
         Assert.Equal(LessonId, session.Lessons.Active?.Id);
         return session;
     }
@@ -774,9 +774,9 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALearnerWhoArrivesWithTheWoodAndTheCoinsHasTheAxeAtTheDeliveryStepAndTheClassTakenLateGoesOn()
     {
-        // The goods may come first. The lesson starts at the villager and walks the learner to Domingo, so the first talk with him is the class's and he offers no order of his own. The order is
+        // The goods may come first. The lesson starts at the mayor and walks the learner to Domingo, so the first talk with him is the class's and he offers no order of his own. The order is
         // given at the order step, and the axe is made at the step that waits for it: his price comes before his thanks, as V14 meant.
-        var session = SessionFiveAtVillager(coins: 2, wood: 2);
+        var session = SessionFiveAtMayor(coins: 2, wood: 2);
         Assert.False(session.HasOrder("axe-handle"));
         while (session.Lessons.Current is { Id: not "g5-order" } step)
         {
@@ -812,7 +812,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
 
         Assert.Equal(new NpcVoiceSpec(36, "im_nicola", 1.0f, 0.6f), data.Npcs.Find("smith")!.Voice);
         Assert.Equal(new NpcVoiceSpec(44, "pm_santa", 1.0f), data.Npcs.Find("farmer")!.Voice);
-        Assert.Equal(("smith", "smith", "farmer", "villager"), (SpeechSpeakers.OfPool("smith_name", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.smith.order", data.Npcs), SpeechSpeakers.OfPool("farmer_name", data.Npcs), SpeechSpeakers.OfPool("guide.lesson.villager.smith", data.Npcs)));
+        Assert.Equal(("smith", "smith", "farmer", "mayor"), (SpeechSpeakers.OfPool("smith.name", data.Npcs), SpeechSpeakers.OfPool("gente-del-pueblo.order", data.Npcs), SpeechSpeakers.OfPool("farmer.name", data.Npcs), SpeechSpeakers.OfPool("gente-del-pueblo.smith", data.Npcs)));
 
         var session = TestGame.NewSessionWithShippedLessons().TakeOrders(); // session 1: no lesson of theirs, so they talk as themselves (their orders taken, issue #54)
         Stage.TeleportToNpc(session, "smith");

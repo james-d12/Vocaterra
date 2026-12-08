@@ -22,10 +22,10 @@ public sealed class PipelineHarnessTests
     [Fact]
     public void TheScriptedPipelineEvaluatesTheWorkedExample()
     {
-        var prompt = Harness.Prompt("villager-open");
+        var prompt = Harness.Prompt("mayor.open");
         var pipeline = Harness.NewPipeline("yo quiere dos espada", prompt.Mode, phonemes: true);
 
-        var result = pipeline.Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("villager", "idle"));
+        var result = pipeline.Evaluate(PipelineHarness.Clip(), prompt, Harness.NewContext("mayor", "idle"));
 
         Assert.Equal("request_item", result.Verdict.Intent.Value);
         Assert.Equal([ErrorTags.ConjPerson, ErrorTags.NounNumber], result.Verdict.Errors.Select(static e => e.Tag).ToArray());
@@ -42,7 +42,7 @@ public sealed class PipelineHarnessTests
 
         Assert.Equal(shared, fresh);
         Assert.Equal(
-            Harness.NewResolver(embeddings: true).Resolve(normalized, shared, Harness.Prompt("villager-open")),
-            Harness.NewResolver(embeddings: true).Resolve(normalized, fresh, Harness.Prompt("villager-open")));
+            Harness.NewResolver(embeddings: true).Resolve(normalized, shared, Harness.Prompt("mayor.open")),
+            Harness.NewResolver(embeddings: true).Resolve(normalized, fresh, Harness.Prompt("mayor.open")));
     }
 }

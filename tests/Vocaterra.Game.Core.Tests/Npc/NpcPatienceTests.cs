@@ -14,7 +14,7 @@ namespace Vocaterra.Game.Core.Tests.Npc;
 /// </summary>
 public sealed class NpcPatienceTests
 {
-    private static readonly NpcPatienceRule Shipped = new(4, 2, "shopkeeper.give", "stall-need", true);
+    private static readonly NpcPatienceRule Shipped = new(4, 2, "shopkeeper.give", "shopkeeper.need", true);
 
     private static VoxelSession AtStall(NpcPatienceRule? rule)
     {
@@ -30,9 +30,9 @@ public sealed class NpcPatienceTests
     public void TheShopkeepersRuleIsTheShippedDataAndOnlyTheInnkeeperHasAnother()
     {
         Assert.Equal(Shipped, TestGame.Data.Npcs.Find("shopkeeper")!.Patience);
-        Assert.Equal(new NpcPatienceRule(2, 1, "innkeeper.give", "inn-offer", true), TestGame.Data.Npcs.Find("innkeeper")!.Patience); // Y06
-        Assert.Equal(new NpcPatienceRule(2, 1, "villager.stake_give", "mayor-stake", false), TestGame.Data.Npcs.Find("villager")!.Patience); // Y11: the stake after «no sé» or two misses, never the land
-        Assert.All(TestGame.Data.Npcs.All.Where(static npc => npc.Id is not ("shopkeeper" or "innkeeper" or "villager")), static npc => Assert.Null(npc.Patience));
+        Assert.Equal(new NpcPatienceRule(2, 1, "innkeeper.give", "innkeeper.offer", true), TestGame.Data.Npcs.Find("innkeeper")!.Patience); // Y06
+        Assert.Equal(new NpcPatienceRule(2, 1, "mayor.stake_give", "mayor.stake", false), TestGame.Data.Npcs.Find("mayor")!.Patience); // Y11: the stake after «no sé» or two misses, never the land
+        Assert.All(TestGame.Data.Npcs.All.Where(static npc => npc.Id is not ("shopkeeper" or "innkeeper" or "mayor")), static npc => Assert.Null(npc.Patience));
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public sealed class NpcPatienceTests
     [Fact]
     public void ARuleAtAnotherPromptIsNotCountedAtTheStallsNeed()
     {
-        var session = AtStall(Shipped with { Prompt = "stall-offer" });
+        var session = AtStall(Shipped with { Prompt = "shopkeeper.offer" });
 
         for (var i = 0; i < 6; i++)
         {
@@ -170,6 +170,6 @@ public sealed class NpcPatienceTests
         Assert.Contains("game/npcs/shopkeeper.json: the patience's misses (4) and afterHelp (0) must both be 1 or more.", Problems(Shipped with { AfterHelp = 0 }));
         Assert.Contains("game/npcs/shopkeeper.json: the patience's afterHelp (5) is more than its misses (4); help can only shorten the wait.", Problems(Shipped with { AfterHelp = 5 }));
         Assert.Contains("game/npcs/shopkeeper.json: the patience's event 'shopkeeper.nope' is taken by no state of agents/shopkeeper.json (onHostEvent), so the NPC could not fail forward.", Problems(Shipped with { Event = "shopkeeper.nope" }));
-        Assert.Contains("game/npcs/shopkeeper.json: the patience applies at 'villager-open', which is not one of the NPC's prompts.", Problems(Shipped with { Prompt = "villager-open" }));
+        Assert.Contains("game/npcs/shopkeeper.json: the patience applies at 'mayor.open', which is not one of the NPC's prompts.", Problems(Shipped with { Prompt = "mayor.open" }));
     }
 }

@@ -7,7 +7,7 @@ using Vocaterra.Game.Core.Tests.TestSupport;
 namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
-/// What the NPCs say back that was wrong or contradictory (V21): the stall and the villager give only what they have (and say so otherwise), the exchange lines say the real
+/// What the NPCs say back that was wrong or contradictory (V21): the stall and the mayor give only what they have (and say so otherwise), the exchange lines say the real
 /// reason, and a turn never gives a recast's praise with "No te entendí".
 /// </summary>
 public sealed class RepliesAndExchangesTests
@@ -71,9 +71,9 @@ public sealed class RepliesAndExchangesTests
     }
 
     [Fact]
-    public void TheVillagerHandsOverBreadForBreadOnly()
+    public void TheMayorHandsOverBreadForBreadOnly()
     {
-        var session = At("villager");
+        var session = At("mayor");
 
         var turn = session.Say("quiero madera");
         Assert.Equal(0, session.Simulation.Inventory.Count(TestItems.Bread));

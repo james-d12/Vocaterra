@@ -99,7 +99,7 @@ public sealed class SleepTests
         OpeningAndEndingTests.TakeTheRoom(session);
         session.Step([]);
         Assert.True(session.SessionComplete);
-        session.OpenTalk("villager"); // a talk that leaves its traces: the NPC's last line, the panel's support
+        session.OpenTalk("mayor"); // a talk that leaves its traces: the NPC's last line, the panel's support
         session.Say("no sé");
         session.EndTalk();
         session.Step([]);
@@ -110,8 +110,8 @@ public sealed class SleepTests
         loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three bushes the camp picked grow back
         SameAsALoad(loaded, session);
         Assert.Equal(2, session.Day);
-        Assert.False(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the villager was met too, but «Personas» comes after Luna's two classes (Z04)
-        Assert.NotEqual("villager", session.Pointer?.Point); // and the beacon does not send the player to a class's teacher
+        Assert.False(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the mayor was met too, but «Personas» comes after Luna's two classes (Z04)
+        Assert.NotEqual("mayor", session.Pointer?.Point); // and the beacon does not send the player to a class's teacher
     }
 
     [Fact]
@@ -144,8 +144,8 @@ public sealed class SleepTests
         var session = EndedFirstSession();
         session.Day = 2;
         session.Sitting = 2;
-        session.OpenTalk("villager");
-        Assert.True(session.Lessons.Start("personas")); // the player says Sí to the villager's offer
+        session.OpenTalk("mayor");
+        Assert.True(session.Lessons.Start("personas")); // the player says Sí to the mayor's offer
         Assert.True(session.Lessons.Engaged);
         Assert.Equal("personas", session.Lessons.Active?.Id);
         var step = session.Lessons.StepNumber;
@@ -159,9 +159,9 @@ public sealed class SleepTests
         SameAsALoad(loaded, session);
         Assert.Equal(LessonStatus.InProgress, session.Lessons.StatusOf("personas"));
         Assert.Equal(step, session.Lessons.StepNumber);
-        Assert.False(session.Lessons.Engaged); // it takes up again when the learner talks to the villager
+        Assert.False(session.Lessons.Engaged); // it takes up again when the learner talks to the mayor
         Assert.True(session.CanSleep);
-        Assert.Equal("personas", session.Lessons.OfferFor("villager")?.LessonId); // paused: offered again at its teacher
+        Assert.Equal("personas", session.Lessons.OfferFor("mayor")?.LessonId); // paused: offered again at its teacher
     }
 
     [Fact]
@@ -182,7 +182,7 @@ public sealed class SleepTests
     public void ASleepMovesNoStoredTimeAndLiftsTheSpacingGaps()
     {
         var session = EndedFirstSession();
-        session.OpenTalk("villager");
+        session.OpenTalk("mayor");
         session.Say("¿dónde está el río?");
         session.EndTalk();
         var phrase = session.PhraseProgress.Records.First(static r => r.CreditedUses > 0);

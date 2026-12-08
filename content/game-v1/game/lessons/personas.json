@@ -2,7 +2,7 @@
   "$schema": "../../../schema/lesson.schema.json",
   "schemaVersion": 2,
   "id": "personas",
-  "npc": "villager",
+  "npc": "mayor",
   "level": "a1",
   "autoStart": false,
   "after": "gente-del-pueblo",
@@ -27,44 +27,53 @@
       "tense": "pres"
     }
   ],
+  "speakers": {
+    "personas.bread": "shopkeeper",
+    "personas.coins": "mayor",
+    "personas.eat_we": "mayor",
+    "personas.home": "mayor",
+    "personas.look": "shopkeeper",
+    "personas.must": "mayor",
+    "personas.shop": "mayor"
+  },
   "steps": [
     {
       "id": "p1-want",
       "type": "answer",
       "phrase": "queremos-pan-y-agua",
-      "prompt": "lesson-we-have",
-      "line": "guide.lesson.villager.eat_we.1",
+      "prompt": "personas.we_have",
+      "line": "personas.eat_we.1",
       "person": "1pl"
     },
     {
       "id": "p1-have",
       "type": "answer",
       "phrase": "tenemos-fruta",
-      "prompt": "lesson-we-have",
-      "line": "guide.lesson.villager.home.1",
+      "prompt": "personas.we_have",
+      "line": "personas.home.1",
       "person": "1pl"
     },
     {
       "id": "p2-need",
       "type": "answer",
       "phrase": "necesitamos-monedas",
-      "prompt": "lesson-we-have",
-      "line": "guide.lesson.villager.coins.1",
+      "prompt": "personas.we_have",
+      "line": "personas.coins.1",
       "person": "1pl"
     },
     {
       "id": "p2-must",
       "type": "answer",
       "phrase": "tengo-que-comprar-pan",
-      "prompt": "lesson-must-buy",
-      "line": "guide.lesson.villager.must.1",
+      "prompt": "personas.must_buy",
+      "line": "personas.must.1",
       "build": true,
       "person": "1sg"
     },
     {
       "id": "p3-go",
       "type": "model",
-      "line": "guide.lesson.villager.shop.1"
+      "line": "personas.shop.1"
     },
     {
       "id": "p3-walk",
@@ -80,8 +89,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.shop.how.1",
+      "prompt": "first-words.wellbeing",
+      "line": "en-la-tienda.how.1",
       "build": true
     },
     {
@@ -89,15 +98,15 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "hay-pan",
-      "prompt": "lesson-hay-pan",
-      "line": "guide.lesson.shop.look.1",
+      "prompt": "personas.hay_pan",
+      "line": "personas.look.1",
       "holdShop": true
     },
     {
       "id": "p4-bread",
       "type": "model",
       "npc": "shopkeeper",
-      "line": "guide.lesson.shop.bread.1"
+      "line": "personas.bread.1"
     },
     {
       "id": "p4-need",
@@ -106,11 +115,11 @@
       "candidates": [
         {
           "phrase": "necesito-pan",
-          "line": "shop_need.1"
+          "line": "shopkeeper.need.1"
         },
         {
           "phrase": "quiero-agua-por-favor",
-          "line": "guide.lesson.shop.water.1"
+          "line": "en-la-tienda.water.1"
         }
       ]
     },
@@ -119,8 +128,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "no-gracias",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.shop.more.1",
+      "prompt": "first-class.offer",
+      "line": "en-la-tienda.more.1",
       "build": true
     },
     {
@@ -128,8 +137,8 @@
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "shop_done.1",
+      "prompt": "first-words.bye",
+      "line": "shopkeeper.done.1",
       "build": true
     },
     {

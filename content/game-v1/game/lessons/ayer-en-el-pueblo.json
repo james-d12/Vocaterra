@@ -2,7 +2,7 @@
   "$schema": "../../../schema/lesson.schema.json",
   "schemaVersion": 2,
   "id": "ayer-en-el-pueblo",
-  "npc": "villager",
+  "npc": "mayor",
   "level": "a2",
   "autoStart": false,
   "after": "ayer",
@@ -45,13 +45,26 @@
       "tense": "pret"
     }
   ],
+  "speakers": {
+    "ayer-en-el-pueblo.again": "mayor",
+    "ayer-en-el-pueblo.bye": "smith",
+    "ayer-en-el-pueblo.day": "mayor",
+    "ayer-en-el-pueblo.domingo": "fisher",
+    "ayer-en-el-pueblo.luz": "mayor",
+    "ayer-en-el-pueblo.mar": "mayor",
+    "ayer-en-el-pueblo.river": "mayor",
+    "ayer-en-el-pueblo.smith_ate": "smith",
+    "ayer-en-el-pueblo.smith_waits": "mayor",
+    "ayer-en-el-pueblo.tomorrow": "fisher",
+    "ayer-en-el-pueblo.where_went": "mayor"
+  },
   "steps": [
     {
       "id": "a0-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.villager.again.1",
+      "prompt": "first-words.wellbeing",
+      "line": "ayer-en-el-pueblo.again.1",
       "build": true
     },
     {
@@ -60,46 +73,46 @@
       "candidates": [
         {
           "phrase": "necesito-pan",
-          "line": "guide.lesson.villager.need.1"
+          "line": "gente-del-pueblo.need.1"
         },
         {
           "phrase": "tengo-madera",
-          "line": "guide.lesson.villager.ayer_have.1"
+          "line": "ayer.ayer_have.1"
         },
         {
           "phrase": "quiero-agua-por-favor",
-          "line": "guide.lesson.villager.ayer_thirst.1"
+          "line": "ayer.ayer_thirst.1"
         },
         {
           "phrase": "voy-a-comprar-pan",
-          "line": "guide.lesson.villager.today.1"
+          "line": "gente-del-pueblo.today.1"
         },
         {
           "phrase": "tengo-que-comprar-pan",
-          "line": "guide.lesson.villager.must.1"
+          "line": "personas.must.1"
         },
         {
           "phrase": "ayer-compre-pan",
-          "line": "guide.lesson.villager.ayer_bought.1"
+          "line": "ayer.ayer_bought.1"
         },
         {
           "phrase": "ayer-fui-a-la-panaderia",
-          "line": "guide.lesson.villager.ayer_where.1"
+          "line": "ayer.ayer_where.1"
         }
       ]
     },
     {
       "id": "a1-news",
       "type": "listen",
-      "line": "guide.lesson.villager.day.1",
+      "line": "ayer-en-el-pueblo.day.1",
       "correct": 0
     },
     {
       "id": "a1-luz",
       "type": "answer",
       "phrase": "hizo-pan",
-      "prompt": "lesson-luz-made",
-      "line": "guide.lesson.villager.luz.1",
+      "prompt": "ayer-en-el-pueblo.luz_made",
+      "line": "ayer-en-el-pueblo.luz.1",
       "person": "3sg",
       "tense": "pret"
     },
@@ -107,8 +120,8 @@
       "id": "a1-mar",
       "type": "answer",
       "phrase": "fue-a-la-panaderia",
-      "prompt": "lesson-mar-went",
-      "line": "guide.lesson.villager.mar.1",
+      "prompt": "ayer-en-el-pueblo.mar_went",
+      "line": "ayer-en-el-pueblo.mar.1",
       "build": true,
       "person": "3sg",
       "tense": "pret",
@@ -118,8 +131,8 @@
       "id": "a2-went",
       "type": "answer",
       "phrase": "fuimos-a-la-panaderia",
-      "prompt": "lesson-we-went",
-      "line": "guide.lesson.villager.where_went.1",
+      "prompt": "ayer-en-el-pueblo.we_went",
+      "line": "ayer-en-el-pueblo.where_went.1",
       "person": "1pl",
       "tense": "pret",
       "word": "panadería"
@@ -128,8 +141,8 @@
       "id": "a2-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "guide.lesson.villager.smith_waits.1",
+      "prompt": "first-words.bye",
+      "line": "ayer-en-el-pueblo.smith_waits.1",
       "build": true
     },
     {
@@ -146,8 +159,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "comieron-pan",
-      "prompt": "lesson-they-ate",
-      "line": "guide.lesson.smith.ate.1",
+      "prompt": "ayer-en-el-pueblo.they_ate",
+      "line": "ayer-en-el-pueblo.smith_ate.1",
       "person": "3pl",
       "tense": "pret"
     },
@@ -156,8 +169,8 @@
       "type": "answer",
       "npc": "smith",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "guide.lesson.smith.bye.1",
+      "prompt": "first-words.bye",
+      "line": "ayer-en-el-pueblo.bye.1",
       "build": true
     },
     {
@@ -175,8 +188,8 @@
       "type": "answer",
       "npc": "fisher",
       "phrase": "domingo-compro-madera",
-      "prompt": "lesson-domingo-bought",
-      "line": "guide.lesson.fisher.domingo.1",
+      "prompt": "ayer-en-el-pueblo.domingo_bought",
+      "line": "ayer-en-el-pueblo.domingo.1",
       "person": "3sg",
       "tense": "pret"
     },
@@ -185,8 +198,8 @@
       "type": "answer",
       "npc": "fisher",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "fisher_bye.2",
+      "prompt": "first-words.bye",
+      "line": "fisher.bye.2",
       "build": true
     },
     {

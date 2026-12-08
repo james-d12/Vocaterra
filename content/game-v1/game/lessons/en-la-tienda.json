@@ -7,21 +7,32 @@
   "autoStart": false,
   "after": "tengo-y-necesito",
   "session": 2,
+  "speakers": {
+    "en-la-tienda.buy": "shopkeeper",
+    "en-la-tienda.gift": "shopkeeper",
+    "en-la-tienda.got": "shopkeeper",
+    "en-la-tienda.have": "shopkeeper",
+    "en-la-tienda.how": "shopkeeper",
+    "en-la-tienda.more": "shopkeeper",
+    "en-la-tienda.name": "shopkeeper",
+    "en-la-tienda.nice": "shopkeeper",
+    "en-la-tienda.water": "shopkeeper"
+  },
   "steps": [
     {
       "id": "s1-how",
       "type": "answer",
       "phrase": "bien-gracias",
-      "prompt": "lesson-wellbeing",
-      "line": "guide.lesson.shop.how.1",
+      "prompt": "first-words.wellbeing",
+      "line": "en-la-tienda.how.1",
       "build": true
     },
     {
       "id": "s1-name",
       "type": "answer",
       "phrase": "me-llamo-player",
-      "prompt": "lesson-my-name",
-      "line": "guide.lesson.shop.name.1",
+      "prompt": "first-words.my_name",
+      "line": "en-la-tienda.name.1",
       "build": true,
       "person": "1sg"
     },
@@ -29,35 +40,35 @@
       "id": "s1-nice",
       "type": "answer",
       "phrase": "mucho-gusto-said",
-      "prompt": "lesson-hello",
-      "line": "guide.lesson.shop.nice.1"
+      "prompt": "first-words.hello",
+      "line": "en-la-tienda.nice.1"
     },
     {
       "id": "s2-ask",
       "type": "repeat",
       "phrase": "tienes-agua-said",
-      "prompt": "lesson-have",
+      "prompt": "tengo-y-necesito.have",
       "person": "2sg"
     },
     {
       "id": "s2-have",
       "type": "model",
-      "line": "guide.lesson.shop.have.1"
+      "line": "en-la-tienda.have.1"
     },
     {
       "id": "s2-need",
       "type": "answer",
       "phrase": "necesito-pan",
-      "prompt": "lesson-need",
-      "line": "shop_need.1",
+      "prompt": "tengo-y-necesito.need",
+      "line": "shopkeeper.need.1",
       "person": "1sg"
     },
     {
       "id": "s2-water",
       "type": "answer",
       "phrase": "quiero-agua-por-favor",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.shop.water.1",
+      "prompt": "first-class.want",
+      "line": "en-la-tienda.water.1",
       "build": true,
       "person": "1sg"
     },
@@ -65,26 +76,26 @@
       "id": "s2-price",
       "type": "repeat",
       "phrase": "cuanto-cuesta",
-      "prompt": "lesson-price"
+      "prompt": "en-la-tienda.price"
     },
     {
       "id": "s2-cost",
       "type": "model",
-      "line": "shop_price.1"
+      "line": "shopkeeper.price.1"
     },
     {
       "id": "s3-buy",
       "type": "answer",
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
-      "prompt": "lesson-want",
-      "line": "guide.lesson.shop.buy.1",
+      "prompt": "first-class.want",
+      "line": "en-la-tienda.buy.1",
       "build": true,
       "person": "1sg"
     },
     {
       "id": "s3-gift",
       "type": "model",
-      "line": "guide.lesson.shop.gift.1"
+      "line": "en-la-tienda.gift.1"
     },
     {
       "id": "s4-ask",
@@ -98,22 +109,22 @@
     {
       "id": "s4-got",
       "type": "model",
-      "line": "guide.lesson.shop.got.1"
+      "line": "en-la-tienda.got.1"
     },
     {
       "id": "s4-more",
       "type": "answer",
       "phrase": "no-gracias",
-      "prompt": "lesson-offer",
-      "line": "guide.lesson.shop.more.1",
+      "prompt": "first-class.offer",
+      "line": "en-la-tienda.more.1",
       "build": true
     },
     {
       "id": "s5-bye",
       "type": "answer",
       "phrase": "adios",
-      "prompt": "lesson-bye",
-      "line": "shop_done.1"
+      "prompt": "first-words.bye",
+      "line": "shopkeeper.done.1"
     },
     {
       "id": "s6-recap",

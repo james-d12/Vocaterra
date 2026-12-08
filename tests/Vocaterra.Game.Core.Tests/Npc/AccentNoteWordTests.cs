@@ -11,7 +11,7 @@ public sealed class AccentNoteWordTests
     {
         var session = TestGame.NewSession();
 
-        var turn = session.Conversation.Say("fisher", "luz compro pescado", new GuideScene(TestGame.ViewpointOf(session), PromptOverride: "lesson-luz-bought"), session.StoredTime, "hash");
+        var turn = session.Conversation.Say("fisher", "luz compro pescado", new GuideScene(TestGame.ViewpointOf(session), PromptOverride: "ayer-en-el-pueblo.luz_bought"), session.StoredTime, "hash");
 
         var word = Assert.Single(turn.Words!, static w => w.Lemma == "comprar");
         Assert.Equal("compró", word.Text);

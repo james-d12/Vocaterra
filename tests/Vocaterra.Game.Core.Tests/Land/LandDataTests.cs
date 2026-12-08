@@ -16,7 +16,7 @@ public sealed class LandDataTests
         """;
 
     private static IReadOnlyList<string> LandProblems(LandData land) =>
-        GameDataValidator.Validate(TestGame.Data.WithLand(land)).Where(static p => p.StartsWith("game/land.json", StringComparison.Ordinal)).ToList();
+        GameDataValidator.Validate(TestGame.Data.WithLand(land)).Where(static p => p.StartsWith(GameFiles.Land, StringComparison.Ordinal)).ToList();
 
     private static LandData Edited(string from, string to) => LandData.Parse(Valid.Replace(from, to, StringComparison.Ordinal));
 

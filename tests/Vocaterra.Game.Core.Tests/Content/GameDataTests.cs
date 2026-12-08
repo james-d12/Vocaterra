@@ -27,9 +27,9 @@ public sealed class GameDataTests
     public void TheSceneIsTheBundlesVerifiedFileNotASecondReadFromDisk()
     {
         // The layout is parsed from the bytes the core hashed against the manifest: the same layout as the file on disk, read once.
-        var fromDisk = SceneLayout.Load(Repo.Path("content", "game-v1", "game", "scene.json"));
+        var fromDisk = SceneLayout.Load(Repo.Bundle(GameFiles.Scene));
 
-        Assert.Equal(GameData.HostText(TestGame.Bundle, GameData.ScenePath), File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json")));
+        Assert.Equal(GameData.HostText(TestGame.Bundle, GameData.ScenePath), File.ReadAllText(Repo.Bundle(GameFiles.Scene)));
         Assert.Equal(fromDisk.Sites.Select(static s => s.Name), TestGame.Data.Scene.Sites.Select(static s => s.Name));
         Assert.Equal(fromDisk.Npcs, TestGame.Data.Scene.Npcs);
     }
@@ -45,12 +45,12 @@ public sealed class GameDataTests
     [Fact]
     public void EveryProblemIsReportedAtOnceWithItsFile()
     {
-        // A missing phrase explanation in the locale and a scene that places another NPC, which the lessons at the villager feel too: every problem is
+        // A missing phrase explanation in the locale and a scene that places another NPC, which the lessons at the mayor feel too: every problem is
         // listed, in the files' order.
-        var files = Directory.GetFiles(Repo.Path("content", "locale", "en"), "*.json").Order(StringComparer.Ordinal)
+        var files = Directory.GetFiles(Repo.Locale("en"), "*.json").Order(StringComparer.Ordinal)
             .Select(static f => (Path.GetFileName(f), File.ReadAllText(f).Replace("\"phrase.hola.explain\":", "\"phrase.hola-x.explain\":", StringComparison.Ordinal)));
-        var scene = File.ReadAllText(Repo.Path("content", "game-v1", "game", "scene.json"))
-            .Replace("\"name\": \"villager\"", "\"name\": \"miller\"", StringComparison.Ordinal);
+        var scene = File.ReadAllText(Repo.Bundle(GameFiles.Scene))
+            .Replace("\"name\": \"mayor\"", "\"name\": \"miller\"", StringComparison.Ordinal);
         var data = TestGame.Data.WithLocale(LocaleText.Parse("en", "h", files)).WithScene(SceneLayout.Parse(scene));
 
         var problems = GameDataValidator.Validate(data);
@@ -60,11 +60,11 @@ public sealed class GameDataTests
             static p => Assert.Equal("locale en: the string 'phrase.hola.explain' is missing.", p),
             static p => Assert.Equal("locale en: the string 'phrase.hola-x.explain' is asked for by no content or code (an orphan).", p),
             static p => Assert.StartsWith("game/scene.json: the scene places the NPC 'miller'", p, StringComparison.Ordinal),
-            static p => Assert.Equal("game/scene.json: the scene does not place the NPC 'villager'.", p),
-            static p => Assert.Equal("game/lessons.json: the lesson 'gente-del-pueblo' is said at 'villager', whom the scene does not place.", p), // its first and last parts (V12)
-            static p => Assert.Equal("game/lessons.json: the lesson 'personas' is said at 'villager', whom the scene does not place.", p), // the book's order since Z07
-            static p => Assert.Equal("game/lessons.json: the lesson 'ayer' is said at 'villager', whom the scene does not place.", p), // lesson 10 (Z12)
-            static p => Assert.Equal("game/lessons.json: the lesson 'ayer-en-el-pueblo' is said at 'villager', whom the scene does not place.", p)); // the day of the village (V14); Z14: ayer-y-manana is deleted
+            static p => Assert.Equal("game/scene.json: the scene does not place the NPC 'mayor'.", p),
+            static p => Assert.Equal("game/lessons.json: the lesson 'gente-del-pueblo' is said at 'mayor', whom the scene does not place.", p), // its first and last parts (V12)
+            static p => Assert.Equal("game/lessons.json: the lesson 'personas' is said at 'mayor', whom the scene does not place.", p), // the book's order since Z07
+            static p => Assert.Equal("game/lessons.json: the lesson 'ayer' is said at 'mayor', whom the scene does not place.", p), // lesson 10 (Z12)
+            static p => Assert.Equal("game/lessons.json: the lesson 'ayer-en-el-pueblo' is said at 'mayor', whom the scene does not place.", p)); // the day of the village (V14); Z14: ayer-y-manana is deleted
         var error = Assert.Throws<InvalidDataException>(() => GameData.Checked(data));
         Assert.Contains("(8 problems)", error.Message, StringComparison.Ordinal);
         Assert.Contains("hola-x", error.Message, StringComparison.Ordinal);

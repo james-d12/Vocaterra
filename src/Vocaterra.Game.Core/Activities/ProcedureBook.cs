@@ -93,11 +93,9 @@ public sealed record ProcedureDefinition(
 /// </summary>
 public sealed class ProcedureBook
 {
-    /// <summary>The index's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/procedures.json";
 
     /// <summary>The folder of the procedure files inside the bundle folder: <c>game/procedures/&lt;id&gt;.json</c>.</summary>
-    public const string Folder = "game/procedures/";
+    public const string Folder = GameFiles.ProceduresFolder;
 
     /// <summary>The schema version of the index and of each procedure file.</summary>
     public const int SchemaVersion = 1;
@@ -132,14 +130,14 @@ public sealed class ProcedureBook
     public static ProcedureBook Load(ContentBundle bundle)
     {
         ArgumentNullException.ThrowIfNull(bundle);
-        var ids = ParseIndex(GameData.HostText(bundle, RelativePath));
+        var ids = ParseIndex(GameData.HostText(bundle, GameFiles.Procedures));
         var files = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var id in ids)
         {
             files[id] = GameData.HostText(bundle, Folder + id + ".json");
         }
 
-        return Parse(GameData.HostText(bundle, RelativePath), files);
+        return Parse(GameData.HostText(bundle, GameFiles.Procedures), files);
     }
 
     /// <summary>The ids the index lists, in order.</summary>
@@ -154,20 +152,20 @@ public sealed class ProcedureBook
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Procedures} must have schemaVersion {SchemaVersion}.");
             }
 
-            var ids = root.GetProperty("procedures").EnumerateArray().Select(static e => e.GetString() ?? throw new InvalidDataException($"{RelativePath} lists a procedure with no id.")).ToList();
+            var ids = root.GetProperty("procedures").EnumerateArray().Select(static e => e.GetString() ?? throw new InvalidDataException($"{GameFiles.Procedures} lists a procedure with no id.")).ToList();
             if (ids.Distinct(StringComparer.Ordinal).Count() != ids.Count)
             {
-                throw new InvalidDataException($"{RelativePath} lists a procedure twice.");
+                throw new InvalidDataException($"{GameFiles.Procedures} lists a procedure twice.");
             }
 
             return ids;
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Procedures} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -183,7 +181,7 @@ public sealed class ProcedureBook
         {
             if (!files.TryGetValue(id, out var text))
             {
-                throw new InvalidDataException($"{Folder}{id}.json is listed in {RelativePath} but is missing from the bundle.");
+                throw new InvalidDataException($"{Folder}{id}.json is listed in {GameFiles.Procedures} but is missing from the bundle.");
             }
 
             var procedure = ParseProcedure(text, id);

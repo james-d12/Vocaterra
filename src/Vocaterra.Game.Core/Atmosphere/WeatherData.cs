@@ -24,9 +24,6 @@ public sealed record WeatherData(IReadOnlyList<WeatherKind> Kinds, string Start,
     /// <summary>The highest cloud height the validator accepts.</summary>
     public const double MaxCloudAltitude = 800;
 
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/weather.json";
-
     /// <summary>The file's format.</summary>
     public const int SchemaVersion = 1;
 
@@ -61,7 +58,7 @@ public sealed record WeatherData(IReadOnlyList<WeatherKind> Kinds, string Start,
     /// <summary>Reads the weather from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static WeatherData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static WeatherData Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Weather));
 
     /// <summary>Builds the weather from the file's text. The shape is checked here; the values are <see cref="WeatherValidator"/>'s.</summary>
     /// <param name="json">The contents of <c>game/weather.json</c>.</param>
@@ -75,7 +72,7 @@ public sealed record WeatherData(IReadOnlyList<WeatherKind> Kinds, string Start,
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != SchemaVersion)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion {SchemaVersion}.");
+                throw new InvalidDataException($"{GameFiles.Weather} must have schemaVersion {SchemaVersion}.");
             }
 
             var kinds = root.GetProperty("kinds").EnumerateArray().Select(ParseKind).ToList();
@@ -83,7 +80,7 @@ public sealed record WeatherData(IReadOnlyList<WeatherKind> Kinds, string Start,
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Weather} is malformed: {ex.Message}", ex);
         }
     }
 

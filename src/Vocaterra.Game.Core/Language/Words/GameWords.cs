@@ -102,8 +102,6 @@ public sealed record MatchingWords(
 /// </summary>
 public sealed class GameWords
 {
-    /// <summary>The file's path inside the bundle folder.</summary>
-    public const string RelativePath = "game/words.json";
 
     private readonly IReadOnlyDictionary<string, string> _pronouns;
     private readonly IReadOnlyDictionary<string, string> _nouns;
@@ -235,7 +233,7 @@ public sealed class GameWords
     /// <summary>Reads the words from the bundle's verified host file.</summary>
     /// <param name="bundle">The bundle, loaded with hash verification.</param>
     /// <exception cref="InvalidDataException">The bundle has no such host file, or the file is malformed.</exception>
-    public static GameWords Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, RelativePath));
+    public static GameWords Load(ContentBundle bundle) => Parse(GameData.HostText(bundle, GameFiles.Words));
 
     /// <summary>Builds the words from the file's text.</summary>
     /// <param name="json">The contents of <c>game/words.json</c>.</param>
@@ -249,7 +247,7 @@ public sealed class GameWords
             var root = document.RootElement;
             if (root.GetProperty("schemaVersion").GetInt32() != 2)
             {
-                throw new InvalidDataException($"{RelativePath} must have schemaVersion 2.");
+                throw new InvalidDataException($"{GameFiles.Words} must have schemaVersion 2.");
             }
 
             var directions = root.GetProperty("directions");
@@ -287,7 +285,7 @@ public sealed class GameWords
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {
-            throw new InvalidDataException($"{RelativePath} is malformed: {ex.Message}", ex);
+            throw new InvalidDataException($"{GameFiles.Words} is malformed: {ex.Message}", ex);
         }
     }
 
@@ -357,7 +355,7 @@ public sealed class GameWords
         var list = element.GetProperty(name).EnumerateArray().Select(static e => e.GetString() ?? string.Empty).ToList();
         return list.Count > 0 && list.All(static w => w.Trim().Length > 0)
             ? list
-            : throw new InvalidDataException($"{RelativePath}: '{name}' must list at least one word, none empty.");
+            : throw new InvalidDataException($"{GameFiles.Words}: '{name}' must list at least one word, none empty.");
     }
 
     private static AddressPronounWords ParseAddressPronouns(JsonElement element) =>
@@ -372,5 +370,5 @@ public sealed class GameWords
     private static string Text(JsonElement element, string name) =>
         element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String && value.GetString()!.Trim().Length > 0
             ? value.GetString()!
-            : throw new InvalidDataException($"{RelativePath}: the word '{name}' is missing or empty.");
+            : throw new InvalidDataException($"{GameFiles.Words}: the word '{name}' is missing or empty.");
 }

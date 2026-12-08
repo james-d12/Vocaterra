@@ -37,7 +37,7 @@
   "npcs": [
     {"name": "guide", "x": 25, "z": 21, "facing": "west"},
     {"name": "shopkeeper", "x": 62, "z": 59, "facing": "north"},
-    {"name": "villager", "x": 63, "z": 66, "facing": "south"}
+    {"name": "mayor", "x": 63, "z": 66, "facing": "south"}
   ],
   "spawn": { "x": 17, "z": 17, "facing": 120 },
   "points": {

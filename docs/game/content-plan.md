@@ -7,7 +7,8 @@ A plan written on 2026-10-27, at the owner's request, and revised on 2026-10-28 
 
 **Status:** adopted on 2026-10-29 and done the same day on `feature/content`. C01 to C08 are done, C09 is assessed, and C10 (the authoring
 CLI) is specified in section 3.8 for later; the owner closed the series there (section 4). It is D-game-21 in `decisions.md` and section
-4.7 of `implementation-plan.md`.
+4.7 of `implementation-plan.md`. On 2026-12-02 C10 was replaced by CL05 and CL17 of the CL series (D-game-41,
+[the content-layers plan](content-layers-plan.md)), which also moves the content into layers.
 
 **The owner's answers:**
 - English moves into a locale layer, but no second locale is added yet (2026-10-27).
@@ -570,6 +571,12 @@ The schemas, `GameData` and the validator are the contract any tool builds on.
 
 #### The authoring CLI (C10): the specification, for later
 
+*Replaced on 2026-12-02 (D-game-41).*
+- **Where it went:** CL05 built a read-only version and CL23 removed it again before its pull request; see the last paragraph of D-game-41
+  (`decisions.md`) and [the content-layers plan](content-layers-plan.md). No authoring CLI exists.
+- **What changed:** the CLI now writes the core's files as well.
+- **Kept:** the specification below, as written.
+
 Written on 2026-10-29, after C01 to C08, against the content as it is now. It is not built: the owner closed the series without it ("work
 for content is done", 2026-10-29). It is a milestone of its own when the owner asks for it, and it depends only on what C07 and C08 left.
 
@@ -629,7 +636,7 @@ section 4's status column.
 | C07 | Objectives and the session from data (`game/objectives/`, `game/session.json`, named hooks); `Objective.Camp()` and the `SessionStage` logic retired; save v5 with the v4 keys mapped; a v4 fixture and the out-of-order test | C05, C06 | done, gated with C04 (2026-10-29, `59b7f01`) |
 | C08 | NPC data (`npcs/*.json`: label, name, figure key, phrase tables), `host-events.json`, `NpcService.AgentIds` from data; `NpcNames`, the `NpcHostEvents` table and `PhraseReview`'s table retired; the beacon label fixed | C05 | done, gated with C05 and C06 (2026-10-29, `19a328e`) |
 | C09 | Items, blocks, sounds and signs as data (assess first; parts may stay code). Enum names stay stable because saves store them; signs need a sign mechanism | C08 | assessed (2026-10-29), not built: the series closed |
-| C10 | Authoring CLI: scaffold, references, check (the first custom tool) | C07, C08 | specified (section 3.8, 2026-10-29), not built: the series closed |
+| C10 | Authoring CLI: scaffold, references, check (the first custom tool) | C07, C08 | specified (section 3.8, 2026-10-29), not built: the series closed; replaced on 2026-12-02 by CL05 and CL17 (D-game-41) |
 
 **The series is closed (owner, 2026-10-29: "work for content is done").**
 - C01 to C08 are done and gated, and go to `main` by pull request #16.

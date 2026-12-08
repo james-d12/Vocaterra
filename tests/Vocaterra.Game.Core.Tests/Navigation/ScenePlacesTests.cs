@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Tests.Navigation;
 
 /// <summary>
 /// The places a word names on the bundle's route (village-plan V02): a label of the scene (<c>tienda</c> is the stall), the nearest of the points that share one (the
-/// three houses), the river as its nearest water (the villager's answer before V02), a catalogue noun no label shows as its nearest block, and a word that is neither.
+/// three houses), the river as its nearest water (the mayor's answer before V02), a catalogue noun no label shows as its nearest block, and a word that is neither.
 /// </summary>
 public sealed class ScenePlacesTests
 {
@@ -15,7 +15,7 @@ public sealed class ScenePlacesTests
     public void ALabelNamesItsPointAndAWordSharedByPointsNamesTheNearest()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
         var from = TestGame.ViewpointOf(session);
 
         var shop = session.Places.Resolve("tienda", from, TestGame.FactsOf(session));
@@ -30,10 +30,10 @@ public sealed class ScenePlacesTests
     }
 
     [Fact]
-    public void TheRiverIsItsNearestWaterAsTheVillagersNounGaveIt()
+    public void TheRiverIsItsNearestWaterAsTheMayorsNounGaveIt()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
 
         var river = session.Places.Resolve("río", TestGame.ViewpointOf(session), TestGame.FactsOf(session));
 
@@ -46,10 +46,10 @@ public sealed class ScenePlacesTests
     [Fact]
     public void TheWellIsNotTheRiverThoughItsWaterIsNearer()
     {
-        // village-plan V04: the village's well holds a block of water a few steps from the villager. The river is the water its point lies in, so the villager
+        // village-plan V04: the village's well holds a block of water a few steps from the mayor. The river is the water its point lies in, so the mayor
         // still sends the learner down the road to it; a word no label shows is its nearest block, and the nearest water ("agua") is the well's.
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
         var from = TestGame.ViewpointOf(session);
         var village = session.Scene.Point("village");
         var well = session.Scene.Point("well");
@@ -77,7 +77,7 @@ public sealed class ScenePlacesTests
     {
         // village-plan V04: the places the lessons of sessions 4 to 6 send the learner to, by the words an NPC's directions answer to (V02's point_at_slot).
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
 
         var place = session.Places.Resolve(word, TestGame.ViewpointOf(session), TestGame.FactsOf(session));
 
@@ -88,7 +88,7 @@ public sealed class ScenePlacesTests
     public void ACatalogueNounNoLabelShowsIsItsNearestBlockAndAnyOtherWordIsNoPlace()
     {
         var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "villager");
+        Stage.TeleportToNpc(session, "mayor");
         var from = TestGame.ViewpointOf(session);
 
         var tree = session.Places.Resolve("árbol", from, TestGame.FactsOf(session));

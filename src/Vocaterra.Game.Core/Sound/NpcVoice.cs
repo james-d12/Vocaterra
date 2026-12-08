@@ -145,7 +145,7 @@ public sealed class NpcVoice : ILinePlayer, IDisposable
     /// when muted, when the output is unavailable or when the file is not there. (Without a sound device the clip is queued and the start fails, which
     /// the voice logs once, as for any line.)
     /// </summary>
-    /// <param name="lineId">The line id, as the speech folder names it (<c>card.madera</c>, <c>shop_need.1</c>).</param>
+    /// <param name="lineId">The line id, as the speech folder names it (<c>card.madera</c>, <c>shopkeeper.need.1</c>).</param>
     /// <param name="slow">Whether to play the slow file.</param>
     public bool PlayLine(string lineId, bool slow)
     {

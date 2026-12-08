@@ -33,14 +33,14 @@ public sealed class DialogueScreenTests
     public void EscEndsTheTypingFirstThenClosesThePanelAndTheTalk()
     {
         var (screen, dialogue, session, _) = Make();
-        screen.Open("villager", 't');
+        screen.Open("mayor", 't');
         screen.HandleInput(Pressed(GameKey.Escape));
         Assert.True(dialogue.IsOpen);
         Assert.False(dialogue.IsTyping);
 
         screen.HandleInput(Pressed(GameKey.Escape));
         Assert.False(dialogue.IsOpen);
-        Assert.NotEqual("villager", session.CurrentNpc); // the talk ended (the session falls back to the guide)
+        Assert.NotEqual("mayor", session.CurrentNpc); // the talk ended (the session falls back to the guide)
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class DialogueScreenTests
     public void Given_LinesSentInThisConversation_When_UpAndDownArePressedInTheTextBox_Then_TheyComeBackAndThenTheHalfTypedText()
     {
         var (screen, dialogue, _, _) = Make();
-        screen.Open("villager", 't');
+        screen.Open("mayor", 't');
         foreach (var line in new[] { "hola", "quiero pan" })
         {
             dialogue.Entry.Replace(line);
@@ -80,12 +80,12 @@ public sealed class DialogueScreenTests
     public void Given_LinesSentInAnEarlierConversation_When_UpIsPressedInANewOne_Then_NothingComesBack()
     {
         var (screen, dialogue, _, _) = Make();
-        screen.Open("villager", 't');
+        screen.Open("mayor", 't');
         dialogue.Entry.Replace("hola");
         _ = dialogue.TakeLine();
         dialogue.Close();
 
-        screen.Open("villager", 't');
+        screen.Open("mayor", 't');
         screen.HandleInput(Pressed(GameKey.Up));
 
         Assert.Equal(string.Empty, dialogue.Entry.Text); // the history belongs to one conversation

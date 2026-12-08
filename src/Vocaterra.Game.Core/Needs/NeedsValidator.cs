@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Items;
 
 namespace Vocaterra.Game.Core.Needs;
@@ -9,7 +10,7 @@ namespace Vocaterra.Game.Core.Needs;
 /// </summary>
 internal static class NeedsValidator
 {
-    private const string File = NeedsData.RelativePath;
+    private const string File = GameFiles.Needs;
 
     /// <summary>Every problem of the needs, in a fixed order; empty when they hold together.</summary>
     /// <param name="needs">The needs.</param>

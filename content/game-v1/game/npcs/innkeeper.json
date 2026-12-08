@@ -6,20 +6,20 @@
   "name": "Rosa",
   "figure": "innkeeper",
   "focus": {
-    "inn-offer": [
+    "innkeeper.offer": [
       "quiero-una-habitacion",
       "hay-una-habitacion",
       "si-por-favor",
       "no-gracias"
     ],
-    "inn-meet": [
+    "innkeeper.meet": [
       "me-llamo-player"
     ]
   },
   "prompts": {
-    "idle": "inn-offer",
-    "meeting": "inn-meet",
-    "given": "inn-given"
+    "idle": "innkeeper.offer",
+    "meeting": "innkeeper.meet",
+    "given": "innkeeper.given"
   },
   "opening": {
     "event": "innkeeper.offer",
@@ -29,11 +29,11 @@
     "misses": 2,
     "afterHelp": 1,
     "event": "innkeeper.give",
-    "prompt": "inn-offer",
+    "prompt": "innkeeper.offer",
     "once": true
   },
   "acknowledgementPools": [
-    "innkeeper_nice"
+    "small_talk.nice"
   ],
   "weatherAnswers": [
     "ask_weather"

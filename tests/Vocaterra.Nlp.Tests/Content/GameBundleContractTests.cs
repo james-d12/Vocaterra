@@ -358,9 +358,9 @@ public class GameBundleContractTests
         var planner = new ResponsePlanner(Bundle.TemplateEngine);
         var verdict = TestSupport.MakeVerdict("state_have", slots: TestSupport.Slots(("item", "fruta"), ("qty", "2"), ("verb", "tener")));
         var feedback = new FeedbackRequest(ErrorTags.ConjPerson, "tengo", "tiene", FeedbackKinds.Recast);
-        var reply = Bundle.Agents["villager"].Definition.States.SelectMany(Actions).First(action => action.DialogueIntent == "villager_thank").DialogueIntent;
+        var reply = Bundle.Agents["mayor"].Definition.States.SelectMany(Actions).First(action => action.DialogueIntent == "mayor.thank").DialogueIntent;
 
-        var plan = planner.Plan(verdict, feedback, Bundle.Dialogue, SeededRng.ForInteraction(1UL, "villager", 0), reply, "yo tengo dos frutas");
+        var plan = planner.Plan(verdict, feedback, Bundle.Dialogue, SeededRng.ForInteraction(1UL, "mayor", 0), reply, "yo tengo dos frutas");
 
         Assert.Equal(2, plan.Lines.Count);
         Assert.True(plan.Lines[0].IsRecast);
