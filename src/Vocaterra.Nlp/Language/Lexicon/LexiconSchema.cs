@@ -63,6 +63,19 @@ public static class LexiconSchema
     /// <summary>Conditional tense.</summary>
     public const string Conditional = "cond";
 
+    /// <summary>
+    /// Present perfect (M141): the tense an analysis reports for the finite word of <c>haber</c> + past participle (<c>he comido</c>), a reading of the verb of the
+    /// participle (<c>comer</c>) with the person and number of <c>haber</c>. It is an analysis value only: it is not one of <see cref="Tenses"/>, and no lexicon file
+    /// has it.
+    /// </summary>
+    public const string PresentPerfect = "perf";
+
+    /// <summary>
+    /// The <c>LexicalFeatures.VerbForm</c> of a past participle (M141): the participle after <c>haber</c> in the present perfect (<c>comido</c> in <c>he comido</c>),
+    /// a verb reading with no person, number, tense or mood. An analysis value only, like <see cref="PresentPerfect"/>.
+    /// </summary>
+    public const string Participle = "part";
+
     /// <summary>Indicative mood.</summary>
     public const string Indicative = "ind";
 
