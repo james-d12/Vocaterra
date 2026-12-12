@@ -74,8 +74,8 @@ prompt.
 
 | Tense | Example question | Asked when | A good answer |
 | --- | --- | --- | --- |
-| Today, present perfect | «¿Qué has comido hoy?» | a `meal_eaten` today | «Hoy he comido pan.» / «He comido pan y fruta.» |
-| Today, present perfect | «¿Con quién has hablado hoy?» | a conversation today | «He hablado con Luna.» |
+| Today, preterite | «¿Qué comiste hoy?» | a `meal_eaten` today | «Hoy comí pan.» (an answer in the perfect, «Hoy he comido pan», is also accepted) |
+| Today, preterite | «¿Con quién hablaste hoy?» | a conversation today | «Hablé con Luna.» |
 | Yesterday, preterite | «¿Qué hiciste ayer?» | there was a yesterday with events | «Ayer cociné pescado.» |
 | Yesterday, preterite | «Ayer dijiste: "Mañana voy a pescar". ¿Pescaste?» | a plan was made yesterday (3.5) | «Sí, pesqué.» / «No, no pesqué.» |
 | Tomorrow, `ir a` | «¿Qué vas a hacer mañana?» | always last | «Mañana voy a plantar trigo.» |
@@ -87,7 +87,8 @@ The rules:
   is part of the practice.
 - Only events the player knows the words for are asked about. A noun the player has not met is not asked about. The questions stay at the
   player's level (the A2 ceiling and the per-lesson levels, D-game-22). Which tenses can be asked follows the lessons completed: the
-  preterite after `ayer-y-manana`, the perfect after the lesson that teaches it (DY03 decides, with the Z series' spine).
+  preterite after `ayer-y-manana`. **The diary asks only in the preterite** (owner, 2026-12-12), «hoy» included. It never asks in the perfect,
+  but it accepts and grades an answer given in the perfect (M141).
 - A day with nothing to ask about (a fresh game) gets the present-tense questions only.
 - Each answer can be spoken or typed. Speech uses the prompt's constrained grammar, built from the nouns and verbs the question allows.
 
@@ -122,8 +123,8 @@ corrected version when the core recast it, and the diary's reply. The questions 
 ### 3.7 The reward
 
 The reward is small and only for a **kept plan**. Writing an entry earns nothing in the world, so the diary stays something you choose to
-do, not a chore. The reward is a row of `game/diary.json`, not code. Proposed default: a small stamina top-up (`NeedMeter.Stamina`) and a
-toast. Whatever is chosen, the amount must be too small to make the diary worth farming. Open point 8.1.
+do, not a chore. The reward is a row of `game/diary.json`, not code. The reward is a small stamina top-up (`NeedMeter.Stamina`) and a toast
+(owner, 2026-12-12). The amount must be too small to make the diary worth farming.
 
 The book's word progress counts diary answers as it counts every other line (they are `InputEntry` rows), but that is not a separate
 reward.
@@ -196,7 +197,7 @@ opens the Entries tab. The screenshots and the event log show each step.
 
 ## 8. Open points
 
-1. **The reward.** Is a small stamina top-up for a kept plan the right reward? Other options are a few coins or a sleep bonus.
-2. **The diary's key.** DY01 chose **U** (free in `ControlTable`); the owner confirms.
-3. **When the perfect is taught.** The diary asks in the perfect only after a lesson teaches it. Which lesson teaches it, and whether that
-   is a new lesson, is for the Z series. DY03 asks the owner before adding a lesson.
+None. The owner settled all three on 2026-12-12 (D-game-43):
+1. **The reward:** a small stamina top-up for a kept plan.
+2. **The key:** **U**.
+3. **The perfect:** the diary asks only in the preterite, so no new lesson is needed. Answers in the perfect are still accepted.

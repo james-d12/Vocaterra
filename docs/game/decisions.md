@@ -1408,3 +1408,9 @@ and future tenses; the existing journal (the book) is a different thing.
 7. **A small game reward** beyond the feedback; the plan proposes it for a kept plan only (open point 8.1 of the plan).
 
 The design and the milestones DY01 to DY05 are in `docs/game/diary-plan.md`; ids DY01 to DY09 and core M141 to M142 are reserved.
+
+**Owner, 2026-12-12, after DY01 and DY02:**
+- **The key** is **U**.
+- **The reward** for a kept plan is a small stamina top-up.
+- **The diary asks only in the preterite**, «¿Qué comiste hoy?» as well as «¿Qué comiste ayer?». No lesson for the perfect is added for it.
+  Answers in the perfect are still accepted and graded (M141).
