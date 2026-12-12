@@ -1,0 +1,37 @@
+{
+  "answerSetId": "diary-ate",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "bread",
+      "canonical": "comí pan",
+      "aliases": ["hoy comí pan", "ayer comí pan", "comí pan hoy", "comí pan ayer", "yo comí pan", "he comido pan", "hoy he comido pan"]
+    },
+    {
+      "answerId": "fruit",
+      "canonical": "comí fruta",
+      "aliases": ["hoy comí fruta", "ayer comí fruta", "comí fruta hoy", "comí fruta ayer", "yo comí fruta", "he comido fruta", "hoy he comido fruta"]
+    },
+    {
+      "answerId": "apple",
+      "canonical": "comí una manzana",
+      "aliases": ["hoy comí una manzana", "ayer comí una manzana", "comí una manzana hoy", "comí una manzana ayer", "yo comí una manzana", "he comido una manzana", "hoy he comido una manzana"]
+    },
+    {
+      "answerId": "apples",
+      "canonical": "comí manzanas",
+      "aliases": ["hoy comí manzanas", "ayer comí manzanas", "comí manzanas hoy", "comí manzanas ayer", "yo comí manzanas", "he comido manzanas", "hoy he comido manzanas"]
+    },
+    {
+      "answerId": "bread-fruit",
+      "canonical": "comí pan y fruta",
+      "aliases": ["hoy comí pan y fruta", "ayer comí pan y fruta", "comí pan y fruta hoy", "comí pan y fruta ayer", "yo comí pan y fruta", "he comido pan y fruta", "hoy he comido pan y fruta"]
+    },
+    {
+      "answerId": "bread-apple",
+      "canonical": "comí pan y una manzana",
+      "aliases": ["hoy comí pan y una manzana", "ayer comí pan y una manzana", "comí pan y una manzana hoy", "comí pan y una manzana ayer", "yo comí pan y una manzana", "he comido pan y una manzana", "hoy he comido pan y una manzana"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

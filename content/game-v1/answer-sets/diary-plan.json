@@ -1,0 +1,37 @@
+{
+  "answerSetId": "diary-plan",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "plant",
+      "canonical": "mañana voy a plantar fruta",
+      "aliases": ["voy a plantar fruta", "yo voy a plantar fruta", "mañana yo voy a plantar fruta", "voy a plantar fruta mañana"]
+    },
+    {
+      "answerId": "eat",
+      "canonical": "mañana voy a comer pan",
+      "aliases": ["voy a comer pan", "yo voy a comer pan", "mañana yo voy a comer pan", "voy a comer pan mañana"]
+    },
+    {
+      "answerId": "drink",
+      "canonical": "mañana voy a beber agua",
+      "aliases": ["voy a beber agua", "yo voy a beber agua", "mañana yo voy a beber agua", "voy a beber agua mañana"]
+    },
+    {
+      "answerId": "make",
+      "canonical": "mañana voy a hacer una tabla",
+      "aliases": ["voy a hacer una tabla", "yo voy a hacer una tabla", "mañana yo voy a hacer una tabla", "voy a hacer una tabla mañana"]
+    },
+    {
+      "answerId": "talk",
+      "canonical": "mañana voy a hablar con luna",
+      "aliases": ["voy a hablar con luna", "yo voy a hablar con luna", "mañana yo voy a hablar con luna", "voy a hablar con luna mañana"]
+    },
+    {
+      "answerId": "talk-luz",
+      "canonical": "mañana voy a hablar con luz",
+      "aliases": ["voy a hablar con luz", "yo voy a hablar con luz", "mañana yo voy a hablar con luz", "voy a hablar con luz mañana"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

@@ -694,6 +694,97 @@
       "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
       "agentId": "mayor",
       "text": "Dime, ¿qué hiciste ayer?"
+    },
+    {
+      "promptId": "diary.ate_today",
+      "answerSetId": "diary-ate",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué comiste hoy?"
+    },
+    {
+      "promptId": "diary.ate_yesterday",
+      "answerSetId": "diary-ate",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué comiste ayer?"
+    },
+    {
+      "promptId": "diary.drank_today",
+      "answerSetId": "diary-drank",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué bebiste hoy?"
+    },
+    {
+      "promptId": "diary.drank_yesterday",
+      "answerSetId": "diary-drank",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué bebiste ayer?"
+    },
+    {
+      "promptId": "diary.made_today",
+      "answerSetId": "diary-made",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué hiciste hoy?"
+    },
+    {
+      "promptId": "diary.made_yesterday",
+      "answerSetId": "diary-made",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué hiciste ayer?"
+    },
+    {
+      "promptId": "diary.planted_today",
+      "answerSetId": "diary-planted",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué plantaste hoy?"
+    },
+    {
+      "promptId": "diary.planted_yesterday",
+      "answerSetId": "diary-planted",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué plantaste ayer?"
+    },
+    {
+      "promptId": "diary.talked_today",
+      "answerSetId": "diary-talked",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Con quién hablaste hoy?"
+    },
+    {
+      "promptId": "diary.talked_yesterday",
+      "answerSetId": "diary-talked",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Con quién hablaste ayer?"
+    },
+    {
+      "promptId": "diary.plan",
+      "answerSetId": "diary-plan",
+      "allowedIntentIds": ["state_action", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué vas a hacer mañana?"
+    },
+    {
+      "promptId": "diary.how",
+      "answerSetId": "diary-how",
+      "allowedIntentIds": ["state_wellbeing", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Cómo estás hoy?"
+    },
+    {
+      "promptId": "diary.weather",
+      "answerSetId": "diary-weather",
+      "allowedIntentIds": ["state_weather", "ask_help", "dont_know", "ask_repeat", "ask_slower"],
+      "agentId": "guide",
+      "text": "¿Qué tiempo hace hoy?"
     }
   ]
 }

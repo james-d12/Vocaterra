@@ -1,0 +1,17 @@
+{
+  "answerSetId": "diary-drank",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "water",
+      "canonical": "bebí agua",
+      "aliases": ["hoy bebí agua", "ayer bebí agua", "bebí agua hoy", "bebí agua ayer", "yo bebí agua", "he bebido agua", "hoy he bebido agua"]
+    },
+    {
+      "answerId": "some-water",
+      "canonical": "bebí un poco de agua",
+      "aliases": ["hoy bebí un poco de agua", "ayer bebí un poco de agua", "bebí un poco de agua hoy", "bebí un poco de agua ayer", "yo bebí un poco de agua", "he bebido un poco de agua", "hoy he bebido un poco de agua"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}
