@@ -48,13 +48,17 @@ public sealed partial class MorphologyGenerator
     {
         ArgumentNullException.ThrowIfNull(form);
         result = null!;
+        var written = TextFolding.Normalize(form);
         var key = TextFolding.StripAccents(form);
+
+        // A word typed with an accent is the participle only where the accent is the participle's own (leído): rotó is the preterite of rotar, not roto without its accent.
+        var unaccented = string.Equals(written, key, StringComparison.Ordinal);
 
         // The irregular participles first (dicho, abierto, descubierto, devuelto): the verb is the prefix before the ending and the infinitive of the table.
         foreach (var (infinitive, participle, prefixes) in IrregularParticiples)
         {
             var folded = TextFolding.StripAccents(participle);
-            if (!key.EndsWith(folded, StringComparison.Ordinal))
+            if (!unaccented || !key.EndsWith(folded, StringComparison.Ordinal))
             {
                 continue;
             }
@@ -81,13 +85,18 @@ public sealed partial class MorphologyGenerator
                 continue;
             }
 
+            if (!unaccented && !string.Equals(RegularParticiple(lemma), written, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             if (string.Equals(TextFolding.StripAccents(expected), key, StringComparison.Ordinal))
             {
                 result = new ParticipleForm(lemma, expected, false);
                 return true;
             }
 
-            if (!IsKnownWord(TextFolding.Normalize(form)))
+            if (!IsKnownWord(written))
             {
                 result = new ParticipleForm(lemma, expected, true);
                 return true;
