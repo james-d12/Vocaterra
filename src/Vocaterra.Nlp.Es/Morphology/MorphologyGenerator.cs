@@ -10,7 +10,7 @@ using Vocaterra.Nlp.Language.Lexicon;
 /// type of <c>bundle.Morphology</c> for a Spanish bundle. The engine uses it only through the interface (<c>bundle.LanguageMorphology</c>). It moves out of the
 /// engine assembly with the Spanish pack in M53.
 /// </remarks>
-public sealed class MorphologyGenerator : IMorphology
+public sealed partial class MorphologyGenerator : IMorphology
 {
     private static readonly string[] PresentAr = ["o", "as", "a", "amos", "áis", "an"];
     private static readonly string[] PresentEr = ["o", "es", "e", "emos", "éis", "en"];

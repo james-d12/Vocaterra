@@ -17,6 +17,15 @@ public sealed record RegularizedForm(string Lemma, string Expected, string Perso
 public sealed record PluralSlip(string Lemma, string Expected);
 
 /// <summary>
+/// A past participle a word stands for (M141): the verb it belongs to, the participle the language writes for it, and whether the word is that participle or a
+/// regular formation the verb does not take.
+/// </summary>
+/// <param name="Lemma">The lemma of the verb (Spanish: <c>abrir</c> for <c>abierto</c> and for <c>abrido</c>).</param>
+/// <param name="Expected">The participle of the verb as the language writes it (<c>abierto</c>).</param>
+/// <param name="Regularized">True when the word is the regular formation of an irregular participle (<c>abrido</c>, <c>hacido</c>), which the learner should have written as <paramref name="Expected"/>.</param>
+public sealed record ParticipleForm(string Lemma, string Expected, bool Regularized);
+
+/// <summary>
 /// Generates and recognizes the word forms of one language: nouns, articles, adjectives, verbs and regularized irregular forms, lexicon first and rules
 /// second. A language pack creates one over its lexicon (<see cref="Packs.ILanguagePack.CreateMorphology"/>); the engine and the template functions use it
 /// through this interface (M34, ADR 0011). The Spanish implementation is the Spanish pack's <c>MorphologyGenerator</c>. Pure and deterministic.
@@ -122,6 +131,23 @@ public interface IMorphology
     /// <param name="form">The word as typed.</param>
     /// <param name="result">The noun or adjective and the plural the learner should have used, when the method returns true.</param>
     bool TryGetPluralSlip(string form, out PluralSlip result)
+    {
+        result = null!;
+        return false;
+    }
+
+    /// <summary>The past participle of a verb (Spanish: <c>comer</c> gives <c>comido</c>, <c>abrir</c> gives <c>abierto</c>), or null when the language has none or the lemma is no verb it can form one of (M141). The default finds none.</summary>
+    /// <param name="lemma">The verb lemma.</param>
+    string? PastParticiple(string lemma) => null;
+
+    /// <summary>
+    /// Reads a written word as a past participle of a lexicon verb (M141; Spanish: <c>comido</c>, <c>abierto</c>, <c>dicho</c>, <c>sido</c>, and the regularized <c>abrido</c>, <c>hacido</c>
+    /// with <see cref="ParticipleForm.Regularized"/> set). A word the lexicon has as a finite verb form is never the regularized participle of another verb (<c>decido</c> is a form of
+    /// <c>decidir</c>, not <c>decir</c>'s participle). The default finds none.
+    /// </summary>
+    /// <param name="form">The word as typed.</param>
+    /// <param name="result">The participle when the method returns true.</param>
+    bool TryGetParticiple(string form, out ParticipleForm result)
     {
         result = null!;
         return false;

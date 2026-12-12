@@ -112,6 +112,11 @@ Overlap in the shipped bundle (`lexicon-report content/game-v1`):
 The shared lemmas are verbs: the import defers to the hand-authored nouns, adjectives and function words, and adds the missing tenses to the hand-authored verbs.
 Without that deference `el espada` (the matador) would sit next to `la espada` and `un espada` would no longer be a gender mistake.
 
+**Participles (M141).** The lexicon lists no participle as a verb form: `comido`, `abierto` and the like are adjectives (and often nouns) of their own lemma, and `sido`, `tenido` are not in it at
+all. The present perfect does not read them from the lexicon: after `haber` the Spanish pack's `MorphologyGenerator.TryGetParticiple` makes the participle from a lexicon verb (the regular `-ado` and
+`-ido`, the irregular ones of a short table) and the analyzer gives the word that one reading, so a bundle needs no participle entries; it needs the verb (and `haber`'s present, which the import has).
+`docs/nlp/api.md`, "The present perfect", has the rules.
+
 ## Measurements
 
 Machine: 16 logical cores, .NET 10.0.402, `dotnet test --no-build`, the baseline built from the commit before this milestone in a separate directory and timed

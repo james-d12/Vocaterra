@@ -382,6 +382,25 @@ agent: Claro, «ayer fui a comer pan». Muy bien.
 agent: ¡Muy bien!
 ```
 
+The present perfect (M141, DY02): `haber` and a past participle are one verb (`he comido`, `hemos hablado`), and the time word decides whether it is right. `hoy`, `esta mañana`,
+`esta semana`, `este año`, `ya` and `todavía no` go with it, and `hoy comí pan` is just as correct (normal in the Americas, never marked). `ayer` expects the preterite of the
+same person, as the recast says (the error covers both words, so the recast replaces the pair):
+
+```bash
+dotnet run --project tools/Vocaterra.Nlp.Cli -- eval --transcript "ayer he comido pan" --prompt mayor.open --content content/game-v1
+```
+
+```text
+{"intent":"state_action","slots":{"item":"pan"},"communicated":true,"correctness":0.75,
+ "errors":[{"tag":"conj.tense","span":{"start":5,"length":9},"expected":"comí","actual":"he comido"}],…,"resolvedBy":"Rules",…}
+agent: Sí, «ayer comí pan». ¡Muy bien!
+agent: ¡Qué bien!
+```
+
+A finite verb after `haber` expects the participle (`he comí pan` gives `conj.tense`, expected `comido`; the recast is «he comido pan»), the wrong person of `haber` after a pronoun is
+`conj.person` (`yo ha comido pan` gives `he`), and a participle the verb does not take is `conj.irregular` (`he abrido la puerta` gives `abierto`). `hoy he comido pan` and
+`he hablado con Luna` have no error. `docs/nlp/api.md`, "Tense errors", lists every case.
+
 `vocab.wrong`: this tag is derived rather than analyzed. On a constrained prompt, a line that matched no answer gets it where it can name a word (M67, M72,
 M75). A near miss names its word: the line misses the answer phrase nearest it by one word of a slip pair (close in spelling, or both question words,
 articles, prepositions or pronouns), and the tag is on that word with the answer's word as `expected`. `lesson-what` asks «¿Qué es esto?»; `cuál` is a

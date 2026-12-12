@@ -62,6 +62,13 @@ public sealed class NarrowedMutationGuardTests
                 continue;
             }
 
+            // M141: haber before a past participle is the auxiliary of the present perfect, whose person the analyzer does check after a noun subject (los niños ha cansado
+            // gives han: O3p's oracle and PresentPerfectTests hold it); an adjective that is a participle of a lexicon verb (cansado) makes the pair a perfect.
+            if (Harness.Morphology.TryGetParticiple(sentence.Tokens[3].Norm, out _))
+            {
+                continue;
+            }
+
             // What the mutation would build: the other number, which the analyzer does not check after a noun subject.
             var other = Harness.Words.Morphology.Conjugate("haber", "3", number == "sg" ? "pl" : "sg", tense)!;
             var words = sentence.Tokens.Select(static t => t.Norm).ToArray();

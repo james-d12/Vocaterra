@@ -33,7 +33,7 @@ internal sealed partial class SpanishAgreementChecker
             }
 
             var finite = Readings(v, static r => IsDeclarativeFiniteVerb(r) && r.Mood == LexiconSchema.Indicative && r.Tense is not null);
-            if (finite.Count == 0 || finite.Exists(static r => r.Lemma == "haber") || !TryFindPreverbalSubject(v, out var subject))
+            if (finite.Count == 0 || (finite.Exists(static r => r.Lemma == "haber") && !IsPerfectAuxiliary(v)) || !TryFindPreverbalSubject(v, out var subject))
             {
                 continue;
             }

@@ -33,6 +33,9 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
 
     public bool IsNamePosition(IReadOnlyList<string> words, int index) => SpanishAnalysisTables.IsNamePosition(words, index);
 
+    public bool IsPerfectAuxiliary(LexicalFeatures reading) =>
+        reading is { Lemma: "haber", Pos: LexiconSchema.Verb, Tense: LexiconSchema.Present, Mood: LexiconSchema.Indicative, Person: not null, Number: not null };
+
     public bool IsNearFutureAuxiliary(string lemma) => string.Equals(lemma, "ir", StringComparison.Ordinal);
 
     public bool IsNearFutureLinker(string word) => string.Equals(word, "a", StringComparison.Ordinal);
