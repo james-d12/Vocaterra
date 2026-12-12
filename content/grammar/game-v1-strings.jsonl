@@ -4861,6 +4861,7 @@
 {"id":"speech:card.cuchara","text":"la cuchara","kind":"npc"}
 {"id":"speech:card.cuero","text":"el cuero","kind":"npc"}
 {"id":"speech:card.cuerpo","text":"el cuerpo","kind":"npc"}
+{"id":"speech:card.diario","text":"el diario","kind":"npc"}
 {"id":"speech:card.equipo","text":"el equipo","kind":"npc"}
 {"id":"speech:card.escalera","text":"la escalera","kind":"npc"}
 {"id":"speech:card.escudo","text":"el escudo","kind":"npc"}

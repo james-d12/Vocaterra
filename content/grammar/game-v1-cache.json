@@ -1713,6 +1713,23 @@
       "matches": []
     },
     {
+      "key": "1d66d87ccd7798fb50fb339f85a26d71423dd3f4b898435478da68590061225b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "el diario",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "El"
+          ]
+        }
+      ]
+    },
+    {
       "key": "1db5429a46562a7e780be23ab85d7d55c9edfac8950cbd576a8afb1da45c787b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Es caro o es barato?",

@@ -12,19 +12,19 @@ public sealed class ItemCatalogueTests
     private static readonly string Shipped = File.ReadAllText(Repo.Bundle(GameFiles.Items));
 
     [Fact]
-    public void Given_TheShippedBundle_When_TheCatalogueLoads_Then_ItHasTheFiftyRowsInTheFilesOrderAndEveryEnumMember()
+    public void Given_TheShippedBundle_When_TheCatalogueLoads_Then_ItHasTheFiftyOneRowsInTheFilesOrderAndEveryEnumMember()
     {
         var catalogue = ItemCatalogue.Load(TestGame.Bundle);
 
-        Assert.Equal(50, catalogue.All.Count); // G01: the five plant items, ids 132 to 136; K09: the table, id 130; K05: the seven oak pieces, ids 123 to 129; I08a: the three materials and the seven clothes, ids 100 to 109; I08b: the thirteen of ids 110 to 122
-        Assert.Equal(["wood", "torch", "berry", "bottle", "water-bottle", "bread", "book", "coin", "apple", "axe", "roast-apple", "flour", "stake", "camp-kit", "cloth", "leather", "iron", "hat", "cap", "shirt", "jacket", "coat", "trousers", "shoes", "helmet", "cuirass", "greaves", "boots", "ring", "bracelet", "belt", "necklace", "amulet", "shield", "lantern", "sack", "backpack", "oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor", "table", "planks", "tall-grass", "fern", "reeds", "yellow-flower", "white-flower"], catalogue.All.Select(static d => d.Name));
+        Assert.Equal(51, catalogue.All.Count); // DY01: the diary, id 37; // G01: the five plant items, ids 132 to 136; K09: the table, id 130; K05: the seven oak pieces, ids 123 to 129; I08a: the three materials and the seven clothes, ids 100 to 109; I08b: the thirteen of ids 110 to 122
+        Assert.Equal(["wood", "torch", "berry", "bottle", "water-bottle", "bread", "book", "coin", "apple", "axe", "roast-apple", "flour", "stake", "camp-kit", "diary", "cloth", "leather", "iron", "hat", "cap", "shirt", "jacket", "coat", "trousers", "shoes", "helmet", "cuirass", "greaves", "boots", "ring", "bracelet", "belt", "necklace", "amulet", "shield", "lantern", "sack", "backpack", "oak-stairs", "oak-slab", "oak-fence", "oak-fence-gate", "oak-door", "oak-trapdoor", "table", "planks", "tall-grass", "fern", "reeds", "yellow-flower", "white-flower"], catalogue.All.Select(static d => d.Name));
         foreach (var member in Enum.GetValues<ItemId>())
         {
             Assert.Equal(ItemCatalogue.KeyOf(member), catalogue.Get(member).Name);
             Assert.Same(catalogue.Get(member), catalogue.Find(catalogue.Get(member).Name));
         }
 
-        Assert.Equal(["Wood", "Torch", "Berry", "Bottle", "WaterBottle", "Book", "Coin", "Stake", "CampKit"], Enum.GetNames<ItemId>());
+        Assert.Equal(["Wood", "Torch", "Berry", "Bottle", "WaterBottle", "Book", "Coin", "Stake", "CampKit", "Diary"], Enum.GetNames<ItemId>());
     }
 
     [Fact]
@@ -122,7 +122,7 @@ public sealed class ItemCatalogueTests
 
         var catalogue = TestItems.With(gem);
 
-        Assert.Equal(51, catalogue.All.Count);
+        Assert.Equal(52, catalogue.All.Count);
         Assert.Same(gem, catalogue.Get((ItemId)900));
         Assert.Same(gem, catalogue.Find("gem"));
         Assert.Equal("gem", catalogue.All[^1].Name);

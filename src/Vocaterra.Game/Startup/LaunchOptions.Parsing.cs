@@ -40,6 +40,7 @@ public sealed partial record LaunchOptions
         int? windowHeight = null;
         int? textScale = null;
         var inventory = false;
+        var diary = false;
         var crafting = false;
         var greyscale = false;
         var micCheck = MicCheckMode.Auto;
@@ -66,7 +67,7 @@ public sealed partial record LaunchOptions
                 continue;
             }
 
-            if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
+            if (arg is "--journal" or "--journal-phrases" or "--book" or "--diary" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
                     or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
             {
                 switch (arg)
@@ -147,6 +148,9 @@ public sealed partial record LaunchOptions
                     case "--journal-phrases":
                         journal = true;
                         journalPhrases = true;
+                        break;
+                    case "--diary":
+                        diary = true; // DY01: the diary opens once the steps are done, for a screenshot
                         break;
                     case "--inventory":
                         inventory = true;
@@ -1414,6 +1418,7 @@ public sealed partial record LaunchOptions
             WindowHeight = windowHeight,
             TextScale = textScale,
             ShowInventory = inventory,
+            ShowDiary = diary,
             ShowCrafting = crafting,
             Greyscale = greyscale,
             MicCheck = micCheck,

@@ -99,6 +99,7 @@ public static class ControlTable
         new("crafting", ControlGroup.Doing, [GameKey.C]),
         new("craftAnything", ControlGroup.Doing, [GameKey.G]), // the craft-anything cheat's item browser (J01; opens only while the cheat is on)
         new("book", ControlGroup.Doing, [GameKey.J]),
+        new("diary", ControlGroup.Doing, [GameKey.U]), // the diary (DY01): U, free until then; the owner confirms the key
         new("nextTip", ControlGroup.Doing, [GameKey.Enter]),
         new("sleep", ControlGroup.Doing, [GameKey.Enter]), // while the session's closing card is up: sleep until the next session (V12c)
 

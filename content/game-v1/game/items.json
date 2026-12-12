@@ -17,6 +17,7 @@
     { "name": "flour", "id": 34, "stack": 99, "icon": "flour", "tags": ["material"] },
     { "name": "stake", "id": 35, "stack": 1, "icon": "stake", "tags": ["tool"] },
     { "name": "camp-kit", "id": 36, "stack": 1, "icon": "camp-kit", "tags": ["placeable"] },
+    { "name": "diary", "id": 37, "stack": 1, "icon": "diary", "tags": ["book"] },
     { "name": "cloth", "id": 100, "stack": 99, "icon": "cloth", "tags": ["material"] },
     { "name": "leather", "id": 101, "stack": 99, "icon": "leather", "tags": ["material"] },
     { "name": "iron", "id": 102, "stack": 99, "icon": "iron", "tags": ["material"] },
