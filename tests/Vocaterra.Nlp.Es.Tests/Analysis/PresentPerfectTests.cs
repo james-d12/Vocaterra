@@ -1,9 +1,14 @@
 namespace Vocaterra.Nlp.Es.Tests.Analysis;
 
+using System.Collections.Immutable;
+using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Language.Analysis;
+using Vocaterra.Nlp.Es.Morphology;
 using Vocaterra.Nlp.Language.Lexicon;
+using Vocaterra.Nlp.Language.Morphology;
 using Vocaterra.Nlp.Language.SlotGrammar;
+using Vocaterra.Nlp.Response.Templates;
 
 /// <summary>
 /// M141 (DY02, the diary): the present perfect. <c>haber</c> + a past participle is read as one verb, reported in <c>result.Words</c>; <c>conj.tense</c> for the time
@@ -11,9 +16,11 @@ using Vocaterra.Nlp.Language.SlotGrammar;
 /// </summary>
 public class PresentPerfectTests
 {
-    private static readonly Lazy<LinguisticAnalyzer> Analyzer = new(BuildAnalyzer);
+    private static readonly Lazy<Lexicon> BundleLexicon = new(LoadLexicon);
 
-    private static LinguisticAnalyzer BuildAnalyzer()
+    private static readonly Lazy<LinguisticAnalyzer> Analyzer = new(static () => new LinguisticAnalyzer(BundleLexicon.Value, SpanishLanguagePack.Instance));
+
+    private static Lexicon LoadLexicon()
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "content", "lexicon");
         var entries = new List<LexiconEntry>();
@@ -22,7 +29,7 @@ public class PresentPerfectTests
             entries.AddRange(Lexicon.ReadFile(File.ReadAllBytes(path)).Entries);
         }
 
-        return new LinguisticAnalyzer(SpanishLexicon.FromEntries(entries), SpanishLanguagePack.Instance);
+        return SpanishLexicon.FromEntries(entries);
     }
 
     private static AnalysisResult Analyze(string sentence, params string[] grammars)
@@ -39,6 +46,89 @@ public class PresentPerfectTests
     {
         var r = result.Words![index].Reading!;
         return $"{r.Lemma}|{r.Pos}|{r.Person}|{r.Number}|{r.Tense}|{r.Mood}|{r.VerbForm}";
+    }
+
+    // ---- the morphology ----------------------------------------------------------------------------------------------------------------------------------
+
+    private static readonly Lazy<MorphologyGenerator> BundleMorphology = new(static () => new MorphologyGenerator(BundleLexicon.Value));
+
+    [Theory]
+    [InlineData("comer", "comido")]
+    [InlineData("hablar", "hablado")]
+    [InlineData("vivir", "vivido")]
+    [InlineData("leer", "leído")]
+    [InlineData("traer", "traído")]
+    [InlineData("oír", "oído")]
+    [InlineData("reír", "reído")]
+    [InlineData("ser", "sido")]
+    [InlineData("ir", "ido")]
+    [InlineData("tener", "tenido")]
+    [InlineData("abrir", "abierto")]
+    [InlineData("cubrir", "cubierto")]
+    [InlineData("descubrir", "descubierto")]
+    [InlineData("decir", "dicho")]
+    [InlineData("predecir", "predicho")]
+    [InlineData("escribir", "escrito")]
+    [InlineData("describir", "descrito")]
+    [InlineData("hacer", "hecho")]
+    [InlineData("deshacer", "deshecho")]
+    [InlineData("poner", "puesto")]
+    [InlineData("suponer", "supuesto")]
+    [InlineData("ver", "visto")]
+    [InlineData("prever", "previsto")]
+    [InlineData("volver", "vuelto")]
+    [InlineData("devolver", "devuelto")]
+    [InlineData("resolver", "resuelto")]
+    [InlineData("romper", "roto")]
+    [InlineData("morir", "muerto")]
+    [InlineData("freír", "frito")]
+    [InlineData("mover", "movido")]
+    [InlineData("maldecir", "maldecido")]
+    [InlineData("bendecir", "bendecido")]
+    [InlineData("corromper", "corrompido")]
+    public void ThePastParticipleOfAVerbIsRegularOrTheIrregularOne(string lemma, string expected)
+    {
+        Assert.Equal(expected, Fixtures.Morphology.PastParticiple(lemma));
+    }
+
+    [Theory]
+    [InlineData("comido", "comer", "comido", false)]
+    [InlineData("leído", "leer", "leído", false)]
+    [InlineData("leido", "leer", "leído", false)]
+    [InlineData("sido", "ser", "sido", false)]
+    [InlineData("ido", "ir", "ido", false)]
+    [InlineData("abierto", "abrir", "abierto", false)]
+    [InlineData("descubierto", "descubrir", "descubierto", false)]
+    [InlineData("descrito", "describir", "descrito", false)]
+    [InlineData("deshecho", "deshacer", "deshecho", false)]
+    [InlineData("devuelto", "devolver", "devuelto", false)]
+    [InlineData("resuelto", "resolver", "resuelto", false)]
+    [InlineData("supuesto", "suponer", "supuesto", false)]
+    [InlineData("visto", "ver", "visto", false)]
+    [InlineData("abrido", "abrir", "abierto", true)]
+    [InlineData("hacido", "hacer", "hecho", true)]
+    [InlineData("escribido", "escribir", "escrito", true)]
+    [InlineData("descubrido", "descubrir", "descubierto", true)]
+    [InlineData("vido", "ver", "visto", true)]
+    public void AWordIsReadAsTheParticipleOfALexiconVerb(string form, string lemma, string expected, bool regularized)
+    {
+        Assert.True(BundleMorphology.Value.TryGetParticiple(form, out var participle));
+        Assert.Equal(new ParticipleForm(lemma, expected, regularized), participle);
+    }
+
+    [Theory]
+    [InlineData("comí")]
+    [InlineData("rotó")]
+    [InlineData("vistó")]
+    [InlineData("decido")]
+    [InlineData("comida")]
+    [InlineData("puestos")]
+    [InlineData("pan")]
+    [InlineData("xyzzado")]
+    [InlineData("")]
+    public void AWordThatIsNoParticipleOfALexiconVerbIsNotOne(string form)
+    {
+        Assert.False(BundleMorphology.Value.TryGetParticiple(form, out _));
     }
 
     // ---- the reading ------------------------------------------------------------------------------------------------------------------------------------
@@ -148,6 +238,18 @@ public class PresentPerfectTests
     [InlineData("el niño ha comido pan")]
     public void PronounsAndAdverbsBeforeTheAuxiliaryAreClean(string sentence)
     {
+        Assert.Empty(Described(sentence));
+    }
+
+    [Theory]
+    [InlineData("he leido un libro")]
+    [InlineData("he vino")]
+    [InlineData("he pago")]
+    [InlineData("he aquí el pan")]
+    [InlineData("han sido buenos")]
+    public void TheNeighboursOfAPerfectAreNotMisread(string sentence)
+    {
+        // he leido (no accent) is the participle; he vino and he pago are no finite verb in every reading, so they are left alone; he aquí is no perfect.
         Assert.Empty(Described(sentence));
     }
 
@@ -291,5 +393,18 @@ public class PresentPerfectTests
         Assert.Empty(Described("mañana como pan"));
         Assert.Empty(Described("hay pan"));
         Assert.Empty(Described("ha sido un buen día"));
+    }
+
+    // The CEFR check has no tense ceiling, only lemmas, so the present perfect (A2) is accepted wherever its verb is: he comido is haber and comer, where comido was an adjective
+    // of its own lemma, above any level's list.
+    [Fact]
+    public void TheCefrCheckCoversThePresentPerfectByTheLemmasOfItsVerb()
+    {
+        var catalog = new DialogueCatalog([KeyValuePair.Create("diary", new VariantPool("diary", [new DialogueTemplate("diary.1", "Hoy he comido pan, he abierto la puerta.")]))]);
+        var allowed = ImmutableSortedSet.CreateRange(StringComparer.Ordinal, ["hoy", "haber", "comer", "pan", "abrir", "el", "puerta"]);
+
+        var report = CefrChecker.Check(catalog, BundleLexicon.Value, SpanishLanguagePack.Instance, allowed, "a2");
+
+        Assert.Empty(report.Missing);
     }
 }
