@@ -450,6 +450,9 @@ public enum BlockCell
 
     /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
     IconPlanks,
+
+    /// <summary>The icon of the diary (the item, DY01): a closed book with a dark green cover, a brass clasp on a strap and a red ribbon hanging below. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
+    IconDiary,
 }
 
 /// <summary>
@@ -595,6 +598,7 @@ public static class BlockAtlasLayout
         ["water-bottle"] = BlockCell.IconWaterBottle,
         ["bread"] = BlockCell.IconBread,
         ["book"] = BlockCell.IconBook,
+        ["diary"] = BlockCell.IconDiary,
         ["coin"] = BlockCell.IconCoin,
         ["apple"] = BlockCell.IconApple,
         ["axe"] = BlockCell.IconAxe,

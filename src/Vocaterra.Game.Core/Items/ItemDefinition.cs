@@ -37,6 +37,9 @@ public enum ItemId : ushort
 
     /// <summary>The camp kit (<c>equipo</c>, labelled <c>equipo de campamento</c>, Y11): a tent, a bedroll and a fire ring in one piece; the mayor gives it with the plot (<see cref="Npc.NpcEffectKind.SellPlot"/>), Y12 places it on the owned land.</summary>
     CampKit = 36,
+
+    /// <summary>The learner's diary (<c>diario</c>, DY01, diary-plan 3.1): given at the start beside the book; using it (selected, right-click) or its key opens the diary.</summary>
+    Diary = 37,
 }
 
 /// <summary>

@@ -42,7 +42,7 @@ public sealed class ObjectiveBookTests
         Assert.Equal(["item_picked_up", "plot_bought", "camp_placed", "fire_lit"], land.Steps.Select(static s => s.Trigger.Event));
         Assert.Equal("camp.fire", land.Steps[3].Trigger.Detail); // Y12: the placed ring, not Luna's firering
         Assert.Equal(("innkeeper.night", "camp.guide", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon));
-        Assert.Equal([ItemId.Book], Book.Grants);
+        Assert.Equal([ItemId.Book, ItemId.Diary], Book.Grants);
 
         var camp = Book.Find("camp")!;
         Assert.Equal("Campamento", camp.Title);
@@ -224,9 +224,9 @@ public sealed class ObjectiveBookTests
     [Fact]
     public void TheFixtureWithTheFireLitFirstLoadsAndTheOutOfOrderEndingStillEnds()
     {
-        // tests/Vocaterra.Game.Core.Tests/Fixtures/save-v14.json is a recorded run of the camp (see saves.md): the player lit their own fire (the torch step is done) while the wood and
+        // tests/Vocaterra.Game.Core.Tests/Fixtures/save-v15.json is a recorded run of the camp (see saves.md): the player lit their own fire (the torch step is done) while the wood and
         // the fruit were not all in: the checklist completes out of the order it lists them in.
-        var text = SaveFixture.Read("save-v14.json");
+        var text = SaveFixture.Read("save-v15.json");
         var document = SaveGame.Parse(text);
         Assert.Equal(SaveGame.CurrentVersion, document.Version);
         Assert.Equal(["camp.wood", "camp.berry", "camp.torch", "camp.water"], document.Objective.Take(4).Select(static o => o.Key));
@@ -261,7 +261,7 @@ public sealed class ObjectiveBookTests
     [Fact]
     public void TheFixtureOfAnotherBundleKeepsItsStepsThroughTheMigration()
     {
-        var text = SaveFixture.Read("save-v14.json");
+        var text = SaveFixture.Read("save-v15.json");
         var node = JsonNode.Parse(text)!;
         node["bundleHash"] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
         node["objective"]!.AsArray().Add(new JsonObject { ["key"] = "harvest", ["count"] = 1 }); // a step this game does not have

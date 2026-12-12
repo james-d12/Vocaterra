@@ -26,6 +26,8 @@
     "control.craft.text": "Make things from what you carry.",
     "control.journal.keys": "{key:book} (Tab turns the page)",
     "control.journal.text": "Your words and phrases, and how well you know them.",
+    "control.diary.keys": "{key:diary}",
+    "control.diary.text": "Your diary: what you did today. Questions come in a later version.",
     "control.speak.keys": "Hold {key:listen} or {key:listenAlt} in a conversation",
     "control.speak.text": "Speak into the microphone. Let go when you are done.",
     "control.typeline.keys": "W or Tab in a conversation",

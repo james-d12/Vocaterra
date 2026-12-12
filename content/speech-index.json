@@ -3428,6 +3428,28 @@
       "sha256": "89d7dfb8bbdad2689963de0ab2471e5b2270efb74996bb8e84958433ae2c7d40",
       "bytes": 45644
     },
+    "speech/cards/card.diario.slow.wav": {
+      "text": "el diario",
+      "speaker": "guide",
+      "speakerId": 28,
+      "voice": "ef_dora",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "sha256": "c8683685cd939fc9a73dd3ebedeaaf11a6671f301716b91e862741e74afb1010",
+      "bytes": 56444
+    },
+    "speech/cards/card.diario.wav": {
+      "text": "el diario",
+      "speaker": "guide",
+      "speakerId": 28,
+      "voice": "ef_dora",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "sha256": "ca7ec825fd17695483a59144006c9a3c02197ff4678ce8a4ac8c46b50fe59a14",
+      "bytes": 44444
+    },
     "speech/cards/card.equipo.slow.wav": {
       "text": "el equipo",
       "speaker": "guide",

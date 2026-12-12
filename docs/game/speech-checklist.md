@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 1978 of the 1978 files have no mark (guide 666, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 1980 of the 1980 files have no mark (guide 668, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -265,6 +265,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | card.cuero | speech/cards/card.cuero.wav | guide | 1.0 | el cuero |  |
 | card.cuerpo | speech/cards/card.cuerpo.slow.wav | guide | 0.8 | el cuerpo |  |
 | card.cuerpo | speech/cards/card.cuerpo.wav | guide | 1.0 | el cuerpo |  |
+| card.diario | speech/cards/card.diario.slow.wav | guide | 0.8 | el diario |  |
+| card.diario | speech/cards/card.diario.wav | guide | 1.0 | el diario |  |
 | card.equipo | speech/cards/card.equipo.slow.wav | guide | 0.8 | el equipo |  |
 | card.equipo | speech/cards/card.equipo.wav | guide | 1.0 | el equipo |  |
 | card.escalera | speech/cards/card.escalera.slow.wav | guide | 0.8 | la escalera |  |

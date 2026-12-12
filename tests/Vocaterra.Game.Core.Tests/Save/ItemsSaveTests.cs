@@ -70,7 +70,7 @@ public sealed class ItemsSaveTests
     [Fact]
     public void Given_TheVersion10Fixture_When_ItLoads_Then_TheBagHoldsTheItemsItNames()
     {
-        var text = SaveFixture.Read("save-v14.json");
+        var text = SaveFixture.Read("save-v15.json");
 
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped, bumpSession: false);
 
@@ -83,12 +83,12 @@ public sealed class ItemsSaveTests
     [Fact]
     public void Given_ASaveOfVersion10_When_ItIsRead_Then_ItIsRefusedWithTheMessageOfEveryOlderVersion()
     {
-        var text = SaveFixture.Read("save-v14.json").Replace("\"version\":14,", "\"version\":10,", StringComparison.Ordinal);
+        var text = SaveFixture.Read("save-v15.json").Replace("\"version\":15,", "\"version\":10,", StringComparison.Ordinal);
 
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse(text));
 
-        Assert.Equal("The save is format version 10; the oldest this game loads is 14 (it writes 14), and older saves are not migrated.", error.Message);
-        Assert.Equal(14, SaveGame.OldestReadableVersion);
+        Assert.Equal("The save is format version 10; the oldest this game loads is 15 (it writes 15), and older saves are not migrated.", error.Message);
+        Assert.Equal(15, SaveGame.OldestReadableVersion);
         _ = Assert.Throws<SaveException>(() => SaveGame.Load(text, TestGame.Data, Pristine));
     }
 }

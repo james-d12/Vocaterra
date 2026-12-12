@@ -41,14 +41,14 @@ public sealed class BookLayer : IFrameLayer
     private const int MinAsideWidth = 45;
 
     // The cover, the paper and the ink (all drawn in code).
-    private static readonly Color CoverDark = new(70, 38, 28);
-    private static readonly Color Cover = new(104, 58, 40);
-    private static readonly Color CoverLight = new(132, 80, 54);
-    private static readonly Color Brass = new(206, 164, 72);
-    private static readonly Color Paper = new(238, 227, 200);
-    private static readonly Color PaperShade = new(214, 200, 168);
-    private static readonly Color PageEdge = new(247, 240, 222);
-    private static readonly Color PageEdgeLine = new(196, 182, 150);
+    private static readonly Color CoverDark = BookSpread.CoverDark;
+    private static readonly Color Cover = BookSpread.Cover;
+    private static readonly Color CoverLight = BookSpread.CoverLight;
+    private static readonly Color Brass = BookSpread.Brass;
+    private static readonly Color Paper = BookSpread.Paper;
+    private static readonly Color PaperShade = BookSpread.PaperShade;
+    private static readonly Color PageEdge = BookSpread.PageEdge;
+    private static readonly Color PageEdgeLine = BookSpread.PageEdgeLine;
     private static readonly Color Ink = UiPalette.Ink.ToColor();
     private static readonly Color InkKnown = UiPalette.InkKnown.ToColor();
     private static readonly Color InkSeen = UiPalette.InkSeen.ToColor();
@@ -81,8 +81,8 @@ public sealed class BookLayer : IFrameLayer
         var geometry = new BookGeometry(view.ViewportWidth, view.ViewportHeight);
         var page = view.Book.Page;
         var accent = Ribbons[(int)page];
-        DrawCover(spriteBatch, pixel, geometry);
-        DrawPaper(spriteBatch, pixel, geometry);
+        BookSpread.DrawCover(spriteBatch, pixel, geometry);
+        BookSpread.DrawPaper(spriteBatch, pixel, geometry);
 
         // The headings: the page's name on the left page (32 px, in the ribbon's colour, a 2 px rule of the same colour under it), the summary on the right (meta ink, one rule).
         var left = geometry.ContentLeft;
@@ -143,54 +143,6 @@ public sealed class BookLayer : IFrameLayer
         var hintRoom = geometry.Panel.Width - 56;
         var hints = Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom);
         DrawHelpers.Text(spriteBatch, font, hints, new Vector2(geometry.Panel.X + 28, geometry.Panel.Bottom - 24), Cream);
-    }
-
-    // The cover: leather with a lighter rim, brass corners and the binding bands across the spine (top and bottom of the cover).
-    private static void DrawCover(SpriteBatch spriteBatch, Texture2D pixel, BookGeometry geometry)
-    {
-        var panel = ToRectangle(geometry.Panel);
-        DrawHelpers.RoundedFill(spriteBatch, pixel, panel, 6, CoverDark);
-        DrawHelpers.RoundedFill(spriteBatch, pixel, new Rectangle(panel.X + 2, panel.Y + 2, panel.Width - 4, panel.Height - 4), 5, Cover);
-        DrawHelpers.Border(spriteBatch, pixel, new Rectangle(panel.X + 4, panel.Y + 4, panel.Width - 8, panel.Height - 8), 1, CoverLight);
-        var spine = ToRectangle(geometry.Spine);
-        foreach (var (cx, cy) in new[] { (panel.X + 8, panel.Y + 8), (panel.Right - 16, panel.Y + 8), (panel.X + 8, panel.Bottom - 16), (panel.Right - 16, panel.Bottom - 16) })
-        {
-            spriteBatch.Draw(pixel, new Rectangle(cx, cy, 8, 8), Brass);
-            spriteBatch.Draw(pixel, new Rectangle(cx + 2, cy + 2, 4, 4), CoverDark);
-        }
-    }
-
-    // The paper: the stack of page edges under each page (stripes at the outer side and the bottom), the two pages, the shading toward the spine and the spine itself.
-    private static void DrawPaper(SpriteBatch spriteBatch, Texture2D pixel, BookGeometry geometry)
-    {
-        var paper = ToRectangle(geometry.Paper);
-        for (var i = 3; i >= 1; i--)
-        {
-            var rim = new Rectangle(paper.X - i, paper.Y + i, paper.Width + (2 * i), paper.Height + i);
-            spriteBatch.Draw(pixel, rim, i % 2 == 0 ? PageEdgeLine : PageEdge);
-        }
-
-        var leftPage = ToRectangle(geometry.LeftPage);
-        var rightPage = ToRectangle(geometry.RightPage);
-        spriteBatch.Draw(pixel, leftPage, Paper);
-        spriteBatch.Draw(pixel, rightPage, Paper);
-        var spine = ToRectangle(geometry.Spine);
-        spriteBatch.Draw(pixel, spine, PaperShade);
-        spriteBatch.Draw(pixel, new Rectangle(spine.X + (spine.Width / 2) - 1, spine.Y, 2, spine.Height), PageEdgeLine);
-
-        // The binding: the thread through the fold, stitch after stitch down the spine.
-        for (var y = spine.Y + 14; y < spine.Bottom - 14; y += 34)
-        {
-            spriteBatch.Draw(pixel, new Rectangle(spine.X + 3, y, spine.Width - 6, 2), CoverDark);
-        }
-
-        // The pages curve into the spine: columns of paper getting darker toward it.
-        for (var i = 0; i < 14; i++)
-        {
-            var shade = PaperShade * (float)(0.6 * Math.Pow((14 - i) / 14.0, 2)); // premultiplied: a colour times its alpha
-            spriteBatch.Draw(pixel, new Rectangle(leftPage.Right - 1 - i, leftPage.Y, 1, leftPage.Height), shade);
-            spriteBatch.Draw(pixel, new Rectangle(rightPage.X + i, rightPage.Y, 1, rightPage.Height), shade);
-        }
     }
 
     // The ribbons hang from above the top edge of the paper over the cover, a swallow-tail at the end; the ribbon of the page on screen is lit and hangs lower.
@@ -894,7 +846,7 @@ public sealed class BookLayer : IFrameLayer
 
     // Breaks a text at its spaces into lines no wider than a width (a word wider than the width stays whole on its own line; the caller cuts it). A run of spaces inside a line
     // stays (the columns of "forms" and of the units' steps are three spaces apart); at a break it is dropped.
-    private static List<string> Wrap(SpriteFontBase font, string text, int width)
+    internal static List<string> Wrap(SpriteFontBase font, string text, int width)
     {
         var result = new List<string>();
         var current = string.Empty;

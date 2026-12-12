@@ -87,6 +87,8 @@ public sealed class LocaleText
         "stationOutOfOrder", "stationDone", "stationAgain", "stationBagFull", "stationMissing", "stationVerbs",
         "stationBakeAtOnce", "stationGuided", "stationNotEnough", "stationTalkType", "stationTalkListening", "stationTalkThinking", "stationTalkAnswer",
         .. Language.Speech.Download.SpeechModelsText.UiKeys,
+        "diaryTitle", "diaryToday", "diaryLine", "diaryNothingToday", "diaryQuestionsLater", "diaryHints", "diaryHintsShort", "diaryLines",
+        .. Diary.DiaryKinds.UiKeys,
         .. Menu.MenuText.UiKeys,
         .. Title.TitleText.UiKeys,
     ];

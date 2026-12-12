@@ -21,13 +21,13 @@ public sealed class StartingClothesTests
     }
 
     [Fact]
-    public void Given_ANewGame_When_TheBagIsRead_Then_ItHoldsOnlyTheBookAsBefore()
+    public void Given_ANewGame_When_TheBagIsRead_Then_ItHoldsOnlyTheBookAndTheDiary()
     {
         var session = TestGame.NewSession();
 
         var held = session.Simulation.Inventory.Slots.Where(static s => !s.IsEmpty).ToList();
 
-        Assert.Equal([ItemId.Book], held.Select(static s => s.Item));
+        Assert.Equal([ItemId.Book, ItemId.Diary], held.Select(static s => s.Item));
     }
 
     [Fact]

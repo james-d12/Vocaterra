@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Activities;
 using Vocaterra.Game.Core.Dialogue;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Crafting;
 using Vocaterra.Game.Core.Items.Creative;
@@ -57,6 +58,9 @@ public sealed class FrameView
 
     /// <summary>The journal screen's state.</summary>
     public required BookModel Book { get; init; }
+
+    /// <summary>The diary screen's state (DY01).</summary>
+    public required DiaryModel Diary { get; init; }
 
     /// <summary>Which recording each row of the book plays (S20b); the book shows no button when it is <see cref="BookRecordings.None"/>.</summary>
     public BookRecordings Recordings { get; init; } = BookRecordings.None;

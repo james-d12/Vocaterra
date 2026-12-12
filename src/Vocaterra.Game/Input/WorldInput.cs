@@ -22,6 +22,7 @@ public sealed class WorldInput
     private readonly LookControl _look;
     private readonly LiveVoxelInput _live;
     private readonly IGameCommand _openBook;
+    private readonly IGameCommand? _openDiary;
     private readonly IGameCommand? _eat;
     private readonly NeedsData? _needs;
     private readonly Func<BlockPos, VoxelSession.PlantResult>? _plant;
@@ -40,7 +41,8 @@ public sealed class WorldInput
     /// <param name="plant">Plants the held berry on the ground block (N08), or <see langword="null"/> for none.</param>
     /// <param name="stake">Marks the pending plot round the block aimed at with the held stake (Y10), or <see langword="null"/> for none.</param>
     /// <param name="camp">Sets up the camp with the held camp kit on the ground aimed at (Y12), or <see langword="null"/> for none.</param>
-    public WorldInput(VoxelSimulation sim, LookControl look, LiveVoxelInput live, IGameCommand openBook, IGameCommand? eat = null, NeedsData? needs = null, Func<BlockPos, VoxelSession.PlantResult>? plant = null, Func<BlockPos, VoxelSession.StakeResult>? stake = null, Func<BlockPos, VoxelSession.CampResult>? camp = null)
+    /// <param name="openDiary">Opens the diary (the diary item's use, DY01), or <see langword="null"/> for none.</param>
+    public WorldInput(VoxelSimulation sim, LookControl look, LiveVoxelInput live, IGameCommand openBook, IGameCommand? eat = null, NeedsData? needs = null, Func<BlockPos, VoxelSession.PlantResult>? plant = null, Func<BlockPos, VoxelSession.StakeResult>? stake = null, Func<BlockPos, VoxelSession.CampResult>? camp = null, IGameCommand? openDiary = null)
     {
         _stake = stake;
         _camp = camp;
@@ -51,6 +53,7 @@ public sealed class WorldInput
         _look = look;
         _live = live;
         _openBook = openBook;
+        _openDiary = openDiary;
     }
 
     /// <summary>Whether the player wants the mouse captured (a click in the world takes it back).</summary>
@@ -136,6 +139,11 @@ public sealed class WorldInput
         if (active && BookItemUse.Applies(input, captured, bookOpen, _sim.SelectedStack))
         {
             _openBook.Execute(); // the book item opens the book, as J does (S20)
+        }
+
+        if (active && _openDiary is not null && DiaryItemUse.Applies(input, captured, uiOpen, _sim.SelectedStack))
+        {
+            _openDiary.Execute(); // the diary item opens the diary, as its key does (DY01)
         }
 
         // A berry on grass or dirt is planted at the camp (N08); the click in the air still eats it (N02).

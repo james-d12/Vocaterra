@@ -356,6 +356,7 @@ public abstract partial class GuideSession
     {
         ArgumentNullException.ThrowIfNull(gameEvent);
         _events.Add(gameEvent);
+        _ = Diary.Note(gameEvent); // the day log keeps what the diary asks about (DY01)
         if (gameEvent is VoiceEvent voice)
         {
             _voiceCounts[voice.Kind] = _voiceCounts.GetValueOrDefault(voice.Kind) + 1;
