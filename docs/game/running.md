@@ -311,6 +311,17 @@ with help, without help, choices, "no sé", another situation). The console prin
 phrase use and a summary at exit. A due phrase (ten minutes after a credited use) is asked by the guide in context. Scripted: `--journal-phrases`
 opens the phrases page, `--wait <seconds>` runs the game on, `--skip <seconds>` moves the stored time on:
 
+**The diary (DY01, D-game-43; `diary-plan.md`).** The diary item (`ItemId.Diary`, *el diario*) is given at a new game beside the book; it opens
+with **U** or the item's right button, and not in a conversation, in text entry or in an engaged lesson. For now its left page lists today's
+tracked events in English (`Ate: pan, fruta`, `Made: tabla`); the questions come with DY03. `--diary` opens it once the scripted steps are done:
+
+```bash
+dotnet run --project src/Vocaterra.Game -c Release -- --seed 42 --mute --far-view off --set-need hunger 20 --eat pan --eat fruta --give wood --give wood --craft planks --diary --screenshot /tmp/dy01-diary.png --frames 30
+```
+
+At full hunger `--eat` keeps the food and logs no meal, so lower hunger first. In a pooled worktree, `scripts/content.sh` may run a stale
+prebuilt Host DLL; `VOCATERRA_CONTENT_BUILD=1` makes it build from source.
+
 **The book's hierarchy (U07, D-game-28).** The five pages follow one scheme. The left page's title is the page's name at 32 px in its ribbon's colour with a 2 px rule of that colour under it (the "Your book  -" prefix is gone: the cover and the ribbon say it); the list holds 28 rows at 1200 x 720 and 22 at 800 x 600. Rows are sections (a band in the page's accent with the count at the right; "Not met yet" is a taupe band), entries (one selectable row: a mark or icon, the text in the ink of its tone, an aside, pips or lamps, a speaker or a button), quiet notes, and rows of grey tiles for the nouns not met. The selected row keeps its gold and has a 3 px edge in the page's accent. The right page writes the selected entry's block: its title at 32 px, labels with a rule (the "strong" weight, the text drawn twice 1 px apart, is for known entries, those labels and the next lesson only), and numbers at 32 px over their captions. **Nouns:** Known, Learning and Not met yet (the last as tiles); the counts, due time, forms and last sentence are on the right page. **Verbs:** one row per verb, the table on the right with its legend as three swatches. **Phrases:** Without help, With help, Not met yet (grouped by help, not by lesson), the lamps named on the right page. **Lessons:** one row per lesson with a mark (ticked box done, half box under way, arrow next, dashed box waiting) and its state as the aside; the units, the help counts and the phrases, each phrase with its speaker button, are on the right page (a click on that button plays it; the keys still reach every recording from the Phrases page). **What I said:** a section per play session, each line with a mark for how the core took it (tick understood, "!" small mistake, cross not understood, dot held back or asked for help), and its outcome in words, source, place and feedback on the right page. A click on any entry's row selects it; Up and Down move among the entries. The scripted runs' pages are the same: `--book-page`, `--book-verb`, `--journal`.
 
 ```bash

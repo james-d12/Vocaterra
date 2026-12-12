@@ -829,8 +829,8 @@ statuses. DY01 to DY09 and core M141 to M142 are reserved.
 
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| DY01 | The day log and the diary item | | M | Sonnet 5.5, medium | proposed |
-| DY02 | Core M141: the present perfect | | M/L | Sonnet 5.5, high | proposed |
+| DY01 | The day log and the diary item | | M | Sonnet 5.5, medium | done 2026-12-12 (merge `ff2a8842`) |
+| DY02 | Core M141: the present perfect | | M/L | Sonnet 5.5, high | done 2026-12-12 (merge `e86109ae`) |
 | DY03 | Guided questions, replies and the truth check | DY01, DY02 | L | Sonnet 5.5, high | proposed |
 | DY04 | Plans and the reward | DY03 | M | Sonnet 5.5, medium | proposed |
 | DY05 | The Entries tab, the bedtime offer, flags and docs | DY03 | M | Sonnet 5.5, medium | proposed |

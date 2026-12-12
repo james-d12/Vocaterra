@@ -1,6 +1,6 @@
 # The diary: the DY series
 
-Status: **proposed** (2026-12-12). The owner's answers are D-game-43 (`decisions.md`). Branch `feature/diary`, worktree
+Status: **in progress** (2026-12-12; DY01 and DY02 done). The owner's answers are D-game-43 (`decisions.md`). Branch `feature/diary`, worktree
 `.claude/worktrees/diary`, cut from `main` (`6a0fee99`) on 2026-12-12. Series ids DY01 to DY09 and core numbers M141 to M142 are
 reserved for it.
 
@@ -55,13 +55,15 @@ history. DY01 adds the day log.
 
 ### 3.2 A diary day
 
-A **day** is one play session, from waking (or a load) to the next sleep. The day log keeps, per day, the events the diary asks about:
+A **day** is the village day, `GuideSession.Day`, which only a sleep moves (a load continues the same day). The day log keeps, per day, the events the diary asks about:
 
 - the event's kind and its noun, with a count (`meal_eaten pan ×2`);
 - the NPCs the player spoke with (from the existing dialogue events);
 - the lessons completed.
 
-The log keeps today and yesterday in full. Older days keep only their diary entries (3.6). The log is part of the save, so the save
+As built (DY01), the tracked kinds are one table, `DiaryKinds.All`: `meal_eaten`, `water_drunk`, `item_crafted`, `bush_planted`,
+`procedure_done`, `order_accepted`, `order_delivered`, `talk_opened` (the noun is the NPC id) and `lesson_completed`. The game has no
+`crop_*` or fishing event yet, so plans can only use these kinds. The log keeps today and yesterday in full. Older days keep only their diary entries (3.6). The log is part of the save, so the save
 version goes up. Old saves are not migrated (the game is unreleased).
 
 ### 3.3 The questions
@@ -104,8 +106,8 @@ check**, which belongs to the game:
 ### 3.5 Plans: from mañana to ayer
 
 - An answer to «¿Qué vas a hacer mañana?» whose verb maps to a trackable activity becomes a **plan**. The verbs to activities map is game
-  data, `game/diary.json`: `comer` → `meal_eaten`, `pescar` → the fishing event, `plantar` → `crop_planted`, `hablar con X` → a
-  conversation with X, `cocinar` → `procedure_done` of a cooking procedure, and so on.
+  data, `game/diary.json`: `comer` → `meal_eaten`, `beber` → `water_drunk`, `plantar` → `bush_planted`, `hablar con X` → `talk_opened`
+  with X, `cocinar` → `procedure_done` of a cooking procedure, and so on.
 - The next day, the first time the player does it: a toast, «¡Lo hiciste! Pescaste.», and the **small reward** (3.7). The plan is kept.
 - The next diary page asks about it in the preterite («¿Pescaste?»), so the same idea comes back in the future and then in the past.
 - A plan not kept expires quietly at the next sleep. No reproach, nothing lost.
@@ -153,8 +155,8 @@ Branch `feature/diary`, commit prefix `DY<nn>:`. Sizes follow the owner's model 
 
 | ID | What | Depends on | Size | Model | Status |
 | --- | --- | --- | --- | --- | --- |
-| DY01 | The day log (3.2: events per play session, today and yesterday kept, saved; save version bump) and the diary item (3.1: `ItemId.Diary` at a new game, the hotbar use, its key, an empty two-page screen drawn as the book is) | | M | Sonnet 5.5, medium | proposed |
-| DY02 | Core M141: the present perfect (section 4) | | M/L | Sonnet 5.5, high | proposed |
+| DY01 | The day log (3.2: events per play session, today and yesterday kept, saved; save version bump) and the diary item (3.1: `ItemId.Diary` at a new game, the hotbar use, its key, an empty two-page screen drawn as the book is) | | M | Sonnet 5.5, medium | done 2026-12-12 (merge `ff2a8842`): `Game.Core/Diary` (`DayLog`, `DiaryKinds.All`), save version 15, `ItemId.Diary` = 37, key **U** (to confirm), `UI/Diary/DiaryLayer.cs` on a shared `BookSpread`, `--diary` |
+| DY02 | Core M141: the present perfect (section 4) | | M/L | Sonnet 5.5, high | done 2026-12-12 (merge `e86109ae`): `haber` + participle read as one verb (`Tense` `perf` on the auxiliary, `VerbForm` `part` on the participle), `conj.tense` / `conj.person` / `conj.irregular` recasts, fuzz oracle O3p; identity baseline re-recorded for one input |
 | DY03 | The guided questions (3.3) and the replies with the truth check (3.4): `diary.*` prompts, answer sets, lines and recordings; choosing questions from the log and the player's level; typed and spoken answers; entries kept | DY01, DY02 | L | Sonnet 5.5, high | proposed |
 | DY04 | Plans (3.5) and the reward (3.7): `game/diary.json` (verbs to activities, the reward row), the plan kept on the next day, the toast, the preterite follow-up question | DY03 | M | Sonnet 5.5, medium | proposed |
 | DY05 | The Entries tab (3.6), the bedtime offer and its setting (3.1), the entry cap, the scripted-run flags (`--diary`, `--diary-answer`), docs (`book.md` gains a pointer, `running.md`) | DY03 | M | Sonnet 5.5, medium | proposed |
@@ -165,6 +167,13 @@ DY01 and DY02 have no shared code and can run at the same time. DY04 and DY05 ca
 **Done when:** a scripted run plays a day (eat, craft, talk to Luna), sleeps, accepts the bedtime offer, answers the questions by text
 with one true answer, one untrue answer and one tense slip, makes a plan, keeps it the next day and sees the toast and the reward, then
 opens the Entries tab. The screenshots and the event log show each step.
+
+**Notes for DY03 from DY01 and DY02.**
+- `result.Words` gives both tokens of a perfect the participle's lemma (`comer` twice). Count verb uses on the token that has a `Tense`.
+- `SessionSummary` prints an unknown tense id as it is (`perf`), so DY03 adds a UI string. `LessonRunner`'s wrong-tense checks treat
+  `perf` as no known tense.
+- At `mayor.open`, perfect lines that match no intent («he hablado con Luna», «¿has visto el río?») get the off-prompt intent
+  `ask_availability`. The diary's own prompts must not inherit that; check it when DY03 writes them.
 
 ## 6. Later, not planned
 
@@ -188,6 +197,6 @@ opens the Entries tab. The screenshots and the event log show each step.
 ## 8. Open points
 
 1. **The reward.** Is a small stamina top-up for a kept plan the right reward? Other options are a few coins or a sleep bonus.
-2. **The diary's key.** DY01 proposes a free key; the owner confirms.
+2. **The diary's key.** DY01 chose **U** (free in `ControlTable`); the owner confirms.
 3. **When the perfect is taught.** The diary asks in the perfect only after a lesson teaches it. Which lesson teaches it, and whether that
    is a new lesson, is for the Z series. DY03 asks the owner before adding a lesson.
