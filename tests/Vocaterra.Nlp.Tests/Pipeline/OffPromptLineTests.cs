@@ -207,9 +207,22 @@ public class OffPromptLineTests
         Assert.DoesNotContain(verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
     }
 
+    // M154 (fuzz seed djv7NcK9Yke1): «te vemos» (we see you) is a correct clause, one letter from the farewell «nos vemos», and got vocab.wrong «nos» at a prompt that takes
+    // neither; a clitic that makes a clause with the verb after it is no slip of another clitic. «me vemos» is no clause and still names «nos».
+    [Theory]
+    [InlineData("te vemos", "fisher.order_offer")]
+    [InlineData("te vemos", "smith.open")]
+    [InlineData("os vemos", "smith.open")]
+    [InlineData("los vemos", "fisher.order_offer")]
+    public void AClitThatMakesAClauseWithItsVerbIsNoNearMissOfNosVemos(string transcript, string promptId)
+    {
+        Assert.DoesNotContain(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);
+    }
+
     // The slip pairs the tag is for stay: a clitic for a clitic, a subject pronoun for a subject pronoun.
     [Theory]
     [InlineData("me vemos", "first-words.bye", "me", "nos")]
+    [InlineData("me vemos", "smith.open", "me", "nos")]
     public void ASlipOfOneClitForAnotherStillNamesItsWord(string transcript, string promptId, string actual, string expected)
     {
         var error = Assert.Single(Evaluate(transcript, promptId).Verdict.Errors, static e => e.Tag == ErrorTags.VocabWrong);

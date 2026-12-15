@@ -259,7 +259,8 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
 
             var word = line.Tokens[differing[0]];
             var answerWord = phrase.Tokens[differing[0]];
-            if (SlipPairModel(word.Text, answerWord.Text, difficulty) is not { } pair)
+            var beforeVerb = differing[0] + 1 < line.Tokens.Count && Harness.Lexicon.Lookup(line.Tokens[differing[0] + 1].Text).Any(static r => r.Pos == "verb" && r.Person is not null);
+            if (SlipPairModel(word.Text, answerWord.Text, beforeVerb, difficulty) is not { } pair)
             {
                 continue;
             }
@@ -275,7 +276,9 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
 
     private static readonly HashSet<string> CliticWords = new(["me", "te", "se", "lo", "la", "los", "las", "le", "nos", "os", "les"], StringComparer.Ordinal);
 
-    private static SlipPair? SlipPairModel(string word, string answerWord, Difficulty difficulty)
+    private static readonly HashSet<string> ClauseCliticWords = new(["te", "os", "lo", "la", "los", "las", "le", "les"], StringComparer.Ordinal);
+
+    private static SlipPair? SlipPairModel(string word, string answerWord, bool beforeVerb, Difficulty difficulty)
     {
         var a = Accents.Strip(word);
         var b = Accents.Strip(answerWord);
@@ -293,6 +296,12 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
 
         // M117: a subject pronoun and a clitic play different parts in a clause, so one is no slip of the other.
         if (SubjectPronounWords.Contains(word) != SubjectPronounWords.Contains(answerWord) && (CliticWords.Contains(word) || CliticWords.Contains(answerWord)))
+        {
+            return null;
+        }
+
+        // M154: a clitic that makes a clause with the finite verb after it (te vemos) is no slip of another clitic; me and se need the verb's person.
+        if (beforeVerb && CliticWords.Contains(word) && CliticWords.Contains(answerWord) && ClauseCliticWords.Contains(word))
         {
             return null;
         }

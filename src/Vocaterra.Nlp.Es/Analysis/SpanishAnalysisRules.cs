@@ -21,6 +21,8 @@ internal sealed class SpanishAnalysisRules : IAnalysisRules
 
     public bool IsClitic(string lemma) => WordClasses.IsClitic(lemma);
 
+    public bool IsClauseCliticOfAnyVerb(string lemma) => WordClasses.IsClauseCliticOfAnyVerb(lemma);
+
     public bool IsPreverbalPronoun(string lemma) => SpanishAnalysisTables.IsPreverbalPronoun(lemma);
 
     public bool IsVerbSeekingQuestionWord(string word) => SpanishAnalysisTables.IsVerbSeekingQuestionWord(word);
