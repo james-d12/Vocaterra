@@ -1,7 +1,7 @@
 # Handover: fuzz soak findings
 
 Created: 2026-12-15T21:30Z (UTC)
-Updated: 2026-12-15T23:10Z (UTC)
+Updated: 2026-12-15T23:50Z (UTC)
 Workstream: the failures of the nightly fuzz soak and the soak's own fixes (core M150 to M153; M150 to M159 reserved)
 Branch: `feature/fuzz-soak-findings` (from `main` `6a0fee99`)
 Worktree: `.claude/worktrees/fuzz-soak-findings`
@@ -43,6 +43,8 @@ Also seen, not ours to fix: GitHub created the 02:17 UTC scheduled runs 12 to 16
 - CLI on the merged tree: «soy Moro» and «Me llamo Neva» `ask_name` clean; «te vemos» at `fisher.order_offer` clean; «me vemos» names
   `vocab.wrong`; «yo podo ir» `conj.irregular`; the demo «yo quiere dos espada» exactly `conj.person` + `noun.number`.
 - O14 seed `82JV07Y4rw84` replayed at `--depth deep` on `6a0fee99`: passes (M117's fix).
+- The owner: "pull from main and resolve any conflicts": `origin/main` (PR #106 diary, PR #107 nlp-correctness) merged (conflict: the core
+  plan §5, both sides' rows kept), gated `--pr`: 17,780 passed, timing 24, fuzz 170, no flaky; the CLI spot-check unchanged.
 
 ## Next steps
 1. Check the PR's CI (`gh run list --branch feature/fuzz-soak-findings`).
