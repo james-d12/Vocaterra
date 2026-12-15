@@ -1810,6 +1810,18 @@ internal sealed class SentenceRealizer
                 return false;
             }
 
+            // M151 (M29d, seed 6QxmQKiJ7Ip8: gemelos Movo una cuestiono por favor): a drawn name spelled as an irregular verb form without its stem change (movo for
+            // muevo) is that verb's slip to the analyzer, and where the pattern has a [VERB] element of its own the sentence parses with the name as that verb, so the
+            // analyzer is right to flag it. A grammar without a verb element ([NAME] after soy) binds the name and is not affected, so it is still drawn there.
+            if (item.Kind == Kind.Word
+                && _items.Any(static other => other.Kind == Kind.Verb)
+                && _words.Morphology.TryGetRegularization(item.Norm!, out _))
+            {
+                skip = "name-read-as-verb-slip";
+                _detail = item.Surface!;
+                return false;
+            }
+
             // M101 (O3 seed 3gcdMpDLcrQ4): the same, the other way round. A drawn name that is a lexicon noun once its accents are ignored (Laná folds to lana, feminine),
             // right before an adjective that belongs to no noun, is the adjective's noun to the analyzer, which agrees the two (gender.agree on «Laná doloroso»); the
             // realiser gave the loose adjective its default masculine. Such a name is re-rolled.

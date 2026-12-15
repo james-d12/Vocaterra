@@ -57,6 +57,12 @@ internal static class WordClasses
         return Clitics.Contains(lemma);
     }
 
+    /// <summary>M154: true for the clitics that make a clause with a verb of any person (<c>te vemos</c>, <c>os veo</c>, <c>lo vemos</c>); <c>me</c>, <c>se</c> and <c>nos</c> need the verb's person.</summary>
+    public static bool IsClauseCliticOfAnyVerb(string lemma)
+    {
+        return lemma is "te" or "os" or "lo" or "la" or "los" or "las" or "le" or "les";
+    }
+
     /// <summary>True for feminine singular nouns that take <c>el</c>/<c>un</c> because they start with a stressed a sound.</summary>
     public static bool TakesElBeforeFeminine(string lemma)
     {

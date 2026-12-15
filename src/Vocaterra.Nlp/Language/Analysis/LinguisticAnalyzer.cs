@@ -136,7 +136,33 @@ public sealed class LinguisticAnalyzer
             match = slipMatch with { ReadsSlips = true };
         }
 
-        return match;
+        return match ?? MatchAsName(readings, grammar);
+    }
+
+    /// <summary>
+    /// M151: a word the lexicon lacks that has the form of an irregular verb with its stem change left out (<c>dole</c>, <c>more</c>, <c>moro</c>) is read as that verb's slip,
+    /// a verb reading no name element takes (<c>[NAME]</c> wants a word with no reading or only noun readings). Where a grammar matches only when such a word is
+    /// a name (<c>soy [NAME:name]</c>: <c>soy Moro</c>), it is the name the learner said, as for any other word the lexicon lacks, and the slip is not reported. The word is
+    /// read as unknown for this one match, and the match counts only where a name element binds it; the readings of the other words stay as they are.
+    /// </summary>
+    private SlotGrammarMatch? MatchAsName(TextReadings readings, SlotGrammar grammar)
+    {
+        for (var i = 0; i < readings.Tokens.Count; i++)
+        {
+            if (readings.Slips[i] is not { Kind: WordSlipKind.Only, Error.Tag: ErrorTags.ConjIrregular })
+            {
+                continue;
+            }
+
+            var tokens = new List<AnalyzedToken>(readings.Tokens);
+            tokens[i] = new AnalyzedToken(tokens[i].Token, []);
+            if (SlotGrammarMatcher.Match(tokens, grammar, _language, _rules) is { } found && found.WordTokens.Contains(i))
+            {
+                return found;
+            }
+        }
+
+        return null;
     }
 
     /// <summary>
@@ -212,7 +238,10 @@ public sealed class LinguisticAnalyzer
             for (var i = 0; i < analyzed.Count; i++)
             {
                 var alone = fallback == NameFallback.IntroducedOrAlone && analyzed.Count == 1 && char.IsUpper(analyzed[i].Token.Original.FirstOrDefault());
-                if (analyzed[i].Readings.Count == 0 && readings.Slips[i] is null && (alone || _rules.IsNamePosition(words, i)) && IsNameShaped(analyzed[i].Token.Text))
+                // M151: a regularized verb form the lexicon lacks (soy Moro) is a name too where a name is said.
+                var unknown = (analyzed[i].Readings.Count == 0 && readings.Slips[i] is null)
+                    || (readings.Slips[i] is { Kind: WordSlipKind.Only, Error.Tag: ErrorTags.ConjIrregular });
+                if (unknown && (alone || _rules.IsNamePosition(words, i)) && IsNameShaped(analyzed[i].Token.Text))
                 {
                     names.Add(i);
                 }
