@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 1980 of the 1980 files have no mark (guide 668, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2024 of the 2024 files have no mark (guide 712, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -391,6 +391,24 @@ whose text changed or whose file was recorded again differently is listed again 
 | como-es.want.1 | speech/farmer/como-es.want.1.wav | farmer | 1.0 | ¿Quieres una manzana? |  |
 | como-es.water.1 | speech/farmer/como-es.water.1.slow.wav | farmer | 0.8 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
 | como-es.water.1 | speech/farmer/como-es.water.1.wav | farmer | 1.0 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
+| diary.reply.ok.1 | speech/guide/diary.reply.ok.1.slow.wav | guide | 0.8 | Vale. |  |
+| diary.reply.ok.1 | speech/guide/diary.reply.ok.1.wav | guide | 1.0 | Vale. |  |
+| diary.reply.ok.2 | speech/guide/diary.reply.ok.2.slow.wav | guide | 0.8 | Gracias. |  |
+| diary.reply.ok.2 | speech/guide/diary.reply.ok.2.wav | guide | 1.0 | Gracias. |  |
+| diary.reply.plan.1 | speech/guide/diary.reply.plan.1.slow.wav | guide | 0.8 | ¡Buena idea! |  |
+| diary.reply.plan.1 | speech/guide/diary.reply.plan.1.wav | guide | 1.0 | ¡Buena idea! |  |
+| diary.reply.plan.2 | speech/guide/diary.reply.plan.2.slow.wav | guide | 0.8 | ¡Muy bien! |  |
+| diary.reply.plan.2 | speech/guide/diary.reply.plan.2.wav | guide | 1.0 | ¡Muy bien! |  |
+| diary.reply.true.1 | speech/guide/diary.reply.true.1.slow.wav | guide | 0.8 | ¡Muy bien! |  |
+| diary.reply.true.1 | speech/guide/diary.reply.true.1.wav | guide | 1.0 | ¡Muy bien! |  |
+| diary.reply.true.2 | speech/guide/diary.reply.true.2.slow.wav | guide | 0.8 | ¡Qué bien! |  |
+| diary.reply.true.2 | speech/guide/diary.reply.true.2.wav | guide | 1.0 | ¡Qué bien! |  |
+| diary.reply.true.3 | speech/guide/diary.reply.true.3.slow.wav | guide | 0.8 | ¡Así es! |  |
+| diary.reply.true.3 | speech/guide/diary.reply.true.3.wav | guide | 1.0 | ¡Así es! |  |
+| diary.reply.true.meal_eaten.1 | speech/guide/diary.reply.true.meal_eaten.1.slow.wav | guide | 0.8 | ¡Qué rico! |  |
+| diary.reply.true.meal_eaten.1 | speech/guide/diary.reply.true.meal_eaten.1.wav | guide | 1.0 | ¡Qué rico! |  |
+| diary.reply.true.meal_eaten.2 | speech/guide/diary.reply.true.meal_eaten.2.slow.wav | guide | 0.8 | ¡Muy rico! |  |
+| diary.reply.true.meal_eaten.2 | speech/guide/diary.reply.true.meal_eaten.2.wav | guide | 1.0 | ¡Muy rico! |  |
 | el-mercado.baker_market.1 | speech/baker/el-mercado.baker_market.1.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | el-mercado.baker_market.1 | speech/baker/el-mercado.baker_market.1.wav | baker | 1.0 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |
 | el-mercado.coat.1 | speech/shopkeeper/el-mercado.coat.1.slow.wav | shopkeeper | 0.8 | ¡Hola! Hoy hay mercado y aquí hay de todo. Mira este abrigo. |  |
@@ -1373,6 +1391,32 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.como-es.like_much | speech/farmer/prompt.como-es.like_much.wav | farmer | 1.0 | ¿Te gusta mucho o un poco? |  |
 | prompt.como-es.water_plan | speech/farmer/prompt.como-es.water_plan.slow.wav | farmer | 0.8 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
 | prompt.como-es.water_plan | speech/farmer/prompt.como-es.water_plan.wav | farmer | 1.0 | Mis plantas necesitan agua. Si me traes agua del río, te doy tres manzanas. ¿Qué vas a hacer? |  |
+| prompt.diary.ate_today | speech/guide/prompt.diary.ate_today.slow.wav | guide | 0.8 | ¿Qué comiste hoy? |  |
+| prompt.diary.ate_today | speech/guide/prompt.diary.ate_today.wav | guide | 1.0 | ¿Qué comiste hoy? |  |
+| prompt.diary.ate_yesterday | speech/guide/prompt.diary.ate_yesterday.slow.wav | guide | 0.8 | ¿Qué comiste ayer? |  |
+| prompt.diary.ate_yesterday | speech/guide/prompt.diary.ate_yesterday.wav | guide | 1.0 | ¿Qué comiste ayer? |  |
+| prompt.diary.drank_today | speech/guide/prompt.diary.drank_today.slow.wav | guide | 0.8 | ¿Qué bebiste hoy? |  |
+| prompt.diary.drank_today | speech/guide/prompt.diary.drank_today.wav | guide | 1.0 | ¿Qué bebiste hoy? |  |
+| prompt.diary.drank_yesterday | speech/guide/prompt.diary.drank_yesterday.slow.wav | guide | 0.8 | ¿Qué bebiste ayer? |  |
+| prompt.diary.drank_yesterday | speech/guide/prompt.diary.drank_yesterday.wav | guide | 1.0 | ¿Qué bebiste ayer? |  |
+| prompt.diary.how | speech/guide/prompt.diary.how.slow.wav | guide | 0.8 | ¿Cómo estás hoy? |  |
+| prompt.diary.how | speech/guide/prompt.diary.how.wav | guide | 1.0 | ¿Cómo estás hoy? |  |
+| prompt.diary.made_today | speech/guide/prompt.diary.made_today.slow.wav | guide | 0.8 | ¿Qué hiciste hoy? |  |
+| prompt.diary.made_today | speech/guide/prompt.diary.made_today.wav | guide | 1.0 | ¿Qué hiciste hoy? |  |
+| prompt.diary.made_yesterday | speech/guide/prompt.diary.made_yesterday.slow.wav | guide | 0.8 | ¿Qué hiciste ayer? |  |
+| prompt.diary.made_yesterday | speech/guide/prompt.diary.made_yesterday.wav | guide | 1.0 | ¿Qué hiciste ayer? |  |
+| prompt.diary.plan | speech/guide/prompt.diary.plan.slow.wav | guide | 0.8 | ¿Qué vas a hacer mañana? |  |
+| prompt.diary.plan | speech/guide/prompt.diary.plan.wav | guide | 1.0 | ¿Qué vas a hacer mañana? |  |
+| prompt.diary.planted_today | speech/guide/prompt.diary.planted_today.slow.wav | guide | 0.8 | ¿Qué plantaste hoy? |  |
+| prompt.diary.planted_today | speech/guide/prompt.diary.planted_today.wav | guide | 1.0 | ¿Qué plantaste hoy? |  |
+| prompt.diary.planted_yesterday | speech/guide/prompt.diary.planted_yesterday.slow.wav | guide | 0.8 | ¿Qué plantaste ayer? |  |
+| prompt.diary.planted_yesterday | speech/guide/prompt.diary.planted_yesterday.wav | guide | 1.0 | ¿Qué plantaste ayer? |  |
+| prompt.diary.talked_today | speech/guide/prompt.diary.talked_today.slow.wav | guide | 0.8 | ¿Con quién hablaste hoy? |  |
+| prompt.diary.talked_today | speech/guide/prompt.diary.talked_today.wav | guide | 1.0 | ¿Con quién hablaste hoy? |  |
+| prompt.diary.talked_yesterday | speech/guide/prompt.diary.talked_yesterday.slow.wav | guide | 0.8 | ¿Con quién hablaste ayer? |  |
+| prompt.diary.talked_yesterday | speech/guide/prompt.diary.talked_yesterday.wav | guide | 1.0 | ¿Con quién hablaste ayer? |  |
+| prompt.diary.weather | speech/guide/prompt.diary.weather.slow.wav | guide | 0.8 | ¿Qué tiempo hace hoy? |  |
+| prompt.diary.weather | speech/guide/prompt.diary.weather.wav | guide | 1.0 | ¿Qué tiempo hace hoy? |  |
 | prompt.el-mercado.dear | speech/farmer/prompt.el-mercado.dear.slow.wav | farmer | 0.8 | ¿Es caro o es barato? |  |
 | prompt.el-mercado.dear | speech/farmer/prompt.el-mercado.dear.wav | farmer | 1.0 | ¿Es caro o es barato? |  |
 | prompt.el-mercado.loaves | speech/baker/prompt.el-mercado.loaves.slow.wav | baker | 0.8 | ¡Hoy hay mercado! ¿Cuántos panes tengo? |  |

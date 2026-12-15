@@ -81,6 +81,7 @@ public sealed class TurnCancellation
 /// <param name="PhraseReview">The guide's phrase review that was open when the line was submitted (S8), or <see langword="null"/>.</param>
 /// <param name="Support">The phrases in play and the help on offer when the line was submitted (S8), or <see langword="null"/>.</param>
 /// <param name="Check">For a check answer (S11), the production item it answers: the worker grades it in a throwaway context and makes no turn; otherwise <see langword="null"/>.</param>
+/// <param name="DiaryPrompt">For a diary answer (DY03), the prompt of the question it answers (<c>diary.ate_today</c>): graded like a check answer, in a throwaway context, and no turn; otherwise <see langword="null"/>.</param>
 public sealed record TurnRequest(
     long Id,
     TurnSource Source,
@@ -95,7 +96,8 @@ public sealed record TurnRequest(
     string Npc = NpcService.GuideAgent,
     PhraseReview? PhraseReview = null,
     SupportSnapshot? Support = null,
-    CheckItem? Check = null)
+    CheckItem? Check = null,
+    string? DiaryPrompt = null)
 {
     /// <summary>Whether the request is a mic check (<see cref="TurnSource.Hear"/> or <see cref="TurnSource.HearSpeak"/>): it hears a clip and makes no turn.</summary>
     public bool IsMicCheck => Source is TurnSource.Hear or TurnSource.HearSpeak;
@@ -476,7 +478,23 @@ public sealed class TurnWorker : IDisposable
         var cached = false;
         if (request.Check is { } item)
         {
-            return HandleCheck(request, item, engine, begin);
+            return HandleGraded(
+                request,
+                engine,
+                begin,
+                input => _checks.GradeTyped(item, request.Text!, input, request.Now, request.HostStateHash),
+                (spoken, clip) => _checks.GradeSpoken(spoken, item, clip, request.Now, request.HostStateHash));
+        }
+
+        if (request.DiaryPrompt is { } diaryPrompt)
+        {
+            // DY03: a diary answer is graded as a check answer is (no conversation, learner model or world is touched); the session records it as the diary's.
+            return HandleGraded(
+                request,
+                engine,
+                begin,
+                input => _checks.GradePromptTyped(diaryPrompt, request.Text!, input, request.Now, request.HostStateHash),
+                (spoken, clip) => _checks.GradePromptSpoken(spoken, diaryPrompt, clip, request.Now, request.HostStateHash));
         }
 
         try
@@ -552,16 +570,14 @@ public sealed class TurnWorker : IDisposable
 
     // A check answer (S11): graded by the core in a throwaway context, on this thread (the recognizer is this thread's). It changes no conversation,
     // no learner model and no world: the outcome carries the grade, and the front-end records it.
-    private TurnOutcome HandleCheck(TurnRequest request, CheckItem item, SpeechEngine? engine, double begin)
+    private TurnOutcome HandleGraded(TurnRequest request, SpeechEngine? engine, double begin, Func<InputKind, CheckGrade> gradeTyped, Func<SpokenUtteranceEvaluator, PcmClip, CheckGrade> gradeSpoken)
     {
-        var now = request.Now;
-        var digest = request.HostStateHash;
         try
         {
             if (request.Source is TurnSource.Typed or TurnSource.Button)
             {
                 var input = request.Source == TurnSource.Button ? InputKind.Button : InputKind.Typed;
-                var typedGrade = _checks.GradeTyped(item, request.Text!, input, now, digest);
+                var typedGrade = gradeTyped(input);
                 return new TurnOutcome(request, null, null, new TurnTimings(0, 0, Now() - begin, false), Grade: typedGrade);
             }
 
@@ -600,7 +616,7 @@ public sealed class TurnWorker : IDisposable
             }
 
             engine.BeginTurn();
-            var spokenGrade = _checks.GradeSpoken(_spoken, item, clip, now, digest);
+            var spokenGrade = gradeSpoken(_spoken, clip);
             return new TurnOutcome(request, null, null, new TurnTimings(synthMs, engine.LastRecognizeMilliseconds, Now() - begin, cached, engine.RecognizeCount), Grade: spokenGrade);
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException or ArgumentException or KeyNotFoundException or DllNotFoundException or TypeInitializationException)

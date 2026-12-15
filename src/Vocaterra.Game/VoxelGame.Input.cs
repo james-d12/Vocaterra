@@ -356,6 +356,7 @@ public sealed partial class VoxelGame
     private void RequestReport()
     {
         _dialogueScreen.CancelListening();
+        _diaryScreen.CancelListening();
         if (_checks.Screen is { Listening: true })
         {
             _checks.CancelListening();
@@ -414,6 +415,12 @@ public sealed partial class VoxelGame
         if (_creative.IsOpen)
         {
             _creativePanel.Type(args.Character); // the craft-anything screen's search box (J01)
+            return;
+        }
+
+        if (_diaryScreen.TakesText)
+        {
+            _diaryScreen.Type(args.Character, InputDevices.AltHeld()); // the diary's answer box (DY03)
             return;
         }
 

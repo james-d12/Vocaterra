@@ -294,7 +294,7 @@ public abstract partial class GuideSession
         return support.Scaffolded.Contains(phrase, StringComparer.Ordinal) ? PhraseUseKind.Supported : PhraseUseKind.Unaided;
     }
 
-    private TurnRequest Submit(TurnSource source, string? text, PcmClip? clip, string? wavPath, GuideCell? cursor, CheckItem? check = null)
+    private TurnRequest Submit(TurnSource source, string? text, PcmClip? clip, string? wavPath, GuideCell? cursor, CheckItem? check = null, string? diaryPrompt = null)
     {
         var worker = _worker ?? throw new InvalidOperationException("The turn worker is not started (StartWorker).");
         FinishKeyWords();
@@ -313,7 +313,8 @@ public abstract partial class GuideSession
             CurrentNpc,
             PhraseReview,
             Support.Snapshot(),
-            check);
+            check,
+            diaryPrompt);
         worker.Submit(request);
         return request;
     }

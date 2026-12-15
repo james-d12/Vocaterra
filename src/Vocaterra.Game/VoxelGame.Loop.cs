@@ -226,7 +226,7 @@ public sealed partial class VoxelGame
     // nothing is recorded.
     private void PumpTalk(double seconds)
     {
-        if (_checks.Screen is not { Listening: true })
+        if (_checks.Screen is not { Listening: true } && !_diary.Listening)
         {
             _micScreen.FeedWhileIdle(seconds);
         }

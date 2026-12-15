@@ -88,9 +88,10 @@ public sealed class LearnerWords
             return;
         }
 
-        foreach (var word in entry.Words)
+        for (var i = 0; i < entry.Words.Count; i++)
         {
-            if (!IsWord(word))
+            var word = entry.Words[i];
+            if (!IsWord(word) || IsPerfectParticiple(entry.Words, i))
             {
                 continue;
             }
@@ -159,6 +160,24 @@ public sealed class LearnerWords
 
     // A token the record counts: one the lexicon read as a word, with a lemma and a part of speech (names and unknown tokens are not).
     private static bool IsWord(GuideWord word) => word.Role == WordRole.Word && word.Lemma is not null && word.Pos is not null;
+
+    // DY03 / M141: a present perfect (he comido) puts the participle's lemma on both tokens, with Tense "perf" on the auxiliary and no Tense on the participle;
+    // count the verb once, on the auxiliary token that carries the tense and person, while still counting bare infinitives (voy a comer).
+    private static bool IsPerfectParticiple(IReadOnlyList<GuideWord> words, int index)
+    {
+        if (index <= 0)
+        {
+            return false;
+        }
+
+        var word = words[index];
+        var previous = words[index - 1];
+        return string.Equals(word.Pos, "verb", StringComparison.Ordinal)
+            && word.Tense is null
+            && string.Equals(previous.Pos, "verb", StringComparison.Ordinal)
+            && string.Equals(previous.Tense, "perf", StringComparison.Ordinal)
+            && string.Equals(previous.Lemma, word.Lemma, StringComparison.Ordinal);
+    }
 
     // A use is correct when the core understood the line and no error span covers the token.
     private static bool IsCorrect(InputEntry entry, GuideWord word) => entry.Communicated && !entry.Errors.Any(error => Covers(word.Span, error.Span));

@@ -329,7 +329,8 @@ public sealed partial class VoxelGame : IDisposable
                 }
             },
             Console.WriteLine);
-        _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged); // DY01: shut during a conversation or a lesson step
+        var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
+        _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: shut during a conversation or a lesson step
         _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
@@ -383,6 +384,7 @@ public sealed partial class VoxelGame : IDisposable
             () => _book.IsOpen || _diary.IsOpen || _inventory.IsOpen || _crafting.IsOpen || _dialogue.IsOpen);
         _stationPanel.Talk = new TeacherTalk(session, _listen, CursorCell); // W08: V, Space and W at the station talk to the teacher at her teaching prompt
         _pump.Talk = _stationPanel.Talk; // her turns are the station's, not the dialogue panel's
+        _pump.Diary = _diaryScreen; // DY03: diary answers go to the diary screen, not the dialogue panel
         session.StationRequested += OpenStationFromOffer;
         if (options.IsScreenshotRun)
         {
