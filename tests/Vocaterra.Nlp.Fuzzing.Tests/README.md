@@ -312,10 +312,12 @@ VOCATERRA_FUZZ_ITERATIONS_PIPELINE=3000 VOCATERRA_FUZZ_ITERATIONS_CONTENT=5000 d
 
 `scripts/fuzz-soak.sh` turns that into a long soak: it runs the suite again and again, each pass with fresh CsCheck seeds, until a time budget
 is spent or a pass fails (`--minutes`, default 120; `--depth default|soak|deep`, default `soak`, the counts above; `deep` is four times them;
-`--filter` soaks one oracle; `--seed` replays one failure). Locally every pass goes through `scripts/limited.sh`. The `Fuzz soak` workflow
-(`.github/workflows/fuzz-soak.yml`) runs it every night at 02:17 UTC for 120 minutes at the soak depth, and on demand from the Actions tab
-or with `gh workflow run fuzz-soak.yml -f minutes=60 -f depth=deep`. Its job summary lists each pass and, for a failing one, the test name and
-the `Set seed` line; the logs and TRX files are the run's artifact.
+`--filter` soaks one oracle; `--seed` replays one failure; `--keep-going` runs on past a failing pass, which the nightly run does). Locally every
+pass goes through `scripts/limited.sh`. The `Fuzz soak` workflow (`.github/workflows/fuzz-soak.yml`) runs it every night at 02:17 UTC for 120
+minutes at the soak depth, keeping going past a failure, and on demand from the Actions tab or with
+`gh workflow run fuzz-soak.yml -f minutes=60 -f depth=deep`. Its job summary lists each pass, then a failures table (pass, test, seed, oracle
+line) and one replay command per distinct failing test (`--seed` with `--filter` on that test, which runs under a minute or two); the logs and
+TRX files are the run's artifact.
 
 On the development machine (4 cores) one soak-depth pass took **about 3 minutes** when the job was first planned (M16b: 176 s wall, 49 tests;
 the slowest facts were O13 at 2 min 17 s and O15 at 1 min 33 s). The signal oracles are ten times their default rather than fifty because the

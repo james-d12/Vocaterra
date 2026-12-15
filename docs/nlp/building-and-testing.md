@@ -66,8 +66,10 @@ VOCATERRA_FUZZ_ITERATIONS_PIPELINE=3000 VOCATERRA_FUZZ_ITERATIONS_CONTENT=5000 d
 ```
 
 `scripts/fuzz-soak.sh` repeats the suite with fresh seeds until a time budget is spent (`--minutes`, `--depth default|soak|deep`, `--filter`,
-`--seed`). The `Fuzz soak` workflow (`.github/workflows/fuzz-soak.yml`) runs it every night for 120 minutes and on demand from the Actions tab;
-its job summary names each failing test with its seed.
+`--seed`, `--keep-going`). The `Fuzz soak` workflow (`.github/workflows/fuzz-soak.yml`) runs it every night for 120 minutes, keeping going past a
+failing pass, and on demand from the Actions tab; its job summary lists each failing test with its seed, its oracle line and a replay command.
+Replay one failure with the filter on its own test, which takes under a minute or two; a seed alone replays the whole suite:
+`scripts/fuzz-soak.sh --depth soak --seed <seed> --filter 'FullyQualifiedName~<Class>.<Method>'`.
 
 A failing run prints a CsCheck seed. Replay that exact case with the same project:
 
