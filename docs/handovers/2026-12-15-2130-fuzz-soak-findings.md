@@ -1,7 +1,7 @@
 # Handover: fuzz soak findings
 
 Created: 2026-12-15T21:30Z (UTC)
-Updated: 2026-12-15T22:20Z (UTC)
+Updated: 2026-12-15T23:10Z (UTC)
 Workstream: the failures of the nightly fuzz soak and the soak's own fixes (core M150 to M153; M150 to M159 reserved)
 Branch: `feature/fuzz-soak-findings` (from `main` `6a0fee99`)
 Worktree: `.claude/worktrees/fuzz-soak-findings`
@@ -26,26 +26,24 @@ milestones M151 to M153; the sixth (O14 seed `82JV07Y4rw84`, 2026-12-08, on `b33
 Also seen, not ours to fix: GitHub created the 02:17 UTC scheduled runs 12 to 16 hours late (14:50 to 18:09 UTC).
 
 ## Working tree and running work
-- Running (launched 2026-12-15 21:40Z), each on a local branch from `cd93826b`; briefs `.claude/briefs/m15x-*.md`, reports
-  `.claude/briefs/m15x-report.md`:
-  - M150 (Haiku 5.5): `slot-2`, branch `M150-soak-pipeline`, brief `m150-soak-pipeline.md`.
-  - M151 (Sonnet 5.5, medium): `slot-3`, branch `M151-name-slot-verb`, brief `m151-name-slot-verb.md`.
-  - M152 (Sonnet 5.5, medium): `slot-4`, branch `M152-grammar-findings`, brief `m152-grammar-findings.md`.
-  - M153 (Sonnet 5.5, medium): `slot-5` (pool run with `VOCATERRA_WORKTREE_SLOTS=5`), branch `M153-hiatus-vowel`, brief `m153-hiatus-vowel.md`.
-- Reported and verified: M150 (HEAD `8512e856`), M151 (HEAD `b37b0d4e`), M153 (HEAD `a2924c3a`); reports `.claude/briefs/m15x-report.md`.
-  M151's agent was resumed for M154 («te vemos», seed `djv7NcK9Yke1`) on its own branch; M152's agent was sent M151's second new seed
-  `bdh2bD_Aaao1` («no fueron comida», the family of its item 3). Gate all four branches together when M152 and M154 report.
-- O14 seed `82JV07Y4rw84` replayed at `--depth deep` on `6a0fee99`: passes (M117's fix); no milestone.
-- The owner (2026-12-15): "open the PR once the gate passes".
-- If a report is lost: inspect the branch against its brief and relaunch in the same slot.
+- All five milestones merged into `feature/fuzz-soak-findings` (merges `a713b46d` M150, `52057846` M151 + M154, `4fb81fd3` M152,
+  `30111cfb` M153) and recorded; pool slots 2 to 5 released, milestone branches deleted. No agent runs.
+- The owner (2026-12-15): "open the PR once the gate passes": the PR to `main` is open (see `gh pr list --head feature/fuzz-soak-findings`).
+
+## Completed
+- M150 to M154: rows in `docs/nlp/implementation-plan.md` §5 (and M29d closed by M151), entry in `docs/nlp/findings.md`, M154's
+  `IAnalysisRules` member in `docs/nlp/api.md` and ADR 0009.
 
 ## Unfinished and blocked
-- M150 to M153 running. Gate them (batched) with `--pr`, record, push, open one PR to `main`.
+- Nothing blocked. Not done: an issue opened by the soak on failure (proposed to the owner, not asked for).
 
 ## Verification
-- Seed `525DSFTpB1c4` replayed locally on `6a0fee99` with `--filter`: fails again («soy Moro»), 42 s.
+- Gate `--pr` on the merged tree (log `.claude/gate-logs/*-20261215-222721.log`): 17,446 passed, timing 24, fuzz 160, no flaky, format,
+  content and licence scans clean.
+- CLI on the merged tree: «soy Moro» and «Me llamo Neva» `ask_name` clean; «te vemos» at `fisher.order_offer` clean; «me vemos» names
+  `vocab.wrong`; «yo podo ir» `conj.irregular`; the demo «yo quiere dos espada» exactly `conj.person` + `noun.number`.
+- O14 seed `82JV07Y4rw84` replayed at `--depth deep` on `6a0fee99`: passes (M117's fix).
 
 ## Next steps
-1. On each report: verify the branch against its brief, gate, record the row and a `docs/nlp/findings.md` entry, release the slot.
-2. After all four: `GATE_TARGET=feature/fuzz-soak-findings scripts/merge-gate.sh --pr …`, push, open the PR.
-3. After the PR merges: a dispatch of the soak (`gh workflow run fuzz-soak.yml`) to see the summary and `--keep-going` live.
+1. Check the PR's CI (`gh run list --branch feature/fuzz-soak-findings`).
+2. After the PR merges: a dispatch of the soak (`gh workflow run fuzz-soak.yml`) to see the summary and `--keep-going` live.

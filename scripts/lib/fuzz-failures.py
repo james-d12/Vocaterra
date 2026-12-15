@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lists the failed tests of one fuzz-soak pass as tab-separated records (used by scripts/fuzz-soak.sh).
+"""Lists the failed tests of one fuzz-soak pass as records separated by the unit separator (used by scripts/fuzz-soak.sh).
 
   python3 -I scripts/lib/fuzz-failures.py <pass-N.trx> <pass number>
 
