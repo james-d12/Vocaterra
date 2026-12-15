@@ -89,4 +89,14 @@ public class NameReadAsVerbSlipTests
 
         Assert.Contains(result.Errors, static e => e.Tag == ErrorTags.ConjIrregular);
     }
+
+    // The sentence of M29d's seed parses with the name as the grammar's own [VERB]: the analyzer is right, and the fuzz generator no longer draws such a name where
+    // the pattern has a [VERB] element (skip name-read-as-verb-slip).
+    [Fact]
+    public void WhereTheGrammarHasAVerbElementTheNameMayBeThatVerbsSlip_M29d()
+    {
+        var result = Analyze("gemelos Movo una cuestiono por favor", "[NOUN:item] [WORD:qty]? [VERB]? [DET] [VERB]");
+
+        Assert.Contains(result.Errors, static e => e.Tag == ErrorTags.ConjIrregular && e.Expected == "muevo");
+    }
 }
