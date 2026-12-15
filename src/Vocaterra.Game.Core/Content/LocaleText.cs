@@ -87,7 +87,7 @@ public sealed class LocaleText
         "stationOutOfOrder", "stationDone", "stationAgain", "stationBagFull", "stationMissing", "stationVerbs",
         "stationBakeAtOnce", "stationGuided", "stationNotEnough", "stationTalkType", "stationTalkListening", "stationTalkThinking", "stationTalkAnswer",
         .. Language.Speech.Download.SpeechModelsText.UiKeys,
-        "diaryTitle", "diaryToday", "diaryLine", "diaryNothingToday", "diaryQuestionsLater", "diaryQuestionsHeading", "diaryProgress", "diaryAnswerHere", "diaryListening", "diaryThinking", "diaryAllDone", "diaryNotUnderstood", "diaryVoiceOff", "diaryCorrection", "diaryPlanFollowUpEnglish", "diaryTabToday", "diaryTabEntries", "diaryNoEntries", "diaryDayLabel", "diaryBedtimeOffer", "diaryEntriesHints", "diaryHints", "diaryHintsShort", "diaryTypingHints", "diaryLines",
+        "diaryTitle", "diaryToday", "diaryLine", "diaryNothingToday", "diaryQuestionsLater", "diaryQuestionsHeading", "diaryProgress", "diaryAnswerHere", "diaryListening", "diaryThinking", "diaryAllDone", "diaryNotUnderstood", "diaryVoiceOff", "diaryCorrection", "diaryPlanFollowUpEnglish", "diaryTabToday", "diaryTabEntries", "diaryNoEntries", "diaryDayLabel", "diaryBedtimeOffer", "diaryEntriesHints", "diaryHints", "diaryHintsShort", "diaryTypingHints", "diarySuggestions", "diaryLines",
         .. Diary.DiaryKinds.UiKeys,
         .. Menu.MenuText.UiKeys,
         .. Title.TitleText.UiKeys,

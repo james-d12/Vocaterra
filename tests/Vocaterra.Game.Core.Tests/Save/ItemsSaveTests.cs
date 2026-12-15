@@ -75,7 +75,6 @@ public sealed class ItemsSaveTests
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped, bumpSession: false);
 
         Assert.Equal(3, loaded.Simulation.Inventory.Count(ItemId.Wood));
-        Assert.Equal(1, loaded.Simulation.Inventory.Count(ItemId.Book));
         Assert.Equal(3, loaded.Simulation.Inventory.Count(ItemId.Berry));
         Assert.Equal(1, loaded.Simulation.Inventory.Count(ItemId.Bottle));
     }

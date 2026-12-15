@@ -174,7 +174,7 @@ public sealed partial class VoxelGame
 
         _worldInput.MouseSensitivity = _settings.MouseSensitivity; // the menu's mouse settings
         _worldInput.InvertY = _settings.InvertY;
-        IsMouseVisible = !_worldInput.Read(input, IsActive, uiOpen, _book.IsOpen, Window); // the pointer is hidden while the mouse is captured
+        IsMouseVisible = !_worldInput.Read(input, IsActive, uiOpen, Window); // the pointer is hidden while the mouse is captured
         _devices.Commit(input);
     }
 

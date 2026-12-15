@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Json;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
@@ -368,13 +367,6 @@ public static class SaveGame
                 ? "the world's digest matches the save's: the world generation is unchanged and every edit was applied as saved"
                 : "the world's digest differs from the save's: the world generation changed (or the player was moved), so the edits were applied by position");
             session.Migration = collector.Build(document.BundleHash, bundle.ContentHash, digestMatched);
-        }
-
-        // A save from before S20 has no book in its slots, because the learner was only given it when a new game started (S22): the load gives it once. Done after the
-        // digest check, which is the check of the save's own world; the next save says the book was granted. A bag with no free slot cannot take it, and the next load tries again.
-        if (!document.BookGranted && session.Simulation.Inventory.Count(ItemId.Book) == 0)
-        {
-            _ = session.Simulation.GrantItems(ItemId.Book, 1);
         }
 
         // A camp whose blocks were gone at the load gives the camp kit back, once, after the digest check too (the bag is part of the digest); a full bag leaves it owed for a later tick.

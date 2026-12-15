@@ -310,8 +310,6 @@ public static class BlockArt
                 return BreadIconPixel(x, y);
             case BlockCell.IconBook:
                 return BookIconPixel(x, y);
-            case BlockCell.IconDiary:
-                return DiaryIconPixel(x, y);
             case BlockCell.IconCoin:
                 return CoinIconPixel(x, y);
             case BlockCell.IconApple:
@@ -436,38 +434,6 @@ public static class BlockArt
         }
 
         return x == 2 ? Shade(70, 40, 20, 0) : Shade(128, 74, 40, 0);
-    }
-
-    private static (byte R, byte G, byte B, byte A) DiaryIconPixel(int x, int y)
-    {
-        // A closed diary seen from the front (DY01): a dark green cover with a darker spine at the left, a brass clasp on a strap across the right edge, cream page edges along the
-        // bottom and a red ribbon bookmark hanging out below the pages.
-        if (x is 10 or 11 && y is >= 13 and <= 15)
-        {
-            return y == 15 ? Shade(150, 30, 34, 0) : Shade(196, 48, 52, 0); // the ribbon
-        }
-
-        if (x < 2 || x > 13 || y < 1 || y > 13)
-        {
-            return Clear;
-        }
-
-        if (y == 13)
-        {
-            return Shade(236, 226, 196, 0); // the pages' edge
-        }
-
-        if (x is 11 or 12 && y is >= 5 and <= 8)
-        {
-            return y is 6 or 7 && x == 12 ? Shade(240, 206, 100, 0) : Shade(206, 164, 72, 0); // the clasp
-        }
-
-        if (x is >= 10 and <= 13 && y is 6 or 7)
-        {
-            return Shade(60, 36, 22, 0); // the strap
-        }
-
-        return x == 2 ? Shade(24, 52, 36, 0) : x is 3 && y % 2 == 0 ? Shade(34, 72, 50, 0) : Shade(40, 88, 60, 0);
     }
 
     private static (byte R, byte G, byte B, byte A) CoinIconPixel(int x, int y)

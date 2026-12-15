@@ -1,3 +1,4 @@
+using System.Globalization;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
@@ -19,6 +20,7 @@ namespace Vocaterra.Game.Core.Diary;
 /// <param name="DaysAgo">0 for today, 1 for yesterday, or <see langword="null"/> when not tied to a past day's log.</param>
 /// <param name="RecordingId">The speech recording id (<c>prompt.diary.ate_today</c>), or <see langword="null"/> for a dynamic question such as a plan follow-up.</param>
 /// <param name="GradePromptId">The bundle prompt id used to grade answers when different from <see cref="PromptId"/> (DY04: the dynamic plan follow-up), or <see langword="null"/> to grade on <see cref="PromptId"/>.</param>
+/// <param name="Suggestions">Short Spanish answer suggestions derived from the prompt's answer set (optional; empty when omitted).</param>
 public sealed record DiaryQuestion(
     string PromptId,
     string Spanish,
@@ -26,10 +28,14 @@ public sealed record DiaryQuestion(
     string? Kind,
     int? DaysAgo,
     string? RecordingId,
-    string? GradePromptId = null)
+    string? GradePromptId = null,
+    IReadOnlyList<string>? Suggestions = null)
 {
     /// <summary>The bundle prompt id passed to the core when grading an answer to this question.</summary>
     public string EffectiveGradePromptId => GradePromptId ?? PromptId;
+
+    /// <summary>The suggested Spanish answers for this question, or an empty list when none are available.</summary>
+    public IReadOnlyList<string> EffectiveSuggestions => Suggestions ?? [];
 }
 
 /// <summary>
@@ -53,6 +59,15 @@ public static class DiaryQuestions
     public const int MaxQuestions = 5;
 
     private const string PreteriteTense = "pret";
+    private const int MaxSuggestions = 4;
+
+    private static readonly HashSet<string> MetaAnswerIds = new(StringComparer.Ordinal)
+    {
+        "help",
+        "dont-know",
+        "again",
+        "slower",
+    };
 
     private static readonly (string PromptId, string Kind, int DaysAgo)[] EventPrompts =
     [
@@ -131,7 +146,8 @@ public static class DiaryQuestions
         {
             var spanish = DiaryPlanTracker.FormatFollowUp(yesterdayPlan, data, bundle.LanguageMorphology);
             var english = locale.Ui("diaryPlanFollowUpEnglish", ("said", yesterdayPlan.Said));
-            picked.Add(new DiaryQuestion(PlanFollowUpPromptId, spanish, english, yesterdayPlan.Kind, 0, null, data.Diary.FollowUpPrompt));
+            var suggestions = SuggestionsFor(data.Diary.FollowUpPrompt, null, null, log, data, bundle, yesNoOnly: true);
+            picked.Add(new DiaryQuestion(PlanFollowUpPromptId, spanish, english, yesterdayPlan.Kind, 0, null, data.Diary.FollowUpPrompt, suggestions));
         }
 
         if (knowsPreterite)
@@ -150,7 +166,7 @@ public static class DiaryQuestions
 
                 if (HasKnownEvent(log, words, data, daysAgo, kind))
                 {
-                    picked.Add(Build(promptId, kind, daysAgo, bundle, locale));
+                    picked.Add(Build(promptId, kind, daysAgo, log, data, bundle, locale));
                 }
             }
         }
@@ -170,13 +186,13 @@ public static class DiaryQuestions
 
             if (bundle.Prompts.ContainsKey(promptId))
             {
-                picked.Add(Build(promptId, null, null, bundle, locale));
+                picked.Add(Build(promptId, null, null, log, data, bundle, locale));
             }
         }
 
         if (hasPlan)
         {
-            picked.Add(Build(PlanPromptId, null, null, bundle, locale));
+            picked.Add(Build(PlanPromptId, null, null, log, data, bundle, locale));
         }
 
         return picked;
@@ -205,11 +221,157 @@ public static class DiaryQuestions
         return entries.Any(entry => words.Catalogue.ForLemma(entry.Noun) is null || words.RecordOf(entry.Noun).Seen);
     }
 
-    private static DiaryQuestion Build(string promptId, string? kind, int? daysAgo, ContentBundle bundle, LocaleText locale)
+    private static DiaryQuestion Build(string promptId, string? kind, int? daysAgo, DayLog log, GameData data, ContentBundle bundle, LocaleText locale)
     {
         var prompt = bundle.Prompts[promptId];
         var recordingId = "prompt." + promptId;
         var english = locale.Line(recordingId) ?? string.Empty;
-        return new DiaryQuestion(promptId, prompt.Text ?? promptId, english, kind, daysAgo, recordingId);
+        var suggestions = SuggestionsFor(promptId, kind, daysAgo, log, data, bundle, yesNoOnly: false);
+        return new DiaryQuestion(promptId, prompt.Text ?? promptId, english, kind, daysAgo, recordingId, Suggestions: suggestions);
+    }
+
+    private static IReadOnlyList<string> SuggestionsFor(
+        string promptId,
+        string? kind,
+        int? daysAgo,
+        DayLog log,
+        GameData data,
+        ContentBundle bundle,
+        bool yesNoOnly)
+    {
+        if (!bundle.Prompts.TryGetValue(promptId, out var prompt) || !bundle.AnswerSets.TryGetValue(prompt.AnswerSetId, out var set))
+        {
+            return [];
+        }
+
+        if (yesNoOnly)
+        {
+            return set.Answers
+                .Where(static a => !MetaAnswerIds.Contains(a.AnswerId))
+                .Take(2)
+                .Select(a => FormatSuggestion(a.Aliases.Count > 0 ? a.Aliases[0] : a.Canonical, data))
+                .Where(static s => s.Length > 0)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+        }
+
+        var answers = set.Answers
+            .Where(static a => !MetaAnswerIds.Contains(a.AnswerId) && !string.IsNullOrWhiteSpace(a.Canonical))
+            .ToList();
+        if (answers.Count == 0)
+        {
+            return [];
+        }
+
+        var loggedTerms = LoggedTermsFor(log, data, kind, daysAgo);
+        var ordered = loggedTerms.Count == 0
+            ? answers
+            : answers
+                .OrderByDescending(a => MatchesAnyTerm(a.Canonical, loggedTerms))
+                .ToList();
+
+        var suggestions = new List<string>(MaxSuggestions);
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        void Add(string raw)
+        {
+            if (suggestions.Count >= MaxSuggestions || string.IsNullOrWhiteSpace(raw))
+            {
+                return;
+            }
+
+            var formatted = FormatSuggestion(raw, data);
+            if (formatted.Length > 0 && seen.Add(formatted))
+            {
+                suggestions.Add(formatted);
+            }
+        }
+
+        foreach (var answer in ordered)
+        {
+            Add(answer.Canonical);
+        }
+
+        // Single-answer prompts (e.g. diary.how) supplement with a couple of short aliases so the learner sees variety.
+        if (answers.Count == 1 && suggestions.Count < 3)
+        {
+            foreach (var alias in answers[0].Aliases)
+            {
+                if (alias.Contains(' ', StringComparison.Ordinal))
+                {
+                    Add(alias);
+                    if (suggestions.Count >= 3)
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+
+        return suggestions;
+    }
+
+    private static List<string> LoggedTermsFor(DayLog log, GameData data, string? kind, int? daysAgo)
+    {
+        if (kind is null || daysAgo is null)
+        {
+            return [];
+        }
+
+        var terms = new List<string>();
+        foreach (var entry in log.Of(daysAgo.Value, kind))
+        {
+            if (string.Equals(kind, DiaryKinds.Talked, StringComparison.Ordinal))
+            {
+                if (data.Npcs.Find(entry.Noun)?.Called is { Length: > 0 } called)
+                {
+                    terms.Add(called);
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(entry.Noun))
+            {
+                terms.Add(entry.Noun);
+            }
+        }
+
+        return terms;
+    }
+
+    private static bool MatchesAnyTerm(string text, IReadOnlyList<string> terms)
+    {
+        foreach (var term in terms)
+        {
+            if (text.Contains(term, StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static string FormatSuggestion(string raw, GameData data)
+    {
+        var trimmed = raw.Trim();
+        if (trimmed.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        var words = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        for (var i = 0; i < words.Length; i++)
+        {
+            foreach (var npc in data.Npcs.All)
+            {
+                if (string.Equals(words[i], npc.Called, StringComparison.OrdinalIgnoreCase))
+                {
+                    words[i] = npc.Called;
+                    break;
+                }
+            }
+        }
+
+        var joined = string.Join(' ', words);
+        return char.ToUpper(joined[0], CultureInfo.InvariantCulture) + joined[1..];
     }
 }

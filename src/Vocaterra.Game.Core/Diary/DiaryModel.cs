@@ -33,6 +33,11 @@ public sealed record DiarySpeakerHit(DiaryBox Box, string LineId);
 /// <param name="Index">The tab index (0 = Today, 1 = Entries) or day index.</param>
 public sealed record DiaryIndexHit(DiaryBox Box, int Index);
 
+/// <summary>A clickable Spanish answer suggestion chip drawn on the diary's page.</summary>
+/// <param name="Box">The chip's rectangle on the interface canvas.</param>
+/// <param name="Text">The suggested Spanish answer text.</param>
+public sealed record DiarySuggestionHit(DiaryBox Box, string Text);
+
 /// <summary>
 /// The diary screen's state (DY01, DY03, DY05): whether it is open, active tab (<see cref="DiaryTab"/>), scroll offsets, selected day on
 /// the Entries tab, today's guided questions, typing/listening/thinking state, and clickable hit regions populated on draw. Plain values; no clock.
@@ -94,6 +99,12 @@ public sealed class DiaryModel
 
     /// <summary>The speaker buttons drawn on the right page on the last frame (for mouse clicks).</summary>
     public List<DiarySpeakerHit> SpeakerHits { get; } = [];
+
+    /// <summary>The clickable answer suggestion chips drawn on the right page on the last frame.</summary>
+    public List<DiarySuggestionHit> SuggestionHits { get; } = [];
+
+    /// <summary>The answer text box rectangle drawn on the last frame (clicking it starts typing), or <see langword="null"/> when not shown.</summary>
+    public DiaryBox? InputBoxHit { get; set; }
 
     /// <summary>Opens the diary at the top of the requested tab.</summary>
     /// <param name="tab">Which tab to open on (default <see cref="DiaryTab.Today"/>).</param>
@@ -179,6 +190,20 @@ public sealed class DiaryModel
     {
         IsTyping = true;
         Notice = null;
+    }
+
+    /// <summary>Fills the answer text box with <paramref name="text"/> and opens typing so the player can edit or send it.</summary>
+    /// <param name="text">The suggested answer to place in the text box.</param>
+    public void FillEntry(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        Entry.Clear();
+        foreach (var ch in text)
+        {
+            _ = Entry.Insert(ch);
+        }
+
+        BeginTyping();
     }
 
     /// <summary>Closes the answer text box without clearing its text.</summary>

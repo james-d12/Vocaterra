@@ -240,6 +240,63 @@ public sealed class DiaryQuestionsTests
         Assert.True(model.ShowEnglish);
     }
 
+    [Fact]
+    public void GivenTypedDiaryText_When_BackspaceIsHeldAcrossFrames_Then_ItRepeatsAndDeletesCharacters()
+    {
+        var session = TestGame.NewSession();
+        var model = new DiaryModel();
+        var screen = new DiaryScreen(model, new InputFocus(), static () => false, session: session);
+        Assert.True(screen.Open());
+
+        screen.HandleInput(TestInputFrame.Pressing(GameKey.W));
+        Assert.True(model.IsTyping);
+        foreach (var ch in "abcdef")
+        {
+            screen.Type(ch, alt: false);
+        }
+
+        Assert.Equal("abcdef", model.Entry.Text);
+
+        // Hold Backspace: first frame deletes 'f', after DelayFrames it repeats every IntervalFrames.
+        var heldFrames = KeyRepeater.DelayFrames + (2 * KeyRepeater.IntervalFrames) + 1;
+        for (var i = 0; i < heldFrames; i++)
+        {
+            screen.HandleInput(i == 0 ? TestInputFrame.Pressing(GameKey.Back) : TestInputFrame.Holding(GameKey.Back));
+        }
+
+        Assert.Equal("ab", model.Entry.Text);
+    }
+
+    [Fact]
+    public void GivenDiaryQuestions_When_ChosenAndSuggestionClicked_Then_SuggestionsMatchLogAndFillEntry()
+    {
+        var session = TestGame.NewSession();
+        var model = new DiaryModel();
+        var focus = new InputFocus();
+        var screen = new DiaryScreen(model, focus, static () => false, session: session);
+        Assert.True(screen.Open());
+
+        var howSuggestions = model.CurrentQuestion?.EffectiveSuggestions;
+        Assert.NotNull(howSuggestions);
+        Assert.NotEmpty(howSuggestions);
+        Assert.Contains("Estoy bien", howSuggestions);
+
+        // Clicking a suggestion fills the text entry and starts typing.
+        model.SuggestionHits.Add(new DiarySuggestionHit(new DiaryBox(10, 10, 120, 24), howSuggestions[0]));
+        screen.Click(20, 20, slow: false);
+        Assert.True(model.IsTyping);
+        Assert.True(focus.TextEntryActive);
+        Assert.Equal(howSuggestions[0], model.Entry.Text);
+
+        // Log-backed preterite question puts the logged food's suggestion first.
+        Do(session, WorldEvents.MealEaten, null, "fruta");
+        MeetNoun(session, "fruta");
+        var questions = DiaryQuestions.Choose(session.Diary, session.Words, session.Data, new HashSet<string>(StringComparer.Ordinal) { "pret" }, session.Bundle, session.Locale);
+        var ate = Assert.Single(questions, static q => q.PromptId == "diary.ate_today");
+        Assert.NotEmpty(ate.EffectiveSuggestions);
+        Assert.Contains("fruta", ate.EffectiveSuggestions[0], StringComparison.OrdinalIgnoreCase);
+    }
+
     private static AppliedTurn DrainOne(VoxelSession session)
     {
         var deadline = HangGuard.DeadlineAfter(10_000);

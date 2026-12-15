@@ -62,13 +62,13 @@ public sealed class DeathGearTests
         _ = sim.Equip(GearItems.Bag(sim, GearItems.Rucksack, 3), Back);
         sim.Inventory.SetSlot(45, new ItemStack(TestItems.Axe, 1)); // a stack of one in a slot only the worn bag gives
         sim.Inventory.SetSlot(46, new ItemStack(ItemId.Berry, 9));
-        sim.Inventory.SetSlot(5, new ItemStack(ItemId.Book, 1));
+        sim.Inventory.SetSlot(5, new ItemStack(ItemId.Stake, 1));
         sim.Inventory.SetSlot(6, new ItemStack(ItemId.Wood, 40));
 
         Tick(session);
 
         Assert.Equal(new ItemStack(TestItems.Axe, 1), sim.Inventory.Slots[45]);
-        Assert.Equal(new ItemStack(ItemId.Book, 1), sim.Inventory.Slots[5]);
+        Assert.Equal(new ItemStack(ItemId.Stake, 1), sim.Inventory.Slots[5]);
         Assert.True(sim.Inventory.Slots[46].IsEmpty);
         Assert.True(sim.Inventory.Slots[6].IsEmpty);
         Assert.Equal([(ItemId.Wood, 40), (ItemId.Berry, 9)], session.Chest!.Items);

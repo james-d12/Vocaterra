@@ -12,21 +12,25 @@ using Vocaterra.Game.UI.Common;
 namespace Vocaterra.Game.UI.Diary;
 
 /// <summary>
-/// The diary (U, or the diary item; DY01, DY03, DY05): the book's sibling, an open two-page spread on the book's cover and paper
-/// (<see cref="BookSpread"/>, the book's <see cref="BookGeometry"/>) with a green cover and two tabs (Today and Entries). Also draws the
+/// The diary (U; DY01, DY03, DY05): the book's sibling, an open two-page spread on the book's cover and paper
+/// (<see cref="BookSpread"/>, the book's <see cref="BookGeometry"/>) with a green cover and two ribbon tabs (Today and Entries). Also draws the
 /// one-line bedtime offer bar (<c>Write in your diary? (Enter / Esc)</c>) when prompted before sleep. Everything is drawn in code (D-game-5).
 /// </summary>
 public sealed class DiaryLayer : IFrameLayer
 {
+    private const int NotchDepth = 6;
     private static readonly Color CoverDark = new(28, 56, 40);
     private static readonly Color Cover = new(44, 88, 62);
     private static readonly Color CoverLight = new(66, 118, 86);
     private static readonly Color Accent = new(40, 96, 66);
+    private static readonly Color EntriesAccent = new(46, 86, 108);
+    private static readonly Color[] Ribbons = [Accent, EntriesAccent];
     private static readonly Color Ink = UiPalette.Ink.ToColor();
     private static readonly Color InkMeta = UiPalette.InkMeta.ToColor();
     private static readonly Color CorrectionInk = new(162, 74, 34);
     private static readonly Color WarnInk = new(170, 52, 42);
     private static readonly Color InputFill = new(246, 240, 224);
+    private static readonly Color SpeakerFill = new(246, 236, 210);
     private static readonly Color SelectedFill = new(226, 238, 224);
     private static readonly Color Cream = new(226, 236, 214);
     private static readonly Color Dim = new(6, 6, 14, 236);
@@ -55,21 +59,23 @@ public sealed class DiaryLayer : IFrameLayer
         view.Diary.TabHits.Clear();
         view.Diary.DayHits.Clear();
         view.Diary.SpeakerHits.Clear();
+        view.Diary.SuggestionHits.Clear();
+        view.Diary.InputBoxHit = null;
 
         spriteBatch.Draw(pixel, new Rectangle(0, 0, view.ViewportWidth, view.ViewportHeight), Dim);
 
         var geometry = new BookGeometry(view.ViewportWidth, view.ViewportHeight);
+        var tabAccent = Ribbons[(int)view.Diary.Tab];
         BookSpread.DrawCover(spriteBatch, pixel, geometry, CoverDark, Cover, CoverLight);
-        DrawTabs(spriteBatch, pixel, font, geometry, view);
         BookSpread.DrawPaper(spriteBatch, pixel, geometry);
 
         var left = geometry.ContentLeft;
         var right = geometry.ContentRight;
         var heading = view.Diary.Tab == DiaryTab.Today ? ui.Ui("diaryTitle") : ui.Ui("diaryTabEntries");
-        spriteBatch.DrawString(big, DrawHelpers.Fit(big, heading, right - left), new Vector2(left, geometry.TitleTop), Accent);
+        spriteBatch.DrawString(big, DrawHelpers.Fit(big, heading, right - left), new Vector2(left, geometry.TitleTop), tabAccent);
         var today = DrawHelpers.Fit(font, ui.Ui("diaryToday", ("day", session.Day.ToString(CultureInfo.InvariantCulture))), geometry.DetailRight - geometry.DetailLeft);
         spriteBatch.DrawString(font, today, new Vector2(geometry.DetailRight - DrawHelpers.Width(font, today), geometry.TitleTop + 16), InkMeta);
-        spriteBatch.Draw(pixel, new Rectangle(left, geometry.RuleTop, right - left, 2), Accent);
+        spriteBatch.Draw(pixel, new Rectangle(left, geometry.RuleTop, right - left, 2), tabAccent);
         spriteBatch.Draw(pixel, new Rectangle(geometry.DetailLeft, geometry.RuleTop, geometry.DetailRight - geometry.DetailLeft, 1), BookSpread.PageEdgeLine);
 
         if (view.Diary.Tab == DiaryTab.Today)
@@ -82,6 +88,8 @@ public sealed class DiaryLayer : IFrameLayer
             DrawEntriesLeft(spriteBatch, pixel, font, geometry, view);
             DrawEntriesRight(spriteBatch, pixel, font, geometry, view);
         }
+
+        DrawRibbons(spriteBatch, pixel, font, geometry, view);
 
         var hintRoom = geometry.Panel.Width - 56;
         var hints = view.Diary.IsTyping
@@ -105,23 +113,33 @@ public sealed class DiaryLayer : IFrameLayer
         DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, text, boxWidth - 20), new Vector2(box.Left + 18, box.Top + 8), Cream);
     }
 
-    private static void DrawTabs(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, BookGeometry geometry, FrameView view)
+    // Ribbon bookmarks hanging from the top of the cover over the paper, matching BookLayer.DrawRibbons so tabs are never clipped by the paper.
+    private static void DrawRibbons(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, BookGeometry geometry, FrameView view)
     {
         var ui = view.Session.Locale;
         string[] labels = [ui.Ui("diaryTabToday"), ui.Ui("diaryTabEntries")];
-        var x = geometry.Paper.X + 16;
-        var tabTop = geometry.Panel.Y + 6;
-        var tabHeight = Math.Max(22, geometry.Paper.Y - tabTop);
         for (var i = 0; i < labels.Length; i++)
         {
             var active = (i == 0 && view.Diary.Tab == DiaryTab.Today) || (i == 1 && view.Diary.Tab == DiaryTab.Entries);
-            var w = Math.Max(92, (int)Math.Ceiling(DrawHelpers.Width(font, labels[i])) + 28);
-            var rect = new Rectangle(x, tabTop, w, tabHeight);
-            spriteBatch.Draw(pixel, rect, active ? InputFill : CoverDark);
-            DrawHelpers.Border(spriteBatch, pixel, rect, 1, active ? Accent : CoverLight);
-            spriteBatch.DrawString(font, labels[i], new Vector2(rect.Left + 14, rect.Top + 4), active ? Accent : Cream);
-            view.Diary.TabHits.Add(new DiaryIndexHit(new DiaryBox(rect.X, rect.Y, rect.Width, rect.Height), i));
-            x += w + 8;
+            var rect = new Rectangle(geometry.TabsLeft + (i * (BookGeometry.TabWidth + BookGeometry.TabGap)), geometry.Panel.Y + 4, BookGeometry.TabWidth, BookGeometry.TabHeight);
+            var colour = Ribbons[i];
+            var shade = active ? Lighten(colour, UiPalette.ActiveRibbonLighten) : colour;
+            var body = new Rectangle(rect.X, rect.Y, rect.Width, rect.Height + (active ? 6 : 0));
+            spriteBatch.Draw(pixel, new Rectangle(body.X - 1, body.Y, body.Width + 2, body.Height), Darken(colour, 0.45));
+            spriteBatch.Draw(pixel, body, shade);
+            spriteBatch.Draw(pixel, new Rectangle(body.X + 3, body.Y, 1, body.Height), Lighten(shade, 0.18));
+
+            var middle = body.X + (body.Width / 2);
+            for (var r = 0; r < NotchDepth; r++)
+            {
+                var half = NotchDepth - r;
+                spriteBatch.Draw(pixel, new Rectangle(middle - half, body.Bottom - 1 - r, half * 2, 1), BookSpread.Paper);
+            }
+
+            var label = DrawHelpers.Fit(font, labels[i], rect.Width - 12);
+            var labelX = rect.X + ((rect.Width - (int)DrawHelpers.Width(font, label)) / 2);
+            DrawHelpers.Text(spriteBatch, font, label, new Vector2(labelX, geometry.TabsTop), UiPalette.RibbonLabel.ToColor());
+            view.Diary.TabHits.Add(new DiaryIndexHit(new DiaryBox(body.X, body.Y, body.Width, body.Height), i));
         }
     }
 
@@ -177,18 +195,26 @@ public sealed class DiaryLayer : IFrameLayer
         if (diary.CurrentQuestion is { } current)
         {
             var progress = ui.Ui("diaryProgress", ("index", (diary.QuestionIndex + 1).ToString(CultureInfo.InvariantCulture)), ("count", diary.Questions.Count.ToString(CultureInfo.InvariantCulture)));
-            var qLines = BookLayer.Wrap(font, current.Spanish, width);
+            var hasRecording = current.RecordingId is { } recId && view.Recordings.Has(recId);
+            var qWidth = hasRecording ? Math.Max(80, width - BookSpeakers.ButtonSize - BookSpeakers.Gap) : width;
+            var qLines = BookLayer.Wrap(font, current.Spanish, qWidth);
             IReadOnlyList<string> glossLines = diary.ShowEnglish && !string.IsNullOrEmpty(current.English) ? BookLayer.Wrap(font, current.English, width) : [];
             IReadOnlyList<string> noticeLines = diary.Notice is { Length: > 0 } notice ? BookLayer.Wrap(font, notice, width) : [];
+            var suggestions = diary.Thinking ? [] : current.EffectiveSuggestions;
+            var chipLayout = LayoutSuggestionChips(suggestions, font, width);
+            var suggestionsHeight = chipLayout.Count > 0 ? 8 + BookGeometry.LineHeight + chipLayout[^1].Bottom : 0;
             var inputHeight = 30;
             var activeHeight = BookGeometry.LineHeight
                 + (qLines.Count * BookGeometry.LineHeight)
                 + (glossLines.Count * BookGeometry.LineHeight)
                 + 8
                 + inputHeight
-                + (noticeLines.Count > 0 ? 6 + (noticeLines.Count * BookGeometry.LineHeight) : 0);
+                + (noticeLines.Count > 0 ? 6 + (noticeLines.Count * BookGeometry.LineHeight) : 0)
+                + suggestionsHeight;
 
-            var activeTop = Math.Max(geometry.ContentTop, bottomLimit - activeHeight);
+            var naturalTop = geometry.ContentTop + (history.Count > 0 ? (history.Count * BookGeometry.LineHeight) + 10 : 0);
+            var pinnedTop = Math.Max(geometry.ContentTop, bottomLimit - activeHeight);
+            var activeTop = Math.Min(naturalTop, pinnedTop);
             var historyRoom = activeTop - geometry.ContentTop - 10;
             var historyVisible = Math.Max(0, historyRoom / BookGeometry.LineHeight);
             if (historyVisible > 0 && history.Count > 0)
@@ -204,7 +230,7 @@ public sealed class DiaryLayer : IFrameLayer
             for (var i = 0; i < qLines.Count; i++)
             {
                 spriteBatch.DrawString(font, qLines[i], new Vector2(x, cursorY), Accent);
-                if (i == 0 && current.RecordingId is { } rec && view.Recordings.Has(rec))
+                if (i == 0 && hasRecording && current.RecordingId is { } rec)
                 {
                     DrawSpeakerButton(spriteBatch, pixel, x + width - BookSpeakers.ButtonSize, cursorY + 2, rec, diary);
                 }
@@ -220,9 +246,10 @@ public sealed class DiaryLayer : IFrameLayer
 
             cursorY += 6;
             var box = new Rectangle(x, cursorY, width, inputHeight);
+            diary.InputBoxHit = new DiaryBox(box.X, box.Y, box.Width, box.Height);
             spriteBatch.Draw(pixel, box, InputFill);
             DrawHelpers.Border(spriteBatch, pixel, box, diary.IsTyping || diary.Listening ? 2 : 1, diary.IsTyping || diary.Listening ? Accent : BookSpread.PageEdgeLine);
-            var typed = diary.Entry.Text;
+            var entry = diary.Entry;
             var textY = box.Top + ((box.Height - 18) / 2);
             if (diary.Thinking)
             {
@@ -232,10 +259,15 @@ public sealed class DiaryLayer : IFrameLayer
             {
                 spriteBatch.DrawString(font, DrawHelpers.Fit(font, ui.Ui("diaryListening"), width - 16), new Vector2(box.Left + 8, textY), Accent);
             }
-            else if (typed.Length > 0 || diary.IsTyping)
+            else if (entry.Text.Length > 0 || diary.IsTyping)
             {
-                var (visibleText, _) = TextWrap.Window(diary.IsTyping ? typed + "|" : typed, int.MaxValue, width - 16, text => DrawHelpers.Width(font, text));
+                var (visibleText, caretOffset) = TextWrap.Window(entry.Text, entry.Caret, width - 16, text => DrawHelpers.Width(font, text));
                 spriteBatch.DrawString(font, visibleText, new Vector2(box.Left + 8, textY), Ink);
+                if (diary.IsTyping && (view.Tick / 30) % 2 == 0)
+                {
+                    var caretX = DrawHelpers.Width(font, visibleText[..caretOffset]);
+                    spriteBatch.Draw(pixel, new Rectangle((int)(box.Left + 8 + caretX), box.Top + 5, 2, box.Height - 10), Accent);
+                }
             }
             else
             {
@@ -247,6 +279,21 @@ public sealed class DiaryLayer : IFrameLayer
             {
                 spriteBatch.DrawString(font, row, new Vector2(x, cursorY), WarnInk);
                 cursorY += BookGeometry.LineHeight;
+            }
+
+            if (chipLayout.Count > 0)
+            {
+                cursorY += 6;
+                spriteBatch.DrawString(font, DrawHelpers.Fit(font, ui.Ui("diarySuggestions"), width), new Vector2(x, cursorY), InkMeta);
+                cursorY += BookGeometry.LineHeight;
+                foreach (var chip in chipLayout)
+                {
+                    var chipRect = new Rectangle(x + chip.X, cursorY + chip.Y, chip.Width, chip.Height);
+                    spriteBatch.Draw(pixel, chipRect, SelectedFill);
+                    DrawHelpers.Border(spriteBatch, pixel, chipRect, 1, CoverLight);
+                    spriteBatch.DrawString(font, chip.Label, new Vector2(chipRect.Left + 8, chipRect.Top + 3), Accent);
+                    diary.SuggestionHits.Add(new DiarySuggestionHit(new DiaryBox(chipRect.X, chipRect.Y, chipRect.Width, chipRect.Height), chip.Text));
+                }
             }
         }
         else
@@ -383,12 +430,51 @@ public sealed class DiaryLayer : IFrameLayer
     private static void DrawSpeakerButton(SpriteBatch spriteBatch, Texture2D pixel, int x, int y, string lineId, DiaryModel diary)
     {
         var box = new Rectangle(x, y, BookSpeakers.ButtonSize, BookSpeakers.ButtonSize);
-        spriteBatch.Draw(pixel, box, SelectedFill);
+        spriteBatch.Draw(pixel, box, SpeakerFill);
         DrawHelpers.Border(spriteBatch, pixel, box, 1, Accent);
-        // Simple speaker glyph in code (D-game-5): small square + horn bar.
-        spriteBatch.Draw(pixel, new Rectangle(box.X + 4, box.Y + 6, 4, 6), Accent);
-        spriteBatch.Draw(pixel, new Rectangle(box.X + 8, box.Y + 4, 3, 10), Accent);
-        spriteBatch.Draw(pixel, new Rectangle(box.X + 13, box.Y + 6, 2, 6), CoverLight);
+        spriteBatch.Draw(pixel, new Rectangle(x + 3, y + 6, 3, 4), Accent);
+        spriteBatch.Draw(pixel, new Rectangle(x + 6, y + 4, 2, 8), Accent);
+        spriteBatch.Draw(pixel, new Rectangle(x + 8, y + 2, 2, 12), Accent);
+        spriteBatch.Draw(pixel, new Rectangle(x + 11, y + 5, 1, 6), Accent);
+        spriteBatch.Draw(pixel, new Rectangle(x + 13, y + 3, 1, 10), Accent);
         diary.SpeakerHits.Add(new DiarySpeakerHit(new DiaryBox(box.X, box.Y, box.Width, box.Height), lineId));
+    }
+
+    private static Color Lighten(Color colour, double amount) =>
+        new((int)(colour.R + ((255 - colour.R) * amount)), (int)(colour.G + ((255 - colour.G) * amount)), (int)(colour.B + ((255 - colour.B) * amount)));
+
+    private static Color Darken(Color colour, double amount) =>
+        new((int)(colour.R * (1 - amount)), (int)(colour.G * (1 - amount)), (int)(colour.B * (1 - amount)));
+
+    private readonly record struct SuggestionChip(int X, int Y, int Width, int Height, string Label, string Text)
+    {
+        public int Bottom => Y + Height;
+    }
+
+    private static List<SuggestionChip> LayoutSuggestionChips(IReadOnlyList<string> suggestions, SpriteFontBase font, int maxWidth)
+    {
+        const int ChipHeight = 24;
+        const int ChipPad = 16;
+        const int GapX = 6;
+        const int GapY = 6;
+
+        var chips = new List<SuggestionChip>(suggestions.Count);
+        var cx = 0;
+        var cy = 0;
+        foreach (var text in suggestions)
+        {
+            var label = DrawHelpers.Fit(font, text, Math.Max(40, maxWidth - ChipPad));
+            var chipWidth = Math.Min(maxWidth, (int)Math.Ceiling(DrawHelpers.Width(font, label)) + ChipPad);
+            if (cx > 0 && cx + chipWidth > maxWidth)
+            {
+                cx = 0;
+                cy += ChipHeight + GapY;
+            }
+
+            chips.Add(new SuggestionChip(cx, cy, chipWidth, ChipHeight, label, text));
+            cx += chipWidth + GapX;
+        }
+
+        return chips;
     }
 }

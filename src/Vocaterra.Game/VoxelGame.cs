@@ -550,9 +550,9 @@ public sealed partial class VoxelGame : IDisposable
         _screens = new ScreenStack(
             [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
             [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
-        var openBook = new DelegateCommand(_bookScreen.Open); // J and the book item (S20)
-        var openDiary = new DelegateCommand(() => _ = _diaryScreen.Open()); // U and the diary item (DY01)
-        _worldInput = new WorldInput(_sim, _look, _live, openBook, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell), openDiary);
+        var openBook = new DelegateCommand(_bookScreen.Open); // J
+        var openDiary = new DelegateCommand(() => _ = _diaryScreen.Open()); // U (DY01)
+        _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
             Save: new DelegateCommand(SaveNow),

@@ -7,7 +7,7 @@ using Vocaterra.Nlp.Core.Audio;
 namespace Vocaterra.Game.Core.Diary;
 
 /// <summary>
-/// The diary (DY01, DY03, DY04, DY05): its own key (<c>diary</c> in <see cref="ControlTable"/>) or the diary item opens it; Esc or its key
+/// The diary (DY01, DY03, DY04, DY05): its own key (<c>diary</c> in <see cref="ControlTable"/>) opens it; Esc or its key
 /// closes it. Two tabs: Today (day log + guided Spanish questions with typing, speaking, truth check, and tomorrow plans) and Entries (past
 /// days newest first with speaker buttons). Takes the keyboard while open.
 /// </summary>
@@ -22,6 +22,7 @@ public sealed class DiaryScreen : IScreen
     private readonly Action<string, bool>? _speakLine;
     private readonly OpenKeySwallow? _swallow;
     private readonly Action<string> _console;
+    private TextEditKeys _textEdits = new();
 
     /// <summary>Creates the diary's behaviour.</summary>
     /// <param name="diary">The diary's state.</param>
@@ -176,6 +177,27 @@ public sealed class DiaryScreen : IScreen
             {
                 _speakLine?.Invoke(hit.LineId, slow);
                 return;
+            }
+        }
+
+        if (_diary.Tab == DiaryTab.Today && _diary.CurrentQuestion is not null && !_diary.Thinking && !_diary.Listening)
+        {
+            foreach (var hit in _diary.SuggestionHits)
+            {
+                if (hit.Box.Contains(x, y))
+                {
+                    _diary.FillEntry(hit.Text);
+                    _textEdits = new TextEditKeys();
+                    _focus.TextEntryActive = true;
+                    return;
+                }
+            }
+
+            if (_diary.InputBoxHit is { } inputBox && inputBox.Contains(x, y) && !_diary.IsTyping)
+            {
+                _diary.BeginTyping();
+                _textEdits = new TextEditKeys();
+                _focus.TextEntryActive = true;
             }
         }
     }
@@ -354,6 +376,7 @@ public sealed class DiaryScreen : IScreen
             if (input.Pressed(GameKey.W))
             {
                 _diary.BeginTyping();
+                _textEdits = new TextEditKeys();
                 _focus.TextEntryActive = true;
                 _swallow?.Arm('w');
                 return;
@@ -382,6 +405,12 @@ public sealed class DiaryScreen : IScreen
                     _speakLine?.Invoke(rec, true);
                 }
 
+                return;
+            }
+
+            if (input.Pressed(GameKey.H))
+            {
+                _diary.ShowEnglish = !_diary.ShowEnglish;
                 return;
             }
 
@@ -477,23 +506,28 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
-        if (input.Pressed(GameKey.Back))
+        var edits = _textEdits.Step(input);
+        if (edits.Backspace)
         {
             _ = _diary.Entry.Backspace();
         }
-        else if (input.Pressed(GameKey.Delete))
+
+        if (edits.Delete)
         {
             _ = _diary.Entry.Delete();
         }
-        else if (input.Pressed(GameKey.Left))
+
+        if (edits.Left)
         {
             _diary.Entry.MoveLeft();
         }
-        else if (input.Pressed(GameKey.Right))
+
+        if (edits.Right)
         {
             _diary.Entry.MoveRight();
         }
-        else if (input.Pressed(GameKey.Home))
+
+        if (input.Pressed(GameKey.Home))
         {
             _diary.Entry.Home();
         }

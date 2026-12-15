@@ -1,4 +1,3 @@
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Gear;
 using Vocaterra.Game.Core.Stats;
 using Vocaterra.Game.Core.Tests.TestSupport;
@@ -21,13 +20,13 @@ public sealed class StartingClothesTests
     }
 
     [Fact]
-    public void Given_ANewGame_When_TheBagIsRead_Then_ItHoldsOnlyTheBookAndTheDiary()
+    public void Given_ANewGame_When_TheBagIsRead_Then_ItIsEmpty()
     {
         var session = TestGame.NewSession();
 
         var held = session.Simulation.Inventory.Slots.Where(static s => !s.IsEmpty).ToList();
 
-        Assert.Equal([ItemId.Book, ItemId.Diary], held.Select(static s => s.Item));
+        Assert.Empty(held);
     }
 
     [Fact]

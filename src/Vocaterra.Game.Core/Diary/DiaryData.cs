@@ -76,12 +76,12 @@ public sealed class DiaryData
         var root = doc.RootElement;
         if (!root.TryGetProperty("schemaVersion", out var version) || version.GetInt32() != 1)
         {
-            throw new InvalidDataException("game/diary.json: schemaVersion must be 1.");
+            throw new InvalidDataException($"{GameFiles.Diary}: schemaVersion must be 1.");
         }
 
         if (!root.TryGetProperty("activities", out var activitiesEl) || activitiesEl.ValueKind != JsonValueKind.Array)
         {
-            throw new InvalidDataException("game/diary.json: missing activities array.");
+            throw new InvalidDataException($"{GameFiles.Diary}: missing activities array.");
         }
 
         var activities = new List<DiaryActivityRule>();
@@ -92,7 +92,7 @@ public sealed class DiaryData
             var kind = RequiredString(item, "kind");
             if (!seen.Add(verb))
             {
-                throw new InvalidDataException($"game/diary.json: duplicate verb '{verb}'.");
+                throw new InvalidDataException($"{GameFiles.Diary}: duplicate verb '{verb}'.");
             }
 
             activities.Add(new DiaryActivityRule(verb, kind));
@@ -100,18 +100,18 @@ public sealed class DiaryData
 
         if (activities.Count == 0)
         {
-            throw new InvalidDataException("game/diary.json: activities must not be empty.");
+            throw new InvalidDataException($"{GameFiles.Diary}: activities must not be empty.");
         }
 
         if (!root.TryGetProperty("reward", out var rewardEl) || !rewardEl.TryGetProperty("stamina", out var staminaEl))
         {
-            throw new InvalidDataException("game/diary.json: missing reward.stamina.");
+            throw new InvalidDataException($"{GameFiles.Diary}: missing reward.stamina.");
         }
 
         var stamina = staminaEl.GetDouble();
         if (!(stamina > 0) || stamina > 100)
         {
-            throw new InvalidDataException("game/diary.json: reward.stamina must be in (0, 100].");
+            throw new InvalidDataException($"{GameFiles.Diary}: reward.stamina must be in (0, 100].");
         }
 
         var keptToast = RequiredString(root, "keptToast");
@@ -124,7 +124,7 @@ public sealed class DiaryData
     {
         if (!parent.TryGetProperty(name, out var el) || el.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(el.GetString()))
         {
-            throw new InvalidDataException($"game/diary.json: missing or empty '{name}'.");
+            throw new InvalidDataException($"{GameFiles.Diary}: missing or empty '{name}'.");
         }
 
         return el.GetString()!;

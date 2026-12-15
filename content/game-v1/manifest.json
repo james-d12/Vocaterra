@@ -131,7 +131,7 @@
 {"path":"game/diary.json","sha256":"b05441007244905e59acdb4f13c960eff265499701f996d107d2cd4b971905b9","bytes":770},
 {"path":"game/equipment.json","sha256":"fec7e4cc948957687761d80f56976f16ca85a03b673b445d3afa28697408af56","bytes":1464},
 {"path":"game/host-events.json","sha256":"852036b2bd38a6966d530388019663c0dc2f3c28e2df6d1ae3e2afd93084d7b3","bytes":5941},
-{"path":"game/items.json","sha256":"b6f36180a4dc6788e09433741a95f5340140bf378e820a30e3911e6b61129fe8","bytes":7235},
+{"path":"game/items.json","sha256":"b5319cba962fabdf472d2e155fac6a07a146b62c12366ba683f5915cc3e828c1","bytes":7073},
 {"path":"game/land.json","sha256":"a064b8f8a39e3f77d3ea5abcab9ac91dd64fb4021f8718f2707055ef108d3f58","bytes":714},
 {"path":"game/lessons.json","sha256":"4fd9b90b8ae74255e64717c8e42291b12365474b9f3c865519a8e8d5d61b1f27","bytes":528},
 {"path":"game/lessons/ayer-en-el-pueblo.json","sha256":"6e3584eed817eafa2d2d2596c49b2b7b593df6e8313192ef6af4eabd39914342","bytes":4747},
@@ -150,7 +150,7 @@
 {"path":"game/lessons/tengo-y-necesito.json","sha256":"46d200003479d1c6d4fb0e10c13bc2cf1d11df919976426f68dcab0a3636f22f","bytes":3441},
 {"path":"game/light.json","sha256":"a1210de79cc98fc0262e6403afb5d307c9e3a13de9be816483479f2b1855fbe3","bytes":416},
 {"path":"game/needs.json","sha256":"4706c9a1240fae36405de4fa4b60462627cba0582eac848fdc8f008be8a3dcd2","bytes":4295},
-{"path":"game/nouns.json","sha256":"c4fa772d74a718c212ef5f48ff0945a66760d69e9439f7fc44aa12e86f3c74f9","bytes":5604},
+{"path":"game/nouns.json","sha256":"8b239158d4394dd86ba676d9df8970fab96ba1df40185f122928bc6ef3fe78b2","bytes":5591},
 {"path":"game/npcs.json","sha256":"c10b363b8861766d3b50dda0ee85305385da3c44683e4efb37c3d4e9429039d9","bytes":330},
 {"path":"game/npcs/baker.json","sha256":"8bf103fafed3e798387284052ba5e334ed2495acb484785f18fb848116a93fa0","bytes":1177},
 {"path":"game/npcs/farmer.json","sha256":"789949ac1b0ea4a1f1fc4e63939bdd5ea97cc0c1fe5cace820d2d027ca53d197","bytes":1212},
@@ -173,7 +173,7 @@
 {"path":"game/procedures/pan.json","sha256":"3b3a011555bb79537f48d60bbced70c6dbd6d73ab6d5159954826382839e0d54","bytes":1262},
 {"path":"game/recipes.json","sha256":"1d88849918f58685ba6d111652251eb7146dcf04645d846ee91a8a7e7548fdeb","bytes":6253},
 {"path":"game/scene.json","sha256":"6f890ce90b654cb81caa14db9bcf9bda0371d2f18626aca4774e3b3a0611b22e","bytes":32999},
-{"path":"game/session.json","sha256":"4b8bcd7dbbd48689122bde5e11746f23dd439adae8778b9f36b8a38914167ce5","bytes":528},
+{"path":"game/session.json","sha256":"8ebe0ea68c38fb7851a879807601698166f5a693bb63044f1d7d0cddda6ef909","bytes":513},
 {"path":"game/stations.json","sha256":"f39a784e917749097931c3bbaf74eecc3f7ca55708d4594e459f0e09025bab70","bytes":457},
 {"path":"game/temperature.json","sha256":"d6a7bd74bf3f2206d5fada3bdf421ae39aae1b9163e8a60cd7a3b2fa2d3d83a3","bytes":2560},
 {"path":"game/tips.json","sha256":"25a5bbf26970803416f288129322d56ddbc8088deae7e148724ab4c97c9a7138","bytes":1314},
@@ -2215,4 +2215,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"e0c79e87d5f3dfbe5919ae03d281db5b3cf6bdde03252f08d967889d6ca97b0d"}
+],"bundleHash":"0122c7889ffb249785de08fce0cd534964f0a6e1d62ae177c562e137f3c9e69d"}

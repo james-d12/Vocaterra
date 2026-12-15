@@ -1,7 +1,6 @@
 using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Diary;
@@ -18,27 +17,15 @@ public sealed class DiaryScreenTests
     }
 
     [Fact]
-    public void GivenANewGame_When_TheBagIsRead_Then_TheDiaryIsThereBesideTheBook()
+    public void GivenANewGame_When_TheBagIsRead_Then_NoBookOrDiaryItemsAreInTheCatalogueOrBag()
     {
         var session = TestGame.NewSession();
 
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Book));
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Diary));
-        Assert.Equal("diary", session.Data.Items.Get(ItemId.Diary).Name);
-        Assert.Equal("diario", session.Nouns.ForItem(ItemId.Diary)?.Lemma);
-    }
-
-    [Fact]
-    public void GivenTheDiaryItemSelected_When_TheRightButtonIsClicked_Then_ItIsUsedOnlyWithTheMouseCaptured()
-    {
-        var diary = new ItemStack(ItemId.Diary, 1);
-        var click = new TestInputFrame { RightDown = true };
-
-        Assert.True(DiaryItemUse.Applies(click, captured: true, diaryOpen: false, diary));
-        Assert.False(DiaryItemUse.Applies(click, captured: false, diaryOpen: false, diary));
-        Assert.False(DiaryItemUse.Applies(click, captured: true, diaryOpen: true, diary));
-        Assert.False(DiaryItemUse.Applies(click, captured: true, diaryOpen: false, new ItemStack(ItemId.Book, 1)));
-        Assert.False(DiaryItemUse.Applies(new TestInputFrame { RightDown = true, PreviousRightDown = true }, captured: true, diaryOpen: false, diary)); // a held button is no click
+        Assert.Null(session.Data.Items.Find("book"));
+        Assert.Null(session.Data.Items.Find("diary"));
+        Assert.All(session.Simulation.Inventory.Slots, static slot => Assert.True(slot.IsEmpty));
+        Assert.Equal("libro", session.Nouns.ForLemma("libro")?.Lemma);
+        Assert.Equal("diario", session.Nouns.ForLemma("diario")?.Lemma);
     }
 
     [Fact]

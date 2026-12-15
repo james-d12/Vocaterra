@@ -3,8 +3,8 @@ using Vocaterra.Game.Core.Voxel;
 namespace Vocaterra.Game.Core.Items;
 
 /// <summary>
-/// The item kinds that code refers to by behaviour: the log that becomes planks, the torch that is placed, the berry a bush drops, the bottle that fills, the book that
-/// opens, the coin that pays, and the stake and the camp kit of the plot. Every other item is a row of <c>game/items.json</c> alone (I01), known by its
+/// The item kinds that code refers to by behaviour: the log that becomes planks, the torch that is placed, the berry a bush drops, the bottle that fills,
+/// the coin that pays, and the stake and the camp kit of the plot. Every other item is a row of <c>game/items.json</c> alone (I01), known by its
 /// <see cref="ItemDefinition.Name"/> and its numeric id, and a value of this type that has no member is such an item (<c>(ItemId)100</c>): it works everywhere an item can.
 /// The numeric values are saved in the digest and stay as they were; a value is never changed or reused. The loader (<see cref="ItemCatalogue"/>) checks each member against
 /// the data row with the same id and name. Spanish names are not here; each kind's noun is the bundle's <c>game/nouns.json</c>, keyed by <see cref="ItemDefinition.Name"/>.
@@ -26,9 +26,6 @@ public enum ItemId : ushort
     /// <summary>A bottle of water (<c>agua</c>): an empty <see cref="Bottle"/> filled at the river, or water the guide gives (S6).</summary>
     WaterBottle = 27,
 
-    /// <summary>The learner's book (S20, D-game-16): given at the start; using it (selected, right-click) opens the book.</summary>
-    Book = 29,
-
     /// <summary>A coin (<c>moneda</c>, village-plan V03): what an order pays and what a purchase costs (<see cref="Npc.NpcEffectKind.Sell"/>).</summary>
     Coin = 30,
 
@@ -37,9 +34,6 @@ public enum ItemId : ushort
 
     /// <summary>The camp kit (<c>equipo</c>, labelled <c>equipo de campamento</c>, Y11): a tent, a bedroll and a fire ring in one piece; the mayor gives it with the plot (<see cref="Npc.NpcEffectKind.SellPlot"/>), Y12 places it on the owned land.</summary>
     CampKit = 36,
-
-    /// <summary>The learner's diary (<c>diario</c>, DY01, diary-plan 3.1): given at the start beside the book; using it (selected, right-click) or its key opens the diary.</summary>
-    Diary = 37,
 }
 
 /// <summary>

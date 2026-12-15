@@ -52,8 +52,7 @@ an icon, pips, lamps or a tick), `VerbLabels.cs` (the English table of a verb fo
 **The record and the bundle (what the book reads).** The learner's record gains, per form, the question flag and the last use (`FormRow.Question`,
 `FormRow.Last`; a save of version 2 keeps them). Lessons gain `summary` (optional) and the step ids (`LessonRecordRow.StepIds`, from which the book groups
 the steps into units by their prefix: `u1-hello` is unit `u1`). `game/glosses.json` is new (the verbs' English, `VerbGlosses`; it is in the manifest and
-`provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book item is `ItemId.Book` (29), given by
-`VoxelSession` at a new game; a loaded save puts its own slots back.
+`provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book opens directly with **J** (no inventory item is needed).
 
 **Demo and flags.** The flags open the book for screenshots once the steps are done: `--book` (the nouns page, the same as `--journal`),
 `--book-page nouns|verbs|phrases|lessons|said`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and

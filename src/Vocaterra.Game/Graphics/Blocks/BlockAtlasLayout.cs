@@ -256,7 +256,7 @@ public enum BlockCell
     /// <summary>A signpost board with no word: the sides of a board that are not meant to be read (S15).</summary>
     SignBlank,
 
-    /// <summary>The icon of the learner's book (the item, S20): a closed book with a brown cover and cream pages.</summary>
+    /// <summary>The icon of the former book item (S20); no item names it since the book item was removed, kept so no other cell moves.</summary>
     IconBook,
 
     /// <summary>The front of the fisher's head (village-plan V05): a grey beard.</summary>
@@ -450,9 +450,6 @@ public enum BlockCell
 
     /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
     IconPlanks,
-
-    /// <summary>The icon of the diary (the item, DY01): a closed book with a dark green cover, a brass clasp on a strap and a red ribbon hanging below. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
-    IconDiary,
 }
 
 /// <summary>
@@ -597,8 +594,6 @@ public static class BlockAtlasLayout
         ["bottle"] = BlockCell.IconBottle,
         ["water-bottle"] = BlockCell.IconWaterBottle,
         ["bread"] = BlockCell.IconBread,
-        ["book"] = BlockCell.IconBook,
-        ["diary"] = BlockCell.IconDiary,
         ["coin"] = BlockCell.IconCoin,
         ["apple"] = BlockCell.IconApple,
         ["axe"] = BlockCell.IconAxe,

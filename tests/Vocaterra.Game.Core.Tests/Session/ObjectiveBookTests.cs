@@ -42,7 +42,7 @@ public sealed class ObjectiveBookTests
         Assert.Equal(["item_picked_up", "plot_bought", "camp_placed", "fire_lit"], land.Steps.Select(static s => s.Trigger.Event));
         Assert.Equal("camp.fire", land.Steps[3].Trigger.Detail); // Y12: the placed ring, not Luna's firering
         Assert.Equal(("innkeeper.night", "camp.guide", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon));
-        Assert.Equal([ItemId.Book, ItemId.Diary], Book.Grants);
+        Assert.Empty(Book.Grants);
 
         var camp = Book.Find("camp")!;
         Assert.Equal("Campamento", camp.Title);
@@ -100,7 +100,7 @@ public sealed class ObjectiveBookTests
             Book.Find("camp")!,
             fire with { Steps = [fire.Steps[0] with { Restore = "look-around", Trigger = new Trigger(WorldEvents.TalkOpened, Npc: "miller") }] },
         };
-        var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(broken, "guide.no.such.pool", [ItemId.Book], "nowhere"));
+        var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(broken, "guide.no.such.pool", [], "nowhere"));
 
         var problems = GameDataValidator.Validate(data);
 
@@ -199,11 +199,11 @@ public sealed class ObjectiveBookTests
         Assert.DoesNotContain(GameDataValidator.Validate(TestGame.Data), static p => p.StartsWith("game/objectives", StringComparison.Ordinal) || p.StartsWith("game/session", StringComparison.Ordinal));
 
     [Fact]
-    public void TheSessionGrantsTheBookFromTheData()
+    public void TheSessionStartsWithAnEmptyBagFromTheData()
     {
         var session = TestGame.NewSession();
 
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Book));
+        Assert.All(session.Simulation.Inventory.Slots, static s => Assert.True(s.IsEmpty));
     }
 
     [Fact]
