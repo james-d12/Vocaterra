@@ -61,6 +61,7 @@ public static class DiaryTruthCheck
     /// <param name="bundle">The content bundle (the <c>diary.reply.*</c> dialogue pools).</param>
     /// <param name="day">The village day (used for deterministic variant selection).</param>
     /// <param name="questionIndex">The zero-based question index on the page (used for deterministic variant selection).</param>
+    /// <param name="yesterdayPlan">Yesterday's plan when answering <see cref="DiaryQuestions.PlanFollowUpPromptId"/> (DY04), or <see langword="null"/>.</param>
     public static DiaryReply Evaluate(
         DiaryQuestion question,
         CheckGrade grade,
@@ -68,7 +69,8 @@ public static class DiaryTruthCheck
         GameData data,
         ContentBundle bundle,
         int day,
-        int questionIndex)
+        int questionIndex,
+        DiaryPlan? yesterdayPlan = null)
     {
         ArgumentNullException.ThrowIfNull(question);
         ArgumentNullException.ThrowIfNull(grade);
@@ -92,6 +94,15 @@ public static class DiaryTruthCheck
         if (string.Equals(question.PromptId, DiaryQuestions.PlanPromptId, StringComparison.Ordinal))
         {
             return PickPool(bundle, PoolPlan, DiaryReplyKind.Plan, seed, correction);
+        }
+
+        if (string.Equals(question.PromptId, DiaryQuestions.PlanFollowUpPromptId, StringComparison.Ordinal))
+        {
+            var denied = string.Equals(grade.Intent, "deny", StringComparison.Ordinal);
+            var kept = yesterdayPlan?.Kept == true || (question.Kind is not null && log.Of(0, question.Kind).Count > 0);
+            return !denied && kept
+                ? PickPool(bundle, PoolTrue, DiaryReplyKind.True, seed, correction)
+                : PickPool(bundle, PoolOk, DiaryReplyKind.Ok, seed, correction);
         }
 
         if (question.Kind is null || question.DaysAgo is null)

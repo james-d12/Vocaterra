@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
@@ -382,12 +383,40 @@ public abstract partial class GuideSession
     {
     }
 
+    /// <summary>Records a diary plan extracted from an answer to <c>diary.plan</c> (DY04) and logs <see cref="WorldEvents.DiaryPlanMade"/> when one was extracted.</summary>
+    /// <param name="grade">The graded answer to <c>diary.plan</c>.</param>
+    public DiaryPlan? RecordDiaryPlan(CheckGrade grade)
+    {
+        ArgumentNullException.ThrowIfNull(grade);
+        var plan = DiaryPlan.TrySetFromAnswer(grade, Data, Day);
+        if (plan is not null)
+        {
+            var detail = plan.Target is null ? plan.Verb : $"{plan.Verb}, {plan.Target}";
+            Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.DiaryPlanMade, null, detail));
+        }
+
+        return plan;
+    }
+
+    /// <summary>Called when a logged event keeps yesterday's diary plan (DY04); the derived session grants the small stamina top-up and raises its toast.</summary>
+    /// <param name="kept">The kept plan, Spanish toast and stamina reward.</param>
+    protected virtual void OnDiaryPlanKept(DiaryPlanKeptResult kept)
+    {
+    }
+
     /// <summary>Appends a game event to <see cref="Events"/>.</summary>
     protected void Log(GameEvent gameEvent)
     {
         ArgumentNullException.ThrowIfNull(gameEvent);
         _events.Add(gameEvent);
         _ = Diary.Note(gameEvent); // the day log keeps what the diary asks about (DY01)
+        if (DiaryKinds.Read(gameEvent) is { } tracked
+            && DiaryPlan.OnEvent(Day, tracked.Kind, tracked.Noun, Data, Bundle.LanguageMorphology) is { } kept)
+        {
+            var detail = kept.Plan.Target is null ? kept.Plan.Verb : $"{kept.Plan.Verb}, {kept.Plan.Target}";
+            _events.Add(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.DiaryPlanKept, null, detail));
+            OnDiaryPlanKept(kept);
+        }
         if (gameEvent is VoiceEvent voice)
         {
             _voiceCounts[voice.Kind] = _voiceCounts.GetValueOrDefault(voice.Kind) + 1;

@@ -138,6 +138,7 @@
     { "path": "game/controls.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
     { "path": "game/needs.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
     { "path": "game/day.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
+    { "path": "game/diary.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
     { "path": "game/weather.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
     { "path": "game/temperature.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },
     { "path": "game/equipment.json", "generatedBy": "hand-authored", "approvedBy": null, "approvedOn": null },

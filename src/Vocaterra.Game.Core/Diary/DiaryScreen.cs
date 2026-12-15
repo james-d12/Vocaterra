@@ -146,7 +146,7 @@ public sealed class DiaryScreen : IScreen
         }
 
         var trimmed = text.Trim();
-        var request = _session.SubmitDiary(question.PromptId, TurnSource.Typed, trimmed, null);
+        var request = _session.SubmitDiary(question.EffectiveGradePromptId, TurnSource.Typed, trimmed, null);
         _diary.BeginThinking(request.Id);
         _focus.TextEntryActive = false;
         _console($"diary: typed \"{trimmed}\" for {question.PromptId}");
@@ -197,7 +197,11 @@ public sealed class DiaryScreen : IScreen
         if (grade.Communicated && (string.Equals(grade.Intent, "ask_repeat", StringComparison.Ordinal) || string.Equals(grade.Intent, "ask_slower", StringComparison.Ordinal)))
         {
             var slow = string.Equals(grade.Intent, "ask_slower", StringComparison.Ordinal);
-            _speakLine?.Invoke(question.RecordingId, slow);
+            if (question.RecordingId is { } rec)
+            {
+                _speakLine?.Invoke(rec, slow);
+            }
+
             _console($"diary: {(slow ? "slower" : "repeat")} {question.PromptId}");
             return;
         }
@@ -209,12 +213,17 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
-        var reply = DiaryTruthCheck.Evaluate(question, grade, _session.Diary, _session.Data, _session.Bundle, _session.Day, _diary.QuestionIndex);
+        var reply = DiaryTruthCheck.Evaluate(question, grade, _session.Diary, _session.Data, _session.Bundle, _session.Day, _diary.QuestionIndex, _session.DiaryPlan.ForToday(_session.Day));
         if (reply.Kind == DiaryReplyKind.NotUnderstood)
         {
             _diary.Notice = _session.Locale.Ui("diaryNotUnderstood");
             _console($"diary: not understood \"{grade.Transcript}\" for {question.PromptId}");
             return;
+        }
+
+        if (string.Equals(question.PromptId, DiaryQuestions.PlanPromptId, StringComparison.Ordinal) && reply.Kind == DiaryReplyKind.Plan)
+        {
+            _ = _session.RecordDiaryPlan(grade); // DY04: extract tomorrow's plan from the answer
         }
 
         var entry = new DiaryPageEntry(
@@ -294,13 +303,21 @@ public sealed class DiaryScreen : IScreen
 
             if (input.Pressed(GameKey.R))
             {
-                _speakLine?.Invoke(question.RecordingId, false);
+                if (question.RecordingId is { } rec)
+                {
+                    _speakLine?.Invoke(rec, false);
+                }
+
                 return;
             }
 
             if (input.Pressed(GameKey.S))
             {
-                _speakLine?.Invoke(question.RecordingId, true);
+                if (question.RecordingId is { } rec)
+                {
+                    _speakLine?.Invoke(rec, true);
+                }
+
                 return;
             }
 
@@ -420,7 +437,7 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
-        var request = _session.SubmitDiary(question.PromptId, TurnSource.Clip, null, clip);
+        var request = _session.SubmitDiary(question.EffectiveGradePromptId, TurnSource.Clip, null, clip);
         _diary.BeginThinking(request.Id);
         _console($"diary: listened {clip.DurationSeconds:0.00} s for {question.PromptId}");
     }
@@ -460,11 +477,15 @@ public sealed class DiaryScreen : IScreen
 
     private DiaryQuestion? FindQuestion(string promptId)
     {
-        if (_diary.CurrentQuestion is { } current && string.Equals(current.PromptId, promptId, StringComparison.Ordinal))
+        if (_diary.CurrentQuestion is { } current
+            && (string.Equals(current.PromptId, promptId, StringComparison.Ordinal)
+                || string.Equals(current.EffectiveGradePromptId, promptId, StringComparison.Ordinal)))
         {
             return current;
         }
 
-        return _diary.Questions.FirstOrDefault(q => string.Equals(q.PromptId, promptId, StringComparison.Ordinal));
+        return _diary.Questions.FirstOrDefault(q =>
+            string.Equals(q.PromptId, promptId, StringComparison.Ordinal)
+            || string.Equals(q.EffectiveGradePromptId, promptId, StringComparison.Ordinal));
     }
 }

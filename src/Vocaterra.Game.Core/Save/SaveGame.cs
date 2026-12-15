@@ -225,7 +225,8 @@ public static class SaveGame
             LeafDecay: state.LeafDecay is { Count: > 0 } ? state.LeafDecay : null,
             GeneratorVersion: session.Simulation.StateHeader.GeneratorVersion,
             Diary: session.Diary.Capture() is { Count: > 0 } diary ? diary : null,
-            DiaryEntries: session.DiaryJournal.Capture() is { Count: > 0 } diaryEntries ? diaryEntries : null);
+            DiaryEntries: session.DiaryJournal.Capture() is { Count: > 0 } diaryEntries ? diaryEntries : null,
+            DiaryPlan: session.DiaryPlan.Capture());
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -424,6 +425,7 @@ public static class SaveGame
 
         session.Day = document.Session + 1;
         session.Sitting = (document.Sitting ?? document.Session) + 1;
+        session.DiaryPlan.ExpireBefore(session.Day); // DY04: a plan not kept on its day expires quietly at the next sleep
         session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.Slept, null, string.Create(CultureInfo.InvariantCulture, $"session {document.Session} to {session.Day}"))); // the new session's first event
         session.ApplyNight(collapse);
         session.BeginPlaySession();
@@ -511,6 +513,7 @@ public static class SaveGame
 
         session.Diary.Restore(document.Diary); // DY01: the day log; the day itself is set after the parts, and the log drops what is older than yesterday when it next changes
         session.DiaryJournal.Restore(document.DiaryEntries); // DY03: kept diary entries across days
+        session.DiaryPlan.Restore(document.DiaryPlan); // DY04: the active plan, if any
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
         session.RestoreRenewal(document.Systems?.Bushes, document.Systems?.Gifts); // N06: the picked bushes' blocks are in the world's edits; here the cells that grow back, and the gifts given today

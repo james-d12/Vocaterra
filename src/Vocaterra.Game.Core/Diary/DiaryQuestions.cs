@@ -17,14 +17,20 @@ namespace Vocaterra.Game.Core.Diary;
 /// <param name="English">The English gloss (<c>What did you eat today?</c>).</param>
 /// <param name="Kind">The <see cref="DiaryKinds"/> event kind checked against the day log, or <see langword="null"/> when none applies.</param>
 /// <param name="DaysAgo">0 for today, 1 for yesterday, or <see langword="null"/> when not tied to a past day's log.</param>
-/// <param name="RecordingId">The speech recording id (<c>prompt.diary.ate_today</c>).</param>
+/// <param name="RecordingId">The speech recording id (<c>prompt.diary.ate_today</c>), or <see langword="null"/> for a dynamic question such as a plan follow-up.</param>
+/// <param name="GradePromptId">The bundle prompt id used to grade answers when different from <see cref="PromptId"/> (DY04: the dynamic plan follow-up), or <see langword="null"/> to grade on <see cref="PromptId"/>.</param>
 public sealed record DiaryQuestion(
     string PromptId,
     string Spanish,
     string English,
     string? Kind,
     int? DaysAgo,
-    string RecordingId);
+    string? RecordingId,
+    string? GradePromptId = null)
+{
+    /// <summary>The bundle prompt id passed to the core when grading an answer to this question.</summary>
+    public string EffectiveGradePromptId => GradePromptId ?? PromptId;
+}
 
 /// <summary>
 /// Chooses a diary page's guided questions from the day's log, the words the player has met, and the tenses completed lessons have taught
@@ -36,6 +42,9 @@ public static class DiaryQuestions
 {
     /// <summary>The prompt id of the plan question (<c>¿Qué vas a hacer mañana?</c>), always asked last when eligible.</summary>
     public const string PlanPromptId = "diary.plan";
+
+    /// <summary>The id of the preterite follow-up question for yesterday's plan (DY04).</summary>
+    public const string PlanFollowUpPromptId = "diary.plan_followup";
 
     /// <summary>The target minimum number of questions on a page (when enough eligible questions exist).</summary>
     public const int MinQuestions = 3;
@@ -71,7 +80,7 @@ public static class DiaryQuestions
     {
         ArgumentNullException.ThrowIfNull(session);
         var taughtTenses = TaughtTensesOf(session);
-        return Choose(session.Diary, session.Words, session.Data, taughtTenses, session.Bundle, session.Locale);
+        return Choose(session.Diary, session.Words, session.Data, taughtTenses, session.Bundle, session.Locale, session.DiaryPlan.ForToday(session.Day));
     }
 
     /// <summary>The tenses taught by lessons the learner has completed (used to gate preterite and <c>ir a</c> questions).</summary>
@@ -93,13 +102,15 @@ public static class DiaryQuestions
     /// <param name="taughtTenses">The tenses taught by completed lessons (<c>pret</c>, <c>ir-a</c>).</param>
     /// <param name="bundle">The content bundle (the prompt texts).</param>
     /// <param name="locale">The support locale (the English glosses).</param>
+    /// <param name="yesterdayPlan">Yesterday's active plan for today (DY04), or <see langword="null"/> when none applies.</param>
     public static IReadOnlyList<DiaryQuestion> Choose(
         DayLog log,
         WordProgress words,
         GameData data,
         IReadOnlySet<string> taughtTenses,
         ContentBundle bundle,
-        LocaleText locale)
+        LocaleText locale,
+        DiaryPlan? yesterdayPlan = null)
     {
         ArgumentNullException.ThrowIfNull(log);
         ArgumentNullException.ThrowIfNull(words);
@@ -115,6 +126,13 @@ public static class DiaryQuestions
         var minBody = MinQuestions - (hasPlan ? 1 : 0);
 
         var picked = new List<DiaryQuestion>(MaxQuestions);
+
+        if (knowsPreterite && yesterdayPlan is not null && picked.Count < bodyCap && bundle.Prompts.ContainsKey(data.Diary.FollowUpPrompt))
+        {
+            var spanish = DiaryPlanTracker.FormatFollowUp(yesterdayPlan, data, bundle.LanguageMorphology);
+            var english = locale.Ui("diaryPlanFollowUpEnglish", ("said", yesterdayPlan.Said));
+            picked.Add(new DiaryQuestion(PlanFollowUpPromptId, spanish, english, yesterdayPlan.Kind, 0, null, data.Diary.FollowUpPrompt));
+        }
 
         if (knowsPreterite)
         {

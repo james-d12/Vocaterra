@@ -87,7 +87,7 @@ public sealed class LocaleText
         "stationOutOfOrder", "stationDone", "stationAgain", "stationBagFull", "stationMissing", "stationVerbs",
         "stationBakeAtOnce", "stationGuided", "stationNotEnough", "stationTalkType", "stationTalkListening", "stationTalkThinking", "stationTalkAnswer",
         .. Language.Speech.Download.SpeechModelsText.UiKeys,
-        "diaryTitle", "diaryToday", "diaryLine", "diaryNothingToday", "diaryQuestionsLater", "diaryQuestionsHeading", "diaryProgress", "diaryAnswerHere", "diaryListening", "diaryThinking", "diaryAllDone", "diaryNotUnderstood", "diaryVoiceOff", "diaryCorrection", "diaryHints", "diaryHintsShort", "diaryTypingHints", "diaryLines",
+        "diaryTitle", "diaryToday", "diaryLine", "diaryNothingToday", "diaryQuestionsLater", "diaryQuestionsHeading", "diaryProgress", "diaryAnswerHere", "diaryListening", "diaryThinking", "diaryAllDone", "diaryNotUnderstood", "diaryVoiceOff", "diaryCorrection", "diaryPlanFollowUpEnglish", "diaryHints", "diaryHintsShort", "diaryTypingHints", "diaryLines",
         .. Diary.DiaryKinds.UiKeys,
         .. Menu.MenuText.UiKeys,
         .. Title.TitleText.UiKeys,

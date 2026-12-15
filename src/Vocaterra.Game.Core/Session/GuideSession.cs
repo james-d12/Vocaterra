@@ -223,6 +223,9 @@ public abstract partial class GuideSession : IDisposable
     /// <summary>The diary's answered questions and replies across days (DY03, DY05): kept in the save and shown on the diary's pages.</summary>
     public DiaryJournal DiaryJournal { get; } = new();
 
+    /// <summary>The diary's one active plan (DY04): made from <c>diary.plan</c>, kept the next day for a toast and stamina top-up, and asked about in the preterite.</summary>
+    public DiaryPlanTracker DiaryPlan { get; } = new();
+
     /// <summary>The verbs' English (S20, the book's Verbs page).</summary>
     public VerbGlosses Glosses { get; }
 

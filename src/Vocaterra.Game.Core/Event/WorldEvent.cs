@@ -114,6 +114,12 @@ public static class WorldEvents
     /// <summary>An item was crafted (W01; the detail is the output's noun, or its name when it has none, and the amount is the count made).</summary>
     public const string ItemCrafted = "item_crafted";
 
+    /// <summary>The player made a tomorrow plan in the diary (DY04; the detail is the plan verb, plus its target when named).</summary>
+    public const string DiaryPlanMade = "diary_plan_made";
+
+    /// <summary>The player carried out yesterday's diary plan (DY04; the detail is the plan verb, plus its target when named).</summary>
+    public const string DiaryPlanKept = "diary_plan_kept";
+
     /// <summary>A tool wore out (I07; the detail is the tool's noun, or its name when it has none). Raised once, the moment it reaches its durability; the HUD says a short line.</summary>
     public const string ToolWorn = "tool_worn";
 

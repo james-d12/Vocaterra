@@ -177,6 +177,7 @@
     "ui.diaryNotUnderstood": "Did not catch that. Try again, or press Tab to skip.",
     "ui.diaryVoiceOff": "Voice recognition is unavailable. Press W to type.",
     "ui.diaryCorrection": "Note: {recast}",
+    "ui.diaryPlanFollowUpEnglish": "Yesterday you said: \"{said}\". Did you do it?",
     "ui.diaryHints": "{key:diary} or Esc: close   W: type   V: speak   R/S: hear   Tab: skip",
     "ui.diaryHintsShort": "{key:diary} or Esc: close   W: type   V: speak",
     "ui.diaryTypingHints": "Enter: send   Esc: stop typing",

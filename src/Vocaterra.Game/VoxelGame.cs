@@ -386,6 +386,7 @@ public sealed partial class VoxelGame : IDisposable
         _pump.Talk = _stationPanel.Talk; // her turns are the station's, not the dialogue panel's
         _pump.Diary = _diaryScreen; // DY03: diary answers go to the diary screen, not the dialogue panel
         session.StationRequested += OpenStationFromOffer;
+        session.DiaryPlanKept += toast => _toasts.Show(toast); // DY04: "¡Lo hiciste! Plantaste." toast when a diary plan is kept
         if (options.IsScreenshotRun)
         {
             _clock = new FixedFrameClock(VoxelSimulation.TicksPerSecond);
