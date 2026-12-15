@@ -1,7 +1,7 @@
 # Handover: fuzz soak findings
 
 Created: 2026-12-15T21:30Z (UTC)
-Updated: 2026-12-15T21:30Z (UTC)
+Updated: 2026-12-15T22:20Z (UTC)
 Workstream: the failures of the nightly fuzz soak and the soak's own fixes (core M150 to M153; M150 to M159 reserved)
 Branch: `feature/fuzz-soak-findings` (from `main` `6a0fee99`)
 Worktree: `.claude/worktrees/fuzz-soak-findings`
@@ -32,6 +32,11 @@ Also seen, not ours to fix: GitHub created the 02:17 UTC scheduled runs 12 to 16
   - M151 (Sonnet 5.5, medium): `slot-3`, branch `M151-name-slot-verb`, brief `m151-name-slot-verb.md`.
   - M152 (Sonnet 5.5, medium): `slot-4`, branch `M152-grammar-findings`, brief `m152-grammar-findings.md`.
   - M153 (Sonnet 5.5, medium): `slot-5` (pool run with `VOCATERRA_WORKTREE_SLOTS=5`), branch `M153-hiatus-vowel`, brief `m153-hiatus-vowel.md`.
+- Reported and verified: M150 (HEAD `8512e856`), M151 (HEAD `b37b0d4e`), M153 (HEAD `a2924c3a`); reports `.claude/briefs/m15x-report.md`.
+  M151's agent was resumed for M154 («te vemos», seed `djv7NcK9Yke1`) on its own branch; M152's agent was sent M151's second new seed
+  `bdh2bD_Aaao1` («no fueron comida», the family of its item 3). Gate all four branches together when M152 and M154 report.
+- O14 seed `82JV07Y4rw84` replayed at `--depth deep` on `6a0fee99`: passes (M117's fix); no milestone.
+- The owner (2026-12-15): "open the PR once the gate passes".
 - If a report is lost: inspect the branch against its brief and relaunch in the same slot.
 
 ## Unfinished and blocked
