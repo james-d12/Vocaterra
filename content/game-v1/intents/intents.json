@@ -625,16 +625,34 @@
         "(no)? [PRON]? [VERB:poder] [VERB:hacer] [ART]? [NUM:qty]? [NOUN:item]",
         "(no)? [PRON]? [VERB:querer] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
         "(no)? [PRON]? [VERB:necesitar] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
-        "(no)? [PRON]? [VERB:poder] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]"
+        "(no)? [PRON]? [VERB:poder] [VERB:vender] [ART]? [NUM:qty]? [NOUN:item]",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (no)? [VERB:hablar] con (luna|domingo|luz|mar|león|tomás|rosa|pablo) (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (no)? [VERB:ir] a [VERB:hablar] con (luna|domingo|luz|mar|león|tomás|rosa|pablo) (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (no)? [VERB:plantar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?",
+        "(mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)? (no)? [VERB:ir] a [VERB:plantar] [ART]? [NUM:qty]? [NOUN:item] (mañana|ayer|hoy|luego|después|pasado mañana|la semana que viene|el mes que viene|el año que viene|la próxima semana|el próximo día|el próximo mes|el próximo año|la semana pasada|el año pasado)?"
       ],
       "keywordRules": [
         { "lemmas": ["ir"], "requiresSlots": [] },
         { "lemmas": ["comer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
         { "lemmas": ["beber"], "requiresSlots": ["item"], "slotFromNoun": "item" },
-        { "lemmas": ["comprar"], "requiresSlots": ["item"], "slotFromNoun": "item" }
+        { "lemmas": ["comprar"], "requiresSlots": ["item"], "slotFromNoun": "item" },
+        { "lemmas": ["haber", "hacer"], "requiresSlots": ["item"], "slotFromNoun": "item" },
+        { "lemmas": ["hablar", "con"], "requiresSlots": [] },
+        { "lemmas": ["plantar"], "requiresSlots": ["item"], "slotFromNoun": "item" }
       ],
-      "lint": {"allowRuleOnly": ["luz y mar comieron pan", "luz y mar comió pan", "ayer fui a la panadería y compré pan", "mar fue al río", "ayer mar fue al río", "mar fue al río ayer", "ayer mar va al río", "mar fue a la panadería", "ayer mar va a la panadería", "ayer mar fue a la panadería"]},
+      "lint": {"allowRuleOnly": ["he hecho una antorcha", "he hablado con luna", "hoy he hablado con luz", "luz y mar comieron pan", "luz y mar comió pan", "ayer fui a la panadería y compré pan", "mar fue al río", "ayer mar fue al río", "mar fue al río ayer", "ayer mar va al río", "mar fue a la panadería", "ayer mar va a la panadería", "ayer mar fue a la panadería"]},
       "examples": [
+        {"text": "he hecho una antorcha", "errors": [], "prompt": "diary.made_today"},
+        {"text": "hice una tabla", "errors": [], "prompt": "diary.made_today"},
+        {"text": "hablé con luna", "errors": [], "prompt": "diary.talked_today"},
+        {"text": "hoy hablé con luz", "errors": [], "prompt": "diary.talked_today"},
+        {"text": "he hablado con luna", "errors": [], "prompt": "diary.talked_today"},
+        {"text": "hoy he hablado con luz", "errors": [], "prompt": "diary.talked_today"},
+        {"text": "ayer hablo con mar", "errors": ["conj.tense"], "prompt": "diary.talked_yesterday"},
+        {"text": "planté una fruta", "errors": [], "prompt": "diary.planted_today"},
+        {"text": "ayer planto una fruta", "errors": ["conj.tense"], "prompt": "diary.planted_yesterday"},
+        {"text": "mañana voy a plantar fruta", "errors": [], "prompt": "diary.plan"},
+        {"text": "mañana voy a hablar con luna", "errors": [], "prompt": "diary.plan"},
         {"text": "no haré pan", "errors": [], "prompt": "baker.open"},
         {"text": "luz y mar comieron pan", "errors": [], "prompt": "baker.open"},
         {"text": "mar y yo fuimos a la panadería", "errors": [], "prompt": "baker.open"},

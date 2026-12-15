@@ -64,8 +64,8 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
                     throw Determinism.Fail(Oracle, "The verdict does not carry the intent, version stamp and phone scores of its inputs.", inputs);
                 }
 
-                // M72: the off-prompt intent is the intent stage's for a line the prompt did not take (an unknown intent, no answer matched), which is never communicated.
-                var offPrompt = inputs.Intent.Intent.IsUnknown && inputs.Match.Type == MatchType.None ? inputs.Intent.OffPromptIntent : null;
+                // M72: the off-prompt intent is the intent stage's for a line the prompt did not take (an unknown intent, no unsuperseded answer matched), which is never communicated.
+                var offPrompt = inputs.Intent.Intent.IsUnknown && EffectiveMatchType(inputs) == MatchType.None ? inputs.Intent.OffPromptIntent : null;
                 if (!Nullable.Equals(verdict.OffPromptIntent, offPrompt) || (verdict.OffPromptIntent is not null && verdict.Communicated))
                 {
                     throw Determinism.Fail(Oracle, $"The off-prompt intent is '{verdict.OffPromptIntent}' (communicated {verdict.Communicated}); the rule gives '{offPrompt}', never on a communicated line.", inputs);
@@ -208,9 +208,21 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
     // text, or none when the set has no single answer (VerdictGen supplies none, the set's answers, or one). A line that resolved no intent far from every one of
     // several answers, or with the answers unknown, is a correct line the prompt does not take and has none (M72). The heard word of a number is the learner's
     // (M70): a token in digits that the learner said in words reports its words.
+    private static MatchType EffectiveMatchType(VerdictInputs inputs)
+    {
+        if (inputs.Match.Type != MatchType.Fuzzy)
+        {
+            return inputs.Match.Type;
+        }
+
+        var superseded = (!inputs.Intent.Intent.IsUnknown && (inputs.Intent.Rung == IntentRung.Grammar || (inputs.Intent.Rung == IntentRung.Rules && inputs.Analysis.Errors.Count == 0)))
+            || (inputs.Intent.Intent.IsUnknown && inputs.Intent.OffPromptIntent is not null);
+        return superseded ? MatchType.None : MatchType.Fuzzy;
+    }
+
     private static ErrorTag? DerivedVocabWrong(VerdictInputs inputs)
     {
-        if (inputs.Match.Type != MatchType.None || inputs.Prompt.Mode != RecognitionMode.Constrained)
+        if (EffectiveMatchType(inputs) != MatchType.None || inputs.Prompt.Mode != RecognitionMode.Constrained)
         {
             return null;
         }
@@ -296,8 +308,9 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
     private static void CheckConfidence(Verdict verdict, VerdictInputs inputs)
     {
         static double Clean(double value) => double.IsNaN(value) ? 0.0 : Math.Clamp(value, 0.0, 1.0);
+        var effectiveMatch = EffectiveMatchType(inputs);
         var expected = Clean(inputs.Asr.Confidence);
-        if (inputs.Match.Type != MatchType.None)
+        if (effectiveMatch != MatchType.None)
         {
             expected = Math.Min(expected, Clean(inputs.Match.Confidence));
         }
@@ -305,7 +318,7 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
         expected = Math.Min(expected, Clean(inputs.Analysis.Confidence));
 
         // An unknown intent only counts when nothing matched: a quiz prompt has no intent to find.
-        if (!inputs.Intent.Intent.IsUnknown || inputs.Match.Type == MatchType.None)
+        if (!inputs.Intent.Intent.IsUnknown || effectiveMatch == MatchType.None)
         {
             expected = Math.Min(expected, Clean(inputs.Intent.Confidence));
         }
@@ -328,7 +341,7 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
         var byIntent = !inputs.Intent.Intent.IsUnknown
             && inputs.RequiredSlots.All(name => verdict.Slots.TryGetValue(name, out var value) && !string.IsNullOrEmpty(value))
             && margin.Evaluate(verdict.Confidence) != MarginDecision.Reject;
-        var byAnswer = inputs.Match.Type != MatchType.None && margin.Evaluate(Clean(inputs.Match.Confidence)) != MarginDecision.Reject;
+        var byAnswer = EffectiveMatchType(inputs) != MatchType.None && margin.Evaluate(Clean(inputs.Match.Confidence)) != MarginDecision.Reject;
         if (verdict.Communicated != (byIntent || byAnswer))
         {
             throw Determinism.Fail(Oracle, $"Communicated is {verdict.Communicated} but the documented rule gives {byIntent || byAnswer} (intent rule {byIntent}, answer rule {byAnswer}).", inputs);
@@ -337,7 +350,7 @@ public sealed class VerdictAssemblyFuzzTests(ITestOutputHelper output)
 
     private static void CheckResolvedBy(Verdict verdict, VerdictInputs inputs)
     {
-        var expected = inputs.Match.Type switch
+        var expected = EffectiveMatchType(inputs) switch
         {
             MatchType.Exact => ResolvedBy.Exact,
             MatchType.Alias => ResolvedBy.Alias,

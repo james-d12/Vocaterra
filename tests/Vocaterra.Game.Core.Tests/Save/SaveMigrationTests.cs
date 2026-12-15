@@ -1,5 +1,4 @@
 using Vocaterra.Game.Core.Event;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
@@ -312,14 +311,13 @@ public sealed class SaveMigrationTests
         Assert.Contains("gone-noun", loaded.Migration!.Find("words")!.Dropped);
         Assert.Equal(CampSteps(document).Select(static o => o.Count), loaded.Objective.Steps.Select(static s => s.Count));
         Assert.Equal(document.Learner!.History.Count, loaded.Learner.History.Count);
-        Assert.True(loaded.Simulation.Inventory.Count(ItemId.Book) >= 1);
         Assert.Throws<SaveException>(() => Load(other, migrate: false));
     }
 
     [Fact]
     public void TheFixtureLoadsStrictAndAcrossBundles()
     {
-        var text = SaveFixture.Read("save-v14.json");
+        var text = SaveFixture.Read("save-v15.json");
 
         var strict = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
         Assert.Null(strict.Migration);

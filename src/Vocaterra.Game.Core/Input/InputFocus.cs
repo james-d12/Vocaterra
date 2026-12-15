@@ -12,6 +12,9 @@ public sealed class InputFocus
     /// <summary>Whether the journal screen is open: the player does not walk while it is.</summary>
     public bool BookOpen { get; set; }
 
+    /// <summary>Whether the diary screen is open (DY01): the player does not walk while it is.</summary>
+    public bool DiaryOpen { get; set; }
+
     /// <summary>Whether the crafting panel is open: the player does not walk while it is.</summary>
     public bool CraftingOpen { get; set; }
 

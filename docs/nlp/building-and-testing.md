@@ -57,8 +57,8 @@ real stages. It needs no model; `scripts/test.sh full` excludes it, `scripts/mer
 dotnet test tests/Vocaterra.Nlp.Fuzzing.Tests
 ```
 
-To soak it, raise the iteration count of the oracle groups with environment variables (CI runs the suite at its default
-depth in the `test-nlp-and-fuzz` job; there is no soak job):
+To soak it manually, raise the iteration count of the oracle groups with environment variables (CI runs the suite at its default
+depth in the `test-nlp-and-fuzz` job):
 
 ```bash
 VOCATERRA_FUZZ_ITERATIONS=50000 VOCATERRA_FUZZ_ITERATIONS_GRAMMAR=50000 VOCATERRA_FUZZ_ITERATIONS_SIGNAL=10000 \

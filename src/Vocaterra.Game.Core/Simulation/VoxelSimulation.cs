@@ -734,6 +734,7 @@ public sealed partial class VoxelSimulation
         if (breaks)
         {
             Grid.SetBlock(cell.X, cell.Y, cell.Z, BlockId.Air);
+            CutGrassBelow(cell, id);
             RemoveDoorPartner(cell, id, state);
             ReleaseDoorAbove(cell);
             ResetGather();
@@ -744,6 +745,11 @@ public sealed partial class VoxelSimulation
         var drop = definition.Drop!.Value; // gathers: the block is gatherable
         var usedTool = ToolOn(definition) is not null;
         Grid.SetBlock(cell.X, cell.Y, cell.Z, definition.BecomesWhenGathered);
+        if (definition.BecomesWhenGathered == BlockId.Air)
+        {
+            CutGrassBelow(cell, id);
+        }
+
         RemoveDoorPartner(cell, id, state);
         Inventory.Add(drop, definition.DropCount);
         ReleaseDoorAbove(cell);
@@ -755,6 +761,21 @@ public sealed partial class VoxelSimulation
 
         _events.Add(new SimulationEvent(SimulationEventKind.BlockRemoved, Tick, cell.X, cell.Y, cell.Z, (int)id));
         _events.Add(new SimulationEvent(SimulationEventKind.ItemPickedUp, Tick, cell.X, cell.Y, cell.Z, (int)drop, definition.DropCount));
+    }
+
+    // Removing undergrowth (flowers, tall grass, ferns, reeds) marks the grass block below as cut so the decorative grass layer does not spawn a tuft in its place.
+    private void CutGrassBelow(BlockPos cell, BlockId id)
+    {
+        if (!BlockDefinition.IsUndergrowth(id) || !Grid.InBounds(cell.X, cell.Y - 1, cell.Z))
+        {
+            return;
+        }
+
+        var ground = Grid.GetBlock(cell.X, cell.Y - 1, cell.Z);
+        if (GrassGround.Contains(ground))
+        {
+            _ = Grid.SetBlock(cell.X, cell.Y - 1, cell.Z, ground, BlockState.Grass.WithCut(Grid.GetState(cell.X, cell.Y - 1, cell.Z)));
+        }
     }
 
     // One tick of clearing the tuft on a grass block (G02): progress as clearing tall grass, shown by the same events; at the end the block gets the cut mark and stays, and nothing is dropped.

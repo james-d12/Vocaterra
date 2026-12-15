@@ -43,7 +43,9 @@ public static class BookPages
             BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology),
             BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, ReviewLine(session)),
             BookPage.Lessons => Lessons(session.Locale, session.Lessons.Record, session.Phrases, recordings, Waits(session.Lessons)),
-            _ => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record),
+            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record),
+            BookPage.Diary => [],
+            _ => [],
         };
     }
 
@@ -552,6 +554,8 @@ public static class BookPages
                 return step.Length > 0 ? ui.Ui("bookSaidPlaceLesson", ("step", step)) : ui.Ui("bookSaidPlaceLessonOnly");
             case InputPlace.Check:
                 return ui.Ui("bookSaidCheck");
+            case InputPlace.Diary:
+                return ui.Ui("bookSaidDiary");
             default:
                 return ui.Ui("bookSaidTalk");
         }
@@ -618,6 +622,8 @@ public static class BookPages
                 return step.Length > 0 ? english.Ui("bookSaidLessonStep", ("title", title), ("step", step)) : english.Ui("bookSaidLesson", ("title", title));
             case InputPlace.Check:
                 return english.Ui("bookSaidCheck");
+            case InputPlace.Diary:
+                return english.Ui("bookSaidDiary");
             default:
                 return entry.Npc is null ? english.Ui("bookSaidTalk") : english.Ui("bookSaidTalkTo", ("npc", english.NpcName(entry.Npc)));
         }

@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
@@ -185,6 +186,7 @@ public sealed partial class VoxelGame
         view.Needs = _needsHud;
         view.DeathScreen = _deathHold > 0 ? new DeathScreenView(_session.Data.Words.HudLine("hud.camp") ?? string.Empty, _session.Locale.Text("hud.camp"), _session.DeathLine ?? string.Empty) : null;
         view.SleepPrompt = DeathScreenLayer.HintWhileUp(view.DeathScreen, view.SleepPrompt); // Y14: the bed's prompt and the plot's line stood over the wake card's lines
+        view.BedtimeOfferOpen = _bedtimeOffer.IsOpen; // DY05: one-line bedtime diary offer before sleep
         view.PlotLine = DeathScreenLayer.HintWhileUp(view.DeathScreen, view.PlotLine);
         view.Breath = BreathReading.Of(_sim); // the bubble meter (H04)
 
@@ -226,7 +228,7 @@ public sealed partial class VoxelGame
     // nothing is recorded.
     private void PumpTalk(double seconds)
     {
-        if (_checks.Screen is not { Listening: true })
+        if (_checks.Screen is not { Listening: true } && !_diary.Listening)
         {
             _micScreen.FeedWhileIdle(seconds);
         }
@@ -283,6 +285,16 @@ public sealed partial class VoxelGame
             var line = SleepOffer.NotSleepyText(_session);
             _toasts.Show(line);
             Console.WriteLine($"sleep: not tired: {line}");
+            return;
+        }
+
+        // DY05: offer the diary once at bedtime before sleeping (when enabled and not yet written today); Esc sleeps as before.
+        if (how == "the player" && BedtimeOffer.ShouldOffer(_settings.DiaryAtBedtime, _session, _bedtimeOfferedDay == _session.Day))
+        {
+            _bedtimeOfferedDay = _session.Day;
+            _bedtimeOffer.Offer(
+                onWrite: () => _ = _bookScreen.OpenDiary(),
+                onSleep: () => PassNight(how, collapse: false));
             return;
         }
 

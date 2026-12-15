@@ -29,6 +29,7 @@ namespace Vocaterra.Game.Core.Language.Checks;
 /// <param name="Entry">The replay record of the evaluation (utterance envelope), for the session's replay log.</param>
 /// <param name="Words">The answer's words with the core's readings (S19: the learner's record of what was said).</param>
 /// <param name="Errors">The core's errors with their spans and forms (S19), in the verdict's order.</param>
+/// <param name="Recast">The core's recast or hint line for the answer (the first one its response has), or <see langword="null"/> when the answer was right; the diary shows it as a conversation does (DY03).</param>
 public sealed record CheckGrade(
     string Transcript,
     InputKind Input,
@@ -40,7 +41,8 @@ public sealed record CheckGrade(
     bool Correct,
     ReplayEntry Entry,
     IReadOnlyList<GuideWord>? Words = null,
-    IReadOnlyList<GuideError>? Errors = null);
+    IReadOnlyList<GuideError>? Errors = null,
+    string? Recast = null);
 
 /// <summary>
 /// Grades the production answers of a check through the core, at the item's prompt, in a throwaway conversation context: a fresh learner model,
@@ -84,6 +86,43 @@ public sealed class CheckGrader
         var analysis = _typed.Analyze(line, prompt);
         var trace = _typed.CompleteTrace(analysis, context);
         return Build(item, trace, context, input, confidence: null);
+    }
+
+    /// <summary>
+    /// Grades a typed line at a prompt of no check item, in the same throwaway context (DY03: a diary question): nothing of it reaches the learner model, the NPCs or the world.
+    /// <see cref="CheckGrade.Correct"/> is false (there is no row to hold the answer to); the caller reads the verdict's intent, words and errors.
+    /// </summary>
+    /// <param name="promptId">A prompt of the bundle.</param>
+    /// <param name="line">What the learner typed.</param>
+    /// <param name="input">Typed.</param>
+    /// <param name="now">The stored time.</param>
+    /// <param name="hostStateHash">The state digest the replay record carries.</param>
+    public CheckGrade GradePromptTyped(string promptId, string line, InputKind input, StoredTimestamp now, string hostStateHash)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(promptId);
+        ArgumentNullException.ThrowIfNull(line);
+        var prompt = _bundle.Prompts[promptId];
+        var context = ContextFor(prompt, now, hostStateHash);
+        var analysis = _typed.Analyze(line, prompt);
+        var trace = _typed.CompleteTrace(analysis, context);
+        return Build(null, trace, context, input, confidence: null);
+    }
+
+    /// <summary>Grades a spoken answer at a prompt of no check item (DY03): the clip is recognized once, on the calling thread (the worker's), against the prompt's own grammar.</summary>
+    /// <param name="spoken">The spoken-line evaluator of the worker's recognizer.</param>
+    /// <param name="promptId">A prompt of the bundle.</param>
+    /// <param name="clip">The answer, 16 kHz mono.</param>
+    /// <param name="now">The stored time.</param>
+    /// <param name="hostStateHash">The state digest the replay record carries.</param>
+    public CheckGrade GradePromptSpoken(SpokenUtteranceEvaluator spoken, string promptId, PcmClip clip, StoredTimestamp now, string hostStateHash)
+    {
+        ArgumentNullException.ThrowIfNull(spoken);
+        ArgumentException.ThrowIfNullOrEmpty(promptId);
+        ArgumentNullException.ThrowIfNull(clip);
+        var prompt = _bundle.Prompts[promptId];
+        var context = ContextFor(prompt, now, hostStateHash);
+        var trace = spoken.Trace(clip, prompt, context);
+        return Build(null, trace, context, InputKind.Spoken, UncertaintyRule.MeanWordConfidence(trace.Asr));
     }
 
     /// <summary>Grades a spoken answer of a production item: the clip is recognized once, on the calling thread (the worker's).</summary>
@@ -160,7 +199,7 @@ public sealed class CheckGrader
         return ConversationContext.Create(_worldSeed, agentId, machine.InitialState(), now, LearnerModel.New()) with { HostStateHash = hostStateHash };
     }
 
-    private CheckGrade Build(CheckItem item, PipelineTrace trace, ConversationContext context, InputKind input, double? confidence)
+    private CheckGrade Build(CheckItem? item, PipelineTrace trace, ConversationContext context, InputKind input, double? confidence)
     {
         var verdict = trace.Result.Verdict;
         var intent = verdict.Intent.Value;
@@ -173,9 +212,10 @@ public sealed class CheckGrader
             verdict.Errors.Select(static e => e.Tag).ToList(),
             confidence,
             string.Equals(intent, "dont_know", StringComparison.Ordinal),
-            IsCorrect(verdict.Communicated, intent, item.Intent) && HasItsForm(item, verdict, GuideWord.From(trace.Result), errors),
+            item is not null && IsCorrect(verdict.Communicated, intent, item.Intent) && HasItsForm(item, verdict, GuideWord.From(trace.Result), errors),
             new ReplayEntry(ReplayEnvelope.From(trace, context), null),
             GuideWord.From(trace.Result),
-            errors);
+            errors,
+            verdict.Communicated ? trace.Result.Response.Lines.FirstOrDefault(static line => line.IsRecast)?.Text ?? trace.Result.Response.Lines.FirstOrDefault(static line => line.LineId.StartsWith(NpcTurnRules.FeedbackLinePrefix, StringComparison.Ordinal))?.Text : null);
     }
 }

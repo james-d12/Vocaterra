@@ -7,7 +7,6 @@ using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Replay;
 using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
-using Vocaterra.Nlp.Evaluation;
 using Vocaterra.Nlp.Language.Analysis;
 using Vocaterra.Nlp.Language.Intent;
 using Vocaterra.Nlp.Language.Matching;
@@ -37,9 +36,6 @@ public sealed partial class UtterancePipeline
     private static readonly NormalizationOptions Normalization = NormalizationOptions.Analysis;
 
     private const double WordFloorEpsilon = 1e-9;
-
-    // What the intent stage reports for a prompt that does not ask for an intent.
-    private static readonly IntentResolution NoIntent = new(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0);
 
     private readonly PipelineServices _services;
     private readonly PipelineOptions _options;
@@ -145,37 +141,22 @@ public sealed partial class UtterancePipeline
     // The stages after recognition: normalization, answer matching, linguistic analysis, intent resolution, pronunciation scoring and verdict assembly.
     private UtteranceAnalysis Read(PcmClip clip, PromptSpec prompt, AnswerSet answerSet, AsrResult asr, PhonePosteriors? posteriors, AsrResult? otherPass)
     {
-        var language = _services.Content.Language;
-        var normalized = language.Normalizer.Normalize(CleanTranscript(asr.Transcript), Normalization);
-        var match = AnswerMatcher.Match(normalized, answerSet, prompt.Difficulty, language, Normalization);
-        var analysis = AnswerCorrections.WithCanonicalWords(
-            _analyzer.Analyze(normalized, GrammarsFor(prompt), NameFallbacks.For(prompt)),
-            normalized,
-            match,
-            answerSet,
-            language,
-            Normalization);
-        var intent = IsAnswerOnly(prompt) ? NoIntent : _resolver.Resolve(normalized, analysis, prompt);
-        var pronunciation = ScorePronunciation(normalized, posteriors, prompt);
-
         var content = _services.Content;
-        var verdict = VerdictAssembler.Assemble(new VerdictInputs(
+        var evaluated = TextEvaluator.Evaluate(
+            content,
             prompt,
+            answerSet,
             asr,
-            match,
-            analysis,
-            intent,
-            pronunciation,
-            content.Intents.RequiredSlots(intent.Intent),
-            KnownWords(analysis),
-            content.EvaluationConfig,
             _services.Versions,
-            CanonicalAnswersOf(answerSet),
-            content.Language.ErrorTags,
-            NearMissOf(normalized, match, answerSet, prompt),
-            content.Intents.CarriesNegation(intent)));
-        var notes = AccentNotes.Merge(analysis.Notes, AccentNotes.FromAnswer(normalized, analysis, match, answerSet, content.Lexicon, language, Normalization));
-        return new UtteranceAnalysis(clip.ClipHash, prompt, asr, posteriors, normalized, analysis, match, answerSet, verdict, notes, otherPass);
+            (normalized, spec) => _analyzer.Analyze(normalized, GrammarsFor(spec), NameFallbacks.For(spec)),
+            _resolver,
+            normalized => ScorePronunciation(normalized, posteriors, prompt));
+
+        IReadOnlyList<AccentNote> answerNotes = evaluated.Match.Type != MatchType.Fuzzy || evaluated.Verdict.ResolvedBy == ResolvedBy.Fuzzy
+            ? AccentNotes.FromAnswer(evaluated.Normalized, evaluated.Analysis, evaluated.Match, answerSet, content.Lexicon, content.Language, Normalization)
+            : [];
+        var notes = AccentNotes.Merge(evaluated.Analysis.Notes, answerNotes);
+        return new UtteranceAnalysis(clip.ClipHash, prompt, asr, posteriors, evaluated.Normalized, evaluated.Analysis, evaluated.Match, answerSet, evaluated.Verdict, notes, otherPass);
     }
 
     // The second pass runs only when the host turned it on, the prompt is constrained and the first recognition really was constrained (a recorded free
@@ -258,11 +239,13 @@ public sealed partial class UtterancePipeline
         var content = _services.Content;
 
         // The context carries the counts before this utterance; the counts after it are what the feedback policy and the repair ladder read.
+        // One seeded RNG stream advances through every random draw in the turn so transitions, replies, extra actions and repairs do not share state 0.
+        var rng = NewRng(context);
         var counts = RepeatCounts.Next(context.RepeatCountsByTag, verdict);
-        var decision = Decide(verdict, prompt, context, counts);
-        var response = Respond(verdict, prompt, decision, analysis.Normalized, analysis.Analysis, analysis.Match, analysis.AnswerSet, analysis.Notes, context);
+        var decision = Decide(verdict, prompt, context, counts, rng);
+        var response = Respond(verdict, prompt, decision, analysis.Normalized, analysis.Analysis, analysis.Match, analysis.AnswerSet, analysis.Notes, context, rng);
         var effects = EffectResolver.Resolve(verdict, content.Effects);
-        var repair = RepairFor(verdict, prompt, analysis.AnswerSet, counts, context);
+        var repair = RepairFor(verdict, prompt, analysis.AnswerSet, counts, rng);
         var replay = new ReplayRecord(analysis.ClipHash, prompt.PromptId, context.HostStateHash, _services.Versions, verdict);
         var result = new PipelineResult(verdict, decision, response, effects, repair, replay, analysis.Words, analysis.Match, analysis.Notes);
         return new PipelineTrace(result, analysis.Asr, analysis.Posteriors);
@@ -282,44 +265,6 @@ public sealed partial class UtterancePipeline
         }
 
         return buffers;
-    }
-
-    private static string CleanTranscript(string transcript)
-    {
-        return transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal);
-    }
-
-    private static List<string> KnownWords(AnalysisResult analysis)
-    {
-        var words = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (var token in analysis.Tokens)
-        {
-            if (token.Readings.Count > 0)
-            {
-                words.Add(token.Token.Text);
-            }
-        }
-
-        return [.. words];
-    }
-
-    // The answer set's canonical answers; a derived vocab.wrong names its word only when there is exactly one.
-    private static IReadOnlyList<string> CanonicalAnswersOf(AnswerSet answerSet)
-    {
-        return [.. answerSet.Answers.Select(static answer => answer.Canonical)];
-    }
-
-    // M75: the one word by which a line that matched no answer of a constrained prompt misses the nearest answer phrase, which a derived vocab.wrong names. The
-    // verdict uses it nowhere else, so it is looked for only there.
-    private AnswerNearMiss? NearMissOf(NormalizedText normalized, MatchResult match, AnswerSet answerSet, PromptSpec prompt)
-    {
-        if (match.Type != MatchType.None || prompt.Mode != RecognitionMode.Constrained)
-        {
-            return null;
-        }
-
-        var content = _services.Content;
-        return AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, content.Language, content.Lexicon, content.AnalysisRules, Normalization);
     }
 
     private AnswerSet AnswerSetFor(PromptSpec prompt)

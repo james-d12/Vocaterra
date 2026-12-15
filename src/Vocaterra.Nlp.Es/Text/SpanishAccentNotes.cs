@@ -40,6 +40,7 @@ public static class SpanishAccentNotes
     private static string PersonName(LexicalFeatures reading)
     {
         var plural = reading.Number == LexiconSchema.Plural;
+        // "2" + plural is the 2pl verb conjugation itself (e.g. habláis), which is exclusively vosotros across dialects; ustedes takes 3pl.
         return reading.Person switch
         {
             "1" => plural ? "nosotros" : "yo",

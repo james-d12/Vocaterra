@@ -1,15 +1,10 @@
 using System.Collections.Immutable;
-using Vocaterra.Nlp.Asr;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
-using Vocaterra.Nlp.Evaluation;
 using Vocaterra.Nlp.Language.Analysis;
 using Vocaterra.Nlp.Language.Intent;
-using Vocaterra.Nlp.Language.Matching;
-using Vocaterra.Nlp.Language.Normalization;
 using Vocaterra.Nlp.Language.SlotGrammar;
-using MatchType = Vocaterra.Nlp.Core.Stages.MatchType;
 
 namespace Vocaterra.Nlp.Content;
 
@@ -23,8 +18,6 @@ public sealed class TextGrader
 {
     /// <summary>The model hash a scripted transcript carries, as in the command-line tool's <c>--transcript</c> mode.</summary>
     public const string ScriptedModelHash = "scripted-transcript";
-
-    private static readonly NormalizationOptions Normalization = NormalizationOptions.Analysis;
 
     private readonly ContentBundle _bundle;
     private readonly Func<NormalizedText, PromptSpec, AnalysisResult> _analyze;
@@ -68,57 +61,7 @@ public sealed class TextGrader
         }
 
         var asr = new AsrResult(text, [new AsrHypothesis(text, 1.0)], [], 1.0, ScriptedModelHash, prompt.Mode);
-        var language = _bundle.Language;
-        var normalized = language.Normalizer.Normalize(CleanTranscript(asr.Transcript), Normalization);
-        var match = AnswerMatcher.Match(normalized, answerSet, prompt.Difficulty, language, Normalization);
-        var analysis = AnswerCorrections.WithCanonicalWords(
-            _analyze(normalized, prompt),
-            normalized,
-            match,
-            answerSet,
-            language,
-            Normalization);
-
-        // A prompt that allows no intent only asks for an answer, exactly as in the pipeline.
-        var intent = prompt.AllowedIntentIds.Count == 0
-            ? new IntentResolution(IntentId.Unknown, SlotMap.Empty, IntentRung.Unresolved, 0.0, 0.0)
-            : _resolver.Resolve(normalized, analysis, prompt);
-        return VerdictAssembler.Assemble(new VerdictInputs(
-            prompt,
-            asr,
-            match,
-            analysis,
-            intent,
-            null,
-            _bundle.Intents.RequiredSlots(intent.Intent),
-            KnownWords(analysis),
-            _bundle.EvaluationConfig,
-            _versions,
-            [.. answerSet.Answers.Select(static answer => answer.Canonical)],
-            _bundle.Language.ErrorTags,
-            match.Type == MatchType.None && prompt.Mode == RecognitionMode.Constrained
-                ? AnswerNearMisses.Find(normalized, answerSet, prompt.Difficulty, language, _bundle.Lexicon, _bundle.AnalysisRules, Normalization)
-                : null,
-            _bundle.Intents.CarriesNegation(intent)));
-    }
-
-    private static string CleanTranscript(string transcript)
-    {
-        return transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal);
-    }
-
-    private static List<string> KnownWords(AnalysisResult analysis)
-    {
-        var words = new SortedSet<string>(StringComparer.Ordinal);
-        foreach (var token in analysis.Tokens)
-        {
-            if (token.Readings.Count > 0)
-            {
-                words.Add(token.Token.Text);
-            }
-        }
-
-        return [.. words];
+        return TextEvaluator.Evaluate(_bundle, prompt, answerSet, asr, _versions, _analyze, _resolver).Verdict;
     }
 }
 

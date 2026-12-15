@@ -185,6 +185,8 @@ public class VerdictAssemblerTests
     [Theory]
     [InlineData(MatchType.Exact, IntentRung.Grammar, ResolvedBy.Exact)]
     [InlineData(MatchType.Alias, IntentRung.Rules, ResolvedBy.Alias)]
+    [InlineData(MatchType.Fuzzy, IntentRung.Grammar, ResolvedBy.Grammar)]
+    [InlineData(MatchType.Fuzzy, IntentRung.Rules, ResolvedBy.Fuzzy)]
     [InlineData(MatchType.Fuzzy, IntentRung.Embedding, ResolvedBy.Fuzzy)]
     [InlineData(MatchType.None, IntentRung.Grammar, ResolvedBy.Grammar)]
     [InlineData(MatchType.None, IntentRung.Rules, ResolvedBy.Rules)]
@@ -196,6 +198,53 @@ public class VerdictAssemblerTests
         var inputs = Fixtures.WorkedExample() with { Match = match, Intent = Fixtures.Intent(rung: rung) };
 
         Assert.Equal(expected, VerdictAssembler.Assemble(inputs).ResolvedBy);
+    }
+
+    [Fact]
+    public void FuzzyMatchYieldsToErrorFreeKeywordRulesAndKeepsIntentConfidence()
+    {
+        var inputs = Fixtures.WorkedExample() with
+        {
+            Analysis = Fixtures.WorkedExample().Analysis with { Errors = [], Confidence = 1.0 },
+            Match = Fixtures.Matched(MatchType.Fuzzy, 0.72),
+            Intent = Fixtures.Intent(rung: IntentRung.Rules, confidence: 0.9),
+            Asr = Fixtures.Asr(confidence: 1.0),
+        };
+
+        var verdict = VerdictAssembler.Assemble(inputs);
+
+        Assert.Equal(ResolvedBy.Rules, verdict.ResolvedBy);
+        Assert.Equal(0.9, verdict.Confidence);
+        Assert.True(verdict.Communicated);
+    }
+
+    [Fact]
+    public void FuzzyMatchDoesNotLowerConfidenceWhenSupersededByGrammar()
+    {
+        var inputs = WithConfidences(match: 0.34, matchType: MatchType.Fuzzy);
+
+        var verdict = VerdictAssembler.Assemble(inputs);
+
+        Assert.Equal(ResolvedBy.Grammar, verdict.ResolvedBy);
+        Assert.Equal(1.0, verdict.Confidence);
+    }
+
+    [Fact]
+    public void TwoDistinctErrorTagsOnTheSameWordAreBothKeptChargedAndOrderedByTaxonomyRank()
+    {
+        var span = new TextSpan(3, 5);
+        var laterRank = new ErrorTag(ErrorTags.NounNumber, span, "rojas", "rojo");
+        var earlierRank = new ErrorTag(ErrorTags.GenderAgree, span, "roja", "rojo");
+        var inputs = Fixtures.WorkedExample() with
+        {
+            Analysis = Fixtures.WorkedExample().Analysis with { Errors = [laterRank, earlierRank] },
+        };
+
+        var verdict = VerdictAssembler.Assemble(inputs);
+
+        // Both tags survive on the same span, ordered by ErrorTagSet.Rank (gender.agree before noun.number), and both are charged (Beginner: 0.15 + 0.15 = 0.30).
+        Assert.Equal([earlierRank, laterRank], verdict.Errors);
+        Assert.Equal(0.7, verdict.Correctness);
     }
 
     [Fact]
@@ -235,7 +284,8 @@ public class VerdictAssemblerTests
         Assert.Equal(0.31, VerdictAssembler.Assemble(WithConfidences(analysis: 0.31)).Confidence);
         Assert.Equal(0.32, VerdictAssembler.Assemble(WithConfidences(intent: 0.32)).Confidence);
         Assert.Equal(0.33, VerdictAssembler.Assemble(WithConfidences(pronunciation: 0.33)).Confidence);
-        Assert.Equal(0.34, VerdictAssembler.Assemble(WithConfidences(match: 0.34, matchType: MatchType.Fuzzy)).Confidence);
+        Assert.Equal(0.34, VerdictAssembler.Assemble(WithConfidences(match: 0.34, matchType: MatchType.Exact)).Confidence);
+        Assert.Equal(0.34, VerdictAssembler.Assemble(QuizInputs(Fixtures.Matched(MatchType.Fuzzy, 0.34))).Confidence);
     }
 
     [Fact]
@@ -457,7 +507,13 @@ public class VerdictAssemblerTests
         var inputs = QuizVocabInputs([Fixtures.Token("perro", 0, "noun")]) with { Match = Fixtures.Matched(matchType) };
 
         Assert.Empty(VerdictAssembler.Assemble(inputs).Errors);
-        Assert.Empty(VerdictAssembler.Assemble(NearMissInputs() with { Match = Fixtures.Matched(matchType) }).Errors);
+        // For NearMissInputs (error-free Rules), Exact and Alias stand; Fuzzy only stands when not superseded by an error-free allowed rule (e.g. Unknown without OffPromptIntent).
+        var nearMiss = NearMissInputs() with
+        {
+            Match = Fixtures.Matched(matchType),
+            Intent = matchType == MatchType.Fuzzy ? Fixtures.UnknownIntent() : NearMissInputs().Intent,
+        };
+        Assert.Empty(VerdictAssembler.Assemble(nearMiss).Errors);
     }
 
     [Fact]
@@ -691,8 +747,7 @@ public class VerdictAssemblerTests
     [Theory]
     [InlineData(MatchType.Exact)]
     [InlineData(MatchType.Alias)]
-    [InlineData(MatchType.Fuzzy)]
-    public void ALineThatMatchedAnAnswerWasTakenAndHasNoOffPromptIntent(MatchType matchType)
+    public void ALineThatMatchedAnExactOrAliasAnswerWasTakenAndHasNoOffPromptIntent(MatchType matchType)
     {
         var inputs = VocabInputs([Fixtures.Token("perro", 0, "noun")]) with
         {
@@ -701,6 +756,25 @@ public class VerdictAssemblerTests
         };
 
         Assert.Null(VerdictAssembler.Assemble(inputs).OffPromptIntent);
+    }
+
+    [Fact]
+    public void AnOffPromptIntentSupersedesAFuzzyAnswerMatchAndStaysNotCommunicated()
+    {
+        var inputs = VocabInputs([Fixtures.Token("agua", 9, "noun")]) with
+        {
+            Intent = Fixtures.UnknownIntent() with { OffPromptIntent = new IntentId("request_item") },
+            Match = Fixtures.Matched(MatchType.Fuzzy, 0.85),
+            CanonicalAnswers = ["necesito ayuda", "no sé"],
+        };
+
+        var verdict = VerdictAssembler.Assemble(inputs);
+
+        Assert.Equal(new IntentId("request_item"), verdict.OffPromptIntent);
+        Assert.False(verdict.Communicated);
+        Assert.Equal(ResolvedBy.Unresolved, verdict.ResolvedBy);
+        Assert.Equal(0.0, verdict.Confidence);
+        Assert.Empty(verdict.Errors);
     }
 
     [Fact]

@@ -1,0 +1,22 @@
+{
+  "answerSetId": "diary-planted",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "fruit",
+      "canonical": "planté una fruta",
+      "aliases": ["hoy planté una fruta", "ayer planté una fruta", "planté una fruta hoy", "planté una fruta ayer", "yo planté una fruta", "he plantado una fruta", "hoy he plantado una fruta"]
+    },
+    {
+      "answerId": "fruit-bare",
+      "canonical": "planté fruta",
+      "aliases": ["hoy planté fruta", "ayer planté fruta", "planté fruta hoy", "planté fruta ayer", "yo planté fruta", "he plantado fruta", "hoy he plantado fruta"]
+    },
+    {
+      "answerId": "two",
+      "canonical": "planté dos frutas",
+      "aliases": ["hoy planté dos frutas", "ayer planté dos frutas", "planté dos frutas hoy", "planté dos frutas ayer", "yo planté dos frutas", "he plantado dos frutas", "hoy he plantado dos frutas"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

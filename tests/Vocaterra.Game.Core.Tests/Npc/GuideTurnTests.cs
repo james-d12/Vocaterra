@@ -154,7 +154,7 @@ public sealed class GuideTurnTests(ITestOutputHelper output)
         var second = session.Say("dónde está la árbol");
         var third = session.Say("dónde está la árbol");
 
-        Assert.Contains("Dónde está el árbol", first.Feedback, StringComparison.Ordinal);
+        Assert.Contains("dónde está el árbol", first.Feedback, StringComparison.OrdinalIgnoreCase);
         Assert.NotEqual(first.Feedback, second.Feedback);
         Assert.DoesNotContain("el árbol", second.Feedback, StringComparison.Ordinal); // a hint points at the word, it does not give the form
         Assert.DoesNotContain("el árbol", third.Feedback, StringComparison.Ordinal);

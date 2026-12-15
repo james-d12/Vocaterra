@@ -465,3 +465,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   `Voxel.ChunkIndexTests.ADigestOfALargeWorldIsCachedUntilTheNextEdit` failed in the serial timing step and passed alone (FLAKY); the change
   under gate touched only core tests, and the same test passed in the previous `--pr` gate an hour earlier. Load on the machine was about 10
   (another session's tests). Watch it: a second FLAKY makes it a milestone (CPU time instead of wall time, or a wider budget).
+
+- **The worktree pool's marker file was committed by an agent (2026-12-12, `feature/diary`, DY01).** `.worktree-pool-owner` sits at
+  the root of each pooled worktree, but `.gitignore` covered it only under `.claude/worktrees/`, which does not apply inside the worktree. A
+  `git add -A` committed it. The orchestrator untracked it on the branch, and `.gitignore` now names the file.
+- **`scripts/content.sh` ran a stale prebuilt Host DLL in a pooled worktree (2026-12-12, DY01),** which gave 99 bogus validation errors.
+  `VOCATERRA_CONTENT_BUILD=1` builds from source. The pool keeps `bin/` warm on purpose, so the script should notice a DLL older than its
+  sources. Not yet a milestone.
+- **M141 moved one identity-baseline input (2026-12-12, DY02).** «dónde habo dibujo»: `dibujo` is now read as the noun, because a finite
+  verb after `haber` is now an error. Tags, verdict and recast are unchanged. The first gate failed on it, and the baseline was re-recorded
+  in its own commit (`19fd4b28`).

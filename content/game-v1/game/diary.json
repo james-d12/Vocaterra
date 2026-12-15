@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/diary.schema.json",
+  "schemaVersion": 1,
+  "generatedBy": "hand-authored",
+  "about": "The diary's plan verbs, kept-plan stamina reward, and follow-up templates (DY04, diary-plan 3.5 and 3.7).",
+  "activities": [
+    { "verb": "comer", "kind": "meal_eaten" },
+    { "verb": "beber", "kind": "water_drunk" },
+    { "verb": "plantar", "kind": "bush_planted" },
+    { "verb": "hablar", "kind": "talk_opened" },
+    { "verb": "hacer", "kind": "item_crafted" },
+    { "verb": "hornear", "kind": "procedure_done" },
+    { "verb": "cocinar", "kind": "procedure_done" }
+  ],
+  "reward": {
+    "stamina": 15
+  },
+  "keptToast": "¡Lo hiciste! {verb}.",
+  "followUp": "Ayer dijiste: \"{said}\". ¿{verb}?",
+  "followUpPrompt": "farmer.order_offer"
+}

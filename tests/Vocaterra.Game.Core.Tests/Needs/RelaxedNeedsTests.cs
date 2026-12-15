@@ -63,7 +63,7 @@ public sealed class RelaxedNeedsTests
     {
         var session = Playing(relaxed: true);
         session.Simulation.Inventory.Add(ItemId.Wood, 12);
-        session.Simulation.Inventory.Add(ItemId.Book, 1);
+        session.Simulation.Inventory.Add(ItemId.Stake, 1);
         session.Simulation.Inventory.Add(ItemId.Berry, 3);
         session.SetNeed(NeedMeter.Thirst, 0);
         session.SetNeed(NeedMeter.Health, 0.25);
@@ -75,7 +75,7 @@ public sealed class RelaxedNeedsTests
         Assert.Equal(1, session.DeathCount);
         Assert.Null(session.Chest);
         Assert.Equal(12, session.Simulation.Inventory.Count(ItemId.Wood));
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Book));
+        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Stake));
         Assert.Equal(3, session.Simulation.Inventory.Count(ItemId.Berry));
         Assert.Equal(chestsBefore, session.Scene.Grid.BlocksOfKind(BlockId.Chest).Count()); // no chest block added
         Assert.Equal(50, session.Needs.Value(NeedMeter.Health), 0); // a faint tick of regrowth passes

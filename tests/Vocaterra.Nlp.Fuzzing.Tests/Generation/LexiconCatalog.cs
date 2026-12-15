@@ -40,6 +40,15 @@ public sealed class LexiconCatalog
     // M62: the Spanish analysis rules, read through the public interface rather than mirrored: which adjectives go after their noun (the colours).
     private static readonly IAnalysisRules SpanishRules = AnalysisRules.For(SpanishLanguagePack.Instance);
 
+    /// <summary>
+    /// M141: true when a word with these readings is the auxiliary of the present perfect (<c>he</c>, <c>ha</c>), read through the pack's analysis rules: a reading of it is the
+    /// present of <c>haber</c>. Before a participle the analyzer reads the pair as one verb.
+    /// </summary>
+    public static bool IsPerfectAuxiliary(IReadOnlyList<LexicalFeatures> readings)
+    {
+        return readings.Any(SpanishRules.IsPerfectAuxiliary);
+    }
+
     /// <summary>Adjectives that take <c>estar</c> (mirror of <c>AnalysisTables.EstarAdjectives</c>).</summary>
     public static readonly IReadOnlyList<string> EstarAdjectives =
         ["cansado", "enfermo", "contento", "triste", "ocupado", "preocupado", "enojado", "listo", "lleno", "vacío", "cerrado", "abierto"];

@@ -57,6 +57,7 @@ public sealed class KeyBindings
             new(InputKeys.Of("book"), commands.OpenBook),
             new(InputKeys.Of("crafting"), commands.OpenCrafting),
         ]);
+
         if (commands.OpenCraftAnything is { } craftAnything && craftAnythingOn is not null)
         {
             bindings.Add(new(InputKeys.Of("craftAnything"), craftAnything, craftAnythingOn)); // J01: G, only while the cheat is on
