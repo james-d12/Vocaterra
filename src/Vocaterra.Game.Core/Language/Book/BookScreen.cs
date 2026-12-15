@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Screens;
 using Vocaterra.Game.Core.Session;
@@ -26,6 +27,7 @@ public sealed class BookScreen : IScreen
     private readonly Func<BookGeometry> _geometry;
     private readonly Action _closeDialogue;
     private readonly Action<string> _console;
+    private readonly DiaryScreen? _diary;
 
     /// <summary>Creates the book's behaviour.</summary>
     /// <param name="book">The book's state.</param>
@@ -41,6 +43,7 @@ public sealed class BookScreen : IScreen
     /// <param name="geometry">The book's geometry on the interface canvas now (from the game).</param>
     /// <param name="closeDialogue">Closes the dialogue panel when it is open.</param>
     /// <param name="console">Where the book's lines go.</param>
+    /// <param name="diary">The diary controller for the book's Diary tab, or <see langword="null"/> in lightweight tests.</param>
     public BookScreen(
         BookModel book,
         BookSpeechControls controls,
@@ -54,7 +57,8 @@ public sealed class BookScreen : IScreen
         SoundFrontend sound,
         Func<BookGeometry> geometry,
         Action closeDialogue,
-        Action<string> console)
+        Action<string> console,
+        DiaryScreen? diary = null)
     {
         _book = book;
         _controls = controls;
@@ -69,6 +73,7 @@ public sealed class BookScreen : IScreen
         _geometry = geometry;
         _closeDialogue = closeDialogue;
         _console = console;
+        _diary = diary;
     }
 
     /// <inheritdoc />
@@ -80,7 +85,21 @@ public sealed class BookScreen : IScreen
     /// <inheritdoc />
     public bool FreesMouse => true;
 
-    /// <summary>Opens the book (J, or the book item); a scripted run's <c>--book-page</c>, <c>--book-verb</c> and <c>--book-detail</c> apply.</summary>
+    /// <summary>Whether the book's Diary tab text box is active and taking typed characters.</summary>
+    public bool TakesText => _book.IsOpen && _book.Page == BookPage.Diary && (_diary?.TakesText ?? false);
+
+    /// <summary>Forwards a typed character to the Diary tab's answer box while typing.</summary>
+    /// <param name="character">The typed character.</param>
+    /// <param name="alt">Whether Alt is held (Spanish accents).</param>
+    public void Type(char character, bool alt)
+    {
+        if (TakesText)
+        {
+            _diary?.Type(character, alt);
+        }
+    }
+
+    /// <summary>Opens the book (J); a scripted run's <c>--book-page</c>, <c>--book-verb</c> and <c>--book-detail</c> apply.</summary>
     public void Open()
     {
         _book.Open(_session.Words);
@@ -100,11 +119,34 @@ public sealed class BookScreen : IScreen
         }
 
         _focus.BookOpen = true;
+        SyncDiary();
     }
 
-    /// <summary>Closes the book.</summary>
+    /// <summary>Opens the book directly on the Diary tab (bedtime offer or scripted <c>--diary</c> / <c>--diary-entries</c>).</summary>
+    /// <param name="tab">Which sub-tab of the diary to show (Today or Entries).</param>
+    /// <param name="force">Open even when a conversation or lesson holds focus (scripted runs).</param>
+    public bool OpenDiary(DiaryTab tab = DiaryTab.Today, bool force = false)
+    {
+        if (!force && (_focus.TextEntryActive || _session.Lessons.Engaged))
+        {
+            return false;
+        }
+
+        if (!_book.IsOpen)
+        {
+            _book.Open(_session.Words);
+        }
+
+        _book.Show(BookPage.Diary, animate: false);
+        _focus.BookOpen = true;
+        _ = _diary?.Open(force: true, tab: tab);
+        return true;
+    }
+
+    /// <summary>Closes the book (and stops any active diary typing or recording).</summary>
     public void Close()
     {
+        _diary?.Close();
         _book.Close();
         _focus.BookOpen = false;
     }
@@ -124,15 +166,22 @@ public sealed class BookScreen : IScreen
         _book.Open(_session.Words);
         _book.Show(BookPage.Phrases);
         _focus.BookOpen = true;
+        SyncDiary();
     }
 
     /// <summary>
     /// The book's keys: Escape or J closes it; Tab (Shift and Tab turns back), Left and Right turn the page; Page Up and Page Down scroll. Up and Down
     /// move the selection among the rows with a speaker button (the selection is kept on screen); a page with none scrolls a line. Enter plays the
-    /// selected row, Shift+Enter its slow recording; P practises the first lesson on offer.
+    /// selected row, Shift+Enter its slow recording; P practises the first lesson on offer. On the Diary page, typing/speaking takes precedence.
     /// </summary>
     public void HandleInput(IInputFrame input)
     {
+        if (_book.Page == BookPage.Diary && _diary is { } activeDiary && (activeDiary.TakesText || activeDiary.Listening))
+        {
+            activeDiary.HandleEmbeddedInput(input);
+            return;
+        }
+
         if (input.Pressed(GameKey.Escape) || input.Pressed(InputKeys.Of("book")))
         {
             Close();
@@ -142,14 +191,28 @@ public sealed class BookScreen : IScreen
         if (input.Pressed(ControlTable.Key("bookTurn", 0)))
         {
             _book.Turn(forward: !input.Shift);
+            SyncDiary();
+            return;
         }
-        else if (input.Pressed(ControlTable.Key("bookTurn", 1)))
+
+        if (input.Pressed(ControlTable.Key("bookTurn", 1)))
         {
             _book.Turn(forward: false);
+            SyncDiary();
+            return;
         }
-        else if (input.Pressed(ControlTable.Key("bookTurn", 2)))
+
+        if (input.Pressed(ControlTable.Key("bookTurn", 2)))
         {
             _book.Turn(forward: true);
+            SyncDiary();
+            return;
+        }
+
+        if (_book.Page == BookPage.Diary && _diary is { } diary)
+        {
+            diary.HandleEmbeddedInput(input);
+            return;
         }
 
         var geometry = _geometry();
@@ -195,7 +258,11 @@ public sealed class BookScreen : IScreen
         if (input.Wheel != 0)
         {
             var notchLines = -(int)Math.Round(input.Wheel / 40.0);
-            if (geometry.RightPage.Contains(x, y))
+            if (_book.Page == BookPage.Diary && _diary is not null)
+            {
+                _diary.ScrollWheel(notchLines, geometry.RightPage.Contains(x, y));
+            }
+            else if (geometry.RightPage.Contains(x, y))
             {
                 _book.ScrollDetail(notchLines * BookGeometry.LineHeight);
             }
@@ -213,7 +280,12 @@ public sealed class BookScreen : IScreen
         if (geometry.TabAt(x, y) is { } tab)
         {
             _book.Show(tab);
+            SyncDiary();
             _sound.QueueClick(SoundCue.UiTab);
+        }
+        else if (_book.Page == BookPage.Diary && _diary is not null)
+        {
+            _diary.Click(x, y, input.Shift);
         }
         else if (_controls.Click(geometry, x, y, input.Shift))
         {
@@ -239,6 +311,7 @@ public sealed class BookScreen : IScreen
         }
 
         _book.Show(BookPage.Lessons);
+        SyncDiary();
         if (_controls.Practise(lessonId) is { } asked)
         {
             PractiseAgain(asked);
@@ -269,5 +342,22 @@ public sealed class BookScreen : IScreen
         var line = (string.Equals(lessonId, BookPractise.ReviewNow, StringComparison.Ordinal) ? _session.Deck.PendingHud : _session.Lessons.ReplayHud) ?? lessonId;
         _toasts.Show(line);
         _console($"book: practise again {lessonId}; {line}");
+    }
+
+    private void SyncDiary()
+    {
+        if (_diary is null)
+        {
+            return;
+        }
+
+        if (_book.IsOpen && _book.Page == BookPage.Diary)
+        {
+            _ = _diary.Open(force: true, tab: DiaryTab.Today);
+        }
+        else if (_diary.IsOpen)
+        {
+            _diary.Close();
+        }
     }
 }

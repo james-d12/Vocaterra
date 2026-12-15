@@ -139,7 +139,7 @@ public sealed partial class VoxelGame
         var uiOpen = _screens.FreesMouse;
         if (IsActive && _book.IsOpen)
         {
-            _bookScreen.HandleMouse(input); // the wheel scrolls the book, a click turns to a tab or presses a row's button (S20)
+            _bookScreen.HandleMouse(input); // the wheel scrolls the book (and Diary tab), a click turns to a tab or presses a button (S20, DY05)
         }
 
         if (IsActive && _crafting.IsOpen && input.LeftClicked)
@@ -169,7 +169,7 @@ public sealed partial class VoxelGame
 
         _worldInput.MouseSensitivity = _settings.MouseSensitivity; // the menu's mouse settings
         _worldInput.InvertY = _settings.InvertY;
-        IsMouseVisible = !_worldInput.Read(input, IsActive, uiOpen, _book.IsOpen, Window); // the pointer is hidden while the mouse is captured
+        IsMouseVisible = !_worldInput.Read(input, IsActive, uiOpen, Window); // the pointer is hidden while the mouse is captured
         _devices.Commit(input);
     }
 
@@ -356,6 +356,7 @@ public sealed partial class VoxelGame
     private void RequestReport()
     {
         _dialogueScreen.CancelListening();
+        _diaryScreen.CancelListening();
         if (_checks.Screen is { Listening: true })
         {
             _checks.CancelListening();
@@ -414,6 +415,12 @@ public sealed partial class VoxelGame
         if (_creative.IsOpen)
         {
             _creativePanel.Type(args.Character); // the craft-anything screen's search box (J01)
+            return;
+        }
+
+        if (_bookScreen.TakesText)
+        {
+            _bookScreen.Type(args.Character, InputDevices.AltHeld()); // the journal's Diary tab answer box (DY03)
             return;
         }
 

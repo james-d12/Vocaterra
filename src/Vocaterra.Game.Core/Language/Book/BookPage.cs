@@ -1,6 +1,6 @@
 namespace Vocaterra.Game.Core.Language.Book;
 
-/// <summary>The book's five pages (S20, D-game-16), in tab order.</summary>
+/// <summary>The book's six pages (S20, DY01–DY05), in tab order.</summary>
 public enum BookPage
 {
     /// <summary>The catalogue nouns (seen or <c>¿?</c>, icon, pips) and the other nouns the learner used, with their forms and last sentence.</summary>
@@ -17,4 +17,7 @@ public enum BookPage
 
     /// <summary>The newest lines the learner gave, newest first, with the core's feedback in English.</summary>
     Said,
+
+    /// <summary>The daily diary: today's log and guided Spanish questions, plus past days' entries.</summary>
+    Diary,
 }

@@ -820,6 +820,21 @@ section 5), which replace M27b and M27c.
 | CL25 | Speech-line crash and `--host-pools` bundle argument (PR #91 third review; core M129 beside it) | CL24 | S | Haiku 5.5 | done 2026-12-08 (merge `efd9b031`) |
 | CLm7 | `main` merged in (PRs #100, #101), names converted by hand | CL25 | M/L | Sonnet 5.5, high | done 2026-12-08 (merge `749af8da`) |
 
+### 4.22 The diary (the DY series; owner, 2026-12-12, D-game-43)
+
+Section 4.21 is held by `feature/ui-overhaul` (D-game-42). Branch `feature/diary`, worktree `.claude/worktrees/diary`, cut from `main` on
+2026-12-12, commit prefix `DY<nn>:`. The owner asked for a place to record the day in Spanish and practise three tenses, separate from the
+book; the design, the owner's answers and each milestone's scope are in [the diary plan](diary-plan.md), whose section 5 holds the
+statuses. DY01 to DY09 and core M141 to M142 are reserved.
+
+| ID | What | Depends on | Size | Model | Status |
+| --- | --- | --- | --- | --- | --- |
+| DY01 | The day log and the diary item | | M | Sonnet 5.5, medium | done 2026-12-12 (merge `ff2a8842`) |
+| DY02 | Core M141: the present perfect | | M/L | Sonnet 5.5, high | done 2026-12-12 (merge `e86109ae`) |
+| DY03 | Guided questions, replies and the truth check | DY01, DY02 | L | Sonnet 5.5, high | done 2026-12-15 |
+| DY04 | Plans and the reward | DY03 | M | Sonnet 5.5, medium | done 2026-12-15 |
+| DY05 | The Entries tab, the bedtime offer, flags and docs | DY03 | M | Sonnet 5.5, medium | done 2026-12-15 |
+
 ## 5. Findings log
 
 The findings log is in [findings.md](findings.md) (moved out on 2026-11-09; "section 5" in other documents means that file). Record a

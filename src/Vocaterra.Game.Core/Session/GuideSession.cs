@@ -1,5 +1,6 @@
 using Vocaterra.Game.Core.Activities;
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Crafting;
@@ -144,6 +145,7 @@ public abstract partial class GuideSession : IDisposable
         var book = Data.Lessons;
         PhraseProgress = new PhraseProgress(Phrases, playSession, data.Npcs.ScaffoldPhrases.Concat(book.TaughtPhrases).Concat(data.Procedures.Procedures.SelectMany(static p => p.Rows))); // W06: every instruction row of a procedure is a scaffold
         Procedures = new ProcedureRunner(data.Procedures, data.Stations, Nouns, PhraseProgress, Credit, worldSeed);
+        Diary = new DayLog(() => Day);
         Lessons = new LessonRunner(this, book, Locale, new TypedUtteranceEvaluator(data.Bundle)); // Z02c: the phrases' own negation is read at the step's prompt
         Support = new PhraseSupport(Phrases, PhraseProgress, Bundle, data.Npcs, Locale, null); // every scaffold phrase has its card from rung 1, whether or not a class taught it (L01)
         Deck = new ReviewDeck(this);
@@ -214,6 +216,15 @@ public abstract partial class GuideSession : IDisposable
 
     /// <summary>The lessons (S16): the data-driven sequences attached to the NPCs, and the runner that walks the learner through them.</summary>
     public LessonRunner Lessons { get; }
+
+    /// <summary>What the player did today and yesterday (DY01, the diary's day log): fed by every event <see cref="Log"/> takes, kept by the save.</summary>
+    public DayLog Diary { get; }
+
+    /// <summary>The diary's answered questions and replies across days (DY03, DY05): kept in the save and shown on the diary's pages.</summary>
+    public DiaryJournal DiaryJournal { get; } = new();
+
+    /// <summary>The diary's one active plan (DY04): made from <c>diary.plan</c>, kept the next day for a toast and stamina top-up, and asked about in the preterite.</summary>
+    public DiaryPlanTracker DiaryPlan { get; } = new();
 
     /// <summary>The verbs' English (S20, the book's Verbs page).</summary>
     public VerbGlosses Glosses { get; }

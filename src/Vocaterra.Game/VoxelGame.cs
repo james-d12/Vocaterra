@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Activities;
 using Vocaterra.Game.Core.Dialogue;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
@@ -133,6 +134,10 @@ public sealed partial class VoxelGame : IDisposable
     private readonly BookRecordings _recordings;
     private readonly BookSpeechControls _bookControls;
     private readonly BookScreen _bookScreen;
+    private readonly DiaryModel _diary = new();
+    private readonly DiaryScreen _diaryScreen;
+    private readonly BedtimeOfferScreen _bedtimeOffer = new();
+    private int _bedtimeOfferedDay;
     private readonly ToastQueue _toasts = new();
     private readonly InventoryScreen _inventory = new();
     private readonly FrameTimings _timings = new();
@@ -306,6 +311,8 @@ public sealed partial class VoxelGame : IDisposable
             () => _aimed?.Name,
             options.IsScreenshotRun,
             Console.WriteLine);
+        var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
+        _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: Diary tab hosted inside the journal
         _bookScreen = new BookScreen(
             _book,
             _bookControls,
@@ -325,7 +332,8 @@ public sealed partial class VoxelGame : IDisposable
                     _dialogueScreen.Close();
                 }
             },
-            Console.WriteLine);
+            Console.WriteLine,
+            _diaryScreen);
         _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
@@ -345,13 +353,13 @@ public sealed partial class VoxelGame : IDisposable
         {
             _settingsFile = new SettingsPersistence(settingsPath, _settings, static () => (long)MonotonicClock.Milliseconds(), Console.WriteLine); // Q01: a change in the menu is kept in the one settings file
         }
-        _inventoryPanel = new InventoryPanel(_inventory, _focus, session, () => _book.IsOpen, (x, y) => new InventoryLayout(_canvas.Width, _canvas.Height, session.Simulation.Inventory.SlotCount, _needsHud is { Visible: true } hud ? hud.ListRows().Count : 0, session.Simulation.Equipment.Data.Shape).Hit(x, y, session.Simulation.Inventory.SlotCount)); // I02: clicks move items by hand; I04: the doll's cells too
+        _inventoryPanel = new InventoryPanel(_inventory, _focus, session, () => _book.IsOpen || _diary.IsOpen, (x, y) => new InventoryLayout(_canvas.Width, _canvas.Height, session.Simulation.Inventory.SlotCount, _needsHud is { Visible: true } hud ? hud.ListRows().Count : 0, session.Simulation.Equipment.Data.Shape).Hit(x, y, session.Simulation.Inventory.SlotCount)); // I02: clicks move items by hand; I04: the doll's cells too
         _craftingPanel = new CraftingPanel(
             _crafting,
             session,
             _sound,
             (x, y) => CraftingLayoutNow(session).RowAt(x, y),
-            () => _book.IsOpen || _inventory.IsOpen || _dialogue.IsOpen,
+            () => _book.IsOpen || _diary.IsOpen || _inventory.IsOpen || _dialogue.IsOpen,
             () =>
             {
                 var layout = CraftingLayoutNow(session);
@@ -376,10 +384,12 @@ public sealed partial class VoxelGame : IDisposable
             session,
             new NpcInstructionAudio(voice, new BookSpeaker(voice, _sound.Mixer), _recordings),
             StationHitAt,
-            () => _book.IsOpen || _inventory.IsOpen || _crafting.IsOpen || _dialogue.IsOpen);
+            () => _book.IsOpen || _diary.IsOpen || _inventory.IsOpen || _crafting.IsOpen || _dialogue.IsOpen);
         _stationPanel.Talk = new TeacherTalk(session, _listen, CursorCell); // W08: V, Space and W at the station talk to the teacher at her teaching prompt
         _pump.Talk = _stationPanel.Talk; // her turns are the station's, not the dialogue panel's
+        _pump.Diary = _diaryScreen; // DY03: diary answers go to the diary screen, not the dialogue panel
         session.StationRequested += OpenStationFromOffer;
+        session.DiaryPlanKept += toast => _toasts.Show(toast); // DY04: "¡Lo hiciste! Plantaste." toast when a diary plan is kept
         if (options.IsScreenshotRun)
         {
             _clock = new FixedFrameClock(VoxelSimulation.TicksPerSecond);
@@ -463,6 +473,15 @@ public sealed partial class VoxelGame : IDisposable
                         // A test aid (I07): --wear item=n sets the item's wear (given first if none is carried or worn), clamped to its durability
                         var set = session.Simulation.SetWear(item, amount);
                         Console.WriteLine(set < 0 ? $"wear: {session.Data.Items.Get(item).Name} cannot wear out or has no room" : $"wear: {session.Data.Items.Get(item).Name} at {set}");
+                    },
+                    DiaryAnswer: line =>
+                    {
+                        if (!_book.IsOpen || _book.Page != BookPage.Diary)
+                        {
+                            _ = _bookScreen.OpenDiary(force: true);
+                        }
+
+                        return _diaryScreen.SubmitTyped(line);
                     });
                 _scenario = new ScenarioScript(session, _look, _dialogue, options.Script, name => ScriptItemNames.Resolve(session.Nouns, session.Data.Items, name), hooks, Console.WriteLine, holdsCheckAnswers: options.Playtest);
             }
@@ -528,12 +547,12 @@ public sealed partial class VoxelGame : IDisposable
             _saves,
             new PlaytestHooks(() => _scenario?.Index ?? 0, index => _scenario?.SkipTo(index), ClosePanels, DrainForSave),
             Console.WriteLine);
-        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript);
+        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _ = _bookScreen.OpenDiary(options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today, force: true));
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
-            [_menu, _checks, _micScreen, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
-        var openBook = new DelegateCommand(_bookScreen.Open); // J and the book item (S20)
-        _worldInput = new WorldInput(_sim, _look, _live, openBook, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
+            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
+        var openBook = new DelegateCommand(_bookScreen.Open); // J
+        _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
             Save: new DelegateCommand(SaveNow),
@@ -622,6 +641,7 @@ public sealed partial class VoxelGame : IDisposable
         Seed = _options.Seed,
         ControlLines = _controlLines,
         Book = _book,
+        Diary = _diary,
         Recordings = _recordings,
         Toasts = _toasts,
         Inventory = _inventory,

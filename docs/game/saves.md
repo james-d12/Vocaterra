@@ -36,7 +36,14 @@ dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --lo
 dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --load /tmp/x01.save --screenshot /tmp/x01-migrated.png --frames 30
 ```
 
-## Format version 14 (the current one; Z02)
+## Format version 15 (the current one; DY01–DY05)
+
+Save version 15 adds `diary`, the diary's day log (`DayLog`, `Game.Core/Diary`): `[{day, entries: [{kind, noun, count}]}]`, today's and
+yesterday's tracked events (a diary day is `GuideSession.Day`, moved only by a sleep), plus the optional fields `diaryEntries` (DY03/DY05:
+kept Q&A entries across days, capped at 100) and `diaryPlan` (DY04: the one active tomorrow plan, if any). Each field is optional and left out
+when empty. The oldest readable version is 15; a version 14 save is refused like any older one, with no migration. The fixtures are `save-v15*.json`.
+
+## Format version 14 (Z02)
 
 Save version 14 adds `playerName`, the player's name (`PlayerNames`: 1 to 20 letters, spaces, apostrophes, hyphens). It was version 13 on
 `feature/lessons` until that branch took in `main` on 2026-12-01, where K01 had already taken 13 for the per-cell state byte; the merged
@@ -47,7 +54,7 @@ world takes the name from the save.
 
 ## What a save holds (version 14)
 
-The current version is 14, and it is the only one read: a save of version 13 or older is refused with "The save is format version N; the oldest this game loads is 14 (it writes 14), and older saves are not migrated" (`SaveGame.Parse`; the
+The current version is 15 (DY01 added `diary`, above), and it is the only one read: a save of version 14 or older is refused with "The save is format version N; the oldest this game loads is 15 (it writes 15), and older saves are not migrated" (`SaveGame.Parse`; the
 game is unreleased, so there is no migration code, and the code that read versions 1 to 10 is gone). The fixture the tests read is `tests/Vocaterra.Game.Core.Tests/Fixtures/save-v14.json`: a scripted game's own output at Luna's lit fire (tick 4258), its items by name, its 30 slots, nothing worn and no wear, the biomes
 series' world edits; the tests read it with the current bundle's hash, so a content edit leaves it alone, and the round trips of worn items, worn bags and wear are `WornSaveTests` and `WearSaveTests`. What version 14 holds, by area:
 

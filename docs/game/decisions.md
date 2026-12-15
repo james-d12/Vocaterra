@@ -43,6 +43,7 @@ core's licence, D4 the OpenSubtitles terms, D5 the feed, D8 to D11 and D13 open 
 | D-game-39 | A readable interface font, chosen in the settings, and new defaults for the grass and the field of view | decided (owner, 2026-11-30): Lexend by default, Atkinson Hyperlegible and Pixel Operator offered on the Interface tab; smooth faces rasterised at the window's density; D-game-5 amended for SIL OFL fonts; grass 100 percent and field of view 85 degrees by default | nothing |
 | D-game-40 | Craft anything: a creative-mode item browser behind a cheat (the J series, `docs/game/implementation-plan.md` section 4.19) | decided (owner, 2026-11-30): a Craft anything cheat on the Gameplay tab opens its own screen with its own key (G): search every catalogue item, a click gives it free | J01 |
 | D-game-41 | Content in layers, the languages pluggable, an authoring CLI first (the CL series, `docs/game/content-layers-plan.md`) | decided (owner, 2026-12-02): `content/` by layer (the game, a course per language learnt, a locale per interface language); a CLI first and the Studio after, on one library; pluggable proved with a toy course and a pseudo-locale, German a later decision; registered only, nothing built until the owner picks a milestone; the same day: `villager` renamed `mayor` (CL09), NPC names per course (CL14), the phrase sheet generated (CL19), the recordings out of the hash (CL20); 2026-12-04: the core milestones renumbered, `main` merged in, the `grammar --layout` change (now M124) and a draft pull request; 2026-12-07: CL09's names `<owner>.<name>`, an outside review taken in (per-course layout, CL20 before CL12), Spanish only (no toy course), string formats deferred | CL01 to CL22, core M120 to M125, with M120 to M139 reserved for the series (renumbered twice on 2026-12-04, from M105 to M108 and then M109 to M113) |
+| D-game-43 | The diary: a separate item for guided entries about the player's day, in three tenses (the DY series, `docs/game/diary-plan.md`) | decided (owner, 2026-12-12): its own item, usable any time, never required; guided questions only at first; a gentle truth check; the present perfect in the core first (M141); a small reward for a kept plan |
 
 ## D-game-1: the game engine (prototype decided; final engine open)
 
@@ -1386,3 +1387,30 @@ commands, their tests and fixtures, `scripts/migrations/`): the long forms still
 (Z13/Z14, written in the old names) is converted by hand when it meets this work. (3) The core's `Convert()` and the unused `anyState`
 leave `Vocaterra.Nlp` (M126); `Expand()` stays. (4) The layout seam (CL10, CL11, CL21) is kept and frozen, its two bugs fixed. (5) PR #91
 lands as one pull request after the trim (CL23), with a review guide by milestone. The CL01 to CL04, CL06 to CL09 content results stay.
+
+## D-game-43: the diary (decided, 2026-12-12)
+
+*Numbered D-game-43 because `feature/ui-overhaul` holds D-game-42 (one UI system and the survival HUD).*
+
+**The ask.** The owner, 2026-12-12: a feature "that allows the player to record (spoken / written) their thoughts, remember the activities
+they did during the day, or to just record anything of note", to give "more options to use spanish in the game" and practise past, present
+and future tenses; the existing journal (the book) is a different thing.
+
+**Owner, 2026-12-12**, after a first sketch and four questions:
+
+1. **A diary, separate from the book**: its own item (*el diario*), the book unchanged.
+2. **Usable at any time**; sleeping offers it once, and a setting turns the offer off.
+3. **Never required**: nothing waits on it and skipping it costs nothing.
+4. **Truth check: a gentle nudge** (recommended option taken): an entry that does not match the day gets an aside naming what happened,
+   never a fail.
+5. **Guided questions only in the first version**; sentence frames and free entries are later work.
+6. **The present perfect in the core first** (core M141), before the diary's questions ship.
+7. **A small game reward** beyond the feedback; the plan proposes it for a kept plan only (open point 8.1 of the plan).
+
+The design and the milestones DY01 to DY05 are in `docs/game/diary-plan.md`; ids DY01 to DY09 and core M141 to M142 are reserved.
+
+**Owner, 2026-12-12, after DY01 and DY02:**
+- **The key** is **U**.
+- **The reward** for a kept plan is a small stamina top-up.
+- **The diary asks only in the preterite**, «¿Qué comiste hoy?» as well as «¿Qué comiste ayer?». No lesson for the perfect is added for it.
+  Answers in the perfect are still accepted and graded (M141).

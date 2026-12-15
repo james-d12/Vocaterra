@@ -527,8 +527,11 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             }
         }
 
-        var longest = BookTabs.Labels(RouteScene.Shipped.Locale).Max(static l => l.Length);
-        Assert.True((longest * 7) + 8 <= g.TabPixels, $"a label of {longest} characters in a ribbon of {g.TabPixels} px");
+        foreach (var label in BookTabs.Labels(RouteScene.Shipped.Locale))
+        {
+            var width = TestFonts.Widest(FontProvider.NativeSize, label);
+            Assert.True(width + 4 <= g.TabPixels, $"label “{label}” ({width} px) in a ribbon of {g.TabPixels} px at {canvas.Width}x{canvas.Height}");
+        }
 
         // The list and the detail are written inside their pages, and at least a few lines are visible.
         Assert.True(g.ContentLeft >= g.LeftPage.X && g.ContentRight <= g.LeftPage.Right);

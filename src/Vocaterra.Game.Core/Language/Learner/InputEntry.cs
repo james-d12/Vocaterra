@@ -26,6 +26,9 @@ public enum InputPlace
 
     /// <summary>An answer of the check battery (S11); <see cref="InputEntry.Unit"/> is the item's id.</summary>
     Check,
+
+    /// <summary>An answer to a diary question (DY03); <see cref="InputEntry.Unit"/> is the question's prompt id.</summary>
+    Diary,
 }
 
 /// <summary>

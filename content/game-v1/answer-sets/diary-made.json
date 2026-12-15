@@ -1,0 +1,32 @@
+{
+  "answerSetId": "diary-made",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "plank",
+      "canonical": "hice una tabla",
+      "aliases": ["hoy hice una tabla", "ayer hice una tabla", "hice una tabla hoy", "hice una tabla ayer", "yo hice una tabla", "he hecho una tabla", "hoy he hecho una tabla"]
+    },
+    {
+      "answerId": "table",
+      "canonical": "hice una mesa",
+      "aliases": ["hoy hice una mesa", "ayer hice una mesa", "hice una mesa hoy", "hice una mesa ayer", "yo hice una mesa", "he hecho una mesa", "hoy he hecho una mesa"]
+    },
+    {
+      "answerId": "axe",
+      "canonical": "hice un hacha",
+      "aliases": ["hoy hice un hacha", "ayer hice un hacha", "hice un hacha hoy", "hice un hacha ayer", "yo hice un hacha", "he hecho un hacha", "hoy he hecho un hacha"]
+    },
+    {
+      "answerId": "torch",
+      "canonical": "hice una antorcha",
+      "aliases": ["hoy hice una antorcha", "ayer hice una antorcha", "hice una antorcha hoy", "hice una antorcha ayer", "yo hice una antorcha", "he hecho una antorcha", "hoy he hecho una antorcha"]
+    },
+    {
+      "answerId": "door",
+      "canonical": "hice una puerta",
+      "aliases": ["hoy hice una puerta", "ayer hice una puerta", "hice una puerta hoy", "hice una puerta ayer", "yo hice una puerta", "he hecho una puerta", "hoy he hecho una puerta"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

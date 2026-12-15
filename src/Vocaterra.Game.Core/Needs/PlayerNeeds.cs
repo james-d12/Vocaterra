@@ -304,6 +304,20 @@ public sealed class PlayerNeeds
     /// <summary>A night's sleep (design 9.5): sleep to 100, health up, hunger and thirst down without going under the floor, then stamina filled to its new maximum.</summary>
     public void Sleep() => ApplyChange(_data.Night);
 
+    /// <summary>Adds a small stamina top-up (DY04: kept diary plan reward), clamped to the current maximum. Returns the amount actually added.</summary>
+    /// <param name="amount">The positive stamina bonus to add.</param>
+    public double AddStamina(double amount)
+    {
+        if (IsDead || !(amount > 0))
+        {
+            return 0;
+        }
+
+        var before = _stamina;
+        _stamina = Math.Min(Effects().StaminaMaximum, _stamina + amount);
+        return _stamina - before;
+    }
+
     /// <summary>A collapse from exhaustion: sleep to 50, no health, the same costs, stamina filled. It changes the meters once and resets the exhaustion timer.</summary>
     public void Collapse() => ApplyChange(_data.Collapse);
 

@@ -1,28 +1,18 @@
 using Vocaterra.Game.Core.Input;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Input;
 
-/// <summary>The keys as commands: the world's first applicable key runs (E means three things), the global keys each run, and J and the book item open the same book.</summary>
+/// <summary>The keys as commands: the world's first applicable key runs (E means three things), the global keys each run, and J opens the book.</summary>
 public sealed class KeyBindingsTests
 {
     [Fact]
-    public void JAndTheBookItemBothRunTheOpenBookCommand()
+    public void JRunsTheOpenBookCommand()
     {
         var (commands, ran) = Commands();
         var world = KeyBindings.World(commands, static () => false, static () => false);
         Assert.True(world.RunFirst(Pressed(GameKey.J)));
         Assert.Equal(["OpenBook"], ran);
-
-        var book = new ItemStack(ItemId.Book, 1);
-        var rightClick = new TestInputFrame { RightDown = true };
-        Assert.True(BookItemUse.Applies(rightClick, captured: true, bookOpen: false, book));
-        Assert.False(BookItemUse.Applies(rightClick, captured: false, bookOpen: false, book));
-        Assert.False(BookItemUse.Applies(rightClick, captured: true, bookOpen: true, book));
-        Assert.False(BookItemUse.Applies(rightClick, captured: true, bookOpen: false, new ItemStack(ItemId.Wood, 3)));
-        var held = new TestInputFrame { RightDown = true, PreviousRightDown = true };
-        Assert.False(BookItemUse.Applies(held, captured: true, bookOpen: false, book));
     }
 
     [Theory]

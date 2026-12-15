@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
@@ -224,6 +225,18 @@ public abstract partial class GuideSession
         return Submit(TurnSource.Speak, text, null, null, cursor);
     }
 
+    /// <summary>Submits a typed or spoken answer to a diary question (DY03): graded in a throwaway context on the worker without moving NPCs or the world.</summary>
+    /// <param name="promptId">The diary question's prompt id (<c>diary.ate_today</c>).</param>
+    /// <param name="source">How the answer arrived (<see cref="TurnSource.Typed"/>, <see cref="TurnSource.Clip"/>, <see cref="TurnSource.Speak"/> or <see cref="TurnSource.Wav"/>).</param>
+    /// <param name="text">The typed or synthesized line, or <see langword="null"/> for a clip or WAV.</param>
+    /// <param name="clip">The recorded clip (16 kHz mono), or <see langword="null"/>.</param>
+    /// <param name="wavPath">The WAV file path, or <see langword="null"/>.</param>
+    public TurnRequest SubmitDiary(string promptId, TurnSource source, string? text, PcmClip? clip, string? wavPath = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(promptId);
+        return Submit(source, text, clip, wavPath, cursor: null, check: null, diaryPrompt: promptId);
+    }
+
     /// <summary>
     /// Applies the turns the worker has finished, in the order they were submitted, and returns them (empty when none). The arrow, the
     /// review question and the word counts change here, on the caller's thread, never on the worker's; <see cref="LastWordTurn"/> is the
@@ -302,6 +315,25 @@ public abstract partial class GuideSession
                 grade.Errors ?? [],
                 grade.Words ?? []));
         }
+        else if (!outcome.Cancelled && outcome.Grade is { } diaryGrade && outcome.Request.DiaryPrompt is { } diaryPrompt)
+        {
+            // A diary answer (DY03) is a real entry in the learner's record (diary-plan 2 and 3.7), so the book's Verbs, Nouns and What I said pages count it.
+            Learner.Append(new InputEntry(
+                Learner.NextId,
+                Day,
+                outcome.Request.Now.UnixSeconds,
+                SourceOf(diaryGrade.Input),
+                diaryGrade.Transcript,
+                null,
+                diaryPrompt,
+                InputPlace.Diary,
+                diaryPrompt,
+                diaryGrade.Intent,
+                diaryGrade.Communicated,
+                false,
+                diaryGrade.Errors ?? [],
+                diaryGrade.Words ?? []));
+        }
 
         return new AppliedTurn(outcome, words);
     }
@@ -351,11 +383,40 @@ public abstract partial class GuideSession
     {
     }
 
+    /// <summary>Records a diary plan extracted from an answer to <c>diary.plan</c> (DY04) and logs <see cref="WorldEvents.DiaryPlanMade"/> when one was extracted.</summary>
+    /// <param name="grade">The graded answer to <c>diary.plan</c>.</param>
+    public DiaryPlan? RecordDiaryPlan(CheckGrade grade)
+    {
+        ArgumentNullException.ThrowIfNull(grade);
+        var plan = DiaryPlan.TrySetFromAnswer(grade, Data, Day);
+        if (plan is not null)
+        {
+            var detail = plan.Target is null ? plan.Verb : $"{plan.Verb}, {plan.Target}";
+            Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.DiaryPlanMade, null, detail));
+        }
+
+        return plan;
+    }
+
+    /// <summary>Called when a logged event keeps yesterday's diary plan (DY04); the derived session grants the small stamina top-up and raises its toast.</summary>
+    /// <param name="kept">The kept plan, Spanish toast and stamina reward.</param>
+    protected virtual void OnDiaryPlanKept(DiaryPlanKeptResult kept)
+    {
+    }
+
     /// <summary>Appends a game event to <see cref="Events"/>.</summary>
     protected void Log(GameEvent gameEvent)
     {
         ArgumentNullException.ThrowIfNull(gameEvent);
         _events.Add(gameEvent);
+        _ = Diary.Note(gameEvent); // the day log keeps what the diary asks about (DY01)
+        if (DiaryKinds.Read(gameEvent) is { } tracked
+            && DiaryPlan.OnEvent(Day, tracked.Kind, tracked.Noun, Data, Bundle.LanguageMorphology) is { } kept)
+        {
+            var detail = kept.Plan.Target is null ? kept.Plan.Verb : $"{kept.Plan.Verb}, {kept.Plan.Target}";
+            _events.Add(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.DiaryPlanKept, null, detail));
+            OnDiaryPlanKept(kept);
+        }
         if (gameEvent is VoiceEvent voice)
         {
             _voiceCounts[voice.Kind] = _voiceCounts.GetValueOrDefault(voice.Kind) + 1;

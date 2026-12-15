@@ -54,6 +54,7 @@ public sealed class PlayerSettings
         new(SettingId.Msaa, SettingKind.Choice, 0, 3, 1, 2, "settingsMsaa", ChoiceKeys: ["settingsOff", "msaa2", "msaa4", "msaa8"]),
         new(SettingId.Font, SettingKind.Choice, 0, 2, 1, 0, "settingsFont", ChoiceKeys: ["fontLexend", "fontAtkinson", "fontPixel"]),
         new(SettingId.CraftAnything, SettingKind.Toggle, 0, 1, 1, 0, "settingsCraftAnything", ChoiceKeys: OnOff),
+        new(SettingId.DiaryAtBedtime, SettingKind.Toggle, 0, 1, 1, 1, "settingsDiaryAtBedtime", ChoiceKeys: OnOff),
     ];
 
     private readonly int[] _values;
@@ -168,6 +169,9 @@ public sealed class PlayerSettings
     /// <summary>The interface's typeface, as <see cref="SettingId.Font"/> counts it (0 Lexend, 1 Atkinson Hyperlegible, 2 Pixel Operator).</summary>
     public int Font => Get(SettingId.Font);
 
+    /// <summary>Whether sleeping at a fire or bed offers the diary once before the night (DY05; on by default).</summary>
+    public bool DiaryAtBedtime => Get(SettingId.DiaryAtBedtime) == 1;
+
     /// <summary>The value of a setting, as the menu counts it (see <see cref="SettingId"/>).</summary>
     /// <param name="id">The setting.</param>
     public int Get(SettingId id) => _values[(int)id];
@@ -237,6 +241,7 @@ public sealed class PlayerSettings
             settings._values[(int)SettingId.BreakAll] = clean.BreakAllCheat ? 1 : 0;
             settings._values[(int)SettingId.Font] = clean.EffectiveOf(SettingId.Font);
             settings._values[(int)SettingId.CraftAnything] = clean.CraftAnythingCheat ? 1 : 0;
+            settings._values[(int)SettingId.DiaryAtBedtime] = clean.DiaryAtBedtimeOff ? 0 : 1;
         }
 
         if (launch.SfxVolume is { } sfx)
@@ -411,7 +416,8 @@ public sealed class PlayerSettings
         FlySpeed: SaveSettings.OmitDefault(SettingId.FlySpeed, FlySpeed),
         BreakAllCheat: BreakAll,
         Font: SaveSettings.OmitDefault(SettingId.Font, Font),
-        CraftAnythingCheat: CraftAnything).Clamped();
+        CraftAnythingCheat: CraftAnything,
+        DiaryAtBedtimeOff: !DiaryAtBedtime).Clamped();
 
     /// <summary>The drive rate as the menu and the console write it (<c>×1.25</c>).</summary>
     /// <param name="rate">The rate.</param>

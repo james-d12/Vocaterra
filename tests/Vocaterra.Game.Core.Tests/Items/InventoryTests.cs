@@ -73,14 +73,13 @@ public sealed class InventoryTests
     [Fact]
     public void EveryItemHasItsStackLimitInTheDefinitionsAndNothingElse()
     {
-        Assert.Equal(new[] { ItemId.Wood, ItemId.Torch, ItemId.Berry, ItemId.Bottle, ItemId.WaterBottle, TestItems.Bread, ItemId.Book, ItemId.Coin, TestItems.Apple, TestItems.Axe, TestItems.RoastApple, TestItems.Flour, ItemId.Stake, ItemId.CampKit, (ItemId)100, (ItemId)101, (ItemId)102, (ItemId)103, (ItemId)104, (ItemId)105, (ItemId)106, (ItemId)107, (ItemId)108, (ItemId)109, (ItemId)110, (ItemId)111, (ItemId)112, (ItemId)113, (ItemId)114, (ItemId)115, (ItemId)116, (ItemId)117, (ItemId)118, (ItemId)119, (ItemId)120, (ItemId)121, (ItemId)122, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129, (ItemId)130, (ItemId)131, (ItemId)132, (ItemId)133, (ItemId)134, (ItemId)135, (ItemId)136 }, TestItems.Catalogue.All.Select(static d => d.Id).ToArray());
-        Assert.Equal((30, 31, 32), ((int)ItemId.Coin, (int)TestItems.Apple, (int)TestItems.Axe)); // V03: after the book; a value is never reused
-        Assert.All(TestItems.Catalogue.All.Where(static d => d.Id is not (ItemId.Book or TestItems.Axe or ItemId.Stake or ItemId.CampKit) && !d.Tags.Contains("clothing") && !d.Tags.Contains("armour") && !d.Tags.Contains("accessory") && !d.Tags.Contains("bag") && d.Name is not ("shield" or "lantern")), static d => Assert.Equal(ItemDefinition.DefaultStackLimit, d.MaxStack)); // I08b: armour, accessories, bags, the shield and the lantern are one to a slot; the torch stacks
-        Assert.Equal(1, TestItems.Catalogue.Get(TestItems.Axe).MaxStack); // a tool, like the book
+        Assert.Equal(new[] { ItemId.Wood, ItemId.Torch, ItemId.Berry, ItemId.Bottle, ItemId.WaterBottle, TestItems.Bread, ItemId.Coin, TestItems.Apple, TestItems.Axe, TestItems.RoastApple, TestItems.Flour, ItemId.Stake, ItemId.CampKit, (ItemId)100, (ItemId)101, (ItemId)102, (ItemId)103, (ItemId)104, (ItemId)105, (ItemId)106, (ItemId)107, (ItemId)108, (ItemId)109, (ItemId)110, (ItemId)111, (ItemId)112, (ItemId)113, (ItemId)114, (ItemId)115, (ItemId)116, (ItemId)117, (ItemId)118, (ItemId)119, (ItemId)120, (ItemId)121, (ItemId)122, (ItemId)124, (ItemId)125, (ItemId)126, (ItemId)127, (ItemId)128, (ItemId)129, (ItemId)130, (ItemId)131, (ItemId)132, (ItemId)133, (ItemId)134, (ItemId)135, (ItemId)136 }, TestItems.Catalogue.All.Select(static d => d.Id).ToArray());
+        Assert.Equal((30, 31, 32), ((int)ItemId.Coin, (int)TestItems.Apple, (int)TestItems.Axe)); // V03: a value is never reused
+        Assert.All(TestItems.Catalogue.All.Where(static d => d.Id is not (TestItems.Axe or ItemId.Stake or ItemId.CampKit) && !d.Tags.Contains("clothing") && !d.Tags.Contains("armour") && !d.Tags.Contains("accessory") && !d.Tags.Contains("bag") && d.Name is not ("shield" or "lantern")), static d => Assert.Equal(ItemDefinition.DefaultStackLimit, d.MaxStack)); // I08b: armour, accessories, bags, the shield and the lantern are one to a slot; the torch stacks
+        Assert.Equal(1, TestItems.Catalogue.Get(TestItems.Axe).MaxStack); // a tool stacks to one
         Assert.Equal(1, TestItems.Catalogue.Get(ItemId.Stake).MaxStack); // Y10: one stake marks the one plot
         Assert.All(TestItems.Catalogue.All.Where(static d => d.Tags.Contains("clothing")), static d => Assert.Equal(1, d.MaxStack)); // I08a: a worn piece is one to a slot
         Assert.Equal(1, TestItems.Catalogue.Get(ItemId.CampKit).MaxStack); // Y11: one kit comes with the one plot
-        Assert.Equal(1, TestItems.Catalogue.Get(ItemId.Book).MaxStack); // the learner has one book
     }
 
     [Fact]

@@ -51,7 +51,7 @@ public sealed class DeathTests
         var session = Playing(thirst: 0, health: 0.25);
         session.Simulation.Inventory.Add(ItemId.Wood, 12);
         session.Simulation.Inventory.Add(ItemId.Berry, 3);
-        session.Simulation.Inventory.Add(ItemId.Book, 1);
+        session.Simulation.Inventory.Add(ItemId.Stake, 1);
         session.Simulation.Inventory.Add(TestItems.Axe, 1);
         beforeDeath?.Invoke(session);
         Tick(session, Tps); // a quarter of a point a second at thirst's last stage
@@ -220,7 +220,7 @@ public sealed class DeathTests
         Assert.Equal(BlockId.Air, session.Scene.Grid.GetBlock(chest.Cell.X, chest.Cell.Y + 1, chest.Cell.Z));
         Assert.InRange(Math.Abs(chest.Cell.X - before.X) + Math.Abs(chest.Cell.Z - before.Z), 0, 3);
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Wood));
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Book));
+        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Stake));
         Assert.Equal(1, session.Simulation.Inventory.Count(TestItems.Axe));
     }
 
@@ -228,7 +228,7 @@ public sealed class DeathTests
     public void ABagWithNothingToLeaveLeavesNoChest()
     {
         var session = Playing(thirst: 0, health: 0.25);
-        session.Simulation.Inventory.Add(ItemId.Book, 1);
+        session.Simulation.Inventory.Add(ItemId.Stake, 1);
 
         Tick(session, Tps);
 
@@ -353,7 +353,7 @@ public sealed class DeathTests
     public void TheLearnersRecordTheLessonsTheObjectiveAndThePlacedBlocksAreUnchangedByADeath()
     {
         var session = Playing(thirst: 0, health: 3);
-        session.Simulation.Inventory.Add(ItemId.Book, 1); // nothing to leave: no chest, so the world's edits are the same too
+        session.Simulation.Inventory.Add(ItemId.Stake, 1); // nothing to leave: no chest, so the world's edits are the same too
         Tick(session, 30);
         var before = SaveGame.Capture(session);
 

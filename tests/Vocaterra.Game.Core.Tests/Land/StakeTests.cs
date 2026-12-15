@@ -154,6 +154,8 @@ public sealed class StakeTests
         var session = WithStake();
         _ = session.SetPendingPlot(Corner.X, Corner.Z);
         session.Simulation.TeleportTo(new BlockPos(285, LandRules.GroundOf(session.Scene.Grid, 285, 206).Y + 1, 206)); // the village, far from the meadow
+        var emptySlot = Enumerable.Range(0, Inventory.HotbarSize).First(i => session.Simulation.Inventory.Slots[i].IsEmpty);
+        session.Step([VoxelCommand.SelectSlot(emptySlot)]);
         Assert.Null(session.PlotHudLine()); // the stake is in the bag, not in the hand
 
         var slot = session.Simulation.Inventory.Slots.ToList().FindIndex(static stack => !stack.IsEmpty && stack.Item == ItemId.Stake);

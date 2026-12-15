@@ -47,6 +47,14 @@ public interface IAnalysisRules
     /// <param name="word">The word as typed, folded.</param>
     bool IsInterjectionFirst(string word);
 
+    /// <summary>
+    /// True for the reading of the auxiliary of the present perfect: the present indicative of the verb that stands before a past participle (M141; Spanish: <c>he</c>, <c>has</c>, <c>ha</c>,
+    /// <c>hemos</c>, <c>habéis</c>, <c>han</c>, the present of <c>haber</c>). The analyzer reads such a word and the participle after it (<see cref="Morphology.IMorphology.TryGetParticiple"/>)
+    /// as one verb. The default is false: a language with no such tense reads no perfect.
+    /// </summary>
+    /// <param name="reading">A reading of the word before the participle.</param>
+    bool IsPerfectAuxiliary(LexicalFeatures reading) => false;
+
     /// <summary>True for the lemma of the verb of the near future, <c>ir</c> in <c>ir a</c> (Spanish: <c>ir</c>).</summary>
     /// <param name="lemma">The verb lemma.</param>
     bool IsNearFutureAuxiliary(string lemma);

@@ -271,4 +271,32 @@ public sealed class TuftClearingTests
 
         Assert.True(Cut(sim, Grass));
     }
+
+    [Theory]
+    [InlineData(BlockId.WhiteFlower, true)]
+    [InlineData(BlockId.YellowFlower, true)]
+    [InlineData(BlockId.TallGrass, false)]
+    [InlineData(BlockId.Fern, false)]
+    public void Given_UndergrowthOnGrass_When_ItIsRemoved_Then_TheGrassBelowIsMarkedCutSoNoDecorativeTuftAppears(BlockId plant, bool dropsItem)
+    {
+        var above = Grass with { Y = Grass.Y + 1 };
+        var sim = OnGrass(Always, g => g.SetBlock(above.X, above.Y, above.Z, plant));
+        var ticks = BlockDefinition.Get(plant).GatherTicks;
+
+        Run(sim, ticks, Interact(above));
+
+        Assert.Equal(BlockId.Air, BlockAt(sim, above));
+        Assert.Equal(BlockId.Grass, BlockAt(sim, Grass));
+        Assert.True(Cut(sim, Grass));
+        Assert.False(sim.TuftCovers(Grass));
+        if (dropsItem)
+        {
+            var drop = BlockDefinition.Get(plant).Drop!.Value;
+            Assert.Equal(1, sim.Inventory.Count(drop));
+        }
+        else
+        {
+            Assert.All(sim.Inventory.Slots, static s => Assert.True(s.IsEmpty));
+        }
+    }
 }

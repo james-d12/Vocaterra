@@ -99,6 +99,16 @@ public sealed partial class VoxelGame
             _bookScreen.Close();
         }
 
+        if (_diary.IsOpen)
+        {
+            _diaryScreen.Close();
+        }
+
+        if (_bedtimeOffer.IsOpen)
+        {
+            _bedtimeOffer.Cancel();
+        }
+
         if (_inventory.IsOpen)
         {
             _inventoryPanel.Close();
@@ -137,6 +147,7 @@ public sealed partial class VoxelGame
         }
 
         pauses |= _bookScreen.IsOpen ? PlayPause.Book : PlayPause.None;
+        pauses |= _diaryScreen.IsOpen ? PlayPause.Diary : PlayPause.None;
         pauses |= _inventoryPanel.IsOpen ? PlayPause.Inventory : PlayPause.None;
         pauses |= _craftingPanel.IsOpen ? PlayPause.Crafting : PlayPause.None;
         pauses |= _creative.IsOpen ? PlayPause.CraftAnything : PlayPause.None;

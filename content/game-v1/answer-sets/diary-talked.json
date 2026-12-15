@@ -1,0 +1,42 @@
+{
+  "answerSetId": "diary-talked",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "luna",
+      "canonical": "hablé con luna",
+      "aliases": ["hoy hablé con luna", "ayer hablé con luna", "hablé con luna hoy", "hablé con luna ayer", "yo hablé con luna", "he hablado con luna", "hoy he hablado con luna"]
+    },
+    {
+      "answerId": "luz",
+      "canonical": "hablé con luz",
+      "aliases": ["hoy hablé con luz", "ayer hablé con luz", "hablé con luz hoy", "hablé con luz ayer", "yo hablé con luz", "he hablado con luz", "hoy he hablado con luz"]
+    },
+    {
+      "answerId": "mar",
+      "canonical": "hablé con mar",
+      "aliases": ["hoy hablé con mar", "ayer hablé con mar", "hablé con mar hoy", "hablé con mar ayer", "yo hablé con mar", "he hablado con mar", "hoy he hablado con mar"]
+    },
+    {
+      "answerId": "leon",
+      "canonical": "hablé con león",
+      "aliases": ["hoy hablé con león", "ayer hablé con león", "hablé con león hoy", "hablé con león ayer", "yo hablé con león", "he hablado con león", "hoy he hablado con león"]
+    },
+    {
+      "answerId": "domingo",
+      "canonical": "hablé con domingo",
+      "aliases": ["hoy hablé con domingo", "ayer hablé con domingo", "hablé con domingo hoy", "hablé con domingo ayer", "yo hablé con domingo", "he hablado con domingo", "hoy he hablado con domingo"]
+    },
+    {
+      "answerId": "rosa",
+      "canonical": "hablé con rosa",
+      "aliases": ["hoy hablé con rosa", "ayer hablé con rosa", "hablé con rosa hoy", "hablé con rosa ayer", "yo hablé con rosa", "he hablado con rosa", "hoy he hablado con rosa"]
+    },
+    {
+      "answerId": "pablo",
+      "canonical": "hablé con pablo",
+      "aliases": ["hoy hablé con pablo", "ayer hablé con pablo", "hablé con pablo hoy", "hablé con pablo ayer", "yo hablé con pablo", "he hablado con pablo", "hoy he hablado con pablo"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

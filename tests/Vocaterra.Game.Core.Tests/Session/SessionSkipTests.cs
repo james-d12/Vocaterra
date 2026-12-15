@@ -105,7 +105,6 @@ public sealed class SessionSkipTests
         Assert.Equal(coins, bag.Count(ItemId.Coin));
         Assert.Equal(bread, bag.Count(TestItems.Bread));
         Assert.Equal(axes, bag.Count(TestItems.Axe));
-        Assert.Equal(1, bag.Count(ItemId.Book));
         Assert.Equal(0, bag.Count(ItemId.Wood) + bag.Count(ItemId.Berry) + bag.Count(ItemId.Torch) + bag.Count(ItemId.Bottle));
         Assert.Equal(target <= 7 ? 1 : 0, bag.Count(ItemId.WaterBottle)); // session 1's camp filled the shopkeeper's bottle at the river; the farmer's order of session 7 takes it (V13)
         Assert.Equal(target <= 7 ? 0 : 3, bag.Count(TestItems.Apple)); // and gives three apples (V14: what a learner holds at session 8)
