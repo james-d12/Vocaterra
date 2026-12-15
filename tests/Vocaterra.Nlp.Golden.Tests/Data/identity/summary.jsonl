@@ -2842,7 +2842,7 @@
 {"id":"fuzz-correct-1493","source":"fuzz-correct","text":"Ustedes Tienen Tres Universidades Tiernas","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"ustedes tienen tres universidades tiernas"}
 {"id":"fuzz-correct-1494","source":"fuzz-correct","text":"  \tde dónde salí célula \n ","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"de dónde salí célula"}
 {"id":"fuzz-correct-1495","source":"fuzz-correct","text":"buen día","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"buen día"}
-{"id":"fuzz-correct-1496","source":"fuzz-correct","text":"¡una tienda plantaron generoso!","analysisTags":["conj.person"],"verdictTags":["conj.person"],"communicated":false,"recast":"una tienda plantó generoso"}
+{"id":"fuzz-correct-1496","source":"fuzz-correct","text":"¡una tienda plantaron generoso!","analysisTags":["conj.person"],"verdictTags":["conj.person"],"communicated":true,"recast":"una tienda plantó generoso"}
 {"id":"fuzz-correct-1497","source":"fuzz-correct","text":"no lo sabes","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"no lo sabes"}
 {"id":"fuzz-correct-1498","source":"fuzz-correct","text":"de dónde salís músico","analysisTags":[],"verdictTags":[],"communicated":true,"recast":"de dónde salís músico"}
 {"id":"fuzz-correct-1499","source":"fuzz-correct","text":"Él, eStÁ, ÚnIcO","analysisTags":[],"verdictTags":[],"communicated":false,"recast":"él está único"}

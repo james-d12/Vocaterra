@@ -98,6 +98,12 @@ Additive, except the first line. A host that implements `ILanguagePack` (a test 
   (`ParadigmPerson(Person, Number)`) and the tense ids of the columns the morphology generates. Spanish: five rows (no `vosotros`) and `pres`, `pret`, `fut`. The default is six persons and `pres`.
 - **`IMorphology.ParadigmOf(lemma)`** (default member): the `ParadigmCell(Person, Tense, Form)` list, tense by tense, built from `Conjugate` (`Form` is null where none is generated).
   `MorphologyGenerator.Paradigm` is public.
+- **The present perfect (M141, DY02; additive, nothing breaks):** `IMorphology.PastParticiple(lemma)` (default null; Spanish: `comer` gives `comido`, `abrir` `abierto`, `hacer` `hecho`)
+  and `IMorphology.TryGetParticiple(form, out ParticipleForm)` (default false; Spanish: reads `comido`, `abierto`, `descubierto`, `devuelto`, `sido`, `leído` or `leido`, and the regularized
+  `abrido`, `hacido`, `escribido`, `ponido`, `volvido`, `rompido`, `morido`, `cubrido`) with the new record `ParticipleForm(Lemma, Expected, Regularized)` (`Vocaterra.Nlp.Language.Morphology`);
+  `IAnalysisRules.IsPerfectAuxiliary(reading)` (default false; Spanish: the present indicative of `haber`, `he`, `has`, `ha`, `hemos`, `habéis`, `han`); and two constants of `LexiconSchema`,
+  `PresentPerfect` (`"perf"`) and `Participle` (`"part"`), which are analysis values only (not in `LexiconSchema.Tenses`, in no lexicon file). No public type changed shape. See "The present perfect" below
+  and ADR 0009's note of M141.
 - **`PronunciationScorer`, `GopScorer`, `GreedyPhoneScorer`** take an optional `ErrorTagSet errorTags` (default `ErrorTagSet.V1`); the pipeline passes the pack's `ErrorTags`, so
   tags at the same place are ordered by the pack's rank, not `ErrorTags.All`.
 - Numbers (`ILanguagePack.Numbers`: `ToWords`, `TryParsePrefix`) and the normalizer (`ILanguagePack.Normalizer`) already cover the game's calls. `ContentLoader` already reads
@@ -711,6 +717,13 @@ checks read the resolver's readings and are not affected):
 - **Fixed expressions.** Adjacent words that the lexicon lists as one form (`por favor`, `de nada`) are reported with one reading on every token: the
   lemma is the whole expression (`por favor`) and `Pos` is that entry's (`interj`). Each token keeps its own `Text`, `Span` and `Original`. A host
   detects a fixed expression by a `Lemma` that contains a space; the tokens that share it are adjacent. There is no new member or value.
+- **The present perfect (M141).** `haber` and a past participle right after it are one verb, reported on both words (`hoy he comido pan`): the auxiliary (`he`) is the
+  verb of the participle in the present perfect, with the person and number of `haber` (`Lemma` `comer`, `Pos` `verb`, `Person` `1`, `Number` `sg`, `Tense` `perf`, `Mood` `ind`), and the
+  participle (`comido`) has the same lemma, `Pos` `verb`, and no person, number, tense or mood, but `VerbForm` `part` (`LexicalFeatures.VerbForm`, null for every other Spanish reading). Neither
+  word is also reported as an adjective, a noun or a second verb, so a host that counts verbs by `Person`/`Tense` counts one, and one that counts lemmas sees `comer` twice (once per
+  word: key a count on the word with a `Tense`). The tense value is `LexiconSchema.PresentPerfect` (`"perf"`), the form `LexiconSchema.Participle` (`"part"`); a host that shows tenses shows
+  an unknown id as it is. The word before the participle is read as the auxiliary only (`he` is also an imperative and an adverb elsewhere); nothing may stand between
+  them (`he ya comido pan` is not read as a perfect and keeps its `word_order` on `comido pan`; Spanish puts `ya` before `he`), and `me he levantado` and `lo he comprado` keep their clitic as a pronoun. See "The present perfect" below.
   The agreement checks still see `por` and `favor` as a preposition and a noun. `Text` keeps accents and writes number
 words as digits (`dos` is `2`); `Original` is the typed text. A word typed without its accent is reported with the reading the resolver
 chose, so `esta` is `estar` after `donde`, and its `Original` stays `esta`.
@@ -770,7 +783,7 @@ The owner's answer of 2026-11-02 (D-game-22, option 2): at a prompt that lists a
 intent catalog understands: `me gusta el río` at `smith-open`, which does not take `state_like`. The resolver then runs its grammar and keyword rungs a second
 time over every intent of the catalog, with the same rules and order (the embedding rung does not run: a guess is no ground for saying what a line means), and
 reports what they find as `IntentResolution.OffPromptIntent`. The verdict carries it as `Verdict.OffPromptIntent` (`IntentId?`) for a line the prompt did not
-take: the intent is unknown and no answer matched, so the line is never communicated. Everything else is as it was: `Intent` stays unknown, `Communicated`
+take: the intent is unknown and no exact or alias answer matched (a fuzzy answer match yields to an allowed grammar match, an error-free allowed keyword rule, or an off-prompt catalog intent), so the line is never communicated. Everything else is as it was: `Intent` stays unknown, `Communicated`
 false, no slot is filled, and the decision, the response, the repair ladder and the effects do not read it. The core plans no reply; the host decides what an
 agent says (the game's V27 answers it «Te entiendo» and points to its own topic).
 
@@ -985,6 +998,35 @@ suite's sentence generator models:
 
 The checks work on the whole utterance, not on clauses, and on the verb forms the lexicon lists.
 
+### The present perfect (M141, DY02, the diary)
+
+`haber` in the present and a past participle right after it (`he comido`, `ha hablado con Luna`, `han abierto la puerta`) are read as one verb (see "The words": the auxiliary is
+reported in `Tense` `perf`, the participle as the verb with `VerbForm` `part`). The lexicon needs no new entries: `haber`'s present is already in it, and the participle is made from
+the verb (`IMorphology.PastParticiple`) and recognized by the pack's `MorphologyGenerator.TryGetParticiple`: the regular `-ado` and `-ido` (`-ído` after a vowel: `leído`, `traído`, `oído`; written
+without the accent it is accepted too), and the irregular participles `abierto`, `cubierto`, `dicho`, `escrito`, `hecho`, `puesto`, `visto`, `vuelto`, `roto`, `muerto`, `frito`, `suelto`, `satisfecho`
+with the verbs compounded on them (`descubierto`, `descrito`, `deshecho`, `devuelto`, `resuelto`, `supuesto`). The verb must be a lexicon verb. A word with an accent that is not the
+participle's own is no participle (`rotó` is the preterite of `rotar`, not `roto`). The checks:
+
+- **A present marker or none is correct.** `hoy he comido pan`, `esta mañana he comido`, `esta semana`, `este año`, `ya he comido`, `todavía no he comido`, `ahora`, `he comido pan hoy`; the clause
+  of a perfect with `hoy` after a past clause is not in the past (`ayer comí pan y hoy he comido fruta`). A preterite with `hoy`, `esta mañana`, `esta semana` or `este año` stays correct and is never marked
+  (`hoy comí pan`: it is the Americas' way of saying it, and a learner who says it is not wrong).
+- **A past marker expects the preterite of the same person** (`conj.tense`), like a present verb does (`ayer como pan` gives `comí`): `ayer he comido pan` gives expected `comí`, actual `he comido`;
+  `anoche`, `anteayer`, `la semana pasada` and the other past markers of `SpanishTimeMarkers` work the same (`anteayer hemos comido` gives `comimos`, `el año pasado has comido` `comiste`,
+  `ayer he ido` `fui`). The error covers both words, as `ir` without `a` does (the span is the pair and `expected` the form that replaces it), so the recast is «ayer comí pan».
+- **A future marker expects `ir a` and the infinitive** (`conj.tense`): `mañana he comido` gives expected `voy a comer`, actual `he comido`, `la próxima semana han comido` `van a comer`, `mañana he ido` `voy a ir`.
+- **A finite verb after the auxiliary expects the participle** (`conj.tense`, the shape of the finite verb after `ir a` or a modal): `he comí pan` gives expected `comido`, actual `comí`, `hoy he compré` `comprado`,
+  `han hablaron` `hablado`, `has fuiste` `ido`. Only a word that is a finite verb in every reading is taken (`he vino` is left alone), a form of two verbs (`fui`) takes the participle of the verb the reading
+  resolver chooses, and `he` before such a word is the auxiliary, not the imperative or the adverb. A word that is also an adjective or a noun (`he pago`) is not checked.
+- **The wrong person of `haber` is `conj.person`** (the subject-verb check, unchanged for a pronoun, and since M141 also for a noun phrase with a determiner): `yo ha comido pan` gives `he`, `tú he comido`
+  `has`, `ellos ha comido` `han`, `los niños ha comido pan` `han`, `el niño han comido pan` `ha`. `haber` is left out of the noun-subject check when no participle follows (`hay dos panes`), as before; a lone
+  name before the verb may be the person spoken to, so `Luz han comido pan` is not checked.
+- **A participle the verb does not take is `conj.irregular`** (the regular formation of an irregular participle, an existing code and shape): `he abrido la puerta` gives expected `abierto`, actual `abrido`; `he hacido`
+  `hecho`, `he escribido` `escrito`, `he ponido` `puesto`, `he volvido` `vuelto`, `he rompido` `roto`. The word is still reported as the verb in the words. A word the lexicon has as a finite verb form is
+  never the regularized participle of another verb (`he decido` is `decidir`'s present: `conj.tense`, expected `decidido`).
+
+No new error code was needed. The other compound tenses (the pluperfect, the perfect subjunctive) are not read: `había comido` and `haya comido` are as they were. The A2 lint (`--level a2`) has no tense
+ceiling, only lemmas, and the perfect is read as `haber` and the participle's verb, so a line with a perfect is as covered as the verbs are (a participle used to be its own adjective lemma, `comido`).
+
 ### Person and copula errors, `conj.person` and `ser_estar` (M56, M59, M64, M66, M69, M70)
 
 `conj.person` is reported on the verb token, with `expected` the form of the verb for the person and number of its subject and `actual` the form said:
@@ -1137,7 +1179,8 @@ verb for a host's own person check.
 ### Irregular forms, plurals and unknown words, `conj.irregular`, `noun.number` and `vocab.unknown` (M58, M66, M69, M70)
 
 `conj.irregular` is reported on a verb form that is the regular cell of an irregular verb (the stem change missed, or a regular ending on an irregular stem), with
-`expected` the lexicon's form of that cell and `actual` the form said. Whether the form is the verb depends on what else it is:
+`expected` the lexicon's form of that cell and `actual` the form said. Whether the form is the verb depends on what else it is: (M141 adds the regularized
+past participle after `haber`: `he abrido` gives `abierto`; see "The present perfect".)
 
 - **A form the lexicon lacks** is the verb wherever it stands: `sabo` gives `sé`, `tení` gives `tuve`, `quero` gives `quiero`, `tenes` gives `tienes`, `dormo` gives
   `duermo`, and `cuánto costan los panes` gives `cuestan`, with the price intent. **Since M70 (QA-language-9)** also the first person of the preterite of a verb in

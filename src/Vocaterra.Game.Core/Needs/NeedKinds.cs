@@ -96,4 +96,7 @@ public enum PlayPause
 
     /// <summary>The craft-anything screen (G, the cheat; J01) is open.</summary>
     CraftAnything = 2048,
+
+    /// <summary>The diary (U, DY01) is open.</summary>
+    Diary = 4096,
 }

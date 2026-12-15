@@ -128,4 +128,7 @@ public enum ScriptStepKind
 
     /// <summary>The Esc menu's Main menu row pressed by the scripted run (<c>--main-menu</c>, Q04): the world is saved and closed and the title opens again, whose steps follow.</summary>
     MainMenu,
+
+    /// <summary>Opens the diary if needed and submits a typed answer to the current question (<c>--diary-answer</c>, DY05).</summary>
+    DiaryAnswer,
 }

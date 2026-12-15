@@ -2118,6 +2118,56 @@
       "variants": [
         { "text": "Claro. Más despacio." }
       ]
+    },
+    "diary.reply.true": {
+      "variants": [
+        { "text": "¡Muy bien!" },
+        { "text": "¡Qué bien!" },
+        { "text": "¡Así es!" }
+      ]
+    },
+    "diary.reply.true.meal_eaten": {
+      "variants": [
+        { "text": "¡Qué rico!" },
+        { "text": "¡Muy rico!" }
+      ]
+    },
+    "diary.reply.ok": {
+      "variants": [
+        { "text": "Vale." },
+        { "text": "Gracias." }
+      ]
+    },
+    "diary.reply.plan": {
+      "variants": [
+        { "text": "¡Buena idea!" },
+        { "text": "¡Muy bien!" }
+      ]
+    },
+    "diary.reply.aside.meal_eaten": {
+      "variants": [
+        { "text": "¿{said}? Comiste {did}." }
+      ]
+    },
+    "diary.reply.aside.water_drunk": {
+      "variants": [
+        { "text": "¿{said}? Bebiste {did}." }
+      ]
+    },
+    "diary.reply.aside.item_crafted": {
+      "variants": [
+        { "text": "¿{said}? Hiciste {did}." }
+      ]
+    },
+    "diary.reply.aside.bush_planted": {
+      "variants": [
+        { "text": "¿{said}? Plantaste {did}." }
+      ]
+    },
+    "diary.reply.aside.talk_opened": {
+      "variants": [
+        { "text": "¿{said}? Hablaste con {did}." }
+      ]
     }
   }
 }

@@ -247,8 +247,8 @@
   "response": {
     "lines": [
       {
-        "lineId": "feedback.recast.2",
-        "text": "Claro, «yo quiero dos espadas». Muy bien.",
+        "lineId": "feedback.recast.3",
+        "text": "¡Eso es! «Yo quiero dos espadas».",
         "isRecast": true
       },
       {

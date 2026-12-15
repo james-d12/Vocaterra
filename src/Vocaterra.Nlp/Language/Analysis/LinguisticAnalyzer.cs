@@ -112,7 +112,47 @@ public sealed class LinguisticAnalyzer
             analyzed[i] = new AnalyzedToken(text.Tokens[i], ReadingsFor(text.Tokens[i], out slips[i], out variants[i]));
         }
 
+        ReadPerfects(text, analyzed, slips, variants);
         return new TextReadings(text, analyzed, slips, variants);
+    }
+
+    // M141: the present perfect. A word with a reading of the perfect's auxiliary (he, has, ha, hemos, habéis, han) before a word that is a past participle of a lexicon verb
+    // (comido, abierto, sido) is read as one verb: the auxiliary keeps its person, and only that reading (he is also an imperative and an adverb), and the participle has the one
+    // reading of the verb it belongs to, a participle (VerbForm part) with no person, so it is no adjective (hoy he comido pan has no comido pan to put in order) and no unknown
+    // word (he tenido). A participle the verb does not take (abrido) is that reading too, with the learner's slip, conj.irregular with abierto expected.
+    private void ReadPerfects(NormalizedText text, AnalyzedToken[] analyzed, WordSlip?[] slips, IReadOnlyList<LexicalFeatures>[] variants)
+    {
+        for (var i = 0; i + 1 < analyzed.Length; i++)
+        {
+            var auxiliary = analyzed[i].Readings.Where(_rules.IsPerfectAuxiliary).ToList();
+            if (auxiliary.Count == 0)
+            {
+                continue;
+            }
+
+            if (!_morphology.TryGetParticiple(text.Tokens[i + 1].Text, out var participle))
+            {
+                // A finite verb right after the auxiliary (he comí) is the participle's place, and the auxiliary is not an imperative or an adverb there: reading it as
+                // the auxiliary lets the checks recast the verb; the readings that would call it clean cost nothing, so the resolver would take them.
+                if (analyzed[i + 1].Readings.Count > 0 && analyzed[i + 1].Readings.All(r => ReadingClasses.IsFiniteVerb(r) && !_rules.IsPerfectAuxiliary(r)))
+                {
+                    analyzed[i] = new AnalyzedToken(analyzed[i].Token, auxiliary);
+                }
+
+                continue;
+            }
+
+            var token = text.Tokens[i + 1];
+            LexicalFeatures[] reading = [new(participle.Lemma, LexiconSchema.Verb, null, null, null, null, null, VerbForm: LexiconSchema.Participle)];
+            analyzed[i] = new AnalyzedToken(analyzed[i].Token, auxiliary);
+            analyzed[i + 1] = new AnalyzedToken(token, reading);
+            slips[i + 1] = participle.Regularized
+                ? new WordSlip(reading, new ErrorTag(ErrorTags.ConjIrregular, token.Span, participle.Expected, token.Text), WordSlipKind.Only)
+                : null;
+            variants[i] = [];
+            variants[i + 1] = [];
+            i++;
+        }
     }
 
     /// <summary>
@@ -406,6 +446,7 @@ public sealed class LinguisticAnalyzer
         var words = new List<ResolvedWord>(text.Tokens.Count);
         var reported = new ReportedReadings(_rules).Choose(text.Tokens, analyzed, resolved, names, _lexicon);
         var inQuestion = QuestionTokens(text);
+        ReportPerfects(reported);
         for (var i = 0; i < text.Tokens.Count; i++)
         {
             if (names.Contains(i))
@@ -423,6 +464,19 @@ public sealed class LinguisticAnalyzer
         }
 
         return words;
+    }
+
+    // M141: the auxiliary of a present perfect is reported as the verb of the participle after it, in the present perfect, with the person and number of the auxiliary
+    // (he comido: he is comer, 1 sg, perf, ind). The participle keeps its own reading: the verb, with no person, tense or mood, and VerbForm part.
+    private void ReportPerfects(LexicalFeatures?[] reported)
+    {
+        for (var i = 0; i + 1 < reported.Length; i++)
+        {
+            if (reported[i] is { } auxiliary && _rules.IsPerfectAuxiliary(auxiliary) && reported[i + 1] is { VerbForm: LexiconSchema.Participle } participle)
+            {
+                reported[i] = auxiliary with { Lemma = participle.Lemma, Tense = LexiconSchema.PresentPerfect };
+            }
+        }
     }
 
     // Tokens belonging to a clause closed by a question mark (NormalizedText.Questions, bounded on the left by NormalizedText.Breaks).

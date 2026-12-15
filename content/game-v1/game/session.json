@@ -4,7 +4,7 @@
   "about": "The session (CONTENT_PLAN C07): the objectives in the order the HUD shows them (my-land, shown from session... (notes: content/notes/game/session.md)",
   "objectives": ["meet-guide", "camp", "inn-room", "fruit-for-mar", "oven-wood", "axe-handle", "water-for-plants", "my-land"],
   "closingPool": "innkeeper.night",
-  "grants": ["book"],
+  "grants": [],
   "wears": ["shirt", "trousers", "shoes"],
   "beaconStart": "camp.guide",
   "innBeacon": "inn"

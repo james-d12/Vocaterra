@@ -130,6 +130,7 @@ public static class ReportMarkdown
         InputPlace.Dialogue => $"talk with {turn.Npc ?? "an NPC"}",
         InputPlace.Lesson => $"lesson {turn.Unit ?? string.Empty}".TrimEnd(),
         InputPlace.Check => $"check item {turn.Unit ?? string.Empty}".TrimEnd(),
+        InputPlace.Diary => $"diary ({turn.Unit ?? string.Empty})".TrimEnd(),
         _ => throw new ArgumentOutOfRangeException(nameof(turn), turn.Place, "Unknown place."),
     };
 

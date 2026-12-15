@@ -9,6 +9,7 @@ using Vocaterra.Nlp.Language.Intent;
 using Vocaterra.Nlp.Language.Matching;
 using Vocaterra.Nlp.Language.Packs;
 using Vocaterra.Nlp.Response.Templates;
+using MatchType = Vocaterra.Nlp.Core.Stages.MatchType;
 
 namespace Vocaterra.Nlp.Pipeline;
 
@@ -22,13 +23,13 @@ public sealed partial class UtterancePipeline
     public const string AnswerAcceptedPool = ReservedPools.AnswerAccepted;
 
     // Decision layer: agent step, learner update, FSRS rating and feedback plan. Pure; the only randomness is the seeded agent stream.
-    private DecisionOutcome Decide(Verdict verdict, PromptSpec prompt, ConversationContext context, IReadOnlyDictionary<string, int> counts)
+    private DecisionOutcome Decide(Verdict verdict, PromptSpec prompt, ConversationContext context, IReadOnlyDictionary<string, int> counts, SeededRng rng)
     {
         var content = _services.Content;
         AgentStepResult? step = null;
         if (content.Agents.TryGetValue(context.AgentId, out var machine))
         {
-            step = machine.Step(context.AgentState, verdict, NewRng(context));
+            step = machine.Step(context.AgentState, verdict, rng);
         }
 
         // One Update call: the pipeline's own intent skill and the host-named skills are merged there (distinct, ordinal), so each error family
@@ -58,7 +59,8 @@ public sealed partial class UtterancePipeline
         MatchResult match,
         AnswerSet answerSet,
         IReadOnlyList<AccentNote>? notes,
-        ConversationContext context)
+        ConversationContext context,
+        SeededRng rng)
     {
         var content = _services.Content;
         var analysisForRecast = notes is { Count: > 0 } && notes.Count != (analysis.Notes?.Count ?? 0)
@@ -67,19 +69,19 @@ public sealed partial class UtterancePipeline
         var (request, recast) = BuildFeedback(decision.Feedback, verdict, normalized, analysisForRecast, match, answerSet, content.Lexicon, content.Language);
         if (prompt.AgentId is null && IsAcceptedAnswer(verdict) && content.Dialogue.TryGetPool(AnswerAcceptedPool, out _))
         {
-            return PlanWithFallback(verdict, request, recast, AnswerAcceptedPool, content.Dialogue, context);
+            return PlanWithFallback(verdict, request, recast, AnswerAcceptedPool, content.Dialogue, context, rng);
         }
 
         if (decision.Agent is null)
         {
-            var feedbackOnly = PlanWithFallback(verdict, request, recast, SilentIntent, _catalogWithSilence, context);
+            var feedbackOnly = PlanWithFallback(verdict, request, recast, SilentIntent, _catalogWithSilence, context, rng);
             return new ResponsePlan(feedbackOnly.Lines.Where(static line => !string.Equals(line.LineId, SilentLineId, StringComparison.Ordinal)).ToArray());
         }
 
         var actions = decision.Agent.Actions;
         var dialogueIntent = actions.Count > 0 ? actions[0].DialogueIntent : null;
-        var plan = PlanWithFallback(verdict, request, recast, dialogueIntent, content.Dialogue, context);
-        return actions.Count == 0 ? plan : ApplyActions(plan, actions, verdict, context);
+        var plan = PlanWithFallback(verdict, request, recast, dialogueIntent, content.Dialogue, context, rng);
+        return actions.Count == 0 ? plan : ApplyActions(plan, actions, verdict, context, rng);
     }
 
     // Communicated and free of grammar or vocabulary errors; pronunciation errors do not count against the answer itself.
@@ -104,32 +106,32 @@ public sealed partial class UtterancePipeline
         string? recast,
         string? dialogueIntent,
         DialogueCatalog dialogue,
-        ConversationContext context)
+        ConversationContext context,
+        SeededRng rng)
     {
         try
         {
-            return _planner.Plan(verdict, request, dialogue, NewRng(context), dialogueIntent, recast, context.HostSlots);
+            return _planner.Plan(verdict, request, dialogue, rng, dialogueIntent, recast, context.HostSlots);
         }
         catch (TemplateException) when (request is not null)
         {
             try
             {
-                return _planner.Plan(verdict, request with { Tag = string.Empty }, dialogue, NewRng(context), dialogueIntent, recast, context.HostSlots);
+                return _planner.Plan(verdict, request with { Tag = string.Empty }, dialogue, rng, dialogueIntent, recast, context.HostSlots);
             }
             catch (TemplateException)
             {
-                return _planner.Plan(verdict, null, dialogue, NewRng(context), dialogueIntent, null, context.HostSlots);
+                return _planner.Plan(verdict, null, dialogue, rng, dialogueIntent, null, context.HostSlots);
             }
         }
     }
 
     // Replaces the planner's own variant draw with the agent's draw (AgentAction.VariantIndex) and voices any further actions after the reply.
-    private ResponsePlan ApplyActions(ResponsePlan plan, IReadOnlyList<AgentAction> actions, Verdict verdict, ConversationContext context)
+    private ResponsePlan ApplyActions(ResponsePlan plan, IReadOnlyList<AgentAction> actions, Verdict verdict, ConversationContext context, SeededRng rng)
     {
         var lines = new List<ResponseLine>(plan.Lines);
         var replyIndex = lines.Count > 1 && lines[0].IsRecast ? 1 : 0;
         var insertAt = replyIndex + 1;
-        var rng = NewRng(context);
         var dialogue = _services.Content.Dialogue;
         var engine = _services.Content.TemplateEngine;
         for (var i = 0; i < actions.Count; i++)
@@ -182,7 +184,8 @@ public sealed partial class UtterancePipeline
         var item = plan.Items[0];
         var expected = item.Expected;
         var needsExpected = item.Type is FeedbackType.ExplicitCorrection or FeedbackType.ModelPronunciation or FeedbackType.SlowRepeat;
-        if (expected.Length == 0 && needsExpected && match.AnswerId is { } answerId)
+        var answerMatched = match.AnswerId is { } && (match.Type != MatchType.Fuzzy || verdict.ResolvedBy == ResolvedBy.Fuzzy);
+        if (expected.Length == 0 && needsExpected && answerMatched && match.AnswerId is { } answerId)
         {
             expected = CanonicalOf(answerSet, answerId);
         }
@@ -225,7 +228,7 @@ public sealed partial class UtterancePipeline
 
     // The counts are the ones after this utterance: a verdict that was not communicated always carries the not_communicated count, at 1 or more.
     // The retry grammar (attempts 1 and 2) is every phrase the set accepts; the offered choices (attempt 3) are one canonical phrase per answer, in declared order.
-    private RepairStep? RepairFor(Verdict verdict, PromptSpec prompt, AnswerSet answerSet, IReadOnlyDictionary<string, int> counts, ConversationContext context)
+    private RepairStep? RepairFor(Verdict verdict, PromptSpec prompt, AnswerSet answerSet, IReadOnlyDictionary<string, int> counts, SeededRng rng)
     {
         if (verdict.Communicated)
         {
@@ -238,23 +241,23 @@ public sealed partial class UtterancePipeline
             prompt,
             answerSet.GrammarPhrases(_services.Content.Language),
             answerSet.CanonicalPhrases(_services.Content.Language),
-            RepairLinesFor(attempt, context));
+            RepairLinesFor(attempt, rng));
     }
 
     // The lines of the attempt: the bundle's repair pool line for this attempt when the bundle has that pool, else the pack's fallback. Only the
-    // pool of this attempt is drawn from, with the interaction's seed, so a bundle without the pools draws nothing and keeps its lines.
-    private RepairLines RepairLinesFor(int attempt, ConversationContext context)
+    // pool of this attempt is drawn from, with the turn's seeded stream, so a bundle without the pools draws nothing and keeps its lines.
+    private RepairLines RepairLinesFor(int attempt, SeededRng rng)
     {
         var content = _services.Content;
         var fallback = content.Language.RepairFallback;
-        var askAgain = attempt == 1 ? PoolLine(content.Dialogue, ReservedPools.RepairAskAgain, context) : null;
-        var slowRepeat = attempt == 2 ? PoolLine(content.Dialogue, ReservedPools.RepairSlowRepeat, context) : null;
+        var askAgain = attempt == 1 ? PoolLine(content.Dialogue, ReservedPools.RepairAskAgain, rng) : null;
+        var slowRepeat = attempt == 2 ? PoolLine(content.Dialogue, ReservedPools.RepairSlowRepeat, rng) : null;
         return new RepairLines(askAgain ?? fallback.AskAgain, slowRepeat ?? fallback.SlowRepeat, fallback.GiveUp, fallback.Offer);
     }
 
-    private static string? PoolLine(DialogueCatalog dialogue, string poolId, ConversationContext context)
+    private static string? PoolLine(DialogueCatalog dialogue, string poolId, SeededRng rng)
     {
-        return dialogue.TryGetPool(poolId, out var pool) ? DialogueSelector.Select(pool, NewRng(context)).Text : null;
+        return dialogue.TryGetPool(poolId, out var pool) ? DialogueSelector.Select(pool, rng).Text : null;
     }
 
     private static SeededRng NewRng(ConversationContext context)

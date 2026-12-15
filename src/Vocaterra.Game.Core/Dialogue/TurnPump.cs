@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Activities;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 
@@ -18,6 +19,9 @@ public sealed class TurnPump(GuideSession session, DialogueModel dialogue, Func<
 {
     /// <summary>The station's talk to the teacher (W08), or <see langword="null"/>: the turns it submitted are shown on the station's line, never in the dialogue panel.</summary>
     public TeacherTalk? Talk { get; set; }
+
+    /// <summary>The diary screen (DY03), or <see langword="null"/>: the answers it submitted are shown on the diary's page, never in the dialogue panel.</summary>
+    public DiaryScreen? Diary { get; set; }
 
     /// <summary>
     /// Hands the worker the typed line, and the scripted spoken line (<c>--wav</c>, <c>--speak</c>), that the panel has asked to send. Call it
@@ -52,9 +56,13 @@ public sealed class TurnPump(GuideSession session, DialogueModel dialogue, Func<
             {
                 Talk.Complete(turn);
             }
-            else if (!turn.Outcome.Request.IsMicCheck && turn.Outcome.Request.Check is null)
+            else if (Diary?.Takes(turn) == true)
             {
-                _ = dialogue.Complete(turn); // a mic check is no turn: the mic-check screen takes its outcome
+                Diary.Complete(turn);
+            }
+            else if (!turn.Outcome.Request.IsMicCheck && turn.Outcome.Request.Check is null && turn.Outcome.Request.DiaryPrompt is null)
+            {
+                _ = dialogue.Complete(turn); // a mic check, check item or diary answer is no NPC turn
             }
         }
 

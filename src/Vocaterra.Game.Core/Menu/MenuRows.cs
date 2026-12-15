@@ -78,6 +78,7 @@ public static class MenuRows
                     MenuRow.Subheading("headingNeeds"),
                     MenuRow.Of(settings, SettingId.NeedsRate),
                     MenuRow.Of(settings, SettingId.RelaxedNeeds),
+                    MenuRow.Of(settings, SettingId.DiaryAtBedtime),
                     MenuRow.Subheading("headingCheats"),
                     MenuRow.Of(settings, SettingId.PassCheat),
                     MenuRow.Of(settings, SettingId.Fly),

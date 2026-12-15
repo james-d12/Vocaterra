@@ -4,6 +4,7 @@ using Vocaterra.Game.UI.Checks;
 using Vocaterra.Game.UI.Crafting;
 using Vocaterra.Game.UI.Creative;
 using Vocaterra.Game.UI.Dialogue;
+using Vocaterra.Game.UI.Diary;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
 using Vocaterra.Game.UI.Lesson;
@@ -48,6 +49,7 @@ public static class LayerStack
             new ToastLayer(),
             new EndingLayer(),
             new BookLayer(),
+            new DiaryLayer(),
             new InventoryLayer(),
             new CraftingLayer(),
             new CreativeLayer(),

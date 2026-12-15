@@ -10,9 +10,9 @@ using Vocaterra.Game.Core.Voxel;
 namespace Vocaterra.Game.Input;
 
 /// <summary>
-/// The world's own input while no screen holds it (S2, S15, S20): the mouse is captured for the look (Esc opens the menu, which lets it go; a click takes it back
+/// The world's own input while no screen holds it (S2, S15): the mouse is captured for the look (Esc opens the menu, which lets it go; a click takes it back
 /// without gathering), WASD or the arrows walk and Space jumps, 1 to 0 and the wheel pick the hotbar slot, the left button held gathers, the right
-/// button places (or eats a selected food), Left Shift sprints, and the book item opens the book. The frame's commands go to <see cref="LiveVoxelInput"/>.
+/// button places (or eats a selected food), and Left Shift sprints. The frame's commands go to <see cref="LiveVoxelInput"/>.
 /// </summary>
 public sealed class WorldInput
 {
@@ -21,7 +21,6 @@ public sealed class WorldInput
     private readonly VoxelSimulation _sim;
     private readonly LookControl _look;
     private readonly LiveVoxelInput _live;
-    private readonly IGameCommand _openBook;
     private readonly IGameCommand? _eat;
     private readonly NeedsData? _needs;
     private readonly Func<BlockPos, VoxelSession.PlantResult>? _plant;
@@ -34,13 +33,12 @@ public sealed class WorldInput
     /// <param name="sim">The simulation: the hotbar's selection, the target block and the selected stack.</param>
     /// <param name="look">The player's look, which the mouse turns.</param>
     /// <param name="live">Where the frame's commands go.</param>
-    /// <param name="openBook">Opens the book (the book item's use).</param>
     /// <param name="eat">Eats or drinks the selected food (the food item's use, N02), or <see langword="null"/> for none.</param>
     /// <param name="needs">The foods, which say what the right click eats.</param>
     /// <param name="plant">Plants the held berry on the ground block (N08), or <see langword="null"/> for none.</param>
     /// <param name="stake">Marks the pending plot round the block aimed at with the held stake (Y10), or <see langword="null"/> for none.</param>
     /// <param name="camp">Sets up the camp with the held camp kit on the ground aimed at (Y12), or <see langword="null"/> for none.</param>
-    public WorldInput(VoxelSimulation sim, LookControl look, LiveVoxelInput live, IGameCommand openBook, IGameCommand? eat = null, NeedsData? needs = null, Func<BlockPos, VoxelSession.PlantResult>? plant = null, Func<BlockPos, VoxelSession.StakeResult>? stake = null, Func<BlockPos, VoxelSession.CampResult>? camp = null)
+    public WorldInput(VoxelSimulation sim, LookControl look, LiveVoxelInput live, IGameCommand? eat = null, NeedsData? needs = null, Func<BlockPos, VoxelSession.PlantResult>? plant = null, Func<BlockPos, VoxelSession.StakeResult>? stake = null, Func<BlockPos, VoxelSession.CampResult>? camp = null)
     {
         _stake = stake;
         _camp = camp;
@@ -50,7 +48,6 @@ public sealed class WorldInput
         _sim = sim;
         _look = look;
         _live = live;
-        _openBook = openBook;
     }
 
     /// <summary>Whether the player wants the mouse captured (a click in the world takes it back).</summary>
@@ -103,9 +100,8 @@ public sealed class WorldInput
     /// <param name="input">The frame's input.</param>
     /// <param name="active">Whether the window has the focus.</param>
     /// <param name="uiOpen">Whether a screen frees the mouse and holds the world's input.</param>
-    /// <param name="bookOpen">Whether the book is open.</param>
     /// <param name="window">The window the mouse is captured in.</param>
-    public bool Read(InputSnapshot input, bool active, bool uiOpen, bool bookOpen, GameWindow window)
+    public bool Read(InputSnapshot input, bool active, bool uiOpen, GameWindow window)
     {
         var swallowClick = false;
         if (_holdClick)
@@ -133,10 +129,6 @@ public sealed class WorldInput
         var slot = uiOpen ? null : Slot(input, _sim.SelectedSlot);
         var target = _sim.Target;
         var toggle = captured && input.RightClicked ? LiveVoxelInput.ToggleFor(target) : null; // K07: the right click on an oak door, gate or trapdoor opens it, whatever is held
-        if (active && BookItemUse.Applies(input, captured, bookOpen, _sim.SelectedStack))
-        {
-            _openBook.Execute(); // the book item opens the book, as J does (S20)
-        }
 
         // A berry on grass or dirt is planted at the camp (N08); the click in the air still eats it (N02).
         var planted = active && toggle is null && _plant is not null && _needs is not null && target is { } ground

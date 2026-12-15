@@ -2,6 +2,7 @@ using System.Globalization;
 using Vocaterra.Game.Core.Activities;
 using Vocaterra.Game.Core.Atmosphere;
 using Vocaterra.Game.Core.Damage;
+using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
@@ -93,6 +94,7 @@ public static class GameDataValidator
         problems.AddRange(NeedsValidator.Validate(data.Needs, data.Items)); // N01: every food an item, every rate positive, the stages in order
         CheckSleepPlaces(data, problems);
         problems.AddRange(DayValidator.Validate(data.Day)); // E01: the cycle's length, the hours in order
+        CheckDiary(data, problems); // DY04: plan verb kinds and follow-up prompt
         problems.AddRange(WeatherValidator.Validate(data.Weather)); // E04: the kinds' channels, spells and links
         problems.AddRange(TemperatureValidator.Validate(data.Temperature, data.Biomes.Rows.Select(static r => r.Id))); // I06: the terms' numbers, the bands in order, their walk factors
         problems.AddRange(EquipmentValidator.Validate(data.Equipment, data.Items)); // I03a: the slot groups, and every worn item has a slot and a group that accepts it
@@ -1536,4 +1538,20 @@ public static class GameDataValidator
     // A thing the steps make (W10, the dough): a catalogue noun with no item that the step acts with itself, after an earlier step that works with a tool (the mixing makes it).
     private static bool IsMadeThing(ProcedureDefinition procedure, ProcedureStep step) =>
         string.Equals(step.ActUse, step.What, StringComparison.Ordinal) && procedure.Steps.TakeWhile(s => !string.Equals(s.Id, step.Id, StringComparison.Ordinal)).Any(static s => s.With is not null);
+
+    private static void CheckDiary(GameData data, List<string> problems)
+    {
+        foreach (var rule in data.Diary.Activities)
+        {
+            if (DiaryKinds.Find(rule.Kind) is null)
+            {
+                problems.Add($"{GameFiles.Diary}: verb '{rule.Verb}' names unknown diary event kind '{rule.Kind}'.");
+            }
+        }
+
+        if (!data.Bundle.Prompts.ContainsKey(data.Diary.FollowUpPrompt))
+        {
+            problems.Add($"{GameFiles.Diary}: followUpPrompt '{data.Diary.FollowUpPrompt}' is not a prompt of the bundle.");
+        }
+    }
 }

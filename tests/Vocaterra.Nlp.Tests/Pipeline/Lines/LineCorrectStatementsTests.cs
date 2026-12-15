@@ -75,7 +75,7 @@ public class LineCorrectStatementsTests
         { "smith.open", "vendo madera", "offer_item", true, [] },
         { "smith.open", "tengo que ir al río", "state_obligation", true, [] },
         { "farmer.open", "quiero quince manzanas", "request_item", true, [] },
-        { "farmer.open", "tengo tres manzanas rojas", "unknown", true, [] },
+        { "farmer.open", "tengo tres manzanas rojas", "unknown", false, [] }, // off-prompt state_have; no longer falsely fuzzy-taken as "quiero tres manzanas rojas"
         { "mayor.open", "hay dos panes", "unknown", false, [] },
         { "mayor.open", "el domingo voy al mercado", "state_action", true, [] },
         { "mayor.open", "vamos a ir al río", "state_action", true, [] },

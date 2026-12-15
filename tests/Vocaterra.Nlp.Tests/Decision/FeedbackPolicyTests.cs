@@ -322,6 +322,27 @@ public class FeedbackPolicyTests
             ],
             first.Items);
     }
+
+    [Fact]
+    public void TwoErrorsOnTheSameWordQuoteTheFirstInRankOrder()
+    {
+        // VerdictAssembler orders errors at the same span by ErrorTagSet.Rank (gender.agree precedes noun.number).
+        var first = TestVerdicts.Error(ErrorTags.GenderAgree, 3, "roja", "rojo");
+        var second = TestVerdicts.Error(ErrorTags.NounNumber, 3, "rojas", "rojo");
+
+        var communicated = FeedbackPolicy.Default.Plan(TestVerdicts.WithErrors(first, second), NoCounts, Difficulty.Beginner);
+        Assert.Equal(ErrorTags.GenderAgree, communicated.Items[0].Tag);
+        Assert.Equal(ErrorTags.NounNumber, communicated.Items[1].Tag);
+
+        var notCommunicated = FeedbackPolicy.Default.Plan(
+            TestVerdicts.Make("unknown", false, 0.2, first, second),
+            Counts((FeedbackPolicy.NotCommunicatedTag, 1)),
+            Difficulty.Beginner);
+        var item = Assert.Single(notCommunicated.Items);
+        Assert.Equal(FeedbackType.SlowRepeat, item.Type);
+        Assert.Equal(ErrorTags.GenderAgree, item.Tag);
+        Assert.Equal("roja", item.Expected);
+    }
 }
 
 /// <summary>Round-trip tests for the small configuration records.</summary>

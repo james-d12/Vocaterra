@@ -1,11 +1,9 @@
 using Vocaterra.Game.Core.Content;
-using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Verdicts;
 
@@ -67,13 +65,13 @@ public sealed class BookDataTests
     }
 
     [Fact]
-    public void ANewGameStartsWithTheBookItemAndTheItemIsNotPlaceable()
+    public void ANewGameStartsWithoutBookOrDiaryItemsInTheBag()
     {
         using var session = TestGame.NewSessionWithShippedLessons();
 
-        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Book));
-        Assert.Null(BlockDefinition.PlacedBy(ItemId.Book));
-        Assert.Equal("book", TestItems.Catalogue.Get(ItemId.Book).Name);
+        Assert.All(session.Simulation.Inventory.Slots, static s => Assert.True(s.IsEmpty));
+        Assert.Null(TestItems.Catalogue.Find("book"));
+        Assert.Null(TestItems.Catalogue.Find("diary"));
     }
 
     [Fact]

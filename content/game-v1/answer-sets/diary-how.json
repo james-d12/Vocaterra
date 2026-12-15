@@ -1,0 +1,12 @@
+{
+  "answerSetId": "diary-how",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "well",
+      "canonical": "estoy bien",
+      "aliases": ["estoy muy bien", "bien gracias", "muy bien gracias", "estoy bien gracias", "estoy muy bien gracias", "bien", "muy bien", "hoy estoy bien"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

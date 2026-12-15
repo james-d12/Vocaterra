@@ -121,15 +121,15 @@ public sealed class HostActionTests
     [Fact]
     public void GiveItemGivesNothingWhenTheInventoryCannotTakeThemAll()
     {
-        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "give_item", ["item"] = "book", ["count"] = 1 }));
+        var session = AtMayor(WithMayorGive(new JsonObject { ["kind"] = "give_item", ["item"] = "stake", ["count"] = 1 }));
         for (var slot = 0; slot < session.Simulation.Inventory.SlotCount; slot++)
         {
-            session.Simulation.Inventory.SetSlot(slot, new ItemStack(ItemId.Book, 1)); // every slot full: the book stacks one
+            session.Simulation.Inventory.SetSlot(slot, new ItemStack(ItemId.Stake, 1)); // every slot full: the stake stacks one
         }
 
         _ = session.Say("quiero pan, por favor");
 
-        Assert.Equal(session.Simulation.Inventory.SlotCount, session.Simulation.Inventory.Count(ItemId.Book));
+        Assert.Equal(session.Simulation.Inventory.SlotCount, session.Simulation.Inventory.Count(ItemId.Stake));
         Assert.Empty(WorldEventsOf(session, WorldEvents.ItemGiven)); // nothing is lost: the NPC keeps it
     }
 

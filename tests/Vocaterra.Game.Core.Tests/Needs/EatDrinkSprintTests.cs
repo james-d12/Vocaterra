@@ -102,9 +102,11 @@ public sealed class EatDrinkSprintTests
         Assert.Equal(0, session.Simulation.Inventory.Count(TestItems.Apple));
         Assert.Equal(NeedActionResult.Nothing, session.EatSelected()); // an empty slot is no food
 
-        session.Step([VoxelCommand.SelectSlot(0)]);
-        Assert.Equal(ItemId.Book, session.Simulation.SelectedStack.Item);
-        Assert.Equal(NeedActionResult.Nothing, session.EatSelected()); // the book is no food
+        session.Simulation.GrantItems(ItemId.Stake, 1);
+        var stakeSlot = Enumerable.Range(0, Inventory.HotbarSize).First(i => session.Simulation.Inventory.Slots[i] is { IsEmpty: false, Item: ItemId.Stake });
+        session.Step([VoxelCommand.SelectSlot(stakeSlot)]);
+        Assert.Equal(ItemId.Stake, session.Simulation.SelectedStack.Item);
+        Assert.Equal(NeedActionResult.Nothing, session.EatSelected()); // the stake is no food
     }
 
     [Fact]
@@ -598,7 +600,7 @@ public sealed class EatDrinkSprintTests
         Assert.True(FoodItemUse.Applies(click, true, new ItemStack(TestItems.Bread, 1), needs, TestItems.Catalogue));
         Assert.True(FoodItemUse.Applies(click, true, new ItemStack(ItemId.WaterBottle, 1), needs, TestItems.Catalogue));
         Assert.False(FoodItemUse.Applies(click, false, new ItemStack(TestItems.Bread, 1), needs, TestItems.Catalogue)); // the mouse is free
-        Assert.False(FoodItemUse.Applies(click, true, new ItemStack(ItemId.Book, 1), needs, TestItems.Catalogue));
+        Assert.False(FoodItemUse.Applies(click, true, new ItemStack(ItemId.Stake, 1), needs, TestItems.Catalogue));
         Assert.False(FoodItemUse.Applies(click, true, ItemStack.Empty, needs, TestItems.Catalogue));
         Assert.False(FoodItemUse.Applies(new TestInputFrame { RightDown = true, PreviousRightDown = true }, true, new ItemStack(TestItems.Bread, 1), needs, TestItems.Catalogue)); // held, not a click
     }

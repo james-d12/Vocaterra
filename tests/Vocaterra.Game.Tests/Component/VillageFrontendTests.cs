@@ -368,7 +368,6 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
         Assert.Equal(new HeldChoice(HeldKind.Sprite, BlockCell.IconCoin), HeldItems.For(TestItems.Catalogue, new ItemStack(ItemId.Coin, 1))); // village-plan V05: their own pictures
         Assert.Equal(new HeldChoice(HeldKind.Sprite, BlockCell.IconApple), HeldItems.For(TestItems.Catalogue, new ItemStack(TestItems.Apple, 1)));
         Assert.Equal(new HeldChoice(HeldKind.Sprite, BlockCell.IconAxe), HeldItems.For(TestItems.Catalogue, new ItemStack(TestItems.Axe, 1)));
-        Assert.Equal(new HeldChoice(HeldKind.Sprite, BlockCell.IconBook), HeldItems.For(TestItems.Catalogue, new ItemStack(ItemId.Book, 1))); // issue #44: the hand showed nothing
         Assert.Equal(HeldKind.Torch, HeldItems.For(TestItems.Catalogue, new ItemStack(ItemId.Torch, 1)).Kind);
     }
 
@@ -397,7 +396,6 @@ public sealed class VillageFrontendTests(ITestOutputHelper output)
     [InlineData(BlockCell.IconBerry)]
     [InlineData(BlockCell.IconBread)]
     [InlineData(BlockCell.IconAxe)]
-    [InlineData(BlockCell.IconBook)]
     [InlineData(BlockCell.IconBottle)]
     [InlineData(BlockCell.IconFlour)]
     [InlineData(BlockCell.IconStake)]

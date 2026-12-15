@@ -481,3 +481,5 @@ pablo
 helecho
 # junco: the reeds, an undergrowth plant at the water's edge (G01), provisional until the language review (D-game-12); in neither of the core's lists.
 junco
+# diario: the diary, an item the learner is given beside the book (DY01); in neither of the core's lists.
+diario

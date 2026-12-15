@@ -32,13 +32,13 @@ public sealed partial class UtterancePipeline
             return null;
         }
 
-        var step = machine.StepHostEvent(context.AgentState, hostEvent, NewRng(context));
+        var rng = NewRng(context);
+        var step = machine.StepHostEvent(context.AgentState, hostEvent, rng);
         if (step is null)
         {
             return null;
         }
 
-        var rng = NewRng(context);
         var slots = context.HostSlots ?? SlotMap.Empty;
         var lines = new List<ResponseLine>(step.Actions.Count);
         foreach (var action in step.Actions)
