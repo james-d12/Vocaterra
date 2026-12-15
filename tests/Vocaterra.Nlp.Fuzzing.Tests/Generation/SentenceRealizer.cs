@@ -1034,6 +1034,13 @@ internal sealed class SentenceRealizer
                 person = "3";
                 number = FollowingPhrase(i)?.PhraseNumber ?? LexiconSchema.Singular;
             }
+            else if (PreviousContent(i) is { Kind: Kind.Literal, Norm: "eso" or "esto" or "aquello" })
+            {
+                // M152 (O3 seed 9bsqxl_sAPE4): the neuter demonstratives are third-person singular subjects of the verb after them (eso es comida); eso sois comida is no
+                // correct sentence (the analyzer then also agrees the predicate noun with the plural, noun.number 'comidas'), so a verb drawn for no subject of its own agrees with it.
+                person = "3";
+                number = LexiconSchema.Singular;
+            }
             else
             {
                 person = (1 + _rng.NextInt(3)).ToString(CultureInfo.InvariantCulture);
@@ -1936,9 +1943,10 @@ internal sealed class SentenceRealizer
             }
 
             // M91 (O4 seed 3m67O5Rpuya2): podar takes no infinitive, so a finite form of it right before one (vosotras podáis rastrear) is no sentence a reader takes as
-            // podar's. The analyzer reads it clean as written, but its mutations that land on the regular cell (podo) are read as poder's slip (M69's CallsForSlip), which
+            // podar's. M152 (O4 seed 67hnmEYmuQV5): the word after it counts whatever slot drew it when it can be an infinitive (podan escolar, escolar a noun and the verb to strain). The analyzer reads it clean as written, but its mutations that land on the regular cell (podo) are read as poder's slip (M69's CallsForSlip), which
             // is another sentence than the one the mutation was built from, so the draw is re-rolled whatever the form (M69's check above covers only podo, pode, podes).
-            if (item is { Kind: Kind.Verb, Infinitive: false, Lemma: "podar" } && NextContent(i) is var infinitive and >= 0 && _items[infinitive] is { Kind: Kind.Verb, Infinitive: true })
+            if (item is { Kind: Kind.Verb, Infinitive: false, Lemma: "podar" } && NextContent(i) is var infinitive and >= 0
+                && (_items[infinitive] is { Kind: Kind.Verb, Infinitive: true } || _items[infinitive].Readings.Any(static r => r is { Pos: LexiconSchema.Verb, Person: null, Tense: null, Mood: null })))
             {
                 skip = "slip-in-context";
                 _detail = item.Surface!;

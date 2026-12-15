@@ -859,6 +859,17 @@ public static class MutationGen
                     continue;
                 }
 
+                // M152 (O4 seed 64w1kOJzrut1): once the adjective stands in front of the noun, the word that followed it (buenas grandes pizzas asquerosas famoso) comes to stand
+                // right behind the noun, and a word that can be a descriptive adjective there (famoso, a noun of the pattern's [NOUN:spell] as well) is another parse of the
+                // mutated sentence: the grammar binds it as the pattern's last [ADJ] and the agreement is checked against the noun (gender.agree, noun.number 'famosas'). The
+                // mutated sentence has a reading without the mistake the mutation names, so the mutation looks for another sentence.
+                if (h + 2 < _tokens.Count
+                    && _tokens[h + 2].Head != h
+                    && _words.Lexicon.Lookup(_tokens[h + 2].Norm).Any(static r => r.Pos == LexiconSchema.Adjective && !LexiconCatalog.DeterminerAdjectiveLemmas.Contains(r.Lemma)))
+                {
+                    continue;
+                }
+
                 // In front of the noun the adjective may come to stand right behind a copula, where a ser or estar adjective is a different mistake.
                 var copulaBefore = PreviousContent(h);
                 if (copulaBefore >= 0
