@@ -83,4 +83,32 @@ public sealed class GrammarFindingsM152Tests
 
         Assert.True(realised > 500, $"Only {realised} of 1000 draws were realised.");
     }
+
+    // O3 seed bdh2bD_Aaao1: no fueron comida, a plural ser (no subject) before a singular mass noun.
+    [Fact]
+    public void ASerWithoutASubjectBeforeASingularLiteralNounIsThirdPersonSingular()
+    {
+        var pattern = GrammarPattern.Parse("(no)? [VERB:ser] (agua|madera|fruta|pan|comida):object");
+        var realised = 0;
+        for (var seed = 1UL; seed <= 1000; seed++)
+        {
+            var sentence = SentenceGen.Realize(Harness, new SentenceRecipe("catalog", pattern, seed));
+            if (sentence is null)
+            {
+                continue;
+            }
+
+            realised++;
+            var words = sentence.NormalizedText.Split(' ');
+            if (words[..^2].Any(static w => w is not "no"))
+            {
+                // A subject pronoun the realiser put in front of the verb (nosotros somos agua) agrees with it.
+                continue;
+            }
+
+            Assert.True(new[] { "es", "fue", "era" }.Contains(words[^2]), $"seed {seed}: {sentence.NormalizedText}");
+        }
+
+        Assert.True(realised > 500, $"Only {realised} of 1000 draws were realised.");
+    }
 }

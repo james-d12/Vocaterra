@@ -1034,7 +1034,7 @@ internal sealed class SentenceRealizer
                 person = "3";
                 number = FollowingPhrase(i)?.PhraseNumber ?? LexiconSchema.Singular;
             }
-            else if (PreviousContent(i) is { Kind: Kind.Literal, Norm: "eso" or "esto" or "aquello" })
+            else if (PreviousContent(i) is { Kind: Kind.Literal, Norm: "eso" or "esto" or "aquello" } || IsSerBeforeASingularLiteralNoun(i, item))
             {
                 // M152 (O3 seed 9bsqxl_sAPE4): the neuter demonstratives are third-person singular subjects of the verb after them (eso es comida); eso sois comida is no
                 // correct sentence (the analyzer then also agrees the predicate noun with the plural, noun.number 'comidas'), so a verb drawn for no subject of its own agrees with it.
@@ -1983,6 +1983,19 @@ internal sealed class SentenceRealizer
     }
 
     // ser followed by lejos or cerca past at most two skippable words, or right behind dónde with a noun phrase after it (mirror of SpanishAgreementChecker.CheckSerOfPlace).
+    // M152 (O3 seed bdh2bD_Aaao1, no fueron comida): a ser with no subject of its own right before a literal noun that has no plural reading (agua, comida) names the thing
+    // (no es agua); a plural form of it (fueron, sois) makes the analyzer agree the predicate noun with the plural (noun.number 'comidas'), which is no sentence of the pattern.
+    private bool IsSerBeforeASingularLiteralNoun(int index, Item item)
+    {
+        if (item is not { Lemma: "ser", Infinitive: false } || NextContent(index) is not (var next and >= 0) || _items[next] is not { Kind: Kind.Literal or Kind.Word, Norm: { } norm })
+        {
+            return false;
+        }
+
+        var readings = _words.Lexicon.Lookup(norm);
+        return readings.Any(static r => r.Pos == LexiconSchema.Noun) && !readings.Any(static r => r.Pos == LexiconSchema.Noun && r.Number == LexiconSchema.Plural);
+    }
+
     private bool IsSerOfPlace(int index)
     {
         for (var j = index + 1; j < _items.Count && j - index <= MaxSkippedBetween + 1; j++)
