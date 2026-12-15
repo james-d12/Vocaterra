@@ -7,10 +7,9 @@ using Vocaterra.Nlp.Core.Audio;
 namespace Vocaterra.Game.Core.Diary;
 
 /// <summary>
-/// The diary (DY01, DY03, diary-plan 3.1, 3.3 and 3.4): its own key (<c>diary</c> in <see cref="ControlTable"/>) or the diary item opens it;
-/// Esc or its key closes it. While open it takes the keyboard, refreshes today's guided questions from the day log and learner progress,
-/// and lets the player answer by typing (<c>W</c>, then <c>Enter</c>) or speaking (holding <c>V</c> or <c>Space</c>), replay the question
-/// (<c>R</c> normal, <c>S</c> slow), or skip (<c>Tab</c>). Graded answers are checked against the day log and kept in <see cref="DiaryJournal"/>.
+/// The diary (DY01, DY03, DY04, DY05): its own key (<c>diary</c> in <see cref="ControlTable"/>) or the diary item opens it; Esc or its key
+/// closes it. Two tabs: Today (day log + guided Spanish questions with typing, speaking, truth check, and tomorrow plans) and Entries (past
+/// days newest first with speaker buttons). Takes the keyboard while open.
 /// </summary>
 public sealed class DiaryScreen : IScreen
 {
@@ -59,7 +58,7 @@ public sealed class DiaryScreen : IScreen
         _console = console ?? (static _ => { });
     }
 
-    /// <summary>Raised after a diary answer is evaluated and added to <see cref="GuideSession.DiaryJournal"/> (used by DY04 for plan extraction).</summary>
+    /// <summary>Raised after a diary answer is evaluated and added to <see cref="GuideSession.DiaryJournal"/>.</summary>
     public event Action<DiaryPageEntry, CheckGrade>? EntryRecorded;
 
     /// <inheritdoc />
@@ -76,10 +75,12 @@ public sealed class DiaryScreen : IScreen
 
     /// <summary>Opens the diary unless it is open already or the keyboard is a lesson step's or a conversation's. Returns whether it is open now.</summary>
     /// <param name="force">Open it whatever holds the keyboard (a scripted run's <c>--diary</c> asks for it once its steps are done).</param>
-    public bool Open(bool force = false)
+    /// <param name="tab">Which tab to open on (default <see cref="DiaryTab.Today"/>).</param>
+    public bool Open(bool force = false, DiaryTab tab = DiaryTab.Today)
     {
         if (_diary.IsOpen)
         {
+            _diary.SwitchTab(tab);
             return true;
         }
 
@@ -88,7 +89,7 @@ public sealed class DiaryScreen : IScreen
             return false;
         }
 
-        _diary.Open();
+        _diary.Open(tab);
         RefreshQuestions();
         _focus.DiaryOpen = true;
         return true;
@@ -132,6 +133,50 @@ public sealed class DiaryScreen : IScreen
         {
             var typed = _session?.Data.Words.Typing.ForTyped(character, alt) ?? character;
             _ = _diary.Entry.Insert(typed);
+        }
+    }
+
+    /// <summary>Handles a left click on the diary (tab buttons, Entries day list, or speaker buttons).</summary>
+    /// <param name="x">Pointer X on the interface canvas.</param>
+    /// <param name="y">Pointer Y on the interface canvas.</param>
+    /// <param name="slow">Whether Shift is held (plays slow recordings).</param>
+    public void Click(int x, int y, bool slow)
+    {
+        if (!_diary.IsOpen)
+        {
+            return;
+        }
+
+        foreach (var hit in _diary.TabHits)
+        {
+            if (hit.Box.Contains(x, y))
+            {
+                _diary.SwitchTab(hit.Index == 0 ? DiaryTab.Today : DiaryTab.Entries);
+                _focus.TextEntryActive = false;
+                return;
+            }
+        }
+
+        if (_diary.Tab == DiaryTab.Entries && _session is not null)
+        {
+            var days = _session.DiaryJournal.Days;
+            foreach (var hit in _diary.DayHits)
+            {
+                if (hit.Box.Contains(x, y))
+                {
+                    _diary.SelectDay(hit.Index, days.Count);
+                    return;
+                }
+            }
+        }
+
+        foreach (var hit in _diary.SpeakerHits)
+        {
+            if (hit.Box.Contains(x, y))
+            {
+                _speakLine?.Invoke(hit.LineId, slow);
+                return;
+            }
         }
     }
 
@@ -285,6 +330,25 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
+        // Switch tabs with Left/Right (when not typing or listening).
+        if (input.Pressed(GameKey.Left))
+        {
+            _diary.SwitchTab(DiaryTab.Today);
+            return;
+        }
+
+        if (input.Pressed(GameKey.Right))
+        {
+            _diary.SwitchTab(DiaryTab.Entries);
+            return;
+        }
+
+        if (_diary.Tab == DiaryTab.Entries)
+        {
+            HandleEntriesInput(input);
+            return;
+        }
+
         if (_diary.CurrentQuestion is { } question && !_diary.Thinking)
         {
             if (input.Pressed(GameKey.W))
@@ -350,6 +414,46 @@ public sealed class DiaryScreen : IScreen
             else
             {
                 _diary.Scroll(delta);
+            }
+        }
+    }
+
+    private void HandleEntriesInput(IInputFrame input)
+    {
+        var days = _session?.DiaryJournal.Days ?? [];
+        if (input.Pressed(GameKey.Down) && !input.Shift)
+        {
+            _diary.MoveDay(1, days.Count);
+            return;
+        }
+
+        if (input.Pressed(GameKey.Up) && !input.Shift)
+        {
+            _diary.MoveDay(-1, days.Count);
+            return;
+        }
+
+        if (input.Pressed(GameKey.PageDown) || (input.Shift && input.Pressed(GameKey.Down)))
+        {
+            _diary.ScrollRight(input.Pressed(GameKey.Down) ? 1 : _pageLines);
+            return;
+        }
+
+        if (input.Pressed(GameKey.PageUp) || (input.Shift && input.Pressed(GameKey.Up)))
+        {
+            _diary.ScrollRight(input.Pressed(GameKey.Up) ? -1 : -_pageLines);
+            return;
+        }
+
+        if ((input.Pressed(GameKey.R) || input.Pressed(GameKey.S)) && days.Count > 0 && _session is not null)
+        {
+            var day = days[Math.Clamp(_diary.SelectedDayIndex, 0, days.Count - 1)];
+            var firstLine = _session.DiaryJournal.ForDay(day)
+                .SelectMany(static e => new[] { e.QuestionLineId, e.ReplyLineId })
+                .FirstOrDefault(static id => !string.IsNullOrEmpty(id));
+            if (firstLine is not null)
+            {
+                _speakLine?.Invoke(firstLine, input.Pressed(GameKey.S));
             }
         }
     }

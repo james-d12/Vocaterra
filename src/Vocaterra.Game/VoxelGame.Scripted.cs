@@ -104,6 +104,11 @@ public sealed partial class VoxelGame
             _diaryScreen.Close();
         }
 
+        if (_bedtimeOffer.IsOpen)
+        {
+            _bedtimeOffer.Cancel();
+        }
+
         if (_inventory.IsOpen)
         {
             _inventoryPanel.Close();

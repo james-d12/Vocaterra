@@ -311,12 +311,11 @@ with help, without help, choices, "no sé", another situation). The console prin
 phrase use and a summary at exit. A due phrase (ten minutes after a credited use) is asked by the guide in context. Scripted: `--journal-phrases`
 opens the phrases page, `--wait <seconds>` runs the game on, `--skip <seconds>` moves the stored time on:
 
-**The diary (DY01, D-game-43; `diary-plan.md`).** The diary item (`ItemId.Diary`, *el diario*) is given at a new game beside the book; it opens
-with **U** or the item's right button, and not in a conversation, in text entry or in an engaged lesson. For now its left page lists today's
-tracked events in English (`Ate: pan, fruta`, `Made: tabla`); the questions come with DY03. `--diary` opens it once the scripted steps are done:
+**The diary (DY01–DY05, D-game-43; [diary-plan.md](diary-plan.md)).** The diary item (`ItemId.Diary`, *el diario*) is given at a new game beside the book; it opens
+with **U** or the item's right button (and not during a conversation, text entry or an engaged lesson). Sleeping at a fire or bed offers it once per day (*Write in your diary? (Enter / Esc)*) when the Gameplay setting *Offer the diary at bedtime* is on. Its **Today** tab lists today's tracked events on the left and guided Spanish questions on the right (typed with **W**/**Enter** or spoken with **V**/**Space**, with truth-check replies and tomorrow plans that earn a small stamina top-up and toast when kept the next day); its **Entries** tab lists past days newest first with speaker buttons. Scripted flags: `--diary` opens the diary at the end, `--diary-entries` opens it on the Entries tab, and `--diary-answer <text>` opens the diary and submits a typed answer to the current question:
 
 ```bash
-dotnet run --project src/Vocaterra.Game -c Release -- --seed 42 --mute --far-view off --set-need hunger 20 --eat pan --eat fruta --give wood --give wood --craft planks --diary --screenshot /tmp/dy01-diary.png --frames 30
+dotnet run --project src/Vocaterra.Game -c Release -- --seed 42 --mute --far-view off --set-need hunger 20 --eat pan --eat fruta --give wood --give wood --craft planks --diary-answer "Estoy bien." --diary-entries --screenshot /tmp/dy05-diary.png --frames 30
 ```
 
 At full hunger `--eat` keeps the food and logs no meal, so lower hunger first. In a pooled worktree, `scripts/content.sh` may run a stale

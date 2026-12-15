@@ -187,7 +187,8 @@ public sealed record SaveSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? FlySpeed = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool BreakAllCheat = false,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Font = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CraftAnythingCheat = false)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CraftAnythingCheat = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DiaryAtBedtimeOff = false)
 {
     /// <summary>The window's samples a pixel in the save's settings of a new game (B22).</summary>
     public const int DefaultMsaa = 4;
@@ -329,7 +330,8 @@ public sealed record SaveSettings(
         OmitDefault(Menu.SettingId.FlySpeed, EffectiveOf(Menu.SettingId.FlySpeed)),
         BreakAllCheat,
         OmitDefault(Menu.SettingId.Font, EffectiveOf(Menu.SettingId.Font)),
-        CraftAnythingCheat);
+        CraftAnythingCheat,
+        DiaryAtBedtimeOff);
 }
 
 /// <summary>

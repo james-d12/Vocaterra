@@ -26,6 +26,7 @@ namespace Vocaterra.Game.Core.Scripted;
 /// <param name="Equip">Gives the item if the bag has none and wears it in the first slot that takes it, saying the slot or the refusal (I03a, <c>--equip</c>).</param>
 /// <param name="Wear">Sets the wear of an item, giving the item first when none is carried or worn (I07, <c>--wear</c>).</param>
 /// <param name="MainMenu">Presses the Esc menu's Main menu row: the world is saved and the window goes back to the title (Q04, <c>--main-menu</c>).</param>
+/// <param name="DiaryAnswer">Opens the diary if needed and submits a typed answer to the current question (DY05, <c>--diary-answer</c>); returns whether it was sent.</param>
 /// <param name="WorldReady">Whether the world round the body is made (B07b): a teleport's next step waits until it is, so a shot, a walk or a look after it runs in the new place and not before the streamed world has come. Null: always.</param>
 public sealed record ScenarioHooks(
     Action<string> OpenTalk,
@@ -52,4 +53,5 @@ public sealed record ScenarioHooks(
     Action<ItemId>? Equip = null,
     Func<bool>? WorldReady = null,
     Action<ItemId, int>? Wear = null,
-    Action? MainMenu = null);
+    Action? MainMenu = null,
+    Func<string, bool>? DiaryAnswer = null);

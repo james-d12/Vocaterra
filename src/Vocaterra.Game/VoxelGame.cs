@@ -136,6 +136,8 @@ public sealed partial class VoxelGame : IDisposable
     private readonly BookScreen _bookScreen;
     private readonly DiaryModel _diary = new();
     private readonly DiaryScreen _diaryScreen;
+    private readonly BedtimeOfferScreen _bedtimeOffer = new();
+    private int _bedtimeOfferedDay;
     private readonly ToastQueue _toasts = new();
     private readonly InventoryScreen _inventory = new();
     private readonly FrameTimings _timings = new();
@@ -470,6 +472,15 @@ public sealed partial class VoxelGame : IDisposable
                         // A test aid (I07): --wear item=n sets the item's wear (given first if none is carried or worn), clamped to its durability
                         var set = session.Simulation.SetWear(item, amount);
                         Console.WriteLine(set < 0 ? $"wear: {session.Data.Items.Get(item).Name} cannot wear out or has no room" : $"wear: {session.Data.Items.Get(item).Name} at {set}");
+                    },
+                    DiaryAnswer: line =>
+                    {
+                        if (!_diary.IsOpen)
+                        {
+                            _ = _diaryScreen.Open(force: true);
+                        }
+
+                        return _diaryScreen.SubmitTyped(line);
                     });
                 _scenario = new ScenarioScript(session, _look, _dialogue, options.Script, name => ScriptItemNames.Resolve(session.Nouns, session.Data.Items, name), hooks, Console.WriteLine, holdsCheckAnswers: options.Playtest);
             }
@@ -535,10 +546,10 @@ public sealed partial class VoxelGame : IDisposable
             _saves,
             new PlaytestHooks(() => _scenario?.Index ?? 0, index => _scenario?.SkipTo(index), ClosePanels, DrainForSave),
             Console.WriteLine);
-        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _diaryScreen.Open(force: true));
+        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _diaryScreen.Open(force: true, tab: options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today));
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
-            [_menu, _checks, _micScreen, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
+            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
         var openBook = new DelegateCommand(_bookScreen.Open); // J and the book item (S20)
         var openDiary = new DelegateCommand(() => _ = _diaryScreen.Open()); // U and the diary item (DY01)
         _worldInput = new WorldInput(_sim, _look, _live, openBook, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell), openDiary);

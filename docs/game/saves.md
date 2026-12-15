@@ -36,11 +36,12 @@ dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --lo
 dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --load /tmp/x01.save --screenshot /tmp/x01-migrated.png --frames 30
 ```
 
-## Format version 15 (the current one; DY01)
+## Format version 15 (the current one; DY01–DY05)
 
 Save version 15 adds `diary`, the diary's day log (`DayLog`, `Game.Core/Diary`): `[{day, entries: [{kind, noun, count}]}]`, today's and
-yesterday's tracked events (a diary day is `GuideSession.Day`, moved only by a sleep). The field is optional and left out when empty. The
-oldest readable version is 15; a version 14 save is refused like any older one, with no migration. The fixtures are `save-v15*.json`.
+yesterday's tracked events (a diary day is `GuideSession.Day`, moved only by a sleep), plus the optional fields `diaryEntries` (DY03/DY05:
+kept Q&A entries across days, capped at 100) and `diaryPlan` (DY04: the one active tomorrow plan, if any). Each field is optional and left out
+when empty. The oldest readable version is 15; a version 14 save is refused like any older one, with no migration. The fixtures are `save-v15*.json`.
 
 ## Format version 14 (Z02)
 

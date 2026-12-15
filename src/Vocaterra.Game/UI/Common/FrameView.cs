@@ -62,6 +62,9 @@ public sealed class FrameView
     /// <summary>The diary screen's state (DY01).</summary>
     public required DiaryModel Diary { get; init; }
 
+    /// <summary>Whether the one-line bedtime diary offer (<c>Write in your diary? (Enter / Esc)</c>, DY05) is shown.</summary>
+    public bool BedtimeOfferOpen { get; set; }
+
     /// <summary>Which recording each row of the book plays (S20b); the book shows no button when it is <see cref="BookRecordings.None"/>.</summary>
     public BookRecordings Recordings { get; init; } = BookRecordings.None;
 

@@ -2,6 +2,8 @@
 
 The learner's book: its pages, replaying words and phrases, the conjugation tables and the polish.
 
+> **Note:** The player's daily Spanish journal (*el diario*, key **U** or the diary item) is a separate sibling screen built on the same book spread; see [the diary plan](diary-plan.md) (D-game-43). Diary answers are recorded as `InputEntry` rows (`InputPlace.Diary`) so the book's Nouns, Verbs, and What I said pages count them automatically.
+
 ## The book (S20, D-game-16)
 
 The journal is the learner's book: an open book drawn in code over the scene, in the panel style of S15. It opens with **J** (or with the book

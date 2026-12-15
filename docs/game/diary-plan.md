@@ -1,6 +1,6 @@
 # The diary: the DY series
 
-Status: **in progress** (2026-12-12; DY01 and DY02 done). The owner's answers are D-game-43 (`decisions.md`). Branch `feature/diary`, worktree
+Status: **done** (2026-12-15; DY01–DY05 complete on `feature/diary`). The owner's answers are D-game-43 (`decisions.md`). Branch `feature/diary`, worktree
 `.claude/worktrees/diary`, cut from `main` (`6a0fee99`) on 2026-12-12. Series ids DY01 to DY09 and core numbers M141 to M142 are
 reserved for it.
 
@@ -158,9 +158,9 @@ Branch `feature/diary`, commit prefix `DY<nn>:`. Sizes follow the owner's model 
 | --- | --- | --- | --- | --- | --- |
 | DY01 | The day log (3.2: events per play session, today and yesterday kept, saved; save version bump) and the diary item (3.1: `ItemId.Diary` at a new game, the hotbar use, its key, an empty two-page screen drawn as the book is) | | M | Sonnet 5.5, medium | done 2026-12-12 (merge `ff2a8842`): `Game.Core/Diary` (`DayLog`, `DiaryKinds.All`), save version 15, `ItemId.Diary` = 37, key **U** (to confirm), `UI/Diary/DiaryLayer.cs` on a shared `BookSpread`, `--diary` |
 | DY02 | Core M141: the present perfect (section 4) | | M/L | Sonnet 5.5, high | done 2026-12-12 (merge `e86109ae`): `haber` + participle read as one verb (`Tense` `perf` on the auxiliary, `VerbForm` `part` on the participle), `conj.tense` / `conj.person` / `conj.irregular` recasts, fuzz oracle O3p; identity baseline re-recorded for one input |
-| DY03 | The guided questions (3.3) and the replies with the truth check (3.4): `diary.*` prompts, answer sets, lines and recordings; choosing questions from the log and the player's level; typed and spoken answers; entries kept | DY01, DY02 | L | Sonnet 5.5, high | proposed |
-| DY04 | Plans (3.5) and the reward (3.7): `game/diary.json` (verbs to activities, the reward row), the plan kept on the next day, the toast, the preterite follow-up question | DY03 | M | Sonnet 5.5, medium | proposed |
-| DY05 | The Entries tab (3.6), the bedtime offer and its setting (3.1), the entry cap, the scripted-run flags (`--diary`, `--diary-answer`), docs (`book.md` gains a pointer, `running.md`) | DY03 | M | Sonnet 5.5, medium | proposed |
+| DY03 | The guided questions (3.3) and the replies with the truth check (3.4): `diary.*` prompts, answer sets, lines and recordings; choosing questions from the log and the player's level; typed and spoken answers; entries kept | DY01, DY02 | L | Sonnet 5.5, high | done 2026-12-15 (`DY03-questions` merged into `feature/diary`): `DiaryQuestions`, `DiaryTruthCheck`, `DiaryJournal`, `InputPlace.Diary`, `LearnerWords` perf deduplication, `tensePerf` label, `DiaryScreen` & `DiaryLayer` typing/speaking UI |
+| DY04 | Plans (3.5) and the reward (3.7): `game/diary.json` (verbs to activities, the reward row), the plan kept on the next day, the toast, the preterite follow-up question | DY03 | M | Sonnet 5.5, medium | done 2026-12-15 (`feature/diary`): `game/diary.json` + schema, `DiaryData`, `DiaryPlanTracker`, `PlayerNeeds.AddStamina`, kept-plan toast & reward, preterite follow-up question, quiet expiry |
+| DY05 | The Entries tab (3.6), the bedtime offer and its setting (3.1), the entry cap, the scripted-run flags (`--diary`, `--diary-answer`), docs (`book.md` gains a pointer, `running.md`) | DY03 | M | Sonnet 5.5, medium | done 2026-12-15 (`feature/diary`): Today/Entries tabs with speaker buttons, 100-entry cap, `BedtimeOfferScreen` & `SettingId.DiaryAtBedtime`, `--diary-answer` & `--diary-entries`, docs |
 
 DY01 and DY02 have no shared code and can run at the same time. DY04 and DY05 can also run in parallel once DY03 has merged. Both edit
 `content/game-v1`, so the second to merge re-runs the content loop. DY06 to DY09 are kept for fixes and the later ideas in section 6.

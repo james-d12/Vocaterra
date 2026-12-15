@@ -142,6 +142,11 @@ public sealed partial class VoxelGame
             _bookScreen.HandleMouse(input); // the wheel scrolls the book, a click turns to a tab or presses a row's button (S20)
         }
 
+        if (IsActive && _diary.IsOpen && input.LeftClicked)
+        {
+            _diaryScreen.Click(mouse.X, mouse.Y, input.Shift); // DY05: tabs, Entries days, and speaker buttons
+        }
+
         if (IsActive && _crafting.IsOpen && input.LeftClicked)
         {
             _craftingPanel.Click(input); // a row asks for one craft in the next tick
