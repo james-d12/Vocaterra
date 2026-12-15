@@ -224,6 +224,18 @@ public abstract partial class GuideSession
         return Submit(TurnSource.Speak, text, null, null, cursor);
     }
 
+    /// <summary>Submits a typed or spoken answer to a diary question (DY03): graded in a throwaway context on the worker without moving NPCs or the world.</summary>
+    /// <param name="promptId">The diary question's prompt id (<c>diary.ate_today</c>).</param>
+    /// <param name="source">How the answer arrived (<see cref="TurnSource.Typed"/>, <see cref="TurnSource.Clip"/>, <see cref="TurnSource.Speak"/> or <see cref="TurnSource.Wav"/>).</param>
+    /// <param name="text">The typed or synthesized line, or <see langword="null"/> for a clip or WAV.</param>
+    /// <param name="clip">The recorded clip (16 kHz mono), or <see langword="null"/>.</param>
+    /// <param name="wavPath">The WAV file path, or <see langword="null"/>.</param>
+    public TurnRequest SubmitDiary(string promptId, TurnSource source, string? text, PcmClip? clip, string? wavPath = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(promptId);
+        return Submit(source, text, clip, wavPath, cursor: null, check: null, diaryPrompt: promptId);
+    }
+
     /// <summary>
     /// Applies the turns the worker has finished, in the order they were submitted, and returns them (empty when none). The arrow, the
     /// review question and the word counts change here, on the caller's thread, never on the worker's; <see cref="LastWordTurn"/> is the
@@ -301,6 +313,25 @@ public abstract partial class GuideSession
                 false,
                 grade.Errors ?? [],
                 grade.Words ?? []));
+        }
+        else if (!outcome.Cancelled && outcome.Grade is { } diaryGrade && outcome.Request.DiaryPrompt is { } diaryPrompt)
+        {
+            // A diary answer (DY03) is a real entry in the learner's record (diary-plan 2 and 3.7), so the book's Verbs, Nouns and What I said pages count it.
+            Learner.Append(new InputEntry(
+                Learner.NextId,
+                Day,
+                outcome.Request.Now.UnixSeconds,
+                SourceOf(diaryGrade.Input),
+                diaryGrade.Transcript,
+                null,
+                diaryPrompt,
+                InputPlace.Diary,
+                diaryPrompt,
+                diaryGrade.Intent,
+                diaryGrade.Communicated,
+                false,
+                diaryGrade.Errors ?? [],
+                diaryGrade.Words ?? []));
         }
 
         return new AppliedTurn(outcome, words);

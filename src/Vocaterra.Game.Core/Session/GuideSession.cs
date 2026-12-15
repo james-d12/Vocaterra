@@ -220,6 +220,9 @@ public abstract partial class GuideSession : IDisposable
     /// <summary>What the player did today and yesterday (DY01, the diary's day log): fed by every event <see cref="Log"/> takes, kept by the save.</summary>
     public DayLog Diary { get; }
 
+    /// <summary>The diary's answered questions and replies across days (DY03, DY05): kept in the save and shown on the diary's pages.</summary>
+    public DiaryJournal DiaryJournal { get; } = new();
+
     /// <summary>The verbs' English (S20, the book's Verbs page).</summary>
     public VerbGlosses Glosses { get; }
 

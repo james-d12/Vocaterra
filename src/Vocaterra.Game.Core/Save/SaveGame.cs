@@ -224,7 +224,8 @@ public static class SaveGame
             PlayerName: session.PlayerName,
             LeafDecay: state.LeafDecay is { Count: > 0 } ? state.LeafDecay : null,
             GeneratorVersion: session.Simulation.StateHeader.GeneratorVersion,
-            Diary: session.Diary.Capture() is { Count: > 0 } diary ? diary : null);
+            Diary: session.Diary.Capture() is { Count: > 0 } diary ? diary : null,
+            DiaryEntries: session.DiaryJournal.Capture() is { Count: > 0 } diaryEntries ? diaryEntries : null);
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -509,6 +510,7 @@ public static class SaveGame
         }
 
         session.Diary.Restore(document.Diary); // DY01: the day log; the day itself is set after the parts, and the log drops what is older than yesterday when it next changes
+        session.DiaryJournal.Restore(document.DiaryEntries); // DY03: kept diary entries across days
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
         session.RestoreRenewal(document.Systems?.Bushes, document.Systems?.Gifts); // N06: the picked bushes' blocks are in the world's edits; here the cells that grow back, and the gifts given today

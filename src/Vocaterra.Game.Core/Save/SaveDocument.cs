@@ -69,6 +69,7 @@ namespace Vocaterra.Game.Core.Save;
 /// <param name="PlayerName">The player's name (version 14, Z02; <see cref="Worlds.PlayerNames"/>): it fills <c>{player}</c> in the lessons' text. A save without a valid one is refused.</param>
 /// <param name="LeafDecay">The leaves waiting to fall now that their tree is gone, in queue order (<see cref="Simulation.LeafDecay"/>); <see langword="null"/>, and left out of the file, while none wait. Optional, so it needs no save version.</param>
 /// <param name="Diary">The diary's day log (version 15, DY01): what the player did today and yesterday, by kind, noun and count (<see cref="DayLog"/>); <see langword="null"/>, and left out of the file, while nothing was done.</param>
+/// <param name="DiaryEntries">The diary's answered questions and replies across days (DY03, <see cref="DiaryJournal"/>); <see langword="null"/>, and left out of the file, while none are kept. Optional, so it needs no save version.</param>
 /// <param name="GeneratorVersion">The <see cref="World.Generation.ProceduralGenerator.Version"/> the world was generated with (G04); <see langword="null"/> in a save from before it was written, which counts as an older generator. A save of another generator than this build's is migrated, as one of another bundle is (the world's edits are applied by position and its digest is only reported), and refused in strict mode. Optional, so it needs no save version.</param>
 public sealed record SaveDocument(
     string Format,
@@ -118,7 +119,8 @@ public sealed record SaveDocument(
     string PlayerName = "",
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<FlowEntry>? LeafDecay = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? GeneratorVersion = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<DiaryDaySave>? Diary = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<DiaryDaySave>? Diary = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<DiaryPageEntry>? DiaryEntries = null);
 
 /// <summary>The player's settings as the global settings file keeps them (S24; since Q01 they are in <see cref="SettingsFile"/>, not in a save). Presentation only: nothing here reaches the simulation, a turn, a digest or the replay.</summary>
 /// <param name="Sound">The volume of each sound category.</param>

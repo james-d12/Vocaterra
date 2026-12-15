@@ -1,12 +1,16 @@
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Screens;
+using Vocaterra.Game.Core.Session;
+using Vocaterra.Nlp.Core.Audio;
 
 namespace Vocaterra.Game.Core.Diary;
 
 /// <summary>
-/// The diary (DY01, diary-plan 3.1): its own key (<c>diary</c> in <see cref="ControlTable"/>) or the diary item, used with the right button, opens it; Esc or its key closes it.
-/// It takes the keyboard while it is open, like the book (the player does not walk), and does not open while a lesson step or a conversation has the keyboard. The page
-/// scrolls with Page Up and Page Down.
+/// The diary (DY01, DY03, diary-plan 3.1, 3.3 and 3.4): its own key (<c>diary</c> in <see cref="ControlTable"/>) or the diary item opens it;
+/// Esc or its key closes it. While open it takes the keyboard, refreshes today's guided questions from the day log and learner progress,
+/// and lets the player answer by typing (<c>W</c>, then <c>Enter</c>) or speaking (holding <c>V</c> or <c>Space</c>), replay the question
+/// (<c>R</c> normal, <c>S</c> slow), or skip (<c>Tab</c>). Graded answers are checked against the day log and kept in <see cref="DiaryJournal"/>.
 /// </summary>
 public sealed class DiaryScreen : IScreen
 {
@@ -14,13 +18,32 @@ public sealed class DiaryScreen : IScreen
     private readonly InputFocus _focus;
     private readonly Func<bool> _blocked;
     private readonly int _pageLines;
+    private readonly GuideSession? _session;
+    private readonly ListenSession? _listen;
+    private readonly Action<string, bool>? _speakLine;
+    private readonly OpenKeySwallow? _swallow;
+    private readonly Action<string> _console;
 
     /// <summary>Creates the diary's behaviour.</summary>
     /// <param name="diary">The diary's state.</param>
     /// <param name="focus">Where the keyboard goes (the diary takes it while open).</param>
     /// <param name="blocked">Whether a lesson step or a conversation holds the keyboard, so the diary stays shut.</param>
     /// <param name="pageLines">How many lines a Page Up or Page Down moves.</param>
-    public DiaryScreen(DiaryModel diary, InputFocus focus, Func<bool> blocked, int pageLines = 8)
+    /// <param name="session">The session whose day log, journal and worker back the diary's questions, or <see langword="null"/> for light UI-only tests.</param>
+    /// <param name="listen">The push-to-talk recorder for spoken answers, or <see langword="null"/> when unavailable.</param>
+    /// <param name="speakLine">Plays a guide speech line by recording id (<c>(lineId, slow)</c>), or <see langword="null"/>.</param>
+    /// <param name="swallow">Swallows the key (<c>W</c>) that opened the text box from the platform's text event, or <see langword="null"/>.</param>
+    /// <param name="console">Where diagnostic lines go, or <see langword="null"/>.</param>
+    public DiaryScreen(
+        DiaryModel diary,
+        InputFocus focus,
+        Func<bool> blocked,
+        int pageLines = 8,
+        GuideSession? session = null,
+        ListenSession? listen = null,
+        Action<string, bool>? speakLine = null,
+        OpenKeySwallow? swallow = null,
+        Action<string>? console = null)
     {
         ArgumentNullException.ThrowIfNull(diary);
         ArgumentNullException.ThrowIfNull(focus);
@@ -29,7 +52,15 @@ public sealed class DiaryScreen : IScreen
         _focus = focus;
         _blocked = blocked;
         _pageLines = pageLines;
+        _session = session;
+        _listen = listen;
+        _speakLine = speakLine;
+        _swallow = swallow;
+        _console = console ?? (static _ => { });
     }
+
+    /// <summary>Raised after a diary answer is evaluated and added to <see cref="GuideSession.DiaryJournal"/> (used by DY04 for plan extraction).</summary>
+    public event Action<DiaryPageEntry, CheckGrade>? EntryRecorded;
 
     /// <inheritdoc />
     public string Name => "diary";
@@ -39,6 +70,9 @@ public sealed class DiaryScreen : IScreen
 
     /// <inheritdoc />
     public bool FreesMouse => true;
+
+    /// <summary>Whether the diary's answer text box is active and taking typed characters.</summary>
+    public bool TakesText => _diary.IsOpen && _diary.IsTyping;
 
     /// <summary>Opens the diary unless it is open already or the keyboard is a lesson step's or a conversation's. Returns whether it is open now.</summary>
     /// <param name="force">Open it whatever holds the keyboard (a scripted run's <c>--diary</c> asks for it once its steps are done).</param>
@@ -55,32 +89,382 @@ public sealed class DiaryScreen : IScreen
         }
 
         _diary.Open();
+        RefreshQuestions();
         _focus.DiaryOpen = true;
         return true;
     }
 
-    /// <summary>Closes the diary.</summary>
+    /// <summary>Closes the diary and cancels any active recording or typing.</summary>
     public void Close()
     {
+        CancelListening();
         _diary.Close();
         _focus.DiaryOpen = false;
+        _focus.TextEntryActive = false;
+    }
+
+    /// <summary>Drops any in-progress microphone recording (Esc, closing the diary, or F8 report).</summary>
+    public void CancelListening()
+    {
+        if (_diary.Listening)
+        {
+            _listen?.Cancel();
+            _diary.Listening = false;
+        }
+    }
+
+    /// <summary>Handles one typed character from the window's text event while the answer box is open.</summary>
+    /// <param name="character">The typed character.</param>
+    /// <param name="alt">Whether Alt is held (Spanish accents).</param>
+    public void Type(char character, bool alt)
+    {
+        if (!TakesText)
+        {
+            return;
+        }
+
+        if (_swallow?.Take(character) == true)
+        {
+            return;
+        }
+
+        if (!char.IsControl(character))
+        {
+            var typed = _session?.Data.Words.Typing.ForTyped(character, alt) ?? character;
+            _ = _diary.Entry.Insert(typed);
+        }
+    }
+
+    /// <summary>Submits a typed answer for the current question (from the keyboard or a scripted run). Returns whether it was sent.</summary>
+    /// <param name="text">The Spanish answer.</param>
+    public bool SubmitTyped(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        if (_session is null || _diary.CurrentQuestion is not { } question || _diary.Thinking || string.IsNullOrWhiteSpace(text))
+        {
+            return false;
+        }
+
+        var trimmed = text.Trim();
+        var request = _session.SubmitDiary(question.PromptId, TurnSource.Typed, trimmed, null);
+        _diary.BeginThinking(request.Id);
+        _focus.TextEntryActive = false;
+        _console($"diary: typed \"{trimmed}\" for {question.PromptId}");
+        return true;
+    }
+
+    /// <summary>Whether this finished turn is a diary answer submitted by this screen.</summary>
+    /// <param name="applied">A finished turn collected from the session.</param>
+    public bool Takes(AppliedTurn applied)
+    {
+        ArgumentNullException.ThrowIfNull(applied);
+        return applied.Outcome.Request.DiaryPrompt is not null;
+    }
+
+    /// <summary>Applies a graded diary answer: plays feedback, runs the truth check, records the entry and advances to the next question.</summary>
+    /// <param name="applied">The finished turn collected from the session.</param>
+    public void Complete(AppliedTurn applied)
+    {
+        ArgumentNullException.ThrowIfNull(applied);
+        if (_diary.PendingRequestId == applied.Outcome.Request.Id)
+        {
+            _diary.FinishThinking();
+        }
+
+        if (applied.Outcome.Cancelled)
+        {
+            return;
+        }
+
+        if (applied.Outcome.Problem is { } problem)
+        {
+            _diary.Notice = problem;
+            _console($"diary: problem: {problem}");
+            return;
+        }
+
+        if (_session is null || applied.Outcome.Grade is not { } grade || applied.Outcome.Request.DiaryPrompt is not { } promptId)
+        {
+            return;
+        }
+
+        var question = FindQuestion(promptId);
+        if (question is null)
+        {
+            return;
+        }
+
+        if (grade.Communicated && (string.Equals(grade.Intent, "ask_repeat", StringComparison.Ordinal) || string.Equals(grade.Intent, "ask_slower", StringComparison.Ordinal)))
+        {
+            var slow = string.Equals(grade.Intent, "ask_slower", StringComparison.Ordinal);
+            _speakLine?.Invoke(question.RecordingId, slow);
+            _console($"diary: {(slow ? "slower" : "repeat")} {question.PromptId}");
+            return;
+        }
+
+        if (grade.Communicated && string.Equals(grade.Intent, "ask_help", StringComparison.Ordinal))
+        {
+            _diary.ShowEnglish = true;
+            _console($"diary: help shown for {question.PromptId}");
+            return;
+        }
+
+        var reply = DiaryTruthCheck.Evaluate(question, grade, _session.Diary, _session.Data, _session.Bundle, _session.Day, _diary.QuestionIndex);
+        if (reply.Kind == DiaryReplyKind.NotUnderstood)
+        {
+            _diary.Notice = _session.Locale.Ui("diaryNotUnderstood");
+            _console($"diary: not understood \"{grade.Transcript}\" for {question.PromptId}");
+            return;
+        }
+
+        var entry = new DiaryPageEntry(
+            _session.Day,
+            question.PromptId,
+            question.Spanish,
+            grade.Transcript,
+            reply.Correction,
+            reply.Spanish,
+            question.RecordingId,
+            reply.RecordingId);
+        _session.DiaryJournal.Add(entry);
+        if (reply.RecordingId is { } lineId)
+        {
+            _speakLine?.Invoke(lineId, false);
+        }
+
+        _diary.MoveToQuestion(NextUnansweredIndex(_diary.QuestionIndex + 1));
+        _console($"diary: {question.PromptId} \"{grade.Transcript}\" -> {reply.Kind} \"{reply.Spanish}\"{(reply.Correction is { } c ? $" (recast: {c})" : string.Empty)}");
+        EntryRecorded?.Invoke(entry, grade);
+    }
+
+    /// <summary>Skips the current question and moves to the next unanswered one.</summary>
+    public void SkipCurrent()
+    {
+        if (_diary.CurrentQuestion is null || _diary.Thinking)
+        {
+            return;
+        }
+
+        _diary.MoveToQuestion(NextUnansweredIndex(_diary.QuestionIndex + 1));
     }
 
     /// <inheritdoc />
     public void HandleInput(IInputFrame input)
     {
         ArgumentNullException.ThrowIfNull(input);
+        if (_diary.IsTyping)
+        {
+            HandleTypingInput(input);
+            return;
+        }
+
+        if (_diary.Listening)
+        {
+            if (input.Pressed(GameKey.Escape))
+            {
+                CancelListening();
+                return;
+            }
+
+            _listen?.ReleaseIfUp(input);
+            return;
+        }
+
         if (input.Pressed(GameKey.Escape) || input.Pressed(InputKeys.Of("diary")))
         {
             Close();
+            return;
         }
-        else if (input.Pressed(GameKey.PageDown) || input.Pressed(GameKey.Down))
+
+        if (_diary.CurrentQuestion is { } question && !_diary.Thinking)
         {
-            _diary.Scroll(input.Pressed(GameKey.Down) ? 1 : _pageLines);
+            if (input.Pressed(GameKey.W))
+            {
+                _diary.BeginTyping();
+                _focus.TextEntryActive = true;
+                _swallow?.Arm('w');
+                return;
+            }
+
+            if (input.Pressed(GameKey.V) || input.Pressed(GameKey.Space))
+            {
+                BeginListening(input.Pressed(GameKey.Space) ? GameKey.Space : GameKey.V);
+                return;
+            }
+
+            if (input.Pressed(GameKey.R))
+            {
+                _speakLine?.Invoke(question.RecordingId, false);
+                return;
+            }
+
+            if (input.Pressed(GameKey.S))
+            {
+                _speakLine?.Invoke(question.RecordingId, true);
+                return;
+            }
+
+            if (input.Pressed(GameKey.Tab))
+            {
+                SkipCurrent();
+                return;
+            }
+        }
+
+        if (input.Pressed(GameKey.PageDown) || input.Pressed(GameKey.Down))
+        {
+            var delta = input.Pressed(GameKey.Down) ? 1 : _pageLines;
+            if (input.Shift)
+            {
+                _diary.ScrollRight(delta);
+            }
+            else
+            {
+                _diary.Scroll(delta);
+            }
         }
         else if (input.Pressed(GameKey.PageUp) || input.Pressed(GameKey.Up))
         {
-            _diary.Scroll(input.Pressed(GameKey.Up) ? -1 : -_pageLines);
+            var delta = input.Pressed(GameKey.Up) ? -1 : -_pageLines;
+            if (input.Shift)
+            {
+                _diary.ScrollRight(delta);
+            }
+            else
+            {
+                _diary.Scroll(delta);
+            }
         }
+    }
+
+    private void HandleTypingInput(IInputFrame input)
+    {
+        if (input.Pressed(GameKey.Escape))
+        {
+            _diary.EndTyping();
+            _focus.TextEntryActive = false;
+            return;
+        }
+
+        if (input.Pressed(GameKey.Enter))
+        {
+            if (!_diary.Entry.IsBlank)
+            {
+                _ = SubmitTyped(_diary.Entry.Text);
+            }
+
+            return;
+        }
+
+        if (input.Pressed(GameKey.Back))
+        {
+            _ = _diary.Entry.Backspace();
+        }
+        else if (input.Pressed(GameKey.Delete))
+        {
+            _ = _diary.Entry.Delete();
+        }
+        else if (input.Pressed(GameKey.Left))
+        {
+            _diary.Entry.MoveLeft();
+        }
+        else if (input.Pressed(GameKey.Right))
+        {
+            _diary.Entry.MoveRight();
+        }
+        else if (input.Pressed(GameKey.Home))
+        {
+            _diary.Entry.Home();
+        }
+        else if (input.Pressed(GameKey.End))
+        {
+            _diary.Entry.End();
+        }
+    }
+
+    private void BeginListening(GameKey key)
+    {
+        if (_session is null || _listen is null || _diary.CurrentQuestion is null)
+        {
+            return;
+        }
+
+        if (_session.Worker is not { CanHear: true })
+        {
+            _diary.Notice = _session.Worker?.Load?.Problem ?? _session.Locale.Ui("diaryVoiceOff");
+            return;
+        }
+
+        if (_listen.Begin(new ListenTarget(Heard), key))
+        {
+            _diary.Listening = true;
+            _diary.Notice = null;
+        }
+        else
+        {
+            _diary.Notice = _listen.Problem;
+        }
+    }
+
+    private void Heard(PcmClip? clip)
+    {
+        _diary.Listening = false;
+        if (clip is null)
+        {
+            _diary.Notice = _listen?.Problem;
+            return;
+        }
+
+        if (_session is null || _diary.CurrentQuestion is not { } question || _diary.Thinking)
+        {
+            return;
+        }
+
+        var request = _session.SubmitDiary(question.PromptId, TurnSource.Clip, null, clip);
+        _diary.BeginThinking(request.Id);
+        _console($"diary: listened {clip.DurationSeconds:0.00} s for {question.PromptId}");
+    }
+
+    private void RefreshQuestions()
+    {
+        if (_session is null)
+        {
+            return;
+        }
+
+        var questions = DiaryQuestions.Choose(_session);
+        var start = 0;
+        while (start < questions.Count && _session.DiaryJournal.HasAnswered(_session.Day, questions[start].PromptId))
+        {
+            start++;
+        }
+
+        _diary.SetQuestions(questions, start);
+    }
+
+    private int NextUnansweredIndex(int from)
+    {
+        if (_session is null)
+        {
+            return Math.Clamp(from, 0, _diary.Questions.Count);
+        }
+
+        var index = Math.Max(0, from);
+        while (index < _diary.Questions.Count && _session.DiaryJournal.HasAnswered(_session.Day, _diary.Questions[index].PromptId))
+        {
+            index++;
+        }
+
+        return index;
+    }
+
+    private DiaryQuestion? FindQuestion(string promptId)
+    {
+        if (_diary.CurrentQuestion is { } current && string.Equals(current.PromptId, promptId, StringComparison.Ordinal))
+        {
+            return current;
+        }
+
+        return _diary.Questions.FirstOrDefault(q => string.Equals(q.PromptId, promptId, StringComparison.Ordinal));
     }
 }

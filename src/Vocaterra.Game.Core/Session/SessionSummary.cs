@@ -178,6 +178,7 @@ public static class SessionSummary
             {
                 "pres" => english.Ui("tensePres"),
                 "pret" => english.Ui("tensePret"),
+                "perf" => english.Ui("tensePerf"),
                 "impf" => english.Ui("tenseImpf"),
                 "fut" => english.Ui("tenseFut"),
                 _ => tense,
