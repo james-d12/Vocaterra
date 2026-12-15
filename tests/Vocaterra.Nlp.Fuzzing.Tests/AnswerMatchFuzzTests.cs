@@ -259,7 +259,7 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
 
             var word = line.Tokens[differing[0]];
             var answerWord = phrase.Tokens[differing[0]];
-            var beforeVerb = differing[0] + 1 < line.Tokens.Count && Harness.Lexicon.Lookup(line.Tokens[differing[0] + 1].Text).Any(static r => r.Pos == "verb" && r.Person is not null);
+            var beforeVerb = differing[0] + 1 < line.Tokens.Count && Harness.Lexicon.Lookup(line.Tokens[differing[0] + 1].Text).Any(static r => r.Pos == "verb" && r.Person is not null && r.Number == "pl");
             if (SlipPairModel(word.Text, answerWord.Text, beforeVerb, difficulty) is not { } pair)
             {
                 continue;
@@ -300,7 +300,7 @@ public sealed class AnswerMatchFuzzTests(ITestOutputHelper output)
             return null;
         }
 
-        // M154: a clitic that makes a clause with the finite verb after it (te vemos) is no slip of another clitic; me and se need the verb's person.
+        // M154: a clitic that makes a clause with the plural finite verb after it (te vemos) is no slip of another clitic; me and se need the verb's person.
         if (beforeVerb && CliticWords.Contains(word) && CliticWords.Contains(answerWord) && ClauseCliticWords.Contains(word))
         {
             return null;

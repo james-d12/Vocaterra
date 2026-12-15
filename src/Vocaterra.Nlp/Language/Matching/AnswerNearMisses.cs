@@ -135,7 +135,7 @@ public static class AnswerNearMisses
 
         var word = text.Tokens[differing];
         var answerWord = phrase.Tokens[differing];
-        var beforeVerb = differing + 1 < text.Tokens.Count && lexicon.Lookup(text.Tokens[differing + 1].Text).Any(ReadingClasses.IsFiniteVerb);
+        var beforeVerb = differing + 1 < text.Tokens.Count && lexicon.Lookup(text.Tokens[differing + 1].Text).Any(static r => ReadingClasses.IsFiniteVerb(r) && r.Number == LexiconSchema.Plural);
         if (PairOf(word.Text, answerWord.Text, beforeVerb, difficulty, language, lexicon, rules) is not { } pair)
         {
             return null;
@@ -166,7 +166,7 @@ public static class AnswerNearMisses
             return null;
         }
 
-        // M154: a clitic that makes a clause with the finite verb after it (te vemos: we see you) is no slip of another clitic (nos vemos, the farewell); me vemos, no clause, still is.
+        // M154: a clitic that makes a clause with the plural finite verb after it (te vemos: we see you) is no slip of another clitic (nos vemos, the farewell); me vemos, no clause, still is. Before a singular verb the pair stays a slip (te llamo luz for me llamo luz, the lesson's own slip, M97).
         if (beforeVerb && rules.IsClitic(word) && rules.IsClitic(answerWord) && rules.IsClauseCliticOfAnyVerb(word))
         {
             return null;
