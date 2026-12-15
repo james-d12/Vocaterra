@@ -1,4 +1,5 @@
 using Vocaterra.Nlp.Core.Audio;
+using Vocaterra.Nlp.Core.Determinism;
 
 namespace Vocaterra.Nlp.Audio;
 
@@ -16,6 +17,7 @@ namespace Vocaterra.Nlp.Audio;
 public sealed class EnergyVad
 {
     private const double FullScaleSquared = 32768.0 * 32768.0;
+    private const double EnergyEpsilon = 1e-9;
     private readonly double _meanSquareThreshold;
 
     /// <summary>Creates a detector for audio at <paramref name="sampleRate"/> hertz (16 kHz by default).</summary>
@@ -88,7 +90,7 @@ public sealed class EnergyVad
                 energy += (long)samples[i] * samples[i];
             }
 
-            speech[frame] = (double)energy >= _meanSquareThreshold * length;
+            speech[frame] = new Margin(_meanSquareThreshold * length, EnergyEpsilon).Evaluate(energy) != MarginDecision.Reject;
         }
 
         return speech;

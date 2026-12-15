@@ -32,9 +32,11 @@ public static class VerdictAssembler
     /// <list type="bullet">
     /// <item><description><b>Intent</b> comes from the intent stage; <b>Slots</b> are the analysis slots overlaid by the intent slots (the intent wins on a name clash).</description></item>
     /// <item><description><b>Communicated</b> is true when either (a) the intent is known, every required slot is filled with a non-empty value and the overall confidence is not rejected by the communicated margin,
-    /// or (b) the answer set matched (<see cref="MatchType.Exact"/>, <see cref="MatchType.Alias"/> or <see cref="MatchType.Fuzzy"/>) and the match confidence is not rejected by the same margin.
+    /// or (b) the answer set matched (<see cref="MatchType.Exact"/>, <see cref="MatchType.Alias"/>, or an unsuperseded <see cref="MatchType.Fuzzy"/>) and the match confidence is not rejected by the same margin.
     /// Rule (b) is the answer-match rule: a prompt that only asks for a word (a quiz) has no intent, yet a matched answer is a resolution in its own right (<see cref="ResolvedBy.Exact"/>, <see cref="ResolvedBy.Alias"/>
     /// or <see cref="ResolvedBy.Fuzzy"/>), and it leaves <see cref="Verdict.Intent"/> as the intent stage reported it (usually <see cref="IntentId.Unknown"/>).
+    /// A <see cref="MatchType.Fuzzy"/> match is superseded when the utterance is understood by an allowed slot grammar, by an error-free allowed keyword rule, or as an off-prompt catalog intent;
+    /// <see cref="MatchType.Exact"/> and <see cref="MatchType.Alias"/> always stand.
     /// An <see cref="MarginDecision.Uncertain"/> confidence counts as communicated in both rules: the host rewards communication.</description></item>
     /// <item><description><b>Errors</b> merge analysis, pronunciation and the derived <c>vocab.wrong</c> error, deduplicated by (tag, span) and sorted by span start, tag order, then expected text.</description></item>
     /// <item><description><b>Correctness</b> is 1 minus the sum of the difficulty's error weights in sorted error order, clamped to [0, 1] and rounded to 9 decimals.</description></item>
@@ -92,11 +94,37 @@ public static class VerdictAssembler
             inputs.InherentNegation ? null : inputs.Analysis.ClauseNegation);
     }
 
+    // A fuzzy answer match is a character-distance guess; it yields to a stronger semantic reading of the utterance:
+    // (1) an allowed intent resolved by a slot grammar (so "dónde está el campo" is ask_directions by Grammar, not a fuzzy match of "dónde está el pozo"),
+    // (2) an error-free allowed intent resolved by keyword rules (so "mar fue a la panadería" is state_action by Rules, while typos like "quiero pan por fabor" stay Fuzzy), or
+    // (3) an off-prompt intent understood by the catalog when no allowed intent matched (so "necesito agua" at a prompt without request_item stays off-prompt
+    // instead of being fuzzy-taken as "necesito ayuda"). Exact and alias matches are literal answers of the prompt and always stand.
+    private static bool IsFuzzySuperseded(VerdictInputs inputs)
+    {
+        if (inputs.Match.Type != MatchType.Fuzzy)
+        {
+            return false;
+        }
+
+        if (!inputs.Intent.Intent.IsUnknown)
+        {
+            return inputs.Intent.Rung == IntentRung.Grammar
+                || (inputs.Intent.Rung == IntentRung.Rules && inputs.Analysis.Errors.Count == 0);
+        }
+
+        return inputs.Intent.OffPromptIntent is not null;
+    }
+
+    private static MatchType EffectiveMatchType(VerdictInputs inputs)
+    {
+        return IsFuzzySuperseded(inputs) ? MatchType.None : inputs.Match.Type;
+    }
+
     // M72: the intent the catalog gives a line this prompt did not take. An answer match is a line the prompt took, so the member is set only when the intent is
-    // unknown and nothing matched, which is also when the line is not communicated.
+    // unknown and no unsuperseded answer matched, which is also when the line is not communicated.
     private static IntentId? OffPromptIntentOf(VerdictInputs inputs)
     {
-        return inputs.Intent.Intent.IsUnknown && inputs.Match.Type == MatchType.None ? inputs.Intent.OffPromptIntent : null;
+        return inputs.Intent.Intent.IsUnknown && EffectiveMatchType(inputs) == MatchType.None ? inputs.Intent.OffPromptIntent : null;
     }
 
     private static bool IsCommunicated(VerdictInputs inputs, SlotMap slots, double confidence, DifficultyEvaluationConfig settings)
@@ -127,7 +155,7 @@ public static class VerdictAssembler
     // Rule (b): the transcript matched an answer of the prompt's answer set, which needs no intent.
     private static bool AnswerMatchCommunicated(VerdictInputs inputs, Margin margin)
     {
-        return inputs.Match.Type != MatchType.None
+        return EffectiveMatchType(inputs) != MatchType.None
             && margin.Evaluate(SanitizeConfidence(inputs.Match.Confidence)) != MarginDecision.Reject;
     }
 
@@ -271,7 +299,7 @@ public static class VerdictAssembler
 
     private static ErrorTag? DeriveVocabWrong(VerdictInputs inputs)
     {
-        if (inputs.Match.Type != MatchType.None || inputs.Prompt.Mode != RecognitionMode.Constrained)
+        if (EffectiveMatchType(inputs) != MatchType.None || inputs.Prompt.Mode != RecognitionMode.Constrained)
         {
             return null;
         }
@@ -383,8 +411,9 @@ public static class VerdictAssembler
 
     private static double MinimumConfidence(VerdictInputs inputs)
     {
+        var effectiveMatch = EffectiveMatchType(inputs);
         var confidence = SanitizeConfidence(inputs.Asr.Confidence);
-        if (inputs.Match.Type != MatchType.None)
+        if (effectiveMatch != MatchType.None)
         {
             confidence = Math.Min(confidence, SanitizeConfidence(inputs.Match.Confidence));
         }
@@ -392,7 +421,7 @@ public static class VerdictAssembler
         confidence = Math.Min(confidence, SanitizeConfidence(inputs.Analysis.Confidence));
 
         // An unresolved intent has confidence 0, but when an answer matched there was no intent to find (a quiz prompt), so it says nothing about the verdict.
-        if (!inputs.Intent.Intent.IsUnknown || inputs.Match.Type == MatchType.None)
+        if (!inputs.Intent.Intent.IsUnknown || effectiveMatch == MatchType.None)
         {
             confidence = Math.Min(confidence, SanitizeConfidence(inputs.Intent.Confidence));
         }
@@ -412,7 +441,7 @@ public static class VerdictAssembler
 
     private static ResolvedBy ResolveBy(VerdictInputs inputs)
     {
-        switch (inputs.Match.Type)
+        switch (EffectiveMatchType(inputs))
         {
             case MatchType.Exact:
                 return ResolvedBy.Exact;

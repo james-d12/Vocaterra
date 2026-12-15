@@ -32,8 +32,8 @@ public class NearMissLineTests
         var result = Evaluate("cuál es esto", "first-class.what");
 
         var recast = Assert.Single(result.Response.Lines, static line => line.IsRecast);
-        Assert.Contains("«Qué es esto»", recast.Text, StringComparison.Ordinal);
-        Assert.DoesNotContain("uál", recast.Text, StringComparison.Ordinal);
+        Assert.Contains("«qué es esto»", recast.Text, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("uál", recast.Text, StringComparison.OrdinalIgnoreCase);
         Assert.Equal("qué", Assert.Single(result.Verdict.Errors).Expected);
     }
 

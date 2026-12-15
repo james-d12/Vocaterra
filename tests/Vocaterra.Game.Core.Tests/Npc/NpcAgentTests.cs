@@ -269,7 +269,7 @@ public sealed class NpcAgentTests
     {
         var context = Context("mayor", "idle");
         var gender = Say("dónde está la río", "mayor.open", ref context);
-        Assert.Equal("Sí, «dónde está el río». ¡Muy bien!", gender.Response.Lines.Single(static l => l.IsRecast).Text); // CL09: the draw follows the agent's id, now "mayor"
+        Assert.Equal("Claro, «dónde está el río». Muy bien.", gender.Response.Lines.Single(static l => l.IsRecast).Text); // single advancing turn RNG stream draws variant 2 after Decide
 
         context = Context("mayor", "idle");
         var person = Say("yo quieres agua por favor", "mayor.open", ref context);

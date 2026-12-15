@@ -50,6 +50,7 @@ Seven packages are referenced by projects. The first three are product dependenc
 | `xunit.runner.visualstudio` | 2.8.2 | Test adapter for `dotnet test` | Apache-2.0 (nuspec) | all 12 test projects | https://github.com/xunit/visualstudio.xunit |
 | `Microsoft.NET.Test.Sdk` | 18.11.0 | Test host and MSBuild integration | MIT (nuspec) | all 12 test projects | https://github.com/microsoft/vstest |
 | `coverlet.collector` | 10.1.0 | Code-coverage collector (referenced; no script or CI step invokes coverage yet) | MIT (nuspec) | all 12 test projects | https://github.com/coverlet-coverage/coverlet |
+| `CsCheck` | 4.9.1 | Generators for the combinatorial fuzz suite (`tests/Vocaterra.Nlp.Fuzzing.Tests`, M16a) | MIT (nuspec) | [`tests/Vocaterra.Nlp.Fuzzing.Tests`](../../tests/Vocaterra.Nlp.Fuzzing.Tests/Vocaterra.Nlp.Fuzzing.Tests.csproj) | https://github.com/AnthonyLloyd/CsCheck |
 
 The three tools (`Vocaterra.Nlp.Cli`, `Vocaterra.Nlp.Bench`, `Vocaterra.Nlp.ContentBuilder`) and the engine `Vocaterra.Nlp` (its `Content` and `Pipeline` folders included) receive the product packages and their 14 transitive packages (Vosk 1, sherpa-onnx 10, ONNX Runtime 3) only through project references.
 
@@ -255,7 +256,6 @@ neither serializes byte for byte as before.
 | **UDPipe** | statistical tagger (D1) to widen linguistic coverage | model licenses to be checked | not used | HLD step 7 |
 | **paraphrase-multilingual-MiniLM** | alternative embedding model | not stated | alternative only | HLD Technology choices |
 | **NAudio**, `cpal`, `malgo`, engine capture API | microphone capture | not stated | not used: v1 has no OS capture adapter, only `ICaptureSource` and `WavFileCaptureSource` | HLD step 1; plan M2 |
-| **CsCheck 4.9.1** | generators for the combinatorial fuzz suite `tests/Vocaterra.Nlp.Fuzzing.Tests` (milestone M16a) | MIT | pinned in `Directory.Packages.props` and referenced by `Vocaterra.Nlp.Fuzzing.Tests` | [`docs/nlp/fuzzing-plan.md`](fuzzing-plan.md) |
 | **CodeGuard.RuleFuzzing.Tests** | design reference for the fuzz suite, not a dependency | not stated | reference only | https://github.com/james-d12/CodeGuard/tree/main/tests/CodeGuard.RuleFuzzing.Tests |
 | **OpenPronounce**, GOP paper (arXiv 2309.07739) | references for pronunciation scoring | not stated | reference only | https://github.com/Halleck45/OpenPronounce , https://arxiv.org/pdf/2309.07739 |
 | **Kokoro-82M with in-house G2P phones** | replace the bundled espeak-ng phonemizer with `Vocaterra.Nlp.Phonology` phones | Apache-2.0 | planned; blocked by the open ADR | `KokoroSynthesizer.cs` `TODO(ADR)` |

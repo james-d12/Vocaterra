@@ -770,7 +770,7 @@ The owner's answer of 2026-11-02 (D-game-22, option 2): at a prompt that lists a
 intent catalog understands: `me gusta el río` at `smith-open`, which does not take `state_like`. The resolver then runs its grammar and keyword rungs a second
 time over every intent of the catalog, with the same rules and order (the embedding rung does not run: a guess is no ground for saying what a line means), and
 reports what they find as `IntentResolution.OffPromptIntent`. The verdict carries it as `Verdict.OffPromptIntent` (`IntentId?`) for a line the prompt did not
-take: the intent is unknown and no answer matched, so the line is never communicated. Everything else is as it was: `Intent` stays unknown, `Communicated`
+take: the intent is unknown and no exact or alias answer matched (a fuzzy answer match yields to an allowed grammar match, an error-free allowed keyword rule, or an off-prompt catalog intent), so the line is never communicated. Everything else is as it was: `Intent` stays unknown, `Communicated`
 false, no slot is filled, and the decision, the response, the repair ladder and the effects do not read it. The core plans no reply; the host decides what an
 agent says (the game's V27 answers it «Te entiendo» and points to its own topic).
 
