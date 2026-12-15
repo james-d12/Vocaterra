@@ -201,7 +201,7 @@ public sealed class BookSpreadTests
         Assert.False(book.IsTurning);
 
         book.Turn(forward: false); // Shift+Tab or Left on the first page wraps to the last: a turn back
-        Assert.Equal(BookPage.Said, book.Page);
+        Assert.Equal(BookPage.Diary, book.Page);
         Assert.True(book.IsTurning);
         Assert.False(book.TurnForward);
         book.FinishTurn();

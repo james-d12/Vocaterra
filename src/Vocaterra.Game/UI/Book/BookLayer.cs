@@ -8,6 +8,7 @@ using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Graphics;
 using Vocaterra.Game.UI.Common;
+using Vocaterra.Game.UI.Diary;
 
 namespace Vocaterra.Game.UI.Book;
 
@@ -93,46 +94,55 @@ public sealed class BookLayer : IFrameLayer
         spriteBatch.Draw(pixel, new Rectangle(left, geometry.RuleTop, right - left, 2), accent);
         spriteBatch.Draw(pixel, new Rectangle(geometry.DetailLeft, geometry.RuleTop, geometry.DetailRight - geometry.DetailLeft, 1), PageEdgeLine);
 
-        // The left page: the list.
-        var all = BookPages.ForPage(view.Session, page, view.Recordings);
-        var lines = BookPages.InListOnly(all);
-        var visible = geometry.LinesVisible;
-        view.Book.OpenAtNext(lines, visible);
-        view.Book.ClampTo(lines.Count, visible);
-        var offset = view.Book.Offset;
-        var selected = SelectedLine(lines, view.Book);
-        var y = geometry.ContentTop;
-        if (lines.Count == 0)
+        // The left and right pages: Diary draws its own spread inside the book; every other page draws its list and detail block.
+        if (page == BookPage.Diary)
         {
-            InkText(spriteBatch, font, EmptyText(view.Session.Locale, page), new Vector2(left, y), InkMeta);
-        }
-
-        for (var i = offset; i < lines.Count && i < offset + visible; i++)
-        {
-            DrawLine(spriteBatch, view, font, lines[i], left, right, y, i == selected, accent);
-            y += BookGeometry.LineHeight;
-        }
-
-        if (lines.Count > visible)
-        {
-            var position = view.Session.Locale.Ui("bookLines", ("from", (offset + 1).ToString(CultureInfo.InvariantCulture)), ("to", Math.Min(lines.Count, offset + visible).ToString(CultureInfo.InvariantCulture)), ("count", lines.Count.ToString(CultureInfo.InvariantCulture)));
-            position = Fit(font, position, right - left);
-            InkText(spriteBatch, font, position, new Vector2(left, geometry.Paper.Bottom - 22), InkMeta);
-        }
-
-        // The right page: the selected item.
-        var buttons = new List<BookRightButton>();
-        var detailRow = selected < 0 ? FirstOnScreen(lines, offset, visible) : selected;
-        if (page == BookPage.Verbs)
-        {
-            DrawVerbDetail(spriteBatch, view, geometry, all, lines, detailRow, accent);
+            view.Book.SetRightButtons([]);
+            DiaryLayer.DrawPages(spriteBatch, pixel, font, geometry, view, accent);
         }
         else
         {
-            DrawBlockDetail(spriteBatch, view, geometry, all, detailRow, accent, buttons);
+            var all = BookPages.ForPage(view.Session, page, view.Recordings);
+            var lines = BookPages.InListOnly(all);
+            var visible = geometry.LinesVisible;
+            view.Book.OpenAtNext(lines, visible);
+            view.Book.ClampTo(lines.Count, visible);
+            var offset = view.Book.Offset;
+            var selected = SelectedLine(lines, view.Book);
+            var y = geometry.ContentTop;
+            if (lines.Count == 0)
+            {
+                InkText(spriteBatch, font, EmptyText(view.Session.Locale, page), new Vector2(left, y), InkMeta);
+            }
+
+            for (var i = offset; i < lines.Count && i < offset + visible; i++)
+            {
+                DrawLine(spriteBatch, view, font, lines[i], left, right, y, i == selected, accent);
+                y += BookGeometry.LineHeight;
+            }
+
+            if (lines.Count > visible)
+            {
+                var position = view.Session.Locale.Ui("bookLines", ("from", (offset + 1).ToString(CultureInfo.InvariantCulture)), ("to", Math.Min(lines.Count, offset + visible).ToString(CultureInfo.InvariantCulture)), ("count", lines.Count.ToString(CultureInfo.InvariantCulture)));
+                position = Fit(font, position, right - left);
+                InkText(spriteBatch, font, position, new Vector2(left, geometry.Paper.Bottom - 22), InkMeta);
+            }
+
+            // The right page: the selected item.
+            var buttons = new List<BookRightButton>();
+            var detailRow = selected < 0 ? FirstOnScreen(lines, offset, visible) : selected;
+            if (page == BookPage.Verbs)
+            {
+                DrawVerbDetail(spriteBatch, view, geometry, all, lines, detailRow, accent);
+            }
+            else
+            {
+                DrawBlockDetail(spriteBatch, view, geometry, all, detailRow, accent, buttons);
+            }
+
+            view.Book.SetRightButtons(view.Book.IsTurning ? [] : buttons); // a button under the turning leaf cannot be pressed
         }
 
-        view.Book.SetRightButtons(view.Book.IsTurning ? [] : buttons); // a button under the turning leaf cannot be pressed
         if (view.Book.IsTurning)
         {
             DrawLeaf(spriteBatch, pixel, geometry, view.Book.TurnProgress, view.Book.TurnForward);
@@ -141,7 +151,9 @@ public sealed class BookLayer : IFrameLayer
         DrawRibbons(spriteBatch, pixel, font, geometry, page, view.Session.Locale); // over the leaf: the ribbons hang from the top edge whatever page is turning
 
         var hintRoom = geometry.Panel.Width - 56;
-        var hints = Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom);
+        var hints = page == BookPage.Diary
+            ? DiaryLayer.HintsFor(font, view.Session.Locale, view.Diary, hintRoom)
+            : Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom);
         DrawHelpers.Text(spriteBatch, font, hints, new Vector2(geometry.Panel.X + 28, geometry.Panel.Bottom - 24), Cream);
     }
 
@@ -168,7 +180,7 @@ public sealed class BookLayer : IFrameLayer
                 spriteBatch.Draw(pixel, new Rectangle(middle - half, body.Bottom - 1 - r, half * 2, 1), Paper);
             }
 
-            var label = BookTabs.LabelOf(ui, tab);
+            var label = Fit(font, BookTabs.LabelOf(ui, tab), rect.Width - 6);
             var x = rect.X + ((rect.Width - (int)DrawHelpers.Width(font, label)) / 2);
             DrawHelpers.Text(spriteBatch, font, label, new Vector2(x, geometry.TabsTop), UiPalette.RibbonLabel.ToColor()); // white on every ribbon, lit or not (X08: the cream label was 3.1 to 1 on the last)
         }
@@ -202,6 +214,7 @@ public sealed class BookLayer : IFrameLayer
         {
             BookPage.Nouns => session.Locale.Ui("bookKnownNouns", ("known", session.Words.Catalogue.Nouns.Count(noun => session.Words.RecordOf(noun.Lemma).Known).ToString(CultureInfo.InvariantCulture)), ("count", session.Words.Catalogue.Nouns.Count.ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Phrases => session.Locale.Ui("bookWithoutHelp", ("count", PhraseWithoutHelp(view).ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
+            BookPage.Diary => session.Locale.Ui("diaryToday", ("day", session.Day.ToString(CultureInfo.InvariantCulture))),
             _ => session.Locale.Ui("bookSession", ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
         };
     }

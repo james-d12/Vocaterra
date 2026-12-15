@@ -1066,11 +1066,12 @@ public sealed partial record LaunchOptions
                         "phrases" => BookPage.Phrases,
                         "lessons" => BookPage.Lessons,
                         "said" => BookPage.Said,
+                        "diary" => BookPage.Diary,
                         _ => null,
                     };
                     if (bookPage is null)
                     {
-                        error = $"--book-page needs nouns, verbs, phrases, lessons or said, got '{value}'.";
+                        error = $"--book-page needs nouns, verbs, phrases, lessons, said or diary, got '{value}'.";
                         return false;
                     }
 

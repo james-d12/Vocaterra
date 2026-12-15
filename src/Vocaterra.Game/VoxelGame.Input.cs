@@ -139,12 +139,7 @@ public sealed partial class VoxelGame
         var uiOpen = _screens.FreesMouse;
         if (IsActive && _book.IsOpen)
         {
-            _bookScreen.HandleMouse(input); // the wheel scrolls the book, a click turns to a tab or presses a row's button (S20)
-        }
-
-        if (IsActive && _diary.IsOpen && input.LeftClicked)
-        {
-            _diaryScreen.Click(mouse.X, mouse.Y, input.Shift); // DY05: tabs, Entries days, and speaker buttons
+            _bookScreen.HandleMouse(input); // the wheel scrolls the book (and Diary tab), a click turns to a tab or presses a button (S20, DY05)
         }
 
         if (IsActive && _crafting.IsOpen && input.LeftClicked)
@@ -423,9 +418,9 @@ public sealed partial class VoxelGame
             return;
         }
 
-        if (_diaryScreen.TakesText)
+        if (_bookScreen.TakesText)
         {
-            _diaryScreen.Type(args.Character, InputDevices.AltHeld()); // the diary's answer box (DY03)
+            _bookScreen.Type(args.Character, InputDevices.AltHeld()); // the journal's Diary tab answer box (DY03)
             return;
         }
 

@@ -10,8 +10,7 @@ namespace Vocaterra.Game.Core.Input;
 /// <param name="TypeTo">T on an NPC: opens the panel with the text box.</param>
 /// <param name="TalkTo">E on an NPC: opens the panel.</param>
 /// <param name="NextTip">Enter: the next tip (S16).</param>
-/// <param name="OpenBook">J, or the book item: the book (S20).</param>
-/// <param name="OpenDiary">U, or the diary item: the diary (DY01); none when the run has no diary.</param>
+/// <param name="OpenBook">J: the journal/book (S20, including the Diary tab).</param>
 /// <param name="OpenCrafting">C, or E at the workbench: the crafting panel.</param>
 /// <param name="OpenInventory">I, or E: the inventory.</param>
 /// <param name="OpenCraftAnything">G while the craft-anything cheat is on: the item browser (J01), or <see langword="null"/> for none.</param>
@@ -41,5 +40,4 @@ public sealed record GameCommands(
     IGameCommand? ToggleViewEffects = null,
     IGameCommand? OpenStation = null,
     IGameCommand? ToggleFullScreen = null,
-    IGameCommand? OpenCraftAnything = null,
-    IGameCommand? OpenDiary = null);
+    IGameCommand? OpenCraftAnything = null);

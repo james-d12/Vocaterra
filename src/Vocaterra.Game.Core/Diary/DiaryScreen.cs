@@ -74,6 +74,9 @@ public sealed class DiaryScreen : IScreen
     /// <summary>Whether the diary's answer text box is active and taking typed characters.</summary>
     public bool TakesText => _diary.IsOpen && _diary.IsTyping;
 
+    /// <summary>Whether the diary is currently recording a spoken answer.</summary>
+    public bool Listening => _diary.IsOpen && _diary.Listening;
+
     /// <summary>Opens the diary unless it is open already or the keyboard is a lesson step's or a conversation's. Returns whether it is open now.</summary>
     /// <param name="force">Open it whatever holds the keyboard (a scripted run's <c>--diary</c> asks for it once its steps are done).</param>
     /// <param name="tab">Which tab to open on (default <see cref="DiaryTab.Today"/>).</param>
@@ -191,6 +194,12 @@ public sealed class DiaryScreen : IScreen
                     _focus.TextEntryActive = true;
                     return;
                 }
+            }
+
+            if (_diary.SkipButtonHit is { } skipBox && skipBox.Contains(x, y))
+            {
+                SkipCurrent();
+                return;
             }
 
             if (_diary.InputBoxHit is { } inputBox && inputBox.Contains(x, y) && !_diary.IsTyping)
@@ -324,6 +333,73 @@ public sealed class DiaryScreen : IScreen
         _diary.MoveToQuestion(NextUnansweredIndex(_diary.QuestionIndex + 1));
     }
 
+    /// <summary>Scrolls the diary's left or right page in response to mouse-wheel notches.</summary>
+    /// <param name="notchLines">Signed line delta (positive scrolls down).</param>
+    /// <param name="onRightPage">Whether the pointer is over the right page.</param>
+    public void ScrollWheel(int notchLines, bool onRightPage)
+    {
+        if (!_diary.IsOpen || notchLines == 0)
+        {
+            return;
+        }
+
+        if (onRightPage)
+        {
+            _diary.ScrollRight(notchLines);
+        }
+        else
+        {
+            _diary.Scroll(notchLines);
+        }
+    }
+
+    /// <summary>
+    /// Handles Diary-page keyboard controls when hosted inside <see cref="Language.Book.BookScreen"/>: leaves Book page turning (Tab/Left/Right)
+    /// and closing (Esc/J) to the Book while not typing or listening.
+    /// </summary>
+    /// <param name="input">The frame's input.</param>
+    public void HandleEmbeddedInput(IInputFrame input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        if (_diary.IsTyping)
+        {
+            HandleTypingInput(input);
+            return;
+        }
+
+        if (_diary.Listening)
+        {
+            if (input.Pressed(GameKey.Escape))
+            {
+                CancelListening();
+                return;
+            }
+
+            _listen?.ReleaseIfUp(input);
+            return;
+        }
+
+        if (input.Pressed(GameKey.D1))
+        {
+            _diary.SwitchTab(DiaryTab.Today);
+            return;
+        }
+
+        if (input.Pressed(GameKey.D2))
+        {
+            _diary.SwitchTab(DiaryTab.Entries);
+            return;
+        }
+
+        if (_diary.Tab == DiaryTab.Entries)
+        {
+            HandleEntriesInput(input);
+            return;
+        }
+
+        HandleTodayInput(input, allowTabSkip: false);
+    }
+
     /// <inheritdoc />
     public void HandleInput(IInputFrame input)
     {
@@ -346,13 +422,13 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
-        if (input.Pressed(GameKey.Escape) || input.Pressed(InputKeys.Of("diary")))
+        if (input.Pressed(GameKey.Escape) || input.Pressed(InputKeys.Of("book")))
         {
             Close();
             return;
         }
 
-        // Switch tabs with Left/Right (when not typing or listening).
+        // Switch tabs with Left/Right when used standalone.
         if (input.Pressed(GameKey.Left))
         {
             _diary.SwitchTab(DiaryTab.Today);
@@ -371,6 +447,11 @@ public sealed class DiaryScreen : IScreen
             return;
         }
 
+        HandleTodayInput(input, allowTabSkip: true);
+    }
+
+    private void HandleTodayInput(IInputFrame input, bool allowTabSkip)
+    {
         if (_diary.CurrentQuestion is { } question && !_diary.Thinking)
         {
             if (input.Pressed(GameKey.W))
@@ -414,7 +495,7 @@ public sealed class DiaryScreen : IScreen
                 return;
             }
 
-            if (input.Pressed(GameKey.Tab))
+            if (input.Pressed(GameKey.K) || (allowTabSkip && input.Pressed(GameKey.Tab)))
             {
                 SkipCurrent();
                 return;

@@ -57,10 +57,6 @@ public sealed class KeyBindings
             new(InputKeys.Of("book"), commands.OpenBook),
             new(InputKeys.Of("crafting"), commands.OpenCrafting),
         ]);
-        if (commands.OpenDiary is { } diary)
-        {
-            bindings.Add(new(InputKeys.Of("diary"), diary)); // DY01: U
-        }
 
         if (commands.OpenCraftAnything is { } craftAnything && craftAnythingOn is not null)
         {

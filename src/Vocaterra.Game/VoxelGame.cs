@@ -311,6 +311,8 @@ public sealed partial class VoxelGame : IDisposable
             () => _aimed?.Name,
             options.IsScreenshotRun,
             Console.WriteLine);
+        var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
+        _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: Diary tab hosted inside the journal
         _bookScreen = new BookScreen(
             _book,
             _bookControls,
@@ -330,9 +332,8 @@ public sealed partial class VoxelGame : IDisposable
                     _dialogueScreen.Close();
                 }
             },
-            Console.WriteLine);
-        var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
-        _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: shut during a conversation or a lesson step
+            Console.WriteLine,
+            _diaryScreen);
         _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
@@ -475,9 +476,9 @@ public sealed partial class VoxelGame : IDisposable
                     },
                     DiaryAnswer: line =>
                     {
-                        if (!_diary.IsOpen)
+                        if (!_book.IsOpen || _book.Page != BookPage.Diary)
                         {
-                            _ = _diaryScreen.Open(force: true);
+                            _ = _bookScreen.OpenDiary(force: true);
                         }
 
                         return _diaryScreen.SubmitTyped(line);
@@ -546,12 +547,11 @@ public sealed partial class VoxelGame : IDisposable
             _saves,
             new PlaytestHooks(() => _scenario?.Index ?? 0, index => _scenario?.SkipTo(index), ClosePanels, DrainForSave),
             Console.WriteLine);
-        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _diaryScreen.Open(force: true, tab: options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today));
+        _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _ = _bookScreen.OpenDiary(options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today, force: true));
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
-            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _diaryScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
+            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
         var openBook = new DelegateCommand(_bookScreen.Open); // J
-        var openDiary = new DelegateCommand(() => _ = _diaryScreen.Open()); // U (DY01)
         _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
@@ -570,7 +570,6 @@ public sealed partial class VoxelGame : IDisposable
             TalkTo: new DelegateCommand(() => _dialogueScreen.Open(_aimed!.Name, 'e')),
             NextTip: new DelegateCommand(() => _session.Tips.Dismiss()),
             OpenBook: openBook,
-            OpenDiary: openDiary,
             OpenCrafting: new DelegateCommand(_craftingPanel.Open),
             OpenCraftAnything: new DelegateCommand(() => _creativePanel.Open()),
             OpenStation: new DelegateCommand(OpenStationAimed),

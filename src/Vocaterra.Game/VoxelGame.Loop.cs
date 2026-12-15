@@ -293,7 +293,7 @@ public sealed partial class VoxelGame
         {
             _bedtimeOfferedDay = _session.Day;
             _bedtimeOffer.Offer(
-                onWrite: () => _ = _diaryScreen.Open(),
+                onWrite: () => _ = _bookScreen.OpenDiary(),
                 onSleep: () => PassNight(how, collapse: false));
             return;
         }

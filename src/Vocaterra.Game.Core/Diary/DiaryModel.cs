@@ -106,6 +106,9 @@ public sealed class DiaryModel
     /// <summary>The answer text box rectangle drawn on the last frame (clicking it starts typing), or <see langword="null"/> when not shown.</summary>
     public DiaryBox? InputBoxHit { get; set; }
 
+    /// <summary>The skip-question button rectangle drawn on the last frame, or <see langword="null"/> when not shown.</summary>
+    public DiaryBox? SkipButtonHit { get; set; }
+
     /// <summary>Opens the diary at the top of the requested tab.</summary>
     /// <param name="tab">Which tab to open on (default <see cref="DiaryTab.Today"/>).</param>
     public void Open(DiaryTab tab = DiaryTab.Today)
