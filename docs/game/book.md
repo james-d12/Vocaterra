@@ -2,6 +2,8 @@
 
 The learner's book: its pages, replaying words and phrases, the conjugation tables and the polish.
 
+> **Note:** The player's daily Spanish journal (*el diario*, key **U** or the diary item) is a separate sibling screen built on the same book spread; see [the diary plan](diary-plan.md) (D-game-43). Diary answers are recorded as `InputEntry` rows (`InputPlace.Diary`) so the book's Nouns, Verbs, and What I said pages count them automatically.
+
 ## The book (S20, D-game-16)
 
 The journal is the learner's book: an open book drawn in code over the scene, in the panel style of S15. It opens with **J** (or with the book
@@ -50,8 +52,7 @@ an icon, pips, lamps or a tick), `VerbLabels.cs` (the English table of a verb fo
 **The record and the bundle (what the book reads).** The learner's record gains, per form, the question flag and the last use (`FormRow.Question`,
 `FormRow.Last`; a save of version 2 keeps them). Lessons gain `summary` (optional) and the step ids (`LessonRecordRow.StepIds`, from which the book groups
 the steps into units by their prefix: `u1-hello` is unit `u1`). `game/glosses.json` is new (the verbs' English, `VerbGlosses`; it is in the manifest and
-`provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book item is `ItemId.Book` (29), given by
-`VoxelSession` at a new game; a loaded save puts its own slots back.
+`provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book opens directly with **J** (no inventory item is needed).
 
 **Demo and flags.** The flags open the book for screenshots once the steps are done: `--book` (the nouns page, the same as `--journal`),
 `--book-page nouns|verbs|phrases|lessons|said`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and

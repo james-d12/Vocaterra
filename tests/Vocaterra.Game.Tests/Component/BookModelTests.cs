@@ -10,16 +10,17 @@ namespace Vocaterra.Game.Tests.Component;
 public sealed class BookModelTests
 {
     [Fact]
-    public void TheTabsAreInTheOrderNounsVersesPhrasesLessonsAndWhatISaid()
+    public void TheTabsAreInTheOrderNounsVerbsPhrasesLessonsWhatISaidAndDiary()
     {
-        Assert.Equal(["Nouns", "Verbs", "Phrases", "Lessons", "What I said"], BookTabs.Labels(RouteScene.Shipped.Locale));
+        Assert.Equal(["Nouns", "Verbs", "Phrases", "Lessons", "What I said", "Diary"], BookTabs.Labels(RouteScene.Shipped.Locale));
         Assert.Equal(BookPage.Verbs, BookTabs.Turn(BookPage.Nouns, forward: true));
         Assert.Equal(BookPage.Phrases, BookTabs.Turn(BookPage.Verbs, forward: true));
         Assert.Equal(BookPage.Lessons, BookTabs.Turn(BookPage.Phrases, forward: true));
         Assert.Equal(BookPage.Said, BookTabs.Turn(BookPage.Lessons, forward: true));
-        Assert.Equal(BookPage.Nouns, BookTabs.Turn(BookPage.Said, forward: true)); // Tab wraps round
-        Assert.Equal(BookPage.Said, BookTabs.Turn(BookPage.Nouns, forward: false)); // Left goes back, and wraps
-        Assert.Equal(BookPage.Lessons, BookTabs.Turn(BookPage.Said, forward: false));
+        Assert.Equal(BookPage.Diary, BookTabs.Turn(BookPage.Said, forward: true));
+        Assert.Equal(BookPage.Nouns, BookTabs.Turn(BookPage.Diary, forward: true)); // Tab wraps round
+        Assert.Equal(BookPage.Diary, BookTabs.Turn(BookPage.Nouns, forward: false)); // Left goes back, and wraps
+        Assert.Equal(BookPage.Said, BookTabs.Turn(BookPage.Diary, forward: false));
     }
 
     [Fact]
@@ -27,15 +28,15 @@ public sealed class BookModelTests
     {
         var model = OpenBook();
         var seen = new List<BookPage> { model.Page };
-        for (var i = 0; i < 5; i++)
+        for (var i = 0; i < 6; i++)
         {
             model.Turn(forward: true);
             seen.Add(model.Page);
         }
 
-        Assert.Equal(new[] { BookPage.Nouns, BookPage.Verbs, BookPage.Phrases, BookPage.Lessons, BookPage.Said, BookPage.Nouns }, seen);
+        Assert.Equal(new[] { BookPage.Nouns, BookPage.Verbs, BookPage.Phrases, BookPage.Lessons, BookPage.Said, BookPage.Diary, BookPage.Nouns }, seen);
         model.Turn(forward: false);
-        Assert.Equal(BookPage.Said, model.Page);
+        Assert.Equal(BookPage.Diary, model.Page);
     }
 
     [Fact]
@@ -171,7 +172,7 @@ public sealed class BookModelTests
 
         Assert.Equal(BookGeometry.MaxPanelWidth, panel.Width);
         Assert.Equal(28, geometry.LinesVisible); // U07: the 32 px title takes a row (29 before)
-        Assert.True(geometry.TabRect(BookPage.Said).Right <= panel.Right - BookGeometry.Padding, "the last tab fits the panel");
+        Assert.True(geometry.TabRect(BookPage.Diary).Right <= panel.Right - BookGeometry.Padding, "the last tab fits the panel");
         Assert.True(geometry.ContentBottom <= panel.Bottom - 40, "the key hints sit under the content");
         Assert.InRange(panel.Y, 0, 720);
         Assert.True(panel.Bottom <= 720);
@@ -210,6 +211,7 @@ public sealed class BookModelTests
     [InlineData("--book-page", "verbs")]
     [InlineData("--book-page", "lessons")]
     [InlineData("--book-page", "said")]
+    [InlineData("--book-page", "diary")]
     public void TheBookFlagsOpenTheBookAndTheirPage(string flag, string? page)
     {
         var args = flag == "--book-page" ? new[] { "--screenshot", "a.png", flag, page! } : new[] { "--screenshot", "a.png", flag };
@@ -222,7 +224,7 @@ public sealed class BookModelTests
     public void ABookPageNamedWrongIsRefused()
     {
         Assert.False(LaunchOptions.TryParse(["--screenshot", "a.png", "--book-page", "maps"], out _, out var error));
-        Assert.Contains("nouns, verbs, phrases, lessons or said", error, StringComparison.Ordinal);
+        Assert.Contains("nouns, verbs, phrases, lessons, said or diary", error, StringComparison.Ordinal);
     }
 
     [Fact]

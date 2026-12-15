@@ -2,6 +2,7 @@
 # The dialogue pools the host says and no agent names (CL09), as the --host-pools list of the content lint (a comma list of exact ids and
 # trailing-* prefixes): the lint does not report them as unreachable. Under the naming convention <owner>.<name> they are
 #   guide.*            the guide's dotted pools, the ones its code says (point, craft, find, review, ...),
+#   diary.*            the diary's replies and asides (DY03): the game says them, no agent names them,
 #   <lesson id>.*      every lesson's own pools (the lines its steps say), one prefix per lesson of game/lessons.json,
 #   <npc id>.class_offer  the offer of each NPC's class (the host says it when a class is on offer),
 #   <npc id>.lesson_*     an NPC's teaching lines no lesson step names (a procedure's, the review's), the host says them.
@@ -36,7 +37,7 @@ def ids(path, key):
             return json.load(handle)[key]
     except FileNotFoundError:
         return []
-patterns = ["guide.*"]
+patterns = ["guide.*", "diary.*"]
 patterns += [lesson + ".*" for lesson in ids("game/lessons.json", "lessons")]
 patterns += [npc + ".class_offer" for npc in ids("game/npcs.json", "npcs")]
 patterns += [npc + ".lesson_*" for npc in ids("game/npcs.json", "npcs")]

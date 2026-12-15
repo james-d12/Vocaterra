@@ -27,7 +27,7 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     public const int MinTabWidth = 72;
 
     /// <summary>The gap between two ribbons.</summary>
-    public const int TabGap = 6;
+    public const int TabGap = 3;
 
     /// <summary>The height of a ribbon (it hangs from above the paper's top edge into the page).</summary>
     public const int TabHeight = 44;
@@ -76,7 +76,7 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     public int TabsTop => Panel.Y + 12;
 
     /// <summary>The first ribbon's left edge.</summary>
-    public int TabsLeft => Paper.X + 20;
+    public int TabsLeft => Paper.X + 6;
 
     /// <summary>The rule under the title (U07: two pixels in the page's accent on the left page, one in the paper's rule colour on the right).</summary>
     public int RuleTop => Paper.Y + 72;

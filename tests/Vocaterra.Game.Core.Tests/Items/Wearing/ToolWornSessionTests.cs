@@ -18,8 +18,12 @@ public sealed class ToolWornSessionTests
         var sim = session.Simulation;
         Assert.Equal(349, sim.SetWear(TestItems.Axe, 349));
         var slot = Enumerable.Range(0, sim.Inventory.SlotCount).First(i => sim.Inventory.Slots[i] is { IsEmpty: false } s && s.Item == TestItems.Axe);
-        sim.Inventory.SetSlot(0, sim.Inventory.Slots[slot]);
-        sim.Inventory.SetSlot(slot, ItemStack.Empty);
+        if (slot != 0)
+        {
+            sim.Inventory.SetSlot(0, sim.Inventory.Slots[slot]);
+            sim.Inventory.SetSlot(slot, ItemStack.Empty);
+        }
+
         session.Step([VoxelCommand.SelectSlot(0)]);
         return session;
     }

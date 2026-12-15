@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "game/diary.json",
+  "description": "The diary's plan activities, kept-plan stamina reward, and dynamic Spanish templates (DY04, diary-plan 3.5 and 3.7). Loaded by DiaryData (Vocaterra.Game.Core); GameDataValidator checks the event kinds and prompt.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "activities",
+    "reward",
+    "keptToast",
+    "followUp",
+    "followUpPrompt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "enum": [1] },
+    "generatedBy": { "type": "string", "description": "Who or what wrote the file (hand-authored)." },
+    "about": { "type": "string", "maxLength": 160 },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Maps a Spanish verb infinitive in a tomorrow plan to the tracked diary event kind that keeps it.",
+      "items": {
+        "type": "object",
+        "required": ["verb", "kind"],
+        "additionalProperties": false,
+        "properties": {
+          "verb": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reward": {
+      "type": "object",
+      "required": ["stamina"],
+      "additionalProperties": false,
+      "description": "The small reward for keeping a plan (D-game-43: a small stamina top-up, never enough to farm).",
+      "properties": {
+        "stamina": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+      }
+    },
+    "keptToast": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Spanish toast shown when a plan is kept the next day ({verb} is the 2sg preterite)."
+    },
+    "followUp": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Spanish follow-up question shown in the diary the day after a plan was made ({said} is the plan text, {verb} is the 2sg preterite)."
+    },
+    "followUpPrompt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Bundle prompt id used to grade the follow-up answer (allows confirm, deny, and state_action)."
+    }
+  }
+}

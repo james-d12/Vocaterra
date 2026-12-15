@@ -140,6 +140,14 @@ internal sealed class SentenceRealizer
             _tense = LexiconSchema.Present;
         }
 
+        // M141: a present perfect written into the pattern (he comido, ha hablado) is a verb of the present: ayer he comido and mañana he comido are the checker's
+        // conj.tense (the preterite, ir a), so a pattern that puts one beside a past or a future marker names a sentence that is wrong by construction and is drawn again.
+        if ((markers.Past || markers.Future) && HasLiteralPerfect())
+        {
+            skip = "perfect-with-past-or-future-marker";
+            return null;
+        }
+
         AddImplicitElements();
         ChoosePronouns();
         if (!ChooseVerbLemmas(out skip) || !ChooseNouns(out skip) || !AssignNounPhrases(out skip) || !FinishVerbs(out skip)
@@ -1649,12 +1657,38 @@ internal sealed class SentenceRealizer
     // A function word that is also a finite verb form or a noun is re-rolled by retrying the whole sentence. So is a verb form that is a copula only by homograph
     // and is followed by an adjective, and one that stands right behind a determiner or a preposition. Verb forms that are also nouns, adjectives, articles or numerals elsewhere
     // are not: the analyzer resolves them.
+    // M141: a literal auxiliary (he, ha) right before a literal word the pack's morphology reads as a past participle (comido, abierto): a present perfect.
+    private bool HasLiteralPerfect()
+    {
+        for (var i = 0; i + 1 < _items.Count; i++)
+        {
+            if (_items[i] is { Kind: Kind.Literal } auxiliary
+                && _items[i + 1] is { Kind: Kind.Literal, Surface: { } participle }
+                && LexiconCatalog.IsPerfectAuxiliary(auxiliary.Readings)
+                && _words.Morphology.TryGetParticiple(participle.ToLowerInvariant(), out _))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private bool CheckVerbForms(out string skip)
     {
         skip = "none";
         for (var i = 0; i < _items.Count; i++)
         {
             var item = _items[i];
+
+            // M141: the realiser conjugates every [VERB], so a verb right after a literal auxiliary (he [VERB]) is a finite form where the perfect takes a participle
+            // (he como): conj.tense in the checker, so the pattern is drawn again, as the finite verb after ir a is not a correct sentence either.
+            if (item is { Kind: Kind.Literal } && i + 1 < _items.Count && _items[i + 1].Kind == Kind.Verb && LexiconCatalog.IsPerfectAuxiliary(item.Readings))
+            {
+                skip = "finite-verb-after-auxiliary";
+                _detail = item.Surface!;
+                return false;
+            }
             // A function word that is also a finite verb form or a noun is re-rolled (the imported lexicon has few left, because the import leaves the spelling
             // of hand-authored function words alone; poco and pocos are determiners that also read as the noun poca): its place in the sentence is the one the
             // pattern gives it, and the checks should not mistake it for the verb or the noun.

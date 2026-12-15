@@ -112,7 +112,7 @@ public sealed class SpeechLinesTests
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(404, pools.Count); // Z14 and Z15 (main): ayer-y-manana deleted (ten pools went), lesson 10 gained ayer_more, the old lesson 13's pools went and its new ones came (17 went, 8 came: 413 before); Z13: lesson 11 and 12 (main: 489; the villager pools ate and morning, the smith must and the fisher sold and luz_will went; again, bye, domingo and make came)
+        Assert.Equal(413, pools.Count); // DY03: the diary's nine pools (diary.reply.*); Z14 and Z15 (main): ayer-y-manana deleted (ten pools went), lesson 10 gained ayer_more, the old lesson 13's pools went and its new ones came (17 went, 8 came: 413 before); Z13: lesson 11 and 12 (main: 489; the villager pools ate and morning, the smith must and the fisher sold and luz_will went; again, bye, domingo and make came)
         foreach (var pool in pools)
         {
             var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
@@ -122,7 +122,7 @@ public sealed class SpeechLinesTests
             Assert.Equal((pool, expected), (pool, speaker));
         }
 
-        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 35), ("guide", 105), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 35), ("guide", 114), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]
@@ -180,7 +180,7 @@ public sealed class SpeechLinesTests
         Assert.Equal(
             TestGame.Nouns.Nouns.Select(static n => SpeechFiles.CardId(n.Lemma)).Order(StringComparer.Ordinal),
             cards.Keys.Order(StringComparer.Ordinal));
-        Assert.Equal(76, cards.Count); // G01 flor, helecho and junco; K05 tronco, escalera, losa, valla, portón and trampilla; I08b casco, coraza, greba, bota, anillo, pulsera, cinturón, collar, amuleto, escudo, farol, saco and mochila (the armour, the accessories, the off-hand and the bags); I08a tela, cuero, hierro, sombrero, gorro, camisa, chaqueta, abrigo, pantalón and zapato (the materials and the clothes); I04b bolsa, ropa, apariencia; I04 cabeza, cuerpo, pierna, pie, espalda, armadura and calor (the equipment panel's labels and stats); Y12 campamento; Y11 terreno and equipo; W10 harina, bol, cuchara, masa, horno, mano; V03 added moneda, manzana and hacha, N07 fuego, Y10 estaca
+        Assert.Equal(77, cards.Count); // DY01 diario; // G01 flor, helecho and junco; K05 tronco, escalera, losa, valla, portón and trampilla; I08b casco, coraza, greba, bota, anillo, pulsera, cinturón, collar, amuleto, escudo, farol, saco and mochila (the armour, the accessories, the off-hand and the bags); I08a tela, cuero, hierro, sombrero, gorro, camisa, chaqueta, abrigo, pantalón and zapato (the materials and the clothes); I04b bolsa, ropa, apariencia; I04 cabeza, cuerpo, pierna, pie, espalda, armadura and calor (the equipment panel's labels and stats); Y12 campamento; Y11 terreno and equipo; W10 harina, bol, cuchara, masa, horno, mano; V03 added moneda, manzana and hacha, N07 fuego, Y10 estaca
         Assert.Equal("el hacha", cards["card.hacha"]); // a feminine noun with a stressed a takes el
         Assert.Equal("el río", cards["card.rio"]);
         Assert.Equal("el árbol", cards["card.arbol"]);

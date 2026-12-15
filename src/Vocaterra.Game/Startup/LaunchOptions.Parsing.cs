@@ -40,6 +40,8 @@ public sealed partial record LaunchOptions
         int? windowHeight = null;
         int? textScale = null;
         var inventory = false;
+        var diary = false;
+        var diaryEntries = false;
         var crafting = false;
         var greyscale = false;
         var micCheck = MicCheckMode.Auto;
@@ -66,7 +68,7 @@ public sealed partial record LaunchOptions
                 continue;
             }
 
-            if (arg is "--journal" or "--journal-phrases" or "--book" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
+            if (arg is "--journal" or "--journal-phrases" or "--book" or "--diary" or "--diary-entries" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
                     or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
             {
                 switch (arg)
@@ -147,6 +149,13 @@ public sealed partial record LaunchOptions
                     case "--journal-phrases":
                         journal = true;
                         journalPhrases = true;
+                        break;
+                    case "--diary":
+                        diary = true; // DY01: the diary opens once the steps are done, for a screenshot
+                        break;
+                    case "--diary-entries":
+                        diary = true;
+                        diaryEntries = true; // DY05: the diary opens on the Entries tab
                         break;
                     case "--inventory":
                         inventory = true;
@@ -260,7 +269,7 @@ public sealed partial record LaunchOptions
                 or "--toggle" or "--place" or "--pour" or "--set-time" or "--set-weather" or "--select" or "--craft" or "--move" or "--eat" or "--give" or "--equip" or "--wear" or "--repair" or "--plant" or "--place-camp" or "--beacon" or "--typed-credit" or "--assume-known" or "--talk" or "--shot" or "--speak" or "--wav" or "--wait" or "--skip" or "--scroll"
                 or "--check" or "--pick" or "--time" or "--showcase" or "--weather" or "--temperature" or "--session-dir" or "--session" or "--skip-to-session" or "--book-practise" or "--lesson" or "--lesson-run" or "--lesson-pick" or "--quality" or "--underwater-blur" or "--view-distance" or "--msaa" or "--font" or "--teleport" or "--teleport-to" or "--own-plot" or "--mark-plot" or "--book-page" or "--book-verb" or "--book-detail" or "--size" or "--text-scale" or "--menu-scroll" or "--settings-tab"
                 or "--report" or "--report-open" or "--report-kind" or "--report-dir" or "--sfx-volume" or "--ambient-volume" or "--voice-volume" or "--ui-volume" or "--weather-volume" or "--sound-log" or "--fov" or "--grass" or "--mouse-sensitivity" or "--invert-y"
-                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-player" or "--name" or "--title-terrain" or "--saves-dir" or "--settings-file" or "--craft-anything-hover"))
+                or "--book-play" or "--book-play-slow" or "--debug-crash-after" or "--needs" or "--view-effects" or "--pass" or "--world" or "--prefetch" or "--workers" or "--far-distance" or "--far-detail" or "--far-trees" or "--far-textures" or "--far-exact" or "--pregen" or "--pregen-at" or "--far-view" or "--needs-rate" or "--station" or "--station-say" or "--diary-answer" or "--act" or "--title-page" or "--title-do" or "--title-select" or "--title-name" or "--title-seed" or "--title-player" or "--name" or "--title-terrain" or "--saves-dir" or "--settings-file" or "--craft-anything-hover"))
             {
                 error = $"Unknown argument '{arg}'.";
                 return false;
@@ -1057,11 +1066,12 @@ public sealed partial record LaunchOptions
                         "phrases" => BookPage.Phrases,
                         "lessons" => BookPage.Lessons,
                         "said" => BookPage.Said,
+                        "diary" => BookPage.Diary,
                         _ => null,
                     };
                     if (bookPage is null)
                     {
-                        error = $"--book-page needs nouns, verbs, phrases, lessons or said, got '{value}'.";
+                        error = $"--book-page needs nouns, verbs, phrases, lessons, said or diary, got '{value}'.";
                         return false;
                     }
 
@@ -1274,6 +1284,15 @@ public sealed partial record LaunchOptions
 
                     script.Add(new ScriptStep(ScriptStepKind.StationSay, Value: value.Trim())); // W08: a typed line to the teacher at the station
                     break;
+                case "--diary-answer":
+                    if (value.Trim().Length == 0)
+                    {
+                        error = "--diary-answer needs a line.";
+                        return false;
+                    }
+
+                    script.Add(new ScriptStep(ScriptStepKind.DiaryAnswer, Value: value.Trim())); // DY05: answers the current diary question
+                    break;
                 case "--act":
                     if (value.Split(',', StringSplitOptions.TrimEntries) is not { Length: 2 or 3 } actParts || actParts.Any(static p => p.Length == 0))
                     {
@@ -1414,6 +1433,8 @@ public sealed partial record LaunchOptions
             WindowHeight = windowHeight,
             TextScale = textScale,
             ShowInventory = inventory,
+            ShowDiary = diary,
+            ShowDiaryEntries = diaryEntries,
             ShowCrafting = crafting,
             Greyscale = greyscale,
             MicCheck = micCheck,

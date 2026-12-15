@@ -950,6 +950,17 @@ public sealed partial class VoxelSession : GuideSession
 
     private void LogWorld(string name, string? npc, string? detail) => Log(new WorldEvent(Simulation.Tick, StoredTime.UnixSeconds, name, npc, detail));
 
+    /// <summary>Raised when a logged event keeps yesterday's diary plan (DY04): the front-end shows the Spanish toast (<c>¡Lo hiciste! Plantaste.</c>).</summary>
+    public event Action<string>? DiaryPlanKept;
+
+    /// <inheritdoc />
+    protected override void OnDiaryPlanKept(Diary.DiaryPlanKeptResult kept)
+    {
+        ArgumentNullException.ThrowIfNull(kept);
+        _ = Needs.AddStamina(kept.StaminaReward);
+        DiaryPlanKept?.Invoke(kept.Toast);
+    }
+
     /// <inheritdoc />
     protected override void OnWorldEvent(WorldEvent world)
     {

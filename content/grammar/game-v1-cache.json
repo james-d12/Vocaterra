@@ -32,6 +32,23 @@
       ]
     },
     {
+      "key": "008f5fd1c29483b895ce38681acc8404bea7c978023b4046bac20c6cf1f41a1f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿libro? Bebiste libro.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 5,
+          "replacements": [
+            "Libro"
+          ]
+        }
+      ]
+    },
+    {
       "key": "00a760ae1e6ee49b52ab96874ae6c64af1c3b9760e83f2f8f377178f39f529be",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Llueve",
@@ -133,6 +150,12 @@
       "matches": []
     },
     {
+      "key": "01b2b30fcb091bc492c18734dd58fce5e8fad8a3fe84c4876526f6a1dd8eda83",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice un hacha hoy",
+      "matches": []
+    },
+    {
       "key": "01ce8560316cee766b808ed3cb237cbf050ffd6aae4b42ea867cb32957f0da4c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo pan.",
@@ -169,6 +192,12 @@
       "matches": []
     },
     {
+      "key": "02acc0c9344b5858cd6640ec881619580c6c7fa98ed8683a3fee39f5d99b2db2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté fruta hoy",
+      "matches": []
+    },
+    {
       "key": "0338d669ba9b41a9577119f7c79dd464577f7c62f9f478ad7ebcc3fda99bce21",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí tengo que ir al río",
@@ -202,6 +231,12 @@
       "key": "03b9b32382a7cc101a70780d217446ebb483489e5cdb7caced77154464850c1e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es muy caro",
+      "matches": []
+    },
+    {
+      "key": "03ec19dbea596bc16312ca8f7154f1f34090a61cfcdaef4d0a43e88a522010fa",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con luz",
       "matches": []
     },
     {
@@ -247,9 +282,21 @@
       "matches": []
     },
     {
+      "key": "0542e1a749de140c3e223263eb83ba79a1ff663d9685a88daac7c9e9e342e142",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luz",
+      "matches": []
+    },
+    {
       "key": "0551fe6de3d5c61c37ccbb4cef561c32984859eca7dbbc0159768a1f57296b11",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí me gusta el pan",
+      "matches": []
+    },
+    {
+      "key": "0574449aa76289a3c5b2c1a57607f8e35e36f5a3c5c284eac5d9f915cb96b6ce",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Qué rico!",
       "matches": []
     },
     {
@@ -332,6 +379,12 @@
       "key": "069152d4bce0cc894a81a376917c27d0314fa721599ed7be3fbf66ebf38be0fa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Hay un pozo aquí?",
+      "matches": []
+    },
+    {
+      "key": "06ab19ae6598e879a203f5094ff72364d1c4a0b601cdcb753cbd0d63ad267e9d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a plantar fruta",
       "matches": []
     },
     {
@@ -524,6 +577,23 @@
       "matches": []
     },
     {
+      "key": "0996286d5bd9d8a64da5aafc4d09f005e47cc67cd04786bc1c52b8e7b763ef66",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿espada? Bebiste espada.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 6,
+          "replacements": [
+            "Espada"
+          ]
+        }
+      ]
+    },
+    {
       "key": "09993789e889b111b63ecee94cb8cfa2fffe4f618173c34fa0e23e4865eab9d9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí es madera",
@@ -584,6 +654,12 @@
       "matches": []
     },
     {
+      "key": "0a92c42120491321ab49e6c62be3aaa0b6132db46e80edd0f0bd3f9262f94891",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a hablar con luna",
+      "matches": []
+    },
+    {
       "key": "0a99165bb6b526191c5ec2d552db15dd73ce9231318123b2a12025fc3c930d00",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana voy a vender fruta",
@@ -608,6 +684,12 @@
       "matches": []
     },
     {
+      "key": "0b5b051cb088cb38df7d4295ea2418e1e96a752f921ad280f1138a34c68b9fbe",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a plantar fruta",
+      "matches": []
+    },
+    {
       "key": "0b9e6e6559d3f347fa66822e178d262fe653612008505965af0fc8cde5bed3c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "En qué trabajas",
@@ -617,6 +699,12 @@
       "key": "0ba764095a78a4b27946e930143cbd4c6c831fff65edc9e02224180d1e68bb74",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy el alcalde. Trabajo en el pueblo.",
+      "matches": []
+    },
+    {
+      "key": "0bb8042c64bcd2b55b8991636b288482e10fdd87764c85c7b87187e2900666de",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hacer una tabla mañana",
       "matches": []
     },
     {
@@ -643,9 +731,21 @@
       "matches": []
     },
     {
+      "key": "0bfb65f8f5665d704f96409608a55dcb049a9bfb506946eb017a0cca5759aea4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido una manzana",
+      "matches": []
+    },
+    {
       "key": "0c001c5adc998567dc4416a0028086f882c08f57f4f969ce3f55fad17026920f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Voy a la tienda",
+      "matches": []
+    },
+    {
+      "key": "0c0f384a61544b540e3c50c7ea3b54598805e8b472faa15f3485a778190e9544",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una antorcha hoy",
       "matches": []
     },
     {
@@ -745,6 +845,12 @@
       "matches": []
     },
     {
+      "key": "0e369be8f17adfcc93d1b57554a41c7e65dbd2d7c32c1e692611e0540005dbcf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una mesa hoy",
+      "matches": []
+    },
+    {
       "key": "0e5995759ba5c9ea536051c481465cc4e7bd35f7c4a506869c0edfeaec2d57d4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "una espada",
@@ -766,6 +872,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, compré agua",
       "matches": []
+    },
+    {
+      "key": "0e94220f5cb89b173da0b134e83b27638fc1558797f3c9051ff3ca257dcd5cab",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿espada? Plantaste espada.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 6,
+          "replacements": [
+            "Espada"
+          ]
+        }
+      ]
     },
     {
       "key": "0eb50b327635e3b5fa149385409034b11c880af62be1c18c8a6fe2b2a227776a",
@@ -822,9 +945,21 @@
       ]
     },
     {
+      "key": "0f7ea4a39e8f836b83815b1ed3da39575cddea501882985895239f64b9fb0155",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice un hacha",
+      "matches": []
+    },
+    {
       "key": "0f7f75bc406ac14317fc73e90cbd850ff80b4cb3f96998111fdf2a1bc38ea8bf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay agua, pan, harina, tela, cuero, ropa, bolsas, anillos y collares.",
+      "matches": []
+    },
+    {
+      "key": "0faddd6813ef77341a074662d95dfb861899ea1e355a3da66637bb4368bdfd57",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué hiciste ayer?",
       "matches": []
     },
     {
@@ -1075,6 +1210,12 @@
       "matches": []
     },
     {
+      "key": "142ce7194fa60acaa9e91626f4ea8a43b750bf008b6e9af42260c3d119817a22",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con mar",
+      "matches": []
+    },
+    {
       "key": "143c37a9612e137eb087351c69014d88991de220bfe0706b5e34fa0ced3d89a9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedo vender fruta",
@@ -1108,6 +1249,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "146ae63d79f6cfdff63f438af0680e8529b4445c773cd09f204219ac5bbb5ed6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he bebido agua",
+      "matches": []
     },
     {
       "key": "14b6510ec943e52a9a665b6bf0942ed0a59d6f5a426dc422c5238500d42af707",
@@ -1177,6 +1324,18 @@
       "matches": []
     },
     {
+      "key": "1522f301bc447ea0f19dd9e3da50f738bc301d49be7bcebb5c9b567ce31bda4e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí manzanas",
+      "matches": []
+    },
+    {
+      "key": "15814d9ab205812877363e0814b62d509c588056f06c9f070102b995d37256da",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí pan",
+      "matches": []
+    },
+    {
       "key": "159947e8aff6fd1379e5a04e940e4f98af6a3e4773237d789d26a70da6d29914",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "luego",
@@ -1228,6 +1387,12 @@
       "key": "167f11bfba1cbb9f94f34c90aee38e3250276ddb08d5c88f24c8f6ec5260bf85",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira, ¿eres dos espadas? Se dice «soy dos espadas».",
+      "matches": []
+    },
+    {
+      "key": "1693b3ae6d1deb350852558a0bb5caa5d6ea95b495e5b82caa13768a49903144",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido fruta",
       "matches": []
     },
     {
@@ -1294,6 +1459,12 @@
       "key": "17a0f9a2b131fce2000b66477b2c134d7dd47087fccab6a4eb8d645421284d43",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué tienes?",
+      "matches": []
+    },
+    {
+      "key": "17aeb939ba2a6361fb9505d1e41695dda2caaa626b6affe576f3c7a74e2867fc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a beber agua",
       "matches": []
     },
     {
@@ -1587,6 +1758,12 @@
       "matches": []
     },
     {
+      "key": "1b430f72dfef907a6e950301b3c428a09ce3809c5a0a438f15b31a0675d5b8cc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy bebí un poco de agua",
+      "matches": []
+    },
+    {
       "key": "1b5908c131720e3607e28846a0e7f6e5bd64338a1da79166da0757b38b9e8717",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el letrero",
@@ -1602,6 +1779,12 @@
       "key": "1b73f9a62f9aac7a2b1e51c42713b7753c6041e7d9607e92ee3c2862c194270d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mar tiene fruta",
+      "matches": []
+    },
+    {
+      "key": "1b76bb010e85f0d319f201b739aaa592de240645760f8457669087d422967d8f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido pan y fruta",
       "matches": []
     },
     {
@@ -1671,6 +1854,12 @@
       "matches": []
     },
     {
+      "key": "1cbf0130df2b4344f7e712c563d9626c8a9dad593c80cdc66c38728955cc7d75",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hice una tabla",
+      "matches": []
+    },
+    {
       "key": "1cda983c3c82f29a716a0652896bea5e3ef2e8584d1ca7f73b15c30d6e1a35d8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero unos pantalones",
@@ -1686,6 +1875,18 @@
       "key": "1d0df8e9f9e67feee03c627a2bcfa0699276b64855ab399e189e7fd49af54657",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué harás mañana?",
+      "matches": []
+    },
+    {
+      "key": "1d1ac5aed071b046cfcfc5b7dd1cbc3a844fad8a5ff9c3837437bbc0b93ea059",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí fruta",
+      "matches": []
+    },
+    {
+      "key": "1d333c7c2693bc2cadb4f55e07e7d4138cbb7a76325c77877ef4f5c821638af0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luna",
       "matches": []
     },
     {
@@ -1711,6 +1912,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué es esto",
       "matches": []
+    },
+    {
+      "key": "1d66d87ccd7798fb50fb339f85a26d71423dd3f4b898435478da68590061225b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "el diario",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 0,
+          "length": 2,
+          "replacements": [
+            "El"
+          ]
+        }
+      ]
     },
     {
       "key": "1db5429a46562a7e780be23ab85d7d55c9edfac8950cbd576a8afb1da45c787b",
@@ -1815,6 +2033,12 @@
       "matches": []
     },
     {
+      "key": "1fefb4d9734d0ac493a5bf08f092a943b279038b49c7b89317266dc4847aeb2b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí manzanas hoy",
+      "matches": []
+    },
+    {
       "key": "200236b1845b5c241864be32a6b2a12ee55db7d0737d44f49f9ecc2fc55fef65",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo un poco de sed.",
@@ -1833,9 +2057,21 @@
       "matches": []
     },
     {
+      "key": "2038b1945851b76833b96043973fd72a29655db9d76f49afe1223f1598c896e1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Buena idea!",
+      "matches": []
+    },
+    {
       "key": "20536cea13665f7db30477f25b95acffeb31fbca55a672a519e324da92c9b9f8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El terreno cuesta diez monedas. ¿Quieres el terreno?",
+      "matches": []
+    },
+    {
+      "key": "20625394464129a69da9e18582acccb91196c6c06fb5e5465962316ad7657a89",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Con quién hablaste hoy?",
       "matches": []
     },
     {
@@ -1869,9 +2105,21 @@
       "matches": []
     },
     {
+      "key": "211dd3155522d9ec571744b1829f753c13257d9a29ef6197aee795226fd9991d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hace sol",
+      "matches": []
+    },
+    {
       "key": "2145541a82186cc338c8bda4f3b5fcc2b9d17fd3914ef16c99c2347a9bd195f4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes un libro de libro.",
+      "matches": []
+    },
+    {
+      "key": "214cc9f68247928f418857817b43603c76fde77a903d94f2547c381e6b8f6f95",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he plantado fruta",
       "matches": []
     },
     {
@@ -1896,6 +2144,18 @@
       "key": "22b55626196ee5a63feeff84b77fa33f238d0299c54ac657518a15e215916ffd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella compró pescado",
+      "matches": []
+    },
+    {
+      "key": "22b9abe350f0af0ccf98311a6683b1c880883c579ef18e4855097b181fc690be",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con luna",
+      "matches": []
+    },
+    {
+      "key": "22e1360c0ccd24294adc360c275bdc11dad8531e403b2f5486f55cbe9a81e92e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice un hacha ayer",
       "matches": []
     },
     {
@@ -1943,6 +2203,12 @@
       "key": "233e0ee24489f78f396e151171a3ba7649487ed0040c937a0128b11d5989010d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gusta el pan",
+      "matches": []
+    },
+    {
+      "key": "23462a700ac709f17763ddc3513583cce554d802494dcf6b096e41b4f369cd65",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy estoy bien",
       "matches": []
     },
     {
@@ -2041,6 +2307,12 @@
       "matches": []
     },
     {
+      "key": "25151fe054db3e07b5a73344ecd4492442a4cb55a41796c079b30b9c4b103f8d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Cómo estás hoy?",
+      "matches": []
+    },
+    {
       "key": "2536608235658d8b6c5048853449fbe98ca13612678165e8e34d7879f9604c35",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La pan es grande",
@@ -2057,6 +2329,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "253bb676e585120aac28d22421ceaace66b622e08b964e2cb980c8a1335fa163",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy planté fruta",
+      "matches": []
     },
     {
       "key": "25518406473a7e607f7ad7186d901fbf634fd54c8647cb90ace038c8fae7aa57",
@@ -2086,6 +2364,12 @@
       "key": "2621cd5b535014eb76a97c0cf89570d9be4d9543944c9ac7ec31432e8b71fa24",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde queda el pueblo",
+      "matches": []
+    },
+    {
+      "key": "263ddefd1f38c8af74f429db133649772b3de4a4da38aed76844c80ff11cf0f9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí agua hoy",
       "matches": []
     },
     {
@@ -2128,6 +2412,18 @@
       "key": "26efd713ccd3f0e8e40256d0496207c05b0d8fbd19acb65913130e67b049dc1e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Necesitas madera?",
+      "matches": []
+    },
+    {
+      "key": "26fdd796a37cc6f7ca9062f0af7f89dbca5f9cef5c37dfd0f829e19f470cda03",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hace mucho sol",
+      "matches": []
+    },
+    {
+      "key": "270a40ee2d8ddaa65996be73a231cbd86311569da18dc1ca4271d98c1a5d17c3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido fruta",
       "matches": []
     },
     {
@@ -2233,6 +2529,12 @@
       "key": "289af934695cfb5d27b31069d39286fb2c90ae2ea5eb4f56b4ca22450571a380",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Por favor, sí",
+      "matches": []
+    },
+    {
+      "key": "28a536c27ab528b54ca3a63eda4b1b8226651fa18ff705cddaa98e121942a127",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué plantaste hoy?",
       "matches": []
     },
     {
@@ -2395,6 +2697,12 @@
       "matches": []
     },
     {
+      "key": "2a28e9f03d584157d6d61f97cbabe3854bf0bb21350f9ca4ee8a99e999c22792",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí fruta",
+      "matches": []
+    },
+    {
       "key": "2a30ed1a8555bfec0bc566a418925c3f9a2f2f2edfb2f207954cc8ab67eb3451",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Muy bien! Tienes una fruta.",
@@ -2502,6 +2810,12 @@
       "matches": []
     },
     {
+      "key": "2c288789b354b51224d21a772274b70151054bbb6bff8e3899492863d9c06de0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer planto una fruta",
+      "matches": []
+    },
+    {
       "key": "2c3f95a5cf8c1b649c5a31a259f720ecb3b85c125035f88340e721a694b423bc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace mal tiempo.",
@@ -2523,6 +2837,12 @@
       "key": "2c677e1ef3e3ad366c5f4cacb4b749cb562cff1485d3f62c308fe9528f5e2cd6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero dos panes de luz",
+      "matches": []
+    },
+    {
+      "key": "2cc082e2bd212a97e7a03b9826133e7d12757b0da82536a6738e4e2fa28db68e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a comer pan",
       "matches": []
     },
     {
@@ -2553,6 +2873,12 @@
       "key": "2d1a63dff370ad784a6bcf0d766e2678a00c5dd48c38f649f4eec3a91bda6d3b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito pan",
+      "matches": []
+    },
+    {
+      "key": "2d2dd3b370d3078da681fc8675ed62b012fad160959e7ff60f634a475d7a818f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una puerta",
       "matches": []
     },
     {
@@ -2606,6 +2932,12 @@
       "key": "2e6291effe63734c1b0be251f4b498b9248f2776d94b7d4afd4bf0f6625e10c8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué es grande",
+      "matches": []
+    },
+    {
+      "key": "2e67530e7aea3aa11bacdbb868cd1e2f5fbd1d61bdf5aa1a590b8398727ec12f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he plantado una fruta",
       "matches": []
     },
     {
@@ -2719,6 +3051,12 @@
       "key": "302ef7d15b1c6599ac4de08b585db3a61c8dec5b806aca9f028d53a139e7820c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, puedo buscar madera",
+      "matches": []
+    },
+    {
+      "key": "3041293233329e35009e4af792d916fdda60deddd1d55a5c5667af1e6a0dc8ab",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido pan y una manzana",
       "matches": []
     },
     {
@@ -2868,6 +3206,12 @@
       ]
     },
     {
+      "key": "330a535109149da4a7426a130ece6df95db94e715f29780b2f2ef04aa5a9461e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy bebí agua",
+      "matches": []
+    },
+    {
       "key": "332aed4c4b1c5915a53f00c50583ba8893a1b9c3a53a7c94a1985a99a5053d31",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo fuiste a la panadería",
@@ -2960,6 +3304,12 @@
       "key": "34ff31e36de9dccfa6a04ed3fe19cbdb04cfcf97a1f198a6293b01f64863534c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, tienes quince panes",
+      "matches": []
+    },
+    {
+      "key": "351331b9bab9b0eb8ea501011e004e0f365ecec482950c6e3e9b556abc151d14",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido pan y una manzana",
       "matches": []
     },
     {
@@ -3061,6 +3411,12 @@
       "key": "3731fa2610ed97bec71c8622a526298768725082919d8e3beb24aa5e93308594",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes preguntar: «¿Dónde está la panadería?».",
+      "matches": []
+    },
+    {
+      "key": "3745d33db2f5e628779c649c87e2ea01465f572105f72d5dc4f858b90a223a77",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con mar",
       "matches": []
     },
     {
@@ -3283,6 +3639,12 @@
       "matches": []
     },
     {
+      "key": "396774b22b933a98b662570e698a1bf734b49411578151232d0808cab80af004",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con pablo",
+      "matches": []
+    },
+    {
       "key": "39888cbf1ed544b6008150b43cde5e97782dce452f322316b81a3d607a21e4cc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Despacio, por favor",
@@ -3304,6 +3666,12 @@
       "key": "39e4a6436f5321742b69d6afa7ec2a3d87936b0e85482e0652712449c7f956fd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo una fruta",
+      "matches": []
+    },
+    {
+      "key": "39f241982e969b600b41cf9acac13aad24202c0164499f1fc2775a5be3a4f0c0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una tabla",
       "matches": []
     },
     {
@@ -3369,6 +3737,12 @@
       "key": "3aecb56d3ea539f0e8e580394431d44f7adb518fead5554667a1574f59d250dc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El terreno cuesta diez monedas. ¿Lo quieres?",
+      "matches": []
+    },
+    {
+      "key": "3b3bd6f84714e6f42637444889b539c5f2137196d8dff02f1b2c314981025d27",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí fruta hoy",
       "matches": []
     },
     {
@@ -3502,6 +3876,12 @@
       "matches": []
     },
     {
+      "key": "3d79c7a0c71830ff2a85912e09f1761b8682814f134f98d7733638d05c597c52",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He plantado dos frutas",
+      "matches": []
+    },
+    {
       "key": "3d8077aeb0d50d2c8ff518062addf0f67fc7c83202490aaba6ea6341775c4a98",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "dos espadas",
@@ -3522,6 +3902,12 @@
       "key": "3de61f306d78f9894e3235a4bd8c1c3988dfc93c62cb99746c8718ac174d5746",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo haré pan",
+      "matches": []
+    },
+    {
+      "key": "3dececfcd0d0ed2e207d7f3e1d4a3d411432701b2dbfe0cfcf6ed15cba36a9c7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luz hoy",
       "matches": []
     },
     {
@@ -3546,6 +3932,18 @@
       "key": "3e9895bf7baea06771bea6a3ee69dec8639dbf1c92bef6332e78aeb5c2c35fcb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Queda lejos",
+      "matches": []
+    },
+    {
+      "key": "3ec23a43a11ec9f663c78edd06fdd82d4948e391db0f7d5bcaf6ba2bb3c7532b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una mesa",
+      "matches": []
+    },
+    {
+      "key": "3ee98821585bc91cbf7c6bfb80d9dd916f630862023352c5a0bbec09a5937421",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con pablo",
       "matches": []
     },
     {
@@ -3658,6 +4056,12 @@
       "key": "3ff2ec5ded9a7a4e9256cb9cc27ee247f3da93461be7e3c1dc46f1ddf2677df6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana venderé fruta",
+      "matches": []
+    },
+    {
+      "key": "400240735a985065f09b86742ed3646e34419a7c951e12e54fb7ca982c56ac19",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido pan",
       "matches": []
     },
     {
@@ -3797,6 +4201,12 @@
       "matches": []
     },
     {
+      "key": "41dcc676132f4a3990905f74a217385e7c2ffb79387a25eda0a284cc438685a0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido manzanas",
+      "matches": []
+    },
+    {
       "key": "41eee42f118edb98d12e229b3edf7f08eb600cc4f35eeb6834958aa381d75242",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Y tú",
@@ -3812,6 +4222,12 @@
       "key": "4297c3e61ec9a0e3ba2a4a0e42fecb83e5ace5c0d745e9ed9f854ea96fdd7f68",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer mar y yo fuimos al río",
+      "matches": []
+    },
+    {
+      "key": "42b58958d558503a386be2f5152427f1575815876be0440b3146b479a00c7bdf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablo con mar",
       "matches": []
     },
     {
@@ -3880,6 +4296,12 @@
       "matches": []
     },
     {
+      "key": "4423d51e5d79450778da8a9efac78916a3242c41d2a24e386bc87caf9d3c651b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hablar con luna mañana",
+      "matches": []
+    },
+    {
       "key": "44324d4dc78f17e5c332f8d1f3aef719bc29637014fbd060ffb3a5af6bdec04e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "él/ella/usted",
@@ -3909,9 +4331,21 @@
       "matches": []
     },
     {
+      "key": "44a7c008485ce496d883c42735f35788a134f6cc2093d39d8b92774d419cb166",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí un poco de agua ayer",
+      "matches": []
+    },
+    {
       "key": "44ce235cf01daa3a6e6201ff8ce36e26e8aeba1a4176e3b7ff7d21811cff5673",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero un hacha por favor",
+      "matches": []
+    },
+    {
+      "key": "44d50c916d92927538206e9dad8922041542077bb48be3851dcca75f022c7303",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con luz",
       "matches": []
     },
     {
@@ -4026,9 +4460,21 @@
       ]
     },
     {
+      "key": "464cabca085dbaf21dbd2bf8174ba32d1b59774b218b84a6b695b9e423a19a3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con rosa",
+      "matches": []
+    },
+    {
       "key": "4652d41d1369b6c9766b1168d63bbe92fb8b06121dc00dd19acef14cb3fb51ce",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me ayudas",
+      "matches": []
+    },
+    {
+      "key": "465652bf89966cde295930c706b4bd60b021b56b734dc495ca1f958f113a4a83",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con pablo ayer",
       "matches": []
     },
     {
@@ -4106,6 +4552,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "4756b61e139f69b1acd0abf7107cc0490c83556d46f93a89f3432717b15a47ed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí pan y fruta",
+      "matches": []
     },
     {
       "key": "475b7bbcc37cacbbb7697ff6ef89ee83c97660f0d9a73dac9a4cb3869708a888",
@@ -4362,6 +4814,12 @@
       "matches": []
     },
     {
+      "key": "4b01f9f493279054b7b8fee98a4519604120d912227d3ebfc79130067b7dac9f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí una manzana",
+      "matches": []
+    },
+    {
       "key": "4b402cdeea09ea4f3d0afc252b13ab25c989d8bd31d94b11398880dd35fe6d35",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gusta mucho el pan",
@@ -4377,6 +4835,12 @@
       "key": "4b537a18233ae65109cae115d8f85676e4ec15f83089caf77ff4d62e534fa2ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada está allí, espada, a dos espadas.",
+      "matches": []
+    },
+    {
+      "key": "4b65f128ded2a9febed52a55fadea5e862fccec3e64ced3be8810defdbc1541d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una puerta hoy",
       "matches": []
     },
     {
@@ -4535,6 +4999,12 @@
       "matches": []
     },
     {
+      "key": "4e92e0fe749dce00dbfbcd27039aa17921b5c64fa8562138ac2d4cb412ca17c4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí una manzana hoy",
+      "matches": []
+    },
+    {
       "key": "4e9542f0a3a3c3dd3679b85e9f149838461c0b6b4648cc5947d8b26d068b6db0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das pan por favor",
@@ -4544,6 +5014,12 @@
       "key": "4ea83f4913211b0e49e2e0200d667a5517ba041b5269bfd260d208d0ef0ccc0c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Son demasiados.",
+      "matches": []
+    },
+    {
+      "key": "4eb1a0a05d35f8ac03228cde80446a6f42917f4571db758777427309f7898c01",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí fruta ayer",
       "matches": []
     },
     {
@@ -4683,6 +5159,12 @@
       "matches": []
     },
     {
+      "key": "50bfb4dadec8c085916471b4a0238b81429eeb0f4149e40e62c32a8b15370b65",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vale.",
+      "matches": []
+    },
+    {
       "key": "50c3300058bdc919fabd457fd1bace90ebdc4c23483eca9485bcb5bc1512eb8c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "ustedes/ellos",
@@ -4706,6 +5188,12 @@
       "matches": []
     },
     {
+      "key": "5118ae460341bb11a124253efc0127217e90e59c759e4ecc34dda654c84035eb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan",
+      "matches": []
+    },
+    {
       "key": "512d7a9bad5321d2a4edef455795a9722ee084c5d25338a82a2efdbb5264f461",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Aquí tienes.",
@@ -4718,9 +5206,21 @@
       "matches": []
     },
     {
+      "key": "51673ebc139d24fee635e0557d11f2d87983b4af05e851babdd8f2ca8d9d7965",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con domingo",
+      "matches": []
+    },
+    {
       "key": "51af9ae9957b0a7e584a532dd6ca4a6940228e531af934b9b7d7cb1234e8b11c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un río",
+      "matches": []
+    },
+    {
+      "key": "51b0b9148f60f4a243382597a15d2df754f5bf5ef889bf5a34a212f12c34d381",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a plantar fruta mañana",
       "matches": []
     },
     {
@@ -4733,6 +5233,12 @@
       "key": "51ffee263cc228123b45a173f8b49a57a05d325b452cff857a215d441fe33ea8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tú pescas mucho",
+      "matches": []
+    },
+    {
+      "key": "52283e6681b3e509e66189d754d49ba9ffad009c5c049dab814fc1a6adb72646",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luna ayer",
       "matches": []
     },
     {
@@ -4772,6 +5278,12 @@
       ]
     },
     {
+      "key": "525800001f113f98dc07ee0a604b3e5ff51aba7829977b1ec5f2bd1c247687eb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y una manzana",
+      "matches": []
+    },
+    {
       "key": "5259036b7eb2b36842906c8987aaa847c8c8a41c67ac2ccdb285988a8bec2a2e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No compro eso. Compro fruta del bosque.",
@@ -4787,6 +5299,12 @@
       "key": "52ca02889695626d40a087824e919c5bf7354cc34c2fb85258eff27314b0da02",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Dónde trabajas?",
+      "matches": []
+    },
+    {
+      "key": "52d89cad1a72b5890c21993330aaaf0137602190cdd2bb68c1d1af764d197634",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué hiciste hoy?",
       "matches": []
     },
     {
@@ -4846,6 +5364,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "534916d0d1ac0660857171920f4cbdfd43ba3a09e3251b2b3f2d898ce465f178",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a comer pan",
+      "matches": []
     },
     {
       "key": "53833b31361b5e8f9dffb59babc7fb528762bc3c6900065c044aef658fb237c3",
@@ -4914,9 +5438,21 @@
       "matches": []
     },
     {
+      "key": "54e342e5020a413bdd2a4b5f40f7d1868b72973526af66bf549cf6055b3e5f6b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con mar",
+      "matches": []
+    },
+    {
       "key": "551d7df6fe9098a6e1b0af763f65470df343c3a551d6f16dec115553ef8133ca",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da una chaqueta",
+      "matches": []
+    },
+    {
+      "key": "5546d6dfcdd72bf020ad3ab34defa898f2e857d9c5e791f43b898144ae5ecf55",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con domingo",
       "matches": []
     },
     {
@@ -4983,6 +5519,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "56705654ef40b4bd2f698e86eb7a2306fd3c93ebaf210c11e50a2a16fb53c7e7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con mar hoy",
+      "matches": []
     },
     {
       "key": "56a0769d19564bd67a00ae945ad197babf842ba9436e603411b3a339688bbf4f",
@@ -5110,6 +5652,12 @@
       "matches": []
     },
     {
+      "key": "57a15872fadc49cc7e1b5515018e3614e8dac49c8e9791bac442d8f457e8b3c3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí manzanas",
+      "matches": []
+    },
+    {
       "key": "57aab544873f8ab0fb85288e3bb0d1a788cfc932ae5b7f3c6f217201be1fe8d3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el lago",
@@ -5186,6 +5734,12 @@
       ]
     },
     {
+      "key": "58c1e1921d89f5d02933112e1f33ab41f59d1ac7ebac7b3187df245e0d853465",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hecho una antorcha",
+      "matches": []
+    },
+    {
       "key": "58c935787fff6357ba9608945adfd0e3a84e895475c7d31aeb85e5f2110da60c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto es?",
@@ -5248,6 +5802,12 @@
       "key": "59c848c29d3cf62c28e71b42c2e3f41af2ba35b6a0e445257a8430fe12e246bd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da un collar",
+      "matches": []
+    },
+    {
+      "key": "59e0d1d681a2fc1cfe34f1a3e87a759f9d3e1ab8723f6cc515ac85c0b24ef7d1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con rosa",
       "matches": []
     },
     {
@@ -5331,6 +5891,12 @@
       "key": "5b611471fbf3f4ceca62ba7773e39e2ac8cd7a01170ffbac9d5bec8509c0b0b8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Claro! La habitación es gratis. Tu cama está allí.",
+      "matches": []
+    },
+    {
+      "key": "5b7929901ca86c3bd611c7b960943cc7da6f489f62d6348ecd028bf27d2967c6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y una manzana hoy",
       "matches": []
     },
     {
@@ -5482,6 +6048,29 @@
       "matches": []
     },
     {
+      "key": "5dd91cf01320babc5df303276dc608110c4d080f43a3f3e3523c436834e75d50",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿libro? Hablaste con libro.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 5,
+          "replacements": [
+            "Libro"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5dfd9d74892b2dc03f5b9c0c8d54a176fddc90db60c3428182ed549ce8a01a42",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hice una antorcha",
+      "matches": []
+    },
+    {
       "key": "5e22e5e12c9e4eaf6dd7b7a20de31ac3044c315dc175acc2e5b049e254fdb8f5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Está bien. La habitación es gratis. Tu cama está allí.",
@@ -5578,6 +6167,18 @@
       "matches": []
     },
     {
+      "key": "5f4b3d7278239abc3075debcca9c3d349493fde10a9a04bce600281667c481fa",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con rosa",
+      "matches": []
+    },
+    {
+      "key": "5f538224cc932e3be6b1a8d61611eadd0af0e9b1b55393d0e9fe8ccbd30ccc11",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué vas a hacer mañana?",
+      "matches": []
+    },
+    {
       "key": "5f5789ee48a33d117ba7fe6dafd99b30b78428fc3a1c6ab83da889d54b69b139",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el amuleto",
@@ -5598,6 +6199,12 @@
       "key": "5f74fb241489cf0d772698dc9b21ec28fe69f498b0e9d53fa073f43b444adbd9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da dos panes, por favor",
+      "matches": []
+    },
+    {
+      "key": "5f7574e40a21287dfe7c61fe8ff50633fffcc17b665aaa47d56870d7a1fe94fc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hice una mesa",
       "matches": []
     },
     {
@@ -5743,6 +6350,12 @@
       "matches": []
     },
     {
+      "key": "619ef7105bdb8f1f85d2d05ef81261f573880f865d06d4191068737549584998",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer planté dos frutas",
+      "matches": []
+    },
+    {
       "key": "61b3bc282c10f95873f938266ffa7d1b9e0b6bdba0c18710c8598a624c2b45dc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Quieres fruta?",
@@ -5809,6 +6422,12 @@
       "matches": []
     },
     {
+      "key": "62a62bd4251f2bbbec9a08c1b73b32b50694d9750e32927078ed9cc42a33eae1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hice una antorcha",
+      "matches": []
+    },
+    {
       "key": "62cb412c665966dd568d8975e2d522db74e91e2bf292b83a00a4f0d5d6fda074",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "no sé",
@@ -5835,6 +6454,12 @@
       "key": "63038d50ebd7cb1f90b745912b485ee96d5a6ecec281b3e8ff66baae4a1ff795",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es madera",
+      "matches": []
+    },
+    {
+      "key": "6306eb99264967f9e92aa8ef10991e836103bfebee76039b7ee585f22747bb99",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con mar",
       "matches": []
     },
     {
@@ -5941,6 +6566,12 @@
       "matches": []
     },
     {
+      "key": "646d6c21e6cbe4b8e6a39b983a88e30cfa6c866d296b2c10cc0e5f86a81c1b6f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué plantaste ayer?",
+      "matches": []
+    },
+    {
       "key": "648646ecad66b1c3214800a034ca104330e39fa62e7317da01de7a2d4e700526",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compré agua ayer",
@@ -5950,6 +6581,12 @@
       "key": "6500e30c19106fccf6ab2268cbb86cd360ad5dbc2833f97b3981e6fb8085204c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira, ¿tienes dos libros? Se dice «tengo dos libros».",
+      "matches": []
+    },
+    {
+      "key": "6504ac1848a76b17830fea74c075f3a64e7ae79b6eb587801a9483ce9b95122f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hablar con luz mañana",
       "matches": []
     },
     {
@@ -6068,6 +6705,12 @@
       "matches": []
     },
     {
+      "key": "667ec1d0a6fdf817b6ac0092ba9f01d298689a0f3f549fe2f71337bd1ba7d604",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con domingo hoy",
+      "matches": []
+    },
+    {
       "key": "66997e51a57740279e5d9ebdb1540d84f0cd74109876af44f07244611f5c4532",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, quiero",
@@ -6177,6 +6820,12 @@
       "key": "689e4ffb771d3c7ae57693d5c7962591e958d83a7ace336168a76bd99a2625f6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "salud",
+      "matches": []
+    },
+    {
+      "key": "68a38b9a1a7c6738f33072f8253c994eb26547043d0f99dd0c6e14742a7973a2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté fruta ayer",
       "matches": []
     },
     {
@@ -6307,6 +6956,18 @@
       "matches": []
     },
     {
+      "key": "6a1548d34dc65c2f779ee597985ff66f4e21a64890882eb164e89e89e4d95e8c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Con quién hablaste ayer?",
+      "matches": []
+    },
+    {
+      "key": "6a34180d192b082d832d05270d173884cd6c43596fb8f18a164058bd4dac9cbc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté una fruta",
+      "matches": []
+    },
+    {
       "key": "6a52b10630fc4e3cb8870fd1a26075175a798a897f110c7bf319c492cf861125",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, fui a la panadería",
@@ -6420,6 +7081,12 @@
       "matches": []
     },
     {
+      "key": "6bcf2040508ca0dce440b4b4199d5592975b4c9ccbae1564b09c11e8b3361863",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a hacer una tabla",
+      "matches": []
+    },
+    {
       "key": "6c3db20f1b6524686404dd3e67c8c09c7b3350ac559e1ff68aab22e96f49fca7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No sé.",
@@ -6429,6 +7096,12 @@
       "key": "6c5aaf4b588169894e7ae19069ef08c370743a74cfa978989151341e02d8eeae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira: la espada está espada, a dos espadas.",
+      "matches": []
+    },
+    {
+      "key": "6c83bc86ce8822f2d12079ee76ce0f873148b3a7f2a3d1c578cc376ccf7e1ef6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo planté dos frutas",
       "matches": []
     },
     {
@@ -6677,6 +7350,12 @@
       ]
     },
     {
+      "key": "70ff5db74271795321ade3e6a7022aaa8b70fa135aa35fda9f9c7331b0bc165f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hablar con luna",
+      "matches": []
+    },
+    {
       "key": "7109fc9c833c385e3e775c212e50bd2a4c733346a73e9722d868fb3993d74dac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Un amuleto por favor",
@@ -6737,9 +7416,21 @@
       "matches": []
     },
     {
+      "key": "71edf6dc4e0ce5f6abd81c67e7851ba946cf604a1d28681a68e8a18834914224",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí manzanas",
+      "matches": []
+    },
+    {
       "key": "722c37374a78270fe3eb27420f6fa0cecfad465c05c6c28160beda01fa8c3aef",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo dos panes",
+      "matches": []
+    },
+    {
+      "key": "72360ea21918bea8dce05a98ff69bac9a2240f89e812a9bc81ca9f65bdd002e0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con mar",
       "matches": []
     },
     {
@@ -6797,6 +7488,12 @@
       "matches": []
     },
     {
+      "key": "72d907cbe333b98c0f0d4b03fdfaeab466dd45b0c54e5d3d3a2101c2caf4c224",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí fruta",
+      "matches": []
+    },
+    {
       "key": "7301b1da314598cd5c36bb93fc104e34ab2c13d42edc83ba6b2b4ad9241e50ee",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gusta mucho",
@@ -6851,6 +7548,12 @@
       "matches": []
     },
     {
+      "key": "741cabd8146d44eab319615ce8d3cf93999d7b5c798e3940c4d766edb2207b9a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hecho una puerta",
+      "matches": []
+    },
+    {
       "key": "74333f12ff83759867e826670bbc5301dc96782b983721642400af1307e2d009",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, gracias",
@@ -6887,6 +7590,23 @@
           "length": 2,
           "replacements": [
             "La"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "748e1b995c73407cf4aeb8605a0d8110c86f77fd7055879fe65de6b6490cf7a2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿espada? Comiste espada.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 6,
+          "replacements": [
+            "Espada"
           ]
         }
       ]
@@ -6937,6 +7657,12 @@
       "key": "754fe9b889ad396e51534ad2e19f40b14b8e437a52f6dadeb519330acc13bd7b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vale. Aquí estoy.",
+      "matches": []
+    },
+    {
+      "key": "75648bcc3d7b34b759c944c200c5702e7ad3d9feba17c065fed32326405c39c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí pan y una manzana",
       "matches": []
     },
     {
@@ -7327,6 +8053,12 @@
       "matches": []
     },
     {
+      "key": "7a8a2dc3c0a80f33a7e5c890d333054d0e29c9ece8835690d157e412068c3b5a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté dos frutas",
+      "matches": []
+    },
+    {
       "key": "7a8c60429054f6b7aa8e9bf1263b749d141418e9b9be1ee7741d5592735e69e8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay dos pan",
@@ -7495,6 +8227,12 @@
       "key": "7d6850130cab38155ae189dd7d09570ce369f3bcab5ae88233fb40f098c1414d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella quiere fruta",
+      "matches": []
+    },
+    {
+      "key": "7db522d4b3f76cf925ce5abf0643812dbb651411d8aea198e13ee8c11e4013a3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hice un hacha",
       "matches": []
     },
     {
@@ -7682,6 +8420,12 @@
       "matches": []
     },
     {
+      "key": "81600ef44a65dca1ea79ee2b694f9e6605600f6d4e3d06f0102d3160dbdaba94",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he comido una manzana",
+      "matches": []
+    },
+    {
       "key": "817296ecea788fb5ed34518a64a213a538a9032d204f6fcf5485d42267bc8632",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Adiós! Hasta luego.",
@@ -7697,6 +8441,12 @@
       "key": "81d6434146cb6a98ab3345f1875619dd445ac628ca1ed0b80341a5fa0cf79666",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! ¿Qué necesitas?",
+      "matches": []
+    },
+    {
+      "key": "81e755e363f05c56e2d144f1928e606846521967dc581f00c545f805387cc517",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hace mucho calor",
       "matches": []
     },
     {
@@ -7724,6 +8474,12 @@
       "matches": []
     },
     {
+      "key": "828aa04172040e0421b09fa0207ed17e0e4f98be2a87cb18b3dc3ecbc36f4520",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he plantado dos frutas",
+      "matches": []
+    },
+    {
       "key": "828da1bda5dea105ac3aeb5bfcd20beb5be315ac88791620b77043e931248cab",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace mucho frío.",
@@ -7739,6 +8495,12 @@
       "key": "82b1e4197a276a8e0ee3ff44580f1917403c561d6f2bc0043d82f59f48ee34b2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hasta mañana",
+      "matches": []
+    },
+    {
+      "key": "82cc3088e250c78a1e76575c238333aabffafd6cb9a0fc1091c53d69e97e0389",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con pablo",
       "matches": []
     },
     {
@@ -7804,6 +8566,12 @@
       "key": "83597ee604b70c5c2fc28599ff0c416d63af591617d3723dc557a97661dfc094",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Luego voy a buscar agua",
+      "matches": []
+    },
+    {
+      "key": "839a3256f84b51a747933b7f3adddf79b53ce4baea3af10c92073ed441bd0177",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí agua",
       "matches": []
     },
     {
@@ -7929,6 +8697,18 @@
       ]
     },
     {
+      "key": "852f184116849d68f73b018a15cbf2904d48e08d833a2f0d08f4b12d5421017b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Muy rico!",
+      "matches": []
+    },
+    {
+      "key": "852f6732d38a65f695dec49668b6e4485da96362d5efe41b0cd0ce91f46e282b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a hablar con luna",
+      "matches": []
+    },
+    {
       "key": "8531181fccc84883f643e8f368cb1ee28a13b711dc6583f7f9dcb451313b147e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No es agua",
@@ -7988,6 +8768,24 @@
       "matches": []
     },
     {
+      "key": "86757f94960d3cf9ad6c066fc2aff52175ffee7fb622979b354986f947b62639",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con rosa ayer",
+      "matches": []
+    },
+    {
+      "key": "868fb02167f1d6d450079e429165df601e2875a98343b34a3a86f061ceac7928",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hecho una tabla",
+      "matches": []
+    },
+    {
+      "key": "86e5c10f7680643dd3ac6b04d0b89e689dbc8a9660f2452dd8c3c205205040cd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con rosa",
+      "matches": []
+    },
+    {
       "key": "873cdee57cade9c9257b21986c500977b6d22e9001b63289f109c925c12c0d08",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El libro está libro, a un libro.",
@@ -8028,6 +8826,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "88348945180650ababacbc1bece3c9616b8de7ed66db55d7cda29be910d9ac09",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan ayer",
+      "matches": []
     },
     {
       "key": "885e4df4c1ee327120d42d218a8f0e16e49b9977f9247601319451c80b5a5fab",
@@ -8120,6 +8924,12 @@
       "matches": []
     },
     {
+      "key": "8a52a2d875a1f8ed07b50242879ba2eb3ce8190427c2311ccc78f113f2d0853d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué bebiste hoy?",
+      "matches": []
+    },
+    {
       "key": "8ad02a29b9c30b6b1d37489c1398ae2d33b0dd4a5214879a6d74a94a1c124abe",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay panes",
@@ -8129,6 +8939,12 @@
       "key": "8adb1d4afd0c650a89a2f482b8424ccd85e614594f8aa9fa990144d3bfba997b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy",
+      "matches": []
+    },
+    {
+      "key": "8adbdd2ea6ea524c3cd14110dcb2a8be5cfc98b93ffffd9903da09942022da22",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con rosa",
       "matches": []
     },
     {
@@ -8152,6 +8968,18 @@
       "key": "8b11bed4125eb059a809a6a5a6799ffa6ea4b6060ea954eda2b02e765d9f1af5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cuánto es todo?",
+      "matches": []
+    },
+    {
+      "key": "8b28288a3e876f3d7be96672e77f46610bedccb294fff2568c3076fba5f37fb5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con león",
+      "matches": []
+    },
+    {
+      "key": "8b44062059372bf409c69b5e86915956bd3a7966619f16c11cd02457fdd599b5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y fruta hoy",
       "matches": []
     },
     {
@@ -8262,9 +9090,27 @@
       ]
     },
     {
+      "key": "8d9c1f28addf6c985f5ffc7c441cbc7dbc7e2f5f443e908e26dc6c9b9e19aa34",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y fruta",
+      "matches": []
+    },
+    {
       "key": "8db9b9d44913562375211f5e779236df18dd66d2e5fbcc88e7a1a71115107cac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El próximo día iré al río",
+      "matches": []
+    },
+    {
+      "key": "8de028f21f79c631c8e03eee39e43a43d49bdc697d726d7ee52262d9686f6870",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a beber agua",
+      "matches": []
+    },
+    {
+      "key": "8e23df605d7d53d145bb2bda0385a790f5ca3657e80133291b6926eb9c3f0372",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con luz",
       "matches": []
     },
     {
@@ -8363,9 +9209,21 @@
       "matches": []
     },
     {
+      "key": "8fada01e74a0160272a7947bb3017bd4fbc017b176f877d90ac6271ebc10a9c0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan hoy",
+      "matches": []
+    },
+    {
       "key": "8fb2471b4ccd992ee0adc4eb8ca0c453d8a3d710034150b7bc8db2854ecb3525",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No.",
+      "matches": []
+    },
+    {
+      "key": "8fb539ad74624dc050ecc125a87ebddd91b4495f24d98088bfe5d237f62bfeca",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hace calor",
       "matches": []
     },
     {
@@ -8438,6 +9296,12 @@
       "key": "91214f6551ae00f4845aecf3ad176b5a13645733f53e461ba66c18f592277884",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Buenas tardes, Luz",
+      "matches": []
+    },
+    {
+      "key": "9125f7f49eda2f6ad2ea92734fc4af64b823dad486f6cf7087b2a718b0ecfab6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí un poco de agua",
       "matches": []
     },
     {
@@ -8519,6 +9383,12 @@
       "matches": []
     },
     {
+      "key": "92a7b3eed06f7235de702b701a49a72d73a0d301cbe228024cbf03811cbba924",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido pan",
+      "matches": []
+    },
+    {
       "key": "92efdf31b32f5ddf0269958b9446b3757a45262d60a98311d36c554ae63cdf43",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da fruta",
@@ -8528,6 +9398,12 @@
       "key": "92ff4a0c9aa8947f3a1832a3265bbecf0d2e3d3dbc242eaffe670711c93146b4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Perdón, ¿qué dices?",
+      "matches": []
+    },
+    {
+      "key": "9304032af1664113a4d62b3b74bd2e237c250d7bf2017f43b0cebbcdab2e2117",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a hacer una tabla",
       "matches": []
     },
     {
@@ -8549,9 +9425,21 @@
       "matches": []
     },
     {
+      "key": "936f5f934fd4412835f2e6587879369caaf2615413e48d998956c56dd4ee1c6a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a plantar fruta",
+      "matches": []
+    },
+    {
       "key": "937f438f78a2417d2d0ef3150a6c0818fbdd9999d56ec121ea3a263d2b8979fb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el puente",
+      "matches": []
+    },
+    {
+      "key": "939e5eb898e7fd629961e2687a9c8c6668e382988a2e598c93a748674142759e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy planté dos frutas",
       "matches": []
     },
     {
@@ -8599,6 +9487,12 @@
       "key": "93fd7665eb1e31e8c7d2829c6eb37c8c0a2fd30a616b9a46b0b84d8259bca1a0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo dos monedas",
+      "matches": []
+    },
+    {
+      "key": "9407b7ce6853bdd65a28018573abb1171f06c0d7010d0f09bc464de5c6f6a4c2",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hecho una antorcha",
       "matches": []
     },
     {
@@ -8688,6 +9582,12 @@
       "key": "95694ae4e4462373eb871f08299f660e1bd76e15f7bb026ea99be85d2fc769c5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Fue a la panadería.",
+      "matches": []
+    },
+    {
+      "key": "957524de8798bdd6f7957f762aa1f1aad5c284809724317e0321f1a216e9c646",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hacer una tabla",
       "matches": []
     },
     {
@@ -8799,6 +9699,12 @@
       "key": "968135789bf920afb96980795879377db7eba5eb214cb747cf82b539f9f4b3b1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vamos a ver.",
+      "matches": []
+    },
+    {
+      "key": "96c4ee965efb3d2f6064b6c7fa536a2939d125b4a673dfae9ad431e2cb557749",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con pablo hoy",
       "matches": []
     },
     {
@@ -8990,6 +9896,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "99261acf91b042dd5591d1248b499d5f2e39ff7baeecf40042d95a93427601d0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una mesa ayer",
+      "matches": []
     },
     {
       "key": "992a06dd1b340e8be7cbe8a3f81b5dab977c7fb14e0aa5bc1a75271b73824060",
@@ -9187,6 +10099,23 @@
       "matches": []
     },
     {
+      "key": "9c4fa639d2ef6a1347717d70d81f7a5fc4778664b2a9f7afb518fe1deda34eef",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿espada? Hiciste espada.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 6,
+          "replacements": [
+            "Espada"
+          ]
+        }
+      ]
+    },
+    {
       "key": "9c6d50e3db5764f8a69d767dff7b3df23aeea6ae30f5b1e7624b40e1b3990554",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Qué buscas?",
@@ -9267,6 +10196,12 @@
       "key": "9d03cf861bf71c8ae9d7e327624afe6094dc8538cb2e53d7aa095ab0da08d554",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes una espada.",
+      "matches": []
+    },
+    {
+      "key": "9d1a5e54c97a5d259bcaa9c42caf2c32c2f547d77d73cbd1f9d89647aa4efd3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a hacer una tabla",
       "matches": []
     },
     {
@@ -9365,6 +10300,12 @@
       "matches": []
     },
     {
+      "key": "9df856878bd405f277ab20fcd317f88c664815c907764d091d011fcc85552fdd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con león",
+      "matches": []
+    },
+    {
       "key": "9e06ef16db3c7b958e3fc398192fe36330e3413bd45e02f232282d2b03a7c5fa",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "a la izquierda",
@@ -9426,6 +10367,12 @@
       "key": "9e9379252fef3cddb0b666a592aa0857d5a5d0ad37453cb5a0c9b9f9f667c9ba",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es muy lejos",
+      "matches": []
+    },
+    {
+      "key": "9eae018944f6ed57a325defbd23040c0d9c3d7b217a858901cf1da408e6be16c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luz ayer",
       "matches": []
     },
     {
@@ -9587,6 +10534,18 @@
       ]
     },
     {
+      "key": "a18af5d8e06793144ce53e694e2a0aa9d9ce8f9784725b7f5e9d41d8d06bd6b6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con león ayer",
+      "matches": []
+    },
+    {
+      "key": "a1cbd02949d41822e40e03f352dd54ad366b15194df5779f59e5e4475ea45060",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y una manzana ayer",
+      "matches": []
+    },
+    {
       "key": "a1d4bc08ca2f2b48f127408a399c069d5187b6e01c759ef82e7ff81fceaf50c8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la valla",
@@ -9638,6 +10597,12 @@
       "key": "a2863b380cd0ace69adf54e74baf9daf2985f92fb8ae7b7d8c07b14b7ef7a72a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Estoy muy bien gracias",
+      "matches": []
+    },
+    {
+      "key": "a29606d03c334c6f54ee9a0189896d28cd33e3583724e441844067bd40472159",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una antorcha ayer",
       "matches": []
     },
     {
@@ -9753,6 +10718,12 @@
       "matches": []
     },
     {
+      "key": "a44ed25a1520ab9f387d23b8d4ca3b0c6923c4befe26abc0f7db70b86605d55e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hice un hacha",
+      "matches": []
+    },
+    {
       "key": "a4a91afcb6f69aef4cd9d13bde85e66055ede0e9cbd6516fab7f7bb913725f38",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el sombrero",
@@ -9770,6 +10741,12 @@
       ]
     },
     {
+      "key": "a4bb677972cd7f9339ed73190ae6ac1578aa86cfd798edc957abcc83eb68c180",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer planté fruta",
+      "matches": []
+    },
+    {
       "key": "a50452cef8660a6ababd2b21fe0b8495c6ed117780712df1d18dbb60dcbc6d2d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hasta luego",
@@ -9779,6 +10756,12 @@
       "key": "a51a45228812800adc6baa7758420d322853ef3ca16d7a4d5e2042aa5a04b9bc",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, compré pan",
+      "matches": []
+    },
+    {
+      "key": "a52c05e45080e19750054e09f7661c063d03731275ff4c35d64df22700eb0c7b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hecho un hacha",
       "matches": []
     },
     {
@@ -9863,6 +10846,12 @@
       "matches": []
     },
     {
+      "key": "a64369375a795b45d4ccb6a2b848d2c5f174b113e315f89f36e7215071bcb07f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí pan y una manzana",
+      "matches": []
+    },
+    {
       "key": "a649968f9765e3ccd6171b660c916433dbbd359b565900b0d7a4cea77d6697f8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El pozo es pequeño",
@@ -9911,6 +10900,12 @@
       "matches": []
     },
     {
+      "key": "a6e01c407e6a21d45f7ea848ce5ffdfda44ee4dca6eb9eba8b7a9c7ed96a7134",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a beber agua mañana",
+      "matches": []
+    },
+    {
       "key": "a6f9b398d542b88e2d92c1396f9e2146c9c69b2f9f6f086d805db4d22282d1f4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está la herrería, por favor",
@@ -9941,6 +10936,12 @@
       "matches": []
     },
     {
+      "key": "a74e7b21ddeaa3ec07e49d82859d5d8e3fbf9056ba6574f6e728f6045059ad3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí un poco de agua hoy",
+      "matches": []
+    },
+    {
       "key": "a751317cba54dc528a5462995eb88b269dea6d4d77b32790d8ec192058088ac2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay pan",
@@ -9962,6 +10963,12 @@
       "key": "a7a4e1965aaf983cde9ac400ff45d643dddf5a4151bdc8b84d091f7e38c38596",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes dos espadas de espada.",
+      "matches": []
+    },
+    {
+      "key": "a7d77ee0df96e48ed4519d1f81f97e36691370e8931bb96527bc058cc948ef1d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He plantado fruta",
       "matches": []
     },
     {
@@ -10006,6 +11013,12 @@
       "matches": []
     },
     {
+      "key": "a828b23103e6ec3c65595171eee383175564a2688d263b4938fa2d4f76df6a17",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hice un hacha",
+      "matches": []
+    },
+    {
       "key": "a87796ddd842fba27a66d1574bce05d62221b8e629f3f4278e0d6b079224b8b1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hoy hace sol.",
@@ -10033,6 +11046,12 @@
       "key": "a8f19b1b7e56ec27d07ca0de71719d172e95e7f55180d8781f35a9ab31dcc334",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí compré agua",
+      "matches": []
+    },
+    {
+      "key": "a9060a64ceb2b98bb1f99e64d7594f6d8afab54dd9636519f7c19ae01beaf1cd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con león",
       "matches": []
     },
     {
@@ -10184,9 +11203,27 @@
       "matches": []
     },
     {
+      "key": "ab9a1946667043a5a1aad6e9b123efa460799ee63de9e026f8f39c7e3a92a13e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Bebí agua ayer",
+      "matches": []
+    },
+    {
+      "key": "aba33f7f371694154260ba3202ef2f2892d7abd475c02624c0845d74b2b91f72",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con luna",
+      "matches": []
+    },
+    {
       "key": "abc65ab81d9038d70f019f79a6c372aefeec0db5652693ee6fd2c08e2e48c8d6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Trabajo en la posada.",
+      "matches": []
+    },
+    {
+      "key": "abe8f58080fec9f21184ad3a06e6e678dd2eda1745ae43a8cba30cb2ad3c957a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer planté una fruta",
       "matches": []
     },
     {
@@ -10319,6 +11356,12 @@
       "matches": []
     },
     {
+      "key": "ad544726d496466ed93c4e1a8dddc44a355453c1763880908874b0b6825f7145",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido pan y fruta",
+      "matches": []
+    },
+    {
       "key": "ad78743a04022de3470aec9db4006659b34ebd57cdd28e181be66e18fcdd0ee8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo buscará madera para luz",
@@ -10420,6 +11463,12 @@
       "matches": []
     },
     {
+      "key": "af7cdb01f2ebabc3fb8ed93d13d43122ad8766e86006fec079e83daa10b381f8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con domingo",
+      "matches": []
+    },
+    {
       "key": "af8c18f97f05018fbb0a4d0c589a8c7f74a47bb24d143240ade17e2e76fe0ac9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está la panadería por favor",
@@ -10441,6 +11490,18 @@
       "key": "afa743fd95d84fb1b561b2b5edc24ad5232b099d8a0d02f68ffe8814d9669deb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La bolsa no está vacía.",
+      "matches": []
+    },
+    {
+      "key": "afc579615df4b59fcdc68beb4d0ffd9552a8f81c494fe22f18d3f9095884dee9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He bebido agua",
+      "matches": []
+    },
+    {
+      "key": "b010c3a372325dd98cb0df4c226b7c092ab0fea2b9965557e5a9488ffcd6fad8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con rosa hoy",
       "matches": []
     },
     {
@@ -10491,6 +11552,12 @@
       "matches": []
     },
     {
+      "key": "b07c256f47703e9b319d34110f1afd336966cec96d8e09704a221d4f97130f0f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a hablar con luz",
+      "matches": []
+    },
+    {
       "key": "b09a2805c141c5009558cbdae3dc3efb2fe4bb66e7299695cc41bceb4b157804",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La manzana es más barata",
@@ -10506,6 +11573,12 @@
       "key": "b0a9490d88b5e8be51e94c1d8dc4429771a8aaf26cb5f2a88cbb72907e2a3519",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes que ir al río",
+      "matches": []
+    },
+    {
+      "key": "b0b2a09c7b28ff91e0fb8446341387f1984d6b2cdf803d5b300ac1e7947466ca",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con luna",
       "matches": []
     },
     {
@@ -10733,6 +11806,12 @@
       "matches": []
     },
     {
+      "key": "b40984c7a53cb0ddd1f502b81674cdb3e08a70d74dc850389e213fcb194de91c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con león",
+      "matches": []
+    },
+    {
       "key": "b46b973fdb08c43dc96661226e16fff0442f65533cf471930adbdaf8c6faed21",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Cómo es la manzana?",
@@ -10772,6 +11851,12 @@
       "key": "b62433306a0ffc25a6669ff10f448d94ca90a322d7983b73776c9d3b5d5d09ea",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mar fue a la panadería ayer",
+      "matches": []
+    },
+    {
+      "key": "b649b6aac5db1483cc55e16448548d8f12f1439ec8754457ccf4b72549fd9e7f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a hablar con luz",
       "matches": []
     },
     {
@@ -10900,6 +11985,12 @@
       "matches": []
     },
     {
+      "key": "b8254059c03baf8d8abc640c78f4c18567487c5f8d26cb674752b7095439650b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué comiste hoy?",
+      "matches": []
+    },
+    {
       "key": "b841d2b46684ad15d76986221b06b9b4a4fdf485e45fd980cfd45226bc3abbe6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Escribes?",
@@ -10930,6 +12021,12 @@
       "matches": []
     },
     {
+      "key": "b89fec576142625a65a31cd7a1650963a4b54e790e09778e64b866ccb548b3d5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una tabla hoy",
+      "matches": []
+    },
+    {
       "key": "b8ac308e8e1a5c79de2577c38fe4f17f6c3def72c548bf2186cf0c6ae4470e65",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hay pan. Cuesta dos monedas.",
@@ -10954,6 +12051,12 @@
       "matches": []
     },
     {
+      "key": "b91a676b5d9e18c536cc3612cdee2b03602947be340441a85ed280ede06200f3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con domingo ayer",
+      "matches": []
+    },
+    {
       "key": "b96941653593f67bb81d5ec7aee98ee417eddd2bd05e39e12b8e787e352c25bb",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Muy bien! La habitación es gratis. Tu cama está allí.",
@@ -10970,6 +12073,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero pan",
       "matches": []
+    },
+    {
+      "key": "b9afc23a66f318b8f45f37ea32a81fa07d64bdedebe4582abd081b8b5e482fb9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿espada? Hablaste con espada.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 6,
+          "replacements": [
+            "Espada"
+          ]
+        }
+      ]
     },
     {
       "key": "b9d6236c6e967991c5253428d2fc55f0e7b76ceef80f2d31c18937834e9f0ad9",
@@ -11110,6 +12230,12 @@
       "matches": []
     },
     {
+      "key": "bc9341541188a6e34881fdc40a5505e9c4ee241fe274db6415efac96218d48ed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a comer pan",
+      "matches": []
+    },
+    {
       "key": "bca6406ce496c4fc137362b5e0511aea91bdb5199ebed2b17a241966a43886b4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es caro",
@@ -11125,6 +12251,12 @@
       "key": "bd08ff51ddce0def3d68fc6cfb97015441f7f6506f40ea1feb6f6e7d53817bb2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes preguntar: «¿Dónde está el río?».",
+      "matches": []
+    },
+    {
+      "key": "bd1429eb450d848debc469ed3402ed2dde6d7c5d056ff557ff16e475f42b92ad",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a beber agua",
       "matches": []
     },
     {
@@ -11148,6 +12280,12 @@
       "key": "bd678d23c11b5939c242855571660420e575261348eef9f60b7062ad619a1a3b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Qué tú haces",
+      "matches": []
+    },
+    {
+      "key": "bd789f052ff600641a14f67dd5e192c9de1f02f821e3d61bec96d2172d58654a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hice una puerta",
       "matches": []
     },
     {
@@ -11393,6 +12531,12 @@
       "matches": []
     },
     {
+      "key": "c0f011aa3469a7fedd6e41a256411abba2811c5726a4cc1e9dbfd281ac1e2c62",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hice una puerta",
+      "matches": []
+    },
+    {
       "key": "c10eed6c41e3bb71343d082677fee372234f1e691b430592bf061614bd28c7e3",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "La espada está aquí.",
@@ -11480,6 +12624,12 @@
       "key": "c2f180fd980d1fe8e143f5052ab30b2dcf3e60532d360c6a67213ba8a9137942",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una coraza",
+      "matches": []
+    },
+    {
+      "key": "c300b84fe2b7b8741ae1d8b36c5688b6f0b595f5142b24f05c9e2edabf86b054",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una puerta ayer",
       "matches": []
     },
     {
@@ -11625,6 +12775,23 @@
       "matches": []
     },
     {
+      "key": "c581fc6049ac2ef949647708baa6b8a2a13de60c9a325a7287feea959b532fa6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿libro? Hiciste libro.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 5,
+          "replacements": [
+            "Libro"
+          ]
+        }
+      ]
+    },
+    {
       "key": "c5e20248eec3b1372f326776c85985fea65360838df3c7f7785b9a9856ab739b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El abrigo es caro",
@@ -11690,6 +12857,12 @@
       "matches": []
     },
     {
+      "key": "c6fd3bbd77d4394297470720b4c8284f3e897e13b084a527f260a5f183e5fbe0",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a comer pan mañana",
+      "matches": []
+    },
+    {
       "key": "c6ff84f969169a64ade50734c46d1ce3e41549dd6d420ac20926098e740b29ae",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias.",
@@ -11749,6 +12922,12 @@
       ]
     },
     {
+      "key": "c7ad50efc25a9945f1d0bf282e8c87533218ecde66a92ed712d2ca996f082c70",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con león",
+      "matches": []
+    },
+    {
       "key": "c7e2c72f303989ffebe33443797f30a8014c7b23c10dcad593caf973ee64e1c6",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Tienes una fruta?",
@@ -11802,6 +12981,12 @@
       "matches": []
     },
     {
+      "key": "c8827d23ae19bc25a7d557aca98876fe60d747c3bb54dcd9004d66ca73ba8d68",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He plantado una fruta",
+      "matches": []
+    },
+    {
       "key": "c89ea10bd2db5bb819c632fd4e8e3f7235b8777448c55b6cc8b5db76a4c73c2d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mira una cosa y dime qué es.",
@@ -11837,6 +13022,12 @@
       "matches": []
     },
     {
+      "key": "c8f28e7e26de6d928d47319f7a78b93a66649d5f42eb45cfc122371dfe31c664",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a comer pan",
+      "matches": []
+    },
+    {
       "key": "c9591b6beb53042131318fd79a85cc74a299de30bdc8cf7c7b08a71c9017543a",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hace mucho sol.",
@@ -11864,6 +13055,12 @@
       "key": "c983a38c52d42f8d8e8521ec7030281de21f64eead232df189b05c27186d5a32",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ya tienes todo.",
+      "matches": []
+    },
+    {
+      "key": "c9a5bccb79dd3eefa4eea92fa7ee404d8e0d440db12c6fc2a06b3fb87f867926",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con rosa",
       "matches": []
     },
     {
@@ -11909,9 +13106,21 @@
       "matches": []
     },
     {
+      "key": "ca17ad938c759603e9dc62f66aef8bfb8085eac412db367cac60b7f8bf797ea3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí pan y fruta",
+      "matches": []
+    },
+    {
       "key": "ca318d20149ab380b27df0487a4551ecf7fe432e8305d3b0655f1ef55a00b9d2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vale. Si quieres algo, aquí estoy.",
+      "matches": []
+    },
+    {
+      "key": "ca367337cc45a4163c819d3405fcda404c4e2aa20f3c05d3cb712b273ac8606b",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hecho una puerta",
       "matches": []
     },
     {
@@ -11945,6 +13154,12 @@
       "matches": []
     },
     {
+      "key": "cac6a4209df52b68025df18802f20797602954abb0eefe3fe6866e7cb74af63c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con domingo",
+      "matches": []
+    },
+    {
       "key": "cae356ac1436321597477f2847bfa6c16cef8c9eef7c5b4c3c29e05a3183767b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bueno. ¿Qué necesitas?",
@@ -11960,6 +13175,12 @@
       "key": "caed0bb33778fc3e76bc0e9481dc1366ea9916b5be988c07d93dea7c7190b6ef",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Vamos!",
+      "matches": []
+    },
+    {
+      "key": "caf8e637f2cb73f71ed795c93800c72061c5a284a9784c8c842602e720dea155",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hablado con luz",
       "matches": []
     },
     {
@@ -12045,6 +13266,12 @@
       "matches": []
     },
     {
+      "key": "cc0f33764ded328083078589298d110ee8ffc77d0afe031384ebdf1c72c787ef",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí pan",
+      "matches": []
+    },
+    {
       "key": "cc115841c1c9e4349e5b6c28ee9964b30a1b87d0a7b2c985456b2de68e176f54",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "el saco",
@@ -12083,6 +13310,12 @@
       "key": "cc9b7a438685599c2db24dea23944363eea3be8d3de48d4d470bd345305ce3a4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Y esto",
+      "matches": []
+    },
+    {
+      "key": "ccbcf5918c49f2bbc682b67ec2ee78dc72bb3ff6f2086c8878be57a28e12c02e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí pan y fruta",
       "matches": []
     },
     {
@@ -12185,6 +13418,18 @@
           ]
         }
       ]
+    },
+    {
+      "key": "ce8fed2c840e909ba63081965dd45ab6f9d7c6d3966d51513747fcaab94d4fac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a beber agua",
+      "matches": []
+    },
+    {
+      "key": "cedf72ee19e05012f8e9b8784088c54e9d32ae9a8aa313953327e0d0272f5b39",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He comido manzanas",
+      "matches": []
     },
     {
       "key": "cf01c012ee9b206ab6bd8e96a26e10d58cacc3204548924cc298b263cde65af1",
@@ -12315,6 +13560,12 @@
       "matches": []
     },
     {
+      "key": "d03a38a2b7fb032e71f9a9654f0eff0aced3c5748eaf4fed4da0e6c2704530d1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Voy a hablar con luz",
+      "matches": []
+    },
+    {
       "key": "d05562244d901cdcb92632339a9e2afbab254451872bff1d44435f5c96ca7580",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ella necesita madera",
@@ -12390,6 +13641,12 @@
       "key": "d20d19362d0509a7028406450c695b0b4cd86378e50aef89650ab70add447b73",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Busco el campamento",
+      "matches": []
+    },
+    {
+      "key": "d22de836c6412deb3641c7077144fc53f575027b6b55f83b4c6bbc8eca2654df",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté dos frutas hoy",
       "matches": []
     },
     {
@@ -12481,6 +13738,12 @@
       "matches": []
     },
     {
+      "key": "d3185fd736f51cec66cc9da7a497e69710124a1d30e21cdeaef1e04511b34943",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He bebido un poco de agua",
+      "matches": []
+    },
+    {
       "key": "d36992ad4ef75373277290114922c6f968b417aeefa80596aa956cb07d5ee896",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Ayer Luz compró pescado",
@@ -12569,6 +13832,12 @@
       ]
     },
     {
+      "key": "d4965a44008b16f92b72e77ddbad6de0082773df951e823bb30d23740ed34270",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy comí manzanas",
+      "matches": []
+    },
+    {
       "key": "d4b0b767e5b84b68d6c431ba7f7f981fdd5febbdfae364fb7a366a7fa4571fe7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Mira! La espada está aquí.",
@@ -12578,6 +13847,12 @@
       "key": "d4b321b4a482c84273785395b684d9667850600ad674e32c5f9db2a32e6a2e19",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Sí, por favor».",
+      "matches": []
+    },
+    {
+      "key": "d4c7b4cd8c906943312e07b55ae60ff183e97bb98253af32ec7bc9f8a481de79",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer comí pan",
       "matches": []
     },
     {
@@ -12596,6 +13871,12 @@
           ]
         }
       ]
+    },
+    {
+      "key": "d50bb17a8847263fa7cfb05e942aabdafbb9beb24331f7b2efe0a040aff1d6d7",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con león",
+      "matches": []
     },
     {
       "key": "d5131437b40db51b4f218d77836821df5b0cc8d173a6336452aadc472f957e85",
@@ -12687,6 +13968,12 @@
       "matches": []
     },
     {
+      "key": "d7b50a2a748d491887252c466db64116dc14cec28a5ded463e93c8884096c4e6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con pablo",
+      "matches": []
+    },
+    {
       "key": "d7cad533c188231a6f793a34bb2be6ec956f0228f454e0513d002ee4b7c5dd46",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dos panes, cuatro monedas. ¿Tienes cuatro monedas?",
@@ -12702,6 +13989,12 @@
       "key": "d7fcb9075f0998ad6bed6aa63b95d80de88854fb88a1e715efd34890e78883e0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Una manzana roja, por favor",
+      "matches": []
+    },
+    {
+      "key": "d80c6e294b8ad1bbd761eba881140a8f603936c4adfc9980854ea9dac91dfda1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hice una tabla",
       "matches": []
     },
     {
@@ -12818,9 +14111,21 @@
       "matches": []
     },
     {
+      "key": "d99b97bee6f99265a5dffdfe01b17edd394133614d0d8879135e63d781cfe8a8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con luna",
+      "matches": []
+    },
+    {
       "key": "d9c2f0641c8ee89ab6f408f3b1cb16362e4ea9f4c16c6481d4d22909a7cc6651",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero una chaqueta",
+      "matches": []
+    },
+    {
+      "key": "d9c84d29f0da5dce9d77c0b37d4046e4d7f1498eaa150445440df4ec3e510d0f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hablé con domingo",
       "matches": []
     },
     {
@@ -12833,6 +14138,12 @@
       "key": "da008cbcb4b2b7f17e05317de845c422c1e64eb25187cc4083a3c96b2d03d405",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí tengo una fruta",
+      "matches": []
+    },
+    {
+      "key": "da1c591d7e301ee62aba2a66d31e92dc020c10d1a2ed93ac8f911b76e400a3bc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hice una mesa",
       "matches": []
     },
     {
@@ -12937,6 +14248,18 @@
       "matches": []
     },
     {
+      "key": "dc2e16143f1b84339cd73882d8b590c59bc5eb3284e2588f8babe1f0a4318a84",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con luna hoy",
+      "matches": []
+    },
+    {
+      "key": "dc5b442cf8ea05b7c7ef01fe1d8abd53b97ef2ed7c8000416bd6ab377d2f1a30",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer hice una tabla",
+      "matches": []
+    },
+    {
       "key": "dc6e759ea74898c9d6f5d70be48dfe517fd3ca166992fb68657c5b1a4d152603",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Escuchar la frase",
@@ -13003,9 +14326,21 @@
       "matches": []
     },
     {
+      "key": "dd79837524175ad1bbdfcb910939f79de6b41b2a4a683cd01d94613ee7cbc7cc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con mar ayer",
+      "matches": []
+    },
+    {
       "key": "dd9460485127f20d21f4115c0780b2277b24645ff1769d21f595bd78091d0a9e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me das dos panes",
+      "matches": []
+    },
+    {
+      "key": "ddafdeb2f61c146f9a330bac3e13e3c401e293b21256c7f1de19ad495648ab2c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con luz",
       "matches": []
     },
     {
@@ -13234,6 +14569,12 @@
       "matches": []
     },
     {
+      "key": "e08a03484aaa9410e40189558703bcb671b8f4ce38e3a3e1b6289515d3966c4a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo voy a plantar fruta",
+      "matches": []
+    },
+    {
       "key": "e0a4b89c184a6049a28021ad310d831b0d8b9d0e2c33ada463e279d239576e5e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes repetir, por favor",
@@ -13284,6 +14625,12 @@
       "key": "e15aec20e6a8ff8b9a452ea68925c7092c72b651b7060fe168e5c5e56b439b09",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiere madera",
+      "matches": []
+    },
+    {
+      "key": "e1762be6305edf122e86b53a7ca24b8c4ca22cf0f748648b48c98e4951598332",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté una fruta ayer",
       "matches": []
     },
     {
@@ -13493,6 +14840,12 @@
       ]
     },
     {
+      "key": "e47b49faf253eb7269b9cc69909b7b4e530a9f7820f555be63b0737bb9426e22",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana yo voy a hablar con luna",
+      "matches": []
+    },
+    {
       "key": "e4a3905220fb2d014c476b83d74cc738181802b32007df6654a64db281a4b300",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El abrigo es cara",
@@ -13623,6 +14976,12 @@
       "matches": []
     },
     {
+      "key": "e64fb69e6e1d1ee36e486aeb82c4f82d10566b404422deff2e4252ca1feb3fb9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hecho una mesa",
+      "matches": []
+    },
+    {
       "key": "e650fd949f7bc1c5bd61cb0d29144dc6c7118a647364faf3d8d591e95539e56f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compré agua.",
@@ -13665,6 +15024,23 @@
       "matches": []
     },
     {
+      "key": "e6fa6580c7a900b2dd7f89b095fc547dca33fb2d9fa33cc506e922dd8b5bc863",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿libro? Plantaste libro.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 5,
+          "replacements": [
+            "Libro"
+          ]
+        }
+      ]
+    },
+    {
       "key": "e6fc9db1a8f53d62b7dc49e48a29d78665edcdaa20fd58062b171802a8de94d8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Con gusto!",
@@ -13692,6 +15068,12 @@
       "key": "e76750cc5153948711b7fe91e1275660a01830397751add7f41bea87fa917b19",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Eso es! «Yo tengo dos espadas».",
+      "matches": []
+    },
+    {
+      "key": "e774dbbbdb59172690eafa17b6bd365b8c0d93eb62e8461bd69d5ddc6b26c2b1",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una tabla ayer",
       "matches": []
     },
     {
@@ -13772,6 +15154,12 @@
       ]
     },
     {
+      "key": "e8815883c215e04449c18eee117cabb2628ede755fbff3ee7b204b407da09048",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hecho una tabla",
+      "matches": []
+    },
+    {
       "key": "e8d5377018e92646275a208402ed8af7b1df8e8e2790333ee39b124db924c350",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Te gustó el pan de Luz?",
@@ -13802,6 +15190,12 @@
       "matches": []
     },
     {
+      "key": "e930376c8ac1b0a60a2b4424ffefe7bd5fb732a8fb20119785aaa588ad3cfdbd",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hice una antorcha",
+      "matches": []
+    },
+    {
       "key": "e94064fe465b7c758b47beb658191efefdca77e81ae9db0944342fd81451bbd4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Compré agua",
@@ -13814,9 +15208,21 @@
       "matches": []
     },
     {
+      "key": "e972ccfcbda96184814593aaa18f7c34ddb0b583a1b51f7feacec5853878a94c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy muy bien",
+      "matches": []
+    },
+    {
       "key": "e9a5bb7702f5a30c7a2dd587590f58efa8598af30f40e454d4484b5e38e1314d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo se llama ella",
+      "matches": []
+    },
+    {
+      "key": "e9ad2835754fbc88c0301fa9239aa84c4684a521e4b9834774e14d0a997af2ed",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hablado con pablo",
       "matches": []
     },
     {
@@ -13865,6 +15271,12 @@
       "key": "eabc33981295ae6b87a4f665ce12def714dd3e29648ec0b8fdafdd3c14ae2838",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, tengo una fruta",
+      "matches": []
+    },
+    {
+      "key": "eacb6deca191a50a110f50ff5189973df2afdd99d2081f72791723d3aa6422b9",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer bebí un poco de agua",
       "matches": []
     },
     {
@@ -13941,6 +15353,18 @@
       "key": "eb8498f13844663d1dacb897f8f8ec52ba43c62ca2ea2fee022282e8d010964c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te entiendo. ¿Quieres comprar algo?",
+      "matches": []
+    },
+    {
+      "key": "ebb0cc29ed9c6168eddbe10b22ed898e67765f03d6fa9a8dc79adae802a0723a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo planté fruta",
+      "matches": []
+    },
+    {
+      "key": "ebc4e21799f2eabe1d83508500ed8ed151abd69e1e26989947720f14854de943",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí manzanas ayer",
       "matches": []
     },
     {
@@ -14021,6 +15445,12 @@
       "matches": []
     },
     {
+      "key": "ecff71c13cedad9c1a4604f67751e09f42db3448ee114782a6e9242626d3918a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué bebiste ayer?",
+      "matches": []
+    },
+    {
       "key": "ed230d3e84e589451668ecfb82d138c465183ba46ffad8e600296d12d294430e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero la harina",
@@ -14042,6 +15472,12 @@
       "key": "ed86acfe4489cfbdbd041eda734ec563e4b792de92943c7bc9bbf56e09c8d6b8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "bloque",
+      "matches": []
+    },
+    {
+      "key": "edabcfebb29b4c0e62b18f6c822a2886deafd019ef4becff56ba9d36bf259399",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo bebí agua",
       "matches": []
     },
     {
@@ -14127,6 +15563,12 @@
       "matches": []
     },
     {
+      "key": "ee9853eb1adc850bc7b6420273076d4d1156541a24058ed1cb5e573aea2eb7cf",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hice una puerta",
+      "matches": []
+    },
+    {
       "key": "ee9e360872399b4c34f53193dc22a80dc923f94c51195ffc217e558db226eecf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Soy la guía. Te ayudo.",
@@ -14143,6 +15585,23 @@
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Te ayudo.",
       "matches": []
+    },
+    {
+      "key": "eedc62ddd8af37b16081e72b5f02adcae02bed62f056eadc823f5653c563b711",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿libro? Comiste libro.",
+      "matches": [
+        {
+          "rule": "UPPERCASE_SENTENCE_START",
+          "issueType": "typographical",
+          "message": "Esta frase no empieza con mayúscula.",
+          "offset": 1,
+          "length": 5,
+          "replacements": [
+            "Libro"
+          ]
+        }
+      ]
     },
     {
       "key": "eefa32114cf5a48c1a932aafd5384468c2fc99a3703877a7c832d4329f8cea4c",
@@ -14181,9 +15640,27 @@
       "matches": []
     },
     {
+      "key": "ef4a7f7bc280baaa80363d93ac2bb3c74486807d4959ce347ed91496b1d536cc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con domingo",
+      "matches": []
+    },
+    {
       "key": "ef97d3362abba1fea5df7e30f37436722f7f0f0328788a2cb197a19d4b69ff73",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Luz compró pescado",
+      "matches": []
+    },
+    {
+      "key": "ef9e6d04cd38509735268af95860953868963f47ea6c7fde7b54291cec0957c8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté una fruta hoy",
+      "matches": []
+    },
+    {
+      "key": "ef9f8e5c23a8a0dc7280d7cf8b2787d1a186685512154185c703fbd8c55f00c5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo hablé con mar",
       "matches": []
     },
     {
@@ -14285,6 +15762,12 @@
       "matches": []
     },
     {
+      "key": "f0ed0221a80de3cb170fe2cae1a91c4ffd0dbdebebe271e2058c20b1eeb1277f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "He hecho un hacha",
+      "matches": []
+    },
+    {
       "key": "f1256a7a0d7dca5a319b5b3a08c5d9d0e2c982dc05294955985b64b48c3aaca0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo una fruta.",
@@ -14350,6 +15833,12 @@
       "matches": []
     },
     {
+      "key": "f1a7749213c5a29390a45226b9e28135013fffec3ee1ca6f9562af0998a0375e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo bebí un poco de agua",
+      "matches": []
+    },
+    {
       "key": "f1a9cb51f6c0c707739fa066cc2ef40c7f63d76ac246682db1bd130e86e3fc6c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo fui al río",
@@ -14383,6 +15872,12 @@
       "key": "f21020c0c68301bd595963d28e4cf3785d1d8ebe20fb753b03c33235266b52a7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo fruta",
+      "matches": []
+    },
+    {
+      "key": "f21d0ab5b0e4a3eba30591a97fc79960c8026adff5d7eebca81bea3609d40f9d",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mañana voy a hablar con luz",
       "matches": []
     },
     {
@@ -14421,9 +15916,21 @@
       ]
     },
     {
+      "key": "f2d392a41aaf1905d16253a4247a584823640209adc9832849ed74423b2f7b19",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté fruta",
+      "matches": []
+    },
+    {
       "key": "f2fea2edca29e32266e3f3a536084e4ade38f6b40a90356539fe7e1b2a4945e5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gustan las manzanas",
+      "matches": []
+    },
+    {
+      "key": "f32f15718bc01a26568424e2c1969fb9d184cd925f321f4ae7e36c903e824174",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hace mucho frío",
       "matches": []
     },
     {
@@ -14579,6 +16086,12 @@
       "matches": []
     },
     {
+      "key": "f509c253147fb158739876ca416ee9356cf24de57dfec2dabbdfbb27ed21fa7e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo planté una fruta",
+      "matches": []
+    },
+    {
       "key": "f58a0bfc7cf6a64aded050eed709405ecf40ed69a6f353acbc3782d39b26d67c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hizo un hacha",
@@ -14637,15 +16150,33 @@
       ]
     },
     {
+      "key": "f5df219cd4f150e3174226f4893eb03c0281c2d9b7f47ff6a5bd691178c6b53c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Yo comí pan y una manzana",
+      "matches": []
+    },
+    {
       "key": "f5fa4071e3ea51eb41756abc56449c45c165b38ac30ff5b06866abb609b6f9b8",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Bien gracias y tú",
       "matches": []
     },
     {
+      "key": "f60142333532ffefbed204b4a069d2478948e0f2ff5bbca3d966257709d70cdb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he hecho una mesa",
+      "matches": []
+    },
+    {
       "key": "f60f3163e1e38a6bf04ece575b63e7741b8e1c88d16fd2fd5d2ee2cce4146e0f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, es verdad.",
+      "matches": []
+    },
+    {
+      "key": "f635e41a038eabf7191adb46b34eaa5881d5da8bba1456b0064b1084536150b3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hice una mesa",
       "matches": []
     },
     {
@@ -14784,6 +16315,12 @@
       "matches": []
     },
     {
+      "key": "f8290da1aa4d55d40044010e5dfc761153a69711afd3b4a4900cbc1c30a83b86",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Comí pan y fruta ayer",
+      "matches": []
+    },
+    {
       "key": "f85571d8e061709c9ab74816ee8cc582d54ebce171d7ac47115d559f0db626d7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Gracias",
@@ -14799,6 +16336,12 @@
       "key": "f8738aa04c65028d36670a8e28093a66e2e23ed56ac61a624097da1d1a14af43",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, gracias. Solo compro pan.",
+      "matches": []
+    },
+    {
+      "key": "f87887ec2758ce29c0cdd3414ce810b1972a5cbccdf8737c2527fdae178ace91",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy he bebido un poco de agua",
       "matches": []
     },
     {
@@ -14850,6 +16393,12 @@
       "matches": []
     },
     {
+      "key": "f97d97e8fed53662af58fe099ec890785014dfb237f9c1d783a4366323dbc369",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy hablé con luna",
+      "matches": []
+    },
+    {
       "key": "f9852a485ed1615496312b73a0709fd915ef1db9c8be1f708b686b4649f10cb9",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No, es un madera",
@@ -14874,6 +16423,12 @@
       "matches": []
     },
     {
+      "key": "fa1f30b3aa5e0bb6b7b75f6fa6bac486ccf48c0a3536de26d14076e02935905e",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con pablo",
+      "matches": []
+    },
+    {
       "key": "fa4225fcb9e600a68f6b965f845c99e8dca08f7c2d40db87c46ce72c637c0fbe",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Muy bien gracias",
@@ -14883,6 +16438,18 @@
       "key": "fa46f18ec3f6551b49bd8c258d82a51d66b332f3043f6b6130be81d89ff1a922",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito zapatos",
+      "matches": []
+    },
+    {
+      "key": "fa482baff5cd31e82ca8474116ace12efa6332e722f5da914ecdac11e4e2f465",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hablé con león hoy",
+      "matches": []
+    },
+    {
+      "key": "fa63d68daed429bd874644871ebfd81bc5f5574933693670303ff27911905291",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Planté dos frutas ayer",
       "matches": []
     },
     {
@@ -14940,6 +16507,12 @@
       "matches": []
     },
     {
+      "key": "fba4063efe58fa4ab47b887899f35f54af0bd1dd14892f8fdc83a3ccc8a165fc",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Qué tiempo hace hoy?",
+      "matches": []
+    },
+    {
       "key": "fbc91965a3c99a1f11d3ab845395cc0ecfe210c6b71300f923b729fcac6582ec",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tuve que ir a la panadería ayer",
@@ -14967,6 +16540,12 @@
       "key": "fc432e9085030a260c06bc59afbfff1cc19e9500d0a7752c8f48c53d1b268058",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Primero, la lección. Luego, las monedas.",
+      "matches": []
+    },
+    {
+      "key": "fc4cb3cfd0d068d0e419d60081629f3f8a59bfcd7bffd2073b9d548bb1e0fdb4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hice una antorcha",
       "matches": []
     },
     {
@@ -15084,6 +16663,12 @@
       "matches": []
     },
     {
+      "key": "fedd95bbec6abb2557dd7648cb69093f4cc82a850322d169ded4209cc14bba09",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer bebí agua",
+      "matches": []
+    },
+    {
       "key": "fefa55dd98ade3bb2452b0baf5f88881f1a7f30a429c5716c4aa7be0e43ea907",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "El pan es grande",
@@ -15105,6 +16690,12 @@
       "key": "ff2244daee2816bb6a1cb8463f8f6742b28c0f19e27988c6c3ad13897e9d2237",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Vendo un bloque de madera",
+      "matches": []
+    },
+    {
+      "key": "ff2b0c8742686a585e3bd1d2290b2d4ecec1ef16e11c5b179792598dfe31b4ff",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Así es!",
       "matches": []
     },
     {
@@ -15170,6 +16761,12 @@
       "key": "ffaf172dab3150e5ad04aa9354b08171b2b55f1f50f9d3cc7d4ad991f57cec34",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hay agua",
+      "matches": []
+    },
+    {
+      "key": "ffb2be8969dc7c655f462e60432d34858fea122410bf082b07580cfd7778a242",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Hoy planté una fruta",
       "matches": []
     },
     {

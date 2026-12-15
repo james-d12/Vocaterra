@@ -1,0 +1,27 @@
+{
+  "answerSetId": "diary-weather",
+  "dialects": ["es-MX", "es-CO", "es-AR"],
+  "answers": [
+    {
+      "answerId": "sun",
+      "canonical": "hoy hace sol",
+      "aliases": ["hace sol", "hoy hace mucho sol"]
+    },
+    {
+      "answerId": "cold",
+      "canonical": "hoy hace frío",
+      "aliases": ["hace frío", "hoy hace mucho frío"]
+    },
+    {
+      "answerId": "hot",
+      "canonical": "hoy hace calor",
+      "aliases": ["hace calor", "hoy hace mucho calor"]
+    },
+    {
+      "answerId": "fair",
+      "canonical": "hoy hace buen tiempo",
+      "aliases": ["hace buen tiempo", "hoy hace buen tiempo"]
+    },
+    { "include": "help-dont-know-again-slower" }
+  ]
+}

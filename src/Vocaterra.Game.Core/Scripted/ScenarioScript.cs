@@ -505,6 +505,16 @@ public sealed class ScenarioScript
                 _index++;
                 _phase = Phase.Waiting; // the teacher's turn is on the worker: the script waits for it, as for a line said in a talk
                 break;
+            case ScriptStepKind.DiaryAnswer:
+                _line = step.Value;
+                if (_hooks.DiaryAnswer?.Invoke(step.Value) != true)
+                {
+                    _log($"diary-answer {step.Value}: no diary question is waiting or no turn worker is running");
+                }
+
+                _index++;
+                _phase = Phase.Waiting; // the diary answer is on the worker: wait for it to finish before the next step (DY05)
+                break;
             case ScriptStepKind.SetNeed:
                 _hooks.SetNeed?.Invoke(step.Value);
                 _index++;

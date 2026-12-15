@@ -57,6 +57,7 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
         CheckLikingVerb();
         CheckTense();
         CheckNearFuture();
+        CheckPerfectParticiple();
         CheckIrWithoutA();
         CheckSerEstar();
         CheckSerOfPlace();
@@ -368,6 +369,12 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
                 continue;
             }
 
+            if (IsPerfectAuxiliary(i))
+            {
+                AddPerfectTense(i, future: false, "C.tense-perfect-past");
+                continue;
+            }
+
             var finite = Readings(i, static r => IsFiniteVerb(r) && r.Tense is not null);
             if (finite.Count == 0
                 || finite.Any(static r => r.Tense is LexiconSchema.Preterite or LexiconSchema.Imperfect or LexiconSchema.Conditional))
@@ -664,6 +671,12 @@ internal sealed partial class SpanishAgreementChecker : IAgreementChecker
 
                     if (afterIrA.ContainsKey(i) || afterModal.ContainsKey(i))
                     {
+                        continue;
+                    }
+
+                    if (IsPerfectAuxiliary(i))
+                    {
+                        AddPerfectTense(i, future: true, "C.tense-perfect-future");
                         continue;
                     }
 

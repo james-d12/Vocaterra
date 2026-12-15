@@ -16,6 +16,7 @@ public static class GameFiles
     public const string Controls = "game/controls.json";
     public const string Damage = "game/damage.json";
     public const string Day = "game/day.json";
+    public const string Diary = "game/diary.json";
     public const string Equipment = "game/equipment.json";
     public const string HostEvents = "game/host-events.json";
     public const string Items = "game/items.json";
@@ -46,7 +47,7 @@ public static class GameFiles
     /// <summary>Every entry of the table, files and folders, in the order above.</summary>
     public static IReadOnlyList<string> All { get; } =
     [
-        Actions, Biomes, Checks, Controls, Damage, Day, Equipment, HostEvents, Items, Land, Lessons, LessonsFolder, Light, Needs, Nouns,
+        Actions, Biomes, Checks, Controls, Damage, Day, Diary, Equipment, HostEvents, Items, Land, Lessons, LessonsFolder, Light, Needs, Nouns,
         Npcs, NpcsFolder, ObjectivesFolder, Phrases, Procedures, ProceduresFolder, Recipes, Scene, Session, Stations, Temperature, Tips,
         Underground, Weather, Words, World, WorldOptions,
     ];

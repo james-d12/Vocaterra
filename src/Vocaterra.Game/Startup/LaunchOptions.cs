@@ -310,6 +310,12 @@ public sealed partial record LaunchOptions
     /// <summary>Whether the inventory screen is opened once the script is done (<c>--inventory</c>).</summary>
     public bool ShowInventory { get; init; }
 
+    /// <summary>Whether the diary is opened once the script is done (<c>--diary</c>, DY01).</summary>
+    public bool ShowDiary { get; init; }
+
+    /// <summary>Whether the diary opens on its Entries tab (<c>--diary-entries</c>, DY05).</summary>
+    public bool ShowDiaryEntries { get; init; }
+
     /// <summary>The menu page opened once the script is done (<c>--menu</c>, <c>--settings</c>, <c>--controls</c>: a test aid for its screenshots), or <see langword="null"/>.</summary>
     public MenuPage? ShowMenu { get; init; }
 

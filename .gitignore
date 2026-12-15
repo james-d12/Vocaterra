@@ -24,6 +24,7 @@ __pycache__/
 
 # Claude Code: agent worktrees, gate logs, test timing runs, content loop logs and new briefs/reports are local; agents/ is committed
 .claude/worktrees/
+.worktree-pool-owner
 .claude/gate-logs/
 .claude/test-timings/
 .claude/content-loop/

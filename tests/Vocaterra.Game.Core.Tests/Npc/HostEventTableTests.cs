@@ -83,7 +83,7 @@ public sealed class HostEventTableTests
     [InlineData("""{ "kind": "take_item", "item": "axe", "count": 2 }""", "the item's stack")] // the axe stacks one
     [InlineData("""{ "kind": "give_item", "item": "bread", "count": 0 }""", "the count of mayor's 'mayor.do'")]
     [InlineData("""{ "kind": "give_item", "item": "bread", "count": "two" }""", "the count of mayor's 'mayor.do'")]
-    [InlineData("""{ "kind": "give_item", "item": "book", "count": 2 }""", "the item's stack")] // the book stacks one
+    [InlineData("""{ "kind": "give_item", "item": "stake", "count": 2 }""", "the item's stack")] // the stake stacks one
     [InlineData("""{ "kind": "point_at_place" }""", "'place' is missing")]
     [InlineData("""{ "kind": "point_at_slot", "slot": "" }""", "'slot' is missing")]
     public void AnActionThatDoesNotHoldTogetherIsRefused(string action, string problem)
