@@ -276,6 +276,11 @@ code comments and here, with the reason:
   inserted `h` next to an aspirated `s`; the skip is counted as `unclaimed:another-dialect-variant-chosen` and did not occur in the runs made).
   In `Gop` mode an extra phone does not lower the word score (it is tagged, not scored: `hola` with an inserted `h` scores 1 for every phone and
   carries `pron.silent_h`; `Greedy` takes 0.5 off the neighbour), so the substitution claims are limited to substituted phones.
+  *Narrowed in M153 (seed `7eW3Enyr2cc8`, deep, «rehén opinasteis»):* in `Gop` mode, with one frame per phone and no blank between, a spoken variant that has
+  two equal phones in a row (the hiatus «ee» of «rehén») makes no claim (`unclaimed:repeated-reference-phone-without-blank`). CTC needs a blank frame between
+  two equal reference phones and the audio has none, so the aligner borrows the frame of the phone before the pair (heard `r`, not the injected `eɪ`) and
+  correctly tags nothing: the injection cannot be heard in that shape. With two frames per phone or a blank between the claim is kept
+  (`RepeatedReferencePhoneWithoutBlank_IsNotClaimed_ButWithTwoFramesIsScoredExactly` pins both). `Greedy` does not need the blank and is still claimed.
 - **O11.** BKT: with `slip + guess` safely below 1 a correct answer never lowers P(known) and the posterior of a wrong answer never raises it,
   but the learning step that follows adds `(1 - posterior) * learn`, so the full step after a wrong answer can rise when P(known) is low (0.1
   becomes 0.112 with the default parameters). That is the model, so the monotone claim is made for the posterior, and the full step is checked
