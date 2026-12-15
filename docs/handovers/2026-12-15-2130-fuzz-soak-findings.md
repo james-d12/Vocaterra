@@ -26,8 +26,13 @@ milestones M151 to M153; the sixth (O14 seed `82JV07Y4rw84`, 2026-12-08, on `b33
 Also seen, not ours to fix: GitHub created the 02:17 UTC scheduled runs 12 to 16 hours late (14:50 to 18:09 UTC).
 
 ## Working tree and running work
-- Agents in pool slots, each on a local milestone branch from `feature/fuzz-soak-findings`; briefs and reports in `.claude/briefs/`
-  (`m150-*.md` to `m153-*.md`).
+- Running (launched 2026-12-15 21:40Z), each on a local branch from `cd93826b`; briefs `.claude/briefs/m15x-*.md`, reports
+  `.claude/briefs/m15x-report.md`:
+  - M150 (Haiku 5.5): `slot-2`, branch `M150-soak-pipeline`, brief `m150-soak-pipeline.md`.
+  - M151 (Sonnet 5.5, medium): `slot-3`, branch `M151-name-slot-verb`, brief `m151-name-slot-verb.md`.
+  - M152 (Sonnet 5.5, medium): `slot-4`, branch `M152-grammar-findings`, brief `m152-grammar-findings.md`.
+  - M153 (Sonnet 5.5, medium): `slot-5` (pool run with `VOCATERRA_WORKTREE_SLOTS=5`), branch `M153-hiatus-vowel`, brief `m153-hiatus-vowel.md`.
+- If a report is lost: inspect the branch against its brief and relaunch in the same slot.
 
 ## Unfinished and blocked
 - M150 to M153 running. Gate them (batched) with `--pr`, record, push, open one PR to `main`.
