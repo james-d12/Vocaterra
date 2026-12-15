@@ -35,9 +35,11 @@ public sealed class FuzzLanguageStreamTests
     // pan, which the analyzer now reads as conj.person); the text digest did not move. The sentence digest again at M69, whose skeletons gained two shapes (estar en and
     // a place; a subject with de before ser), whose realiser agrees a verb with a subject pronoun right after it behind a question word (and re-rolls a literal verb that
     // cannot), agrees a predicate adjective with a subject with de as well, and no longer re-rolls a literal that is the head of the phrase before it (buenas tardes);
-    // the text digest did not move.
+    // the text digest did not move. The sentence digest again at M152, whose realiser agrees a verb with the neuter demonstrative before it (eso es comida) and a ser with no
+    // subject before a literal noun with no plural (no es comida) in the third person singular, and re-rolls podar before any word that can be an infinitive; the text digest
+    // did not move.
     private const string TextDigest = "24826CDAB4703637C13D991FE7D2FF0010F467C05BCD9D5C6C2F1AF9065D8D25";
-    private const string SentenceDigest = "014D2B4BB2BE591D66B333860F5D17EA2BD9443272F936A8AEF7C912B7E1F8CB";
+    private const string SentenceDigest = "DA9FB09C618F76C3243F4BE75C77900AA5B45155619ABBEBBA3B143EFA1C3728";
 
     [Fact]
     public void TheSpanishRecordUsesTheSpanishPackAndTheWholeMutationSet()

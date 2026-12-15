@@ -1,8 +1,10 @@
 # The long soak of the NLP fuzz suite: every night, and on demand from the Actions tab (or `gh workflow run fuzz-soak.yml -f minutes=60`).
 # scripts/fuzz-soak.sh runs tests/Vocaterra.Nlp.Fuzzing.Tests again and again, each pass with fresh CsCheck seeds, until the time budget is
-# spent or a pass fails. A failure writes its CsCheck seed and test name to the job summary; replay it with the seed input below, or locally
-# with `scripts/fuzz-soak.sh --depth <depth> --seed <seed> --filter 'FullyQualifiedName~<class>'`. CI's own test-nlp-and-fuzz job (ci.yml) keeps
-# running the suite once at its default depth on every push and pull request.
+# spent or a pass fails. The nightly run keeps going past a failing pass (keep_going, on by default), so each night runs its full budget and
+# lists every failing test. Each failure gets one record in the job summary: the pass, the test (Class.Method), its CsCheck seed and its oracle
+# line, and a replay command filtered to that test. Replay one with the seed input below, or locally with
+# `scripts/fuzz-soak.sh --depth <depth> --seed <seed> --filter 'FullyQualifiedName~<Class>.<Method>'`. CI's own test-nlp-and-fuzz job (ci.yml)
+# keeps running the suite once at its default depth on every push and pull request.
 name: Fuzz soak
 
 on:
@@ -21,6 +23,11 @@ on:
         type: choice
         options: [soak, deep, default]
         default: soak
+      keep_going:
+        description: "Run on past a failing pass, listing every failure (a seed replay is always one pass)"
+        required: false
+        type: boolean
+        default: true
       filter:
         description: "Optional dotnet test filter, e.g. FullyQualifiedName~PipelineFuzzTests"
         required: false
@@ -78,8 +85,11 @@ jobs:
           SOAK_DEPTH: ${{ inputs.depth || 'soak' }}
           SOAK_FILTER: ${{ inputs.filter || '' }}
           SOAK_SEED: ${{ inputs.seed || '' }}
+          # The schedule has no inputs: it always keeps going.
+          SOAK_KEEP_GOING: ${{ github.event_name == 'schedule' || inputs.keep_going == true }}
         run: |
           args=(--no-build --minutes "$SOAK_MINUTES" --depth "$SOAK_DEPTH" --results "$RUNNER_TEMP/fuzz-soak")
+          [ "$SOAK_KEEP_GOING" = true ] && args+=(--keep-going)
           [ -n "$SOAK_FILTER" ] && args+=(--filter "$SOAK_FILTER")
           [ -n "$SOAK_SEED" ] && args+=(--seed "$SOAK_SEED")
           scripts/fuzz-soak.sh "${args[@]}"

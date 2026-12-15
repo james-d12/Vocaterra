@@ -27,6 +27,14 @@ public interface IAnalysisRules
     /// <param name="lemma">The pronoun lemma.</param>
     bool IsClitic(string lemma);
 
+    /// <summary>
+    /// M154: true for a clitic that makes a well-formed clause with a finite verb of any person, an object that is no reflexive of the verb's own subject (Spanish: <c>te</c>, <c>os</c>,
+    /// <c>lo</c>, <c>la</c>, <c>los</c>, <c>las</c>, <c>le</c>, <c>les</c>: <c>te vemos</c>), unlike <c>me</c> and <c>se</c>, which need the verb's person (<c>me vemos</c> is no clause). The
+    /// near-miss rule does not take such a clitic before a verb for a slip of another clitic.
+    /// </summary>
+    /// <param name="lemma">The clitic.</param>
+    bool IsClauseCliticOfAnyVerb(string lemma) => false;
+
     /// <summary>True for the pronouns that stand before a verb or before another such pronoun (Spanish: <c>me</c>, <c>te</c>, <c>se</c>, <c>lo</c>, <c>la</c>).</summary>
     /// <param name="lemma">The pronoun lemma.</param>
     bool IsPreverbalPronoun(string lemma);

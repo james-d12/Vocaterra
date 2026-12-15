@@ -3,10 +3,16 @@
 # until a time budget is spent or a pass fails. The nightly and on-demand `fuzz-soak` workflow (.github/workflows/fuzz-soak.yml) runs it;
 # it runs the same way locally, where every build and pass goes through scripts/limited.sh.
 #
-#   scripts/fuzz-soak.sh                         120 minutes at the soak depth
+#   scripts/fuzz-soak.sh                         120 minutes at the soak depth, stopping at the first failing pass
+#   scripts/fuzz-soak.sh --keep-going            the same, but run on past failing passes (the nightly run does this)
 #   scripts/fuzz-soak.sh --minutes 30 --depth deep
 #   scripts/fuzz-soak.sh --filter 'FullyQualifiedName~PipelineFuzzTests'   soak one oracle
 #   scripts/fuzz-soak.sh --seed 6VTk-wxfywU1     replay a failure: one pass with CsCheck_Seed set
+#
+# Every failed test of every pass gets one record: the pass, the test (Class.Method), its CsCheck seed and its oracle line (the `[O…` line
+# of the error). The console and the job summary list the records, each with a replay command that filters to that one test:
+#   scripts/fuzz-soak.sh --depth <depth> --seed <seed> --filter 'FullyQualifiedName~<Class>.<Method>'
+# (a seed replayed without the filter runs the whole suite, 20 to 80 minutes; the test alone takes under a minute or two).
 #
 # Options:
 #   --minutes N      time budget (default 120, at most 330). A new pass starts only if the last pass's duration still fits in what is left.
@@ -18,12 +24,14 @@
 #   --filter F       dotnet test --filter, ANDed with nothing else (the suite is all Category=Fuzz).
 #   --seed S         CsCheck_Seed for a replay; runs one pass. The facts that pass their own fixed seed are unaffected.
 #   --max-passes N   stop after N passes (default: no limit).
-#   --keep-going     do not stop at the first failing pass.
+#   --keep-going     do not stop at the first failing pass; every pass runs and every failure is listed (the nightly run passes it).
+#                    Locally the default is to stop at the first failing pass.
 #   --results DIR    where the logs and TRX files go (default .claude/test-timings/fuzz-soak-<stamp>).
 #   --no-build       skip the build.
 #
 # Exit code: 0 if every pass passed, 1 if a pass failed, 2 on a usage error, the build's code if it failed.
-# On GitHub Actions ($GITHUB_STEP_SUMMARY set) a table of the passes and every "Set seed" line is written to the job summary.
+# On GitHub Actions ($GITHUB_STEP_SUMMARY set) the job summary gets the passes table, a failures table (pass, test, seed, oracle line)
+# and one replay command per distinct failing test.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -31,7 +39,7 @@ PROJECT=tests/Vocaterra.Nlp.Fuzzing.Tests/Vocaterra.Nlp.Fuzzing.Tests.csproj
 CONFIG="${VOCATERRA_CONFIG:-Release}"
 
 usage() {
-  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//' >&2
+  awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2
   exit "${1:-2}"
 }
 
@@ -105,6 +113,38 @@ describe_depth() {
     "signal ${VOCATERRA_FUZZ_ITERATIONS_SIGNAL:-1000}, pipeline ${VOCATERRA_FUZZ_ITERATIONS_PIPELINE:-300}," \
     "content ${VOCATERRA_FUZZ_ITERATIONS_CONTENT:-500}"
 }
+
+# The replay command for one failure: its seed, and a filter on its own test (a user's own --filter is left out: the test's is narrower).
+# Fields: Class (the short class name), Method, seed. A failure without a TRX record has no class and gets no filter.
+replay_command() {
+  local cls="$1" method="$2" seed_value="$3" cmd="scripts/fuzz-soak.sh --depth $depth"
+  [ -n "$seed_value" ] && cmd+=" --seed $seed_value"
+  [ -n "$cls" ] && cmd+=" --filter 'FullyQualifiedName~$cls.$method'"
+  echo "$cmd"
+}
+
+# Appends one record per failed test of pass $1 (its TRX file $2; the console log $3 when the TRX is missing) to the failures array.
+# A record has five fields separated by the unit separator (\x1f, not a whitespace IFS character so empty fields survive):
+# pass, class (short name), method, seed, oracle line.
+failures=()
+collect_failures() {
+  local pass_no="$1" trx="$2" log_file="$3" line found=0 full
+  if [ -f "$trx" ]; then
+    while IFS= read -r line; do
+      IFS=$'\x1f' read -r _ cls method seed_value oracle <<< "$line"
+      failures+=("$pass_no"$'\x1f'"${cls##*.}"$'\x1f'"$method"$'\x1f'"$seed_value"$'\x1f'"$oracle")
+      found=1
+    done < <(python3 -I "$ROOT/scripts/lib/fuzz-failures.py" "$trx" "$pass_no")
+  fi
+  if [ "$found" -eq 0 ]; then
+    # No TRX record (the run died before writing it): take the seed and oracle line from the console log, with no test name.
+    local seed_value oracle
+    seed_value="$(grep -o 'Set seed: "[^"]*"' "$log_file" 2>/dev/null | head -n 1 | sed -E 's/^Set seed: "//; s/"$//')"
+    oracle="$(grep -m 1 '^\[O' "$log_file" 2>/dev/null | cut -c1-300)"
+    failures+=("$pass_no"$'\x1f'""$'\x1f'"(no TRX record, see $log_file)"$'\x1f'"$seed_value"$'\x1f'"$oracle")
+  fi
+}
+
 echo "fuzz-soak: ${minutes} min budget, depth $depth ($(describe_depth))${filter:+, filter \"$filter\"}${seed:+, replaying seed $seed}; logs in $results"
 
 budget=$((minutes * 60))
@@ -113,7 +153,6 @@ pass=0
 failed=0
 last=0
 rows=()
-seeds=()
 while :; do
   now=$(date +%s)
   elapsed=$((now - start))
@@ -139,9 +178,7 @@ while :; do
   else
     failed=$((failed + 1))
     rows+=("| $pass | ${last} s | **failed (exit $rc)** | ${counts_line:-?} |")
-    while IFS= read -r line; do
-      seeds+=("pass $pass: $line")
-    done < <(grep -E 'Set seed|Failed [A-Za-z_.]+ \[' "$log" | sed -E 's/^ *//' | awk '!seen[$0]++')
+    collect_failures "$pass" "$results/pass-$pass.trx" "$log"
     [ "$keep_going" -eq 1 ] || break
   fi
 done
@@ -149,10 +186,15 @@ total=$(($(date +%s) - start))
 
 echo
 echo "fuzz-soak: $pass pass(es) in ${total} s, $failed failed"
-for s in "${seeds[@]}"; do echo "  $s"; done
-if [ "$failed" -gt 0 ]; then
-  echo "Replay a failure: scripts/fuzz-soak.sh --depth $depth --seed <seed>${filter:+ --filter '$filter'}" \
-    "(or CsCheck_Seed=<seed> with the same VOCATERRA_FUZZ_ITERATIONS* values)"
+if [ "${#failures[@]}" -gt 0 ]; then
+  echo "Failures (${#failures[@]}):"
+  for record in "${failures[@]}"; do
+    IFS=$'\x1f' read -r pass_no cls method seed_value oracle <<< "$record"
+    echo "  pass $pass_no: ${cls:+$cls.}${method:-?}${seed_value:+, seed $seed_value}"
+    [ -n "$oracle" ] && echo "    oracle: $oracle"
+    echo "    replay: $(replay_command "$cls" "$method" "$seed_value")"
+  done
+  echo "Replay a failure as above (or CsCheck_Seed=<seed> with the same VOCATERRA_FUZZ_ITERATIONS* values)."
 fi
 
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
@@ -164,12 +206,27 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo "| Pass | Time | Result | Counts |"
     echo "|---|---|---|---|"
     for r in "${rows[@]}"; do echo "$r"; done
-    if [ "${#seeds[@]}" -gt 0 ]; then
+    if [ "${#failures[@]}" -gt 0 ]; then
+      distinct=$(for record in "${failures[@]}"; do IFS=$'\x1f' read -r _ cls method _ _ <<< "$record"; echo "$cls.$method"; done | sort -u | wc -l)
       echo
-      echo "**Failures** (replay with \`scripts/fuzz-soak.sh --depth $depth --seed <seed>\`, or run the workflow with the seed input):"
+      echo "**${#failures[@]} failure(s) across $distinct distinct test(s).**"
+      echo
+      echo "| Pass | Test (\`Class.Method\`) | Seed | Oracle line |"
+      echo "|---|---|---|---|"
+      for record in "${failures[@]}"; do
+        IFS=$'\x1f' read -r pass_no cls method seed_value oracle <<< "$record"
+        test_cell="${cls:+\`$cls.$method\`}"
+        test_cell="${test_cell:-$method}"
+        oracle="${oracle//|/\\|}"
+        echo "| $pass_no | $test_cell | \`${seed_value:--}\` | ${oracle:--} |"
+      done
+      echo
+      echo "Replay one per distinct test (its first failure's seed):"
       echo
       echo '```'
-      for s in "${seeds[@]}"; do echo "$s"; done
+      printf '%s\n' "${failures[@]}" | awk -F$'\x1f' '!seen[$2 "." $3]++' | while IFS=$'\x1f' read -r _ cls method seed_value _; do
+        replay_command "$cls" "$method" "$seed_value"
+      done
       echo '```'
     fi
   } >> "$GITHUB_STEP_SUMMARY"
