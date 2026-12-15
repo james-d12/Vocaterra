@@ -49,7 +49,7 @@ internal sealed class LintFixture : IDisposable
     public static LintOptions GateOptions => new() { HostPools = HostPoolList };
 
     /// <summary>
-    /// The pools the host says (CL09, the list of <c>scripts/lib/host-pools.sh</c>): <c>guide.*</c>, each lesson's <c>&lt;id&gt;.*</c> and each NPC's <c>&lt;id&gt;.class_offer</c> and <c>&lt;id&gt;.lesson_*</c>.
+    /// The pools the host says (CL09, the list of <c>scripts/lib/host-pools.sh</c>): <c>guide.*</c>, <c>diary.*</c>, each lesson's <c>&lt;id&gt;.*</c> and each NPC's <c>&lt;id&gt;.class_offer</c> and <c>&lt;id&gt;.lesson_*</c>.
     /// The lessons and the NPCs are read from the bundle's host files, the one bundle the core's tests run on (R02).
     /// </summary>
     public static IReadOnlyList<string> HostPoolList { get; } = BuildHostPools();
@@ -62,7 +62,7 @@ internal sealed class LintFixture : IDisposable
             return document.RootElement.GetProperty(property).EnumerateArray().Select(static e => e.GetString()!).ToList();
         }
 
-        var pools = new List<string> { "guide.*" };
+        var pools = new List<string> { "guide.*", "diary.*" };
         pools.AddRange(Ids("lessons.json", "lessons").Select(static id => id + ".*"));
         foreach (var npc in Ids("npcs.json", "npcs"))
         {
