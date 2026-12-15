@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Vocaterra.Nlp.Asr;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Audio;
+using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Prompts;
 using Vocaterra.Nlp.Core.Stages;
 using Vocaterra.Nlp.Core.Taxonomy;
@@ -804,6 +805,35 @@ public class PipelineTests
 
         Assert.Throws<ArgumentException>(() =>
             TestSupport.Pipeline(TestSupport.WorkedExample).Evaluate(TestSupport.Clip(), Prompt(TestSupport.OpenPrompt), context));
+    }
+
+    [Fact]
+    public void SameTurnRngAdvancesAcrossDecisionAndResponseDraws()
+    {
+        // On a communicated line with an error (worked example at mayor.open), Decide advances the turn's SeededRng during AgentStateMachine.Step,
+        // and Respond continues on that same stream rather than resetting to state 0.
+        var prompt = Prompt(TestSupport.OpenPrompt);
+        var pipeline = TestSupport.Pipeline(TestSupport.WorkedExample);
+        var feedbackPool = TestSupport.Bundle.Dialogue.Pools["feedback.recast"];
+        Assert.True(feedbackPool.Variants.Count > 1, "feedback.recast must have multiple variants to observe RNG progression");
+
+        var divergedFromFreshStateZero = false;
+        for (long counter = 0; counter < 30; counter++)
+        {
+            var context = TestSupport.Context(counter: counter);
+            var first = pipeline.Evaluate(TestSupport.Clip(), prompt, context);
+            var second = pipeline.Evaluate(TestSupport.Clip(), prompt, context);
+            Assert.Equal(first.Response.Lines, second.Response.Lines);
+
+            var recastLine = Assert.Single(first.Response.Lines, static line => line.IsRecast);
+            var freshStateZero = Vocaterra.Nlp.Response.Templates.DialogueSelector.Select(feedbackPool, SeededRng.ForInteraction(context.WorldSeed, context.AgentId, counter));
+            if (!string.Equals(recastLine.LineId, freshStateZero.LineId, StringComparison.Ordinal))
+            {
+                divergedFromFreshStateZero = true;
+            }
+        }
+
+        Assert.True(divergedFromFreshStateZero, "Respond should advance the turn's RNG stream after Decide rather than resetting to state 0.");
     }
 
     /// <summary>

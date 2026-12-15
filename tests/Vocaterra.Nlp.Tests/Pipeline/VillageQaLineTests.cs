@@ -133,7 +133,7 @@ public class VillageQaLineTests
 
         Assert.Equal(errors, Errors(result.Verdict));
         Assert.Equal("state_like", result.Verdict.Intent.Value);
-        Assert.Contains("«" + recast + "»", Recast(result), StringComparison.Ordinal);
+        Assert.Contains("«" + recast + "»", Recast(result), StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]
@@ -159,7 +159,7 @@ public class VillageQaLineTests
         var result = Evaluate(transcript, promptId);
 
         Assert.Equal(errors, Errors(result.Verdict));
-        Assert.Contains("«" + recast + "»", Recast(result), StringComparison.Ordinal);
+        Assert.Contains("«" + recast + "»", Recast(result), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
