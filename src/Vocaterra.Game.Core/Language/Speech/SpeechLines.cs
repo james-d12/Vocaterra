@@ -217,6 +217,16 @@ public static class SpeechLines
             }
         }
 
+        // A lesson can reuse a phrase at another NPC, or select a review candidate with a different home prompt.
+        foreach (var (speaker, id) in npcs.LessonSuggestions)
+        {
+            if (speaker != SpeechSpeakers.Guide && npcs.Find(speaker) is not null
+                && phrases.Find(id) is { IsLearnerPhrase: true, NamesPlayer: false } row && npcPhrases.Add((speaker, id)))
+            {
+                lines.Add(new SpeechLine(SpeechFiles.PhraseId(id, speaker), speaker, row.Spanish, SpeechKind.Phrase));
+            }
+        }
+
         lines.Sort(static (a, b) => string.CompareOrdinal(a.LineId, b.LineId));
         for (var i = 0; i < lines.Count; i++)
         {

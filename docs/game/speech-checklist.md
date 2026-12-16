@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2194 of the 2194 files have no mark (guide 712, mayor 298, baker 264, farmer 222, shopkeeper 204, fisher 196, smith 166, innkeeper 132). Two files a line: the normal speed and the slow one.
+**To hear:** 2270 of the 2270 files have no mark (guide 712, mayor 308, baker 278, farmer 234, shopkeeper 222, fisher 206, smith 178, innkeeper 132). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -1131,8 +1131,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | personas.shop.1 | speech/mayor/personas.shop.1.wav | mayor | 1.0 | Muy bien. La tienda está allí. ¡Hasta luego! |  |
 | phrase.adios | speech/guide/phrase.adios.slow.wav | guide | 0.8 | Adiós. |  |
 | phrase.adios | speech/guide/phrase.adios.wav | guide | 1.0 | Adiós. |  |
+| phrase.adios.baker | speech/baker/phrase.adios.baker.slow.wav | baker | 0.8 | Adiós. |  |
+| phrase.adios.baker | speech/baker/phrase.adios.baker.wav | baker | 1.0 | Adiós. |  |
+| phrase.adios.farmer | speech/farmer/phrase.adios.farmer.slow.wav | farmer | 0.8 | Adiós. |  |
+| phrase.adios.farmer | speech/farmer/phrase.adios.farmer.wav | farmer | 1.0 | Adiós. |  |
+| phrase.adios.fisher | speech/fisher/phrase.adios.fisher.slow.wav | fisher | 0.72 | Adiós. |  |
+| phrase.adios.fisher | speech/fisher/phrase.adios.fisher.wav | fisher | 0.9 | Adiós. |  |
 | phrase.adios.mayor | speech/mayor/phrase.adios.mayor.slow.wav | mayor | 0.8 | Adiós. |  |
 | phrase.adios.mayor | speech/mayor/phrase.adios.mayor.wav | mayor | 1.0 | Adiós. |  |
+| phrase.adios.shopkeeper | speech/shopkeeper/phrase.adios.shopkeeper.slow.wav | shopkeeper | 0.8 | Adiós. |  |
+| phrase.adios.shopkeeper | speech/shopkeeper/phrase.adios.shopkeeper.wav | shopkeeper | 1.0 | Adiós. |  |
+| phrase.adios.smith | speech/smith/phrase.adios.smith.slow.wav | smith | 0.8 | Adiós. |  |
+| phrase.adios.smith | speech/smith/phrase.adios.smith.wav | smith | 1.0 | Adiós. |  |
 | phrase.aqui-tienes-cinco-bloques | speech/guide/phrase.aqui-tienes-cinco-bloques.slow.wav | guide | 0.8 | Aquí tienes cinco bloques de madera. |  |
 | phrase.aqui-tienes-cinco-bloques | speech/guide/phrase.aqui-tienes-cinco-bloques.wav | guide | 1.0 | Aquí tienes cinco bloques de madera. |  |
 | phrase.aqui-tienes-cinco-bloques.baker | speech/baker/phrase.aqui-tienes-cinco-bloques.baker.slow.wav | baker | 0.8 | Aquí tienes cinco bloques de madera. |  |
@@ -1175,6 +1185,14 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.ayuda.mayor | speech/mayor/phrase.ayuda.mayor.wav | mayor | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.baker | speech/baker/phrase.bien-gracias.baker.slow.wav | baker | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.baker | speech/baker/phrase.bien-gracias.baker.wav | baker | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.farmer | speech/farmer/phrase.bien-gracias.farmer.slow.wav | farmer | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.farmer | speech/farmer/phrase.bien-gracias.farmer.wav | farmer | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.mayor | speech/mayor/phrase.bien-gracias.mayor.slow.wav | mayor | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.mayor | speech/mayor/phrase.bien-gracias.mayor.wav | mayor | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.shopkeeper | speech/shopkeeper/phrase.bien-gracias.shopkeeper.slow.wav | shopkeeper | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.shopkeeper | speech/shopkeeper/phrase.bien-gracias.shopkeeper.wav | shopkeeper | 1.0 | Bien, gracias. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera. |  |
 | phrase.buscare-madera.smith | speech/smith/phrase.buscare-madera.smith.slow.wav | smith | 0.8 | Buscaré madera. |  |
@@ -1205,6 +1223,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.cuanto-cuesta-el-terreno.mayor | speech/mayor/phrase.cuanto-cuesta-el-terreno.mayor.wav | mayor | 1.0 | ¿Cuánto cuesta el terreno? |  |
 | phrase.cuanto-cuesta.baker | speech/baker/phrase.cuanto-cuesta.baker.slow.wav | baker | 0.8 | ¿Cuánto cuesta? |  |
 | phrase.cuanto-cuesta.baker | speech/baker/phrase.cuanto-cuesta.baker.wav | baker | 1.0 | ¿Cuánto cuesta? |  |
+| phrase.cuanto-cuesta.shopkeeper | speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Cuánto cuesta? |  |
+| phrase.cuanto-cuesta.shopkeeper | speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.wav | shopkeeper | 1.0 | ¿Cuánto cuesta? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.slow.wav | guide | 0.8 | ¿Cuánto es todo? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.wav | guide | 1.0 | ¿Cuánto es todo? |  |
 | phrase.cuanto-es-todo.farmer | speech/farmer/phrase.cuanto-es-todo.farmer.slow.wav | farmer | 0.8 | ¿Cuánto es todo? |  |
@@ -1239,6 +1259,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.es-caro | speech/guide/phrase.es-caro.wav | guide | 1.0 | Es caro. |  |
 | phrase.es-caro.farmer | speech/farmer/phrase.es-caro.farmer.slow.wav | farmer | 0.8 | Es caro. |  |
 | phrase.es-caro.farmer | speech/farmer/phrase.es-caro.farmer.wav | farmer | 1.0 | Es caro. |  |
+| phrase.es-caro.shopkeeper | speech/shopkeeper/phrase.es-caro.shopkeeper.slow.wav | shopkeeper | 0.8 | Es caro. |  |
+| phrase.es-caro.shopkeeper | speech/shopkeeper/phrase.es-caro.shopkeeper.wav | shopkeeper | 1.0 | Es caro. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.wav | guide | 1.0 | Es el herrero. |  |
 | phrase.es-el-herrero.mayor | speech/mayor/phrase.es-el-herrero.mayor.slow.wav | mayor | 0.8 | Es el herrero. |  |
@@ -1257,6 +1279,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.esta-lejos.fisher | speech/fisher/phrase.esta-lejos.fisher.wav | fisher | 0.9 | ¿Está lejos? |  |
 | phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.slow.wav | guide | 0.8 | Fue a la panadería. |  |
 | phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.wav | guide | 1.0 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.baker | speech/baker/phrase.fue-a-la-panaderia.baker.slow.wav | baker | 0.8 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.baker | speech/baker/phrase.fue-a-la-panaderia.baker.wav | baker | 1.0 | Fue a la panadería. |  |
 | phrase.fue-a-la-panaderia.mayor | speech/mayor/phrase.fue-a-la-panaderia.mayor.slow.wav | mayor | 0.8 | Fue a la panadería. |  |
 | phrase.fue-a-la-panaderia.mayor | speech/mayor/phrase.fue-a-la-panaderia.mayor.wav | mayor | 1.0 | Fue a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
@@ -1269,8 +1293,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.fuimos-a-la-panaderia.mayor | speech/mayor/phrase.fuimos-a-la-panaderia.mayor.wav | mayor | 1.0 | Fuimos a la panadería. |  |
 | phrase.gracias | speech/guide/phrase.gracias.slow.wav | guide | 0.8 | Gracias. |  |
 | phrase.gracias | speech/guide/phrase.gracias.wav | guide | 1.0 | Gracias. |  |
+| phrase.gracias.baker | speech/baker/phrase.gracias.baker.slow.wav | baker | 0.8 | Gracias. |  |
+| phrase.gracias.baker | speech/baker/phrase.gracias.baker.wav | baker | 1.0 | Gracias. |  |
+| phrase.gracias.farmer | speech/farmer/phrase.gracias.farmer.slow.wav | farmer | 0.8 | Gracias. |  |
+| phrase.gracias.farmer | speech/farmer/phrase.gracias.farmer.wav | farmer | 1.0 | Gracias. |  |
+| phrase.gracias.fisher | speech/fisher/phrase.gracias.fisher.slow.wav | fisher | 0.72 | Gracias. |  |
+| phrase.gracias.fisher | speech/fisher/phrase.gracias.fisher.wav | fisher | 0.9 | Gracias. |  |
 | phrase.gracias.mayor | speech/mayor/phrase.gracias.mayor.slow.wav | mayor | 0.8 | Gracias. |  |
 | phrase.gracias.mayor | speech/mayor/phrase.gracias.mayor.wav | mayor | 1.0 | Gracias. |  |
+| phrase.gracias.smith | speech/smith/phrase.gracias.smith.slow.wav | smith | 0.8 | Gracias. |  |
+| phrase.gracias.smith | speech/smith/phrase.gracias.smith.wav | smith | 1.0 | Gracias. |  |
 | phrase.hare-pan | speech/guide/phrase.hare-pan.slow.wav | guide | 0.8 | Haré pan. |  |
 | phrase.hare-pan | speech/guide/phrase.hare-pan.wav | guide | 1.0 | Haré pan. |  |
 | phrase.hare-pan.fisher | speech/fisher/phrase.hare-pan.fisher.slow.wav | fisher | 0.72 | Haré pan. |  |
@@ -1279,6 +1311,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.hay-pan | speech/guide/phrase.hay-pan.wav | guide | 1.0 | ¿Hay pan? |  |
 | phrase.hay-pan.baker | speech/baker/phrase.hay-pan.baker.slow.wav | baker | 0.8 | ¿Hay pan? |  |
 | phrase.hay-pan.baker | speech/baker/phrase.hay-pan.baker.wav | baker | 1.0 | ¿Hay pan? |  |
+| phrase.hay-pan.shopkeeper | speech/shopkeeper/phrase.hay-pan.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Hay pan? |  |
+| phrase.hay-pan.shopkeeper | speech/shopkeeper/phrase.hay-pan.shopkeeper.wav | shopkeeper | 1.0 | ¿Hay pan? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.slow.wav | guide | 0.8 | ¿Hay un pozo en el pueblo? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.wav | guide | 1.0 | ¿Hay un pozo en el pueblo? |  |
 | phrase.hay-un-pozo.fisher | speech/fisher/phrase.hay-un-pozo.fisher.slow.wav | fisher | 0.72 | ¿Hay un pozo en el pueblo? |  |
@@ -1331,6 +1365,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.me-gusta-mucho.farmer | speech/farmer/phrase.me-gusta-mucho.farmer.wav | farmer | 1.0 | Me gusta mucho. |  |
 | phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.slow.wav | guide | 0.8 | Mucho gusto. |  |
 | phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.wav | guide | 1.0 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.shopkeeper | speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.slow.wav | shopkeeper | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.shopkeeper | speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.wav | shopkeeper | 1.0 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.smith | speech/smith/phrase.mucho-gusto-said.smith.slow.wav | smith | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.smith | speech/smith/phrase.mucho-gusto-said.smith.wav | smith | 1.0 | Mucho gusto. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.slow.wav | guide | 0.8 | Muy bien. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.wav | guide | 1.0 | Muy bien. |  |
 | phrase.muy-bien.mayor | speech/mayor/phrase.muy-bien.mayor.slow.wav | mayor | 0.8 | Muy bien. |  |
@@ -1343,10 +1381,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.necesito-agua | speech/guide/phrase.necesito-agua.wav | guide | 1.0 | Necesito agua. |  |
 | phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.slow.wav | guide | 0.8 | Necesito agua, pero no tengo agua. |  |
 | phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.wav | guide | 1.0 | Necesito agua, pero no tengo agua. |  |
+| phrase.necesito-agua.farmer | speech/farmer/phrase.necesito-agua.farmer.slow.wav | farmer | 0.8 | Necesito agua. |  |
+| phrase.necesito-agua.farmer | speech/farmer/phrase.necesito-agua.farmer.wav | farmer | 1.0 | Necesito agua. |  |
 | phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.slow.wav | guide | 0.8 | Necesito monedas, pero no tengo. |  |
 | phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.wav | guide | 1.0 | Necesito monedas, pero no tengo. |  |
+| phrase.necesito-monedas-pero-no-tengo.fisher | speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.slow.wav | fisher | 0.72 | Necesito monedas, pero no tengo. |  |
+| phrase.necesito-monedas-pero-no-tengo.fisher | speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.wav | fisher | 0.9 | Necesito monedas, pero no tengo. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.slow.wav | guide | 0.8 | Necesito pan. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.wav | guide | 1.0 | Necesito pan. |  |
+| phrase.necesito-pan.mayor | speech/mayor/phrase.necesito-pan.mayor.slow.wav | mayor | 0.8 | Necesito pan. |  |
+| phrase.necesito-pan.mayor | speech/mayor/phrase.necesito-pan.mayor.wav | mayor | 1.0 | Necesito pan. |  |
 | phrase.necesito-pan.shopkeeper | speech/shopkeeper/phrase.necesito-pan.shopkeeper.slow.wav | shopkeeper | 0.8 | Necesito pan. |  |
 | phrase.necesito-pan.shopkeeper | speech/shopkeeper/phrase.necesito-pan.shopkeeper.wav | shopkeeper | 1.0 | Necesito pan. |  |
 | phrase.no | speech/guide/phrase.no.slow.wav | guide | 0.8 | No. |  |
@@ -1397,14 +1441,24 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.queremos-pan-y-agua.mayor | speech/mayor/phrase.queremos-pan-y-agua.mayor.wav | mayor | 1.0 | Queremos pan y agua. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.wav | guide | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.farmer | speech/farmer/phrase.quiero-agua-por-favor.farmer.slow.wav | farmer | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.farmer | speech/farmer/phrase.quiero-agua-por-favor.farmer.wav | farmer | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.mayor | speech/mayor/phrase.quiero-agua-por-favor.mayor.slow.wav | mayor | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.mayor | speech/mayor/phrase.quiero-agua-por-favor.mayor.wav | mayor | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.shopkeeper | speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.shopkeeper | speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.wav | shopkeeper | 1.0 | Quiero agua, por favor. |  |
 | phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.slow.wav | guide | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.wav | guide | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper | speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper | speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.wav | shopkeeper | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.slow.wav | guide | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.wav | guide | 1.0 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes.baker | speech/baker/phrase.quiero-dos-panes.baker.slow.wav | baker | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes.baker | speech/baker/phrase.quiero-dos-panes.baker.wav | baker | 1.0 | Quiero dos panes, por favor. |  |
 | phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.slow.wav | guide | 0.8 | Quiero el hacha, por favor. |  |
 | phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.wav | guide | 1.0 | Quiero el hacha, por favor. |  |
+| phrase.quiero-el-hacha-por-favor.smith | speech/smith/phrase.quiero-el-hacha-por-favor.smith.slow.wav | smith | 0.8 | Quiero el hacha, por favor. |  |
+| phrase.quiero-el-hacha-por-favor.smith | speech/smith/phrase.quiero-el-hacha-por-favor.smith.wav | smith | 1.0 | Quiero el hacha, por favor. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.slow.wav | guide | 0.8 | Quiero harina. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.wav | guide | 1.0 | Quiero harina. |  |
 | phrase.quiero-harina.shopkeeper | speech/shopkeeper/phrase.quiero-harina.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero harina. |  |
@@ -1415,6 +1469,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.wav | guide | 1.0 | Quiero madera, por favor. |  |
 | phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.slow.wav | guide | 0.8 | Quiero pan, por favor. |  |
 | phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.wav | guide | 1.0 | Quiero pan, por favor. |  |
+| phrase.quiero-pan-por-favor.baker | speech/baker/phrase.quiero-pan-por-favor.baker.slow.wav | baker | 0.8 | Quiero pan, por favor. |  |
+| phrase.quiero-pan-por-favor.baker | speech/baker/phrase.quiero-pan-por-favor.baker.wav | baker | 1.0 | Quiero pan, por favor. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.slow.wav | guide | 0.8 | Quiero un terreno, por favor. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.wav | guide | 1.0 | Quiero un terreno, por favor. |  |
 | phrase.quiero-un-terreno.mayor | speech/mayor/phrase.quiero-un-terreno.mayor.slow.wav | mayor | 0.8 | Quiero un terreno, por favor. |  |
@@ -1435,12 +1491,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.si | speech/guide/phrase.si.wav | guide | 1.0 | Sí. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.slow.wav | guide | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.wav | guide | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.baker | speech/baker/phrase.si-por-favor.baker.slow.wav | baker | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.baker | speech/baker/phrase.si-por-favor.baker.wav | baker | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.fisher | speech/fisher/phrase.si-por-favor.fisher.slow.wav | fisher | 0.72 | Sí, por favor. |  |
+| phrase.si-por-favor.fisher | speech/fisher/phrase.si-por-favor.fisher.wav | fisher | 0.9 | Sí, por favor. |  |
 | phrase.si-por-favor.innkeeper | speech/innkeeper/phrase.si-por-favor.innkeeper.slow.wav | innkeeper | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor.innkeeper | speech/innkeeper/phrase.si-por-favor.innkeeper.wav | innkeeper | 1.0 | Sí, por favor. |  |
 | phrase.si-por-favor.mayor | speech/mayor/phrase.si-por-favor.mayor.slow.wav | mayor | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor.mayor | speech/mayor/phrase.si-por-favor.mayor.wav | mayor | 1.0 | Sí, por favor. |  |
 | phrase.si-por-favor.shopkeeper | speech/shopkeeper/phrase.si-por-favor.shopkeeper.slow.wav | shopkeeper | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor.shopkeeper | speech/shopkeeper/phrase.si-por-favor.shopkeeper.wav | shopkeeper | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.smith | speech/smith/phrase.si-por-favor.smith.slow.wav | smith | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.smith | speech/smith/phrase.si-por-favor.smith.wav | smith | 1.0 | Sí, por favor. |  |
 | phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.slow.wav | guide | 0.8 | Sí, puedo buscar madera. |  |
 | phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.wav | guide | 1.0 | Sí, puedo buscar madera. |  |
 | phrase.si-puedo-buscar-madera.baker | speech/baker/phrase.si-puedo-buscar-madera.baker.slow.wav | baker | 0.8 | Sí, puedo buscar madera. |  |
@@ -1449,6 +1511,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.wav | guide | 1.0 | Sí, quiero agua. |  |
 | phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.slow.wav | guide | 0.8 | Sí, quiero comprar pan. |  |
 | phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.wav | guide | 1.0 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-comprar-pan.fisher | speech/fisher/phrase.si-quiero-comprar-pan.fisher.slow.wav | fisher | 0.72 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-comprar-pan.fisher | speech/fisher/phrase.si-quiero-comprar-pan.fisher.wav | fisher | 0.9 | Sí, quiero comprar pan. |  |
 | phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.slow.wav | guide | 0.8 | Sí, quiero madera, por favor. |  |
 | phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.wav | guide | 1.0 | Sí, quiero madera, por favor. |  |
 | phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.slow.wav | guide | 0.8 | Sí, tengo madera. |  |
@@ -1465,12 +1529,18 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.tengo-madera-pero-no-agua | speech/guide/phrase.tengo-madera-pero-no-agua.wav | guide | 1.0 | Tengo madera y fruta, pero no tengo agua. |  |
 | phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.slow.wav | guide | 0.8 | Tengo madera y fruta. |  |
 | phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.wav | guide | 1.0 | Tengo madera y fruta. |  |
+| phrase.tengo-madera.farmer | speech/farmer/phrase.tengo-madera.farmer.slow.wav | farmer | 0.8 | Tengo madera. |  |
+| phrase.tengo-madera.farmer | speech/farmer/phrase.tengo-madera.farmer.wav | farmer | 1.0 | Tengo madera. |  |
+| phrase.tengo-madera.mayor | speech/mayor/phrase.tengo-madera.mayor.slow.wav | mayor | 0.8 | Tengo madera. |  |
+| phrase.tengo-madera.mayor | speech/mayor/phrase.tengo-madera.mayor.wav | mayor | 1.0 | Tengo madera. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.slow.wav | guide | 0.8 | Tengo que comprar pan. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.wav | guide | 1.0 | Tengo que comprar pan. |  |
 | phrase.tengo-que-comprar-pan.mayor | speech/mayor/phrase.tengo-que-comprar-pan.mayor.slow.wav | mayor | 0.8 | Tengo que comprar pan. |  |
 | phrase.tengo-que-comprar-pan.mayor | speech/mayor/phrase.tengo-que-comprar-pan.mayor.wav | mayor | 1.0 | Tengo que comprar pan. |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
+| phrase.tienes-agua-said.shopkeeper | speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Tienes agua? |  |
+| phrase.tienes-agua-said.shopkeeper | speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.wav | shopkeeper | 1.0 | ¿Tienes agua? |  |
 | phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.slow.wav | guide | 0.8 | Tienes quince panes. |  |
 | phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.wav | guide | 1.0 | Tienes quince panes. |  |
 | phrase.tienes-quince-panes.baker | speech/baker/phrase.tienes-quince-panes.baker.slow.wav | baker | 0.8 | Tienes quince panes. |  |
@@ -1495,10 +1565,16 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.wav | guide | 1.0 | Voy a buscar madera. |  |
 | phrase.voy-a-buscar-madera.baker | speech/baker/phrase.voy-a-buscar-madera.baker.slow.wav | baker | 0.8 | Voy a buscar madera. |  |
 | phrase.voy-a-buscar-madera.baker | speech/baker/phrase.voy-a-buscar-madera.baker.wav | baker | 1.0 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.smith | speech/smith/phrase.voy-a-buscar-madera.smith.slow.wav | smith | 0.8 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.smith | speech/smith/phrase.voy-a-buscar-madera.smith.wav | smith | 1.0 | Voy a buscar madera. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.slow.wav | guide | 0.8 | Voy a comprar pan. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.wav | guide | 1.0 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.baker | speech/baker/phrase.voy-a-comprar-pan.baker.slow.wav | baker | 0.8 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.baker | speech/baker/phrase.voy-a-comprar-pan.baker.wav | baker | 1.0 | Voy a comprar pan. |  |
 | phrase.voy-a-comprar-pan.fisher | speech/fisher/phrase.voy-a-comprar-pan.fisher.slow.wav | fisher | 0.72 | Voy a comprar pan. |  |
 | phrase.voy-a-comprar-pan.fisher | speech/fisher/phrase.voy-a-comprar-pan.fisher.wav | fisher | 0.9 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.mayor | speech/mayor/phrase.voy-a-comprar-pan.mayor.slow.wav | mayor | 0.8 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.mayor | speech/mayor/phrase.voy-a-comprar-pan.mayor.wav | mayor | 1.0 | Voy a comprar pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.slow.wav | guide | 0.8 | Voy a hacer pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.wav | guide | 1.0 | Voy a hacer pan. |  |
 | phrase.voy-a-hacer-pan.baker | speech/baker/phrase.voy-a-hacer-pan.baker.slow.wav | baker | 0.8 | Voy a hacer pan. |  |
