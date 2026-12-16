@@ -111,6 +111,11 @@ public sealed class SleepPlaces
     public bool IsUsable(SleepPlace place)
     {
         ArgumentNullException.ThrowIfNull(place);
+        if (place.Kind == SleepPlaceSpec.KindRecovery || place.Access == SleepPlaceSpec.AccessRecovery)
+        {
+            return false;
+        }
+
         return place.Kind == SleepPlaceSpec.KindFire ? RingLitAt(place.Cell) : AccessMet(place);
     }
 
@@ -125,7 +130,7 @@ public sealed class SleepPlaces
     /// <summary>The bed the player stands at whose access is not met (Y05: the inn's bed before lodging), the nearest when several, or <see langword="null"/>. A fire is never locked, only unlit.</summary>
     /// <param name="feet">The block the player's feet are in.</param>
     public SleepPlace? LockedBedAt(BlockPos feet) =>
-        _places.Where(p => p.Kind != SleepPlaceSpec.KindFire && !IsUsable(p) && IsAt(p, feet)).OrderBy(p => SquaredAcross(p.Cell, feet)).FirstOrDefault();
+        _places.Where(p => p.Kind == SleepPlaceSpec.KindBed && !IsUsable(p) && IsAt(p, feet)).OrderBy(p => SquaredAcross(p.Cell, feet)).FirstOrDefault();
 
     /// <summary>The usable place nearest the feet (across, then in height), or <see langword="null"/> when none is usable: where the arrow goes.</summary>
     /// <param name="feet">The block the player's feet are in.</param>

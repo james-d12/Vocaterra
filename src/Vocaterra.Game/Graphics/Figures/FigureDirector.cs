@@ -3,6 +3,7 @@ using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Physics;
+using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -20,6 +21,7 @@ public sealed class FigureDirector : ITickObserver
     private readonly LookControl _look;
     private readonly DialogueModel _dialogue;
     private readonly PlayerGear _gear;
+    private readonly LunaJourney? _journey;
     private double _walkDistance;
     private (double X, double Z)? _lastWalkPoint;
 
@@ -30,9 +32,11 @@ public sealed class FigureDirector : ITickObserver
     /// <param name="dialogue">The panel: the NPC it is open on is the one talking.</param>
     /// <param name="npcs">The NPCs' data (their labels and looks).</param>
     /// <param name="gear">What the worn gear looks like, or <see langword="null"/> to watch the simulation's own equipment.</param>
-    public FigureDirector(Scene scene, VoxelSimulation sim, LookControl look, DialogueModel dialogue, NpcRoster npcs, PlayerGear? gear = null)
+    /// <param name="journey">Optional live Luna journey tracker for dynamic movement and walk animation (ON06).</param>
+    public FigureDirector(Scene scene, VoxelSimulation sim, LookControl look, DialogueModel dialogue, NpcRoster npcs, PlayerGear? gear = null, LunaJourney? journey = null)
     {
         _gear = gear ?? new PlayerGear(sim.Equipment);
+        _journey = journey;
         Figures = NpcFigures.FromScene(scene, npcs);
         _sim = sim;
         _look = look;
@@ -52,8 +56,22 @@ public sealed class FigureDirector : ITickObserver
         var pz = _sim.Player.CenterZ / (double)VoxelPhysics.UnitsPerBlock;
         foreach (var figure in Figures)
         {
+            if (_journey is not null && string.Equals(figure.Name, NpcService.GuideAgent, StringComparison.Ordinal))
+            {
+                figure.LiveFeet = (_journey.SmoothX, _journey.SmoothY, _journey.SmoothZ);
+                figure.Walking = _journey.IsWalking;
+                figure.WalkPhase = _journey.WalkPhase;
+                if (_journey.IsWalking)
+                {
+                    figure.FacingSteps = _journey.FacingYaw;
+                }
+            }
+
             figure.Talking = _dialogue.IsOpen && string.Equals(_dialogue.Npc, figure.Name, StringComparison.Ordinal);
-            FigureFacing.Update(figure, px, pz);
+            if (!figure.Walking)
+            {
+                FigureFacing.Update(figure, px, pz);
+            }
         }
 
         if (_lastWalkPoint is { } last)
@@ -78,7 +96,7 @@ public sealed class FigureDirector : ITickObserver
         var from = (x: (double)eye.X, y: (double)eye.Y, z: (double)eye.Z);
         foreach (var figure in Figures)
         {
-            var point = NpcAim.BodyOf(figure.Feet);
+            var point = NpcAim.BodyOf(figure.CurrentFeet);
             if (NpcAim.Hits(from, _look.Yaw, _look.Pitch, point)
                 && !LineOfSight.Blocked(_sim.Grid, (eye.X, eye.Y, eye.Z), ((float)point.X, (float)point.Y, (float)point.Z), NpcAim.Distance(from, point)))
             {

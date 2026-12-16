@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2192 of the 2192 files have no mark (guide 712, mayor 298, baker 264, farmer 222, shopkeeper 204, fisher 194, smith 166, innkeeper 132). Two files a line: the normal speed and the slow one.
+**To hear:** 2194 of the 2194 files have no mark (guide 712, mayor 298, baker 264, farmer 222, shopkeeper 204, fisher 196, smith 166, innkeeper 132). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -651,10 +651,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | first-words.name.1 | speech/guide/first-words.name.1.wav | guide | 1.0 | Me llamo Luna. |  |
 | first-words.nice.1 | speech/guide/first-words.nice.1.slow.wav | guide | 0.8 | ¡Mucho gusto! |  |
 | first-words.nice.1 | speech/guide/first-words.nice.1.wav | guide | 1.0 | ¡Mucho gusto! |  |
-| first-words.task.1 | speech/guide/first-words.task.1.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
-| first-words.task.1 | speech/guide/first-words.task.1.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
-| first-words.village.1 | speech/guide/first-words.village.1.slow.wav | guide | 0.8 | Hay agua en el pueblo. |  |
-| first-words.village.1 | speech/guide/first-words.village.1.wav | guide | 1.0 | Hay agua en el pueblo. |  |
+| first-words.task.1 | speech/guide/first-words.task.1.slow.wav | guide | 0.8 | Necesito madera y fruta. ¿Me ayudas? |  |
+| first-words.task.1 | speech/guide/first-words.task.1.wav | guide | 1.0 | Necesito madera y fruta. ¿Me ayudas? |  |
+| first-words.village.1 | speech/guide/first-words.village.1.slow.wav | guide | 0.8 | Vamos al pueblo. |  |
+| first-words.village.1 | speech/guide/first-words.village.1.wav | guide | 1.0 | Vamos al pueblo. |  |
 | first-words.your_name.1 | speech/guide/first-words.your_name.1.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | first-words.your_name.1 | speech/guide/first-words.your_name.1.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | fisher.again.1 | speech/fisher/fisher.again.1.slow.wav | fisher | 0.72 | Claro. Otra vez. |  |
@@ -677,6 +677,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher.help.1 | speech/fisher/fisher.help.1.wav | fisher | 0.9 | Puedes preguntar: «¿Dónde está la panadería?». |  |
 | fisher.job.1 | speech/fisher/fisher.job.1.slow.wav | fisher | 0.72 | Soy el pescador. Pesco en el río. |  |
 | fisher.job.1 | speech/fisher/fisher.job.1.wav | fisher | 0.9 | Soy el pescador. Pesco en el río. |  |
+| fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.slow.wav | fisher | 0.72 | ¡Hola, Luna! ¿Qué tal? |  |
+| fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.wav | fisher | 0.9 | ¡Hola, Luna! ¿Qué tal? |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.slow.wav | fisher | 0.72 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_near.1 | speech/fisher/fisher.lesson_near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
@@ -689,8 +691,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher.near.1 | speech/fisher/fisher.near.1.wav | fisher | 0.9 | No, está cerca. |  |
 | fisher.offer_order.1 | speech/fisher/fisher.offer_order.1.slow.wav | fisher | 0.72 | Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas. |  |
 | fisher.offer_order.1 | speech/fisher/fisher.offer_order.1.wav | fisher | 0.9 | Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas. |  |
-| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.slow.wav | fisher | 0.72 | ¡Gracias! Hay fruta en el campamento de Luna. |  |
-| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.wav | fisher | 0.9 | ¡Gracias! Hay fruta en el campamento de Luna. |  |
+| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.slow.wav | fisher | 0.72 | ¡Gracias! Hay fruta cerca del río y del camino. |  |
+| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.wav | fisher | 0.9 | ¡Gracias! Hay fruta cerca del río y del camino. |  |
 | fisher.point.1 | speech/fisher/fisher.point.1.slow.wav | fisher | 0.72 | Mira, está allí. |  |
 | fisher.point.1 | speech/fisher/fisher.point.1.wav | fisher | 0.9 | Mira, está allí. |  |
 | fisher.point.2 | speech/fisher/fisher.point.2.slow.wav | fisher | 0.72 | Está por allí, mira. |  |

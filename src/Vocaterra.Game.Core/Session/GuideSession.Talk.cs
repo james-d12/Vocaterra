@@ -124,8 +124,12 @@ public abstract partial class GuideSession
         OfferSecondTry(npc);
         Deck.OnTalkOpened(npc); // the warm-up offer of a new session, or the review asked for from the book (X06)
         _deckClaim = false;
-        return opening;
+        var post = OnPostTalkOpened(npc, opening, _firstTalk);
+        return post ?? opening;
     }
+
+    /// <summary>Hook for subclasses after talk opening and lesson engagement settle (ON06 Luna supply handover).</summary>
+    protected virtual NpcOpening? OnPostTalkOpened(string npc, NpcOpening opening, bool firstTalk) => null;
 
     // The second try (X04, R02): at the talk with the NPC a "no sé" was said to, the phrase waiting for it is asked once, as the guide's review (the same request
     // line and answer rules as a due phrase). Not while a review is open, a turn is on the worker, or a lesson holds the conversation: a review would then take

@@ -67,11 +67,27 @@ public sealed record NpcFigure(string Name, string Label, BlockPos Feet, int Yaw
     /// <summary>Whether the figure is in a conversation now (it faces the player and gestures).</summary>
     public bool Talking { get; set; }
 
+    /// <summary>Live sub-block feet centre when an NPC is walking or has relocated (ON06).</summary>
+    public (float X, float Y, float Z)? LiveFeet { get; set; }
+
+    /// <summary>Whether the NPC is currently walking (ON06).</summary>
+    public bool Walking { get; set; }
+
+    /// <summary>Stride phase for NPC walking animation (ON06).</summary>
+    public float WalkPhase { get; set; }
+
+    /// <summary>Current integer feet cell, preferring live position when set.</summary>
+    public BlockPos CurrentFeet => LiveFeet is { } live
+        ? new BlockPos((int)MathF.Floor(live.X), (int)MathF.Round(live.Y), (int)MathF.Floor(live.Z))
+        : Feet;
+
     /// <summary>The middle of the feet in blocks (east, up, south).</summary>
-    public (float X, float Y, float Z) FeetPosition => (Feet.X + 0.5f, Feet.Y, Feet.Z + 0.5f);
+    public (float X, float Y, float Z) FeetPosition => LiveFeet ?? (Feet.X + 0.5f, Feet.Y, Feet.Z + 0.5f);
 
     /// <summary>The point a name label hangs from, above the head (east, up, south in blocks).</summary>
-    public (float X, float Y, float Z) LabelPosition => (Feet.X + 0.5f, Feet.Y + 2.25f, Feet.Z + 0.5f);
+    public (float X, float Y, float Z) LabelPosition => LiveFeet is { } live
+        ? (live.X, live.Y + 2.25f, live.Z)
+        : (Feet.X + 0.5f, Feet.Y + 2.25f, Feet.Z + 0.5f);
 
     /// <summary>The rest facing in radians.</summary>
     public float YawRadians => Yaw * MathF.Tau / Angles.StepsPerTurn;

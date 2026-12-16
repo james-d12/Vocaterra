@@ -770,7 +770,10 @@ public static class BookPages
                 foreach (var step in obj.Steps)
                 {
                     var qty = step.Target > 1 ? $" ({step.Count}/{step.Target})" : step.Done ? " (done)" : string.Empty;
-                    lines.Add(new BookLine(step.Done ? BookTone.Known : BookTone.Seen, step.Label + qty, Mark: step.Done ? BookMark.Done : BookMark.Wait, Kind: BookLineKind.Detail));
+                    var stepLabel = string.Equals(obj.Id, "my-land", StringComparison.Ordinal) && string.Equals(step.Key, "fire", StringComparison.Ordinal)
+                        ? $"Light the fire ({step.Label})"
+                        : step.Label;
+                    lines.Add(new BookLine(step.Done ? BookTone.Known : BookTone.Seen, stepLabel + qty, Mark: step.Done ? BookMark.Done : BookMark.Wait, Kind: BookLineKind.Detail));
                 }
             }
         }

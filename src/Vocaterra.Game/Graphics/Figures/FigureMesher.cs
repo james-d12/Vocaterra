@@ -67,12 +67,12 @@ public static class FigureAnimation
         return new FigurePose(MathF.Abs(MathF.Cos(phase)) * 0.5f, 0f, 0f, -s * 0.5f, s * 0.5f, s * WalkSwing, -s * WalkSwing);
     }
 
-    /// <summary>The pose of an NPC figure at a tick: talking while it is in a conversation, idle otherwise.</summary>
+    /// <summary>The pose of an NPC figure at a tick: talking while in a conversation, walking while moving, idle otherwise.</summary>
     public static FigurePose For(NpcFigure figure, long tick)
     {
         ArgumentNullException.ThrowIfNull(figure);
         var phase = Phase(figure.Name);
-        return figure.Talking ? Talking(tick, phase) : Idle(tick, phase);
+        return figure.Talking ? Talking(tick, phase) : figure.Walking ? Walking(figure.WalkPhase) : Idle(tick, phase);
     }
 
     /// <summary>A small number from a name, so every figure has its own rhythm.</summary>

@@ -267,7 +267,7 @@ public sealed partial class VoxelGame : IDisposable
         _look.Set(scene.Spawn.Yaw, scene.Spawn.Pitch);
         _camera = new PlayerCamera(_sim, _look, _viewMode, _isSolid);
         var gear = new PlayerGear(_sim.Equipment); // one appearance for the avatar and the arm (I09)
-        _figures = new FigureDirector(scene, _sim, _look, _dialogue, session.Data.Npcs, gear);
+        _figures = new FigureDirector(scene, _sim, _look, _dialogue, session.Data.Npcs, gear, session.Journey);
         _arm = new ArmPresenter(_sim, _isSolid, gear);
         _drawer = new SceneDrawer(options, session, _toasts, _figures.Figures, Console.WriteLine) { BlurLevel = () => UnderwaterBlurSettings.Effective(_settings.Blur, _needsHud.EffectsOn) }; // the accessibility switch forces the blur off (H11)
         _drawer.ApplyQuality(_settings.Quality, _settings.ViewDistance); // the preset the renderer starts with; the menu changes it during the run

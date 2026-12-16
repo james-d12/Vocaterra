@@ -139,17 +139,23 @@ public sealed record SleepPlaceSpec(string Id, string Point, string Kind, int Ra
     /// <summary>A bed: usable when its access is met.</summary>
     public const string KindBed = "bed";
 
+    /// <summary>A safe recovery point only (ON06): never usable for sleeping, used as a death/collapse fallback before lodging.</summary>
+    public const string KindRecovery = "recovery";
+
     /// <summary>Access that is always met.</summary>
     public const string AccessAlways = "always";
 
     /// <summary>Access met once the session has lodging.</summary>
     public const string AccessLodging = "lodging";
 
+    /// <summary>Recovery-only access (ON06): never sleepable.</summary>
+    public const string AccessRecovery = "recovery";
+
     /// <summary>The known kinds.</summary>
-    public static IReadOnlyList<string> Kinds { get; } = [KindFire, KindBed];
+    public static IReadOnlyList<string> Kinds { get; } = [KindFire, KindBed, KindRecovery];
 
     /// <summary>The known accesses.</summary>
-    public static IReadOnlyList<string> Accesses { get; } = [AccessAlways, AccessLodging];
+    public static IReadOnlyList<string> Accesses { get; } = [AccessAlways, AccessLodging, AccessRecovery];
 }
 
 /// <summary>A block that grows back (N06, design 9.6): what the player gathered by hand returns after the next night.</summary>

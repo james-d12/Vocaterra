@@ -124,7 +124,11 @@ public sealed record SaveDocument(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<DiaryPageEntry>? DiaryEntries = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] DiaryPlan? DiaryPlan = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? FavouritePhrases = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? PinnedObjectiveId = null);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? PinnedObjectiveId = null,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] LunaJourneySave? Journey = null);
+
+/// <summary>Saved state of Luna's opening forest-to-cottage journey (ON06, save version 16).</summary>
+public sealed record LunaJourneySave(int Stage, int WaypointIndex, float X, float Y, float Z, int Yaw, bool BridgeGreeted, bool HandoverDone);
 
 /// <summary>The player's settings as the global settings file keeps them (S24; since Q01 they are in <see cref="SettingsFile"/>, not in a save). Presentation only: nothing here reaches the simulation, a turn, a digest or the replay.</summary>
 /// <param name="Sound">The volume of each sound category.</param>

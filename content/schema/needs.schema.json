@@ -347,9 +347,10 @@
           "kind": {
             "enum": [
               "fire",
-              "bed"
+              "bed",
+              "recovery"
             ],
-            "description": "A fire is usable while a lit ring stands at the point; a bed when its access is met."
+            "description": "A fire is usable while a lit ring stands at the point; a bed when its access is met; recovery is wake-only."
           },
           "radiusBlocks": {
             "type": "integer",
@@ -364,7 +365,8 @@
           "access": {
             "enum": [
               "always",
-              "lodging"
+              "lodging",
+              "recovery"
             ],
             "description": "always is met; lodging is met once the player has been given a room."
           }

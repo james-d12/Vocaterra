@@ -191,8 +191,8 @@
 {"id":"dialogue:first-words.hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:first-words.name.1","text":"Me llamo Luna.","kind":"npc"}
 {"id":"dialogue:first-words.nice.1","text":"¡Mucho gusto!","kind":"npc"}
-{"id":"dialogue:first-words.task.1","text":"Necesitas madera, frutas y agua.","kind":"npc"}
-{"id":"dialogue:first-words.village.1","text":"Hay agua en el pueblo.","kind":"npc"}
+{"id":"dialogue:first-words.task.1","text":"Necesito madera y fruta. ¿Me ayudas?","kind":"npc"}
+{"id":"dialogue:first-words.village.1","text":"Vamos al pueblo.","kind":"npc"}
 {"id":"dialogue:first-words.your_name.1","text":"¿Cómo te llamas?","kind":"npc"}
 {"id":"dialogue:fisher.again.1","text":"Claro. Otra vez.","kind":"npc"}
 {"id":"dialogue:fisher.bye.1","text":"¡Adiós! Hasta luego.","kind":"npc"}
@@ -204,13 +204,14 @@
 {"id":"dialogue:fisher.hello.1","text":"¡Hola!","kind":"npc"}
 {"id":"dialogue:fisher.help.1","text":"Puedes preguntar: «¿Dónde está la panadería?».","kind":"npc"}
 {"id":"dialogue:fisher.job.1","text":"Soy el pescador. Pesco en el río.","kind":"npc"}
+{"id":"dialogue:fisher.lesson_bridge_luna.1","text":"¡Hola, Luna! ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:fisher.lesson_hay.1","text":"En el pueblo hay una tienda, una panadería y tres casas.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_near.1","text":"No, está cerca. La montaña está lejos.","kind":"npc"}
 {"id":"dialogue:fisher.lesson_went.1","text":"¿Fuiste a la panadería?","kind":"npc"}
 {"id":"dialogue:fisher.name.1","text":"Me llamo Mar.","kind":"npc"}
 {"id":"dialogue:fisher.near.1","text":"No, está cerca.","kind":"npc"}
 {"id":"dialogue:fisher.offer_order.1","text":"Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.","kind":"npc"}
-{"id":"dialogue:fisher.order_yes.1","text":"¡Gracias! Hay fruta en el campamento de Luna.","kind":"npc"}
+{"id":"dialogue:fisher.order_yes.1","text":"¡Gracias! Hay fruta cerca del río y del camino.","kind":"npc"}
 {"id":"dialogue:fisher.point.1","text":"Mira, está allí.","kind":"npc"}
 {"id":"dialogue:fisher.point.2","text":"Está por allí, mira.","kind":"npc"}
 {"id":"dialogue:fisher.receive_help.1","text":"Puedes decir: «Aquí tienes tres frutas».","kind":"npc"}
@@ -5366,3 +5367,5 @@
 {"id":"speech:card.tronco","text":"el tronco","kind":"npc"}
 {"id":"speech:card.valla","text":"la valla","kind":"npc"}
 {"id":"speech:card.zapato","text":"los zapatos","kind":"npc"}
+{"id":"speech:fisher.order_yes.1","text":"¡Gracias! Hay fruta en el campamento de Luna.","kind":"npc"}
+{"id":"speech:first-words.village.1","text":"Hay agua en el pueblo.","kind":"npc"}

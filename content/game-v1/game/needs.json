@@ -83,11 +83,11 @@
     "maxBushes": 6
   },
   "sleepPlaces": [
-    { "id": "guide.fire", "point": "firering", "kind": "fire", "radiusBlocks": 5, "heightBlocks": 6, "access": "always" },
+    { "id": "forest.recovery", "point": "forest.clearing", "kind": "recovery", "radiusBlocks": 5, "heightBlocks": 4, "access": "recovery" },
     { "id": "inn.bed", "point": "bed.inn", "kind": "bed", "radiusBlocks": 2, "heightBlocks": 2, "access": "lodging" }
   ],
   "death": {
-    "wakeAt": "guide.fire",
+    "wakeAt": "forest.recovery",
     "wake": { "health": 50, "hunger": 50, "thirst": 50, "sleep": 50 },
     "keepInBag": "stacksOfOne",
     "chestLastsUntil": "night"

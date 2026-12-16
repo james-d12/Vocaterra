@@ -1385,6 +1385,11 @@ public static class SceneBuilder
         // and guaranteeing reachable wood and fruit near the forest encounter on every seed.
         private void PlantWildBerries(ulong seed, ref int trees, ref int plants)
         {
+            if (_layout.Undergrowth.Grass <= 0 && _layout.Undergrowth.Flowers <= 0 && _layout.Undergrowth.Reeds <= 0)
+            {
+                return; // synthetic test scenes with undergrowth disabled stay minimal and pristine
+            }
+
             var sizeX = _layout.SizeX;
             var sizeZ = _layout.SizeZ;
             var noise = new TerrainNoise(seed, WildBerriesPassName);
@@ -1683,6 +1688,11 @@ public static class SceneBuilder
 
         private bool HasTrunkNear(int x, int z, int distance)
         {
+            if (_trunkColumns.Length == 0)
+            {
+                return false;
+            }
+
             for (var dz = -distance; dz <= distance; dz++)
             {
                 for (var dx = -distance; dx <= distance; dx++)

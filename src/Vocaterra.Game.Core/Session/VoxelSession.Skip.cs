@@ -38,6 +38,7 @@ public sealed partial class VoxelSession
             }
         }
 
+        Journey.SettleImmediately(this); // ON06: Luna is settled at her cottage once session 1 is skipped
         GrantLodging(); // the room at the inn, raising lodging_granted as a real grant does: the bed is usable and inn-room counts
 
         RestoreStage();

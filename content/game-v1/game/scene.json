@@ -54,7 +54,8 @@
     "camp.player": { "x": 155, "z": 115, "y": 72, "radius": 5, "blend": 4 },
     "camp.ledge": { "x": 149, "z": 109, "y": 72, "radius": 9, "blend": 4 },
     "trail": { "x": 150, "z": 118, "label": "camino" },
-    "camp.guide": { "x": 176, "z": 186, "y": 42, "radius": 12, "blend": 8, "label": "campamento" },
+    // ON06: forest clearing where Luna waits visibly for the player (replaces her old camp).
+    "forest.clearing": { "x": 176, "z": 186, "y": 42, "radius": 10, "blend": 6 },
     "bridge.west": { "x": 226, "z": 205, "y": 37, "radius": 3, "blend": 3 },
     "bridge.east": { "x": 238, "z": 205, "y": 37, "radius": 3, "blend": 3 },
     // ON05: expanded village terraces along the bridge-to-square route (Mar's riverside house and Luna's woodland-edge cottage).
@@ -90,14 +91,14 @@
   },
 
   "paths": [
-    // The trail: four legs across the mountainside, from the player's ledge down to the guide's clearing; its height changes evenly.
+    // The trail (ON06): shortened descent from the mountain vista ledge to the forest clearing, allowing shortcuts down the slope.
     {
-      "name": "trail", "from": "camp.player", "to": "camp.guide", "mode": "grade", "halfWidth": 1,
-      "via": [[148, 121], [124, 130], [128, 140], [176, 148], [180, 158], [134, 166], [140, 176], [168, 182]]
+      "name": "trail", "from": "camp.player", "to": "forest.clearing", "mode": "grade", "halfWidth": 1,
+      "via": [[152, 128], [164, 146], [158, 166], [170, 178]]
     },
-    // The road: from the guide's clearing through the forest, over the bridge, past Mar's lane and Luna's cottage to the village square; it follows the valley floor.
+    // The road: from the forest clearing through the woods, over the bridge, past Mar's lane and Luna's cottage to the village square; it follows the valley floor.
     {
-      "name": "road", "from": "camp.guide", "to": "village", "mode": "follow", "halfWidth": 1,
+      "name": "road", "from": "forest.clearing", "to": "village", "mode": "follow", "halfWidth": 1,
       "via": [[192, 204], [204, 222], [216, 214], [226, 205], [238, 205], [248, 208], [260, 209], [270, 216], [282, 218]]
     },
     // The pass road (B08a): from the village's east side to the valley's east edge, made of path blocks (the land rules protect it as a road). It climbs about twenty blocks, from the land at the village
@@ -336,20 +337,9 @@
     // The mountain ledge is bare (Y08, D-game-32): the player arrives there and walks down the trail; the first night is at the inn, and their own camp
     // comes later on bought land (the "tent" stamp above is kept for it).
 
-    // The guide's camp: the workbench, the fire ring for the torch, the berry bushes and the bushes.
-    {"type": "workbench", "site": "camp.guide", "dx": 2, "dz": -3, "length": 2, "axis": "x", "name": "workbench", "label": "mesa"},
-    {"type": "pergola", "site": "camp.guide", "dx": 0, "dz": -4, "width": 6, "depth": 3, "height": 3, "name": "pergola"},
-    {"type": "block", "block": "chest", "site": "camp.guide", "dx": 5, "dz": -3, "name": "chest.guide"},
-    {"type": "block", "block": "crate", "site": "camp.guide", "dx": 6, "dz": -2, "height": 2},
-    {"type": "fire_ring", "site": "camp.guide", "dx": 0, "dz": 2, "name": "firering", "label": "fuego"},
-    {"type": "berry_bush", "site": "camp.guide", "dx": -6, "dz": 3},
-    {"type": "berry_bush", "site": "camp.guide", "dx": -5, "dz": -5},
-    {"type": "berry_bush", "site": "camp.guide", "dx": 6, "dz": -4},
-    {"type": "berry_bush", "site": "camp.guide", "dx": 5, "dz": 6},
-    {"type": "berry_bush", "site": "camp.guide", "dx": -7, "dz": -1},
-    {"type": "bush", "site": "camp.guide", "dx": -3, "dz": 6},
-    {"type": "bush", "site": "camp.guide", "dx": 7, "dz": 0},
-    {"type": "bush", "site": "camp.guide", "dx": -8, "dz": -4},
+    // ON06: Luna's old camp (ring, pergola, bench, chest, fixed bushes) is removed; the forest clearing is natural woodland surrounded by wild berry clusters.
+    // A village workbench sits beside Domingo's smithy for crafting once crafting is introduced later (ON07).
+    {"type": "workbench", "site": "village", "dx": 10, "dz": -10, "length": 2, "axis": "x", "name": "workbench", "label": "mesa"},
 
     // The bridge: the river's crossing between the two landings.
     {"type": "bridge", "site": "bridge.west", "length": 13, "width": 3, "facing": "east", "name": "bridge", "label": "puente"},
@@ -463,7 +453,7 @@
   ],
 
   "npcs": [
-    {"name": "guide", "site": "camp.guide", "dx": 3, "dz": 1, "facing": "west"},
+    {"name": "guide", "site": "forest.clearing", "dx": 0, "dz": 0, "facing": "north"},
     {"name": "shopkeeper", "site": "village", "dx": -5, "dz": -7, "facing": "west"},
     {"name": "mayor", "site": "village", "dx": 1, "dz": 3, "facing": "west"},
     // The fisher Mar (VILLAGE_PLAN V10) on the bank south of the bridge's east landing (the point npc.fisher), facing the river.
@@ -481,9 +471,8 @@
   // The player wakes alone on the ledge, facing south-east over the valley.
   "spawn": { "site": "camp.player", "facing": 135, "pitch": -10 },
 
-  // Other names the scene answers to: the guide's clearing is also "camp" (the name the first prototype used).
+  // Other named points of the scene (ON06: Luna's old camp alias removed).
   "points": {
-    "camp": { "x": 176, "z": 186, "label": "campamento" },
     // Where the village's new people will stand (VILLAGE_PLAN V04; the NPCs themselves come with their lessons, V10 to V12, as placements in "npcs"): the baker
     // in front of her crate of loaves, facing the square; the smith between his forge and the strip, facing south; the farmer at the field's west fence,
     // facing the wheat (east); the fisher on the bank south of the bridge's east landing, facing the river (west). The fisher's point is labelled (V10): El pueblo's walk

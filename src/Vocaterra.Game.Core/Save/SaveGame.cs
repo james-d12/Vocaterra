@@ -64,10 +64,10 @@ public static class SaveGame
     /// (<see cref="ChunkEdit"/>: X, Y, Z, Y may be negative) instead of the dense chunk index, dropped <c>world</c> (the chunk counts) and checks the world's state digest (<see cref="WorldStateDigest"/>, the changed chunks only);
     /// I01 stored an inventory slot's item by its name in place of the code's enum name; version 8, Y02, added the optional <c>sleep</c> entry of <c>systems</c>.)
     /// </summary>
-    public const int CurrentVersion = 15;
+    public const int CurrentVersion = 16;
 
-    /// <summary>The oldest format version this code reads: 15 (DY01). The game is unreleased, so a save of an older version is refused and none is migrated (Z02, K01, Q01, Q02, Y02, B05, I01, I03b).</summary>
-    public const int OldestReadableVersion = 15;
+    /// <summary>The oldest format version this code reads: 16 (ON06: forest clearing opening, Luna journey state, expanded village). Pre-v16 saves are cleanly refused.</summary>
+    public const int OldestReadableVersion = 16;
 
     /// <summary>The terrain options of the world a save was made on (Q02), in this game's option table: the options to build the scene with before <see cref="Restore"/>.</summary>
     /// <param name="document">The save.</param>
@@ -227,7 +227,8 @@ public static class SaveGame
             DiaryEntries: session.DiaryJournal.Capture() is { Count: > 0 } diaryEntries ? diaryEntries : null,
             DiaryPlan: session.DiaryPlan.Capture(),
             FavouritePhrases: session.CaptureFavouritePhrases(),
-            PinnedObjectiveId: session.PinnedObjectiveId);
+            PinnedObjectiveId: session.PinnedObjectiveId,
+            Journey: session.Journey.Capture());
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -510,6 +511,7 @@ public static class SaveGame
         session.DiaryPlan.Restore(document.DiaryPlan); // DY04: the active plan, if any
         session.RestoreFavouritePhrases(document.FavouritePhrases); // ON02: saved favourite phrases
         session.RestorePinnedObjective(document.PinnedObjectiveId); // ON04: saved pinned objective
+        session.Journey.Restore(document.Journey, session); // ON06: Luna's journey stage and live position
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
         session.RestoreRenewal(document.Systems?.Bushes, document.Systems?.Gifts); // N06: the picked bushes' blocks are in the world's edits; here the cells that grow back, and the gifts given today

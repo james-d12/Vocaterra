@@ -78,6 +78,15 @@ public static class WorldEvents
     /// <summary>The player filled the bottle at the river.</summary>
     public const string BottleFilled = "bottle_filled";
 
+    /// <summary>The player handed over Luna's forest supplies (wood and fruit) once (ON06).</summary>
+    public const string LunaHandover = "luna_handover";
+
+    /// <summary>Luna arrived and settled at her cottage on the village edge (ON06).</summary>
+    public const string LunaSettled = "luna_settled";
+
+    /// <summary>Mar greeted Luna as they crossed the bridge together (ON06).</summary>
+    public const string BridgeGreeting = "bridge_greeting";
+
     /// <summary>The player worked on water without a bottle: a hint was shown, nothing was blocked.</summary>
     public const string WaterWithoutBottle = "water_without_bottle";
 
@@ -249,5 +258,6 @@ public static class WorldEvents
         DayPhase, WeatherChanged,
         PassOpened,
         ToolWorn, ItemRepaired,
+        LunaHandover, LunaSettled, BridgeGreeting,
     ];
 }
