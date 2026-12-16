@@ -481,3 +481,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   conversation suppressed the new text. A delivery now adds a line even on a returning visit, and replay uses that line.
   Letting the handover event complete the checklist before consuming supplies also preserves the completion tick
   and clears the pin. The run reached the inn and woke on day two. Live learner pace and listening comfort still need observation.
+- **First journey save fixtures (2026-12-16).** Adding the two lines heard on the walk brought the journal to
+  180 phrases. The host order test and the atmosphere, generator and needs save tests still expected 178.
+  The gate reported the three save checks as flaky because it retried after the fixture update. Both full
+  suites passed with the ordered list and the two format 16 fixtures updated in `82d4b9de`.

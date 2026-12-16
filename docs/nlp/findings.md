@@ -271,3 +271,10 @@ this file. What is still open is collected in [open-items](../open-items.md).
     farewell «nos vemos»; M117 had stopped only the subject-pronoun pairing. A clitic that makes a clause with the plural finite verb after it
     (te, os, lo, la, los, las, le, les) no longer pairs with another clitic (`IAnalysisRules.IsClauseCliticOfAnyVerb`, default false), and O6's
     `SlipPairModel` follows; «me vemos» still names «nos», and before a singular verb the pair stays a slip («te llamo luz», M97).
+
+- **O4 grammar matching, 2026-12-16.** The first journey gate found an existing failure in
+  `MutationTagFuzzTests.OneMutation_YieldsExactlyTheNamedTag_WithTheOriginalFormAsCorrection`.
+  Seed `3VJdhgjEf8s6` changes «dónde he roto» to «dónde habo roto». The analyzer reports the expected irregular
+  conjugation correction but no longer matches `dónde [VERB:haber] [ART]? [NOUN:material]`. The random retry passed.
+  The same seed failed on both a clean copy of `main` at `61cae178` and `feature/first-journey` at `dd7c0caa`.
+  Reproduce with `CsCheck_Seed=3VJdhgjEf8s6 scripts/test.sh project Vocaterra.Nlp.Fuzzing.Tests --filter 'Category=Fuzz&FullyQualifiedName~MutationTagFuzzTests'`.
