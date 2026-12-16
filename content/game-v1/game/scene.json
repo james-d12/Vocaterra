@@ -2,7 +2,7 @@
   "$schema": "../../schema/scene.schema.json",
   // The prototype's world (SCENARIO_PLAN S13): a 384 x 384 x 128 valley, generated from these parameters and the world seed, not listed block by
   // block. x runs east, z runs south, y is up. High mountains close the north and the west, with lower peaks along the east and the south; the
-  // player's camp is a ledge on the northern mountainside, a switchback trail leads down to the guide's camp in the forest, a road crosses the river
+  // player's camp is a ledge on the northern mountainside, a switchback trail leads down to Luna's forest clearing, a road crosses the river
   // by the bridge to the village on the meadow, and the river runs from the waterfall off the northern cliffs, through the valley, into the lake.
   // The sites are at fixed places whatever the seed: only the land between them, and the forest, change with it.
   "schemaVersion": 2,
@@ -91,7 +91,7 @@
   },
 
   "paths": [
-    // The trail (ON06): shortened descent from the mountain vista ledge to the forest clearing, allowing shortcuts down the slope.
+    // The trail (ON06): grade the descent between the edges of the mountain ledge and the forest clearing. Both sites have level ground.
     {
       "name": "trail", "from": "camp.player", "to": "forest.clearing", "mode": "grade", "halfWidth": 1,
       "via": [[152, 128], [164, 146], [158, 166], [170, 178]]

@@ -173,7 +173,7 @@
 {"path":"game/procedures.json","sha256":"b187eeef5cb34f6c8a93e5e2d163413327ca45d0fba4a7a13c1b90cd1a08f133","bytes":206},
 {"path":"game/procedures/pan.json","sha256":"3b3a011555bb79537f48d60bbced70c6dbd6d73ab6d5159954826382839e0d54","bytes":1262},
 {"path":"game/recipes.json","sha256":"1d88849918f58685ba6d111652251eb7146dcf04645d846ee91a8a7e7548fdeb","bytes":6253},
-{"path":"game/scene.json","sha256":"16a929e53c2c106aa80fdc82d3d0fab5e4589c34227ff417bee1cc3302628206","bytes":42340},
+{"path":"game/scene.json","sha256":"a0b9ea6e1a4c62bfa126d59ee8b99e6835eae2e257e53e42e943eef5efd039ef","bytes":42338},
 {"path":"game/session.json","sha256":"18fc818de4e3129f58d152e53e366f060eacd89dac1b5f8b888d1e7128fb8edd","bytes":541},
 {"path":"game/stations.json","sha256":"f39a784e917749097931c3bbaf74eecc3f7ca55708d4594e459f0e09025bab70","bytes":457},
 {"path":"game/temperature.json","sha256":"d6a7bd74bf3f2206d5fada3bdf421ae39aae1b9163e8a60cd7a3b2fa2d3d83a3","bytes":2560},
@@ -2464,4 +2464,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"e610ed9e2b5c5d73feda08aa76c4ef396ff1c7e481b7cd4284dea13ab87b1371"}
+],"bundleHash":"437ebf2c340195b8d1475aa62e7ffaf5b48615a92ff827c3e0bea458fbf289d7"}

@@ -51,7 +51,7 @@ public sealed class FarSectionDigestTests
         ["free42 sea far"] = "6A86915D5AD92F1D8D919A9F",
         ["free42 sea l3"] = "A2898D49DF551675F9117AF6",
         ["free42 sea near"] = "33CA919A7A684D79FA151A7D",
-        ["valley42 edge far"] = "1D438D24664F74B9D61EA362",
+        ["valley42 edge far"] = "0E21E6B57C6CBEF9A8ABB378",
         ["valley42 edge l3"] = "49318D2D0D6EBF6A5671F0E2",
         ["valley42 edge near"] = "23C3556300ADC34FC5591726",
         ["valley42 ridge far"] = "00587E2C7A1B0222611790CA",

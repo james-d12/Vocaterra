@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Tests.Voxel;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
+using Vocaterra.Game.Core.World.Generation;
 using Vocaterra.Game.Core.World.Layout;
 using Xunit.Abstractions;
 
@@ -17,7 +18,7 @@ public sealed class SceneTests(ITestOutputHelper output)
     private const ulong Seed = 42;
 
     /// <summary>The world digest of the bundle's route at seed 42 (its timing test is <see cref="SceneBuildTimeTests"/>).</summary>
-    internal const string GoldenDigest = "bcdc3515756e2c656b4cb4140539d5bf33896c20a4c143558f462f09d88a8f46"; // ON05-06: furnished village, wild fruit, shortened descent and clearing. B20: no snow on the valley's ring (the snow rule and the snowLine field are gone: the tops that were snow are bare stone, as the rock line lays it); B11b: the strata of underground.json have more pockets (gravel, sand, dirt, larger granite and limestone, basalt in the slate), laid into the valley's buried stone only (the valley's surface is as it was); B08c: the pass road is one road (the gate at 318, five wide, a block up every second column to the rise at 332, no riser, and the surface of a path keeps its own height across a site's blend); B13: the strata, ores and caves of underground.json laid into the valley's buried stone (at least 8 blocks from any air, 16 from any water, clear of the sites, paths, props, village, pass and rockfall; the surface is as it was; the build is ValleyBuild.Build, the plain-stone valley is ValleyBuild.Bare); B08a: the pass through the east ring (a road of path blocks from the village to the east edge, cut through the ring as a graded cutting, the sites paso.gate, paso.rise, paso.foot, paso and paso.edge, and the rockfall heap with its rubble that closes it); Y08: the mountain ledge bare (no tent, chest, crate or ring), the inn's two-cell beds and its counter block; Y04: the inn and its inside, house3 moved to the south-east corner, the two meadows cleared of trees;  village-plan V04: the village grows; V10: the well's rim one block high; H07a: the falls, the rapids and the river mouth built at rest; H12: the banks a step over the shallow bed
+    internal const string GoldenDigest = "1f8a753b8664daf526292ecf1d5d8efa938c21f03c10ff2b7bebfe89e2d08dbe"; // ON05-06: furnished village, wild fruit, trail graded between the ledge and clearing edges. B20: no snow on the valley's ring (the snow rule and the snowLine field are gone: the tops that were snow are bare stone, as the rock line lays it); B11b: the strata of underground.json have more pockets (gravel, sand, dirt, larger granite and limestone, basalt in the slate), laid into the valley's buried stone only (the valley's surface is as it was); B08c: the pass road is one road (the gate at 318, five wide, a block up every second column to the rise at 332, no riser, and the surface of a path keeps its own height across a site's blend); B13: the strata, ores and caves of underground.json laid into the valley's buried stone (at least 8 blocks from any air, 16 from any water, clear of the sites, paths, props, village, pass and rockfall; the surface is as it was; the build is ValleyBuild.Build, the plain-stone valley is ValleyBuild.Bare); B08a: the pass through the east ring (a road of path blocks from the village to the east edge, cut through the ring as a graded cutting, the sites paso.gate, paso.rise, paso.foot, paso and paso.edge, and the rockfall heap with its rubble that closes it); Y08: the mountain ledge bare (no tent, chest, crate or ring), the inn's two-cell beds and its counter block; Y04: the inn and its inside, house3 moved to the south-east corner, the two meadows cleared of trees;  village-plan V04: the village grows; V10: the well's rim one block high; H07a: the falls, the rapids and the river mouth built at rest; H12: the banks a step over the shallow bed
 
     private const int Units = VoxelTestSupport.Units;
 
@@ -393,6 +394,34 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.InRange(decks, 5, 13);
         Assert.Equal(BlockId.Path, grid.GetBlock(west.X, deck, bridge.Z));
         Assert.Equal(BlockId.Path, grid.GetBlock(east.X, deck, bridge.Z));
+    }
+
+    [Fact]
+    public void TheTrailDescendsAtMostOneBlockPerStepAllTheWayIntoTheClearing()
+    {
+        var layout = VoxelTestSupport.RouteDraft;
+        var terrain = TerrainGenerator.Generate(layout, Seed);
+        var trail = layout.Paths.Single(static p => p.Name == "trail");
+        var ledge = layout.Site(trail.From)!;
+        var clearing = layout.Site(trail.To)!;
+        var from = (ledge.X, ledge.Z);
+        var previous = terrain.Height[(from.Z * terrain.SizeX) + from.X];
+        foreach (var (x, z) in trail.Via.Append((clearing.X, clearing.Z)))
+        {
+            var dx = x - from.X;
+            var dz = z - from.Z;
+            var steps = Math.Max(Math.Abs(dx), Math.Abs(dz));
+            for (var i = 1; i <= steps; i++)
+            {
+                var column = from.X + (int)Math.Round(dx * (double)i / steps);
+                var row = from.Z + (int)Math.Round(dz * (double)i / steps);
+                var height = terrain.Height[(row * terrain.SizeX) + column];
+                Assert.InRange(previous - height, 0, 1);
+                previous = height;
+            }
+
+            from = (x, z);
+        }
     }
 
     [Fact]
