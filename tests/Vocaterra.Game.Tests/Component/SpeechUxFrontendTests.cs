@@ -695,7 +695,7 @@ public sealed class SpeechUxFrontendTests
     public void TheOldTabHoldToTalkHintIsReplacedByTheButtonKeysAndTheSpanishStringsAreListedForTheReview()
     {
         Assert.DoesNotContain("Tab (mantener)", DialoguePanel.KeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), StringComparison.Ordinal);
-        Assert.Contains("Hold V or Space", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
+        Assert.Contains("Hold V/Space", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
         Assert.Equal("¿Escribes?", new DialogueModel(new InputFocus(), "Hola.", RouteScene.Shipped).TypeOfferText);
         Assert.Equal("Heard: (nothing) · Expected: «Hola.»", new HeardLine(string.Empty, "Hola.", "hola").Text(RouteScene.Shipped.Locale));
         Assert.Equal(["Continue", "Try again", "Skip"], new[] { MicCheckButton.Continue, MicCheckButton.Retry, MicCheckButton.Skip }.Select(static b => MicCheckModel.LabelOf(RouteScene.Shipped.Locale, b)));
