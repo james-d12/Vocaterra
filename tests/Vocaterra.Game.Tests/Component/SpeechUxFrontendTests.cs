@@ -298,13 +298,11 @@ public sealed class SpeechUxFrontendTests
         Assert.True(stall.Actions.Perform(SpeechAction.Repeat));
         Assert.True(stall.Actions.Perform(SpeechAction.Slower));
 
-        // The question again, and (S8: the card of the request is up) the model answer after it.
+        // ON01/ON03: only the question again, normal then slow; the card's model answer is a suggestion the player asks for, never added to a replay.
         Assert.Equal(
             [
                 ("shopkeeper", "¿Qué necesitas?", false),
-                ("shopkeeper", "Puedes decir: «Quiero agua, por favor».", false),
                 ("shopkeeper", "¿Qué necesitas?", true),
-                ("shopkeeper", "Puedes decir: «Quiero agua, por favor».", true),
             ],
             stall.Player.Played);
         Assert.Equal(["voice replay at shopkeeper (\"¿Qué necesitas?\")", "voice slower at shopkeeper (\"¿Qué necesitas?\")"], stall.Voice);

@@ -163,7 +163,7 @@ public sealed class BeaconArrowTests
         }
 
         Assert.Equal("camp.player", scene.LabelOf("camp.player")); // a place with no label shows its own name (Y08: the ledge is no longer «mi campamento»)
-        Assert.Equal("fuego", scene.LabelOf("firering"));
+        Assert.Equal("casa", scene.LabelOf("cottage.luna")); // ON06: Luna's cottage, where her walk ends (the fire ring of her old camp is gone)
         Assert.Equal("cama", scene.LabelOf("bed.inn")); // Y08: the beacon to the bed has a word
     }
 

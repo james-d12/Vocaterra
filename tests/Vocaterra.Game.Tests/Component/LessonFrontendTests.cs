@@ -179,7 +179,7 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("sample"));
         Assert.Equal(["hola", "gracias"], run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
         Assert.Equal([PhraseUseKind.Supported, PhraseUseKind.Unaided], run.Session.Events.OfType<PhraseUse>().Select(static u => u.Kind));
-        Assert.Contains(("guide", "Hola.", false), run.Player.Played); // the repeat step's card plays the model WAV
+        Assert.DoesNotContain(("guide", "Hola.", false), run.Player.Played); // ON03: the repeat step's card is a suggestion in the folded list; its model WAV plays when asked, not on arrival
         Assert.Contains(("guide", "¡Claro! Aquí tienes.", false), run.Player.Played); // the answer step's line plays too
         Assert.Contains(run.Dialogue.Lines, static l => l is { Speaker: DialogueSpeaker.Guide, Text: "¡Claro! Aquí tienes." }); // and is on the panel, glossed in English
         Assert.Equal("Of course! Here you are.", run.Session.SupportForNpcLine("guide", "¡Claro! Aquí tienes."));
