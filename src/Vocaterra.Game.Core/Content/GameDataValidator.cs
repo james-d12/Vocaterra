@@ -211,6 +211,8 @@ public static class GameDataValidator
         required.AddRange(LocaleText.OutcomeKeys.Select(static key => "feedback.outcome." + key));
         required.Add("feedback.unknownError");
         required.AddRange(data.Objectives.Objectives.Select(static o => "objective." + o.Id + (o.IsChecklist ? ".title" : ".hud")));
+        required.AddRange(data.Objectives.Objectives.Where(static o => o.Destination is not null).Select(static o => "objective." + o.Id + ".destination"));
+        required.AddRange(data.Objectives.Objectives.SelectMany(static o => o.Steps).Where(static s => s.ActionKey is not null).Select(static s => "ui." + s.ActionKey));
         required.AddRange(data.Npcs.Ids.Select(static npc => "npc." + npc + ".role"));
         required.AddRange(data.Objectives.Objectives.Where(static o => o.IsChecklist).SelectMany(static o => o.Steps).Select(static step => "noun." + step.Noun));
         required.AddRange(data.Phrases.Rows.Select(static row => PhraseSheet.LocaleId(row.Id, "explain")));
@@ -376,6 +378,16 @@ public static class GameDataValidator
         foreach (var objective in book.Objectives)
         {
             var file = ObjectiveBook.Folder + objective.Id + ".json";
+            if (objective.Person is { } person && data.Npcs.Find(person) is null)
+            {
+                problems.Add($"{file}: unknown person '{person}'.");
+            }
+
+            if (objective.Destination is { } destination && !data.Scene.PointNames.Contains(destination, StringComparer.Ordinal))
+            {
+                problems.Add($"{file}: unknown destination '{destination}'.");
+            }
+
             foreach (var hook in objective.OnComplete.Where(static hook => !ObjectiveBook.CompleteHooks.Contains(hook, StringComparer.Ordinal)))
             {
                 problems.Add($"{file}: onComplete names the hook '{hook}', which the game does not have ({string.Join(", ", ObjectiveBook.CompleteHooks)}).");

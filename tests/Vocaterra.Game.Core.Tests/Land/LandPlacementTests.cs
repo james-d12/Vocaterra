@@ -65,10 +65,11 @@ public sealed class LandPlacementTests
     }
 
     [Fact]
-    public void Given_ColumnsOfLunasCamp_When_PlanksArePlaced_Then_ItIsRefusedWithTheCampHint()
+    public void Given_ColumnsOfAProtectedCamp_When_PlanksArePlaced_Then_ItIsRefusedWithTheCampHint()
     {
-        var session = NewSession();
-        var camp = session.Scene.Point("camp.guide");
+        var session = LandTestScene.SessionWithClearingCamp(); // ON06: the camp protection is a row of data; the shipped land has none on the clearing
+        _ = session.Simulation.GrantItems(BlockDefinition.PlanksItem, 5);
+        var camp = session.Scene.Point("forest.clearing");
         var (x, z) = LandTestScene.OpenColumn(session.Scene.Grid, camp.X, camp.Z, 10, (cx, cz) => LandTestScene.RulesOf(session).ProtectionAt(cx, cz) == Protection.Camp);
         var cell = LandTestScene.StandBeside(session, x, z);
 
@@ -111,17 +112,15 @@ public sealed class LandPlacementTests
     }
 
     [Fact]
-    public void Given_ARimOfLunasFireRing_When_ATorchIsPlaced_Then_ItIsAllowedInTheProtectedCamp()
+    public void Given_ARimOfAPlayerFireRing_When_ATorchIsPlaced_Then_ItIsAllowedAndLightsTheRing()
     {
-        var session = NewSession();
-        var ring = session.Scene.Point("firering");
-        var stone = session.Scene.Grid.BlocksOfKind(BlockId.FireRing).First(p => Math.Abs(p.X - ring.X) <= 1 && Math.Abs(p.Z - ring.Z) <= 1);
-        var rim = new BlockPos(stone.X, stone.Y + 1, stone.Z);
-        Assert.Equal(Protection.Camp, LandTestScene.RulesOf(session).ProtectionAt(rim.X, rim.Z));
-        session.Simulation.TeleportTo(new BlockPos(rim.X, stone.Y + 1, rim.Z + 3));
+        var session = CampRig.Owner();
+        var camp = CampRig.Place(session);
 
-        PlaceAt(session, ItemId.Torch, rim);
+        _ = session.TakeHints(); // the camp's own hints
+        CampRig.Light(session);
 
+        var rim = CampRig.Rim(camp);
         Assert.Equal(BlockId.Torch, session.Scene.Grid.GetBlock(rim.X, rim.Y, rim.Z));
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.TorchAtRing);
         Assert.Empty(session.TakeHints());
@@ -228,9 +227,9 @@ public sealed class LandPlacementTests
     [Fact]
     public void Given_ABerryBushOnProtectedGround_When_ItIsGathered_Then_OrdinaryGatheringStillWorksThere()
     {
-        var session = NewSession();
+        var session = LandTestScene.SessionWithClearingCamp(40); // ON06: the wild berries round the forest clearing, protected here as a camp: the opening task gathers them
         var rules = LandTestScene.RulesOf(session);
-        var bush = session.Scene.Grid.BlocksOfKind(BlockId.BerryBush).FirstOrDefault(b => rules.IsProtected(b.X, b.Z)); // the berries of Luna's camp: the camp task gathers them
+        var bush = session.Scene.Grid.BlocksOfKind(BlockId.BerryBush).FirstOrDefault(b => rules.ProtectionAt(b.X, b.Z) == Protection.Camp);
         Assert.NotEqual(default, bush);
         session.Simulation.TeleportTo(Nearby(session, bush));
 

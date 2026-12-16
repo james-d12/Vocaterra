@@ -2,6 +2,7 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "fruit-for-mar",
+  "destination": "bridge.east",
   "about": "The fisher's order (VILLAGE_PLAN 3.4, V10): from play session 3, three fruits brought to Mar at the... (notes: content/notes/game/objectives/fruit-for-mar.md)",
   "session": 3,
   "deliverTo": "fisher",

@@ -98,9 +98,6 @@ public sealed partial class VoxelSession : GuideSession
     /// <summary>Luna's opening forest-to-cottage journey state machine (ON06).</summary>
     public LunaJourney Journey { get; }
 
-    /// <summary>Raised when Mar greets Luna at the bridge during their walk together (ON06).</summary>
-    public event Action<string>? BridgeGreetingHeard;
-
     /// <summary>The places of the scene the NPCs' directions and the lessons name (village-plan V02).</summary>
     public ScenePlaces Places { get; }
 
@@ -255,21 +252,15 @@ public sealed partial class VoxelSession : GuideSession
 
     private void PointForObjective(Objective objective)
     {
-        if (objective.Spec.DeliverTo is { } npc && Data.Npcs.Find(npc) is not null)
+        var spec = objective.Spec;
+        // Follow people who can move and recipients of orders. A fixed destination such as the inn has its own marker.
+        if (spec.Person is { } person && (spec.IsOrder || person == NpcService.GuideAgent || spec.Destination is null))
         {
-            PointAtNpc(npc);
-            return;
+            PointAtNpc(person);
         }
-
-        if (string.Equals(objective.Id, "inn-room", StringComparison.Ordinal) && Data.Objectives.InnBeacon is { } inn && Scene.Points.ContainsKey(inn))
+        else if (spec.Destination is { } place)
         {
-            PointAtPlace("innkeeper", inn);
-        }
-        else if (string.Equals(objective.Id, "meet-guide", StringComparison.Ordinal)
-            || string.Equals(objective.Id, "help-luna", StringComparison.Ordinal)
-            || string.Equals(objective.Id, "walk-with-luna", StringComparison.Ordinal))
-        {
-            PointAtNpc(NpcService.GuideAgent);
+            PointAtPlace(spec.Person ?? NpcService.GuideAgent, place);
         }
     }
 
@@ -383,9 +374,8 @@ public sealed partial class VoxelSession : GuideSession
             && Journey.CanHandOver(Simulation.Inventory)
             && Journey.TryCompleteHandover(this))
         {
-            var reply = "¡Muchas gracias! Vamos al pueblo.";
-            _hints.Add("Luna: “¡Muchas gracias! Vamos al pueblo.”");
-            return opening with { Lines = [reply] };
+            // The conversation already plays its opening. Queuing the same line as a world hint would play it twice.
+            return JourneyLine("guide.handover") is { } reply ? opening with { Lines = [reply.Spanish] } : opening;
         }
 
         return null;
@@ -400,16 +390,17 @@ public sealed partial class VoxelSession : GuideSession
     internal void PointAtLunaCurrentPosition()
     {
         var feet = Journey.CurrentFeetBlock;
-        var label = Data.Npcs.Find(NpcService.GuideAgent)?.Called ?? "Luna";
+        var label = Data.Npcs.Find(NpcService.GuideAgent)?.Called ?? Locale.NpcName(NpcService.GuideAgent);
         Pointer = new PointerMarker(label, new GuideCell(feet.X, feet.Y, feet.Z), Point: NpcService.GuideAgent);
     }
 
     internal void OnMarBridgeGreeting()
     {
-        LogWorld(WorldEvents.BridgeGreeting, "fisher", LunaJourney.BridgeGreetingSpanish);
-        var line = $"Mar: “{LunaJourney.BridgeGreetingSpanish}”";
-        _hints.Add(line);
-        BridgeGreetingHeard?.Invoke(LunaJourney.BridgeGreetingSpanish);
+        if (JourneyLine("fisher.lesson_bridge_luna") is { } greeting)
+        {
+            LogWorld(WorldEvents.BridgeGreeting, greeting.Speaker, greeting.Spanish);
+            SayInWorld(greeting);
+        }
     }
 
     /// <inheritdoc />
@@ -867,7 +858,10 @@ public sealed partial class VoxelSession : GuideSession
         }
 
         PointAtPlace(NpcService.GuideAgent, inn);
-        GuideSays(InnLinePool);
+        if (JourneyLine(InnLinePool) is { } directions)
+        {
+            SayInWorld(directions);
+        }
     }
 
     private void CheckSessionComplete()

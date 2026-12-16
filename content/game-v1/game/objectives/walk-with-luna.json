@@ -2,6 +2,8 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "walk-with-luna",
+  "person": "guide",
+  "destination": "cottage.luna",
   "about": "ON06: walk together with Luna from the forest clearing across the bridge to her cottage on the village edge.",
   "steps": [
     {"id": "arrive", "target": 1, "trigger": {"event": "luna_settled", "npc": "guide"}, "restore": "luna-settled"}

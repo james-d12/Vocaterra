@@ -3,12 +3,13 @@
   "schemaVersion": 1,
   "id": "my-land",
   "title": "Mi terreno",
+  "person": "mayor",
   "about": "The land's steps (Y11, D-game-32): a checklist shown from play session 2 that never holds sleep back and... (notes: content/notes/game/objectives/my-land.md)",
   "session": 2,
   "steps": [
     {"id": "stake", "noun": "estaca", "target": 1, "trigger": {"event": "item_picked_up", "detail": "estaca"}},
     {"id": "buy", "noun": "terreno", "target": 1, "trigger": {"event": "plot_bought"}, "restore": "plot-owned"},
     {"id": "camp", "noun": "campamento", "target": 1, "trigger": {"event": "camp_placed"}, "restore": "camp-placed"},
-    {"id": "fire", "noun": "fuego", "target": 1, "trigger": {"event": "fire_lit", "detail": "camp.fire"}, "restore": "camp-fire-lit"}
+    {"id": "fire", "actionKey": "objectiveLightFire", "noun": "fuego", "target": 1, "trigger": {"event": "fire_lit", "detail": "camp.fire"}, "restore": "camp-fire-lit"}
   ]
 }

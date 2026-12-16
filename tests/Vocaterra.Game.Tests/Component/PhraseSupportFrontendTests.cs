@@ -28,7 +28,16 @@ public sealed class PhraseSupportFrontendTests
     {
         public List<(string Npc, string Line, bool Slow)> Played { get; } = [];
 
+        public List<(string LineId, bool Slow)> PlayedLines { get; } = [];
+
         public void Play(string npc, string line, bool slow) => Played.Add((npc, line, slow));
+
+        // ON01: a chosen suggestion plays its own recording by line id, in its own speaker's voice.
+        public bool PlayLine(string lineId, bool slow)
+        {
+            PlayedLines.Add((lineId, slow));
+            return true;
+        }
     }
 
     private static PhraseProgress NewProgress() => new(TestGame.Data.Phrases, 1, TestGame.Data.Npcs.ScaffoldPhrases);
@@ -133,7 +142,7 @@ public sealed class PhraseSupportFrontendTests
     }
 
     [Fact]
-    public void TheCardsSoundsGoThroughTheLinePlayerHook()
+    public void TheCardsSoundsGoThroughTheLinePlayerHookOnlyWhenTheListIsAsked()
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns, CreditRules.FullTyped);
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases);
@@ -147,13 +156,22 @@ public sealed class PhraseSupportFrontendTests
         dialogue.Open(opening, "Tendero");
         Assert.Null(frontend.Pump());
 
-        Assert.Equal([("shopkeeper", "Puedes decir: «Quiero agua, por favor».", false)], player.Played); // the card appeared: its audio line plays once
+        // ON03: the card is on offer in the folded "Puedes decir" list, but nothing plays on arrival: the NPC finishes speaking first.
+        Assert.NotEmpty(session.Support.Cards);
+        Assert.Empty(player.Played);
+        Assert.Empty(player.PlayedLines);
+
+        // The player asks for it: the suggestion's own recording, in the shopkeeper's voice, at normal and at slow speed (ON01).
+        Assert.True(actions.PlaySuggestion("pedir-agua", slow: false));
+        Assert.True(actions.PlaySuggestion("pedir-agua", slow: true));
+        Assert.Equal([("phrase.pedir-agua.shopkeeper", false), ("phrase.pedir-agua.shopkeeper", true)], player.PlayedLines);
+        Assert.Empty(player.Played); // no other line was substituted
         Assert.Null(frontend.Pump());
-        Assert.Single(player.Played);
+        Assert.Equal(2, player.PlayedLines.Count);
     }
 
     [Fact]
-    public void AnAudioOnlyPromptPlaysItsSoundAndRepetirPlaysTheQuestionThenTheModel()
+    public void AnAudioOnlyPromptPlaysItsSoundOnlyOnRequestAndRepetirReplaysTheNpcsLine()
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns, CreditRules.FullTyped);
         var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases);
@@ -178,13 +196,15 @@ public sealed class PhraseSupportFrontendTests
         dialogue.Open(session.OpenTalk("mayor"), "Aldeano");
         _ = frontend.Pump();
 
-        // PR #48: the mayor's prompt also practises the small talk, whose cards (and their model answers) are still up.
-        Assert.Equal([("mayor", "Puedes preguntar: «¿Dónde está el río?».", false), ("mayor", "¿Qué tal?", false), ("mayor", "Muy bien.", false)], player.Played);
+        // ON03: nothing plays on arrival, not even the audio-only sound; it waits for the player's own replay or suggestion request.
+        Assert.Empty(player.Played);
+        Assert.Empty(player.PlayedLines);
         Assert.DoesNotContain(session.Support.Cards, static c => c.PhraseId == "donde-esta-el-rio");
         Assert.NotEmpty(session.Support.AudioOnly); // the audio-only chip is up: no card, an audio-only phrase
-        player.Played.Clear();
         Assert.True(actions.Perform(SpeechAction.Repeat));
-        Assert.Equal([("mayor", "Hola.", false), ("mayor", "Puedes preguntar: «¿Dónde está el río?».", false)], player.Played);
+        Assert.Equal([("mayor", "Hola.", false)], player.Played); // ON01: Repetir replays the NPC's last line and nothing else
+        Assert.True(actions.PlaySuggestion("donde-esta-el-rio", slow: false)); // the audio-only phrase is still heard on request, in the mayor's voice
+        Assert.Equal([("phrase.donde-esta-el-rio.mayor", false)], player.PlayedLines);
     }
 
     private sealed class FakeOutput : IAudioOutput
@@ -242,7 +262,13 @@ public sealed class PhraseSupportFrontendTests
         }
 
         var played = logs.Where(static l => l.StartsWith("voice: ", StringComparison.Ordinal)).Select(static l => l["voice: ".Length..]).ToList();
-        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shopkeeper.need.1", "shopkeeper.help_ask.1"], played); // the two key words in his voice (#36), the question, then the model answer of the card
+        Assert.Equal(["card.agua.shopkeeper", "card.pan.shopkeeper", "shopkeeper.need.1"], played); // the two key words in his voice (#36) and the question; ON03: the card's model answer waits for the player to ask for it
+
+        // Asked for from the folded list, the card's phrase plays from its own pre-rendered file, in the shopkeeper's voice.
+        Assert.True(actions.PlaySuggestion("pedir-agua", slow: false));
+        output.Finish();
+        voice.Update();
+        Assert.Contains(logs, static l => l.StartsWith("voice: phrase.pedir-agua.shopkeeper", StringComparison.Ordinal));
         Assert.Equal((0, 0), (voice.Missing, voice.TextOnly));
     }
 
@@ -354,7 +380,8 @@ public sealed class PhraseSupportFrontendTests
         Assert.Equal("¿Qué necesitas?", run.Dialogue.Lines.First(static l => l.Speaker == DialogueSpeaker.Guide).Text); // the question came first
         Assert.Equal(["el agua", "el pan"], run.Session.KeyWordCards.Select(static c => c.Phrase));
         Assert.Contains(run.Dialogue.Lines, static l => l.Speaker == DialogueSpeaker.Player && l.Text == "quiero agua, por favor");
-        Assert.Single(run.Player.Played, static p => p.Line == "Puedes decir: «Quiero agua, por favor».");
+        Assert.DoesNotContain(run.Player.Played, static p => p.Line.StartsWith("Puedes decir", StringComparison.Ordinal)); // ON03: the card's model answer is in the folded list and plays only when asked
+        Assert.Empty(run.Player.PlayedLines);
         Assert.Equal(["el agua", "el pan"], run.Player.Played.Where(static p => p.Line.StartsWith("el ", StringComparison.Ordinal)).Select(static p => p.Line));
         Assert.Equal(PhraseUseKind.Supported, run.Session.Events.OfType<PhraseUse>().Single().Kind);
         Assert.Contains(run.Log, static l => l.StartsWith("talk: shopkeeper (host turn, shopkeeper.need): ¿Qué necesitas?", StringComparison.Ordinal));

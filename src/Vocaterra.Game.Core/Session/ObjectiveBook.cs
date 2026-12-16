@@ -16,6 +16,9 @@ namespace Vocaterra.Game.Core.Session;
 /// <param name="Restore">The code hook that works the step out again from a loaded world (<see cref="ObjectiveBook.RestoreHooks"/>), or <see langword="null"/> for a step the save keeps.</param>
 public sealed record ObjectiveStepSpec(string Id, string Noun, string Label, int Target, Trigger Trigger, string? Restore)
 {
+    /// <summary>Optional locale key for the action shown in the book and HUD alongside the target noun.</summary>
+    public string? ActionKey { get; init; }
+
     /// <summary>
     /// The noun of the items a step counts in the bag (issue #32): a step whose trigger is a pickup of a noun (<c>item_picked_up</c>, <c>madera</c>) asks for the items
     /// held, not the pickups made, so crafting, eating, giving or dropping them takes the step back; <see langword="null"/> for a step that counts its events.
@@ -63,6 +66,12 @@ public sealed record ObjectiveSpec(
     IReadOnlyList<string>? HandOverNouns = null,
     string? LessonStep = null)
 {
+    /// <summary>The person to find for this task. Delivery orders already identify their recipient.</summary>
+    public string? Person { get; init; } = DeliverTo;
+
+    /// <summary>The named scene destination displayed in the journal.</summary>
+    public string? Destination { get; init; }
+
     /// <summary>Whether the HUD shows the objective as a checklist of its steps (it has a title).</summary>
     public bool IsChecklist => Title is not null;
 
@@ -225,6 +234,8 @@ public sealed class ObjectiveBook
             }
 
             var deliverTo = root.TryGetProperty("deliverTo", out _) ? Text(root, "deliverTo", path) : null;
+            var person = root.TryGetProperty("person", out _) ? Text(root, "person", path) : deliverTo;
+            var destination = root.TryGetProperty("destination", out _) ? Text(root, "destination", path) : null;
             var goods = Goods(root, path, nouns.Items);
             if (deliverTo is null != (goods.Count == 0))
             {
@@ -252,7 +263,11 @@ public sealed class ObjectiveBook
                 }
 
                 var delivery = new ObjectiveStepSpec(DeliveredStep, string.Empty, DeliveredStep, 1, new Trigger(WorldEvents.OrderDelivered, deliverTo, id), null);
-                return new ObjectiveSpec(id, null, [delivery], Strings(root, "alsoDoneBy"), Strings(root, "onComplete"), session, deliverTo, goods, lesson, handOver, lessonStep);
+                return new ObjectiveSpec(id, null, [delivery], Strings(root, "alsoDoneBy"), Strings(root, "onComplete"), session, deliverTo, goods, lesson, handOver, lessonStep)
+                {
+                    Person = person,
+                    Destination = destination,
+                };
             }
 
             if (lesson is not null)
@@ -285,7 +300,10 @@ public sealed class ObjectiveBook
                     label ??= entry.Mass || target == 1 ? entry.Lemma : entry.Plural; // content-plan 3.5: the label rule reproduces the old checklist's words
                 }
 
-                steps.Add(new ObjectiveStepSpec(stepId, noun, label ?? stepId, target, trigger, restore));
+                steps.Add(new ObjectiveStepSpec(stepId, noun, label ?? stepId, target, trigger, restore)
+                {
+                    ActionKey = element.TryGetProperty("actionKey", out _) ? Text(element, "actionKey", path) : null,
+                });
             }
 
             if (steps.Count == 0)
@@ -293,7 +311,11 @@ public sealed class ObjectiveBook
                 throw new InvalidDataException($"{path}: the objective has no steps.");
             }
 
-            return new ObjectiveSpec(id, title, steps, Strings(root, "alsoDoneBy"), Strings(root, "onComplete"), session);
+            return new ObjectiveSpec(id, title, steps, Strings(root, "alsoDoneBy"), Strings(root, "onComplete"), session)
+            {
+                Person = person,
+                Destination = destination,
+            };
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException)
         {

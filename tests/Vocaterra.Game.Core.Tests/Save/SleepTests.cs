@@ -1,5 +1,6 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.Component;
@@ -92,7 +93,9 @@ public sealed class SleepTests
     public void ASleepAfterThePlayedFirstSessionGivesTheSaveAndTheGameASaveAndALoadGive()
     {
         var (session, _, _) = CampObjectiveTests.PlayCamp();
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        OpeningRig.MeetLuna(session); // Luna is met, takes the supplies the player gathered and walks to her cottage
+        Assert.True(session.HandOverToLuna());
+        OpeningRig.WalkLunaHome(session);
         OpeningAndEndingTests.TakeTheRoom(session);
         session.Step([]);
         Assert.True(session.SessionComplete);
@@ -104,7 +107,7 @@ public sealed class SleepTests
         var loaded = LoadOf(SaveOf(session), session);
         Sleep(session);
 
-        loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three bushes the camp picked grow back
+        loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three wild bushes the player picked grow back
         SameAsALoad(loaded, session);
         Assert.Equal(2, session.Day);
         Assert.False(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the mayor was met too, but «Personas» comes after Luna's two classes (Z04)

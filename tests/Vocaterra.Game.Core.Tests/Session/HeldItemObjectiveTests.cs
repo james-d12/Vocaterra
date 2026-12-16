@@ -1,18 +1,19 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
-/// An objective step that asks for items counts the items in the bag, not the pickups made (issue #32): five wood picked, two crafted into a torch, leave the camp's wood
-/// at three of five. Once the objective is done its steps stand, whatever the bag holds after.
+/// An objective step that asks for items counts the items in the bag, not the pickups made (issue #32): five wood picked, two crafted into a torch, leave Luna's wood
+/// at three of five (ON06: the opening's wood and fruit are counted early, and eating or spending one takes the step back). Once the objective is done its steps stand, whatever the bag holds after.
 /// </summary>
 [Trait(TestSpeed.Trait, TestSpeed.Slow)]
 public sealed class HeldItemObjectiveTests
 {
     [Fact]
-    public void TheCampsWoodIsTheWoodInTheBagSoCraftingATorchTakesTheStepBack()
+    public void LunasWoodIsTheWoodInTheBagSoCraftingATorchTakesTheStepBack()
     {
         var session = TestGame.NewSessionWithShippedLessons();
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 6));
@@ -48,31 +49,34 @@ public sealed class HeldItemObjectiveTests
     [Fact]
     public void ADoneChecklistStandsWhenTheBagEmptiesAfterIt()
     {
-        var session = TestGame.NewSessionWithShippedLessons();
+        var session = TestGame.NewSession();
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 5));
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Berry, 3));
-        _ = session.HostEvent(WorldEvents.TorchAtRing, "firering");
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        Stage.TeleportToNpc(session, NpcService.GuideAgent);
+        _ = session.OpenTalk(NpcService.GuideAgent); // Luna is met, and the supplies the player held already count
+        session.EndTalk();
+        Assert.True(session.HandOverToLuna()); // Luna takes the five wood and the three fruit: the bag is empty after it
         Assert.True(session.Objective.Complete);
+        Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Wood));
 
-        Assert.True(session.Simulation.TakeItems(ItemId.Wood, 5)); // the wood goes into torches and the fruit is eaten after the checklist is done
-        Assert.True(session.Simulation.TakeItems(ItemId.Berry, 3));
+        Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 1));
+        Assert.True(session.Simulation.TakeItems(ItemId.Wood, 1)); // wood gathered and spent again after the checklist is done
         session.Step([]);
 
         Assert.True(session.Objective.Complete);
-        Assert.Equal("Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 1/1", session.Objective.Summary);
+        Assert.Equal("Ayuda: madera 5/5 · frutas 3/3 · Luna 1/1", session.Objective.Summary);
     }
 
     [Fact]
     public void OnlyAStepThatCountsAPickupOfANounCountsTheBag()
     {
-        var camp = TestGame.Camp();
-        Assert.Equal(["madera", "fruta", null, null], camp.Spec.Steps.Select(static s => s.HeldNoun));
+        var checklist = TestGame.Camp();
+        Assert.Equal(["madera", "fruta", null], checklist.Spec.Steps.Select(static s => s.HeldNoun));
 
-        var completed = camp.Hold(static noun => noun == "madera" ? 7 : 0);
+        var completed = checklist.Hold(static noun => noun == "madera" ? 7 : 0);
         Assert.Equal("madera 5/5", Assert.Single(completed).Text);
-        Assert.Equal(7, camp.Step("wood")!.Count);
-        Assert.Empty(camp.Hold(static _ => 0));
-        Assert.Equal(0, camp.Step("wood")!.Count);
+        Assert.Equal(7, checklist.Step("wood")!.Count);
+        Assert.Empty(checklist.Hold(static _ => 0));
+        Assert.Equal(0, checklist.Step("wood")!.Count);
     }
 }
