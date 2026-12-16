@@ -5,7 +5,7 @@ using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
-/// <summary>Z06d: at the end of lesson 1 Luna says «Hay agua en el pueblo.» and, while the camp's water step is open, the arrow goes to the village's water (the well); the camp done, it is the inn's again.</summary>
+/// <summary>Luna asks for nearby supplies. The old trip to the well must not redirect the player.</summary>
 public sealed class CampWaterPointerTests
 {
     private static VoxelSession AtGuide()
@@ -27,17 +27,15 @@ public sealed class CampWaterPointerTests
     }
 
     [Fact]
-    public void WhileTheWaterIsOpenLunasLineSendsTheArrowToTheWell()
+    public void LunasRequestDoesNotRedirectThePlayerToTheVillageWell()
     {
         var session = AtGuide();
-        Assert.False(session.Objective.Steps.Single(static s => s.Key == "water").Done);
+        Assert.DoesNotContain(session.Objective.Steps, static s => s.Key == "water");
 
         RunTo(session, "h14-camp");
 
-        Assert.Equal("pozo", session.Pointer!.Place);
-        Assert.Equal("well", session.Pointer.Point);
-        Assert.Equal(session.Scene.Point("well"), session.Pointer.Target.ToBlock());
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.BeaconSet && e.Detail!.StartsWith("pozo ", StringComparison.Ordinal));
+        Assert.NotEqual("well", session.Pointer?.Point);
+        Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.BeaconSet && e.Detail!.StartsWith("pozo ", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -54,16 +52,17 @@ public sealed class CampWaterPointerTests
     }
 
     [Fact]
-    public void LessonOneHasLunaSayThereIsWaterInTheVillageInTheControlsStep()
+    public void LessonOneExplainsTheHandoverBeforeLeavingForTheVillage()
     {
         var lesson = TestGame.Data.Lessons.Find("first-words")!;
         var ids = lesson.Steps.Select(static s => s.Id).ToList();
         var step = lesson.Steps.Single(static s => s.Id == "h14-camp");
 
-        Assert.Equal(["h13-bye", "h14-camp", "h15-recap"], ids.Skip(ids.IndexOf("h14-camp") - 1).Take(3)); // after the camp quiz and the goodbye, in the step that tells the controls: no new step, so the speaking share of the lesson stays
+        Assert.Equal(["h13-bye", "h14-camp", "h15-recap"], ids.Skip(ids.IndexOf("h14-camp") - 1).Take(3));
         Assert.Equal(LessonStepType.Explain, step.Type);
-        Assert.Equal("Hay agua en el pueblo.", step.Line!.Text);
-        Assert.Equal(("well", "camp.water"), (step.PointPlace, step.PointWhile));
-        Assert.DoesNotContain("Water is in the village.", step.English, StringComparison.Ordinal);
+        Assert.Equal("Vamos al pueblo.", step.Line!.Text);
+        Assert.Null(step.PointPlace);
+        Assert.Null(step.PointWhile);
+        Assert.Contains("Gather five wood and three wild fruit nearby", step.English, StringComparison.Ordinal);
     }
 }

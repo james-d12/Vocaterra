@@ -96,9 +96,42 @@ public sealed class On02PracticeTests
     }
 
     [Fact]
-    public void DirectJournalPracticeReturnsToTheExactSameEntryAfterClosing()
+    public void AnotherPlaceWithTheSameIntentDoesNotEarnCreditForTheTarget()
     {
         var session = TestGame.NewSession();
+        var attempt = session.PractisePhrase("donde-esta-la-herreria", "¿Dónde está la panadería?", assisted: false);
+
+        Assert.False(attempt.Understood);
+        Assert.Equal(0, session.PhraseProgress.RecordOf("donde-esta-la-herreria").CreditedUses);
+    }
+
+    [Fact]
+    public void ThePracticeWorkerRecordsOneIsolatedAttemptWithoutOpeningTalk()
+    {
+        var session = TestGame.NewSession();
+        using var worker = session.StartWorker(loadSpeech: false);
+        _ = session.SubmitPractice("pedir-agua", true, TurnSource.Typed, "Quiero agua, por favor.");
+        var deadline = HangGuard.DeadlineAfter(10000);
+        while (true)
+        {
+            var batch = session.Collect();
+            if (batch.Count > 0)
+            {
+                Assert.True(Assert.Single(batch).Practice is { Understood: true, Assisted: true });
+                break;
+            }
+
+            Assert.False(HangGuard.Passed(deadline), HangGuard.Hung("The worker did not finish the journal attempt", 10000));
+            Thread.Sleep(5);
+        }
+
+        Assert.Equal(InputPlace.Practice, Assert.Single(session.Learner.History).Place);
+        Assert.False(session.TalkOpen);
+        Assert.Empty(session.Collect());
+    }
+
+    private static (BookModel, BookScreen) OpenBook(VoxelSession session)
+    {
         var book = new BookModel();
         var focus = new InputFocus();
         var sound = new SoundFrontend(new SoundMixer(new NullSoundOutput(), new SoundVolumes(), new PresentationRng(1)), new SoundEventMapper());
@@ -107,6 +140,32 @@ public sealed class On02PracticeTests
         var screen = new BookScreen(book, controls, focus, session, null, null, 0, false, new ToastQueue(), sound, static () => new BookGeometry(1280, 720), static () => { }, static _ => { });
 
         screen.Open();
+        return (book, screen);
+    }
+
+    [Fact]
+    public void TheLessonFilterCyclesThroughAllLessonsAndEachRecordedLesson()
+    {
+        var session = TestGame.NewSession();
+        var (book, screen) = OpenBook(session);
+        session.Learner.Append(new InputEntry(session.Learner.NextId, session.Day, session.StoredTime.UnixSeconds,
+            InputSource.Typed, "Hola.", null, "guide", InputPlace.Lesson, "first-words/h1-hello", "greet", true, false, [], []));
+        book.Show(BookPage.Said, animate: false);
+        book.FilterHits = [("said-lesson", new BookRect(200, 200, 80, 30))];
+        var click = new TestInputFrame { LeftDown = true, PointerX = 210, PointerY = 215 };
+
+        screen.HandleMouse(click);
+        Assert.Equal("*", book.Filters.SaidLesson);
+        screen.HandleMouse(click);
+        Assert.Equal("first-words", book.Filters.SaidLesson);
+        screen.HandleMouse(click);
+        Assert.Null(book.Filters.SaidLesson);
+    }
+
+    [Fact]
+    public void DirectJournalPracticeReturnsToTheExactSameEntryAfterClosing()
+    {
+        var (book, screen) = OpenBook(TestGame.NewSession());
         book.Show(BookPage.Phrases, animate: false);
         book.SelectRow(3);
         book.Scroll(2);
@@ -115,6 +174,9 @@ public sealed class On02PracticeTests
         Assert.True(screen.StartPractice("pedir-agua"));
         Assert.True(book.Practice.IsActive);
         Assert.True(screen.TakesText);
+        screen.HandleInput(TestInputFrame.Pressing(GameKey.F4));
+        Assert.False(book.Practice.Listening);
+        Assert.NotNull(book.Practice.Notice);
 
         foreach (var ch in "Quiero agua, por favor.")
         {
@@ -131,6 +193,41 @@ public sealed class On02PracticeTests
         Assert.Equal(BookPage.Phrases, book.Page);
         Assert.Equal(expectedOffset, book.Offset);
         Assert.Equal(3, book.SelectedIndex(100));
+    }
+
+    [Theory]
+    [InlineData(BookPage.Phrases)]
+    [InlineData(BookPage.Said)]
+    public void PracticeFollowsTheOriginalEntryWhenTheListChanges(BookPage page)
+    {
+        var session = TestGame.NewSession();
+        var (book, screen) = OpenBook(session);
+        if (page == BookPage.Said)
+        {
+            _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: false);
+        }
+        else
+        {
+            book.Filters.Familiarity = PhraseFamiliarityFilter.NotMet;
+        }
+
+        book.Show(page, animate: false);
+        List<BookLine> Rows() => BookPages.ListFor(session, page, BookRecordings.None, book.Filters)
+            .Where(static line => line.Kind == BookLineKind.Entry).ToList();
+        var original = Rows();
+        var index = original.FindIndex(static line => line.PhraseId == "pedir-agua");
+        Assert.True(index >= 0);
+        book.SelectRow(index);
+        Assert.True(screen.StartPractice("pedir-agua"));
+        book.Practice.Entry.Replace("Quiero agua, por favor.");
+        Assert.True(screen.SubmitPracticeAttempt()!.Understood);
+
+        screen.ClosePractice();
+
+        var after = Rows();
+        var selected = after[book.SelectedIndex(after.Count)];
+        Assert.Equal(original[index].InputId, selected.InputId);
+        Assert.Equal("pedir-agua", selected.PhraseId);
     }
 
     [Fact]

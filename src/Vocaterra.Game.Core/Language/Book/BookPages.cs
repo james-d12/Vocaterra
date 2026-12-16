@@ -657,7 +657,7 @@ public static class BookPages
                 var blank = string.IsNullOrWhiteSpace(entry.Text);
                 var text = blank ? english.Ui("bookNothingHeard") : $"\"{entry.Text}\"";
                 var phraseId = PhraseForSaidEntry(entry, sheet);
-                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId));
+                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId, InputId: entry.Id));
                 lines.Add(new BookLine(BookTone.Known, OutcomeText(english, entry, mark), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
                 lines.Add(Detail(BookTone.Hint, english.Ui("bookSaidMeta", ("session", N(entry.Session)), ("source", SourceText(english, entry.Source)), ("place", PlaceText(entry, english, lessons)))));
                 var feedback = english.FeedbackFor(entry);

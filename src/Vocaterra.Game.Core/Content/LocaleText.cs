@@ -384,7 +384,7 @@ public sealed class LocaleText
         ArgumentNullException.ThrowIfNull(objective);
         ArgumentNullException.ThrowIfNull(isKnown);
         var pieces = new List<ObjectivePiece>();
-        var allKnown = objective.Steps.All(step => isKnown(step.Noun));
+        var allKnown = objective.Spec.Steps.All(step => step.ActionKey is not null || isKnown(step.Noun));
         pieces.Add(new ObjectivePiece(objective.Title, ObjectivePieceKind.Title));
         if (!allKnown)
         {
