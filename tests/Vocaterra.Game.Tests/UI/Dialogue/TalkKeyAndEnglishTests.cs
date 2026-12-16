@@ -17,26 +17,30 @@ public sealed class TalkKeyAndEnglishTests
     [Fact]
     public void TheButtonsStateNamesTheTalkKeyWhenSpeechIsOn()
     {
-        Assert.Equal("Hold V or Space: speak   Esc: cancel or close", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false));
+        Assert.Equal("Hold V/Space: speak · P: suggestions · PageUp: history · Esc: close", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false));
         Assert.Equal(DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, false, false));
     }
 
     [Fact]
     public void TheTypingStateNamesTheTalkKeyWhenSpeechIsOn()
     {
-        // V types a letter in the text box, so the typing hint gives the way back to the talk key rather than a hold that would do nothing.
+        // V types a letter in the text box, so the typing hint (ON03: one short line) gives the way back, Esc, to the buttons that name the talk key rather than a hold that would do nothing.
         var hints = DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: true, speechUnavailable: false);
         Assert.Equal(DialoguePanel.KeyHints(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing), hints);
-        Assert.Contains("hold V or Space: speak", hints, StringComparison.Ordinal);
+        Assert.DoesNotContain("hold V", hints, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("Esc: back", hints, StringComparison.Ordinal);
         Assert.Contains("Enter: send", hints, StringComparison.Ordinal);
+        Assert.Contains("Hold V/Space: speak", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
     }
 
     [Fact]
     public void WithSpeechOffBothStatesSayToTypeTheAnswerInEnglish()
     {
         Assert.Equal(DialoguePanel.SpeechOffButtonHints(RouteScene.Shipped.Locale), DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: true));
-        Assert.StartsWith("Speech off: type your answer", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, false, true), StringComparison.Ordinal);
-        Assert.StartsWith("Speech off: type your answer", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, true, true), StringComparison.Ordinal);
+        // ON03: with speech off the buttons state leads with the key that types, and the typing state with Enter, in English; neither names the talk key.
+        Assert.StartsWith("W: type", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, false, true), StringComparison.Ordinal);
+        Assert.StartsWith("Enter: send", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, true, true), StringComparison.Ordinal);
+        Assert.DoesNotContain("hold V", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, true, true), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("hold V", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, false, true), StringComparison.Ordinal);
     }
 

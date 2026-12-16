@@ -389,7 +389,11 @@ public sealed class PlotPurchaseTests
         var session = SessionTwo(20);
         _ = session.MarkPlot(Corner.X + 5, Corner.Z + 5); // no stake held: its slot would make room for the kit
         _ = session.OpenTalk(Mayor);
-        _ = session.Simulation.GrantItems(TestItems.Axe, 28); // the book, the coins and 28 axes fill the 30 slots (with no stake to hand over); ten coins leave the coin slot occupied
+        while (session.Simulation.Inventory.CanAdd(TestItems.Axe, 1))
+        {
+            _ = session.Simulation.GrantItems(TestItems.Axe, 1); // axes fill every free slot (the book, the coins and the opening supplies stay); ten coins leave the coin slot occupied
+        }
+
         Assert.False(session.Simulation.Inventory.CanAdd(ItemId.CampKit, 1));
         var before = Snapshot(session);
         var axes = Count(session, TestItems.Axe);

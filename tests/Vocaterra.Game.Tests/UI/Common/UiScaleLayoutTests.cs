@@ -527,10 +527,11 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             }
         }
 
-        foreach (var label in BookTabs.Labels(RouteScene.Shipped.Locale))
+        // Each label whole in its own ribbon (the ribbons share a narrow cover by the length of their labels, ON04's seventh tab).
+        foreach (var (label, ribbon) in BookTabs.Labels(RouteScene.Shipped.Locale).Zip(ribbons))
         {
             var width = TestFonts.Widest(FontProvider.NativeSize, label);
-            Assert.True(width + 4 <= g.TabPixels, $"label “{label}” ({width} px) in a ribbon of {g.TabPixels} px at {canvas.Width}x{canvas.Height}");
+            Assert.True(width + 4 <= ribbon.Width, $"label “{label}” ({width} px) in a ribbon of {ribbon.Width} px at {canvas.Width}x{canvas.Height}");
         }
 
         // The list and the detail are written inside their pages, and at least a few lines are visible.
@@ -559,7 +560,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         }
 
         _ = Rect(window);
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: cover {g.Panel.Width} x {g.Panel.Height}, ribbons {g.TabPixels} px, {g.LinesVisible} list lines, detail {g.DetailRight - g.DetailLeft} px wide");
+        output.WriteLine($"{canvas.Width}x{canvas.Height}: cover {g.Panel.Width} x {g.Panel.Height}, ribbons {ribbons.Min(static r => r.Width)}..{ribbons.Max(static r => r.Width)} px, {g.LinesVisible} list lines, detail {g.DetailRight - g.DetailLeft} px wide");
     }
 
     // ---- The report panel, the mic check, the inventory, the crafting panel, the controls help and the closing card.

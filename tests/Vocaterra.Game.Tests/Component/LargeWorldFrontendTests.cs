@@ -1,6 +1,7 @@
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Scripted;
+using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
@@ -189,11 +190,11 @@ public sealed class LargeWorldFrontendTests
     }
 
     [Fact]
-    public void TheWalkPlannerFindsAWalkableWayDownFromThePlayersCampToTheGuidesCamp()
+    public void TheWalkPlannerFindsAWalkableWayDownFromThePlayersCampToLunasForestClearing()
     {
         var scene = RouteScene.Build();
         var grid = scene.Grid;
-        var guide = scene.Point("camp.guide");
+        var guide = scene.Point(LunaJourney.ClearingPoint); // ON06: Luna waits in the forest clearing, no longer at a camp
         var route = WalkPlanner.Plan(grid, scene.Spawn.Feet, guide.X, guide.Z);
         Assert.NotNull(route);
         Assert.Equal((guide.X, guide.Z), route[^1]);

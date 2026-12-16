@@ -84,18 +84,27 @@ public readonly record struct DialogueLayout
     /// <summary>Whether a canvas of this height gets the compact panel.</summary>
     public static bool IsCompact(int viewportHeight) => viewportHeight < CompactBelow;
 
-    /// <summary>The base panel box for a canvas: centred along the bottom.</summary>
-    public static PixelBox PanelBox(int viewportWidth, int viewportHeight, int desiredHeight = PanelHeight)
+    /// <summary>The base height of the panel for a canvas, before any lesson controls, long lines or suggestions (a little over half of a compact canvas, otherwise <see cref="PanelHeight"/>).</summary>
+    public static int BaseHeightFor(int viewportHeight)
+    {
+        var compact = IsCompact(viewportHeight);
+        var margin = compact ? CompactMargin : Margin;
+        var maxAllowed = Math.Max(120, viewportHeight - (margin * 2));
+        return compact
+            ? Math.Min(PanelHeight, Math.Max((int)Math.Round(viewportHeight * 0.5), CompactMinHeight))
+            : Math.Min(PanelHeight, maxAllowed);
+    }
+
+    /// <summary>The panel box for a canvas: centred along the bottom. With no <paramref name="desiredHeight"/> it is the base height, which is what the lesson strip and the cards stand clear of.</summary>
+    public static PixelBox PanelBox(int viewportWidth, int viewportHeight, int? desiredHeight = null)
     {
         var compact = IsCompact(viewportHeight);
         var margin = compact ? CompactMargin : Margin;
         var width = Math.Min(MaxWidth, Math.Max(viewportWidth - (margin * 2), 200));
         var maxAllowed = Math.Max(120, viewportHeight - (margin * 2));
         var cap = compact ? Math.Min(maxAllowed, Math.Max((int)Math.Round(viewportHeight * 0.72), CompactMinHeight)) : Math.Min(maxAllowed, MaxExpandedHeight);
-        var baseHeight = compact
-            ? Math.Min(PanelHeight, Math.Max((int)Math.Round(viewportHeight * 0.5), CompactMinHeight))
-            : Math.Min(PanelHeight, maxAllowed);
-        var height = Math.Clamp(desiredHeight, Math.Min(baseHeight, cap), cap);
+        var baseHeight = BaseHeightFor(viewportHeight);
+        var height = Math.Clamp(desiredHeight ?? baseHeight, Math.Min(baseHeight, cap), cap);
         return new PixelBox((viewportWidth - width) / 2, viewportHeight - height - margin, width, height);
     }
 
@@ -135,7 +144,7 @@ public readonly record struct DialogueLayout
             }
         }
 
-        Panel = PanelBox(viewportWidth, viewportHeight, PanelHeight + extraHeight);
+        Panel = PanelBox(viewportWidth, viewportHeight, BaseHeightFor(viewportHeight) + extraHeight);
         Header = HeaderHeightFor(viewportHeight);
         var left = Panel.X + Padding;
         InnerWidth = Panel.Width - (Padding * 2);
