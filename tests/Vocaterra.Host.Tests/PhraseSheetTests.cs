@@ -18,7 +18,7 @@ public sealed class PhraseSheetTests
     [
         "que-necesitas", "pedir-agua", "quieres-pan", "si-por-favor", "no-gracias", "donde-esta-el-rio",
         "hola", "gracias", "adios", "que-tal", "muy-bien", "no-se", "ayuda",
-        "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera",
+        "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera", "vamos-al-pueblo", "hola-luna",
         "que-quieres", "quiero-madera", "tienes-fruta", "tengo-fruta", "necesito-agua",
         "que-quiere-luna", "que-necesita-usted", "necesito-pan",
         "ayer-compre-pan", "compre-agua", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan", "ayer-queria-pan",
@@ -52,7 +52,7 @@ public sealed class PhraseSheetTests
     private static IEnumerable<PhraseRow> HeardRows => Rows.Where(static r => r.Says is "hears" or "both");
 
     [Fact]
-    public void TheSheetHoldsExactlyTheHundredAndSeventyEightPhrasesInOrder()
+    public void TheSheetHoldsExactlyTheExpectedPhrasesInOrder()
     {
         Assert.Equal(ExpectedIds, Rows.Select(static r => r.Id));
         foreach (var row in Rows)

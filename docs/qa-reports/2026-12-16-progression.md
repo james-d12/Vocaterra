@@ -48,3 +48,5 @@ Scripted speech used synthesized input and silent output. Live microphone qualit
 ## Retest
 
 All three findings were fixed in 5e64e124. Repeating the synthesized greeting gave 89% recognition and 100% understanding, and the panel displayed “Heard: «hola» · Expected: «Hola.»”. At 800×600 with 150% text the beacon reads “Forest clearing 74 blocks”. The fruit notification stays above the conversation and the greeting remains readable. The redundant overhead bubble is suppressed when it cannot fit.
+
+The integrated build also repeated the route in `r40-inn` from [the scripted runs](../../scripts/scripted-runs.sh). After the handover and bridge greeting, the morning save had one hearing each of `vamos-al-pueblo` and `hola-luna`. A separate `r42-camp` check with needs enabled started in session two with a supplied plot, camp kit, torch and fruit. Placing the torch completed the fire step, sleep began session three, and planting consumed the berry. A forced death returned the player to camp and left a chest at the death site. Both runs exited 0.
