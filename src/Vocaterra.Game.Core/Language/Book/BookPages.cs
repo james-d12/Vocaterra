@@ -43,7 +43,7 @@ public static class BookPages
         {
             BookPage.Nouns => Nouns(session.Locale, session.Words, session.Learner.Nouns, session.StoredTime.UnixSeconds, session.DefiniteArticle, session.Phrases, session.Data.Words.Unseen, recordings, query),
             BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology, query),
-            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, review: null, favourites: session.FavouritePhrases, filters: filters, session: session),
+            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, favourites: session.FavouritePhrases, filters: filters, session: session),
             BookPage.Lessons => Lessons(session.Locale, session.Lessons.Record, session.Phrases, recordings, Waits(session.Lessons)),
             BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record, session.Phrases, filters, session.Data.Npcs),
             BookPage.Diary => [],
@@ -328,14 +328,12 @@ public static class BookPages
     /// <summary>
     /// The phrases page (U07): grouped by help, in three sections: Without help (a phrase met that has no help to fade), With help (a phrase met whose card or audio still shows) and
     /// Not met yet. Each phrase is one entry: its Spanish, its English as the aside, its lamps (the card and the audio, for a phrase met that has them) and a speaker button. The
-    /// entry's details are the right page: its English, the help now named, what the learner did with it (the counts as numbers) and when its next credited use is possible. The
-    /// "Review now" line, when something is due, is the top entry, with its button.
+    /// entry's details are the right page: its English, the help now named, what the learner did with it (the counts as numbers) and when its next credited use is possible.
     /// </summary>
     /// <param name="ui">The support language (the sections' and the numbers' words, C04).</param>
     /// <param name="rows">The rows from <see cref="PhraseJournalRows.Build"/>.</param>
     /// <param name="recordings">The recordings (S20b): every phrase row gets a speaker button for its recording, when it has one.</param>
-    /// <param name="review">The line above the rows that carries the "Review now" button (X06), or <see langword="null"/> when nothing the guide can ask is due.</param>
-    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, string? review = null, IReadOnlySet<string>? favourites = null, JournalFilterState? filters = null, GuideSession? session = null)
+    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, IReadOnlySet<string>? favourites = null, JournalFilterState? filters = null, GuideSession? session = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(rows);
@@ -462,9 +460,6 @@ public static class BookPages
             lines.Add(Detail(BookTone.Hint, row.DueText));
         }
     }
-
-    // ON02: "Review now" no longer schedules a trip to Luna; practice starts directly from any phrase, correction or favourite in the journal.
-    private static string? ReviewLine(GuideSession _) => null;
 
     /// <summary>
     /// The lessons page (U07): one entry for every lesson of the bundle in its order: a mark (a ticked box for a lesson done, a half box under way, an arrow for the one the

@@ -2,7 +2,6 @@ using System.Globalization;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.UI.Common;
 using Vocaterra.Game.UI.Dialogue;
 
@@ -313,17 +312,11 @@ public sealed class LessonStripLayout
 
     private static LessonStripLayout ForOffer(LocaleText ui, LessonOffer offer, PixelBox panel, int limitTop, int inner, Func<string, float> measure, bool compact)
     {
-        // The warm-up (X06) has two buttons, Start and Skip; a lesson on offer has Start. A button row too wide for the strip goes on to the next, as for a step.
         var pad = compact ? CompactPadding : Padding;
         var buttonHeight = compact ? CompactButtonHeight : ButtonHeight;
         var rowGap = compact ? 4 : Gap;
         var rows = Cut(TextWrap.Wrap(DialoguePanel.SupportPrefix(ui) + offer.English, inner, measure), 2, measure, inner);
-        var labels = new List<(LessonAction Action, string Text)> { (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui(offer.Warmup ? "warmupStart" : "startLesson")}") };
-        if (offer.Warmup)
-        {
-            labels.Add((LessonAction.Skip, $"[{LessonActions.KeyLabel(LessonAction.Skip)}] {ui.Ui("skip")}"));
-        }
-
+        var labels = new List<(LessonAction Action, string Text)> { (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui("startLesson")}") };
         var widths = labels.Select(l => Math.Min((int)Math.Ceiling(measure(l.Text)) + (ButtonPadding * 2), inner)).ToList();
         var rowOf = Rows(widths, inner, out var rowCount);
         var height = pad + HeadingRow + (rows.Count * LineHeight) + rowGap + (rowCount * buttonHeight) + ((rowCount - 1) * rowGap) + pad;
@@ -361,9 +354,7 @@ public sealed class LessonStripLayout
         ArgumentNullException.ThrowIfNull(view);
         var step = ui.Ui("stepOf", ("n", view.StepNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)), ("total", view.StepCount.ToString(System.Globalization.CultureInfo.InvariantCulture)));
         var tail = $"{step} · {view.Heading}";
-        return string.Equals(view.LessonId, ReviewDeck.StripId, StringComparison.Ordinal)
-            ? new LessonHeading(string.Empty, view.Title, tail) // the warm-up is not a lesson (X06)
-            : new LessonHeading(ui.Ui("lesson"), view.Title, tail);
+        return new LessonHeading(ui.Ui("lesson"), view.Title, tail);
     }
 
     /// <summary>The heading of the strip of a lesson on offer: <c>Lesson · A first hello</c>.</summary>
@@ -383,6 +374,6 @@ public sealed class LessonStripLayout
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(offer);
-        return new LessonHeading(offer.Warmup ? string.Empty : ui.Ui("lesson"), offer.Title, string.Empty);
+        return new LessonHeading(ui.Ui("lesson"), offer.Title, string.Empty);
     }
 }

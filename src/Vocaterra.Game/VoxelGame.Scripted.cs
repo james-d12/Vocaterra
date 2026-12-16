@@ -269,10 +269,10 @@ public sealed partial class VoxelGame
 
             Console.WriteLine($"every noun counts as known (view only): {(on ? "on" : "off")}");
         },
-        TipsShown = () => _showTips,
+        TipsShown = () => _session.Tips.Enabled,
         SetTipsShown = on =>
         {
-            _showTips = on; // --tips
+            _session.Tips.SetEnabled(on); // --tips
             Console.WriteLine($"first-time tips: {(on ? "shown" : "hidden")}");
         },
         Places = _scene.Points.Keys.Order(StringComparer.Ordinal).ToList(),

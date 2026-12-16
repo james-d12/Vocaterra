@@ -256,11 +256,11 @@ public sealed class BookPagesTests
         var scaffold = progress.Sheet.Rows.First(row => progress.HasScaffold(row.Id));
         progress.NoteCardShown(scaffold.Id);
         var rows = PhraseJournalRows.Build(progress, 0, CreditRules.Default, TestGame.Data.Locale);
-        var lines = BookPages.Phrases(TestGame.Data.Locale, rows, null, "3 phrases are ready for a warm-up with Luna");
+        var lines = BookPages.Phrases(TestGame.Data.Locale, rows);
         var list = BookPages.InListOnly(lines);
 
         // ON02: no "Review now" trip row on the Phrases page; practice starts directly from any phrase entry.
-        Assert.DoesNotContain(list, static l => l.Practise == BookPractise.ReviewNow);
+        Assert.DoesNotContain(list, static l => l.Practise is not null);
         Assert.Equal(["With help", "Not met yet"], list.Where(static l => l.Kind == BookLineKind.Section).Select(static l => l.Text));
         var entry = list.First(l => l.Text == scaffold.Spanish);
         Assert.Equal([true, true], entry.Lamps); // English and card and audio: both lamps lit

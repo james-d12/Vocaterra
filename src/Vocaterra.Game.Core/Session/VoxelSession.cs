@@ -198,11 +198,6 @@ public sealed partial class VoxelSession : GuideSession
             return [new ObjectivePiece(replay, ObjectivePieceKind.Support)]; // the learner asked to practise a lesson again from the book (S26)
         }
 
-        if (Deck.PendingHud is { } review)
-        {
-            return [new ObjectivePiece(review, ObjectivePieceKind.Support)]; // the learner asked for a review from the book (X06)
-        }
-
         var current = CurrentObjective;
         if ((current is null || !current.Spec.EndsSession) && RestLine() is { } rest)
         {
@@ -286,7 +281,7 @@ public sealed partial class VoxelSession : GuideSession
     public TrackerView ObjectiveTracker(bool lessonStripShown)
     {
         var lines = new List<TrackerLine>();
-        var lessonLine = Lessons.HudLine ?? Lessons.ReplayHud ?? Deck.PendingHud;
+        var lessonLine = Lessons.HudLine ?? Lessons.ReplayHud;
         if (lessonLine is not null && !(lessonStripShown && Lessons.HudLine is not null))
         {
             lines.Add(Single(new ObjectivePiece(lessonLine, ObjectivePieceKind.Support)));

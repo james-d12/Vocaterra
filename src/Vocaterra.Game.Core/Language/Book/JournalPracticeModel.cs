@@ -1,4 +1,3 @@
-using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Session;
@@ -11,6 +10,15 @@ namespace Vocaterra.Game.Core.Language.Book;
 /// </summary>
 public sealed class JournalPracticeModel
 {
+    /// <summary>Whether push-to-talk is recording this answer.</summary>
+    public bool Listening { get; internal set; }
+
+    /// <summary>The submitted recording waiting for grading.</summary>
+    public long? Pending { get; internal set; }
+
+    /// <summary>Speech availability or capture feedback.</summary>
+    public string? Notice { get; internal set; }
+
     /// <summary>Whether direct practice is currently active inside the open book.</summary>
     public bool IsActive { get; private set; }
 
@@ -83,6 +91,11 @@ public sealed class JournalPracticeModel
     public void RecordOutcome(PracticeOutcome outcome)
     {
         LastOutcome = outcome ?? throw new ArgumentNullException(nameof(outcome));
+        Notice = null;
+        if (outcome.Correction is not null)
+        {
+            Assisted = true; // subsequent attempts now have a model
+        }
         Entry.Clear();
     }
 
@@ -90,6 +103,9 @@ public sealed class JournalPracticeModel
     public void Close()
     {
         IsActive = false;
+        Listening = false;
+        Pending = null;
+        Notice = null;
         PhraseId = null;
         Spanish = string.Empty;
         English = string.Empty;

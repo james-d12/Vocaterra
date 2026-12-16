@@ -635,9 +635,9 @@ public sealed class LessonFrontendTests
             options.Script.Select(static s => s.Kind));
         Assert.Equal(["sample", "hola", string.Empty, "2", string.Empty, string.Empty], options.Script.Select(static s => s.Value));
         Assert.True(options.Tips);
-        Assert.True(options.ShowsTips);
-        Assert.False(Parse("--screenshot", "a.png", "--talk", "guide").ShowsTips); // a scripted run draws no tips unless it asks
-        Assert.True(Parse().ShowsTips); // an interactive run always does
+        Assert.False(Parse("--screenshot", "a.png", "--talk", "guide").Tips);
+        Assert.False(Parse().Tips);
+        Assert.True(Parse("--tips").Tips);
         Assert.False(LaunchOptions.TryParse(["--screenshot", "a.png", "--lesson-pick", "5"], out _, out var error));
         Assert.Contains("--lesson-pick", error, StringComparison.Ordinal);
         Assert.False(LaunchOptions.TryParse(["--lesson", "sample"], out _, out error)); // a step needs --screenshot

@@ -10,7 +10,7 @@ namespace Vocaterra.Game.UI.Hud;
 
 /// <summary>
 /// The first-time tip of S16 (D-game-13), top left: a short English line the first time something happens (looking, walking, collecting, aiming at someone, talking),
-/// with <c>Enter: next tip</c>, and a small <c>Esc: menu</c> reminder. Tips come from <see cref="TipFeed"/> (game content); a scripted run draws none unless it asks
+/// with <c>Enter: next tip</c>, and a small <c>Esc: menu</c> reminder. Tips come from <see cref="TipFeed"/> (game content); a run draws none unless it asks
 /// (<c>--tips</c>), so the demo screenshots stay uncluttered.
 /// </summary>
 public sealed class TipLayer : IFrameLayer
@@ -30,7 +30,7 @@ public sealed class TipLayer : IFrameLayer
     /// <param name="font">The small font.</param>
     internal static (PixelBox? Box, IReadOnlyList<string> Rows, int HintY, PixelBox Block)? PlanFor(FrameView view, FontStashSharp.SpriteFontBase font)
     {
-        if (!view.ShowTips || view.Check is not null || view.MicCheck is { IsActive: true })
+        if (!view.ShowControlsHint || view.Check is not null || view.MicCheck is { IsActive: true })
         {
             return null;
         }

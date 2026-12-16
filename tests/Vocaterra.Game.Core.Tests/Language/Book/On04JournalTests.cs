@@ -1,10 +1,7 @@
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Learner;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
-using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
-using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 
 namespace Vocaterra.Game.Core.Tests.Language.Book;
@@ -132,25 +129,28 @@ public sealed class On04JournalTests
     public void ObjectivesTabPinsToHudPersistsThroughSaveLoadAndClearsOnCompletion()
     {
         var session = TestGame.NewSession();
-        // Make camp active alongside meet-guide and pin camp.
         var objectivesPage = BookPages.ListFor(session, BookPage.Objectives, BookRecordings.None);
         Assert.Contains(objectivesPage, static l => l.Kind == BookLineKind.Section && l.Text == "Active");
         Assert.Contains(objectivesPage, static l => l.ObjectiveId == "meet-guide");
 
-        Assert.True(session.PinObjective("camp"));
-        Assert.Equal("camp", session.PinnedObjectiveId);
+        Assert.True(session.PinObjective("meet-guide"));
+        Assert.Equal("meet-guide", session.PinnedObjectiveId);
 
         var tracker = session.ObjectiveTracker(lessonStripShown: false);
         Assert.NotEmpty(tracker.Lines);
-        Assert.Contains("Campamento", string.Join(" ", tracker.Lines[0].Pieces.Select(static p => p.Text)), StringComparison.Ordinal);
+        Assert.Equal(session.Locale.ObjectiveHudLine("meet-guide"), string.Concat(tracker.Lines[0].Pieces.Select(static p => p.Text)));
 
         // Current-version save/load preserves the pinned objective.
         var saved = SaveGame.Save(session);
         var loaded = SaveGame.Load(saved, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
-        Assert.Equal("camp", loaded.PinnedObjectiveId);
+        Assert.Equal("meet-guide", loaded.PinnedObjectiveId);
 
         // Unpinning toggles cleanly.
-        Assert.False(loaded.PinObjective("camp"));
+        Assert.False(loaded.PinObjective("meet-guide"));
+        Assert.Null(loaded.PinnedObjectiveId);
+        Assert.True(loaded.PinObjective("meet-guide"));
+        Stage.TeleportToNpc(loaded, "guide");
+        _ = loaded.OpenTalk("guide");
         Assert.Null(loaded.PinnedObjectiveId);
     }
 
