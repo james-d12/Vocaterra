@@ -87,7 +87,7 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
 ## English guidance and the lesson runner (S16)
 
 English is drawn, never spoken (D-game-13): an English line under the guide's Spanish in its own colour (`English: ...`), the bilingual camp checklist, plain-English
-feedback after each turn, first-time tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
+feedback after each turn, optional tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
 [src/Vocaterra.Game/README.md](../../src/Vocaterra.Game/README.md)). A data-driven lesson runner (`content/game-v1/game/lessons.json`) walks the learner through the
 guide's lesson (L starts it, Enter continues, K skips a step, H helps; S16 shipped a two-step sample, which S17 replaced with the real lesson). A scripted run
 through it prints each step and its outcome:
@@ -98,7 +98,7 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --talk gu
 
 ## The opening, the guide's lesson and the ending (S17)
 
-- **The opening.** No quiz at the spawn. The first tips come one at a time, each at its delay (`delay` seconds in `game/tips.json`; their text is the locale's since C03): look at 0 s, walk at 9 s, jump at 18 s,
+- **The opening.** No quiz at the spawn. When requested with `--tips` or in Settings, tips come one at a time, each at its delay (`delay` seconds in `game/tips.json`; their text is the locale's since C03): look at 0 s, walk at 9 s, jump at 18 s,
   the note on the ledge at 28 s (no tent since Y08) (English, with the one Spanish word `camino`, saying the guide's camp is down the trail), collecting at 50 s; the first
   pickup then teaches the inventory. The objective area says `Go down the trail and find the guide` until the guide is met (the panel opened on her, or the first
   step of the checklist). The beacon points at her camp from the start.

@@ -17,8 +17,7 @@ The prototype is the Minecraft-inspired first-person voxel slice in [docs/game/d
 Design Brief, v1.2); its plan, milestone by milestone, is [docs/game/scenario-plan.md](scenario-plan.md). The scenario takes 10 to 15 minutes beside the
 guide's lesson (S17):
 
-- **The opening (S17).** The player wakes alone on the mountain ledge (bare since Y08: no tent; the first night is at the inn). English tips teach looking, walking, jumping, a note on the ledge that says the
-  guide's camp is down the trail, collecting and the inventory, one at a time. The objective area says `Go down the trail and find the guide`.
+- **The opening (S17).** The player wakes alone on the mountain ledge (bare since Y08: no tent; the first night is at the inn). First-time tips are optional (`--tips` or Settings). The objective area says `Go down the trail and find the guide`.
 - **The guide's lesson (S17).** Luna, the guide, greets the player who walks up to her and teaches six short units (hello, yes and no, what is this, please and
   thank you, getting unstuck, what the camp needs), about eight minutes, with the English thinning as phrases are used again.
 - **Forest camp.** Gather wood and berries from the trees and bushes, then craft a torch at the workbench.

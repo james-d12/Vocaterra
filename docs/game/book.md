@@ -2,7 +2,8 @@
 
 The learner's book: its pages, replaying words and phrases, the conjugation tables and the polish.
 
-> **Note:** The player's daily Spanish journal (*el diario*, key **U** or the diary item) is a separate sibling screen built on the same book spread; see [the diary plan](diary-plan.md) (D-game-43). Diary answers are recorded as `InputEntry` rows (`InputPlace.Diary`) so the book's Nouns, Verbs, and What I said pages count them automatically.
+`U` opens the Diary tab directly. Diary answers use `InputPlace.Diary` in the learning record.
+See [the diary plan](diary-plan.md) and [the first journey](onboarding-plan.md) for the changes to the book.
 
 ## The book (S20, D-game-16)
 
@@ -10,8 +11,8 @@ The journal is the learner's book: an open book drawn in code over the scene, in
 item, which the learner starts with at the camp: select it on the hotbar and use it with the right button). Both call the same opening. It covers the
 screen and takes the keyboard while it is open. Every title, tab, label and key hint is English; the Spanish is what the learner learnt (D-game-13).
 
-- **Pages.** Five tabs, turned with **Tab** (Shift and Tab turns back), **Left** and **Right**, or a click on a tab: **Nouns**, **Verbs**, **Phrases**,
-  **Lessons**, **What I said**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
+- **Pages.** Tabs, turned with **Tab** (Shift and Tab turns back), **Left** and **Right**, or a click on a tab: **Nouns**, **Verbs**, **Phrases**,
+  **Lessons**, **What I said** and **Diary**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
   or scroll a line on a page with no button; the page's line count is
   shown at the bottom right. The book reads at 1280 x 720.
 - **Nouns.** The catalogue words as they were (seen or `¿?`, the icon, heard, read, said, correct and the three pips), then every other noun the learner
@@ -55,7 +56,7 @@ the steps into units by their prefix: `u1-hello` is unit `u1`). `game/glosses.js
 `provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book opens directly with **J** (no inventory item is needed).
 
 **Demo and flags.** The flags open the book for screenshots once the steps are done: `--book` (the nouns page, the same as `--journal`),
-`--book-page nouns|verbs|phrases|lessons|said`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and
+`--book-page nouns|verbs|phrases|lessons|said|diary`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and
 `--book-play-slow`) is a scripted step: it opens the book on the target's page, selects its row and plays it as Enter does, so a script can play a
 word or a phrase and take a screenshot in the same run. A target with no button yet (a noun not met) says so and plays nothing.
 

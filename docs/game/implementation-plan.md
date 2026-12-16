@@ -843,11 +843,11 @@ Sizes are estimates. ON08 and ON09 are independent follow-up projects outside th
 
 | ID | Deliverable | Depends on | Size | Status |
 | --- | --- | --- | --- | --- |
-| ON01 | Correct NPC audio and grass discovery, soften footsteps, remove automatic tips and adjust journal visuals | — | M | Planned |
-| ON02 | Natural revision and direct journal practice using existing learning progress | ON01 | M–L | Planned |
-| ON03 | Compact chat, lesson controls and individually playable suggestions | ON01, ON02 | L | Planned |
+| ON01 | Correct NPC audio and grass discovery, soften footsteps, remove automatic tips and adjust journal visuals | — | M | In progress |
+| ON02 | Natural revision and direct journal practice using existing learning progress | ON01 | M–L | In progress |
+| ON03 | Compact chat, lesson controls and individually playable suggestions | ON01, ON02 | L | In progress |
 | ON04 | Journal objectives, search, conversation history and favourites | ON02, ON03 | M–L | Planned |
-| ON05 | Larger village, homes, subtle ambience and wild fruit | — | XL | Planned |
+| ON05 | Larger village, homes, subtle ambience and wild fruit | — | XL | In progress |
 | ON06 | Forest encounter, mandatory handover, accompanied walk and replacement of camp dependencies | ON03, ON04, ON05 | L | Planned |
 | ON07 | Playtest the first session and pace later crafting, camping and language introductions | ON06 | L | Planned |
 | ON08 | Work animations, schedules and journeys home | ON05, ON06 | XL | Separate follow-up |

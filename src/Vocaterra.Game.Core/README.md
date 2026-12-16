@@ -200,8 +200,8 @@ the not-communicated turn, heard, read, the credit setting, determinism) and the
 `Objective` (`Objective.cs`) is the checklist `Campamento`: `madera` 5, `frutas` 3, `antorcha` 1 (placed at the fire ring), `agua` 1 (the host
 event `objective.water`, which `VoxelSession` raises when the bottle is filled at the water, S6). It moves only on events: `RecordPickup(item, count)` for wood and berries,
 `RecordTorchPlaced(atFireRing)`, `RecordHostEvent(name)`; each returns the steps that this call completed. `Summary` is the line the HUD shows.
-`VoxelSession.Step` feeds it from the tick's events; `VoxelSession.AtFireRing` decides the ring. The first time an item enters the inventory the
-noun is counted as heard and read (`WordProgress.MarkHeard`, `MarkRead`) and its `WordCard` (`la madera`) waits in `TakeWordCards()`; a card is
+`VoxelSession.Step` feeds it from the tick's events; `VoxelSession.AtFireRing` decides the ring. The first pickup, craft or deliberate plant clearing for a noun
+counts as hearing and reading it (`WordProgress.MarkHeard`, `MarkRead`) and its `WordCard` (`la madera`) waits in `TakeWordCards()`; a card is
 never a quiz and never a use.
 
 

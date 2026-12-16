@@ -31,6 +31,27 @@ When Luna needs help, start with «Necesito madera y fruta. ¿Me ayudas?». Show
 When the player returns, reuse one familiar word in the exchange. On the bridge, Mar can greet Luna with
 «¡Hola, Luna! ¿Qué tal?». Leave his directions lesson and fruit order for a later visit.
 
+### Route and lesson order
+
+Use the mountain ledge as the viewpoint. Shorten the trail to the clearing around (176, 186).
+Follow the forest road to the west landing (226, 205), cross to Mar on the east bank (238, 205)
+and stop at the cottage on the woodland approach. The inn is on the south side of the road into
+the square. Keep both meadow plots and the eastern pass accessible. These are map coordinates (x, z).
+Use named places in navigation so that the cottage and its marker can move together during playtesting.
+
+| Encounter | First action and language | Familiar language | Where it comes back |
+| --- | --- | --- | --- |
+| Luna in the clearing | Answer a wave with *hola*, then exchange names with *me llamo*. | Repeat the greeting in the name exchange. | Mar greets Luna. Rosa asks the player's name. |
+| Supplies | Recognise *madera* and *fruta* while gathering. | Hear one of the nouns when giving the items to Luna. | Mar asks for fruit on a later visit. Wood goes into recipes. |
+| River and bridge | Hear *el río*, *el puente* and *el pueblo* as they come into view. | Recognise *hola* as Mar greets Luna. | Ask for directions in *El pueblo*. |
+| Rosa | Ask for *una habitación* using *quiero* and *por favor*. | Greet Rosa and introduce yourself. | Ask the shopkeeper for bread or water. |
+| Stall and workbench | Buy supplies, then use a recipe that makes something useful. | Ask politely and recognise the material names. | Make a torch when setting up a home. |
+| Player camp | Place a torch on the ring to light *el fuego*. | Reuse *madera* and the workbench action. | Rest or cook at the lit fire. |
+
+Keep the [curriculum](curriculum-plan.md)
+as a record of the earlier lesson. The handover is the story requirement under D-game-44.
+A player who skips every speaking exercise can still meet Luna, deliver the goods and find Rosa.
+
 ## ON01 · Fix distracting feedback first
 
 - **Phrase audio.** In [Mar's focus list](../../content/game-v1/game/npcs/fisher.json) the bakery precedes the smithy.
@@ -139,6 +160,23 @@ fixed bushes. Keep player-built camps available.
    No timer, escort failure or requirement to keep her in view. Point the player to her current meeting place.
 3. **Settle in.** Finish at Luna's cottage, make her findable there for later conversations and direct the player
    to Rosa. Save the journey stage and Luna's position or last safe waypoint. Never duplicate her or the handover.
+
+### Integration checks for the opening
+
+- [Objective.Hold](../../src/Vocaterra.Game.Core/Session/Objective.cs) already reads the bag until a checklist completes.
+  Keep the delivery outstanding while the bag is full. Recheck both stacks when accepting the handover,
+  remove them together and preserve the completed counts. The catalogue maps *fruta* to berries and
+  *manzana* to apples. Test a bag containing both.
+- [ObjectiveSpec.EndsSession](../../src/Vocaterra.Game.Core/Session/ObjectiveBook.cs) excludes ordinary orders.
+  Test both orders of events, getting a room first and helping Luna first. Neither an early visit to Rosa
+  nor a collapse should mark Luna's delivery complete. A prior room grant must survive the walk.
+- [SleepPlaces](../../src/Vocaterra.Game.Core/Session/SleepPlaces.cs) serves both sleeping and recovery.
+  Verify the forest recovery point never offers a bed. When the guide ring disappears, ensure the forge
+  cannot complete the player's fire objective.
+- [Session skipping](../../src/Vocaterra.Game.Core/Session/VoxelSession.Skip.cs) used the water step to simulate
+  the shopkeeper's bottle. Check that the farmer's later order can still be filled after a skip and in normal play.
+- Test exhaustion of the whole nearby patch before the first sleep. Nightly regrowth alone cannot solve that case.
+  Check that gathering replacement supplies still works with needs disabled.
 
 ### Camp dependencies to replace together
 
