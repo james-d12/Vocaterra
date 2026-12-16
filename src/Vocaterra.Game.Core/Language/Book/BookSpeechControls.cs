@@ -26,8 +26,8 @@ public sealed class BookSpeechControls
         _recordings = recordings ?? throw new ArgumentNullException(nameof(recordings));
     }
 
-    /// <summary>The lines of the page on screen.</summary>
-    public IReadOnlyList<BookLine> Lines => BookPages.ListFor(_session, _book.Page, _recordings);
+    /// <summary>The lines of the page on screen (respecting active shared search and tab filters, ON04).</summary>
+    public IReadOnlyList<BookLine> Lines => BookPages.ListFor(_session, _book.Page, _recordings, _book.Filters);
 
     /// <summary>
     /// A click at a point. A click on a row's speaker button selects that row and plays it (Shift: the slow recording); so does a click on a speaker button of the right

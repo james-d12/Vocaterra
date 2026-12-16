@@ -24,6 +24,7 @@ namespace Vocaterra.Game.Core.Language.Book;
 /// <param name="Marks">The marks of a <see cref="BookDetailRole.Units"/> line, one per unit.</param>
 /// <param name="PhraseId">The phrase sheet id associated with this entry for direct practice and favourites (ON02/ON04), or <see langword="null"/>.</param>
 /// <param name="Favourite">Whether this phrase entry is favourited (ON02/ON04).</param>
+/// <param name="ObjectiveId">The objective id associated with an entry on the Objectives tab for HUD pinning (ON04), or <see langword="null"/>.</param>
 public sealed record BookLine(
     BookTone Tone,
     string Text,
@@ -44,7 +45,8 @@ public sealed record BookLine(
     IReadOnlyList<string>? Lemmas = null,
     IReadOnlyList<BookMark>? Marks = null,
     string? PhraseId = null,
-    bool Favourite = false)
+    bool Favourite = false,
+    string? ObjectiveId = null)
 {
     /// <summary>How many icons one row of tiles holds.</summary>
     public const int TilesPerRow = 12;

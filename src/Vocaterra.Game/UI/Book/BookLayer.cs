@@ -95,6 +95,9 @@ public sealed class BookLayer : IFrameLayer
         spriteBatch.Draw(pixel, new Rectangle(geometry.DetailLeft, geometry.RuleTop, geometry.DetailRight - geometry.DetailLeft, 1), PageEdgeLine);
 
         // The left and right pages: Diary draws its own spread inside the book; every other page draws its list and detail block.
+        view.Book.SearchBoxHit = default;
+        view.Book.DetailPinHit = default;
+        view.Book.FilterHits = [];
         if (page == BookPage.Diary)
         {
             view.Book.SetRightButtons([]);
@@ -102,7 +105,20 @@ public sealed class BookLayer : IFrameLayer
         }
         else
         {
-            var all = BookPages.ForPage(view.Session, page, view.Recordings);
+            if (page is BookPage.Nouns or BookPage.Verbs or BookPage.Phrases or BookPage.Said)
+            {
+                var searchW = Math.Min(210, Math.Max(130, (right - left) / 2));
+                var searchRect = new Rectangle(right - searchW, geometry.TitleTop + 10, searchW, 22);
+                spriteBatch.Draw(pixel, searchRect, view.Book.Filters.SearchFocused ? PageEdge : PaperShade);
+                DrawHelpers.Border(spriteBatch, pixel, searchRect, 1, view.Book.Filters.SearchFocused ? accent : PageEdgeLine);
+                var queryText = view.Book.Filters.Query.Length > 0
+                    ? view.Book.Filters.Query + (view.Book.Filters.SearchFocused ? "_" : string.Empty)
+                    : (view.Book.Filters.SearchFocused ? "_" : "Search (/)");
+                InkText(spriteBatch, font, Fit(font, queryText, searchRect.Width - 10), new Vector2(searchRect.X + 5, searchRect.Y + 3), view.Book.Filters.Query.Length > 0 || view.Book.Filters.SearchFocused ? Ink : InkMeta);
+                view.Book.SearchBoxHit = new BookRect(searchRect.X, searchRect.Y, searchRect.Width, searchRect.Height);
+            }
+
+            var all = BookPages.ForPage(view.Session, page, view.Recordings, view.Book.Filters);
             var lines = BookPages.InListOnly(all);
             var visible = geometry.LinesVisible;
             view.Book.OpenAtNext(lines, visible);
@@ -110,9 +126,14 @@ public sealed class BookLayer : IFrameLayer
             var offset = view.Book.Offset;
             var selected = SelectedLine(lines, view.Book);
             var y = geometry.ContentTop;
+            if (page is BookPage.Phrases or BookPage.Said)
+            {
+                DrawFilterChips(spriteBatch, view, font, page, left, right, geometry.RuleTop + 3, accent);
+            }
+
             if (lines.Count == 0)
             {
-                InkText(spriteBatch, font, EmptyText(view.Session.Locale, page), new Vector2(left, y), InkMeta);
+                InkText(spriteBatch, font, EmptyText(view.Session.Locale, page, view.Book.Filters.HasActiveFilter), new Vector2(left, y), InkMeta);
             }
 
             for (var i = offset; i < lines.Count && i < offset + visible; i++)
@@ -224,16 +245,67 @@ public sealed class BookLayer : IFrameLayer
             BookPage.Nouns => session.Locale.Ui("bookKnownNouns", ("known", session.Words.Catalogue.Nouns.Count(noun => session.Words.RecordOf(noun.Lemma).Known).ToString(CultureInfo.InvariantCulture)), ("count", session.Words.Catalogue.Nouns.Count.ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Phrases => session.Locale.Ui("bookWithoutHelp", ("count", PhraseWithoutHelp(view).ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Diary => session.Locale.Ui("diaryToday", ("day", session.Day.ToString(CultureInfo.InvariantCulture))),
+            BookPage.Objectives => session is Core.Session.VoxelSession vs ? $"{vs.Objectives.Count(static o => o.Complete)}/{vs.Objectives.Count} done" : string.Empty,
             _ => session.Locale.Ui("bookSession", ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
         };
     }
 
-    private static string EmptyText(LocaleText ui, BookPage page) => page switch
+    private static string EmptyText(LocaleText ui, BookPage page, bool filtered = false) => filtered ? "No matching entries." : page switch
     {
         BookPage.Verbs => ui.Ui("bookNoVerbs"),
         BookPage.Said => ui.Ui("bookNothingSaid"),
-        _ => ui.Ui("bookNothing"),
+        BookPage.Objectives => "No objectives yet.",
+        _ => string.Empty,
     };
+
+    private static void DrawFilterChips(SpriteBatch spriteBatch, FrameView view, SpriteFontBase font, BookPage page, int left, int right, int top, Color accent)
+    {
+        var filters = view.Book.Filters;
+        var chips = new List<(string Key, string Label, bool Active)>();
+        if (page == BookPage.Phrases)
+        {
+            chips.Add(("fav", filters.FavouritesOnly ? "* Favs" : "Favs", filters.FavouritesOnly));
+            chips.Add(("phrase-speaker", filters.PhraseSpeaker is { } sp ? view.Session.Locale.NpcName(sp) : "All speakers", filters.PhraseSpeaker is not null));
+            chips.Add(("familiarity", filters.Familiarity.ToString(), filters.Familiarity != PhraseFamiliarityFilter.All));
+        }
+        else if (page == BookPage.Said)
+        {
+            var spLabel = filters.SaidSpeaker switch
+            {
+                null => "All",
+                "diary" => "Diary",
+                "practice" => "Practice",
+                var id => view.Session.Locale.NpcName(id),
+            };
+            chips.Add(("said-speaker", spLabel, filters.SaidSpeaker is not null));
+            chips.Add(("said-mistakes", "Mistakes", filters.SaidMistakesOnly));
+        }
+
+        if (filters.HasActiveFilter)
+        {
+            chips.Add(("clear", "Clear", false));
+        }
+
+        var hits = new List<(string Key, BookRect Rect)>();
+        var x = left;
+        foreach (var (key, label, active) in chips)
+        {
+            var w = (int)Math.Ceiling(DrawHelpers.Width(font, label)) + 12;
+            if (x + w > right)
+            {
+                break;
+            }
+
+            var rect = new Rectangle(x, top, w, 18);
+            spriteBatch.Draw(view.Pixel, rect, active ? accent : PaperShade);
+            DrawHelpers.Border(spriteBatch, view.Pixel, rect, 1, PageEdgeLine);
+            DrawHelpers.Text(spriteBatch, font, label, new Vector2(x + 6, top + 1), active ? UiPalette.RibbonLabel.ToColor() : Ink);
+            hits.Add((key, new BookRect(rect.X, rect.Y, rect.Width, rect.Height)));
+            x += w + 6;
+        }
+
+        view.Book.FilterHits = hits;
+    }
 
     // The phrases met that have no help left to fade: the count of the Phrases page's "Without help" section.
     private static int PhraseWithoutHelp(FrameView view)
@@ -437,6 +509,18 @@ public sealed class BookLayer : IFrameLayer
         var sheet = new DetailSheet(spriteBatch);
         var entry = block[0];
         AddTitle(sheet, view, big, block.FirstOrDefault(static l => l.Role == BookDetailRole.Title)?.Text ?? entry.Text, entry.Lemma, left, width);
+        if (entry.ObjectiveId is { } objId && view.Session is Core.Session.VoxelSession voxel && voxel.Objectives.FirstOrDefault(o => string.Equals(o.Id, objId, StringComparison.Ordinal)) is { Complete: false })
+        {
+            var pinned = string.Equals(voxel.PinnedObjectiveId, objId, StringComparison.Ordinal);
+            sheet.Add(28, y =>
+            {
+                var pinRect = new Rectangle(left, y + 2, 142, 22);
+                spriteBatch.Draw(view.Pixel, pinRect, pinned ? Highlight : accent);
+                DrawHelpers.Text(spriteBatch, font, pinned ? "Unpin HUD (P)" : "Pin to HUD (P)", new Vector2(pinRect.X + 8, pinRect.Y + 3), pinned ? Ink : UiPalette.RibbonLabel.ToColor());
+                view.Book.DetailPinHit = new BookRect(pinRect.X, pinRect.Y, pinRect.Width, pinRect.Height);
+            });
+        }
+
         if (entry.PhraseId is { } phraseId)
         {
             var isFav = view.Session.IsFavouritePhrase(phraseId);

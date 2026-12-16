@@ -206,6 +206,7 @@
     "ui.bookTabLessons": "Lessons",
     "ui.bookTabSaid": "What I said",
     "ui.bookTabDiary": "Diary",
+    "ui.bookTabObjectives": "Objectives",
     "ui.bookTitle": "Your book",
     "ui.bookHints": "{key:book} or Esc: close the book   Tab, Left, Right or click: turn the page   wheel: scroll   Shift+Up/Down: right page",
     "ui.bookHintsShort": "{key:book} or Esc: close   Tab or click: turn page   wheel: scroll",

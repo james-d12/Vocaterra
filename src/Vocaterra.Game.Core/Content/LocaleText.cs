@@ -63,7 +63,7 @@ public sealed class LocaleText
         "inventoryHintsShort", "inventoryHints", "inventoryUsed", "craftingTitle", "craftingHints", "craftingCanMake", "craftingUses", "craftingByHand",
         "craftAnythingTitle", "craftAnythingSearch", "craftAnythingCount", "craftAnythingNone", "craftAnythingHints", "craftAnythingHintsShort", "craftAnythingStack", "craftAnythingNoRecipe", "craftAnythingMakes", "craftAnythingStation", "craftAnythingGive", "craftAnythingPoint",
         "workbenchTitle", "fireTitle", "workbenchReady", "workbenchMissing", "playtestEndHint", "bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons",
-        "bookTabSaid", "bookTabDiary", "bookTitle", "bookHints", "bookHintsShort", "bookLines", "bookKnownNouns", "bookWithoutHelp", "bookSession", "bookNoVerbs", "bookNothingSaid",
+        "bookTabSaid", "bookTabDiary", "bookTabObjectives", "bookTitle", "bookHints", "bookHintsShort", "bookLines", "bookKnownNouns", "bookWithoutHelp", "bookSession", "bookNoVerbs", "bookNothingSaid",
         "bookNothing", "bookChooseVerb", "bookVerbKey", "bookWhatYouSaid", "bookMoreBelow", "dueNow", "dueSeconds", "dueMinutes", "dueHours", "phraseHeard",
         "phraseHelpEnglishAndCard", "phraseHelpCardAndAudio", "phraseHelpAudioOnly", "phraseHelpNone", "phraseHeardCounts", "phraseCounts", "bookKnown",
         "bookNounCounts", "bookUsed", "bookUses.one", "bookUses.other", "bookFormCounts", "bookLast", "bookMeaning", "bookForms", "bookLessonCompletedIn",

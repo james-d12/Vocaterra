@@ -226,7 +226,8 @@ public static class SaveGame
             Diary: session.Diary.Capture() is { Count: > 0 } diary ? diary : null,
             DiaryEntries: session.DiaryJournal.Capture() is { Count: > 0 } diaryEntries ? diaryEntries : null,
             DiaryPlan: session.DiaryPlan.Capture(),
-            FavouritePhrases: session.CaptureFavouritePhrases());
+            FavouritePhrases: session.CaptureFavouritePhrases(),
+            PinnedObjectiveId: session.PinnedObjectiveId);
     }
 
     /// <summary>Captures a session and serializes it: the text of the save file.</summary>
@@ -508,6 +509,7 @@ public static class SaveGame
         session.DiaryJournal.Restore(document.DiaryEntries); // DY03: kept diary entries across days
         session.DiaryPlan.Restore(document.DiaryPlan); // DY04: the active plan, if any
         session.RestoreFavouritePhrases(document.FavouritePhrases); // ON02: saved favourite phrases
+        session.RestorePinnedObjective(document.PinnedObjectiveId); // ON04: saved pinned objective
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
         session.RestoreRenewal(document.Systems?.Bushes, document.Systems?.Gifts); // N06: the picked bushes' blocks are in the world's edits; here the cells that grow back, and the gifts given today

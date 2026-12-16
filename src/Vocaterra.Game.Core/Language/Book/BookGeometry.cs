@@ -14,8 +14,8 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     /// <summary>The minimum gap from the window's edge to the cover (ON01: widened from 10).</summary>
     public const int Margin = 18;
 
-    /// <summary>The padding inside a page, between its edge and its writing (ON01: widened from 16).</summary>
-    public const int Padding = 18;
+    /// <summary>The padding inside a page, between its edge and its writing.</summary>
+    public const int Padding = 16;
 
     /// <summary>The height of one line of content, in pixels.</summary>
     public const int LineHeight = 19;
@@ -115,7 +115,7 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
         get
         {
             var count = Enum.GetValues<BookPage>().Length;
-            var room = Paper.Width - (2 * (TabsLeft - Paper.X)) - ((count - 1) * TabGap);
+            var room = (Panel.Right - Padding) - TabsLeft - ((count - 1) * TabGap);
             return Math.Clamp(room / count, MinTabWidth, TabWidth);
         }
     }
