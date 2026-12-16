@@ -4,7 +4,6 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Npc;
-using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
