@@ -18,10 +18,11 @@ public sealed class InsectsBedTests
         Assert.Equal((int)(AmbientLoops.LoopSeconds * Rate), first.Length);
         Assert.Equal(first, second);
         Assert.Contains(first, static sample => sample != 0);
+        Assert.InRange(AmbientBeds.Gain(AmbientBeds.Insects), 0.1, 0.23);
     }
 
     [Fact]
-    public void Given_TheInsectsLoop_When_ItIsSplitIntoTwentyMillisecondWindows_Then_AtLeastFortyPercentAreQuiet()
+    public void Given_TheInsectsLoop_When_ItIsSplitIntoTwentyMillisecondWindows_Then_AtLeastSixtyPercentAreQuiet()
     {
         var loop = AmbientLoops.Render(AmbientBeds.Insects);
         var window = Rate / 50;
@@ -40,7 +41,7 @@ public sealed class InsectsBedTests
         var loudest = rms.Max();
         var quiet = rms.Count(r => r < loudest / 10);
 
-        Assert.True(quiet >= 0.4 * rms.Count, $"{quiet} of {rms.Count} windows are quiet: the bed holds a steady tone");
+        Assert.True(quiet >= 0.6 * rms.Count, $"{quiet} of {rms.Count} windows are quiet: the bed holds a steady tone");
     }
 
     [Fact]

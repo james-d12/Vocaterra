@@ -185,7 +185,7 @@ public static class AmbientBeds
         Village => 0.25, // ON05: gentler village bed so speech and nearby activities stay clear
         Surf => 0.5, // the waves' swell is a broad low rush like the river's: the same sort of level
         Cave => 0.3, // quieter than every other bed: a cave is still
-        Insects => 0.46, // E10: the cricket loop is 3.8 dB quieter in RMS than the old two-tone whine (0.077 against 0.119), so the gain keeps the level at the bed
+        Insects => 0.21, // Quieter than the village bed, with room for conversation at night.
         Rain => 0.2, // E06: the loop is the loudest of the beds (its RMS is 0.22 of full scale, the others' about 0.15) and its hiss sits where speech's consonants are, so its gain is the lowest: see docs/game/sound-and-display.md
         _ => 1.0,
     };

@@ -166,8 +166,8 @@ public static class AmbientLoops
         return body;
     }
 
-    // The evening insects (E10): crickets in a field. Six voices at their own carriers (about 2.8 to 4.2 kilohertz) and their own level (their apparent distance), each chirping one
-    // to three times a second at a jittered rhythm: a chirp is three or four short soft pulses (10 to 25 ms) at the voice's carrier, which wanders a few hertz from chirp to chirp.
+    // The evening insects (E10): crickets in a field. Six voices at their own carriers (about 2.8 to 4.2 kilohertz) and their own level (their apparent distance), each chirping less
+    // than once per second on average at a jittered rhythm: a chirp is three or four short soft pulses (10 to 25 ms) at the voice's carrier, which wanders a few hertz from chirp to chirp.
     // Between chirps there is real silence, so the bed never holds one pitch; under them a very quiet low-passed noise of the night air. (The first version was two steady pulsed
     // sines, which the owner heard as a constant ringing.)
     private static float[] Insects(int n)
@@ -176,7 +176,7 @@ public static class AmbientLoops
         var body = new float[n];
         double[] carriers = [3650, 2850, 4150, 3250, 3900, 3050];
         double[] levels = [1.0, 0.85, 0.75, 0.65, 0.55, 0.45];
-        double[] rates = [1.0, 1.5, 1.0, 1.2, 1.6, 1.0]; // chirps a second, on average
+        double[] rates = [0.55, 0.85, 0.48, 0.65, 0.9, 0.6]; // chirps a second, on average
         for (var voice = 0; voice < carriers.Length; voice++)
         {
             var mean = Rate / rates[voice];
