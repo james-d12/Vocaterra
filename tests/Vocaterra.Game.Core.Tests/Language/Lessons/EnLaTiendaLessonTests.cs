@@ -25,6 +25,7 @@ public sealed class EnLaTiendaLessonTests
         session.Lessons.CountAsCompleted("first-words", 1);
         session.Lessons.CountAsCompleted("first-class", 1);
         session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
+        session.Lessons.CountAsCompleted("una-botella", 2);
         session.Day = 2; // the class is the book's second session (the test aid OpenTalkForClass picks the class its day has reached)
         session.Sitting = 2;
         Stage.TeleportToNpc(session, "shopkeeper");
@@ -379,8 +380,7 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(
             [
-                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo",
-                "el-mercado", "en-la-panaderia",
+                "first-words", "first-class", "tengo-y-necesito", "una-botella", "en-la-tienda", "tres-frutas", "el-pueblo", "un-pan", "vendo-madera", "numeros-y-pan", "una-antorcha", "diez-monedas", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia",
             ],
             book.Lessons.Select(static l => l.Id));
         var after = book.Lessons.ToDictionary(static l => l.Id, static l => l.After);
@@ -433,7 +433,8 @@ public sealed class EnLaTiendaLessonTests
         _ = session.OpenTalk("shopkeeper");
         Assert.Equal(LessonWaitKind.After, runner.WaitOf("en-la-tienda")!.Kind);
         Assert.Equal("tengo-y-necesito", runner.WaitOf("en-la-tienda")!.After);
-        Assert.Null(runner.OfferFor("shopkeeper"));
+        Assert.Equal("una-botella", runner.OfferFor("shopkeeper")?.LessonId);
+        runner.CountAsCompleted("una-botella", 2);
         runner.CountAsCompleted("tengo-y-necesito", 1);
         Assert.Equal(LessonWaitKind.Open, runner.WaitOf("en-la-tienda")!.Kind);
         Assert.Equal("en-la-tienda", runner.OfferFor("shopkeeper")?.LessonId);

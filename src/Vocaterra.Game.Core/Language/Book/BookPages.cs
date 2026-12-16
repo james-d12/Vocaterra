@@ -1,5 +1,6 @@
 using System.Globalization;
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
@@ -742,7 +743,9 @@ public static class BookPages
             foreach (var obj in group)
             {
                 var pinned = string.Equals(session.PinnedObjectiveId, obj.Id, StringComparison.Ordinal);
-                var label = obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
+                var label = !obj.Complete && obj.Spec.Steps.Any(static step => step.Trigger.Event == WorldEvents.PlotBought)
+                    ? session.LandNextAction()
+                    : obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
                 var mark = obj.Complete ? BookMark.Done : pinned ? BookMark.Next : BookMark.Half;
                 var doneSteps = obj.Steps.Count(static s => s.Done);
                 var right = pinned ? ui.Ui("bookTaskPinned") : obj.IsChecklist ? $"{doneSteps}/{obj.Steps.Count}" : ui.Ui(obj.Complete ? "bookTaskDone" : "bookTaskActive");

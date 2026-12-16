@@ -21,14 +21,13 @@ public abstract partial class GuideSession
     // A hand-over decided while another turn was still on the worker: it is done once that turn is in (Collect), and its thanks follow as an opening.
     private (HandOverWait Wait, bool FailForward)? _handOverDue;
 
-    // The talk opened on an NPC waiting for the goods (or, issue #54, for the answer to its offer of an order), so its class was held back (OpenTalk): it is offered, resumed
-    // or started once the goods are handed over or the offer is answered.
+    // Only an existing lesson can resume after a handover. A fresh class waits for a later visit.
     private bool _classAfterHandOver;
 
     /// <summary>
     /// Whether the NPC the panel is open on waits for the learner to hand an order over (issue #42): nothing else takes the talk meanwhile. A lesson engaged at the NPC
     /// waits too: the next line is evaluated at the NPC's receiving prompt, not the step's, the card is the hand-over's, and Ayuda and No sé go to the NPC. A class
-    /// at the NPC is not offered, started or resumed at the opening of such a talk: it follows the hand-over.
+    /// at the NPC waits until the goods have been handed over.
     /// </summary>
     public bool HandOverOpen => _handOver is not null;
 
@@ -165,7 +164,7 @@ public abstract partial class GuideSession
         return thanks;
     }
 
-    // The class held back at the opening (OpenTalk) comes now, after the thanks (or the answer to an order's offer), in the same talk: offered, resumed or started as at an opening.
+    // An interrupted class may now resume.
     private void ReleaseClass(string npc)
     {
         if (_classAfterHandOver && TalkOpenOn(npc))

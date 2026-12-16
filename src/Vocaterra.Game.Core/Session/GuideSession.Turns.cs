@@ -422,15 +422,15 @@ public abstract partial class GuideSession
             Lessons.OnEvent(world); // a lesson's do step waits for a world event (S16)
             OnWorldEvent(world);
         }
-        else if (gameEvent is LessonEvent { Kind: LessonEventKind.StepStarted } step)
+        else if (gameEvent is LessonEvent { Kind: LessonEventKind.StepDone, Outcome: StepOutcome.Done } step)
         {
-            OnLessonStepStarted(step); // issue #54: the step of a lesson that tells an order gives it
+            OnLessonStepCompleted(step); // issue #54: a successful answer can accept a job
         }
     }
 
-    /// <summary>A lesson step began (issue #54): the 3D scene gives the order whose lesson tells it at this step (<c>lessonStep</c>). The base game has no orders.</summary>
+    /// <summary>A learner completed a lesson step (issue #54): the 3D scene gives the order whose lesson tells it at this step (<c>lessonStep</c>). The base game has no orders.</summary>
     /// <param name="step">The lesson event.</param>
-    protected virtual void OnLessonStepStarted(LessonEvent step)
+    protected virtual void OnLessonStepCompleted(LessonEvent step)
     {
     }
 

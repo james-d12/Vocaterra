@@ -113,7 +113,7 @@ public sealed class CheckBankTests
 
         var problems = Problems(Battery(Production.Replace("\"lesson\":null", "\"lesson\":\"no-such-lesson\"", StringComparison.Ordinal)));
 
-        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, tengo-y-necesito, en-la-tienda, el-pueblo, numeros-y-pan, gente-del-pueblo, personas, como-es, ayer, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
+        Assert.Contains("game/checks.json: item 'say.x' belongs to the lesson 'no-such-lesson', which is not a lesson (first-words, first-class, tengo-y-necesito, una-botella, en-la-tienda, tres-frutas, el-pueblo, un-pan, vendo-madera, numeros-y-pan, una-antorcha, diez-monedas, gente-del-pueblo, personas, como-es, ayer, ayer-en-el-pueblo, manana-en-el-pueblo, el-mercado, en-la-panaderia).", problems);
     }
 
     [Fact]

@@ -160,6 +160,9 @@ public sealed partial class LessonRunner
         // The review step in progress, resolved to the candidate it asks (X06): the step with that candidate's phrase, line, prompt and translation. Null for any other step.
         public LessonStep? Asked { get; set; }
 
+        // A rest between two activities. It has no outcome or credit. A save resumes at the next real step.
+        public LessonStep? Pause { get; set; }
+
         // The record of the lesson (S19), over every run of it: the turns that reached its turn steps, the help uses, the "no sé" uses, the
         // repeats asked for, and the session it was last completed in.
         public int Turns { get; set; }
@@ -240,6 +243,9 @@ public sealed partial class LessonRunner
 
     /// <summary>The step in progress of the active lesson, or <see langword="null"/>.</summary>
     public LessonStep? Current => Active is { } lesson ? StepOf(lesson, _states[lesson.Id]) : null;
+
+    /// <summary>Whether the next exercise is waiting for the learner to continue after a break.</summary>
+    public bool AtPause => Active is { } lesson && _states[lesson.Id].Pause is not null;
 
     /// <summary>The number of the step in progress, from 1 (0 when no lesson is active).</summary>
     public int StepNumber => Active is { } lesson ? _states[lesson.Id].Step + 1 : 0;
@@ -489,7 +495,7 @@ public sealed partial class LessonRunner
                 lesson.Steps.Count,
                 step.Type,
                 heading,
-                step.English,
+                _session.LessonTradeText(lesson.NpcOf(step), step.Phrase, step.English, step.HoldShop || IsDone(lesson.Id)),
                 spanish,
                 step.Translation,
                 state.Hint,
@@ -576,6 +582,12 @@ public sealed partial class LessonRunner
         }
 
         var state = _states[lesson.Id];
+        if (state.Pause is not null)
+        {
+            Enter(lesson, state);
+            return true;
+        }
+
         if (state.Pending is not { } outcome)
         {
             return false;
@@ -591,6 +603,11 @@ public sealed partial class LessonRunner
         if (!Engaged || Active is not { } lesson)
         {
             return false;
+        }
+
+        if (_states[lesson.Id].Pause is not null)
+        {
+            return Continue();
         }
 
         Finish(lesson, _states[lesson.Id], StepOutcome.Skipped, null);
@@ -723,7 +740,7 @@ public sealed partial class LessonRunner
 
     // Whether the step that waits on a line at this NPC holds the shop (Z10, "holdShop"): her sale or purchase answers are not made or said for the line.
     internal bool ShopHeldAt(string npc) =>
-        Engaged && Active is { } lesson && Current is { WaitsOnTurn: true, HoldShop: true } step && string.Equals(lesson.NpcOf(step), npc, StringComparison.Ordinal);
+        Engaged && Active is { } lesson && Current is { WaitsOnTurn: true } step && (step.HoldShop || IsDone(lesson.Id)) && string.Equals(lesson.NpcOf(step), npc, StringComparison.Ordinal);
 
     // The learner asked the lesson's NPC to say her last line again, while the lesson has her conversation (S19's repeats).
     internal void NoteRepeat(string npc)
@@ -815,6 +832,10 @@ public sealed partial class LessonRunner
             state.Hint = step.Help ?? _locale.Ui("helpDefault");
             Emit(LessonEventKind.Help, lesson, state, step, null, turn.Intent);
             _version++;
+        }
+        else if (turn.Intent == "deny" && _session.Data.Objectives.Objectives.Any(o => o.IsOrder && o.Lesson == lesson.Id && o.LessonStep == step.Id))
+        {
+            Finish(lesson, state, StepOutcome.Skipped, "declined");
         }
         else if (turn.Choice)
         {
@@ -963,7 +984,7 @@ public sealed partial class LessonRunner
         }
 
         var state = _states[lesson.Id];
-        var step = lesson.Steps[state.Step];
+        var step = StepOf(lesson, state);
         // The step's trigger (C06): its event, and the NPC (S26: the walk from the mayor to the stall ignores another NPC's panel) and the exact detail
         // when it names them.
         if (step.Type != LessonStepType.Do || step.Trigger is not { } trigger || (!trigger.Matches(world) && !(step.AlsoOn?.Any(also => also.Matches(world)) ?? false)))
@@ -1045,6 +1066,17 @@ public sealed partial class LessonRunner
 
             state.Status = progress.Status;
             state.Step = progress.Step;
+            // A story may have gained a model between visits. Resume after the last exercise already answered.
+            if (progress.Status == LessonStatus.InProgress && progress.Step > 0 && progress.Outcomes.Count == progress.Step
+                && lesson.Steps[progress.Step - 1].Id != progress.Outcomes[^1].StepId)
+            {
+                var previous = lesson.Steps.ToList().FindIndex(s => s.Id == progress.Outcomes[^1].StepId);
+                if (previous >= 0 && previous + 1 < lesson.Steps.Count)
+                {
+                    state.Step = previous + 1;
+                }
+            }
+
             state.Attempts = progress.Attempts;
             state.Helped = progress.Helped;
             state.Turns = progress.Turns;
@@ -1057,6 +1089,7 @@ public sealed partial class LessonRunner
             state.Pending = null;
             state.Hint = null;
             state.Asked = null;
+            state.Pause = null;
             state.Outcomes.Clear();
             state.Outcomes.AddRange(progress.Outcomes.Select(static o => (o.StepId, o.Outcome)));
             active += progress.Status == LessonStatus.InProgress ? 1 : 0;
@@ -1091,6 +1124,7 @@ public sealed partial class LessonRunner
         ReplayingListenLine = false;
         var step = lesson.Steps[state.Step];
         state.Asked = null;
+        state.Pause = null;
         if (step.Meeting is { } meeting && (advanced || state.Step == 0) && _session.FirstTalkWith(lesson.NpcOf(step)) != string.Equals(meeting, "first", StringComparison.Ordinal))
         {
             // Z11: the step is the NPC's first words to a stranger («¿Cómo te llamas?», meeting "first") or to someone met («¿Qué tal?», "again"), and the talk is the other kind: skipped, not done.
@@ -1127,6 +1161,22 @@ public sealed partial class LessonRunner
             return;
         }
 
+        // A walk to fetch goods is unnecessary when the next delivery can already be made.
+        if (step.Trigger?.Event == WorldEvents.BeaconReached && state.Step + 1 < lesson.Steps.Count
+            && lesson.Steps[state.Step + 1].Trigger is { Event: WorldEvents.OrderDelivered, Detail: { } delivery }
+            && _session.CanDeliver(delivery))
+        {
+            Finish(lesson, state, StepOutcome.Done, "held before");
+            return;
+        }
+
+        if (step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.BottleFilled or WorldEvents.ItemCrafted, Detail: { } made } }
+            && _session.HoldsPickup(made, 1))
+        {
+            Finish(lesson, state, StepOutcome.Done, "held before");
+            return;
+        }
+
         if (step is { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.ItemPickedUp, Detail: { } picked } } && _session.HoldsPickup(picked, PickupsNeeded(lesson, state.Step, picked)))
         {
             // The bag holds what the step waits to see picked up (V23a): gathered before the lesson asked for it, so the step has nothing to wait for.
@@ -1139,6 +1189,18 @@ public sealed partial class LessonRunner
         state.Picked = -1;
         state.Hint = null;
         state.Pending = step.Type is LessonStepType.Explain or LessonStepType.Model or LessonStepType.Recap ? StepOutcome.Done : null;
+        if (advanced && _session.TalkOpenOn(lesson.NpcOf(step))
+            && _locale.Find(LessonBook.StepId(lesson.Id, step.Id, "pause")) is { } pause)
+        {
+            // Do not play the next question, point the player anywhere or enable its answers until they continue.
+            state.Pause = new LessonStep(step.Id, LessonStepType.Explain, pause, null, null, null, null, null,
+                null, [], -1, null, [], 1, Npc: step.Npc);
+            state.Pending = StepOutcome.Done;
+            _version++;
+            _session.RefreshLessonSupport();
+            return;
+        }
+
         Emit(LessonEventKind.StepStarted, lesson, state, step, null, step.Phrase ?? step.Line?.LineId ?? step.Event);
         if (step.Line is { } line)
         {
@@ -1178,7 +1240,7 @@ public sealed partial class LessonRunner
     }
 
     // The step in progress: for a review step, the step as resolved to the candidate asked (X06).
-    private static LessonStep StepOf(LessonDefinition lesson, State state) => state.Asked ?? lesson.Steps[state.Step];
+    private static LessonStep StepOf(LessonDefinition lesson, State state) => state.Pause ?? state.Asked ?? lesson.Steps[state.Step];
 
     // The candidate of a review step that is due now (the stored time, the spacing gaps of D-game-6): the most overdue of those due, the step's order of preference
     // breaking a tie. Null when none is due: the phrase was never credited, its help is gone, or its gap has not passed.
@@ -1205,6 +1267,19 @@ public sealed partial class LessonRunner
         var step = StepOf(lesson, state);
         state.Outcomes.Add((step.Id, outcome));
         Emit(LessonEventKind.StepDone, lesson, state, step, outcome, detail);
+        // A skipped or declined job cannot leave its delivery or purchase waiting forever.
+        if (!_session.OrderOfStepKnown(lesson.Id, step.Id)
+            && _session.Data.Objectives.Objectives.Any(o => o.IsOrder && o.Lesson == lesson.Id && o.LessonStep == step.Id))
+        {
+            while (state.Step + 1 < lesson.Steps.Count && lesson.Steps[state.Step + 1].Type != LessonStepType.Recap)
+            {
+                state.Step++;
+                var omitted = lesson.Steps[state.Step];
+                state.Outcomes.Add((omitted.Id, StepOutcome.Skipped));
+                Emit(LessonEventKind.StepDone, lesson, state, omitted, StepOutcome.Skipped, "job not taken");
+            }
+        }
+
         if (step.Type == LessonStepType.Review && outcome == StepOutcome.Done)
         {
             _session.NoteReviewed(step.Phrase!, "lesson"); // the summary log counts the phrases reviewed (X06)

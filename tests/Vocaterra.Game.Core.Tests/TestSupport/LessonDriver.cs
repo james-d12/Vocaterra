@@ -31,6 +31,11 @@ internal static class LessonDriver
     public static Done DoStep(VoxelSession session)
     {
         var runner = session.Lessons;
+        if (runner.AtPause)
+        {
+            Assert.True(runner.Continue());
+        }
+
         var step = runner.Current ?? throw new InvalidOperationException("No lesson step is in progress.");
         var lessonId = runner.Active!.Id;
         var before = runner.OutcomesOf(lessonId).Count;
@@ -56,6 +61,11 @@ internal static class LessonDriver
             default:
                 Assert.True(runner.Continue());
                 break;
+        }
+
+        if (runner.AtPause)
+        {
+            Assert.True(runner.Continue());
         }
 
         // The step ends; a review step after it that has nothing due is skipped at once (X06), so its outcome may follow.

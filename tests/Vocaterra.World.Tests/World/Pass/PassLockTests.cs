@@ -197,10 +197,13 @@ public sealed class PassLockTests
     }
 
     [Fact]
-    public void Given_TheRequiredLessons_When_TheyAreCompared_Then_TheyAreEveryLessonOfTheBookButTheOptionalBakeryClass()
+    public void ThePassStillRequiresTheOriginalSequenceWithoutTheShortClassesOrBaking()
     {
-        // Z14: the thirteen lessons of the book, first-words to el-mercado, in the book's order; the bakery class (en-la-panaderia) is optional and not required.
-        Assert.Equal(TestGame.Data.Lessons.Lessons.Select(static l => l.Id).Where(static id => id != "en-la-panaderia"), Required);
+        string[] optional = ["una-botella", "tres-frutas", "un-pan", "vendo-madera", "una-antorcha", "diez-monedas", "en-la-panaderia"];
+        var book = TestGame.Data.Lessons.Lessons;
+        Assert.Equal(optional, book.Select(static l => l.Id).Except(Required, StringComparer.Ordinal));
+        Assert.Equal(book.Select(static l => l.Id).Except(optional, StringComparer.Ordinal), Required);
+        Assert.DoesNotContain(book.Where(l => Required.Contains(l.Id)), l => l.After is { } after && optional.Contains(after));
         Assert.Equal(13, Required.Count);
         Assert.Equal(["first-words", "el-mercado"], [Required[0], Required[^1]]);
     }

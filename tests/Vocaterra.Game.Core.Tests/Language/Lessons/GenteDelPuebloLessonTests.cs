@@ -589,32 +589,29 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     public void TheClassGivesTheOrderAtItsOrderStepAndTheAnswerIsTheStepsNotTheOffers()
     {
         var session = AtStep("g5-order");
-        Assert.True(session.HasOrder("axe-handle")); // told at the step: it is given when Domingo names the job
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "axe-handle, lesson");
+        Assert.False(session.HasOrder("axe-handle"));
         Assert.Null(session.OrderOffered); // the class owns the talk: no yes-or-no offer stands beside the step
         Assert.Equal((LessonId, "g5-order"), (TestGame.Data.Objectives.Find("axe-handle")!.Lesson, TestGame.Data.Objectives.Find("axe-handle")!.LessonStep));
 
         var turn = session.Say("Sí, por favor");
 
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "axe-handle, lesson");
         Assert.Equal("confirm", turn.Intent);
         Assert.Equal("g5-plan", session.Lessons.Current!.Id);
         Assert.Single(session.GivenOrders, "axe-handle");
     }
 
     [Fact]
-    public void ANoAtTheOrderStepIsNotTheStepsAnswerAndTheOrderStaysGivenAsTheStepBegan()
+    public void ANoAtTheOrderStepLeavesTheJobAndGoesToRecap()
     {
         var session = AtStep("g5-order");
 
         var turn = session.Say("No");
 
         Assert.Equal("deny", turn.Intent);
-        Assert.Equal("g5-order", session.Lessons.Current!.Id); // not credited: the step asks for «sí»
-        Assert.Equal("Not quite. Say: Sí, por favor.", session.Lessons.View!.Hint);
-        Assert.True(session.HasOrder("axe-handle"));
-        _ = session.Say("Sí, por favor");
-        Assert.Equal("g5-plan", session.Lessons.Current!.Id);
-        Assert.Single(session.GivenOrders, "axe-handle");
+        Assert.Equal("g6-recap", session.Lessons.Current!.Id);
+        Assert.Contains(("g5-order", StepOutcome.Skipped), Outcomes(session));
+        Assert.False(session.HasOrder("axe-handle"));
     }
 
     [Theory]
@@ -675,7 +672,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal("g5-order", session.Lessons.Current!.Id);
-        Assert.True(session.HasOrder("axe-handle"));
+        Assert.False(session.HasOrder("axe-handle"));
         _ = session.Say("Sí, por favor");
         Assert.Contains(("g5-order", StepOutcome.Done), Outcomes(session));
     }
@@ -745,9 +742,9 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonPausedAtTheOrderStepAndTakenUpAgainAsksTheOrderStepAgain()
     {
-        // Esc at the order step pauses the class; the order was given when the step began, but the step is the learner's still: only a step reached from the one before is skipped.
+        // Closing before answering leaves the invitation open and the job unaccepted.
         var session = AtStep("g5-order");
-        Assert.True(session.HasOrder("axe-handle"));
+        Assert.False(session.HasOrder("axe-handle"));
         session.EndTalk();
         Stage.TeleportToNpc(session, "smith");
 
@@ -783,7 +780,9 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
             _ = Walk(session, step);
         }
 
-        Assert.True(session.HasOrder("axe-handle")); // the step that tells the order gives it, with no offer of his own
+        Assert.False(session.HasOrder("axe-handle"));
+        _ = session.Say("Sí, por favor");
+        Assert.True(session.HasOrder("axe-handle"));
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Npc == "smith" && e.Detail == "axe-handle, lesson");
         Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderOffered && e.Npc == "smith");
         Assert.False(session.Objectives.Single(static o => o.Id == "axe-handle").Complete);

@@ -139,7 +139,8 @@
       "prompt": "manana-en-el-pueblo.will_fetch",
       "line": "manana-en-el-pueblo.wood.1",
       "person": "1sg",
-      "tense": "fut"
+      "tense": "fut",
+      "build": true
     },
     {
       "id": "m2-go",

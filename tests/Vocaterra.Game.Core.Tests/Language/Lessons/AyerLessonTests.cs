@@ -75,7 +75,7 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         var expected = new Dictionary<string, string>
         {
             ["y1-how"] = "¡Hola! ¿Qué tal?",
-            ["y2-model"] = "Ayer fui a la tienda. Quería pan, pero no tenía monedas.",
+            ["y2-model"] = "Ayer compré pan.",
             ["y2-bought"] = "¿Y tú? ¿Qué compraste ayer?",
             ["y2-more"] = "¿Y qué más compraste?",
             ["y2-where"] = "¿Adónde fuiste ayer?",

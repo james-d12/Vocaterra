@@ -21,7 +21,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
     private static readonly string[] StepIds =
     [
-        "a0-how", "a0-review", "a1-news", "a1-luz", "a1-mar", "a2-went", "a2-bye", "a3-walk", "a3-ate", "a3-bye", "a4-walk", "a4-bought", "a4-bye", "a5-recap",
+        "a0-how", "a0-review", "a1-news", "a1-luz", "a1-mar-story", "a1-mar", "a2-went", "a2-bye", "a3-walk", "a3-ate", "a3-bye", "a4-walk", "a4-bought", "a4-bye", "a5-recap",
     ];
 
     private static LessonBook Book => TestGame.NewSessionWithShippedLessons().Lessons.Book;
@@ -118,7 +118,8 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         var expected = new Dictionary<string, string>
         {
             ["a0-how"] = "¡Hola otra vez! ¿Qué tal?",
-            ["a1-news"] = "Ayer por la mañana Luz hizo pan y Domingo compró madera. Mar fue a la panadería, compró pan y luego pescó en el río.",
+            ["a1-news"] = "Ayer Luz hizo pan. Domingo compró madera.",
+            ["a1-mar-story"] = "Mar fue a la panadería. Luego pescó en el río.",
             ["a1-luz"] = "Por la tarde, Luz y Mar comieron pan en la plaza. ¿Te acuerdas? ¿Qué hizo Luz por la mañana?",
             ["a1-mar"] = "¿Y Mar? ¿Adónde fue primero?",
             ["a2-went"] = "Ayer Luz y yo fuimos a la tienda. ¿Y tú y Mar? ¿Adónde fueron?",
@@ -134,7 +135,7 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
         var news = lesson.Steps.Single(static s => s.Id == "a1-news").Line!.Text;
         Assert.Contains("hizo", news, StringComparison.Ordinal); // news is the news (a0-how, a1-news come first)
         Assert.Contains("compró", news, StringComparison.Ordinal);
-        Assert.Contains("fue", news, StringComparison.Ordinal);
+        Assert.Contains("fue", lesson.Steps.Single(static s => s.Id == "a1-mar-story").Line!.Text, StringComparison.Ordinal);
         Assert.Contains("comieron", lesson.Steps.Single(static s => s.Id == "a1-luz").Line!.Text, StringComparison.Ordinal);
         Assert.Contains("fuimos", lesson.Steps.Single(static s => s.Id == "a2-went").Line!.Text, StringComparison.Ordinal);
 

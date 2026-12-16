@@ -104,7 +104,7 @@
     {
       "id": "a1-news",
       "type": "listen",
-      "line": "ayer-en-el-pueblo.day.1",
+      "line": "mayor.lesson_luz_news.1",
       "correct": 0
     },
     {
@@ -115,6 +115,11 @@
       "line": "ayer-en-el-pueblo.luz.1",
       "person": "3sg",
       "tense": "pret"
+    },
+    {
+      "id": "a1-mar-story",
+      "type": "model",
+      "line": "mayor.lesson_mar_news.1"
     },
     {
       "id": "a1-mar",

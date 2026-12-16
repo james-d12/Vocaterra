@@ -1,4 +1,6 @@
+using System.Globalization;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Navigation;
@@ -124,7 +126,7 @@ public abstract partial class GuideSession
         var opening = OpenNow(npc, logOpened: true);
         if (HandOverOpen || _orderOffer is not null || _landOffer is not null)
         {
-            _classAfterHandOver = true; // issues #42 and #54: no class starts, resumes or is offered while the NPC waits for the goods or for the answer to its offer; it follows in this talk
+            _classAfterHandOver = Lessons.Active is not null; // Resume an existing lesson only. A new invitation can wait for the next visit.
         }
         else
         {
@@ -169,6 +171,37 @@ public abstract partial class GuideSession
                 return;
             }
         }
+    }
+
+    // Spell out the exchange before an exercise that actually trades inventory.
+    internal string LessonTradeText(string npc, string? phrase, string text, bool practice)
+    {
+        if (phrase is null)
+        {
+            return text;
+        }
+
+        if (phrase == "quiero-pan-por-favor")
+        {
+            var loaf = Data.HostEvents.Of(npc, NpcHostEvents.Of(npc, "sell_bread"));
+            return loaf.Kind == NpcEffectKind.Sell
+                ? text + " " + Locale.Ui("lessonBreadPrice", ("price", loaf.Price.ToString(CultureInfo.InvariantCulture)),
+                    ("balance", LiveInventory.Count(ItemId.Coin).ToString(CultureInfo.InvariantCulture)))
+                : text;
+        }
+
+        if (Phrases.Find(phrase)?.Intent != "offer_item")
+        {
+            return text;
+        }
+
+        var sale = Data.HostEvents.Of(npc, NpcHostEvents.Of(npc, "buy_wood"));
+        var count = LiveInventory.Count(ItemId.Wood);
+        return sale.Kind == NpcEffectKind.Buy && count > 0
+            ? text + " " + Locale.Ui(practice ? "lessonWoodPractice" : "lessonWoodSale",
+                ("blocks", count.ToString(CultureInfo.InvariantCulture)),
+                ("coins", sale.PriceOf(count).ToString(CultureInfo.InvariantCulture)))
+            : text;
     }
 
     // ---- The lessons' hooks (S16): the runner is in LessonRunner.cs; these are the parts of the session it needs.

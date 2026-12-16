@@ -26,7 +26,7 @@ public sealed class SessionSkipTests
 
     public static TheoryData<int, string, string> Sessions => new()
     {
-        { 2, "en-la-tienda", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
+        { 2, "una-botella", "shopkeeper" }, // Z10: the rebuilt lessons are sessions 2 to 5; the rest are renumbered at Z14 (Ayer y mañana shares 7 with Cómo es, which the theory names)
         { 3, "el-pueblo", "fisher" },
         { 4, "numeros-y-pan", "baker" },
         { 5, "gente-del-pueblo", "mayor" },

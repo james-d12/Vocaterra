@@ -158,7 +158,7 @@ public sealed class NpcRosterTests
         Assert.Equal(["quiero-dos-panes", "cuanto-cuesta", "hay-pan", "vendo-madera"], Npcs.FocusAt("baker.open"));
         Assert.Equal(["como-te-llamas", "que-haces"], Npcs.FocusAt("smith.open"));
         Assert.Equal(["como-te-llamas", "que-haces", "quiero-una-manzana-roja-por-favor", "cuanto-es-todo", "puedo-pagar-con-fruta"], Npcs.FocusAt("farmer.open"));
-        Assert.Equal(["quiero-una-habitacion", "hay-una-habitacion", "si-por-favor", "no-gracias"], Npcs.FocusAt("innkeeper.offer")); // Y06
+        Assert.Equal(["si-por-favor", "no-gracias", "quiero-una-habitacion", "hay-una-habitacion"], Npcs.FocusAt("innkeeper.offer")); // Y06
         Assert.Equal(["me-llamo-player"], Npcs.FocusAt("innkeeper.meet")); // Z06c: Rosa asks the name on the first meeting
         Assert.Equal(["si-por-favor", "no-gracias"], Npcs.FocusAt("mayor.stake")); // Y11: the mayor's offer of the stake
         Assert.Equal(["quiero-un-terreno", "cuanto-cuesta-el-terreno", "si-por-favor", "no-gracias"], Npcs.FocusAt("mayor.sell")); // Y11: his sale

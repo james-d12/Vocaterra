@@ -250,7 +250,8 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
     {
         // The order's line says plantas and traes (planta and traer are A2 in the bundle's lists): the lesson is held to A2, and no lesson word is above it. The earlier eight stay a1.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
-        Assert.Equal([LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2], Book.Lessons.Take(9).Select(static l => l.Level));
+        Assert.All(Book.Lessons.TakeWhile(l => l.Id != LessonId), l => Assert.Equal(LessonLevels.A1, l.Level));
+        Assert.Equal(LessonLevels.A2, Book.Find(LessonId)!.Level);
         Assert.True(TestGame.Bundle.Cefr["a2"].Contains("traer") && !TestGame.Bundle.Cefr["a1"].Contains("traer"));
         Assert.True(TestGame.Bundle.Cefr["a2"].Contains("planta") && !TestGame.Bundle.Cefr["a1"].Contains("planta"));
     }
@@ -583,12 +584,12 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
     public void TheClassGivesTheOrderAtItsPlanStepAndTheAnswerIsTheStepsNotTheOffers()
     {
         var session = AtStep("c4-plan");
-        Assert.True(session.HasOrder("water-for-plants")); // told at the step: it is given when León names the job
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "water-for-plants, lesson");
+        Assert.False(session.HasOrder("water-for-plants"));
         Assert.Null(session.OrderOffered); // the class owns the talk: no yes-or-no offer stands beside the step
 
         var turn = session.Say("Voy a buscar agua");
 
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "water-for-plants, lesson");
         Assert.Equal("state_action", turn.Intent);
         Assert.Equal("c5-river", session.Lessons.Current!.Id);
         Assert.Single(session.GivenOrders, "water-for-plants");
@@ -617,7 +618,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
             _ = Walk(session, step);
         }
 
-        Assert.True(session.HasOrder("water-for-plants"));
+        Assert.False(session.HasOrder("water-for-plants"));
         _ = session.Say("Voy a buscar agua");
         Assert.Contains(("c4-plan", StepOutcome.Done), Outcomes(session));
     }
@@ -691,9 +692,9 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonPausedAtThePlanStepAndTakenUpAgainAsksThePlanStepAgain()
     {
-        // Esc at the plan step pauses the class; the order was given when the step began, but the step is the learner's still: only a step reached from the one before is skipped.
+        // Closing before answering leaves the invitation open and the job unaccepted.
         var session = AtStep("c4-plan");
-        Assert.True(session.HasOrder("water-for-plants"));
+        Assert.False(session.HasOrder("water-for-plants"));
         session.EndTalk();
         Stage.TeleportToNpc(session, "farmer");
 

@@ -42,7 +42,7 @@ public sealed class NextSessionTests
         Assert.Equal("E: sleep until morning (session 2)", SleepOffer.PromptText(session));
 
         session.SleepOffered = false; // a playtest: one session per run
-        Assert.Equal("Session complete: you have a room at the inn", Hud(session));
+        Assert.Equal("You have a room at the inn. Explore at your own pace.", Hud(session));
         Assert.False(session.CanSleep);
         Assert.False(SleepOffer.AtFire(session, free: true));
     }

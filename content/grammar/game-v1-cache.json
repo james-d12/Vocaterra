@@ -411,6 +411,12 @@
       "matches": []
     },
     {
+      "key": "06d66640727f05d39a186bb7dabcb9def9c82fcd1572f847c97c3e298cbe37c3",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Seis, siete, ocho. Ocho monedas.",
+      "matches": []
+    },
+    {
       "key": "06f015ec8ef488b2b0aa0c66e8fd6144969d1894fe19b5b8d9de6a5ea56823e4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gusta la manzana.",
@@ -550,12 +556,6 @@
       "key": "0944bf8fa46023fb3fb70f701aaa4109a06ec15defa36d9bb296fdad6a19de10",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tu bolsa está llena.",
-      "matches": []
-    },
-    {
-      "key": "09479de7eaf9a32b5d969472a1cb07e51bd9937b46372bdee20c348b7463cd65",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Necesitas diez monedas. Vende madera a Luz.",
       "matches": []
     },
     {
@@ -1293,12 +1293,6 @@
       "matches": []
     },
     {
-      "key": "1509d965bb22057d17f5fa827a62af7b6809fc5047d33d3d46b2b8c9eb1a31f9",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Está bien. Toma la estaca. Pon la estaca en el campo.",
-      "matches": []
-    },
-    {
       "key": "151364849faa689c52247ad4ba785262e4a5386ed9aeee67c61022bd29ab2e6c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo vendo fruta",
@@ -1973,6 +1967,12 @@
       "matches": []
     },
     {
+      "key": "1e03d03fea27f467bb61483eb2b26eb5ad826b7a95d2fa34222a19dc4872fb53",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Tres frutas, dos monedas.",
+      "matches": []
+    },
+    {
       "key": "1e06b0d595f9c66ce5802a7a24109e765c8f46a949219d89d1700e7155430caf",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo nos vemos",
@@ -2000,6 +2000,12 @@
       "key": "1e651633a380c260af5e23b0f9ccad1c2945331c0de6cba130847b0d4f85f84d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Encantada",
+      "matches": []
+    },
+    {
+      "key": "1eddeb802b63e54f55310c182994d42f787c95206ce64fb2b602484e50698714",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Mar fue a la panadería. Luego pescó en el río.",
       "matches": []
     },
     {
@@ -2894,6 +2900,12 @@
       "matches": []
     },
     {
+      "key": "2d366880f3e766cc3bd85caf1fcd7d6a0d72b5138d89ff49d07b2c851d83e267",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una, dos, tres. Tres frutas.",
+      "matches": []
+    },
+    {
       "key": "2d90b3502c37f8c76a08efd75c23b0317b4145842f82e866daa07a21cf44ee9e",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Camina hasta la flecha.",
@@ -3186,6 +3198,12 @@
       "key": "324eb9febccccba89b6a36670b86286f237aad8a43f844ac4e1055685b98b51b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Yo compré pan",
+      "matches": []
+    },
+    {
+      "key": "32881ebefa9e3900ddc29a367c29accef1301aa704ef5f2224426c2b4a75efd6",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "El terreno cuesta diez monedas.",
       "matches": []
     },
     {
@@ -3639,6 +3657,12 @@
       ]
     },
     {
+      "key": "3959d28cfeff9a2c2bd235328961ad74445aaffc44437d654aac4dd6bb3be9f5",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "El terreno cuesta diez monedas. ¿Quieres una estaca?",
+      "matches": []
+    },
+    {
       "key": "395a38121ee3fad1dcfbcb43734878bd9203ad7085539935ca41a5f50615c002",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "No me gusta el pan",
@@ -3743,12 +3767,6 @@
       "key": "3ad2f35744e9aea3c4367cfa69100935ff827fa790f073b1c904a8921629282f",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Necesito un poco de agua",
-      "matches": []
-    },
-    {
-      "key": "3aecb56d3ea539f0e8e580394431d44f7adb518fead5554667a1574f59d250dc",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "El terreno cuesta diez monedas. ¿Lo quieres?",
       "matches": []
     },
     {
@@ -4340,12 +4358,6 @@
       "key": "4465e28d95ecaa886cd1c2ec3d1d720b93ad01df293963718053fcfb5cafc16c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mañana compraré dos panes",
-      "matches": []
-    },
-    {
-      "key": "44864b44b84bca0a60f0eb0e15daa4ce3a472b00eb2071382df6692cd7712a4d",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Primero pon la estaca en el campo.",
       "matches": []
     },
     {
@@ -5697,6 +5709,12 @@
       "key": "57c49ef947be6f40e9a17be26d6e4784253b884dcc7592c3a5f3650c424aa7b7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, yo tengo una botella",
+      "matches": []
+    },
+    {
+      "key": "57e64e50a62e62c16da2133503981b7cc01ad99b24ca8d72ad7c2fa697be03eb",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Usa la estaca.",
       "matches": []
     },
     {
@@ -7217,12 +7235,6 @@
       "matches": []
     },
     {
-      "key": "6e1d4a0dfa34648530dd10a3febde63c781edf045bd2cdf34f59b2f1afa19860",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Muy bien! Toma la estaca. Pon la estaca en el campo.",
-      "matches": []
-    },
-    {
       "key": "6e47d641fc8799a6d22ee63b640e2ea901712681a892e420ab592af243d0a634",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Y te gustan las manzanas?",
@@ -7395,6 +7407,12 @@
       "key": "712458d318feeae14f6d778ddcc86c0e6410f533f65ac2889f2f785089d777d2",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mar fue al río",
+      "matches": []
+    },
+    {
+      "key": "7127e30ae9bcad1c4c39b62c9c186bc7bc8307435da7783fc95b833876c4bade",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "La estaca es gratis. ¿Sí o no?",
       "matches": []
     },
     {
@@ -8650,6 +8668,12 @@
       ]
     },
     {
+      "key": "840d676ab61ca3d19f5c2b9c95f69b632a7ca4822e202e2b95effab57ca30b6c",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres una estaca? Es gratis.",
+      "matches": []
+    },
+    {
       "key": "8430c19cd0b9d61fa4ebce58a179f31b437bfd3883f9bdf7989c15b856543c51",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Es una piedra",
@@ -8795,6 +8819,12 @@
       "key": "86757f94960d3cf9ad6c066fc2aff52175ffee7fb622979b354986f947b62639",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Hablé con rosa ayer",
+      "matches": []
+    },
+    {
+      "key": "8684a5bd853e8255abacd933ce8be9332e229cf12346be4cc374a6bf00b50d7a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Ayer Luz hizo pan. Domingo compró madera.",
       "matches": []
     },
     {
@@ -9508,6 +9538,12 @@
       "matches": []
     },
     {
+      "key": "93fc27f5d0e2bbd6edf43254f69f107b9f12837663074e297f0bf0edb2f63978",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Nueve, diez. Diez monedas.",
+      "matches": []
+    },
+    {
       "key": "93fd7665eb1e31e8c7d2829c6eb37c8c0a2fd30a616b9a46b0b84d8259bca1a0",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo dos monedas",
@@ -10161,12 +10197,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "9c9b8101be65c738d0a3b8302ab69147888617ae5f12b4b66cc140964f9ca64c",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hola. ¿Quieres un terreno? Necesitas una estaca.",
-      "matches": []
     },
     {
       "key": "9cae10dd084c4fb2df7ce62ad1ba1b8b6d7893b35fa22aab952acd3fda9fa314",
@@ -11433,6 +11463,12 @@
       "matches": []
     },
     {
+      "key": "adf7ff60cc3d5efd327aebd7915686fc08e7fdefb03c2a82f5c22f90aac71c52",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Aquí tienes la estaca.",
+      "matches": []
+    },
+    {
       "key": "ae0e70ad54c0f37c1816048085bcaae94b7243f7a67931aa9aefb3f0112a08ca",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Cómo te llama",
@@ -12057,9 +12093,21 @@
       "matches": []
     },
     {
+      "key": "b8a40fb6e8aac91f0c20625dbd51fbc4a59921d8892f95ac937961dcc10fa24a",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Un bloque de madera, una moneda.",
+      "matches": []
+    },
+    {
       "key": "b8ac308e8e1a5c79de2577c38fe4f17f6c3def72c548bf2186cf0c6ae4470e65",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, hay pan. Cuesta dos monedas.",
+      "matches": []
+    },
+    {
+      "key": "b8bf76a92ed124afa6c0edb30e04d8a2fdebfa2f531e36d73c6d68a078279905",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¿Quieres una estaca?",
       "matches": []
     },
     {
@@ -13456,6 +13504,12 @@
       "matches": []
     },
     {
+      "key": "cea99b0429825731d43b8323867a9c646a8b68665de4a77deb6c8db0c74f1798",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Dos bloques de madera. Una antorcha.",
+      "matches": []
+    },
+    {
       "key": "cedf72ee19e05012f8e9b8784088c54e9d32ae9a8aa313953327e0d0272f5b39",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "He comido manzanas",
@@ -13845,12 +13899,6 @@
       "matches": []
     },
     {
-      "key": "d47d0bfec70475608a2cd62acf118ea23c9bc6fa4fc76a17e4ae030679454973",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo.",
-      "matches": []
-    },
-    {
       "key": "d485d1839eaf0ed7e25ea4246b1ee6fec84b5bb8b626753c676e93fc1fa6f1c7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Hola! ¿Vienes de la herrería? ¿Qué compró Domingo ayer?",
@@ -13877,12 +13925,6 @@
       "key": "d4b0b767e5b84b68d6c431ba7f7f981fdd5febbdfae364fb7a366a7fa4571fe7",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Mira! La espada está aquí.",
-      "matches": []
-    },
-    {
-      "key": "d4b321b4a482c84273785395b684d9667850600ad674e32c5f9db2a32e6a2e19",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Puedes decir: «Sí, por favor».",
       "matches": []
     },
     {
@@ -14888,12 +14930,6 @@
       "matches": []
     },
     {
-      "key": "e4e4015149ddba613ea9b571b3bb848dda9edf744b0b806777ae920269229baf",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¿Quieres un terreno?",
-      "matches": []
-    },
-    {
       "key": "e4e50e7bec848744aaf71c5c994d8a84ee8d336bf1619be4afb285a2e9bfb20c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Puedes decir: «Quiero agua, por favor».",
@@ -15134,12 +15170,6 @@
       "key": "e7bfa21ad0d2dba2c61c26ef8f6b346ed71b2b2f6295063e5bfc29062c5af61b",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿Quieres pan?",
-      "matches": []
-    },
-    {
-      "key": "e7f1569bb333427251655b7a9225de3d408058d679e75ff519c454470a1ac36a",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Primero necesitas una estaca. Toma.",
       "matches": []
     },
     {
@@ -15520,6 +15550,12 @@
       "key": "edd87fbf6fcd75b7ce0d4b2d26d91d5e6ee6e14a89a38eb15c6af745f5a7bc38",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me gusta mucho la manzana",
+      "matches": []
+    },
+    {
+      "key": "edf5f98987ef8a94342bc65ae67d12cfa3cc6d1bef265a2ec9dd054ea9dd1ace",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Toma la estaca.",
       "matches": []
     },
     {

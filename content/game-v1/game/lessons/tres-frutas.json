@@ -1,0 +1,35 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "tres-frutas",
+  "npc": "fisher",
+  "level": "a1",
+  "after": "first-words",
+  "session": 2,
+  "steps": [
+    {
+      "id": "count",
+      "type": "listen",
+      "line": "fisher.lesson_count_fruit.1",
+      "correct": 1,
+      "holdEnglish": true
+    },
+    {
+      "id": "coins",
+      "type": "listen",
+      "line": "fisher.lesson_fruit_price.1",
+      "correct": 0,
+      "holdEnglish": true
+    },
+    {
+      "id": "give",
+      "type": "repeat",
+      "phrase": "aqui-tienes-tres-frutas",
+      "prompt": "fisher.receive"
+    },
+    {
+      "id": "recap",
+      "type": "recap"
+    }
+  ]
+}

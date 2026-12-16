@@ -59,7 +59,8 @@
       "prompt": "en-la-panaderia.bake_plan",
       "line": "en-la-panaderia.bake_plan.1",
       "person": "1sg",
-      "tense": "ir-a"
+      "tense": "ir-a",
+      "build": true
     },
     {
       "id": "k2-mezcla",

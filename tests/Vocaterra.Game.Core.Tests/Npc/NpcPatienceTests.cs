@@ -31,7 +31,7 @@ public sealed class NpcPatienceTests
     {
         Assert.Equal(Shipped, TestGame.Data.Npcs.Find("shopkeeper")!.Patience);
         Assert.Equal(new NpcPatienceRule(2, 1, "innkeeper.give", "innkeeper.offer", true), TestGame.Data.Npcs.Find("innkeeper")!.Patience); // Y06
-        Assert.Equal(new NpcPatienceRule(2, 1, "mayor.stake_give", "mayor.stake", false), TestGame.Data.Npcs.Find("mayor")!.Patience); // Y11: the stake after «no sé» or two misses, never the land
+        Assert.Null(TestGame.Data.Npcs.Find("mayor")!.Patience); // A stake needs an explicit yes.
         Assert.All(TestGame.Data.Npcs.All.Where(static npc => npc.Id is not ("shopkeeper" or "innkeeper" or "mayor")), static npc => Assert.Null(npc.Patience));
     }
 

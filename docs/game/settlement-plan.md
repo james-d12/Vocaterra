@@ -4,6 +4,9 @@
 as the **Y series** in section 8, under [D-game-32](decisions.md), and is built on `feature/settlement`. The larger village and
 the larger valley stay an outline until that slice has been playtested.
 
+**Current progression.** The [lesson pacing guide](lessons.md) supersedes the day-two stake offer described here.
+Players choose when to ask about land. The first night leads to an optional visit with Luna.
+
 Sections 1 to 6 are the proposal as it was written on 9 November 2026 against `main` at `0a780dbf`; section 7 now carries the
 answers. Where section 8 differs from the earlier sections, section 8 holds.
 

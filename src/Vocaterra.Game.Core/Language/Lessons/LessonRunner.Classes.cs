@@ -32,7 +32,7 @@ public sealed partial class LessonRunner
 
     /// <summary>
     /// The class a teacher would offer at a talk opening now (L01), or <see langword="null"/>: none while a lesson is engaged, none at a teacher the learner said no to today.
-    /// An order whose lesson this is is not offered on its own (issue #54): the class gives it at its step.
+    /// A teacher offers a single class or job at a time. A linked job waits for a successful answer.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
     internal string? ClassOfferedAt(string npc)

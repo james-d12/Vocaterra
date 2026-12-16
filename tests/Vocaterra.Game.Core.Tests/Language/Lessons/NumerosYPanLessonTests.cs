@@ -35,6 +35,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = ElPuebloLessonTests.AtStep("(after the last step)", player); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
+        session.Lessons.CountAsCompleted("un-pan", 3);
+        session.Lessons.CountAsCompleted("vendo-madera", 3);
         session.Day = day; // the lesson's own session is 4; on time El pueblo's plan is due at session 4 as the class's first review (b1-how asks it), and a learner a session late (day 5) gets the same review
         session.Sitting = day;
         if (wood > 0)
@@ -275,6 +277,8 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = NewSession();
         session.Lessons.CountAsCompleted("en-la-tienda", 2);
         session.Lessons.CountAsCompleted("el-pueblo", 3);
+        session.Lessons.CountAsCompleted("un-pan", 3);
+        session.Lessons.CountAsCompleted("vendo-madera", 3);
         session.Day = day;
         session.Sitting = day;
         Stage.TeleportToNpc(session, "baker");
@@ -663,32 +667,29 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void TheClassGivesTheOrderAtItsSeventhStepAndTheAnswerIsTheStepsNotTheOffers()
     {
         var session = AtStep("b7-order");
-        Assert.True(session.HasOrder("oven-wood")); // told at the step: it is given when Luz names the job and its pay
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "oven-wood, lesson");
+        Assert.False(session.HasOrder("oven-wood"));
         Assert.Null(session.OrderOffered); // the class owns the talk: no yes-or-no offer stands beside the step
         Assert.Equal((LessonId, "b7-order"), (TestGame.Data.Objectives.Find("oven-wood")!.Lesson, TestGame.Data.Objectives.Find("oven-wood")!.LessonStep));
 
         var turn = session.Say("Sí, por favor");
 
+        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "oven-wood, lesson");
         Assert.Equal("confirm", turn.Intent);
         Assert.Equal("b8-plan", session.Lessons.Current!.Id);
         Assert.Single(session.GivenOrders, "oven-wood");
     }
 
     [Fact]
-    public void ANoAtTheOrderStepIsNotTheStepsAnswerAndTheOrderStaysGivenAsTheStepBegan()
+    public void ANoAtTheOrderStepLeavesTheJobAndGoesToRecap()
     {
         var session = AtStep("b7-order");
 
         var turn = session.Say("No");
 
         Assert.Equal("deny", turn.Intent);
-        Assert.Equal("b7-order", session.Lessons.Current!.Id); // not credited: the step asks for «sí»
-        Assert.Equal("Not quite. Say: Sí, por favor.", session.Lessons.View!.Hint);
-        Assert.True(session.HasOrder("oven-wood"));
-        _ = session.Say("Sí, por favor");
-        Assert.Equal("b8-plan", session.Lessons.Current!.Id);
-        Assert.Single(session.GivenOrders, "oven-wood");
+        Assert.Equal("b15-recap", session.Lessons.Current!.Id);
+        Assert.Contains(("b7-order", StepOutcome.Skipped), Outcomes(session));
+        Assert.False(session.HasOrder("oven-wood"));
     }
 
     [Fact]
@@ -736,7 +737,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         }
 
         Assert.Equal("b7-order", session.Lessons.Current!.Id);
-        Assert.True(session.HasOrder("oven-wood"));
+        Assert.False(session.HasOrder("oven-wood"));
         _ = session.Say("Sí, por favor");
         Assert.Contains(("b7-order", StepOutcome.Done), Outcomes(session));
     }
@@ -808,9 +809,9 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     [Fact]
     public void ALessonPausedAtTheOrderStepAndTakenUpAgainAsksTheOrderStepAgain()
     {
-        // Esc at the seventh step pauses the class; the order was given when the step began, but the step is the learner's still: only a step reached from the one before is skipped.
+        // Closing before answering leaves the invitation open and the job unaccepted.
         var session = AtStep("b7-order");
-        Assert.True(session.HasOrder("oven-wood"));
+        Assert.False(session.HasOrder("oven-wood"));
         session.EndTalk();
         Stage.TeleportToNpc(session, "baker");
 
@@ -937,10 +938,10 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheClassWaitsWhileLuzAsksForTheWoodAndIsOfferedRightAfterTheHandOver()
+    public void TheClassWaitsUntilTheVisitAfterTheHandOver()
     {
         // D-game-27 (issue #42): no class is offered, started or resumed while the NPC waits for the goods, so her question and a lesson step never share the panel;
-        // the class follows the hand-over in the same talk.
+        // the next visit is free for a lesson.
         var session = ElPuebloLessonTests.AtStep("(after the last step)");
         session.EndTalk();
         session.Day = 4;
@@ -959,6 +960,11 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
 
         Assert.False(session.HandOverOpen);
         Assert.True(session.Objectives.Single(static o => o.Id == "oven-wood").Complete);
+        Assert.Null(session.Lessons.OfferStandingAt("baker"));
+        session.EndTalk();
+        session.Lessons.CountAsCompleted("un-pan", 3);
+        session.Lessons.CountAsCompleted("vendo-madera", 3);
+        _ = session.OpenTalk("baker");
         Assert.Equal(LessonId, session.Lessons.OfferStandingAt("baker"));
     }
 

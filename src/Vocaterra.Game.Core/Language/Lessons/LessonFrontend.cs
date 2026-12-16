@@ -40,7 +40,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return;
         }
 
-        var key = $"{view.LessonId}:{view.StepNumber}";
+        var key = $"{view.LessonId}:{view.StepNumber}:{view.Type}";
         if (string.Equals(key, _stepKey, StringComparison.Ordinal))
         {
             return;
@@ -91,7 +91,8 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return (view, null);
         }
 
-        return (null, dialogue.DeliveryReply ? null : session.Lessons.OfferFor(dialogue.Npc));
+        return (null, dialogue.DeliveryReply || session.Lessons.OfferStandingAt(dialogue.Npc) is null
+            ? null : session.Lessons.OfferFor(dialogue.Npc));
     }
 
     // The panel is open on the NPC the engaged lesson is attached to: a lesson that stays engaged (autoStart) is not drawn over another NPC's panel.

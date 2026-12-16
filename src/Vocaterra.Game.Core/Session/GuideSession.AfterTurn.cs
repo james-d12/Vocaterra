@@ -160,7 +160,13 @@ public abstract partial class GuideSession
 
         var waited = HandOverOpen;
         shown = HandOverAfter(turn, shown); // issue #42: the line that hands an order over, or a miss at the NPC's receiving prompt
-        LandOfferAfter(turn); // Y11: the mayor's offer is answered, or asked again
+        LandOfferAfter(turn);
+        if (!turn.Unsure && _landOffer == npc && RetryNote is { } landNote)
+        {
+            // A question asked mid-conversation has no opening panel to carry the free-stake explanation.
+            shown = shown with { EnglishNotes = [.. shown.EnglishNotes, landNote] };
+        }
+
         OrderOfferAfter(turn); // issue #54: «sí» to the NPC's offer gives the order, «no» puts it off until the next day (after the lesson's turn: a class offered now waits for the next line)
         if (_talkOpen && string.Equals(Support.Npc, npc, StringComparison.Ordinal) && !turn.Unsure)
         {

@@ -210,6 +210,10 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
             var row = sheet.Find(step.Phrase!)!;
             Assert.Contains(row.Intent!, TestGame.Bundle.Prompts[step.Prompt!].AllowedIntentIds);
             session = Through(session, step.Id);
+            if (session.Lessons.AtPause)
+            {
+                Assert.True(session.Lessons.Continue());
+            }
 
             var turn = session.Say(row.Spanish);
 
@@ -225,6 +229,7 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
     {
         var early = TomorrowLessonTests.AtStep("(after the last step)");
         early.EndTalk();
+        early.Lessons.CountAsCompleted("vendo-madera", 3);
         Assert.Equal(LessonId, early.Lessons.OfferFor("baker")?.LessonId); // Mañana en el pueblo done and Luz met: the class is on offer
 
         var skipped = TestGame.NewSessionWithShippedLessons();
@@ -396,10 +401,10 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
 
         session.Lessons.CountAsCompleted("en-la-panaderia", 12); // W10: the optional bakery class, counted as done too, so that every lesson is
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
-        Assert.Equal("Every lesson of the village is done, all 14: the series ends here. Practise any of them again with its button below.", lines[0].Text);
+        Assert.Equal("Every lesson of the village is done, all 20: the series ends here. Practise any of them again with its button below.", lines[0].Text);
         Assert.Equal(BookTone.Gold, lines[0].Tone);
         Assert.DoesNotContain(lines, static l => l.Text.StartsWith("next:", StringComparison.Ordinal) || l.Text.StartsWith("open:", StringComparison.Ordinal));
-        Assert.Equal(14, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
+        Assert.Equal(20, session.Lessons.Record.Count(static r => r.Status == LessonStatus.Completed));
     }
 
     [Fact]

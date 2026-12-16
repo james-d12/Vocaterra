@@ -1,5 +1,55 @@
 {
   "pools": {
+    "mayor.lesson_mar_news": {
+      "variants": [
+        { "text": "Mar fue a la panadería. Luego pescó en el río." }
+      ]
+    },
+    "mayor.lesson_luz_news": {
+      "variants": [
+        { "text": "Ayer Luz hizo pan. Domingo compró madera." }
+      ]
+    },
+    "mayor.lesson_past_bread": {
+      "variants": [
+        { "text": "Ayer compré pan." }
+      ]
+    },
+    "shopkeeper.lesson_count_ten": {
+      "variants": [
+        { "text": "Nueve, diez. Diez monedas." }
+      ]
+    },
+    "shopkeeper.lesson_count_eight": {
+      "variants": [
+        { "text": "Seis, siete, ocho. Ocho monedas." }
+      ]
+    },
+    "baker.lesson_sale_price": {
+      "variants": [
+        { "text": "Un bloque de madera, una moneda." }
+      ]
+    },
+    "smith.lesson_torch": {
+      "variants": [
+        { "text": "Dos bloques de madera. Una antorcha." }
+      ]
+    },
+    "fisher.lesson_fruit_price": {
+      "variants": [
+        { "text": "Tres frutas, dos monedas." }
+      ]
+    },
+    "fisher.lesson_count_fruit": {
+      "variants": [
+        { "text": "Una, dos, tres. Tres frutas." }
+      ]
+    },
+    "mayor.land_info": {
+      "variants": [
+        { "text": "El terreno cuesta diez monedas. ¿Quieres una estaca?" }
+      ]
+    },
     "baker.refuse": {
       "variants": [
         { "text": "Vale. Si quieres pan, aquí estoy." },
@@ -1572,6 +1622,11 @@
         { "text": "¿Quieres una clase? ¿Sí o no?" }
       ]
     },
+    "smith.class_offer": {
+      "variants": [
+        { "text": "¿Quieres una clase? ¿Sí o no?" }
+      ]
+    },
     "farmer.class_offer": {
       "variants": [
         { "text": "¿Quieres una clase? ¿Sí o no?" }
@@ -1909,23 +1964,23 @@
     },
     "mayor.land_stake_offer": {
       "variants": [
-        { "text": "Hola. ¿Quieres un terreno? Necesitas una estaca." }
+        { "text": "¿Quieres una estaca? Es gratis." }
       ]
     },
     "mayor.land_stake_given": {
       "variants": [
-        { "text": "¡Muy bien! Toma la estaca. Pon la estaca en el campo." },
-        { "text": "¡Claro! Toma esta estaca. Pon la estaca cerca del pueblo." }
+        { "text": "Aquí tienes la estaca." },
+        { "text": "Toma la estaca." }
       ]
     },
     "mayor.land_stake_gave": {
       "variants": [
-        { "text": "Está bien. Toma la estaca. Pon la estaca en el campo." }
+        { "text": "Aquí tienes la estaca." }
       ]
     },
     "mayor.land_plot_offer": {
       "variants": [
-        { "text": "El terreno cuesta diez monedas. ¿Lo quieres?" }
+        { "text": "El terreno cuesta diez monedas. ¿Quieres el terreno?" }
       ]
     },
     "mayor.land_sold": {
@@ -1941,17 +1996,17 @@
     },
     "mayor.land_no_plot": {
       "variants": [
-        { "text": "Primero pon la estaca en el campo." }
+        { "text": "Usa la estaca." }
       ]
     },
     "mayor.land_no_stake": {
       "variants": [
-        { "text": "Primero necesitas una estaca. Toma." }
+        { "text": "¿Quieres una estaca? Es gratis." }
       ]
     },
     "mayor.land_cant_pay": {
       "variants": [
-        { "text": "Necesitas diez monedas. Vende madera a Luz." }
+        { "text": "El terreno cuesta diez monedas." }
       ]
     },
     "mayor.land_no_room": {
@@ -1971,7 +2026,7 @@
     },
     "mayor.land_help_stake": {
       "variants": [
-        { "text": "Puedes decir: «Sí, por favor»." }
+        { "text": "La estaca es gratis. ¿Sí o no?" }
       ]
     },
     "mayor.land_help_sell": {

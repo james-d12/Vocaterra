@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Items.Crafting;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
@@ -659,6 +660,18 @@ public sealed partial class NpcService
         }
 
         var line = CleanTranscript(said);
+        // A learner can ask about the plot in free conversation. Grade the named plot question at its own
+        // prompt without turning every question about a shop price into a land offer. Reuse the audio decode.
+        if (promptId == MayorPrompt && scene.PromptOverride is null
+            && LineReading.PhraseSaid(_words, _phrases, line, agent.Npc.Name, static id => id == "cuanto-cuesta-el-terreno")?.Prompt is { } pricePrompt)
+        {
+            promptId = pricePrompt;
+            prompt = _bundle.Prompts[promptId];
+            analysis = clip is null
+                ? LineReading.Read(_words, typed!, agent.Npc.Name, prompt, text => _typed.Analyze(text, prompt), static a => a.Verdict)
+                : _spoken!.AnalyzeRecognized(analysis.Asr, clip, prompt, SpokenUtteranceEvaluator.HostPhrasesFor(prompt, _player));
+        }
+
         var verdict = analysis.Verdict;
         double? confidence = clip is null ? null : UncertaintyRule.MeanWordConfidence(analysis.Asr);
         // A partial request may match a greeting ("quiero hola por favor") or just a quantity
@@ -800,6 +813,17 @@ public sealed partial class NpcService
                 Note(agent, offerEvent, offeredEvents);
                 hostEvents.AddRange(offeredEvents);
                 replies = offered.Response.Lines.Select(static l => l.Text).ToList();
+            }
+        }
+
+        // An existing marker only needs placing. A player who already owns land needs no new stake.
+        if (agent.Context.AgentState.StateId == NpcHostEvents.StakeOfferState && verdict.Intent.Value == "ask_price"
+            && (scene.Land is { Owned: true } || scene.Inventory?.Count(ItemId.Stake) > 0))
+        {
+            var answer = NpcHostEvents.Of(npc, scene.Land is { Owned: true } ? NpcHostEvents.AlreadyOwned : NpcHostEvents.NoPlot);
+            if (HostTurn(npc, answer, now, hostStateHash) is { } reminder)
+            {
+                replies = reminder.Lines.ToList();
             }
         }
 

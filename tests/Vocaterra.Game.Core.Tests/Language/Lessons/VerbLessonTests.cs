@@ -174,7 +174,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
         Assert.Equal(2, loaded.Day);
         Assert.False(loaded.Lessons.IsUnlocked(loaded.Lessons.Book.Find("en-la-tienda")!)); // Pablo is not met yet: the day opens nothing
         _ = loaded.OpenTalk("shopkeeper");
-        Assert.Equal("en-la-tienda", loaded.Lessons.OfferFor("shopkeeper")!.LessonId); // the first class of the series after Luna's (Z07)
+        Assert.Equal("una-botella", loaded.Lessons.OfferFor("shopkeeper")!.LessonId); // the first class of the series after Luna's (Z07)
         Assert.Equal(LessonStatus.Completed, loaded.Lessons.StatusOf("first-class"));
     }
 
@@ -314,7 +314,7 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
 
         Assert.All(book.Lessons, static l => Assert.Equal(l.TaughtVerbs.Count, l.TaughtVerbs.Distinct().Count()));
         Assert.Equal(book.Lessons.Sum(static l => l.TaughtVerbs.Count), book.Lessons.SelectMany(static l => l.TaughtVerbs).Distinct().Count()); // each form belongs to one lesson
-        Assert.Equal([1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], book.Lessons.Select(static l => l.Session)); // Z14: ayer-y-manana (13) is deleted; Z10: the rebuilt lessons are sessions 2 to 5, the rest keep theirs until Z14 renumbers them
+        Assert.Equal([1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12], book.Lessons.Select(static l => l.Session)); // Z14: ayer-y-manana (13) is deleted; Z10: the rebuilt lessons are sessions 2 to 5, the rest keep theirs until Z14 renumbers them
     }
 
     [Fact]
