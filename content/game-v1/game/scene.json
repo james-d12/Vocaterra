@@ -511,6 +511,8 @@
     "shoreClear": 9, "shoreFade": 14, "shoreKeep": 8,
     "clearings": [
       { "site": "village", "radius": 36, "fade": 24, "keep": 5 },
+      // ON06: the forest clearing where Luna waits is open ground, so she is seen from the trail and no trunk stands in its levelled disc.
+      { "site": "forest.clearing", "radius": 10, "fade": 6, "keep": 0 },
       { "site": "luna.cottage", "radius": 11, "fade": 8, "keep": 10 },
       { "site": "mar.house", "radius": 9, "fade": 6, "keep": 10 },
       { "site": "meadow.north", "radius": 22, "fade": 12, "keep": 0 },

@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using static Vocaterra.Game.Core.Tests.Voxel.VoxelTestSupport;
@@ -505,14 +506,17 @@ public sealed class EatDrinkSprintTests
     }
 
     [Fact]
-    public void TheFiresOfTheWorldAreFoundByShapeAndTheGuidesFireBurnsOnlyOnceATorchIsOnTheRimOrInTheMiddle()
+    public void TheFiresOfTheWorldAreFoundByShapeAndAPlayersCampFireBurnsOnlyOnceATorchIsOnTheRimOrInTheMiddle()
     {
-        var session = TestGame.NewSession();
-        var rings = session.Fires.Middles;
-        Assert.True(rings.Count >= 2, "the guide's camp fire and the forge (Y08: no ring on the mountain)");
+        // ON06: the scene has the forge's ring only (no ring at Luna's old camp, none on the mountain); the camp the player sets up adds its own.
+        var session = CampRig.Owner();
+        Assert.True(session.Fires.Middles.Count >= 1, "the forge's ring");
+        Assert.DoesNotContain("firering", session.Scene.Points.Keys);
 
-        var camp = session.Scene.Point(VoxelSession.CampFireRing);
-        var campMiddle = rings.Single(m => m.X == camp.X && m.Z == camp.Z);
+        var camp = CampRig.Place(session);
+        var campMiddle = camp.Fire;
+        session.Fires.Rescan();
+        Assert.Contains(campMiddle, session.Fires.Middles);
         Assert.False(session.Fires.IsLit(campMiddle));
 
         session.Scene.Grid.SetBlock(campMiddle.X + 1, campMiddle.Y + 1, campMiddle.Z, BlockId.Torch); // a torch on the rim

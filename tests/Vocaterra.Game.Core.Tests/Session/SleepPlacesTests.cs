@@ -1,84 +1,96 @@
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Session;
 
-/// <summary>The places the player can sleep at (Y01): the shipped mountain fire, a fire usable while a lit ring stands at it, a bed by its access, and the places made while the game runs.</summary>
+/// <summary>The places the player can sleep at (Y01, ON06): the shipped forest recovery point (never a bed), a fire usable while a lit ring stands at it (the player's own camp), a bed by its access, and the places made while the game runs.</summary>
 public sealed class SleepPlacesTests
 {
-    private static BlockPos Ring(VoxelSession session) => session.Scene.Point(VoxelSession.CampFireRing);
-
-    // A torch on the rim of the player's own ring, as the game puts it.
-    private static void LightRing(VoxelSession session)
+    // The player's own camp on the plot they own (Y12): its ring is the only fire the shipped game sleeps at since ON06 removed Luna's.
+    private static (VoxelSession Session, BlockPos Ring) CampWithRing()
     {
-        var ring = Ring(session);
-        var middle = session.Fires.Middles.Single(m => m.X == ring.X && m.Z == ring.Z);
-        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
+        var session = CampRig.Owner();
+        var camp = CampRig.Place(session);
+        _ = session.SleepPlaces.Remove(VoxelSession.CampBedPlace); // the bedroll beside the ring is a bed, usable cold: these tests are about the fire
+        return (session, camp.Fire);
     }
 
     private static SleepPlace Bed(string id, string access, BlockPos cell) => new(id, null, cell, SleepPlaceSpec.KindBed, 2, 2, access);
 
     [Fact]
-    public void GivenTheShippedBundle_WhenTheSessionStarts_ThenTheMountainFireIsTheFirstPlaceAndWakingNamesIt()
+    public void GivenTheShippedBundle_WhenTheSessionStarts_ThenTheForestRecoveryPointIsTheFirstPlaceAndWakingNamesIt()
     {
         var session = TestGame.NewSession();
 
-        Assert.Equal(["guide.fire", "inn.bed"], session.SleepPlaces.All.Select(static p => p.Id));
+        Assert.Equal(["forest.recovery", "inn.bed"], session.SleepPlaces.All.Select(static p => p.Id));
         var place = session.SleepPlaces.All[0];
-        Assert.Equal(("guide.fire", VoxelSession.CampFireRing, SleepPlaceSpec.KindFire, 5, 6), (place.Id, place.Point, place.Kind, place.RadiusBlocks, place.HeightBlocks));
-        Assert.Equal(Ring(session), place.Cell);
+        Assert.Equal(("forest.recovery", LunaJourney.ClearingPoint, SleepPlaceSpec.KindRecovery, 5, 4), (place.Id, place.Point, place.Kind, place.RadiusBlocks, place.HeightBlocks));
+        Assert.Equal(session.Scene.Point(LunaJourney.ClearingPoint), place.Cell);
         Assert.Same(place, session.SleepPlaces.WakeAt);
+        Assert.False(session.SleepPlaces.IsUsable(place)); // a place to wake at, never one to sleep at
+        Assert.False(session.CanSleep);
     }
 
     [Fact]
     public void GivenAColdRing_When_ItsTorchGoesOnTheRim_Then_TheFireBecomesUsableAndItGoesOutWithTheTorch()
     {
-        var session = TestGame.NewSession();
-        var place = session.SleepPlaces.All[0];
+        var (session, ring) = CampWithRing();
+        var place = session.SleepPlaces.Find(VoxelSession.CampFirePlace)!;
         Assert.False(session.SleepPlaces.IsUsable(place));
         Assert.False(session.SleepPlaces.AnyUsable);
         Assert.False(session.CanSleep);
 
-        var ring = Ring(session);
-        var middle = session.Fires.Middles.Single(m => m.X == ring.X && m.Z == ring.Z);
-        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
+        var rim = CampRig.Rim(session.Camp!);
+        session.Scene.Grid.SetBlock(rim.X, rim.Y, rim.Z, BlockId.Torch);
 
         Assert.True(session.SleepPlaces.IsUsable(place));
         Assert.True(session.SleepPlaces.AnyUsable);
         Assert.True(session.CanSleep); // the --sleep aid, which checks no position
 
-        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Air);
+        session.Scene.Grid.SetBlock(rim.X, rim.Y, rim.Z, BlockId.Air);
         Assert.False(session.SleepPlaces.AnyUsable); // read from the world at the time of asking
+        Assert.Equal(ring, place.Cell);
     }
 
     [Fact]
     public void GivenALitFire_When_ThePlayerStandsNearAndFar_Then_OnlyNearIsAtASleepPlace()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
-        var ring = Ring(session);
+        var (session, ring) = CampWithRing();
+        CampRig.Light(session);
 
-        session.Simulation.TeleportTo(new BlockPos(ring.X + 5, ring.Y, ring.Z));
+        session.Simulation.TeleportTo(new BlockPos(ring.X + 4, ring.Y, ring.Z));
         Assert.True(session.AtSleepPlace);
-        Assert.Equal("guide.fire", session.CurrentSleepPlace?.Id);
+        Assert.Equal(VoxelSession.CampFirePlace, session.CurrentSleepPlace?.Id);
 
-        session.Simulation.TeleportTo(new BlockPos(ring.X + 6, ring.Y, ring.Z));
-        Assert.False(session.AtSleepPlace); // the reach across is five blocks
+        session.Simulation.TeleportTo(new BlockPos(ring.X + 8, ring.Y, ring.Z));
+        Assert.False(session.AtSleepPlace); // the reach across is four blocks (the camp fire's radius)
 
         session.Simulation.TeleportTo(new BlockPos(ring.X, ring.Y + 7, ring.Z));
-        Assert.False(session.AtSleepPlace); // and six in height
+        Assert.False(session.AtSleepPlace); // and three in height
     }
 
     [Fact]
     public void GivenAColdFire_When_ThePlayerStandsAtIt_Then_ItIsNoSleepPlace()
     {
-        var session = TestGame.NewSession();
-        session.Simulation.TeleportTo(Ring(session));
+        var (session, ring) = CampWithRing();
+        session.Simulation.TeleportTo(new BlockPos(ring.X + 2, ring.Y, ring.Z));
 
         Assert.False(session.AtSleepPlace);
         Assert.Null(session.SleepPlaces.UsableAt(session.Simulation.Player.FeetBlock));
+    }
+
+    [Fact]
+    public void GivenTheForestRecoveryPoint_When_ThePlayerStandsAtIt_Then_ItIsNoSleepPlaceAndNoBedIsLocked()
+    {
+        var session = TestGame.NewSession();
+        session.Simulation.TeleportTo(session.Scene.Point(LunaJourney.ClearingPoint));
+
+        Assert.False(session.AtSleepPlace);
+        Assert.Null(session.SleepPlaces.UsableAt(session.Simulation.Player.FeetBlock));
+        Assert.Null(session.SleepPlaces.LockedBedAt(session.Simulation.Player.FeetBlock));
     }
 
     [Fact]
@@ -132,22 +144,21 @@ public sealed class SleepPlacesTests
         var scene = TestGame.Route();
         var specs = new[]
         {
-            new SleepPlaceSpec("guide.fire", VoxelSession.CampFireRing, SleepPlaceSpec.KindFire, 5, 6, SleepPlaceSpec.AccessAlways),
+            new SleepPlaceSpec("forest.recovery", LunaJourney.ClearingPoint, SleepPlaceSpec.KindRecovery, 5, 4, SleepPlaceSpec.AccessRecovery),
             new SleepPlaceSpec("ghost.bed", "nowhere.at.all", SleepPlaceSpec.KindBed, 2, 2, SleepPlaceSpec.AccessAlways),
         };
 
         var places = new SleepPlaces(specs, "ghost.bed", scene, new FireRings(scene), () => true);
 
-        Assert.Equal(["guide.fire"], places.All.Select(static p => p.Id).ToArray());
+        Assert.Equal(["forest.recovery"], places.All.Select(static p => p.Id).ToArray());
         Assert.Null(places.WakeAt);
     }
 
     [Fact]
     public void GivenALitFire_When_ThePlayerIsAwayFromIt_Then_TheCardOffersNoSleepButTheAidStillSleeps()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
-        var ring = Ring(session);
+        var (session, ring) = CampWithRing();
+        CampRig.Light(session);
         session.Simulation.TeleportTo(new BlockPos(ring.X + 30, ring.Y, ring.Z));
 
         Assert.True(session.CanSleep);

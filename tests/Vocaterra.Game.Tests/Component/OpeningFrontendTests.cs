@@ -38,6 +38,9 @@ public sealed class OpeningFrontendTests
     // Luna's checklist (ON06, help-luna): five wood and three fruit in the bag, and the one handover to her.
     private static void CompleteTheChecklist(VoxelSession session)
     {
+        TeleportToNpc(session, "guide");
+        _ = session.OpenTalk("guide"); // the player meets Luna first (guide_met)
+        session.EndTalk();
         _ = session.Simulation.GrantItems(ItemId.Wood, 5); // the checklist counts the wood and the fruit in the bag (#32)
         _ = session.Simulation.GrantItems(ItemId.Berry, 3);
         for (var i = 0; i < 5; i++)
@@ -50,7 +53,6 @@ public sealed class OpeningFrontendTests
             _ = session.HostEvent(WorldEvents.ItemPickedUp, "fruta");
         }
 
-        session.Journey.NoteGuideMet(session);
         Assert.True(session.Journey.TryCompleteHandover(session));
         Assert.True(session.Objective.Complete);
     }

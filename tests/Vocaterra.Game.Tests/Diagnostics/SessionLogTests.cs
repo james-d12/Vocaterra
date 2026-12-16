@@ -133,6 +133,7 @@ public sealed class SessionLogTests
 
         game.Journey.NoteGuideMet(game); // ON06: the one handover finishes «Ayuda» (help-luna)
         Assert.True(game.Journey.TryCompleteHandover(game));
+        Assert.Fail(game.Objective.Complete + " " + string.Join(";", game.SessionEvents.OfType<Vocaterra.Game.Core.Event.WorldEvent>().Select(e => e.Name))); // TMP
         game.Lessons.CountAsCompleted("first-words", 1);
         game.SkipToEnding(); // the rest of the first journey (V12c's skip): session 1 is complete
         var (before, beforeLines, _) = Memory();

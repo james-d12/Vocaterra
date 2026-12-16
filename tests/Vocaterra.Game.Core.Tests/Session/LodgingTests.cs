@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -122,16 +123,23 @@ public sealed class LodgingTests
     [Fact]
     public void Given_ANightAtTheBedAndOneAtTheFire_When_BothSleep_Then_TheSessionAndTheNeedsAreTheSame()
     {
-        var atBed = TestGame.NewSession();
+        var atBed = CampRig.Owner(kit: false); // the same world and day as the player with a camp (the plot's owner, day 2)
         atBed.GrantLodging();
         atBed.Simulation.TeleportTo(BedCell(atBed));
-        atBed.SetNeed(NeedMeter.Sleep, 20);
-        var atFire = TestGame.NewSession();
-        var ring = atFire.Scene.Point(VoxelSession.CampFireRing);
-        var middle = atFire.Fires.Middles.Single(m => m.X == ring.X && m.Z == ring.Z);
-        atFire.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch); // a lit ring is a usable fire
-        atFire.Simulation.TeleportTo(ring);
-        atFire.SetNeed(NeedMeter.Sleep, 20);
+        var atFire = CampRig.Owner(); // the player's own camp: the fire a player can sleep at without a room
+        _ = CampRig.Place(atFire);
+        _ = atFire.SleepPlaces.Remove(VoxelSession.CampBedPlace); // the bedroll is a bed: this night is at the fire
+        CampRig.Light(atFire);
+        atFire.Simulation.TeleportTo(atFire.Camp!.Fire);
+        foreach (var session in new[] { atBed, atFire })
+        {
+            foreach (var meter in Enum.GetValues<NeedMeter>())
+            {
+                session.SetNeed(meter, 60); // the same needs going in: lighting the camp's ring took a few ticks the other game did not play
+            }
+
+            session.SetNeed(NeedMeter.Sleep, 20);
+        }
 
         Sleep(atBed);
         Sleep(atFire);
@@ -144,11 +152,11 @@ public sealed class LodgingTests
         }
 
         Assert.Equal("inn.bed", atBed.LastSleepPlace?.Id);
-        Assert.Equal("guide.fire", atFire.LastSleepPlace?.Id);
+        Assert.Equal(VoxelSession.CampFirePlace, atFire.LastSleepPlace?.Id);
     }
 
     [Fact]
-    public void Given_ANightAtTheBed_When_ThePlayerDiesLater_Then_TheyWakeOnFreeGroundBesideTheBedAndNotAtTheFire()
+    public void Given_ANightAtTheBed_When_ThePlayerDiesLater_Then_TheyWakeOnFreeGroundBesideTheBedAndNotAtTheRecoveryPoint()
     {
         var session = TestGame.NewSession();
         session.GrantLodging();
@@ -156,7 +164,7 @@ public sealed class LodgingTests
         Sleep(session);
         session.SetNeed(NeedMeter.Thirst, 0);
         session.SetNeed(NeedMeter.Health, 0.25);
-        session.Simulation.TeleportTo(session.Scene.Point(VoxelSession.CampFireRing));
+        session.Simulation.TeleportTo(session.Scene.Point(LunaJourney.ClearingPoint)); // far from the bed, at the forest recovery point
 
         for (var i = 0; i < 60; i++)
         {

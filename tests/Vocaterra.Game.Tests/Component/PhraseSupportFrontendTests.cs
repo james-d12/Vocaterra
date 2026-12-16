@@ -380,7 +380,8 @@ public sealed class PhraseSupportFrontendTests
         Assert.Equal("¿Qué necesitas?", run.Dialogue.Lines.First(static l => l.Speaker == DialogueSpeaker.Guide).Text); // the question came first
         Assert.Equal(["el agua", "el pan"], run.Session.KeyWordCards.Select(static c => c.Phrase));
         Assert.Contains(run.Dialogue.Lines, static l => l.Speaker == DialogueSpeaker.Player && l.Text == "quiero agua, por favor");
-        Assert.Single(run.Player.Played, static p => p.Line == "Puedes decir: «Quiero agua, por favor».");
+        Assert.DoesNotContain(run.Player.Played, static p => p.Line.StartsWith("Puedes decir", StringComparison.Ordinal)); // ON03: the card's model answer is in the folded list and plays only when asked
+        Assert.Empty(run.Player.PlayedLines);
         Assert.Equal(["el agua", "el pan"], run.Player.Played.Where(static p => p.Line.StartsWith("el ", StringComparison.Ordinal)).Select(static p => p.Line));
         Assert.Equal(PhraseUseKind.Supported, run.Session.Events.OfType<PhraseUse>().Single().Kind);
         Assert.Contains(run.Log, static l => l.StartsWith("talk: shopkeeper (host turn, shopkeeper.need): ¿Qué necesitas?", StringComparison.Ordinal));

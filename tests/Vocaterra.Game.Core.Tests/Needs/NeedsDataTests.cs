@@ -31,7 +31,7 @@ public sealed class NeedsDataTests
         Assert.Equal((3, 2, 2), (Needs.Rest.RadiusBlocks, (int)Needs.Rest.RefillFactor, (int)Needs.Rest.RecoveryFactor));
         Assert.Equal((20, 0.25), (Needs.Stamina.MinimumMaximum, Needs.Stamina.MinimumRefillFactor));
         Assert.Equal((100, 20, 15, 20, 10), (Needs.Night.SleepTo, Needs.Night.Health, Needs.Night.HungerCost, Needs.Night.ThirstCost, Needs.Night.Floor));
-        Assert.Equal(("guide.fire", 50), (Needs.Death.WakeAt, Needs.Death.Health));
+        Assert.Equal(("forest.recovery", 50), (Needs.Death.WakeAt, Needs.Death.Health));
     }
 
     [Fact]
@@ -92,12 +92,12 @@ public sealed class NeedsDataTests
     }
 
     [Fact]
-    public void TheShippedSleepPlacesAreLunasFireAndTheInnsBedAndDeathWakesAtTheFire()
+    public void TheShippedSleepPlacesAreTheForestRecoveryPointAndTheInnsBedAndDeathWakesAtTheRecoveryPoint()
     {
         Assert.Equal(2, Needs.SleepPlaces.Count);
         var place = Needs.SleepPlaces[0];
 
-        Assert.Equal(new SleepPlaceSpec("guide.fire", "firering", "fire", 5, 6, "always"), place);
+        Assert.Equal(new SleepPlaceSpec("forest.recovery", "forest.clearing", "recovery", 5, 4, "recovery"), place); // ON06: no fire at Luna's clearing; a recovery point, never a bed
         Assert.Equal(new SleepPlaceSpec("inn.bed", "bed.inn", "bed", 2, 2, "lodging"), Needs.SleepPlaces[1]);
         Assert.Equal(place.Id, Needs.Death.WakeAt);
         Assert.Empty(Problems(Needs));
@@ -108,7 +108,7 @@ public sealed class NeedsDataTests
     {
         var fire = Needs.SleepPlaces[0];
 
-        Assert.Contains(Problems(Needs with { SleepPlaces = [fire, fire] }), static p => p.Contains("'guide.fire' is listed twice", StringComparison.Ordinal));
+        Assert.Contains(Problems(Needs with { SleepPlaces = [fire, fire] }), static p => p.Contains("'forest.recovery' is listed twice", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { SleepPlaces = [fire with { Kind = "hammock" }] }), static p => p.Contains("the kind 'hammock'", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { SleepPlaces = [fire with { Access = "vip" }] }), static p => p.Contains("the access 'vip'", StringComparison.Ordinal));
         Assert.Contains(Problems(Needs with { SleepPlaces = [fire with { RadiusBlocks = -1 }] }), static p => p.Contains("negative", StringComparison.Ordinal));

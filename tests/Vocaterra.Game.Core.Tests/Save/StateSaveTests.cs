@@ -157,12 +157,12 @@ public sealed class StateSaveTests
     [Fact]
     public void Given_ASaveOfVersion12_When_ItIsRead_Then_ItIsRefused()
     {
-        var text = SaveFixture.Read("save-v15.json").Replace("\"version\":15,", "\"version\":12,", StringComparison.Ordinal);
+        var text = SaveFixture.Read("save-v16.json").Replace("\"version\":16,", "\"version\":12,", StringComparison.Ordinal);
 
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse(text));
 
-        Assert.Equal("The save is format version 12; the oldest this game loads is 15 (it writes 15), and older saves are not migrated.", error.Message);
-        Assert.Equal(15, SaveGame.CurrentVersion);
-        Assert.Equal(15, SaveGame.OldestReadableVersion);
+        Assert.Equal("The save is format version 12; the oldest this game loads is 16 (it writes 16), and older saves are not migrated.", error.Message);
+        Assert.Equal(16, SaveGame.CurrentVersion);
+        Assert.Equal(16, SaveGame.OldestReadableVersion);
     }
 }

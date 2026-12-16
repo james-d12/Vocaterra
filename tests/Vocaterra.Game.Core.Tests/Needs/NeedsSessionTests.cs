@@ -16,7 +16,7 @@ public sealed class NeedsSessionTests
         }
     }
 
-    // A session past its first night: ON07 makes hunger, thirst and sleep fall gently (VoxelSession.FirstNightRateFactor) until then, and these tests measure the plain rate.
+    // A session past its first night: ON07 makes hunger, thirst and sleep fall gently (gentle.Data.Needs.FirstNightRateFactor) until then, and these tests measure the plain rate.
     private static VoxelSession Steady()
     {
         var session = TestGame.NewSession();
@@ -64,7 +64,7 @@ public sealed class NeedsSessionTests
 
         var gentleDrop = 100 - gentle.Needs.Value(NeedMeter.Hunger);
         var plainDrop = 100 - plain.Needs.Value(NeedMeter.Hunger);
-        Assert.Equal(plainDrop * VoxelSession.FirstNightRateFactor, gentleDrop, 6);
+        Assert.Equal(plainDrop * gentle.Data.Needs.FirstNightRateFactor, gentleDrop, 6);
     }
 
     [Theory]

@@ -3746,6 +3746,12 @@
       "matches": []
     },
     {
+      "key": "3b310cd06c6a723efd83b00c65ee20c1329043d7295809eb1303af3d299a9fe4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias por la madera y la fruta! Vamos al pueblo.",
+      "matches": []
+    },
+    {
       "key": "3b3bd6f84714e6f42637444889b539c5f2137196d8dff02f1b2c314981025d27",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Comí fruta hoy",
@@ -6016,12 +6022,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "5d1dce0f1cfcbc043eb5d5f5cee164742425baceae20aa4b04ba26b0c1a1d87b",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Gracias! Hay fruta en el campamento de Luna.",
-      "matches": []
     },
     {
       "key": "5d296eea6b03fe89610d22a2b110d0aac22ab2a7de29317cc935b4e1c6b97837",
@@ -14584,12 +14584,6 @@
       "key": "e07c23957c085121805ca2c1bf017d18b3f17d35c8698f90f1be8912b7c811f1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero harina por favor",
-      "matches": []
-    },
-    {
-      "key": "e085507e9b21e362ebb9eb38632acf3ead6fd06908f4cb813c310399616263a3",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hay agua en el pueblo.",
       "matches": []
     },
     {

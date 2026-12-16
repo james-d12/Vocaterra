@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 
@@ -17,39 +18,39 @@ public sealed class FireCookingTests
 
     private static int TorchIndex(VoxelSession session) => session.Recipes.IndexOf("antorcha");
 
-    private static BlockPos LitMiddle(VoxelSession session) =>
-        session.Fires.Middles.First(m => session.Fires.IsLit(m));
-
-    private static BlockPos UnlitMiddle(VoxelSession session)
+    // ON06: Luna's ring is gone; the fire is the player's camp ring: a session that owns the north plot, has set the camp kit up, and stands at its wake cell (the ring's reach).
+    private static VoxelSession Camped(bool lit)
     {
-        var lit = session.Fires.Middles.Where(m => session.Fires.IsLit(m)).ToList();
-        return session.Fires.Middles.First(m => !session.Fires.IsLit(m) && lit.All(l => Math.Abs(l.X - m.X) + Math.Abs(l.Z - m.Z) > 14));
-    }
+        var session = CampRig.Owner();
+        _ = CampRig.Place(session);
+        if (lit)
+        {
+            CampRig.Light(session);
+        }
+        else
+        {
+            session.Simulation.TeleportTo(new BlockPos(session.Camp!.Wake.X, session.Camp.Wake.Y, session.Camp.Wake.Z));
+        }
 
-    private static VoxelSession At(BlockPos middle)
-    {
-        var session = TestGame.NewSession();
-        session.Simulation.TeleportTo(middle);
         return session;
     }
 
-    private static VoxelSession AtTheFire() => At(LitMiddle(TestGame.NewSession()));
+    private static VoxelSession AtTheFire() => Camped(lit: true);
 
     [Fact]
     public void TheFireIsAStationOnlyWhileItsRingBurns()
     {
-        var probe = TestGame.NewSession();
-        var lit = At(LitMiddle(probe));
-        var cold = At(UnlitMiddle(probe));
+        var lit = Camped(lit: true);
+        var cold = Camped(lit: false);
 
         Assert.True(lit.Simulation.StationInReach(BlockId.FireRing));
         Assert.False(cold.Simulation.StationInReach(BlockId.FireRing));
 
         // A torch on the cold ring's rim lights it, and the station with it; taking it off puts it out.
-        var middle = UnlitMiddle(cold);
-        cold.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
+        var rim = CampRig.Rim(cold.Camp!);
+        cold.Scene.Grid.SetBlock(rim.X, rim.Y, rim.Z, BlockId.Torch);
         Assert.True(cold.Simulation.StationInReach(BlockId.FireRing));
-        cold.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Air);
+        cold.Scene.Grid.SetBlock(rim.X, rim.Y, rim.Z, BlockId.Air);
         Assert.False(cold.Simulation.StationInReach(BlockId.FireRing));
     }
 
@@ -95,7 +96,7 @@ public sealed class FireCookingTests
         Assert.Equal(0, bare.Simulation.Inventory.Count(TestItems.RoastApple));
         Assert.DoesNotContain(bare.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ItemCrafted);
 
-        var cold = At(UnlitMiddle(TestGame.NewSession()));
+        var cold = Camped(lit: false);
         cold.Simulation.GrantItems(TestItems.Apple, 1);
         cold.Step([VoxelCommand.Craft(RoastIndex(cold))]);
         Assert.Equal(1, cold.Simulation.Inventory.Count(TestItems.Apple));

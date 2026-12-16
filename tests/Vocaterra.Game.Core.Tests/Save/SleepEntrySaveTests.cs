@@ -2,6 +2,7 @@ using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -15,22 +16,27 @@ public sealed class SleepEntrySaveTests
 
     private static Scene Pristine(ulong seed = TestGame.Seed) => TestGame.Route(seed);
 
-    private static BlockPos Ring(VoxelSession session) => session.Scene.Point(VoxelSession.CampFireRing);
-
-    private static void LightRing(VoxelSession session)
+    // ON06: Luna's ring is gone; the fire a player sleeps at is the ring of the camp they set up on their plot (Y12), lit with a torch on its rim.
+    private static VoxelSession LitCamp()
     {
-        var ring = Ring(session);
-        var middle = session.Fires.Middles.Single(m => m.X == ring.X && m.Z == ring.Z);
-        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
+        var session = CampRig.Owner();
+        _ = CampRig.Place(session);
+        CampRig.Light(session);
+        return session;
     }
+
+    private static BlockPos Ring(VoxelSession session) => session.Camp!.Fire;
+
+    // Where the shipped game wakes a player before any sleep: the forest recovery point.
+    private static BlockPos Recovery(VoxelSession session) => session.Scene.Point(LunaJourney.ClearingPoint);
 
     private static SleepPlace Bed(string id, BlockPos cell, string access = SleepPlaceSpec.AccessAlways) => new(id, null, cell, SleepPlaceSpec.KindBed, 2, 2, access);
 
-    // A cell far from the ring, on the scene's points.
+    // A cell far from the recovery point, on the scene's points.
     private static BlockPos FarCell(VoxelSession session)
     {
-        var ring = Ring(session);
-        return session.Scene.Points.Values.OrderByDescending(p => (((long)p.X - ring.X) * ((long)p.X - ring.X)) + (((long)p.Z - ring.Z) * ((long)p.Z - ring.Z))).First();
+        var from = Recovery(session);
+        return session.Scene.Points.Values.OrderByDescending(p => (((long)p.X - from.X) * ((long)p.X - from.X)) + (((long)p.Z - from.Z) * ((long)p.Z - from.Z))).First();
     }
 
     private static VoxelSession Reload(VoxelSession session, bool migrate = false, string? bundle = null)
@@ -62,7 +68,7 @@ public sealed class SleepEntrySaveTests
     {
         var session = TestGame.NewSession();
         session.LodgingGiven = true;
-        session.LastSleepPlace = new LastSleepSave("guide.fire");
+        session.LastSleepPlace = new LastSleepSave("inn.bed");
         session.SleepPlaces.Add(Bed("camp.1", FarCell(session)));
         var document = SaveGame.Capture(session);
 
@@ -71,7 +77,7 @@ public sealed class SleepEntrySaveTests
         Assert.False(loaded.LodgingGiven);
         Assert.Null(loaded.LastSleepPlace);
         Assert.Empty(loaded.SleepPlaces.MadeInPlay);
-        Assert.Equal(["guide.fire", "inn.bed"], loaded.SleepPlaces.All.Select(static p => p.Id)); // the shipped places (Y04: the inn's bed too)
+        Assert.Equal(["forest.recovery", "inn.bed"], loaded.SleepPlaces.All.Select(static p => p.Id)); // the shipped places (Y04: the inn's bed too; ON06: the forest recovery point)
     }
 
     [Fact]
@@ -92,11 +98,11 @@ public sealed class SleepEntrySaveTests
     public void GivenALastAuthoredPlaceAlone_When_ItIsSavedAndLoaded_Then_ItsIdComesBackWithNoCell()
     {
         var session = TestGame.NewSession();
-        session.LastSleepPlace = new LastSleepSave("guide.fire");
+        session.LastSleepPlace = new LastSleepSave("inn.bed");
 
         var loaded = Reload(session);
 
-        Assert.Equal(new LastSleepSave("guide.fire"), loaded.LastSleepPlace);
+        Assert.Equal(new LastSleepSave("inn.bed"), loaded.LastSleepPlace);
         Assert.False(loaded.LodgingGiven);
     }
 
@@ -112,7 +118,7 @@ public sealed class SleepEntrySaveTests
 
         Assert.Equal(made, Assert.Single(loaded.SleepPlaces.MadeInPlay));
         Assert.Equal(made, loaded.SleepPlaces.Find("camp.1"));
-        Assert.Equal(3, loaded.SleepPlaces.All.Count); // the fire, the inn's bed and the place made
+        Assert.Equal(3, loaded.SleepPlaces.All.Count); // the recovery point, the inn's bed and the place made
         Assert.Null(loaded.LastSleepPlace);
     }
 
@@ -137,28 +143,30 @@ public sealed class SleepEntrySaveTests
     [Fact]
     public void GivenAPlayerAtTheLitFire_When_TheySleep_Then_TheFireIsTheLastPlaceAndTheNextSaveHoldsIt()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
+        var session = LitCamp();
         session.Simulation.TeleportTo(Ring(session));
 
         Sleep(session);
 
-        Assert.Equal(new LastSleepSave("guide.fire"), session.LastSleepPlace);
-        Assert.Equal(new LastSleepSave("guide.fire"), SaveGame.Capture(session).Systems!.Sleep!.Last);
+        var ring = Ring(session);
+        var expected = new LastSleepSave(VoxelSession.CampFirePlace, ring.X, ring.Y, ring.Z); // a place made in play: saved with its cell
+        Assert.Equal(expected, session.LastSleepPlace);
+        Assert.Equal(expected, SaveGame.Capture(session).Systems!.Sleep!.Last);
     }
 
     [Fact]
-    public void GivenTheFixtureWithThePlayerAtTheLitFire_When_ItLoadsAndTheyAreWokenBySleeping_Then_TheLastPlaceIsTheFire()
+    public void GivenTheFixtureWithThePlayerAtTheForestClearing_When_ItLoadsAndTheAidSleeps_Then_ThereIsNoPlaceToSleepAtAndNoLastPlace()
     {
-        var text = SaveFixture.Read("save-v15.json");
+        var text = SaveFixture.Read("save-v16.json");
         Assert.Null(SaveGame.Parse(text).Systems!.Sleep); // recorded before any sleep, with no lodging
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped, bumpSession: false);
-        Assert.True(loaded.AtSleepPlace);
+        Assert.False(loaded.AtSleepPlace); // the forest recovery point is no place to sleep at
+        Assert.False(loaded.CanSleep);
         Assert.Null(loaded.LastSleepPlace);
 
         Sleep(loaded);
 
-        Assert.Equal(new LastSleepSave("guide.fire"), loaded.LastSleepPlace);
+        Assert.Null(loaded.LastSleepPlace);
     }
 
     [Fact]
@@ -180,24 +188,24 @@ public sealed class SleepEntrySaveTests
     [Fact]
     public void GivenALitFireAndAPlayerAwayFromIt_When_TheAidSleeps_Then_TheLastPlaceIsAsItWas()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
+        var session = LitCamp();
         var ring = Ring(session);
         session.Simulation.TeleportTo(ring);
         Sleep(session);
+        var slept = session.LastSleepPlace;
         session.Simulation.TeleportTo(new BlockPos(ring.X + 40, ring.Y, ring.Z));
         Assert.False(session.AtSleepPlace);
 
         Sleep(session); // the --sleep aid: a usable place exists, the player is at none
 
-        Assert.Equal(new LastSleepSave("guide.fire"), session.LastSleepPlace);
+        Assert.NotNull(slept);
+        Assert.Equal(slept, session.LastSleepPlace);
     }
 
     [Fact]
     public void GivenAPlayerAwayFromAnyPlaceWhoSleptNowhere_When_TheAidSleeps_Then_ThereIsStillNoLastPlace()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
+        var session = LitCamp();
         var ring = Ring(session);
         session.Simulation.TeleportTo(new BlockPos(ring.X + 40, ring.Y, ring.Z));
 
@@ -209,8 +217,7 @@ public sealed class SleepEntrySaveTests
     [Fact]
     public void GivenAPlayerAtTheFire_When_TheyCollapse_Then_TheLastPlaceIsAsItWas()
     {
-        var session = TestGame.NewSession();
-        LightRing(session);
+        var session = LitCamp();
         session.Simulation.TeleportTo(Ring(session));
 
         Sleep(session, collapse: true);
@@ -235,7 +242,7 @@ public sealed class SleepEntrySaveTests
         Assert.Equal(1, session.DeathCount);
         var feet = session.Simulation.Player.FeetBlock;
         Assert.True(SleepPlaces.IsWithinReach(session.SleepPlaces.Find("camp.1")!, new BlockPos(feet.X, cell.Y, feet.Z)) || AcrossFrom(cell, feet) <= 5.01);
-        Assert.True(AcrossFrom(cell, feet) < AcrossFrom(Ring(session), feet));
+        Assert.True(AcrossFrom(cell, feet) < AcrossFrom(Recovery(session), feet));
     }
 
     [Fact]
@@ -251,7 +258,7 @@ public sealed class SleepEntrySaveTests
         Kill(session);
 
         var feet = session.Simulation.Player.FeetBlock;
-        Assert.InRange(AcrossFrom(Ring(session), feet), 2, 5);
+        Assert.InRange(AcrossFrom(Recovery(session), feet), 2, 5);
     }
 
     [Fact]
@@ -262,7 +269,7 @@ public sealed class SleepEntrySaveTests
 
         Kill(session);
 
-        Assert.InRange(AcrossFrom(Ring(session), session.Simulation.Player.FeetBlock), 2, 5);
+        Assert.InRange(AcrossFrom(Recovery(session), session.Simulation.Player.FeetBlock), 2, 5);
     }
 
     [Fact]
@@ -271,9 +278,9 @@ public sealed class SleepEntrySaveTests
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse("{\"format\":\"vocaterra-save\",\"version\":7}"));
 
         Assert.Contains("version 7", error.Message, StringComparison.Ordinal);
-        Assert.Contains("loads is 15", error.Message, StringComparison.Ordinal);
-        Assert.Equal(15, SaveGame.OldestReadableVersion);
-        Assert.Equal(15, SaveGame.CurrentVersion);
+        Assert.Contains("loads is 16", error.Message, StringComparison.Ordinal);
+        Assert.Equal(16, SaveGame.OldestReadableVersion);
+        Assert.Equal(16, SaveGame.CurrentVersion);
     }
 
     [Fact]
@@ -282,7 +289,7 @@ public sealed class SleepEntrySaveTests
         var error = Assert.Throws<SaveException>(() => SaveGame.Parse("{\"format\":\"vocaterra-save\",\"version\":8}"));
 
         Assert.Contains("version 8", error.Message, StringComparison.Ordinal);
-        Assert.Contains("loads is 15", error.Message, StringComparison.Ordinal);
+        Assert.Contains("loads is 16", error.Message, StringComparison.Ordinal);
         Assert.Contains("not migrated", error.Message, StringComparison.Ordinal);
     }
 
@@ -322,11 +329,11 @@ public sealed class SleepEntrySaveTests
     public void GivenAnAuthoredLastPlaceOfAnotherBundle_When_ItIsMigrated_Then_ItStaysWhileTheNewBundleHasIt()
     {
         var session = TestGame.NewSession();
-        session.LastSleepPlace = new LastSleepSave("guide.fire");
+        session.LastSleepPlace = new LastSleepSave("inn.bed");
 
         var loaded = Reload(session, migrate: true, bundle: OtherBundle);
 
-        Assert.Equal(new LastSleepSave("guide.fire"), loaded.LastSleepPlace);
+        Assert.Equal(new LastSleepSave("inn.bed"), loaded.LastSleepPlace);
     }
 
     // The player dies of thirst, as DeathTests does it.
