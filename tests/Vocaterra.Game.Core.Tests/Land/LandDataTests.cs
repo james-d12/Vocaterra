@@ -25,7 +25,7 @@ public sealed class LandDataTests
     {
         var land = TestGame.Data.Land;
 
-        Assert.Equal([("village", Protection.Village, 2, true), ("camp.guide", Protection.Camp, 2, false)], land.ProtectedSites.Select(static s => (s.Site, s.Protection, s.Margin, s.IncludeBlend)));
+        Assert.Equal([("village", Protection.Village, 2, true), ("luna.cottage", Protection.Village, 2, true), ("mar.house", Protection.Village, 2, true), ("camp.guide", Protection.Camp, 2, false)], land.ProtectedSites.Select(static s => (s.Site, s.Protection, s.Margin, s.IncludeBlend)));
         var roads = Assert.Single(land.ProtectedBlocks);
         Assert.Equal(["path", "bridge"], roads.Blocks);
         Assert.Equal((Protection.Road, 2), (roads.Protection, roads.Margin));

@@ -1299,8 +1299,9 @@ public static class ChunkMesher
             var d = new MeshVertex(cx + ax, y + height, cz + az, tip, u0, v0);
             if (data)
             {
-                var word = LightData.Open(LightFace.Flat, 255); // the sun's colour alone, as the plants were always lit
-                buffer.AddQuad(a, b, c, d, word, word, word, word);
+                var rootWord = LightData.Open(LightFace.Flat, 255); // the sun's colour alone, as the plants were always lit
+                var tipWord = LightData.Pack(LightData.Full, 0, 3, LightFace.Flat, 255, LightData.SwayFlag); // ON05: top tips sway gently
+                buffer.AddQuad(a, b, c, d, rootWord, rootWord, tipWord, tipWord);
             }
             else
             {

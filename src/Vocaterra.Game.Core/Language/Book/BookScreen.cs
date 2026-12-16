@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Screens;
@@ -85,18 +86,104 @@ public sealed class BookScreen : IScreen
     /// <inheritdoc />
     public bool FreesMouse => true;
 
-    /// <summary>Whether the book's Diary tab text box is active and taking typed characters.</summary>
-    public bool TakesText => _book.IsOpen && _book.Page == BookPage.Diary && (_diary?.TakesText ?? false);
+    /// <summary>Whether the book is actively taking typed characters (Diary tab, Journal Practice, or shared Search, ON02/ON04).</summary>
+    public bool TakesText => _book.IsOpen && (_book.Practice.IsActive || _book.Filters.SearchFocused || (_book.Page == BookPage.Diary && (_diary?.TakesText ?? false)));
 
-    /// <summary>Forwards a typed character to the Diary tab's answer box while typing.</summary>
+    /// <summary>Forwards a typed character to Journal Practice, shared Search, or the Diary tab's answer box while typing.</summary>
     /// <param name="character">The typed character.</param>
     /// <param name="alt">Whether Alt is held (Spanish accents).</param>
     public void Type(char character, bool alt)
     {
-        if (TakesText)
+        if (!_book.IsOpen)
+        {
+            return;
+        }
+
+        if (_book.Practice.IsActive)
+        {
+            var mapped = _session.Data.Words.Typing.ForTyped(character, alt);
+            _book.Practice.Entry.Insert(mapped);
+            return;
+        }
+
+        if (_book.Filters.SearchFocused)
+        {
+            var mapped = _session.Data.Words.Typing.ForTyped(character, alt);
+            if (_book.Filters.Search.Insert(mapped))
+            {
+                _book.SelectRow(0);
+            }
+
+            return;
+        }
+
+        if (_book.Page == BookPage.Diary && (_diary?.TakesText ?? false))
         {
             _diary?.Type(character, alt);
         }
+    }
+
+    /// <summary>Starts direct optional practice for a phrase inside the journal (ON02), preserving the current entry to return to.</summary>
+    public bool StartPractice(string phraseId, bool showHelp = false)
+    {
+        ArgumentNullException.ThrowIfNull(phraseId);
+        if (!_book.IsOpen || _session.Phrases.Find(phraseId) is not { IsLearnerPhrase: true } row)
+        {
+            return false;
+        }
+
+        var lines = _controls.Lines;
+        var selected = _book.SelectedIndex(BookSpeakers.Selectable(lines).Count);
+        _book.Practice.Start(row, null, _book.Page, _book.Offset, Math.Max(0, selected), showHelp);
+        return true;
+    }
+
+    /// <summary>Submits the typed attempt in direct journal practice (ON02), isolated from live NPCs and world state.</summary>
+    public PracticeOutcome? SubmitPracticeAttempt()
+    {
+        if (!_book.Practice.IsActive || _book.Practice.PhraseId is not { } phraseId || string.IsNullOrWhiteSpace(_book.Practice.Entry.Text))
+        {
+            return null;
+        }
+
+        var outcome = _session.PractisePhrase(phraseId, _book.Practice.Entry.Text, _book.Practice.Assisted);
+        _book.Practice.RecordOutcome(outcome);
+        return outcome;
+    }
+
+    /// <summary>Closes direct journal practice and returns cleanly to the exact same entry (ON02).</summary>
+    public void ClosePractice()
+    {
+        if (!_book.Practice.IsActive)
+        {
+            return;
+        }
+
+        var page = _book.Practice.ReturnPage;
+        var offset = _book.Practice.ReturnOffset;
+        var selected = _book.Practice.ReturnSelected;
+        _book.Practice.Close();
+        _book.RestorePosition(page, offset, selected);
+    }
+
+    /// <summary>Toggles favourite on the currently selected phrase entry (ON02). Never earns speaking credit.</summary>
+    public bool ToggleSelectedFavourite()
+    {
+        if (SelectedLine()?.PhraseId is not { } phraseId)
+        {
+            return false;
+        }
+
+        _ = _session.ToggleFavouritePhrase(phraseId);
+        return true;
+    }
+
+    private BookLine? SelectedLine()
+    {
+        var lines = _controls.Lines;
+        var selectable = BookSpeakers.Selectable(lines);
+        var idx = _book.SelectedIndex(selectable.Count);
+        return idx >= 0 && idx < selectable.Count ? lines[selectable[idx]] : null;
     }
 
     /// <summary>Opens the book (J); a scripted run's <c>--book-page</c>, <c>--book-verb</c> and <c>--book-detail</c> apply.</summary>
@@ -143,9 +230,10 @@ public sealed class BookScreen : IScreen
         return true;
     }
 
-    /// <summary>Closes the book (and stops any active diary typing or recording).</summary>
+    /// <summary>Closes the book (and stops any active practice, diary typing or recording).</summary>
     public void Close()
     {
+        _book.Practice.Close();
         _diary?.Close();
         _book.Close();
         _focus.BookOpen = false;
@@ -176,6 +264,18 @@ public sealed class BookScreen : IScreen
     /// </summary>
     public void HandleInput(IInputFrame input)
     {
+        if (_book.Practice.IsActive)
+        {
+            HandlePracticeInput(input);
+            return;
+        }
+
+        if (_book.Filters.SearchFocused)
+        {
+            HandleSearchInput(input);
+            return;
+        }
+
         if (_book.Page == BookPage.Diary && _diary is { } activeDiary && (activeDiary.TakesText || activeDiary.Listening))
         {
             activeDiary.HandleEmbeddedInput(input);
@@ -241,9 +341,127 @@ public sealed class BookScreen : IScreen
         {
             _ = _controls.Enter(input.Shift);
         }
-        else if (input.Pressed(ControlTable.Key("bookPractise")) && _controls.PractiseFirst(geometry) is { } practise)
+        else if (input.Pressed(ControlTable.Key("bookPractise")))
         {
-            PractiseAgain(practise);
+            if (_book.Page == BookPage.Objectives && SelectedLine()?.ObjectiveId is { } objId)
+            {
+                _ = _session.PinObjective(objId);
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+            else if (SelectedLine()?.PhraseId is { } phraseId && StartPractice(phraseId))
+            {
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+            else if (_controls.PractiseFirst(geometry) is { } practise)
+            {
+                PractiseAgain(practise);
+            }
+        }
+        else if (input.Pressed(GameKey.F) && ToggleSelectedFavourite())
+        {
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+        else if (input.Pressed(GameKey.S) && SearchablePage(_book.Page))
+        {
+            _book.Filters.SearchFocused = true;
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+    }
+
+    private static bool SearchablePage(BookPage page) => page is BookPage.Nouns or BookPage.Verbs or BookPage.Phrases or BookPage.Said;
+
+    private void HandleSearchInput(IInputFrame input)
+    {
+        if (input.Pressed(GameKey.Escape))
+        {
+            if (_book.Filters.Query.Length > 0)
+            {
+                _book.Filters.ClearSearch();
+            }
+            else
+            {
+                _book.Filters.SearchFocused = false;
+            }
+
+            _sound.QueueClick(SoundCue.UiClick);
+            return;
+        }
+
+        if (input.Pressed(GameKey.Enter))
+        {
+            _book.Filters.SearchFocused = false;
+            return;
+        }
+
+        if (input.Pressed(GameKey.Back))
+        {
+            _book.Filters.Search.Backspace();
+            _book.SelectRow(0);
+        }
+        else if (input.Pressed(GameKey.Delete))
+        {
+            _book.Filters.Search.Delete();
+            _book.SelectRow(0);
+        }
+        else if (input.Pressed(GameKey.Left))
+        {
+            _book.Filters.Search.MoveLeft();
+        }
+        else if (input.Pressed(GameKey.Right))
+        {
+            _book.Filters.Search.MoveRight();
+        }
+    }
+
+    private void HandlePracticeInput(IInputFrame input)
+    {
+        if (input.Pressed(GameKey.Escape))
+        {
+            ClosePractice();
+            _sound.QueueClick(SoundCue.UiClick);
+            return;
+        }
+
+        if (input.Pressed(GameKey.Enter))
+        {
+            if (SubmitPracticeAttempt() is not null)
+            {
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+
+            return;
+        }
+
+        if (input.Pressed(GameKey.Tab) || (input.Pressed(GameKey.H) && _book.Practice.Entry.Text.Length == 0))
+        {
+            _book.Practice.RevealHelp();
+            _sound.QueueClick(SoundCue.UiClick);
+            return;
+        }
+
+        if (input.Pressed(GameKey.Back))
+        {
+            _book.Practice.Entry.Backspace();
+        }
+        else if (input.Pressed(GameKey.Delete))
+        {
+            _book.Practice.Entry.Delete();
+        }
+        else if (input.Pressed(GameKey.Left))
+        {
+            _book.Practice.Entry.MoveLeft();
+        }
+        else if (input.Pressed(GameKey.Right))
+        {
+            _book.Practice.Entry.MoveRight();
+        }
+        else if (input.Pressed(GameKey.Home))
+        {
+            _book.Practice.Entry.Home();
+        }
+        else if (input.Pressed(GameKey.End))
+        {
+            _book.Practice.Entry.End();
         }
     }
 
@@ -283,9 +501,48 @@ public sealed class BookScreen : IScreen
             SyncDiary();
             _sound.QueueClick(SoundCue.UiTab);
         }
+        else if (_book.Practice.IsActive)
+        {
+            if (_book.Practice.BackHit.Contains(x, y))
+            {
+                ClosePractice();
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+            else if (_book.Practice.HelpHit.Contains(x, y))
+            {
+                _book.Practice.RevealHelp();
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+            else if (_book.Practice.SubmitHit.Contains(x, y) && SubmitPracticeAttempt() is not null)
+            {
+                _sound.QueueClick(SoundCue.UiClick);
+            }
+        }
         else if (_book.Page == BookPage.Diary && _diary is not null)
         {
             _diary.Click(x, y, input.Shift);
+        }
+        else if (SearchablePage(_book.Page) && _book.SearchBoxHit.Contains(x, y))
+        {
+            _book.Filters.SearchFocused = true;
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+        else if (HitFilterChip(x, y))
+        {
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+        else if (_book.Page == BookPage.Objectives && _book.DetailPinHit.Contains(x, y) && SelectedLine()?.ObjectiveId is { } pinId)
+        {
+            _ = _session.PinObjective(pinId);
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+        else if (_book.DetailPractiseHit.Contains(x, y) && SelectedLine()?.PhraseId is { } detailPhrase && StartPractice(detailPhrase))
+        {
+            _sound.QueueClick(SoundCue.UiClick);
+        }
+        else if (_book.DetailFavouriteHit.Contains(x, y) && ToggleSelectedFavourite())
+        {
+            _sound.QueueClick(SoundCue.UiClick);
         }
         else if (_controls.Click(geometry, x, y, input.Shift))
         {
@@ -359,5 +616,59 @@ public sealed class BookScreen : IScreen
         {
             _diary.Close();
         }
+    }
+
+    private bool HitFilterChip(int x, int y)
+    {
+        foreach (var (key, rect) in _book.FilterHits)
+        {
+            if (!rect.Contains(x, y))
+            {
+                continue;
+            }
+
+            switch (key)
+            {
+                case "fav":
+                    _book.Filters.FavouritesOnly = !_book.Filters.FavouritesOnly;
+                    break;
+                case "phrase-speaker":
+                    CyclePhraseSpeaker();
+                    break;
+                case "familiarity":
+                    _book.Filters.Familiarity = (PhraseFamiliarityFilter)(((int)_book.Filters.Familiarity + 1) % Enum.GetValues<PhraseFamiliarityFilter>().Length);
+                    break;
+                case "said-speaker":
+                    CycleSaidSpeaker();
+                    break;
+                case "said-mistakes":
+                    _book.Filters.SaidMistakesOnly = !_book.Filters.SaidMistakesOnly;
+                    break;
+                case "clear":
+                    _book.Filters.ResetAll();
+                    break;
+            }
+
+            _book.SelectRow(0);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void CyclePhraseSpeaker()
+    {
+        var ids = _session.Data.Npcs.Ids.ToList();
+        var current = _book.Filters.PhraseSpeaker;
+        var idx = current is null ? -1 : ids.IndexOf(current);
+        _book.Filters.PhraseSpeaker = idx + 1 < ids.Count ? ids[idx + 1] : null;
+    }
+
+    private void CycleSaidSpeaker()
+    {
+        var options = _session.Data.Npcs.Ids.Concat(["diary", "practice"]).ToList();
+        var current = _book.Filters.SaidSpeaker;
+        var idx = current is null ? -1 : options.IndexOf(current);
+        _book.Filters.SaidSpeaker = idx + 1 < options.Count ? options[idx + 1] : null;
     }
 }

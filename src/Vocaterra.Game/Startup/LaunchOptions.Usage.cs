@@ -102,7 +102,7 @@ public sealed partial record LaunchOptions
         + "  --journal               open the journal once the steps are done\n"
         + "  --journal-phrases       open the journal on its phrases page once the steps are done (Tab turns the page)\n"
         + "  --book                  open the book (J) once the steps are done: the same as --journal\n"
-        + "  --book-page <page>      open the book on nouns, verbs, phrases, lessons, said (What I said) or diary once the steps are done\n"
+        + "  --book-page <page>      open the book on nouns, verbs, phrases, lessons, said (What I said), diary or objectives once the steps are done\n"
         + "  --size <W>x<H>          start in a window of this size (default: borderless full screen, 1280x720 in a scripted run or after F11;\n"
         + "                          800x600 is the smallest the book is made for)\n"
         + "  --text-scale <n>        the size of the interface text in percent: 100, 125 or 150 (default: the settings file's, else 150, the largest; 100 in a scripted run; F9 steps through them; X08)\n"

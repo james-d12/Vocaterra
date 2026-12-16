@@ -6,7 +6,7 @@ namespace Vocaterra.Game.Core.Language.Book;
 public static class BookTabs
 {
     /// <summary>The ids of the tab labels (<c>ui.&lt;id&gt;</c>), indexed by <see cref="BookPage"/>.</summary>
-    public static IReadOnlyList<string> LabelIds { get; } = ["bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons", "bookTabSaid", "bookTabDiary"];
+    public static IReadOnlyList<string> LabelIds { get; } = ["bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons", "bookTabSaid", "bookTabDiary", "bookTabObjectives"];
 
     /// <summary>The tab labels, indexed by <see cref="BookPage"/>.</summary>
     /// <param name="ui">The support language.</param>

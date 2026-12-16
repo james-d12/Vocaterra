@@ -90,11 +90,13 @@ public static class SoundCatalog
         File(SoundCue.Jump, 0.3, 0.05, "kenney-impact_impactGeneric_light_000.wav");
         File(SoundCue.Land, 0.45, 0.05, "kenney-impact_impactSoft_heavy_000.wav");
         Synth(SoundCue.FootDirt, 0.55, takes: 3);
+        Synth(SoundCue.FootPath, 0.36, takes: 3); // ON01: softer packed-path step, distinct from loose gravel
         Synth(SoundCue.FootGravel, 0.5, takes: 3);
         Synth(SoundCue.FootSand, 0.4, takes: 3);
         Synth(SoundCue.FootWater, 0.55, takes: 3);
         Synth(SoundCue.BirdChirp, 0.3, takes: 4);
         Synth(SoundCue.FireCrackle, 0.45, takes: 4);
+        Synth(SoundCue.WorkshopAnvil, 0.28, takes: 3); // ON05: quiet distant smithy tap, ducks under speech
 
         // Water (H10): made in code, like the splash of the feet above.
         Synth(SoundCue.WaterSplash, 0.7, takes: 3);

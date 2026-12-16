@@ -5,7 +5,7 @@
     "lesson.first-words.title": "Hola: your first words with {npc:guide}",
     "lesson.first-words.text": "Your first minutes of Spanish with {npc:guide}: hello, your name, how are you, again please and goodbye. Then the camp.",
     "lesson.first-words.summary": "You can greet, say your name, say how you are and ask someone, ask for something again and say goodbye.",
-    "lesson.first-words.h1-welcome.text": "This is {npc:guide}, the guide. You learn by talking with her. Don't try to remember: she brings every phrase back. Enter goes on, H helps, K skips a step.",
+    "lesson.first-words.h1-welcome.text": "This is {npc:guide}.",
     "lesson.first-words.h2-hello.text": "{npc:guide} waves: hello.",
     "lesson.first-words.h2-hello.translation": "Hello.",
     "lesson.first-words.h3-say-hello.text": "Say hello back: “Hola” (OH-lah). The h is silent.",

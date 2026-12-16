@@ -20,8 +20,8 @@ public static class SoundSynth
     /// <param name="cue">The cue.</param>
     public static bool IsSynthesized(SoundCue cue) => cue is SoundCue.PushToTalkStart or SoundCue.PushToTalkStop or SoundCue.StepDone or SoundCue.UnitDone
         or SoundCue.LessonDone or SoundCue.AnswerUnderstood or SoundCue.AnswerNeutral or SoundCue.WordLearnt or SoundCue.ObjectiveDone or SoundCue.SessionDone
-        or SoundCue.BottleFill or SoundCue.FireLight or SoundCue.FootDirt or SoundCue.FootGravel or SoundCue.FootSand or SoundCue.FootWater
-        or SoundCue.BirdChirp or SoundCue.FireCrackle or SoundCue.NeedStage
+        or SoundCue.BottleFill or SoundCue.FireLight or SoundCue.FootDirt or SoundCue.FootPath or SoundCue.FootGravel or SoundCue.FootSand or SoundCue.FootWater
+        or SoundCue.BirdChirp or SoundCue.FireCrackle or SoundCue.WorkshopAnvil or SoundCue.NeedStage
         or SoundCue.WaterSplash or SoundCue.UnderwaterBubbles;
 
     /// <summary>The length in seconds of the push-to-talk start beep (the recording discards this much of its start, so the beep never reaches the recognizer).</summary>
@@ -37,11 +37,13 @@ public static class SoundSynth
         var buffer = cue switch
         {
             SoundCue.FootDirt => SoundTextures.Dirt(rng),
+            SoundCue.FootPath => SoundTextures.Path(rng),
             SoundCue.FootGravel => SoundTextures.Gravel(rng),
             SoundCue.FootSand => SoundTextures.Sand(rng),
             SoundCue.FootWater => SoundTextures.Splash(rng),
             SoundCue.BirdChirp => SoundTextures.Chirp(take),
             SoundCue.FireCrackle => SoundTextures.Crackle(rng),
+            SoundCue.WorkshopAnvil => SoundTextures.WorkshopAnvil(rng),
             SoundCue.WaterSplash => SoundTextures.Plunge(rng),
             SoundCue.UnderwaterBubbles => SoundTextures.Bubble(rng, take),
             SoundCue.PushToTalkStart => Beep(880, StartBeepSeconds, 0.6),

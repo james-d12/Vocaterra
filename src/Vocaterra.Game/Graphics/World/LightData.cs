@@ -51,6 +51,9 @@ public static class LightData
     /// <summary>The flag of a water vertex that moves with the surface (B17c's water shader): the surface and the top edge of a side, not the bottom.</summary>
     public const int WaveFlag = 1;
 
+    /// <summary>The flag of a foliage tip vertex that sways gently in the breeze (ON05): applied to top vertices of grass, flowers, ferns, wheat and reeds.</summary>
+    public const int SwayFlag = 2;
+
     /// <summary>The bytes of a light word in a vertex stream.</summary>
     public const int SizeInBytes = 4;
 

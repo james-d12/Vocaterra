@@ -34,12 +34,20 @@ public sealed class SupportFrontend(GuideSession session, DialogueModel dialogue
         string? previous = null;
         foreach (var cue in session.Support.TakeCues())
         {
-            if (!string.Equals(cue.Text, previous, StringComparison.Ordinal))
+            var key = cue.LineId ?? cue.Text;
+            if (!string.Equals(key, previous, StringComparison.Ordinal))
             {
-                actions.Player.Append(cue.Npc, cue.Text, false); // after the NPC's own line; two cards with one model say it once
+                if (cue.LineId is not null)
+                {
+                    _ = actions.Player.AppendLine(cue.LineId, false); // ON01: exact phrase + speaker line id; never substitutes speaker or phrase
+                }
+                else
+                {
+                    actions.Player.Append(cue.Npc, cue.Text, false); // key words (card.<lemma>.<npc>) resolve by exact speaker + text
+                }
             }
 
-            previous = cue.Text;
+            previous = key;
         }
 
         if (opening is null)

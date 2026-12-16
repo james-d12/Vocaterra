@@ -4,6 +4,7 @@ using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Nlp.Language.Morphology;
 
@@ -33,31 +34,26 @@ public static class BookPages
     /// <param name="session">The session.</param>
     /// <param name="page">The page.</param>
     /// <param name="recordings">Which recording each row plays.</param>
-    public static IReadOnlyList<BookLine> ForPage(GuideSession session, BookPage page, BookRecordings recordings)
+    public static IReadOnlyList<BookLine> ForPage(GuideSession session, BookPage page, BookRecordings recordings, JournalFilterState? filters = null)
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(recordings);
+        var query = filters?.Query;
         return page switch
         {
-            BookPage.Nouns => Nouns(session.Locale, session.Words, session.Learner.Nouns, session.StoredTime.UnixSeconds, session.DefiniteArticle, session.Phrases, session.Data.Words.Unseen, recordings),
-            BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology),
-            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, ReviewLine(session)),
+            BookPage.Nouns => Nouns(session.Locale, session.Words, session.Learner.Nouns, session.StoredTime.UnixSeconds, session.DefiniteArticle, session.Phrases, session.Data.Words.Unseen, recordings, query),
+            BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology, query),
+            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, review: null, favourites: session.FavouritePhrases, filters: filters, session: session),
             BookPage.Lessons => Lessons(session.Locale, session.Lessons.Record, session.Phrases, recordings, Waits(session.Lessons)),
-            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record),
+            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record, session.Phrases, filters, session.Data.Npcs),
             BookPage.Diary => [],
+            BookPage.Objectives => Objectives(session),
             _ => [],
         };
     }
 
-    /// <summary>
-    /// The left page's list (S28, U07): the page's lines without the <see cref="BookLineKind.Detail"/> lines, which only the right page shows. A section is one
-    /// row, so a row's index here is its line's index: the scroll and the buttons' hit tests count the same rows the layer draws. The book's layer and its controls read the same list.
-    /// </summary>
-    /// <param name="session">The session.</param>
-    /// <param name="page">The page.</param>
-    /// <param name="recordings">Which recording each row plays.</param>
-    public static IReadOnlyList<BookLine> ListFor(GuideSession session, BookPage page, BookRecordings recordings) =>
-        InListOnly(ForPage(session, page, recordings));
+    public static IReadOnlyList<BookLine> ListFor(GuideSession session, BookPage page, BookRecordings recordings, JournalFilterState? filters = null) =>
+        InListOnly(ForPage(session, page, recordings, filters));
 
     /// <summary>The lines of a page that belong to the left list: every line but a <see cref="BookLineKind.Detail"/>.</summary>
     /// <param name="lines">The page's lines, with their details (<see cref="ForPage"/>).</param>
@@ -155,7 +151,7 @@ public static class BookPages
     /// <param name="sheet">The phrase sheet (for the English of a sentence that is a phrase).</param>
     /// <param name="unseen">The label of a noun not met yet (<c>¿?</c>, <c>game/words.json</c>); no longer written on the page, which shows the noun's icon in grey.</param>
     /// <param name="recordings">The recordings (S20b): a seen catalogue noun gets a speaker button for its word card. A noun outside the catalogue gets none.</param>
-    public static IReadOnlyList<BookLine> Nouns(LocaleText ui, WordProgress words, IReadOnlyList<WordRow> learnerNouns, long now, Func<string, string, string> definite, PhraseSheet sheet, string unseen, BookRecordings? recordings = null)
+    public static IReadOnlyList<BookLine> Nouns(LocaleText ui, WordProgress words, IReadOnlyList<WordRow> learnerNouns, long now, Func<string, string, string> definite, PhraseSheet sheet, string unseen, BookRecordings? recordings = null, string? query = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(words);
@@ -170,10 +166,28 @@ public static class BookPages
             catalogue.Add(row.Lemma);
         }
 
-        var known = rows.Where(static row => row.Known).ToList();
-        var learning = rows.Where(static row => !row.Known && (row.Seen || row.Record.CreditUnits > 0)).ToList();
-        var notMet = rows.Where(static row => !row.Known && !row.Seen && row.Record.CreditUnits == 0).ToList();
-        var others = learner.Values.Where(row => !catalogue.Contains(row.Lemma)).OrderBy(static row => row.Lemma, StringComparer.Ordinal).ToList();
+        bool MatchesNoun(JournalRow row)
+        {
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                return true;
+            }
+
+            var entry = words.Catalogue.ForLemma(row.Lemma);
+            var used = learner.TryGetValue(row.Lemma, out var wr) ? wr : null;
+            var forms = used is null ? string.Empty : string.Join(' ', used.Forms.Select(static f => f.Form));
+            return JournalSearch.Matches(query, row.Lemma, row.Label, entry?.WithDefinite, ui.NounSupport(row.Lemma), forms, used?.Last.Sentence);
+        }
+
+        var filteredRows = rows.Where(MatchesNoun).ToList();
+        var known = filteredRows.Where(static row => row.Known).ToList();
+        var learning = filteredRows.Where(static row => !row.Known && (row.Seen || row.Record.CreditUnits > 0)).ToList();
+        var notMet = filteredRows.Where(static row => !row.Known && !row.Seen && row.Record.CreditUnits == 0).ToList();
+        var others = learner.Values
+            .Where(row => !catalogue.Contains(row.Lemma)
+                && JournalSearch.Matches(query, row.Lemma, string.Join(' ', row.Forms.Select(static f => f.Form)), row.Last.Sentence))
+            .OrderBy(static row => row.Lemma, StringComparer.Ordinal)
+            .ToList();
         var lines = new List<BookLine>();
         if (known.Count > 0)
         {
@@ -269,7 +283,7 @@ public static class BookPages
     /// <param name="glosses">The verbs' English.</param>
     /// <param name="sheet">The phrase sheet (for the English of a sentence that is a phrase).</param>
     /// <param name="morphology">The bundle's morphology: an imperative reading that is an indicative present is labelled as that present (<see cref="VerbReading"/>).</param>
-    public static IReadOnlyList<BookLine> Verbs(LocaleText ui, IReadOnlyList<WordRow> learnerVerbs, VerbGlosses glosses, PhraseSheet sheet, IMorphology morphology)
+    public static IReadOnlyList<BookLine> Verbs(LocaleText ui, IReadOnlyList<WordRow> learnerVerbs, VerbGlosses glosses, PhraseSheet sheet, IMorphology morphology, string? query = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(learnerVerbs);
@@ -280,6 +294,15 @@ public static class BookPages
         foreach (var row in learnerVerbs.Where(static row => !row.Lemma.Contains(' ', StringComparison.Ordinal)).OrderBy(static row => row.Lemma, StringComparer.Ordinal))
         {
             var gloss = glosses.ForLemma(row.Lemma);
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                var formsText = string.Join(' ', row.Forms.Select(static f => $"{f.Form} {f.Last?.Sentence}"));
+                if (!JournalSearch.Matches(query, row.Lemma, gloss?.English, formsText))
+                {
+                    continue;
+                }
+            }
+
             lines.Add(new BookLine(BookTone.Known, row.Lemma, Aside: gloss?.English, Right: ui.Ui("bookUsed", ("times", N(row.Times)), ("correct", N(row.TimesCorrect))), Verb: row.Lemma));
             foreach (var form in row.Forms)
             {
@@ -312,19 +335,56 @@ public static class BookPages
     /// <param name="rows">The rows from <see cref="PhraseJournalRows.Build"/>.</param>
     /// <param name="recordings">The recordings (S20b): every phrase row gets a speaker button for its recording, when it has one.</param>
     /// <param name="review">The line above the rows that carries the "Review now" button (X06), or <see langword="null"/> when nothing the guide can ask is due.</param>
-    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, string? review = null)
+    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, string? review = null, IReadOnlySet<string>? favourites = null, JournalFilterState? filters = null, GuideSession? session = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(rows);
-        var lines = new List<BookLine>();
-        if (review is not null)
+        var query = filters?.Query;
+        var filtered = rows.Where(row =>
         {
-            lines.Add(new BookLine(BookTone.Gold, review, Practise: BookPractise.ReviewNow));
-        }
+            if (filters?.FavouritesOnly == true && favourites?.Contains(row.Id) != true)
+            {
+                return false;
+            }
 
-        var without = rows.Where(static row => row.Record.Seen && !(row.HasScaffold && row.Level != SupportLevel.None)).ToList();
-        var with = rows.Where(static row => row.Record.Seen && row.HasScaffold && row.Level != SupportLevel.None).ToList();
-        var notMet = rows.Where(static row => !row.Record.Seen).ToList();
+            if (filters?.PhraseSpeaker is { } speaker && session is not null && !PhraseOfferedBySpeaker(session, row.Id, speaker))
+            {
+                return false;
+            }
+
+            if (filters is not null)
+            {
+                var okFam = filters.Familiarity switch
+                {
+                    PhraseFamiliarityFilter.Encountered => row.Record.Seen,
+                    PhraseFamiliarityFilter.WithHelp => row.Record.Seen && row.HasScaffold && row.Level != SupportLevel.None,
+                    PhraseFamiliarityFilter.WithoutHelp => row.Record.Seen && !(row.HasScaffold && row.Level != SupportLevel.None),
+                    PhraseFamiliarityFilter.NotMet => !row.Record.Seen,
+                    _ => true,
+                };
+                if (!okFam)
+                {
+                    return false;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                var speakerNames = session is null ? string.Empty : PhraseSpeakersText(session, row.Id);
+                return JournalSearch.Matches(query, row.Spanish, row.English, row.Id, speakerNames);
+            }
+
+            return true;
+        }).ToList();
+
+        var lines = new List<BookLine>();
+        // ON04: encountered phrases always appear first (Without help and With help before Not met yet); favourites float to the top of each group.
+        var without = filtered.Where(static row => row.Record.Seen && !(row.HasScaffold && row.Level != SupportLevel.None))
+            .OrderByDescending(row => favourites?.Contains(row.Id) == true ? 1 : 0).ToList();
+        var with = filtered.Where(static row => row.Record.Seen && row.HasScaffold && row.Level != SupportLevel.None)
+            .OrderByDescending(row => favourites?.Contains(row.Id) == true ? 1 : 0).ToList();
+        var notMet = filtered.Where(static row => !row.Record.Seen)
+            .OrderByDescending(row => favourites?.Contains(row.Id) == true ? 1 : 0).ToList();
         foreach (var (key, tone, group) in new[] { ("bookSectionWithoutHelp", BookTone.Known, without), ("bookSectionWithHelp", BookTone.Learning, with), ("bookSectionNotMet", BookTone.Unseen, notMet) })
         {
             if (group.Count == 0)
@@ -335,18 +395,50 @@ public static class BookPages
             AddSection(lines, ui, tone, key, group.Count);
             foreach (var row in group)
             {
-                AddPhrase(lines, ui, row, recordings);
+                AddPhrase(lines, ui, row, recordings, favourites?.Contains(row.Id) == true);
             }
         }
 
         return lines;
     }
 
-    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings)
+    private static bool PhraseOfferedBySpeaker(GuideSession session, string phraseId, string speakerId)
+    {
+        if (session.Data.Npcs.Find(speakerId) is { } npc && npc.Focus.Values.Any(list => list.Contains(phraseId, StringComparer.Ordinal)))
+        {
+            return true;
+        }
+
+        var row = session.Phrases.Find(phraseId);
+        if (row?.Prompt is { Length: > 0 } prompt && session.Bundle.Prompts.TryGetValue(prompt, out var p) && string.Equals(p.AgentId, speakerId, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    private static string PhraseSpeakersText(GuideSession session, string phraseId)
+    {
+        var names = new List<string>();
+        foreach (var npc in session.Data.Npcs.All)
+        {
+            if (PhraseOfferedBySpeaker(session, phraseId, npc.Id))
+            {
+                names.Add(npc.Id);
+                names.Add(session.Locale.NpcName(npc.Id));
+            }
+        }
+
+        return string.Join(' ', names);
+    }
+
+    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings, bool favourite)
     {
         var tone = row.HasScaffold && row.Level == SupportLevel.None && row.Record.CreditedUses > 0 ? BookTone.Known : row.Record.Seen ? BookTone.Learning : BookTone.Unseen;
         var lamps = row.Record.Seen && row.HasScaffold ? new[] { SupportLevels.ShowsCard(row.Level), row.Level != SupportLevel.None } : null;
-        lines.Add(new BookLine(tone, row.Spanish, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id)));
+        var label = favourite ? "* " + row.Spanish : row.Spanish;
+        lines.Add(new BookLine(tone, label, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id), PhraseId: row.Hears ? null : row.Id, Favourite: favourite));
         lines.Add(Detail(BookTone.Seen, row.English, BookDetailRole.Sub));
         if (lamps is not null)
         {
@@ -371,9 +463,8 @@ public static class BookPages
         }
     }
 
-    // The Phrases page's "Review now" line (X06): how many phrases the warm-up would ask, while some are due and no warm-up is under way.
-    private static string? ReviewLine(GuideSession session) =>
-        session.Deck.Ready is > 0 and var ready && session.Deck.Status != DeckStatus.Running ? session.Locale.Plural("ui.bookReviewDue", ready) : null;
+    // ON02: "Review now" no longer schedules a trip to Luna; practice starts directly from any phrase, correction or favourite in the journal.
+    private static string? ReviewLine(GuideSession _) => null;
 
     /// <summary>
     /// The lessons page (U07): one entry for every lesson of the bundle in its order: a mark (a ticked box for a lesson done, a half box under way, an arrow for the one the
@@ -494,22 +585,84 @@ public static class BookPages
     /// <param name="recent">The entries, newest first.</param>
     /// <param name="english">The English text (the feedback and the NPCs' names).</param>
     /// <param name="lessons">The lesson record, for a lesson line's title.</param>
-    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons)
+    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons, PhraseSheet? sheet = null, JournalFilterState? filters = null, NpcRoster? npcs = null)
     {
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(english);
         ArgumentNullException.ThrowIfNull(lessons);
-        var lines = new List<BookLine>();
-        for (var i = 0; i < recent.Count;)
+        var query = filters?.Query;
+        var filtered = recent.Where(entry =>
         {
-            var run = recent.Skip(i).TakeWhile(entry => entry.Session == recent[i].Session).Count();
-            AddSection(lines, english, BookTone.Seen, "bookSession", run, ("session", N(recent[i].Session)));
-            foreach (var entry in recent.Skip(i).Take(run))
+            var mark = MarkOf(entry);
+            if (filters?.SaidMistakesOnly == true && mark is not (BookMark.Slip or BookMark.Missed))
+            {
+                return false;
+            }
+
+            if (filters?.SaidSpeaker is { } speaker)
+            {
+                var okSpeaker = speaker switch
+                {
+                    "diary" => entry.Place == InputPlace.Diary,
+                    "practice" => entry.Place == InputPlace.Practice,
+                    _ => entry.Place is InputPlace.Dialogue or InputPlace.Lesson && string.Equals(entry.Npc, speaker, StringComparison.Ordinal),
+                };
+                if (!okSpeaker)
+                {
+                    return false;
+                }
+            }
+
+            if (filters?.SaidLesson is { } lessonFilter)
+            {
+                if (entry.Place != InputPlace.Lesson)
+                {
+                    return false;
+                }
+
+                if (!string.Equals(lessonFilter, "*", StringComparison.Ordinal))
+                {
+                    var lessonId = entry.Unit?.Split('/')[0] ?? string.Empty;
+                    if (!string.Equals(lessonId, lessonFilter, StringComparison.Ordinal))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(query))
+            {
+                var feedback = string.Join(' ', english.FeedbackFor(entry));
+                var npcRole = entry.Npc is null ? string.Empty : english.NpcName(entry.Npc);
+                var npcGiven = entry.Npc is null ? string.Empty : NpcGivenName(entry.Npc, npcs);
+                var place = PlaceText(entry, english, lessons);
+                return JournalSearch.Matches(query, entry.Text, entry.Npc, npcRole, npcGiven, place, entry.Prompt, entry.Unit, feedback);
+            }
+
+            return true;
+        }).ToList();
+
+        var lines = new List<BookLine>();
+        // ON04: group by session and conversation/context (distinguishing Diary and Journal practice from NPC dialogue).
+        for (var i = 0; i < filtered.Count;)
+        {
+            var head = filtered[i];
+            var groupKey = ConversationGroupKey(head);
+            var run = filtered.Skip(i).TakeWhile(entry => entry.Session == head.Session && string.Equals(ConversationGroupKey(entry), groupKey, StringComparison.Ordinal)).Count();
+            if (lines.Count > 0)
+            {
+                lines.Add(BookLine.Gap);
+            }
+
+            var heading = ConversationGroupTitle(head, english, lessons, npcs);
+            lines.Add(new BookLine(head.Place == InputPlace.Diary ? BookTone.Learning : BookTone.Seen, heading, Right: N(run), Kind: BookLineKind.Section));
+            foreach (var entry in filtered.Skip(i).Take(run))
             {
                 var mark = MarkOf(entry);
                 var blank = string.IsNullOrWhiteSpace(entry.Text);
                 var text = blank ? english.Ui("bookNothingHeard") : $"\"{entry.Text}\"";
-                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark));
+                var phraseId = PhraseForSaidEntry(entry, sheet);
+                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId));
                 lines.Add(new BookLine(BookTone.Known, OutcomeText(english, entry, mark), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
                 lines.Add(Detail(BookTone.Hint, english.Ui("bookSaidMeta", ("session", N(entry.Session)), ("source", SourceText(english, entry.Source)), ("place", PlaceText(entry, english, lessons)))));
                 var feedback = english.FeedbackFor(entry);
@@ -527,6 +680,175 @@ public static class BookPages
         }
 
         return lines;
+    }
+
+    private static string ConversationGroupKey(InputEntry entry) => entry.Place switch
+    {
+        InputPlace.Diary => "diary",
+        InputPlace.Practice => "practice",
+        InputPlace.Check => "check",
+        InputPlace.Lesson => "lesson:" + (entry.Unit?.Split('/')[0] ?? entry.Npc ?? string.Empty),
+        _ => "npc:" + (entry.Npc ?? string.Empty),
+    };
+
+    private static string ConversationGroupTitle(InputEntry entry, LocaleText english, IReadOnlyList<LessonRecordRow> lessons, NpcRoster? npcs)
+    {
+        var session = english.Ui("bookSession", ("session", N(entry.Session)));
+        var context = entry.Place switch
+        {
+            InputPlace.Diary => english.Ui("bookTabDiary"),
+            InputPlace.Practice => "Journal practice",
+            InputPlace.Check => english.Ui("bookSaidCheck"),
+            InputPlace.Lesson => PlaceText(entry, english, lessons),
+            _ => entry.Npc is null ? english.Ui("bookSaidTalk") : NpcDisplayName(entry.Npc, english, npcs),
+        };
+        return $"{session} · {context}";
+    }
+
+    private static string NpcGivenName(string npcId, NpcRoster? npcs) =>
+        npcs?.All.FirstOrDefault(n => string.Equals(n.Id, npcId, StringComparison.Ordinal))?.Name ?? string.Empty;
+
+    private static string NpcDisplayName(string npcId, LocaleText english, NpcRoster? npcs)
+    {
+        var given = NpcGivenName(npcId, npcs);
+        return string.IsNullOrWhiteSpace(given) ? english.NpcName(npcId) : given;
+    }
+
+    /// <summary>
+    /// The Objectives page (ON04): active and completed objectives over existing <see cref="VoxelSession.Objectives"/> state,
+    /// with steps, quantities, relevant person, destination, and one-task HUD pinning.
+    /// </summary>
+    public static IReadOnlyList<BookLine> Objectives(GuideSession baseSession)
+    {
+        if (baseSession is not VoxelSession session)
+        {
+            return [];
+        }
+
+        var ui = session.Locale;
+        var all = session.Objectives.ToList();
+        var active = all.Where(o => !o.Complete && session.Shown(o.Spec)).ToList();
+        var completed = all.Where(static o => o.Complete).ToList();
+        var lines = new List<BookLine>();
+
+        void AddGroup(string title, BookTone tone, IReadOnlyList<Objective> group)
+        {
+            if (group.Count == 0)
+            {
+                return;
+            }
+
+            if (lines.Count > 0)
+            {
+                lines.Add(BookLine.Gap);
+            }
+
+            lines.Add(new BookLine(tone, title, Right: N(group.Count), Kind: BookLineKind.Section));
+            foreach (var obj in group)
+            {
+                var pinned = string.Equals(session.PinnedObjectiveId, obj.Id, StringComparison.Ordinal);
+                var label = obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
+                var mark = obj.Complete ? BookMark.Done : pinned ? BookMark.Next : BookMark.Half;
+                var doneSteps = obj.Steps.Count(static s => s.Done);
+                var right = pinned ? "Pinned" : obj.IsChecklist ? $"{doneSteps}/{obj.Steps.Count}" : obj.Complete ? "Done" : "Active";
+                var entryTone = obj.Complete ? BookTone.Known : pinned ? BookTone.Gold : BookTone.Learning;
+                lines.Add(new BookLine(entryTone, label, Right: right, Mark: mark, ObjectiveId: obj.Id));
+                lines.Add(Detail(entryTone, label, BookDetailRole.Title));
+                lines.Add(new BookLine(entryTone, obj.Complete ? "Completed" : pinned ? "Pinned to HUD" : "Active", Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
+
+                if (RelevantPerson(session, obj) is { } person)
+                {
+                    lines.Add(Detail(BookTone.Seen, $"Person: {person}"));
+                }
+
+                if (DestinationOf(session, obj) is { } dest)
+                {
+                    lines.Add(Detail(BookTone.Seen, $"Destination: {dest}"));
+                }
+
+                lines.Add(Label("Steps"));
+                foreach (var step in obj.Steps)
+                {
+                    var qty = step.Target > 1 ? $" ({step.Count}/{step.Target})" : step.Done ? " (done)" : string.Empty;
+                    lines.Add(new BookLine(step.Done ? BookTone.Known : BookTone.Seen, step.Label + qty, Mark: step.Done ? BookMark.Done : BookMark.Wait, Kind: BookLineKind.Detail));
+                }
+            }
+        }
+
+        AddGroup("Active", BookTone.Gold, active);
+        AddGroup("Completed", BookTone.Known, completed);
+        return lines;
+    }
+
+    private static string? RelevantPerson(VoxelSession session, Objective obj)
+    {
+        if (obj.Spec.DeliverTo is { } npc)
+        {
+            return session.Locale.NpcName(npc);
+        }
+
+        if (string.Equals(obj.Id, "meet-guide", StringComparison.Ordinal) || string.Equals(obj.Id, "camp", StringComparison.Ordinal))
+        {
+            return session.Locale.NpcName(NpcService.GuideAgent);
+        }
+
+        if (string.Equals(obj.Id, "inn-room", StringComparison.Ordinal))
+        {
+            return session.Locale.NpcName("innkeeper");
+        }
+
+        if (string.Equals(obj.Id, "my-land", StringComparison.Ordinal))
+        {
+            return session.Locale.NpcName(NpcService.MayorAgent);
+        }
+
+        return null;
+    }
+
+    private static string? DestinationOf(VoxelSession session, Objective obj)
+    {
+        if (obj.Spec.DeliverTo is { } npc)
+        {
+            return session.Locale.NpcName(npc);
+        }
+
+        return obj.Id switch
+        {
+            "meet-guide" => session.Scene.LabelOf(session.Data.Objectives.BeaconStart) ?? session.Locale.NpcName(NpcService.GuideAgent),
+            "inn-room" => session.Data.Objectives.InnBeacon is { } inn ? (session.Scene.LabelOf(inn) ?? "Posada") : "Posada",
+            _ => null,
+        };
+    }
+
+    private static string? PhraseForSaidEntry(InputEntry entry, PhraseSheet? sheet)
+    {
+        if (sheet is null)
+        {
+            return null;
+        }
+
+        if (entry.Place == InputPlace.Practice && !string.IsNullOrEmpty(entry.Unit) && sheet.Find(entry.Unit) is { IsLearnerPhrase: true } direct)
+        {
+            return direct.Id;
+        }
+
+        if (!string.IsNullOrEmpty(entry.Prompt))
+        {
+            var match = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal)
+                && (string.IsNullOrEmpty(entry.Intent) || string.Equals(r.Intent, entry.Intent, StringComparison.Ordinal)));
+            if (match is not null)
+            {
+                return match.Id;
+            }
+
+            var byPrompt = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal));
+            if (byPrompt is not null)
+            {
+                return byPrompt.Id;
+            }
+        }
+
+        return null;
     }
 
     // How the core took a line (the mark): held back or a request for help says nothing about the word (a dot); otherwise understood (a tick), understood with errors (an
@@ -556,6 +878,8 @@ public static class BookPages
                 return ui.Ui("bookSaidCheck");
             case InputPlace.Diary:
                 return ui.Ui("bookSaidDiary");
+            case InputPlace.Practice:
+                return "practice";
             default:
                 return ui.Ui("bookSaidTalk");
         }
@@ -624,6 +948,8 @@ public static class BookPages
                 return english.Ui("bookSaidCheck");
             case InputPlace.Diary:
                 return english.Ui("bookSaidDiary");
+            case InputPlace.Practice:
+                return "journal practice";
             default:
                 return entry.Npc is null ? english.Ui("bookSaidTalk") : english.Ui("bookSaidTalkTo", ("npc", english.NpcName(entry.Npc)));
         }

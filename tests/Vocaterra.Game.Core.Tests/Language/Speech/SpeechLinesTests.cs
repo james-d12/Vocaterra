@@ -199,10 +199,25 @@ public sealed class SpeechLinesTests
     {
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
         var learner = sheet.Rows.Where(static r => r.IsLearnerPhrase && !r.NamesPlayer).ToList(); // a phrase that carries the player's name is never recorded (Z02)
-        var phrases = Lines.Where(static l => l.Kind == SpeechKind.Phrase).ToList();
-        Assert.Equal(learner.Count, phrases.Count);
-        Assert.All(learner, row => Assert.Contains(phrases, p => p.LineId == "phrase." + row.Id && p.Text == row.Spanish));
-        Assert.DoesNotContain(phrases, static p => p.LineId == "phrase.que-necesitas");
+        var guidePhrases = Lines.Where(static l => l.Kind == SpeechKind.Phrase && l.Speaker == SpeechSpeakers.Guide).ToList();
+        Assert.Equal(learner.Count, guidePhrases.Count);
+        Assert.All(learner, row => Assert.Contains(guidePhrases, p => p.LineId == "phrase." + row.Id && p.Text == row.Spanish));
+        Assert.DoesNotContain(Lines, static p => p.LineId == "phrase.que-necesitas");
+
+        // ON01: every learner phrase an NPC offers in its focus has a recording in that NPC's own voice.
+        var index = new SpeechIndex(Lines);
+        foreach (var npc in TestGame.Data.Npcs.All)
+        {
+            foreach (var phraseId in npc.Focus.Values.SelectMany(static p => p).Distinct(StringComparer.Ordinal))
+            {
+                if (sheet.Find(phraseId) is { IsLearnerPhrase: true, NamesPlayer: false } row)
+                {
+                    var line = index.FindPhrase(npc.Id, row.Id);
+                    Assert.NotNull(line);
+                    Assert.Equal((npc.Id, row.Spanish, SpeechFiles.PhraseId(row.Id, npc.Id)), (line.Speaker, line.Text, line.LineId));
+                }
+            }
+        }
     }
 
     [Fact]

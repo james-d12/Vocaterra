@@ -8,11 +8,11 @@ namespace Vocaterra.Game.Core.Language.Book;
 /// </summary>
 public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
 {
-    /// <summary>The widest the cover is.</summary>
-    public const int MaxPanelWidth = 1180;
+    /// <summary>The widest the cover is (ON01: wider breathing room around the spread).</summary>
+    public const int MaxPanelWidth = 1120;
 
-    /// <summary>The gap from the window's edge to the cover.</summary>
-    public const int Margin = 10;
+    /// <summary>The minimum gap from the window's edge to the cover (ON01: widened from 10).</summary>
+    public const int Margin = 18;
 
     /// <summary>The padding inside a page, between its edge and its writing.</summary>
     public const int Padding = 16;
@@ -44,13 +44,17 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     /// <summary>The width of the spine between the two pages.</summary>
     public const int SpineWidth = 14;
 
+    /// <summary>The vertical gap from the window's top and bottom edges to the cover (scales gently with viewport height).</summary>
+    public int VerticalMargin => Math.Clamp(ViewportHeight / 20, Margin, 48);
+
     /// <summary>The cover.</summary>
     public BookRect Panel
     {
         get
         {
             var width = Math.Min(MaxPanelWidth, ViewportWidth - (Margin * 2));
-            return new BookRect((ViewportWidth - width) / 2, Margin, width, ViewportHeight - (Margin * 2));
+            var vertical = VerticalMargin;
+            return new BookRect((ViewportWidth - width) / 2, vertical, width, ViewportHeight - (vertical * 2));
         }
     }
 
@@ -111,7 +115,7 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
         get
         {
             var count = Enum.GetValues<BookPage>().Length;
-            var room = Paper.Width - (2 * (TabsLeft - Paper.X)) - ((count - 1) * TabGap);
+            var room = (Panel.Right - Padding) - TabsLeft - ((count - 1) * TabGap);
             return Math.Clamp(room / count, MinTabWidth, TabWidth);
         }
     }

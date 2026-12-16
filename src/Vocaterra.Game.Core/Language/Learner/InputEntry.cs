@@ -29,6 +29,9 @@ public enum InputPlace
 
     /// <summary>An answer to a diary question (DY03); <see cref="InputEntry.Unit"/> is the question's prompt id.</summary>
     Diary,
+
+    /// <summary>Direct optional practice inside the journal (ON02); <see cref="InputEntry.Unit"/> is the phrase id.</summary>
+    Practice,
 }
 
 /// <summary>

@@ -29,6 +29,49 @@ public static class SoundTextures
         return buffer;
     }
 
+    /// <summary>A packed-path step (ON01): a soft muted tap with a gentle warm scuff, calmer than loose gravel.</summary>
+    public static float[] Path(PresentationRng rng)
+    {
+        var buffer = SoundSynth.Silence(0.24);
+        var low = 0.0;
+        var mid = 0.0;
+        var lowAlpha = 1 - Math.Exp(-2 * Math.PI * 520 / Rate);
+        var midAlpha = 1 - Math.Exp(-2 * Math.PI * 1250 / Rate);
+        for (var i = 0; i < buffer.Length; i++)
+        {
+            var t = i / (double)Rate;
+            var noise = Noise(rng);
+            low += lowAlpha * (noise - low);
+            mid += midAlpha * (noise - mid);
+            var scuff = (mid - low) * 0.35;
+            var envelope = Math.Min(1.0, t / 0.008) * Math.Exp(-t * 20) * Math.Min(1.0, (buffer.Length - i) / (double)(Rate / 100));
+            var thump = Math.Sin(2 * Math.PI * 115 * t) * Math.Exp(-t * 28) * 0.45;
+            buffer[i] = (float)(((low * 0.7) + scuff + thump) * envelope);
+        }
+
+        return buffer;
+    }
+
+    /// <summary>A quiet distant smithy anvil tap (ON05): warm muted metallic ring that never masks speech.</summary>
+    public static float[] WorkshopAnvil(PresentationRng rng)
+    {
+        var buffer = SoundSynth.Silence(0.38);
+        var fundamental = rng.NextBetween(690, 760);
+        var overtone = fundamental * 1.49;
+        for (var i = 0; i < buffer.Length; i++)
+        {
+            var t = i / (double)Rate;
+            var attack = Math.Min(1.0, t / 0.003);
+            var fade = Math.Min(1.0, (buffer.Length - i) / (double)(Rate / 50));
+            var body = Math.Sin(2 * Math.PI * fundamental * t) * Math.Exp(-t * 11.5);
+            var ring = Math.Sin(2 * Math.PI * overtone * t) * Math.Exp(-t * 17.0) * 0.38;
+            var strike = Noise(rng) * Math.Exp(-t * 95) * 0.25;
+            buffer[i] = (float)((body + ring + strike) * attack * fade * 0.55);
+        }
+
+        return buffer;
+    }
+
     /// <summary>A gravel step: a handful of small grains that crunch within a third of a second, over a low rumble.</summary>
     public static float[] Gravel(PresentationRng rng)
     {

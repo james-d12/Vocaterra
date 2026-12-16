@@ -3,6 +3,8 @@ using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Lessons;
+using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Graphics;
 using Vocaterra.Game.UI.Common;
@@ -82,17 +84,77 @@ public sealed class DialoguePanel : IFrameLayer
     private static readonly Color ChoiceBack = new(30, 52, 44, 240);
     private static readonly Color ChoiceBorder = new(120, 220, 130);
 
-    /// <summary>The layout of the panel for the model's state and a window, measured in the panel's font: what the drawing and the mouse hit-test share.</summary>
-    /// <param name="dialogue">The panel's state.</param>
-    /// <param name="viewportWidth">The window's width.</param>
-    /// <param name="viewportHeight">The window's height.</param>
-    /// <param name="font">The font the panel draws with.</param>
-    /// <param name="session">The game, whose counts say whether a button still carries its English (S17), or <see langword="null"/> for the Spanish labels alone.</param>
-    public static DialogueLayout LayoutFor(DialogueModel dialogue, int viewportWidth, int viewportHeight, FontStashSharp.SpriteFontBase font, GuideSession? session = null)
+    /// <summary>The layout of the unified conversation panel (ON03), including inline lesson controls and collapsible suggestions.</summary>
+    public static DialogueLayout LayoutFor(
+        DialogueModel dialogue,
+        int viewportWidth,
+        int viewportHeight,
+        FontStashSharp.SpriteFontBase font,
+        GuideSession? session = null,
+        LessonView? lessonStep = null,
+        LessonOffer? lessonOffer = null)
     {
         ArgumentNullException.ThrowIfNull(dialogue);
         ArgumentNullException.ThrowIfNull(font);
-        return new DialogueLayout(viewportWidth, viewportHeight, text => DrawHelpers.Width(font, text), dialogue.Choices.Select(static c => c.Label).ToList(), dialogue.Buttons, dialogue.IsTyping, button => SpeechButtons.TextFor(button, session), HintsFor(session?.Locale ?? throw new ArgumentNullException(nameof(session)), session.Data.Words.Typing, dialogue.IsTyping, dialogue.SpeechUnavailable));
+        var ui = session?.Locale ?? throw new ArgumentNullException(nameof(session));
+        var innerEstimate = Math.Min(DialogueLayout.MaxWidth, Math.Max(viewportWidth - (DialogueLayout.Margin * 2), 200)) - (DialogueLayout.Padding * 2);
+        var inlineLesson = BuildInlineLesson(ui, lessonStep, lessonOffer, innerEstimate, text => DrawHelpers.Width(font, text));
+        var suggestions = session.Support.Cards;
+        return new DialogueLayout(
+            viewportWidth,
+            viewportHeight,
+            text => DrawHelpers.Width(font, text),
+            dialogue.Choices.Select(static c => c.Label).ToList(),
+            dialogue.Buttons,
+            dialogue.IsTyping,
+            button => SpeechButtons.TextFor(button, session),
+            HintsFor(ui, session.Data.Words.Typing, dialogue.IsTyping, dialogue.SpeechUnavailable),
+            inlineLesson,
+            suggestions,
+            dialogue.SuggestionsExpanded);
+    }
+
+    /// <summary>Builds the inline lesson instruction, hint and buttons for the unified conversation panel (ON03).</summary>
+    public static InlineLessonInput? BuildInlineLesson(LocaleText ui, LessonView? step, LessonOffer? offer, int innerWidth, Func<string, float> measure)
+    {
+        if (step is not null)
+        {
+            var inst = string.IsNullOrWhiteSpace(step.English)
+                ? (IReadOnlyList<string>)[]
+                : TextWrap.Wrap(SupportPrefix(ui) + step.English, innerWidth, measure);
+            var hints = string.IsNullOrWhiteSpace(step.Hint)
+                ? (IReadOnlyList<string>)[]
+                : TextWrap.Wrap(step.Hint, innerWidth, measure);
+            var buttons = new List<(LessonAction Action, string Label)>();
+            if (step.Type == LessonStepType.Listen)
+            {
+                for (var i = 0; i < step.Options.Count && i < 4; i++)
+                {
+                    var act = LessonAction.Option1 + i;
+                    buttons.Add((act, $"[{LessonActions.KeyLabel(act)}] {step.Options[i]}"));
+                }
+            }
+
+            if (step.CanContinue)
+            {
+                buttons.Add((LessonAction.Continue, $"[{LessonActions.KeyLabel(LessonAction.Continue)}] {ui.Ui("continue")}"));
+            }
+
+            buttons.Add((LessonAction.Skip, $"[{LessonActions.KeyLabel(LessonAction.Skip)}] {ui.Ui("skip")}"));
+            return new InlineLessonInput(inst, hints, buttons);
+        }
+
+        if (offer is not null)
+        {
+            var inst = TextWrap.Wrap(SupportPrefix(ui) + offer.English, innerWidth, measure);
+            var buttons = new List<(LessonAction Action, string Label)>
+            {
+                (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui("startLesson")}"),
+            };
+            return new InlineLessonInput(inst, [], buttons);
+        }
+
+        return null;
     }
 
     /// <inheritdoc />
@@ -106,7 +168,7 @@ public sealed class DialoguePanel : IFrameLayer
 
         var pixel = view.Pixel;
         var font = view.Fonts.Get(FontProvider.NativeSize);
-        var layout = LayoutFor(dialogue, view.ViewportWidth, view.ViewportHeight, font, view.Session);
+        var layout = LayoutFor(dialogue, view.ViewportWidth, view.ViewportHeight, font, view.Session, view.LessonStep, view.LessonOffer);
         var panel = ToRectangle(layout.Panel);
         DrawHelpers.RoundedPanel(spriteBatch, pixel, panel, 9, Background, PanelEdge, 2);
 
@@ -128,6 +190,55 @@ public sealed class DialoguePanel : IFrameLayer
         }
 
         var mouse = view.Mouse;
+
+        // ON03: Inline lesson instruction, hint and controls inside chat.
+        for (var i = 0; i < layout.LessonInstructionRows.Count; i++)
+        {
+            DrawHelpers.Text(spriteBatch, font, layout.LessonInstructionRows[i], new Vector2(textLeft, layout.LessonInstructionY + (i * DialogueLayout.LineHeight)), EnglishColor);
+        }
+
+        for (var i = 0; i < layout.LessonHintRows.Count; i++)
+        {
+            DrawHelpers.Text(spriteBatch, font, layout.LessonHintRows[i], new Vector2(textLeft, layout.LessonHintY + (i * DialogueLayout.LineHeight)), HintColor);
+        }
+
+        foreach (var (lessonAction, box, label) in layout.LessonButtons)
+        {
+            var emphasis = lessonAction == LessonAction.Continue ? ChoiceBorder : (Color?)null;
+            DrawButton(spriteBatch, view, font, box, label, mouse, emphasis, lessonAction == LessonAction.Continue ? ChoiceBack : ButtonBack);
+        }
+
+        // ON03: Collapsible "Puedes decir" suggestions drawer.
+        if (layout.SuggestionsToggleBox is { } toggleBox)
+        {
+            var count = view.Session.Support.Cards.Count;
+            var tag = view.Session.Data.Words.Support.CardTag;
+            var arrow = dialogue.SuggestionsExpanded ? "v" : ">";
+            var toggleLabel = $"[P] {tag} ({count}) {arrow}";
+            var toggleRect = ToRectangle(toggleBox);
+            var hovered = mouse is { } at && toggleBox.Contains(at.X, at.Y);
+            DrawHelpers.RoundedPanel(spriteBatch, pixel, toggleRect, 4, hovered ? ButtonHover : new Color(24, 30, 46, 235), ChoiceBorder, 1);
+            DrawHelpers.Text(spriteBatch, font, toggleLabel, new Vector2(toggleRect.X + 8, toggleRect.Y + 4), HintColor);
+
+            for (var i = 0; i < layout.SuggestionRows.Count; i++)
+            {
+                var row = layout.SuggestionRows[i];
+                var rowRect = ToRectangle(row.RowBox);
+                var selected = i == dialogue.SelectedSuggestionIndex;
+                DrawHelpers.RoundedPanel(spriteBatch, pixel, rowRect, 4, selected ? new Color(36, 44, 68, 240) : new Color(22, 24, 38, 235), selected ? Frame : PanelEdge, 1);
+                var textRoom = Math.Max(40, row.PlayBox.X - rowRect.X - 12);
+                var meaning = row.Card.EnglishShown ? $" — {row.Card.Meaning}" : $" ({view.Session.Locale.Ui("supportOnHelp")})";
+                var summary = DrawHelpers.Fit(font, row.Card.Phrase + meaning, textRoom);
+                DrawHelpers.Text(spriteBatch, font, summary, new Vector2(rowRect.X + 8, rowRect.Y + 4), GuideColor);
+
+                DrawMiniButton(spriteBatch, view, font, row.PlayBox, "Play", mouse, null);
+                DrawMiniButton(spriteBatch, view, font, row.SlowBox, "Slow", mouse, null);
+                var isFav = view.Session.IsFavouritePhrase(row.Card.PhraseId);
+                DrawMiniButton(spriteBatch, view, font, row.FavBox, isFav ? "*" : "+", mouse, isFav ? HintColor : null);
+                DrawMiniButton(spriteBatch, view, font, row.PractiseBox, "Practise", mouse, ChoiceBorder);
+            }
+        }
+
         foreach (var (action, box) in layout.Buttons)
         {
             var button = dialogue.Buttons.First(b => b.Action == action);
@@ -204,6 +315,15 @@ public sealed class DialoguePanel : IFrameLayer
         var border = emphasis ?? new Color(110, 110, 150);
         DrawHelpers.RoundedPanel(spriteBatch, view.Pixel, rect, 5, hovered ? ButtonHover : back, hovered && emphasis is null ? Frame : border, emphasis is null && !hovered ? 1 : 2);
         DrawHelpers.Text(spriteBatch, font, text, new Vector2(rect.Left + DialogueLayout.ButtonPadding, rect.Top + 5), ButtonText);
+    }
+
+    private static void DrawMiniButton(SpriteBatch spriteBatch, FrameView view, FontStashSharp.SpriteFontBase font, PixelBox box, string text, Point? mouse, Color? emphasis)
+    {
+        var rect = ToRectangle(box);
+        var hovered = mouse is { } at && box.Contains(at.X, at.Y);
+        var border = emphasis ?? new Color(110, 110, 150);
+        DrawHelpers.RoundedPanel(spriteBatch, view.Pixel, rect, 3, hovered ? ButtonHover : ButtonBack, hovered ? Frame : border, 1);
+        DrawHelpers.Text(spriteBatch, font, text, new Vector2(rect.Left + 5, rect.Top + 3), emphasis ?? ButtonText);
     }
 
     private static void DrawInput(SpriteBatch spriteBatch, FrameView view, FontStashSharp.SpriteFontBase font, DialogueModel dialogue, Rectangle inputBox)

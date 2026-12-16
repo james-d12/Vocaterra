@@ -240,7 +240,8 @@ public static class GrassMesher
         var light = data ? 1f : skyShare; // a data tuft carries the sky's share in its light word, not in its colour
         var root = MeshVertex.Pack(Channel(184, sun.R, tint.Item1, light), Channel(206, sun.G, tint.Item2, light), Channel(196, sun.B, tint.Item3, light));
         var tip = MeshVertex.Pack(Channel(255, sun.R, tint.Item1, light), Channel(252, sun.G, tint.Item2, light), Channel(240, sun.B, tint.Item3, light));
-        var word = LightData.Pack(LightData.FromShare(skyShare), 0, 3, LightFace.Flat, 255);
+        var rootWord = LightData.Pack(LightData.FromShare(skyShare), 0, 3, LightFace.Flat, 255);
+        var tipWord = LightData.Pack(LightData.FromShare(skyShare), 0, 3, LightFace.Flat, 255, LightData.SwayFlag);
         var cx = tuft.X + 0.5f + jitterX;
         var cz = tuft.Z + 0.5f + jitterZ;
         var y = tuft.Y + 1f - 0.02f; // sunk a hair into the block's top so no gap shows under the root
@@ -256,7 +257,7 @@ public static class GrassMesher
             var d = new MeshVertex(cx + ax, y + height, cz + az, tip, u0, v0);
             if (data)
             {
-                buffer.AddQuad(a, b, c, d, word, word, word, word);
+                buffer.AddQuad(a, b, c, d, rootWord, rootWord, tipWord, tipWord);
             }
             else
             {

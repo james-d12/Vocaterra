@@ -114,11 +114,6 @@ public sealed partial class VoxelGame
         _greeting.Update(free: _scenario is null && WorldRunning && !_screens.FreesMouse && _session.PendingTurns == 0); // the guide greets the player who comes up to her (S17)
 
         _aimed = _figures.Aimed(_camera.CurrentEye);
-        if (_aimed is not null && !_aimedTipOffered)
-        {
-            _aimedTipOffered = true;
-            _session.Tips.Offer("aimed_npc"); // the first time the crosshair is on someone (S16)
-        }
 
         _events.Print();
 
@@ -175,8 +170,10 @@ public sealed partial class VoxelGame
         view.Mouse = !_options.IsScreenshotRun && GraphicsDevice.Viewport.Bounds.Contains(mouse.Position) ? _canvas.ToCanvas(mouse.Position) : null;
 
         view.DebugOverlayBottom = _debug.PanelFor(view)?.Bottom ?? 0;
-        view.LessonStripBox = LessonLayer.LayoutFor(view, _lesson) is { } lessonStrip ? lessonStrip.Box : null; // the cards keep clear of it (S22)
         var (headingStep, headingOffer) = _lesson.State();
+        view.LessonStep = headingStep;
+        view.LessonOffer = headingOffer;
+        view.LessonStripBox = _dialogue.IsOpen ? null : (LessonLayer.LayoutFor(view, _lesson) is { } lessonStrip ? lessonStrip.Box : null); // ON03: no competing strip while talking
         view.LessonHeading = headingStep is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingStep) : headingOffer is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingOffer) : null; // the panel's header (U02)
         view.SleepPrompt = FireOffersSleep && !_ending.Visible(_sim.Tick) ? SleepOffer.PromptText(_session) : null; // the fire's prompt; the card says it while it is up (V12c)
         view.PlotLine = _session.PlotHudLine(); // Y10: the plot's size and price, or "Your land", near it or with the stake in hand

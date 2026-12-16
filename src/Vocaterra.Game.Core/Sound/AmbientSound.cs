@@ -11,11 +11,14 @@ namespace Vocaterra.Game.Core.Sound;
 /// </summary>
 public sealed class AmbientSound
 {
-    private const double MinChirpGapSeconds = 1.5;
-    private const double MaxChirpGapSeconds = 5.0;
+    private const double MinChirpGapSeconds = 1.8;
+    private const double MaxChirpGapSeconds = 5.5;
+    private const double QuietBirdStretchSeconds = 9.0;
     private const double ChirpSpacingSeconds = 0.28;
-    private const double MinCrackleGapSeconds = 0.15;
-    private const double MaxCrackleGapSeconds = 0.9;
+    private const double MinCrackleGapSeconds = 0.18;
+    private const double MaxCrackleGapSeconds = 1.05;
+    private const double MinWorkshopGapSeconds = 6.0;
+    private const double MaxWorkshopGapSeconds = 15.0;
     private const double Silent = 0.02;
 
     private readonly SoundMixer _mixer;
@@ -26,6 +29,7 @@ public sealed class AmbientSound
     private readonly List<(long Tick, double Pan)> _chirps = [];
     private long _nextChirpCluster = -1;
     private long _nextCrackle = -1;
+    private long _nextWorkshop = -1;
     private double _firePan;
     private string _lastNote = string.Empty;
 
@@ -104,6 +108,29 @@ public sealed class AmbientSound
 
             _nextCrackle = tick + Ticks(_mixer.Rng.NextBetween(MinCrackleGapSeconds, MaxCrackleGapSeconds));
         }
+
+        PlayWorkshop(tick, listener, atmosphere);
+    }
+
+    private void PlayWorkshop(long tick, Listener listener, AtmosphereSnapshot atmosphere)
+    {
+        if (_nextWorkshop < 0)
+        {
+            _nextWorkshop = tick + Ticks(_mixer.Rng.NextBetween(MinWorkshopGapSeconds, MaxWorkshopGapSeconds));
+        }
+
+        if (tick < _nextWorkshop)
+        {
+            return;
+        }
+
+        var (weight, pan) = AmbientBeds.WorkshopAt(_places, listener, atmosphere);
+        if (weight > Silent && !_mixer.Recording)
+        {
+            _mixer.Play(SoundCue.WorkshopAnvil, weight, pan);
+        }
+
+        _nextWorkshop = tick + Ticks(_mixer.Rng.NextBetween(MinWorkshopGapSeconds, MaxWorkshopGapSeconds));
     }
 
     private void PlayChirps(long tick, double weight)
@@ -122,7 +149,11 @@ public sealed class AmbientSound
                 _chirps.Add((tick + Ticks(k * ChirpSpacingSeconds), rng.NextBetween(-0.6, 0.6)));
             }
 
-            _nextChirpCluster = tick + Ticks(rng.NextBetween(MinChirpGapSeconds, MaxChirpGapSeconds));
+            // ON05: occasionally leave a longer stretch of quiet between bird clusters.
+            var gap = rng.NextInt(4) == 0
+                ? rng.NextBetween(QuietBirdStretchSeconds, QuietBirdStretchSeconds + 4.0)
+                : rng.NextBetween(MinChirpGapSeconds, MaxChirpGapSeconds);
+            _nextChirpCluster = tick + Ticks(gap);
         }
 
         for (var i = _chirps.Count - 1; i >= 0; i--)

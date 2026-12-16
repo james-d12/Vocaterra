@@ -334,6 +334,11 @@ public abstract partial class GuideSession
                 diaryGrade.Errors ?? [],
                 diaryGrade.Words ?? []));
         }
+        else if (!outcome.Cancelled && outcome.Grade is { } practiceGrade && outcome.Request.Practice is { } practice)
+        {
+            // ON02: direct journal practice feeds the single learning history without any NPC or world side effects.
+            _ = ApplyPracticeGrade(practice, practiceGrade, outcome.Request.Now.UnixSeconds);
+        }
 
         return new AppliedTurn(outcome, words);
     }
@@ -428,7 +433,6 @@ public abstract partial class GuideSession
         }
         else if (gameEvent is WorldEvent world)
         {
-            Tips.Offer(world); // a first-time tip waits for the event it explains (S16), with its filters (C06)
             Lessons.OnEvent(world); // a lesson's do step waits for a world event (S16)
             OnWorldEvent(world);
         }

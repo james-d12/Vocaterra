@@ -87,7 +87,7 @@ public sealed partial class VoxelSession : GuideSession
         Objective = Objectives.First(static o => o.IsChecklist);
         ScanFireRing(scene);
         SleepPlaces = new SleepPlaces(data.Needs.SleepPlaces, data.Needs.Death.WakeAt, scene, Simulation.Fires, () => LodgingGiven);
-        Tips.Offer("start"); // the opening tips (S16): looking, walking, jumping, collecting
+        // ON01: automatic first-time tips are removed; controls, requested help and contextual prompts remain.
         SyncPassBarrier(); // B07: a streamed world's edge wall stands while the pass is closed
     }
 
@@ -212,11 +212,66 @@ public sealed partial class VoxelSession : GuideSession
 
     private int _advances;
 
+    /// <summary>The objective id pinned to the HUD by the player from the Journal Objectives tab (ON04), or <see langword="null"/>.</summary>
+    public string? PinnedObjectiveId { get; private set; }
+
     /// <summary>
-    /// The objective tracker (U01): one line per objective that is shown and not done, the most recently advanced first, three at most and the rest counted for <c>+n</c>.
-    /// The objectives are the first of the session's sequence that is not done (the guide, the camp, the fire) and every order the player has taken on. A lesson's <c>do</c> line
-    /// (or the replay or review line the learner asked for) comes first, unless the lesson strip shows it (<paramref name="lessonStripShown"/>): it is not shown twice. On day 1's
-    /// rest the rest line stands alone in the tracker's place, as <see cref="ObjectiveHud"/> says it. Nothing is saved: after a load the order is the session's own.
+    /// Pins an active objective to the top of the HUD tracker and aligns navigation (ON04). Passing the currently pinned id or <see langword="null"/> unpins it.
+    /// </summary>
+    /// <param name="objectiveId">The objective id to pin, or <see langword="null"/> to unpin.</param>
+    /// <returns>True if an objective is now pinned; false if unpinned or invalid.</returns>
+    public bool PinObjective(string? objectiveId)
+    {
+        if (string.IsNullOrWhiteSpace(objectiveId) || string.Equals(PinnedObjectiveId, objectiveId, StringComparison.Ordinal))
+        {
+            PinnedObjectiveId = null;
+            return false;
+        }
+
+        var objective = Objectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        if (objective is null || objective.Complete || !Shown(objective.Spec))
+        {
+            return false;
+        }
+
+        PinnedObjectiveId = objective.Id;
+        PointForObjective(objective);
+        return true;
+    }
+
+    internal void RestorePinnedObjective(string? objectiveId)
+    {
+        if (string.IsNullOrWhiteSpace(objectiveId))
+        {
+            PinnedObjectiveId = null;
+            return;
+        }
+
+        var objective = Objectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        PinnedObjectiveId = objective is { Complete: false } ? objective.Id : null;
+    }
+
+    private void PointForObjective(Objective objective)
+    {
+        if (objective.Spec.DeliverTo is { } npc && Data.Npcs.Find(npc) is not null)
+        {
+            PointAtNpc(npc);
+            return;
+        }
+
+        if (string.Equals(objective.Id, "inn-room", StringComparison.Ordinal) && Data.Objectives.InnBeacon is { } inn && Scene.Points.ContainsKey(inn))
+        {
+            PointAtPlace("innkeeper", inn);
+        }
+        else if (string.Equals(objective.Id, "meet-guide", StringComparison.Ordinal))
+        {
+            PointAtNpc(NpcService.GuideAgent);
+        }
+    }
+
+    /// <summary>
+    /// The objective tracker (U01, ON04): one line per objective that is shown and not done, pinned objective first, then most recently advanced,
+    /// three at most and the rest counted for <c>+n</c>.
     /// </summary>
     /// <param name="lessonStripShown">Whether the lesson strip is on the canvas this frame (the dialogue is open at the lesson's NPC).</param>
     public TrackerView ObjectiveTracker(bool lessonStripShown)
@@ -229,15 +284,23 @@ public sealed partial class VoxelSession : GuideSession
         }
 
         var active = Objectives.Select((o, i) => (Objective: o, Index: i)).Where(x => !x.Objective.Complete && Shown(x.Objective.Spec)).ToList();
+        if (PinnedObjectiveId is not null && !active.Any(x => string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal)))
+        {
+            PinnedObjectiveId = null; // completed or no longer active: clear pin cleanly
+        }
+
         var hasMain = active.Any(static x => x.Objective.Spec.EndsSession);
-        if (!hasMain && lessonLine is null && RestLine() is { } rest)
+        if (!hasMain && lessonLine is null && PinnedObjectiveId is null && RestLine() is { } rest)
         {
             return new TrackerView([Single(rest)], 0);
         }
 
         var main = active.FirstOrDefault(static x => x.Objective.Spec.EndsSession); // the sequence's first undone objective; the later ones are not reached yet
-        var tracked = active.Where(x => !x.Objective.Spec.EndsSession || x.Index == main.Index && main.Objective is not null); // an order or a later session's checklist (Y11's «Mi terreno») is always tracked
-        foreach (var (objective, _) in tracked.OrderByDescending(static x => x.Objective.AdvancedAt).ThenBy(static x => x.Index))
+        var tracked = active.Where(x => !x.Objective.Spec.EndsSession || (x.Index == main.Index && main.Objective is not null) || string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal));
+        foreach (var (objective, _) in tracked
+            .OrderByDescending(x => string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal) ? 1 : 0)
+            .ThenByDescending(static x => x.Objective.AdvancedAt)
+            .ThenBy(static x => x.Index))
         {
             lines.Add(LineOf(objective));
         }
@@ -458,7 +521,18 @@ public sealed partial class VoxelSession : GuideSession
                     LogWorld(WorldEvents.ItemRepaired, null, Nouns.ForItem((ItemId)e.Detail)?.Lemma ?? Data.Items.Get((ItemId)e.Detail).Name);
                     break;
                 case SimulationEventKind.BlockRemoved:
-                    NoteGathered((BlockId)e.Detail, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                    {
+                        var removed = (BlockId)e.Detail;
+                        NoteGathered(removed, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                        if (BlockDefinition.Get(removed).Clearable)
+                        {
+                            LearnClearedBlock(removed); // ON01: clearable zero-drop plants (tall grass, fern, reeds) teach their noun on first deliberate clear
+                        }
+                    }
+
+                    break;
+                case SimulationEventKind.TuftCleared:
+                    LearnClearedBlock(BlockId.Grass); // ON01: deliberate grass tuft clearing teaches la hierba once; passive CutGrassBelow never emits TuftCleared
                     break;
                 case SimulationEventKind.BlockPlaced:
                     if ((BlockId)e.Detail == BlockId.Torch)
@@ -1070,13 +1144,22 @@ public sealed partial class VoxelSession : GuideSession
             RunHook(hook, restoring: false);
         }
 
+        if (string.Equals(PinnedObjectiveId, objective.Id, StringComparison.Ordinal))
+        {
+            PinnedObjectiveId = null; // ON04: finishing a pinned objective unpins it cleanly
+        }
+
         CheckSessionComplete();
     }
 
     // The first time an item enters the inventory the noun is counted as heard and read, and its card waits for the front-end.
-    private void LearnItem(ItemId item)
+    private void LearnItem(ItemId item) => LearnNoun(Nouns.ForItem(item));
+
+    // ON01: the first deliberate clearing of a zero-drop plant or grass tuft teaches its noun without duplicate discoveries.
+    private void LearnClearedBlock(BlockId block) => LearnNoun(Nouns.ForBlock(block));
+
+    private void LearnNoun(NounEntry? noun)
     {
-        var noun = Nouns.ForItem(item);
         if (noun is null || !CardedNouns.Add(noun.Lemma))
         {
             return;
