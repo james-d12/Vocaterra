@@ -46,6 +46,12 @@ public sealed class JournalPracticeModel
     /// <summary>The selected entry index to restore on return.</summary>
     public int ReturnSelected { get; private set; }
 
+    /// <summary>True when practising the selected row, which may move to another section on success.</summary>
+    internal bool FromSelection { get; set; }
+
+    /// <summary>The original history entry on What I said.</summary>
+    internal long? ReturnInputId { get; set; }
+
     /// <summary>The text input buffer for typed practice.</summary>
     public TextEntry Entry { get; } = new();
 
@@ -105,6 +111,8 @@ public sealed class JournalPracticeModel
         IsActive = false;
         Listening = false;
         Pending = null;
+        FromSelection = false;
+        ReturnInputId = null;
         Notice = null;
         PhraseId = null;
         Spanish = string.Empty;

@@ -9,12 +9,12 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 
 /// <summary>
 /// Lesson 1, «Hola» (Z03, D-game-38; Z04b): the shipped <c>first-words</c> through the real core, step by step: the fifteen steps, the name step that credits <c>me llamo</c> with any name and with none (and is the
-/// only time the lesson asks it), the person retry for «¿cómo te llamas?», the build step «¿Qué tal?», Luna's camp-task line said fast, «otra vez, por favor» repeating it, its quiz with the English withheld until
-/// it is answered, the goodbye before the camp controls, and the player's name filled into the help and the recap.
+/// only time the lesson asks it), the person retry for «¿cómo te llamas?», the build step «¿Qué tal?», Luna's request said fast, «otra vez, por favor» repeating it, its quiz with the English withheld until
+/// it is answered, the goodbye before the gathering instructions, and the player's name filled into the help and the recap.
 /// </summary>
 public sealed class HolaLessonTests
 {
-    private const string TaskLine = "Necesitas madera, frutas y agua.";
+    private const string TaskLine = "Necesito madera y fruta. ¿Me ayudas?";
 
     private static readonly string[] StepIds =
     [
@@ -218,10 +218,10 @@ public sealed class HolaLessonTests
         Assert.Contains("Adiós. = Goodbye.", view.RecapLines);
     }
 
-    // ---- Luna's camp task (Z04b).
+    // ---- Luna asks for supplies.
 
     [Fact]
-    public void LunaTellsTheCampTaskAtNormalSpeedAndTheQuizOffersItsMeaningAmongThreeThatDoNotNameWhatTheCampNeeds()
+    public void LunaAsksAtNormalSpeedAndOnlyTheRightAnswerNamesTheSupplies()
     {
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-words")!;
         var fast = lesson.Steps.Single(static s => s.Id == "h10-fast");
@@ -230,27 +230,24 @@ public sealed class HolaLessonTests
         Assert.Equal((LessonStepType.Model, TaskLine), (fast.Type, fast.Line!.Text));
         Assert.Equal((LessonStepType.Listen, TaskLine), (quiz.Type, quiz.Line!.Text)); // the same line, its third play
         Assert.Equal(0, quiz.Correct);
-        Assert.Equal("Wood, fruit and water.", quiz.Options[0]);
+        Assert.Equal("Wood and fruit.", quiz.Options[0]);
         Assert.True(quiz.HoldEnglish);
 
-        // The camp's list (objectives/camp.json: wood, fruit, a torch, water): no wrong option names any of it, and the right one names the three nouns the line says.
-        string[] campList = ["wood", "fruit", "frutas", "torch", "water", "bottle"];
-        Assert.All(quiz.Options.Skip(1), option => Assert.DoesNotContain(campList, word => option.Contains(word, StringComparison.OrdinalIgnoreCase)));
-        Assert.All(new[] { "madera", "frutas", "agua" }, noun => Assert.Contains(noun, TaskLine, StringComparison.Ordinal));
+        string[] supplies = ["wood", "fruit"];
+        Assert.All(quiz.Options.Skip(1), option => Assert.DoesNotContain(supplies, word => option.Contains(word, StringComparison.OrdinalIgnoreCase)));
     }
 
     [Fact]
-    public void TheCampTaskLineSaysThreeOfTheFourThingsOnTheCampList()
+    public void LunasRequestNamesBothSuppliesRequiredBeforeHandover()
     {
-        // The checklist (objectives/camp.json) is madera, frutas, antorcha and agua: the line names the three raw things; the torch is made from the wood at the bench (the controls text).
-        var labels = TestGame.Data.Objectives.Find("camp")!.Steps.Select(static s => s.Label).ToList();
+        var steps = TestGame.Data.Objectives.Find("help-luna")!.Steps;
 
-        Assert.Equal(["madera", "frutas", "antorcha", "agua"], labels);
-        Assert.All(labels.Where(static l => l != "antorcha"), label => Assert.Contains(label, TaskLine, StringComparison.Ordinal));
+        Assert.Equal(["wood", "berry", "handover"], steps.Select(static s => s.Id));
+        Assert.All(steps.Take(2), step => Assert.Contains(step.Noun, TaskLine, StringComparison.Ordinal));
     }
 
     [Fact]
-    public void TheEnglishOfTheCampTaskIsNotShownUntilTheQuizIsAnswered()
+    public void TheEnglishOfTheRequestIsNotShownUntilTheQuizIsAnswered()
     {
         // The gloss under Luna's line would answer the quiz before it is asked: it waits for the pick (listen step, holdEnglish).
         var session = AtStep("h10-fast");
@@ -266,7 +263,7 @@ public sealed class HolaLessonTests
         Assert.Null(session.SupportForNpcLine("guide", TaskLine));
         Assert.True(session.Lessons.Pick(0));
 
-        Assert.Equal("You need wood, fruit and water.", session.SupportForNpcLine("guide", TaskLine)); // answered: the gloss appears
+        Assert.Equal("I need wood and fruit. Can you help me?", session.SupportForNpcLine("guide", TaskLine)); // answered: the gloss appears
     }
 
     [Fact]

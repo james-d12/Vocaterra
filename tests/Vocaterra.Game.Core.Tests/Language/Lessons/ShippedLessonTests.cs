@@ -60,7 +60,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         Assert.True(session.Lessons.Engaged);
         Assert.Equal("h1-welcome", session.Lessons.Current!.Id);
         Assert.True(session.GuideMet);
-        Assert.Equal("camp", session.CurrentObjective?.Id);
+        Assert.Equal("help-luna", session.CurrentObjective?.Id);
         Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.GuideMet);
         Assert.Contains("Luna", session.Lessons.View!.English, StringComparison.Ordinal);
     }
@@ -121,7 +121,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
             }
         }
 
-        const string Long = "Necesitas madera, frutas y agua."; // step h10's line, said at normal speed
+        const string Long = "Necesito madera y fruta. ¿Me ayudas?"; // step h10's line, said at normal speed
         Assert.Equal("Otra vez, por favor", again.Sent);
         Assert.Equal("ask_repeat", again.Turn!.Intent);
         Assert.Equal([Long], again.Shown);

@@ -1,5 +1,6 @@
 using Vocaterra.Game.Core.Diary;
 using Vocaterra.Game.Core.Input;
+using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Screens;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Sound;
@@ -140,8 +141,12 @@ public sealed class BookScreen : IScreen
         }
 
         var lines = _controls.Lines;
-        var selected = _book.SelectedIndex(BookSpeakers.Selectable(lines).Count);
+        var rows = BookSpeakers.Selectable(lines);
+        var selected = _book.SelectedIndex(rows.Count);
+        var entry = selected < 0 ? null : lines[rows[selected]];
         _book.Practice.Start(row, null, _book.Page, _book.Offset, Math.Max(0, selected), showHelp);
+        _book.Practice.FromSelection = string.Equals(entry?.PhraseId, phraseId, StringComparison.Ordinal);
+        _book.Practice.ReturnInputId = entry?.InputId;
         return true;
     }
 
@@ -170,8 +175,33 @@ public sealed class BookScreen : IScreen
         var offset = _book.Practice.ReturnOffset;
         var selected = _book.Practice.ReturnSelected;
         CancelListening();
-        _book.Practice.Close();
         _book.RestorePosition(page, offset, selected);
+        if (_book.Practice.FromSelection && !RevealPracticeEntry() && page == BookPage.Phrases)
+        {
+            // A first use can remove the entry from "Not met". Keep search and the other filters.
+            _book.Filters.Familiarity = PhraseFamiliarityFilter.All;
+            _ = RevealPracticeEntry();
+        }
+
+        _book.Practice.Close();
+    }
+
+    private bool RevealPracticeEntry()
+    {
+        var lines = _controls.Lines;
+        var rows = BookSpeakers.Selectable(lines);
+        for (var index = 0; index < rows.Count; index++)
+        {
+            var line = lines[rows[index]];
+            if (line.InputId == _book.Practice.ReturnInputId && string.Equals(line.PhraseId, _book.Practice.PhraseId, StringComparison.Ordinal))
+            {
+                _book.SelectRow(index);
+                _book.Reveal(rows[index], _geometry().LinesVisible);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>Toggles favourite on the currently selected phrase entry (ON02). Never earns speaking credit.</summary>
@@ -751,8 +781,8 @@ public sealed class BookScreen : IScreen
 
     private void CycleSaidLesson()
     {
-        var ids = _session.Learner.Recent(Core.Language.Learner.LearnerRecord.SavedEntries)
-            .Where(static entry => entry.Place == Core.Language.Learner.InputPlace.Lesson && !string.IsNullOrEmpty(entry.Unit))
+        var ids = _session.Learner.Recent(LearnerRecord.SavedEntries)
+            .Where(static entry => entry.Place == InputPlace.Lesson && !string.IsNullOrEmpty(entry.Unit))
             .Select(static entry => entry.Unit!.Split('/')[0])
             .Distinct(StringComparer.Ordinal)
             .Prepend("*").ToList();

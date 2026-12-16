@@ -273,7 +273,7 @@ public sealed class QueEsEstoLessonTests
         var lesson = TestGame.NewSessionWithShippedLessons().Lessons.Book.Find("first-class")!;
 
         string[] englishOf(params string[] ids) => ids.Select(id => lesson.Steps.Single(s => s.Id == id).English).ToArray();
-        Assert.All(englishOf("q1-ask", "q2-name-wood"), text => Assert.Contains("log", text, StringComparison.Ordinal));
+        Assert.All(englishOf("q1-ask", "q2-name-wood"), text => Assert.Contains("wood", text, StringComparison.Ordinal));
         Assert.All(englishOf("q1-ask-again", "q2-name-water", "q4-yes"), text => Assert.Contains("bottle", text, StringComparison.Ordinal));
         Assert.All(englishOf("q3-dont-know", "q4-no"), text => Assert.Contains("fruit", text, StringComparison.Ordinal));
         Assert.DoesNotContain(lesson.Steps, static s => s.English.Contains("holds up", StringComparison.Ordinal));
