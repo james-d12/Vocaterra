@@ -269,7 +269,7 @@
       "legend": { "P": "planks", "T": "counter", "C": "crate", "H": "chest", "b": "loaves", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["       ", " P  CT ", " P  CT ", " P   C ", " P     ", "       "],
-        ["  a a  ", " P   b ", " P L b ", "a     a", "       ", " a   a "],
+        ["  a a  ", " P   b ", " P L b ", "aP    a", "       ", " a   a "],
         ["       ", " P     ", " P     ", "       ", "       ", "       "],
         ["       ", " PPPPP ", "  PPPP ", "  PPPP ", "  PPPP ", "       "],
         ["       ", "    FB ", "   L   ", "       ", "     H ", "       "],
@@ -281,7 +281,7 @@
     "shopkeeper_interior": {
       "legend": { "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
-        ["     ", " C FB", " C   ", "     ", "     "],
+        ["     ", " CFB ", " C   ", "     ", "     "],
         ["  a  ", " A L ", "a   a", "     ", " a a "],
         ["     ", "     ", "     ", "     ", "     "]
       ]
@@ -473,6 +473,11 @@
 
   // Other named points of the scene (ON06: Luna's old camp alias removed).
   "points": {
+    // Luna walks from the forest via these first two bends, bridge.west, Mar's bank and the lane to cottage.luna.
+    "luna.exit": { "x": 186, "z": 198 },
+    "luna.bend": { "x": 204, "z": 220 },
+    "luna.bank": { "x": 239, "z": 206 },
+    "luna.lane": { "x": 250, "z": 208 },
     // Where the village's new people will stand (VILLAGE_PLAN V04; the NPCs themselves come with their lessons, V10 to V12, as placements in "npcs"): the baker
     // in front of her crate of loaves, facing the square; the smith between his forge and the strip, facing south; the farmer at the field's west fence,
     // facing the wheat (east); the fisher on the bank south of the bridge's east landing, facing the river (west). The fisher's point is labelled (V10): El pueblo's walk
