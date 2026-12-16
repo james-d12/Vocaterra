@@ -10694,6 +10694,28 @@
       "sha256": "50cb796c9325f11494aefcfd83ba3d0f39cf6020cc720d4b4b0aadcfd6c0ed45",
       "bytes": 84560
     },
+    "speech/guide/guide.handover.1.slow.wav": {
+      "text": "\u00A1Gracias por la madera y la fruta! Vamos al pueblo.",
+      "speaker": "guide",
+      "speakerId": 28,
+      "voice": "ef_dora",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
+      "sha256": "b9218aaa425871248d635a487c45170dd5f2be2cfb0266d01ad65a4bb06f94ae",
+      "bytes": 207150
+    },
+    "speech/guide/guide.handover.1.wav": {
+      "text": "\u00A1Gracias por la madera y la fruta! Vamos al pueblo.",
+      "speaker": "guide",
+      "speakerId": 28,
+      "voice": "ef_dora",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
+      "sha256": "5b9d228665d3e48345eedec62df5d34c3251efe9d8872fb71dfc8acd382a1ccc",
+      "bytes": 166044
+    },
     "speech/guide/guide.have_fruit.1.slow.wav": {
       "text": "\u00BFTienes una fruta?",
       "speaker": "guide",
@@ -14853,26 +14875,26 @@
       "bytes": 58844
     },
     "speech/guide/prompt.guide.lesson_task.slow.wav": {
-      "text": "Necesitas madera, frutas y agua.",
+      "text": "Necesito madera y fruta. \u00BFMe ayudas?",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "sha256": "aa81ffab1d184381d6481440bda0c00d08d8882a48645dc207f4dcd19bfcc055",
-      "bytes": 135158
+      "sha256": "10da0b8104efba9fc67965f6dd4d9f3248ec687e42bab3e01ce75be9ffd00486",
+      "bytes": 177950
     },
     "speech/guide/prompt.guide.lesson_task.wav": {
-      "text": "Necesitas madera, frutas y agua.",
+      "text": "Necesito madera y fruta. \u00BFMe ayudas?",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 1,
       "rate": 24000,
       "modelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "sha256": "ba59a6b95d3185fab06499bbd202d2c081e08923f7cef8b03332c5a04c774874",
-      "bytes": 109672
+      "sha256": "32a46c5626c6e8369262320ba050ce0df0b41d70b8bf48531726ae91294dab28",
+      "bytes": 146444
     },
     "speech/guide/prompt.guide.offer.slow.wav": {
       "text": "\u00BFQuieres agua?",

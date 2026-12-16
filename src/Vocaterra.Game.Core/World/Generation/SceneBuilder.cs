@@ -1393,8 +1393,10 @@ public static class SceneBuilder
             var sizeX = _layout.SizeX;
             var sizeZ = _layout.SizeZ;
             var noise = new TerrainNoise(seed, WildBerriesPassName);
+            var treeSpec = _layout.Trees;
             var rng = WorldRng.For(seed, WildBerriesPassName);
-            var addedPlants = 0;
+            var plantedTrees = 0;
+            var overwrittenPlants = 0; // undergrowth a bush replaced: PlantCount counts undergrowth only
 
             // Build exclusion map: paths, props, NPCs, spawn, and doors (margin 3), plus village sites and buyable meadows.
             var blocked = new bool[sizeX * sizeZ];
@@ -1432,6 +1434,7 @@ public static class SceneBuilder
                     "luna.cottage" or "mar.house" => site.Radius + site.Blend + 2,
                     "meadow.north" or "meadow.south" => 24, // keep buyable player plots clear
                     "camp.player" or "camp.ledge" => site.Radius + site.Blend + 2,
+                    "forest.clearing" => site.Radius + 2, // Luna's open ground (ON06)
                     _ => 0,
                 };
                 if (clearRadius <= 0)
@@ -1513,13 +1516,16 @@ public static class SceneBuilder
                     }
 
                     var isBerry = placed < Math.Max(2, targetCount - 1) || rng.NextInt(100) < 75;
+                    if (BlockDefinition.IsUndergrowth(_grid.GetBlock(x, h + 1, z)))
+                    {
+                        overwrittenPlants++;
+                    }
+
                     _grid.SetBlock(x, h + 1, z, isBerry ? BlockId.BerryBush : BlockId.Bush);
                     if (isBerry)
                     {
                         placed++;
                     }
-
-                    addedPlants++;
                 }
 
                 return placed;
@@ -1589,21 +1595,47 @@ public static class SceneBuilder
                     }
                 }
 
-                if (nearbyBerries < 6)
+                // The fixed offsets come first; if the land there is rock, water or route, a scan of the ring round the encounter finishes the job, so the minimum holds on every seed.
+                var offsets = new (int Dx, int Dz)[] { (-14, 10), (14, -10), (-12, -12), (16, 10), (-18, 2), (6, -16) };
+                foreach (var (dx, dz) in offsets)
                 {
-                    var offsets = new (int Dx, int Dz)[] { (-14, 10), (14, -10), (-12, -12), (16, 10), (-18, 2), (6, -16) };
-                    foreach (var (dx, dz) in offsets)
+                    if (nearbyBerries >= 8)
                     {
-                        if (nearbyBerries >= 8)
-                        {
-                            break;
-                        }
+                        break;
+                    }
 
-                        nearbyBerries += PlaceCluster(encounter.X + dx, encounter.Z + dz, 3);
+                    nearbyBerries += PlaceCluster(encounter.X + dx, encounter.Z + dz, 3);
+                }
+
+                for (var radius = 10; radius <= 24 && nearbyBerries < 6; radius += 2)
+                {
+                    for (var step = 0; step < 16 && nearbyBerries < 6; step++)
+                    {
+                        var angle = step * Math.PI / 8;
+                        nearbyBerries += PlaceCluster(encounter.X + (int)Math.Round(radius * Math.Cos(angle)), encounter.Z + (int)Math.Round(radius * Math.Sin(angle)), 3);
                     }
                 }
 
-                if (nearbyTrees < 4)
+                // A tree the forest pass would have kept: off the route's margin, off a cliff, under the tree line, clear of a sight cone and a crown's width from the next trunk.
+                bool CanPlaceTreeAt(int x, int z)
+                {
+                    if (!CanPlaceBerryAt(x, z) || HasTrunkNear(x, z, treeSpec.Spacing) || HeightAt(x, z) > treeSpec.TreeLine || NearReserved(x, z, treeSpec.Margin))
+                    {
+                        return false;
+                    }
+
+                    return !HidesAVista(x, z, HeightAt(x, z) + TreeHeight(Species.Oak, 4));
+                }
+
+                void PlantWood(int tx, int tz)
+                {
+                    PlantTree(tx, tz, 4, Species.Oak, rng.NextUInt64(), "forest");
+                    _trunkColumns[(tz * sizeX) + tx] = true;
+                    plantedTrees++;
+                    nearbyTrees++;
+                }
+
+                if (_trunkColumns.Length > 0)
                 {
                     var treeOffsets = new (int Dx, int Dz)[] { (-16, -8), (16, -12), (-14, 14), (18, 8), (0, -18), (-18, 4) };
                     foreach (var (dx, dz) in treeOffsets)
@@ -1613,21 +1645,24 @@ public static class SceneBuilder
                             break;
                         }
 
-                        var tx = encounter.X + dx;
-                        var tz = encounter.Z + dz;
-                        if (!CanPlaceBerryAt(tx, tz) || HasTrunkNear(tx, tz, 3))
+                        if (CanPlaceTreeAt(encounter.X + dx, encounter.Z + dz))
                         {
-                            continue;
+                            PlantWood(encounter.X + dx, encounter.Z + dz);
                         }
+                    }
 
-                        PlantTree(tx, tz, 4, Species.Oak, rng.NextUInt64(), "forest");
-                        if (_trunkColumns.Length > 0)
+                    for (var radius = 10; radius <= 24 && nearbyTrees < 4; radius += 1)
+                    {
+                        for (var step = 0; step < 24 && nearbyTrees < 4; step++)
                         {
-                            _trunkColumns[(tz * sizeX) + tx] = true;
+                            var angle = step * Math.PI / 12;
+                            var tx = encounter.X + (int)Math.Round(radius * Math.Cos(angle));
+                            var tz = encounter.Z + (int)Math.Round(radius * Math.Sin(angle));
+                            if (CanPlaceTreeAt(tx, tz))
+                            {
+                                PlantWood(tx, tz);
+                            }
                         }
-
-                        trees++;
-                        nearbyTrees++;
                     }
                 }
             }
@@ -1665,7 +1700,8 @@ public static class SceneBuilder
                 }
             }
 
-            plants += addedPlants;
+            plants -= overwrittenPlants;
+            trees += plantedTrees;
         }
 
         private bool NearWater(int x, int z, int distance)
@@ -1677,6 +1713,25 @@ public static class SceneBuilder
                     var cx = x + dx;
                     var cz = z + dz;
                     if (cx >= 0 && cx < _layout.SizeX && cz >= 0 && cz < _layout.SizeZ && IsWater(cx, cz))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        // Whether a route cell (a path, a site's ground, a prop, a point, an NPC or the spawn) is within the distance of the column: the forest keeps its trunks this far from them.
+        private bool NearReserved(int x, int z, int distance)
+        {
+            for (var dz = -distance; dz <= distance; dz++)
+            {
+                for (var dx = -distance; dx <= distance; dx++)
+                {
+                    var cx = x + dx;
+                    var cz = z + dz;
+                    if (cx >= 0 && cx < _layout.SizeX && cz >= 0 && cz < _layout.SizeZ && _reserved[(cz * _layout.SizeX) + cx])
                     {
                         return true;
                     }

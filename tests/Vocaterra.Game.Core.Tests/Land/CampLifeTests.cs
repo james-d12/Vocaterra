@@ -71,7 +71,7 @@ public sealed class CampLifeTests
     }
 
     [Fact]
-    public void Given_ThePlacedRing_When_ATorchIsSetOnItsRim_Then_ItBurnsTheRingIsASleepPlaceAndLunasFireIsUntouched()
+    public void Given_ThePlacedRing_When_ATorchIsSetOnItsRim_Then_ItBurnsTheRingIsASleepPlaceAndTheSceneHasNoOtherFire()
     {
         var session = CampRig.Owner();
         var camp = CampRig.Place(session);
@@ -86,10 +86,9 @@ public sealed class CampLifeTests
         Assert.True(session.Fires.IsLit(camp.Fire));
         Assert.Equal(VoxelSession.CampFireName, Assert.Single(Named(session, WorldEvents.TorchAtRing)).Detail);
         Assert.Equal(VoxelSession.CampFireName, Assert.Single(Named(session, WorldEvents.FireLit)).Detail);
-        Assert.False(session.FireLit); // the latch the sound reads for Luna's ring
+        Assert.False(session.FireLit); // the latch the sound reads for a guide ring: the scene has none (ON06)
         Assert.Equal((camp.Fire.X, camp.Fire.Z), session.LitCampFire);
         Assert.True(session.ObjectiveStep("my-land.fire")!.Done);
-        Assert.False(session.ObjectiveStep("camp.torch")!.Done); // Luna's checklist waits for her own ring
     }
 
     [Fact]
@@ -221,7 +220,7 @@ public sealed class CampLifeTests
     }
 
     [Fact]
-    public void Given_AGroundOutsideThePlotAndLunasRadius_When_ABerryIsPlanted_Then_ItIsRefusedTooFar()
+    public void Given_AGroundOutsideThePlotAndTheCampsRadius_When_ABerryIsPlanted_Then_ItIsRefusedTooFar()
     {
         var session = CampRig.Owner(kit: false);
         _ = session.Simulation.GrantItems(ItemId.Berry, 1);
@@ -240,12 +239,13 @@ public sealed class CampLifeTests
     }
 
     [Fact]
-    public void Given_ThePlotHasItsMostBushes_When_AnotherIsPlantedThereAndAtLunasCamp_Then_ThePlotIsFullAndLunasCampStillTakesOne()
+    public void Given_ThePlotHasItsMostBushes_When_AnotherIsPlantedThereAndBesideTheCampsRing_Then_ThePlotIsFullAndTheCampOffThePlotStillTakesOne()
     {
-        var session = CampRig.Owner(kit: false);
+        var session = CampRig.Owner();
+        var placed = CampRig.Place(session);
         var max = session.Data.Needs.Planting!.MaxBushes;
         _ = session.Simulation.GrantItems(ItemId.Berry, 8);
-        var spots = PlotGrass(session, null).Take(max + 1).ToList();
+        var spots = PlotGrass(session, placed).Take(max + 1).ToList();
         Assert.Equal(max + 1, spots.Count);
         foreach (var spot in spots.Take(max))
         {
@@ -256,10 +256,10 @@ public sealed class CampLifeTests
         Assert.Contains("all the bushes", session.TakeHints().Last(), StringComparison.Ordinal);
         Assert.Equal(max, session.PlantedAliveOn(onPlot: true));
 
-        var luna = session.Scene.Point(VoxelSession.CampFireRing);
+        var luna = session.Camp!.Fire; // ON06: the camp's ring is the player's own; Luna's is gone
         var near = Enumerable.Range(-5, 11).SelectMany(dx => Enumerable.Range(-5, 11).Select(dz => (X: luna.X + dx, Z: luna.Z + dz)))
             .Select(c => new BlockPos(c.X, CampPlan.GroundOf(session.Scene.Grid, c.X, c.Z), c.Z))
-            .First(g => session.Scene.Grid.GetBlock(g.X, g.Y, g.Z) == BlockId.Grass && session.Scene.Grid.GetBlock(g.X, g.Y + 1, g.Z) == BlockId.Air && Math.Abs(g.X - luna.X) + Math.Abs(g.Z - luna.Z) is >= 3 and <= 6);
+            .First(g => !session.IsOwned(g.X, g.Z) && session.Scene.Grid.GetBlock(g.X, g.Y, g.Z) == BlockId.Grass && session.Scene.Grid.GetBlock(g.X, g.Y + 1, g.Z) == BlockId.Air && Math.Abs(g.X - luna.X) + Math.Abs(g.Z - luna.Z) is >= 3 and <= 6);
         Assert.Equal(VoxelSession.PlantResult.Planted, session.PlantOn(near));
         Assert.Equal(1, session.PlantedAliveOn(onPlot: false));
     }
@@ -377,7 +377,7 @@ public sealed class CampLifeTests
     }
 
     [Fact]
-    public void Given_TheLastNightWasAtTheCamp_When_ItIsPackedWithNoLodging_Then_ThereIsNoLastPlaceAndADeathWakesAtLunasFire()
+    public void Given_TheLastNightWasAtTheCamp_When_ItIsPackedWithNoLodging_Then_ThereIsNoLastPlaceAndADeathWakesAtTheForestRecovery()
     {
         var session = CampRig.Owner();
         var camp = CampRig.Place(session);
@@ -388,9 +388,9 @@ public sealed class CampLifeTests
 
         Assert.Null(session.LastSleepPlace);
         Die(session);
-        var luna = session.Scene.Point(VoxelSession.CampFireRing);
+        var recovery = session.Scene.Point("forest.clearing"); // ON06: no lodging yet, so the recovery point of the forest clearing
         var woke = session.Simulation.Player.FeetBlock;
-        Assert.InRange(Math.Abs(woke.X - luna.X) + Math.Abs(woke.Z - luna.Z), 2, 10);
+        Assert.InRange(Math.Abs(woke.X - recovery.X) + Math.Abs(woke.Z - recovery.Z), 0, 14);
     }
 
     [Fact]

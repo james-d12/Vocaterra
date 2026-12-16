@@ -30,6 +30,12 @@
       "type": "string",
       "maxLength": 160
     },
+    "firstNightRateFactor": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "Multiplier for active hunger, thirst and sleep losses until the first night."
+    },
     "drives": {
       "type": "object",
       "required": [

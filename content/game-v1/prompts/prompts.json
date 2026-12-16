@@ -105,7 +105,7 @@
       "answerSetId": "lesson-unstuck",
       "allowedIntentIds": ["dont_know", "ask_repeat", "ask_slower", "ask_help"],
       "agentId": "guide",
-      "text": "Necesitas madera, frutas y agua."
+      "text": "Necesito madera y fruta. ¿Me ayudas?"
     },
     {
       "promptId": "tengo-y-necesito.thanks",

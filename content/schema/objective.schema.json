@@ -58,6 +58,16 @@
       "minLength": 1,
       "description": "The objective's id, the file's name."
     },
+    "person": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relevant NPC id. Orders default to their recipient."
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named scene location. Its journal label is objective.<id>.destination."
+    },
     "title": {
       "type": "string",
       "minLength": 1,
@@ -85,6 +95,11 @@
             "type": "string",
             "minLength": 1,
             "description": "For a checklist step: the catalogue noun it is about."
+          },
+          "actionKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional ui key for a step instruction, shared by the HUD and the journal."
           },
           "label": {
             "type": "string",

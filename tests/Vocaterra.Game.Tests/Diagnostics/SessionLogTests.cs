@@ -121,9 +121,9 @@ public sealed class SessionLogTests
     public void TheEndOfASessionBegunByASleepCountsOnlyItsOwnEvents()
     {
         var game = RouteScene.NewSessionWithShippedLessons(TestGame.Bundle, TestGame.Nouns, CreditRules.Default);
-        _ = game.Simulation.GrantItems(ItemId.Wood, 5); // the camp counts the wood and the fruit in the bag (#32)
+        _ = game.Simulation.GrantItems(ItemId.Wood, 5); // Luna's checklist counts the wood and the fruit in the bag (#32)
         _ = game.Simulation.GrantItems(ItemId.Berry, 3);
-        foreach (var (name, detail, times) in new[] { (WorldEvents.ItemPickedUp, "madera", 5), (WorldEvents.ItemPickedUp, "fruta", 3), (WorldEvents.TorchAtRing, "firering", 1), (WorldEvents.BottleFilled, (string?)null, 1) })
+        foreach (var (name, detail, times) in new[] { (WorldEvents.ItemPickedUp, "madera", 5), (WorldEvents.ItemPickedUp, "fruta", 3) })
         {
             for (var i = 0; i < times; i++)
             {
@@ -131,8 +131,11 @@ public sealed class SessionLogTests
             }
         }
 
+        game.Journey.NoteGuideMet(game); // ON06: the one handover finishes «Ayuda» (help-luna)
+        Assert.True(game.Journey.TryCompleteHandover(game));
+        Assert.Fail(game.Objective.Complete + " " + string.Join(";", game.SessionEvents.OfType<Vocaterra.Game.Core.Event.WorldEvent>().Select(e => e.Name))); // TMP
         game.Lessons.CountAsCompleted("first-words", 1);
-        game.SkipToEnding(); // the player's own fire (V12c's skip): session 1 is complete
+        game.SkipToEnding(); // the rest of the first journey (V12c's skip): session 1 is complete
         var (before, beforeLines, _) = Memory();
         before.End(game, game.Simulation.Tick);
         Assert.Equal(JsonValueKind.Number, Lines(beforeLines).Single(static l => l.GetProperty("type").GetString() == "session_end").GetProperty("objective_complete_tick").ValueKind);
@@ -144,7 +147,7 @@ public sealed class SessionLogTests
         var end = Lines(session).Single(static l => l.GetProperty("type").GetString() == "session_end");
         Assert.Equal(2, end.GetProperty("session").GetInt32());
         Assert.True(end.GetProperty("objective_complete").GetBoolean());
-        Assert.Equal(JsonValueKind.Null, end.GetProperty("objective_complete_tick").ValueKind); // the camp was completed in session 1: a load's end line says the same
+        Assert.Equal(JsonValueKind.Null, end.GetProperty("objective_complete_tick").ValueKind); // «Ayuda» was completed in session 1: a load's end line says the same
     }
 
     [Fact]
@@ -271,7 +274,7 @@ public sealed class SessionLogTests
         Assert.Equal(1200, end.GetProperty("tick").GetInt64());
         Assert.False(end.GetProperty("objective_complete").GetBoolean());
         Assert.Equal(JsonValueKind.Null, end.GetProperty("objective_complete_tick").ValueKind);
-        Assert.Equal(4, end.GetProperty("objective").GetArrayLength());
+        Assert.Equal(3, end.GetProperty("objective").GetArrayLength()); // ON06: madera, fruta and the handover to Luna
         Assert.Equal("madera", end.GetProperty("objective")[0].GetProperty("step").GetString());
     }
 

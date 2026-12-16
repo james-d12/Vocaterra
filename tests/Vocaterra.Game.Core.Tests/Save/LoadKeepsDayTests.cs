@@ -93,7 +93,7 @@ public sealed class LoadKeepsDayTests
     [Fact]
     public void ASaveFromBeforeTheSittingLoadsOnItsSavedDayAndContinuesTheSittingFromIt()
     {
-        var text = SaveFixture.Read("save-v15.json");
+        var text = SaveFixture.Read("save-v16.json");
         var document = SaveGame.Parse(text) with { Sitting = null };
         Assert.Null(document.Sitting);
 

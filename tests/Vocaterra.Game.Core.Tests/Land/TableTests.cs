@@ -138,7 +138,7 @@ public sealed class TableTests
         _ = session.Simulation.GrantItems(Table, 4);
         var tables = session.Scene.Template!.Of(BlockId.Table);
         Assert.NotEmpty(tables);
-        var camp = session.Scene.Point("camp");
+        var village = session.Scene.Point("village");
 
         foreach (var scene in tables)
         {
@@ -152,7 +152,7 @@ public sealed class TableTests
             Assert.Empty(session.TakeHints());
         }
 
-        Assert.Contains(tables, t => Math.Abs(t.X - camp.X) <= 12 && Math.Abs(t.Z - camp.Z) <= 12); // the camp's workbench is one of them
+        Assert.Contains(tables, t => Math.Abs(t.X - village.X) <= 12 && Math.Abs(t.Z - village.Z) <= 12); // ON06: the workbench beside Domingo's smithy is one of them
     }
 
     [Fact]

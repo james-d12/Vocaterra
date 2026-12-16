@@ -89,10 +89,10 @@ public sealed class DevLaunchTests
     {
         var ui = RouteScene.Shipped.Locale;
         var buttons = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false);
-        Assert.Contains("Hold V or Space: speak", buttons, StringComparison.Ordinal);
+        Assert.Contains("Hold V/Space: speak", buttons, StringComparison.Ordinal);
         Assert.Contains("Esc", buttons, StringComparison.Ordinal);
         var typing = DialoguePanel.HintsFor(ui, RouteScene.Shipped.Words.Typing, typing: true, speechUnavailable: false);
-        Assert.Contains("hold V or Space: speak", typing, StringComparison.Ordinal);
+        Assert.Contains("Esc: back", typing, StringComparison.Ordinal); // ON03: V types a letter here, so the typing line gives the way back to the buttons that name the talk key
         Assert.Contains("Enter: send", typing, StringComparison.Ordinal);
     }
 }

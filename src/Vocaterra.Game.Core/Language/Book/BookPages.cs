@@ -697,7 +697,7 @@ public static class BookPages
         var context = entry.Place switch
         {
             InputPlace.Diary => english.Ui("bookTabDiary"),
-            InputPlace.Practice => "Journal practice",
+            InputPlace.Practice => english.Ui("bookSaidPractice"),
             InputPlace.Check => english.Ui("bookSaidCheck"),
             InputPlace.Lesson => PlaceText(entry, english, lessons),
             _ => entry.Npc is null ? english.Ui("bookSaidTalk") : NpcDisplayName(entry.Npc, english, npcs),
@@ -750,77 +750,45 @@ public static class BookPages
                 var label = obj.IsChecklist ? obj.Title : ui.ObjectiveHudLine(obj.Id);
                 var mark = obj.Complete ? BookMark.Done : pinned ? BookMark.Next : BookMark.Half;
                 var doneSteps = obj.Steps.Count(static s => s.Done);
-                var right = pinned ? "Pinned" : obj.IsChecklist ? $"{doneSteps}/{obj.Steps.Count}" : obj.Complete ? "Done" : "Active";
+                var right = pinned ? ui.Ui("bookTaskPinned") : obj.IsChecklist ? $"{doneSteps}/{obj.Steps.Count}" : ui.Ui(obj.Complete ? "bookTaskDone" : "bookTaskActive");
                 var entryTone = obj.Complete ? BookTone.Known : pinned ? BookTone.Gold : BookTone.Learning;
                 lines.Add(new BookLine(entryTone, label, Right: right, Mark: mark, ObjectiveId: obj.Id));
                 lines.Add(Detail(entryTone, label, BookDetailRole.Title));
-                lines.Add(new BookLine(entryTone, obj.Complete ? "Completed" : pinned ? "Pinned to HUD" : "Active", Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
+                lines.Add(new BookLine(entryTone, ui.Ui(obj.Complete ? "bookTaskCompleted" : pinned ? "bookTaskPinnedHud" : "bookTaskActive"), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
 
-                if (RelevantPerson(session, obj) is { } person)
+                if (obj.Spec.Person is { } person)
                 {
-                    lines.Add(Detail(BookTone.Seen, $"Person: {person}"));
+                    lines.Add(Detail(BookTone.Seen, ui.Ui("bookTaskPerson", ("name", NpcDisplayName(person, ui, session.Data.Npcs)))));
                 }
 
-                if (DestinationOf(session, obj) is { } dest)
+                if (obj.Spec.Destination is not null)
                 {
-                    lines.Add(Detail(BookTone.Seen, $"Destination: {dest}"));
+                    lines.Add(Detail(BookTone.Seen, ui.Ui("bookTaskDestination", ("place", ui.Text($"objective.{obj.Id}.destination")))));
                 }
 
-                lines.Add(Label("Steps"));
-                foreach (var step in obj.Steps)
+                lines.Add(Label(ui.Ui("bookTaskSteps")));
+                for (var i = 0; i < obj.Steps.Count; i++)
                 {
-                    var qty = step.Target > 1 ? $" ({step.Count}/{step.Target})" : step.Done ? " (done)" : string.Empty;
-                    var stepLabel = string.Equals(obj.Id, "my-land", StringComparison.Ordinal) && string.Equals(step.Key, "fire", StringComparison.Ordinal)
-                        ? $"Light the fire ({step.Label})"
-                        : step.Label;
-                    lines.Add(new BookLine(step.Done ? BookTone.Known : BookTone.Seen, stepLabel + qty, Mark: step.Done ? BookMark.Done : BookMark.Wait, Kind: BookLineKind.Detail));
+                    var step = obj.Steps[i];
+                    var action = obj.Spec.Steps[i].ActionKey;
+                    var text = action is null ? step.Label : ui.Ui(action, ("label", step.Label));
+                    if (step.Target > 1)
+                    {
+                        text += $" ({Math.Min(step.Count, step.Target)}/{step.Target})";
+                    }
+                    else if (step.Done)
+                    {
+                        text = ui.Ui("bookTaskStepDone", ("step", text));
+                    }
+
+                    lines.Add(new BookLine(step.Done ? BookTone.Known : BookTone.Seen, text, Mark: step.Done ? BookMark.Done : BookMark.Wait, Kind: BookLineKind.Detail));
                 }
             }
         }
 
-        AddGroup("Active", BookTone.Gold, active);
-        AddGroup("Completed", BookTone.Known, completed);
+        AddGroup(ui.Ui("bookTaskActive"), BookTone.Gold, active);
+        AddGroup(ui.Ui("bookTaskCompleted"), BookTone.Known, completed);
         return lines;
-    }
-
-    private static string? RelevantPerson(VoxelSession session, Objective obj)
-    {
-        if (obj.Spec.DeliverTo is { } npc)
-        {
-            return session.Locale.NpcName(npc);
-        }
-
-        if (string.Equals(obj.Id, "meet-guide", StringComparison.Ordinal) || string.Equals(obj.Id, "camp", StringComparison.Ordinal))
-        {
-            return session.Locale.NpcName(NpcService.GuideAgent);
-        }
-
-        if (string.Equals(obj.Id, "inn-room", StringComparison.Ordinal))
-        {
-            return session.Locale.NpcName("innkeeper");
-        }
-
-        if (string.Equals(obj.Id, "my-land", StringComparison.Ordinal))
-        {
-            return session.Locale.NpcName(NpcService.MayorAgent);
-        }
-
-        return null;
-    }
-
-    private static string? DestinationOf(VoxelSession session, Objective obj)
-    {
-        if (obj.Spec.DeliverTo is { } npc)
-        {
-            return session.Locale.NpcName(npc);
-        }
-
-        return obj.Id switch
-        {
-            "meet-guide" => session.Scene.LabelOf(session.Data.Objectives.BeaconStart) ?? session.Locale.NpcName(NpcService.GuideAgent),
-            "inn-room" => session.Data.Objectives.InnBeacon is { } inn ? (session.Scene.LabelOf(inn) ?? "Posada") : "Posada",
-            _ => null,
-        };
     }
 
     private static string? PhraseForSaidEntry(InputEntry entry, PhraseSheet? sheet)
@@ -882,7 +850,7 @@ public static class BookPages
             case InputPlace.Diary:
                 return ui.Ui("bookSaidDiary");
             case InputPlace.Practice:
-                return "practice";
+                return ui.Ui("bookSaidPractice");
             default:
                 return ui.Ui("bookSaidTalk");
         }
@@ -952,7 +920,7 @@ public static class BookPages
             case InputPlace.Diary:
                 return english.Ui("bookSaidDiary");
             case InputPlace.Practice:
-                return "journal practice";
+                return english.Ui("bookSaidPractice");
             default:
                 return entry.Npc is null ? english.Ui("bookSaidTalk") : english.Ui("bookSaidTalkTo", ("npc", english.NpcName(entry.Npc)));
         }

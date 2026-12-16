@@ -106,7 +106,7 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.Equal(a.Points.Select(p => (p.Key, p.Value)), b.Points.Select(p => (p.Key, p.Value)));
 
         // The level ground of the camps and the village, and everything built on it, is the same block for block.
-        foreach (var name in new[] { "camp.player", "camp.ledge", "camp.guide", "village" })
+        foreach (var name in new[] { "camp.player", "camp.ledge", "forest.clearing", "village" })
         {
             var site = VoxelTestSupport.RouteDraft.Site(name)!;
             for (var z = site.Z - site.Radius; z <= site.Z + site.Radius; z++)
@@ -182,12 +182,12 @@ public sealed class SceneTests(ITestOutputHelper output)
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
         Assert.InRange(scene.Point("camp.player").Y, 65, 75);
-        Assert.InRange(scene.Point("camp.guide").Y, 30, 50);
+        Assert.InRange(scene.Point("forest.clearing").Y, 30, 50); // ON06: Luna's clearing is where the old guide's camp stood
         Assert.InRange(scene.Point("village").Y, 30, 40);
         Assert.Equal(scene.Point("camp.player").Y + 1, scene.Spawn.Feet.Y);
 
-        // The valley floor (the meadow round the village, the clearing of the guide) is at 30 to 45.
-        foreach (var name in new[] { "camp.guide", "village", "stall", "workbench", "signpost" })
+        // The valley floor (the meadow round the village, Luna's clearing, her cottage and Mar's house) is at 30 to 45.
+        foreach (var name in new[] { "forest.clearing", "village", "stall", "workbench", "signpost", "luna.cottage", "mar.house" })
         {
             Assert.InRange(scene.Point(name).Y, 30, 45);
         }
@@ -203,12 +203,18 @@ public sealed class SceneTests(ITestOutputHelper output)
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
         var grid = scene.Grid;
-        foreach (var name in new[] { "camp.player", "camp.ledge", "camp.guide", "village", "stall", "river", "bridge", "lake", "waterfall", "trail", "workbench", "firering", "signpost", "house1", "house2", "house3", "camp", "bed.inn", "npc.innkeeper" })
+        foreach (var name in new[] { "camp.player", "camp.ledge", "forest.clearing", "village", "stall", "river", "bridge", "lake", "waterfall", "trail", "workbench", "signpost", "house1", "house2", "house3", "bed.inn", "npc.innkeeper", "cottage.luna", "mar.house", "luna.cottage" })
         {
             Assert.True(scene.Points.ContainsKey(name), $"missing point {name}");
         }
 
-        Assert.Contains(grid.GetBlock(scene.Point("camp.guide").X, scene.Point("camp.guide").Y, scene.Point("camp.guide").Z), new[] { BlockId.Grass, BlockId.Path }); // the road starts at the camp
+        // ON05: every resident has a bed point, and ON06: the guide's camp (its point, its alias and its ring) is gone.
+        foreach (var name in new[] { "bed.luna", "bed.mar", "bed.baker", "bed.smith", "bed.farmer", "bed.mayor", "bed.shopkeeper", "bed.innkeeper" })
+        {
+            Assert.True(scene.Points.ContainsKey(name), $"missing point {name}");
+        }
+
+        Assert.Contains(grid.GetBlock(scene.Point("forest.clearing").X, scene.Point("forest.clearing").Y, scene.Point("forest.clearing").Z), new[] { BlockId.Grass, BlockId.Path }); // the road starts at Luna's clearing
         Assert.Equal(BlockId.Water, grid.GetBlock(scene.Point("river").X, scene.Point("river").Y, scene.Point("river").Z));
         Assert.Equal(BlockId.Water, grid.GetBlock(scene.Point("lake").X, scene.Point("lake").Y, scene.Point("lake").Z));
         Assert.Equal(BlockId.Water, grid.GetBlock(scene.Point("waterfall").X, scene.Point("waterfall").Y, scene.Point("waterfall").Z));
@@ -218,17 +224,15 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.Equal(BlockId.Stall, grid.GetBlock(scene.Point("stall").X, scene.Point("stall").Y + 1, scene.Point("stall").Z));
         Assert.Equal(BlockId.Table, grid.GetBlock(scene.Point("workbench").X, scene.Point("workbench").Y + 1, scene.Point("workbench").Z));
         Assert.Equal(BlockId.Sign, grid.GetBlock(scene.Point("signpost").X, scene.Point("signpost").Y + 3, scene.Point("signpost").Z));
-        var centre = scene.Point("firering");
-        Assert.Equal(BlockId.Air, grid.GetBlock(centre.X, centre.Y + 1, centre.Z)); // cold: nothing in the middle
-        Assert.Equal(BlockId.FireRing, grid.GetBlock(centre.X + 1, centre.Y + 1, centre.Z));
 
-        // Y08: the mountain's points (the ring, the tent, the chest) are gone; the workbench and the guide's ring are at the guide's camp.
-        foreach (var gone in new[] { "firering.player", "tent", "chest.player" })
+        // Y08: the mountain's points (the ring, the tent, the chest) are gone; ON06: so are the guide's camp, its ring and its chest, and nothing stands in Luna's clearing.
+        foreach (var gone in new[] { "firering.player", "tent", "chest.player", "firering", "chest.guide", "pergola", "camp.guide", "camp" })
         {
             Assert.False(scene.Points.ContainsKey(gone), $"{gone} is still a point");
         }
 
-        Assert.InRange(Distance(scene.Point("workbench"), scene.Point("camp.guide")), 1, 12);
+        // ON06: the workbench stands in the village now (crafting is introduced later, ON07).
+        Assert.InRange(Distance(scene.Point("workbench"), scene.Point("village")), 1, 20);
         Assert.InRange(Distance(scene.Point("stall"), scene.Point("village")), 1, 20);
 
         Assert.Equal(["guide", "shopkeeper", "mayor", "fisher", "baker", "smith", "farmer", "innkeeper"], scene.Npcs.Select(n => n.Name)); // V10: the fisher stands at npc.fisher, facing the river
@@ -237,7 +241,7 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.Equal(scene.Point("npc.smith"), scene.Npcs.Single(static n => n.Name == "smith").Feet with { Y = scene.Point("npc.smith").Y }); // V12: the smith at npc.smith
         Assert.Equal(scene.Point("npc.farmer"), scene.Npcs.Single(static n => n.Name == "farmer").Feet with { Y = scene.Point("npc.farmer").Y }); // and the farmer at npc.farmer
         Assert.Equal(scene.Point("npc.innkeeper"), scene.Npcs.Single(static n => n.Name == "innkeeper").Feet with { Y = scene.Point("npc.innkeeper").Y }); // Y06: the innkeeper behind the inn's counter at npc.innkeeper
-        Assert.InRange(Distance(scene.Npc("guide").Feet, scene.Point("camp.guide")), 0, 12);
+        Assert.InRange(Distance(scene.Npc("guide").Feet, scene.Point("forest.clearing")), 0, 3); // Luna waits in the middle of her clearing, in sight of the trail
         Assert.InRange(Distance(scene.Npc("shopkeeper").Feet, scene.Point("village")), 0, 20);
         Assert.InRange(Distance(scene.Npc("mayor").Feet, scene.Point("village")), 0, 20);
         var places = scene.Npcs.Select(n => n.Feet).Append(scene.Spawn.Feet);
@@ -249,13 +253,18 @@ public sealed class SceneTests(ITestOutputHelper output)
         }
 
         var counts = CountBlocks(grid);
-        Assert.True(counts[BlockId.BerryBush] >= 3, "the camp needs at least three berry bushes for the objective");
-        Assert.Equal((3 * 5 * 5) + (6 * 5) + (5 * 5) + (9 * 7), counts[BlockId.Planks]); // three 5 x 5 house floors, the bakery's 6 x 5, the smithy's 5 x 5 (V04) and the inn's 9 x 7 (Y04)
-        Assert.Equal(6 * 2, counts[BlockId.Door]); // a two-block doorway each (the five houses and the inn, Y04)
+        Assert.True(counts[BlockId.BerryBush] >= 20, "the wild clusters (ON05) leave plenty of fruit to find"); // no fixed bushes stand at the guide's camp any more (ON06)
+        // ON05: the floors, doors and signs follow the layout: every house has its floor (width x depth, 5 x 5 unless it says) and a two-block doorway, and the stamps add their planks (the bakery's stair and upper floor).
+        var layout = VoxelTestSupport.RouteDraft;
+        var houses = layout.Props.Where(static p => p.Type == "house").ToList();
+        var stampPlanks = layout.Props.Where(static p => p.Type == "stamp").Sum(p => layout.Stamps[p.Stamp!].Layers.Sum(layer => layer.Sum(row => row.Count(c => layout.Stamps[p.Stamp!].Legend.TryGetValue(c, out var block) && block == BlockId.Planks))));
+        Assert.Equal(10, houses.Count); // Pablo's, León's, Tomás's and the south-east house, the inn and Rosa's rooms, the bakery, the smithy, Luna's cottage and Mar's house (ON05)
+        Assert.Equal(houses.Sum(static h => (h.Width > 0 ? h.Width : 5) * (h.Depth > 0 ? h.Depth : 5)) + stampPlanks, counts[BlockId.Planks]);
+        Assert.Equal(houses.Count * 2, counts[BlockId.Door]); // a two-block doorway each
         Assert.Equal(3, counts[BlockId.Stall]); // the counter
-        Assert.Equal(3, counts[BlockId.Sign]); // the post column of the signpost's three boards
+        Assert.Equal(3 + layout.Props.Count(static p => p.Type == "block" && p.Block == BlockId.Sign), counts[BlockId.Sign]); // the post column of the signpost's three boards, and the shop signs of ON05
         Assert.Equal(5, counts[BlockId.SignTiendaA] + counts[BlockId.SignTiendaB] + counts[BlockId.SignRio] + counts[BlockId.SignMontanaA] + counts[BlockId.SignMontanaB]); // the names: two, one and two cells
-        Assert.Equal(2 * 8, counts[BlockId.FireRing]); // two rings of eight stones: the guide's camp and the smith's forge (V04; Y08: the mountain ring is gone)
+        Assert.Equal(8, counts[BlockId.FireRing]); // one ring of eight stones, the smith's forge (V04; Y08 took the mountain ring and ON06 the guide's)
         Assert.True(TrunkBlocks(grid) > 10_000, "a dense forest has many trunk blocks");
     }
 
@@ -272,15 +281,15 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.True(village.Radius + village.Blend <= clearing.Radius, "the slope of the levelled ground ends inside the clearing");
 
         var level = scene.Point("village").Y;
-        var added = new[] { "bakery", "oven", "smithy", "forge", "well" };
-        var before = new[] { "house1", "house2", "house3", "stall", "tower", "field" };
+        var added = new[] { "bakery", "oven", "smithy", "forge", "well", "house.shopkeeper", "inn.quarters" }; // ON05 adds Pablo's house and Rosa's rooms
+        var before = new[] { "house1", "house2", "house3", "stall", "tower", "field", "inn" };
         var footprints = layout.Props
             .Where(p => p.Type is "house" or "stall" or "stamp" or "fire_ring" or "field" or "fence_line"
                 && ((p.X - village.X) * (p.X - village.X)) + ((p.Z - village.Z) * (p.Z - village.Z)) <= 32 * 32)
             .Select(p => (Name: p.Name ?? $"{p.Type} at ({p.X}, {p.Z})", Columns: Footprint(p, layout).ToHashSet()))
             .ToList();
         var fences = footprints.Where(static f => f.Name.StartsWith("fence_line", StringComparison.Ordinal)).ToList();
-        Assert.Equal(2, fences.Count);
+        Assert.Single(fences); // the village has one fence line left: ON05 moved the inn's rooms where the second stood
         foreach (var name in added)
         {
             var columns = footprints.Single(f => f.Name == name).Columns;
@@ -463,8 +472,8 @@ public sealed class SceneTests(ITestOutputHelper output)
 
         var trail = Seconds(layout.Paths.Single(p => p.Name == "trail"));
         var road = Seconds(layout.Paths.Single(p => p.Name == "road"));
-        output.WriteLine($"camp.player to camp.guide by the trail: {trail:F1} s; camp.guide to the village by the road: {road:F1} s");
-        Assert.InRange(trail, 40, 70);
+        output.WriteLine($"camp.player to forest.clearing by the trail: {trail:F1} s; forest.clearing to the village by the road: {road:F1} s");
+        Assert.InRange(trail, 15, 35); // ON06: the descent is shorter, so the walk to Luna takes about twenty seconds
         Assert.InRange(road, 30, 60);
 
         // The village to the river: the stall to the nearest water, over the plaza and along the road, is 10 to 25 seconds' walk.
@@ -492,13 +501,13 @@ public sealed class SceneTests(ITestOutputHelper output)
         var grid = scene.Grid;
         Assert.True(scene.TreeCount > 1800, "the forest should be a forest");
 
-        // The route: every path block, every column that holds a built block, and the named places.
+        // The route: every path block, every column that holds a built block, and the named places. (The wild berry bushes of ON05 are no part of it: they grow in the woods, beside the trees.)
         var width = grid.SizeX;
         var route = new HashSet<int>();
         foreach (var kind in new[]
         {
             BlockId.Path, BlockId.Planks, BlockId.Door, BlockId.Table, BlockId.Torch, BlockId.Stall, BlockId.Roof, BlockId.Fence, BlockId.Wall, BlockId.FireRing,
-            BlockId.Sign, BlockId.Bridge, BlockId.Bush, BlockId.BerryBush, BlockId.Timber, BlockId.Lantern, BlockId.Crate, BlockId.AwningRed, BlockId.AwningWhite,
+            BlockId.Sign, BlockId.Bridge, BlockId.Timber, BlockId.Lantern, BlockId.Crate, BlockId.AwningRed, BlockId.AwningWhite,
             BlockId.Canvas, BlockId.Chest, BlockId.Farmland, BlockId.SignTiendaA, BlockId.SignRio, BlockId.SignMontanaA,
         })
         {
@@ -548,6 +557,68 @@ public sealed class SceneTests(ITestOutputHelper output)
         foreach (var leaf in leaves)
         {
             Assert.False(Near(leaf.X, leaf.Z, margin - 3), $"leaves at {leaf} are on the route");
+        }
+    }
+
+    [Theory]
+    [InlineData(42UL)]
+    [InlineData(7UL)]
+    [InlineData(123456789UL)]
+    [InlineData(1UL)]
+    [InlineData(2026UL)]
+    [InlineData(99UL)]
+    public void WildBerryBushesKeepOffPathsDoorsPlotsAndBuildingsAndLunasClearingHasFruitAndWoodNearIt(ulong seed)
+    {
+        // ON05: the wild clusters grow in the woods and meadow edges, but never on or beside a path, a door, a building, a fence or the village, never on the two plots
+        // the player buys, and the forest clearing where the journey starts has berries and trees to gather within reach on every seed.
+        var layout = VoxelTestSupport.RouteDraft;
+        var scene = VoxelTestSupport.BuildRoute(seed);
+        var grid = scene.Grid;
+        var propBushes = layout.Props.Where(static p => p.Type is "bush" or "berry_bush").Select(static p => (p.X, p.Z)).ToHashSet(); // the cottage's own bush is no wild one
+        var wild = grid.BlocksOfKind(BlockId.BerryBush).Concat(grid.BlocksOfKind(BlockId.Bush)).Where(p => !propBushes.Contains((p.X, p.Z))).ToList();
+        Assert.True(wild.Count > 100, $"seed {seed}: only {wild.Count} wild bushes");
+
+        var built = new HashSet<(int X, int Z)>();
+        foreach (var kind in new[] { BlockId.Path, BlockId.Door, BlockId.Planks, BlockId.Wall, BlockId.Roof, BlockId.Timber, BlockId.Fence, BlockId.Farmland, BlockId.Bridge, BlockId.FireRing, BlockId.Stall, BlockId.Sign })
+        {
+            foreach (var p in grid.BlocksOfKind(kind))
+            {
+                built.Add((p.X, p.Z));
+            }
+        }
+
+        var village = layout.Site("village")!;
+        var plots = new[] { "meadow.north", "meadow.south" }.Select(layout.Site).Select(static s => s!).ToList();
+        foreach (var bush in wild)
+        {
+            for (var dz = -2; dz <= 2; dz++)
+            {
+                for (var dx = -2; dx <= 2; dx++)
+                {
+                    Assert.False(built.Contains((bush.X + dx, bush.Z + dz)), $"seed {seed}: the wild bush at {bush} stands within two columns of a path or a building");
+                }
+            }
+
+            foreach (var plot in plots)
+            {
+                Assert.True(((bush.X - plot.X) * (bush.X - plot.X)) + ((bush.Z - plot.Z) * (bush.Z - plot.Z)) > 20 * 20, $"seed {seed}: the wild bush at {bush} stands on the plot {plot.Name}");
+            }
+
+            Assert.False(((bush.X - village.X) * (bush.X - village.X)) + ((bush.Z - village.Z) * (bush.Z - village.Z)) <= village.Radius * village.Radius, $"seed {seed}: the wild bush at {bush} stands in the village");
+            Assert.True(grid.IsSolid(bush.X, bush.Y - 1, bush.Z), $"seed {seed}: the wild bush at {bush} has no ground");
+        }
+
+        // Fruit and wood within reach of the clearing: 6 berry bushes and 4 trunks between 8 and 26 blocks from Luna.
+        var clearing = scene.Point("forest.clearing");
+        bool Near(BlockPos p) => ((p.X - clearing.X) * (p.X - clearing.X)) + ((p.Z - clearing.Z) * (p.Z - clearing.Z)) is >= 64 and <= 676;
+        Assert.True(grid.BlocksOfKind(BlockId.BerryBush).Count(Near) >= 6, $"seed {seed}: fewer than six berry bushes near the clearing");
+        Assert.True(AllTrunks(grid).Count(Near) >= 4, $"seed {seed}: fewer than four trunks near the clearing");
+
+        // Nothing stands in the clearing itself: the guide is in sight of the trail.
+        var site = layout.Site("forest.clearing")!;
+        foreach (var bush in grid.BlocksOfKind(BlockId.BerryBush).Concat(grid.BlocksOfKind(BlockId.Bush)).Concat(AllTrunks(grid)))
+        {
+            Assert.True(((bush.X - site.X) * (bush.X - site.X)) + ((bush.Z - site.Z) * (bush.Z - site.Z)) > site.Radius * site.Radius, $"seed {seed}: {bush} stands in the clearing");
         }
     }
 

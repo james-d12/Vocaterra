@@ -104,7 +104,8 @@ public sealed class On07PacingTests
 
         var drop1 = 100 - day1.Needs.Value(NeedMeter.Hunger);
         var drop2 = 100 - day2.Needs.Value(NeedMeter.Hunger);
-        Assert.Equal(drop2 * VoxelSession.FirstNightRateFactor, drop1, 6);
+        Assert.InRange(day1.Data.Needs.FirstNightRateFactor, 0.01, 0.99);
+        Assert.Equal(drop2 * day1.Data.Needs.FirstNightRateFactor, drop1, 6);
 
         // Even 10 full minutes of active play on Day 1 leaves a slow reader comfortably alive and above critical thresholds.
         for (var i = 0; i < 36000; i++)
