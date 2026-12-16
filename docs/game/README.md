@@ -93,6 +93,7 @@ The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_M
 | [Inventory and equipment plan](inventory-plan.md) | The I series: items as data, the bag and its backpack slot, clothing, armour, cosmetic, accessory and off-hand slots, temperature and warmth, gear on the player, durability (D-game-35, decided 2026-11-15; building held until the owner says) |
 | [Content layers plan](content-layers-plan.md) | The CL series: `content/` in layers (the game, a course per language learnt, a locale per interface language), without copies and with one naming convention; the languages pluggable; the authoring CLI, then the Studio (D-game-41, registered 2026-12-02) |
 | [Curriculum plan](curriculum-plan.md) | The Z series: the lessons rebuilt round a spine of phrases, verbs and nouns that build up and come back, the player's name chosen at the start, the new first lesson (D-game-38) |
+| [First journey and village life](onboarding-plan.md) | The ON plan for meeting Luna, learning through play, journal practice and a larger village |
 | [Sound and display](sound-and-display.md) | The audio system and sounds, UI scale and readable text |
 | [playtest](playtest.md), [scripted-runs](scripted-runs.md) | The facilitator's script; the scripted runs, the front-end's regression set |
 | [content/README.md](../../content/README.md) | Editing the content: the edit loop, lessons and their level |
