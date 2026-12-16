@@ -18,25 +18,17 @@ public sealed class ChunkLightIndex : IChunkResidencyListener, IBlockChangeListe
     private readonly List<BlockPos> _changed = [];
     private IReadOnlyList<BlockPos>? _all;
 
-    /// <summary>Creates the index over a grid and registers it for installs, evictions and block changes. A bounded grid's resident chunks are read now; a streamed grid announces its chunks as it installs them.</summary>
+    /// <summary>Creates the index over a grid and registers it for installs, evictions and block changes. Both grids can already hold lights when the renderer starts.</summary>
     /// <param name="grid">The world.</param>
     public ChunkLightIndex(VoxelGrid grid)
     {
         ArgumentNullException.ThrowIfNull(grid);
         _grid = grid;
-        if (!grid.IsStreamed)
+        // A streamed session may already have installed village chunks while placing the player and NPCs.
+        // They won't send another install event until evicted. Scan only what's resident, without generating terrain.
+        foreach (var coord in grid.ResidentChunks)
         {
-            var limits = grid.Limits;
-            for (var cy = limits.MinChunkY; cy < limits.EndChunkY; cy++)
-            {
-                for (var cz = limits.MinChunkZ; cz < limits.EndChunkZ; cz++)
-                {
-                    for (var cx = limits.MinChunkX; cx < limits.EndChunkX; cx++)
-                    {
-                        Scan(new VoxelChunkCoord(cx, cy, cz), recordChange: false);
-                    }
-                }
-            }
+            Scan(coord, recordChange: false);
         }
 
         grid.AddResidencyListener(this);

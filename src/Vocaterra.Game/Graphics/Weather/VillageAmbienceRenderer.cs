@@ -13,12 +13,12 @@ namespace Vocaterra.Game.Graphics.Weather;
 /// </summary>
 public sealed class VillageAmbienceRenderer : IDisposable
 {
-    private const int WispsPerSource = 4;
+    private const int WispsPerSource = 9;
     private const int MaxSources = 32;
     private const int MaxWisps = MaxSources * WispsPerSource;
     private const float MaxDistanceSquared = 76f * 76f;
     private const float CycleSeconds = 6.5f;
-    private const float RiseHeight = 3.4f;
+    private const float RiseHeight = 5.6f;
 
     private readonly GraphicsDevice _device;
     private readonly BasicEffect _effect;
@@ -138,9 +138,9 @@ public sealed class VillageAmbienceRenderer : IDisposable
 
         var up = Vector3.Up;
         var shade = new Vector3(
-            0.78f * Math.Clamp(sunLight.X, 0.25f, 1f),
-            0.78f * Math.Clamp(sunLight.Y, 0.25f, 1f),
-            0.80f * Math.Clamp(sunLight.Z, 0.28f, 1f));
+            0.78f * Math.Clamp(sunLight.X, 0.49f, 1f),
+            0.78f * Math.Clamp(sunLight.Y, 0.49f, 1f),
+            0.80f * Math.Clamp(sunLight.Z, 0.55f, 1f));
         var quads = 0;
 
         for (var s = 0; s < _sources.Count; s++)
@@ -158,11 +158,13 @@ public sealed class VillageAmbienceRenderer : IDisposable
                 var y = origin.Y + (age * RiseHeight);
                 var driftX = MathF.Sin((age * 4.2f) + (s * 1.7f)) * (0.14f + (age * 0.32f)) + (age * 0.45f);
                 var driftZ = MathF.Cos((age * 3.1f) + (s * 2.3f)) * (0.12f + (age * 0.25f));
-                var centre = new Vector3(origin.X + driftX, y, origin.Z + driftZ);
-                var size = 0.14f + (age * 0.28f);
-                var fadeIn = Math.Clamp(age / 0.18f, 0f, 1f);
+                // Break up the column as it disperses. The offset travels with each puff.
+                var flutter = MathF.Sin((w * 2.4f) + (age * 5f) + s);
+                var centre = new Vector3(origin.X + driftX + (flutter * age * 0.4f), y, origin.Z + driftZ);
+                var size = (0.25f + (age * 0.42f)) * (1f + (flutter * 0.18f));
+                var fadeIn = Math.Clamp(age / 0.08f, 0f, 1f);
                 var fadeOut = Math.Clamp((1f - age) / 0.55f, 0f, 1f);
-                var alpha = 0.24f * fadeIn * fadeOut * visible;
+                var alpha = 0.44f * fadeIn * fadeOut * visible;
                 if (alpha <= 0.01f)
                 {
                     continue;

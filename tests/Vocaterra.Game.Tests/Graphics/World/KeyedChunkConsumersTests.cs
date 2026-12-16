@@ -265,6 +265,22 @@ public sealed class KeyedChunkConsumersTests
         Assert.Equal([new BlockPos(35, 20, 37)], index.TakeChanged());
     }
 
+    [Fact]
+    public void TheLightIndexIncludesStreamedLanternsLoadedBeforeTheRendererStarts()
+    {
+        var grid = new VoxelGrid(new WorldLimits(0, 0, 0, 64, 64, 64), new LanternGenerator());
+        var coord = new VoxelChunkCoord(2, 1, 2);
+        _ = grid.GetChunk(coord);
+
+        var index = new ChunkLightIndex(grid);
+
+        Assert.Equal([new BlockPos(35, 20, 37)], index.Near(coord));
+        Assert.Empty(index.TakeChanged());
+        Assert.Single(grid.ResidentChunks);
+        Assert.True(grid.TryEvictChunk(coord));
+        Assert.Empty(index.All);
+    }
+
     private sealed class LanternGenerator : IChunkGenerator
     {
         public ChunkContent? Generate(VoxelChunkCoord coord)

@@ -311,6 +311,58 @@ public sealed class ChunkMesherTests
         Assert.Equal(one * 2 + (2 * 2 * 6), two);
     }
 
+    [Theory]
+    [InlineData(BlockId.SignRio)]
+    [InlineData(BlockId.Fence)]
+    [InlineData(BlockId.Door)]
+    [InlineData(BlockId.Loaves)]
+    public void VillagePropsReceiveNearbyLanternLightOnBothRenderPaths(BlockId id)
+    {
+        var blocks = new MapBlocks().Set(5, 5, 5, id).Set(5, 7, 5, BlockId.Lantern);
+        var options = new MeshOptions(true, 100, [new BlockPos(5, 7, 5)], LightBand.Night);
+        var baked = ChunkMesher.Build(blocks, 0, 0, 0, 0, options);
+        var shader = ChunkMesher.Build(blocks, 0, 0, 0, 0, options with { Data = true });
+
+        Assert.True(baked.GlowMesh.FaceCount > 0);
+        Assert.Contains(shader.Opaque.Lights.ToArray(), static word => LightData.Block(word) > 0);
+    }
+
+    [Fact]
+    public void LanternGlassTouchesItsPostOrTheCeilingAboveIt()
+    {
+        var onPost = Mesh(new MapBlocks().Set(4, 4, 4, BlockId.Fence).Set(4, 5, 4, BlockId.Lantern));
+        var hanging = Mesh(new MapBlocks().Set(4, 5, 4, BlockId.Lantern).Set(4, 6, 4, BlockId.Planks));
+        Assert.Equal(5f, onPost.LitMesh.Vertices.ToArray().Min(static v => v.Y));
+        Assert.Equal(6f, hanging.LitMesh.Vertices.ToArray().Max(static v => v.Y));
+    }
+
+    [Fact]
+    public void ASignLeavesTheWallAndGroundVisibleAndTheWordsShareOneThinBoard()
+    {
+        Assert.True(ChunkMesher.FaceVisible(BlockId.Wall, BlockId.Sign));
+        Assert.True(ChunkMesher.FaceVisible(BlockId.Path, BlockId.Sign));
+        var row = new MapBlocks().Set(5, 5, 5, BlockId.Sign).Set(5, 5, 6, BlockId.SignTiendaA).Set(5, 5, 7, BlockId.SignTiendaB);
+        var vertices = Mesh(row).Opaque.Vertices.ToArray();
+        Assert.All(vertices.Where(static v => v.Z > 6), static v =>
+        {
+            Assert.InRange(v.X, 5.25f, 5.375f);
+            Assert.InRange(v.Y, 5.1875f, 5.8125f);
+        });
+        Assert.Contains(vertices, static v => v.Z == 8);
+        Assert.Equal(new Box(5.25f, 5.1875f, 6, 5.375f, 5.8125f, 7), ChunkMesher.TargetBox(row, new BlockPos(5, 5, 6)));
+    }
+
+    [Fact]
+    public void DoorPanelsStayAlignedWhenBothWindowsRemoveTheUpperJambs()
+    {
+        var house = new MapBlocks().Set(4, 5, 5, BlockId.Wall).Set(6, 5, 5, BlockId.Wall)
+            .Set(5, 5, 5, BlockId.Door).Set(5, 6, 5, BlockId.Door);
+        var upper = Mesh(house).Opaque.Vertices.ToArray().Where(static v => v.Y == 7).ToArray();
+        Assert.NotEmpty(upper);
+        Assert.All(upper, static v => Assert.InRange(v.X, 5f, 5.1875f));
+        Assert.Equal(new Box(5, 6, 5, 5.1875f, 7, 6), ChunkMesher.TargetBox(house, new BlockPos(5, 6, 5)));
+    }
+
     [Fact]
     public void AnOpenDoorIsAThinPanelAlongTheWallsDirectionAcrossTheDoorway()
     {

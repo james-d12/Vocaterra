@@ -275,7 +275,7 @@ public sealed partial class VoxelRenderer
     private void DrawFiguresAndOverlays(long tick, BlockPos? highlight, PlayerAvatar? avatar, IReadOnlyList<MeshBuffer>? plotOutlines)
     {
         // The figures and the player's avatar are lit by the look's sun light directly (their colours are not baked in a band) and, as before, warmed near a lantern.
-        _effect.DiffuseColor = _sunLight;
+        _effect.DiffuseColor = Vector3.One;
         _effect.CurrentTechnique.Passes[0].Apply();
         DrawnFigureQuads = 0;
         foreach (var figure in _figures)
@@ -307,9 +307,11 @@ public sealed partial class VoxelRenderer
 
         if (plotOutlines is not null)
         {
+            _effect.DiffuseColor = _sunLight;
+            _effect.CurrentTechnique.Passes[0].Apply();
             foreach (var outline in plotOutlines)
             {
-                DrawDynamic(outline); // the sun's light is still the diffuse colour here, as for the figures
+                DrawDynamic(outline);
             }
         }
 
@@ -317,7 +319,7 @@ public sealed partial class VoxelRenderer
         _effect.CurrentTechnique.Passes[0].Apply();
         if (highlight is { } block)
         {
-            DrawDynamic(OverlayMeshes.Highlight(block));
+            DrawDynamic(OverlayMeshes.Highlight(ChunkMesher.TargetBox(_source, block)));
         }
     }
 
@@ -488,8 +490,8 @@ public sealed partial class VoxelRenderer
     };
 
     // The colour a lantern's warmth gives a figure on top of the sun: amber added to the three channels.
-    private static (float R, float G, float B) FigureLight(float warm) =>
-        (1f + (ChunkMesher.GlowColour.R * warm * 0.45f), 1f + (ChunkMesher.GlowColour.G * warm * 0.45f), 1f + (ChunkMesher.GlowColour.B * warm * 0.45f));
+    private (float R, float G, float B) FigureLight(float warm) =>
+        (_sunLight.X + (ChunkMesher.GlowColour.R * warm), _sunLight.Y + (ChunkMesher.GlowColour.G * warm), _sunLight.Z + (ChunkMesher.GlowColour.B * warm));
 
     // Where the arm's elbow end is in the view space (blocks) and how it is turned: at the bottom right, the hand forward and up towards the middle of the view.
     private const float ArmX = 0.42f;
