@@ -53,7 +53,7 @@
     // valley falling away to the south-east, and the wider ledge behind it.
     "camp.player": { "x": 155, "z": 115, "y": 72, "radius": 5, "blend": 4 },
     "camp.ledge": { "x": 149, "z": 109, "y": 72, "radius": 9, "blend": 4 },
-    "trail": { "x": 150, "z": 118, "label": "camino" },
+    "trail": { "x": 152, "z": 128, "label": "camino" },
     // ON06: forest clearing where Luna waits visibly for the player (replaces her old camp).
     "forest.clearing": { "x": 176, "z": 186, "y": 42, "radius": 10, "blend": 6 },
     "bridge.west": { "x": 226, "z": 205, "y": 37, "radius": 3, "blend": 3 },

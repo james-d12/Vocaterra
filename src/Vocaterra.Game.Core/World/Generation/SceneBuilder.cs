@@ -75,6 +75,7 @@ public static class SceneBuilder
         private readonly int[] _propLow; // B13: the lowest y a prop wrote in each column (int.MaxValue where none did)
         private readonly int[] _airLow; // B13: the lowest y a prop left non-solid in each column
         private bool _recordProps;
+        private int _gardenPlants;
 
         public Builder(SceneLayout layout, IGroundShape? ground, ValleyUnderground? underground)
         {
@@ -129,7 +130,7 @@ public static class SceneBuilder
             }
 
             var trees = PlantForest(seed);
-            var plants = PlantUndergrowth(seed);
+            var plants = _gardenPlants + PlantUndergrowth(seed);
             PlantWildBerries(seed, ref trees, ref plants);
             var index = TemplateBlockIndex.Scan(_grid); // before the underground: the index lists the rarer kinds of the surface (roads, fire rings), not every ore of the deep stone
             _underground?.Lay(_grid, new ValleyGround(_layout, _terrain, _points, npcs, _propCells, _propLow, _airLow));
@@ -244,9 +245,11 @@ public static class SceneBuilder
                 throw new SceneLayoutException($"{where}: block ({x}, {y}, {z}) lies outside the grid.");
             }
 
-            _grid.SetBlock(x, y, z, block);
             if (_recordProps)
             {
+                // Count the garden plants in the finished layout, including stamps that replace an earlier prop.
+                _gardenPlants += BlockDefinition.IsUndergrowth(block) ? 1 : 0;
+                _gardenPlants -= BlockDefinition.IsUndergrowth(_grid.GetBlock(x, y, z)) ? 1 : 0;
                 var column = (z * _layout.SizeX) + x;
                 _propLow[column] = Math.Min(_propLow[column], y);
                 if (!BlockDefinition.IsSolid(block))
@@ -254,6 +257,8 @@ public static class SceneBuilder
                     _airLow[column] = Math.Min(_airLow[column], y);
                 }
             }
+
+            _grid.SetBlock(x, y, z, block);
         }
 
         private void CheckColumn(int x, int z, string where)
@@ -1629,6 +1634,11 @@ public static class SceneBuilder
 
                 void PlantWood(int tx, int tz)
                 {
+                    if (BlockDefinition.IsUndergrowth(_grid.GetBlock(tx, HeightAt(tx, tz) + 1, tz)))
+                    {
+                        overwrittenPlants++;
+                    }
+
                     PlantTree(tx, tz, 4, Species.Oak, rng.NextUInt64(), "forest");
                     _trunkColumns[(tz * sizeX) + tx] = true;
                     plantedTrees++;

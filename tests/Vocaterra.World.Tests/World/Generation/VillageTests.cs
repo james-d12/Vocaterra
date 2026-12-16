@@ -9,7 +9,7 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.World.Generation;
 
 /// <summary>
-/// The village, the stall, the two camps and the signposts (S15), and since village-plan V04 the bakery, the smithy, the well, the farmer's corner and the fisher's
+/// The village, the stall, the ledge and clearing and the signposts (S15), and since village-plan V04 the bakery, the smithy, the well, the farmer's corner and the fisher's
 /// bank: what is built where, that it comes from the layout and the seed alone, and its digests.
 /// </summary>
 [Trait(TestSpeed.Trait, TestSpeed.Slow)]
@@ -18,8 +18,8 @@ public sealed class VillageTests(ITestOutputHelper output)
     private const ulong Seed = 42;
 
     // The digest of the built things in a box of the world, with the undergrowth, the stall's goods, the wheat and the trees counted as air (they are the seed's, S14 and S15).
-    private const string VillageStructureDigest = "44d687ce746f761f"; // Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
-    private const string CampsStructureDigest = "98bb81aa36dff745c801126a48c72c7a"; // Y08: the ledge half changed (bare), the guide's camp half did not
+    private const string VillageStructureDigest = "dba5c8d994412b4c"; // ON05-06: furnished homes, bakery stairs and smithy workbench. Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
+    private const string LedgeStructureDigest = "98bb81aa36dff745"; // Y08: the bare ledge
 
     // The village's levelled disc, whose structure the digest covers: 24 since village-plan V04 (the bakery, the smithy, the well), 19 of the 20 before.
     private const int VillageRadius = 24;
@@ -95,14 +95,13 @@ public sealed class VillageTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheTwoCampsMatchTheirGolden()
+    public void TheMountainLedgeMatchesItsGolden()
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
         var p = scene.Point("camp.ledge");
-        var g = scene.Point("camp.guide");
-        var digest = StructureDigest(scene.Grid, p.X, p.Z, 9, p.Y + 1, p.Y + 8) + StructureDigest(scene.Grid, g.X, g.Z, 11, g.Y + 1, g.Y + 8);
-        output.WriteLine($"camps structure digest {digest}");
-        Assert.Equal(CampsStructureDigest, digest);
+        var digest = StructureDigest(scene.Grid, p.X, p.Z, 9, p.Y + 1, p.Y + 8);
+        output.WriteLine($"ledge structure digest {digest}");
+        Assert.Equal(LedgeStructureDigest, digest);
     }
 
     [Fact]
@@ -110,25 +109,36 @@ public sealed class VillageTests(ITestOutputHelper output)
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
         var grid = scene.Grid;
-        foreach (var name in new[] { "house1", "house2", "house3" })
+        foreach (var (name, width, depth, roof) in new[]
         {
-            var centre = scene.Point(name); // the middle of a 5 x 5 house, on its floor
+            ("house1", 6, 5, BlockId.Roof),
+            ("house2", 7, 6, BlockId.Slate),
+            ("house3", 5, 5, BlockId.Timber),
+            ("house.shopkeeper", 5, 5, BlockId.Roof),
+            ("house.luna", 7, 5, BlockId.Timber),
+            ("house.mar", 5, 5, BlockId.Slate),
+        })
+        {
+            var centre = scene.Point(name);
             var floor = centre.Y;
-            // The four corner posts and the beam under the eaves are timber, the walls between are plaster, the roof steps in 5, 3 and 1.
-            foreach (var (dx, dz) in new[] { (-2, -2), (2, -2), (-2, 2), (2, 2) })
+            var x0 = centre.X - (width / 2);
+            var z0 = centre.Z - (depth / 2);
+            var x1 = x0 + width - 1;
+            var z1 = z0 + depth - 1;
+            foreach (var (x, z) in new[] { (x0, z0), (x1, z0), (x0, z1), (x1, z1) })
             {
                 for (var y = 1; y <= 3; y++)
                 {
-                    Assert.Equal(BlockId.Timber, grid.GetBlock(centre.X + dx, floor + y, centre.Z + dz));
+                    Assert.Equal(BlockId.Timber, grid.GetBlock(x, floor + y, z));
                 }
             }
 
-            Assert.Equal(BlockId.Roof, grid.GetBlock(centre.X, floor + 4, centre.Z)); // the first layer is the whole footprint
-            Assert.Equal(BlockId.Roof, grid.GetBlock(centre.X + 2, floor + 4, centre.Z + 2));
-            Assert.Contains(grid.GetBlock(centre.X + 1, floor + 5, centre.Z + 1), new[] { BlockId.Roof, BlockId.Cobble }); // the second is 3 x 3 (the chimney, by the house's place, takes one of its corners)
-            Assert.NotEqual(BlockId.Roof, grid.GetBlock(centre.X + 2, floor + 5, centre.Z)); // so the outer ring of the second layer is not roof
-            Assert.Equal(BlockId.Roof, grid.GetBlock(centre.X, floor + 6, centre.Z)); // the ridge cap
-            var chimneys = Count(grid, centre.X - 2, centre.X + 2, floor + 5, floor + 9, centre.Z - 2, centre.Z + 2, BlockId.Cobble);
+            Assert.Equal(roof, grid.GetBlock(centre.X, floor + 4, centre.Z));
+            Assert.Equal(roof, grid.GetBlock(x1, floor + 4, z1));
+            Assert.Contains(grid.GetBlock(x0 + 1, floor + 5, z0 + 1), new[] { roof, BlockId.Cobble });
+            Assert.NotEqual(roof, grid.GetBlock(x1, floor + 5, centre.Z)); // the second layer steps in
+            Assert.Equal(roof, grid.GetBlock(centre.X, floor + 6, centre.Z));
+            var chimneys = Count(grid, x0, x1, floor + 5, floor + 9, z0, z1, BlockId.Cobble);
             Assert.True(chimneys >= 3, $"{name} has a chimney of cobble rising above its roof");
         }
     }
@@ -199,7 +209,7 @@ public sealed class VillageTests(ITestOutputHelper output)
         Assert.True(Count(grid, field.X - 4, field.X + 4, field.Y, field.Y + 2, field.Z - 4, field.Z + 4, BlockId.Fence) >= 16, "the field is fenced");
 
         var lamps = scene.Points.Keys.Where(static k => k.StartsWith("lamp.", StringComparison.Ordinal)).ToList();
-        Assert.Equal(9, lamps.Count); // S15's six, and the bakery's, the smithy's and the fisher's (V04)
+        Assert.Equal(12, lamps.Count); // ON05 adds the shopkeeper's, Luna's and Mar's
         foreach (var lamp in lamps)
         {
             var p = scene.Points[lamp];
@@ -207,7 +217,7 @@ public sealed class VillageTests(ITestOutputHelper output)
             Assert.Equal(BlockId.Lantern, grid.GetBlock(p.X, p.Y + 3, p.Z));
         }
 
-        Assert.Equal(10, grid.BlocksOfKind(BlockId.Lantern).Count); // the nine on posts and the one hung in the guide's pergola
+        Assert.Equal(24, grid.BlocksOfKind(BlockId.Lantern).Count); // twelve lamps and ten homes, two lights each in the bakery and inn
     }
 
     [Fact]
@@ -232,39 +242,35 @@ public sealed class VillageTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void TheMountainLedgeIsBareAndTheGuidesCampHasAColdFireRingAndAChest()
+    public void TheMountainLedgeAndTheForestClearingHaveNoCampEquipment()
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
-        var grid = scene.Grid;
-        var ring = scene.Point("firering");
-        Assert.Equal(BlockId.Air, grid.GetBlock(ring.X, ring.Y + 1, ring.Z)); // cold: nothing in the middle (a torch on the rim lights it)
-        Assert.Equal(BlockId.FireRing, grid.GetBlock(ring.X + 1, ring.Y + 1, ring.Z));
-        Assert.DoesNotContain("tent", scene.Points.Keys); // Y08: the ledge keeps the "tent" stamp's definition for Y12 but places none
-        Assert.DoesNotContain("chest.player", scene.Points.Keys);
-        Assert.Equal(BlockId.Chest, grid.GetBlock(scene.Point("chest.guide").X, scene.Point("chest.guide").Y + 1, scene.Point("chest.guide").Z));
+        foreach (var name in new[] { "tent", "chest.player", "chest.guide", "firering", "pergola", "camp.guide" })
+        {
+            Assert.DoesNotContain(name, scene.Points.Keys);
+        }
+
+        foreach (var point in new[] { scene.Point("camp.ledge"), scene.Point("forest.clearing") })
+        {
+            foreach (var kind in new[] { BlockId.FireRing, BlockId.Table, BlockId.Chest, BlockId.Canvas, BlockId.PostTorch })
+            {
+                Assert.Equal(0, Count(scene.Grid, point.X - 9, point.X + 9, point.Y, point.Y + 6, point.Z - 9, point.Z + 9, kind));
+            }
+        }
     }
 
     [Fact]
-    public void TheGuidesWorkbenchStandsUnderAPergolaOnThinPostsWithATorchAndAHangingLantern()
+    public void TheVillageWorkbenchBesideTheSmithyIsReachableFromTheSquare()
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
-        var grid = scene.Grid;
         var bench = scene.Point("workbench");
-        Assert.Equal(BlockId.Table, grid.GetBlock(bench.X, bench.Y + 1, bench.Z));
-        var corner = scene.Point("pergola"); // the north-west post
-        foreach (var (dx, dz) in new[] { (0, 0), (5, 0), (0, 2), (5, 2) })
-        {
-            for (var y = 1; y <= 3; y++)
-            {
-                // Thin fence posts like the stall's front posts (S22): full timber blocks filled the view at the workbench.
-                Assert.Equal(BlockId.Fence, grid.GetBlock(corner.X + dx, corner.Y + y, corner.Z + dz));
-            }
-        }
-
-        Assert.Equal(BlockId.PostTorch, grid.GetBlock(corner.X, corner.Y + 4, corner.Z)); // a torch on the north-west post (scenery: not the item's torch block)
-        Assert.Empty(grid.BlocksOfKind(BlockId.Torch)); // so "where is the torch" never points at it
-        Assert.Equal(BlockId.Timber, grid.GetBlock(corner.X + 1, corner.Y + 4, corner.Z)); // the beam
-        Assert.Equal(BlockId.Lantern, grid.GetBlock(corner.X + 3, corner.Y + 3, corner.Z + 1)); // over the bench
+        var village = scene.Point("village");
+        Assert.InRange(Distance(bench, scene.Point("smithy")), 1, 6);
+        Assert.Equal(BlockId.Table, scene.Grid.GetBlock(bench.X, bench.Y + 1, bench.Z));
+        Assert.Equal(BlockId.Table, scene.Grid.GetBlock(bench.X + 1, bench.Y + 1, bench.Z));
+        var start = village with { Y = village.Y + 1 };
+        Assert.NotNull(VoxelWalker.FindPath(scene.Grid, start, cell => cell.Y == bench.Y + 1 && Distance(cell, bench) == 1));
+        Assert.Empty(scene.Grid.BlocksOfKind(BlockId.Torch));
     }
 
     [Fact]
@@ -278,12 +284,10 @@ public sealed class VillageTests(ITestOutputHelper output)
             Assert.False(grid.IsSolid(npc.Feet.X, npc.Feet.Y + 1, npc.Feet.Z));
         }
 
-        // The cells the S17 route stands on and walks to are clear of the furnishing (feet and head).
-        foreach (var (x, y, z) in new[] { (172, 43, 187), (173, 43, 183), (177, 43, 185), (174, 43, 185), (155, 42, 187), (153, 74, 109) })
+        foreach (var name in new[] { "forest.clearing", "luna.exit", "luna.bend", "bridge.west", "luna.bank", "luna.lane", "cottage.luna" })
         {
-            var ground = grid.HighestBlock(x, z);
-            Assert.False(grid.IsSolid(x, ground + 1, z), $"({x}, {z}) feet");
-            Assert.False(grid.IsSolid(x, ground + 2, z), $"({x}, {z}) head");
+            var p = scene.Point(name);
+            Assert.True(VoxelWalker.IsStandable(grid, p with { Y = p.Y + 1 }), name);
         }
     }
 
@@ -292,16 +296,16 @@ public sealed class VillageTests(ITestOutputHelper output)
     {
         var scene = VoxelTestSupport.BuildRoute(Seed);
         var grid = scene.Grid;
-        var bakery = scene.Point("bakery"); // the middle of a 6 x 5 house, on its floor
+        var bakery = scene.Point("bakery"); // the middle of a 7 x 6 house, on its floor
         var floor = bakery.Y;
         Assert.Equal(BlockId.Planks, grid.GetBlock(bakery.X, floor, bakery.Z));
         Assert.Equal(BlockId.Door, grid.GetBlock(bakery.X, floor + 1, bakery.Z + 2)); // the door in the south wall
-        Assert.Equal(BlockId.Timber, grid.GetBlock(bakery.X + 2, floor + 1, bakery.Z - 2)); // the north-east corner post
-        Assert.True(Count(grid, bakery.X - 3, bakery.X + 2, floor + 5, floor + 9, bakery.Z - 2, bakery.Z + 2, BlockId.Cobble) >= 3, "the bakery has a chimney");
+        Assert.Equal(BlockId.Timber, grid.GetBlock(bakery.X + 3, floor + 1, bakery.Z - 3)); // the north-east corner post
+        Assert.True(Count(grid, bakery.X - 3, bakery.X + 3, floor + 8, floor + 11, bakery.Z - 3, bakery.Z + 2, BlockId.Cobble) >= 3, "the bakery has a chimney");
 
         // The oven against the east wall: a cobble vault with the fire in its mouth, open to the south, and a chimney at the back by the wall.
         var oven = scene.Point("oven"); // the middle of its mouth row
-        Assert.Equal(bakery.X + 4, oven.X);
+        Assert.Equal(bakery.X + 5, oven.X);
         Assert.Equal(BlockId.PostTorch, grid.GetBlock(oven.X, floor + 1, oven.Z));
         Assert.False(grid.IsSolid(oven.X, floor + 1, oven.Z + 1), "the oven's mouth is open to the south");
         foreach (var (x, y, z) in new[] { (oven.X - 1, 1, oven.Z), (oven.X + 1, 1, oven.Z), (oven.X, 1, oven.Z - 1), (oven.X, 2, oven.Z), (oven.X - 1, 2, oven.Z - 1) })
@@ -330,7 +334,7 @@ public sealed class VillageTests(ITestOutputHelper output)
         var grid = scene.Grid;
         var smithy = scene.Point("smithy");
         var floor = smithy.Y;
-        Assert.Equal(BlockId.Door, grid.GetBlock(smithy.X - 2, floor + 1, smithy.Z)); // the door in the west wall
+        Assert.Equal(BlockId.Door, grid.GetBlock(smithy.X - 3, floor + 1, smithy.Z)); // the door in the west wall
 
         // The forge outside the door: a ring of eight stones with a fire burning in it (a torch of the scenery, never the item's), then the anvil to the south.
         var forge = scene.Point("forge");
@@ -344,7 +348,7 @@ public sealed class VillageTests(ITestOutputHelper output)
         Assert.Equal(BlockId.Lantern, grid.GetBlock(scene.Point("lamp.smithy").X, floor + 3, scene.Point("lamp.smithy").Z));
 
         // A paved strip from the step outside the door, south, west along the forge's yard and south again to the square's corner.
-        foreach (var (x, z) in new[] { (smithy.X - 3, smithy.Z), (smithy.X - 3, smithy.Z + 3), (smithy.X - 5, smithy.Z + 3), (smithy.X - 7, smithy.Z + 3), (smithy.X - 7, smithy.Z + 7), (smithy.X - 7, smithy.Z + 8) })
+        foreach (var (x, z) in new[] { (smithy.X - 4, smithy.Z), (smithy.X - 4, smithy.Z + 3), (smithy.X - 6, smithy.Z + 3), (smithy.X - 8, smithy.Z + 3), (smithy.X - 8, smithy.Z + 7), (smithy.X - 8, smithy.Z + 8) })
         {
             Assert.Equal(BlockId.Path, grid.GetBlock(x, floor, z));
         }
