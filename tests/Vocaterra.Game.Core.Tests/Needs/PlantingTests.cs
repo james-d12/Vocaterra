@@ -2,11 +2,11 @@ using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Scripted;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 
@@ -21,11 +21,13 @@ public sealed class PlantingTests
 
     private static IReadOnlyList<string> Problems(PlantingRule rule) => GameDataValidator.Validate(TestGame.Data.WithNeeds(Needs with { Planting = rule }));
 
+    // ON06: Luna's ring is gone; the camp is the player's: a session on seed 42 that owns the north plot and has set the camp kit up on it (the bushes round its ring, off the plot, are the camp's).
     private static VoxelSession NewSession()
     {
-        var data = TestGame.Data;
-        var lessons = LessonBook.Parse("{ \"schemaVersion\": 1, \"lessons\": [] }", data.Phrases, data.Speech, data.Bundle.Prompts, data.Locale, data.Npcs.Ids);
-        return new VoxelSession(data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), lessons: lessons) { Day = 10 };
+        var session = CampRig.Owner();
+        _ = CampRig.Place(session);
+        session.Day = 10;
+        return session;
     }
 
     private static void Night(VoxelSession session) => SaveGame.Sleep(session, SaveGame.Capture(session));
@@ -38,15 +40,20 @@ public sealed class PlantingTests
 
     private static BlockPos Above(BlockPos ground) => ground.Offset(BlockFace.Up);
 
-    // The grass cells with air above, sorted by their distance from the camp's fire ring (squared, horizontally), nearest first.
+    // The grass cells off the owned plot with air above, sorted by their distance from the camp's fire ring (squared, horizontally), nearest first.
     private static IReadOnlyList<BlockPos> GrassTops(VoxelSession session)
     {
-        var camp = session.Scene.Points[VoxelSession.CampFireRing];
+        var camp = session.Camp!.Fire;
         var tops = new List<BlockPos>();
         for (var x = camp.X - 16; x <= camp.X + 16; x++)
         {
             for (var z = camp.Z - 16; z <= camp.Z + 16; z++)
             {
+                if (session.IsOwned(x, z))
+                {
+                    continue;
+                }
+
                 for (var y = camp.Y + 8; y >= camp.Y - 8; y--)
                 {
                     if (!session.Scene.Grid.InBounds(x, y, z) || session.Scene.Grid.GetBlock(x, y, z) is not BlockId.Grass)
@@ -71,7 +78,7 @@ public sealed class PlantingTests
 
     private static bool InRadius(VoxelSession session, BlockPos t)
     {
-        var camp = session.Scene.Points[VoxelSession.CampFireRing];
+        var camp = session.Camp!.Fire;
         return ((long)(t.X - camp.X) * (t.X - camp.X)) + ((long)(t.Z - camp.Z) * (t.Z - camp.Z)) <= 64;
     }
 

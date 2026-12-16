@@ -9,7 +9,7 @@ public sealed class LandDataTests
 {
     private const string Valid = """
         { "schemaVersion": 1,
-          "protectedSites": [ { "site": "village", "protection": "village", "margin": 2, "includeBlend": true }, { "site": "camp.guide", "protection": "camp", "margin": 2 } ],
+          "protectedSites": [ { "site": "village", "protection": "village", "margin": 2, "includeBlend": true }, { "site": "forest.clearing", "protection": "camp", "margin": 2 } ],
           "protectedBlocks": [ { "blocks": ["path", "bridge"], "protection": "road", "margin": 2 } ],
           "eligible": [ { "site": "meadow.north", "radius": 22 }, { "site": "meadow.south", "radius": 22 } ],
           "plot": { "width": 10, "depth": 10, "price": 10, "maxSlope": 1 } }
@@ -25,7 +25,7 @@ public sealed class LandDataTests
     {
         var land = TestGame.Data.Land;
 
-        Assert.Equal([("village", Protection.Village, 2, true), ("luna.cottage", Protection.Village, 2, true), ("mar.house", Protection.Village, 2, true), ("camp.guide", Protection.Camp, 2, false)], land.ProtectedSites.Select(static s => (s.Site, s.Protection, s.Margin, s.IncludeBlend)));
+        Assert.Equal([("village", Protection.Village, 2, true), ("luna.cottage", Protection.Village, 2, true), ("mar.house", Protection.Village, 2, true)], land.ProtectedSites.Select(static s => (s.Site, s.Protection, s.Margin, s.IncludeBlend)));
         var roads = Assert.Single(land.ProtectedBlocks);
         Assert.Equal(["path", "bridge"], roads.Blocks);
         Assert.Equal((Protection.Road, 2), (roads.Protection, roads.Margin));
@@ -42,10 +42,10 @@ public sealed class LandDataTests
     [Fact]
     public void Given_AProtectedSiteTheSceneLacks_When_TheContentIsValidated_Then_TheProblemNamesTheSite()
     {
-        var problems = LandProblems(Edited("\"site\": \"camp.guide\"", "\"site\": \"camp.nowhere\""));
+        var problems = LandProblems(Edited("\"site\": \"forest.clearing\"", "\"site\": \"clearing.nowhere\""));
 
         var problem = Assert.Single(problems);
-        Assert.Contains("camp.nowhere", problem, StringComparison.Ordinal);
+        Assert.Contains("clearing.nowhere", problem, StringComparison.Ordinal);
         Assert.Contains("scene.json", problem, StringComparison.Ordinal);
     }
 
@@ -61,7 +61,7 @@ public sealed class LandDataTests
     public void Given_AProtectedSiteWithNoRadius_When_TheContentIsValidated_Then_TheDiscIsRefusedAsEmpty()
     {
         // meadow.north is a point of the scene with no radius and no blend: a margin of 0 leaves a disc of nothing.
-        var problem = Assert.Single(LandProblems(Edited("\"site\": \"camp.guide\", \"protection\": \"camp\", \"margin\": 2", "\"site\": \"meadow.north\", \"protection\": \"camp\", \"margin\": 0")));
+        var problem = Assert.Single(LandProblems(Edited("\"site\": \"forest.clearing\", \"protection\": \"camp\", \"margin\": 2", "\"site\": \"meadow.north\", \"protection\": \"camp\", \"margin\": 0")));
 
         Assert.Contains("covers nothing", problem, StringComparison.Ordinal);
     }

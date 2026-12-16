@@ -30,14 +30,26 @@ public sealed class LandRulesTests
     }
 
     [Fact]
-    public void Given_LunasCamp_When_TheMaskIsBuilt_Then_ItsDiscOfTwelvePlusTwoIsProtectedAsCamp()
+    public void Given_ACampSiteInTheData_When_TheMaskIsBuilt_Then_ItsDiscOfRadiusPlusMarginIsProtectedAsCamp()
+    {
+        // ON06: Luna's camp and its protection are gone; a camp protection is still a row of data, here on the forest clearing (radius 10, margin 2, no blend).
+        var scene = TestGame.Route(LandTestScene.Seed);
+        var rules = LandRules.Create(LandTestScene.WithClearingCamp(), TestGame.Data.Scene, scene);
+        var clearing = scene.Point("forest.clearing");
+
+        Assert.Equal(Protection.Camp, rules.ProtectionAt(clearing.X, clearing.Z));
+        Assert.Equal(Protection.Camp, rules.ProtectionAt(clearing.X + 12, clearing.Z));
+        Assert.NotEqual(Protection.Camp, rules.ProtectionAt(clearing.X + 13, clearing.Z));
+    }
+
+    [Fact]
+    public void Given_TheShippedLand_When_TheMaskIsBuilt_Then_TheForestClearingIsNotProtected()
     {
         var (scene, rules) = Seed42();
-        var camp = scene.Point("camp.guide");
+        var clearing = scene.Point("forest.clearing");
 
-        Assert.Equal(Protection.Camp, rules.ProtectionAt(camp.X, camp.Z));
-        Assert.Equal(Protection.Camp, rules.ProtectionAt(camp.X, camp.Z + 14));
-        Assert.NotEqual(Protection.Camp, rules.ProtectionAt(camp.X, camp.Z + 15));
+        Assert.NotEqual(Protection.Camp, rules.ProtectionAt(clearing.X, clearing.Z));
+        Assert.NotEqual(Protection.Camp, rules.ProtectionAt(clearing.X + 3, clearing.Z + 3));
     }
 
     [Fact]
@@ -137,7 +149,6 @@ public sealed class LandRulesTests
 
     [Theory]
     [InlineData(285, 210, PlotFault.Protected, Protection.Village)]
-    [InlineData(170, 180, PlotFault.Protected, Protection.Camp)]
     [InlineData(150, 250, PlotFault.OutsideMeadows, Protection.None)]
     [InlineData(-3, 10, PlotFault.OutsideMeadows, Protection.None)]
     [InlineData(264, 159, PlotFault.Tree, Protection.None)]
