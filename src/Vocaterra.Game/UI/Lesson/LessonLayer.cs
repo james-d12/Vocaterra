@@ -30,6 +30,12 @@ public sealed class LessonLayer : IFrameLayer
     {
         ArgumentNullException.ThrowIfNull(view);
         ArgumentNullException.ThrowIfNull(lesson);
+        if (view.Dialogue.IsOpen)
+        {
+            // ON03: lesson instruction, progress and Continue live inside the unified conversation panel; no competing strip while talking.
+            return null;
+        }
+
         var (step, offer) = lesson.State();
         if (step is null && offer is null)
         {

@@ -248,13 +248,13 @@ public sealed class LocaleTextTests
 
         Assert.Equal("Hola: your first words with {npc:guide}", ui.Raw(LessonBook.LessonId("first-words", "title")));
         Assert.Equal("Hola: your first words with Luna", ui.Text(LessonBook.LessonId("first-words", "title")));
-        Assert.Equal("Hold V or Space: speak   Esc: cancel or close", ui.Ui("dialogueButtonHints"));
+        Assert.Equal("Hold V/Space: speak · P: suggestions · PageUp: history · Esc: close", ui.Ui("dialogueButtonHints"));
         Assert.Equal(["V", "Space", "Esc"], new[] { GameKey.V, GameKey.Space, GameKey.Escape }.Select(ui.KeyName));
         Assert.Equal("F11", ui.KeyName(GameKey.F11)); // a key the locale does not name keeps its own name
 
         var renamed = ui.WithNames(new Dictionary<string, string>(StringComparer.Ordinal) { ["guide"] = "Rosa" }, new Dictionary<string, GameKey>(StringComparer.Ordinal) { ["listen"] = GameKey.B, ["listenAlt"] = GameKey.Enter });
         Assert.Equal("Hola: your first words with Rosa", renamed.Text(LessonBook.LessonId("first-words", "title")));
-        Assert.Equal("Hold B or Enter: speak   Esc: cancel or close", renamed.Ui("dialogueButtonHints")); // a rebound key shows in every text that names it
+        Assert.Equal("Hold B/Enter: speak · P: suggestions · PageUp: history · Esc: close", renamed.Ui("dialogueButtonHints")); // a rebound key shows in every text that names it
         Assert.Equal("Talk to {npc:nobody}", LocaleText.Parse("xx", "h", [("x.json", """{ "strings": { "x": "Talk to {npc:nobody}" } }""")]).Text("x")); // an unknown name stays as written
     }
 

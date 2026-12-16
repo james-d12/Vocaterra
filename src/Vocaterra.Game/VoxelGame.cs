@@ -306,11 +306,14 @@ public sealed partial class VoxelGame : IDisposable
             _swallow,
             _textEdits,
             _sound,
-            (x, y) => LessonLayer.LayoutFor(_drawer.View, _lesson)?.ActionAt(x, y),
-            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session).ActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).LessonActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).ActionAt(x, y),
             () => _aimed?.Name,
             options.IsScreenshotRun,
-            Console.WriteLine);
+            Console.WriteLine)
+        {
+            SuggestionActionAt = (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).SuggestionActionAt(x, y),
+        };
         var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
         _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: Diary tab hosted inside the journal
         _bookScreen = new BookScreen(
@@ -334,6 +337,13 @@ public sealed partial class VoxelGame : IDisposable
             },
             Console.WriteLine,
             _diaryScreen);
+        _dialogueScreen.OnPractisePhrase = phraseId =>
+        {
+            _dialogueScreen.Close();
+            _bookScreen.Open();
+            _book.Show(BookPage.Phrases, animate: false);
+            _ = _bookScreen.StartPractice(phraseId);
+        };
         // ON02: keep lesson recaps short and inside the conversation instead of closing chat to jump to the journal.
         _lesson.OnRecapDone = null;
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));

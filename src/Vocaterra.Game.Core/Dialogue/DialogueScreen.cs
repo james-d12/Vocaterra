@@ -138,6 +138,12 @@ public sealed class DialogueScreen : IScreen
         _session.EndTalk();
     }
 
+    /// <summary>Optional hit-tester for the collapsible "Puedes decir" suggestions list inside chat (ON03).</summary>
+    public Func<int, int, SuggestionHit?>? SuggestionActionAt { get; set; }
+
+    /// <summary>Optional callback invoked when the player clicks Practise on a suggestion to open direct journal practice (ON03).</summary>
+    public Action<string>? OnPractisePhrase { get; set; }
+
     /// <summary>
     /// The panel's keys while it is open. In the speech-button mode R, S, H, N, W (or Tab), 1 to 3 press the buttons, V or Space held talks and
     /// Enter presses the Escribir button when typing is on offer; in the typing mode Enter sends, Tab or Esc go back to the buttons and the editing
@@ -281,6 +287,46 @@ public sealed class DialogueScreen : IScreen
             }
         }
 
+        // ON03: keyboard access for collapsible "Puedes decir" suggestions (folded/expanded).
+        var cards = _session.Support.Cards;
+        if (cards.Count > 0 && input.Pressed(GameKey.P))
+        {
+            _dialogue.ToggleSuggestions();
+            _sound.QueueClick(SoundCue.UiClick);
+            return;
+        }
+
+        if (_dialogue.SuggestionsExpanded && cards.Count > 0)
+        {
+            if (input.Pressed(GameKey.Left))
+            {
+                _dialogue.MoveSuggestion(-1, cards.Count);
+                return;
+            }
+
+            if (input.Pressed(GameKey.Right))
+            {
+                _dialogue.MoveSuggestion(1, cards.Count);
+                return;
+            }
+
+            if (input.Pressed(GameKey.F))
+            {
+                var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
+                _ = _session.ToggleFavouritePhrase(selected.PhraseId);
+                _sound.QueueClick(SoundCue.UiClick);
+                return;
+            }
+
+            if (input.Pressed(GameKey.Enter) && !_dialogue.TypingOffered)
+            {
+                var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
+                _ = _actions.PlaySuggestion(selected.PhraseId, input.Shift);
+                _sound.QueueClick(SoundCue.UiClick);
+                return;
+            }
+        }
+
         if (input.Pressed(InputKeys.Of("listen")) || input.Pressed(InputKeys.Of("listenAlt")))
         {
             BeginListening(input.Pressed(InputKeys.Of("listen")) ? InputKeys.Of("listen") : InputKeys.Of("listenAlt"));
@@ -303,12 +349,18 @@ public sealed class DialogueScreen : IScreen
         }
     }
 
-    /// <summary>The mouse went down at a point of the canvas: a button of the lesson strip, or a button or choice of the panel.</summary>
+    /// <summary>The mouse went down at a point of the canvas: a suggestion action, an inline lesson button, or a speech button/choice of the unified panel (ON03).</summary>
     public void Click(int x, int y)
     {
+        if (SuggestionActionAt?.Invoke(x, y) is { } hit)
+        {
+            HandleSuggestionHit(hit);
+            return;
+        }
+
         if (_lessonActionAt(x, y) is { } lessonAction)
         {
-            if (_lesson.Perform(lessonAction)) // a button of the lesson strip (S16)
+            if (_lesson.Perform(lessonAction)) // inline lesson control inside chat (ON03)
             {
                 _sound.QueueClick(SoundCue.UiClick);
             }
@@ -319,6 +371,33 @@ public sealed class DialogueScreen : IScreen
         if (_speechActionAt(x, y) is { } action)
         {
             Perform(action, null);
+        }
+    }
+
+    private void HandleSuggestionHit(SuggestionHit hit)
+    {
+        switch (hit.Kind)
+        {
+            case SuggestionActionKind.Toggle:
+                _dialogue.ToggleSuggestions();
+                _sound.QueueClick(SoundCue.UiClick);
+                break;
+            case SuggestionActionKind.PlayNormal when hit.PhraseId is not null:
+                _ = _actions.PlaySuggestion(hit.PhraseId, slow: false);
+                _sound.QueueClick(SoundCue.UiClick);
+                break;
+            case SuggestionActionKind.PlaySlow when hit.PhraseId is not null:
+                _ = _actions.PlaySuggestion(hit.PhraseId, slow: true);
+                _sound.QueueClick(SoundCue.UiClick);
+                break;
+            case SuggestionActionKind.ToggleFavourite when hit.PhraseId is not null:
+                _ = _session.ToggleFavouritePhrase(hit.PhraseId);
+                _sound.QueueClick(SoundCue.UiClick);
+                break;
+            case SuggestionActionKind.Practise when hit.PhraseId is not null:
+                _sound.QueueClick(SoundCue.UiClick);
+                OnPractisePhrase?.Invoke(hit.PhraseId);
+                break;
         }
     }
 

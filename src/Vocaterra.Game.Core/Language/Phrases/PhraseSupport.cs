@@ -295,11 +295,11 @@ public sealed class PhraseSupport
             if (_reviewPhrase is null && (SupportLevels.ShowsCard(level) || string.Equals(_forcedPhrase, id, StringComparison.Ordinal)) && _counted.Add(id))
             {
                 newCards.Add(id);
-                Cue(id, "card");
+                // ON03: do not play suggestions automatically on arrival; let the NPC finish speaking first.
             }
             else if (fresh && _reviewPhrase is null && level == SupportLevel.AudioOnly && _cued.Add(id))
             {
-                Cue(id, "audio-only"); // when the prompt appears, not each time a use steps the level down in front of the player
+                // ON03: keep audio-only available via explicit playback rather than playing over arrival.
             }
         }
 
