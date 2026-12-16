@@ -4,7 +4,6 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
-using Vocaterra.Game.Core.Tests.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Xunit.Abstractions;
@@ -12,10 +11,8 @@ using Xunit.Abstractions;
 namespace Vocaterra.Game.Core.Tests.Component;
 
 /// <summary>
-/// The whole route headless (S6): gather, craft and place the torch, walk to the stall and ask for water, accept the bread, walk to the mayor
-/// and ask for the river, follow the beacon, fill the bottle, see <c>agua 1/1</c>, go back to the guide for the transfer offer and ask the mayor
-/// for bread. It is the same sequence as the front-end's scripted run (<c>README.md</c>, the S6 line), played with the same session, the same
-/// worker-free turn path and a breadth-first walker, and it prints each turn, each game event and the objective's steps.
+/// After walking Luna home, visit the stall and mayor, fill a bottle and take the transfer offer.
+/// The worker-free turns and the route are deterministic.
 /// </summary>
 public sealed class RouteRunTests(ITestOutputHelper output)
 {
@@ -24,7 +21,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
 
     private static Run PlayRoute(ulong seed = TestGame.Seed, bool askMayor = true)
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp(seed);
+        var (session, _, _) = OpeningRun.Play(seed);
         var log = new List<string> { $"objective: {session.Objective.Summary}" };
         var printed = 0;
 
@@ -103,7 +100,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void FromTheCampToTheRiverAndBackTheObjectiveReadsFourOfFourAndTheTransferIsLogged()
+    public void FromTheCottageToTheRiverAndBackTheTransferIsLogged()
     {
         var run = PlayRoute();
         foreach (var line in run.Log)
@@ -112,7 +109,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         }
 
         var session = run.Session;
-        Assert.Equal("Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 1/1", session.Objective.Summary);
+        Assert.Equal("Ayuda: madera 5/5 · frutas 3/3 · Luna 1/1", session.Objective.Summary);
         Assert.True(session.Objective.Complete);
         var inventory = session.Simulation.Inventory;
         Assert.Equal(0, inventory.Count(ItemId.Bottle)); // the bottle was filled
@@ -137,35 +134,35 @@ public sealed class RouteRunTests(ITestOutputHelper output)
         Assert.Contains(WorldEvents.ObjectiveComplete, names);
         Assert.Contains(WorldEvents.TransferOffered, names);
         Assert.True(names.IndexOf(WorldEvents.ObjectiveComplete) < names.IndexOf(WorldEvents.TransferOffered), "the offer comes after the objective");
-        Assert.Contains(run.Log, static l => l == "objective: Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 1/1");
+        Assert.Contains(run.Log, static l => l == "objective: Ayuda: madera 5/5 · frutas 3/3 · Luna 1/1");
         Assert.Contains(run.Log, static l => l == "talk: guide (host turn, guide.offer): ¿Quieres agua?");
     }
 
     [Fact]
-    public void TheFillTakesTheFillTicksAndCompletesTheWaterStepOnlyWithABottle()
+    public void TheFillTakesTheFillTicksAndGivesWaterOnlyWithABottle()
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
+        var (session, _, _) = OpeningRun.Play();
         var water = Stage.NearestRiver(session);
         Stage.WalkToWater(session, water);
 
-        // No bottle yet: holding on the water gives the hint once, blocks nothing, and the step stays open.
+        _ = session.TakeHints(); // Mar and Luna on the walk home
         var (yaw, pitch) = VoxelWalker.AimAt(session, water);
         session.Step([VoxelCommand.Look(yaw, pitch), VoxelCommand.Interact(water.X, water.Y, water.Z)]);
         Assert.Equal([session.Locale.Ui(VoxelSession.NeedBottleHint)], session.TakeHints());
         session.Step([VoxelCommand.Look(yaw, pitch), VoxelCommand.Interact(water.X, water.Y, water.Z)]);
         Assert.Empty(session.TakeHints());
-        Assert.Equal(0, session.Objective.Step("water")!.Count);
+        Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.WaterBottle));
         Assert.Contains(session.Events, static e => e is WorldEvent { Name: WorldEvents.WaterWithoutBottle });
 
-        // With a bottle: half a second, and the bottle of water, and the step, and no Spanish was needed to find the river.
+        // With a bottle: half a second, and the bottle of water, and no Spanish was needed to find the river.
         session.Simulation.GrantItems(ItemId.Bottle, 1);
         var ticks = Stage.Fill(session, water);
 
         Assert.Equal(VoxelSimulation.BottleFillTicks, ticks);
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.WaterBottle));
-        Assert.Equal("Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 1/1", session.Objective.Summary);
+        Assert.Equal("Ayuda: madera 5/5 · frutas 3/3 · Luna 1/1", session.Objective.Summary);
         Assert.True(session.Objective.Complete);
-        Assert.Equal("agua", Assert.Single(session.Completed).Label);
+        Assert.Empty(session.Completed);
         var cards = session.TakeWordCards();
         Assert.Contains(cards, static c => c.Lemma == "agua" && c.Phrase == "el agua");
     }
@@ -192,7 +189,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     public void TheNoBottleHintBlocksNothingAndTheBottleIsNeverWithheldWithoutLanguage()
     {
         // The whole route without one correct Spanish word at the stall: help, help (the second is the fail-forward), then the river.
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
+        var (session, _, _) = OpeningRun.Play();
         Assert.True(Stage.WalkToNpc(session, "shopkeeper"));
         _ = session.OpenTalk("shopkeeper");
         _ = session.Say("no sé");
@@ -247,8 +244,7 @@ public sealed class RouteRunTests(ITestOutputHelper output)
     [Fact]
     public void ADeclinedTransferOfferGivesNothingAndStillCountsAsATransferUse()
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
-        session.HostEvent(WorldEvents.BottleFilled); // the objective is complete (the fill itself is tested above)
+        var (session, _, _) = OpeningRun.Play();
         Stage.TeleportToNpc(session, "guide");
 
         var opening = session.OpenTalk("guide");
