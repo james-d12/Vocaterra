@@ -3,6 +3,7 @@ using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Words;
+using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
@@ -303,6 +304,36 @@ public sealed class On06LunaJourneyTests
         Assert.True(session.HandOverToLuna());
         Assert.Equal(3, session.Simulation.Inventory.Count(TestItems.Apple));
         Assert.Equal(1, session.Day);
+    }
+
+    [Fact]
+    public void LunasMarkerOnlyAppearsAtAStopAndDisappearsWhenSheSetsOffAgain()
+    {
+        var session = TestGame.NewSession();
+        StartWalk(session);
+        var director = new BeaconDirector(session, _ => { }, _ => { });
+        var tracked = false;
+        for (var tick = 0; tick < 600; tick++)
+        {
+            session.Step(Idle);
+            director.Sync();
+            if (session.Journey.WaitingForPlayer)
+            {
+                break;
+            }
+
+            tracked |= session.Pointer?.Point == NpcService.GuideAgent;
+            Assert.False(director.Beacon.IsSet);
+        }
+
+        Assert.True(tracked);
+        Assert.True(session.Journey.WaitingForPlayer);
+        Assert.Equal(session.Journey.CurrentFeetBlock, director.Beacon.Target);
+        session.Simulation.TeleportTo(session.Journey.CurrentFeetBlock with { X = session.Journey.CurrentFeetBlock.X - 5 });
+        session.Step(Idle);
+        director.Sync();
+        Assert.True(session.Journey.IsWalking);
+        Assert.False(director.Beacon.IsSet);
     }
 
     [Fact]

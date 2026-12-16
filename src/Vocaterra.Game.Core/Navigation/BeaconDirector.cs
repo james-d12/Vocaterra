@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
@@ -90,6 +91,13 @@ public sealed class BeaconDirector
     public void Sync()
     {
         var pointer = _session.Pointer;
+        // A block-centred beam would jump behind a smoothly moving figure. Keep the navigation
+        // target for saves and pins, but show it only when Luna has stopped to wait.
+        if (pointer?.Point == NpcService.GuideAgent && _session is VoxelSession { Journey.IsWalking: true })
+        {
+            pointer = null;
+        }
+
         if (!ReferenceEquals(pointer, _shownPointer))
         {
             _shownPointer = pointer;

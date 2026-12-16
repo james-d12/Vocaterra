@@ -8,7 +8,7 @@ using Vocaterra.Game.Graphics.Camera;
 namespace Vocaterra.Game.Graphics.Weather;
 
 /// <summary>
-/// Subtle rising smoke wisps above village chimneys, the bakery oven and the smithy forge (ON05).
+/// Rising smoke above village chimneys, the bakery oven and the smithy forge (ON05).
 /// Uses one small reused dynamic vertex buffer with zero per-frame allocations, matching <see cref="PrecipitationRenderer"/>.
 /// </summary>
 public sealed class VillageAmbienceRenderer : IDisposable
@@ -17,15 +17,25 @@ public sealed class VillageAmbienceRenderer : IDisposable
     private const int MaxSources = 32;
     private const int MaxWisps = MaxSources * WispsPerSource;
     private const float MaxDistanceSquared = 76f * 76f;
-    private const float CycleSeconds = 6.5f;
-    private const float RiseHeight = 5.6f;
 
     private readonly GraphicsDevice _device;
     private readonly BasicEffect _effect;
     private readonly DynamicVertexBuffer _vertices;
     private readonly IndexBuffer _indices;
     private readonly VertexPositionColor[] _scratch = new VertexPositionColor[MaxWisps * 4];
-    private readonly List<Vector3> _sources = [];
+    private readonly List<Plume> _sources = [];
+
+    // Each flue has a stable draft, independent of the order in which houses load.
+    private readonly record struct Plume(Vector3 Origin, float Phase, float Period, float Height, float Width, float Opacity, float Drift)
+    {
+        public static Plume At(Vector3 origin)
+        {
+            var bits = WorldRng.Mix(((ulong)(uint)(int)origin.X << 32) | (uint)(int)origin.Z);
+            float Sample(int shift) => ((bits >> shift) & 255) / 255f;
+            return new Plume(origin, Sample(0), 5.3f + (Sample(8) * 2.6f), 4.8f + (Sample(16) * 2.4f),
+                0.94f + (Sample(24) * 0.28f), 0.54f + (Sample(32) * 0.14f), 0.35f + (Sample(40) * 0.85f));
+        }
+    }
 
     /// <summary>Creates the smoke pass.</summary>
     public VillageAmbienceRenderer(GraphicsDevice device)
@@ -68,7 +78,7 @@ public sealed class VillageAmbienceRenderer : IDisposable
         var limit = Math.Min(sources.Count, MaxSources);
         for (var i = 0; i < limit; i++)
         {
-            _sources.Add(sources[i]);
+            _sources.Add(Plume.At(sources[i]));
         }
     }
 
@@ -119,7 +129,7 @@ public sealed class VillageAmbienceRenderer : IDisposable
         return list;
     }
 
-    /// <summary>Draws sparse rising smoke wisps in the current alpha-blend, depth-read pass.</summary>
+    /// <summary>Draws rising smoke in the current alpha-blend, depth-read pass.</summary>
     public void Draw(FirstPersonCamera camera, long tick, Vector3 sunLight, Vector3 fogColour, float fogStart, float fogEnd, float underwater)
     {
         if (_sources.Count == 0 || underwater >= 0.99f)
@@ -145,26 +155,28 @@ public sealed class VillageAmbienceRenderer : IDisposable
 
         for (var s = 0; s < _sources.Count; s++)
         {
-            var origin = _sources[s];
+            var plume = _sources[s];
+            var origin = plume.Origin;
             if (Vector3.DistanceSquared(origin, eye) > MaxDistanceSquared)
             {
                 continue;
             }
 
-            var phaseSeed = (s * 0.37f) % 1f;
+            var phase = plume.Phase * MathF.Tau;
             for (var w = 0; w < WispsPerSource; w++)
             {
-                var age = ((time / CycleSeconds) + phaseSeed + (w / (float)WispsPerSource)) % 1f;
-                var y = origin.Y + (age * RiseHeight);
-                var driftX = MathF.Sin((age * 4.2f) + (s * 1.7f)) * (0.14f + (age * 0.32f)) + (age * 0.45f);
-                var driftZ = MathF.Cos((age * 3.1f) + (s * 2.3f)) * (0.12f + (age * 0.25f));
-                // Break up the column as it disperses. The offset travels with each puff.
-                var flutter = MathF.Sin((w * 2.4f) + (age * 5f) + s);
-                var centre = new Vector3(origin.X + driftX + (flutter * age * 0.4f), y, origin.Z + driftZ);
-                var size = (0.25f + (age * 0.42f)) * (1f + (flutter * 0.18f));
+                // Stagger the spacing without letting puffs overtake one another.
+                var spacing = (w + (0.2f * MathF.Sin(phase + (w * 2.4f)))) / WispsPerSource;
+                var age = ((time / plume.Period) + plume.Phase + spacing + 1f) % 1f;
+                var y = origin.Y + (age * plume.Height);
+                var flutter = MathF.Sin((w * 2.4f) + (age * 5f) + phase);
+                var driftX = age * (plume.Drift + (MathF.Sin((age * 4.2f) + phase) * 0.52f) + (flutter * 0.38f));
+                var driftZ = age * (MathF.Cos((age * 3.1f) + phase) * 0.51f);
+                var centre = new Vector3(origin.X + driftX, y, origin.Z + driftZ);
+                var size = (0.32f + (age * 0.50f)) * plume.Width * (1f + (flutter * 0.18f));
                 var fadeIn = Math.Clamp(age / 0.08f, 0f, 1f);
                 var fadeOut = Math.Clamp((1f - age) / 0.55f, 0f, 1f);
-                var alpha = 0.44f * fadeIn * fadeOut * visible;
+                var alpha = plume.Opacity * fadeIn * fadeOut * visible;
                 if (alpha <= 0.01f)
                 {
                     continue;

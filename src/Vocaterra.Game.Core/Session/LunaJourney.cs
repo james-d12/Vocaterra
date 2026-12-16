@@ -425,7 +425,9 @@ public sealed class LunaJourney
 
     private void RefreshBeacon(VoxelSession session)
     {
-        if (session.Simulation.Tick - _lastBeaconRefreshTick < 15)
+        // On arrival snap the marker to the stopping point before the first stationary frame.
+        if (session.Simulation.Tick - _lastBeaconRefreshTick < 15
+            && (IsWalking || session.Pointer?.Target.ToBlock() == CurrentFeetBlock))
         {
             return;
         }
