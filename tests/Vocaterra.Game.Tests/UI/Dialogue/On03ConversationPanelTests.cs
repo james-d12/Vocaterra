@@ -107,6 +107,30 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
+    public void LongClassOffersCanBeReadToTheLastWordAndWrapBack()
+    {
+        var ui = TestGame.NewSession().Locale;
+        var offer = new LessonOffer("bakery", "Bakery", string.Join(" ", Enumerable.Range(1, 45).Select(i => $"word{i}")), false);
+        InlineLessonInput Page(int page) => DialoguePanel.BuildInlineLesson(ui, null, offer, 240, Measure, page, compact: true)!;
+        var first = Page(0);
+        Assert.Contains(first.Buttons, static b => b.Action == LessonAction.More);
+        var words = new List<string>();
+        for (var i = 0; i < 45; i++)
+        {
+            var next = Page(i);
+            if (i > 0 && next.InstructionRows.SequenceEqual(first.InstructionRows))
+            {
+                break;
+            }
+
+            Assert.InRange(next.InstructionRows.Count, 1, 2);
+            words.AddRange(next.InstructionRows);
+        }
+
+        Assert.Contains(offer.English, string.Join(" ", words), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void RecapShowsTwoExamplesInsideTheConversation()
     {
         var step = new LessonView("one", "Greetings", 3, 3, LessonStepType.Recap, "Recap", "Finished", null, null, null, [], 0,

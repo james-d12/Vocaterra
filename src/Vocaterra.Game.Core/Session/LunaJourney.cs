@@ -241,6 +241,11 @@ public sealed class LunaJourney
 
         if (arrived)
         {
+            if (name == "bridge.west")
+            {
+                session.IntroduceCrossing();
+            }
+
             if (name == MarPoint && !BridgeGreeted)
             {
                 BridgeGreeted = true;

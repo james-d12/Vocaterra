@@ -101,6 +101,10 @@ public sealed class On06LunaJourneyTests
         dialogue.Open(opening, "Luna");
         Assert.Contains(dialogue.Lines, line => line.Text == thanks);
         Assert.Equal(thanks, session.LastLineOf(NpcService.GuideAgent));
+        Assert.Equal(1, session.PhraseProgress.RecordOf("vamos-al-pueblo").Heard);
+        Assert.Null(session.Lessons.OfferStandingAt(NpcService.GuideAgent));
+        Assert.Empty(session.Lessons.TakeLines());
+        Assert.Null(session.ReviewLine);
         Assert.Contains("Vamos al pueblo", thanks, StringComparison.Ordinal);
         Assert.Contains(session.Data.Speech, l => l.LineId == "guide.handover.1" && l.Speaker == "guide" && l.Text == thanks);
         Assert.Empty(session.TakeSpoken());
@@ -154,6 +158,9 @@ public sealed class On06LunaJourneyTests
 
         Assert.Equal(LunaJourneyStage.SettledAtCottage, session.Journey.Stage);
         Assert.True(session.Journey.BridgeGreeted);
+        Assert.Equal(1, session.PhraseProgress.RecordOf("hola-luna").Heard);
+        Assert.True(session.Words.RecordOf("río").Heard > 0);
+        Assert.True(session.Words.RecordOf("puente").Heard > 0);
         var greeting = Assert.Single(session.TakeSpoken(), static line => line.Speaker == "fisher");
         Assert.Equal("¡Hola, Luna! ¿Qué tal?", greeting.Spanish);
         Assert.Equal(session.Locale.Line("fisher.lesson_bridge_luna.1"), greeting.English);
@@ -290,6 +297,31 @@ public sealed class On06LunaJourneyTests
         Assert.True(session.HandOverToLuna());
         Assert.Equal(3, session.Simulation.Inventory.Count(TestItems.Apple));
         Assert.Equal(1, session.Day);
+    }
+
+    [Fact]
+    public void WalkingWithLunaRespectsAPinnedInnAndOnlyReportsRejoiningOnce()
+    {
+        var session = TestGame.NewSession();
+        StartWalk(session);
+        Assert.True(session.PinObjective("inn-room"));
+        for (var i = 0; i < 60; i++)
+        {
+            session.Step(Idle);
+        }
+
+        Assert.Equal("inn", session.Pointer?.Point);
+        Assert.False(session.PinObjective("inn-room"));
+        Assert.NotEqual("inn", session.Pointer?.Point);
+        Assert.True(session.PinObjective("walk-with-luna"));
+        Assert.Equal(NpcService.GuideAgent, session.Pointer?.Point);
+        for (var i = 0; i < 90; i++)
+        {
+            session.Simulation.TeleportTo(session.Journey.CurrentFeetBlock);
+            session.Step(Idle);
+        }
+
+        Assert.Single(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.BeaconReached && e.Detail == NpcService.GuideAgent);
     }
 
     private static void StartWalk(VoxelSession session)

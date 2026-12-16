@@ -18,7 +18,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
     private string? _stepKey;
 
     /// <summary>The page of the strip's English now (X08): a step's English longer than the strip has room for goes over pages, and the More button (M) turns them; a new step starts at the first.</summary>
-    public int EnglishPage { get; private set; }
+    public int EnglishPage => dialogue.LessonPage;
 
     /// <summary>Optional completion notification after the inline recap.</summary>
     public Action? OnRecapDone { get; set; }
@@ -47,7 +47,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         }
 
         _stepKey = key;
-        EnglishPage = 0;
+        dialogue.LessonPage = 0;
         if (session.Lessons.Current is { Line: { } line })
         {
             dialogue.AddNpcLine(line.Text);
@@ -91,7 +91,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return (view, null);
         }
 
-        return (null, session.Lessons.OfferFor(dialogue.Npc));
+        return (null, dialogue.DeliveryReply ? null : session.Lessons.OfferFor(dialogue.Npc));
     }
 
     // The panel is open on the NPC the engaged lesson is attached to: a lesson that stays engaged (autoStart) is not drawn over another NPC's panel.
@@ -113,7 +113,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             LessonAction.Start => offer is not null,
             LessonAction.Continue => view is { CanContinue: true },
             LessonAction.Skip => view is not null,
-            LessonAction.More => view is not null,
+            LessonAction.More => view is not null || offer is not null,
             LessonAction.Option1 or LessonAction.Option2 or LessonAction.Option3 or LessonAction.Option4 => view is { Type: LessonStepType.Listen, CanContinue: false },
             _ => false,
         };
@@ -133,7 +133,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         }
 
         var runner = session.Lessons;
-        var (state, _) = State();
+        var (state, offerState) = State();
         bool done;
         switch (action)
         {
@@ -159,8 +159,13 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
                 done = runner.Help();
                 break;
             case LessonAction.More:
-                EnglishPage++; // the strip wraps the page round
-                return state is not null;
+                if (state is null && offerState is null)
+                {
+                    return false;
+                }
+
+                dialogue.LessonPage++;
+                return true;
             default:
                 done = LessonActions.OptionIndex(action) is { } index && runner.Pick(index);
                 break;

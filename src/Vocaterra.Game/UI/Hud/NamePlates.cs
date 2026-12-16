@@ -25,7 +25,7 @@ public static class NamePlates
             shown.Add(faced);
         }
 
-        if (beaconTarget is { } target && figures.FirstOrDefault(figure => figure.Feet == target) is { } pointedAt && !shown.Contains(pointedAt))
+        if (beaconTarget is { } target && figures.FirstOrDefault(figure => figure.CurrentFeet == target) is { } pointedAt && !shown.Contains(pointedAt))
         {
             shown.Add(pointedAt);
         }

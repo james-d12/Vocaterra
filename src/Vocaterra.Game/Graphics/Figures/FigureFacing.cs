@@ -60,7 +60,7 @@ public static class FigureFacing
     public static double Wanted(NpcFigure figure, double playerX, double playerZ)
     {
         ArgumentNullException.ThrowIfNull(figure);
-        return figure.Talking ? TowardSteps(figure.Feet.X + 0.5, figure.Feet.Z + 0.5, playerX, playerZ) : figure.Yaw;
+        return figure.Talking ? TowardSteps(figure.FeetPosition.X, figure.FeetPosition.Z, playerX, playerZ) : figure.Yaw;
     }
 
     /// <summary>Turns a figure one tick towards the facing it wants (see <see cref="Wanted"/>).</summary>

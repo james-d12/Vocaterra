@@ -180,6 +180,12 @@ public sealed class DialogueScreen : IScreen
         if (input.Wheel != 0)
         {
             var notches = Math.Max(1, (int)Math.Round(Math.Abs(input.Wheel) / 120.0));
+            if (_dialogue.SuggestionsExpanded && !_dialogue.IsTyping && _session.Support.Suggestions.Count is > 0 and var count)
+            {
+                _dialogue.MoveSuggestion(input.Wheel > 0 ? -notches : notches, count);
+                return;
+            }
+
             for (var i = 0; i < notches; i++)
             {
                 if (input.Wheel > 0)

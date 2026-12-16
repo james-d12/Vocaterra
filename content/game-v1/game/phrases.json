@@ -26,6 +26,8 @@
     {"id": "otra-vez", "says": "says", "spanish": "Otra vez, por favor.", "intent": "ask_repeat", "prompt": "first-words.unstuck", "variants": ["otra vez", "repite, por favor", "repite", "puedes repetir", "puedes repetir, por favor"], "audioLineIds": []},
     {"id": "mas-despacio", "says": "says", "spanish": "Más despacio, por favor.", "intent": "ask_slower", "prompt": "first-words.unstuck", "variants": ["más despacio", "habla más despacio, por favor", "despacio, por favor", "más lento", "más lento, por favor"], "audioLineIds": []},
     {"id": "necesitas-madera", "says": "hears", "spanish": "Necesito madera y fruta. ¿Me ayudas?", "intent": null, "prompt": "guide.lesson_task", "variants": [], "audioLineIds": ["first-words.task.1"]},
+    {"id": "vamos-al-pueblo", "says": "hears", "spanish": "¡Gracias por la madera y la fruta! Vamos al pueblo.", "intent": null, "prompt": null, "variants": [], "audioLineIds": ["guide.handover.1"]},
+    {"id": "hola-luna", "says": "hears", "spanish": "¡Hola, Luna! ¿Qué tal?", "intent": null, "prompt": null, "variants": [], "audioLineIds": ["fisher.lesson_bridge_luna.1"]},
     {"id": "que-quieres", "says": "hears", "spanish": "¿Qué quieres?", "intent": null, "prompt": "first-class.want", "variants": [], "audioLineIds": ["first-class.want.1"]},
     {"id": "quiero-madera", "says": "says", "spanish": "Quiero madera.", "intent": "state_want", "prompt": "first-class.want", "variants": ["quiero madera, por favor", "necesito madera", "yo quiero madera"], "audioLineIds": [], "reviewLine": "first-class.want.1"},
     {"id": "tienes-fruta", "says": "hears", "spanish": "¿Tienes una fruta?", "intent": null, "prompt": "tengo-y-necesito.have", "variants": [], "audioLineIds": ["guide.have_fruit.1"]},

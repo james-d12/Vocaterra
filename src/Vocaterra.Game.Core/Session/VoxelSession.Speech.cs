@@ -26,6 +26,12 @@ public sealed partial class VoxelSession
         }
 
         var variant = pool.Variants[0];
+        // World lines have no prompt to mark them heard through PhraseSupport.
+        if (Phrases.Rows.FirstOrDefault(row => row.Prompt is null && row.Says == "hears" && row.AudioLineIds.Contains(variant.LineId)) is { } heard)
+        {
+            PhraseProgress.NoteHeard(heard.Id);
+        }
+
         return new SpokenLine(SpeechSpeakers.OfPool(poolId, Data.Npcs), variant.Text, Locale.Line(variant.LineId));
     }
 

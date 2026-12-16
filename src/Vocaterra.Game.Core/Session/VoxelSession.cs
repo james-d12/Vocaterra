@@ -223,7 +223,19 @@ public sealed partial class VoxelSession : GuideSession
     {
         if (string.IsNullOrWhiteSpace(objectiveId) || string.Equals(PinnedObjectiveId, objectiveId, StringComparison.Ordinal))
         {
+            var previous = Objectives.FirstOrDefault(o => o.Id == PinnedObjectiveId);
             PinnedObjectiveId = null;
+            if (Journey.Stage == LunaJourneyStage.WalkingToVillage && previous is not null)
+            {
+                // Release the pin's marker without replacing separate directions or a recovery chest.
+                if (Pointer?.Point is { } point && (point == previous.Spec.Destination || point == previous.Spec.Person))
+                {
+                    Pointer = null;
+                }
+
+                PointAtLunaCurrentPosition();
+            }
+
             return false;
         }
 
@@ -366,24 +378,11 @@ public sealed partial class VoxelSession : GuideSession
     public bool HandOverToLuna() => Journey.TryCompleteHandover(this);
 
     /// <inheritdoc />
-    protected override NpcOpening? OnPostTalkOpened(string npc, NpcOpening opening, bool firstTalk)
-    {
-        if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal)
-            && !firstTalk
-            && !Lessons.Engaged
-            && Journey.CanHandOver(Simulation.Inventory)
-            && Journey.TryCompleteHandover(this))
-        {
-            // The conversation already plays its opening. Queuing the same line as a world hint would play it twice.
-            if (JourneyLine("guide.handover") is { } reply)
-            {
-                NoteNpcLine(npc, reply.Spanish);
-                return opening with { Lines = [reply.Spanish], Delivered = true };
-            }
-        }
-
-        return null;
-    }
+    protected override string? TryOpenDelivery(string npc) =>
+        npc == NpcService.GuideAgent && Journey.CanHandOver(Simulation.Inventory)
+        && JourneyLine("guide.handover") is { } reply && Journey.TryCompleteHandover(this)
+            ? reply.Spanish
+            : null;
 
     internal void EmitJourneyEvent(string worldEvent, string? npc, string? detail)
     {
@@ -393,9 +392,31 @@ public sealed partial class VoxelSession : GuideSession
 
     internal void PointAtLunaCurrentPosition()
     {
+        // Respect another pinned task even after its destination has been reached.
+        if (PinnedObjectiveId is { } pinned && Objectives.FirstOrDefault(o => o.Id == pinned)?.Spec.Person != NpcService.GuideAgent)
+        {
+            return;
+        }
+
         var feet = Journey.CurrentFeetBlock;
+        if (Pointer is { } pointer && pointer.Point != NpcService.GuideAgent)
+        {
+            return; // A recovery chest or a direction the learner requested takes priority.
+        }
+
+        if (WithinPointerReach(feet))
+        {
+            return; // Recreating an already reached marker would report another arrival every quarter second.
+        }
+
         var label = Data.Npcs.Find(NpcService.GuideAgent)?.Called ?? Locale.NpcName(NpcService.GuideAgent);
         Pointer = new PointerMarker(label, new GuideCell(feet.X, feet.Y, feet.Z), Point: NpcService.GuideAgent);
+    }
+
+    internal void IntroduceCrossing()
+    {
+        LearnNoun(Nouns.ForLemma(Data.Words.Noun("river")));
+        LearnNoun(Nouns.ForBlock(BlockId.Bridge));
     }
 
     internal void OnMarBridgeGreeting()
@@ -675,23 +696,25 @@ public sealed partial class VoxelSession : GuideSession
             }
         }
 
-        if (Pointer is { } pointer)
+        if (Pointer is { } pointer && WithinPointerReach(pointer.Target.ToBlock()))
         {
-            const long Unit = VoxelPhysics.UnitsPerBlock;
-            var dx = Math.Abs((pointer.Target.X * Unit) + (Unit / 2) - Simulation.Player.CenterX);
-            var dz = Math.Abs((pointer.Target.Z * Unit) + (Unit / 2) - Simulation.Player.CenterZ);
-            if (dx <= ReachBlocks * Unit && dz <= ReachBlocks * Unit)
+            Pointer = null;
+            if (!pointer.Quiz)
             {
-                Pointer = null;
-                if (!pointer.Quiz)
-                {
-                    LogWorld(WorldEvents.BeaconReached, null, pointer.Point ?? pointer.Place); // before the objectives' flush, so a step waiting for it is done this tick
-                }
+                LogWorld(WorldEvents.BeaconReached, null, pointer.Point ?? pointer.Place);
             }
         }
 
         _completed = FlushObjectives();
         NoteRestDue(); // the session's work is done: the arrow goes back to the fire (V12c)
+    }
+
+    private bool WithinPointerReach(BlockPos target)
+    {
+        const long Unit = VoxelPhysics.UnitsPerBlock;
+        var dx = Math.Abs((target.X * Unit) + (Unit / 2) - Simulation.Player.CenterX);
+        var dz = Math.Abs((target.Z * Unit) + (Unit / 2) - Simulation.Player.CenterZ);
+        return dx <= ReachBlocks * Unit && dz <= ReachBlocks * Unit;
     }
 
     /// <summary>

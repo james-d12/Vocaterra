@@ -116,7 +116,7 @@ public sealed partial class VoxelSession
         DeathLine = Locale.Ui(drowned ? (relaxed ? FaintedDrownedHint : DiedDrownedHint)
             : relaxed ? (drive == Drive.Thirst ? FaintedThirstHint : FaintedHungerHint) : (drive == Drive.Thirst ? DiedThirstHint : DiedHungerHint));
         _hints.Add(DeathLine);
-        if (_chest is { } chest && Pointer is null)
+        if (_chest is { } chest && (Pointer is null || (Journey.Stage == LunaJourneyStage.WalkingToVillage && Pointer.Point == Npc.NpcService.GuideAgent)))
         {
             var label = Data.Words.HudLine(BelongingsHud) ?? Locale.Ui(BelongingsLabel); // the beacon's labels are Spanish, as the camp's and the river's are (N05)
             Pointer = new PointerMarker(label, new GuideCell(chest.Cell.X, chest.Cell.Y, chest.Cell.Z));

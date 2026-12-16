@@ -138,10 +138,10 @@ public sealed class PhraseSheetTests
     {
         foreach (var row in HeardRows)
         {
-            var prompt = GameContent.Bundle.Prompts[row.Prompt];
+            var prompt = row.Prompt == "-" ? null : GameContent.Bundle.Prompts[row.Prompt];
             var lineTexts = row.AudioLineIds.Select(LineText).ToList();
             Assert.True(
-                Plain(prompt.Text ?? string.Empty) == Plain(row.Spanish) || lineTexts.Any(t => Plain(t) == Plain(row.Spanish)),
+                (prompt is not null && Plain(prompt.Text ?? string.Empty) == Plain(row.Spanish)) || lineTexts.Any(t => Plain(t) == Plain(row.Spanish)),
                 $"{row.Id}: '{row.Spanish}' is neither the text of prompt {row.Prompt} nor of a line in {string.Join(", ", row.AudioLineIds)}.");
             Assert.True(row.AudioLineIds.Count > 0, $"{row.Id} is heard but names no audio line.");
             Assert.True(lineTexts.Any(t => Plain(t) == Plain(row.Spanish)), $"{row.Id}: no audio line says exactly '{row.Spanish}'.");

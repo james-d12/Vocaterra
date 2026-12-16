@@ -65,7 +65,7 @@
         },
         "prompt": {
           "type": ["string", "null"],
-          "description": "The bundle prompt the phrase belongs to; null for an instruction (does), which no prompt asks for."
+          "description": "The bundle prompt the phrase belongs to; null for an instruction or a world line heard outside a prompt."
         },
         "variants": {
           "type": "array",

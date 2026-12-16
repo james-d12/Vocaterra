@@ -111,6 +111,16 @@ public abstract partial class GuideSession
             return BeginKeyWords(npc);
         }
 
+        // A story delivery owns this opening. Don't consume a retry or queue a class on top of it.
+        if (!_firstTalk && PendingTurns == 0 && !Lessons.Engaged && TryOpenDelivery(npc) is { } thanks)
+        {
+            var prompt = _npcs.PromptOf(npc);
+            NoteNpcLine(npc, thanks);
+            Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.TalkOpened, npc));
+            RefreshSupport(npc, prompt);
+            return new NpcOpening(npc, prompt, [thanks], false, [], false, Delivered: true);
+        }
+
         var opening = OpenNow(npc, logOpened: true);
         if (HandOverOpen || _orderOffer is not null || _landOffer is not null)
         {
@@ -121,12 +131,11 @@ public abstract partial class GuideSession
             Lessons.OnTalkOpened(npc); // a lesson attached to this NPC takes up where it stopped, or starts by itself when its file says so (S16)
         }
         OfferSecondTry(npc);
-        var post = OnPostTalkOpened(npc, opening, _firstTalk);
-        return post ?? opening;
+        return opening;
     }
 
-    /// <summary>Hook for subclasses after talk opening and lesson engagement settle (ON06 Luna supply handover).</summary>
-    protected virtual NpcOpening? OnPostTalkOpened(string npc, NpcOpening opening, bool firstTalk) => null;
+    /// <summary>Completes a story delivery and returns the recipient's reply, or null for an ordinary visit.</summary>
+    protected virtual string? TryOpenDelivery(string npc) => null;
 
     // The second try (X04, R02): at the talk with the NPC a "no sé" was said to, the phrase waiting for it is asked once, as the guide's review (the same request
     // line and answer rules as a due phrase). Not while a review is open, a turn is on the worker, or a lesson holds the conversation: a review would then take

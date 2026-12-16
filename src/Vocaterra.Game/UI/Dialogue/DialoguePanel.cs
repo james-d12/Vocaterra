@@ -97,7 +97,7 @@ public sealed class DialoguePanel : IFrameLayer
         ArgumentNullException.ThrowIfNull(font);
         var ui = session?.Locale ?? throw new ArgumentNullException(nameof(session));
         var innerEstimate = Math.Min(DialogueLayout.MaxWidth, Math.Max(viewportWidth - (DialogueLayout.Margin * 2), 200)) - (DialogueLayout.Padding * 2);
-        var inlineLesson = BuildInlineLesson(ui, lessonStep, lessonOffer, innerEstimate, text => DrawHelpers.Width(font, text));
+        var inlineLesson = BuildInlineLesson(ui, lessonStep, lessonOffer, innerEstimate, text => DrawHelpers.Width(font, text), dialogue.LessonPage, DialogueLayout.IsCompact(viewportHeight));
         var suggestions = session.Support.Suggestions;
         return new DialogueLayout(
             viewportWidth,
@@ -116,8 +116,25 @@ public sealed class DialoguePanel : IFrameLayer
     }
 
     /// <summary>Builds the inline lesson instruction, hint and buttons for the unified conversation panel (ON03).</summary>
-    public static InlineLessonInput? BuildInlineLesson(LocaleText ui, LessonView? step, LessonOffer? offer, int innerWidth, Func<string, float> measure)
+    public static InlineLessonInput? BuildInlineLesson(LocaleText ui, LessonView? step, LessonOffer? offer, int innerWidth, Func<string, float> measure, int page = 0, bool compact = false)
     {
+        InlineLessonInput Paginate(IReadOnlyList<string> instructions, IReadOnlyList<string> hints, List<(LessonAction Action, string Label)> buttons)
+        {
+            var capacity = compact ? 2 : 3;
+            var pages = Math.Max((instructions.Count + capacity - 1) / capacity, (hints.Count + 1) / 2);
+            if (pages <= 1)
+            {
+                return new InlineLessonInput(instructions, hints, buttons);
+            }
+
+            var index = page % pages;
+            var more = ui.Ui("lessonMore", ("page", (index + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)), ("pages", pages.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            buttons.Add((LessonAction.More, $"[{LessonActions.KeyLabel(LessonAction.More)}] {more}"));
+            IReadOnlyList<string> Rows(IReadOnlyList<string> rows, int size) =>
+                rows.Count <= size ? rows : rows.Skip(index * size).Take(size).ToList();
+            return new InlineLessonInput(Rows(instructions, capacity), Rows(hints, 2), buttons);
+        }
+
         if (step is not null)
         {
             var instruction = step.Type == LessonStepType.Recap && step.RecapLines.Count > 0
@@ -145,7 +162,7 @@ public sealed class DialoguePanel : IFrameLayer
             }
 
             buttons.Add((LessonAction.Skip, $"[{LessonActions.KeyLabel(LessonAction.Skip)}] {ui.Ui("skip")}"));
-            return new InlineLessonInput(inst, hints, buttons);
+            return Paginate(inst, hints, buttons);
         }
 
         if (offer is not null)
@@ -155,7 +172,7 @@ public sealed class DialoguePanel : IFrameLayer
             {
                 (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui("startLesson")}"),
             };
-            return new InlineLessonInput(inst, [], buttons);
+            return Paginate(inst, [], buttons);
         }
 
         return null;

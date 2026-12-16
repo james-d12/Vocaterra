@@ -96,6 +96,12 @@ public sealed class DialogueModel
     /// <summary>Whether the panel is open (and so has the keyboard).</summary>
     public bool IsOpen { get; private set; }
 
+    /// <summary>The current page of the inline lesson instructions or class offer.</summary>
+    public int LessonPage { get; internal set; }
+
+    /// <summary>Whether the opening is a delivery reply that should stand alone.</summary>
+    public bool DeliveryReply { get; private set; }
+
     /// <summary>The NPC the panel is open on (its agent id); the guide until another NPC is opened.</summary>
     public string Npc { get; private set; } = NpcService.GuideAgent;
 
@@ -365,6 +371,8 @@ public sealed class DialogueModel
         }
 
         SwitchTo(opening.Npc, displayName);
+        DeliveryReply = opening.Delivered;
+        LessonPage = 0;
         IsOpen = true;
         Sent.Clear(); // a new conversation: Up brings back only its own lines
         Mode = PanelMode.Buttons;
@@ -494,6 +502,8 @@ public sealed class DialogueModel
     public void Close()
     {
         IsOpen = false;
+        DeliveryReply = false;
+        LessonPage = 0;
         Mode = PanelMode.Buttons;
         TypingOffered = false;
         SubmitRequested = false;

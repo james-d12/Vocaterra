@@ -4632,6 +4632,8 @@
 {"id":"PHRASES.md:mas-despacio.variant5","text":"más lento, por favor","kind":"learner"}
 {"id":"PHRASES.md:mas-despacio.error","text":"más despasio, por favor","kind":"learner","errors":["vocab.unknown"]}
 {"id":"PHRASES.md:necesitas-madera.text","text":"Necesito madera y fruta. ¿Me ayudas?","kind":"npc"}
+{"id":"PHRASES.md:vamos-al-pueblo.text","text":"¡Gracias por la madera y la fruta! Vamos al pueblo.","kind":"npc"}
+{"id":"PHRASES.md:hola-luna.text","text":"¡Hola, Luna! ¿Qué tal?","kind":"npc"}
 {"id":"PHRASES.md:que-quieres.text","text":"¿Qué quieres?","kind":"npc"}
 {"id":"PHRASES.md:quiero-madera.text","text":"Quiero madera.","kind":"learner"}
 {"id":"PHRASES.md:quiero-madera.variant1","text":"quiero madera, por favor","kind":"learner"}

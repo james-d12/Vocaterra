@@ -53,10 +53,11 @@ public sealed class ConversationFrame
         var speaker = view.Figures.FirstOrDefault(f => string.Equals(f.Name, dialogue.Npc, StringComparison.Ordinal));
         if (dialogue.IsOpen && speaker is not null)
         {
-            var top = view.Camera3D.Screen.Project(speaker.Feet.X + 0.5, speaker.Feet.Y + 2.1, speaker.Feet.Z + 0.5);
+            var feet = speaker.FeetPosition;
+            var top = view.Camera3D.Screen.Project(feet.X, feet.Y + 2.1, feet.Z);
             if (top.InFront)
             {
-                var chest = view.Camera3D.Screen.Project(speaker.Feet.X + 0.5, speaker.Feet.Y + 1.1, speaker.Feet.Z + 0.5);
+                var chest = view.Camera3D.Screen.Project(feet.X, feet.Y + 1.1, feet.Z);
                 head = ConversationCards.HeadRect(top.X, top.Y, chest.Y);
                 if (DialogueBubble.LineOf(dialogue) is { } line)
                 {
@@ -66,6 +67,12 @@ public sealed class ConversationFrame
                     var bubbleWidth = (int)Math.Min(DialogueBubble.MaxWidth, Math.Max(widest, DrawHelpers.Width(font, dialogue.NpcName)) + (2 * DialogueBubble.Padding));
                     var bubbleHeight = (2 * DialogueBubble.Padding) + ((rows.Count + 1) * DialogueLayout.LineHeight);
                     var inset = view.Playtest ? ConversationLayout.BubbleTop : DialogueBubble.Margin;
+                    if (view.Toasts.Current(view.Tick) is { } toastMessage)
+                    {
+                        var (bounds, _) = HudLayout.Toast(width, toastMessage.Text, text => DrawHelpers.Width(font, text));
+                        inset = Math.Max(inset, bounds.Bottom + ConversationLayout.Gap);
+                    }
+
                     if (view.LessonStripBox is { } stripBox)
                     {
                         inset = Math.Max(inset, stripBox.Bottom + ConversationLayout.Gap); // the bubble stands under the lesson strip, not over it (X08)
