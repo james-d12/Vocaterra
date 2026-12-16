@@ -116,6 +116,12 @@ public sealed class BeaconDirector
     /// </summary>
     public void ClearIfReached(VoxelSimulation sim)
     {
+        // VoxelSession checks whether the player can actually use the bed, including walls and height.
+        if (_shownPointer is { } pointer && _session is VoxelSession session && session.PointsToRest(pointer))
+        {
+            return;
+        }
+
         var label = Beacon.Label;
         var point = Beacon.Name ?? label;
         var own = _shownPointer is null;

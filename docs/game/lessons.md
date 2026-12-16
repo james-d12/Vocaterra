@@ -566,13 +566,13 @@ twelve lessons are reported, not held: all of them would break several budgets (
 
 ## The session summary and the second try (X04, R01 and R02)
 
-**The summary card.** When the session is complete (S17's closing card), the card shows **This session** under the closing line, in English: the lessons
-completed or begun (with the steps done), the new nouns the learner's own lines used for the first time, the phrases said correctly without help, the verb
-forms used (tense and person), up to two phrases to practise next time (a phrase said "no sé" first, then a slip, then a phrase whose help is still on), and
-a line on how to replay a lesson (press J for the book, choose a finished lesson, Practise again). The card stays up for 45 seconds (it was 12) or until Esc,
-and it fits at 1280 x 720 and 800 x 600. `SessionSummary` (engine-free, `Vocaterra.Game`) builds it from the learner's record and the run's events. It counts
-things done only: no score, no CEFR label, no count of failures (D-game-10). The lines are written to `session.jsonl` as a `session_summary` line. The card is
-not drawn when a session ends early (F6, F10, quit): that is left for later.
+**A room for the night.** When the first journey is complete and the player closes the conversation, the card shows Rosa’s farewell in
+Spanish and English and directions to the bed. If the player has used a phrase successfully, the card also shows one example and its
+meaning. It favours phrases said independently. Press **J** to practise the example with help or **Esc** to continue. Without an example,
+**J** opens the journal as usual. At the bed, **Enter** offers sleep while the card is visible. The card closes after 45 seconds.
+
+The full report stays in the `session_summary` entry in `session.jsonl`. It includes lessons, new nouns, independent phrases, verb forms
+and up to two practice suggestions. A phrase used independently during the session is excluded from suggestions for extra help.
 
 **The second try.** A phrase the learner says "no sé" to (typed, spoken, the button, or a lesson step's phrase; "ayuda" is help, not "no sé") waits in
 `RetryQueue` for the next talk with its NPC. At that talk, when no lesson holds the conversation and no review is open, the guide asks it once more as her

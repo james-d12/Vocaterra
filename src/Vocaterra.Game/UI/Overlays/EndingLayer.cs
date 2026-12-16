@@ -38,7 +38,9 @@ public sealed class EndingLayer : IFrameLayer
         var english = Wrap(ending.English, small);
         var phrase = highlight is null ? [] : Wrap(highlight.Phrase.Spanish, large);
         var meaning = highlight is null ? [] : Wrap(highlight.Phrase.English, small);
-        var next = Wrap(ui.Ui(view.EndingSleep is null ? "endingBed" : "endingReady"), small, 38);
+        var direction = view.Playtest ? "playtestEndHint" : view.EndingSleep is null ? "endingBed" : "endingReady";
+        var inset = view.Playtest ? 0 : 38;
+        var next = Wrap(ui.Ui(direction), small, inset);
         var layout = new EndingLayout(view.ViewportWidth, view.ViewportHeight, spanish.Count, english.Count, phrase.Count, meaning.Count, next.Count);
         var box = layout.Box;
         var left = box.X + EndingLayout.Side;
@@ -81,13 +83,17 @@ public sealed class EndingLayer : IFrameLayer
 
         var band = layout.Direction;
         Fill(box.X, band.Y, box.Width, band.Height, new Color(208, 229, 204));
-        var center = band.Y + (band.Height / 2);
-        Fill(left, center - 8, 3, 16, Green);
-        Fill(left + 3, center - 4, 7, 4, Paper);
-        Fill(left + 11, center - 4, 15, 4, Green);
-        Fill(left + 3, center + 1, 24, 4, Green);
-        Fill(left + 24, center + 5, 3, 3, Green);
-        Rows(next, left + 38, band.Y + 12, 18, Green, small);
+        if (!view.Playtest)
+        {
+            var center = band.Y + (band.Height / 2);
+            Fill(left, center - 8, 3, 16, Green);
+            Fill(left + 3, center - 4, 7, 4, Paper);
+            Fill(left + 11, center - 4, 15, 4, Green);
+            Fill(left + 3, center + 1, 24, 4, Green);
+            Fill(left + 24, center + 5, 3, 3, Green);
+        }
+
+        Rows(next, left + inset, band.Y + 12, 18, Green, small);
 
         void Shortcut(string key, string label, bool right)
         {

@@ -53,6 +53,8 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Berry, 3));
         session.Step(Idle);
 
+        Assert.Empty(session.Completed); // the hidden checklist must not leak through a toast
+
         // Gathering alone must NOT auto-complete meet-guide or start handover!
         var meet = session.Objectives.Single(static o => o.Id == "meet-guide");
         Assert.False(meet.Complete);
@@ -89,6 +91,9 @@ public sealed class On06LunaJourneyTests
         // Replace missing fruit and talk to Luna again -> single handover succeeds once and never duplicates.
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Berry, 1));
         session.Step(Idle);
+        Assert.Equal("berry", Assert.Single(session.Completed).Key);
+        session.Step(Idle);
+        Assert.Empty(session.Completed);
         Assert.True(session.PinObjective("help-luna"));
         var opening = session.OpenTalk(NpcService.GuideAgent);
         Assert.Null(session.PinnedObjectiveId);

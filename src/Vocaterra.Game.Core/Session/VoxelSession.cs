@@ -715,7 +715,7 @@ public sealed partial class VoxelSession : GuideSession
             }
         }
 
-        if (Pointer is { } pointer && WithinPointerReach(pointer.Target.ToBlock()))
+        if (Pointer is { } pointer && (PointsToRest(pointer) ? AtSleepPlace : WithinPointerReach(pointer.Target.ToBlock())))
         {
             Pointer = null;
             if (!pointer.Quiz)
@@ -727,6 +727,10 @@ public sealed partial class VoxelSession : GuideSession
         _completed = FlushObjectives();
         NoteRestDue(); // the session's work is done: the arrow goes back to the fire (V12c)
     }
+
+    // A bedroom wall can separate the player from a nearby bed. Keep directing them until they can sleep.
+    internal bool PointsToRest(PointerMarker pointer) =>
+        RestDue && SleepPlaces.All.Any(place => place.Cell == pointer.Target.ToBlock() && SleepPlaces.IsUsable(place));
 
     private bool WithinPointerReach(BlockPos target)
     {
@@ -1220,7 +1224,8 @@ public sealed partial class VoxelSession : GuideSession
             CompleteObjective(objective);
         }
 
-        return pending.Select(static p => p.Step).ToList();
+        // Keep early pickups in the log and the bag, but avoid revealing later tasks in a toast.
+        return pending.Where(p => VisibleObjectives.Contains(p.Objective)).Select(static p => p.Step).ToList();
     }
 
     // The steps that ask for items follow the bag (#32): an item eaten, placed, dropped or crafted into another since the last event moves them without an event of its

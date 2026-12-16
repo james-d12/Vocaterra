@@ -146,7 +146,7 @@ public sealed class PlaytestHintLayer : IFrameLayer
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
-        if (view.Check is not null)
+        if (view.Check is not null || view.Ending is not null)
         {
             return;
         }

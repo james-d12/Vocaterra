@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Language.Lessons;
+using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
@@ -48,6 +49,30 @@ public sealed class NextSessionTests
         Assert.False(session.CanSleep);
         Assert.False(SleepOffer.AtFire(session, free: true));
         Assert.False(SleepOffer.OnCard(session, cardUp: true, free: true));
+    }
+
+    [Fact]
+    public void BedArrowRemainsAtTheInnPartitionUntilSleepIsAvailable()
+    {
+        var session = SleepTests.EndedFirstSession();
+        var bed = session.SleepPlaces.Find("inn.bed")!.Cell;
+        session.Simulation.TeleportTo(bed with { X = bed.X + 1, Z = bed.Z - 3 });
+        session.BeginPlaySession();
+        var director = new BeaconDirector(session, _ => { }, _ => { });
+        session.Step([]);
+        director.Sync();
+        director.ClearIfReached(session.Simulation);
+        director.Sync();
+        Assert.False(session.AtSleepPlace);
+        Assert.True(director.Beacon.IsSet);
+        Assert.Equal(bed, session.Pointer!.Target.ToBlock());
+
+        session.Simulation.TeleportTo(bed);
+        session.Step([]);
+        director.Sync();
+        Assert.True(session.AtSleepPlace);
+        Assert.Null(session.Pointer);
+        Assert.False(director.Beacon.IsSet);
     }
 
     [Fact]

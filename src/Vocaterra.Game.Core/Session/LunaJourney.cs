@@ -189,19 +189,12 @@ public sealed class LunaJourney
         return true;
     }
 
-    /// <summary>Advances live supply tracking and Luna's physical walk one simulation tick.</summary>
+    /// <summary>Advances Luna's physical walk one simulation tick.</summary>
     internal void Tick(VoxelSession session)
     {
         ArgumentNullException.ThrowIfNull(session);
 
-        if (Stage == LunaJourneyStage.GatheringSupplies)
-        {
-            SyncSupplyCounts(session);
-            IsWalking = false;
-            WaitingForPlayer = false;
-            return;
-        }
-
+        // The session updates held supplies after processing pickups, so it can announce newly completed steps.
         if (Stage != LunaJourneyStage.WalkingToVillage)
         {
             IsWalking = false;
