@@ -1,4 +1,6 @@
+using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
@@ -165,6 +167,38 @@ public sealed class HolaLessonTests
     // ---- Otra vez.
 
     [Fact]
+    public void AskingAgainSuppliesTheListeningQuestionOnceAtSlowSpeed()
+    {
+        var session = AtStep("h11-again");
+        var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
+        dialogue.Open(session.OpenTalk("guide"), "Luna");
+        var frontend = new LessonFrontend(session, dialogue, static _ => { });
+        frontend.Pump();
+        _ = session.Support.TakeCues();
+        var before = dialogue.Lines.Count;
+        _ = dialogue.Entry.Insert("otra vez por favor");
+
+        var turn = dialogue.Submit(line => session.Say(line))!;
+        frontend.Pump();
+        frontend.Pump();
+
+        Assert.Equal("h12-task", session.Lessons.Current?.Id);
+        Assert.True(turn.SlowFollowUp);
+        Assert.Equal([TaskLine], turn.GuideLines);
+        Assert.DoesNotContain(session.Support.TakeCues(), static cue => cue.Text == TaskLine);
+        Assert.Single(dialogue.Lines.Skip(before), static line => line.Text == TaskLine);
+    }
+
+    [Fact]
+    public void SkippingTheRepeatStillPlaysTheListeningQuestion()
+    {
+        var session = AtStep("h11-again");
+        _ = session.Support.TakeCues();
+        _ = session.Lessons.Skip();
+        Assert.Single(session.Support.TakeCues(), static cue => cue.Text == TaskLine);
+    }
+
+    [Fact]
     public void OtraVezAtStepElevenMakesLunaSayTheCampTaskOfStepTenAgain()
     {
         var session = AtGuide("Ana");
@@ -228,7 +262,7 @@ public sealed class HolaLessonTests
         var quiz = lesson.Steps.Single(static s => s.Id == "h12-task");
 
         Assert.Equal((LessonStepType.Model, TaskLine), (fast.Type, fast.Line!.Text));
-        Assert.Equal((LessonStepType.Listen, TaskLine), (quiz.Type, quiz.Line!.Text)); // the same line, its third play
+        Assert.Equal((LessonStepType.Listen, TaskLine), (quiz.Type, quiz.Line!.Text)); // the listening question shares the slow repeat
         Assert.Equal(0, quiz.Correct);
         Assert.Equal("Wood and fruit.", quiz.Options[0]);
         Assert.True(quiz.HoldEnglish);

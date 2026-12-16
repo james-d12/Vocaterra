@@ -124,23 +124,24 @@ public abstract partial class GuideSession
             _typedTurns++;
         }
 
-        var hadLast = _lastLine.TryGetValue(npc, out var last);
-        if (turn.Communicated && !turn.Unsure && (turn.HostEvents.Contains(GuideEvents.Repeat, StringComparer.Ordinal) || turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal)))
+        var slow = turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal);
+        var repeat = turn.Communicated && !turn.Unsure && (slow || turn.HostEvents.Contains(GuideEvents.Repeat, StringComparer.Ordinal));
+        // Capture the line before advancing. The new step may itself ask the learner to listen to that line.
+        var last = repeat ? LastLineOf(npc) : null;
+        if (repeat)
         {
-            Lessons.NoteRepeat(npc); // the learner asked for the line again: the lesson's record counts it (S19)
+            Lessons.NoteRepeat(npc);
         }
 
-        var handled = !handOverTurn && (Lessons.OnTurn(turn) || Lessons.OnClassTurn(turn)); // a lesson's repeat or answer step ends, retries or moves on with this turn (S16); it speaks for the guide (S17)
-        var shown = turn; // (`last` was read before the turn ended the step: the next step's line is not what the learner asked to hear again)
-        if (turn.Communicated && !turn.Unsure && (turn.HostEvents.Contains(GuideEvents.Repeat, StringComparer.Ordinal) || turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal)))
+        var handled = !handOverTurn && (Lessons.OnTurn(turn, last) || Lessons.OnClassTurn(turn));
+        var shown = turn;
+        if (repeat)
         {
-            // "Otra vez, por favor" and "Más despacio, por favor" do what they say (S17): the guide's last line is shown and played again, the second time slowly.
-            var slow = turn.HostEvents.Contains(GuideEvents.RepeatSlow, StringComparer.Ordinal);
             shown = turn with
             {
                 LessonHandled = handled,
-                SlowFollowUp = slow,
-                FollowUp = hadLast ? [.. turn.FollowUp ?? [], last!] : turn.FollowUp,
+                SlowFollowUp = slow || (handled && Lessons.ReplayingListenLine),
+                FollowUp = last is null ? turn.FollowUp : [.. turn.FollowUp ?? [], last],
             };
         }
         else

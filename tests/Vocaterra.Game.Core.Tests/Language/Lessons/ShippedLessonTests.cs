@@ -125,7 +125,7 @@ public sealed class ShippedLessonTests(ITestOutputHelper output)
         Assert.Equal("Otra vez, por favor", again.Sent);
         Assert.Equal("ask_repeat", again.Turn!.Intent);
         Assert.Equal([Long], again.Shown);
-        Assert.False(again.Turn.SlowFollowUp);
+        Assert.True(again.Turn.SlowFollowUp);
         Assert.Contains(GuideEvents.Repeat, again.Turn.HostEvents);
         Assert.Equal(StepOutcome.Done, again.Outcome);
 

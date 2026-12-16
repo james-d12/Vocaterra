@@ -48,7 +48,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
 
         _stepKey = key;
         dialogue.LessonPage = 0;
-        if (session.Lessons.Current is { Line: { } line })
+        if (session.Lessons.Current is { Line: { } line } && !session.Lessons.ReplayingListenLine)
         {
             dialogue.AddNpcLine(line.Text);
         }

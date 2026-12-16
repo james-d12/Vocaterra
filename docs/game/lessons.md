@@ -8,7 +8,8 @@ next session, and the summary card with its second try. Each section names the m
 L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
 
 - **Meeting Luna (ON06).** The introduction `first-words` starts at the clearing. Answer «¡Hola!», exchange names,
-  ask «¿Qué tal?» and try «Otra vez, por favor». Luna asks «Necesito madera y fruta. ¿Me ayudas?».
+  ask «¿Qué tal?» and listen to «Necesito madera y fruta. ¿Me ayudas?». At this step, «Otra vez, por favor»
+  makes Luna repeat that request once at a slower pace for the listening question.
   Skip exercises freely. The handover is a separate interaction after meeting her.
 - **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
   warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
