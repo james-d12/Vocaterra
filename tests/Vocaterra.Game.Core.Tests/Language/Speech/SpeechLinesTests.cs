@@ -112,7 +112,7 @@ public sealed class SpeechLinesTests
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(414, pools.Count); // ON06 adds fisher.lesson_bridge_luna
+        Assert.Equal(415, pools.Count); // ON06 adds fisher.lesson_bridge_luna and guide.handover
         foreach (var pool in pools)
         {
             var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
@@ -122,7 +122,7 @@ public sealed class SpeechLinesTests
             Assert.Equal((pool, expected), (pool, speaker));
         }
 
-        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 36), ("guide", 114), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 36), ("guide", 115), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]
