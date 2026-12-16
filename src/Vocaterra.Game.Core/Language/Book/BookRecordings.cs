@@ -48,7 +48,8 @@ public sealed class BookRecordings
     /// has a recording, else <see langword="null"/>.
     /// </summary>
     /// <param name="phraseId">The phrase's id.</param>
-    public string? ForPhrase(string phraseId)
+    /// <param name="speaker">For a speaker-filtered page, only that NPC's model of a learner phrase is eligible.</param>
+    public string? ForPhrase(string phraseId, string? speaker = null)
     {
         ArgumentNullException.ThrowIfNull(phraseId);
         var row = _sheet?.Find(phraseId);
@@ -57,13 +58,14 @@ public sealed class BookRecordings
             return null;
         }
 
-        var own = "phrase." + row.Id;
+        var own = SpeechFiles.PhraseId(row.Id, speaker);
         if (Has(own))
         {
             return own;
         }
 
-        return row.AudioLineIds.FirstOrDefault(Has);
+        // Other NPCs' help lines can contain several phrases. Keep the row readable without a misleading button.
+        return speaker is not null && row.IsLearnerPhrase ? null : row.AudioLineIds.FirstOrDefault(Has);
     }
 
     /// <summary>The recording a book row plays: a phrase's by its id (<see cref="ForPhrase"/>), a noun's by its lemma (<see cref="ForNoun"/>).</summary>
