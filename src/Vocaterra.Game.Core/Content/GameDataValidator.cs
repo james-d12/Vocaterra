@@ -667,6 +667,12 @@ public static class GameDataValidator
 
             foreach (var noun in (effect.Asked ?? []).Concat(effect.Instead?.Keys ?? []).Where(noun => data.Nouns.ForLemma(noun) is null))
             {
+                // A room or a bed is a service, so its name need not be an inventory item or block.
+                if (effect.Kind == NpcEffectKind.GrantLodging && data.Bundle.Lexicon.EntriesForLemma(noun).Any(static e => e.Pos == "noun"))
+                {
+                    continue;
+                }
+
                 problems.Add($"{GameFiles.HostEvents}: {npc}'s '{hostEvent}' names '{noun}', which is not a catalogue noun.");
             }
 

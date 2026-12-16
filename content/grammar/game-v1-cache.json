@@ -851,6 +851,12 @@
       "matches": []
     },
     {
+      "key": "0e4c825d923abf6b6ae4f369a9433de1145c5ab9f3ba187fa806ed7aa6281da8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí claro",
+      "matches": []
+    },
+    {
       "key": "0e5995759ba5c9ea536051c481465cc4e7bd35f7c4a506869c0edfeaec2d57d4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "una espada",
@@ -10441,6 +10447,12 @@
       "matches": []
     },
     {
+      "key": "9fc75b7dee0f0f49b7d5ad849ae6a7419860f00838b19fc1428b80aa82bf1aac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No quiero una habitación",
+      "matches": []
+    },
+    {
       "key": "9fc88a2397f9341d636e91f7bc0d816d3c2491f3dee0c47ba602494ad7b955ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la bolsa",
@@ -11727,6 +11739,12 @@
       "key": "b241c461f2660664ee81b9e9f25ffda8027287223453a957bb781a4da4eb738c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el campamento",
+      "matches": []
+    },
+    {
+      "key": "b2426081cc4e5d14243fa5bf43899a97eccf6806970d3535c9e988e105dc21ef",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una cama por favor",
       "matches": []
     },
     {
@@ -13711,6 +13729,12 @@
       "key": "d2907489bad18d230d113718aea6ff781bd32364f277baa2caf85d9065bbdd88",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Pon la masa en el horno.",
+      "matches": []
+    },
+    {
+      "key": "d2a27f63689a9aff863aec6d079af4e5a6557df94d4e9414ccf62df244e6dd57",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una cama por favor",
       "matches": []
     },
     {

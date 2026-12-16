@@ -620,7 +620,7 @@
     },
     {
       "promptId": "innkeeper.offer",
-      "answerSetId": "yes-no",
+      "answerSetId": "inn-meet",
       "allowedIntentIds": ["confirm", "deny", "ask_help", "dont_know", "request_item", "ask_availability", "ask_price", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "innkeeper",
       "text": "¿Quieres una habitación?"
@@ -634,7 +634,7 @@
     },
     {
       "promptId": "innkeeper.given",
-      "answerSetId": "yes-no",
+      "answerSetId": "inn-meet",
       "allowedIntentIds": ["confirm", "request_item", "ask_availability", "ask_help", "dont_know", "greet", "ask_wellbeing", "state_wellbeing", "state_weather", "ask_weather", "thank", "farewell", "ask_activity", "ask_name", "ask_directions", "ask_repeat", "ask_slower"],
       "agentId": "innkeeper",
       "text": "Buenas noches."

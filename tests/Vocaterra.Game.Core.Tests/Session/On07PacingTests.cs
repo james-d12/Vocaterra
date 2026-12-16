@@ -14,7 +14,7 @@ namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
 /// ON07: crafting introduced later with a useful recipe, "Light the fire" objective and contextual prompt on player camp rings,
-/// optional river bottle filling prompt without blocking the walk, and gentler needs until the first night's sleep.
+/// optional river bottle filling prompt without blocking the walk, and consistent needs settings from day one.
 /// </summary>
 public sealed class On07PacingTests
 {
@@ -86,37 +86,27 @@ public sealed class On07PacingTests
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.WaterBottle));
     }
 
-    [Fact]
-    public void NeedsDrainGentlerBeforeFirstNightSoSlowReaderReachesInnComfortably()
+    [Theory]
+    [InlineData(1.0)]
+    [InlineData(0.5)]
+    public void TheSelectedNeedsRateAppliesFromTheFirstDay(double rate)
     {
         var day1 = TestGame.NewSession();
         var day2 = TestGame.NewSession();
         day2.Day = 2;
+        day1.NeedsRate = day2.NeedsRate = rate;
 
-        Assert.True(day1.BeforeFirstNight);
-        Assert.False(day2.BeforeFirstNight);
-
-        for (var i = 0; i < 600; i++) // 10 seconds active play
+        for (var i = 0; i < 600; i++)
         {
             day1.Step(Idle);
             day2.Step(Idle);
         }
 
-        var drop1 = 100 - day1.Needs.Value(NeedMeter.Hunger);
-        var drop2 = 100 - day2.Needs.Value(NeedMeter.Hunger);
-        Assert.InRange(day1.Data.Needs.FirstNightRateFactor, 0.01, 0.99);
-        Assert.Equal(drop2 * day1.Data.Needs.FirstNightRateFactor, drop1, 6);
-
-        // Even 10 full minutes of active play on Day 1 leaves a slow reader comfortably alive and above critical thresholds.
-        for (var i = 0; i < 36000; i++)
+        foreach (var meter in new[] { NeedMeter.Hunger, NeedMeter.Thirst, NeedMeter.Sleep })
         {
-            day1.Step(Idle);
+            Assert.True(day1.Needs.Value(meter) < 100);
+            Assert.Equal(day2.Needs.Value(meter), day1.Needs.Value(meter), 6);
         }
-
-        Assert.Equal(0, day1.DeathCount);
-        Assert.True(day1.Needs.Value(NeedMeter.Hunger) > 50, $"expected comfortable Day 1 hunger, got {day1.Needs.Value(NeedMeter.Hunger)}");
-        Assert.True(day1.Needs.Value(NeedMeter.Thirst) > 40, $"expected comfortable Day 1 thirst, got {day1.Needs.Value(NeedMeter.Thirst)}");
-        Assert.True(day1.Needs.Value(NeedMeter.Sleep) > 75, $"expected comfortable Day 1 sleep, got {day1.Needs.Value(NeedMeter.Sleep)}");
     }
 
     private static void SelectItem(VoxelSession session, ItemId item)

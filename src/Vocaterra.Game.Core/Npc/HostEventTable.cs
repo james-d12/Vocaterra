@@ -72,7 +72,7 @@ public sealed class HostEventTable
                     "procedure_slower" => new NpcEffect(NpcEffectKind.ProcedureSlower),
                     "procedure_help" => new NpcEffect(NpcEffectKind.ProcedureHelp),
                     "give_missing" => new NpcEffect(NpcEffectKind.GiveMissing),
-                    "grant_lodging" => new NpcEffect(NpcEffectKind.GrantLodging),
+                    "grant_lodging" => new NpcEffect(NpcEffectKind.GrantLodging, Asked: AskedNouns(action, npc, name)),
                     "sell_plot" => new NpcEffect(NpcEffectKind.SellPlot, ItemNamed(items, Text(action, "item"))),
                     "teach_recipe" => new NpcEffect(NpcEffectKind.TeachRecipe, Procedure: OptionalText(action, "procedure")),
                     "start_procedure" => new NpcEffect(NpcEffectKind.StartProcedure, Procedure: OptionalText(action, "procedure")),
@@ -129,7 +129,7 @@ public sealed class HostEventTable
             : throw new InvalidDataException($"{GameFiles.HostEvents}: the count of {npc}'s '{name}' must be \"{NpcEffect.QuantitySlot}\" or a number from 1 to the item's stack.");
     }
 
-    // The nouns whose request a gift answers (V21, "asked"): a list of catalogue lemmas, or none when the gift does not depend on the request.
+    // The nouns whose request a gift or a lodging offer answers (V21, "asked").
     private static IReadOnlyList<string>? AskedNouns(JsonElement action, string npc, string name)
     {
         if (!action.TryGetProperty("asked", out var asked))

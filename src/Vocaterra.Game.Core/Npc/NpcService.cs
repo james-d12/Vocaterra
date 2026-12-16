@@ -661,11 +661,17 @@ public sealed partial class NpcService
         var line = CleanTranscript(said);
         var verdict = analysis.Verdict;
         double? confidence = clip is null ? null : UncertaintyRule.MeanWordConfidence(analysis.Asr);
-        if (confidence is { } sure && UncertaintyRule.IsTooUnsure(verdict.Communicated, sure))
+        // A partial request may match a greeting ("quiero hola por favor") or just a quantity
+        // ("quiero un por favor"). Ask again before awarding credit or advancing the conversation.
+        var partialRequest = npc == LodgingAgent && verdict.Intent.Value switch
         {
-            // The core would understand the line but the recognizer was not sure of its words (D-game-9): ask again and let nothing happen. The
-            // turn is not completed, so the conversation, the learner, the repeat counts and the world stay as they were.
-            return Unsure(agent, npc, promptId, line, sure, utterance, hostStateHash) with { HeardOpen = heardOpen };
+            Greeting.Intent => analysis.Words?.Any(static word => word.Reading?.Pos == "verb") == true,
+            "request_item" => !verdict.Slots.ContainsKey(NpcEffect.ItemSlot),
+            _ => false,
+        };
+        if (partialRequest || (confidence is { } sure && UncertaintyRule.IsTooUnsure(verdict.Communicated, sure)))
+        {
+            return Unsure(agent, npc, promptId, line, confidence, utterance, hostStateHash) with { HeardOpen = heardOpen };
         }
 
         // V27: in free talk a line the prompt does not take but the core understands (M72) gets the NPC's one off-prompt line and nothing else: it is no failed attempt. A
@@ -802,7 +808,20 @@ public sealed partial class NpcService
         // W03: the fail-forward is the NPC's own rule (patience in its file), counted at the prompt it names.
         if (!offPrompt && _patience.TryGetValue(npc, out var patience) && string.Equals(promptId, patience.Prompt, StringComparison.Ordinal))
         {
-            failForward = FailForward(patience, agent, verdict, result, now, hostStateHash, hostEvents, followUp, productive: ExchangeMade(agent, hostEvents, countedSlots, scene));
+            // D-game-32: two genuine misses or an explicit "no sé" keep the bed accessible.
+            // Social turns, refusals, help, partial requests and uncertain recognition never count.
+            var lodgingMiss = !uncertain && (verdict.Communicated
+                ? verdict.Intent.Value == "dont_know"
+                : verdict.Intent.Value == "unknown" && result.Words?.Any(static word => word.Reading?.Pos == "verb") != true);
+            if (npc != LodgingAgent || lodgingMiss)
+            {
+                failForward = FailForward(patience, agent, verdict, result, now, hostStateHash, hostEvents, followUp, productive: ExchangeMade(agent, hostEvents, countedSlots, scene));
+            }
+            else
+            {
+                agent.Unproductive = 0;
+                agent.Helped = false;
+            }
         }
 
         var step = offPrompt ? null : result.Repair; // V27: no repair line of any kind after an off-prompt reply
@@ -949,7 +968,7 @@ public sealed partial class NpcService
             agent.Helped = true;
         }
 
-        var spent = result.Repair?.Kind == RepairKind.GiveUp
+        var spent = (agent.Id != LodgingAgent && result.Repair?.Kind == RepairKind.GiveUp)
             || agent.Unproductive >= rule.Misses
             || (agent.Helped && agent.Unproductive >= rule.AfterHelp);
         if (!spent)
@@ -1000,10 +1019,14 @@ public sealed partial class NpcService
         string.Join(' ', transcript.Replace(GrammarBuilder.UnknownToken, " ", StringComparison.Ordinal).Split(' ', StringSplitOptions.RemoveEmptyEntries));
 
     // The turn for a spoken line the recognizer was not sure of: the NPC asks again from the bundle's guide.uncertain pool, nothing else happens.
-    private GuideTurn Unsure(Agent agent, string npc, string promptId, string line, double confidence, ConversationContext utterance, string hostStateHash)
+    private GuideTurn Unsure(Agent agent, string npc, string promptId, string line, double? confidence, ConversationContext utterance, string hostStateHash)
     {
         var rng = SeededRng.ForInteraction(utterance.WorldSeed, UncertainStream, utterance.AgentState.InteractionCounter + agent.Uncertain);
-        agent.Uncertain++;
+        if (confidence is not null)
+        {
+            agent.Uncertain++;
+        }
+
         return new GuideTurn(
             line,
             "unknown",
@@ -1020,11 +1043,11 @@ public sealed partial class NpcService
             null,
             hostStateHash,
             SlotMap.Empty,
-            Input: InputKind.Spoken,
+            Input: confidence is null ? InputKind.Typed : InputKind.Spoken,
             Confidence: confidence,
             Npc: npc,
             Prompt: promptId,
-            Uncertain: true);
+            Uncertain: confidence is not null);
     }
 
     /// <summary>

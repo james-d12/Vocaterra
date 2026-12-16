@@ -220,8 +220,7 @@ public sealed class PlayerNeeds
     /// </summary>
     /// <param name="ticks">How many world ticks.</param>
     /// <param name="activity">What the player did through them.</param>
-    /// <param name="extraDriveScale">Optional multiplier on hunger, thirst and sleep drain (ON07: gentler before first night).</param>
-    public void Step(int ticks, NeedActivity activity, double extraDriveScale = 1.0)
+    public void Step(int ticks, NeedActivity activity)
     {
         if (ticks <= 0 || IsDead)
         {
@@ -231,7 +230,7 @@ public sealed class PlayerNeeds
         var seconds = ticks / (double)NeedsData.TicksPerSecond;
         var sprinting = activity == NeedActivity.Sprinting && CanSprint;
         var gathering = activity == NeedActivity.Gathering;
-        var fallSeconds = seconds * RateFactor * extraDriveScale;
+        var fallSeconds = seconds * RateFactor;
         var sheet = Stats();
         _hunger = Fall(_hunger, _data.Of(Drive.Hunger), fallSeconds * StatRules.Read(sheet, StatKeys.HungerDrain), sprinting, gathering);
         _thirst = Fall(_thirst, _data.Of(Drive.Thirst), fallSeconds * StatRules.Read(sheet, StatKeys.ThirstDrain) * ThirstFactor, sprinting, gathering);

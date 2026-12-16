@@ -16,7 +16,6 @@ public sealed class RelaxedNeedsTests
     private static VoxelSession Playing(bool relaxed)
     {
         var session = TestGame.NewSession();
-        session.Day = 2; // past the first night: ON07 makes the drives gentler before it, and these tests measure the plain rate
         session.RelaxedNeeds = relaxed;
         for (var slot = 0; slot < session.Simulation.Inventory.SlotCount; slot++)
         {

@@ -198,8 +198,8 @@ name the new action, new Spanish, familiar language reused and the next opportun
 steps. Introduce crafting later with a useful recipe. When camping becomes relevant, make **Light the fire**
 the objective and show the action at a valid ring with a torch. Test both crafting and actually lighting it.
 
-**Playtest choices.** Start by offering bottle filling at the river without blocking the walk. Try gentler needs
-until the first night and recovery near the forest encounter until lodging is available. Check that a slow reader
+**Playtest choices.** Start by offering bottle filling at the river without blocking the walk. Use the player's needs
+settings from the start. Keep recovery near the forest encounter until lodging is available. Check that a slow reader
 can reach the inn comfortably. Adjust these choices, quantities and distances from playtests.
 
 ## Separate work after the opening

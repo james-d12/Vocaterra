@@ -16,14 +16,6 @@ public sealed class NeedsSessionTests
         }
     }
 
-    // A session past its first night: ON07 makes hunger, thirst and sleep fall gently (gentle.Data.Needs.FirstNightRateFactor) until then, and these tests measure the plain rate.
-    private static VoxelSession Steady()
-    {
-        var session = TestGame.NewSession();
-        session.Day = 2;
-        return session;
-    }
-
     private static IReadOnlyList<WorldEvent> StageEvents(VoxelSession session) =>
         session.Events.OfType<WorldEvent>().Where(static e => e.Name == WorldEvents.NeedStage).ToList();
 
@@ -41,7 +33,7 @@ public sealed class NeedsSessionTests
     [Fact]
     public void TheNeedsFallInActivePlay()
     {
-        var session = Steady();
+        var session = TestGame.NewSession();
         Assert.True(session.PlayActive);
 
         Tick(session, 600);
@@ -49,22 +41,6 @@ public sealed class NeedsSessionTests
         Assert.True(session.Needs.Value(NeedMeter.Hunger) < 100);
         Assert.True(session.Needs.Value(NeedMeter.Thirst) < session.Needs.Value(NeedMeter.Hunger));
         Assert.Equal(100 - (10 / 36.0), session.Needs.Value(NeedMeter.Hunger), 6);
-    }
-
-    [Fact]
-    public void BeforeTheFirstNightTheDrivesFallGentlyAndAfterItAtThePlainRate()
-    {
-        var gentle = TestGame.NewSession();
-        var plain = Steady();
-        Assert.True(gentle.BeforeFirstNight);
-        Assert.False(plain.BeforeFirstNight);
-
-        Tick(gentle, 600);
-        Tick(plain, 600);
-
-        var gentleDrop = 100 - gentle.Needs.Value(NeedMeter.Hunger);
-        var plainDrop = 100 - plain.Needs.Value(NeedMeter.Hunger);
-        Assert.Equal(plainDrop * gentle.Data.Needs.FirstNightRateFactor, gentleDrop, 6);
     }
 
     [Theory]
@@ -94,7 +70,7 @@ public sealed class NeedsSessionTests
     [Fact]
     public void TheNeedsResumeWhenPlayIsActiveAgainAndCountOnlyTheActiveTicks()
     {
-        var session = Steady();
+        var session = TestGame.NewSession();
         Tick(session, 360);
         session.PlayPauses = PlayPause.Book | PlayPause.Inventory;
         Tick(session, 3600);
@@ -121,7 +97,7 @@ public sealed class NeedsSessionTests
     [Fact]
     public void ANeedStageEventIsRaisedWhenThirstCrosses25AndNotForTheValueSet()
     {
-        var session = Steady();
+        var session = TestGame.NewSession();
         session.SetNeed(NeedMeter.Thirst, 30);
         Assert.Empty(StageEvents(session)); // the value set at launch is the start, not news
 

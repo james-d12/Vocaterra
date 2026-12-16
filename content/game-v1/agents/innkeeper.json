@@ -57,6 +57,7 @@
     {
       "id": "given",
       "transitions": [
+        { "onHostEvent": "innkeeper.not_room", "to": "idle", "actions": ["innkeeper.help"] },
         { "on": { "intent": "confirm", "communicated": true }, "to": "given", "actions": ["innkeeper.night"] },
         { "on": { "intent": "request_item", "communicated": true, "negated": true }, "to": "given", "actions": ["innkeeper.refuse"] },
         { "on": { "intent": "request_item", "communicated": true }, "to": "given", "actions": ["innkeeper.night"] },
