@@ -67,8 +67,7 @@ public sealed record LessonView(
 /// <param name="Title">The lesson's English title.</param>
 /// <param name="English">One line about it.</param>
 /// <param name="Resume">Whether the learner has begun it already.</param>
-/// <param name="Warmup">Whether it is the review deck's warm-up (X06) and not a lesson: the strip then offers Start and Skip.</param>
-public sealed record LessonOffer(string LessonId, string Title, string English, bool Resume, bool Warmup = false);
+public sealed record LessonOffer(string LessonId, string Title, string English, bool Resume);
 
 /// <summary>One step of a lesson as the record shows it: the step's id and how it ended.</summary>
 /// <param name="StepId">The step's id.</param>

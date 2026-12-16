@@ -47,7 +47,7 @@ public sealed partial record LaunchOptions
         + "                          the console, the session log and the saves say so. Not with --load, --session or --playtest (V12c)\n"
         + "  --sleep                 sleep at the nearest usable sleep place now (a bed with a room, a lit fire), as E there does, wherever the player stands: the next play session begins as a load of the save would\n"
         + "                          begin it (a usable place must exist; not in a playtest; it sleeps whatever the sleep drive says, where E needs it below 75, L01); a step (V12c)\n"
-        + "  --tips                  draw the first-time tips in a scripted run too (an interactive run always does; S16)\n"
+        + "  --tips                  enable first-time tips for this run (off by default)\n"
         + "  --third-person          start in the behind-the-shoulder view (S15; F5 switches between it and first person)\n"
         + "  --dusk                  hold the day clock at the dusk hour (21): the low orange sun, the warm light and lanterns that glow at full strength (S15, E02)\n"
         + "  --time <hour>           hold the day clock at an hour from 0 to 24 (fractions allowed: 7.5 is half past seven) so the sky, the fog and the light show it: 0 midnight, 5 dawn, 13 noon, 21 dusk (E02)\n"

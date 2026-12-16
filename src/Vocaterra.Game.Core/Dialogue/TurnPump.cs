@@ -20,6 +20,9 @@ public sealed class TurnPump(GuideSession session, DialogueModel dialogue, Func<
     /// <summary>The station's talk to the teacher (W08), or <see langword="null"/>: the turns it submitted are shown on the station's line, never in the dialogue panel.</summary>
     public TeacherTalk? Talk { get; set; }
 
+    /// <summary>Delivers isolated practice results without touching an open conversation.</summary>
+    public Action<AppliedTurn>? PracticeCompleted { get; set; }
+
     /// <summary>The diary screen (DY03), or <see langword="null"/>: the answers it submitted are shown on the diary's page, never in the dialogue panel.</summary>
     public DiaryScreen? Diary { get; set; }
 
@@ -52,7 +55,11 @@ public sealed class TurnPump(GuideSession session, DialogueModel dialogue, Func<
         var applied = session.Collect();
         foreach (var turn in applied)
         {
-            if (Talk?.Takes(turn) == true)
+            if (turn.Outcome.Request.Practice is not null)
+            {
+                PracticeCompleted?.Invoke(turn);
+            }
+            else if (Talk?.Takes(turn) == true)
             {
                 Talk.Complete(turn);
             }

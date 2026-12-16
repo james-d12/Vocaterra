@@ -5,7 +5,7 @@ using Vocaterra.Game.Core.Session;
 namespace Vocaterra.Game.Core.Tip;
 
 /// <summary>
-/// The first-time tips of the game (S16, D-game-13): support-language text (<c>game/tips.json</c> and the locale's <c>tip.&lt;id&gt;</c>), shown once each when something happens for the first time
+/// The optional first-time tips of the game (S16, D-game-13): support-language text (<c>game/tips.json</c> and the locale's <c>tip.&lt;id&gt;</c>), shown once each when something happens for the first time
 /// (the start, the first pickup, the first time the crosshair is on someone, the first talk...). A tip is offered by its trigger, shown one at a time for
 /// <see cref="ShowTicks"/> ticks of the game (or until it is dismissed), and never again; which tips were shown is saved with the game. Plain state: it counts
 /// the game's ticks, so a scripted run shows the same tips at the same moments on every machine.
@@ -31,8 +31,21 @@ public sealed class TipFeed
         _tips = tips;
     }
 
-    /// <summary>The tip on screen now, or <see langword="null"/>.</summary>
-    public TipSpec? Current => _current;
+    /// <summary>First-time tips are off until requested for this run, even when a save contains a tip.</summary>
+    public bool Enabled { get; private set; }
+
+    /// <summary>Starts the optional opening sequence or suspends the feed. Already shown tips are never requeued.</summary>
+    public void SetEnabled(bool enabled)
+    {
+        Enabled = enabled;
+        if (enabled)
+        {
+            Offer("start");
+        }
+    }
+
+    /// <summary>The tip on screen now, or <see langword="null"/>. A suspended tip cannot claim Enter.</summary>
+    public TipSpec? Current => Enabled ? _current : null;
 
     /// <summary>The ids of the tips shown so far, in ordinal order.</summary>
     public IReadOnlyList<string> Shown => _shown.Order(StringComparer.Ordinal).ToList();
@@ -63,6 +76,11 @@ public sealed class TipFeed
 
     private void Offer(Func<TipSpec, bool> matches)
     {
+        if (!Enabled)
+        {
+            return;
+        }
+
         foreach (var tip in _tips)
         {
             if (matches(tip) && !_shown.Contains(tip.Id) && !_queue.Contains(tip) && !Equals(_current, tip))
@@ -77,6 +95,11 @@ public sealed class TipFeed
     /// <param name="tick">The simulation tick.</param>
     public void Step(long tick)
     {
+        if (!Enabled)
+        {
+            return;
+        }
+
         if (_current is not null && tick - _since >= ShowTicks)
         {
             _current = null;

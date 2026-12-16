@@ -194,7 +194,6 @@ public sealed partial class VoxelGame : IDisposable
     // The autosave (X05, R04): the policy decides the frames; the file is the playtest's playtest.save, else autosave.save in the session folder.
     // A run with --no-autosave starts with it off (the menu's Autosave row switches it).
     private readonly AutosaveController? _autosave;
-    private bool _showTips; // the first-time tips are drawn (an interactive run, or --tips; the menu's First-time tips row)
 
     /// <summary>
     /// Creates the 3D game for a started session (its simulation is the scene's), the built scene, the NPCs' voices (S9) and the builder of a fresh
@@ -214,7 +213,7 @@ public sealed partial class VoxelGame : IDisposable
     {
         _host = host;
         _options = options;
-        _showTips = options.ShowsTips;
+        session.Tips.SetEnabled(options.Tips);
         // The player's settings (the menu issue): the save's, or a new game's defaults (high quality, the text at its largest), then the command line's over them for this run.
         _settings = PlayerSettings.Resolve(savedSettings, options.ToLaunchSettings());
         _canvas = new UiCanvas(_settings.TextPercent, () => (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
@@ -256,8 +255,6 @@ public sealed partial class VoxelGame : IDisposable
         _events = new EventPrinter(session.Events, _support.LinesFor, Console.WriteLine);
         _beacon = new BeaconDirector(session, Console.WriteLine, Console.Error.WriteLine);
         _lesson = new LessonFrontend(session, _dialogue, Console.WriteLine) { OnNote = _toasts.Show };
-        // ON02: no separate warm-up offer at Luna; deliberate practice happens in the journal and natural reuse happens in conversation.
-        session.Deck.Enabled = false;
         _ending.MarkSeen(session); // a game loaded after its ending does not play it again
         _speechModels = speechDownloads is null ? null : new SpeechModelsPanel(speechDownloads, session.Locale);
         _micCheck = options.ShowsMicCheck ? new MicCheckModel(session.LogMicCheck, session.Locale, session.Data.Words.Greeting) : null;
@@ -335,7 +332,9 @@ public sealed partial class VoxelGame : IDisposable
                 }
             },
             Console.WriteLine,
-            _diaryScreen);
+            _diaryScreen,
+            _listen);
+        _pump.PracticeCompleted = _bookScreen.CompletePractice;
         _dialogueScreen.OnPractisePhrase = phraseId =>
         {
             _dialogueScreen.Close();

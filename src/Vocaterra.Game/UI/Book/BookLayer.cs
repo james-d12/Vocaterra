@@ -88,13 +88,26 @@ public sealed class BookLayer : IFrameLayer
         // The headings: the page's name on the left page (32 px, in the ribbon's colour, a 2 px rule of the same colour under it), the summary on the right (meta ink, one rule).
         var left = geometry.ContentLeft;
         var right = geometry.ContentRight;
-        InkText(spriteBatch, big, Fit(big, BookTabs.LabelOf(view.Session.Locale, page), right - left), new Vector2(left, geometry.TitleTop), accent);
-        var summary = Fit(font, SummaryOf(view, page), geometry.DetailRight - geometry.DetailLeft);
-        InkText(spriteBatch, font, summary, new Vector2(geometry.DetailRight - DrawHelpers.Width(font, summary), geometry.TitleTop + 16), InkMeta);
+        if (view.Book.Practice.IsActive)
+        {
+            DrawPracticeDetail(spriteBatch, view, geometry, accent);
+            return;
+        }
+
+        var searchable = page is BookPage.Nouns or BookPage.Verbs or BookPage.Phrases or BookPage.Said;
+        var searchW = searchable ? Math.Min(210, (right - left) / 2) : 0;
+        InkText(spriteBatch, big, Fit(big, BookTabs.LabelOf(view.Session.Locale, page), right - left - searchW - 6), new Vector2(left, geometry.TitleTop), accent);
+        if (page is not (BookPage.Phrases or BookPage.Said))
+        {
+            var summary = Fit(font, SummaryOf(view, page), geometry.DetailRight - geometry.DetailLeft);
+            InkText(spriteBatch, font, summary, new Vector2(geometry.DetailRight - DrawHelpers.Width(font, summary), geometry.TitleTop + 16), InkMeta);
+        }
         spriteBatch.Draw(pixel, new Rectangle(left, geometry.RuleTop, right - left, 2), accent);
         spriteBatch.Draw(pixel, new Rectangle(geometry.DetailLeft, geometry.RuleTop, geometry.DetailRight - geometry.DetailLeft, 1), PageEdgeLine);
 
         // The left and right pages: Diary draws its own spread inside the book; every other page draws its list and detail block.
+        view.Book.DetailPractiseHit = default;
+        view.Book.DetailFavouriteHit = default;
         view.Book.SearchBoxHit = default;
         view.Book.DetailPinHit = default;
         view.Book.FilterHits = [];
@@ -105,15 +118,14 @@ public sealed class BookLayer : IFrameLayer
         }
         else
         {
-            if (page is BookPage.Nouns or BookPage.Verbs or BookPage.Phrases or BookPage.Said)
+            if (searchable)
             {
-                var searchW = Math.Min(210, Math.Max(130, (right - left) / 2));
                 var searchRect = new Rectangle(right - searchW, geometry.TitleTop + 10, searchW, 22);
                 spriteBatch.Draw(pixel, searchRect, view.Book.Filters.SearchFocused ? PageEdge : PaperShade);
                 DrawHelpers.Border(spriteBatch, pixel, searchRect, 1, view.Book.Filters.SearchFocused ? accent : PageEdgeLine);
                 var queryText = view.Book.Filters.Query.Length > 0
                     ? view.Book.Filters.Query + (view.Book.Filters.SearchFocused ? "_" : string.Empty)
-                    : (view.Book.Filters.SearchFocused ? "_" : "Search (/)");
+                    : (view.Book.Filters.SearchFocused ? "_" : view.Session.Locale.Ui("bookSearch"));
                 InkText(spriteBatch, font, Fit(font, queryText, searchRect.Width - 10), new Vector2(searchRect.X + 5, searchRect.Y + 3), view.Book.Filters.Query.Length > 0 || view.Book.Filters.SearchFocused ? Ink : InkMeta);
                 view.Book.SearchBoxHit = new BookRect(searchRect.X, searchRect.Y, searchRect.Width, searchRect.Height);
             }
@@ -128,7 +140,7 @@ public sealed class BookLayer : IFrameLayer
             var y = geometry.ContentTop;
             if (page is BookPage.Phrases or BookPage.Said)
             {
-                DrawFilterChips(spriteBatch, view, font, page, left, right, geometry.RuleTop + 3, accent);
+                DrawFilterChips(spriteBatch, view, font, page, geometry.DetailLeft, geometry.DetailRight, geometry.TitleTop + 10, accent);
             }
 
             if (lines.Count == 0)
@@ -154,11 +166,7 @@ public sealed class BookLayer : IFrameLayer
             view.Book.DetailFavouriteHit = default;
             var buttons = new List<BookRightButton>();
             var detailRow = selected < 0 ? FirstOnScreen(lines, offset, visible) : selected;
-            if (view.Book.Practice.IsActive)
-            {
-                DrawPracticeDetail(spriteBatch, view, geometry, accent);
-            }
-            else if (page == BookPage.Verbs)
+            if (page == BookPage.Verbs)
             {
                 DrawVerbDetail(spriteBatch, view, geometry, all, lines, detailRow, accent);
             }
@@ -245,61 +253,72 @@ public sealed class BookLayer : IFrameLayer
             BookPage.Nouns => session.Locale.Ui("bookKnownNouns", ("known", session.Words.Catalogue.Nouns.Count(noun => session.Words.RecordOf(noun.Lemma).Known).ToString(CultureInfo.InvariantCulture)), ("count", session.Words.Catalogue.Nouns.Count.ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Phrases => session.Locale.Ui("bookWithoutHelp", ("count", PhraseWithoutHelp(view).ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Diary => session.Locale.Ui("diaryToday", ("day", session.Day.ToString(CultureInfo.InvariantCulture))),
-            BookPage.Objectives => session is Core.Session.VoxelSession vs ? $"{vs.Objectives.Count(static o => o.Complete)}/{vs.Objectives.Count} done" : string.Empty,
+            BookPage.Objectives => session is Core.Session.VoxelSession vs ? session.Locale.Ui("bookDoneCount", ("done", vs.Objectives.Count(static o => o.Complete).ToString(CultureInfo.InvariantCulture)), ("total", vs.Objectives.Count.ToString(CultureInfo.InvariantCulture))) : string.Empty,
             _ => session.Locale.Ui("bookSession", ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
         };
     }
 
-    private static string EmptyText(LocaleText ui, BookPage page, bool filtered = false) => filtered ? "No matching entries." : page switch
+    private static string EmptyText(LocaleText ui, BookPage page, bool filtered = false) => filtered ? ui.Ui("bookNoMatches") : page switch
     {
         BookPage.Verbs => ui.Ui("bookNoVerbs"),
         BookPage.Said => ui.Ui("bookNothingSaid"),
-        BookPage.Objectives => "No objectives yet.",
+        BookPage.Objectives => ui.Ui("bookNoObjectives"),
         _ => string.Empty,
     };
 
     private static void DrawFilterChips(SpriteBatch spriteBatch, FrameView view, SpriteFontBase font, BookPage page, int left, int right, int top, Color accent)
     {
         var filters = view.Book.Filters;
+        var ui = view.Session.Locale;
         var chips = new List<(string Key, string Label, bool Active)>();
         if (page == BookPage.Phrases)
         {
-            chips.Add(("fav", filters.FavouritesOnly ? "* Favs" : "Favs", filters.FavouritesOnly));
-            chips.Add(("phrase-speaker", filters.PhraseSpeaker is { } sp ? view.Session.Locale.NpcName(sp) : "All speakers", filters.PhraseSpeaker is not null));
-            chips.Add(("familiarity", filters.Familiarity.ToString(), filters.Familiarity != PhraseFamiliarityFilter.All));
+            chips.Add(("fav", ui.Ui("bookFavs"), filters.FavouritesOnly));
+            chips.Add(("phrase-speaker", filters.PhraseSpeaker is { } sp ? view.Session.Locale.NpcName(sp) : ui.Ui("bookSpeakers"), filters.PhraseSpeaker is not null));
+            chips.Add(("familiarity", ui.Ui(filters.Familiarity switch
+            {
+                PhraseFamiliarityFilter.Encountered => "bookMet",
+                PhraseFamiliarityFilter.WithHelp => "bookSectionWithHelp",
+                PhraseFamiliarityFilter.WithoutHelp => "bookSectionWithoutHelp",
+                PhraseFamiliarityFilter.NotMet => "bookSectionNotMet",
+                _ => "bookAll",
+            }), filters.Familiarity != PhraseFamiliarityFilter.All));
         }
         else if (page == BookPage.Said)
         {
             var spLabel = filters.SaidSpeaker switch
             {
-                null => "All",
-                "diary" => "Diary",
-                "practice" => "Practice",
+                null => ui.Ui("bookSpeakers"),
+                "diary" => ui.Ui("bookTabDiary"),
+                "practice" => ui.Ui("bookPractice"),
                 var id => view.Session.Locale.NpcName(id),
             };
             chips.Add(("said-speaker", spLabel, filters.SaidSpeaker is not null));
-            chips.Add(("said-mistakes", "Mistakes", filters.SaidMistakesOnly));
+            var lesson = filters.SaidLesson switch
+            {
+                null => ui.Ui("bookAnyLesson"),
+                "*" => ui.Ui("bookOnlyLessons"),
+                var id => view.Session.Lessons.Record.FirstOrDefault(l => l.LessonId == id)?.Title ?? id,
+            };
+            chips.Add(("said-lesson", lesson, filters.SaidLesson is not null));
+            chips.Add(("said-mistakes", ui.Ui("bookMistakes"), filters.SaidMistakesOnly));
         }
 
         if (filters.HasActiveFilter)
         {
-            chips.Add(("clear", "Clear", false));
+            chips.Add(("clear", ui.Ui("bookClear"), false));
         }
 
         var hits = new List<(string Key, BookRect Rect)>();
         var x = left;
         foreach (var (key, label, active) in chips)
         {
-            var w = (int)Math.Ceiling(DrawHelpers.Width(font, label)) + 12;
-            if (x + w > right)
-            {
-                break;
-            }
+            var w = Math.Min((right - left + 6) / chips.Count - 6, (int)Math.Ceiling(DrawHelpers.Width(font, label)) + 12);
 
             var rect = new Rectangle(x, top, w, 18);
             spriteBatch.Draw(view.Pixel, rect, active ? accent : PaperShade);
             DrawHelpers.Border(spriteBatch, view.Pixel, rect, 1, PageEdgeLine);
-            DrawHelpers.Text(spriteBatch, font, label, new Vector2(x + 6, top + 1), active ? UiPalette.RibbonLabel.ToColor() : Ink);
+            DrawHelpers.Text(spriteBatch, font, Fit(font, label, w - 8), new Vector2(x + 4, top + 1), active ? UiPalette.RibbonLabel.ToColor() : Ink);
             hits.Add((key, new BookRect(rect.X, rect.Y, rect.Width, rect.Height)));
             x += w + 6;
         }
@@ -391,7 +410,7 @@ public sealed class BookLayer : IFrameLayer
 
     // Whether the entry's text is drawn in the strong weight (D-game-28): known entries (not a line the learner said), the next lesson and the line that offers the review.
     private static bool IsStrong(BookLine line) =>
-        (line.Tone == BookTone.Known && line.Mark is null or BookMark.Done) || line.Next || (line.Tone == BookTone.Gold && string.Equals(line.Practise, BookPractise.ReviewNow, StringComparison.Ordinal));
+        (line.Tone == BookTone.Known && line.Mark is null or BookMark.Done) || line.Next;
 
     // One entry: the selection under it, then from the left its mark or icon, text and aside; from the right its button, pips or lamps and right-hand text.
     private static void DrawEntry(SpriteBatch spriteBatch, FrameView view, SpriteFontBase font, BookLine line, int left, int right, int top, bool selected, Color accent)
@@ -412,11 +431,11 @@ public sealed class BookLayer : IFrameLayer
         }
         else if (line.Practise is not null)
         {
-            // The "Practise again" button of a completed lesson (S26), or the Phrases page's "Review now" (X06), at the right edge of its line.
+            // The "Practise again" button of a completed lesson (S26), at the right edge of its line.
             var box = new Rectangle(right - BookPractise.ButtonWidth, top + 1, BookPractise.ButtonWidth, BookGeometry.LineHeight - 3);
             spriteBatch.Draw(pixel, box, new Color(246, 236, 210));
             DrawHelpers.Border(spriteBatch, pixel, box, 1, InkKnown);
-            var practise = BookPractise.Label(view.Session.Locale, line.Practise, line.Ask);
+            var practise = BookPractise.Label(view.Session.Locale, line.Ask);
             var labelWidth = (int)DrawHelpers.Width(font, practise);
             InkText(spriteBatch, font, practise, new Vector2(box.X + ((box.Width - labelWidth) / 2), top + 1), InkKnown);
             rightEdge = box.X - BookSpeakers.Gap;
@@ -516,7 +535,7 @@ public sealed class BookLayer : IFrameLayer
             {
                 var pinRect = new Rectangle(left, y + 2, 142, 22);
                 spriteBatch.Draw(view.Pixel, pinRect, pinned ? Highlight : accent);
-                DrawHelpers.Text(spriteBatch, font, pinned ? "Unpin HUD (P)" : "Pin to HUD (P)", new Vector2(pinRect.X + 8, pinRect.Y + 3), pinned ? Ink : UiPalette.RibbonLabel.ToColor());
+                DrawHelpers.Text(spriteBatch, font, view.Session.Locale.Ui(pinned ? "bookUnpin" : "bookPin"), new Vector2(pinRect.X + 8, pinRect.Y + 3), pinned ? Ink : UiPalette.RibbonLabel.ToColor());
                 view.Book.DetailPinHit = new BookRect(pinRect.X, pinRect.Y, pinRect.Width, pinRect.Height);
             });
         }
@@ -526,15 +545,15 @@ public sealed class BookLayer : IFrameLayer
             var isFav = view.Session.IsFavouritePhrase(phraseId);
             sheet.Add(28, y =>
             {
-                var practiseRect = new Rectangle(left, y + 2, 118, 22);
+                var practiseRect = new Rectangle(left, y + 2, Math.Min(118, (width - 8) / 2), 22);
                 spriteBatch.Draw(view.Pixel, practiseRect, accent);
-                DrawHelpers.Text(spriteBatch, font, "Practise (P)", new Vector2(practiseRect.X + 8, practiseRect.Y + 3), UiPalette.RibbonLabel.ToColor());
+                DrawHelpers.Text(spriteBatch, font, Fit(font, view.Session.Locale.Ui("bookPractiseKey"), practiseRect.Width - 10), new Vector2(practiseRect.X + 8, practiseRect.Y + 3), UiPalette.RibbonLabel.ToColor());
                 view.Book.DetailPractiseHit = new BookRect(practiseRect.X, practiseRect.Y, practiseRect.Width, practiseRect.Height);
 
-                var favRect = new Rectangle(practiseRect.Right + 10, y + 2, 134, 22);
+                var favRect = new Rectangle(practiseRect.Right + 8, y + 2, Math.Min(134, width - practiseRect.Width - 8), 22);
                 spriteBatch.Draw(view.Pixel, favRect, isFav ? Highlight : PaperShade);
                 DrawHelpers.Border(spriteBatch, view.Pixel, favRect, 1, PageEdgeLine);
-                InkText(spriteBatch, font, isFav ? "* Favourited (F)" : "Favourite (F)", new Vector2(favRect.X + 8, favRect.Y + 3), Ink);
+                InkText(spriteBatch, font, Fit(font, view.Session.Locale.Ui(isFav ? "bookFavourited" : "bookFavourite"), favRect.Width - 10), new Vector2(favRect.X + 8, favRect.Y + 3), Ink);
                 view.Book.DetailFavouriteHit = new BookRect(favRect.X, favRect.Y, favRect.Width, favRect.Height);
             });
         }
@@ -547,72 +566,81 @@ public sealed class BookLayer : IFrameLayer
         PaintDetail(spriteBatch, view, geometry, font, sheet, row);
     }
 
-    // ON02: direct optional practice card on the right page, returning to the exact same entry afterwards.
+    // During recall the left page carries only the English cue, so the selected row cannot give away the answer.
     private static void DrawPracticeDetail(SpriteBatch spriteBatch, FrameView view, BookGeometry geometry, Color accent)
     {
         var practice = view.Book.Practice;
         var font = view.Fonts.Get(FontProvider.NativeSize);
         var big = view.Fonts.Get(FontProvider.NativeSize * 2);
+        var ui = view.Session.Locale;
         var pixel = view.Pixel;
         var left = geometry.DetailLeft;
         var width = geometry.DetailRight - left;
-        var y = geometry.ContentTop;
-
-        InkText(spriteBatch, big, "Practise", new Vector2(left, y), accent);
-        y += 38;
-        InkText(spriteBatch, font, Fit(font, practice.English, width), new Vector2(left, y), Ink, strong: true);
-        y += 26;
-
-        if (practice.Assisted)
+        var y = geometry.TitleTop;
+        InkText(spriteBatch, big, ui.Ui("practise"), new Vector2(geometry.ContentLeft, y), accent);
+        y += 40;
+        foreach (var line in Wrap(font, practice.English, width))
         {
-            var helpBox = new Rectangle(left, y, width, 28);
-            spriteBatch.Draw(pixel, helpBox, PaperShade);
-            InkText(spriteBatch, font, Fit(font, practice.Spanish, width - 12), new Vector2(left + 6, y + 6), InkKnown);
-            y += 34;
-        }
-        else
-        {
-            InkText(spriteBatch, font, "Say or type it in Spanish (Tab: show help)", new Vector2(left, y), InkMeta);
-            y += 24;
+            InkText(spriteBatch, font, line, new Vector2(geometry.ContentLeft, y), Ink, strong: true);
+            y += BookGeometry.LineHeight;
         }
 
-        var inputBox = new Rectangle(left, y, width, 28);
-        spriteBatch.Draw(pixel, inputBox, PageEdge);
-        DrawHelpers.Border(spriteBatch, pixel, inputBox, 1, accent);
-        var typed = practice.Entry.Text + "_";
-        InkText(spriteBatch, font, Fit(font, typed, width - 12), new Vector2(left + 6, y + 6), Ink);
-        y += 36;
+        var model = practice.LastOutcome?.Correction ?? (practice.Assisted ? practice.Spanish : null);
+        if (model is not null)
+        {
+            y += 10;
+            foreach (var line in Wrap(font, ui.Ui("bookModel", ("text", model)), width))
+            {
+                InkText(spriteBatch, font, line, new Vector2(geometry.ContentLeft, y), InkKnown);
+                y += BookGeometry.LineHeight;
+            }
+        }
 
-        var submitRect = new Rectangle(left, y, 108, 24);
-        spriteBatch.Draw(pixel, submitRect, accent);
-        DrawHelpers.Text(spriteBatch, font, "Check (Enter)", new Vector2(submitRect.X + 8, submitRect.Y + 4), UiPalette.RibbonLabel.ToColor());
-        practice.SubmitHit = new BookRect(submitRect.X, submitRect.Y, submitRect.Width, submitRect.Height);
+        y = geometry.TitleTop;
+        var prompt = practice.Listening ? ui.Ui("diaryListening") : practice.Pending is not null ? ui.Ui("diaryThinking") : practice.Notice ?? ui.Ui("bookVoicePrompt");
+        foreach (var line in Wrap(font, prompt, width))
+        {
+            InkText(spriteBatch, font, line, new Vector2(left, y), InkMeta);
+            y += BookGeometry.LineHeight;
+        }
 
-        var helpRect = new Rectangle(submitRect.Right + 8, y, 96, 24);
-        spriteBatch.Draw(pixel, helpRect, PaperShade);
-        DrawHelpers.Border(spriteBatch, pixel, helpRect, 1, PageEdgeLine);
-        InkText(spriteBatch, font, "Help (Tab)", new Vector2(helpRect.X + 8, helpRect.Y + 4), Ink);
-        practice.HelpHit = new BookRect(helpRect.X, helpRect.Y, helpRect.Width, helpRect.Height);
+        var input = new Rectangle(left, y + 6, width, 28);
+        spriteBatch.Draw(pixel, input, PageEdge);
+        DrawHelpers.Border(spriteBatch, pixel, input, 1, accent);
+        var text = practice.Entry.Text.Insert(practice.Entry.Caret, "|");
+        while (DrawHelpers.Width(font, text) > width - 12 && text.IndexOf('|') > 0)
+        {
+            text = text[1..];
+        }
 
-        var backRect = new Rectangle(helpRect.Right + 8, y, 92, 24);
-        spriteBatch.Draw(pixel, backRect, PaperShade);
-        DrawHelpers.Border(spriteBatch, pixel, backRect, 1, PageEdgeLine);
-        InkText(spriteBatch, font, "Back (Esc)", new Vector2(backRect.X + 8, backRect.Y + 4), Ink);
-        practice.BackHit = new BookRect(backRect.X, backRect.Y, backRect.Width, backRect.Height);
-        y += 36;
+        InkText(spriteBatch, font, Fit(font, text, width - 12), new Vector2(left + 6, input.Y + 6), Ink);
+        var x = left;
+        y = input.Bottom + 8;
+        BookRect Button(string label, bool primary = false)
+        {
+            var w = Math.Min(width, (int)Math.Ceiling(DrawHelpers.Width(font, label)) + 14);
+            if (x + w > geometry.DetailRight)
+            {
+                x = left;
+                y += 30;
+            }
 
+            var button = new Rectangle(x, y, w, 24);
+            spriteBatch.Draw(pixel, button, primary ? accent : PaperShade);
+            InkText(spriteBatch, font, label, new Vector2(x + 7, y + 4), primary ? UiPalette.RibbonLabel.ToColor() : Ink);
+            x += w + 6;
+            return new BookRect(button.X, y, w, 24);
+        }
+
+        practice.SubmitHit = Button(ui.Ui("bookSubmit"), primary: true);
+        practice.HelpHit = Button(ui.Ui("bookHelp"));
+        practice.BackHit = Button(ui.Ui("bookBack"));
         if (practice.LastOutcome is { } outcome)
         {
-            var statusColour = outcome.Understood ? MarkGood : MarkMiss;
-            var status = outcome.Understood
-                ? (outcome.Assisted ? "Understood (with help)" : "Understood (independent)")
-                : "Not quite — try again";
-            InkText(spriteBatch, font, status, new Vector2(left, y), statusColour, strong: true);
-            y += 22;
-            if (outcome.Correction is { } correction)
-            {
-                InkText(spriteBatch, font, Fit(font, $"Model: {correction}", width), new Vector2(left, y), InkSeen);
-            }
+            y += 36;
+            var status = ui.Ui(outcome.Understood ? outcome.Assisted ? "bookHelped" : "bookUnaided" : "bookRetry");
+            InkText(spriteBatch, font, Fit(font, status, width), new Vector2(left, y), outcome.Understood ? MarkGood : MarkMiss, strong: true);
+            InkText(spriteBatch, font, Fit(font, outcome.Text, width), new Vector2(left, y + 22), Ink);
         }
     }
 

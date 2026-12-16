@@ -1,5 +1,3 @@
-using System.Globalization;
-using System.Text;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Learner;
@@ -143,7 +141,9 @@ public abstract partial class GuideSession
     {
         var row = Phrases.Find(practice.PhraseId);
         var expected = row?.Spanish ?? practice.PhraseId;
-        var understood = MatchesPracticeTarget(row, grade);
+        // Shared intents (e.g. directions) do not distinguish the bakery from the smithy.
+        var said = PhraseSheet.Plain(grade.Transcript);
+        var understood = said.Length > 0 && row is not null && row.Texts.Any(t => string.Equals(PhraseSheet.Plain(t), said, StringComparison.Ordinal));
 
         Learner.Append(new InputEntry(
             Learner.NextId,
@@ -185,58 +185,5 @@ public abstract partial class GuideSession
             grade.Errors ?? [],
             expected,
             correction);
-    }
-
-    private static bool MatchesPracticeTarget(PhraseRow? row, CheckGrade grade)
-    {
-        if (row is null)
-        {
-            return grade.Communicated;
-        }
-
-        if (grade.DontKnow)
-        {
-            return false;
-        }
-
-        if (string.Equals(NormalizeForPractice(grade.Transcript), NormalizeForPractice(row.Spanish), StringComparison.Ordinal))
-        {
-            return true;
-        }
-
-        if (!grade.Communicated)
-        {
-            return false;
-        }
-
-        return string.IsNullOrEmpty(row.Intent) || string.Equals(grade.Intent, row.Intent, StringComparison.Ordinal);
-    }
-
-    private static string NormalizeForPractice(string text)
-    {
-        var decomposed = text.Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD);
-        var sb = new StringBuilder(decomposed.Length);
-        var lastSpace = true;
-        foreach (var ch in decomposed)
-        {
-            var cat = CharUnicodeInfo.GetUnicodeCategory(ch);
-            if (cat == UnicodeCategory.NonSpacingMark)
-            {
-                continue;
-            }
-
-            if (char.IsLetterOrDigit(ch))
-            {
-                sb.Append(ch);
-                lastSpace = false;
-            }
-            else if (!lastSpace)
-            {
-                sb.Append(' ');
-                lastSpace = true;
-            }
-        }
-
-        return sb.ToString().Trim();
     }
 }

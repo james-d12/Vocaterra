@@ -357,6 +357,7 @@ public sealed partial class VoxelGame
     {
         _dialogueScreen.CancelListening();
         _diaryScreen.CancelListening();
+        _bookScreen.CancelListening();
         if (_checks.Screen is { Listening: true })
         {
             _checks.CancelListening();
