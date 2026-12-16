@@ -15,6 +15,24 @@ namespace Vocaterra.Game.Core.Tests.Dialogue;
 public sealed class DialogueScreenTests
 {
     [Fact]
+    public void PracticeShortcutAndClickUseTheSameSuggestionAndKeepTalking()
+    {
+        var (screen, dialogue, session, _) = Make();
+        screen.Open("shopkeeper", 'e');
+        session.FinishKeyWords();
+        var phrase = session.Support.Suggestions[0].PhraseId;
+        var selected = new List<string>();
+        screen.OnPractisePhrase = selected.Add;
+        screen.HandleInput(Pressed(GameKey.P));
+        Assert.True(dialogue.SuggestionsExpanded);
+        screen.HandleInput(Pressed(GameKey.B));
+        screen.SuggestionActionAt = (_, _) => new SuggestionHit(SuggestionActionKind.Practise, phrase);
+        screen.Click(0, 0);
+        Assert.Equal([phrase, phrase], selected);
+        Assert.True(dialogue.IsOpen && session.TalkOpen);
+    }
+
+    [Fact]
     public void TOpensTheTextBoxAndItsLetterIsSwallowedOnce()
     {
         var (screen, dialogue, _, lines) = Make();

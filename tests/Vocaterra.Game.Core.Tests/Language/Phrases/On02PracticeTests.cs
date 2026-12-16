@@ -2,7 +2,6 @@ using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Learner;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Mathematics;
@@ -22,6 +21,39 @@ namespace Vocaterra.Game.Core.Tests.Language.Phrases;
 /// </summary>
 public sealed class On02PracticeTests
 {
+    [Fact]
+    public void ConversationPracticeReturnsToTheSameOpenTurnAndRecordsAnAssistedAttempt()
+    {
+        var session = TestGame.NewSession();
+        var book = new BookModel();
+        var focus = new InputFocus();
+        var sound = new SoundFrontend(new SoundMixer(new NullSoundOutput(), new SoundVolumes(), new PresentationRng(1)), new SoundEventMapper());
+        var speaker = new BookSpeaker(new NpcVoice(Path.Combine(GameBundle.ResolveDirectory(), "speech"), new SpeechIndex([]), new FakeOutput(), true, static _ => { }), sound.Mixer);
+        var controls = new BookSpeechControls(book, speaker, session, BookRecordings.None);
+        var screen = new BookScreen(book, controls, focus, session, null, null, 0, false, new ToastQueue(), sound, static () => new BookGeometry(1280, 720), static () => { }, static _ => { });
+
+        Stage.TeleportToNpc(session, NpcService.ShopkeeperAgent);
+        _ = session.OpenTalk(NpcService.ShopkeeperAgent);
+        var prompt = session.Support.Prompt;
+        var history = session.Conversation.Records.Count;
+        Assert.True(screen.StartConversationPractice("pedir-agua"));
+        Assert.True(book.Practice.IsActive);
+        Assert.True(session.TalkOpen);
+        foreach (var ch in "Quiero agua, por favor.")
+        {
+            screen.Type(ch, alt: false);
+        }
+
+        Assert.True(screen.SubmitPracticeAttempt() is { Understood: true, Assisted: true });
+        screen.ClosePractice();
+        Assert.False(book.IsOpen);
+        Assert.True(focus.TextEntryActive);
+        Assert.True(session.TalkOpen);
+        Assert.Equal(NpcService.ShopkeeperAgent, session.CurrentNpc);
+        Assert.Equal(prompt, session.Support.Prompt);
+        Assert.Equal(history, session.Conversation.Records.Count);
+    }
+
     [Fact]
     public void PractisingAwayFromLunaSharesOneLearningHistoryRespectsSpacingAndLeavesNoWarmupOrObjective()
     {

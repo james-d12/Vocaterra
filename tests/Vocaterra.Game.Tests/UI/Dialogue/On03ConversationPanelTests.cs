@@ -107,6 +107,35 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
+    public void RecapShowsTwoExamplesInsideTheConversation()
+    {
+        var step = new LessonView("one", "Greetings", 3, 3, LessonStepType.Recap, "Recap", "Finished", null, null, null, [], 0,
+            true, false, false, ["Hola. = Hello.", "Adiós. = Goodbye.", "Gracias. = Thanks."]);
+        var lesson = DialoguePanel.BuildInlineLesson(TestGame.NewSession().Locale, step, null, 800, Measure);
+        Assert.NotNull(lesson);
+        var caption = string.Join(" ", lesson.InstructionRows);
+        Assert.Contains("Hola.", caption);
+        Assert.Contains("Adiós.", caption);
+        Assert.DoesNotContain("Gracias.", caption);
+        Assert.Contains(lesson.Buttons, static b => b.Action == LessonAction.Continue);
+    }
+
+    [Fact]
+    public void SelectedAudioOnlySuggestionScrollsIntoViewAndHasNoAnswerOrPracticeHit()
+    {
+        var session = TestGame.NewSession();
+        var suggestions = Enumerable.Range(0, 14).Select(i => new SupportCard($"ask{i}", "", "", [], $"line{i}") { ListenOnly = true }).ToList();
+        var layout = new DialogueLayout(853, 480, Measure, [], SpeechButtons.For(session.Data.Words.Buttons), false,
+            suggestions: suggestions, suggestionsExpanded: true, selectedSuggestion: 13, ui: session.Locale);
+        var row = layout.SuggestionRows.Last();
+        Assert.Equal("ask13", row.Card.PhraseId);
+        Assert.Equal(SuggestionActionKind.PlayNormal, layout.SuggestionActionAt(row.PlayBox.X + 1, row.PlayBox.Y + 1)?.Kind);
+        Assert.Equal(SuggestionActionKind.PlaySlow, layout.SuggestionActionAt(row.SlowBox.X + 1, row.SlowBox.Y + 1)?.Kind);
+        Assert.Null(layout.SuggestionActionAt(row.PractiseBox.X + 1, row.PractiseBox.Y + 1));
+        Assert.Null(layout.SuggestionActionAt(row.FavBox.X + 1, row.FavBox.Y + 1));
+    }
+
+    [Fact]
     public void SuggestionsDoNotAutoPlayOnArrivalAndStayHiddenDuringUnaidedRecall()
     {
         var session = TestGame.NewSession();
@@ -119,6 +148,8 @@ public sealed class On03ConversationPanelTests
         // During unaided recall (lesson answer step with Card: false), suggestions are hidden.
         _ = session.Support.Show("shopkeeper", "shopkeeper.need", lesson: new LessonFocus("pedir-agua", Card: false));
         Assert.Empty(session.Support.Cards);
+        Assert.Empty(session.Support.Suggestions);
+        Assert.Null(session.Support.SuggestionCue("pedir-agua"));
     }
 
     [Fact]

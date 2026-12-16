@@ -278,17 +278,8 @@ public sealed class DialogueScreen : IScreen
             return;
         }
 
-        // The lesson strip's keys (S16): L starts the lesson on offer, Enter continues, K skips the step, 1 to 4 pick an answer of a listen step.
-        foreach (var (key, lessonKey) in LessonKeys)
-        {
-            if (input.Pressed(key) && _lesson.PressKey(lessonKey))
-            {
-                return;
-            }
-        }
-
         // ON03: keyboard access for collapsible "Puedes decir" suggestions (folded/expanded).
-        var cards = _session.Support.Cards;
+        var cards = _session.Support.Suggestions;
         if (cards.Count > 0 && input.Pressed(GameKey.P))
         {
             _dialogue.ToggleSuggestions();
@@ -310,19 +301,32 @@ public sealed class DialogueScreen : IScreen
                 return;
             }
 
-            if (input.Pressed(GameKey.F))
+            var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
+            if (input.Pressed(GameKey.F) && !selected.ListenOnly)
             {
-                var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
-                _ = _session.ToggleFavouritePhrase(selected.PhraseId);
-                _sound.QueueClick(SoundCue.UiClick);
+                HandleSuggestionHit(new SuggestionHit(SuggestionActionKind.ToggleFavourite, selected.PhraseId));
                 return;
             }
 
-            if (input.Pressed(GameKey.Enter) && !_dialogue.TypingOffered)
+            if (input.Pressed(GameKey.B) && !selected.ListenOnly)
             {
-                var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
-                _ = _actions.PlaySuggestion(selected.PhraseId, input.Shift);
-                _sound.QueueClick(SoundCue.UiClick);
+                _swallow.Arm('b');
+                HandleSuggestionHit(new SuggestionHit(SuggestionActionKind.Practise, selected.PhraseId));
+                return;
+            }
+
+            if (input.Pressed(GameKey.Enter) && selected.AudioLineId is not null)
+            {
+                HandleSuggestionHit(new SuggestionHit(input.Shift ? SuggestionActionKind.PlaySlow : SuggestionActionKind.PlayNormal, selected.PhraseId));
+                return;
+            }
+        }
+
+        // The lesson strip's keys (S16): L starts the lesson on offer, Enter continues, K skips the step, 1 to 4 pick an answer of a listen step.
+        foreach (var (key, lessonKey) in LessonKeys)
+        {
+            if (input.Pressed(key) && _lesson.PressKey(lessonKey))
+            {
                 return;
             }
         }
@@ -376,6 +380,11 @@ public sealed class DialogueScreen : IScreen
 
     private void HandleSuggestionHit(SuggestionHit hit)
     {
+        if (_listen.Listening || _dialogue.IsThinking)
+        {
+            return;
+        }
+
         switch (hit.Kind)
         {
             case SuggestionActionKind.Toggle:

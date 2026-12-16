@@ -335,15 +335,7 @@ public sealed partial class VoxelGame : IDisposable
             _diaryScreen,
             _listen);
         _pump.PracticeCompleted = _bookScreen.CompletePractice;
-        _dialogueScreen.OnPractisePhrase = phraseId =>
-        {
-            _dialogueScreen.Close();
-            _bookScreen.Open();
-            _book.Show(BookPage.Phrases, animate: false);
-            _ = _bookScreen.StartPractice(phraseId);
-        };
-        // ON02: keep lesson recaps short and inside the conversation instead of closing chat to jump to the journal.
-        _lesson.OnRecapDone = null;
+        _dialogueScreen.OnPractisePhrase = phraseId => _ = _bookScreen.StartConversationPractice(phraseId);
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
         _menu = new MenuScreen(
@@ -558,8 +550,8 @@ public sealed partial class VoxelGame : IDisposable
             Console.WriteLine);
         _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _ = _bookScreen.OpenDiary(options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today, force: true));
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
-            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
+            [_menu, _micScreen, _checks, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
         var openBook = new DelegateCommand(_bookScreen.Open); // J
         _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
