@@ -101,124 +101,7 @@ public sealed class PronunciationFuzzTests(ITestOutputHelper output)
         var iterations = FuzzOptions.Iterations(FuzzOptions.SignalVar, FuzzOptions.SignalDefault);
 
         PhoneGen.SpokenCase(Harness).Sample(
-            c =>
-            {
-                var variants = SpanishG2p.PhonemizeAll(c.Text);
-                var spokenVariant = variants[c.SpokenDialect % variants.Count];
-                if (spokenVariant.Phones.Count is 0 or > PhoneGen.MaxSpokenPhones)
-                {
-                    diagnostics.Count(spokenVariant.Phones.Count == 0 ? "skip:no-phones" : "skip:too-long");
-                    return;
-                }
-
-                var fake = FakePhonemeRecognizer.ForPhoneInventory();
-                var predicted = PronunciationScorer.PredictedErrorsFor(variants);
-
-                // The error the learner makes: one of the spoken variant's own predicted errors (pron.stress is not audible in phone posteriors).
-                // The index picks the kind first (r, silent h, vowel in turn) so the rarer kinds are not drowned out by the many vowels.
-                var injectable = PredictedErrorVariants.Generate(spokenVariant).Where(static v => v.ErrorTag != ErrorTags.PronStress).ToArray();
-                PredictedErrorVariant? error = null;
-                if (c.ErrorIndex >= 0 && injectable.Length > 0)
-                {
-                    var preferred = new[] { ErrorTags.PronR, ErrorTags.PronSilentH, ErrorTags.PronVowel }[c.ErrorIndex % 3];
-                    var ofKind = injectable.Where(v => v.ErrorTag == preferred).ToArray();
-                    var pool = ofKind.Length > 0 ? ofKind : injectable;
-                    error = pool[(c.ErrorIndex / 3) % pool.Length];
-                }
-
-                var heard = error?.Phones ?? spokenVariant.Phones;
-
-                PhonePosteriors posteriors;
-                if (c.Mumble is { } mumble)
-                {
-                    var index = mumble.Index % heard.Count;
-                    var alternative = mumble.Alternative == heard[index] ? PhoneInventory.All.First(p => p != heard[index]) : mumble.Alternative;
-                    posteriors = fake.FromMumbled(heard, index, alternative, mumble.TargetMass, c.Shape.FramesPerPhone, c.Shape.BlankFramesBetween, c.Shape.EdgeBlankFrames);
-                }
-                else
-                {
-                    posteriors = fake.FromPhones(heard, c.Shape.FramesPerPhone, c.Shape.BlankFramesBetween, edgeBlankFrames: c.Shape.EdgeBlankFrames);
-                }
-
-                var result = Score(new PronunciationScorer(), posteriors, variants, predicted, c.Difficulty, c.Mode, c);
-                foreach (var tag in result.Errors)
-                {
-                    if (tag.Tag == ErrorTags.PronStress || !ErrorTags.IsPronunciation(tag.Tag))
-                    {
-                        throw Determinism.Fail(Oracle, $"The scorer reported '{tag.Tag}', which is not a v1 phone-level pronunciation tag.", c);
-                    }
-
-                    if (tag.Span.Start < 0 || tag.Span.Length < 0 || tag.Span.End > spokenVariant.Text.Length)
-                    {
-                        throw Determinism.Fail(Oracle, $"The error span {tag.Span} lies outside the text of length {spokenVariant.Text.Length}.", c);
-                    }
-                }
-
-                Determinism.AssertSame(
-                    Oracle,
-                    "Pronunciation scoring of a phrase",
-                    c,
-                    () => result,
-                    () => new PronunciationScorer().Score(posteriors, SpanishG2p.PhonemizeAll(c.Text), PronunciationScorer.PredictedErrorsFor(SpanishG2p.PhonemizeAll(c.Text)), c.Difficulty, c.Mode, "fuzz-phoneme"));
-
-                var collapses = c.Shape.BlankFramesBetween == 0 && Enumerable.Range(1, heard.Count - 1).Any(i => heard[i] == heard[i - 1]);
-                if (c.Mumble is not null || collapses)
-                {
-                    diagnostics.Count("unclaimed:mumble-or-collapse");
-                    return;
-                }
-
-                if (error is null)
-                {
-                    // The learner says exactly what the dialect variant says: every phone scores 1 and nothing is tagged.
-                    if (result.Phones.Any(static p => p.Score != 1.0) || result.Errors.Count > 0 || result.WordScore != 1.0)
-                    {
-                        throw Determinism.Fail(Oracle, $"Posteriors that spell the reference gave scores [{string.Join(' ', result.Phones.Select(static p => p.Score))}] and tags [{string.Join(' ', result.Errors.Select(static e => e.Tag))}].", c);
-                    }
-
-                    if (result.Phones.Count != spokenVariant.Phones.Count || !result.Phones.Select(static p => p.Expected).SequenceEqual(spokenVariant.Phones))
-                    {
-                        throw Determinism.Fail(Oracle, "The scored phones are not the spoken variant's phones.", c);
-                    }
-
-                    diagnostics.Count("perfect:" + c.Mode);
-                    return;
-                }
-
-                // When the scorer picked the variant the learner started from, the reference is unambiguous and exactly the injected error must come
-                // out. (A learner error can sit closer to another dialect's variant, for example an inserted h next to an aspirated s; then the
-                // scorer legitimately explains the speech with that variant and no claim is made.)
-                if (!result.Phones.Select(static p => p.Expected).SequenceEqual(spokenVariant.Phones))
-                {
-                    diagnostics.Count("unclaimed:another-dialect-variant-chosen");
-                    return;
-                }
-
-                // Two sites can predict the very same heard phones (a silent h at the end of a word and another at the start of the next: one inserted
-                // [h] at one place). Nothing in the audio tells them apart, so the scorer's rule is the first site in the text (M99); the injected error is
-                // that site's. Still exactly one tag, with the injected tag, phones and span of that first site.
-                var injectedSpan = injectable
-                    .Where(v => v.ErrorTag == error.ErrorTag && v.Phones.SequenceEqual(error.Phones))
-                    .OrderBy(static v => v.GraphemeSpan.Start)
-                    .First()
-                    .GraphemeSpan;
-                var expectedCount = result.Errors.Count(e => e.Tag == error.ErrorTag && e.Span == injectedSpan);
-                if (result.Errors.Count != 1 || expectedCount != 1)
-                {
-                    throw Determinism.Fail(
-                        Oracle,
-                        $"Injected {error.ErrorTag} at {injectedSpan} (heard [{string.Join(' ', heard)}] for [{string.Join(' ', spokenVariant.Phones)}]) but the scorer reported [{string.Join("; ", result.Errors.Select(static e => $"{e.Tag}@{e.Span} '{e.Expected}' -> '{e.Actual}'"))}].",
-                        c);
-                }
-
-                var tagged = result.Errors[0];
-                if (error.ErrorTag == ErrorTags.PronSilentH ? tagged.Expected.Length != 0 || tagged.Actual != PhoneInventory.H : tagged.Expected.Length == 0 || tagged.Actual.Length == 0 || tagged.Expected == tagged.Actual)
-                {
-                    throw Determinism.Fail(Oracle, $"The {error.ErrorTag} tag carries expected '{tagged.Expected}' and actual '{tagged.Actual}'.", c);
-                }
-
-                diagnostics.Count("injected:" + error.ErrorTag);
-            },
+            c => CheckSpokenCase(c, diagnostics),
             writeLine: output.WriteLine,
             iter: iterations,
             threads: 1);
@@ -234,6 +117,153 @@ public sealed class PronunciationFuzzTests(ITestOutputHelper output)
         {
             Assert.True(diagnostics.Get("injected:" + tag) >= minimum, $"Too few injected {tag} errors.\n{diagnostics.Report()}");
         }
+    }
+
+    /// <summary>
+    /// M153, seed 7eW3Enyr2cc8 (deep): «rehén» has two «e» in hiatus. With one frame per phone and no blank between, CTC cannot place two equal
+    /// reference phones on [eɪ] [e], so the GOP alignment borrows the frame of the «r» and nothing is tagged: the oracle makes no claim.
+    /// </summary>
+    [Fact]
+    public void RepeatedReferencePhoneWithoutBlank_IsNotClaimed_ButWithTwoFramesIsScoredExactly()
+    {
+        var diagnostics = new FuzzDiagnostics();
+        var shape = new FrameShape(1, 0, 3);
+        CheckSpokenCase(new SpokenCase("rehén opinasteis", 3, 551, shape, null, ScoringMode.Gop, Difficulty.Advanced), diagnostics);
+        Assert.Equal(1, diagnostics.Get("unclaimed:repeated-reference-phone-without-blank"));
+
+        // The same injection with two frames per phone has a frame to spare for the blank and must come out as exactly one pron.vowel.
+        CheckSpokenCase(new SpokenCase("rehén opinasteis", 3, 551, new FrameShape(2, 0, 3), null, ScoringMode.Gop, Difficulty.Advanced), diagnostics);
+        Assert.Equal(1, diagnostics.Get("injected:" + ErrorTags.PronVowel));
+    }
+
+    // The oracle for one spoken phrase (the fuzz test and the pinned regression cases run it).
+    private static void CheckSpokenCase(SpokenCase c, FuzzDiagnostics diagnostics)
+    {
+        var variants = SpanishG2p.PhonemizeAll(c.Text);
+        var spokenVariant = variants[c.SpokenDialect % variants.Count];
+        if (spokenVariant.Phones.Count is 0 or > PhoneGen.MaxSpokenPhones)
+        {
+            diagnostics.Count(spokenVariant.Phones.Count == 0 ? "skip:no-phones" : "skip:too-long");
+            return;
+        }
+
+        var fake = FakePhonemeRecognizer.ForPhoneInventory();
+        var predicted = PronunciationScorer.PredictedErrorsFor(variants);
+
+        // The error the learner makes: one of the spoken variant's own predicted errors (pron.stress is not audible in phone posteriors).
+        // The index picks the kind first (r, silent h, vowel in turn) so the rarer kinds are not drowned out by the many vowels.
+        var injectable = PredictedErrorVariants.Generate(spokenVariant).Where(static v => v.ErrorTag != ErrorTags.PronStress).ToArray();
+        PredictedErrorVariant? error = null;
+        if (c.ErrorIndex >= 0 && injectable.Length > 0)
+        {
+            var preferred = new[] { ErrorTags.PronR, ErrorTags.PronSilentH, ErrorTags.PronVowel }[c.ErrorIndex % 3];
+            var ofKind = injectable.Where(v => v.ErrorTag == preferred).ToArray();
+            var pool = ofKind.Length > 0 ? ofKind : injectable;
+            error = pool[(c.ErrorIndex / 3) % pool.Length];
+        }
+
+        var heard = error?.Phones ?? spokenVariant.Phones;
+
+        PhonePosteriors posteriors;
+        if (c.Mumble is { } mumble)
+        {
+            var index = mumble.Index % heard.Count;
+            var alternative = mumble.Alternative == heard[index] ? PhoneInventory.All.First(p => p != heard[index]) : mumble.Alternative;
+            posteriors = fake.FromMumbled(heard, index, alternative, mumble.TargetMass, c.Shape.FramesPerPhone, c.Shape.BlankFramesBetween, c.Shape.EdgeBlankFrames);
+        }
+        else
+        {
+            posteriors = fake.FromPhones(heard, c.Shape.FramesPerPhone, c.Shape.BlankFramesBetween, edgeBlankFrames: c.Shape.EdgeBlankFrames);
+        }
+
+        var result = Score(new PronunciationScorer(), posteriors, variants, predicted, c.Difficulty, c.Mode, c);
+        foreach (var tag in result.Errors)
+        {
+            if (tag.Tag == ErrorTags.PronStress || !ErrorTags.IsPronunciation(tag.Tag))
+            {
+                throw Determinism.Fail(Oracle, $"The scorer reported '{tag.Tag}', which is not a v1 phone-level pronunciation tag.", c);
+            }
+
+            if (tag.Span.Start < 0 || tag.Span.Length < 0 || tag.Span.End > spokenVariant.Text.Length)
+            {
+                throw Determinism.Fail(Oracle, $"The error span {tag.Span} lies outside the text of length {spokenVariant.Text.Length}.", c);
+            }
+        }
+
+        Determinism.AssertSame(
+            Oracle,
+            "Pronunciation scoring of a phrase",
+            c,
+            () => result,
+            () => new PronunciationScorer().Score(posteriors, SpanishG2p.PhonemizeAll(c.Text), PronunciationScorer.PredictedErrorsFor(SpanishG2p.PhonemizeAll(c.Text)), c.Difficulty, c.Mode, "fuzz-phoneme"));
+
+        var collapses = c.Shape.BlankFramesBetween == 0 && Enumerable.Range(1, heard.Count - 1).Any(i => heard[i] == heard[i - 1]);
+        if (c.Mumble is not null || collapses)
+        {
+            diagnostics.Count("unclaimed:mumble-or-collapse");
+            return;
+        }
+
+        // A reference with two equal phones in a row (the «ee» of «rehén») needs a blank frame between them in the CTC path. With one frame per phone
+        // and no blank between, the audio has none to give: GOP alignment must borrow the frame of the neighbour, so the phone heard at the first of the
+        // pair is the previous phone's, not the injected one (M153). Two frames per phone (or a blank between) leave a frame to spare and are claimed.
+        if (c.Mode == ScoringMode.Gop && c.Shape.FramesPerPhone == 1 && c.Shape.BlankFramesBetween == 0
+            && Enumerable.Range(1, spokenVariant.Phones.Count - 1).Any(i => spokenVariant.Phones[i] == spokenVariant.Phones[i - 1]))
+        {
+            diagnostics.Count("unclaimed:repeated-reference-phone-without-blank");
+            return;
+        }
+
+        if (error is null)
+        {
+            // The learner says exactly what the dialect variant says: every phone scores 1 and nothing is tagged.
+            if (result.Phones.Any(static p => p.Score != 1.0) || result.Errors.Count > 0 || result.WordScore != 1.0)
+            {
+                throw Determinism.Fail(Oracle, $"Posteriors that spell the reference gave scores [{string.Join(' ', result.Phones.Select(static p => p.Score))}] and tags [{string.Join(' ', result.Errors.Select(static e => e.Tag))}].", c);
+            }
+
+            if (result.Phones.Count != spokenVariant.Phones.Count || !result.Phones.Select(static p => p.Expected).SequenceEqual(spokenVariant.Phones))
+            {
+                throw Determinism.Fail(Oracle, "The scored phones are not the spoken variant's phones.", c);
+            }
+
+            diagnostics.Count("perfect:" + c.Mode);
+            return;
+        }
+
+        // When the scorer picked the variant the learner started from, the reference is unambiguous and exactly the injected error must come
+        // out. (A learner error can sit closer to another dialect's variant, for example an inserted h next to an aspirated s; then the
+        // scorer legitimately explains the speech with that variant and no claim is made.)
+        if (!result.Phones.Select(static p => p.Expected).SequenceEqual(spokenVariant.Phones))
+        {
+            diagnostics.Count("unclaimed:another-dialect-variant-chosen");
+            return;
+        }
+
+        // Two sites can predict the very same heard phones (a silent h at the end of a word and another at the start of the next: one inserted
+        // [h] at one place). Nothing in the audio tells them apart, so the scorer's rule is the first site in the text (M99); the injected error is
+        // that site's. Still exactly one tag, with the injected tag, phones and span of that first site.
+        var injectedSpan = injectable
+            .Where(v => v.ErrorTag == error.ErrorTag && v.Phones.SequenceEqual(error.Phones))
+            .OrderBy(static v => v.GraphemeSpan.Start)
+            .First()
+            .GraphemeSpan;
+        var expectedCount = result.Errors.Count(e => e.Tag == error.ErrorTag && e.Span == injectedSpan);
+        if (result.Errors.Count != 1 || expectedCount != 1)
+        {
+            throw Determinism.Fail(
+                Oracle,
+                $"Injected {error.ErrorTag} at {injectedSpan} (heard [{string.Join(' ', heard)}] for [{string.Join(' ', spokenVariant.Phones)}]) but the scorer reported [{string.Join("; ", result.Errors.Select(static e => $"{e.Tag}@{e.Span} '{e.Expected}' -> '{e.Actual}'"))}].",
+                c);
+        }
+
+        var tagged = result.Errors[0];
+        if (error.ErrorTag == ErrorTags.PronSilentH ? tagged.Expected.Length != 0 || tagged.Actual != PhoneInventory.H : tagged.Expected.Length == 0 || tagged.Actual.Length == 0 || tagged.Expected == tagged.Actual)
+        {
+            throw Determinism.Fail(Oracle, $"The {error.ErrorTag} tag carries expected '{tagged.Expected}' and actual '{tagged.Actual}'.", c);
+        }
+
+        diagnostics.Count("injected:" + error.ErrorTag);
     }
 
     /// <summary>

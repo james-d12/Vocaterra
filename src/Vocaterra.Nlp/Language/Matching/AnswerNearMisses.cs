@@ -135,7 +135,8 @@ public static class AnswerNearMisses
 
         var word = text.Tokens[differing];
         var answerWord = phrase.Tokens[differing];
-        if (PairOf(word.Text, answerWord.Text, difficulty, language, lexicon, rules) is not { } pair)
+        var beforeVerb = differing + 1 < text.Tokens.Count && lexicon.Lookup(text.Tokens[differing + 1].Text).Any(static r => ReadingClasses.IsFiniteVerb(r) && r.Number == LexiconSchema.Plural);
+        if (PairOf(word.Text, answerWord.Text, beforeVerb, difficulty, language, lexicon, rules) is not { } pair)
         {
             return null;
         }
@@ -143,7 +144,7 @@ public static class AnswerNearMisses
         return new AnswerNearMiss(candidate.AnswerId, phrase.Text, word.Span, word.Text, WordOf(answerWord, folding), pair);
     }
 
-    private static SlipPair? PairOf(string word, string answerWord, Difficulty difficulty, ILanguagePack language, NlpLexicon lexicon, IAnalysisRules rules)
+    private static SlipPair? PairOf(string word, string answerWord, bool beforeVerb, Difficulty difficulty, ILanguagePack language, NlpLexicon lexicon, IAnalysisRules rules)
     {
         var folding = language.Folding;
         var key = folding.MatchingKey(word);
@@ -161,6 +162,12 @@ public static class AnswerNearMisses
 
         // M117: a subject pronoun and a clitic play different parts in a clause (nosotros vemos is a whole clause, nos vemos a farewell), so one is no slip of the other.
         if (rules.IsSubjectPronoun(word) != rules.IsSubjectPronoun(answerWord) && (rules.IsClitic(word) || rules.IsClitic(answerWord)))
+        {
+            return null;
+        }
+
+        // M154: a clitic that makes a clause with the plural finite verb after it (te vemos: we see you) is no slip of another clitic (nos vemos, the farewell); me vemos, no clause, still is. Before a singular verb the pair stays a slip (te llamo luz for me llamo luz, the lesson's own slip, M97).
+        if (beforeVerb && rules.IsClitic(word) && rules.IsClitic(answerWord) && rules.IsClauseCliticOfAnyVerb(word))
         {
             return null;
         }
