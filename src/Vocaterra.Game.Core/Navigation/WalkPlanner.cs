@@ -28,11 +28,15 @@ public static class WalkPlanner
     /// </summary>
     public static IReadOnlyList<(int X, int Z)>? Plan(IVoxelReader grid, BlockPos from, int targetX, int targetZ)
     {
+        var cells = PlanSteps(grid, from, targetX, targetZ, MaxExpansions);
+        return cells is null ? null : TurningPoints(cells);
+    }
+
+    // An NPC needs every step, including its floor height, to follow the walk and check it against later edits.
+    // Keep this search bounded in a live tick. A blocked landmark may be approached to within the given radius.
+    internal static List<BlockPos>? PlanSteps(IVoxelReader grid, BlockPos from, int targetX, int targetZ, int maxExpansions, int radius = 0)
+    {
         ArgumentNullException.ThrowIfNull(grid);
-        if (from.X == targetX && from.Z == targetZ)
-        {
-            return [(targetX, targetZ)];
-        }
 
         var limits = grid.Limits;
         var start = new BlockPos(from.X, from.Y, from.Z);
@@ -46,13 +50,13 @@ public static class WalkPlanner
         while (queue.TryDequeue(out var current, out _))
         {
             var (cx, cy, cz) = (current.X, current.Y, current.Z);
-            if (cx == targetX && cz == targetZ)
+            if (Math.Abs((long)cx - targetX) <= radius && Math.Abs((long)cz - targetZ) <= radius)
             {
                 goal = current;
                 break;
             }
 
-            if (++expanded > MaxExpansions)
+            if (++expanded > maxExpansions)
             {
                 break;
             }
@@ -102,10 +106,10 @@ public static class WalkPlanner
             return null;
         }
 
-        var cells = new List<(int X, int Z)>();
+        var cells = new List<BlockPos>();
         for (var at = end; ; at = previous[at])
         {
-            cells.Add((at.X, at.Z));
+            cells.Add(at);
             if (previous[at] == at)
             {
                 break;
@@ -113,7 +117,7 @@ public static class WalkPlanner
         }
 
         cells.Reverse();
-        return TurningPoints(cells);
+        return cells;
     }
 
     /// <summary>
@@ -193,7 +197,7 @@ public static class WalkPlanner
     }
 
     // The turning points of a run of cells: the cell where the direction changes, and the last one (cells one apart along one of the eight directions).
-    private static List<(int X, int Z)> TurningPoints(List<(int X, int Z)> cells)
+    private static List<(int X, int Z)> TurningPoints(List<BlockPos> cells)
     {
         var points = new List<(int X, int Z)>();
         for (var i = 1; i < cells.Count; i++)
@@ -201,7 +205,7 @@ public static class WalkPlanner
             var last = i == cells.Count - 1;
             if (last)
             {
-                points.Add(cells[i]);
+                points.Add((cells[i].X, cells[i].Z));
                 break;
             }
 
@@ -209,13 +213,13 @@ public static class WalkPlanner
             var after = (X: cells[i + 1].X - cells[i].X, Z: cells[i + 1].Z - cells[i].Z);
             if (before != after)
             {
-                points.Add(cells[i]);
+                points.Add((cells[i].X, cells[i].Z));
             }
         }
 
         if (points.Count == 0)
         {
-            points.Add(cells[^1]);
+            points.Add((cells[^1].X, cells[^1].Z));
         }
 
         return points;
