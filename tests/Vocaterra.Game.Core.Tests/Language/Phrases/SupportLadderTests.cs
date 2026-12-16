@@ -63,7 +63,8 @@ public sealed class SupportLadderTests
         Assert.NotEmpty(card.Glosses);
         Assert.StartsWith("Use this to ask for something", card.Explanation, StringComparison.Ordinal);
         Assert.True(support.EnglishForLines);
-        Assert.Contains(support.TakeCues(), static c => c.Reason == "card"); // the audio plays when the card appears
+        Assert.Empty(support.TakeCues()); // ON03: suggestions do not auto-play on arrival
+        Assert.NotNull(support.SuggestionCue(card.PhraseId)); // audio is still available on explicit click/key
     }
 
     [Fact]
@@ -75,7 +76,8 @@ public sealed class SupportLadderTests
         Assert.False(card.EnglishShown);
         Assert.Equal("Quiero agua, por favor.", card.Phrase);
         Assert.False(support.EnglishForLines);
-        Assert.Contains(support.TakeCues(), static c => c.Reason == "card");
+        Assert.Empty(support.TakeCues()); // ON03: suggestions do not auto-play on arrival
+        Assert.NotNull(support.SuggestionCue(card.PhraseId));
         _ = support.Reveal(); // the help key
         Assert.True(Assert.Single(support.Cards).EnglishShown);
         Assert.True(support.EnglishForLines);

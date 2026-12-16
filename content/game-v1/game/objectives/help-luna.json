@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schema/objective.schema.json",
+  "schemaVersion": 1,
+  "id": "help-luna",
+  "title": "Ayuda",
+  "about": "ON06: gather five wood and three wild fruit for Luna in the forest clearing, then hand them over to start the walk together.",
+  "steps": [
+    {"id": "wood", "noun": "madera", "target": 5, "trigger": {"event": "item_picked_up", "detail": "madera"}},
+    {"id": "berry", "noun": "fruta", "target": 3, "trigger": {"event": "item_picked_up", "detail": "fruta"}},
+    {"id": "handover", "noun": "casa", "label": "Luna", "target": 1, "trigger": {"event": "luna_handover", "npc": "guide"}, "restore": "luna-handover"}
+  ]
+}

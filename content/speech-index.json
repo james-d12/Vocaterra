@@ -7944,6 +7944,28 @@
       "sha256": "617a1f47a54a380c7528be25dc2f6e1147b45b7d880857ac48b5f0f8be81c2c1",
       "bytes": 131044
     },
+    "speech/fisher/fisher.lesson_bridge_luna.1.slow.wav": {
+      "text": "\u00A1Hola, Luna! \u00BFQu\u00E9 tal?",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "caadfea8524388a9c46b9d77bf68b31d530e0c8fbe41bae06629a306270f06b1",
+      "bytes": 87966
+    },
+    "speech/fisher/fisher.lesson_bridge_luna.1.wav": {
+      "text": "\u00A1Hola, Luna! \u00BFQu\u00E9 tal?",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "8ce23af3303821a61d0ff58d3f9b689c7c2e9154c467b15fddf1237db2701ad0",
+      "bytes": 76044
+    },
     "speech/fisher/fisher.lesson_hay.1.slow.wav": {
       "text": "En el pueblo hay una tienda, una panader\u00EDa y tres casas.",
       "speaker": "fisher",
@@ -8077,26 +8099,26 @@
       "bytes": 223552
     },
     "speech/fisher/fisher.order_yes.1.slow.wav": {
-      "text": "\u00A1Gracias! Hay fruta en el campamento de Luna.",
+      "text": "\u00A1Gracias! Hay fruta cerca del r\u00EDo y del camino.",
       "speaker": "fisher",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.71999997,
       "rate": 24000,
       "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
-      "sha256": "40aa7cfbae2e687a2804b6abd4404e3286d584ffc064adef516256a896a93652",
-      "bytes": 212026
+      "sha256": "fe4fc2d68ad1577d5f1b79329b119f48b3635c53b92f495373a0c804417247f4",
+      "bytes": 222238
     },
     "speech/fisher/fisher.order_yes.1.wav": {
-      "text": "\u00A1Gracias! Hay fruta en el campamento de Luna.",
+      "text": "\u00A1Gracias! Hay fruta cerca del r\u00EDo y del camino.",
       "speaker": "fisher",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.9,
       "rate": 24000,
       "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
-      "sha256": "717e98ee8eb3172741b226f361c89fbc9cac85be422a2d86cad21147c4243031",
-      "bytes": 159646
+      "sha256": "aadd055aeb492cc675d6e95bf04a8b70d5468fbc0bb0edf4cbbff4777311031c",
+      "bytes": 166216
     },
     "speech/fisher/fisher.point.1.slow.wav": {
       "text": "Mira, est\u00E1 all\u00ED.",
@@ -10101,48 +10123,48 @@
       "bytes": 62444
     },
     "speech/guide/first-words.task.1.slow.wav": {
-      "text": "Necesitas madera, frutas y agua.",
+      "text": "Necesito madera y fruta. \u00BFMe ayudas?",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "sha256": "aa81ffab1d184381d6481440bda0c00d08d8882a48645dc207f4dcd19bfcc055",
-      "bytes": 135158
+      "sha256": "beeed44e11b0bfa8e88e2938268c96ec10f34cf5fadef55b973093959052fc1b",
+      "bytes": 177950
     },
     "speech/guide/first-words.task.1.wav": {
-      "text": "Necesitas madera, frutas y agua.",
+      "text": "Necesito madera y fruta. \u00BFMe ayudas?",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 1,
       "rate": 24000,
       "modelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "sha256": "ba59a6b95d3185fab06499bbd202d2c081e08923f7cef8b03332c5a04c774874",
-      "bytes": 109672
+      "sha256": "9dd99c26f4f47b4c91cbfebcb381195fb9dbf44b56d0c939106c535ef34a2800",
+      "bytes": 146444
     },
     "speech/guide/first-words.village.1.slow.wav": {
-      "text": "Hay agua en el pueblo.",
+      "text": "Vamos al pueblo.",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "52d49c7be64338f006ff5892e4d8fa6f412fc63e2b3e6eec49a6282106acf194",
-      "sha256": "56a7a3704749d5e5ed05fda9bc4d28de0debae3bd44e97a9dd0ed08d07f267af",
-      "bytes": 90452
+      "sha256": "a541cd56ec9b0c5d2b8b28f1e642f52c453512b016556f7ea2e99c6d4f90e721",
+      "bytes": 84044
     },
     "speech/guide/first-words.village.1.wav": {
-      "text": "Hay agua en el pueblo.",
+      "text": "Vamos al pueblo.",
       "speaker": "guide",
       "speakerId": 28,
       "voice": "ef_dora",
       "speed": 1,
       "rate": 24000,
       "modelHash": "0fd1711ee5844da8af63bd64e3e178b25ee689a18c8f91aeaffe92ec84df9059",
-      "sha256": "8d71b841c03af0b7f2f6a4faec5dc38c0c458ce2f88c9cda51b5ebc76a657b7e",
-      "bytes": 74444
+      "sha256": "7d3620bc7ec934958a4c400bdc8dddcfbd35861fd0be7e69b726389e5b560b2e",
+      "bytes": 64844
     },
     "speech/guide/first-words.your_name.1.slow.wav": {
       "text": "\u00BFC\u00F3mo te llamas?",

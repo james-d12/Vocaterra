@@ -104,7 +104,9 @@
               "lodging-given",
               "plot-owned",
               "camp-placed",
-              "camp-fire-lit"
+              "camp-fire-lit",
+              "luna-handover",
+              "luna-settled"
             ],
             "description": "The code hook that works the step out again from a loaded world; the save does not keep the step."
           }

@@ -62,7 +62,7 @@ public sealed class LocaleText
         "beaconDistance.other", "loadingSpeech", "controlsScroll", "gameSaved", "saveLater", "inventoryTitle",
         "inventoryHintsShort", "inventoryHints", "inventoryUsed", "craftingTitle", "craftingHints", "craftingCanMake", "craftingUses", "craftingByHand",
         "craftAnythingTitle", "craftAnythingSearch", "craftAnythingCount", "craftAnythingNone", "craftAnythingHints", "craftAnythingHintsShort", "craftAnythingStack", "craftAnythingNoRecipe", "craftAnythingMakes", "craftAnythingStation", "craftAnythingGive", "craftAnythingPoint",
-        "workbenchTitle", "fireTitle", "workbenchReady", "workbenchMissing", "playtestEndHint", "bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons",
+        "workbenchTitle", "fireTitle", "workbenchReady", "workbenchMissing", "lightFirePrompt", "fillBottlePrompt", "playtestEndHint", "bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons",
         "bookTabSaid", "bookTabDiary", "bookTabObjectives", "bookTitle", "bookHints", "bookHintsShort", "bookLines", "bookKnownNouns", "bookWithoutHelp", "bookSession", "bookNoVerbs", "bookNothingSaid",
         "bookNothing", "bookChooseVerb", "bookVerbKey", "bookWhatYouSaid", "bookMoreBelow", "dueNow", "dueSeconds", "dueMinutes", "dueHours", "phraseHeard",
         "phraseHelpEnglishAndCard", "phraseHelpCardAndAudio", "phraseHelpAudioOnly", "phraseHelpNone", "phraseHeardCounts", "phraseCounts", "bookKnown",

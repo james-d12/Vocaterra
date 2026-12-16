@@ -101,8 +101,8 @@ public sealed class ObjectiveBook
     /// <summary>The folder of the objective files inside the bundle folder.</summary>
     public const string Folder = GameFiles.ObjectivesFolder;
 
-    /// <summary>The restore hooks a step may name: <c>lesson-begun</c> (one once a lesson was begun), <c>lodging-given</c> (one once the player has been given lodging, Y07), <c>plot-owned</c> (one once the player owns land, Y11).</summary>
-    public static IReadOnlyList<string> RestoreHooks { get; } = ["lesson-begun", "lodging-given", "plot-owned", "camp-placed", "camp-fire-lit"];
+    /// <summary>The restore hooks a step may name: <c>lesson-begun</c>, <c>lodging-given</c>, <c>plot-owned</c>, <c>camp-placed</c>, <c>camp-fire-lit</c>, <c>luna-handover</c>, <c>luna-settled</c>.</summary>
+    public static IReadOnlyList<string> RestoreHooks { get; } = ["lesson-begun", "lodging-given", "plot-owned", "camp-placed", "camp-fire-lit", "luna-handover", "luna-settled"];
 
     /// <summary>The completion hooks an objective may name: <c>guide-met</c> and <c>point-inn</c> (the beacon goes to <see cref="InnBeacon"/> and the guide sends the player there, Y07).</summary>
     public static IReadOnlyList<string> CompleteHooks { get; } = ["guide-met", "point-inn"];

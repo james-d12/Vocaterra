@@ -2804,6 +2804,12 @@
       "matches": []
     },
     {
+      "key": "2c1c3a723763b21407812ef23ef33f6a995e00fbf9ac4481af50fccab96eb231",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias! Hay fruta cerca del río y del camino.",
+      "matches": []
+    },
+    {
       "key": "2c251fb64054b697c53506df9faca60ee96860f5c7513404018d10eb6108a042",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Muy bien! Es un libro.",
@@ -4372,6 +4378,12 @@
       ]
     },
     {
+      "key": "4511cc1c4bd72504945a5dd9d3afd91fdb61a35002b6d9046141a50389eccfba",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola, Luna! ¿Qué tal?",
+      "matches": []
+    },
+    {
       "key": "453425dc3df56d0ea5394beb6934f43c291cef3fb576ee445669e0d5275af4fd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, iré a la panadería",
@@ -4481,6 +4493,12 @@
       "key": "467168b6c7363b9264eb9cc736753fe1240f5ca9ebbcbf432697f11bd71c33dd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros necesitamos agua",
+      "matches": []
+    },
+    {
+      "key": "46873d61327e2a07245616f887d13feaf6ec63b5749b40b0b9f473001c849051",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito madera y fruta. ¿Me ayudas?",
       "matches": []
     },
     {
@@ -14489,6 +14507,12 @@
       "key": "dfbd7438c1d9342ebd1da7b755641129c4fb2d5846153df76edafa2992f2d166",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Me da un anillo",
+      "matches": []
+    },
+    {
+      "key": "dfd25ec81d5be0ff6226228a2efdb15599593f2bdde70361528c4d7a42843eab",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vamos al pueblo.",
       "matches": []
     },
     {

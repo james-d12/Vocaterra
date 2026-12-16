@@ -60,6 +60,12 @@ public sealed partial class VoxelSession
     /// <summary>The share of its rate a drive falls at under <see cref="RelaxedNeeds"/>.</summary>
     public const double RelaxedRateFactor = 0.5;
 
+    /// <summary>ON07: gentler hunger, thirst and sleep drain before the player's first night of sleep so a slow reader reaches the inn comfortably.</summary>
+    public const double FirstNightRateFactor = 0.6;
+
+    /// <summary>Whether the player has not yet completed their first night's sleep (ON07).</summary>
+    public bool BeforeFirstNight => Day <= 1 && LastSleepPlace is null;
+
     /// <summary>
     /// Why play is not active now (<see cref="PlayPause"/>), set by the game each frame: no conversation, lesson panel, book, inventory, crafting, station, report, menu or check
     /// battery, and no speech being recorded or processed. <see cref="PlayPause.None"/> is active play, the only time the needs move.
@@ -82,7 +88,8 @@ public sealed partial class VoxelSession
         }
 
         Needs.RecoveryHeld = Simulation.Breath.IsEmpty; // no air: health does not recover (water-plan 4.4)
-        Needs.Step(1, ActivityOfTick(fromX, fromZ, sprinting));
+        var paceScale = BeforeFirstNight ? FirstNightRateFactor : 1.0;
+        Needs.Step(1, ActivityOfTick(fromX, fromZ, sprinting), paceScale);
         SyncNeedStages();
         DieIfDead(); // N04: at zero health the player is back at their fire
     }

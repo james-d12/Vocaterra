@@ -6,6 +6,5 @@
   "steps": [
     {"id": "met", "target": 1, "trigger": {"event": "guide_met"}, "restore": "lesson-begun"}
   ],
-  "alsoDoneBy": ["camp"],
   "onComplete": ["guide-met"]
 }

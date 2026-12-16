@@ -6,8 +6,7 @@
   "protectedSites": [
     { "site": "village", "protection": "village", "margin": 2, "includeBlend": true },
     { "site": "luna.cottage", "protection": "village", "margin": 2, "includeBlend": true },
-    { "site": "mar.house", "protection": "village", "margin": 2, "includeBlend": true },
-    { "site": "camp.guide", "protection": "camp", "margin": 2, "includeBlend": false }
+    { "site": "mar.house", "protection": "village", "margin": 2, "includeBlend": true }
   ],
   "protectedBlocks": [
     { "blocks": ["path", "bridge"], "protection": "road", "margin": 2 }

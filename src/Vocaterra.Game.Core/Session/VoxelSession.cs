@@ -85,6 +85,7 @@ public sealed partial class VoxelSession : GuideSession
         InitLand(scene); // Y09: the village, the roads and Luna's camp refuse blocks
         Objectives = data.Objectives.Objectives.Select(static spec => new Objective(spec)).ToList();
         Objective = Objectives.First(static o => o.IsChecklist);
+        Journey = new LunaJourney(scene);
         ScanFireRing(scene);
         SleepPlaces = new SleepPlaces(data.Needs.SleepPlaces, data.Needs.Death.WakeAt, scene, Simulation.Fires, () => LodgingGiven);
         // ON01: automatic first-time tips are removed; controls, requested help and contextual prompts remain.
@@ -93,6 +94,12 @@ public sealed partial class VoxelSession : GuideSession
 
     /// <summary>The built scene (the world the facts read).</summary>
     public Scene Scene { get; }
+
+    /// <summary>Luna's opening forest-to-cottage journey state machine (ON06).</summary>
+    public LunaJourney Journey { get; }
+
+    /// <summary>Raised when Mar greets Luna at the bridge during their walk together (ON06).</summary>
+    public event Action<string>? BridgeGreetingHeard;
 
     /// <summary>The places of the scene the NPCs' directions and the lessons name (village-plan V02).</summary>
     public ScenePlaces Places { get; }
@@ -263,7 +270,9 @@ public sealed partial class VoxelSession : GuideSession
         {
             PointAtPlace("innkeeper", inn);
         }
-        else if (string.Equals(objective.Id, "meet-guide", StringComparison.Ordinal))
+        else if (string.Equals(objective.Id, "meet-guide", StringComparison.Ordinal)
+            || string.Equals(objective.Id, "help-luna", StringComparison.Ordinal)
+            || string.Equals(objective.Id, "walk-with-luna", StringComparison.Ordinal))
         {
             PointAtNpc(NpcService.GuideAgent);
         }
@@ -363,6 +372,49 @@ public sealed partial class VoxelSession : GuideSession
             _guideMet = true;
             LogWorld(WorldEvents.GuideMet, NpcService.GuideAgent, null);
         }
+
+        Journey.NoteGuideMet(this);
+    }
+
+    /// <summary>Completes the single opening supply handover to Luna (5 wood + 3 fruit) when eligible (ON06).</summary>
+    public bool HandOverToLuna() => Journey.TryCompleteHandover(this);
+
+    /// <inheritdoc />
+    protected override NpcOpening? OnPostTalkOpened(string npc, NpcOpening opening, bool firstTalk)
+    {
+        if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal)
+            && !firstTalk
+            && !Lessons.Engaged
+            && Journey.CanHandOver(Simulation.Inventory)
+            && Journey.TryCompleteHandover(this))
+        {
+            var reply = "¡Muchas gracias! Vamos al pueblo.";
+            _hints.Add("Luna: “¡Muchas gracias! Vamos al pueblo.”");
+            return opening with { Lines = [reply] };
+        }
+
+        return null;
+    }
+
+    internal void EmitJourneyEvent(string worldEvent, string? npc, string? detail)
+    {
+        LogWorld(worldEvent, npc, detail);
+        _completed = FlushObjectives();
+    }
+
+    internal void PointAtLunaCurrentPosition()
+    {
+        var feet = Journey.CurrentFeetBlock;
+        var label = Data.Npcs.Find(NpcService.GuideAgent)?.Called ?? "Luna";
+        Pointer = new PointerMarker(label, new GuideCell(feet.X, feet.Y, feet.Z), Point: NpcService.GuideAgent);
+    }
+
+    internal void OnMarBridgeGreeting()
+    {
+        LogWorld(WorldEvents.BridgeGreeting, "fisher", LunaJourney.BridgeGreetingSpanish);
+        var line = $"Mar: “{LunaJourney.BridgeGreetingSpanish}”";
+        _hints.Add(line);
+        BridgeGreetingHeard?.Invoke(LunaJourney.BridgeGreetingSpanish);
     }
 
     /// <inheritdoc />
@@ -449,6 +501,44 @@ public sealed partial class VoxelSession : GuideSession
     /// <summary>The block the crosshair is on (the nearest solid or gatherable block in reach), or <see langword="null"/>.</summary>
     public GuideCell? AimedCell => Simulation.Target is { } hit ? hit.Block : null;
 
+    /// <summary>ON07: true when holding a torch and aiming at or beside an unlit fire ring (player camp or scene ring).</summary>
+    public bool AimedAtUnlitFireRing
+    {
+        get
+        {
+            if (Simulation.SelectedStack.Item != ItemId.Torch || Simulation.Target is not { } hit)
+            {
+                return false;
+            }
+
+            var block = hit.Block;
+            var adjacent = hit.Block.Offset(hit.Face);
+            var isRingBlock = hit.Id == BlockId.FireRing
+                || (Camp is { } camp && Math.Abs(block.X - camp.Fire.X) <= 1 && Math.Abs(block.Z - camp.Fire.Z) <= 1 && Math.Abs(block.Y - camp.Fire.Y) <= 1);
+            if (!isRingBlock)
+            {
+                return false;
+            }
+
+            if (Camp is { } c && Math.Abs(adjacent.X - c.Fire.X) <= 1 && Math.Abs(adjacent.Z - c.Fire.Z) <= 1)
+            {
+                return !Fires.IsLit(c.Fire);
+            }
+
+            return Fires.Middles.Any(m => Math.Abs(block.X - m.X) <= 1 && Math.Abs(block.Z - m.Z) <= 1 && !Fires.IsLit(m));
+        }
+    }
+
+    /// <summary>ON07: true when carrying an empty bottle and aiming at water (offers bottle filling at the river without blocking the walk).</summary>
+    public bool AimedAtWaterWithBottle =>
+        Simulation.Inventory.Count(ItemId.Bottle) >= 1 && Simulation.InteractTarget is { Id: BlockId.Water };
+
+    /// <summary>ON07: contextual world action prompt under the crosshair (lighting an unlit fire ring with a torch, or filling a bottle at water).</summary>
+    public string? ContextualActionPrompt =>
+        AimedAtUnlitFireRing ? Locale.Ui("lightFirePrompt")
+        : AimedAtWaterWithBottle ? Locale.Ui("fillBottlePrompt")
+        : null;
+
     /// <inheritdoc />
     protected override long Tick => Simulation.Tick;
 
@@ -491,6 +581,7 @@ public sealed partial class VoxelSession : GuideSession
         StepWaterEvents();
         ReturnOwedKit(); // Y12: a camp kit a load could not give back
         StepPass(); // B08b: the last required lesson may have been completed
+        Journey.Tick(this); // ON06: live supply sync and Luna's walk to her cottage
         AdvanceKeyWords();
         Tips.Step(Simulation.Tick);
         foreach (var e in Simulation.Events)
@@ -538,14 +629,10 @@ public sealed partial class VoxelSession : GuideSession
                     if ((BlockId)e.Detail == BlockId.Torch)
                     {
                         var cell = new BlockPos(e.X, e.Y, e.Z);
-                        if (AtFireRing(cell))
+                        if (!TorchAtCampRing(cell) && AtFireRing(cell))
                         {
-                            LogWorld(WorldEvents.TorchAtRing, null, CampFireRing); // C06: the camp's ring (or, in a scene that names none, any ring)
-                            LightFire(); // the latch the sound beds read: a torch on the rim of the guide's ring
-                        }
-                        else
-                        {
-                            _ = TorchAtCampRing(cell); // Y12: the ring of the camp the player set up lights the same way
+                            LogWorld(WorldEvents.TorchAtRing, null, CampFireRing); // C06: legacy guide ring when present
+                            LightFire();
                         }
                     }
 
@@ -726,6 +813,8 @@ public sealed partial class VoxelSession : GuideSession
         "plot-owned" => Land.Owned is not null,
         "camp-placed" => Camp is not null,
         "camp-fire-lit" => CampFireIsLit,
+        "luna-handover" => Journey.HandoverDone,
+        "luna-settled" => Journey.Stage == LunaJourneyStage.SettledAtCottage,
         _ => throw new InvalidOperationException($"Unknown restore hook '{hook}' (the validator lists the known ones)."),
     };
 
@@ -1170,13 +1259,17 @@ public sealed partial class VoxelSession : GuideSession
         _newCards.Add(new WordCard(noun.Lemma, noun.WithDefinite));
     }
 
-    // The objective's ring is the one at the guide's camp (the scene's point "firering"); a scene without the point counts every ring.
+    // The objective's ring is the one at the guide's camp (the scene's point "firering"); ON06: a scene without "firering" has no guide ring.
     private void ScanFireRing(Scene scene)
     {
-        var hasCampRing = scene.Points.TryGetValue(CampFireRing, out var centre);
+        if (!scene.Points.TryGetValue(CampFireRing, out var centre))
+        {
+            return;
+        }
+
         foreach (var stone in scene.CurrentBlocksOfKind(BlockId.FireRing))
         {
-            if (!hasCampRing || (Math.Abs(stone.X - centre.X) <= 1 && Math.Abs(stone.Z - centre.Z) <= 1))
+            if (Math.Abs(stone.X - centre.X) <= 1 && Math.Abs(stone.Z - centre.Z) <= 1)
             {
                 _fireRing.Add(stone);
             }

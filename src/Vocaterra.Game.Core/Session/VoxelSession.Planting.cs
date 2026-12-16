@@ -93,9 +93,20 @@ public sealed partial class VoxelSession
         return PlantResult.Planted;
     }
 
-    // Inside the radius of the camp's fire ring, horizontally; a scene with no camp ring has no planting.
+    // ON06: inside the radius of a player camp fire ring (or a legacy guide ring if a custom scene defines one).
     private bool InPlantingRadius(PlantingRule rule, BlockPos ground)
     {
+        var r2 = (long)rule.RadiusBlocks * rule.RadiusBlocks;
+        if (Camp is { } playerCamp)
+        {
+            long cdx = playerCamp.Fire.X - ground.X;
+            long cdz = playerCamp.Fire.Z - ground.Z;
+            if ((cdx * cdx) + (cdz * cdz) <= r2)
+            {
+                return true;
+            }
+        }
+
         if (!Scene.Points.TryGetValue(CampFireRing, out var camp))
         {
             return false;
@@ -103,7 +114,7 @@ public sealed partial class VoxelSession
 
         long dx = camp.X - ground.X;
         long dz = camp.Z - ground.Z;
-        return (dx * dx) + (dz * dz) <= (long)rule.RadiusBlocks * rule.RadiusBlocks;
+        return (dx * dx) + (dz * dz) <= r2;
     }
 
     // A planted cell stands while it holds the planted block or the grown one.
