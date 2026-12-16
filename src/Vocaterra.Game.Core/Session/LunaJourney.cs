@@ -1,3 +1,4 @@
+using System.Numerics;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
@@ -50,15 +51,15 @@ public sealed class LunaJourney
     public const string BridgeGreetingSpanish = "¡Hola, Luna! ¿Qué tal?";
 
     private const float WalkSpeedBlocksPerTick = 0.068f;
-    private const double PauseDistanceBlocks = 14.0;
-    private const double ResumeDistanceBlocks = 11.0;
-    private const int MaxBlockedTicksBeforeAdvance = 45;
-    private const int BridgeWaypointIndex = 3;
+    private const int RejoinDistance = 7;
+    private const int RetryTicks = 45;
+    private const int SearchBudget = 1200;
+    private const string MarPoint = "luna.bank";
 
-    private readonly IReadOnlyList<(int X, int Z)> _waypoints;
-    private IReadOnlyList<(int X, int Z)>? _path;
+    private readonly IReadOnlyList<(string Name, BlockPos Feet)> _waypoints;
+    private IReadOnlyList<BlockPos>? _path;
     private int _pathIndex;
-    private int _blockedTicks;
+    private long _retryAt;
     private long _lastBeaconRefreshTick = -1000;
 
     /// <summary>Creates the journey tracker for a scene.</summary>
@@ -184,7 +185,7 @@ public sealed class LunaJourney
         WaypointIndex = 0;
         _path = null;
         _pathIndex = 0;
-        _blockedTicks = 0;
+        _retryAt = 0;
         WaitingForPlayer = false;
         session.PointAtLunaCurrentPosition();
         return true;
@@ -223,112 +224,70 @@ public sealed class LunaJourney
             return;
         }
 
-        var playerX = session.Simulation.Player.CenterX / (double)VoxelPhysics.UnitsPerBlock;
-        var playerZ = session.Simulation.Player.CenterZ / (double)VoxelPhysics.UnitsPerBlock;
-        var distToPlayer = Distance2D(SmoothX, SmoothZ, playerX, playerZ);
-        var (tx, tz) = _waypoints[WaypointIndex];
-        var (finalX, finalZ) = _waypoints[^1];
-        var playerDistToTarget = Distance2D(playerX, playerZ, tx + 0.5, tz + 0.5);
-        var lunaDistToTarget = Distance2D(SmoothX, SmoothZ, tx + 0.5, tz + 0.5);
-        var playerNearCottage = Distance2D(playerX, playerZ, finalX + 0.5, finalZ + 0.5) <= 16.0;
-        var playerAhead = playerNearCottage || playerDistToTarget + 2.0 < lunaDistToTarget;
+        IsWalking = false;
+        var grid = session.Scene.Grid;
+        var (name, target) = _waypoints[WaypointIndex];
+        var player = session.Simulation.Player.FeetBlock;
 
-        // Wait at landmarks when the player wanders far behind; resume when they return or go ahead on a shortcut.
-        if (!playerAhead)
+        // Once a leg starts, finish it. A player who stops to explore will find Luna at a landmark,
+        // including the clearing on departure, instead of at an arbitrary spot between two bends.
+        var departing = WaypointIndex == 0 && session.Scene.Points.TryGetValue(ClearingPoint, out var start)
+            && CurrentFeetBlock == start with { Y = start.Y + 1 };
+        var arrived = _path is not null && _pathIndex == _path.Count;
+        WaitingForPlayer = (departing || arrived) && !PlayerCaughtUp(session.Scene, player, departing);
+        if (WaitingForPlayer)
         {
-            if (WaitingForPlayer)
-            {
-                if (distToPlayer > ResumeDistanceBlocks)
-                {
-                    IsWalking = false;
-                    RefreshBeacon(session);
-                    return;
-                }
-
-                WaitingForPlayer = false;
-            }
-            else if (distToPlayer > PauseDistanceBlocks)
-            {
-                WaitingForPlayer = true;
-                IsWalking = false;
-                RefreshBeacon(session);
-                return;
-            }
-        }
-        else
-        {
-            WaitingForPlayer = false;
+            RefreshBeacon(session);
+            return;
         }
 
-        // Reached current waypoint?
-        if (lunaDistToTarget <= 1.25)
+        if (arrived)
         {
-            if (WaypointIndex == BridgeWaypointIndex && !BridgeGreeted)
+            if (name == MarPoint && !BridgeGreeted)
             {
                 BridgeGreeted = true;
                 session.OnMarBridgeGreeting();
             }
 
-            WaypointIndex++;
             _path = null;
-            _pathIndex = 0;
-            _blockedTicks = 0;
-            if (WaypointIndex >= _waypoints.Count)
+            if (++WaypointIndex >= _waypoints.Count)
             {
                 FinishAtCottage(session);
                 return;
             }
 
-            (tx, tz) = _waypoints[WaypointIndex];
+            target = _waypoints[WaypointIndex].Feet;
         }
 
-        // Plan or follow WalkPlanner path to the current waypoint.
-        var grid = session.Scene.Grid;
-        if (_path is null || _pathIndex >= _path.Count || IsColumnBlocked(grid, _path[_pathIndex].X, _path[_pathIndex].Z))
+        if (session.Simulation.Tick < _retryAt)
         {
-            _path = WalkPlanner.Plan(grid, CurrentFeetBlock, tx, tz);
-            _pathIndex = _path is { Count: > 1 } ? 1 : 0;
-        }
-
-        if (_path is null || _path.Count == 0)
-        {
-            // Blocked path recovery: wait briefly then step cleanly onto the nearest clear ground toward the waypoint.
-            _blockedTicks++;
-            IsWalking = false;
-            if (_blockedTicks >= MaxBlockedTicksBeforeAdvance)
-            {
-                var safe = FindClearStandingNear(grid, tx, tz);
-                if (safe is { } dest)
-                {
-                    PlaceLunaAt(session.Scene, dest);
-                }
-
-                _blockedTicks = 0;
-                _path = null;
-                if (WaypointIndex == BridgeWaypointIndex && !BridgeGreeted)
-                {
-                    BridgeGreeted = true;
-                    session.OnMarBridgeGreeting();
-                }
-
-                WaypointIndex++;
-                if (WaypointIndex >= _waypoints.Count)
-                {
-                    FinishAtCottage(session);
-                    return;
-                }
-            }
-
             RefreshBeacon(session);
             return;
         }
 
-        _blockedTicks = 0;
-        var stepCol = _path[_pathIndex];
-        var groundY = grid.HighestBlock(stepCol.X, stepCol.Z);
-        var goalX = stepCol.X + 0.5f;
-        var goalY = groundY > 0 ? groundY + 1f : SmoothY;
-        var goalZ = stepCol.Z + 0.5f;
+        // Revalidate each step, including the sides of a diagonal. Edits may block a straight
+        // stretch even when the next turning point remains clear.
+        if (_path is null || !CanFollow(grid, _path, _pathIndex))
+        {
+            var from = CurrentFeetBlock;
+            _path = WalkPlanner.PlanSteps(grid, from, target.X, target.Z, SearchBudget)
+                ?? WalkPlanner.PlanSteps(grid, from, target.X, target.Z, SearchBudget, radius: 2);
+            if (_path is null)
+            {
+                // No crossing at all. Stay visible on this side, then try again without skipping a landmark.
+                _retryAt = session.Simulation.Tick + RetryTicks;
+                RefreshBeacon(session);
+                return;
+            }
+
+            // Re-centre on the current cell after a mid-step edit or save before turning.
+            _pathIndex = 0;
+        }
+
+        var step = _path[_pathIndex];
+        var goalX = step.X + 0.5f;
+        var goalY = step.Y;
+        var goalZ = step.Z + 0.5f;
         var dx = goalX - SmoothX;
         var dz = goalZ - SmoothZ;
         var dist = MathF.Sqrt((dx * dx) + (dz * dz));
@@ -384,7 +343,7 @@ public sealed class LunaJourney
         ArgumentNullException.ThrowIfNull(session);
         _path = null;
         _pathIndex = 0;
-        _blockedTicks = 0;
+        _retryAt = 0;
         IsWalking = false;
         WaitingForPlayer = false;
 
@@ -403,21 +362,15 @@ public sealed class LunaJourney
         HandoverDone = save.HandoverDone;
         FacingYaw = save.Yaw;
 
-        var sx = (int)MathF.Floor(save.X);
-        var sz = (int)MathF.Floor(save.Z);
-        if (!IsColumnBlocked(session.Scene.Grid, sx, sz))
+        var savedFeet = new BlockPos((int)MathF.Floor(save.X), (int)MathF.Round(save.Y), (int)MathF.Floor(save.Z));
+        if (WalkPlanner.Standable(session.Scene.Grid, savedFeet.X, savedFeet.Y, savedFeet.Z))
         {
-            var groundY = session.Scene.Grid.HighestBlock(sx, sz);
             SmoothX = save.X;
-            SmoothY = groundY > 0 ? groundY + 1f : save.Y;
+            SmoothY = save.Y;
             SmoothZ = save.Z;
-            session.Scene.MoveNpc(NpcService.GuideAgent, new BlockPos(sx, (int)MathF.Round(SmoothY), sz), FacingYaw);
+            session.Scene.MoveNpc(NpcService.GuideAgent, savedFeet, FacingYaw);
         }
-        else if (Stage == LunaJourneyStage.SettledAtCottage && session.Scene.Points.TryGetValue(CottagePoint, out var cottage))
-        {
-            PlaceLunaAt(session.Scene, new BlockPos(cottage.X, cottage.Y + 1, cottage.Z), FacingYaw);
-        }
-        else if (WaypointIndex < _waypoints.Count && FindClearStandingNear(session.Scene.Grid, _waypoints[WaypointIndex].X, _waypoints[WaypointIndex].Z) is { } safe)
+        else if (FindStandingCell(session.Scene.Grid, savedFeet) is { } safe)
         {
             PlaceLunaAt(session.Scene, safe, FacingYaw);
         }
@@ -455,11 +408,9 @@ public sealed class LunaJourney
         IsWalking = false;
         WaitingForPlayer = false;
         _path = null;
-        if (session.Scene.Points.TryGetValue(CottagePoint, out var cottage))
-        {
-            PlaceLunaAt(session.Scene, new BlockPos(cottage.X, cottage.Y + 1, cottage.Z), yaw: 0);
-        }
-
+        // Keep her actual arrival cell if an edit forced the walk to end beside the cottage gate.
+        FacingYaw = 0;
+        session.Scene.MoveNpc(NpcService.GuideAgent, CurrentFeetBlock, FacingYaw);
         session.EmitJourneyEvent(WorldEvents.LunaSettled, NpcService.GuideAgent, null);
     }
 
@@ -490,79 +441,85 @@ public sealed class LunaJourney
         }
     }
 
-    private static IReadOnlyList<(int X, int Z)> BuildWaypoints(Scene scene)
+    private static IReadOnlyList<(string Name, BlockPos Feet)> BuildWaypoints(Scene scene)
     {
-        if (!scene.Points.TryGetValue(CottagePoint, out var cottage))
+        if (!scene.Points.ContainsKey(CottagePoint))
         {
             return [];
         }
 
-        var bridgeWest = scene.Points.TryGetValue("bridge.west", out var bw) ? (bw.X, bw.Z) : (226, 205);
-        var bridgeEast = scene.Points.TryGetValue("bridge.east", out var be) ? (be.X + 1, be.Z + 1) : (239, 206);
-        return
-        [
-            (186, 198),        // 0: clearing exit onto the forest road
-            (204, 220),        // 1: forest road bend toward the river
-            bridgeWest,        // 2: west bridge landing
-            bridgeEast,        // 3: east bridge / Mar's bank (triggers Mar's greeting)
-            (250, 208),        // 4: village lane past Mar's house
-            (cottage.X, cottage.Z), // 5: Luna's cottage front garden
-        ];
+        string[] names = ["luna.exit", "luna.bend", "bridge.west", MarPoint, "luna.lane", CottagePoint];
+        return names.Select(name =>
+        {
+            var point = scene.Point(name);
+            return (name, point with { Y = point.Y + 1 });
+        }).ToArray();
     }
 
-    private static bool IsColumnBlocked(VoxelGrid grid, int x, int z)
+    private bool PlayerCaughtUp(Scene scene, BlockPos player, bool departing)
     {
-        if (!grid.InBounds(x, 1, z))
+        static Vector2 Position(BlockPos cell) => new(cell.X, cell.Z);
+        var here = Position(player);
+        if (Vector2.Distance(here, Position(CurrentFeetBlock)) <= RejoinDistance
+            || Vector2.Distance(here, Position(_waypoints[^1].Feet)) <= 16
+            || (scene.Points.TryGetValue("village", out var town) && Vector2.Distance(here, Position(town)) <= 24))
         {
             return true;
         }
 
-        var top = grid.HighestBlock(x, z);
-        return top <= 0 || top + 2 >= grid.SizeY || grid.IsSolid(x, top + 1, z) || grid.IsSolid(x, top + 2, z);
+        // A shortcut can join any later leg, even when the player is far beyond the next bend.
+        var start = Position(CurrentFeetBlock);
+        for (var i = departing ? 0 : WaypointIndex + 1; i < _waypoints.Count; i++)
+        {
+            var end = Position(_waypoints[i].Feet);
+            var leg = end - start;
+            var fraction = Math.Clamp(Vector2.Dot(here - start, leg) / Math.Max(1, leg.LengthSquared()), 0, 1);
+            if (Vector2.Distance(here, start + (leg * fraction)) <= RejoinDistance)
+            {
+                return true;
+            }
+
+            start = end;
+        }
+
+        return false;
     }
 
-    private static bool IsCellBlocked(VoxelGrid grid, BlockPos feet) =>
-        !grid.InBounds(feet.X, feet.Y, feet.Z)
-        || grid.IsSolid(feet.X, feet.Y, feet.Z)
-        || (feet.Y + 1 < grid.SizeY && grid.IsSolid(feet.X, feet.Y + 1, feet.Z));
-
-    private static BlockPos? FindClearStandingNear(VoxelGrid grid, int x, int z)
+    private static bool CanFollow(VoxelGrid grid, IReadOnlyList<BlockPos> path, int index)
     {
-        for (var r = 0; r <= 6; r++)
+        var step = path[index];
+        if (index == 0)
         {
-            for (var dz = -r; dz <= r; dz++)
+            return WalkPlanner.Standable(grid, step.X, step.Y, step.Z);
+        }
+
+        var last = path[index - 1];
+        int Height(int x, int z) => WalkPlanner.StepTo(grid, last.X, last.Y, last.Z, x, z);
+        return Height(step.X, step.Z) == step.Y
+            && (step.X == last.X || step.Z == last.Z
+                || (Height(step.X, last.Z) >= grid.Limits.MinY && Height(last.X, step.Z) >= grid.Limits.MinY));
+    }
+
+    // A save part-way up or down a step may round to a floor different from its current column.
+    // Prefer that same column and height, never an overhead canopy or a later landmark.
+    private static BlockPos? FindStandingCell(VoxelGrid grid, BlockPos feet)
+    {
+        for (var radius = 0; radius <= 3; radius++)
+        {
+            for (var dz = -radius; dz <= radius; dz++)
             {
-                for (var dx = -r; dx <= r; dx++)
+                for (var dx = -radius; dx <= radius; dx++)
                 {
-                    if (Math.Max(Math.Abs(dx), Math.Abs(dz)) != r)
+                    var y = WalkPlanner.StepTo(grid, feet.X, feet.Y, feet.Z, feet.X + dx, feet.Z + dz);
+                    if (y >= grid.Limits.MinY)
                     {
-                        continue;
-                    }
-
-                    var cx = x + dx;
-                    var cz = z + dz;
-                    if (!grid.InBounds(cx, 1, cz))
-                    {
-                        continue;
-                    }
-
-                    var top = grid.HighestBlock(cx, cz);
-                    if (top > 0 && top + 2 < grid.SizeY && grid.IsSolid(cx, top, cz) && !grid.IsSolid(cx, top + 1, cz) && !grid.IsSolid(cx, top + 2, cz))
-                    {
-                        return new BlockPos(cx, top + 1, cz);
+                        return new BlockPos(feet.X + dx, y, feet.Z + dz);
                     }
                 }
             }
         }
 
         return null;
-    }
-
-    private static double Distance2D(double ax, double az, double bx, double bz)
-    {
-        var dx = ax - bx;
-        var dz = az - bz;
-        return Math.Sqrt((dx * dx) + (dz * dz));
     }
 
     private static int YawFromVector(float dx, float dz, int fallback)
