@@ -1970,6 +1970,30 @@
       "bytes": 158582,
       "gain": 0.32
     },
+    "speech/baker/phrase.adios.baker.slow.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "75619f68354ba815885bc75544d7c468f9225b7bce58aef1b7e75888c7a800e2",
+      "bytes": 52370,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.adios.baker.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "3d94ce85a1e380ef254ecb8368e243df3ecdd39ca21a5b8e758032242d62bce7",
+      "bytes": 40540,
+      "gain": 0.32
+    },
     "speech/baker/phrase.aqui-tienes-cinco-bloques.baker.slow.wav": {
       "text": "Aqu\u00ED tienes cinco bloques de madera.",
       "speaker": "baker",
@@ -1994,6 +2018,30 @@
       "bytes": 105514,
       "gain": 0.32
     },
+    "speech/baker/phrase.bien-gracias.baker.slow.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "c96bf595bfe95855c54a6f2ab719816b96057325b599e22e6f28023cbed0ba1a",
+      "bytes": 77548,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.bien-gracias.baker.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "9c67b601a3f0338bcdb8d2a7dd7dbae0bb445251c4aa955cc4045b1e0ea40eeb",
+      "bytes": 58156,
+      "gain": 0.32
+    },
     "speech/baker/phrase.cuanto-cuesta.baker.slow.wav": {
       "text": "\u00BFCu\u00E1nto cuesta?",
       "speaker": "baker",
@@ -2016,6 +2064,54 @@
       "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
       "sha256": "128222828224804c62102dacbcb01acfcdeb2dcf84eb8f06772795e2344fb511",
       "bytes": 59108,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.fue-a-la-panaderia.baker.slow.wav": {
+      "text": "Fue a la panader\u00EDa.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "af0e03fbf45d42d503b8d1ec26aa8ef970aaaba362886e9bde82bfd8f638e2c9",
+      "bytes": 87054,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.fue-a-la-panaderia.baker.wav": {
+      "text": "Fue a la panader\u00EDa.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "b79309e2dd46c5190ee84bd1d73f7079b40cd442353d3bcbd133b66b60d8ff11",
+      "bytes": 70038,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.gracias.baker.slow.wav": {
+      "text": "Gracias.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "ed272244084e21b1b7f810e80fdd1e919e3e8aa2352c1d6539deb42f7167efc3",
+      "bytes": 49468,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.gracias.baker.wav": {
+      "text": "Gracias.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "6206f48744b5a91f9cee3dee4d28c948611bcd7c4a70c401fc966a7859186e7c",
+      "bytes": 46072,
       "gain": 0.32
     },
     "speech/baker/phrase.hay-pan.baker.slow.wav": {
@@ -2138,6 +2234,30 @@
       "bytes": 88302,
       "gain": 0.32
     },
+    "speech/baker/phrase.quiero-pan-por-favor.baker.slow.wav": {
+      "text": "Quiero pan, por favor.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "45f3c3a7b5b34b05ff0f506f2f52e24a3cac58c4ff2f6ac576c06d3ef20f001e",
+      "bytes": 101134,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.quiero-pan-por-favor.baker.wav": {
+      "text": "Quiero pan, por favor.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "b2f2f5d43264140360595153aed2084af60e4ccf39c5b2b65c763b89e3a03da0",
+      "bytes": 77250,
+      "gain": 0.32
+    },
     "speech/baker/phrase.quiero-vender-madera.baker.slow.wav": {
       "text": "Quiero vender madera.",
       "speaker": "baker",
@@ -2160,6 +2280,30 @@
       "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
       "sha256": "c18dce000eaf7da34537544a892ec2cd48f1e5186aa0daf8e2aab8f82341051a",
       "bytes": 75942,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.si-por-favor.baker.slow.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "1ead3493b1bd1c7b112d373bad433cd53d166e5c9fab6f1056bf37d8fc8b81e0",
+      "bytes": 77888,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.si-por-favor.baker.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "6ec96fb5abfa21a7dcb60e5aaaf6f47c27572c2a705dfb6b5db9b34655aee670",
+      "bytes": 59788,
       "gain": 0.32
     },
     "speech/baker/phrase.si-puedo-buscar-madera.baker.slow.wav": {
@@ -2280,6 +2424,30 @@
       "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
       "sha256": "a76e581304380234c920e3c16dc62e32ec858d3df538ac73e1e5a17f2d78a4b3",
       "bytes": 72834,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.voy-a-comprar-pan.baker.slow.wav": {
+      "text": "Voy a comprar pan.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "baf0002fa7f7f61788d573deb07b3f05092a7343f0d6991be82157019284268f",
+      "bytes": 87942,
+      "gain": 0.32
+    },
+    "speech/baker/phrase.voy-a-comprar-pan.baker.wav": {
+      "text": "Voy a comprar pan.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "30eb615f9987f721e4606410b31a39598d5f4894385e771c347deae8a1f6ab35",
+      "bytes": 67174,
       "gain": 0.32
     },
     "speech/baker/phrase.voy-a-hacer-pan.baker.slow.wav": {
@@ -6184,6 +6352,28 @@
       "sha256": "094828b2ad56e0fcf42cdce868ef097fcba27b80e189224b62339bbaeb46543f",
       "bytes": 72496
     },
+    "speech/farmer/phrase.adios.farmer.slow.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "55b135f1e5abebed1ad3782a6c3b3c12a013bb502588c53d45a7727c76e10543",
+      "bytes": 43678
+    },
+    "speech/farmer/phrase.adios.farmer.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "1ba7dc4ecd33e43cbbee31c8451f76b71e2c9838e6f555f5cbace8ab7a4fc34d",
+      "bytes": 48044
+    },
     "speech/farmer/phrase.aqui-tienes-el-agua.farmer.slow.wav": {
       "text": "Aqu\u00ED tienes el agua.",
       "speaker": "farmer",
@@ -6205,6 +6395,28 @@
       "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
       "sha256": "0282d5ac4ff5a092d6fe563d9ec5373d351fd1cb3a00b30f9b1827db4bf4a941",
       "bytes": 79698
+    },
+    "speech/farmer/phrase.bien-gracias.farmer.slow.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "b4dc2b4f90a82ac51fe900a2693dd3a48d3cfd035325f1f74139bd9e8ad69942",
+      "bytes": 71452
+    },
+    "speech/farmer/phrase.bien-gracias.farmer.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "7a6326a7c6ddea2d6f352637b5b5e32c84dc47520c67ce107d9d47eda1afe0ef",
+      "bytes": 61606
     },
     "speech/farmer/phrase.como-te-llamas.farmer.slow.wav": {
       "text": "\u00BFC\u00F3mo te llamas?",
@@ -6316,6 +6528,28 @@
       "sha256": "e392f833f7d1c5309dd640769ad273586f4ecff3ac8f507b56509c4c2796ad0d",
       "bytes": 67244
     },
+    "speech/farmer/phrase.gracias.farmer.slow.wav": {
+      "text": "Gracias.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "23e3ea89a6423b46b0e2fd4a506402f4e7d8f17cd2821ac329411230ef7ee187",
+      "bytes": 64844
+    },
+    "speech/farmer/phrase.gracias.farmer.wav": {
+      "text": "Gracias.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "d7674e2e31595a7341a87bf6195584f1063b604c6681091bd0a468bc24cd1b72",
+      "bytes": 48044
+    },
     "speech/farmer/phrase.la-manzana-es-grande.farmer.slow.wav": {
       "text": "La manzana es grande.",
       "speaker": "farmer",
@@ -6426,6 +6660,28 @@
       "sha256": "2e6196ed3e80fb270cc936f506b32f78dcb5f648a6ac75a4a345fce1e3a08c0e",
       "bytes": 75644
     },
+    "speech/farmer/phrase.necesito-agua.farmer.slow.wav": {
+      "text": "Necesito agua.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "6ff556ee3e3322d48fbd73f3fc2d57b222ff0736ee34cf09974ad08914e6be53",
+      "bytes": 77568
+    },
+    "speech/farmer/phrase.necesito-agua.farmer.wav": {
+      "text": "Necesito agua.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "7046887f5297da6778a625b4de3bb8602de6ae541ea8ed4f952a5979f1ceccd7",
+      "bytes": 74444
+    },
     "speech/farmer/phrase.puedo-pagar-con-fruta.farmer.slow.wav": {
       "text": "\u00BFPuedo pagar con fruta?",
       "speaker": "farmer",
@@ -6470,6 +6726,28 @@
       "sha256": "1038dd6fe6c97b534ecba85455fe53e3174547721c77809e2e9731c2bace9e99",
       "bytes": 56444
     },
+    "speech/farmer/phrase.quiero-agua-por-favor.farmer.slow.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "84482587525db64166bbf052072b7fd124f55456f679303d7f0701165172269a",
+      "bytes": 97204
+    },
+    "speech/farmer/phrase.quiero-agua-por-favor.farmer.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "648691364effee17de36f0a85608114c0a5d7096e08adc0478ee0d4da2a03d08",
+      "bytes": 79936
+    },
     "speech/farmer/phrase.quiero-una-manzana-roja-por-favor.farmer.slow.wav": {
       "text": "Quiero una manzana roja, por favor.",
       "speaker": "farmer",
@@ -6491,6 +6769,28 @@
       "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
       "sha256": "1f316587b919342e3e8f981e4206e5afb6090da82cb2d5456d5c058b075d9580",
       "bytes": 105498
+    },
+    "speech/farmer/phrase.tengo-madera.farmer.slow.wav": {
+      "text": "Tengo madera.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "99324140e895378c24c51a36d4c9f56ae9491ae112c393bff07f5f85b9656cf5",
+      "sha256": "bf2da4b5bf562dd939d3a90f89e9efa2bb813599f230b59a9483015c4a7e6fa2",
+      "bytes": 66332
+    },
+    "speech/farmer/phrase.tengo-madera.farmer.wav": {
+      "text": "Tengo madera.",
+      "speaker": "farmer",
+      "speakerId": 44,
+      "voice": "pm_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9b21535b15c9c2b30c726fc985eb38a563c9bf9e48aad254c6809beae3fab923",
+      "sha256": "01203a8dfe2732e3f257c27bbd8a13341a14f08566d01e4ecfc9e0ecc68b23c3",
+      "bytes": 56804
     },
     "speech/farmer/phrase.voy-a-buscar-agua.farmer.slow.wav": {
       "text": "Voy a buscar agua.",
@@ -8450,6 +8750,28 @@
       "sha256": "593d4910fb41c0ca4fd8cf18bc332a3d7e85b303bbc3341ce76de1ac2f3d9416",
       "bytes": 73924
     },
+    "speech/fisher/phrase.adios.fisher.slow.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "e1c9388ec6464fa3b8543f538e161f6b6cb0562da84ff07b15f354cb8521e2bd",
+      "bytes": 46854
+    },
+    "speech/fisher/phrase.adios.fisher.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "3090291f511b38e57aa634e377a6170aee717e1e9786408af06498d5906a2037",
+      "bytes": 48044
+    },
     "speech/fisher/phrase.aqui-tienes-tres-frutas.fisher.slow.wav": {
       "text": "Aqu\u00ED tienes tres frutas.",
       "speaker": "fisher",
@@ -8582,6 +8904,28 @@
       "sha256": "22c4a92df11c6fe93c7f2260246c2571a4319de34c385aae6c9dc197028c74d9",
       "bytes": 87644
     },
+    "speech/fisher/phrase.gracias.fisher.slow.wav": {
+      "text": "Gracias.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "c0bd3af718a689033f0f504a8c4cc3d0a9fcf7e83a1246d9ecdfbc058d639989",
+      "bytes": 64844
+    },
+    "speech/fisher/phrase.gracias.fisher.wav": {
+      "text": "Gracias.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "47e64070e6930691ef2d75401b57858ae019493dca1b3a77bff6343300475a27",
+      "bytes": 50444
+    },
     "speech/fisher/phrase.hare-pan.fisher.slow.wav": {
       "text": "Har\u00E9 pan.",
       "speaker": "fisher",
@@ -8625,6 +8969,72 @@
       "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "sha256": "d47b0238b520fda095b7a3c42dd6dcef0be7adc325293cd29b39e315762f317c",
       "bytes": 86844
+    },
+    "speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.slow.wav": {
+      "text": "Necesito monedas, pero no tengo.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "b9fec2938d8201ccc9d08ef190543ba441f1f8943694a6012e398e7575310686",
+      "bytes": 141488
+    },
+    "speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.wav": {
+      "text": "Necesito monedas, pero no tengo.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "ead625934fd1a5b2c5816d66507a3f793923ac69833ae0b86766576c2c632d3d",
+      "bytes": 105276
+    },
+    "speech/fisher/phrase.si-por-favor.fisher.slow.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "cb62097fe44ccf824d3c0e5b9aad25f1810b667b87555cae2f2418b5aa90ec9b",
+      "bytes": 71308
+    },
+    "speech/fisher/phrase.si-por-favor.fisher.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "bd12507b8a2cdd3d6afa46442c9c7ba1fa19738d52a443dbe324310df3f4dac6",
+      "bytes": 64844
+    },
+    "speech/fisher/phrase.si-quiero-comprar-pan.fisher.slow.wav": {
+      "text": "S\u00ED, quiero comprar pan.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "17b6a0e1280d982819534cfe37171af8b5752fce55b68db7810f5d8699bfa6d9",
+      "bytes": 102348
+    },
+    "speech/fisher/phrase.si-quiero-comprar-pan.fisher.wav": {
+      "text": "S\u00ED, quiero comprar pan.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "91ec0ad25b53bb34653ca0368c68b778bf97f403c8f0a0544ef3bac1d5865dfe",
+      "bytes": 90044
     },
     "speech/fisher/phrase.voy-a-comprar-pan.fisher.slow.wav": {
       "text": "Voy a comprar pan.",
@@ -18988,6 +19398,28 @@
       "sha256": "f766e8c3039e5c4030832705d12ff545b9e67c23ed633fdc3302052c31a99f69",
       "bytes": 43244
     },
+    "speech/mayor/phrase.bien-gracias.mayor.slow.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "fe18946b3c0bfe25f8e2d87be6940a11183392af03a4c99f7ee1a0f5ce39b7e9",
+      "bytes": 66432
+    },
+    "speech/mayor/phrase.bien-gracias.mayor.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "207033ab2e73b922736fa3b8ad67688915332b3ae86bb20351603446fc13eef1",
+      "bytes": 66044
+    },
     "speech/mayor/phrase.compre-agua.mayor.slow.wav": {
       "text": "Compr\u00E9 agua.",
       "speaker": "mayor",
@@ -19252,6 +19684,28 @@
       "sha256": "8cb6e12cab6b9d95fef535fcde29231421ade8a729e65bf8aa409f7c4b900b21",
       "bytes": 80444
     },
+    "speech/mayor/phrase.necesito-pan.mayor.slow.wav": {
+      "text": "Necesito pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "3512712b37b3620aa4dfc72fd04a60a65a0ffbc7f82e9e295ea879b69561f338",
+      "bytes": 84044
+    },
+    "speech/mayor/phrase.necesito-pan.mayor.wav": {
+      "text": "Necesito pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "034f84fab52da452596ae4ea6c357de12fd084c556574f33cd3cd44780971ba1",
+      "bytes": 64844
+    },
     "speech/mayor/phrase.no-gracias.mayor.slow.wav": {
       "text": "No, gracias.",
       "speaker": "mayor",
@@ -19340,6 +19794,28 @@
       "sha256": "f834b735ffdc5abb7bbc6f5c184d0de7266952435edcc1025c60c0d4533f2ee9",
       "bytes": 81644
     },
+    "speech/mayor/phrase.quiero-agua-por-favor.mayor.slow.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "54f3e3257701da4b9130accb7565c0dec6ff7e28f089c6bfafd797d9e829cd3c",
+      "bytes": 87324
+    },
+    "speech/mayor/phrase.quiero-agua-por-favor.mayor.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "715adcfb654f63514079565097586459e92289bab4add99822e90ce8e06884cd",
+      "bytes": 78488
+    },
     "speech/mayor/phrase.quiero-un-terreno.mayor.slow.wav": {
       "text": "Quiero un terreno, por favor.",
       "speaker": "mayor",
@@ -19406,6 +19882,28 @@
       "sha256": "d8b512e310058a3d33f129814575965666d5a4da1bcc9290416effee59bd9135",
       "bytes": 58100
     },
+    "speech/mayor/phrase.tengo-madera.mayor.slow.wav": {
+      "text": "Tengo madera.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "930f5a38360442f9798a9106b6855c44b74c3876db2f6178ceb501f633af9eb3",
+      "bytes": 66762
+    },
+    "speech/mayor/phrase.tengo-madera.mayor.wav": {
+      "text": "Tengo madera.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "fb254d739047742f323d8216bc17f8ffaf9a8089de06d529713d9df10ff8390b",
+      "bytes": 51946
+    },
     "speech/mayor/phrase.tengo-que-comprar-pan.mayor.slow.wav": {
       "text": "Tengo que comprar pan.",
       "speaker": "mayor",
@@ -19427,6 +19925,28 @@
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
       "sha256": "fa82e2a14002747ddb719eb251a90852d56f6beb964d5922b5d9d6c5010286ec",
       "bytes": 76360
+    },
+    "speech/mayor/phrase.voy-a-comprar-pan.mayor.slow.wav": {
+      "text": "Voy a comprar pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "791593e602f724b504ba650e83118b2a6e8884d2fb29d599eb3df69222cfdd42",
+      "bytes": 80172
+    },
+    "speech/mayor/phrase.voy-a-comprar-pan.mayor.wav": {
+      "text": "Voy a comprar pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "0caadcd98d841f41e9c4aedad83f256ae774ce40392a80c1d5efeba108ffa338",
+      "bytes": 73244
     },
     "speech/mayor/prompt.ayer-en-el-pueblo.luz_made.slow.wav": {
       "text": "\u00BFQu\u00E9 hizo Luz ayer?",
@@ -20968,6 +21488,50 @@
       "sha256": "3072db942d478258e0fb7ad71deb1a61cded9440125dc24858e4cbc0de11385f",
       "bytes": 54044
     },
+    "speech/shopkeeper/phrase.adios.shopkeeper.slow.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "0ab37a093d0202b087e783b200324fc57d1f740f5f4cc3896f03b968e3b51af5",
+      "bytes": 54044
+    },
+    "speech/shopkeeper/phrase.adios.shopkeeper.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "921bc7dbf2dbdc09510d53c1b2e4d34c5cffa08ebc286e6bcef3411a049a722b",
+      "bytes": 42044
+    },
+    "speech/shopkeeper/phrase.bien-gracias.shopkeeper.slow.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "b16735848b3c29bc221c17032b2d5f27a5cef03d9c1482a0057844c24bbbb688",
+      "bytes": 66838
+    },
+    "speech/shopkeeper/phrase.bien-gracias.shopkeeper.wav": {
+      "text": "Bien, gracias.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "c631871a1192dd64dd969805689b92bacc05f6bd29c70f4f3d80d9d1bfeaa346",
+      "bytes": 63644
+    },
     "speech/shopkeeper/phrase.compre-tres-manzanas.shopkeeper.slow.wav": {
       "text": "Compr\u00E9 tres manzanas.",
       "speaker": "shopkeeper",
@@ -20989,6 +21553,94 @@
       "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "sha256": "a07dd6bfdc6e0ae1664cec553f48ac682851766e722da891e8d6e110d1196219",
       "bytes": 87644
+    },
+    "speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.slow.wav": {
+      "text": "\u00BFCu\u00E1nto cuesta?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "ce81da97d2795c6a5938a1035d6753f49a10408630acd050d5800bb080296f52",
+      "bytes": 80444
+    },
+    "speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.wav": {
+      "text": "\u00BFCu\u00E1nto cuesta?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "93c4abc3fa26a8c70dde9b25bae7fab89852d2ee4e7fa3c6d3aa9faec323c805",
+      "bytes": 63644
+    },
+    "speech/shopkeeper/phrase.es-caro.shopkeeper.slow.wav": {
+      "text": "Es caro.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "ec07391bd1195cdcf6fdee8d8df3d6484768a01873b510a97a7a031d2d77160f",
+      "bytes": 58844
+    },
+    "speech/shopkeeper/phrase.es-caro.shopkeeper.wav": {
+      "text": "Es caro.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "bf9de480497e126e5f9c8db2c9c20402a0d6d25b1c04f030975af5e381a9cecf",
+      "bytes": 48044
+    },
+    "speech/shopkeeper/phrase.hay-pan.shopkeeper.slow.wav": {
+      "text": "\u00BFHay pan?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "4d02aeb7fa5d4a2dce2fbc99e8edcfa896ca4507ef470e9d52b180c24a228718",
+      "bytes": 57644
+    },
+    "speech/shopkeeper/phrase.hay-pan.shopkeeper.wav": {
+      "text": "\u00BFHay pan?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "8d0be4400be4e2320a4b851e9d408b72a7cc98f73f6c4627791931abe978d2ae",
+      "bytes": 45644
+    },
+    "speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.slow.wav": {
+      "text": "Mucho gusto.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "37a944c440a05e6a6809fa8fe34bde561492aaa196ab2b13136f6b0c48b5257a",
+      "bytes": 71268
+    },
+    "speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.wav": {
+      "text": "Mucho gusto.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "1be5d29ef8fa2624c72061aab9fec90baf190a8fa3b4496d0d9a2fc23d154443",
+      "bytes": 62444
     },
     "speech/shopkeeper/phrase.necesito-pan.shopkeeper.slow.wav": {
       "text": "Necesito pan.",
@@ -21056,6 +21708,50 @@
       "sha256": "a5c0a3c8bd22cc648af9277ba3b5b598288c0f3aa0f9d962ccee4029451c7453",
       "bytes": 85244
     },
+    "speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.slow.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "f11858802a4f04a2f90046557aabdcae8eddf4470b389079f39a5c698d9469b5",
+      "bytes": 87026
+    },
+    "speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.wav": {
+      "text": "Quiero agua, por favor.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "5a23e1a9e954ba35c5cb5bdb8bc4f9347c8b054e55ad90f2c7dd6f9a279ab24e",
+      "bytes": 85244
+    },
+    "speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.slow.wav": {
+      "text": "Quiero comprar pan, pero no tengo monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "09586460f126081b1db24b571839c9b6451d64e22a24f85298382aec4f48b27f",
+      "bytes": 155636
+    },
+    "speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.wav": {
+      "text": "Quiero comprar pan, pero no tengo monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "15afd4bb018826e3a3f834d67d482b17f4b7aff3211973044d8c120cb5c7d00d",
+      "bytes": 126510
+    },
     "speech/shopkeeper/phrase.quiero-harina.shopkeeper.slow.wav": {
       "text": "Quiero harina.",
       "speaker": "shopkeeper",
@@ -21099,6 +21795,28 @@
       "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "sha256": "cc91377a34a79fa85fea3db4a8790cc645db5b60eb4c5ef403a6303d5c15106d",
       "bytes": 60044
+    },
+    "speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.slow.wav": {
+      "text": "\u00BFTienes agua?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "31ee67d5fc2aa5a374808d61cfe14ebb6a9c0c867d39b07d26acf247f8e36b9a",
+      "bytes": 72044
+    },
+    "speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.wav": {
+      "text": "\u00BFTienes agua?",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "f85b79e3bf70546c79afde1dd67b7dfac802c2229e641d1ab3567da8a5dfb712",
+      "bytes": 58844
     },
     "speech/shopkeeper/phrase.vendo-pan.shopkeeper.slow.wav": {
       "text": "Vendo pan.",
@@ -23052,6 +23770,30 @@
       "bytes": 68940,
       "gain": 0.6
     },
+    "speech/smith/phrase.adios.smith.slow.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "aa19ecf2ad2f5c167dd8fb78430c156a928836ab30e93636a23180b8b53d43cb",
+      "bytes": 47066,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.adios.smith.wav": {
+      "text": "Adi\u00F3s.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "d70af8a3050cad6475895141e7ea91173d2b1e6cb163d70a9727bca614bb7909",
+      "bytes": 35068,
+      "gain": 0.6
+    },
     "speech/smith/phrase.aqui-tienes-la-madera-y-las-monedas.smith.slow.wav": {
       "text": "Aqu\u00ED tienes la madera y las monedas.",
       "speaker": "smith",
@@ -23148,6 +23890,30 @@
       "bytes": 54156,
       "gain": 0.6
     },
+    "speech/smith/phrase.gracias.smith.slow.wav": {
+      "text": "Gracias.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "be90fae2e665e81cd148e3a72a0a2aa1c1fb7dc964bda04c00c71279c0896229",
+      "bytes": 51810,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.gracias.smith.wav": {
+      "text": "Gracias.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "be0810bce89776768f0bbd9352dee97d0b1bdad9c624519fae0a398ed3aa4e88",
+      "bytes": 36492,
+      "gain": 0.6
+    },
     "speech/smith/phrase.ire-a-la-panaderia.smith.slow.wav": {
       "text": "Ir\u00E9 a la panader\u00EDa.",
       "speaker": "smith",
@@ -23172,6 +23938,30 @@
       "bytes": 72410,
       "gain": 0.6
     },
+    "speech/smith/phrase.mucho-gusto-said.smith.slow.wav": {
+      "text": "Mucho gusto.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "7cba855729088acee9c10f5635ecbcbf9cf0fd1e1c58bc4f55e37bcaf2613a5e",
+      "bytes": 68170,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.mucho-gusto-said.smith.wav": {
+      "text": "Mucho gusto.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "3b9cce7154c8d49cdc339acb6170b5391a893def69c185d7cfb58ce902f0dfe5",
+      "bytes": 57158,
+      "gain": 0.6
+    },
     "speech/smith/phrase.que-haces.smith.slow.wav": {
       "text": "\u00BFQu\u00E9 haces?",
       "speaker": "smith",
@@ -23194,6 +23984,78 @@
       "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
       "sha256": "8962c1cc1a67fdc7fe99708c1ea0a87ee128445cc9d083fb324a662ec6bd1ab1",
       "bytes": 42264,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.quiero-el-hacha-por-favor.smith.slow.wav": {
+      "text": "Quiero el hacha, por favor.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "d36cfdb9a712406a8fa6214d81ae9932a4b4f5eee6197e23ed643780cc716efb",
+      "bytes": 106140,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.quiero-el-hacha-por-favor.smith.wav": {
+      "text": "Quiero el hacha, por favor.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "3c043612a61ced4d8b4c269b517502e11a344355e816ffc737b561132d13cdaf",
+      "bytes": 86130,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.si-por-favor.smith.slow.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "c63e2f0c6401b86de1b67fadfdda16d7db86b3dcbc4e353af4d02d04af5c6059",
+      "bytes": 75450,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.si-por-favor.smith.wav": {
+      "text": "S\u00ED, por favor.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "b10e575d31a0bcbb538d688f92b3d7179a299739b482d315f6607858bb9ba47b",
+      "bytes": 58476,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.voy-a-buscar-madera.smith.slow.wav": {
+      "text": "Voy a buscar madera.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "a06ff0ccc5d9a72d0f7355fe9be1d8da7f58fc935deb875aeed8b0e1c9f68c20",
+      "bytes": 100460,
+      "gain": 0.6
+    },
+    "speech/smith/phrase.voy-a-buscar-madera.smith.wav": {
+      "text": "Voy a buscar madera.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "d6a5a7d2399b8aeb775d97d61f0336a437a8a80923e4134cf7c031223567ba9d",
+      "bytes": 76460,
       "gain": 0.6
     },
     "speech/smith/prompt.ayer-en-el-pueblo.must_go.slow.wav": {

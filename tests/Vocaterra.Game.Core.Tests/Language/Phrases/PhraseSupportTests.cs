@@ -499,6 +499,44 @@ public sealed class PhraseSupportTests
     }
 
     [Fact]
+    public void EveryLessonModelIncludingRepeatAndReviewCandidatesHasBothSpeedsInTheCurrentVoice()
+    {
+        var data = TestGame.Data;
+        var index = new SpeechIndex(data.Speech);
+        var store = new SpeechStore(Path.Combine(GameBundle.ResolveDirectory(), SpeechLines.FolderName), index.Lines);
+        var support = new PhraseSupport(data.Phrases, new PhraseProgress(data.Phrases, 1, data.Npcs.ScaffoldPhrases), TestGame.Bundle, data.Npcs);
+        foreach (var lesson in data.Lessons.Lessons)
+        {
+            foreach (var step in lesson.Steps.Where(static s => s.WaitsOnTurn))
+            {
+                var speaker = lesson.NpcOf(step);
+                foreach (var id in step.Candidates?.Select(static c => c.Phrase) ?? [step.Phrase!])
+                {
+                    support.Clear();
+                    _ = support.Show(speaker, step.Prompt!, lesson: new LessonFocus(id, Card: true));
+                    var card = Assert.Single(support.Cards);
+                    var row = data.Phrases.Find(id)!;
+                    if (row.NamesPlayer)
+                    {
+                        Assert.Null(card.AudioLineId);
+                        continue;
+                    }
+
+                    var cue = support.SuggestionCue(id);
+                    Assert.NotNull(cue);
+                    Assert.Equal((speaker, row.Spanish, card.AudioLineId), (cue.Npc, cue.Text, cue.LineId));
+                    Assert.NotNull(cue.LineId);
+                    var line = index.FindById(cue.LineId);
+                    Assert.NotNull(line);
+                    Assert.Equal((speaker, row.Spanish), (line.Speaker, line.Text));
+                    Assert.True(store.Contains(line.LineId), line.LineId);
+                    Assert.True(store.Contains(SpeechFiles.SlowId(line.LineId)), line.LineId);
+                }
+            }
+        }
+    }
+
+    [Fact]
     public void EveryAudioCueTheSupportCanQueueResolvesToAPreRenderedFileOfS9()
     {
         // ON01: every NPC suggestion cue resolves to that exact speaker's pre-rendered normal and slow files without switching speakers.
