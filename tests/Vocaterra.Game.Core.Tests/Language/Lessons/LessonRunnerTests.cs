@@ -89,7 +89,8 @@ public sealed class LessonRunnerTests
         var card = Assert.Single(session.Support.Cards);
         Assert.Equal("hola", card.PhraseId);
         Assert.True(card.EnglishShown); // the first rung: the English under the Spanish
-        Assert.Contains(session.Support.TakeCues(), static c => c is { Reason: "card", Text: "Hola." });
+        Assert.DoesNotContain(session.Support.TakeCues(), static cue => cue.Reason == "card");
+        Assert.Equal("phrase.hola", session.Support.SuggestionCue(card.PhraseId)?.LineId);
 
         var hello = session.Say("hola");
 

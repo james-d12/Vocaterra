@@ -1,3 +1,4 @@
+using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
@@ -120,7 +121,9 @@ public readonly record struct DialogueLayout
         string? hints = null,
         InlineLessonInput? lesson = null,
         IReadOnlyList<SupportCard>? suggestions = null,
-        bool suggestionsExpanded = false)
+        bool suggestionsExpanded = false,
+        int selectedSuggestion = 0,
+        LocaleText? ui = null)
     {
         ArgumentNullException.ThrowIfNull(measure);
         ArgumentNullException.ThrowIfNull(choiceLabels);
@@ -129,6 +132,8 @@ public readonly record struct DialogueLayout
         var compact = IsCompact(viewportHeight);
         var rowGap = compact ? 4 : Gap;
         var visibleSuggestions = suggestions ?? [];
+        SelectedSuggestion = Math.Clamp(selectedSuggestion, 0, Math.Max(0, visibleSuggestions.Count - 1));
+        Suggestions = visibleSuggestions;
         var extraHeight = 0;
         if (lesson is not null)
         {
@@ -237,16 +242,18 @@ public readonly record struct DialogueLayout
             SuggestionsToggleBox = null;
             if (visibleSuggestions.Count > 0)
             {
-                var minLinesReserve = Panel.Y + Header + (LineHeight * (compact ? 1 : 2)) + 28;
+                var lessonSpace = lesson is null ? 0 : (Math.Min(lesson.InstructionRows.Count, compact ? 2 : 3) + Math.Min(lesson.HintRows.Count, 2)) * LineHeight + ButtonHeight + 12;
+                var minLinesReserve = Panel.Y + Header + (LineHeight * (compact ? 1 : 2)) + 28 + lessonSpace;
                 var maxExpandedRows = suggestionsExpanded
-                    ? Math.Max(0, Math.Min(visibleSuggestions.Count, (top - minLinesReserve - SuggestionRowHeight - 8) / (SuggestionRowHeight + 4)))
+                    ? Math.Max(1, Math.Min(visibleSuggestions.Count, (top - minLinesReserve - SuggestionRowHeight - 8) / (SuggestionRowHeight + 4)))
                     : 0;
                 if (maxExpandedRows > 0)
                 {
-                    var playW = Math.Max(34, (int)Math.Ceiling(measure("Play")) + 12);
-                    var slowW = Math.Max(40, (int)Math.Ceiling(measure("Slow")) + 12);
+                    var start = Math.Max(0, SelectedSuggestion - maxExpandedRows + 1);
+                    var playW = Math.Max(48, (int)Math.Ceiling(measure(ui?.Ui("chatPlay") ?? string.Empty)) + 12);
+                    var slowW = Math.Max(48, (int)Math.Ceiling(measure(ui?.Ui("chatSlow") ?? string.Empty)) + 12);
                     var favW = Math.Max(28, (int)Math.Ceiling(measure("*")) + 12);
-                    var pracW = Math.Max(66, (int)Math.Ceiling(measure("Practise")) + 12);
+                    var pracW = Math.Max(76, (int)Math.Ceiling(measure(ui?.Ui("practise") ?? string.Empty)) + 12);
                     var rowsBlockHeight = (maxExpandedRows * SuggestionRowHeight) + ((maxExpandedRows - 1) * 4);
                     var startY = top - rowGap - rowsBlockHeight;
                     for (var i = 0; i < maxExpandedRows; i++)
@@ -261,7 +268,7 @@ public readonly record struct DialogueLayout
                         var slowBox = new PixelBox(rx - slowW, ry + 2, slowW, SuggestionRowHeight - 4);
                         rx = slowBox.X - 4;
                         var playBox = new PixelBox(rx - playW, ry + 2, playW, SuggestionRowHeight - 4);
-                        suggestionRows.Add(new SuggestionRowLayout(visibleSuggestions[i], rowBox, playBox, slowBox, favBox, pracBox));
+                        suggestionRows.Add(new SuggestionRowLayout(visibleSuggestions[start + i], rowBox, playBox, slowBox, favBox, pracBox));
                     }
 
                     top = startY;
@@ -417,6 +424,12 @@ public readonly record struct DialogueLayout
     /// <summary>Toggle bar for the collapsible "Puedes decir" suggestions drawer (ON03), or <see langword="null"/> when no suggestions are visible.</summary>
     public PixelBox? SuggestionsToggleBox { get; }
 
+    /// <summary>Available models, including those outside the visible window.</summary>
+    public IReadOnlyList<SupportCard> Suggestions { get; }
+
+    /// <summary>The keyboard selection in the complete list, clamped after prompt changes.</summary>
+    public int SelectedSuggestion { get; }
+
     /// <summary>Expanded suggestion rows with their audio, favourite and practise hit boxes (ON03).</summary>
     public IReadOnlyList<SuggestionRowLayout> SuggestionRows { get; }
 
@@ -433,22 +446,22 @@ public readonly record struct DialogueLayout
 
         foreach (var row in SuggestionRows)
         {
-            if (row.PlayBox.Contains(x, y))
+            if (row.Card.AudioLineId is not null && row.PlayBox.Contains(x, y))
             {
                 return new SuggestionHit(SuggestionActionKind.PlayNormal, row.Card.PhraseId);
             }
 
-            if (row.SlowBox.Contains(x, y))
+            if (row.Card.AudioLineId is not null && row.SlowBox.Contains(x, y))
             {
                 return new SuggestionHit(SuggestionActionKind.PlaySlow, row.Card.PhraseId);
             }
 
-            if (row.FavBox.Contains(x, y))
+            if (!row.Card.ListenOnly && row.FavBox.Contains(x, y))
             {
                 return new SuggestionHit(SuggestionActionKind.ToggleFavourite, row.Card.PhraseId);
             }
 
-            if (row.PractiseBox.Contains(x, y))
+            if (!row.Card.ListenOnly && row.PractiseBox.Contains(x, y))
             {
                 return new SuggestionHit(SuggestionActionKind.Practise, row.Card.PhraseId);
             }

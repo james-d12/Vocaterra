@@ -119,7 +119,10 @@ public sealed class PhraseSupportTests
 
         Assert.Empty(River(session));
         Assert.Equal(["donde-esta-el-rio"], session.Support.AudioOnly);
-        var replay = session.Support.ReplayCue;
+        var audio = Assert.Single(session.Support.Suggestions, static c => c.ListenOnly);
+        Assert.Empty(audio.Phrase);
+        Assert.Empty(audio.Meaning);
+        var replay = session.Support.SuggestionCue(audio.PhraseId);
         Assert.NotNull(replay);
         Assert.Equal("phrase.donde-esta-el-rio.mayor", replay.LineId);
         Assert.Empty(session.Support.TakeCues()); // ON03: does not auto-play over the NPC's greeting on arrival
@@ -133,7 +136,8 @@ public sealed class PhraseSupportTests
         Reopen(session, "mayor", 0);
         Assert.Empty(River(session));
         Assert.Empty(session.Support.AudioOnly);
-        Assert.NotEqual("phrase.donde-esta-el-rio.mayor", session.Support.ReplayCue?.LineId); // the river's replay is gone (the small talk's cards keep theirs, PR #48)
+        Assert.Null(session.Support.SuggestionCue("donde-esta-el-rio"));
+        Assert.DoesNotContain(session.Support.Suggestions, static c => c.PhraseId == "donde-esta-el-rio");
         Assert.DoesNotContain(session.Support.TakeCues(), static c => c is { Reason: "card" or "audio-only", LineId: "phrase.donde-esta-el-rio.mayor" });
         _ = session.Say("¿dónde está el río?");
         Assert.Equal(PhraseUseKind.Unaided, Phrases(session).Last().Kind); // nothing was on offer
@@ -496,6 +500,24 @@ public sealed class PhraseSupportTests
 
         Assert.Null(session.PhraseReview);
         Assert.Null(session.ReviewLine);
+    }
+
+    [Fact]
+    public void AMatchingDuePhraseComesFirstInFreeTalkWithoutAReviewTurnOrCredit()
+    {
+        var session = TestGame.NewSession();
+        const string phrase = "donde-esta-la-herreria";
+        _ = session.PractisePhrase(phrase, "¿Dónde está la herrería?", assisted: false);
+        session.SkipTime(11 * Minute);
+        _ = session.TakeOrders();
+        Stage.TeleportToNpc(session, "fisher");
+        _ = session.OpenTalkForClass("fisher");
+
+        Assert.Equal(phrase, session.Support.FamiliarPhrase);
+        Assert.Equal(phrase, session.Support.Suggestions[0].PhraseId);
+        Assert.Null(session.PhraseReview);
+        Assert.Empty(session.Support.TakeCues());
+        Assert.Equal(1, session.PhraseProgress.RecordOf(phrase).CreditedUses);
     }
 
     [Fact]

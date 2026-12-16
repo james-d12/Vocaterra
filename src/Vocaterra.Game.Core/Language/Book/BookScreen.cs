@@ -17,6 +17,7 @@ namespace Vocaterra.Game.Core.Language.Book;
 public sealed class BookScreen : IScreen
 {
     private readonly BookModel _book;
+    private bool _returnToConversation;
     private readonly BookSpeechControls _controls;
     private readonly InputFocus _focus;
     private readonly VoxelSession _session;
@@ -131,6 +132,27 @@ public sealed class BookScreen : IScreen
         }
     }
 
+    /// <summary>Practise a visible model over the current talk, preserving the NPC turn and lesson.</summary>
+    public bool StartConversationPractice(string phraseId)
+    {
+        if (_book.IsOpen || !_session.TalkOpen || !_session.Support.CardUp(phraseId))
+        {
+            return false;
+        }
+
+        _book.Open(_session.Words);
+        _book.Show(BookPage.Phrases, animate: false);
+        _focus.BookOpen = true;
+        _returnToConversation = true;
+        if (StartPractice(phraseId, showHelp: true))
+        {
+            return true;
+        }
+
+        Close();
+        return false;
+    }
+
     /// <summary>Starts direct optional practice for a phrase inside the journal (ON02), preserving the current entry to return to.</summary>
     public bool StartPractice(string phraseId, bool showHelp = false)
     {
@@ -168,6 +190,12 @@ public sealed class BookScreen : IScreen
     {
         if (!_book.Practice.IsActive)
         {
+            return;
+        }
+
+        if (_returnToConversation)
+        {
+            Close();
             return;
         }
 
@@ -276,6 +304,11 @@ public sealed class BookScreen : IScreen
         _diary?.Close();
         _book.Close();
         _focus.BookOpen = false;
+        if (_returnToConversation)
+        {
+            _focus.TextEntryActive = _session.TalkOpen;
+            _returnToConversation = false;
+        }
     }
 
     /// <summary>

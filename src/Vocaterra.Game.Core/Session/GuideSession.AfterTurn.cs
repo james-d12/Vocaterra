@@ -212,6 +212,10 @@ public abstract partial class GuideSession
         }
 
         var change = Support.Show(npc, prompt, PhraseReview?.PhraseId, inLesson ? Lessons.Focus : null);
+        var focus = Support.InPlay;
+        Support.FamiliarPhrase = !inLesson && !HandOverOpen && PhraseReview is null && focus.Count > 0
+            ? PhraseProgress.DuePhrases(StoredTime.UnixSeconds, Credit).FirstOrDefault(due => focus.Contains(due.PhraseId, StringComparer.Ordinal))?.PhraseId
+            : null;
         foreach (var id in change.NewCards)
         {
             CardAppeared(npc, id, "level");

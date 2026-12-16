@@ -20,10 +20,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
     /// <summary>The page of the strip's English now (X08): a step's English longer than the strip has room for goes over pages, and the More button (M) turns them; a new step starts at the first.</summary>
     public int EnglishPage { get; private set; }
 
-    /// <summary>
-    /// Called when the recap step ends and the lesson is complete (S17): the game closes the panel and opens the journal on its phrases page, where the phrases the
-    /// lesson taught are listed with the help each has now and its counts. <see langword="null"/> for none (the tests').
-    /// </summary>
+    /// <summary>Optional completion notification after the inline recap.</summary>
     public Action? OnRecapDone { get; set; }
 
     /// <summary>

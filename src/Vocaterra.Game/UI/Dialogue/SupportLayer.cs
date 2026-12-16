@@ -1,25 +1,18 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Vocaterra.Game.Core.Content;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Graphics;
 using Vocaterra.Game.UI.Common;
 
 namespace Vocaterra.Game.UI.Dialogue;
 
-/// <summary>
-/// The phrase support of S8, drawn above the dialogue panel while it is open: the support card of each phrase the NPC's prompt is asking for while its
-/// level is <see cref="SupportLevel.CardAndAudio"/> (the phrase sheet's card text: the phrase, its meaning and the word glosses, with an audio slot), a
-/// slim chip with the replay key while it is <see cref="SupportLevel.AudioOnly"/> (no card), and the stall's key-word cards (<c>el agua</c>,
-/// <c>el pan</c>): large and centred while they stand alone before the shopkeeper's first question, small at the right of the row for the rest of
-/// that talk. At <see cref="SupportLevel.None"/> nothing is drawn until the player asks for help.
-/// </summary>
+/// <summary>Draw the stall's key words above the panel. Phrase support is inside the panel.</summary>
 public sealed class SupportLayer : IFrameLayer
 {
-    /// <summary>The text of the audio-only chip: its key, then the target language's words (<c>[R] Escuchar la frase</c>; <c>game/words.json</c>).</summary>
+    /// <summary>The label for a suggestion whose model can only be heard.</summary>
     /// <param name="words">The game's target-language words.</param>
-    public static string ChipText(GameWords words) => "[R] " + words.Support.ListenChip;
+    public static string ChipText(GameWords words) => words.Support.ListenChip;
 
     /// <summary>The note on a card at the second rung of the ladder: the English is one key away (S16, D-game-13).</summary>
     /// <param name="ui">The support language (<c>ui.supportOnHelp</c>, C04).</param>
@@ -31,7 +24,6 @@ public sealed class SupportLayer : IFrameLayer
     private static readonly Color Dim = UiPalette.Muted.ToColor();
     private static readonly Color Empty = new(90, 90, 110);
     private static readonly Color Back = new(12, 16, 30, 226);
-    private static readonly Color CardBorder = new(120, 220, 130);
 
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
@@ -58,14 +50,6 @@ public sealed class SupportLayer : IFrameLayer
             {
                 DrawLine(spriteBatch, view, small, words[i].Phrase, Rect(placement.Box), Gold);
             }
-        }
-
-        if (frame.Chip is { State: not CardPresence.Hidden } chip)
-        {
-            var box = Rect(chip.Box);
-            spriteBatch.Draw(view.Pixel, box, Back);
-            DrawHelpers.Border(spriteBatch, view.Pixel, box, 1, Gold);
-            DrawHelpers.Text(spriteBatch, small, ChipText(view.Session.Data.Words), new Vector2(box.X + 10, box.Y + 6), Ink);
         }
     }
 

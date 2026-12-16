@@ -98,7 +98,7 @@ public sealed class DialoguePanel : IFrameLayer
         var ui = session?.Locale ?? throw new ArgumentNullException(nameof(session));
         var innerEstimate = Math.Min(DialogueLayout.MaxWidth, Math.Max(viewportWidth - (DialogueLayout.Margin * 2), 200)) - (DialogueLayout.Padding * 2);
         var inlineLesson = BuildInlineLesson(ui, lessonStep, lessonOffer, innerEstimate, text => DrawHelpers.Width(font, text));
-        var suggestions = session.Support.Cards;
+        var suggestions = session.Support.Suggestions;
         return new DialogueLayout(
             viewportWidth,
             viewportHeight,
@@ -110,7 +110,9 @@ public sealed class DialoguePanel : IFrameLayer
             HintsFor(ui, session.Data.Words.Typing, dialogue.IsTyping, dialogue.SpeechUnavailable),
             inlineLesson,
             suggestions,
-            dialogue.SuggestionsExpanded);
+            dialogue.SuggestionsExpanded,
+            dialogue.SelectedSuggestionIndex,
+            ui);
     }
 
     /// <summary>Builds the inline lesson instruction, hint and buttons for the unified conversation panel (ON03).</summary>
@@ -118,9 +120,12 @@ public sealed class DialoguePanel : IFrameLayer
     {
         if (step is not null)
         {
-            var inst = string.IsNullOrWhiteSpace(step.English)
+            var instruction = step.Type == LessonStepType.Recap && step.RecapLines.Count > 0
+                ? ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines.Take(2))
+                : step.English;
+            var inst = string.IsNullOrWhiteSpace(instruction)
                 ? (IReadOnlyList<string>)[]
-                : TextWrap.Wrap(SupportPrefix(ui) + step.English, innerWidth, measure);
+                : TextWrap.Wrap(SupportPrefix(ui) + instruction, innerWidth, measure);
             var hints = string.IsNullOrWhiteSpace(step.Hint)
                 ? (IReadOnlyList<string>)[]
                 : TextWrap.Wrap(step.Hint, innerWidth, measure);
@@ -210,10 +215,30 @@ public sealed class DialoguePanel : IFrameLayer
         // ON03: Collapsible "Puedes decir" suggestions drawer.
         if (layout.SuggestionsToggleBox is { } toggleBox)
         {
-            var count = view.Session.Support.Cards.Count;
+            var ui = view.Session.Locale;
             var tag = view.Session.Data.Words.Support.CardTag;
-            var arrow = dialogue.SuggestionsExpanded ? "v" : ">";
-            var toggleLabel = $"[P] {tag} ({count}) {arrow}";
+            var current = layout.Suggestions[layout.SelectedSuggestion];
+            var toggleLabel = ui.Ui(dialogue.SuggestionsExpanded ? "chatFold" : "chatExpand",
+                ("tag", tag), ("count", layout.Suggestions.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            if (dialogue.SuggestionsExpanded && !dialogue.IsTyping)
+            {
+                toggleLabel += "  " + ui.Ui("chatSelect");
+                if (current.AudioLineId is not null)
+                {
+                    toggleLabel += "  " + ui.Ui("chatListen");
+                }
+
+                if (!current.ListenOnly)
+                {
+                    toggleLabel += "  " + ui.Ui("chatActions");
+                }
+            }
+            else if (!dialogue.SuggestionsExpanded && layout.Suggestions[0] is { ListenOnly: false } first && first.PhraseId == view.Session.Support.FamiliarPhrase)
+            {
+                toggleLabel += "  " + first.Phrase;
+            }
+
+            toggleLabel = DrawHelpers.Fit(font, toggleLabel, toggleBox.Width - 16);
             var toggleRect = ToRectangle(toggleBox);
             var hovered = mouse is { } at && toggleBox.Contains(at.X, at.Y);
             DrawHelpers.RoundedPanel(spriteBatch, pixel, toggleRect, 4, hovered ? ButtonHover : new Color(24, 30, 46, 235), ChoiceBorder, 1);
@@ -223,18 +248,24 @@ public sealed class DialoguePanel : IFrameLayer
             {
                 var row = layout.SuggestionRows[i];
                 var rowRect = ToRectangle(row.RowBox);
-                var selected = i == dialogue.SelectedSuggestionIndex;
+                var selected = row.Card.PhraseId == current.PhraseId;
                 DrawHelpers.RoundedPanel(spriteBatch, pixel, rowRect, 4, selected ? new Color(36, 44, 68, 240) : new Color(22, 24, 38, 235), selected ? Frame : PanelEdge, 1);
                 var textRoom = Math.Max(40, row.PlayBox.X - rowRect.X - 12);
                 var meaning = row.Card.EnglishShown ? $" — {row.Card.Meaning}" : $" ({view.Session.Locale.Ui("supportOnHelp")})";
-                var summary = DrawHelpers.Fit(font, row.Card.Phrase + meaning, textRoom);
-                DrawHelpers.Text(spriteBatch, font, summary, new Vector2(rowRect.X + 8, rowRect.Y + 4), GuideColor);
+                var caption = row.Card.ListenOnly ? SupportLayer.ChipText(view.Session.Data.Words) : row.Card.Phrase + meaning;
+                DrawHelpers.Text(spriteBatch, font, DrawHelpers.Fit(font, caption, textRoom), new Vector2(rowRect.X + 8, rowRect.Y + 4), GuideColor);
+                if (row.Card.AudioLineId is not null)
+                {
+                    DrawMiniButton(spriteBatch, view, font, row.PlayBox, ui.Ui("chatPlay"), mouse, null);
+                    DrawMiniButton(spriteBatch, view, font, row.SlowBox, ui.Ui("chatSlow"), mouse, null);
+                }
 
-                DrawMiniButton(spriteBatch, view, font, row.PlayBox, "Play", mouse, null);
-                DrawMiniButton(spriteBatch, view, font, row.SlowBox, "Slow", mouse, null);
-                var isFav = view.Session.IsFavouritePhrase(row.Card.PhraseId);
-                DrawMiniButton(spriteBatch, view, font, row.FavBox, isFav ? "*" : "+", mouse, isFav ? HintColor : null);
-                DrawMiniButton(spriteBatch, view, font, row.PractiseBox, "Practise", mouse, ChoiceBorder);
+                if (!row.Card.ListenOnly)
+                {
+                    var isFav = view.Session.IsFavouritePhrase(row.Card.PhraseId);
+                    DrawMiniButton(spriteBatch, view, font, row.FavBox, isFav ? "*" : "+", mouse, isFav ? HintColor : null);
+                    DrawMiniButton(spriteBatch, view, font, row.PractiseBox, ui.Ui("practise"), mouse, ChoiceBorder);
+                }
             }
         }
 
