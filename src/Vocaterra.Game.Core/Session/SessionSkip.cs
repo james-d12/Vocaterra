@@ -21,9 +21,7 @@ namespace Vocaterra.Game.Core.Session;
 /// </summary>
 /// <remarks>
 /// Gathered things are not carried over: the camp's wood and fruit were used in the play, and the next session's lesson and order point at the trees and the bushes for
-/// what they need. What only an NPC gives (the coins, the bread bought, the axe) is in the bag, and so is the shopkeeper's bottle of session 1, full of the river's water the
-/// camp's checklist counted (V13: nothing in the game empties a bottle, and the farmer's order of session 7 takes it); the shopkeeper counts it as given and his key words as
-/// taught (V09), so a later visit is not a first one.
+/// what they need. The river lesson leaves a full bottle and records the meeting with the shopkeeper. The farmer takes the bottle in session 7.
 /// </remarks>
 public static class SessionSkip
 {
@@ -77,6 +75,11 @@ public static class SessionSkip
             foreach (var lesson in session.Lessons.Book.Lessons.Where(l => l.Session == played))
             {
                 session.Lessons.CountAsCompleted(lesson.Id, played);
+                if (lesson.Steps.Any(static step => step.Event == WorldEvents.BottleFilled))
+                {
+                    session.SkipRiverLesson();
+                }
+
                 session.MarkMet(lesson.Npc); // L01: a class opens on having met its teacher, and the skip counts the classes before the target as done
             }
 

@@ -5,7 +5,7 @@
   "npc": "baker",
   "level": "a1",
   "autoStart": false,
-  "after": "el-pueblo",
+  "after": "vendo-madera",
   "session": 4,
   "verbs": [
     {

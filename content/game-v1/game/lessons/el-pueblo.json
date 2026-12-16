@@ -5,7 +5,7 @@
   "npc": "fisher",
   "level": "a1",
   "autoStart": false,
-  "after": "en-la-tienda",
+  "after": "tres-frutas",
   "session": 3,
   "verbs": [
     {

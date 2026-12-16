@@ -798,6 +798,6 @@
     "ui.lessonWoodPractice": "Outside practice, selling all {blocks} wood would earn you {coins} coins.",
     "ui.lessonWoodSale": "This sells all {blocks} wood for {coins} coins. Skip to keep your wood.",
     "ui.resumeLesson": "Talk to {npc} to continue “{title}”.",
-    "ui.freeTime": "Optional · {activity}"
+    "ui.nextLesson": "Next · {activity}"
   }
 }

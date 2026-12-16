@@ -4,7 +4,7 @@
   "id": "un-pan",
   "npc": "baker",
   "level": "a1",
-  "after": "tres-frutas",
+  "after": "el-pueblo",
   "session": 3,
   "steps": [
     {

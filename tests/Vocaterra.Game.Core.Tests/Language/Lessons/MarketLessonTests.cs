@@ -97,8 +97,8 @@ public sealed class MarketLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(("baker", 11, false, "manana-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 11", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("El mercado", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("Luz", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("market", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("El mercado", lesson.ShortTitle);
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.Equal(["baker", "farmer", "shopkeeper"], lesson.Steps.Select(lesson.NpcOf).Distinct());

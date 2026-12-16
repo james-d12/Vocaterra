@@ -492,17 +492,18 @@ public static class BookPages
             var units = UnitsOf(lesson);
             var doneUnits = units.Count(static unit => unit.Ticked);
             var wait = lesson.Status == LessonStatus.NotStarted && waits is not null && waits.TryGetValue(lesson.LessonId, out var found) ? found : null;
+            var next = lesson.Status == LessonStatus.InProgress || wait is { Kind: LessonWaitKind.Next or LessonWaitKind.Open or LessonWaitKind.Meet };
             var (tone, mark, state) = lesson.Status switch
             {
                 LessonStatus.Completed => (BookTone.Known, BookMark.Done, lesson.CompletedSession is { } session ? ui.Ui("bookLessonCompletedIn", ("session", N(session))) : ui.Ui("bookLessonCompleted")),
                 LessonStatus.InProgress => (BookTone.Learning, BookMark.Half, ui.Ui("bookLessonInProgress", ("done", N(doneUnits)), ("units", N(units.Count)))),
                 _ => (
-                    wait is { Kind: LessonWaitKind.Next } ? BookTone.Gold : wait is { Kind: LessonWaitKind.Open } ? BookTone.Seen : BookTone.Unseen,
-                    wait is { Kind: LessonWaitKind.Next } ? BookMark.Next : BookMark.Wait,
+                    next ? BookTone.Gold : BookTone.Unseen,
+                    next ? BookMark.Next : BookMark.Wait,
                     wait is null ? ui.Ui("bookLessonNotStarted") : WaitText(ui, wait, lessons)),
             };
             var practise = lesson.Status == LessonStatus.Completed || wait is { Kind: LessonWaitKind.Open } || (lesson.Class && lesson.Status == LessonStatus.InProgress) ? lesson.LessonId : null;
-            lines.Add(new BookLine(tone, LessonDefinition.ShortOf(lesson.Title), Aside: state, Mark: mark, Practise: practise, Next: wait is { Kind: LessonWaitKind.Next }, Ask: lesson.Status != LessonStatus.Completed));
+            lines.Add(new BookLine(tone, LessonDefinition.ShortOf(lesson.Title), Aside: state, Mark: mark, Practise: practise, Next: next, Ask: lesson.Status != LessonStatus.Completed));
             lines.Add(Detail(tone, lesson.Title, BookDetailRole.Title));
             var subTone = mark switch { BookMark.Next => BookTone.Gold, BookMark.Half => BookTone.Seen, _ => BookTone.Hint }; // a lesson done or waiting is quiet; the one to go to is gold
             lines.Add(new BookLine(subTone, state, Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));

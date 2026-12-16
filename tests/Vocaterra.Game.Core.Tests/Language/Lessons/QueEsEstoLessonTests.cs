@@ -299,7 +299,7 @@ public sealed class QueEsEstoLessonTests
 
         var view = session.Lessons.View!;
 
-        Assert.StartsWith("Well done.", view.English, StringComparison.Ordinal);
+        Assert.Contains("Next, tell Luna what you have.", view.English, StringComparison.Ordinal);
         Assert.Contains("¿Qué es esto? = What is this?", view.RecapLines);
         Assert.Contains("Es madera. = It is wood.", view.RecapLines);
         Assert.Contains("Es agua. = It is water.", view.RecapLines);

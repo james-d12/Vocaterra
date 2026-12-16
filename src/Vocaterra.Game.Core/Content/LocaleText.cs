@@ -83,7 +83,7 @@ public sealed class LocaleText
         "autosaved", "greyNewWord",
         "sleepHud", "reviewNothingDue", "sleepPrompt", "sleepBedLocked", "endedAtInn", "endedAtFire", "endedAtCamp", "endedWhereFell", "endedAnywhere", "sleptToast", "bookLessonOpen", "bookLessonAfter",
         "bookLessonsAllDone", "foodKept", "drinkKept", "plantedBush", "plantFar", "plantOccupied", "plantFull", "landVillage", "landCamp", "landRoad", "landTakeBack", "buildFar", "buildOccupied", "buildNoNeighbour", "buildNoRoom", "buildWrongGround", "buildOverlaps", "toggleFar", "toggleTrap", "plotVillage", "plotCamp", "plotRoad", "plotOutside", "plotWater", "plotTree", "plotNotGround", "plotSteep", "plotMarked", "plotOwnedHere", "plotOwnedAlready", "plotHud", "plotHudOwned", "diedHunger", "diedThirst", "chestRest", "beaconBelongings",
-        "plotBought", "plotSaleFailed", "plotBeacon", "campBeacon", "landStakeAsk", "landPlotAsk", "landShort", "landMark", "landReturn", "landSetUp", "landFire", "freeTime", "resumeLesson", "lessonBreadPrice", "lessonWoodPractice", "lessonWoodSale",
+        "plotBought", "plotSaleFailed", "plotBeacon", "campBeacon", "landStakeAsk", "landPlotAsk", "landShort", "landMark", "landReturn", "landSetUp", "landFire", "nextLesson", "resumeLesson", "lessonBreadPrice", "lessonWoodPractice", "lessonWoodSale",
         "campOutside", "campNotLevel", "campBlocked", "campPlayer", "campNoWake", "campHave", "campPlaced", "campPacked", "campPackFull", "campKitBack",
         "faintedHunger", "faintedThirst", "diedDrowned", "faintedDrowned", "effectsOn", "effectsOff",
         "settingsTitle", "settingsRate", "settingsEffects", "settingsRelaxed", "settingsBlur", "blurLow", "blurMedium", "blurHigh", "settingsOn", "settingsOff", "settingsHint",

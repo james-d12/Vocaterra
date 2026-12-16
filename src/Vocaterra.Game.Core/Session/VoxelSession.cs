@@ -226,7 +226,7 @@ public sealed partial class VoxelSession : GuideSession
 
         return current switch
         {
-            null => [FreeTimeLine()],
+            null => [NextLessonLine()],
             _ when current == LandObjective => [new ObjectivePiece(LandNextAction(), ObjectivePieceKind.Support)],
             { IsChecklist: true } => Locale.ObjectivePieces(current, lemma => Words.RecordOf(lemma).Known),
             _ => [new ObjectivePiece(Locale.ObjectiveHudLine(current.Id), ObjectivePieceKind.Support)],
@@ -360,27 +360,22 @@ public sealed partial class VoxelSession : GuideSession
 
         if (lines.Count == 0 && lessonLine is null)
         {
-            lines.Add(Single(FreeTimeLine()));
+            lines.Add(Single(NextLessonLine()));
         }
 
         return new TrackerView(lines.Take(TrackerView.MaxLines).ToList(), Math.Max(0, lines.Count - TrackerView.MaxLines));
     }
 
-    private ObjectivePiece FreeTimeLine()
+    private ObjectivePiece NextLessonLine()
     {
         if (Lessons.Active is { AutoStart: false } paused && (!Lessons.Engaged || !TalkOpen) && Lessons.CurrentNpc is { } npc)
         {
             return new ObjectivePiece(Locale.Ui("resumeLesson", ("npc", Data.Npcs.CalledOf(npc)), ("title", paused.ShortTitle)), ObjectivePieceKind.Support);
         }
 
-        if (Day > 1 && Lessons.Active is null)
+        if (Day > 1 && Lessons.Active is null && Lessons.NextLesson is { AutoStart: false, Objective: { } objective })
         {
-            var suggestion = Lessons.Book.Lessons.FirstOrDefault(l => !l.AutoStart && !Lessons.IsDone(l.Id)
-                && (l.After is null || Lessons.IsDone(l.After)) && l.Objective is not null);
-            if (suggestion?.Objective is { } objective)
-            {
-                return new ObjectivePiece(Locale.Ui("freeTime", ("activity", objective)), ObjectivePieceKind.Support);
-            }
+            return new ObjectivePiece(Locale.Ui("nextLesson", ("activity", objective)), ObjectivePieceKind.Support);
         }
 
         return new ObjectivePiece(Locale.Ui("objectiveComplete"), ObjectivePieceKind.Support, Done: true);

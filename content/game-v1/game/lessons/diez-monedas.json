@@ -4,7 +4,7 @@
   "id": "diez-monedas",
   "npc": "shopkeeper",
   "level": "a1",
-  "after": "vendo-madera",
+  "after": "una-antorcha",
   "session": 4,
   "steps": [
     {

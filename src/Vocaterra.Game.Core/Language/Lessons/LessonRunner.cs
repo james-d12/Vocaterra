@@ -258,15 +258,15 @@ public sealed partial class LessonRunner
     /// <param name="lessonId">The lesson's id.</param>
     public bool IsDone(string lessonId) => _states.TryGetValue(lessonId, out var state) && (state.Done || state.Status == LessonStatus.Completed);
 
-    /// <summary>
-    /// Whether a lesson can be taken (L01, D-game-25): the player has met its teacher, and the lesson it comes after is done where the grammar needs it (the preterite before the
-    /// retelling). Never the day: a lesson's <c>session</c> only orders the Lessons page. The introduction (the one lesson that starts by itself) needs no meeting.
-    /// </summary>
+    // A save can have gaps when a lesson is inserted. Always return to the first gap and keep later completions.
+    internal LessonDefinition? NextLesson => Active ?? _book.Lessons.FirstOrDefault(l => !IsDone(l.Id));
+
+    /// <summary>Only the next lesson in the book opens for the first time. Completed lessons remain available for practice.</summary>
     /// <param name="lesson">The lesson.</param>
     public bool IsUnlocked(LessonDefinition lesson)
     {
         ArgumentNullException.ThrowIfNull(lesson);
-        return (lesson.AutoStart || _session.HasMet(lesson.Npc)) && (lesson.After is null || IsDone(lesson.After));
+        return (lesson.AutoStart || _session.HasMet(lesson.Npc)) && (IsDone(lesson.Id) || lesson.Id == NextLesson?.Id);
     }
 
     /// <summary>Whether the learner has begun a lesson or done it (village-plan V20): free talk credits the phrases it teaches (<see cref="Credits"/>).</summary>
@@ -296,6 +296,13 @@ public sealed partial class LessonRunner
             return null;
         }
 
+        if (NextLesson is { } next && next.Id != lesson.Id)
+        {
+            // Only the next lesson should send the learner to meet a teacher.
+            var blocker = lesson.After is { } after && !IsDone(after) ? after : next.Id;
+            return new LessonWait(LessonWaitKind.After, lesson.Session, lesson.Npc, blocker);
+        }
+
         if (lesson.AutoStart)
         {
             return new LessonWait(LessonWaitKind.Next, lesson.Session, lesson.Npc);
@@ -304,11 +311,6 @@ public sealed partial class LessonRunner
         if (!_session.HasMet(lesson.Npc))
         {
             return new LessonWait(LessonWaitKind.Meet, lesson.Session, lesson.Npc);
-        }
-
-        if (lesson.After is { } after && !IsDone(after))
-        {
-            return new LessonWait(LessonWaitKind.After, lesson.Session, lesson.Npc, after);
         }
 
         return new LessonWait(LessonWaitKind.Open, lesson.Session, lesson.Npc);
@@ -377,8 +379,7 @@ public sealed partial class LessonRunner
     public bool Helped => Active is { } lesson && _states[lesson.Id].Helped;
 
     /// <summary>
-    /// The lesson on offer at an NPC: its first lesson that is not completed and whose <c>after</c> lesson is, when no lesson is engaged. <see langword="null"/>
-    /// when there is none (or a lesson already has the conversation).
+    /// The paused class, requested practice or next lesson, only at its teacher. Returns <see langword="null"/> during a lesson.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
     public LessonOffer? OfferFor(string npc)
@@ -395,8 +396,7 @@ public sealed partial class LessonRunner
         return lesson is null ? null : new LessonOffer(lesson.Id, lesson.Title, lesson.English, StatusOf(lesson.Id) == LessonStatus.InProgress);
     }
 
-    // The lesson that can start at an NPC now (S26): the one the learner asked to practise again, else the lesson attached to it that is not completed, whose session has
-    // come and whose earlier lesson is done, the first of the series first (L01).
+    // A requested replay takes precedence until the learner reaches its teacher.
     private LessonDefinition? Available(string npc)
     {
         if (_activeId is not null)
@@ -404,16 +404,12 @@ public sealed partial class LessonRunner
             return null;
         }
 
-        if (_replayId is { } replay && _book.Find(replay) is { } again && string.Equals(again.Npc, npc, StringComparison.Ordinal))
+        if (_replayId is { } replay && _book.Find(replay) is { } again)
         {
-            return again;
+            return again.Npc == npc ? again : null;
         }
 
-        // The first class of the series that is not done (L01): the session only orders the series, it never closes a class. A teacher with several open offers them in that order.
-        return _book.Lessons
-            .Where(l => string.Equals(l.Npc, npc, StringComparison.Ordinal) && StatusOf(l.Id) != LessonStatus.Completed && IsUnlocked(l))
-            .OrderBy(static l => l.Session)
-            .FirstOrDefault();
+        return NextLesson is { } next && next.Npc == npc && (next.AutoStart || _session.HasMet(npc)) ? next : null;
     }
 
     // The NPC the active lesson's step in progress is said at.
@@ -1098,6 +1094,14 @@ public sealed partial class LessonRunner
         if (save.Active is { } id && (_book.Find(id) is null || StatusOf(id) != LessonStatus.InProgress || active != 1))
         {
             throw new ArgumentException($"The active lesson '{id}' is not an unfinished lesson of the game's.", nameof(save));
+        }
+
+        // A pending request for a previously open class may now have a new prerequisite.
+        // Drop only the request. An active class still resumes where the learner left it.
+        if (save.Active is null && save.Replay is { } requested && !IsDone(requested)
+            && _book.Find(requested) is { } queued && queued.Id != NextLesson?.Id && _session.HasMet(queued.Npc))
+        {
+            save = save with { Replay = null };
         }
 
         if (save.Replay is { } replay && (_book.Find(replay) is null || (save.Active is not null && !string.Equals(save.Active, replay, StringComparison.Ordinal)) || (!IsDone(replay) && !string.Equals(save.Active, replay, StringComparison.Ordinal) && !IsUnlocked(_book.Find(replay)!))))

@@ -4,7 +4,7 @@
   "id": "una-antorcha",
   "npc": "smith",
   "level": "a1",
-  "after": "vendo-madera",
+  "after": "numeros-y-pan",
   "session": 4,
   "steps": [
     {

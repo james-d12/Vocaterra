@@ -136,10 +136,9 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.Equal(("farmer", 7, false, "personas", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 7", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("field", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("León", lesson.Objective, StringComparison.Ordinal);
-        Assert.Contains("¿Cómo es?", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("describing", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("¿Cómo es?", lesson.ShortTitle);
         Assert.Contains("farmer", Book.Find("personas")!.Steps[^1].English, StringComparison.Ordinal); // lesson 8's recap names León as what comes next
         Assert.Equal(["farmer"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // no walk to the stall: the class stays at the field and the river
@@ -747,7 +746,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
     {
         // Z11b: the Lessons page's «meet León first» is the wait for the first talk; the class opens on that talk (the step `meeting: first` asks the name), so the note is true.
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("personas", 6);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 7;
         session.Sitting = 7;
         Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf(LessonId)!.Kind);

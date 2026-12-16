@@ -3,7 +3,7 @@ using Vocaterra.Game.Core.Npc;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
 
-// The lessons as optional classes (L01, D-game-25): the teacher's one-line offer with Sí or No, the answer, and the old saves' split of the first lesson.
+// The guided sequence of classes (L01, D-game-25): the teacher's one-line offer with Sí or No, the answer, and the old saves' split of the first lesson.
 public sealed partial class LessonRunner
 {
     /// <summary>The lesson that was split in two: the introduction keeps the id, its second half became <see cref="FirstClassId"/>.</summary>
@@ -81,7 +81,7 @@ public sealed partial class LessonRunner
         _version++;
     }
 
-    // The class a teacher can give now: the paused one at this NPC, else the first open class of the series that is not done.
+    // The class a teacher can give now: the paused one at this NPC, else the next lesson in the book.
     private LessonDefinition? ClassAt(string npc)
     {
         if (_activeId is not null)
@@ -89,10 +89,7 @@ public sealed partial class LessonRunner
             return _book.Find(_activeId) is { AutoStart: false } paused && string.Equals(CurrentNpcOf(paused), npc, StringComparison.Ordinal) ? paused : null;
         }
 
-        return _book.Lessons
-            .Where(l => !l.AutoStart && string.Equals(l.Npc, npc, StringComparison.Ordinal) && StatusOf(l.Id) != LessonStatus.Completed && IsUnlocked(l))
-            .OrderBy(static l => l.Session)
-            .FirstOrDefault();
+        return Available(npc) is { AutoStart: false } next ? next : null;
     }
 
     // A turn at a teacher: «Sí» takes the class on offer, «No» (or «No, gracias») ends the offer at no cost, «¿Me enseñas?» asks for a class. Any other line withdraws the offer, so a

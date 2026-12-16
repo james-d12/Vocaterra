@@ -13,7 +13,7 @@ namespace Vocaterra.Game.Core.Tests.Language.Lessons;
 public sealed class LessonPacingTests
 {
     [Fact]
-    public void FirstSleepSuggestsLunaAndNeverStartsLandEvenAfterReload()
+    public void FirstSleepGuidesThePlayerToLunaAndNeverStartsLandEvenAfterReload()
     {
         var (session, _) = OpeningRun.GatherForLuna();
         OpeningRun.HandOverAndWalk(session, takeLesson: true);
@@ -30,7 +30,7 @@ public sealed class LessonPacingTests
         SaveGame.Sleep(session, SaveGame.Capture(session));
 
         Assert.Equal(2, session.Day);
-        Assert.Contains("Luna", Assert.Single(session.ObjectiveHud()).Text, StringComparison.Ordinal);
+        Assert.Equal("Next · Visit Luna at her cottage. Ask what something is.", Assert.Single(session.ObjectiveHud()).Text);
         Stage.TeleportToNpc(session, "mayor");
         _ = session.OpenTalk("mayor");
         Assert.False(session.LandOffered);
@@ -40,6 +40,50 @@ public sealed class LessonPacingTests
         Assert.False(loaded.Shown(loaded.Data.Objectives.Find("my-land")!));
         Assert.Equal(0, loaded.Simulation.Inventory.Count(ItemId.Stake));
         Assert.Contains("Luna", Assert.Single(loaded.ObjectiveHud()).Text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EvenAfterMeetingEveryoneOnlyOneNewClassOpensAtEachStepOfTheBook()
+    {
+        var session = TestGame.NewSessionWithShippedLessons();
+        var runner = session.Lessons;
+        var lessons = runner.Book.Lessons;
+        var teachers = lessons.Select(l => l.Npc).Distinct().ToArray();
+        foreach (var npc in teachers)
+        {
+            session.MarkMet(npc);
+        }
+
+        foreach (var expected in lessons)
+        {
+            var offer = Assert.Single(teachers.Select(runner.OfferFor).OfType<LessonOffer>());
+            Assert.Equal(expected.Id, offer.LessonId);
+            Assert.Equal(expected, Assert.Single(lessons, l => !runner.IsDone(l.Id) && runner.IsUnlocked(l)));
+            Assert.Equal(expected, Assert.Single(lessons, l => runner.WaitOf(l.Id)?.Kind is LessonWaitKind.Next or LessonWaitKind.Open));
+            runner.CountAsCompleted(expected.Id, expected.Session);
+        }
+
+        Assert.All(teachers, npc => Assert.Null(runner.OfferFor(npc)));
+    }
+
+    [Fact]
+    public void AFormerlyOptionalGapHasOneNextTeacherAndKeepsLaterCreditOnLoad()
+    {
+        var session = TestGame.NewSessionWithShippedLessons();
+        Stage.CountLunasClassesDone(session);
+        session.Lessons.CountAsCompleted("en-la-tienda", 2);
+        session.MarkMet("shopkeeper");
+        session.MarkMet("fisher");
+        var previous = session.Lessons.Capture() with { Replay = "tres-frutas" };
+        session.Lessons.Restore(previous);
+        var loaded = Reload(session);
+        Assert.Null(loaded.Lessons.ReplayPending);
+        Assert.Equal("una-botella", loaded.Lessons.OfferFor("shopkeeper")?.LessonId);
+        Assert.Null(loaded.Lessons.OfferFor("fisher"));
+        Assert.False(loaded.Lessons.RequestReplay("tres-frutas"));
+        loaded.Lessons.CountAsCompleted("una-botella", 2);
+        Assert.True(loaded.Lessons.IsDone("en-la-tienda"));
+        Assert.Equal("tres-frutas", loaded.Lessons.OfferFor("fisher")?.LessonId);
     }
 
     [Theory]
@@ -107,15 +151,17 @@ public sealed class LessonPacingTests
     public void TwoCoinsBuyOneLoafAndAnotherSaleIsThePlayersChoice()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("first-words", 1);
+        Stage.CountBookBefore(session, "tres-frutas");
         Stage.TeleportToNpc(session, "fisher");
         _ = session.OpenTalk("fisher");
         _ = session.Say("Sí.");
         _ = LessonDriver.CompleteAll(session, "tres-frutas");
         session.EndTalk();
         _ = session.OpenTalk("fisher");
-        Assert.Equal("fruit-for-mar", session.OrderOffered);
+        Assert.Equal("el-pueblo", session.Lessons.OfferStandingAt("fisher"));
         _ = session.Say("Sí, por favor.");
+        _ = LessonDriver.CompleteAll(session, "el-pueblo");
+        Assert.True(session.HasOrder("fruit-for-mar"));
         session.EndTalk();
         _ = session.Simulation.GrantItems(ItemId.Berry, 3);
         _ = session.OpenTalk("fisher");
@@ -149,7 +195,8 @@ public sealed class LessonPacingTests
     public void WaterRequestAndRiverFillWorkAwayFromThePanel()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("first-words", 1);
+        SessionSkip.Apply(session, 2);
+        Assert.Null(session.Lessons.OfferFor("fisher"));
         Stage.TeleportToNpc(session, "shopkeeper");
         _ = session.OpenTalk("shopkeeper");
         _ = session.Say("Sí.");
@@ -161,13 +208,44 @@ public sealed class LessonPacingTests
         Assert.True(Stage.Fill(session, water) > 0);
         Assert.Equal("recap", session.Lessons.Current?.Id);
         Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.WaterBottle));
+
+        Stage.TeleportToNpc(session, "shopkeeper");
+        _ = session.OpenTalk("shopkeeper");
+        _ = session.Say("Sí.");
+        Assert.Equal("una-botella", session.Lessons.Active?.Id);
+        _ = LessonDriver.CompleteAll(session, "una-botella");
+        session.EndTalk();
+
+        _ = session.OpenTalk("shopkeeper");
+        Assert.Equal("en-la-tienda", session.Lessons.OfferStandingAt("shopkeeper"));
+        _ = session.Say("Sí.");
+        Assert.Equal("en-la-tienda", session.Lessons.Active?.Id);
+        while (session.Lessons.Current is { } step)
+        {
+            if (step.Id == "s4-ask")
+            {
+                _ = session.Say("Quiero pan, por favor.");
+                Assert.NotEqual(step.Id, session.Lessons.Current?.Id);
+            }
+            else
+            {
+                _ = LessonDriver.DoStep(session);
+            }
+        }
+
+        session.EndTalk();
+        Assert.Equal("Next · Count fruit with Mar at the bridge.", Assert.Single(session.ObjectiveHud()).Text);
+        Stage.TeleportToNpc(session, "fisher");
+        _ = session.OpenTalk("fisher");
+        Assert.Equal("tres-frutas", session.Lessons.OfferStandingAt("fisher"));
+        Assert.Null(session.OrderOffered);
     }
 
     [Fact]
     public void TheWorkbenchCraftFinishesTheTorchExercise()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("vendo-madera", 3);
+        Stage.CountBookBefore(session, "una-antorcha");
         Stage.TeleportToNpc(session, "smith");
         _ = session.OpenTalk("smith");
         _ = session.Say("Sí.");

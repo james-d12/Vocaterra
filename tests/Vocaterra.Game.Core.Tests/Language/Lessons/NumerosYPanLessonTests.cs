@@ -35,8 +35,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var session = ElPuebloLessonTests.AtStep("(after the last step)", player); // no step has this id: El pueblo runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("el-pueblo"));
         session.EndTalk();
-        session.Lessons.CountAsCompleted("un-pan", 3);
-        session.Lessons.CountAsCompleted("vendo-madera", 3);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = day; // the lesson's own session is 4; on time El pueblo's plan is due at session 4 as the class's first review (b1-how asks it), and a learner a session late (day 5) gets the same review
         session.Sitting = day;
         if (wood > 0)
@@ -104,10 +103,10 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("baker", 4, false, "el-pueblo", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 4", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("baker", 4, false, "vendo-madera", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Contains("Luz", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the bakery
-        Assert.Contains("Números y pan", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("loaves", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", Book.Find("el-pueblo")!.Steps[^1].English, StringComparison.Ordinal); // and El pueblo's recap names it as the next place
         Assert.Contains("smith", lesson.Steps[^1].English, StringComparison.Ordinal); // and this recap names the smithy, the next class's place
         Assert.Equal(["baker"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // no walk to the stall: the class stays at the bakery
@@ -275,10 +274,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     {
         // Z10b: the lesson's session is 4 (its json and its objective line), so it is on offer at Luz on session 4 with El pueblo (session 3) done.
         var session = NewSession();
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 3);
-        session.Lessons.CountAsCompleted("un-pan", 3);
-        session.Lessons.CountAsCompleted("vendo-madera", 3);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = day;
         session.Sitting = day;
         Stage.TeleportToNpc(session, "baker");
@@ -476,8 +472,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     {
         Stage.CountLunasClassesDone(session);
         _ = session.TakeOrders(); // not about the orders' offers (issue #54): Luz's oven order is taken, so her opening offers the bake or the class
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 4);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "baker");
@@ -653,8 +648,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     // The class opened at the baker in session 5 on a session where El pueblo is done by count (the free-talk cases begin before it).
     private static VoxelSession OpenTheClass(VoxelSession session)
     {
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 4);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "baker");
@@ -696,8 +690,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
     public void WhenTheClassIsOpenLuzOffersTheClassAndNotTheOrderAndANoToTheClassLetsHerOfferTheOrderNext()
     {
         var session = NewSession();
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 4);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "baker");
@@ -962,8 +955,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         Assert.True(session.Objectives.Single(static o => o.Id == "oven-wood").Complete);
         Assert.Null(session.Lessons.OfferStandingAt("baker"));
         session.EndTalk();
-        session.Lessons.CountAsCompleted("un-pan", 3);
-        session.Lessons.CountAsCompleted("vendo-madera", 3);
+        Stage.CountBookBefore(session, LessonId);
         _ = session.OpenTalk("baker");
         Assert.Equal(LessonId, session.Lessons.OfferStandingAt("baker"));
     }

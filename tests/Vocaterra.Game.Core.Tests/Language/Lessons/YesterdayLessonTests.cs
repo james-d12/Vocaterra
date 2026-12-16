@@ -76,9 +76,9 @@ public sealed class YesterdayLessonTests(ITestOutputHelper output)
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.Equal(("mayor", 9, false, "ayer", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 9", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("Tomás", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the mayor in the square
-        Assert.Contains("Ayer en el pueblo", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("yesterday", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Ayer en el pueblo", lesson.ShortTitle);
         Assert.Equal(["mayor", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);

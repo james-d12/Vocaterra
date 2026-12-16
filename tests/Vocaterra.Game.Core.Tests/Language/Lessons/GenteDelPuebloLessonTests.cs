@@ -38,6 +38,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var session = NumerosYPanLessonTests.AtStep("(after the last step)", player: player, day: 5); // no step has this id: Números y pan runs to its end
         Assert.Equal(LessonStatus.Completed, session.Lessons.StatusOf("numeros-y-pan"));
         session.EndTalk();
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 6;
         session.Sitting = 6;
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Coin)); // the four coins of the oven went on two loaves
@@ -114,10 +115,10 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("mayor", 5, false, "numeros-y-pan", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 5", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("mayor", 5, false, "diez-monedas", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Contains("Tomás", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("square", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the mayor in the square, who shows the smith
-        Assert.Contains("Gente del pueblo", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("people", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("smith", Book.Find("numeros-y-pan")!.Steps[^1].English, StringComparison.Ordinal); // and Números y pan's recap names the smithy as what comes next
         Assert.Equal(["mayor", "smith"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // the mayor, then Domingo: no walk to the farmer
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
@@ -574,9 +575,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
     // The class opened at the mayor in session 5 on a session where Números y pan is done by count (the free-talk cases begin before it).
     private static VoxelSession OpenTheClass(VoxelSession session)
     {
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("el-pueblo", 3);
-        session.Lessons.CountAsCompleted("numeros-y-pan", 4);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 5;
         session.Sitting = 5;
         Stage.TeleportToNpc(session, "mayor");

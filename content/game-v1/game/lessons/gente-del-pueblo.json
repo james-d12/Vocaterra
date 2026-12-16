@@ -5,7 +5,7 @@
   "npc": "mayor",
   "level": "a1",
   "autoStart": false,
-  "after": "numeros-y-pan",
+  "after": "diez-monedas",
   "session": 5,
   "verbs": [
     {

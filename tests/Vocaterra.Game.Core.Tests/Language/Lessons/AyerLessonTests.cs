@@ -331,9 +331,10 @@ public sealed class AyerLessonTests(ITestOutputHelper output)
         Stage.TeleportToNpc(session, "shopkeeper");
         _ = session.OpenTalkForClass("shopkeeper");
 
+        var before = Uses(session, "pedir-agua").Count();
         _ = session.Say("quiero agua, por favor");
 
-        Assert.Single(Uses(session, "pedir-agua"));
+        Assert.Equal(before + 1, Uses(session, "pedir-agua").Count());
     }
 
     [Fact]

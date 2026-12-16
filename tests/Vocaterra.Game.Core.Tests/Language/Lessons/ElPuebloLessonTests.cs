@@ -30,9 +30,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     private static VoxelSession SessionThreeAtFisher(string player = "Mateo")
     {
         var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
-        Stage.CountLunasClassesDone(session);
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 3; // Z10b: the lesson's session (its json says 3), so the next lesson (session 4) is a session later
         session.Sitting = 3;
         Stage.TeleportToNpc(session, "fisher");
@@ -63,8 +61,8 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
-        Assert.Equal(("fisher", 3, false, "en-la-tienda", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 3", lesson.Objective, StringComparison.Ordinal);
+        Assert.Equal(("fisher", 3, false, "tres-frutas", LessonLevels.A1), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
+        Assert.Contains("Mar", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bridge", lesson.Objective, StringComparison.Ordinal); // the objective line sends the player down the road to the bridge
         Assert.Equal(["fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct()); // no walk: the class stays at the bridge
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
@@ -344,7 +342,6 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     {
         var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         Stage.CountLunasClassesDone(session);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
         return session;
     }
 
@@ -368,8 +365,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
     public void WhenTheClassIsOpenMarOffersTheClassAndNotTheOrderAndANoToTheClassLetsHimOfferTheOrderNext()
     {
         var session = NewSession();
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -402,8 +398,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.Contains("fruit-for-mar", session.OrdersDeclinedToday);
 
         // The class opens the same day (the offer is the class's), and its fourth step asks again and gives the order.
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -431,8 +426,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.True(session.HasOrder("fruit-for-mar"));
         Assert.Single(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.OrderAccepted && e.Detail == "fruit-for-mar, offer");
 
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");
@@ -464,8 +458,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         Assert.True(session.Objectives.Single(static o => o.Id == "fruit-for-mar").Complete);
         Assert.Equal(2, session.Simulation.Inventory.Count(ItemId.Coin));
 
-        session.Lessons.CountAsCompleted("en-la-tienda", 2);
-        session.Lessons.CountAsCompleted("tres-frutas", 2);
+        Stage.CountBookBefore(session, LessonId);
         session.Day = 4;
         session.Sitting = 4;
         Stage.TeleportToNpc(session, "fisher");

@@ -3,12 +3,12 @@
 {"path":"en/controls.json","sha256":"b8ad39c9e9cefabd6315796593ccac9a0145cc8cb402cd23eea3390ed5ce0246","bytes":3323},
 {"path":"en/feedback.json","sha256":"63f09f143c1f5bafa929f1032bd6cae3a6b2909d9e155b46a7b193dcab300d27","bytes":3084},
 {"path":"en/keys.json","sha256":"5ac33d786c65aa423335074d8c1ba954f44645714953a658156a6830fb35ae91","bytes":1249},
-{"path":"en/lessons.json","sha256":"b1146706da0547e6fe9557c273a2404e30bdc2d42a75dc64f833911c75cde48f","bytes":109814},
+{"path":"en/lessons.json","sha256":"f144d7e86efd88902b2e608711c277ac218f7199b11058cdd18765a073f6c97e","bytes":108951},
 {"path":"en/lines.json","sha256":"08411bf5c05419618dabc53d90814900a09df32f8954111f79c969f4236a52cd","bytes":40440},
 {"path":"en/nouns.json","sha256":"112c61bc9c3272a2cd09bdebd8d1b2e93e1f508f2ab9d7cc93c35a794034c187","bytes":2155},
 {"path":"en/phrases.json","sha256":"3b342e01db7095bf57f29a86fe9d3aeb6a41618e3780fbc3c5e5471d6a1196e5","bytes":58026},
 {"path":"en/tips.json","sha256":"9d71e12d61575bfa2b9351d7deb3e052336f0d646286e9fd0c8f95cc3d274a9e","bytes":1629},
-{"path":"en/ui.json","sha256":"f99ee6d7c5a593cc957ec29b1f03acd8f2ea60dd6f741903405966ec274efed6","bytes":42190},
+{"path":"en/ui.json","sha256":"4ce420e528043137f4b2c4e0e4cf042cc3a559a8d1413270a7cfbb968fa86466","bytes":42188},
 {"path":"en/verbs.json","sha256":"f6f7f20c7f21cceb323c8c9bc92e9def0c88980ae3f8382c7a2e1f20233b4158","bytes":5034},
 {"path":"locales.json","sha256":"009b08490bd45e1514538fd17ffc2b3e222b4fdc569182220ad6278fed2fd8ff","bytes":304}
-],"bundleHash":"98181240abc2d43fce3239eafbdf1034450cd8eb213d8458f8cf03642a9869c9"}
+],"bundleHash":"bf8f88fb155084b2afee903f892960255a9884c4939325f414124d550e3c97ca"}

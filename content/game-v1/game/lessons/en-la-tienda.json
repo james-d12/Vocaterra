@@ -5,7 +5,7 @@
   "npc": "shopkeeper",
   "level": "a1",
   "autoStart": false,
-  "after": "tengo-y-necesito",
+  "after": "una-botella",
   "session": 2,
   "speakers": {
     "en-la-tienda.buy": "shopkeeper",

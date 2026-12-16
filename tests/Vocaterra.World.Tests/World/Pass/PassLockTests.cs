@@ -197,19 +197,27 @@ public sealed class PassLockTests
     }
 
     [Fact]
-    public void ThePassStillRequiresTheOriginalSequenceWithoutTheShortClassesOrBaking()
+    public void FollowingTheBookOpensThePassAtTheMarketAndLeavesOnlyBaking()
     {
-        string[] optional = ["una-botella", "tres-frutas", "un-pan", "vendo-madera", "una-antorcha", "diez-monedas", "en-la-panaderia"];
-        var book = TestGame.Data.Lessons.Lessons;
-        Assert.Equal(optional, book.Select(static l => l.Id).Except(Required, StringComparer.Ordinal));
-        Assert.Equal(book.Select(static l => l.Id).Except(optional, StringComparer.Ordinal), Required);
-        Assert.DoesNotContain(book.Where(l => Required.Contains(l.Id)), l => l.After is { } after && optional.Contains(after));
-        Assert.Equal(13, Required.Count);
-        Assert.Equal(["first-words", "el-mercado"], [Required[0], Required[^1]]);
+        var session = NewSession();
+        var lessons = session.Lessons.Book.Lessons;
+        Assert.Equal("en-la-panaderia", lessons[^1].Id);
+        Assert.Equal("el-mercado", lessons[^2].Id);
+        foreach (var lesson in lessons.SkipLast(1))
+        {
+            Assert.False(session.Pass.IsOpen);
+            session.MarkMet(lesson.Npc);
+            Assert.Equal(lesson.Id, session.Lessons.OfferFor(lesson.Npc)?.LessonId);
+            session.Lessons.CountAsCompleted(lesson.Id, lesson.Session);
+            session.Step([]);
+        }
+
+        Assert.True(session.Pass.IsOpen);
+        Assert.Single(Opened(session));
     }
 
     [Fact]
-    public void Given_ThePassAndTheBakeryClassNotDone_When_TheThirteenLessonsAreDone_Then_ThePassOpens()
+    public void Given_ThePassAndTheBakeryClassNotDone_When_TheMainLessonsAreDone_Then_ThePassOpens()
     {
         var session = NewSession();
         Complete(session, Required);

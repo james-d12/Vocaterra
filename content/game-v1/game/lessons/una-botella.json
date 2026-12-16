@@ -4,7 +4,7 @@
   "id": "una-botella",
   "npc": "shopkeeper",
   "level": "a1",
-  "after": "first-words",
+  "after": "tengo-y-necesito",
   "session": 2,
   "steps": [
     {

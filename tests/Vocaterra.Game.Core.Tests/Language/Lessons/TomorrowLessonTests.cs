@@ -77,9 +77,9 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(("baker", 10, false, "ayer-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 10", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("Luz", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the baker at the bakery
-        Assert.Contains("Mañana en el pueblo", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("tomorrow", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Mañana en el pueblo", lesson.ShortTitle);
         Assert.Equal(["baker", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 

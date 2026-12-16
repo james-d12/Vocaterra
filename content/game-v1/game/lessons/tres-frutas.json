@@ -4,7 +4,7 @@
   "id": "tres-frutas",
   "npc": "fisher",
   "level": "a1",
-  "after": "first-words",
+  "after": "en-la-tienda",
   "session": 2,
   "steps": [
     {
