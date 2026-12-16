@@ -17,7 +17,7 @@
 {"path":"answer-sets/diary-planted.json","sha256":"259d4ccbca51529cbc55de4e6e8eea456272ae051201a8d8c022372f9160cba5","bytes":962},
 {"path":"answer-sets/diary-talked.json","sha256":"07bcb2d1b9b8eb4e4a66d7079fe746748953a894494c845c9f519554d84169e8","bytes":2001},
 {"path":"answer-sets/diary-weather.json","sha256":"f92e91957708c8c04953613ab28857604b7ed81f294962475e3bedc3caa7b131","bytes":681},
-{"path":"answer-sets/inn-meet.json","sha256":"4b77af0a5f9f9b0528150e1b8c44646002aa6562db35407e1ca11cb12beb5b17","bytes":2247},
+{"path":"answer-sets/inn-meet.json","sha256":"0fe8d9b3ce206bd5674b59576efda59db3972a6491df3ea08c6f320186cb97fd","bytes":2198},
 {"path":"answer-sets/lesson-apple-want.json","sha256":"6b8bac756f30c42c463b6dc0f279f0d636eb908c0652ba3b9f12a54eb1e29253","bytes":395},
 {"path":"answer-sets/lesson-apple.json","sha256":"043ad903c1b4a52f35ec875d1e224d009e97d2c762334959219e6b9416331bbf","bytes":325},
 {"path":"answer-sets/lesson-ayer-ate.json","sha256":"aa78ef42ccad41680a34e8503dfca33050ff79544cc965e4654548ba1f109d55","bytes":344},
@@ -173,7 +173,7 @@
 {"path":"game/procedures.json","sha256":"b187eeef5cb34f6c8a93e5e2d163413327ca45d0fba4a7a13c1b90cd1a08f133","bytes":206},
 {"path":"game/procedures/pan.json","sha256":"3b3a011555bb79537f48d60bbced70c6dbd6d73ab6d5159954826382839e0d54","bytes":1262},
 {"path":"game/recipes.json","sha256":"1d88849918f58685ba6d111652251eb7146dcf04645d846ee91a8a7e7548fdeb","bytes":6253},
-{"path":"game/scene.json","sha256":"c13e8aef46de460ae2d40ffb7941875001b2d4e11c08f1ab69477e4d9b9daf1b","bytes":42512},
+{"path":"game/scene.json","sha256":"507c09c44435f77d52e226535bc7467d4709f8849fa526ca5cc6e217f474406e","bytes":42510},
 {"path":"game/session.json","sha256":"18fc818de4e3129f58d152e53e366f060eacd89dac1b5f8b888d1e7128fb8edd","bytes":541},
 {"path":"game/stations.json","sha256":"f39a784e917749097931c3bbaf74eecc3f7ca55708d4594e459f0e09025bab70","bytes":457},
 {"path":"game/temperature.json","sha256":"d6a7bd74bf3f2206d5fada3bdf421ae39aae1b9163e8a60cd7a3b2fa2d3d83a3","bytes":2560},
@@ -2464,4 +2464,4 @@
 {"path":"speech/smith/smith.understood.1.wav","sha256":"cd4453dfcb9d463ea81927798e54b04e3508f9947e0bdb50d2929b10474e4024","bytes":105406},
 {"path":"speech/smith/smith.wont_buy.1.slow.wav","sha256":"a356b3b287bee93b9ffdc383ab4bfdaa8c59ec9d6e2f832e9112c2e558877580","bytes":155018},
 {"path":"speech/smith/smith.wont_buy.1.wav","sha256":"1c474901a9012c79000a26d4b9908bd1de749cd4e7effa5d867db1ab0f02c263","bytes":126370}
-],"bundleHash":"9038eef6d76ed90784b147ea203f39796a9596a273bc5de69cba2f504677d8e0"}
+],"bundleHash":"d981343f2b04bd63724bc92e09c8fea0b54dd07332d8b9400cdf98f15aa2cf45"}

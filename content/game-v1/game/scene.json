@@ -244,7 +244,7 @@
       "legend": { "T": "counter", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["      ", " T    ", "      ", " H    ", "   FB ", "      "],
-        [" a  a ", "      ", "a    a", "      ", "a    a", "  aa  "],
+        [" a    ", "      ", "a    a", "      ", "a    a", "  aa  "],
         ["      ", "   L  ", "      ", "      ", "      ", "      "]
       ]
     },
@@ -287,7 +287,7 @@
       "legend": { "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["     ", " CFB ", " C   ", "     ", "     "],
-        ["  a  ", " A   ", "a   a", "     ", " a a "],
+        ["  a  ", " A   ", "a   a", "     ", "     "],
         ["     ", "   L ", "     ", "     ", "     "]
       ]
     },
@@ -317,7 +317,7 @@
       "legend": { "W": "wall", "T": "counter", "C": "crate", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["       ", "   WFB ", "   W   ", "   T   ", "  C  H ", "       "],
-        ["  a a  ", "a  W  a", "   W   ", "       ", "a     a", "  a a  "],
+        ["  a a  ", "a  W  a", "   W   ", "       ", "      a", "  a a  "],
         ["       ", "   W   ", "  LW   ", "       ", "       ", "       "]
       ]
     },
@@ -327,7 +327,7 @@
       "legend": { "T": "counter", "C": "crate", "L": "lantern", "a": "air" },
       "layers": [
         ["     ", "     ", " C   ", "   T ", "     "],
-        [" a a ", "     ", "a   a", "     ", "  a  "],
+        ["     ", "     ", "a   a", "     ", "  a  "],
         ["     ", "  L  ", "     ", "     ", "     "]
       ]
     },
@@ -351,7 +351,7 @@
 
     // The village: the square, the signpost where the road comes in, the stall (counter on the west side, towards the road), and homes for every resident (ON05).
     {"type": "paving", "site": "village", "dx": -8, "dz": -6, "width": 16, "depth": 12, "block": "path"},
-    {"type": "paving", "site": "village", "dx": -12, "dz": 6, "width": 10, "depth": 2, "block": "cobble"},
+    {"type": "paving", "site": "village", "dx": -12, "dz": 6, "width": 10, "depth": 2, "block": "path"},
     {"type": "signpost", "site": "village", "dx": -14, "dz": 3, "facing": "west", "stamp": "tienda,rio,montana", "name": "signpost", "label": "letrero"},
     {"type": "stall", "site": "village", "dx": -6, "dz": -9, "width": 2, "depth": 5, "facing": "west", "name": "stall", "label": "tienda"},
     // Pablo's home and storeroom behind the market stall (ON05).

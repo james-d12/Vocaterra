@@ -1109,17 +1109,13 @@
 {"id":"answer-sets/inn-meet:room.alias9","text":"una cama por favor","kind":"learner"}
 {"id":"answer-sets/inn-meet:yes","text":"sí por favor","kind":"learner"}
 {"id":"answer-sets/inn-meet:yes.alias1","text":"sí","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias2","text":"si","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias3","text":"si por favor","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias4","text":"sí gracias","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias5","text":"si gracias","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias6","text":"sí quiero","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias7","text":"si quiero","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias8","text":"por favor sí","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias9","text":"claro","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias10","text":"claro que sí","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias11","text":"de acuerdo","kind":"learner"}
-{"id":"answer-sets/inn-meet:yes.alias12","text":"sí claro","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias2","text":"sí gracias","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias3","text":"sí quiero","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias4","text":"por favor sí","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias5","text":"claro","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias6","text":"claro que sí","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias7","text":"de acuerdo","kind":"learner"}
+{"id":"answer-sets/inn-meet:yes.alias8","text":"sí claro","kind":"learner"}
 {"id":"answer-sets/inn-meet:no","text":"no gracias","kind":"learner"}
 {"id":"answer-sets/inn-meet:no.alias1","text":"no","kind":"learner"}
 {"id":"answer-sets/inn-meet:no.alias2","text":"no muchas gracias","kind":"learner"}

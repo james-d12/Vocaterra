@@ -15,7 +15,7 @@
     {
       "answerId": "yes",
       "canonical": "sí por favor",
-      "aliases": ["sí", "si", "si por favor", "sí gracias", "si gracias", "sí quiero", "si quiero", "por favor sí", "claro", "claro que sí", "de acuerdo", "sí claro"]
+      "aliases": ["sí", "sí gracias", "sí quiero", "por favor sí", "claro", "claro que sí", "de acuerdo", "sí claro"]
     },
     {
       "answerId": "no",

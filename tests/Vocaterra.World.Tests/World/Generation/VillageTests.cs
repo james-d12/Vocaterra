@@ -18,7 +18,7 @@ public sealed class VillageTests(ITestOutputHelper output)
     private const ulong Seed = 42;
 
     // The digest of the built things in a box of the world, with the undergrowth, the stall's goods, the wheat and the trees counted as air (they are the seed's, S14 and S15).
-    private const string VillageStructureDigest = "b755f51db82442bc"; // ON05-06: ceiling lanterns, furnished homes, bakery stairs and smithy workbench. Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
+    private const string VillageStructureDigest = "1c8da072bbdc7370"; // ON05-06: solid door frames, ceiling lanterns, furnished homes, bakery stairs and smithy workbench. Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
     private const string LedgeStructureDigest = "98bb81aa36dff745"; // Y08: the bare ledge
 
     // The village's levelled disc, whose structure the digest covers: 24 since village-plan V04 (the bakery, the smithy, the well), 19 of the 20 before.
@@ -82,6 +82,27 @@ public sealed class VillageTests(ITestOutputHelper output)
         Assert.Equal(Digest(a), Digest(VoxelTestSupport.BuildRoute(7)));
         Assert.Equal(Digest(a), Digest(VoxelTestSupport.BuildRoute(123456789)));
         output.WriteLine($"village structure digest {Digest(a)}");
+    }
+
+    [Fact]
+    public void ThePathContinuesBetweenTheInnAndRosasQuarters()
+    {
+        var scene = VoxelTestSupport.BuildRoute(Seed);
+        var square = scene.Point("village");
+        Assert.Equal(20, Count(scene.Grid, square.X - 12, square.X - 3, square.Y, square.Y, square.Z + 6, square.Z + 7, BlockId.Path));
+    }
+
+    [Fact]
+    public void EveryFrontDoorHasFullHeightWallBlocksOnBothSides()
+    {
+        var grid = VoxelTestSupport.BuildRoute(42).Grid;
+        var doors = grid.BlocksOfKind(BlockId.Door);
+        Assert.Equal(20, doors.Count); // ten doorways, two rows each
+        foreach (var door in doors)
+        {
+            bool Wall(int dx, int dz) => grid.GetBlock(door.X + dx, door.Y, door.Z + dz) is BlockId.Wall or BlockId.Timber;
+            Assert.True((Wall(-1, 0) && Wall(1, 0)) || (Wall(0, -1) && Wall(0, 1)), $"Missing door jamb at {door}");
+        }
     }
 
     [Fact]
