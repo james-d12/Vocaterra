@@ -224,10 +224,11 @@ credit needs two). An early correct use is counted and logged and does not step.
 one and clear the credit toward the next step. Only the taught phrases (`PhraseIds.HasScaffold`: `pedir-agua`, `si-por-favor`, `no-gracias`,
 `donde-esta-el-rio`) have a level to move; `PhraseIds.FocusAt(prompt)` says which phrases a prompt asks for.
 
-`PhraseSupport` (`GuideSession.Support`) is what the panel shows for the prompt it is on: `Cards` (the sheet's card text broken into phrase,
-meaning and glosses, `SupportCard`) at `CardAndAudio`, `AudioOnly` (no card, the replay hook), nothing at `None` until Ayuda or "no sé" reveals the
-card, and the sounds to play (`TakeCues()`: the audio line of the phrase when its card appears or its prompt appears at audio-only; the front-end
-plays them through `ILinePlayer`, S9 makes them audible). A card that appears counts as shown (`PhraseRecord.CardShown`) and steps the NPC's
+`PhraseSupport` (`GuideSession.Support`) supplies the panel's `Suggestions`. These combine visible `Cards` and text-free
+`AudioOnly` rows, with a matching due phrase first. At `None` the phrase stays hidden until Ayuda or “no sé” reveals it.
+`SuggestionCue(id)` resolves only an available model in the current voice. The list stays silent until the player asks,
+and the NPC replay still uses the last NPC line. `TakeCues()` carries lesson, key-word and help audio.
+A card that appears counts as shown (`PhraseRecord.CardShown`) and steps the NPC's
 learner skill `phrase.<id>` with `LearnerModel.StepSkills`; the turn passes `phrase.<id>` of the phrase used (and of the hears-row the prompt asked)
 through `extraSkills` when the line was understood and had no mistake (not for a choice, not for the service words). `OpenTalk(npc,
 teachKeyWords: true)` shows the key words `agua` and `pan` first (`KeyWordCards`, counted as heard and read, never a quiz) and runs the shopkeeper's

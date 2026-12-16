@@ -300,10 +300,14 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --talk shopkeeper --speak "
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mic-check --screenshot /tmp/s7-mic.png
 ```
 
-**Phrase progress and the fading support (S8).** The panel shows the phrase the NPC's prompt asks for: at the stall a card above the panel
-(`Puedes decir` and the phrase, its English and the word glosses) and the model's audio cue, for as long as the phrase's support level is
-`CardAndAudio`; after correct uses past the spacing gap the card goes (`AudioOnly`: a chip `[R] Escuchar la frase`, and Repetir plays the model),
-then nothing until Ayuda shows it again; "no sé", a choice and a fail-forward bring the help back a step. The first time the shopkeeper's panel
+**Phrase progress and fading support (S8, ON01–03).** Outside the text box, **P** opens or folds *Puedes decir*.
+Use **Left** and **Right** to choose a row, **Enter** to play it in the current speaker's voice and **Shift+Enter** to hear it slowly.
+**R** and **S** replay the NPC's last line. On a visible phrase, **F** toggles a favourite and **B** opens practice.
+Press **Esc** in practice to return to the same conversation. You can also click the controls in each row.
+
+A familiar phrase due for review appears first when it fits the exchange. With spaced correct uses, the English fades first,
+then the Spanish. At *Escuchar la frase* only the two playback buttons remain. Finally the row disappears until you ask for
+*Ayuda*. “No sé”, a choice or a fail-forward brings the help back one step. The first time the shopkeeper's panel
 opens, the key words `el agua` and `el pan` stand alone as word cards for two and a half seconds, then the question. **J** opens the journal;
 **Tab** (or the arrows) turns it between the words and the **phrases** page (each phrase with its English, the help it has now and its counts:
 with help, without help, choices, "no sé", another situation). The console prints `phrase: pedir-agua, supported 1, unaided 0, ...` after each
