@@ -367,7 +367,7 @@ public sealed partial record LaunchOptions
     /// <summary>Whether <c>--greyscale</c> was given: blocks whose noun is not known are drawn grey (the playtest A/B, D-game-6).</summary>
     public bool Greyscale { get; init; }
 
-    /// <summary>Whether <c>--tips</c> was given: a scripted run draws the first-time tips too (S16).</summary>
+    /// <summary>Whether the player requested first-time tips with <c>--tips</c>.</summary>
     public bool Tips { get; init; }
 
     /// <summary>Whether <c>--third-person</c> was given: the run starts in the behind-the-shoulder view (S15; F5 flips it in an interactive run).</summary>
@@ -412,9 +412,6 @@ public sealed partial record LaunchOptions
         error = unknown is null ? string.Empty : $"--set-weather needs a weather kind ({known}) or 'run', got '{unknown.Step!.Item}'.";
         return unknown is null;
     }
-
-    /// <summary>Whether the first-time tips are drawn: an interactive run always shows them, a scripted run only with <c>--tips</c>.</summary>
-    public bool ShowsTips => !IsScreenshotRun || Tips;
 
     /// <summary>The catalogue nouns that count as known from the start (<c>--assume-known</c>, a test aid); empty by default.</summary>
     public IReadOnlyList<string> AssumeKnown { get; init; } = [];

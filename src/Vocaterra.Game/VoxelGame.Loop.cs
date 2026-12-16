@@ -114,6 +114,10 @@ public sealed partial class VoxelGame
         _greeting.Update(free: _scenario is null && WorldRunning && !_screens.FreesMouse && _session.PendingTurns == 0); // the guide greets the player who comes up to her (S17)
 
         _aimed = _figures.Aimed(_camera.CurrentEye);
+        if (_aimed is not null && _session.Tips.Enabled && !_session.Tips.WasShown("npc"))
+        {
+            _session.Tips.Offer("aimed_npc");
+        }
 
         _events.Print();
 
@@ -158,7 +162,7 @@ public sealed partial class VoxelGame
         view.Fps = _stats.Fps;
         view.Aimed = _aimed;
         view.Check = _checks.Screen;
-        view.ShowTips = _showTips;
+        view.ShowControlsHint = !_options.IsScreenshotRun || _session.Tips.Enabled;
         view.Greyscale = _drawer.Colours is { } colours ? colours.Enabled && !colours.AssumeAllKnown : _options.Greyscale; // the book's icons follow the world's colours
         view.Menu = _menu.IsOpen ? _menu : null;
         _camera.Camera.FieldOfView = (float)_settings.FieldOfView; // the menu's field of view
@@ -225,7 +229,7 @@ public sealed partial class VoxelGame
     // nothing is recorded.
     private void PumpTalk(double seconds)
     {
-        if (_checks.Screen is not { Listening: true } && !_diary.Listening)
+        if (_checks.Screen is not { Listening: true } && !_diary.Listening && !_book.Practice.Listening)
         {
             _micScreen.FeedWhileIdle(seconds);
         }

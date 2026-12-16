@@ -43,6 +43,9 @@ public sealed record GuideReview(string Lemma, GuideCell Target, string Question
 /// <param name="Words">What the turn did to the learner's word counts, or <see langword="null"/> when there was no turn.</param>
 public sealed record AppliedTurn(TurnOutcome Outcome, WordTurnResult? Words)
 {
+    /// <summary>Journal feedback, graded and credited once on collection.</summary>
+    public PracticeOutcome? Practice { get; init; }
+
     /// <summary>The turn, or <see langword="null"/> when the request failed.</summary>
     public GuideTurn? Turn => Outcome.Turn;
 }

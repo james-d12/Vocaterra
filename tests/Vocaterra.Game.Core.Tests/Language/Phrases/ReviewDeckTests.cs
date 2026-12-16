@@ -14,7 +14,6 @@ public sealed class ReviewDeckTests
     private static VoxelSession DueInSessionTwo()
     {
         var session = TestGame.NewSession();
-        session.Deck.Enabled = true;
         Stage.TeleportToNpc(session, "shopkeeper");
         _ = session.OpenTalk("shopkeeper");
         _ = session.Say("quiero agua, por favor");
@@ -55,9 +54,7 @@ public sealed class ReviewDeckTests
     {
         var session = TestGame.NewSession();
 
-        Assert.Equal(0, session.Deck.Ready);
-        Assert.False(session.Deck.Request());
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
+        Assert.Empty(session.Deck.Due());
     }
 
     [Fact]
@@ -65,14 +62,10 @@ public sealed class ReviewDeckTests
     {
         var session = DueInSessionTwo();
 
-        Assert.True(session.Deck.Ready >= 2);
-        Assert.False(session.Deck.Request("pedir-agua"));
-        Assert.Null(session.Deck.PendingHud);
+        Assert.True(session.Deck.Due().Count >= 2);
 
         _ = session.OpenTalk("guide");
 
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
-        Assert.Null(session.Deck.OfferFor("guide"));
-        Assert.Null(session.Deck.ViewFor("guide"));
+        Assert.NotNull(session.PhraseReview);
     }
 }

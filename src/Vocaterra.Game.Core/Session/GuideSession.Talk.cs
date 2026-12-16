@@ -48,9 +48,9 @@ public abstract partial class GuideSession
     // Ask a due phrase in context (S8). The guide's request line is shown; the answer is graded unaided unless the card was shown again.
     private bool BeginPhraseReview()
     {
-        foreach (var due in PhraseProgress.DuePhrases(StoredTime.UnixSeconds, Credit))
+        foreach (var id in Deck.Due())
         {
-            if (PhraseReviews.Create(due.PhraseId, Phrases, Bundle) is { } review)
+            if (PhraseReviews.Create(id, Phrases, Bundle) is { } review)
             {
                 PhraseReview = review;
                 Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.PhraseReviewAsked, NpcService.GuideAgent, review.PhraseId));
@@ -100,7 +100,6 @@ public abstract partial class GuideSession
         _meetPending = !_met.Contains(npc); // Z06c: the first opening of an NPC the player has not met raises <npc>.meet
         _firstTalk = _meetPending;
         _met.Add(npc); // L01: a class opens on having met its teacher
-        _deckClaim = Deck.Claims(npc);
         if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
         {
             NoteGuideMet();
@@ -122,8 +121,6 @@ public abstract partial class GuideSession
             Lessons.OnTalkOpened(npc); // a lesson attached to this NPC takes up where it stopped, or starts by itself when its file says so (S16)
         }
         OfferSecondTry(npc);
-        Deck.OnTalkOpened(npc); // the warm-up offer of a new session, or the review asked for from the book (X06)
-        _deckClaim = false;
         var post = OnPostTalkOpened(npc, opening, _firstTalk);
         return post ?? opening;
     }
@@ -168,12 +165,12 @@ public abstract partial class GuideSession
     // ---- The lessons' hooks (S16): the runner is in LessonRunner.cs; these are the parts of the session it needs.
 
     /// <summary>
-    /// Whether a teacher may offer a class at this talk (L01): nothing else holds the talk (a review, the second try, the warm-up, a turn on the worker) and the NPC does not wait
+    /// Whether a teacher may offer a class at this talk (L01): nothing else holds the talk (a review, the second try, a turn on the worker) and the NPC does not wait
     /// on a yes or no of its own (the guide's transfer offer, the stall's bread), whose Sí the class would take.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
     internal bool MayOfferClass(string npc) =>
-        PendingTurns == 0 && PhraseReview is null && Review is null && !_deckClaim && Deck.Status == DeckStatus.Idle && !Lessons.Engaged && !HandOverOpen
+        PendingTurns == 0 && PhraseReview is null && Review is null && !Lessons.Engaged && !HandOverOpen
         && Bundle.Prompts.TryGetValue(_npcs.PromptOf(npc), out var prompt) && !prompt.AllowedIntentIds.Contains("confirm", StringComparer.Ordinal);
 
     /// <summary>Whether a conversation is open (Y07: the session's ending waits for it to close).</summary>
@@ -415,7 +412,7 @@ public abstract partial class GuideSession
                 {
                     opening = opening with { Lines = [] }; // her lesson speaks first (S17): no "¿En qué te ayudo?" before the first step
                 }
-                else if (!_deckClaim)
+                else
                 {
                     _ = BeginTalk();
                 }
@@ -470,7 +467,6 @@ public abstract partial class GuideSession
     public void EndTalk()
     {
         Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.TalkClosed, CurrentNpc));
-        Deck.OnTalkClosed(); // an offer or a warm-up left standing is over (X06)
         EndReview();
         Lessons.OnTalkClosed();
         _talkOpen = false;

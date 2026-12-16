@@ -73,6 +73,7 @@ public sealed class ObjectiveTrackerTests
     public void TheSpeakTipComesUpAtTheFirstConversationOnly()
     {
         var session = new VoxelSession(TestGame.Data, TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route());
+        session.Tips.SetEnabled(true);
         var seen = 0;
         for (var conversation = 0; conversation < 3; conversation++)
         {

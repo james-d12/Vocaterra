@@ -216,9 +216,10 @@ public sealed class NightTests
     }
 
     [Fact]
-    public void TheCollapseTipComesUpAfterACollapse()
+    public void TheCollapseTipComesUpAfterACollapseWhenTipsAreRequested()
     {
         var session = Rested();
+        session.Tips.SetEnabled(true);
         session.SetNeed(NeedMeter.Sleep, 0);
 
         Collapse(session);

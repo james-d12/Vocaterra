@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
@@ -67,8 +66,6 @@ public sealed class SleepTests
         Assert.Equal(loaded.Lessons.Active?.Id, slept.Lessons.Active?.Id);
         Assert.Equal(loaded.Lessons.StepNumber, slept.Lessons.StepNumber);
         Assert.Equal(loaded.Lessons.OpenClass()?.Id, slept.Lessons.OpenClass()?.Id);
-        Assert.Equal(loaded.Deck.Status, slept.Deck.Status);
-        Assert.Equal(loaded.Deck.OfferedThisSession, slept.Deck.OfferedThisSession);
         Assert.Equal(loaded.Review, slept.Review);
         Assert.Equal(loaded.PhraseReview, slept.PhraseReview);
         Assert.Equal(loaded.RetryNote, slept.RetryNote);
@@ -123,12 +120,10 @@ public sealed class SleepTests
         var session = EndedFirstSession();
         session.Day = 2;
         session.Sitting = 2;
-        session.Deck.Enabled = true;
         session.OpenTalk("shopkeeper"); // the shopkeeper has no lesson: his own conversation
         session.Say("no sé"); // a second try waits for him
         session.EndTalk();
         Assert.NotEmpty(session.Retries.Pending);
-        _ = session.Deck.Request(); // "Review now" from the book
         session.Step([]);
 
         var loaded = LoadOf(SaveOf(session), session);
@@ -136,8 +131,6 @@ public sealed class SleepTests
 
         SameAsALoad(loaded, session);
         Assert.Empty(session.Retries.Pending);
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
-        Assert.False(session.Deck.OfferedThisSession);
         Assert.Null(session.PhraseReview);
     }
 

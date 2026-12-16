@@ -41,10 +41,6 @@ public sealed class On02PracticeTests
         Assert.Equal(waterBefore, session.Simulation.Inventory.Count(ItemId.Bottle));
         Assert.Equal(objectivesBefore, session.Objectives.Select(static o => o.Progress).ToArray());
         Assert.False(session.TalkOpen);
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
-        Assert.Null(session.Deck.PendingHud);
-        Assert.False(session.Deck.Request("pedir-agua"));
-        Assert.Null(session.Deck.PendingHud);
 
         // One learning history: LearnerRecord + PhraseProgress updated once.
         var entry = Assert.Single(session.Learner.History);
@@ -142,17 +138,14 @@ public sealed class On02PracticeTests
     public void LunaNeverOffersWarmupDeckAndPhrasesPageHasNoReviewNowTripRow()
     {
         var session = TestGame.NewSession();
-        session.Deck.Enabled = true; // even if enabled, ON02 disables warm-up claims
         _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: true);
         session.SkipTime(3600);
 
         Stage.TeleportToNpc(session, NpcService.GuideAgent);
         _ = session.OpenTalk(NpcService.GuideAgent);
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
-        Assert.Null(session.Deck.OfferFor(NpcService.GuideAgent));
 
         var phraseLines = BookPages.ListFor(session, BookPage.Phrases, BookRecordings.None);
-        Assert.DoesNotContain(phraseLines, static l => string.Equals(l.Practise, BookPractise.ReviewNow, StringComparison.Ordinal));
+        Assert.DoesNotContain(phraseLines, static l => l.Practise is not null);
     }
 
     private sealed class FakeOutput : IAudioOutput
