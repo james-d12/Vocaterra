@@ -4,7 +4,6 @@ using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Mathematics;
 using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Npc;
-using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -163,11 +162,13 @@ public sealed class LunaJourney
             return false;
         }
 
+        // Let the handover event finish the checklist while the supplies are still counted.
+        // Setting the last step directly would bypass its completion hooks and the journal unpin.
+        HandoverDone = true;
+        session.EmitJourneyEvent(WorldEvents.LunaHandover, NpcService.GuideAgent, null);
         session.Simulation.TakeItems(ItemId.Wood, RequiredWood);
         session.Simulation.TakeItems(ItemId.Berry, RequiredFruit);
-        HandoverDone = true;
         SyncSupplyCounts(session);
-        session.EmitJourneyEvent(WorldEvents.LunaHandover, NpcService.GuideAgent, null);
 
         if (_waypoints.Count == 0)
         {

@@ -75,16 +75,16 @@ public sealed class BeaconDirectorTests
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns);
         var director = new BeaconDirector(session, static _ => { }, static _ => { });
         director.PlaceAtStart(session.Scene, requested: null, loaded: false);
-        Assert.Equal("camp.guide", director.Beacon.Name);
+        Assert.Equal("forest.clearing", director.Beacon.Name);
 
-        var camp = session.Scene.Point("camp.guide");
+        var camp = session.Scene.Point("forest.clearing");
         session.Simulation.TeleportTo(new BlockPos(camp.X, camp.Y + 1, camp.Z)); // the feet on the ground block of the camp's point
         director.ClearIfReached(session.Simulation);
 
         Assert.False(director.Beacon.IsSet);
         var reached = Assert.Single(Reached(session));
         Assert.Null(reached.Npc);
-        Assert.Equal("camp.guide", reached.Detail);
+        Assert.Equal("forest.clearing", reached.Detail);
     }
 
     [Fact]

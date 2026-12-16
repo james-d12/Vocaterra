@@ -175,7 +175,7 @@ public sealed class CraftAnythingGiveTests
         var session = TestGame.NewSession();
         var lemma = TestGame.Nouns.ForItem(Wood)!.Lemma;
         var before = session.Words.RecordOf(lemma);
-        var camp = session.Scene.Point("camp.guide");
+        var camp = session.Scene.Point("forest.clearing");
         Assert.True(VoxelWalker.WalkTo(session, cell => Math.Sqrt(Math.Pow(cell.X - camp.X, 2) + Math.Pow(cell.Y - camp.Y - 1, 2) + Math.Pow(cell.Z - camp.Z, 2)) <= 3.0));
         var trunk = CampObjectiveTests.FindTrunk(session.Scene.Grid, session.Simulation.Player.FeetBlock, out var stand);
         Assert.True(trunk is not null && stand is not null);

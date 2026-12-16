@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -33,17 +34,14 @@ public sealed class RenewalTests
 
     private static BlockId BlockAt(VoxelSession session, BlockPos cell) => session.Scene.Grid.GetBlock(cell.X, cell.Y, cell.Z);
 
-    // The nth berry bush from the start of the route, picked by hand: the player walks next to it and gathers it.
-    private static BlockPos Pick(VoxelSession session, int skip = 0)
+    // The route now has wild clusters. Pick a bush with a standing cell by the clearing.
+    private static BlockPos Pick(VoxelSession session)
     {
-        var start = session.Simulation.Player.FeetBlock;
-        var bush = session.Scene.Grid.BlocksOfKind(BlockId.BerryBush)
-            .OrderBy(b => ((b.X - start.X) * (b.X - start.X)) + ((b.Z - start.Z) * (b.Z - start.Z)))
-            .Skip(skip)
-            .First();
-        Assert.True(VoxelWalker.WalkTo(session, cell => Math.Abs(cell.X - bush.X) + Math.Abs(cell.Z - bush.Z) is > 0 and <= 2 && Math.Abs(cell.Y - bush.Y) <= 1), "no way to the bush");
-        Assert.True(VoxelWalker.Gather(session, bush));
-        return bush;
+        var bush = CampObjectiveTests.FindBerryBush(session.Scene.Grid, session.Scene.Point(LunaJourney.ClearingPoint), out var stand);
+        Assert.NotNull(bush);
+        Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand), "no way to the bush");
+        Assert.True(VoxelWalker.Gather(session, bush.Value));
+        return bush.Value;
     }
 
     private static IReadOnlyList<string> Lines(GuideTurn turn) => turn.Replies.Concat(turn.FollowUp ?? []).ToList();
@@ -118,7 +116,7 @@ public sealed class RenewalTests
     {
         var session = NewSession();
         var first = Pick(session);
-        var second = Pick(session, 0);
+        var second = Pick(session);
         Assert.NotEqual(first, second);
         var untouched = session.Scene.Grid.BlocksOfKind(BlockId.BerryBush).First(b => b != first && b != second);
 

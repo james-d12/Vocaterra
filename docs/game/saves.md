@@ -36,12 +36,19 @@ dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --lo
 dotnet run --project src/Vocaterra.Game -- --content /tmp/x01-bundle --mute --load /tmp/x01.save --screenshot /tmp/x01-migrated.png --frames 30
 ```
 
-## Format version 15 (the current one; DY01–DY05)
+## Format version 16 (ON02, ON04, ON06)
+
+The only readable format is 16. The game refuses earlier prototype saves with a version message.
+`journey` stores Luna's stage, waypoint index, position and facing, and whether Mar has greeted her and
+the player has handed over supplies. The journal stores `favouritePhrases` and `pinnedObjectiveId`.
+The fixtures are `save-v16*.json`. The valley fixture has three wood, three berries and a bottle before meeting Luna.
+
+## Format version 15 (DY01–DY05)
 
 Save version 15 adds `diary`, the diary's day log (`DayLog`, `Game.Core/Diary`): `[{day, entries: [{kind, noun, count}]}]`, today's and
 yesterday's tracked events (a diary day is `GuideSession.Day`, moved only by a sleep), plus the optional fields `diaryEntries` (DY03/DY05:
 kept Q&A entries across days, capped at 100) and `diaryPlan` (DY04: the one active tomorrow plan, if any). Each field is optional and left out
-when empty. The oldest readable version is 15; a version 14 save is refused like any older one, with no migration. The fixtures are `save-v15*.json`.
+when empty.
 
 ## Format version 14 (Z02)
 

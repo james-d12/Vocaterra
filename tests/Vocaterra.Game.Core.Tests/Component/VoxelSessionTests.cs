@@ -81,9 +81,9 @@ public sealed class VoxelSessionTests
         var turn = session.Say("¿dónde está el río?");
 
         Assert.Equal(("ask_directions", true), (turn.Intent, turn.Communicated));
-        Assert.Equal("El río está allí, adelante, a la izquierda, a cincuenta y cuatro bloques.", turn.WorldLine);
+        Assert.Equal("El río está allí, adelante, a la izquierda, a cincuenta y ocho bloques.", turn.WorldLine);
         Assert.Equal(new PointerMarker("río", turn.Pointer!.Target), session.Pointer);
-        Assert.Equal(new GuideCell(230, 34, 201), turn.Pointer.Target); // the game's "arrow: río at 230,34,201 (54 blocks, adelante, a la izquierda)"
+        Assert.Equal(new GuideCell(230, 34, 201), turn.Pointer.Target); // the game's "arrow: río at 230,34,201 (58 blocks, adelante, a la izquierda)"
     }
 
     private static void Run(VoxelSession session, LookControl look, IReadOnlyList<VoxelStep> steps)

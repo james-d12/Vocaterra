@@ -7,14 +7,9 @@ next session, and the summary card with its second try. Each section names the m
 
 L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
 
-- **One required introduction (Z03, D-game-38).** `first-words`, «Hola», is Luna's first meeting on day 1: fifteen steps since Z04b, `h1-welcome` to `h15-recap`, and about four to six
-  minutes. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). The player hears hello and her name, says hello, says their own name
-  (`me llamo {player}`; any name is credited, and so is a bare `me llamo` when the recognizer lost the name), hears «¡Mucho gusto!», answers «¿Qué tal?» with «Bien, gracias», asks
-  it back from the English cue alone (a build step), hears a longer line («Aquí todos hablamos español…») and asks «Otra vez, por favor», which makes Luna say that line again. Then the
-  camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
-  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `first-words.my_name` (`ask_name`, `greet`), `first-words.wellbeing`
-  (`state_wellbeing`, `ask_wellbeing`) and `first-words.bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide.open` and `guide.review` allow `ask_name`).
-  The camp objectives are unchanged.
+- **Meeting Luna (ON06).** The introduction `first-words` starts at the clearing. Answer «¡Hola!», exchange names,
+  ask «¿Qué tal?» and try «Otra vez, por favor». Luna asks «Necesito madera y fruta. ¿Me ayudas?».
+  Skip exercises freely. The handover is a separate interaction after meeting her.
 - **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
   warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
   «No sé» of a fruit not met yet; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
@@ -96,27 +91,17 @@ through it prints each step and its outcome:
 DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --talk guide --lesson first-words --lesson-next --lesson-next --say hola --screenshot /tmp/s16.png --frames 60
 ```
 
-## The opening, the guide's lesson and the ending (S17)
+## The opening and the first night
 
-- **The opening.** No quiz at the spawn. When requested with `--tips` or in Settings, tips come one at a time, each at its delay (`delay` seconds in `game/tips.json`; their text is the locale's since C03): look at 0 s, walk at 9 s, jump at 18 s,
-  the note on the ledge at 28 s (no tent since Y08) (English, with the one Spanish word `camino`, saying the guide's camp is down the trail), collecting at 50 s; the first
-  pickup then teaches the inventory. The objective area says `Go down the trail and find the guide` until the guide is met (the panel opened on her, or the first
-  step of the checklist). The beacon points at her camp from the start.
-- **The guide's lesson** (`first-words`, `game/lessons.json`). Luna, the guide, greets the player who comes within five blocks of her
-  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Its content since Z03 is described
-  under "Lessons are optional classes" above (S17's six units and 34 steps, cut to 25 by L01, were replaced by «Hola»'s sixteen steps); it ends with the camp's task and a
-  recap that opens the book's phrases page. «Otra vez, por favor» and «Más despacio, por favor» still do what they say with Luna at any time. While a lesson step takes a turn the guide's ordinary reply is not
-  shown (the lesson speaks for her); a turn the core did not understand keeps her not-understood line and the English help.
-- **The ending (Y07).** Day one ends with the introduction, Luna's camp task and a room at the inn (D-game-32). The complete checklist (`camp.json`'s hook `point-inn`)
-  stands the beacon on the inn (`session.json`'s `innBeacon`, the place `inn`, shown as `posada`) and Luna says «¡Muy bien! Ahora ve a la posada.» (pool
-  `guide.camp.inn`, her voice, shown as a hint with its English); the objective line is `Go to the inn (la posada) and ask for a room` (`inn-room`, whose step waits for
-  `lodging_granted`, restored from the save's lodging). Taking the room from Rosa completes the session. The ending is hers: the closing pool is `innkeeper_night`
-  (`Buenas noches. Tu cama está allí.`, her voice), said and shown with its English on a `Session complete` card once the talk that gave the room has closed
-  (`SessionEnding` waits for `TalkOpen` to be false). In a playtest the post-check follows (the transfer offer first: she greets the player with it when they pass
-  through her camp). The fire ring at the guide's camp keeps its role: the checklist's torch step. Lighting your own fire moved to the campsite (Y12); the mountain's ring is gone (Y08), and the torch at Luna's ring only lights
-  the fire bed and makes her fire a place to sleep. Outside a playtest the card offers the next session (`Enter: sleep until morning and start
-  session 2`) and the objective line says `Session complete: go to bed to start session 2` (V12c, "The next session: sleep at the fire" below); a playtest says
-  `Session complete: you have a room at the inn`.
+- The beacon starts on `forest.clearing`. Use `--tips` for first-time prompts.
+- Meet Luna, collect five wood and three fruit, then speak to her again. Gathering early counts.
+  Eating a berry or spending wood changes how much the player still needs.
+- The handover starts the walk. Luna waits at landmarks and greets the village on the way home.
+  Mar says «¡Hola, Luna! ¿Qué tal?» at the bridge. At the cottage, Luna says
+  «¡Muy bien! Ahora ve a la posada.» and points out the inn unless Rosa has already given the player a room.
+- The room and the walk together finish the first session. Rosa's line «Buenas noches. Tu cama está allí.»
+  appears after the conversation closes. Sleep at the inn to start day two. Player-built camps remain available
+  later. The clearing is a recovery point before lodging and offers no bed.
 - **English on the buttons.** `[R] Repetir (repeat)`, `[S] Más despacio (slower)`, `[H] Ayuda (help)`, `[N] No sé (I don't know)`, `[W] Escribir (type)` and the hold-to-talk
   hint carry their English until the button (or its phrase) has been used three times; the keys and buttons work the same without it.
 

@@ -240,7 +240,7 @@ public sealed class ObjectiveBookTests
         var text = SaveFixture.Read("save-v16.json");
         var document = SaveGame.Parse(text);
         Assert.Equal(SaveGame.CurrentVersion, document.Version);
-        Assert.Equal(["help-luna.wood", "help-luna.berry"], document.Objective.Take(2).Select(static o => o.Key));
+        Assert.Equal(["help-luna.wood", "help-luna.berry"], document.Objective.Where(static o => o.Count > 0).Select(static o => o.Key));
 
         var loaded = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
 

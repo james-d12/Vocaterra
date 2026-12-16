@@ -320,12 +320,13 @@ public sealed class SaveMigrationTests
         var text = SaveFixture.Read("save-v16.json");
 
         var strict = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
+        Assert.DoesNotContain(strict.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.SaveRepaired);
         Assert.Null(strict.Migration);
 
         var other = SaveGame.Serialize(SaveGame.Parse(text) with { BundleHash = OtherBundle });
         var loaded = SaveGame.Load(other, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, migrate: true);
         Assert.NotNull(loaded.Migration);
-        Assert.True(loaded.Migration!.WorldDigestMatched);
+        Assert.True(loaded.Migration!.WorldDigestMatched, string.Join(Environment.NewLine, loaded.Migration.Lines()));
         Assert.Equal(strict.Learner.History.Count, loaded.Learner.History.Count);
         Assert.Equal(1, loaded.Day); // the day as saved (V25)
     }

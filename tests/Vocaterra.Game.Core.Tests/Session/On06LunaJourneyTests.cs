@@ -84,7 +84,10 @@ public sealed class On06LunaJourneyTests
         // Replace missing fruit and talk to Luna again -> single handover succeeds once and never duplicates.
         Assert.Equal(0, session.Simulation.GrantItems(ItemId.Berry, 1));
         session.Step(Idle);
+        Assert.True(session.PinObjective("help-luna"));
         var opening = session.OpenTalk(NpcService.GuideAgent);
+        Assert.Null(session.PinnedObjectiveId);
+        Assert.Single(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.ObjectiveComplete);
         Assert.True(session.Journey.HandoverDone);
         Assert.Equal(LunaJourneyStage.WalkingToVillage, session.Journey.Stage);
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Wood));

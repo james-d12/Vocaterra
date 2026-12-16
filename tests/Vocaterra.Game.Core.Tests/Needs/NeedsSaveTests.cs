@@ -26,14 +26,14 @@ public sealed class NeedsSaveTests
     }
 
     [Fact]
-    public void TheSaveIsVersion8AndCarriesTheNeedsUnderSystems()
+    public void TheSaveIsVersion16AndCarriesTheNeedsUnderSystems()
     {
         var session = Played();
 
         var document = SaveGame.Capture(session);
 
-        Assert.Equal(15, SaveGame.CurrentVersion);
-        Assert.Equal(15, document.Version);
+        Assert.Equal(16, SaveGame.CurrentVersion);
+        Assert.Equal(16, document.Version);
         Assert.Equal(session.Needs.Capture(), document.Systems?.Needs);
         Assert.Contains("\"systems\":{\"needs\":{", SaveGame.Serialize(document), StringComparison.Ordinal);
     }
@@ -80,11 +80,12 @@ public sealed class NeedsSaveTests
     public void TheFixtureLoadsWithItsNeeds()
     {
         var text = SaveFixture.Read("save-v16.json");
-        Assert.Equal(new PlayerNeeds(TestGame.Data.Needs).Capture(), SaveGame.Parse(text).Systems!.Needs); // recorded with the needs off: full
+        var recorded = SaveGame.Parse(text).Systems!.Needs;
+        Assert.InRange(recorded!.Hunger, 99, 99.99);
 
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, migrate: true);
 
-        Assert.Equal(new PlayerNeeds(TestGame.Data.Needs).Capture(), loaded.Needs.Capture());
+        Assert.Equal(recorded, loaded.Needs.Capture());
     }
 
     [Fact]

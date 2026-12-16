@@ -8,13 +8,19 @@ See [the diary plan](diary-plan.md) and [the first journey](onboarding-plan.md) 
 ## The book (S20, D-game-16)
 
 The journal is the learner's book: an open book drawn in code over the scene, in the panel style of S15. It opens with **J** (or with the book
-item, which the learner starts with at the camp: select it on the hotbar and use it with the right button). Both call the same opening. It covers the
+item, which the learner starts with on the ledge: select it on the hotbar and use it with the right button). Both call the same opening. It covers the
 screen and takes the keyboard while it is open. Every title, tab, label and key hint is English; the Spanish is what the learner learnt (D-game-13).
 
 - **Pages.** Tabs, turned with **Tab** (Shift and Tab turns back), **Left** and **Right**, or a click on a tab: **Nouns**, **Verbs**, **Phrases**,
-  **Lessons**, **What I said** and **Diary**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
+  **Lessons**, **What I said**, **Objectives** and **Diary**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
   or scroll a line on a page with no button; the page's line count is
   shown at the bottom right. The book reads at 1280 x 720.
+- **Objectives.** See each task, its progress, person and destination. Pin one to the HUD.
+  Finishing it clears the pin. The pin and favourite phrases survive a save.
+- **Search and practice.** Press **/** to search nouns, verbs, phrases and **What I said**. Accents are optional.
+  Filter history by speaker, lesson and mistakes. Choose **Practise** on a phrase or correction.
+  Type the answer or hold **F4** to speak when voice is available. Practice leaves the live conversation,
+  inventory, money and objectives unchanged. Close practice to return to the selected entry.
 - **Nouns.** The catalogue words as they were (seen or `¿?`, the icon, heard, read, said, correct and the three pips), then every other noun the learner
   used (from the record's word rows), each with its article from the bundle's morphology (`el agua`, `la botella`), the forms used with their counts, and
   the last sentence (with its English when the sentence is a phrase of the sheet). A fixed expression (`por favor`) and an interjection (`gracias`) are not
