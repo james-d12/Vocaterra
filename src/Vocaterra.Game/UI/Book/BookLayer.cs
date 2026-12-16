@@ -128,10 +128,16 @@ public sealed class BookLayer : IFrameLayer
                 InkText(spriteBatch, font, position, new Vector2(left, geometry.Paper.Bottom - 22), InkMeta);
             }
 
-            // The right page: the selected item.
+            // The right page: direct practice when active (ON02), otherwise the selected item.
+            view.Book.DetailPractiseHit = default;
+            view.Book.DetailFavouriteHit = default;
             var buttons = new List<BookRightButton>();
             var detailRow = selected < 0 ? FirstOnScreen(lines, offset, visible) : selected;
-            if (page == BookPage.Verbs)
+            if (view.Book.Practice.IsActive)
+            {
+                DrawPracticeDetail(spriteBatch, view, geometry, accent);
+            }
+            else if (page == BookPage.Verbs)
             {
                 DrawVerbDetail(spriteBatch, view, geometry, all, lines, detailRow, accent);
             }
@@ -431,12 +437,99 @@ public sealed class BookLayer : IFrameLayer
         var sheet = new DetailSheet(spriteBatch);
         var entry = block[0];
         AddTitle(sheet, view, big, block.FirstOrDefault(static l => l.Role == BookDetailRole.Title)?.Text ?? entry.Text, entry.Lemma, left, width);
+        if (entry.PhraseId is { } phraseId)
+        {
+            var isFav = view.Session.IsFavouritePhrase(phraseId);
+            sheet.Add(28, y =>
+            {
+                var practiseRect = new Rectangle(left, y + 2, 118, 22);
+                spriteBatch.Draw(view.Pixel, practiseRect, accent);
+                DrawHelpers.Text(spriteBatch, font, "Practise (P)", new Vector2(practiseRect.X + 8, practiseRect.Y + 3), UiPalette.RibbonLabel.ToColor());
+                view.Book.DetailPractiseHit = new BookRect(practiseRect.X, practiseRect.Y, practiseRect.Width, practiseRect.Height);
+
+                var favRect = new Rectangle(practiseRect.Right + 10, y + 2, 134, 22);
+                spriteBatch.Draw(view.Pixel, favRect, isFav ? Highlight : PaperShade);
+                DrawHelpers.Border(spriteBatch, view.Pixel, favRect, 1, PageEdgeLine);
+                InkText(spriteBatch, font, isFav ? "* Favourited (F)" : "Favourite (F)", new Vector2(favRect.X + 8, favRect.Y + 3), Ink);
+                view.Book.DetailFavouriteHit = new BookRect(favRect.X, favRect.Y, favRect.Width, favRect.Height);
+            });
+        }
+
         foreach (var detail in block.Skip(1))
         {
             AddDetail(sheet, view, font, big, detail, left, width, accent, buttons);
         }
 
         PaintDetail(spriteBatch, view, geometry, font, sheet, row);
+    }
+
+    // ON02: direct optional practice card on the right page, returning to the exact same entry afterwards.
+    private static void DrawPracticeDetail(SpriteBatch spriteBatch, FrameView view, BookGeometry geometry, Color accent)
+    {
+        var practice = view.Book.Practice;
+        var font = view.Fonts.Get(FontProvider.NativeSize);
+        var big = view.Fonts.Get(FontProvider.NativeSize * 2);
+        var pixel = view.Pixel;
+        var left = geometry.DetailLeft;
+        var width = geometry.DetailRight - left;
+        var y = geometry.ContentTop;
+
+        InkText(spriteBatch, big, "Practise", new Vector2(left, y), accent);
+        y += 38;
+        InkText(spriteBatch, font, Fit(font, practice.English, width), new Vector2(left, y), Ink, strong: true);
+        y += 26;
+
+        if (practice.Assisted)
+        {
+            var helpBox = new Rectangle(left, y, width, 28);
+            spriteBatch.Draw(pixel, helpBox, PaperShade);
+            InkText(spriteBatch, font, Fit(font, practice.Spanish, width - 12), new Vector2(left + 6, y + 6), InkKnown);
+            y += 34;
+        }
+        else
+        {
+            InkText(spriteBatch, font, "Say or type it in Spanish (Tab: show help)", new Vector2(left, y), InkMeta);
+            y += 24;
+        }
+
+        var inputBox = new Rectangle(left, y, width, 28);
+        spriteBatch.Draw(pixel, inputBox, PageEdge);
+        DrawHelpers.Border(spriteBatch, pixel, inputBox, 1, accent);
+        var typed = practice.Entry.Text + "_";
+        InkText(spriteBatch, font, Fit(font, typed, width - 12), new Vector2(left + 6, y + 6), Ink);
+        y += 36;
+
+        var submitRect = new Rectangle(left, y, 108, 24);
+        spriteBatch.Draw(pixel, submitRect, accent);
+        DrawHelpers.Text(spriteBatch, font, "Check (Enter)", new Vector2(submitRect.X + 8, submitRect.Y + 4), UiPalette.RibbonLabel.ToColor());
+        practice.SubmitHit = new BookRect(submitRect.X, submitRect.Y, submitRect.Width, submitRect.Height);
+
+        var helpRect = new Rectangle(submitRect.Right + 8, y, 96, 24);
+        spriteBatch.Draw(pixel, helpRect, PaperShade);
+        DrawHelpers.Border(spriteBatch, pixel, helpRect, 1, PageEdgeLine);
+        InkText(spriteBatch, font, "Help (Tab)", new Vector2(helpRect.X + 8, helpRect.Y + 4), Ink);
+        practice.HelpHit = new BookRect(helpRect.X, helpRect.Y, helpRect.Width, helpRect.Height);
+
+        var backRect = new Rectangle(helpRect.Right + 8, y, 92, 24);
+        spriteBatch.Draw(pixel, backRect, PaperShade);
+        DrawHelpers.Border(spriteBatch, pixel, backRect, 1, PageEdgeLine);
+        InkText(spriteBatch, font, "Back (Esc)", new Vector2(backRect.X + 8, backRect.Y + 4), Ink);
+        practice.BackHit = new BookRect(backRect.X, backRect.Y, backRect.Width, backRect.Height);
+        y += 36;
+
+        if (practice.LastOutcome is { } outcome)
+        {
+            var statusColour = outcome.Understood ? MarkGood : MarkMiss;
+            var status = outcome.Understood
+                ? (outcome.Assisted ? "Understood (with help)" : "Understood (independent)")
+                : "Not quite — try again";
+            InkText(spriteBatch, font, status, new Vector2(left, y), statusColour, strong: true);
+            y += 22;
+            if (outcome.Correction is { } correction)
+            {
+                InkText(spriteBatch, font, Fit(font, $"Model: {correction}", width), new Vector2(left, y), InkSeen);
+            }
+        }
     }
 
     // The title of the item at 32 px in the darkest ink: its icon at the left when it is a noun, a title too long for the page wraps to a second line (and is cut after that).

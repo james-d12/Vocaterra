@@ -62,6 +62,12 @@ public sealed class TurnCancellation
     }
 }
 
+/// <summary>A decoupled journal practice attempt (ON02): graded in a throwaway context with zero NPC or world side effects.</summary>
+/// <param name="PhraseId">The target phrase sheet id.</param>
+/// <param name="Prompt">The bundle prompt used to evaluate the attempt.</param>
+/// <param name="Assisted">Whether the player viewed the Spanish model/help before answering.</param>
+public sealed record PracticeRequest(string PhraseId, string Prompt, bool Assisted);
+
 /// <summary>
 /// One line submitted to the worker with every input of its evaluation fixed at the moment of submission: the scene (a copy of the world
 /// around the player, a copy of the inventory), the stored time and the host state hash. The worker reads nothing else, so the turn does
@@ -82,6 +88,7 @@ public sealed class TurnCancellation
 /// <param name="Support">The phrases in play and the help on offer when the line was submitted (S8), or <see langword="null"/>.</param>
 /// <param name="Check">For a check answer (S11), the production item it answers: the worker grades it in a throwaway context and makes no turn; otherwise <see langword="null"/>.</param>
 /// <param name="DiaryPrompt">For a diary answer (DY03), the prompt of the question it answers (<c>diary.ate_today</c>): graded like a check answer, in a throwaway context, and no turn; otherwise <see langword="null"/>.</param>
+/// <param name="Practice">For direct journal practice (ON02), the target phrase and prompt: graded in a throwaway context with zero world/NPC side effects; otherwise <see langword="null"/>.</param>
 public sealed record TurnRequest(
     long Id,
     TurnSource Source,
@@ -97,7 +104,8 @@ public sealed record TurnRequest(
     PhraseReview? PhraseReview = null,
     SupportSnapshot? Support = null,
     CheckItem? Check = null,
-    string? DiaryPrompt = null)
+    string? DiaryPrompt = null,
+    PracticeRequest? Practice = null)
 {
     /// <summary>Whether the request is a mic check (<see cref="TurnSource.Hear"/> or <see cref="TurnSource.HearSpeak"/>): it hears a clip and makes no turn.</summary>
     public bool IsMicCheck => Source is TurnSource.Hear or TurnSource.HearSpeak;
@@ -495,6 +503,17 @@ public sealed class TurnWorker : IDisposable
                 begin,
                 input => _checks.GradePromptTyped(diaryPrompt, request.Text!, input, request.Now, request.HostStateHash),
                 (spoken, clip) => _checks.GradePromptSpoken(spoken, diaryPrompt, clip, request.Now, request.HostStateHash));
+        }
+
+        if (request.Practice is { } practice)
+        {
+            // ON02: direct journal practice grades in a throwaway context (never touches NPCs, coins, items or quests).
+            return HandleGraded(
+                request,
+                engine,
+                begin,
+                input => _checks.GradePromptTyped(practice.Prompt, request.Text!, input, request.Now, request.HostStateHash),
+                (spoken, clip) => _checks.GradePromptSpoken(spoken, practice.Prompt, clip, request.Now, request.HostStateHash));
         }
 
         try

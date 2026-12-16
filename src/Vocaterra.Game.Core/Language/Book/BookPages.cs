@@ -41,9 +41,9 @@ public static class BookPages
         {
             BookPage.Nouns => Nouns(session.Locale, session.Words, session.Learner.Nouns, session.StoredTime.UnixSeconds, session.DefiniteArticle, session.Phrases, session.Data.Words.Unseen, recordings),
             BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology),
-            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, ReviewLine(session)),
+            BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, review: null, favourites: session.FavouritePhrases),
             BookPage.Lessons => Lessons(session.Locale, session.Lessons.Record, session.Phrases, recordings, Waits(session.Lessons)),
-            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record),
+            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record, session.Phrases),
             BookPage.Diary => [],
             _ => [],
         };
@@ -312,16 +312,11 @@ public static class BookPages
     /// <param name="rows">The rows from <see cref="PhraseJournalRows.Build"/>.</param>
     /// <param name="recordings">The recordings (S20b): every phrase row gets a speaker button for its recording, when it has one.</param>
     /// <param name="review">The line above the rows that carries the "Review now" button (X06), or <see langword="null"/> when nothing the guide can ask is due.</param>
-    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, string? review = null)
+    public static IReadOnlyList<BookLine> Phrases(LocaleText ui, IReadOnlyList<PhraseJournalRow> rows, BookRecordings? recordings = null, string? review = null, IReadOnlySet<string>? favourites = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(rows);
         var lines = new List<BookLine>();
-        if (review is not null)
-        {
-            lines.Add(new BookLine(BookTone.Gold, review, Practise: BookPractise.ReviewNow));
-        }
-
         var without = rows.Where(static row => row.Record.Seen && !(row.HasScaffold && row.Level != SupportLevel.None)).ToList();
         var with = rows.Where(static row => row.Record.Seen && row.HasScaffold && row.Level != SupportLevel.None).ToList();
         var notMet = rows.Where(static row => !row.Record.Seen).ToList();
@@ -335,18 +330,19 @@ public static class BookPages
             AddSection(lines, ui, tone, key, group.Count);
             foreach (var row in group)
             {
-                AddPhrase(lines, ui, row, recordings);
+                AddPhrase(lines, ui, row, recordings, favourites?.Contains(row.Id) == true);
             }
         }
 
         return lines;
     }
 
-    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings)
+    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings, bool favourite)
     {
         var tone = row.HasScaffold && row.Level == SupportLevel.None && row.Record.CreditedUses > 0 ? BookTone.Known : row.Record.Seen ? BookTone.Learning : BookTone.Unseen;
         var lamps = row.Record.Seen && row.HasScaffold ? new[] { SupportLevels.ShowsCard(row.Level), row.Level != SupportLevel.None } : null;
-        lines.Add(new BookLine(tone, row.Spanish, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id)));
+        var label = favourite ? "* " + row.Spanish : row.Spanish;
+        lines.Add(new BookLine(tone, label, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id), PhraseId: row.Hears ? null : row.Id, Favourite: favourite));
         lines.Add(Detail(BookTone.Seen, row.English, BookDetailRole.Sub));
         if (lamps is not null)
         {
@@ -371,9 +367,8 @@ public static class BookPages
         }
     }
 
-    // The Phrases page's "Review now" line (X06): how many phrases the warm-up would ask, while some are due and no warm-up is under way.
-    private static string? ReviewLine(GuideSession session) =>
-        session.Deck.Ready is > 0 and var ready && session.Deck.Status != DeckStatus.Running ? session.Locale.Plural("ui.bookReviewDue", ready) : null;
+    // ON02: "Review now" no longer schedules a trip to Luna; practice starts directly from any phrase, correction or favourite in the journal.
+    private static string? ReviewLine(GuideSession _) => null;
 
     /// <summary>
     /// The lessons page (U07): one entry for every lesson of the bundle in its order: a mark (a ticked box for a lesson done, a half box under way, an arrow for the one the
@@ -494,7 +489,7 @@ public static class BookPages
     /// <param name="recent">The entries, newest first.</param>
     /// <param name="english">The English text (the feedback and the NPCs' names).</param>
     /// <param name="lessons">The lesson record, for a lesson line's title.</param>
-    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons)
+    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons, PhraseSheet? sheet = null)
     {
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(english);
@@ -509,7 +504,8 @@ public static class BookPages
                 var mark = MarkOf(entry);
                 var blank = string.IsNullOrWhiteSpace(entry.Text);
                 var text = blank ? english.Ui("bookNothingHeard") : $"\"{entry.Text}\"";
-                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark));
+                var phraseId = PhraseForSaidEntry(entry, sheet);
+                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId));
                 lines.Add(new BookLine(BookTone.Known, OutcomeText(english, entry, mark), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
                 lines.Add(Detail(BookTone.Hint, english.Ui("bookSaidMeta", ("session", N(entry.Session)), ("source", SourceText(english, entry.Source)), ("place", PlaceText(entry, english, lessons)))));
                 var feedback = english.FeedbackFor(entry);
@@ -527,6 +523,37 @@ public static class BookPages
         }
 
         return lines;
+    }
+
+    private static string? PhraseForSaidEntry(InputEntry entry, PhraseSheet? sheet)
+    {
+        if (sheet is null)
+        {
+            return null;
+        }
+
+        if (entry.Place == InputPlace.Practice && !string.IsNullOrEmpty(entry.Unit) && sheet.Find(entry.Unit) is { IsLearnerPhrase: true } direct)
+        {
+            return direct.Id;
+        }
+
+        if (!string.IsNullOrEmpty(entry.Prompt))
+        {
+            var match = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal)
+                && (string.IsNullOrEmpty(entry.Intent) || string.Equals(r.Intent, entry.Intent, StringComparison.Ordinal)));
+            if (match is not null)
+            {
+                return match.Id;
+            }
+
+            var byPrompt = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal));
+            if (byPrompt is not null)
+            {
+                return byPrompt.Id;
+            }
+        }
+
+        return null;
     }
 
     // How the core took a line (the mark): held back or a request for help says nothing about the word (a dot); otherwise understood (a tick), understood with errors (an
@@ -556,6 +583,8 @@ public static class BookPages
                 return ui.Ui("bookSaidCheck");
             case InputPlace.Diary:
                 return ui.Ui("bookSaidDiary");
+            case InputPlace.Practice:
+                return "practice";
             default:
                 return ui.Ui("bookSaidTalk");
         }
@@ -624,6 +653,8 @@ public static class BookPages
                 return english.Ui("bookSaidCheck");
             case InputPlace.Diary:
                 return english.Ui("bookSaidDiary");
+            case InputPlace.Practice:
+                return "journal practice";
             default:
                 return entry.Npc is null ? english.Ui("bookSaidTalk") : english.Ui("bookSaidTalkTo", ("npc", english.NpcName(entry.Npc)));
         }

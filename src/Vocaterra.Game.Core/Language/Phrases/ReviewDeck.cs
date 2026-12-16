@@ -171,8 +171,8 @@ public sealed class ReviewDeck
             []);
     }
 
-    /// <summary>The objective line while a review asked for from the book waits for the talk with the guide, or <see langword="null"/>.</summary>
-    public string? PendingHud => Status == DeckStatus.Pending ? _session.Locale.Ui("reviewNowHud", ("npc", _session.Locale.NpcName(NpcService.GuideAgent).ToLowerInvariant())) : null;
+    /// <summary>The objective line while a review waits (ON02: removed — practice runs directly in the journal, never triggers a trip to Luna).</summary>
+    public string? PendingHud => null;
 
     /// <summary>Takes the Spanish request lines the front-end is to add to the panel (the guide asking the next item), oldest first.</summary>
     public IReadOnlyList<string> TakeLines()
@@ -231,32 +231,18 @@ public sealed class ReviewDeck
     }
 
     /// <summary>
-    /// "Review now" (the book's button, X06): asks for the warm-up; it starts at the next talk with the guide, as a lesson practised again does. Refused (<see langword="false"/>)
-    /// when nothing is due, or a warm-up is already under way.
+    /// ON02: "Review now" no longer schedules a trip to Luna or sets a pending warm-up. Practice runs directly inside the journal.
     /// </summary>
-    /// <param name="first">A phrase to ask first (the due row whose button was pressed), or <see langword="null"/>.</param>
-    public bool Request(string? first = null)
-    {
-        if (Status == DeckStatus.Running || Select(_session.PhraseProgress, _session.StoredTime.UnixSeconds, _session.Credit, Askable, 1).Count == 0)
-        {
-            return false;
-        }
-
-        _first = first;
-        Status = DeckStatus.Pending;
-        _version++;
-        _session.LessonReplayAsked(NpcService.GuideAgent); // the beacon goes to the guide
-        return true;
-    }
+    /// <param name="first">Unused (preserved for signature compatibility).</param>
+    public bool Request(string? first = null) => false;
 
     // ---- What the session tells the deck.
 
-    // The session asks before it opens the guide's panel whether the deck is to have this talk: then the guide does not open with her own review question or word review.
+    // ON02: the separate warm-up offer at Luna is removed; natural reuse happens inside ordinary conversation and deliberate practice happens in the journal.
     internal bool Claims(string npc)
     {
-        _claim = string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal) && !_session.Lessons.OwnsConversation(npc) && !_session.Lessons.Engaged
-            && (Status == DeckStatus.Pending || (Enabled && !_offered && Status == DeckStatus.Idle && _session.Sitting >= 2 && Select(_session.PhraseProgress, _session.StoredTime.UnixSeconds, _session.Credit, Askable, 1).Count > 0));
-        return _claim;
+        _claim = false;
+        return false;
     }
 
     // The panel opened on an NPC and the lesson and the second try have had their say.

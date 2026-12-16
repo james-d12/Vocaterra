@@ -257,7 +257,8 @@ public sealed partial class VoxelGame : IDisposable
         _events = new EventPrinter(session.Events, _support.LinesFor, Console.WriteLine);
         _beacon = new BeaconDirector(session, Console.WriteLine, Console.Error.WriteLine);
         _lesson = new LessonFrontend(session, _dialogue, Console.WriteLine) { OnNote = _toasts.Show };
-        session.Deck.Enabled = !options.IsScreenshotRun && options.Script.Count == 0; // the guide offers the warm-up in play and the playtest; the scripted runs stay as recorded (X06)
+        // ON02: no separate warm-up offer at Luna; deliberate practice happens in the journal and natural reuse happens in conversation.
+        session.Deck.Enabled = false;
         _ending.MarkSeen(session); // a game loaded after its ending does not play it again
         _speechModels = speechDownloads is null ? null : new SpeechModelsPanel(speechDownloads, session.Locale);
         _micCheck = options.ShowsMicCheck ? new MicCheckModel(session.LogMicCheck, session.Locale, session.Data.Words.Greeting) : null;
@@ -333,7 +334,8 @@ public sealed partial class VoxelGame : IDisposable
             },
             Console.WriteLine,
             _diaryScreen);
-        _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
+        // ON02: keep lesson recaps short and inside the conversation instead of closing chat to jump to the journal.
+        _lesson.OnRecapDone = null;
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
         _menu = new MenuScreen(

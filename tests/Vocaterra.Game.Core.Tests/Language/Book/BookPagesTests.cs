@@ -259,8 +259,8 @@ public sealed class BookPagesTests
         var lines = BookPages.Phrases(TestGame.Data.Locale, rows, null, "3 phrases are ready for a warm-up with Luna");
         var list = BookPages.InListOnly(lines);
 
-        Assert.Equal(BookPractise.ReviewNow, list[0].Practise); // the top entry, with its button
-        Assert.Equal(BookTone.Gold, list[0].Tone);
+        // ON02: no "Review now" trip row on the Phrases page; practice starts directly from any phrase entry.
+        Assert.DoesNotContain(list, static l => l.Practise == BookPractise.ReviewNow);
         Assert.Equal(["With help", "Not met yet"], list.Where(static l => l.Kind == BookLineKind.Section).Select(static l => l.Text));
         var entry = list.First(l => l.Text == scaffold.Spanish);
         Assert.Equal([true, true], entry.Lamps); // English and card and audio: both lamps lit
@@ -270,7 +270,6 @@ public sealed class BookPagesTests
         Assert.Contains(block, static l => l.Text == "Audio" && l.Lamps is [true]);
         Assert.Contains(block, static l => l.Text == "Help fades as you say it without help.");
         Assert.Equal(["with help", "without help", "choices", "don't know", "other situation"], block.Single(static l => l.Role == BookDetailRole.Stats).Stats!.Select(static s => s.Caption));
-        Assert.DoesNotContain(BookSpeakers.Selectable(list), i => list[i].Practise == BookPractise.ReviewNow); // "Review now" is a button, not a row to select
     }
 
     [Fact]

@@ -334,6 +334,11 @@ public abstract partial class GuideSession
                 diaryGrade.Errors ?? [],
                 diaryGrade.Words ?? []));
         }
+        else if (!outcome.Cancelled && outcome.Grade is { } practiceGrade && outcome.Request.Practice is { } practice)
+        {
+            // ON02: direct journal practice feeds the single learning history without any NPC or world side effects.
+            _ = ApplyPracticeGrade(practice, practiceGrade, outcome.Request.Now.UnixSeconds);
+        }
 
         return new AppliedTurn(outcome, words);
     }
