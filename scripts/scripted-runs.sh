@@ -22,13 +22,15 @@ mkdir -p "$OUT"
 
 PRE_PICKS=(--pick 3 --say "No tengo agua." --say "Más despacio, por favor." --say "Sí, quiero agua." --say "Voy a comprar pan." --pick 2 --say "Sí." --pick 1 --say "Quiero comprar pan, pero no tengo monedas." --say "Me llamo Sam." --pick 1 --say "No, gracias." --say "Es madera." --pick 3 --pick 2 --pick 2 --say "Adiós." --say "Necesito agua." --say "Sí, tengo madera." --pick 3 --pick 2 --pick 3 --pick 3 --say "¿Dónde está el río?" --say "¿Dónde está la panadería?" --say "Bien, gracias." --say "Voy a la panadería del pueblo." --say "Necesito monedas, pero no tengo." --say "¿Qué tal?" --say "Quiero agua, por favor." --say "No sé." --say "No." --pick 3 --pick 3 --say "Otra vez, por favor." --say "Hola." --say "Necesito pan." --say "Mucho gusto." --say "¿Qué es esto?")
 # Seed 42. Cut five trunk blocks, pick three wild bushes, hand the supplies to Luna and meet her at the bridge and cottage.
-OPENING=(
-  --lesson-run first-words
+WOOD=(
   --walk-to 196,182 --interact 195,42,183
   --walk-to 194,181 --interact 195,43,183
   --walk-to 194,177 --interact 196,44,177
   --walk-to 195,175 --interact 196,45,177
   --walk-to 195,173 --interact 195,45,174
+)
+OPENING=(
+  --lesson-run first-words "${WOOD[@]}"
   --walk-to 194,177 --interact 194,44,179
   --walk-to 191,178 --interact 192,44,180
   --walk-to 189,181 --interact 190,43,183
@@ -76,7 +78,7 @@ run r24-followups --seed 42 --mute --skip-to-session 11 --talk baker --say "mañ
 run r25-thirst --seed 42 --mute --needs on --need thirst 75.5 --wait 15 --need thirst 50.5 --wait 15 --need thirst 25.5 --wait 15 --need thirst 0.5 --wait 15 --teleport 234,222 --look 270,-70 --wait 1 --drink --eat agua --screenshot "$W/shot.png" --frames 30
 run r26-death --seed 42 --mute --needs on --skip-to-session 11 --need sleep 0 --wait 62 --need thirst 0 --need health 5 --wait 22 --walk-to 155,112 --look 180,-20 --wait 1 --take-belongings --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
 run r27-bread --seed 42 --mute --skip-to-session 11 --talk baker --shot "$W/offer.png" --say "Sí, por favor." --station-say "Quiero madera." --shot "$W/first.png" --act mano,horno,sacar --shot "$W/early.png" --act harina,bol --act agua,bol --shot "$W/bowl.png" --act harina,horno --shot "$W/wrong.png" --act cuchara,bol,mezclar --act madera,horno --act masa,horno --shot "$W/oven.png" --act mano,horno,sacar --shot "$W/done.png" --leave --inventory --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
-run r30-no-classes --seed 42 --mute "${OPENING[@]}" --teleport 283,211 --talk shopkeeper --wait 3 --leave --talk shopkeeper --leave --teleport 234,222 --interact 233,34,222 --talk innkeeper --say "me llamo Sam" --say "sí, por favor" --leave --wait 1 --shot "$W/ending.png" --teleport 176,191 --look 0,-15 --shot "$W/fire.png" --sleep --talk mayor --shot "$W/offer.png" --say "No, gracias." --say "¿dónde está el río?" --shot "$W/declined.png" --leave --talk shopkeeper --say "quiero agua, por favor" --leave --sleep --teleport 309,216 --interact 311,38,214 --interact 311,39,214 --interact 311,40,214 --interact 311,38,218 --interact 311,39,218 --talk baker --say "sí, por favor" --leave --talk baker --say "aquí tienes la madera" --shot "$W/paid.png" --say "quiero dos panes, por favor" --leave --inventory --book-page lessons --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
+run r30-no-classes --seed 42 --mute "${OPENING[@]}" --teleport 283,211 --talk shopkeeper --wait 3 --leave --talk shopkeeper --leave --teleport 234,222 --interact 233,34,222 --talk innkeeper --say "me llamo Sam" --say "sí, por favor" --leave --wait 1 --shot "$W/ending.png" --walk-to 279,231 --look 270,-20 --shot "$W/bed.png" --sleep --talk mayor --shot "$W/offer.png" --say "No, gracias." --say "¿dónde está el río?" --shot "$W/declined.png" --leave --talk shopkeeper --say "quiero agua, por favor" --leave --walk-to 279,231 --sleep --teleport 309,216 --interact 311,38,214 --interact 311,39,214 --interact 311,40,214 --interact 311,38,218 --interact 311,39,218 --talk baker --say "sí, por favor" --leave --talk baker --say "aquí tienes la madera" --shot "$W/paid.png" --say "quiero dos panes, por favor" --leave --inventory --book-page lessons --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
 run r31-lake --seed 42 --mute --teleport 212,256 --look 180,-10 --walk-to 212,284 --walk-to 212,268 --look 0,0 --shot "$W/water.png" --walk-to 212,262 --look 180,-14 --shot "$W/land.png" --look 0,-8 --shot "$W/land-north.png" --screenshot "$W/shot.png" --frames 30
 # Y13: the settlement series end to end. r40 is day one as a player plays it (the walk with Luna, the beacon to the inn, Rosa's room, the night in the inn's bed);
 # r41 and r43 are the land (the stake needs a dev aid: --mark-plot acts at the start, so the refusal in the village has a run of its own); r42 is the camp (needs on: a death and a planting).
@@ -95,4 +97,4 @@ run r53-biome-tour-seed2026 --seed 2026 --mute --pass open --time 13 --sound-log
 # r44 to r46 are the inventory series' close-out (I10a): r44 buys a shirt from Pablo with coins given and puts it on, the panel open; r45 is a rainy night on the peaks in the starting clothes and then in the coat, F3's temperature line on (--dev); r46 is the axe near its end (--wear), chopped until it wears out, then repaired at the camp's workbench.
 run r44-gear --seed 42 --mute --give moneda --give moneda --give moneda --talk shopkeeper --say "quiero una camisa, por favor" --shot "$W/bought.png" --leave --move shift,bag,1 --inventory --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
 run r45-cold --seed 42 --mute --pass open --time 23 --weather rain --teleport 372,208 --wait 3 --teleport 796,1360 --look 336,-3 --wait 30 --shot "$W/bare.png" --move shift,equip,1 --equip abrigo --wait 30 --shot "$W/coat.png" --inventory --screenshot "$W/shot.png" --frames 30
-run r46-durability --seed 42 --mute --wear hacha=345 --select 2 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --interact 153,42,189 --interact 153,43,189 --shot "$W/worn.png" --give madera --walk-to 177,185 --repair hacha --inventory --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"
+run r46-durability --seed 42 --mute --wear hacha=345 --select 2 "${WOOD[@]}" --shot "$W/worn.png" --give madera --walk-to 302,207 --repair hacha --inventory --screenshot "$W/shot.png" --frames 30 --save "$W/game.save"

@@ -70,7 +70,7 @@ public sealed class KeyedChunkConsumersTests
     {
         var scene = RouteScene.Build();
         var grid = scene.Grid;
-        var eye = scene.Spawn.Feet;
+        var eye = scene.Point("forge"); // Include a torch in the view. The mountain and clearing have no fire.
         var index = new ChunkLightIndex(grid);
         var lights = DenseLights(grid);
         var dense = new DenseSource(grid);
