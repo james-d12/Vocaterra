@@ -47,25 +47,21 @@ public sealed class AmbientBedsTests
         Assert.Equal(0.0, W(unlit, AmbientBeds.Fire));
 
         var lit = AmbientBeds.At(Real.Value, camp, Noon, fireLit: true);
-        Assert.Equal(0.0, W(lit, AmbientBeds.Fire)); // Y08: the fire bed sits at Luna's ring, far down the trail
+        Assert.Equal(0.0, W(lit, AmbientBeds.Fire)); // Y08: there is no fixed campfire
         Assert.Equal("camp.player", AmbientBeds.PlaceOf(Real.Value, camp));
     }
 
     [Fact]
-    public void TheFireBedSitsAtLunasRingOnceItIsLit()
+    public void TheClearingHasNoPermanentFireBed()
     {
-        var ring = Real.Value.Fire;
-        Assert.NotNull(ring);
-        var beside = At(ring!.Value.X + 1, 42, ring.Value.Z);
-
-        Assert.Equal(0.0, W(AmbientBeds.At(Real.Value, beside, Noon, fireLit: false), AmbientBeds.Fire));
-        Assert.InRange(W(AmbientBeds.At(Real.Value, beside, Noon, fireLit: true), AmbientBeds.Fire), 0.9, 1.0);
+        Assert.Null(Real.Value.Fire);
+        Assert.Equal(0.0, W(AmbientBeds.At(Real.Value, At(176.5, 42, 186.5), Noon, fireLit: true), AmbientBeds.Fire));
     }
 
     [Fact]
     public void TheFireBedFollowsTheRingOfThePlayersOwnCampWhileItBurns()
     {
-        var camp = new Point2(262.5, 166.5); // a placed camp's ring on the north meadow, far from Luna's ring and the lamps
+        var camp = new Point2(262.5, 166.5); // a placed camp's ring on the north meadow, far from the lamps
         var beside = At(camp.X + 1, 38, camp.Z);
 
         Assert.Equal(0.0, W(AmbientBeds.At(Real.Value, beside, Noon, fireLit: false), AmbientBeds.Fire)); // no camp lit, none heard
@@ -74,9 +70,9 @@ public sealed class AmbientBedsTests
     }
 
     [Fact]
-    public void TheForestByTheGuidesCampHearsTheBirdsByDayAndTheInsectsAtNight()
+    public void TheForestClearingHearsTheBirdsByDayAndTheInsectsAtNight()
     {
-        // The guide's camp: in the lowland forest at y 42, far from the village and the river.
+        // The clearing: in the lowland forest at y 42, far from the village and the river.
         var forest = At(176.5, 42, 186.5);
 
         var day = AmbientBeds.At(Real.Value, forest, Noon, fireLit: false);
@@ -90,7 +86,7 @@ public sealed class AmbientBedsTests
         Assert.Equal(0.0, W(night, AmbientBeds.Birds));
         Assert.Equal(1.0, W(night, AmbientBeds.Insects));
 
-        Assert.Equal("camp.guide", AmbientBeds.PlaceOf(Real.Value, forest));
+        Assert.Equal("forest.clearing", AmbientBeds.PlaceOf(Real.Value, forest));
     }
 
     [Fact]

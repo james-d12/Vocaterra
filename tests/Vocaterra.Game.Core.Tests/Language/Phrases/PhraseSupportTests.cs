@@ -56,9 +56,12 @@ public sealed class PhraseSupportTests
         Assert.Equal("Quiero agua, por favor.", card.Phrase);
         Assert.Equal("I want water, please.", card.Meaning);
         Assert.Equal(["quiero = I want", "agua = water", "por favor = please"], card.Glosses);
-        Assert.Equal("shopkeeper.help_ask.1", card.AudioLineId);
-        var cue = Assert.Single(session.Support.TakeCues());
-        Assert.Equal(("shopkeeper", "shopkeeper.help_ask.1", "card", "Puedes decir: «Quiero agua, por favor»."), (cue.Npc, cue.LineId, cue.Reason, cue.Text));
+        Assert.Equal("phrase.pedir-agua.shopkeeper", card.AudioLineId);
+        // ON03: suggestions do not auto-play on arrival; explicit SuggestionCue resolves speaker + phrase on demand.
+        Assert.Empty(session.Support.TakeCues());
+        var cue = session.Support.SuggestionCue("pedir-agua");
+        Assert.NotNull(cue);
+        Assert.Equal(("shopkeeper", "phrase.pedir-agua.shopkeeper", "suggestion", "Quiero agua, por favor."), (cue.Npc, cue.LineId, cue.Reason, cue.Text));
         var record = session.PhraseProgress.RecordOf("pedir-agua");
         Assert.Equal((1, SupportLevel.EnglishAndCard), (record.CardShown, record.Level));
         Assert.True(card.EnglishShown); // the first rung: the English under the Spanish
@@ -82,7 +85,8 @@ public sealed class PhraseSupportTests
         Assert.Equal(1, session.PhraseProgress.RecordOf("que-necesitas").Answered);
         Assert.Equal("shopkeeper.offer", session.Conversation.PromptAfter("shopkeeper", turn.AgentState));
         Assert.Equal(["si-por-favor", "no-gracias"], session.Support.Cards.Select(static c => c.PhraseId)); // the bread offer: both answers
-        Assert.Equal(["shopkeeper.help_offer.1", "shopkeeper.help_offer.1"], session.Support.TakeCues().Select(static c => c.LineId));
+        Assert.Empty(session.Support.TakeCues()); // ON03: no auto-play on arrival
+        Assert.Equal(["phrase.si-por-favor.shopkeeper", "phrase.no-gracias.shopkeeper"], session.Support.Cards.Select(c => session.Support.SuggestionCue(c.PhraseId)?.LineId));
         Assert.Equal(1, session.PhraseProgress.RecordOf("quieres-pan").Heard);
     }
 
@@ -104,7 +108,7 @@ public sealed class PhraseSupportTests
         Reopen(session, "mayor", 11 * Minute);
 
         Assert.False(Assert.Single(River(session)).EnglishShown);
-        Assert.Contains(session.Support.TakeCues(), static c => c is { Reason: "card", LineId: "mayor.help.1" }); // the card's audio plays when it appears
+        Assert.Equal("phrase.donde-esta-el-rio.mayor", session.Support.SuggestionCue("donde-esta-el-rio")?.LineId);
         var supported = session.Say("¿dónde está el río?");
         Assert.True(supported.Communicated);
         Assert.Equal(PhraseUseKind.Supported, Phrases(session).Last().Kind); // the card was on offer
@@ -115,12 +119,13 @@ public sealed class PhraseSupportTests
 
         Assert.Empty(River(session));
         Assert.Equal(["donde-esta-el-rio"], session.Support.AudioOnly);
-        var replay = session.Support.ReplayCue;
+        var audio = Assert.Single(session.Support.Suggestions, static c => c.ListenOnly);
+        Assert.Empty(audio.Phrase);
+        Assert.Empty(audio.Meaning);
+        var replay = session.Support.SuggestionCue(audio.PhraseId);
         Assert.NotNull(replay);
-        Assert.Equal("mayor.help.1", replay.LineId);
-        var cues = session.Support.TakeCues();
-        Assert.Contains(cues, static c => c is { Reason: "audio-only", LineId: "mayor.help.1" }); // the sound plays when the prompt appears
-        Assert.DoesNotContain(cues, static c => c is { Reason: "card", LineId: "mayor.help.1" });
+        Assert.Equal("phrase.donde-esta-el-rio.mayor", replay.LineId);
+        Assert.Empty(session.Support.TakeCues()); // ON03: does not auto-play over the NPC's greeting on arrival
         Assert.Equal(2, session.PhraseProgress.RecordOf("donde-esta-el-rio").CardShown); // the first card and the second rung's; no card at audio-only
 
         var third = session.Say("¿dónde está el río?");
@@ -131,8 +136,9 @@ public sealed class PhraseSupportTests
         Reopen(session, "mayor", 0);
         Assert.Empty(River(session));
         Assert.Empty(session.Support.AudioOnly);
-        Assert.NotEqual("mayor.help.1", session.Support.ReplayCue?.LineId); // the river's replay is gone (the small talk's cards keep theirs, PR #48)
-        Assert.DoesNotContain(session.Support.TakeCues(), static c => c is { Reason: "card" or "audio-only", LineId: "mayor.help.1" });
+        Assert.Null(session.Support.SuggestionCue("donde-esta-el-rio"));
+        Assert.DoesNotContain(session.Support.Suggestions, static c => c.PhraseId == "donde-esta-el-rio");
+        Assert.DoesNotContain(session.Support.TakeCues(), static c => c is { Reason: "card" or "audio-only", LineId: "phrase.donde-esta-el-rio.mayor" });
         _ = session.Say("¿dónde está el río?");
         Assert.Equal(PhraseUseKind.Unaided, Phrases(session).Last().Kind); // nothing was on offer
     }
@@ -497,36 +503,99 @@ public sealed class PhraseSupportTests
     }
 
     [Fact]
+    public void AMatchingDuePhraseComesFirstInFreeTalkWithoutAReviewTurnOrCredit()
+    {
+        var session = TestGame.NewSession();
+        const string phrase = "donde-esta-la-herreria";
+        _ = session.PractisePhrase(phrase, "¿Dónde está la herrería?", assisted: false);
+        session.SkipTime(11 * Minute);
+        _ = session.TakeOrders();
+        Stage.TeleportToNpc(session, "fisher");
+        _ = session.OpenTalkForClass("fisher");
+
+        Assert.Equal(phrase, session.Support.FamiliarPhrase);
+        Assert.Equal(phrase, session.Support.Suggestions[0].PhraseId);
+        Assert.Null(session.PhraseReview);
+        Assert.Empty(session.Support.TakeCues());
+        Assert.Equal(1, session.PhraseProgress.RecordOf(phrase).CreditedUses);
+    }
+
+    [Fact]
+    public void EveryLessonModelIncludingRepeatAndReviewCandidatesHasBothSpeedsInTheCurrentVoice()
+    {
+        var data = TestGame.Data;
+        var index = new SpeechIndex(data.Speech);
+        var store = new SpeechStore(Path.Combine(GameBundle.ResolveDirectory(), SpeechLines.FolderName), index.Lines);
+        var support = new PhraseSupport(data.Phrases, new PhraseProgress(data.Phrases, 1, data.Npcs.ScaffoldPhrases), TestGame.Bundle, data.Npcs);
+        foreach (var lesson in data.Lessons.Lessons)
+        {
+            foreach (var step in lesson.Steps.Where(static s => s.WaitsOnTurn))
+            {
+                var speaker = lesson.NpcOf(step);
+                foreach (var id in step.Candidates?.Select(static c => c.Phrase) ?? [step.Phrase!])
+                {
+                    support.Clear();
+                    _ = support.Show(speaker, step.Prompt!, lesson: new LessonFocus(id, Card: true));
+                    var card = Assert.Single(support.Cards);
+                    var row = data.Phrases.Find(id)!;
+                    if (row.NamesPlayer)
+                    {
+                        Assert.Null(card.AudioLineId);
+                        continue;
+                    }
+
+                    var cue = support.SuggestionCue(id);
+                    Assert.NotNull(cue);
+                    Assert.Equal((speaker, row.Spanish, card.AudioLineId), (cue.Npc, cue.Text, cue.LineId));
+                    Assert.NotNull(cue.LineId);
+                    var line = index.FindById(cue.LineId);
+                    Assert.NotNull(line);
+                    Assert.Equal((speaker, row.Spanish), (line.Speaker, line.Text));
+                    Assert.True(store.Contains(line.LineId), line.LineId);
+                    Assert.True(store.Contains(SpeechFiles.SlowId(line.LineId)), line.LineId);
+                }
+            }
+        }
+    }
+
+    [Fact]
     public void EveryAudioCueTheSupportCanQueueResolvesToAPreRenderedFileOfS9()
     {
-        // The cues go to the line player by text: each text must be a speakable line of the bundle with its normal and its slow file in speech/.
+        // ON01: every NPC suggestion cue resolves to that exact speaker's pre-rendered normal and slow files without switching speakers.
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
         var index = new SpeechIndex(SpeechLines.Enumerate(TestGame.Bundle, TestGame.Nouns, sheet, TestGame.Data.Npcs));
         var store = new SpeechStore(Path.Combine(GameBundle.ResolveDirectory(), SpeechLines.FolderName), index.Lines);
-        var texts = new List<(string Speaker, string Text)> { ("guide", "el agua"), ("guide", "el pan") };
-        foreach (var id in PhraseIds.All.Where(TestGame.Data.Npcs.HasScaffold))
+        var cues = new List<(string Speaker, string? LineId, string Text)>
         {
-            var support = new PhraseSupport(sheet, new PhraseProgress(sheet, 1, TestGame.Data.Npcs.ScaffoldPhrases), TestGame.Bundle, TestGame.Data.Npcs);
-            _ = support.Show("shopkeeper", Prompt(id));
-            texts.AddRange(support.TakeCues().Select(static c => (c.Npc, c.Text)));
+            ("guide", null, "el agua"),
+            ("guide", null, "el pan"),
+        };
+        foreach (var npc in TestGame.Data.Npcs.All)
+        {
+            foreach (var prompt in npc.Focus.Keys)
+            {
+                var support = new PhraseSupport(sheet, new PhraseProgress(sheet, 1, TestGame.Data.Npcs.ScaffoldPhrases), TestGame.Bundle, TestGame.Data.Npcs);
+                _ = support.Show(npc.Id, prompt);
+                foreach (var phraseId in support.InPlay)
+                {
+                    if (support.SuggestionCue(phraseId) is { LineId: not null } cue)
+                    {
+                        cues.Add((cue.Npc, cue.LineId, cue.Text));
+                    }
+                }
+            }
         }
 
-        Assert.True(texts.Count >= 6);
-        foreach (var (speaker, text) in texts)
+        Assert.True(cues.Count >= 6);
+        foreach (var (speaker, lineId, text) in cues)
         {
-            var line = index.Find(speaker, text);
-            Assert.True(line is not null, $"no speech line for \"{text}\"");
+            var line = lineId is not null ? index.FindById(lineId) : index.Find(speaker, text);
+            Assert.True(line is not null, $"no speech line for ({speaker}) \"{text}\" (id {lineId})");
+            Assert.Equal(speaker, line.Speaker);
             Assert.True(store.Contains(line.LineId), $"{line.LineId}.wav is missing");
             Assert.True(store.Contains(SpeechFiles.SlowId(line.LineId)), $"{line.LineId}.slow.wav is missing");
         }
     }
-
-    private static string Prompt(string phraseId) => phraseId switch
-    {
-        "pedir-agua" => "shopkeeper.need",
-        "donde-esta-el-rio" => "mayor.open",
-        _ => "shopkeeper.offer",
-    };
 
     [Fact]
     public void ThePhraseReviewUsesTheBundlesOwnLineWhenThePoolExists()

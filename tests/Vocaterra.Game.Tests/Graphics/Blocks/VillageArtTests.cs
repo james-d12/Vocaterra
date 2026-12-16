@@ -188,7 +188,7 @@ public sealed class VillageArtTests
         Assert.All(lantern.Vertices.ToArray(), static v =>
         {
             Assert.InRange(v.X, 5.3f, 5.7f);
-            Assert.InRange(v.Y, 5.18f, 5.82f);
+            Assert.InRange(v.Y, 5f, 5.625f);
             Assert.Equal(255u, v.Color & 0xFF); // unshaded: it is the light
         });
         var pile = ChunkMesher.Build(new MapBlocks().Set(5, 5, 5, BlockId.Loaves), 0, 0, 0).Opaque;

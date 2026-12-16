@@ -87,7 +87,7 @@ public sealed class GuideTurnTests(ITestOutputHelper output)
         // regression anchor for the content and the drawing rule: change the pool, the stream id or the world and it changes on purpose.
         var turn = TestGame.NewSession().Say("¿dónde está el árbol?");
 
-        Assert.Equal("El árbol está allí, adelante, a doce bloques.", turn.WorldLine);
+        Assert.Equal("El árbol está allí, a la derecha, a once bloques.", turn.WorldLine);
     }
 
     [Theory]

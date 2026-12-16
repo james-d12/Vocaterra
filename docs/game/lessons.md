@@ -1,20 +1,16 @@
 # Lessons and sessions
 
 How the game teaches: the English guidance, the guide's lesson, verbs and tenses, the village's sessions 4 to 10, sleeping into the
-next session, and the summary card with its second try. Each section names the milestones that built it.
+next session, the session log and the second try. Each section names the milestones that built it.
 
 ## Lessons are optional classes (L01, D-game-25)
 
 L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
 
-- **One required introduction (Z03, D-game-38).** `first-words`, «Hola», is Luna's first meeting on day 1: fifteen steps since Z04b, `h1-welcome` to `h15-recap`, and about four to six
-  minutes. It alone has `autoStart` and Luna's greeting within 5 blocks (`GuideApproach`). The player hears hello and her name, says hello, says their own name
-  (`me llamo {player}`; any name is credited, and so is a bare `me llamo` when the recognizer lost the name), hears «¡Mucho gusto!», answers «¿Qué tal?» with «Bien, gracias», asks
-  it back from the English cue alone (a build step), hears a longer line («Aquí todos hablamos español…») and asks «Otra vez, por favor», which makes Luna say that line again. Then the
-  camp task (`listen`, `necesitas-madera`), the camp explained, «Hola, me llamo {player}» in one go (a build step: a bare «Hola» gets the retry), «Adiós» to her «¡Hasta luego!», and
-  the recap. Seven steps have the player speak (44%); eight new items; no grammar block. Three prompts serve it: `first-words.my_name` (`ask_name`, `greet`), `first-words.wellbeing`
-  (`state_wellbeing`, `ask_wellbeing`) and `first-words.bye` (`farewell`). In free talk Luna answers a name with «Me llamo Luna.» (`guide.open` and `guide.review` allow `ask_name`).
-  The camp objectives are unchanged.
+- **Meeting Luna (ON06).** The introduction `first-words` starts at the clearing. Answer «¡Hola!», exchange names,
+  ask «¿Qué tal?» and listen to «Necesito madera y fruta. ¿Me ayudas?». At this step, «Otra vez, por favor»
+  makes Luna repeat that request once at a slower pace for the listening question.
+  Skip exercises freely. The handover is a separate interaction after meeting her.
 - **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
   warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
   «No sé» of a fruit not met yet; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
@@ -87,7 +83,7 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
 ## English guidance and the lesson runner (S16)
 
 English is drawn, never spoken (D-game-13): an English line under the guide's Spanish in its own colour (`English: ...`), the bilingual camp checklist, plain-English
-feedback after each turn, first-time tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
+feedback after each turn, optional tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
 [src/Vocaterra.Game/README.md](../../src/Vocaterra.Game/README.md)). A data-driven lesson runner (`content/game-v1/game/lessons.json`) walks the learner through the
 guide's lesson (L starts it, Enter continues, K skips a step, H helps; S16 shipped a two-step sample, which S17 replaced with the real lesson). A scripted run
 through it prints each step and its outcome:
@@ -96,27 +92,17 @@ through it prints each step and its outcome:
 DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --talk guide --lesson first-words --lesson-next --lesson-next --say hola --screenshot /tmp/s16.png --frames 60
 ```
 
-## The opening, the guide's lesson and the ending (S17)
+## The opening and the first night
 
-- **The opening.** No quiz at the spawn. The first tips come one at a time, each at its delay (`delay` seconds in `game/tips.json`; their text is the locale's since C03): look at 0 s, walk at 9 s, jump at 18 s,
-  the note on the ledge at 28 s (no tent since Y08) (English, with the one Spanish word `camino`, saying the guide's camp is down the trail), collecting at 50 s; the first
-  pickup then teaches the inventory. The objective area says `Go down the trail and find the guide` until the guide is met (the panel opened on her, or the first
-  step of the checklist). The beacon points at her camp from the start.
-- **The guide's lesson** (`first-words`, `game/lessons.json`). Luna, the guide, greets the player who comes within five blocks of her
-  (`GuideApproach`; the same call as the E key, once per approach; Esc closes the panel and the lesson waits): the lesson starts by itself. Its content since Z03 is described
-  under "Lessons are optional classes" above (S17's six units and 34 steps, cut to 25 by L01, were replaced by «Hola»'s sixteen steps); it ends with the camp's task and a
-  recap that opens the book's phrases page. «Otra vez, por favor» and «Más despacio, por favor» still do what they say with Luna at any time. While a lesson step takes a turn the guide's ordinary reply is not
-  shown (the lesson speaks for her); a turn the core did not understand keeps her not-understood line and the English help.
-- **The ending (Y07).** Day one ends with the introduction, Luna's camp task and a room at the inn (D-game-32). The complete checklist (`camp.json`'s hook `point-inn`)
-  stands the beacon on the inn (`session.json`'s `innBeacon`, the place `inn`, shown as `posada`) and Luna says «¡Muy bien! Ahora ve a la posada.» (pool
-  `guide.camp.inn`, her voice, shown as a hint with its English); the objective line is `Go to the inn (la posada) and ask for a room` (`inn-room`, whose step waits for
-  `lodging_granted`, restored from the save's lodging). Taking the room from Rosa completes the session. The ending is hers: the closing pool is `innkeeper_night`
-  (`Buenas noches. Tu cama está allí.`, her voice), said and shown with its English on a `Session complete` card once the talk that gave the room has closed
-  (`SessionEnding` waits for `TalkOpen` to be false). In a playtest the post-check follows (the transfer offer first: she greets the player with it when they pass
-  through her camp). The fire ring at the guide's camp keeps its role: the checklist's torch step. Lighting your own fire moved to the campsite (Y12); the mountain's ring is gone (Y08), and the torch at Luna's ring only lights
-  the fire bed and makes her fire a place to sleep. Outside a playtest the card offers the next session (`Enter: sleep until morning and start
-  session 2`) and the objective line says `Session complete: go to bed to start session 2` (V12c, "The next session: sleep at the fire" below); a playtest says
-  `Session complete: you have a room at the inn`.
+- The beacon starts on `forest.clearing`. Use `--tips` for first-time prompts.
+- Meet Luna, collect five wood and three fruit, then speak to her again. Gathering early counts.
+  Eating a berry or spending wood changes how much the player still needs.
+- The handover starts the walk. Luna waits at landmarks and greets the village on the way home.
+  Mar says «¡Hola, Luna! ¿Qué tal?» at the bridge. At the cottage, Luna says
+  «¡Muy bien! Ahora ve a la posada.» and points out the inn unless Rosa has already given the player a room.
+- The room and the walk together finish the first session. Rosa's line «Buenas noches. Tu cama está allí.»
+  appears after the conversation closes. Sleep at the inn to start day two. Player-built camps remain available
+  later. The clearing is a recovery point before lodging and offers no bed.
 - **English on the buttons.** `[R] Repetir (repeat)`, `[S] Más despacio (slower)`, `[H] Ayuda (help)`, `[N] No sé (I don't know)`, `[W] Escribir (type)` and the hold-to-talk
   hint carry their English until the button (or its phrase) has been used three times; the keys and buttons work the same without it.
 
@@ -370,12 +356,10 @@ The open points after the follow-ups (V24, 2026-11-02) are in [village-plan.md](
 A play session used to advance only on a quit and a `--load`, which nothing in the game said. Now the player sleeps in a bed at the inn or at a lit fire (Luna's, since Y08), and the next session begins
 in the same run.
 
-- **Where.** The closing card of session 1 (the ending, S17) offers it: `Enter: sleep until morning and start session 2`, over its `Esc: keep looking around`. And
-  a bed with a room, or a lit fire (Luna's, `firering`; the mountain's ring is gone since Y08), offers it whenever the session's work is done, the same moment the objective says to sleep (or that every
-  lesson is done): standing within five blocks of it, the HUD's hint under the crosshair says `E: sleep until morning (session 3)` and **E** sleeps (E keeps
-  talking to an NPC under the crosshair and opening the workbench first). On waking in a session whose lesson is left the fire offers nothing, so no sleep skips it. An open panel, a screen,
-  a check, a recording or a lesson step that waits comes first: no prompt then. Every lesson starts by itself, so a lesson begun in the run stays engaged when its
-  panel closes and holds the sleep back until it is done. A playtest plays one session per run (its post-check follows the ending) and offers no sleep.
+- **Where.** After completing the first journey and getting a room from Rosa, follow the marker to the guest bed.
+  Press **E** when the sleep prompt appears. You can also sleep at an available lit fire or your own camp.
+  A panel, lesson step, recording or check takes priority, as does interacting with an NPC or workbench.
+  A supervised playtest runs for one session and offers no sleep.
 - **A sleep is exactly a load** (`SaveGame.Sleep`). The game captures its own save and restores it into the running session as the next play session: what a save
   does not keep is cleared first (the review question, the second tries, the warm-up, which the new session offers again, the panel's support, the buttons' English
   counts, the word cards not yet shown), every part of the save is put back as a load puts it back, the session number goes up by one (which lifts the spacing gaps of
@@ -580,13 +564,11 @@ twelve lessons are reported, not held: all of them would break several budgets (
 
 ## The session summary and the second try (X04, R01 and R02)
 
-**The summary card.** When the session is complete (S17's closing card), the card shows **This session** under the closing line, in English: the lessons
-completed or begun (with the steps done), the new nouns the learner's own lines used for the first time, the phrases said correctly without help, the verb
-forms used (tense and person), up to two phrases to practise next time (a phrase said "no sé" first, then a slip, then a phrase whose help is still on), and
-a line on how to replay a lesson (press J for the book, choose a finished lesson, Practise again). The card stays up for 45 seconds (it was 12) or until Esc,
-and it fits at 1280 x 720 and 800 x 600. `SessionSummary` (engine-free, `Vocaterra.Game`) builds it from the learner's record and the run's events. It counts
-things done only: no score, no CEFR label, no count of failures (D-game-10). The lines are written to `session.jsonl` as a `session_summary` line. The card is
-not drawn when a session ends early (F6, F10, quit): that is left for later.
+**A room for the night.** When the first journey is complete and the conversation closes, Rosa says goodnight.
+The player stays in the world and can follow the marker to the bed or keep exploring. **J** opens the journal as usual.
+
+The full report stays in the `session_summary` entry in `session.jsonl`. It includes lessons, new nouns, independent phrases, verb forms
+and up to two practice suggestions. A phrase used independently during the session is excluded from suggestions for extra help.
 
 **The second try.** A phrase the learner says "no sé" to (typed, spoken, the button, or a lesson step's phrase; "ayuda" is help, not "no sé") waits in
 `RetryQueue` for the next talk with its NPC. At that talk, when no lesson holds the conversation and no review is open, the guide asks it once more as her
@@ -602,16 +584,6 @@ review (the same request line and answer rules as a due phrase), with the Englis
 
 Not done (R02 as written in the backlog): the retry is not asked one rung lower on the support ladder, and a "miss" at a phrase is not queued (only "no sé").
 
-```bash
-# S17's route with a "no sé" at the mayor's first talk, then a second talk: the mayor asks the river question again with the English note (the
-# console prints second_try_asked and second_try_answered); the closing card, with its summary, is in the last PNG (--size 800x600 for the small window)
-dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --session-dir /tmp/x04/session --lesson-run first-words --shot /tmp/x04/lesson.png \
-  --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
-  --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
-  --talk shopkeeper --say "quiero agua, por favor" --shot /tmp/x04/stall.png --say "sí, por favor" \
-  --talk mayor --say "no sé" --shot /tmp/x04/no-se.png --leave \
-  --talk mayor --say "¿dónde está el río?" --shot /tmp/x04/second-try.png \
-  --walk-to 234,222 --interact 233,34,222 --look 180,-14 --shot /tmp/x04/river.png \
-  --talk guide --say "sí, por favor" --walk-to 153,109 --look 330,-12 --place antorcha@153,74,105 --wait 1 \
-  --screenshot /tmp/x04/summary-card.png --frames 90
-```
+The [scripted runs](../../scripts/scripted-runs.sh) include the first journey through the inn in `r40-inn`.
+For a second try, tell the mayor “no sé”, leave and speak to the mayor again. Check the log for
+`second_try_asked` and `second_try_answered`.

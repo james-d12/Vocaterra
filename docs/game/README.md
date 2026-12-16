@@ -14,25 +14,18 @@ core's calls and the content.
 ## The prototype scenario
 
 The prototype is the Minecraft-inspired first-person voxel slice in [docs/game/design/prototype-brief.md](design/prototype-brief.md) (the owner's Prototype
-Design Brief, v1.2); its plan, milestone by milestone, is [docs/game/scenario-plan.md](scenario-plan.md). The scenario takes 10 to 15 minutes beside the
-guide's lesson (S17):
+Design Brief, v1.2); its plan, milestone by milestone, is [docs/game/scenario-plan.md](scenario-plan.md). The [first journey](onboarding-plan.md) now takes the player from the mountain to Rosa's inn.
 
-- **The opening (S17).** The player wakes alone on the mountain ledge (bare since Y08: no tent; the first night is at the inn). English tips teach looking, walking, jumping, a note on the ledge that says the
-  guide's camp is down the trail, collecting and the inventory, one at a time. The objective area says `Go down the trail and find the guide`.
-- **The guide's lesson (S17).** Luna, the guide, greets the player who walks up to her and teaches six short units (hello, yes and no, what is this, please and
-  thank you, getting unstuck, what the camp needs), about eight minutes, with the English thinning as phrases are used again.
-- **Forest camp.** Gather wood and berries from the trees and bushes, then craft a torch at the workbench.
-- **The stall.** The shopkeeper asks `¿Qué necesitas?`; the player answers `Quiero agua, por favor.` The shopkeeper offers `¿Quieres pan?`, answered
-  with `Sí, por favor.` or `No, gracias.`
-- **The mayor and the river.** The player asks `¿Dónde está el río?`, follows the directions to the river and fills a bottle.
-- **The transfer moment.** After the objective, one phrase is revisited without the original prompt, or with a different NPC or context.
-- **The ending (S17, Y07).** The complete checklist points the beacon at the inn and Luna sends the player there; a room from the innkeeper ends the session, her
-  closing line is said and shown in Spanish and English once the talk has closed, and the post-check is offered (playtest).
+- Follow the trail to the clearing and meet Luna. First-time tips are optional with `--tips`.
+- Gather five wood and three wild berries. Anything already in the bag counts. Talk to Luna again to give them to her.
+- Follow Luna across the bridge to her cottage. Mar greets her on the crossing. Catch up at a landmark or go on ahead.
+- Ask Rosa for a room. A room taken early counts when the walk ends. Sleep at the inn to begin the next day.
 
-These are the brief's five target phrases. Nothing in the scenario ends by a language mistake: no death, no timers, no language gate. The run
+Speaking exercises can be skipped. Asking for directions, getting a bottle from the shopkeeper and filling it
+at the river are optional. Crafting and lighting a campfire come later. The run
 lines for the 3D world are in [running.md](running.md).
 
-**Later sessions.** A sleep at the inn's bed, Luna's fire or the player's own camp (V12c, Y08, Y12: [lessons.md](lessons.md), "The next session: sleep at the fire") begins the next day, and from day two the mayor sells land for a camp ("Day two offers land" there), a load keeps the day (V25), and each later
+**Later sessions.** A sleep at the inn's bed or the player's own camp (V12c, Y08, Y12: [lessons.md](lessons.md), "The next session: sleep at the fire") begins the next day, and from day two the mayor sells land for a camp ("Day two offers land" there), a load keeps the day (V25), and each later
 session unlocks one lesson: sessions 2 and 3 at the mayor and the stall (S26,
 S27), and since phase A of [docs/game/village-plan.md](village-plan.md) (D-game-22) sessions 4 to 6 in a village grown inside its own clearing, with four
 more people: the fisher Mar on the bridge's east landing (session 4, "El pueblo": places and the way to them), the baker Luz at the bakery (session 5,
@@ -85,7 +78,7 @@ The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_M
 | [Building, testing and CI](building-and-testing.md) | The build, the test tiers, the speech models, the native libraries, the host, CI and its timed tests |
 | [Running the game](running.md) | The 3D world, its options and demo runs, screenshots, saving and loading, the checks, the playtest |
 | [Content and the grammar check](content.md) | The bundle `content/game-v1`, its gate, the grammar check and refreshing its cache |
-| [Lessons and sessions](lessons.md) | The English guidance, the guide's lesson, verbs and tenses, the village's sessions 4 to 10, sleeping into the next session, the summary card and the second try |
+| [Lessons and sessions](lessons.md) | The English guidance, the guide's lesson, verbs and tenses, the village's sessions 4 to 10, sleeping into the next session, the session log and the second try |
 | [The book](book.md) | The learner's book, its pages, replay, the conjugation tables |
 | [Saves](saves.md) | Saves across content updates, autosave and the crash report |
 | [Inn, land and settlement plan](settlement-plan.md) | The proposal (inn accommodation, the first purchased campsite, usable interiors and village/map expansion), its review, and the first slice as the Y series (section 8, D-game-32) |
@@ -93,7 +86,7 @@ The game finds the models in `~/.local/share/vocaterra/models` (set `VOCATERRA_M
 | [Inventory and equipment plan](inventory-plan.md) | The I series: items as data, the bag and its backpack slot, clothing, armour, cosmetic, accessory and off-hand slots, temperature and warmth, gear on the player, durability (D-game-35, decided 2026-11-15; building held until the owner says) |
 | [Content layers plan](content-layers-plan.md) | The CL series: `content/` in layers (the game, a course per language learnt, a locale per interface language), without copies and with one naming convention; the languages pluggable; the authoring CLI, then the Studio (D-game-41, registered 2026-12-02) |
 | [Curriculum plan](curriculum-plan.md) | The Z series: the lessons rebuilt round a spine of phrases, verbs and nouns that build up and come back, the player's name chosen at the start, the new first lesson (D-game-38) |
-| [First journey and village life](onboarding-plan.md) | The ON plan for meeting Luna, learning through play, journal practice and a larger village |
+| [First journey and village life](onboarding-plan.md) | The ON plan for meeting Luna, learning through play, journal review and a larger village |
 | [Sound and display](sound-and-display.md) | The audio system and sounds, UI scale and readable text |
 | [playtest](playtest.md), [scripted-runs](scripted-runs.md) | The facilitator's script; the scripted runs, the front-end's regression set |
 | [content/README.md](../../content/README.md) | Editing the content: the edit loop, lessons and their level |

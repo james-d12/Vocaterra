@@ -19,6 +19,15 @@ public sealed class NamePlatesTests
     private static readonly IReadOnlyList<NpcFigure> All = [Guide, Baker, Mayor];
 
     [Fact]
+    public void RelocatedGuideFacesThePlayerAndShowsHerPlateAtHerCurrentPosition()
+    {
+        var moved = Guide with { LiveFeet = (260.5f, 39, 211.5f), Talking = true };
+        Assert.Equal([moved], NamePlates.Select([moved], null, moved.CurrentFeet, null));
+        Assert.Empty(NamePlates.Select([moved], null, moved.Feet, null));
+        Assert.Equal(FigureFacing.TowardSteps(260.5, 211.5, 258.5, 211.5), FigureFacing.Wanted(moved, 258.5, 211.5));
+    }
+
+    [Fact]
     public void NothingFacedAndNoBeaconShowsNoPlate() => Assert.Empty(NamePlates.Select(All, null, null, null));
 
     [Fact]

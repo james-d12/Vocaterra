@@ -29,9 +29,27 @@ public sealed class TipFeedTests
     private const long OpeningTicks = (50 * 60) + TipFeed.ShowTicks + 2;
 
     [Fact]
+    public void AutomaticFirstTimeTipsDoNotTriggerDuringPlay()
+    {
+        // ON01: automatic first-time tips are removed; TipFeed stays inert unless explicitly offered.
+        var session = TestGame.NewSession();
+        Run(session, OpeningTicks + 600);
+        Assert.Null(session.Tips.Current);
+        Assert.Empty(session.Tips.Shown);
+
+        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera"));
+        Stage.TeleportToNpc(session, "guide");
+        _ = session.OpenTalk("guide");
+        Run(session, 10);
+        Assert.Null(session.Tips.Current);
+        Assert.Empty(session.Tips.Shown);
+    }
+
+    [Fact]
     public void TheOpeningTipsTeachLookingWalkingJumpingTheNoteAndGatheringOneAtATimeWithGapsBetween()
     {
         var session = TestGame.NewSession();
+        session.Tips.SetEnabled(true);
         Assert.Null(session.Tips.Current);
 
         session.Step([]);
@@ -48,6 +66,7 @@ public sealed class TipFeedTests
 
         // The whole opening, tick by tick: each tip at its delay, seven seconds up, a gap of at least a second between two.
         var fresh = TestGame.NewSession();
+        fresh.Tips.SetEnabled(true);
         var cameUp = new List<(string Id, long Tick)>();
         string? previous = null;
         for (long tick = 1; tick <= OpeningTicks + 600; tick++)
@@ -76,7 +95,7 @@ public sealed class TipFeedTests
     }
 
     [Fact]
-    public void TheNoteSaysTheGuidesCampIsDownTheTrailInEnglishWithOneSpanishWord()
+    public void TheOptionalNotePointsDownTheTrailInEnglishWithOneSpanishWord()
     {
         var note = Assert.Single(TestGame.Data.Tips, static t => t.Id == "note");
 
@@ -90,34 +109,36 @@ public sealed class TipFeedTests
     public void ATipWaitsForItsTriggerAndIsShownOnceHoweverOftenTheTriggerRepeats()
     {
         var session = TestGame.NewSession();
-        Run(session, OpeningTicks); // the start tips are done
 
+        session.Tips.SetEnabled(true);
+        Run(session, OpeningTicks);
         Assert.False(session.Tips.WasShown("pickup"));
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera"));
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera"));
+        var pickup = new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "madera");
+        session.Tips.Offer(pickup);
+        session.Tips.Offer(pickup);
         session.Step([]);
 
         Assert.Equal("pickup", session.Tips.Current!.Id);
         Run(session, TipFeed.ShowTicks + 1);
         Assert.Null(session.Tips.Current); // the second pickup queued nothing
-        session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "fruta"));
+        session.Tips.Offer(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.ItemPickedUp, null, "fruta"));
         Run(session, 5);
         Assert.Null(session.Tips.Current);
         Assert.Equal(1, Shown(session).Count(static id => id == "pickup"));
     }
 
     [Fact]
-    public void TheTalkTipComesWhenThePanelOpensAndTheAimedTipWhenTheFrontEndOffersIt()
+    public void TheTalkTipComesWhenOfferedAndTheAimedTipWhenOffered()
     {
         var session = TestGame.NewSession();
+        session.Tips.SetEnabled(true);
         Run(session, OpeningTicks);
         session.Tips.Offer("aimed_npc");
         session.Step([]);
         Assert.Equal("npc", session.Tips.Current!.Id);
         Run(session, TipFeed.ShowTicks);
 
-        Stage.TeleportToNpc(session, "guide");
-        _ = session.OpenTalk("guide");
+        session.Tips.Offer(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.TalkOpened, "guide", null));
         session.Step([]);
 
         Assert.Equal("speak", session.Tips.Current!.Id);
@@ -128,6 +149,7 @@ public sealed class TipFeedTests
     public void DismissTakesTheTipDownAndTheNextOneComesUp()
     {
         var session = TestGame.NewSession();
+        session.Tips.SetEnabled(true);
         session.Step([]);
         Assert.Equal("look", session.Tips.Current!.Id);
 
@@ -144,13 +166,16 @@ public sealed class TipFeedTests
     public void TheTipsShownAndWaitingAndTheOneOnScreenAreSavedAndALoadedGameContinuesAsTheOriginalWould()
     {
         var session = TestGame.NewSessionWithShippedLessons(); // (a load builds its session with the bundle's lessons)
+        session.Tips.SetEnabled(true);
         Run(session, (9 * 60) + 30); // "walk" is up; "jump", "note" and "gather" wait for their delays
         session.Tips.Offer("aimed_npc");
         var saved = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(saved, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
 
+        Assert.Null(loaded.Tips.Current);
         Assert.Equal(saved, SaveGame.Save(loaded));
+        loaded.Tips.SetEnabled(true);
         Assert.Equal(["look", "walk"], loaded.Tips.Shown.Where(static id => id is "look" or "walk"));
         Assert.Equal("walk", loaded.Tips.Current!.Id);
         Run(session, TipFeed.ShowTicks * 3);

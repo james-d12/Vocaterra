@@ -4,25 +4,28 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Session;
 
-/// <summary>Y08: the mountain camp is gone from the world, the data and the code; Luna's fire is the sleep place a player without a room has, the console names where a night ended, and the innkeeper follows the lodging.</summary>
+/// <summary>Y08, ON06: the mountain camp and Luna's own fire are gone from the world, the data and the code; a player without a room wakes at the forest recovery point after a fall and sleeps at the ring of their own camp, the console names where a night ended, and the innkeeper follows the lodging.</summary>
 public sealed class MountainRemovedTests
 {
     private static void Sleep(VoxelSession session) => SaveGame.Sleep(session, SaveGame.Capture(session));
 
-    private static void LightLunasRing(VoxelSession session)
+    // The player's own camp with its ring lit (Y12): the only fire there is to sleep at before a room.
+    private static VoxelSession LitCamp()
     {
-        var ring = session.Scene.Point(VoxelSession.CampFireRing);
-        var middle = session.Fires.Middles.Single(m => m.X == ring.X && m.Z == ring.Z);
-        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
+        var session = CampRig.Owner();
+        _ = CampRig.Place(session);
+        _ = session.SleepPlaces.Remove(VoxelSession.CampBedPlace); // the bedroll is a bed, usable cold: these tests are about the fire
+        CampRig.Light(session);
+        return session;
     }
 
     [Fact]
-    public void Given_ANewGameAndADeathBeforeAnySleep_When_ThePlayerWakes_Then_TheyWakeBesideLunasFireRing()
+    public void Given_ANewGameAndADeathBeforeAnySleep_When_ThePlayerWakes_Then_TheyWakeBesideTheForestRecoveryPoint()
     {
         var session = TestGame.NewSession();
         session.SetNeed(NeedMeter.Thirst, 0);
@@ -35,36 +38,48 @@ public sealed class MountainRemovedTests
 
         Assert.Equal(1, session.DeathCount);
         Assert.Null(session.LastSleepPlace);
-        Assert.Equal("guide.fire", session.SleepPlaces.WakeAt?.Id);
-        var ring = session.Scene.Point("firering");
+        Assert.Equal("forest.recovery", session.SleepPlaces.WakeAt?.Id);
+        var recovery = session.Scene.Point(LunaJourney.ClearingPoint);
         var feet = session.Simulation.Player.FeetBlock;
-        var apart = Math.Sqrt((((long)ring.X - feet.X) * ((long)ring.X - feet.X)) + (((long)ring.Z - feet.Z) * ((long)ring.Z - feet.Z)));
+        var apart = Math.Sqrt((((long)recovery.X - feet.X) * ((long)recovery.X - feet.X)) + (((long)recovery.Z - feet.Z) * ((long)recovery.Z - feet.Z)));
         Assert.InRange(apart, 2, 5);
         Assert.True(VoxelWalker.IsStandable(session.Scene.Grid, feet));
     }
 
     [Fact]
-    public void Given_LunasLitFireAndNoLodging_When_ThePlayerSleepsThere_Then_TheNextDayBeginsAndTheFireIsTheLastPlace()
+    public void Given_ThePlayersLitCampFireAndNoLodging_When_ThePlayerSleepsThere_Then_TheNextDayBeginsAndTheFireIsTheLastPlace()
     {
-        var session = TestGame.NewSession();
-        LightLunasRing(session);
-        session.Simulation.TeleportTo(session.Scene.Point(VoxelSession.CampFireRing));
+        var session = LitCamp();
+        var day = session.Day;
+        session.Simulation.TeleportTo(session.Camp!.Fire);
         Assert.False(session.LodgingGiven);
-        Assert.Equal("guide.fire", session.CurrentSleepPlace?.Id);
+        Assert.Equal(VoxelSession.CampFirePlace, session.CurrentSleepPlace?.Id);
         Assert.True(session.CanSleep);
 
         Sleep(session);
 
-        Assert.Equal(2, session.Day);
-        Assert.Equal("guide.fire", session.LastSleepPlace?.Id);
+        Assert.Equal(day + 1, session.Day);
+        Assert.Equal(VoxelSession.CampFirePlace, session.LastSleepPlace?.Id);
         Assert.False(session.LodgingGiven);
     }
 
     [Fact]
-    public void Given_LunasColdFireAndNoLodging_When_ThePlayerStandsAtIt_Then_NoSleepIsOffered()
+    public void Given_ANewGameWithNoFireAnywhereAndNoLodging_When_ThePlayerStandsAtTheRecoveryPoint_Then_NoSleepIsOffered()
     {
         var session = TestGame.NewSession();
-        session.Simulation.TeleportTo(session.Scene.Point(VoxelSession.CampFireRing));
+        session.Simulation.TeleportTo(session.Scene.Point(LunaJourney.ClearingPoint));
+
+        Assert.False(session.AtSleepPlace);
+        Assert.False(session.CanSleep);
+    }
+
+    [Fact]
+    public void Given_ThePlayersColdCampFireAndNoLodging_When_ThePlayerStandsAtIt_Then_NoSleepIsOffered()
+    {
+        var session = CampRig.Owner();
+        var camp = CampRig.Place(session);
+        _ = session.SleepPlaces.Remove(VoxelSession.CampBedPlace); // the bedroll beside the ring is a bed, usable cold: this is about the fire
+        session.Simulation.TeleportTo(camp.Fire);
 
         Assert.False(session.AtSleepPlace);
         Assert.False(session.CanSleep);
@@ -76,9 +91,9 @@ public sealed class MountainRemovedTests
         var data = TestGame.Data;
         var scene = TestGame.Route();
 
-        Assert.DoesNotContain(data.Needs.SleepPlaces, static p => p.Id == "camp.fire" || p.Point == "firering.player");
-        Assert.Equal("guide.fire", data.Needs.Death.WakeAt);
-        foreach (var gone in new[] { "firering.player", "camp.fire", "chest.player", "tent" })
+        Assert.DoesNotContain(data.Needs.SleepPlaces, static p => p.Id == "camp.fire" || p.Point == "firering.player" || p.Point == "firering" || p.Kind == SleepPlaceSpec.KindFire);
+        Assert.Equal("forest.recovery", data.Needs.Death.WakeAt);
+        foreach (var gone in new[] { "firering", "firering.player", "camp.fire", "camp.guide", "chest.player", "tent" })
         {
             Assert.DoesNotContain(gone, scene.Points.Keys);
         }
@@ -96,15 +111,18 @@ public sealed class MountainRemovedTests
     }
 
     [Fact]
-    public void Given_ANightAtTheInnsBedAtLunasFireAndWhereThePlayerFell_When_TheConsoleNamesWhereItEnded_Then_ItSaysTheInnTheFireOrWhereTheyFell()
+    public void Given_ANightAtTheInnsBedAtTheCampFireAndWhereThePlayerFell_When_TheConsoleNamesWhereItEnded_Then_ItSaysTheInnTheFireOrWhereTheyFell()
     {
-        var session = TestGame.NewSession();
+        var session = CampRig.Owner();
+        _ = CampRig.Place(session);
         var bed = session.SleepPlaces.Find("inn.bed")!;
-        var fire = session.SleepPlaces.Find("guide.fire")!;
+        var camp = session.SleepPlaces.Find(VoxelSession.CampFirePlace)!;
+        var ring = new SleepPlace("custom.ring", null, camp.Cell, SleepPlaceSpec.KindFire, 4, 3, SleepPlaceSpec.AccessAlways); // a fire of another bundle: the shipped game has only the camp's
 
         Assert.Equal("at the inn", SleepOffer.EndedWhere(session, bed, collapse: false));
-        Assert.Equal("at the fire", SleepOffer.EndedWhere(session, fire, collapse: false));
-        Assert.Equal("where the player fell", SleepOffer.EndedWhere(session, fire, collapse: true));
+        Assert.Equal("at your camp", SleepOffer.EndedWhere(session, camp, collapse: false));
+        Assert.Equal("at the fire", SleepOffer.EndedWhere(session, ring, collapse: false));
+        Assert.Equal("where the player fell", SleepOffer.EndedWhere(session, camp, collapse: true));
         Assert.Equal("wherever the player stood", SleepOffer.EndedWhere(session, null, collapse: false)); // the scripts' aid away from any place
     }
 

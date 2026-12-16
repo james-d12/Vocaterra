@@ -35,7 +35,16 @@ public sealed class LessonFrontendTests
     {
         public List<(string Npc, string Line, bool Slow)> Played { get; } = [];
 
+        public List<(string LineId, bool Slow)> PlayedLines { get; } = [];
+
         public void Play(string npc, string line, bool slow) => Played.Add((npc, line, slow));
+
+        // ON01: a cue that names its recording (a lesson's NPC line, a chosen suggestion) plays it by line id.
+        public bool PlayLine(string lineId, bool slow)
+        {
+            PlayedLines.Add((lineId, slow));
+            return true;
+        }
     }
 
     // The scripted run's loop with the lesson front-end, as the game builds it (the panel opens on the lesson's NPC; the lesson steps press the strip's buttons).
@@ -179,8 +188,9 @@ public sealed class LessonFrontendTests
         Assert.Equal(LessonStatus.Completed, run.Session.Lessons.StatusOf("sample"));
         Assert.Equal(["hola", "gracias"], run.Session.Events.OfType<PhraseUse>().Select(static u => u.PhraseId));
         Assert.Equal([PhraseUseKind.Supported, PhraseUseKind.Unaided], run.Session.Events.OfType<PhraseUse>().Select(static u => u.Kind));
-        Assert.Contains(("guide", "Hola.", false), run.Player.Played); // the repeat step's card plays the model WAV
-        Assert.Contains(("guide", "¡Claro! Aquí tienes.", false), run.Player.Played); // the answer step's line plays too
+        Assert.DoesNotContain(run.Player.PlayedLines, static p => p.LineId.StartsWith("phrase.hola", StringComparison.Ordinal)); // ON03: the repeat step's card is a suggestion in the folded list; its model plays when asked, not on arrival
+        Assert.DoesNotContain(("guide", "Hola.", false), run.Player.Played);
+        Assert.Equal(["guide.class_offer.1", "guide.offer_yes.1"], run.Player.PlayedLines.Select(static p => p.LineId)); // the offer and the guide's «¡Claro! Aquí tienes.» play by their own recordings (ON01), each once
         Assert.Contains(run.Dialogue.Lines, static l => l is { Speaker: DialogueSpeaker.Guide, Text: "¡Claro! Aquí tienes." }); // and is on the panel, glossed in English
         Assert.Equal("Of course! Here you are.", run.Session.SupportForNpcLine("guide", "¡Claro! Aquí tienes."));
         Assert.Contains(run.Dialogue.Lines, static l => l is { Speaker: DialogueSpeaker.English, Text: "Good. The guide understood you." });
@@ -635,9 +645,9 @@ public sealed class LessonFrontendTests
             options.Script.Select(static s => s.Kind));
         Assert.Equal(["sample", "hola", string.Empty, "2", string.Empty, string.Empty], options.Script.Select(static s => s.Value));
         Assert.True(options.Tips);
-        Assert.True(options.ShowsTips);
-        Assert.False(Parse("--screenshot", "a.png", "--talk", "guide").ShowsTips); // a scripted run draws no tips unless it asks
-        Assert.True(Parse().ShowsTips); // an interactive run always does
+        Assert.False(Parse("--screenshot", "a.png", "--talk", "guide").Tips);
+        Assert.False(Parse().Tips);
+        Assert.True(Parse("--tips").Tips);
         Assert.False(LaunchOptions.TryParse(["--screenshot", "a.png", "--lesson-pick", "5"], out _, out var error));
         Assert.Contains("--lesson-pick", error, StringComparison.Ordinal);
         Assert.False(LaunchOptions.TryParse(["--lesson", "sample"], out _, out error)); // a step needs --screenshot

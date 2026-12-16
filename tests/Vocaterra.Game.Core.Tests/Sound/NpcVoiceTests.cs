@@ -159,9 +159,9 @@ public sealed class NpcVoiceTests
     }
 
     [Fact]
-    public void AnNpcCopyWithNoFilePlaysTheGuidesFileOfTheSameLine()
+    public void AnNpcCopyWithNoFileCountsAsMissingAndNeverSwitchesSpeaker()
     {
-        // V30: «Hola.» as the baker's copy of mayor.hello.1, whose file is not in the folder: the mayor's (the shared line's) file plays, and the voice counts the fall back.
+        // ON01: missing speaker recording never silently switches to another speaker; it counts as missing and stays silent while text stays visible.
         var copy = new SpeechLine("mayor.hello.1.baker", "baker", "Hola.", SpeechKind.NpcCopy);
         var output = new FakeOutput();
         var logs = new List<string>();
@@ -169,9 +169,9 @@ public sealed class NpcVoiceTests
 
         voice.Say("baker", ["Hola."]);
 
-        Assert.Equal(["mayor.hello.1"], Played(logs));
-        Assert.Equal((1, 1, 0), (voice.FellBack, voice.Played, voice.Missing));
-        Assert.Single(output.Clips);
+        Assert.Empty(Played(logs));
+        Assert.Equal((0, 0, 1), (voice.FellBack, voice.Played, voice.Missing));
+        Assert.Empty(output.Clips);
     }
 
     [Fact]

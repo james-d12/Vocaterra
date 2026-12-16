@@ -12,9 +12,8 @@ using Vocaterra.Game.Core.Voxel;
 namespace Vocaterra.Game.Core.Tests.Component;
 
 /// <summary>
-/// The opening and the ending of the session (S17, D-game-15): the player wakes alone at their own camp and is sent down the trail to the guide; the checklist
-/// is the objective once she is met; the complete checklist points the beacon at the inn and Luna sends the player there (Y07); a room from the innkeeper completes the
-/// session, and its ending is the innkeeper's, after the talk that gave the room has closed. The guide's camp ring keeps completing the checklist's torch step. Nothing here is gated behind language or voice.
+/// The opening from the mountain ledge to the inn. The walk starts with a handover in the forest and ends at Luna's cottage.
+/// An early room still counts. The ending waits for the innkeeper's talk to close.
 /// </summary>
 public sealed class OpeningAndEndingTests
 {
@@ -31,14 +30,7 @@ public sealed class OpeningAndEndingTests
         session.Step([]);
     }
 
-    /// <summary>The camp played headless from the spawn (the guide's camp torch placed), then the water: the checklist is complete.</summary>
-    private static VoxelSession CompletedCamp()
-    {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
-        _ = session.HostEvent(WorldEvents.BottleFilled);
-        Assert.True(session.Objective.Complete);
-        return session;
-    }
+    private static VoxelSession CompletedWalk() => OpeningRun.Play().Session;
 
     [Fact]
     public void ThePlayerArrivesAloneOnTheBareLedgeAndTheObjectiveSendsThemDownTheTrailToTheGuide()
@@ -46,7 +38,7 @@ public sealed class OpeningAndEndingTests
         var session = TestGame.NewSessionWithShippedLessons();
 
         Assert.Equal("meet-guide", session.CurrentObjective?.Id);
-        Assert.Equal("Go down the trail and find the guide", Hud(session));
+        Assert.Equal("Go down the trail to the forest clearing and meet Luna", Hud(session));
         Assert.Equal(ObjectivePieceKind.Support, Assert.Single(session.ObjectiveHud()).Kind); // English only, in its own colour
         Assert.False(session.GuideMet);
         Assert.InRange(session.Simulation.Player.FeetBlock.X, session.Scene.Point("camp.player").X - 6, session.Scene.Point("camp.player").X + 6); // the spawn is the mountain ledge, alone: no NPC within a long walk
@@ -67,28 +59,27 @@ public sealed class OpeningAndEndingTests
     }
 
     [Fact]
-    public void ThePointerOfTheBeaconStartsOnTheGuidesCampSoTheTrailLeadsThere()
+    public void TheTrailLeadsToTheGuidesClearing()
     {
         var session = TestGame.NewSessionWithShippedLessons();
 
-        // The front-end stands the beacon on camp.guide at the start (S13); the guide's camp is the nearest NPC by the trail.
-        var guide = session.Scene.Point("camp.guide");
+        var guide = session.Scene.Point(LunaJourney.ClearingPoint);
         Assert.True(Math.Abs(guide.X - session.Simulation.Player.FeetBlock.X) + Math.Abs(guide.Z - session.Simulation.Player.FeetBlock.Z) > 40);
     }
 
     [Fact]
-    public void TheObjectiveAreaShowsTheChecklistOnceTheGuideIsMetOrTheFirstStepIsDone()
+    public void TheChecklistAppearsAfterMeetingLunaAndCountsSuppliesGatheredEarly()
     {
         var talked = TestGame.NewSessionWithShippedLessons();
-        Stage.TeleportToNpc(talked, "guide");
-        _ = talked.OpenTalk("guide");
-        Assert.Equal("camp", talked.CurrentObjective?.Id);
-        Assert.StartsWith("Campamento (camp): madera (wood) 0/5", Hud(talked), StringComparison.Ordinal);
+        OpeningRig.MeetLuna(talked);
+        Assert.Equal("help-luna", talked.CurrentObjective?.Id);
+        Assert.StartsWith("Ayuda (help Luna): madera (wood) 0/5", Hud(talked), StringComparison.Ordinal);
 
         var gathered = TestGame.NewSessionWithShippedLessons();
         _ = gathered.Simulation.GrantItems(ItemId.Wood, 1);
-        gathered.Step([]); // the first step of the checklist without ever meeting the guide: nothing is gated, and the line moves on
-        Assert.Equal("camp", gathered.CurrentObjective?.Id);
+        gathered.Step([]);
+        Assert.Equal("meet-guide", gathered.CurrentObjective?.Id);
+        Assert.Equal(1, gathered.Objective.Step("wood")!.Count);
     }
 
     [Fact]
@@ -109,18 +100,20 @@ public sealed class OpeningAndEndingTests
     }
 
     [Fact]
-    public void Given_TheCampChecklistIsComplete_When_TheLastStepIsDone_Then_TheBeaconPointsAtTheInnAndLunaSendsThePlayerThere()
+    public void Given_SuppliesHandedOver_When_LunaArrivesHome_Then_TheBeaconPointsAtTheInnAndLunaSendsThePlayerThere()
     {
-        var session = CompletedCamp();
+        var session = CompletedWalk();
 
         Assert.Equal("inn-room", session.CurrentObjective?.Id);
         Assert.Equal("Go to the inn (la posada) and ask for a room", Hud(session));
         Assert.Equal("posada", session.Pointer!.Place);
         Assert.Equal("inn", session.Pointer.Point);
         Assert.Equal(session.Scene.Point("inn"), session.Pointer.Target.ToBlock());
-        var spoken = Assert.Single(session.TakeSpoken());
+        var speech = session.TakeSpoken();
+        Assert.Equal(["fisher", "guide"], speech.Select(static line => line.Speaker));
+        var spoken = speech[1];
         Assert.Equal((SpeechSpeakers.Guide, "¡Muy bien! Ahora ve a la posada.", "Very good! Now go to the inn."), (spoken.Speaker, spoken.Spanish, spoken.English));
-        Assert.Equal(["“¡Muy bien! Ahora ve a la posada.” (Very good! Now go to the inn.)"], session.TakeHints());
+        Assert.Equal("Luna: “¡Muy bien! Ahora ve a la posada.” (Very good! Now go to the inn.)", session.TakeHints().Last());
         Assert.Empty(session.TakeSpoken());
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Torch)); // no spare torch any more: the player's own fire is lit at the campsite (Y12)
         Assert.False(session.SessionComplete);
@@ -128,24 +121,25 @@ public sealed class OpeningAndEndingTests
     }
 
     [Fact]
-    public void Given_TheRoomWasTakenFirst_When_TheCampChecklistIsComplete_Then_NoOneSendsThePlayerToTheInn()
+    public void Given_TheRoomWasTakenFirst_When_LunaArrivesHome_Then_NoOneSendsThePlayerToTheInn()
     {
         var session = TestGame.NewSessionWithShippedLessons();
         TakeTheRoom(session);
 
         _ = session.Simulation.GrantItems(ItemId.Wood, 5);
         _ = session.Simulation.GrantItems(ItemId.Berry, 3);
-        _ = session.Objective.Record(WorldEvents.TorchAtRing, "firering");
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        OpeningRig.MeetLuna(session);
+        Assert.True(session.HandOverToLuna());
+        OpeningRig.WalkLunaHome(session);
 
-        Assert.Empty(session.TakeSpoken());
+        Assert.Equal("fisher", Assert.Single(session.TakeSpoken()).Speaker);
         Assert.True(session.SessionComplete);
     }
 
     [Fact]
-    public void Given_TheCampIsDone_When_TheInnkeeperGivesTheRoom_Then_InnRoomIsDoneAndTheSessionCompletesWithNoSpecialCase()
+    public void Given_TheWalkIsDone_When_TheInnkeeperGivesTheRoom_Then_InnRoomIsDoneAndTheSessionCompletesWithNoSpecialCase()
     {
-        var session = CompletedCamp();
+        var session = CompletedWalk();
         Assert.False(session.SessionComplete);
 
         Stage.TeleportToNpc(session, "innkeeper");
@@ -162,7 +156,7 @@ public sealed class OpeningAndEndingTests
         Assert.Equal(1, names.Count(static n => n == WorldEvents.LodgingGranted));
         Assert.Equal(1, names.Count(static n => n == WorldEvents.SessionComplete));
         Assert.True(names.IndexOf(WorldEvents.LodgingGranted) < names.IndexOf(WorldEvents.SessionComplete));
-        Assert.True(session.FireLit); // the torch at Luna's ring (the camp's step) lit it; no objective waits for that
+        Assert.False(session.FireLit);
         Assert.Equal("Session complete: go to bed to start session 2", Hud(session));
         session.SleepOffered = false; // a playtest offers no sleep
         Assert.Equal("Session complete: you have a room at the inn", Hud(session));
@@ -171,7 +165,7 @@ public sealed class OpeningAndEndingTests
     [Fact]
     public void Given_TheRoomWasGivenInATalk_When_ItIsStillOpen_Then_TheEndingWaitsForItToCloseAndIsTheInnkeepersLine()
     {
-        var session = CompletedCamp();
+        var session = CompletedWalk();
         var ending = new SessionEnding();
         Stage.TeleportToNpc(session, "innkeeper");
         _ = session.OpenTalk("innkeeper");
@@ -181,16 +175,16 @@ public sealed class OpeningAndEndingTests
 
         Assert.True(session.SessionComplete);
         Assert.True(session.TalkOpen);
-        Assert.False(ending.Update(session, 100)); // her talk panel is up: the card does not cover it
+        Assert.False(ending.Update(session));
         Assert.False(ending.Begun);
 
         session.EndTalk();
-        Assert.True(ending.Update(session, 200));
+        Assert.True(ending.Update(session));
 
         Assert.Equal("innkeeper", ending.Speaker);
         Assert.Equal("Buenas noches. Tu cama está allí.", ending.Spanish);
         Assert.Equal("Good night. Your bed is over there.", ending.English);
-        Assert.False(ending.Update(session, 201)); // once
+        Assert.False(ending.Update(session)); // once
     }
 
     [Fact]
@@ -205,14 +199,12 @@ public sealed class OpeningAndEndingTests
     }
 
     [Fact]
-    public void TheTorchAtTheGuidesCampFireRingCompletesTheChecklistsTorchStepAndLightsTheFireButDoesNotEndTheSession()
+    public void ReachingTheCottageRequiresNoCampFireOrWater()
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        var session = CompletedWalk();
 
-        Assert.Equal(1, session.Objective.Step("torch")!.Count);
-        Assert.True(session.FireLit); // Y08: the latch the sound beds read is the torch at Luna's ring, the only camp ring there is
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.FireLit && e.Detail == "firering");
+        Assert.False(session.FireLit);
+        Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name is WorldEvents.FireLit or WorldEvents.BottleFilled);
         Assert.False(session.SessionComplete);
         Assert.Equal("inn-room", session.CurrentObjective?.Id);
         Assert.Equal("posada", session.Pointer!.Place);
@@ -221,7 +213,7 @@ public sealed class OpeningAndEndingTests
     [Fact]
     public void Given_TheRoomWasGiven_When_TheGameIsSavedAndLoaded_Then_InnRoomIsDoneWithoutTheEventAgain()
     {
-        var session = CompletedCamp();
+        var session = CompletedWalk();
         TakeTheRoom(session);
         var saved = SaveGame.Save(session);
         Assert.Contains("\"lodgingGiven\":true", saved.Replace(" ", string.Empty, StringComparison.Ordinal));
@@ -240,7 +232,7 @@ public sealed class OpeningAndEndingTests
     [Fact]
     public void Given_ASaveBeforeTheRoom_When_ItLoads_Then_TheObjectiveLineIsTheInn()
     {
-        var session = CompletedCamp();
+        var session = CompletedWalk();
         var saved = SaveGame.Save(session);
 
         var loaded = SaveGame.Load(saved, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);

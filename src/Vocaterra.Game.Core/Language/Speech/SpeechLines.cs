@@ -182,7 +182,48 @@ public static class SpeechLines
         {
             if (row.IsLearnerPhrase && !row.NamesPlayer) // a phrase that carries the player's name is never recorded (Z02)
             {
-                lines.Add(new SpeechLine("phrase." + row.Id, SpeechSpeakers.Guide, row.Spanish, SpeechKind.Phrase));
+                lines.Add(new SpeechLine(SpeechFiles.PhraseId(row.Id), SpeechSpeakers.Guide, row.Spanish, SpeechKind.Phrase));
+            }
+        }
+
+        // ON01: every learner phrase an NPC offers in its focus or prompt is recorded in that NPC's own voice (phrase.<id>.<npc>),
+        // so selecting a suggestion always resolves the chosen phrase, speaker and speed together without falling back to Luna.
+        var npcPhrases = new HashSet<(string Speaker, string PhraseId)>();
+        foreach (var npc in npcs.All.Where(static n => !string.Equals(n.Id, SpeechSpeakers.Guide, StringComparison.Ordinal)))
+        {
+            foreach (var phraseId in npc.Focus.Values.SelectMany(static p => p))
+            {
+                if (phrases.Find(phraseId) is { IsLearnerPhrase: true, NamesPlayer: false } row && npcPhrases.Add((npc.Id, row.Id)))
+                {
+                    lines.Add(new SpeechLine(SpeechFiles.PhraseId(row.Id, npc.Id), npc.Id, row.Spanish, SpeechKind.Phrase));
+                }
+            }
+        }
+
+        foreach (var row in phrases.Rows)
+        {
+            if (!row.IsLearnerPhrase || row.NamesPlayer || string.IsNullOrEmpty(row.Prompt))
+            {
+                continue;
+            }
+
+            if (bundle.Prompts.TryGetValue(row.Prompt, out var prompt)
+                && !string.IsNullOrEmpty(prompt.AgentId)
+                && !string.Equals(prompt.AgentId, SpeechSpeakers.Guide, StringComparison.Ordinal)
+                && npcs.Find(prompt.AgentId) is not null
+                && npcPhrases.Add((prompt.AgentId, row.Id)))
+            {
+                lines.Add(new SpeechLine(SpeechFiles.PhraseId(row.Id, prompt.AgentId), prompt.AgentId, row.Spanish, SpeechKind.Phrase));
+            }
+        }
+
+        // A lesson can reuse a phrase at another NPC, or select a review candidate with a different home prompt.
+        foreach (var (speaker, id) in npcs.LessonSuggestions)
+        {
+            if (speaker != SpeechSpeakers.Guide && npcs.Find(speaker) is not null
+                && phrases.Find(id) is { IsLearnerPhrase: true, NamesPlayer: false } row && npcPhrases.Add((speaker, id)))
+            {
+                lines.Add(new SpeechLine(SpeechFiles.PhraseId(id, speaker), speaker, row.Spanish, SpeechKind.Phrase));
             }
         }
 
@@ -338,6 +379,20 @@ public static class SpeechFiles
     public static string SlowId(string lineId) => lineId + SlowSuffix;
 
     /// <summary>
+    /// The id of a learner phrase's model recording (ON01): <c>phrase.&lt;id&gt;</c> for Luna (<see cref="SpeechSpeakers.Guide"/>) and
+    /// <c>phrase.&lt;id&gt;.&lt;speaker&gt;</c> for another NPC so each NPC speaks the suggestions it offers in its own voice.
+    /// </summary>
+    /// <param name="phraseId">The phrase sheet's id.</param>
+    /// <param name="speaker">The speaking NPC's id, or <see langword="null"/> for Luna.</param>
+    public static string PhraseId(string phraseId, string? speaker = null)
+    {
+        ArgumentNullException.ThrowIfNull(phraseId);
+        return string.IsNullOrEmpty(speaker) || string.Equals(speaker, SpeechSpeakers.Guide, StringComparison.Ordinal)
+            ? "phrase." + phraseId
+            : "phrase." + phraseId + "." + speaker;
+    }
+
+    /// <summary>
     /// The id of a noun's word card (S20b): <c>card.madera</c>. The file name is plain ASCII, so the accents are folded: <c>río</c> gives <c>card.rio</c>
     /// (the card's text keeps its accent: <c>el río</c>).
     /// </summary>
@@ -399,6 +454,7 @@ public sealed record SpeechSummary(int Lines, int Files, int Missing)
 public sealed class SpeechIndex
 {
     private readonly Dictionary<string, List<SpeechLine>> _byText = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, SpeechLine> _byId = new(StringComparer.Ordinal);
     private readonly List<SpeechLine> _lines = [];
 
     /// <summary>Indexes the lines.</summary>
@@ -410,6 +466,7 @@ public sealed class SpeechIndex
         // A dialogue line before a prompt's text, so a shared text is played as the dialogue line (the same words, the same speaker).
         foreach (var line in _lines.OrderBy(static l => l.Kind == SpeechKind.Dialogue ? 0 : 1).ThenBy(static l => l.LineId, StringComparer.Ordinal))
         {
+            _byId[line.LineId] = line;
             if (!_byText.TryGetValue(line.Text, out var same))
             {
                 _byText[line.Text] = same = [];
@@ -422,7 +479,32 @@ public sealed class SpeechIndex
     /// <summary>The lines the index was made of.</summary>
     public IReadOnlyList<SpeechLine> Lines => _lines;
 
-    /// <summary>The line the text is spoken from by this speaker (or by any speaker when none says it), or <see langword="null"/> when no line has the text.</summary>
+    /// <summary>The line with a given line id, or <see langword="null"/> when none exists.</summary>
+    /// <param name="lineId">The line id.</param>
+    public SpeechLine? FindById(string lineId)
+    {
+        ArgumentNullException.ThrowIfNull(lineId);
+        return _byId.TryGetValue(lineId, out var line) ? line : null;
+    }
+
+    /// <summary>
+    /// The line for a specific learner phrase in a specific speaker's voice (ON01), or <see langword="null"/> when that speaker has no
+    /// recording of that phrase. Never substitutes another phrase or switches speakers.
+    /// </summary>
+    /// <param name="speaker">The speaking NPC's id.</param>
+    /// <param name="phraseId">The phrase sheet's id.</param>
+    public SpeechLine? FindPhrase(string speaker, string phraseId)
+    {
+        ArgumentNullException.ThrowIfNull(speaker);
+        ArgumentNullException.ThrowIfNull(phraseId);
+        var id = SpeechFiles.PhraseId(phraseId, speaker);
+        return _byId.TryGetValue(id, out var line) && string.Equals(line.Speaker, speaker, StringComparison.Ordinal) ? line : null;
+    }
+
+    /// <summary>
+    /// The line the text is spoken from by this speaker, or <see langword="null"/> when this speaker has no line with the text.
+    /// Never silently switches to another speaker (ON01).
+    /// </summary>
     /// <param name="speaker">The NPC that says the text.</param>
     /// <param name="text">The Spanish text as shown.</param>
     public SpeechLine? Find(string speaker, string text)
@@ -434,7 +516,7 @@ public sealed class SpeechIndex
             return null;
         }
 
-        return same.FirstOrDefault(line => string.Equals(line.Speaker, speaker, StringComparison.Ordinal)) ?? same[0];
+        return same.FirstOrDefault(line => string.Equals(line.Speaker, speaker, StringComparison.Ordinal));
     }
 }
 

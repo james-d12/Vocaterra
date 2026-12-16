@@ -25,7 +25,7 @@ public sealed class ObjectiveBookTests
     {
         // The three the code held, and since village-plan V10 the fisher's order of session 3 (Z10): three fruits brought to him at the bridge; since V11 the baker's of
         // session 4: five wood for her oven; since V12 the smith's of session 5: two wood and two coins for the axe.
-        Assert.Equal(["meet-guide", "camp", "inn-room", "fruit-for-mar", "oven-wood", "axe-handle", "water-for-plants", "my-land"], Book.Objectives.Select(static o => o.Id)); // Y11: «Mi terreno», last, shown from session 2
+        Assert.Equal(["meet-guide", "help-luna", "walk-with-luna", "inn-room", "fruit-for-mar", "oven-wood", "axe-handle", "water-for-plants", "my-land"], Book.Objectives.Select(static o => o.Id)); // Y11: «Mi terreno», last, shown from session 2
         var order = Book.Find("fruit-for-mar")!;
         Assert.Equal(("fisher", (int?)3), (order.DeliverTo, order.Session));
         Assert.Equal((ItemId.Berry, 3), (Assert.Single(order.Goods).Item, Assert.Single(order.Goods).Count));
@@ -40,20 +40,28 @@ public sealed class ObjectiveBookTests
         Assert.Equal(["estaca", "terreno", "campamento", "fuego"], land.Steps.Select(static s => s.Label));
         Assert.Equal([null, "plot-owned", "camp-placed", "camp-fire-lit"], land.Steps.Select(static s => s.Restore)); // the stake counts the bag; the purchase, the camp and its fire are worked out again from the saved land, the saved camp and the world
         Assert.Equal(["item_picked_up", "plot_bought", "camp_placed", "fire_lit"], land.Steps.Select(static s => s.Trigger.Event));
-        Assert.Equal("camp.fire", land.Steps[3].Trigger.Detail); // Y12: the placed ring, not Luna's firering
-        Assert.Equal(("innkeeper.night", "camp.guide", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon));
+        Assert.Equal("camp.fire", land.Steps[3].Trigger.Detail); // Y12: the placed ring (ON06: Luna has none)
+        Assert.Equal(("innkeeper.night", "forest.clearing", "inn"), (Book.ClosingPool, Book.BeaconStart, Book.InnBeacon)); // ON06: the arrow starts at Luna in the forest clearing
         Assert.Empty(Book.Grants);
 
-        var camp = Book.Find("camp")!;
-        Assert.Equal("Campamento", camp.Title);
-        Assert.Equal(["madera", "frutas", "antorcha", "agua"], camp.Steps.Select(static s => s.Label)); // the label rule gives the old checklist's words
-        Assert.Equal([5, 3, 1, 1], camp.Steps.Select(static s => s.Target));
-        Assert.Equal(["point-inn"], camp.OnComplete);
-        Assert.All(camp.Steps, static s => Assert.Null(s.Restore)); // the save keeps the checklist's counts
+        var help = Book.Find("help-luna")!;
+        Assert.Equal("Ayuda", help.Title);
+        Assert.Equal(["madera", "frutas", "Luna"], help.Steps.Select(static s => s.Label)); // the label rule gives the first two words; the handover's label is Luna's name
+        Assert.Equal([5, 3, 1], help.Steps.Select(static s => s.Target));
+        Assert.Empty(help.OnComplete);
+        Assert.Equal([null, null, "luna-handover"], help.Steps.Select(static s => s.Restore)); // the save keeps the supplies' counts; the one handover is worked out again from the saved journey
+        Assert.Equal(new Trigger(WorldEvents.LunaHandover, Npc: "guide"), help.Steps[2].Trigger);
+        Assert.Null(Book.Find("camp")); // ON06: the camp checklist is gone
+
+        var walk = Book.Find("walk-with-luna")!;
+        Assert.False(walk.IsChecklist);
+        Assert.True(walk.EndsSession);
+        Assert.Equal(["point-inn"], walk.OnComplete);
+        Assert.Equal(("arrive", new Trigger(WorldEvents.LunaSettled, Npc: "guide"), "luna-settled"), (Assert.Single(walk.Steps).Id, Assert.Single(walk.Steps).Trigger, Assert.Single(walk.Steps).Restore));
 
         var guide = Book.Find("meet-guide")!;
         Assert.False(guide.IsChecklist);
-        Assert.Equal(["camp"], guide.AlsoDoneBy);
+        Assert.Empty(guide.AlsoDoneBy); // ON06: gathering alone never meets Luna
         Assert.Equal(new Trigger(WorldEvents.GuideMet), Assert.Single(guide.Steps).Trigger);
         var room = Book.Find("inn-room")!;
         Assert.Equal(("room", new Trigger(WorldEvents.LodgingGranted), "lodging-given"), (Assert.Single(room.Steps).Id, Assert.Single(room.Steps).Trigger, Assert.Single(room.Steps).Restore));
@@ -63,28 +71,31 @@ public sealed class ObjectiveBookTests
     [Fact]
     public void ALabelOverridesTheRuleAndTheRuleTakesThePluralOfACountNounAboveOne()
     {
-        var json = ObjectiveFile("camp");
+        var json = ObjectiveFile("help-luna");
 
-        var two = ObjectiveBook.Parse("camp.json", json.Replace("\"noun\": \"antorcha\", \"target\": 1", "\"noun\": \"antorcha\", \"target\": 2", StringComparison.Ordinal), "camp", TestGame.Nouns);
-        var named = ObjectiveBook.Parse("camp.json", json.Replace("\"noun\": \"agua\",", "\"noun\": \"agua\", \"label\": \"el agua\",", StringComparison.Ordinal), "camp", TestGame.Nouns);
+        var one = ObjectiveBook.Parse("help-luna.json", json.Replace("\"noun\": \"fruta\", \"target\": 3", "\"noun\": \"fruta\", \"target\": 1", StringComparison.Ordinal), "help-luna", TestGame.Nouns);
+        var named = ObjectiveBook.Parse("help-luna.json", json.Replace("\"noun\": \"madera\",", "\"noun\": \"madera\", \"label\": \"la madera\",", StringComparison.Ordinal), "help-luna", TestGame.Nouns);
+        var plain = ObjectiveBook.Parse("help-luna.json", json, "help-luna", TestGame.Nouns);
 
-        Assert.Equal("antorchas", two.Steps[2].Label);
-        Assert.Equal("madera", two.Steps[0].Label); // a mass noun keeps its lemma at five
-        Assert.Equal("el agua", named.Steps[3].Label);
+        Assert.Equal("frutas", plain.Steps[1].Label);
+        Assert.Equal("fruta", one.Steps[1].Label); // a target of one keeps the lemma
+        Assert.Equal("madera", plain.Steps[0].Label); // a mass noun keeps its lemma at five
+        Assert.Equal("la madera", named.Steps[0].Label);
+        Assert.Equal("Luna", plain.Steps[2].Label); // the file's label
     }
 
     [Theory]
-    [InlineData("\"id\": \"camp\"", "\"id\": \"campamento\"", "its file's name")]
+    [InlineData("\"id\": \"help-luna\"", "\"id\": \"ayuda\"", "its file's name")]
     [InlineData("\"noun\": \"fruta\"", "\"noun\": \"queso\"", "not a catalogue noun")]
-    [InlineData("\"id\": \"berry\"", "\"id\": \"camp.berry\"", "has a dot")]
-    [InlineData("\"noun\": \"agua\", \"target\": 1", "\"noun\": \"agua\", \"target\": 0", "at least 1")]
-    [InlineData("\"event\": \"bottle_filled\"", "\"event\": \"rain\"", "not an event the game raises")]
+    [InlineData("\"id\": \"berry\"", "\"id\": \"help.berry\"", "has a dot")]
+    [InlineData("\"noun\": \"casa\", \"label\": \"Luna\", \"target\": 1", "\"noun\": \"casa\", \"label\": \"Luna\", \"target\": 0", "at least 1")]
+    [InlineData("\"event\": \"luna_handover\"", "\"event\": \"rain\"", "not an event the game raises")]
     public void AnObjectiveFileThatDoesNotHoldTogetherIsRefused(string from, string to, string problem)
     {
-        var json = ObjectiveFile("camp");
+        var json = ObjectiveFile("help-luna");
         Assert.Contains(from, json, StringComparison.Ordinal);
 
-        var error = Assert.Throws<InvalidDataException>(() => ObjectiveBook.Parse("game/objectives/camp.json", json.Replace(from, to, StringComparison.Ordinal), "camp", TestGame.Nouns));
+        var error = Assert.Throws<InvalidDataException>(() => ObjectiveBook.Parse("game/objectives/help-luna.json", json.Replace(from, to, StringComparison.Ordinal), "help-luna", TestGame.Nouns));
 
         Assert.Contains(problem, error.Message, StringComparison.Ordinal);
     }
@@ -97,7 +108,7 @@ public sealed class ObjectiveBookTests
         var broken = new[]
         {
             guide with { AlsoDoneBy = ["meet-guide", "harvest"], OnComplete = ["dance"] },
-            Book.Find("camp")!,
+            Book.Find("help-luna")!,
             fire with { Steps = [fire.Steps[0] with { Restore = "look-around", Trigger = new Trigger(WorldEvents.TalkOpened, Npc: "miller") }] },
         };
         var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(broken, "guide.no.such.pool", [], "nowhere"));
@@ -107,7 +118,7 @@ public sealed class ObjectiveBookTests
         Assert.Contains("game/objectives/meet-guide.json: onComplete names the hook 'dance', which the game does not have (guide-met, point-inn).", problems);
         Assert.Contains("game/objectives/meet-guide.json: alsoDoneBy names 'meet-guide', which is not another objective of the session.", problems);
         Assert.Contains("game/objectives/meet-guide.json: alsoDoneBy names 'harvest', which is not another objective of the session.", problems);
-        Assert.Contains("game/objectives/inn-room.json: the step 'room' names the restore hook 'look-around', which the game does not have (lesson-begun, lodging-given, plot-owned, camp-placed, camp-fire-lit).", problems);
+        Assert.Contains("game/objectives/inn-room.json: the step 'room' names the restore hook 'look-around', which the game does not have (lesson-begun, lodging-given, plot-owned, camp-placed, camp-fire-lit, luna-handover, luna-settled).", problems);
         Assert.Contains("game/objectives/inn-room.json: the step 'room' waits at the NPC 'miller', which is not one of the NPCs.", problems);
         Assert.Contains("game/session.json: the closing pool 'guide.no.such.pool' is not a dialogue pool with a line.", problems);
         Assert.Contains("game/session.json: the beacon starts on 'nowhere', which is not a site or a point of the scene.", problems);
@@ -118,10 +129,10 @@ public sealed class ObjectiveBookTests
     [InlineData("point-own-camp")]
     public void Given_ABundleNamingARetiredCompletionHook_When_ItIsValidated_Then_TheProblemNamesTheHookAndTheOnesTheGameHas(string hook)
     {
-        var broken = Book.Objectives.Select(o => o.Id == "camp" ? o with { OnComplete = [hook] } : o).ToList();
+        var broken = Book.Objectives.Select(o => o.Id == "walk-with-luna" ? o with { OnComplete = [hook] } : o).ToList();
         var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(broken, Book.ClosingPool, Book.Grants, Book.BeaconStart, Book.InnBeacon));
 
-        Assert.Contains($"game/objectives/camp.json: onComplete names the hook '{hook}', which the game does not have (guide-met, point-inn).", GameDataValidator.Validate(data));
+        Assert.Contains($"game/objectives/walk-with-luna.json: onComplete names the hook '{hook}', which the game does not have (guide-met, point-inn).", GameDataValidator.Validate(data));
     }
 
     [Fact]
@@ -131,7 +142,7 @@ public sealed class ObjectiveBookTests
         var broken = Book.Objectives.Select(o => o.Id == "inn-room" ? room with { Steps = [room.Steps[0] with { Restore = "scan-fire-ring" }] } : o).ToList();
         var data = TestGame.Data.WithObjectives(ObjectiveBook.Of(broken, Book.ClosingPool, Book.Grants, Book.BeaconStart, Book.InnBeacon));
 
-        Assert.Contains("game/objectives/inn-room.json: the step 'room' names the restore hook 'scan-fire-ring', which the game does not have (lesson-begun, lodging-given, plot-owned, camp-placed, camp-fire-lit).", GameDataValidator.Validate(data));
+        Assert.Contains("game/objectives/inn-room.json: the step 'room' names the restore hook 'scan-fire-ring', which the game does not have (lesson-begun, lodging-given, plot-owned, camp-placed, camp-fire-lit, luna-handover, luna-settled).", GameDataValidator.Validate(data));
     }
 
     [Theory]
@@ -160,8 +171,8 @@ public sealed class ObjectiveBookTests
         Assert.Equal(("delivered", 1, new Trigger(WorldEvents.OrderDelivered, "smith", "axe-handle"), (string?)null), (step.Id, step.Target, step.Trigger, step.Restore));
         Assert.False(order.ShownIn(5));
         Assert.True(order.ShownIn(6));
-        Assert.True(Book.Find("camp")!.ShownIn(1)); // no session: every session
-        Assert.True(Book.Find("camp")!.EndsSession);
+        Assert.True(Book.Find("help-luna")!.ShownIn(1)); // no session: every session
+        Assert.True(Book.Find("help-luna")!.EndsSession);
     }
 
     [Theory]
@@ -218,33 +229,37 @@ public sealed class ObjectiveBookTests
         Assert.Equal(StepKeys(session), document.Objective.Select(static o => o.Key)); // every step, in the session's order: a step with a restore hook is saved too, so a load never undoes it
         Assert.Contains("meet-guide.met", document.Objective.Select(static o => o.Key));
         Assert.Contains("my-land.camp", document.Objective.Select(static o => o.Key));
-        Assert.Equal(2, document.Objective.Single(static o => o.Key == "camp.wood").Count);
+        Assert.Equal(2, document.Objective.Single(static o => o.Key == "help-luna.wood").Count);
     }
 
     [Fact]
-    public void TheFixtureWithTheFireLitFirstLoadsAndTheOutOfOrderEndingStillEnds()
+    public void TheFixtureWithTheSuppliesGatheredFirstLoadsAndTheOutOfOrderEndingStillEnds()
     {
-        // tests/Vocaterra.Game.Core.Tests/Fixtures/save-v15.json is a recorded run of the camp (see saves.md): the player lit their own fire (the torch step is done) while the wood and
-        // the fruit were not all in: the checklist completes out of the order it lists them in.
-        var text = SaveFixture.Read("save-v15.json");
+        // tests/Vocaterra.Game.Core.Tests/Fixtures/save-v16.json is a recorded run of the opening (see saves.md): the player gathered three wood and three fruit before meeting Luna, so the
+        // checklist's counts stand while the guide is unmet: it completes out of the order the objectives list it in once the rest is brought and Luna takes the supplies.
+        var text = SaveFixture.Read("save-v16.json");
         var document = SaveGame.Parse(text);
         Assert.Equal(SaveGame.CurrentVersion, document.Version);
-        Assert.Equal(["camp.wood", "camp.berry", "camp.torch", "camp.water"], document.Objective.Take(4).Select(static o => o.Key));
+        Assert.Equal(["help-luna.wood", "help-luna.berry"], document.Objective.Where(static o => o.Count > 0).Select(static o => o.Key));
 
         var loaded = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, bumpSession: false);
 
         Assert.Null(loaded.Migration);
-        Assert.True(loaded.FireLit); // worked out again from the torch on the ring (the latch the sound beds read; no objective waits for it since Y07)
-        Assert.Equal("camp", loaded.CurrentObjective?.Id);
+        Assert.Equal("meet-guide", loaded.CurrentObjective?.Id); // Luna is not met in the recorded run
+        Assert.Equal(LunaJourneyStage.NotMet, loaded.Journey.Stage);
         Assert.False(loaded.SessionComplete);
 
-        _ = loaded.Simulation.GrantItems(ItemId.Wood, 5); // the camp counts the bag (#32)
-        _ = loaded.Simulation.GrantItems(ItemId.Berry, 3);
-        _ = loaded.HostEvent(WorldEvents.BottleFilled);
+        _ = loaded.Simulation.GrantItems(ItemId.Wood, 2); // the checklist counts the bag (#32): three and two make five; the three fruit were held already
+        OpeningRig.MeetLuna(loaded);
+        Assert.True(loaded.HandOverToLuna());
+        loaded.Step([]);
 
-        Assert.False(loaded.SessionComplete); // the checklist is done; since Y07 the room at the inn ends the session
+        Assert.True(loaded.Objective.Complete);
+        Assert.Equal("walk-with-luna", loaded.CurrentObjective?.Id);
+        Assert.False(loaded.SessionComplete); // the walk and the room at the inn end the session
+
+        OpeningRig.WalkLunaHome(loaded);
         Assert.Equal("inn-room", loaded.CurrentObjective?.Id);
-
         Vocaterra.Game.Core.Tests.Component.OpeningAndEndingTests.TakeTheRoom(loaded);
 
         Assert.True(loaded.SessionComplete);
@@ -261,7 +276,7 @@ public sealed class ObjectiveBookTests
     [Fact]
     public void TheFixtureOfAnotherBundleKeepsItsStepsThroughTheMigration()
     {
-        var text = SaveFixture.Read("save-v15.json");
+        var text = SaveFixture.Read("save-v16.json");
         var node = JsonNode.Parse(text)!;
         node["bundleHash"] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
         node["objective"]!.AsArray().Add(new JsonObject { ["key"] = "harvest", ["count"] = 1 }); // a step this game does not have
@@ -271,6 +286,5 @@ public sealed class ObjectiveBookTests
         Assert.NotNull(loaded.Migration);
         Assert.Equal(3, loaded.Objective.Step("wood")!.Count);
         Assert.Equal(3, loaded.Objective.Step("berry")!.Count);
-        Assert.Equal(1, loaded.Objective.Step("torch")!.Count);
     }
 }

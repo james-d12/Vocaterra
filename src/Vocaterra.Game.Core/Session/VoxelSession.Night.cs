@@ -4,7 +4,7 @@ using Vocaterra.Game.Core.Needs;
 namespace Vocaterra.Game.Core.Session;
 
 // A night and a collapse (N03, adaptation design 9.5): both move the needs, the day and the sitting, and run the day's resets. SaveGame.Sleep calls ApplyNight on both paths
-// (the sleep at the fire, the closing card, --sleep, and the collapse where the player stands), so the one rule is in one place.
+// (the sleep at the fire, --sleep, and the collapse where the player stands), so the one rule is in one place.
 public sealed partial class VoxelSession
 {
     /// <summary>How many nights have passed in this run (a sleep or a collapse): the day's resets have run this many times. A load does not count.</summary>

@@ -270,6 +270,7 @@ public sealed class SceneDrawer : IDisposable
         _waterTextures = new WaterTextures(device);
         _renderer = new VoxelRenderer(device, _blockAtlas, _waterTextures, _session.Simulation.Grid, Preset, SkyLook.At(SkyLookInput.At(_session.Simulation.Atmosphere, _session.Simulation.Weather.Data.CloudAltitude)), _session.Scene.Currents, _console, _session.Scene.Places is { } places ? places.NaturalSurfaceAt : null, _session.Scene.Places is { } biomes ? (x, z) => biomes.BiomeAt(x, z).Id : null, _session.Scene.Places is { } ground ? GroundClimate.Of(ground) : null);
         _renderer.SetGrass(_grassPercent);
+        _renderer.SetSmokeSources(Weather.VillageAmbienceRenderer.SmokeSourcesFrom(_session.Data.Scene, _session.Simulation.Grid));
         _session.Simulation.TuftAt = _renderer.TuftDrawnAt; // G02: holding interact on a grass block clears the tuft the layer draws there
         _renderer.SetEffects(_effects);
         _device = device;

@@ -256,11 +256,11 @@ public sealed class BookPagesTests
         var scaffold = progress.Sheet.Rows.First(row => progress.HasScaffold(row.Id));
         progress.NoteCardShown(scaffold.Id);
         var rows = PhraseJournalRows.Build(progress, 0, CreditRules.Default, TestGame.Data.Locale);
-        var lines = BookPages.Phrases(TestGame.Data.Locale, rows, null, "3 phrases are ready for a warm-up with Luna");
+        var lines = BookPages.Phrases(TestGame.Data.Locale, rows);
         var list = BookPages.InListOnly(lines);
 
-        Assert.Equal(BookPractise.ReviewNow, list[0].Practise); // the top entry, with its button
-        Assert.Equal(BookTone.Gold, list[0].Tone);
+        // ON02: no "Review now" trip row on the Phrases page; practice starts directly from any phrase entry.
+        Assert.DoesNotContain(list, static l => l.Practise is not null);
         Assert.Equal(["With help", "Not met yet"], list.Where(static l => l.Kind == BookLineKind.Section).Select(static l => l.Text));
         var entry = list.First(l => l.Text == scaffold.Spanish);
         Assert.Equal([true, true], entry.Lamps); // English and card and audio: both lamps lit
@@ -270,7 +270,6 @@ public sealed class BookPagesTests
         Assert.Contains(block, static l => l.Text == "Audio" && l.Lamps is [true]);
         Assert.Contains(block, static l => l.Text == "Help fades as you say it without help.");
         Assert.Equal(["with help", "without help", "choices", "don't know", "other situation"], block.Single(static l => l.Role == BookDetailRole.Stats).Stats!.Select(static s => s.Caption));
-        Assert.DoesNotContain(BookSpeakers.Selectable(list), i => list[i].Practise == BookPractise.ReviewNow); // "Review now" is a button, not a row to select
     }
 
     [Fact]
@@ -424,14 +423,13 @@ public sealed class BookPagesTests
         var list = BookPages.InListOnly(lines);
 
         Assert.Equal(BookLineKind.Section, list[0].Kind);
-        Assert.Equal("Session 1", list[0].Text);
-        Assert.Equal("4", list[0].Right);
-        Assert.Single(list, static l => l.Kind == BookLineKind.Section); // every line is of session 1
-        Assert.Equal(["\"fue el vaso\"", "\"gracias, quiero un vaso\"", "\"¿quieres pan?\"", "\"quiero agua, por favor\""], list.Skip(1).Select(static l => l.Text));
-        Assert.Equal("lesson · u1", list[1].Right);
-        Assert.Equal("talk", list[2].Right);
-        Assert.All(list.Skip(1), static l => Assert.Equal(BookTone.Known, l.Tone));
-        Assert.All(list.Skip(1), static l => Assert.NotNull(l.Mark));
+        Assert.StartsWith("Session 1 · ", list[0].Text, StringComparison.Ordinal);
+        var entries = list.Where(static l => l.Kind == BookLineKind.Entry).ToList();
+        Assert.Equal(["\"fue el vaso\"", "\"gracias, quiero un vaso\"", "\"¿quieres pan?\"", "\"quiero agua, por favor\""], entries.Select(static l => l.Text));
+        Assert.Equal("lesson · u1", entries[0].Right);
+        Assert.Equal("talk", entries[1].Right);
+        Assert.All(entries, static l => Assert.Equal(BookTone.Known, l.Tone));
+        Assert.All(entries, static l => Assert.NotNull(l.Mark));
 
         var block = BookPages.BlockOf(lines, lines.ToList().FindIndex(static l => l.Text == "\"fue el vaso\""));
         Assert.Equal("Session 1   ·   said   ·   lesson First words with Luna, u1", block.Single(static l => l.Kind == BookLineKind.Detail && l.Role == BookDetailRole.Text && l.Tone == BookTone.Hint).Text);
@@ -458,7 +456,7 @@ public sealed class BookPagesTests
         var lines = BookPages.Said(recent, English.Value, []);
         var list = BookPages.InListOnly(lines);
 
-        Assert.Equal(["Session 2", "Session 1"], list.Where(static l => l.Kind == BookLineKind.Section).Select(static l => l.Text));
+        Assert.Equal(["Session 2 · The guide", "Session 1 · The guide"], list.Where(static l => l.Kind == BookLineKind.Section).Select(static l => l.Text));
         Assert.Equal(BookLineKind.Gap, list[4].Kind); // a gap between sections
         var marks = list.Where(static l => l.Kind == BookLineKind.Entry).Select(static l => l.Mark).ToList();
         Assert.Equal([BookMark.Understood, BookMark.Slip, BookMark.Missed, BookMark.Dot, BookMark.Dot], marks);

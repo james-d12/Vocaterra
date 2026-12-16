@@ -851,6 +851,12 @@
       "matches": []
     },
     {
+      "key": "0e4c825d923abf6b6ae4f369a9433de1145c5ab9f3ba187fa806ed7aa6281da8",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí claro",
+      "matches": []
+    },
+    {
       "key": "0e5995759ba5c9ea536051c481465cc4e7bd35f7c4a506869c0edfeaec2d57d4",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "una espada",
@@ -2804,6 +2810,12 @@
       "matches": []
     },
     {
+      "key": "2c1c3a723763b21407812ef23ef33f6a995e00fbf9ac4481af50fccab96eb231",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias! Hay fruta cerca del río y del camino.",
+      "matches": []
+    },
+    {
       "key": "2c251fb64054b697c53506df9faca60ee96860f5c7513404018d10eb6108a042",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¡Muy bien! Es un libro.",
@@ -3740,6 +3752,12 @@
       "matches": []
     },
     {
+      "key": "3b310cd06c6a723efd83b00c65ee20c1329043d7295809eb1303af3d299a9fe4",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Gracias por la madera y la fruta! Vamos al pueblo.",
+      "matches": []
+    },
+    {
       "key": "3b3bd6f84714e6f42637444889b539c5f2137196d8dff02f1b2c314981025d27",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Comí fruta hoy",
@@ -4372,6 +4390,12 @@
       ]
     },
     {
+      "key": "4511cc1c4bd72504945a5dd9d3afd91fdb61a35002b6d9046141a50389eccfba",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "¡Hola, Luna! ¿Qué tal?",
+      "matches": []
+    },
+    {
       "key": "453425dc3df56d0ea5394beb6934f43c291cef3fb576ee445669e0d5275af4fd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Sí, iré a la panadería",
@@ -4481,6 +4505,12 @@
       "key": "467168b6c7363b9264eb9cc736753fe1240f5ca9ebbcbf432697f11bd71c33dd",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Nosotros necesitamos agua",
+      "matches": []
+    },
+    {
+      "key": "46873d61327e2a07245616f887d13feaf6ec63b5749b40b0b9f473001c849051",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Necesito madera y fruta. ¿Me ayudas?",
       "matches": []
     },
     {
@@ -5998,12 +6028,6 @@
           ]
         }
       ]
-    },
-    {
-      "key": "5d1dce0f1cfcbc043eb5d5f5cee164742425baceae20aa4b04ba26b0c1a1d87b",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "¡Gracias! Hay fruta en el campamento de Luna.",
-      "matches": []
     },
     {
       "key": "5d296eea6b03fe89610d22a2b110d0aac22ab2a7de29317cc935b4e1c6b97837",
@@ -10423,6 +10447,12 @@
       "matches": []
     },
     {
+      "key": "9fc75b7dee0f0f49b7d5ad849ae6a7419860f00838b19fc1428b80aa82bf1aac",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "No quiero una habitación",
+      "matches": []
+    },
+    {
       "key": "9fc88a2397f9341d636e91f7bc0d816d3c2491f3dee0c47ba602494ad7b955ac",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "la bolsa",
@@ -11433,12 +11463,6 @@
       "matches": []
     },
     {
-      "key": "aeb828399230ebf8780b889c5917afec06b0e7fbfed052d9b13603bb01bfb336",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Necesitas madera, frutas y agua.",
-      "matches": []
-    },
-    {
       "key": "af0b86645325919e8d74655a2db8abbb6f3c46bc9ef2d29fd2e7b91adf70dda5",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tengo un poco de sueño.",
@@ -11715,6 +11739,12 @@
       "key": "b241c461f2660664ee81b9e9f25ffda8027287223453a957bb781a4da4eb738c",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Dónde está el campamento",
+      "matches": []
+    },
+    {
+      "key": "b2426081cc4e5d14243fa5bf43899a97eccf6806970d3535c9e988e105dc21ef",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Una cama por favor",
       "matches": []
     },
     {
@@ -13702,6 +13732,12 @@
       "matches": []
     },
     {
+      "key": "d2a27f63689a9aff863aec6d079af4e5a6557df94d4e9414ccf62df244e6dd57",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Quiero una cama por favor",
+      "matches": []
+    },
+    {
       "key": "d2b3a22085836ed83c65e8f31be930f9f7432ab6660570648fa573ed9c44b087",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Si por favor",
@@ -14492,6 +14528,12 @@
       "matches": []
     },
     {
+      "key": "dfd25ec81d5be0ff6226228a2efdb15599593f2bdde70361528c4d7a42843eab",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Vamos al pueblo.",
+      "matches": []
+    },
+    {
       "key": "dfeee35b392332481a9972a0d1174d897d0bd6e7985dd1179c3fc5c3b1245360",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Posadera",
@@ -14560,12 +14602,6 @@
       "key": "e07c23957c085121805ca2c1bf017d18b3f17d35c8698f90f1be8912b7c811f1",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Quiero harina por favor",
-      "matches": []
-    },
-    {
-      "key": "e085507e9b21e362ebb9eb38632acf3ead6fd06908f4cb813c310399616263a3",
-      "settings": "language=es;level=picky;motherTongue=en",
-      "text": "Hay agua en el pueblo.",
       "matches": []
     },
     {

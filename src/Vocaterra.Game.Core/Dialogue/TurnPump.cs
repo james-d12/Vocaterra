@@ -60,7 +60,7 @@ public sealed class TurnPump(GuideSession session, DialogueModel dialogue, Func<
             {
                 Diary.Complete(turn);
             }
-            else if (!turn.Outcome.Request.IsMicCheck && turn.Outcome.Request.Check is null && turn.Outcome.Request.DiaryPrompt is null)
+            else if (!turn.Outcome.Request.IsMicCheck && turn.Outcome.Request.Check is null && turn.Outcome.Request.DiaryPrompt is null && turn.Outcome.Request.Practice is null)
             {
                 _ = dialogue.Complete(turn); // a mic check, check item or diary answer is no NPC turn
             }

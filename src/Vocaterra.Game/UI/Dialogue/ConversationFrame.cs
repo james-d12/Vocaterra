@@ -32,14 +32,8 @@ public sealed class ConversationFrame
     /// <summary>The new-word toast's placement, or <see langword="null"/> when no toast is up.</summary>
     public CardPlacement? NewWord { get; private init; }
 
-    /// <summary>The support cards' placements, newest first.</summary>
-    public IReadOnlyList<CardPlacement> Support { get; private init; } = [];
-
     /// <summary>The key-word cards' placements.</summary>
     public IReadOnlyList<CardPlacement> KeyWords { get; private init; } = [];
-
-    /// <summary>The audio-only chip's placement, or <see langword="null"/>.</summary>
-    public CardPlacement? Chip { get; private init; }
 
     /// <summary>Whether the key words stand alone (large) before the question.</summary>
     public bool KeyWordsAlone { get; private init; }
@@ -51,7 +45,7 @@ public sealed class ConversationFrame
         ArgumentNullException.ThrowIfNull(view);
         var width = view.ViewportWidth;
         var height = view.ViewportHeight;
-        var panel = DialogueLayout.PanelBox(width, height);
+        var panel = DialoguePanel.LayoutFor(view.Dialogue, width, height, view.Fonts.Get(FontProvider.NativeSize), view.Session, view.LessonStep, view.LessonOffer).Panel;
         var dialogue = view.Dialogue;
         PixelBox? head = null;
         BubbleLayout? bubble = null;
@@ -59,10 +53,11 @@ public sealed class ConversationFrame
         var speaker = view.Figures.FirstOrDefault(f => string.Equals(f.Name, dialogue.Npc, StringComparison.Ordinal));
         if (dialogue.IsOpen && speaker is not null)
         {
-            var top = view.Camera3D.Screen.Project(speaker.Feet.X + 0.5, speaker.Feet.Y + 2.1, speaker.Feet.Z + 0.5);
+            var feet = speaker.FeetPosition;
+            var top = view.Camera3D.Screen.Project(feet.X, feet.Y + 2.1, feet.Z);
             if (top.InFront)
             {
-                var chest = view.Camera3D.Screen.Project(speaker.Feet.X + 0.5, speaker.Feet.Y + 1.1, speaker.Feet.Z + 0.5);
+                var chest = view.Camera3D.Screen.Project(feet.X, feet.Y + 1.1, feet.Z);
                 head = ConversationCards.HeadRect(top.X, top.Y, chest.Y);
                 if (DialogueBubble.LineOf(dialogue) is { } line)
                 {
@@ -72,6 +67,12 @@ public sealed class ConversationFrame
                     var bubbleWidth = (int)Math.Min(DialogueBubble.MaxWidth, Math.Max(widest, DrawHelpers.Width(font, dialogue.NpcName)) + (2 * DialogueBubble.Padding));
                     var bubbleHeight = (2 * DialogueBubble.Padding) + ((rows.Count + 1) * DialogueLayout.LineHeight);
                     var inset = view.Playtest ? ConversationLayout.BubbleTop : DialogueBubble.Margin;
+                    if (view.Toasts.Current(view.Tick) is { } toastMessage)
+                    {
+                        var (bounds, _) = HudLayout.Toast(width, toastMessage.Text, text => DrawHelpers.Width(font, text));
+                        inset = Math.Max(inset, bounds.Bottom + ConversationLayout.Gap);
+                    }
+
                     if (view.LessonStripBox is { } stripBox)
                     {
                         inset = Math.Max(inset, stripBox.Bottom + ConversationLayout.Gap); // the bubble stands under the lesson strip, not over it (X08)
@@ -91,14 +92,7 @@ public sealed class ConversationFrame
             requests.Add(ConversationCards.NewWord);
         }
 
-        var supportCount = session.Support.Cards.Count;
-        requests.AddRange(Enumerable.Repeat(ConversationCards.Support, supportCount));
         requests.AddRange(Enumerable.Repeat(ConversationCards.KeyWord(keyAlone), session.KeyWordCards.Count));
-        var chipUp = session.Support.AudioOnly.Count > 0 && supportCount == 0;
-        if (chipUp)
-        {
-            requests.Add(ConversationCards.Chip);
-        }
 
         PixelBox? bubbleBox = bubble is { } b ? new PixelBox(b.Box.X, b.Box.Y, b.Box.Width, b.Box.Height + DialogueBubble.TailHeight) : null;
 
@@ -131,11 +125,7 @@ public sealed class ConversationFrame
         var placements = layout.Cards;
         var at = 0;
         CardPlacement? toast = showToast ? placements[at++] : null;
-        var support = placements.Skip(at).Take(supportCount).ToList();
-        at += supportCount;
         var keys = placements.Skip(at).Take(session.KeyWordCards.Count).ToList();
-        at += keys.Count;
-        CardPlacement? chip = chipUp ? placements[at] : null;
         return new ConversationFrame
         {
             Head = head,
@@ -144,9 +134,7 @@ public sealed class ConversationFrame
             Layout = layout,
             Called = beaconLabel,
             NewWord = toast,
-            Support = support,
             KeyWords = keys,
-            Chip = chip,
             KeyWordsAlone = keyAlone,
         };
     }

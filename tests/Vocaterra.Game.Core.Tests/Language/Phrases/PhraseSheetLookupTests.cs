@@ -31,7 +31,7 @@ public sealed class PhraseSheetLookupTests
 
         Assert.Equal(
             ["que-necesitas", "pedir-agua", "quieres-pan", "si-por-favor", "no-gracias", "donde-esta-el-rio", "hola", "gracias", "adios", "que-tal", "muy-bien", "no-se", "ayuda",
-                "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera",
+                "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera", "vamos-al-pueblo", "hola-luna",
                 "que-quieres", "quiero-madera", "tienes-fruta", "tengo-fruta", "necesito-agua",
                 "que-quiere-luna", "que-necesita-usted", "necesito-pan",
                 "ayer-compre-pan", "compre-agua", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan", "ayer-queria-pan",
@@ -108,6 +108,14 @@ public sealed class PhraseSheetLookupTests
         var sheet = PhraseSheet.Load(TestGame.Bundle, TestGame.Locale, roster, TestGame.Nouns);
         Assert.Equal(["otra-vez", "mas-despacio"], sheet.PhrasesAt("guide.lesson_name").Select(static r => r.Id));
         Assert.Empty(sheet.PhrasesAt("guide.offer")); // no NPC waits on it here
+    }
+
+    [Fact]
+    public void AcceptedSpeechUsesTheUtteranceWhenSeveralModelsShareAnIntent()
+    {
+        Assert.Equal("hola", Sheet.Expected("first-words.hello", "greet", true, "hola")!.Id);
+        Assert.Equal("mucho-gusto-said", Sheet.Expected("first-words.hello", "greet", true, "mucho gusto")!.Id);
+        Assert.Equal("donde-esta-la-herreria", Sheet.Expected("fisher.open", "ask_directions", true, "donde esta la herreria")!.Id);
     }
 
     [Fact]

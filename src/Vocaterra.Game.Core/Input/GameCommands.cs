@@ -14,8 +14,8 @@ namespace Vocaterra.Game.Core.Input;
 /// <param name="OpenCrafting">C, or E at the workbench: the crafting panel.</param>
 /// <param name="OpenInventory">I, or E: the inventory.</param>
 /// <param name="OpenCraftAnything">G while the craft-anything cheat is on: the item browser (J01), or <see langword="null"/> for none.</param>
-/// <param name="OpenMenu">Esc in the world: the menu opens (it frees the mouse); while the session's closing card is up, Esc takes the card down first (S17).</param>
-/// <param name="Sleep">Enter on the closing card, or E at the player's own lit fire: sleep until the next play session (V12c), or <see langword="null"/> for none.</param>
+/// <param name="OpenMenu">Esc opens the menu and frees the mouse.</param>
+/// <param name="Sleep">E at a bed or the player's own lit fire: sleep until the next play session (V12c), or <see langword="null"/> for none.</param>
 /// <param name="DrinkByHand">E while aiming at water within reach: a drink by hand, with nothing held and without Spanish (N02), or <see langword="null"/> for none.</param>
 /// <param name="ToggleViewEffects">F7: the needs' effects on the view (dimmed edges, a blink, red edges) on or off (N05); the icons and the lines stay. <see langword="null"/> for none.</param>
 /// <param name="ToggleFullScreen">F11: borderless full screen (how an interactive run starts) and a window, and back. <see langword="null"/> for none.</param>

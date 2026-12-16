@@ -283,14 +283,21 @@ public sealed class NpcRoster
             throw new InvalidDataException($"{IndexPath} does not list the NPC file {string.Join(", ", unlisted)}.");
         }
 
-        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList(), ReadLessonSpeakers(bundle, out var entries), entries);
+        return new NpcRoster(ids.Select(id => Parse(Folder + id + ".json", GameData.HostText(bundle, Folder + id + ".json"), id)).ToList(), ReadLessonSpeakers(bundle, out var entries, out var suggestions), entries)
+        {
+            LessonSuggestions = suggestions,
+        };
     }
 
+    // Speech is built before LessonBook can resolve the lessons' line ids. Read model speakers alongside the pool speakers.
+    internal IReadOnlySet<(string Npc, string Phrase)> LessonSuggestions { get; private init; } = new HashSet<(string, string)>();
+
     // The lessons' speakers tables (CL09): game/lessons/<id>.json "speakers": { "<pool>": "<npc>" }, in the book's order. A bundle with no lessons has none.
-    private static Dictionary<string, string> ReadLessonSpeakers(ContentBundle bundle, out List<LessonSpeaker> entries)
+    private static Dictionary<string, string> ReadLessonSpeakers(ContentBundle bundle, out List<LessonSpeaker> entries, out HashSet<(string Npc, string Phrase)> suggestions)
     {
         var speakers = new Dictionary<string, string>(StringComparer.Ordinal);
         entries = [];
+        suggestions = [];
         if (!bundle.HostFilePaths.Contains(GameFiles.Lessons, StringComparer.Ordinal))
         {
             return speakers;
@@ -308,6 +315,26 @@ public sealed class NpcRoster
                 }
 
                 using var file = JsonDocument.Parse(GameData.HostText(bundle, path));
+                if (file.RootElement.TryGetProperty("steps", out var steps) && file.RootElement.TryGetProperty("npc", out var owner))
+                {
+                    foreach (var step in steps.EnumerateArray())
+                    {
+                        var npc = (step.TryGetProperty("npc", out var at) ? at : owner).GetString() ?? string.Empty;
+                        if (step.TryGetProperty("phrase", out var phrase))
+                        {
+                            suggestions.Add((npc, phrase.GetString() ?? string.Empty));
+                        }
+
+                        if (step.TryGetProperty("candidates", out var candidates))
+                        {
+                            foreach (var candidate in candidates.EnumerateArray())
+                            {
+                                suggestions.Add((npc, candidate.GetProperty("phrase").GetString() ?? string.Empty));
+                            }
+                        }
+                    }
+                }
+
                 if (file.RootElement.TryGetProperty("speakers", out var table))
                 {
                     foreach (var pool in table.EnumerateObject())

@@ -23,11 +23,14 @@ public static class OverlayMeshes
     public const int HighlightBars = 12;
 
     /// <summary>The highlight: a thin dark frame round the block, twelve bars of six faces each.</summary>
-    public static MeshBuffer Highlight(BlockPos block)
+    public static MeshBuffer Highlight(BlockPos block) =>
+        Highlight(new Box(block.X, block.Y, block.Z, block.X + 1, block.Y + 1, block.Z + 1));
+
+    internal static MeshBuffer Highlight(Box bounds)
     {
         var buffer = new MeshBuffer();
-        float x0 = block.X - HighlightMargin, y0 = block.Y - HighlightMargin, z0 = block.Z - HighlightMargin;
-        float x1 = block.X + 1 + HighlightMargin, y1 = block.Y + 1 + HighlightMargin, z1 = block.Z + 1 + HighlightMargin;
+        float x0 = bounds.X0 - HighlightMargin, y0 = bounds.Y0 - HighlightMargin, z0 = bounds.Z0 - HighlightMargin;
+        float x1 = bounds.X1 + HighlightMargin, y1 = bounds.Y1 + HighlightMargin, z1 = bounds.Z1 + HighlightMargin;
         const float T = HighlightThickness;
         foreach (var y in new[] { y0, y1 - T })
         {

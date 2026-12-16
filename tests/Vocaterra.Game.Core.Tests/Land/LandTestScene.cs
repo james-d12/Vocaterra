@@ -1,5 +1,7 @@
 using Vocaterra.Game.Core.Land;
+using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Land;
@@ -31,6 +33,13 @@ internal static class LandTestScene
 
         throw new InvalidOperationException("No second plot in the north meadow.");
     }
+
+    /// <summary>The shipped land rules with the forest clearing protected as a camp: Luna's old camp protection is gone (ON06), but the rule itself is data and stays testable.</summary>
+    public static LandData WithClearingCamp(int margin = 2) => TestGame.Data.Land with { ProtectedSites = [.. TestGame.Data.Land.ProtectedSites, new LandSite("forest.clearing", Protection.Camp, margin, false)] };
+
+    /// <summary>A new session on seed 42 whose land rules protect the forest clearing as a camp.</summary>
+    public static VoxelSession SessionWithClearingCamp(int margin = 2) =>
+        new(TestGame.Data.WithLand(WithClearingCamp(margin)), Seed, GuideSession.DefaultStartedAt, TestGame.Route(Seed), CreditRules.FullTyped, TestGame.NoLessons);
 
     /// <summary>The rules for a session's scene, built as the session builds them.</summary>
     public static LandRules RulesOf(VoxelSession session) => session.Land.Rules;

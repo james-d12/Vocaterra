@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.Component;
@@ -66,8 +65,6 @@ public sealed class SleepTests
         Assert.Equal(loaded.Lessons.Active?.Id, slept.Lessons.Active?.Id);
         Assert.Equal(loaded.Lessons.StepNumber, slept.Lessons.StepNumber);
         Assert.Equal(loaded.Lessons.OpenClass()?.Id, slept.Lessons.OpenClass()?.Id);
-        Assert.Equal(loaded.Deck.Status, slept.Deck.Status);
-        Assert.Equal(loaded.Deck.OfferedThisSession, slept.Deck.OfferedThisSession);
         Assert.Equal(loaded.Review, slept.Review);
         Assert.Equal(loaded.PhraseReview, slept.PhraseReview);
         Assert.Equal(loaded.RetryNote, slept.RetryNote);
@@ -95,7 +92,9 @@ public sealed class SleepTests
     public void ASleepAfterThePlayedFirstSessionGivesTheSaveAndTheGameASaveAndALoadGive()
     {
         var (session, _, _) = CampObjectiveTests.PlayCamp();
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        OpeningRig.MeetLuna(session); // Luna is met, takes the supplies the player gathered and walks to her cottage
+        Assert.True(session.HandOverToLuna());
+        OpeningRig.WalkLunaHome(session);
         OpeningAndEndingTests.TakeTheRoom(session);
         session.Step([]);
         Assert.True(session.SessionComplete);
@@ -107,7 +106,7 @@ public sealed class SleepTests
         var loaded = LoadOf(SaveOf(session), session);
         Sleep(session);
 
-        loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three bushes the camp picked grow back
+        loaded.RenewAtNight(); // the night's one change a load does not make (N06): the three wild bushes the player picked grow back
         SameAsALoad(loaded, session);
         Assert.Equal(2, session.Day);
         Assert.False(session.Lessons.IsUnlocked(session.Lessons.Book.Find("personas")!)); // the mayor was met too, but «Personas» comes after Luna's two classes (Z04)
@@ -120,12 +119,10 @@ public sealed class SleepTests
         var session = EndedFirstSession();
         session.Day = 2;
         session.Sitting = 2;
-        session.Deck.Enabled = true;
         session.OpenTalk("shopkeeper"); // the shopkeeper has no lesson: his own conversation
         session.Say("no sé"); // a second try waits for him
         session.EndTalk();
         Assert.NotEmpty(session.Retries.Pending);
-        _ = session.Deck.Request(); // "Review now" from the book
         session.Step([]);
 
         var loaded = LoadOf(SaveOf(session), session);
@@ -133,8 +130,6 @@ public sealed class SleepTests
 
         SameAsALoad(loaded, session);
         Assert.Empty(session.Retries.Pending);
-        Assert.Equal(DeckStatus.Idle, session.Deck.Status);
-        Assert.False(session.Deck.OfferedThisSession);
         Assert.Null(session.PhraseReview);
     }
 

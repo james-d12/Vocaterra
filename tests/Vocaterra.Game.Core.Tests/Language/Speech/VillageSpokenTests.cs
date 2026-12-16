@@ -45,6 +45,32 @@ public sealed class VillageSpokenTests(ITestOutputHelper output)
         }
     }
 
+    [ModelFact(needsKokoro: true)]
+    [Trait(TestSpeed.Trait, TestSpeed.Slow)]
+    public void RosaHearsTheFullRequestAtHerOfferAndAfterTheRoomIsGiven()
+    {
+        using var session = TestGame.NewSession();
+        Assert.True(session.StartWorker().WaitUntilReady((int)HangGuard.Scale(60000)), HangGuard.Hung("the worker was not ready", 60000));
+        Stage.TeleportToNpc(session, "innkeeper");
+        _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam");
+        foreach (var prompt in new[] { "innkeeper.offer", "innkeeper.given" })
+        {
+            const string line = "quiero una habitación por favor";
+            _ = session.SubmitSpeak(line);
+            var turn = Drain(session).Turn!;
+            output.WriteLine($"{prompt} heard '{turn.Line}' ({turn.Confidence:0.00}) -> {turn.Intent}");
+            Assert.Equal(prompt, turn.Prompt);
+            Assert.Equal(line, turn.Line);
+            Assert.Equal("request_item", turn.Intent);
+            Assert.Equal("habitación", turn.Slots["item"]);
+            Assert.True(turn.Communicated);
+            Assert.False(turn.FailForward);
+            Assert.True(session.LodgingGiven);
+            Assert.Equal(prompt == "innkeeper.offer", turn.HostEvents.Contains("innkeeper.room"));
+        }
+    }
+
     private static AppliedTurn Drain(VoxelSession session)
     {
         var deadline = HangGuard.DeadlineAfter(120000);

@@ -62,8 +62,8 @@ public sealed class InnTests
         Assert.Equal(BlockId.BedFoot, At(scene, x0 + 2, floor + 1, z0 + 5));
         Assert.Equal(BlockId.Bed, At(scene, x0 + 7, floor + 1, z0 + 5));
         Assert.Equal(BlockId.BedFoot, At(scene, x0 + 6, floor + 1, z0 + 5));
-        Assert.Equal(2, scene.Grid.BlocksOfKind(BlockId.Bed).Count);
-        Assert.Equal(2, scene.Grid.BlocksOfKind(BlockId.BedFoot).Count);
+        Assert.Equal(10, scene.Grid.BlocksOfKind(BlockId.Bed).Count);
+        Assert.Equal(10, scene.Grid.BlocksOfKind(BlockId.BedFoot).Count);
         Assert.True(scene.Grid.IsSolid(x0, floor + 1, z0 + 5)); // each head lies against the wall beside it
         Assert.True(scene.Grid.IsSolid(x0 + 8, floor + 1, z0 + 5));
         Assert.Equal(new BlockPos(x0 + 3, floor, z0 + 5), scene.Point("bed.inn")); // the stand cell at the foot of the west bed, which covers cols 1 and 2
@@ -160,12 +160,12 @@ public sealed class InnTests
     }
 
     [Fact]
-    public void Given_TheVillage_When_TheHousesAreCounted_Then_ThreeAreLabelledCasaAndNoneOverlapsAnythingElse()
+    public void Given_TheVillage_When_TheHousesAreCounted_Then_SixAreLabelledCasaAndTheSouthEastCottageIsReachable()
     {
         var layout = VoxelTestSupport.RouteDraft;
         var scene = VoxelTestSupport.BuildRoute(Seed);
 
-        Assert.Equal(["house1", "house2", "house3"], layout.Props.Where(p => p.Type == "house" && scene.LabelOf(p.Name!) == "casa").Select(static p => p.Name));
+        Assert.Equal(["house.shopkeeper", "house1", "house2", "house3", "house.luna", "house.mar"], layout.Props.Where(p => p.Type == "house" && scene.LabelOf(p.Name!) == "casa").Select(static p => p.Name));
         Assert.Equal("posada", scene.LabelOf("inn"));
 
         // house3's door is reached from the street: a path from the village's square to the cell in front of it.

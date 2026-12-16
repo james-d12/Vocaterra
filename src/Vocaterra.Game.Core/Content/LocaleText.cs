@@ -51,25 +51,29 @@ public sealed class LocaleText
     [
         "english", "lesson", "stepOf", "continue", "skip", "help", "startLesson", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
         "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
-        "objectiveComplete", "sessionCompleteTitle", "sessionCompleteLine", "sessionCompleteKeys",
+        "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
+        "objectiveComplete", "sessionCompleteLine",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",
         "summaryTitle", "summaryLessons", "summaryLessonDone", "summaryLessonAdvanced", "summaryWords", "summaryUnaided", "summaryReviewed", "summaryForms", "summaryPractise",
         "summaryPractiseNoSe", "summaryPractiseSlip", "summaryPractiseSupport", "summaryPractiseNone", "summaryReplay", "summaryNone", "summaryMore",
         "tensePres", "tensePret", "tensePerf", "tenseImpf", "tenseFut", "person1", "person2", "person3", "singular", "plural", "retryAgain", "handOverAsk", "handOverRetry", "handOverWrongGoods", "handOverTaken", "orderOfferAsk",
-        "warmupTitle", "warmupOffer.one", "warmupOffer.other", "warmupStart", "warmupAsk", "warmupDone.one", "warmupDone.other", "reviewNowHud",
         "dialogueKeyHints", "coachOffPrompt", "dialogueOlder.one", "dialogueOlder.other", "dialogueAbove.one", "dialogueAbove.other", "dialogueBelow.one", "dialogueBelow.other", "dialogueButtonHints", "dialogueSpeechOffButtonHints", "dialogueSpeechOffKeyHints", "dialogueListening", "dialogueThinking",
+        "chatFold", "chatExpand", "chatSelect", "chatListen", "chatActions", "chatPlay", "chatSlow",
         "dialogueYou", "dialogueYouSpoken", "supportPrefix", "supportOnHelp", "talkHint", "tipHeading", "newWord", "newWordToast", "audioSlot", "beaconDistance.one",
         "beaconDistance.other", "loadingSpeech", "controlsScroll", "gameSaved", "saveLater", "inventoryTitle",
         "inventoryHintsShort", "inventoryHints", "inventoryUsed", "craftingTitle", "craftingHints", "craftingCanMake", "craftingUses", "craftingByHand",
         "craftAnythingTitle", "craftAnythingSearch", "craftAnythingCount", "craftAnythingNone", "craftAnythingHints", "craftAnythingHintsShort", "craftAnythingStack", "craftAnythingNoRecipe", "craftAnythingMakes", "craftAnythingStation", "craftAnythingGive", "craftAnythingPoint",
-        "workbenchTitle", "fireTitle", "workbenchReady", "workbenchMissing", "playtestEndHint", "bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons",
-        "bookTabSaid", "bookTabDiary", "bookTitle", "bookHints", "bookHintsShort", "bookLines", "bookKnownNouns", "bookWithoutHelp", "bookSession", "bookNoVerbs", "bookNothingSaid",
+        "workbenchTitle", "fireTitle", "workbenchReady", "workbenchMissing", "lightFirePrompt", "fillBottlePrompt", "playtestEndHint", "bookTabNouns", "bookTabVerbs", "bookTabPhrases", "bookTabLessons",
+        "bookSearch", "bookNoMatches", "bookNoObjectives", "bookDoneCount", "bookFavs",
+        "bookSpeakers", "bookAll", "bookMet", "bookMistakes", "bookClear", "bookOnlyLessons", "bookAnyLesson",
+        "bookPin", "bookUnpin", "bookFavourite", "bookFavourited",
+        "bookTabSaid", "bookTabDiary", "bookTabObjectives", "bookTitle", "bookHints", "bookHintsShort", "bookLines", "bookKnownNouns", "bookWithoutHelp", "bookSession", "bookNoVerbs", "bookNothingSaid",
         "bookNothing", "bookChooseVerb", "bookVerbKey", "bookWhatYouSaid", "bookMoreBelow", "dueNow", "dueSeconds", "dueMinutes", "dueHours", "phraseHeard",
         "phraseHelpEnglishAndCard", "phraseHelpCardAndAudio", "phraseHelpAudioOnly", "phraseHelpNone", "phraseHeardCounts", "phraseCounts", "bookKnown",
         "bookNounCounts", "bookUsed", "bookUses.one", "bookUses.other", "bookFormCounts", "bookLast", "bookMeaning", "bookForms", "bookLessonCompletedIn",
         "bookLessonCompleted", "bookLessonInProgress", "bookLessonNotStarted", "bookUnit", "bookUnitSteps", "bookLessonCounts", "bookSaidSession", "bookSaidWhere",
         "bookSaidVoice", "bookSaidTyped", "bookSaidButton", "bookSaidLessonStep", "bookSaidLesson", "bookSaidCheck", "bookSaidDiary", "bookSaidTalk", "bookSaidTalkTo",
-        "bookPractise", "bookReviewNow", "bookReviewDue.one", "bookReviewDue.other", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
+        "bookPractise", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
         "reportTitle", "reportHintsFirst", "reportHintsSecond", "reportPlaceholder", "reportCancel", "reportSave", "reportBug", "reportFeature", "reportBlank",
         "reportSaved", "reportNotSaved", "checkTitle", "checkPre", "checkPost", "checkRecall", "checkComprehensionHint", "checkProductionPreface", "checkProductionHint",
         "checkDone", "checkItem", "checkThanks", "checkCounts", "checkThinking", "checkInLog", "checkCloseGame", "checkEnd", "checkListening", "checkAnswerHere",
@@ -77,7 +81,7 @@ public sealed class LocaleText
         "micFailed", "micContinue", "micRetry", "micSkip", "micEscSkip", "lessonMore", "replayHud", "classHud", "bookAskClass", "bookLessonMeet", "bookLessonNext", "bookSectionKnown", "bookSectionLearning", "bookSectionNotMet", "bookSectionWithoutHelp", "bookSectionWithHelp", "bookNounProgress", "bookNounNote", "bookDidLabel", "bookStatHeard", "bookStatRead", "bookStatSaid", "bookStatCorrect", "bookHelpNow", "bookLampCard", "bookLampCardNote", "bookLampAudio", "bookLampAudioNote", "bookHelpFades", "bookStatWithHelp", "bookStatWithoutHelp", "bookStatChoices", "bookStatDontKnow", "bookStatOther", "bookStatAnswered", "bookUnitsLabel", "bookUnitsDone", "bookHelpLabel", "bookPhrasesLabel", "bookStatHelpUsed", "bookStatDontKnowI", "bookStatRepeats", "bookStatTurns", "bookFeedbackLabel", "bookNothingHeard", "bookSaidPlaceLesson", "bookSaidPlaceLessonOnly", "bookSaidMeta", "bookOutcomeGood", "bookOutcomeSlip", "bookOutcomeMiss", "bookOutcomeHeld", "bookOutcomeHelp", "bookVerbsNote", "bookLegendSaid", "bookLegendTaught", "bookLegendNot", "craftMake", "craftRepair", "craftNeeds", "craftNeedsStation", "craftFull",
         "craftMissing", "needBottle", "playtestThanks", "playtestRecallThanks", "playtestSaved", "speechUnavailable", "turnNotChecked",
         "autosaved", "greyNewWord",
-        "sleepHud", "reviewNothingDue", "sleepCard", "sleepPrompt", "sleepBedLocked", "endedAtInn", "endedAtFire", "endedAtCamp", "endedWhereFell", "endedAnywhere", "sleptToast", "bookLessonOpen", "bookLessonAfter",
+        "sleepHud", "reviewNothingDue", "sleepPrompt", "sleepBedLocked", "endedAtInn", "endedAtFire", "endedAtCamp", "endedWhereFell", "endedAnywhere", "sleptToast", "bookLessonOpen", "bookLessonAfter",
         "bookLessonsAllDone", "foodKept", "drinkKept", "plantedBush", "plantFar", "plantOccupied", "plantFull", "landVillage", "landCamp", "landRoad", "landTakeBack", "buildFar", "buildOccupied", "buildNoNeighbour", "buildNoRoom", "buildWrongGround", "buildOverlaps", "toggleFar", "toggleTrap", "plotVillage", "plotCamp", "plotRoad", "plotOutside", "plotWater", "plotTree", "plotNotGround", "plotSteep", "plotMarked", "plotOwnedHere", "plotOwnedAlready", "plotHud", "plotHudOwned", "diedHunger", "diedThirst", "chestRest", "beaconBelongings",
         "plotBought", "plotSaleFailed", "plotBeacon", "campBeacon", "landStakeAsk", "landPlotAsk",
         "campOutside", "campNotLevel", "campBlocked", "campPlayer", "campNoWake", "campHave", "campPlaced", "campPacked", "campPackFull", "campKitBack",
@@ -379,7 +383,7 @@ public sealed class LocaleText
         ArgumentNullException.ThrowIfNull(objective);
         ArgumentNullException.ThrowIfNull(isKnown);
         var pieces = new List<ObjectivePiece>();
-        var allKnown = objective.Steps.All(step => isKnown(step.Noun));
+        var allKnown = objective.Spec.Steps.All(step => step.ActionKey is not null || isKnown(step.Noun));
         pieces.Add(new ObjectivePiece(objective.Title, ObjectivePieceKind.Title));
         if (!allKnown)
         {
@@ -395,8 +399,10 @@ public sealed class LocaleText
                 pieces.Add(new ObjectivePiece(" · ", ObjectivePieceKind.Plain));
             }
 
-            pieces.Add(new ObjectivePiece(step.Label, ObjectivePieceKind.Word, step.Done));
-            if (!isKnown(step.Noun) && NounSupport(step.Noun) is { } gloss)
+            var action = objective.Spec.Steps[i].ActionKey;
+            var label = action is null ? step.Label : Ui(action, ("label", step.Label));
+            pieces.Add(new ObjectivePiece(label, ObjectivePieceKind.Word, step.Done));
+            if (action is null && !isKnown(step.Noun) && NounSupport(step.Noun) is { } gloss)
             {
                 pieces.Add(new ObjectivePiece(" (" + gloss + ")", ObjectivePieceKind.Support, step.Done));
             }

@@ -340,6 +340,12 @@
                     "enum": [
                       "grant_lodging"
                     ]
+                  },
+                  "asked": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 },
+                    "description": "Noun lemmas that count as a request for lodging. An explicit yes at the offer needs no noun."
                   }
                 },
                 "description": "Y05: the player is given lodging, for good: the inn's bed (a sleep place whose access is lodging) can be slept at from then on. No fee, no expiry. The first time raises the world event lodging_granted; a second grant changes nothing."

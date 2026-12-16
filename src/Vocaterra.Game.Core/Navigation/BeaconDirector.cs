@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Physics;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Simulation;
@@ -7,13 +8,13 @@ using Vocaterra.Game.Core.World;
 namespace Vocaterra.Game.Core.Navigation;
 
 /// <summary>
-/// Where the beacon stands: on a named point at the start (<c>--beacon</c>, or the guide's camp for a new game, S13), on the session's arrow while
+/// Where the beacon stands: on a named point at the start (<c>--beacon</c>, or the forest clearing for a new game, S13), on the session's arrow while
 /// there is one (S3), and nowhere once the player has reached it. An arrival is a world event (<see cref="WorldEvents.BeaconReached"/>, village-plan V02): the
 /// session logs it for its own arrow (<see cref="VoxelSession.Step"/>, whose reach takes the arrow down first), and this class for a beacon it placed itself.
 /// </summary>
 public sealed class BeaconDirector
 {
-    /// <summary>The point the beacon stands on at the start of a new game: the guide's camp, at the foot of the trail from the player's own camp (S13; <c>game/session.json</c>'s <c>beaconStart</c>, C07).</summary>
+    /// <summary>The point the beacon stands on at the start of a new game: the forest clearing, at the foot of the trail from the mountain ledge (S13; <c>game/session.json</c>'s <c>beaconStart</c>, C07).</summary>
     public string StartPoint => _session.Data.Objectives.BeaconStart;
 
     private readonly GuideSession _session;
@@ -44,9 +45,20 @@ public sealed class BeaconDirector
     /// <param name="loaded">Whether the game was loaded from a save.</param>
     public void PlaceAtStart(Scene scene, string? requested, bool loaded)
     {
+        string Label(string name)
+        {
+            if (scene.Labels.TryGetValue(name, out var label))
+            {
+                return label;
+            }
+
+            var destination = _session.Data.Objectives.Objectives.FirstOrDefault(o => o.Destination == name);
+            return destination is null ? scene.LabelOf(name) : _session.Locale.Find($"objective.{destination.Id}.destination") ?? scene.LabelOf(name);
+        }
+
         if (requested is { } point && !string.Equals(point, "none", StringComparison.Ordinal))
         {
-            if (Beacon.SetPoint(scene, point, scene.LabelOf(point)))
+            if (Beacon.SetPoint(scene, point, Label(point)))
             {
                 _log($"beacon: {point} at {Beacon.Target!.Value.X},{Beacon.Target.Value.Y},{Beacon.Target.Value.Z}");
             }
@@ -56,7 +68,7 @@ public sealed class BeaconDirector
             }
         }
 
-        if (requested is null && !loaded && Beacon.SetPoint(scene, StartPoint, scene.LabelOf(StartPoint)))
+        if (requested is null && !loaded && Beacon.SetPoint(scene, StartPoint, Label(StartPoint)))
         {
             _log($"beacon: {StartPoint} at {Beacon.Target!.Value.X},{Beacon.Target.Value.Y},{Beacon.Target.Value.Z} (the walk down the trail)");
         }
@@ -79,6 +91,13 @@ public sealed class BeaconDirector
     public void Sync()
     {
         var pointer = _session.Pointer;
+        // A block-centred beam would jump behind a smoothly moving figure. Keep the navigation
+        // target for saves and pins, but show it only when Luna has stopped to wait.
+        if (pointer?.Point == NpcService.GuideAgent && _session is VoxelSession { Journey.IsWalking: true })
+        {
+            pointer = null;
+        }
+
         if (!ReferenceEquals(pointer, _shownPointer))
         {
             _shownPointer = pointer;
@@ -105,6 +124,12 @@ public sealed class BeaconDirector
     /// </summary>
     public void ClearIfReached(VoxelSimulation sim)
     {
+        // VoxelSession checks whether the player can actually use the bed, including walls and height.
+        if (_shownPointer is { } pointer && _session is VoxelSession session && session.PointsToRest(pointer))
+        {
+            return;
+        }
+
         var label = Beacon.Label;
         var point = Beacon.Name ?? label;
         var own = _shownPointer is null;

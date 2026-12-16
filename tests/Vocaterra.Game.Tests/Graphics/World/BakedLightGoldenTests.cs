@@ -54,14 +54,15 @@ public sealed class BakedLightGoldenTests
         Assert.Equal(Expected, actual);
     }
 
+    // ON05: the lantern now touches its support and the village door uses the two-part oak artwork. Solid props receive local light. The cave is unchanged.
     // Re-recorded by I08a: the hash covers each vertex's V, which is the atlas row over the atlas height, and the gear icons grew the colour rows from 15 to 17 (the atlas from 480 to 544 texels high); K05 grew them to 18 (576 texels) for the oak icons and K04 to 19 (608 texels) for the oak door and trapdoor cells. V is the one input of the hash that depends on the atlas size; the positions, the colours and U do not.
     private static readonly string[] Expected =
     [
-        "Day: DABA7F89DC43116B",
-        "Dusk: 20BB7759C30797DF",
-        "Night: 4B99A20CB49FC815",
-        "Dawn: 139BCB0E9927B251",
+        "Day: 95B389DC3FEE2666",
+        "Dusk: D4D00B34432214A2",
+        "Night: B7747BE3CAEF626D",
+        "Dawn: 7E0C5E8076412127",
         "Cave: 80B92AD1F4D389D5",
-        "NoAo: 20BB7759C30797DF",
+        "NoAo: D4D00B34432214A2",
     ];
 }

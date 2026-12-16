@@ -67,8 +67,7 @@ public sealed record LessonView(
 /// <param name="Title">The lesson's English title.</param>
 /// <param name="English">One line about it.</param>
 /// <param name="Resume">Whether the learner has begun it already.</param>
-/// <param name="Warmup">Whether it is the review deck's warm-up (X06) and not a lesson: the strip then offers Start and Skip.</param>
-public sealed record LessonOffer(string LessonId, string Title, string English, bool Resume, bool Warmup = false);
+public sealed record LessonOffer(string LessonId, string Title, string English, bool Resume);
 
 /// <summary>One step of a lesson as the record shows it: the step's id and how it ended.</summary>
 /// <param name="StepId">The step's id.</param>
@@ -783,7 +782,7 @@ public sealed partial class LessonRunner
     // A turn the session applied. Only a turn at the lesson's NPC, while a repeat or answer step waits, is the lesson's. Returns whether the lesson took the
     // turn (the core understood it): the lesson then speaks for the guide, so her ordinary reply is not shown (S17). A turn the core did not understand, or that
     // the recognizer was unsure of, is not taken: her not-understood line and the help lines stay.
-    internal bool OnTurn(GuideTurn turn)
+    internal bool OnTurn(GuideTurn turn, string? replay)
     {
         if (!Engaged || Active is not { } lesson || !string.Equals(turn.Npc, CurrentNpcOf(lesson), StringComparison.Ordinal))
         {
@@ -833,7 +832,7 @@ public sealed partial class LessonRunner
             else
             {
                 var other = OtherFuture(step, turn);
-                Finish(lesson, state, StepOutcome.Done, other ?? (turn.Errors.Count == 0 ? null : "with a slip"));
+                Finish(lesson, state, StepOutcome.Done, other ?? (turn.Errors.Count == 0 ? null : "with a slip"), replay);
                 if (other is not null && (step.Tense == TaughtVerbForm.SimpleFuture ? step.FutureNote : step.PresentNote) is { } note && _activeId is not null)
                 {
                     // Correct Spanish is never a miss (S27, V16): the future said another right way is credited, and the next step opens with a gentle note naming the form this
@@ -1081,10 +1080,15 @@ public sealed partial class LessonRunner
 
     // ---- Steps.
 
+    // A repeat request can also introduce a listening question. The turn supplies its text and
+    // slow audio once. Skipping the request or resuming the lesson still plays the lesson cue.
+    internal bool ReplayingListenLine { get; private set; }
+
     // A step begins: its state is fresh, its sounds are queued and the support state follows. `advanced` is true when the learner reached the step from the one before it (not a lesson
     // starting or taken up again after a pause or a load).
-    private void Enter(LessonDefinition lesson, State state, bool advanced = false)
+    private void Enter(LessonDefinition lesson, State state, bool advanced = false, string? replay = null)
     {
+        ReplayingListenLine = false;
         var step = lesson.Steps[state.Step];
         state.Asked = null;
         if (step.Meeting is { } meeting && (advanced || state.Step == 0) && _session.FirstTalkWith(lesson.NpcOf(step)) != string.Equals(meeting, "first", StringComparison.Ordinal))
@@ -1138,7 +1142,12 @@ public sealed partial class LessonRunner
         Emit(LessonEventKind.StepStarted, lesson, state, step, null, step.Phrase ?? step.Line?.LineId ?? step.Event);
         if (step.Line is { } line)
         {
-            _session.Support.Enqueue(new AudioCue(line.Speaker, line.Text, line.LineId, "lesson"));
+            ReplayingListenLine = step.Type == LessonStepType.Listen && line.Text == replay && _session.TalkOpenOn(lesson.NpcOf(step));
+            if (!ReplayingListenLine)
+            {
+                _session.Support.Enqueue(new AudioCue(line.Speaker, line.Text, line.LineId, "lesson"));
+            }
+
             _session.NoteNpcLine(lesson.NpcOf(step), line.Text); // what "Otra vez, por favor" repeats (S17)
         }
 
@@ -1191,21 +1200,21 @@ public sealed partial class LessonRunner
         return best;
     }
 
-    private void Finish(LessonDefinition lesson, State state, StepOutcome outcome, string? detail)
+    private void Finish(LessonDefinition lesson, State state, StepOutcome outcome, string? detail, string? replay = null)
     {
         var step = StepOf(lesson, state);
         state.Outcomes.Add((step.Id, outcome));
         Emit(LessonEventKind.StepDone, lesson, state, step, outcome, detail);
         if (step.Type == LessonStepType.Review && outcome == StepOutcome.Done)
         {
-            _session.NoteReviewed(step.Phrase!, "lesson"); // the summary card counts the phrases reviewed (X06)
+            _session.NoteReviewed(step.Phrase!, "lesson"); // the summary log counts the phrases reviewed (X06)
         }
 
         state.Asked = null;
         if (state.Step + 1 < lesson.Steps.Count)
         {
             state.Step++;
-            Enter(lesson, state, advanced: true);
+            Enter(lesson, state, advanced: true, replay: replay);
             return;
         }
 

@@ -10,7 +10,17 @@
     {
       "answerId": "room",
       "canonical": "quiero una habitación por favor",
-      "aliases": ["una habitación por favor", "quiero una habitación", "hay una habitación"]
+      "aliases": ["una habitación por favor", "quiero una habitación", "hay una habitación", "quiero una cama por favor", "quiero una cama", "hay una cama", "hay una habitación aquí", "hay habitaciones", "una cama por favor"]
+    },
+    {
+      "answerId": "yes",
+      "canonical": "sí por favor",
+      "aliases": ["sí", "sí gracias", "sí quiero", "por favor sí", "claro", "claro que sí", "de acuerdo", "sí claro"]
+    },
+    {
+      "answerId": "no",
+      "canonical": "no gracias",
+      "aliases": ["no", "no muchas gracias", "gracias no", "no quiero una habitación"]
     },
     { "include": "help-dont-know" },
     {

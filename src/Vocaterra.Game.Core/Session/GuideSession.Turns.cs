@@ -30,7 +30,6 @@ public abstract partial class GuideSession
             ? new GuideScene(Viewpoint, cursor, Pointer is not null, Inventory: LiveInventory, PromptOverride: phraseReview?.Prompt ?? LessonPrompt, Credited: Lessons.CreditedPhrases, OrderHeld: OrderHeldAt(CurrentNpc), ClosedGifts: ClosedGifts, Grant: TeachingNpc is null ? null : PlanGrant(), Offer: BakeOfferOf(CurrentNpc, asked: true), WeatherKey: WeatherKey, Land: PlotFactsFor(CurrentNpc), LessonHolds: Lessons.ShopHeldAt(CurrentNpc))
             : new GuideScene(Viewpoint, review.Target, Pointer is not null, Review: true, Inventory: LiveInventory, WeatherKey: WeatherKey);
         var turn = _npcs.Say(CurrentNpc, line, scene, StoredTime, StateDigest());
-        PhraseReview? answeredReview = null;
         if (review is not null && turn.Communicated)
         {
             EndReview(); // understood: the question is answered (a line the guide did not understand leaves it open for another try)
@@ -38,7 +37,6 @@ public abstract partial class GuideSession
         else if (phraseReview is not null && turn.Communicated && !IsHelpRequest(turn) && ReferenceEquals(phraseReview, PhraseReview))
         {
             PhraseReview = null; // answered (a request for help leaves the review open: the card goes up and the next line is the answer)
-            answeredReview = phraseReview;
         }
 
         if (turn.Pointer is { Blocks: > 0 } pointer)
@@ -49,13 +47,7 @@ public abstract partial class GuideSession
         turn = AsClassAnswer(turn);
         LastWordTurn = Words.RecordTurn(turn, turn.CreditKind, Credit, StoredTime.UnixSeconds);
         RecordTurnLine(turn, StoredTime.UnixSeconds); // the learner's history (S19): the synchronous path records its lines like the worker's
-        var afterwards = AfterTurn(turn, Tick, StoredTime.UnixSeconds, phraseReview, support);
-        if (answeredReview is not null)
-        {
-            Deck.AfterAnswer(answeredReview); // the next item of the warm-up is asked, once this answer has been counted (X06)
-        }
-
-        return afterwards;
+        return AfterTurn(turn, Tick, StoredTime.UnixSeconds, phraseReview, support);
     }
 
     /// <summary>
@@ -263,7 +255,6 @@ public abstract partial class GuideSession
     internal AppliedTurn Apply(TurnOutcome outcome)
     {
         WordTurnResult? words = null;
-        PhraseReview? answeredReview = null;
         if (!outcome.Cancelled && outcome.Turn is { } turn)
         {
             if (outcome.Request.Review is { } review && turn.Communicated && ReferenceEquals(review, Review))
@@ -273,7 +264,6 @@ public abstract partial class GuideSession
             else if (outcome.Request.PhraseReview is { } phraseReview && turn.Communicated && !IsHelpRequest(turn) && ReferenceEquals(phraseReview, PhraseReview))
             {
                 PhraseReview = null;
-                answeredReview = phraseReview;
             }
 
             if (turn.Pointer is { Blocks: > 0 } pointer)
@@ -289,11 +279,6 @@ public abstract partial class GuideSession
             if (!ReferenceEquals(shown, turn))
             {
                 outcome = outcome with { Turn = shown }; // the lesson took the turn, or the guide says her last line again (S17)
-            }
-
-            if (answeredReview is not null)
-            {
-                Deck.AfterAnswer(answeredReview); // the next item of the warm-up is asked, once this answer has been counted (X06)
             }
         }
         else if (!outcome.Cancelled && outcome.Grade is { } grade && outcome.Request.Check is { } item)
@@ -333,6 +318,11 @@ public abstract partial class GuideSession
                 false,
                 diaryGrade.Errors ?? [],
                 diaryGrade.Words ?? []));
+        }
+        else if (!outcome.Cancelled && outcome.Grade is { } practiceGrade && outcome.Request.Practice is { } practice)
+        {
+            // ON02: direct journal practice feeds the single learning history without any NPC or world side effects.
+            return new AppliedTurn(outcome, words) { Practice = ApplyPracticeGrade(practice, practiceGrade, outcome.Request.Now.UnixSeconds) };
         }
 
         return new AppliedTurn(outcome, words);
@@ -428,7 +418,7 @@ public abstract partial class GuideSession
         }
         else if (gameEvent is WorldEvent world)
         {
-            Tips.Offer(world); // a first-time tip waits for the event it explains (S16), with its filters (C06)
+            Tips.Offer(world);
             Lessons.OnEvent(world); // a lesson's do step waits for a world event (S16)
             OnWorldEvent(world);
         }

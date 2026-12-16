@@ -310,11 +310,19 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
     }
 
     [Fact]
-    public void NothingGrowsOnAPathOrBesideAPropAndTheEdgeIsThinner()
+    public void NoScatteredPlantsGrowOnAPathOrBesideAPropAndTheEdgeIsThinner()
     {
         var scene = BuildRoute(Seed);
         var grid = scene.Grid;
         var margin = RouteDraft.Undergrowth.RouteMargin;
+        // ON05 plants flowers and ferns by hand beside the cottages. Check those exact cells separately.
+        var garden = new HashSet<(int X, int Z)>();
+        foreach (var prop in RouteDraft.Props.Where(static p => p.Type == "block" && BlockDefinition.IsUndergrowth(p.Block)))
+        {
+            Assert.Equal(prop.Block, grid.GetBlock(prop.X, grid.HighestBlock(prop.X, prop.Z), prop.Z));
+            garden.Add((prop.X, prop.Z));
+        }
+
         var hard = new List<BlockPos>();
         foreach (var kind in new[] { BlockId.Path, BlockId.Planks, BlockId.Table, BlockId.Stall, BlockId.Wall, BlockId.Roof, BlockId.Fence, BlockId.FireRing, BlockId.Sign, BlockId.Bridge })
         {
@@ -333,7 +341,7 @@ public sealed class UndergrowthTests(ITestOutputHelper output)
                 {
                     var x = p.X + dx;
                     var z = p.Z + dz;
-                    if (!grid.InBounds(x, 0, z))
+                    if (!grid.InBounds(x, 0, z) || garden.Contains((x, z)))
                     {
                         continue;
                     }

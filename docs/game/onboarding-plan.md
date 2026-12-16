@@ -31,6 +31,27 @@ When Luna needs help, start with «Necesito madera y fruta. ¿Me ayudas?». Show
 When the player returns, reuse one familiar word in the exchange. On the bridge, Mar can greet Luna with
 «¡Hola, Luna! ¿Qué tal?». Leave his directions lesson and fruit order for a later visit.
 
+### Route and lesson order
+
+Use the mountain ledge as the viewpoint. Shorten the trail to the clearing around (176, 186).
+Follow the forest road to the west landing (226, 205), cross to Mar on the east bank (238, 205)
+and stop at the cottage on the woodland approach. The inn is on the south side of the road into
+the square. Keep both meadow plots and the eastern pass accessible. These are map coordinates (x, z).
+Use named places in navigation so that the cottage and its marker can move together during playtesting.
+
+| Encounter | First action and language | Familiar language | Where it comes back |
+| --- | --- | --- | --- |
+| Luna in the clearing | Answer a wave with *hola*, then exchange names with *me llamo*. | Repeat the greeting in the name exchange. | Mar greets Luna. Rosa asks the player's name. |
+| Supplies | Recognise *madera* and *fruta* while gathering. | Hear one of the nouns when giving the items to Luna. | Mar asks for fruit on a later visit. Wood goes into recipes. |
+| River and bridge | Hear *el río*, *el puente* and *el pueblo* as they come into view. | Recognise *hola* as Mar greets Luna. | Ask for directions in *El pueblo*. |
+| Rosa | Ask for *una habitación* using *quiero* and *por favor*. | Greet Rosa and introduce yourself. | Ask the shopkeeper for bread or water. |
+| Stall and workbench | Buy supplies, then use a recipe that makes something useful. | Ask politely and recognise the material names. | Make a torch when setting up a home. |
+| Player camp | Place a torch on the ring to light *el fuego*. | Reuse *madera* and the workbench action. | Rest or cook at the lit fire. |
+
+Keep the [curriculum](curriculum-plan.md)
+as a record of the earlier lesson. The handover is the story requirement under D-game-44.
+A player who skips every speaking exercise can still meet Luna, deliver the goods and find Rosa.
+
 ## ON01 · Fix distracting feedback first
 
 - **Phrase audio.** In [Mar's focus list](../../content/game-v1/game/npcs/fisher.json) the bakery precedes the smithy.
@@ -55,16 +76,15 @@ and Mar's voice each time. Clear grass twice, walk from path to gravel and turn 
 | Place | Player intent | Behaviour |
 | --- | --- | --- |
 | Conversation | Use Spanish with someone | Bring back a familiar phrase when it fits the exchange. Keep a lesson recap short and inside the conversation. |
-| Journal | Find something and practise it now | Start optional practice from a phrase, a correction or a favourite. Return to the same entry afterwards. |
+| Journal | Find and listen to a phrase | Search the journal, revisit a correction, save a favourite or replay a recording. Start a completed lesson again with its teacher. |
 | Diary tab | Describe what happened | Keep guided questions grounded in the day's events, the entries and the optional bedtime offer. Skipping has no progression cost. |
 
 Reuse the existing [phrase progress](../../src/Vocaterra.Game.Core/Language/Phrases/PhraseProgress.cs) and
 [review scheduling](../../src/Vocaterra.Game.Core/Language/Phrases/ReviewDeck.cs). Remove the separate warm-up
-offer at Luna and the trip triggered by **Review now**. Decouple a practice prompt from opening a live NPC turn.
-Practising an order must never spend coins, transfer items or advance a quest. A replay or a favourite earns no
-speaking credit. Keep assisted and independent attempts distinct and respect the existing spacing rules.
+offer at Luna and the trip triggered by **Review now**. Keep speaking practice in conversations.
+Listening to a recording or saving a favourite earns no speaking credit. Keep assisted and independent attempts distinct and respect the existing spacing rules.
 
-**Check.** Practise away from Luna, close and reopen the book, then use the phrase in an appropriate conversation.
+**Check.** Replay a favourite away from Luna, close and reopen the book, then use the phrase in an appropriate conversation.
 Verify one learning history, no duplicate credit and no pending warm-up, daily reminder or new objective.
 
 ## ON03 · One conversation panel
@@ -74,7 +94,7 @@ out-of-chat tasks. Keep the latest exchange readable at the chosen text size, ex
 player scroll back. Rewrite wordy introductions and remove repeated control instructions.
 
 Fold *Puedes decir* into a collapsible list. Let the NPC finish speaking. Each suggestion has its own meaning,
-normal and slow audio, favourite and practice actions. Do not play the list on arrival. Preserve fading help and
+normal and slow audio and a favourite button. Do not play the list on arrival. Preserve fading help and
 keep answers hidden during unaided recall. Make encountered phrases easy to find in the journal.
 
 **Check.** At 1280 × 720 and a larger viewport, try enlarged text, long translations, typing, speech, help,
@@ -88,11 +108,11 @@ and mouse access with the suggestions folded and expanded.
 - Share search across nouns, verbs, phrases and **What I said**. Support Spanish and English where available,
   including conjugated forms. Accept missing accents in searches and retain correct spelling in results.
 - Group **What I said** by session and conversation. Filter by speaker, lesson or mistakes. Show the original,
-  outcome, available correction and a way to try again. Distinguish diary answers from NPC dialogue.
+  outcome and available correction. Distinguish diary answers from NPC dialogue.
 - Put encountered phrases first. Offer favourites and filters for speaker and familiarity. Keep the existing
   Diary tab in the same book. Test additional tabs against the smaller spread before committing to their layout.
 
-**Check.** Find *panadería* using `panaderia`, revisit Mar's exchange, practise a saved phrase, pin a different
+**Check.** Find *panadería* using `panaderia`, revisit Mar's exchange, replay a saved phrase, pin a different
 objective and finish it. Check empty states, long histories, restored selection and current-version save/load.
 
 ## ON05 · Expand the village and grow wild fruit
@@ -140,6 +160,23 @@ fixed bushes. Keep player-built camps available.
 3. **Settle in.** Finish at Luna's cottage, make her findable there for later conversations and direct the player
    to Rosa. Save the journey stage and Luna's position or last safe waypoint. Never duplicate her or the handover.
 
+### Integration checks for the opening
+
+- [Objective.Hold](../../src/Vocaterra.Game.Core/Session/Objective.cs) already reads the bag until a checklist completes.
+  Keep the delivery outstanding while the bag is full. Recheck both stacks when accepting the handover,
+  remove them together and preserve the completed counts. The catalogue maps *fruta* to berries and
+  *manzana* to apples. Test a bag containing both.
+- [ObjectiveSpec.EndsSession](../../src/Vocaterra.Game.Core/Session/ObjectiveBook.cs) excludes ordinary orders.
+  Test both orders of events, getting a room first and helping Luna first. Neither an early visit to Rosa
+  nor a collapse should mark Luna's delivery complete. A prior room grant must survive the walk.
+- [SleepPlaces](../../src/Vocaterra.Game.Core/Session/SleepPlaces.cs) serves both sleeping and recovery.
+  Verify the forest recovery point never offers a bed. When the guide ring disappears, ensure the forge
+  cannot complete the player's fire objective.
+- [Session skipping](../../src/Vocaterra.Game.Core/Session/VoxelSession.Skip.cs) used the water step to simulate
+  the shopkeeper's bottle. Check that the farmer's later order can still be filled after a skip and in normal play.
+- Test exhaustion of the whole nearby patch before the first sleep. Nightly regrowth alone cannot solve that case.
+  Check that gathering replacement supplies still works with needs disabled.
+
 ### Camp dependencies to replace together
 
 | Area | Work |
@@ -160,8 +197,8 @@ name the new action, new Spanish, familiar language reused and the next opportun
 steps. Introduce crafting later with a useful recipe. When camping becomes relevant, make **Light the fire**
 the objective and show the action at a valid ring with a torch. Test both crafting and actually lighting it.
 
-**Playtest choices.** Start by offering bottle filling at the river without blocking the walk. Try gentler needs
-until the first night and recovery near the forest encounter until lodging is available. Check that a slow reader
+**Playtest choices.** Start by offering bottle filling at the river without blocking the walk. Use the player's needs
+settings from the start. Keep recovery near the forest encounter until lodging is available. Check that a slow reader
 can reach the inn comfortably. Adjust these choices, quantities and distances from playtests.
 
 ## Separate work after the opening
@@ -176,5 +213,5 @@ can reach the inn comfortably. Adjust these choices, quantities and distances fr
 
 Give a new player no spoken directions. Observe where they hesitate, miss an action or lose Luna. Can they
 explain what Luna needs, find supplies, recognise a phrase on the walk and reach the inn? Can they later find
-that phrase, hear the right voice and practise from the journal without a trip back? Repeat with typed input,
+that phrase, hear the right voice and replay the phrase from the journal without a trip back? Repeat with typed input,
 voice and enlarged text. Record the specific points of confusion before adding more instructions.

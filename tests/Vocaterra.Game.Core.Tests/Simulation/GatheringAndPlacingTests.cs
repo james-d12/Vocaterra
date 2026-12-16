@@ -212,8 +212,8 @@ public sealed class GatheringAndPlacingTests
         var scene = BuildRoute(42);
         var grid = scene.Grid;
 
-        // The trunk nearest the guide's camp (the walk starts there): its lowest block, and the column's blocks above it.
-        var camp = scene.Point("camp.guide");
+        // The trunk nearest the forest clearing.
+        var camp = scene.Point("forest.clearing");
         var trunkBase = grid.BlocksOfKind(BlockId.Trunk)
             .GroupBy(static p => (p.X, p.Z))
             .Select(g => (Column: g.Key, Base: g.Min(static p => p.Y)))
@@ -286,7 +286,7 @@ public sealed class GatheringAndPlacingTests
         sim.SetRecipes([torch]);
         sim.GrantItems(ItemId.Wood, 2);
 
-        // The workbench is at the guide's camp, a long walk from the player's camp where the player starts, and far from the village square.
+        // The workbench is in the village near the smithy.
         var workbench = scene.Point("workbench");
         Assert.False(sim.StationInReach(BlockId.Table));
         var village = scene.Point("village");
@@ -307,11 +307,12 @@ public sealed class GatheringAndPlacingTests
         Assert.Equal(CraftResult.NoSuchRecipe, sim.CanCraft(5));
         Assert.Equal(CraftResult.MissingIngredients, sim.CanCraft(0));
 
-        // Light the unlit fire ring: stand next to it and put the torch on its middle cell.
-        var ring = scene.Point("firering");
+        // Extinguish the forge and relight its ring with the newly crafted torch.
+        var ring = scene.Point("forge");
         sim.TeleportTo(new BlockPos(ring.X, ring.Y + 1, ring.Z + 3));
         var centre = new BlockPos(ring.X, ring.Y + 1, ring.Z);
-        Assert.Equal(BlockId.Air, sim.Grid.GetBlock(centre.X, centre.Y, centre.Z));
+        Assert.Equal(BlockId.PostTorch, sim.Grid.GetBlock(centre.X, centre.Y, centre.Z));
+        sim.Grid.SetBlock(centre.X, centre.Y, centre.Z, BlockId.Air);
         sim.Step([VoxelCommand.Place(ItemId.Torch, centre.X, centre.Y, centre.Z)]);
         Assert.Equal(BlockId.Torch, sim.Grid.GetBlock(centre.X, centre.Y, centre.Z));
         Assert.Equal(0, sim.Inventory.Count(ItemId.Torch));

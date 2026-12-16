@@ -104,8 +104,8 @@ public sealed class FrameView
     /// <summary>The check battery's screen (S11) while it runs, or <see langword="null"/>.</summary>
     public CheckScreen? Check { get; set; }
 
-    /// <summary>Whether the first-time tips are drawn (S16): an interactive run shows them, a scripted run only when asked.</summary>
-    public bool ShowTips { get; set; }
+    /// <summary>Whether to show the menu shortcut, even when no first-time tip is active.</summary>
+    public bool ShowControlsHint { get; set; }
 
     /// <summary>The bottom of the debug overlay this frame, or 0 when it is not drawn (U01): the tip box stands under it.</summary>
     public int DebugOverlayBottom { get; set; }
@@ -116,14 +116,17 @@ public sealed class FrameView
     /// <summary>The heading of the lesson step or offer in play (<c>Lesson · First words · step 1 of 7 · Say it</c>), or <see langword="null"/> (U02): the dialogue panel's header shows it.</summary>
     public LessonHeading? LessonHeading { get; set; }
 
+    /// <summary>The active lesson step shown inside chat while talking (ON03), or <see langword="null"/>.</summary>
+    public Core.Language.Lessons.LessonView? LessonStep { get; set; }
+
+    /// <summary>The lesson offer shown inside chat while talking (ON03), or <see langword="null"/>.</summary>
+    public Core.Language.Lessons.LessonOffer? LessonOffer { get; set; }
+
     /// <summary>Whether the greyscale view is on (<c>--greyscale</c>, S22; the menu's Greyscale row, and off while every noun counts as known): the book draws the icon of a noun that is not known yet in grey, as the world draws its block.</summary>
     public bool Greyscale { get; set; }
 
     /// <summary>Whether the run is the playtest profile (S22): the facilitator's label has a reserved place and the bubble keeps below it.</summary>
     public bool Playtest { get; init; }
-
-    /// <summary>The closing moment of the session (S17), or <see langword="null"/> when this view has none.</summary>
-    public SessionEnding? Ending { get; init; }
 
     /// <summary>The bug and feature report panel (S21), or <see langword="null"/> when the view has none.</summary>
     public ReportPanel? Report { get; set; }
@@ -151,9 +154,6 @@ public sealed class FrameView
 
     /// <summary>The HUD line of the player's plot (Y10, <c>Plot 10 × 10 · price 10 coins</c> or <c>Your land</c>), or <see langword="null"/> when the player is far from it and holds no stake.</summary>
     public string? PlotLine { get; set; }
-
-    /// <summary>The closing card's line offering the sleep for this frame (V12c: <c>Enter: sleep until morning and start session 2</c>), or <see langword="null"/>.</summary>
-    public string? EndingSleep { get; set; }
 
     /// <summary>How black the world is for this frame, 0 (clear) to 1 (black): the fade of a collapse (N03).</summary>
     public float FadeAlpha { get; set; }

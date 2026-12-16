@@ -9,19 +9,20 @@ using Vocaterra.Game.Core.Voxel;
 namespace Vocaterra.Game.Core.Tests.Navigation;
 
 /// <summary>
-/// Where the beacon stands: the guide's camp for a new game, a requested point or none, and nothing once the player is there; the arrival at a beacon the director
+/// Where the beacon stands: the forest clearing for a new game, a requested point or none, and nothing once the player is there; the arrival at a beacon the director
 /// placed is logged with its point's name (village-plan V02), the arrival at the session's own arrow by the session.
 /// </summary>
 public sealed class BeaconDirectorTests
 {
     [Fact]
-    public void ANewGameStartsWithTheBeaconOnTheGuidesCampAndALoadedOneWithout()
+    public void ANewGameStartsWithTheBeaconOnTheForestClearingAndALoadedOneWithout()
     {
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns);
         var lines = new List<string>();
         var fresh = new BeaconDirector(session, lines.Add, lines.Add);
         fresh.PlaceAtStart(session.Scene, requested: null, loaded: false);
         Assert.Equal(session.Scene.Point(fresh.StartPoint), fresh.Beacon.Target);
+        Assert.Equal("Forest clearing", fresh.Beacon.Label);
         Assert.StartsWith($"beacon: {fresh.StartPoint} at ", Assert.Single(lines));
 
         var loaded = new BeaconDirector(session, lines.Add, lines.Add);
@@ -75,16 +76,16 @@ public sealed class BeaconDirectorTests
         var session = RouteScene.NewSession(TestGame.Bundle, TestGame.Nouns);
         var director = new BeaconDirector(session, static _ => { }, static _ => { });
         director.PlaceAtStart(session.Scene, requested: null, loaded: false);
-        Assert.Equal("camp.guide", director.Beacon.Name);
+        Assert.Equal("forest.clearing", director.Beacon.Name);
 
-        var camp = session.Scene.Point("camp.guide");
+        var camp = session.Scene.Point("forest.clearing");
         session.Simulation.TeleportTo(new BlockPos(camp.X, camp.Y + 1, camp.Z)); // the feet on the ground block of the camp's point
         director.ClearIfReached(session.Simulation);
 
         Assert.False(director.Beacon.IsSet);
         var reached = Assert.Single(Reached(session));
         Assert.Null(reached.Npc);
-        Assert.Equal("camp.guide", reached.Detail);
+        Assert.Equal("forest.clearing", reached.Detail);
     }
 
     [Fact]

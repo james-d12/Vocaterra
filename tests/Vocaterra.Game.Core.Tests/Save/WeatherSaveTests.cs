@@ -128,7 +128,7 @@ public sealed class WeatherSaveTests
     }
 
     [Theory]
-    [InlineData("save-v15.json")]
+    [InlineData("save-v16.json")]
     public void TheFixtureStillLoadsWithTheWeatherOfANewGameAndTheVersionIsNine(string fixture)
     {
         var text = SaveFixture.Read(fixture);
@@ -137,7 +137,7 @@ public sealed class WeatherSaveTests
 
         Assert.Null(loaded.Migration);
         Assert.True(loaded.Simulation.Weather.IsInitial);
-        Assert.Equal(15, SaveGame.CurrentVersion);
+        Assert.Equal(16, SaveGame.CurrentVersion);
         Assert.DoesNotContain("weather", SaveOf(loaded), StringComparison.Ordinal);
     }
 }

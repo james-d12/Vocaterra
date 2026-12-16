@@ -119,7 +119,7 @@ public sealed class DeathTests
     }
 
     [Fact]
-    public void ThePlayerDiesAtExactlyZeroHealthAndWakesAtTheFireWithTheWakingValues()
+    public void ThePlayerDiesAtExactlyZeroHealthAndWakesAtTheForestRecoveryWithTheWakingValues()
     {
         var session = Dying();
 
@@ -130,11 +130,11 @@ public sealed class DeathTests
         }
 
         Assert.Equal(session.Needs.Effects().StaminaMaximum, Meter(session, NeedMeter.Stamina));
-        var ring = session.Scene.Points[VoxelSession.CampFireRing];
+        var recovery = session.Scene.Points["forest.clearing"]; // ON06: before lodging the wake is the recovery point of the forest clearing, no fire
         var feet = session.Simulation.Player.FeetBlock;
-        var apart = Math.Sqrt((((long)ring.X - feet.X) * ((long)ring.X - feet.X)) + (((long)ring.Z - feet.Z) * ((long)ring.Z - feet.Z)));
-        Assert.InRange(apart, 2, 5);
-        Assert.True(SleepPlaces.IsWithinReach(session.SleepPlaces.WakeAt!, feet)); // Y01: the fire's reach, whether or not its torch is on (AtSleepPlace asks for a usable place)
+        var apart = Math.Sqrt((((long)recovery.X - feet.X) * ((long)recovery.X - feet.X)) + (((long)recovery.Z - feet.Z) * ((long)recovery.Z - feet.Z)));
+        Assert.InRange(apart, 1, 5);
+        Assert.True(SleepPlaces.IsWithinReach(session.SleepPlaces.WakeAt!, feet)); // the place's reach (AtSleepPlace asks for a usable place; the recovery point never is)
         Assert.True(VoxelWalker.IsStandable(session.Scene.Grid, feet));
         Assert.Equal(0, session.Needs.ExhaustionSeconds);
     }

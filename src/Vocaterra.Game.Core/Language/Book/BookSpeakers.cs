@@ -30,8 +30,7 @@ public static class BookSpeakers
     }
 
     /// <summary>
-    /// The rows the selection moves over (S28, U07): the entries of the list (<see cref="BookLineKind.Entry"/>), each of which the right page details. The Phrases page's "Review now"
-    /// line is an entry with a button of its own and is not selected. Their indexes are lines' indexes.
+    /// The rows the selection moves over (S28, U07): the entries of the list (<see cref="BookLineKind.Entry"/>), each of which the right page details.
     /// </summary>
     /// <param name="lines">The page's list.</param>
     public static IReadOnlyList<int> Selectable(IReadOnlyList<BookLine> lines)
@@ -40,7 +39,7 @@ public static class BookSpeakers
         var result = new List<int>();
         for (var i = 0; i < lines.Count; i++)
         {
-            if (lines[i].Kind == BookLineKind.Entry && !string.Equals(lines[i].Practise, BookPractise.ReviewNow, StringComparison.Ordinal))
+            if (lines[i].Kind == BookLineKind.Entry)
             {
                 result.Add(i);
             }

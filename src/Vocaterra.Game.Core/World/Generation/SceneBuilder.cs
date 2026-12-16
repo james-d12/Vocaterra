@@ -27,6 +27,9 @@ public static class SceneBuilder
     /// <summary>The name of the undergrowth's noise (S14).</summary>
     private const string UndergrowthPassName = "undergrowth";
 
+    /// <summary>The name of the wild berry clusters' noise (ON05).</summary>
+    private const string WildBerriesPassName = "wild-berries";
+
     /// <summary>How far in front of a lookout, inside its sight cone, the undergrowth stays at flower height (S14).</summary>
     private const int LookoutForegroundBlocks = 44;
 
@@ -72,6 +75,7 @@ public static class SceneBuilder
         private readonly int[] _propLow; // B13: the lowest y a prop wrote in each column (int.MaxValue where none did)
         private readonly int[] _airLow; // B13: the lowest y a prop left non-solid in each column
         private bool _recordProps;
+        private int _gardenPlants;
 
         public Builder(SceneLayout layout, IGroundShape? ground, ValleyUnderground? underground)
         {
@@ -126,7 +130,8 @@ public static class SceneBuilder
             }
 
             var trees = PlantForest(seed);
-            var plants = PlantUndergrowth(seed);
+            var plants = _gardenPlants + PlantUndergrowth(seed);
+            PlantWildBerries(seed, ref trees, ref plants);
             var index = TemplateBlockIndex.Scan(_grid); // before the underground: the index lists the rarer kinds of the surface (roads, fire rings), not every ore of the deep stone
             _underground?.Lay(_grid, new ValleyGround(_layout, _terrain, _points, npcs, _propCells, _propLow, _airLow));
             _grid.SealPristine(); // B05: what the build wrote is the world as generated; only a later write makes a chunk changed (state digest, saves)
@@ -240,9 +245,11 @@ public static class SceneBuilder
                 throw new SceneLayoutException($"{where}: block ({x}, {y}, {z}) lies outside the grid.");
             }
 
-            _grid.SetBlock(x, y, z, block);
             if (_recordProps)
             {
+                // Count the garden plants in the finished layout, including stamps that replace an earlier prop.
+                _gardenPlants += BlockDefinition.IsUndergrowth(block) ? 1 : 0;
+                _gardenPlants -= BlockDefinition.IsUndergrowth(_grid.GetBlock(x, y, z)) ? 1 : 0;
                 var column = (z * _layout.SizeX) + x;
                 _propLow[column] = Math.Min(_propLow[column], y);
                 if (!BlockDefinition.IsSolid(block))
@@ -250,6 +257,8 @@ public static class SceneBuilder
                     _airLow[column] = Math.Min(_airLow[column], y);
                 }
             }
+
+            _grid.SetBlock(x, y, z, block);
         }
 
         private void CheckColumn(int x, int z, string where)
@@ -564,6 +573,8 @@ public static class SceneBuilder
             }
 
             // The roof steps in one block a layer, from the eaves to a ridge cap, and the chimney rises from the second step at a corner the seed picks.
+            // ON05: houses may vary their roof material via prop.Block (defaulting to BlockId.Roof when unset/Path).
+            var roofBlock = prop.Block == BlockId.Path ? BlockId.Roof : prop.Block;
             var layers = 0;
             for (var k = 0; width - (2 * k) >= 1 && depth - (2 * k) >= 1; k++)
             {
@@ -571,7 +582,7 @@ public static class SceneBuilder
                 {
                     for (var x = prop.X + k; x <= x1 - k; x++)
                     {
-                        Put(x, h + wall + 1 + k, z, BlockId.Roof, where);
+                        Put(x, h + wall + 1 + k, z, roofBlock, where);
                     }
                 }
 
@@ -1375,6 +1386,334 @@ public static class SceneBuilder
             return count;
         }
 
+        // ON05: deterministic wild berry bush clusters in suitable woodland and meadow terrain, keeping paths, doors, props, village sites and buyable meadows clear,
+        // and guaranteeing reachable wood and fruit near the forest encounter on every seed.
+        private void PlantWildBerries(ulong seed, ref int trees, ref int plants)
+        {
+            if (_layout.Undergrowth.Grass <= 0 && _layout.Undergrowth.Flowers <= 0 && _layout.Undergrowth.Reeds <= 0)
+            {
+                return; // synthetic test scenes with undergrowth disabled stay minimal and pristine
+            }
+
+            var sizeX = _layout.SizeX;
+            var sizeZ = _layout.SizeZ;
+            var noise = new TerrainNoise(seed, WildBerriesPassName);
+            var treeSpec = _layout.Trees;
+            var rng = WorldRng.For(seed, WildBerriesPassName);
+            var plantedTrees = 0;
+            var overwrittenPlants = 0; // undergrowth a bush replaced: PlantCount counts undergrowth only
+
+            // Build exclusion map: paths, props, NPCs, spawn, and doors (margin 3), plus village sites and buyable meadows.
+            var blocked = new bool[sizeX * sizeZ];
+            const int routeClearance = 3;
+            for (var z = 0; z < sizeZ; z++)
+            {
+                for (var x = 0; x < sizeX; x++)
+                {
+                    var i = (z * sizeX) + x;
+                    if (!_hard[i] && (_terrain.Flags[i] & Terrain.PathFlag) == 0)
+                    {
+                        continue;
+                    }
+
+                    for (var dz = -routeClearance; dz <= routeClearance; dz++)
+                    {
+                        for (var dx = -routeClearance; dx <= routeClearance; dx++)
+                        {
+                            var cx = x + dx;
+                            var cz = z + dz;
+                            if (cx >= 0 && cx < sizeX && cz >= 0 && cz < sizeZ)
+                            {
+                                blocked[(cz * sizeX) + cx] = true;
+                            }
+                        }
+                    }
+                }
+            }
+
+            foreach (var site in _layout.Sites)
+            {
+                var clearRadius = site.Name switch
+                {
+                    "village" => site.Radius + site.Blend + 3,
+                    "luna.cottage" or "mar.house" => site.Radius + site.Blend + 2,
+                    "meadow.north" or "meadow.south" => 24, // keep buyable player plots clear
+                    "camp.player" or "camp.ledge" => site.Radius + site.Blend + 2,
+                    "forest.clearing" => site.Radius + 2, // Luna's open ground (ON06)
+                    _ => 0,
+                };
+                if (clearRadius <= 0)
+                {
+                    continue;
+                }
+
+                var r2 = clearRadius * clearRadius;
+                for (var dz = -clearRadius; dz <= clearRadius; dz++)
+                {
+                    for (var dx = -clearRadius; dx <= clearRadius; dx++)
+                    {
+                        if ((dx * dx) + (dz * dz) > r2)
+                        {
+                            continue;
+                        }
+
+                        var cx = site.X + dx;
+                        var cz = site.Z + dz;
+                        if (cx >= 0 && cx < sizeX && cz >= 0 && cz < sizeZ)
+                        {
+                            blocked[(cz * sizeX) + cx] = true;
+                        }
+                    }
+                }
+            }
+
+            bool CanPlaceBerryAt(int x, int z)
+            {
+                if (x < 3 || z < 3 || x >= sizeX - 3 || z >= sizeZ - 3)
+                {
+                    return false;
+                }
+
+                var i = (z * sizeX) + x;
+                if (blocked[i] || _terrain.IsWater(x, z) || InLookoutForeground(x, z))
+                {
+                    return false;
+                }
+
+                var h = _terrain.Height[i];
+                if (h < _layout.WaterLevel + 2 || h > 64 || h + 2 >= _layout.SizeY)
+                {
+                    return false;
+                }
+
+                if (_grid.GetBlock(x, h, z) != BlockId.Grass || !Gentle(x, z))
+                {
+                    return false;
+                }
+
+                var above = _grid.GetBlock(x, h + 1, z);
+                return above == BlockId.Air || BlockDefinition.IsDecor(above);
+            }
+
+            int PlaceCluster(int cx, int cz, int targetCount)
+            {
+                var placed = 0;
+                for (var attempt = 0; attempt < 18 && placed < targetCount; attempt++)
+                {
+                    var ox = rng.NextInt(-3, 4);
+                    var oz = rng.NextInt(-3, 4);
+                    if ((ox * ox) + (oz * oz) > 10)
+                    {
+                        continue;
+                    }
+
+                    var x = cx + ox;
+                    var z = cz + oz;
+                    if (!CanPlaceBerryAt(x, z))
+                    {
+                        continue;
+                    }
+
+                    var h = HeightAt(x, z);
+                    if (_grid.GetBlock(x, h + 1, z) is BlockId.BerryBush or BlockId.Bush)
+                    {
+                        continue;
+                    }
+
+                    var isBerry = placed < Math.Max(2, targetCount - 1) || rng.NextInt(100) < 75;
+                    if (BlockDefinition.IsUndergrowth(_grid.GetBlock(x, h + 1, z)))
+                    {
+                        overwrittenPlants++;
+                    }
+
+                    _grid.SetBlock(x, h + 1, z, isBerry ? BlockId.BerryBush : BlockId.Bush);
+                    if (isBerry)
+                    {
+                        placed++;
+                    }
+                }
+
+                return placed;
+            }
+
+            // Coarse 14x14 grid across the valley: deterministic berry patches in woodland and meadow edges.
+            const int cellSize = 14;
+            for (var gz = 20; gz < sizeZ - 20; gz += cellSize)
+            {
+                for (var gx = 20; gx < sizeX - 20; gx += cellSize)
+                {
+                    var cx = gx + rng.NextInt(cellSize);
+                    var cz = gz + rng.NextInt(cellSize);
+                    if (!CanPlaceBerryAt(cx, cz))
+                    {
+                        continue;
+                    }
+
+                    // Favor woodland edges and gentle meadows using deterministic patch noise.
+                    var patch = noise.Value(0, cx, cz, 26);
+                    var roll = noise.Column(4, cx, cz) * 100 / 4096;
+                    var nearWood = HasTrunkNear(cx, cz, 5);
+                    var threshold = nearWood ? 36 : 22;
+                    if (patch < 1500 || roll >= threshold)
+                    {
+                        continue;
+                    }
+
+                    var target = 2 + rng.NextInt(4); // 2 to 5 harvestable bushes per cluster
+                    _ = PlaceCluster(cx, cz, target);
+                }
+            }
+
+            // Guarantee reachable fruit (>= 6 wild berry bushes) and reachable wood (>= 4 trees) near the forest encounter on every seed.
+            var encounter = _layout.Site("forest.clearing") ?? _layout.Site("camp.guide");
+            if (encounter is not null)
+            {
+                var nearbyBerries = 0;
+                var nearbyTrees = 0;
+                for (var dz = -26; dz <= 26; dz++)
+                {
+                    for (var dx = -26; dx <= 26; dx++)
+                    {
+                        var dist2 = (dx * dx) + (dz * dz);
+                        if (dist2 < 64 || dist2 > 676)
+                        {
+                            continue;
+                        }
+
+                        var x = encounter.X + dx;
+                        var z = encounter.Z + dz;
+                        if (x < 3 || z < 3 || x >= sizeX - 3 || z >= sizeZ - 3)
+                        {
+                            continue;
+                        }
+
+                        var h = HeightAt(x, z);
+                        if (_grid.GetBlock(x, h + 1, z) == BlockId.BerryBush)
+                        {
+                            nearbyBerries++;
+                        }
+
+                        if (_trunkColumns.Length > 0 && _trunkColumns[(z * sizeX) + x])
+                        {
+                            nearbyTrees++;
+                        }
+                    }
+                }
+
+                // The fixed offsets come first; if the land there is rock, water or route, a scan of the ring round the encounter finishes the job, so the minimum holds on every seed.
+                var offsets = new (int Dx, int Dz)[] { (-14, 10), (14, -10), (-12, -12), (16, 10), (-18, 2), (6, -16) };
+                foreach (var (dx, dz) in offsets)
+                {
+                    if (nearbyBerries >= 8)
+                    {
+                        break;
+                    }
+
+                    nearbyBerries += PlaceCluster(encounter.X + dx, encounter.Z + dz, 3);
+                }
+
+                for (var radius = 10; radius <= 24 && nearbyBerries < 6; radius += 2)
+                {
+                    for (var step = 0; step < 16 && nearbyBerries < 6; step++)
+                    {
+                        var angle = step * Math.PI / 8;
+                        nearbyBerries += PlaceCluster(encounter.X + (int)Math.Round(radius * Math.Cos(angle)), encounter.Z + (int)Math.Round(radius * Math.Sin(angle)), 3);
+                    }
+                }
+
+                // A tree the forest pass would have kept: off the route's margin, off a cliff, under the tree line, clear of a sight cone and a crown's width from the next trunk.
+                bool CanPlaceTreeAt(int x, int z)
+                {
+                    if (!CanPlaceBerryAt(x, z) || HasTrunkNear(x, z, treeSpec.Spacing) || HeightAt(x, z) > treeSpec.TreeLine || NearReserved(x, z, treeSpec.Margin))
+                    {
+                        return false;
+                    }
+
+                    return !HidesAVista(x, z, HeightAt(x, z) + TreeHeight(Species.Oak, 4));
+                }
+
+                void PlantWood(int tx, int tz)
+                {
+                    if (BlockDefinition.IsUndergrowth(_grid.GetBlock(tx, HeightAt(tx, tz) + 1, tz)))
+                    {
+                        overwrittenPlants++;
+                    }
+
+                    PlantTree(tx, tz, 4, Species.Oak, rng.NextUInt64(), "forest");
+                    _trunkColumns[(tz * sizeX) + tx] = true;
+                    plantedTrees++;
+                    nearbyTrees++;
+                }
+
+                if (_trunkColumns.Length > 0)
+                {
+                    var treeOffsets = new (int Dx, int Dz)[] { (-16, -8), (16, -12), (-14, 14), (18, 8), (0, -18), (-18, 4) };
+                    foreach (var (dx, dz) in treeOffsets)
+                    {
+                        if (nearbyTrees >= 4)
+                        {
+                            break;
+                        }
+
+                        if (CanPlaceTreeAt(encounter.X + dx, encounter.Z + dz))
+                        {
+                            PlantWood(encounter.X + dx, encounter.Z + dz);
+                        }
+                    }
+
+                    for (var radius = 10; radius <= 24 && nearbyTrees < 4; radius += 1)
+                    {
+                        for (var step = 0; step < 24 && nearbyTrees < 4; step++)
+                        {
+                            var angle = step * Math.PI / 12;
+                            var tx = encounter.X + (int)Math.Round(radius * Math.Cos(angle));
+                            var tz = encounter.Z + (int)Math.Round(radius * Math.Sin(angle));
+                            if (CanPlaceTreeAt(tx, tz))
+                            {
+                                PlantWood(tx, tz);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Guarantee reachable wild fruit beyond the opening area (near the river/bridge/valley meadows for Mar's fruit order).
+            var bridge = _layout.Site("bridge.east");
+            if (bridge is not null)
+            {
+                var beyondCount = 0;
+                for (var dz = -30; dz <= 30; dz++)
+                {
+                    for (var dx = -12; dx <= 30; dx++)
+                    {
+                        var x = bridge.X + dx;
+                        var z = bridge.Z + dz;
+                        if (x >= 3 && z >= 3 && x < sizeX - 3 && z < sizeZ - 3 && _grid.GetBlock(x, HeightAt(x, z) + 1, z) == BlockId.BerryBush)
+                        {
+                            beyondCount++;
+                        }
+                    }
+                }
+
+                if (beyondCount < 5)
+                {
+                    var beyondOffsets = new (int Dx, int Dz)[] { (8, -14), (12, 18), (-8, 16), (18, -16) };
+                    foreach (var (dx, dz) in beyondOffsets)
+                    {
+                        if (beyondCount >= 6)
+                        {
+                            break;
+                        }
+
+                        beyondCount += PlaceCluster(bridge.X + dx, bridge.Z + dz, 3);
+                    }
+                }
+            }
+
+            plants -= overwrittenPlants;
+            trees += plantedTrees;
+        }
+
         private bool NearWater(int x, int z, int distance)
         {
             for (var dz = -distance; dz <= distance; dz++)
@@ -1393,8 +1732,32 @@ public static class SceneBuilder
             return false;
         }
 
+        // Whether a route cell (a path, a site's ground, a prop, a point, an NPC or the spawn) is within the distance of the column: the forest keeps its trunks this far from them.
+        private bool NearReserved(int x, int z, int distance)
+        {
+            for (var dz = -distance; dz <= distance; dz++)
+            {
+                for (var dx = -distance; dx <= distance; dx++)
+                {
+                    var cx = x + dx;
+                    var cz = z + dz;
+                    if (cx >= 0 && cx < _layout.SizeX && cz >= 0 && cz < _layout.SizeZ && _reserved[(cz * _layout.SizeX) + cx])
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         private bool HasTrunkNear(int x, int z, int distance)
         {
+            if (_trunkColumns.Length == 0)
+            {
+                return false;
+            }
+
             for (var dz = -distance; dz <= distance; dz++)
             {
                 for (var dx = -distance; dx <= distance; dx++)

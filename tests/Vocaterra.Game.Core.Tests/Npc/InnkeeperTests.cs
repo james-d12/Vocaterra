@@ -1,10 +1,15 @@
 using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
+using Vocaterra.Nlp.Asr;
+using Vocaterra.Nlp.Core.Audio;
+using Vocaterra.Nlp.Core.Prompts;
+using Vocaterra.Nlp.Core.Stages;
 
 namespace Vocaterra.Game.Core.Tests.Npc;
 
@@ -60,6 +65,11 @@ public sealed class InnkeeperTests
     [Theory]
     [InlineData("sí")]
     [InlineData("sí, por favor")]
+    [InlineData("Sí, quiero")]
+    [InlineData("claro")]
+    [InlineData("de acuerdo")]
+    [InlineData("¡Hola, Rosa! Quiero una habitación, por favor.")]
+    [InlineData("¿Hay habitaciones?")]
     [InlineData("Quiero una habitación, por favor.")]
     [InlineData("Una habitación, por favor.")]
     [InlineData("¿Hay una habitación?")]
@@ -77,6 +87,79 @@ public sealed class InnkeeperTests
         Assert.Equal(1, Granted(session));
         Assert.Contains(turn.Replies, static r => r.Contains("gratis", StringComparison.Ordinal));
         Assert.Equal(Given, session.Conversation.PromptOf("innkeeper"));
+    }
+
+    [Theory]
+    [InlineData("quiero por favor")]
+    [InlineData("quiero un por favor")]
+    [InlineData("quiero hola por favor")]
+    [InlineData("hola")]
+    [InlineData("no, gracias")]
+    [InlineData("no quiero una habitación")]
+    [InlineData("quiero pan por favor")]
+    [InlineData("¿Hay agua?")]
+    [InlineData("ayuda")]
+    public void RepeatingAPartialRequestOrUnrelatedTurnNeverTakesTheRoom(string line)
+    {
+        using var session = AtTheOffer();
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            var turn = session.Say(line);
+            Assert.False(turn.FailForward);
+            Assert.DoesNotContain("innkeeper.room", turn.HostEvents);
+            Assert.False(session.LodgingGiven);
+            Assert.Equal(Offer, session.Conversation.PromptOf("innkeeper"));
+        }
+
+        Assert.Equal(0, Granted(session));
+        Assert.Contains("innkeeper.room", session.Say("sí, por favor").HostEvents);
+        Assert.Equal(1, Granted(session));
+    }
+
+    [Theory]
+    [InlineData("innkeeper.meet")]
+    [InlineData(Offer)]
+    [InlineData(Given)]
+    public void EveryInnGrammarCanHearTheRoomAndBedPhrases(string promptId)
+    {
+        var bundle = TestGame.Bundle;
+        var prompt = bundle.Prompts[promptId];
+        var grammar = bundle.AnswerSets[prompt.AnswerSetId].GrammarPhrases(bundle.Language);
+        foreach (var row in TestGame.Data.Phrases.PhrasesAt(Offer))
+        {
+            foreach (var phrase in row.Texts)
+            {
+                Assert.Contains(GrammarBuilder.NormalizePhrase(phrase), grammar);
+            }
+        }
+
+        Assert.Contains("sí por favor", grammar);
+        Assert.Contains("no gracias", grammar);
+    }
+
+    [Theory]
+    [InlineData("quiero hola por favor", 0.89)]
+    [InlineData("quiero un por favor", 0.94)]
+    [InlineData("quiero por favor", 1.0)]
+    [InlineData("quiero una habitación por favor", 0.2)]
+    public void TheMisheardRequestGetsARetryWithoutGrantingTheRoomOrCreditingAGreeting(string heard, double confidence)
+    {
+        using var session = AtTheOffer();
+        var words = heard.Split(' ').Select((w, i) => new AsrWord(w, i * 0.3, (i * 0.3) + 0.25, confidence)).ToList();
+        var asr = new AsrResult(heard, [new AsrHypothesis(heard, 1.0)], words, 1.0, "test-model", RecognitionMode.Constrained);
+        session.Conversation.AttachSpeech(new SpokenUtteranceEvaluator(TestGame.Bundle, new ScriptedWordRecognizer(asr)));
+        var clip = PcmClip.FromSamples(new short[1600]);
+        var scene = new GuideScene(TestGame.ViewpointOf(session));
+        _ = session.Say("quiero por favor");
+        for (var attempt = 0; attempt < 2; attempt++)
+        {
+            var turn = session.Conversation.SaySpoken("innkeeper", clip, scene, session.StoredTime, session.Simulation.ComputeStateDigest());
+            Assert.False(turn.Communicated, $"Partial input was accepted as {turn.Intent} in {turn.AgentState}, events {string.Join(", ", turn.HostEvents)}");
+            Assert.True(turn.Uncertain);
+            Assert.False(turn.FailForward);
+            Assert.DoesNotContain("innkeeper.room", turn.HostEvents);
+            Assert.Equal(Offer, session.Conversation.PromptOf("innkeeper"));
+        }
     }
 
     [Fact]
@@ -116,6 +199,7 @@ public sealed class InnkeeperTests
         var second = session.Say("azul");
 
         Assert.True(second.FailForward);
+        Assert.Contains(second.FollowUp!, static line => line.Contains("Tu cama", StringComparison.Ordinal));
         Assert.True(session.LodgingGiven);
         Assert.Equal(1, Granted(session));
         Assert.Equal("given", second.AgentState);

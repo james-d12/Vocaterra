@@ -96,18 +96,18 @@ public sealed class LocaleTextTests
         var objective = TestGame.Camp();
 
         Assert.Equal(
-            "Campamento (camp): madera (wood) 0/5 · frutas (fruit) 0/3 · antorcha (torch) 0/1 · agua (water) 0/1",
+            "Ayuda (help Luna): madera (wood) 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static _ => false));
         Assert.Equal(
-            "Campamento (camp): madera 0/5 · frutas (fruit) 0/3 · antorcha (torch) 0/1 · agua (water) 0/1",
+            "Ayuda (help Luna): madera 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static noun => noun == "madera"));
         Assert.Equal(
-            "Campamento (camp): madera 0/5 · frutas 0/3 · antorcha 0/1 · agua (water) 0/1",
-            english.ObjectiveLine(objective, static noun => noun != "agua"));
+            "Ayuda (help Luna): madera 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
+            english.ObjectiveLine(objective, static noun => noun != "fruta"));
         Assert.Equal(
-            "Campamento: madera 0/5 · frutas 0/3 · antorcha 0/1 · agua 0/1",
+            "Ayuda: madera 0/5 · frutas 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static _ => true)); // the title's English goes with the last word's
-        Assert.Equal(objective.Summary, english.ObjectiveLine(objective, static _ => true)); // and then it is the Spanish line the objective reports
+        Assert.Equal(english.ObjectiveLine(objective, static _ => true), english.ObjectiveLine(objective, static noun => noun is "madera" or "fruta")); // the action has no noun to learn
     }
 
     [Fact]
@@ -133,7 +133,7 @@ public sealed class LocaleTextTests
         session.Words.Restore([new WordRecord("madera", CreditUnits: WordProgress.UnitsToKnow)]);
 
         var line = session.Locale.ObjectiveLine(session.Objective, lemma => session.Words.RecordOf(lemma).Known);
-        Assert.StartsWith("Campamento (camp): madera 0/5 · frutas (fruit)", line, StringComparison.Ordinal);
+        Assert.StartsWith("Ayuda (help Luna): madera 0/5 · frutas (fruit)", line, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -248,13 +248,13 @@ public sealed class LocaleTextTests
 
         Assert.Equal("Hola: your first words with {npc:guide}", ui.Raw(LessonBook.LessonId("first-words", "title")));
         Assert.Equal("Hola: your first words with Luna", ui.Text(LessonBook.LessonId("first-words", "title")));
-        Assert.Equal("Hold V or Space: speak   Esc: cancel or close", ui.Ui("dialogueButtonHints"));
+        Assert.Equal("Hold V/Space: speak · P: suggestions · PageUp: history · Esc: close", ui.Ui("dialogueButtonHints"));
         Assert.Equal(["V", "Space", "Esc"], new[] { GameKey.V, GameKey.Space, GameKey.Escape }.Select(ui.KeyName));
         Assert.Equal("F11", ui.KeyName(GameKey.F11)); // a key the locale does not name keeps its own name
 
         var renamed = ui.WithNames(new Dictionary<string, string>(StringComparer.Ordinal) { ["guide"] = "Rosa" }, new Dictionary<string, GameKey>(StringComparer.Ordinal) { ["listen"] = GameKey.B, ["listenAlt"] = GameKey.Enter });
         Assert.Equal("Hola: your first words with Rosa", renamed.Text(LessonBook.LessonId("first-words", "title")));
-        Assert.Equal("Hold B or Enter: speak   Esc: cancel or close", renamed.Ui("dialogueButtonHints")); // a rebound key shows in every text that names it
+        Assert.Equal("Hold B/Enter: speak · P: suggestions · PageUp: history · Esc: close", renamed.Ui("dialogueButtonHints")); // a rebound key shows in every text that names it
         Assert.Equal("Talk to {npc:nobody}", LocaleText.Parse("xx", "h", [("x.json", """{ "strings": { "x": "Talk to {npc:nobody}" } }""")]).Text("x")); // an unknown name stays as written
     }
 

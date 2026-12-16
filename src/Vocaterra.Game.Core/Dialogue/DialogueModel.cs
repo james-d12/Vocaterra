@@ -9,6 +9,27 @@ using Vocaterra.Game.Core.Session;
 
 namespace Vocaterra.Game.Core.Dialogue;
 
+/// <summary>An action inside the collapsible "Puedes decir" suggestions drawer (ON03).</summary>
+public enum SuggestionActionKind
+{
+    /// <summary>Expand or fold the suggestions list.</summary>
+    Toggle,
+
+    /// <summary>Play one suggestion at normal speed in the current NPC's voice.</summary>
+    PlayNormal,
+
+    /// <summary>Play one suggestion at slow speed in the current NPC's voice.</summary>
+    PlaySlow,
+
+    /// <summary>Toggle favourite on one suggestion (earns no speaking credit).</summary>
+    ToggleFavourite,
+}
+
+/// <summary>A hit-tested action in the collapsible suggestions drawer (ON03).</summary>
+/// <param name="Kind">Which button was hit.</param>
+/// <param name="PhraseId">The target phrase id, or <see langword="null"/> for <see cref="SuggestionActionKind.Toggle"/>.</param>
+public sealed record SuggestionHit(SuggestionActionKind Kind, string? PhraseId = null);
+
 /// <summary>
 /// The dialogue panel as plain state, with no engine type: whether it is open, the text box, the lines shown so far and a request to send.
 /// The panel layer draws it and the game feeds it keys; keeping it here makes the typing, the focus and the turn flow testable without a window.
@@ -72,6 +93,12 @@ public sealed class DialogueModel
     /// <summary>Whether the panel is open (and so has the keyboard).</summary>
     public bool IsOpen { get; private set; }
 
+    /// <summary>The current page of the inline lesson instructions or class offer.</summary>
+    public int LessonPage { get; internal set; }
+
+    /// <summary>Whether the opening is a delivery reply that should stand alone.</summary>
+    public bool DeliveryReply { get; private set; }
+
     /// <summary>The NPC the panel is open on (its agent id); the guide until another NPC is opened.</summary>
     public string Npc { get; private set; } = NpcService.GuideAgent;
 
@@ -116,6 +143,44 @@ public sealed class DialogueModel
 
     /// <summary>The heard line as the panel shows it, in the support language (<see cref="HeardLine.Text"/>), or <see langword="null"/>.</summary>
     public string? HeardText => Heard?.Text(_ui);
+
+    /// <summary>Whether the collapsible "Puedes decir" suggestions list is currently expanded (ON03; folded by default).</summary>
+    public bool SuggestionsExpanded { get; private set; }
+
+    /// <summary>Selected suggestion index when the suggestions list is expanded (ON03).</summary>
+    public int SelectedSuggestionIndex { get; private set; }
+
+    /// <summary>Folds or expands the "Puedes decir" suggestions list (ON03).</summary>
+    public void ToggleSuggestions()
+    {
+        SuggestionsExpanded = !SuggestionsExpanded;
+        if (!SuggestionsExpanded)
+        {
+            SelectedSuggestionIndex = 0;
+        }
+    }
+
+    /// <summary>Explicitly sets whether the "Puedes decir" suggestions list is expanded (ON03).</summary>
+    public void SetSuggestionsExpanded(bool expanded)
+    {
+        SuggestionsExpanded = expanded;
+        if (!expanded)
+        {
+            SelectedSuggestionIndex = 0;
+        }
+    }
+
+    /// <summary>Moves keyboard selection across visible suggestions when expanded (ON03).</summary>
+    public void MoveSuggestion(int delta, int count)
+    {
+        if (count <= 0)
+        {
+            SelectedSuggestionIndex = 0;
+            return;
+        }
+
+        SelectedSuggestionIndex = Math.Clamp(SelectedSuggestionIndex + delta, 0, count - 1);
+    }
 
     /// <summary>
     /// Whether the older lines show (U02): the panel starts each opening on the current exchange only, and the expand key (<see cref="ToggleExpanded"/>) shows the rest
@@ -285,7 +350,7 @@ public sealed class DialogueModel
     }
 
     /// <summary>
-    /// Opens the panel on an NPC (S6) and gives it the keyboard. The NPC's lines are added when they came from a core host turn (every time) or
+    /// Opens the panel on an NPC (S6) and gives it the keyboard. The NPC's lines are added when they came from a core host turn or delivery (every time) or
     /// when it is the first talk with this NPC or the page is empty (the prompt's text); each NPC keeps its own page (U06), so a talk with another NPC than the last shows that NPC's earlier lines. The guide's review
     /// question, when she asks one, follows her opening.
     /// </summary>
@@ -303,12 +368,14 @@ public sealed class DialogueModel
         }
 
         SwitchTo(opening.Npc, displayName);
+        DeliveryReply = opening.Delivered;
+        LessonPage = 0;
         IsOpen = true;
         Sent.Clear(); // a new conversation: Up brings back only its own lines
         Mode = PanelMode.Buttons;
         _focus.TextEntryActive = true;
         var first = _opened.Add(opening.Npc);
-        if (opening.HostTurn || first || _lines.Count == 0)
+        if (opening.HostTurn || opening.Delivered || first || _lines.Count == 0)
         {
             foreach (var line in opening.Lines)
             {
@@ -396,6 +463,8 @@ public sealed class DialogueModel
 
         _lines = page;
         Expanded = false; // each opening starts on the current exchange only (U02)
+        SuggestionsExpanded = false; // ON03: suggestions start folded so the conversation stays clean
+        SelectedSuggestionIndex = 0;
         Npc = npc;
         NpcName = displayName;
     }
@@ -430,12 +499,16 @@ public sealed class DialogueModel
     public void Close()
     {
         IsOpen = false;
+        DeliveryReply = false;
+        LessonPage = 0;
         Mode = PanelMode.Buttons;
         TypingOffered = false;
         SubmitRequested = false;
         PendingSpeech = null;
         PendingListenSeconds = null;
         Listening = false;
+        SuggestionsExpanded = false;
+        SelectedSuggestionIndex = 0;
         _focus.TextEntryActive = false;
     }
 

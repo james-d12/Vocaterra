@@ -43,7 +43,7 @@ public sealed class TurnPresenter
         foreach (var applied in _pump.Apply())
         {
             var turn = applied.Turn;
-            if (applied.Outcome.Request.Check is not null)
+            if (applied.Outcome.Request.Check is not null || applied.Outcome.Request.Practice is not null)
             {
                 continue; // a check answer: the battery took it when it was applied
             }

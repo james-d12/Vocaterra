@@ -12,7 +12,7 @@ using Vocaterra.Nlp.Core.Verdicts;
 namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
-/// The session summary card (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same seven lines whatever the session
+/// The session summary log (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same seven lines whatever the session
 /// did, and it names things done, never failures, scores or levels (D-game-10).
 /// </summary>
 public sealed class SessionSummaryTests
@@ -58,6 +58,16 @@ public sealed class SessionSummaryTests
             new("donde-esta-el-rio", SupportLevel.EnglishAndCard),
         };
         return new SummaryFacts(2, history, events, [Lesson("first-words", "First words with Luna"), Lesson("personas", "Personas: he, she, we, they")], phrases, levels);
+    }
+
+    [Fact]
+    public void TheLogDoesNotRecommendHelpForAnIndependentPhrase()
+    {
+        var session = TestGame.NewSession();
+        _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: true);
+        _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: false);
+        var current = SummaryFacts.Of(session);
+        Assert.Contains(session.Locale.Ui("summaryPractiseNone"), SessionSummary.Lines(current, session.Locale));
     }
 
     [Fact]
@@ -118,7 +128,7 @@ public sealed class SessionSummaryTests
     }
 
     [Fact]
-    public void TheCardNamesThingsDoneAndNoFailureCountsScoresOrLevels()
+    public void TheLogNamesThingsDoneAndNoFailureCountsScoresOrLevels()
     {
         var session = TestGame.NewSession();
 

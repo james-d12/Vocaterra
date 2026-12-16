@@ -2,10 +2,11 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "meet-guide",
+  "person": "guide",
+  "destination": "forest.clearing",
   "about": "Before the guide is met the HUD sends the player down the trail (objective.meet-guide.hud). (notes: content/notes/game/objectives/meet-guide.md)",
   "steps": [
     {"id": "met", "target": 1, "trigger": {"event": "guide_met"}, "restore": "lesson-begun"}
   ],
-  "alsoDoneBy": ["camp"],
   "onComplete": ["guide-met"]
 }

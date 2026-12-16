@@ -70,7 +70,7 @@ public sealed class KeyedChunkConsumersTests
     {
         var scene = RouteScene.Build();
         var grid = scene.Grid;
-        var eye = scene.Spawn.Feet;
+        var eye = scene.Point("forge"); // Include a torch in the view. The mountain and clearing have no fire.
         var index = new ChunkLightIndex(grid);
         var lights = DenseLights(grid);
         var dense = new DenseSource(grid);
@@ -263,6 +263,22 @@ public sealed class KeyedChunkConsumersTests
 
         Assert.Empty(index.All);
         Assert.Equal([new BlockPos(35, 20, 37)], index.TakeChanged());
+    }
+
+    [Fact]
+    public void TheLightIndexIncludesStreamedLanternsLoadedBeforeTheRendererStarts()
+    {
+        var grid = new VoxelGrid(new WorldLimits(0, 0, 0, 64, 64, 64), new LanternGenerator());
+        var coord = new VoxelChunkCoord(2, 1, 2);
+        _ = grid.GetChunk(coord);
+
+        var index = new ChunkLightIndex(grid);
+
+        Assert.Equal([new BlockPos(35, 20, 37)], index.Near(coord));
+        Assert.Empty(index.TakeChanged());
+        Assert.Single(grid.ResidentChunks);
+        Assert.True(grid.TryEvictChunk(coord));
+        Assert.Empty(index.All);
     }
 
     private sealed class LanternGenerator : IChunkGenerator

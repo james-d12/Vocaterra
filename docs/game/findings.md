@@ -475,3 +475,13 @@ Facts that shape the plan. Each one names its source; the core's own findings st
 - **M141 moved one identity-baseline input (2026-12-12, DY02).** «dónde habo dibujo»: `dibujo` is now read as the noun, because a finite
   verb after `haber` is now an error. Tags, verdict and recast are unchanged. The first gate failed on it, and the baseline was re-recorded
   in its own commit (`19fd4b28`).
+
+- **First journey (ON01–ON07, 2026-12-16).** The seed 42 [scripted walk](scripted-runs.md) uncovered a gap between
+  speech and visible history. The console reported Luna's thanks and her voice received the line, but an earlier
+  conversation suppressed the new text. A delivery now adds a line even on a returning visit, and replay uses that line.
+  Letting the handover event complete the checklist before consuming supplies also preserves the completion tick
+  and clears the pin. The run reached the inn and woke on day two. Live learner pace and listening comfort still need observation.
+- **First journey save fixtures (2026-12-16).** Adding the two lines heard on the walk brought the journal to
+  180 phrases. The host order test and the atmosphere, generator and needs save tests still expected 178.
+  The gate reported the three save checks as flaky because it retried after the fixture update. Both full
+  suites passed with the ordered list and the two format 16 fixtures updated in `82d4b9de`.

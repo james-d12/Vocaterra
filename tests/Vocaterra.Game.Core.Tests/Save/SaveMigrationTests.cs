@@ -38,8 +38,8 @@ public sealed class SaveMigrationTests
 
     private static SaveDocument FromOtherBundle(SaveDocument document) => document with { BundleHash = OtherBundle };
 
-    // The camp checklist's steps of a save, the objective the HUD shows: a save keys every counted step, and since village-plan V10 the fisher's order has one too.
-    private static ObjectiveSave[] CampSteps(SaveDocument document) => [.. document.Objective.Where(static o => o.Key.StartsWith("camp.", StringComparison.Ordinal))];
+    // The opening checklist's steps of a save, the objective the HUD shows (ON06: Luna's help): a save keys every counted step, and since village-plan V10 the fisher's order has one too.
+    private static ObjectiveSave[] CampSteps(SaveDocument document) => [.. document.Objective.Where(static o => o.Key.StartsWith("help-luna.", StringComparison.Ordinal))];
 
     [Fact]
     public void ASaveFromAnotherBundleLoadsKeepsWhatExistsAndDropsWhatDoesNot()
@@ -317,15 +317,16 @@ public sealed class SaveMigrationTests
     [Fact]
     public void TheFixtureLoadsStrictAndAcrossBundles()
     {
-        var text = SaveFixture.Read("save-v15.json");
+        var text = SaveFixture.Read("save-v16.json");
 
         var strict = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
+        Assert.DoesNotContain(strict.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.SaveRepaired);
         Assert.Null(strict.Migration);
 
         var other = SaveGame.Serialize(SaveGame.Parse(text) with { BundleHash = OtherBundle });
         var loaded = SaveGame.Load(other, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped, migrate: true);
         Assert.NotNull(loaded.Migration);
-        Assert.True(loaded.Migration!.WorldDigestMatched);
+        Assert.True(loaded.Migration!.WorldDigestMatched, string.Join(Environment.NewLine, loaded.Migration.Lines()));
         Assert.Equal(strict.Learner.History.Count, loaded.Learner.History.Count);
         Assert.Equal(1, loaded.Day); // the day as saved (V25)
     }

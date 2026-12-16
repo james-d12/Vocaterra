@@ -18,7 +18,7 @@ public sealed record SleepPlace(string Id, string? Point, BlockPos Cell, string 
 /// <summary>
 /// The places the player can sleep at (Y01): the authored ones (<see cref="NeedsData.SleepPlaces"/>) resolved against the scene's points, and the ones added and removed while the game
 /// runs. A place whose point the scene lacks is left out. A fire is usable while a lit ring stands at it, read from the world when asked; a bed when its access is met (<c>lodging</c>
-/// is met by the flag the session gives). Sleeping, the prompt, the closing card, the arrow to bed and the waking after a death all ask this list. It reads the world and holds no clock.
+/// is met by the flag the session gives). Sleeping, the prompt, the arrow to bed and the waking after a death all ask this list. It reads the world and holds no clock.
 /// </summary>
 public sealed class SleepPlaces
 {
@@ -111,6 +111,11 @@ public sealed class SleepPlaces
     public bool IsUsable(SleepPlace place)
     {
         ArgumentNullException.ThrowIfNull(place);
+        if (place.Kind == SleepPlaceSpec.KindRecovery || place.Access == SleepPlaceSpec.AccessRecovery)
+        {
+            return false;
+        }
+
         return place.Kind == SleepPlaceSpec.KindFire ? RingLitAt(place.Cell) : AccessMet(place);
     }
 
@@ -125,7 +130,7 @@ public sealed class SleepPlaces
     /// <summary>The bed the player stands at whose access is not met (Y05: the inn's bed before lodging), the nearest when several, or <see langword="null"/>. A fire is never locked, only unlit.</summary>
     /// <param name="feet">The block the player's feet are in.</param>
     public SleepPlace? LockedBedAt(BlockPos feet) =>
-        _places.Where(p => p.Kind != SleepPlaceSpec.KindFire && !IsUsable(p) && IsAt(p, feet)).OrderBy(p => SquaredAcross(p.Cell, feet)).FirstOrDefault();
+        _places.Where(p => p.Kind == SleepPlaceSpec.KindBed && !IsUsable(p) && IsAt(p, feet)).OrderBy(p => SquaredAcross(p.Cell, feet)).FirstOrDefault();
 
     /// <summary>The usable place nearest the feet (across, then in height), or <see langword="null"/> when none is usable: where the arrow goes.</summary>
     /// <param name="feet">The block the player's feet are in.</param>

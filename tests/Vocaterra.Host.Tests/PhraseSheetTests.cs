@@ -18,7 +18,7 @@ public sealed class PhraseSheetTests
     [
         "que-necesitas", "pedir-agua", "quieres-pan", "si-por-favor", "no-gracias", "donde-esta-el-rio",
         "hola", "gracias", "adios", "que-tal", "muy-bien", "no-se", "ayuda",
-        "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera",
+        "me-llamo", "es-madera", "si", "no", "que-es-esto", "quieres-fruta", "de-nada", "otra-vez", "mas-despacio", "necesitas-madera", "vamos-al-pueblo", "hola-luna",
         "que-quieres", "quiero-madera", "tienes-fruta", "tengo-fruta", "necesito-agua",
         "que-quiere-luna", "que-necesita-usted", "necesito-pan",
         "ayer-compre-pan", "compre-agua", "ayer-fui-a-la-panaderia", "ayer-comi-una-manzana", "ayer-tuve-que-ir", "ayer-fui-y-compre-pan", "ayer-queria-pan",
@@ -52,7 +52,7 @@ public sealed class PhraseSheetTests
     private static IEnumerable<PhraseRow> HeardRows => Rows.Where(static r => r.Says is "hears" or "both");
 
     [Fact]
-    public void TheSheetHoldsExactlyTheHundredAndSeventyEightPhrasesInOrder()
+    public void TheSheetHoldsExactlyTheExpectedPhrasesInOrder()
     {
         Assert.Equal(ExpectedIds, Rows.Select(static r => r.Id));
         foreach (var row in Rows)
@@ -138,10 +138,10 @@ public sealed class PhraseSheetTests
     {
         foreach (var row in HeardRows)
         {
-            var prompt = GameContent.Bundle.Prompts[row.Prompt];
+            var prompt = row.Prompt == "-" ? null : GameContent.Bundle.Prompts[row.Prompt];
             var lineTexts = row.AudioLineIds.Select(LineText).ToList();
             Assert.True(
-                Plain(prompt.Text ?? string.Empty) == Plain(row.Spanish) || lineTexts.Any(t => Plain(t) == Plain(row.Spanish)),
+                (prompt is not null && Plain(prompt.Text ?? string.Empty) == Plain(row.Spanish)) || lineTexts.Any(t => Plain(t) == Plain(row.Spanish)),
                 $"{row.Id}: '{row.Spanish}' is neither the text of prompt {row.Prompt} nor of a line in {string.Join(", ", row.AudioLineIds)}.");
             Assert.True(row.AudioLineIds.Count > 0, $"{row.Id} is heard but names no audio line.");
             Assert.True(lineTexts.Any(t => Plain(t) == Plain(row.Spanish)), $"{row.Id}: no audio line says exactly '{row.Spanish}'.");

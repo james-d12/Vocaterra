@@ -200,8 +200,8 @@ the not-communicated turn, heard, read, the credit setting, determinism) and the
 `Objective` (`Objective.cs`) is the checklist `Campamento`: `madera` 5, `frutas` 3, `antorcha` 1 (placed at the fire ring), `agua` 1 (the host
 event `objective.water`, which `VoxelSession` raises when the bottle is filled at the water, S6). It moves only on events: `RecordPickup(item, count)` for wood and berries,
 `RecordTorchPlaced(atFireRing)`, `RecordHostEvent(name)`; each returns the steps that this call completed. `Summary` is the line the HUD shows.
-`VoxelSession.Step` feeds it from the tick's events; `VoxelSession.AtFireRing` decides the ring. The first time an item enters the inventory the
-noun is counted as heard and read (`WordProgress.MarkHeard`, `MarkRead`) and its `WordCard` (`la madera`) waits in `TakeWordCards()`; a card is
+`VoxelSession.Step` feeds it from the tick's events; `VoxelSession.AtFireRing` decides the ring. The first pickup, craft or deliberate plant clearing for a noun
+counts as hearing and reading it (`WordProgress.MarkHeard`, `MarkRead`) and its `WordCard` (`la madera`) waits in `TakeWordCards()`; a card is
 never a quiz and never a use.
 
 
@@ -224,10 +224,11 @@ credit needs two). An early correct use is counted and logged and does not step.
 one and clear the credit toward the next step. Only the taught phrases (`PhraseIds.HasScaffold`: `pedir-agua`, `si-por-favor`, `no-gracias`,
 `donde-esta-el-rio`) have a level to move; `PhraseIds.FocusAt(prompt)` says which phrases a prompt asks for.
 
-`PhraseSupport` (`GuideSession.Support`) is what the panel shows for the prompt it is on: `Cards` (the sheet's card text broken into phrase,
-meaning and glosses, `SupportCard`) at `CardAndAudio`, `AudioOnly` (no card, the replay hook), nothing at `None` until Ayuda or "no sé" reveals the
-card, and the sounds to play (`TakeCues()`: the audio line of the phrase when its card appears or its prompt appears at audio-only; the front-end
-plays them through `ILinePlayer`, S9 makes them audible). A card that appears counts as shown (`PhraseRecord.CardShown`) and steps the NPC's
+`PhraseSupport` (`GuideSession.Support`) supplies the panel's `Suggestions`. These combine visible `Cards` and text-free
+`AudioOnly` rows, with a matching due phrase first. At `None` the phrase stays hidden until Ayuda or “no sé” reveals it.
+`SuggestionCue(id)` resolves only an available model in the current voice. The list stays silent until the player asks,
+and the NPC replay still uses the last NPC line. `TakeCues()` carries lesson, key-word and help audio.
+A card that appears counts as shown (`PhraseRecord.CardShown`) and steps the NPC's
 learner skill `phrase.<id>` with `LearnerModel.StepSkills`; the turn passes `phrase.<id>` of the phrase used (and of the hears-row the prompt asked)
 through `extraSkills` when the line was understood and had no mistake (not for a choice, not for the service words). `OpenTalk(npc,
 teachKeyWords: true)` shows the key words `agua` and `pan` first (`KeyWordCards`, counted as heard and read, never a quiz) and runs the shopkeeper's
@@ -280,11 +281,10 @@ English is on-screen text only; only Spanish is spoken. All of it is game conten
   sends the player there when the checklist is complete (`point-inn`, Y07; `TakeSpoken`), the lit fire latch (a torch on the rim of Luna's ring, the scene point `firering`,
   which no objective waits for; the ring completes the checklist's torch step and the latch is read by the sound beds) and `SessionComplete`. The stage is worked out again after a load
   (`RestoreStage`), so the save has no new field.
-  **Sleep places (Y01):** sleeping, the E prompt, the closing card, the arrow to bed and waking after a death ask `VoxelSession.SleepPlaces` (`Session/SleepPlaces.cs`), not
+  **Sleep places (Y01):** sleeping, the E prompt, the arrow to bed and waking after a death ask `VoxelSession.SleepPlaces` (`Session/SleepPlaces.cs`), not
   a scene point. The list is `needs.json`'s `sleepPlaces` (id, scene point, kind `fire` or `bed`, reach across and in height, access `always` or `lodging`) resolved against
   the scene's points, plus places added and removed while the game runs. A fire is usable while a lit ring stands at it (read from the world when asked), a bed when its access
-  is met (`VoxelSession.LodgingGiven`); `CanSleep` means any place is usable, `AtSleepPlace` that the player stands at a usable one, and the closing card offers the sleep only
-  there. A death wakes the player at the place last slept at while it is still in `SleepPlaces`, else at the place `death.wakeAt` names (`WakeAtSleepPlace`, on the nearest free ground two to five blocks from it that is reached on foot from it within 12 steps, Y05a; "at a place" likewise asks a radius, then a walk of radius + 3 steps, `SleepWalk`, so a wall says no). Lodging is given by the host action `grant_lodging` (`NpcEffectKind.GrantLodging`, `VoxelSession.GrantLodging`, Y05: no fee, no expiry; the first grant raises the world event `lodging_granted`, a second changes nothing); at a bed whose access is not met `SleepOffer.AtLockedBed` shows `ui.sleepBedLocked` and E does nothing. The save keeps the last place, the lodging flag and the places made in play (the `sleep` entry of `systems`, version 8; see `docs/game/saves.md`). The world's fire rings are one
+  is met (`VoxelSession.LodgingGiven`); `CanSleep` means any place is usable, `AtSleepPlace` that the player stands at a usable one. A death wakes the player at the place last slept at while it is still in `SleepPlaces`, else at the place `death.wakeAt` names (`WakeAtSleepPlace`, on the nearest free ground two to five blocks from it that is reached on foot from it within 12 steps, Y05a; "at a place" likewise asks a radius, then a walk of radius + 3 steps, `SleepWalk`, so a wall says no). Lodging is given by the host action `grant_lodging` (`NpcEffectKind.GrantLodging`, `VoxelSession.GrantLodging`, Y05: no fee, no expiry; the first grant raises the world event `lodging_granted`, a second changes nothing); at a bed whose access is not met `SleepOffer.AtLockedBed` shows `ui.sleepBedLocked` and E does nothing. The save keeps the last place, the lodging flag and the places made in play (the `sleep` entry of `systems`, version 8; see `docs/game/saves.md`). The world's fire rings are one
   `FireRings` (`VoxelSimulation.Fires`, shared by the session), found by shape when it is made and again on `Rescan()`. (`rest` in `needs.json` is the rule for resting by a lit fire,
   not this list.) The latch `FireLit` (a torch on the rim of Luna's ring, `firering`) is read only by the sound beds since Y07, which retired the `light-fire` objective and the hooks that used it; the mountain ring (`firering.player`) went in Y08, and a camp's own ring has its own latch (`VoxelSession.Camp.cs`, Y12).
 

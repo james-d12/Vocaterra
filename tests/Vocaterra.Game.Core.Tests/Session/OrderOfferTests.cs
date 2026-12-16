@@ -18,7 +18,7 @@ public sealed class OrderOfferTests
 {
     private const string MarOffers = "Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.";
 
-    private const string MarThanks = "¡Gracias! Hay fruta en el campamento de Luna.";
+    private const string MarThanks = "¡Gracias! Hay fruta cerca del río y del camino.";
 
     private const string LuzOffers = "¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.";
 

@@ -21,12 +21,21 @@ public sealed class TalkHintLayer : IFrameLayer
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
-        if (view.Aimed is null || view.Dialogue.IsOpen || view.Voxel is null)
+        if (view.Dialogue.IsOpen || view.Voxel is null)
         {
             return;
         }
 
-        DrawHint(spriteBatch, view, Text(view.Session.Locale));
+        if (view.Aimed is not null)
+        {
+            DrawHint(spriteBatch, view, Text(view.Session.Locale));
+            return;
+        }
+
+        if (view.SleepPrompt is null && view.Session is Core.Session.VoxelSession voxel && voxel.ContextualActionPrompt is { } prompt)
+        {
+            DrawHint(spriteBatch, view, prompt);
+        }
     }
 
     /// <summary>Draws a hint under the crosshair in the HUD's hint style (a dark box with a gold rim): the talk hint, and the fire's sleep prompt (V12c).</summary>

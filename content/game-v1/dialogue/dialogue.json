@@ -597,7 +597,7 @@
     },
     "first-words.village": {
       "variants": [
-        { "text": "Hay agua en el pueblo." }
+        { "text": "Vamos al pueblo." }
       ]
     },
     "tengo-y-necesito.hay_agua": {
@@ -658,7 +658,12 @@
     },
     "first-words.task": {
       "variants": [
-        { "text": "Necesitas madera, frutas y agua." }
+        { "text": "Necesito madera y fruta. ¿Me ayudas?" }
+      ]
+    },
+    "guide.handover": {
+      "variants": [
+        { "text": "¡Gracias por la madera y la fruta! Vamos al pueblo." }
       ]
     },
     "guide.camp.inn": {
@@ -876,7 +881,12 @@
     },
     "fisher.order_yes": {
       "variants": [
-        { "text": "¡Gracias! Hay fruta en el campamento de Luna." }
+        { "text": "¡Gracias! Hay fruta cerca del río y del camino." }
+      ]
+    },
+    "fisher.lesson_bridge_luna": {
+      "variants": [
+        { "text": "¡Hola, Luna! ¿Qué tal?" }
       ]
     },
     "small_talk.ok": {

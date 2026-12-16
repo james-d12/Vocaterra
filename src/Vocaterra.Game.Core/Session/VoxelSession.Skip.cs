@@ -1,4 +1,3 @@
-using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Npc;
 
@@ -9,13 +8,14 @@ public sealed partial class VoxelSession
 {
     /// <summary>
     /// Session 1's ending as the objectives describe it (V12c, <see cref="SessionSkip"/>): every step of the objectives the ending waits for that a save counts is counted to
-    /// its target, lodging is given at the inn (<see cref="GrantLodging"/>, Y07: the bed is usable), and the stage follows from the
+    /// its target, Luna is settled at her cottage (ON06), lodging is given at the inn (<see cref="GrantLodging"/>, Y07: the bed is usable), and the stage follows from the
     /// world and the lessons as a load works it out (<see cref="RestoreStage"/>): the guide met, the session complete, and the completion hooks put back without
-    /// acting (no arrow, no line). The lessons of session 1 are counted first, so the guide counts as met. A step that counts a bottle filled (the camp's water) leaves
-    /// that many bottles of water in the bag (V13): the shopkeeper gave the bottle and the river filled it, and nothing in the game empties a bottle, so a learner who played
-    /// the session carries it (the farmer's order of session 7 takes it). The shopkeeper counts it as given and his key words as taught (V09).
+    /// acting (no arrow, no line). The lessons of session 1 are counted first, so the guide counts as met. The learner carries the shopkeeper's bottle, full of the river's water
+    /// (V13): the shopkeeper gave the bottle and the river filled it, and nothing in the game empties a bottle, so a learner who played the session carries it (the farmer's order
+    /// of session 7 takes it). Since ON06 the opening has no water step to say so (the bottle is offered at the river without blocking the walk), so the skip gives it as such. The
+    /// shopkeeper counts it as given and his key words as taught (V09).
     /// </summary>
-    /// <exception cref="InvalidOperationException">The bag cannot hold the bottles.</exception>
+    /// <exception cref="InvalidOperationException">The bag cannot hold the bottle.</exception>
     internal void SkipToEnding()
     {
         foreach (var objective in Objectives.Where(static o => o.Spec.EndsSession))
@@ -23,21 +23,20 @@ public sealed partial class VoxelSession
             foreach (var step in objective.Spec.Steps.Where(static s => s.Restore is null))
             {
                 objective.Set(step.Id, step.Target);
-                if (string.Equals(step.Trigger.Event, WorldEvents.BottleFilled, StringComparison.Ordinal))
-                {
-                    if (Simulation.GrantItems(ItemId.WaterBottle, step.Target) > 0)
-                    {
-                        throw new InvalidOperationException("The bag cannot hold the bottle of water the camp's step filled.");
-                    }
-
-                    // The shopkeeper gave that bottle, at a first visit that taught his key words (V09): without his part a later visit failed forward with a
-                    // second bottle and a use of his phrase the learner never made, and his key words stood alone again.
-                    MarkKeyWordsTaught(NpcService.ShopkeeperAgent);
-                    Conversation.SkipShopkeeperBottle();
-                }
             }
         }
 
+        if (Simulation.GrantItems(ItemId.WaterBottle, 1) > 0)
+        {
+            throw new InvalidOperationException("The bag cannot hold the shopkeeper's bottle of water.");
+        }
+
+        // The shopkeeper gave that bottle, at a first visit that taught his key words (V09): without his part a later visit failed forward with a
+        // second bottle and a use of his phrase the learner never made, and his key words stood alone again.
+        MarkKeyWordsTaught(NpcService.ShopkeeperAgent);
+        Conversation.SkipShopkeeperBottle();
+
+        Journey.SettleImmediately(this); // ON06: Luna is settled at her cottage once session 1 is skipped
         GrantLodging(); // the room at the inn, raising lodging_granted as a real grant does: the bed is usable and inn-room counts
 
         RestoreStage();

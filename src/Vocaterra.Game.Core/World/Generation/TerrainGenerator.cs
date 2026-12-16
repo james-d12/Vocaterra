@@ -422,13 +422,16 @@ internal static class TerrainGenerator
             }
         }
 
-        // A graded path changes its height evenly from the height of its first site to the height of its last.
+        // The sites have flat centres. Spread the climb between their edges so levelling the sites
+        // doesn't squeeze several steps into the last few columns of the trail.
         private Func<int, int> GradeProfile(PathRaster raster)
         {
             var y0 = _siteY[raster.Spec.From] * 16;
             var y1 = _siteY[raster.Spec.To] * 16;
-            var length = Math.Max(1L, raster.Line.Length16);
-            return along => (int)(y0 + ((long)(y1 - y0) * Math.Clamp(along, 0, length) / length));
+            var start = _layout.Site(raster.Spec.From)!.Radius * 16;
+            var end = raster.Line.Length16 - (_layout.Site(raster.Spec.To)!.Radius * 16);
+            var length = Math.Max(1L, end - start);
+            return along => (int)(y0 + ((long)(y1 - y0) * Math.Clamp(along - start, 0, length) / length));
         }
 
         // A path that follows the ground takes the natural height under its centre line, smoothed over about nine blocks so it never steps more than a block.

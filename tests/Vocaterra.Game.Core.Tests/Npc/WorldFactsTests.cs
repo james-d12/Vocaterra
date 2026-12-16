@@ -244,10 +244,10 @@ public sealed class WorldFactsTests
 
     [Theory]
     [InlineData("camp.player", "río")]
-    [InlineData("camp.guide", "árbol")]
+    [InlineData("forest.clearing", "árbol")]
     [InlineData("village", "río")]
     [InlineData("village", "puente")]
-    [InlineData("camp.guide", "fruta")]
+    [InlineData("forest.clearing", "fruta")]
     [InlineData("lake", "piedra")]
     public void TheChunkSearchAnswersLikeTheRuleOverEveryBlockOfTheLargeWorld(string site, string noun)
     {

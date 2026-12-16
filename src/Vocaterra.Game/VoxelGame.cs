@@ -45,7 +45,6 @@ using Vocaterra.Game.UI.Common;
 using Vocaterra.Game.UI.Dialogue;
 using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
-using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Menu;
 using Vocaterra.Game.UI.Report;
 
@@ -122,7 +121,6 @@ public sealed partial class VoxelGame : IDisposable
     private readonly MenuScreen _menu;
     private readonly SettingsPersistence? _settingsFile;
     private readonly ControlsPageCache _controlLines;
-    private bool _aimedTipOffered;
     private readonly NpcVoice _voice;
     private readonly MicCheckModel? _micCheck;
     private readonly MicCheckScreen _micScreen;
@@ -196,7 +194,6 @@ public sealed partial class VoxelGame : IDisposable
     // The autosave (X05, R04): the policy decides the frames; the file is the playtest's playtest.save, else autosave.save in the session folder.
     // A run with --no-autosave starts with it off (the menu's Autosave row switches it).
     private readonly AutosaveController? _autosave;
-    private bool _showTips; // the first-time tips are drawn (an interactive run, or --tips; the menu's First-time tips row)
 
     /// <summary>
     /// Creates the 3D game for a started session (its simulation is the scene's), the built scene, the NPCs' voices (S9) and the builder of a fresh
@@ -216,7 +213,7 @@ public sealed partial class VoxelGame : IDisposable
     {
         _host = host;
         _options = options;
-        _showTips = options.ShowsTips;
+        session.Tips.SetEnabled(options.Tips);
         // The player's settings (the menu issue): the save's, or a new game's defaults (high quality, the text at its largest), then the command line's over them for this run.
         _settings = PlayerSettings.Resolve(savedSettings, options.ToLaunchSettings());
         _canvas = new UiCanvas(_settings.TextPercent, () => (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
@@ -258,7 +255,6 @@ public sealed partial class VoxelGame : IDisposable
         _events = new EventPrinter(session.Events, _support.LinesFor, Console.WriteLine);
         _beacon = new BeaconDirector(session, Console.WriteLine, Console.Error.WriteLine);
         _lesson = new LessonFrontend(session, _dialogue, Console.WriteLine) { OnNote = _toasts.Show };
-        session.Deck.Enabled = !options.IsScreenshotRun && options.Script.Count == 0; // the guide offers the warm-up in play and the playtest; the scripted runs stay as recorded (X06)
         _ending.MarkSeen(session); // a game loaded after its ending does not play it again
         _speechModels = speechDownloads is null ? null : new SpeechModelsPanel(speechDownloads, session.Locale);
         _micCheck = options.ShowsMicCheck ? new MicCheckModel(session.LogMicCheck, session.Locale, session.Data.Words.Greeting) : null;
@@ -267,7 +263,7 @@ public sealed partial class VoxelGame : IDisposable
         _look.Set(scene.Spawn.Yaw, scene.Spawn.Pitch);
         _camera = new PlayerCamera(_sim, _look, _viewMode, _isSolid);
         var gear = new PlayerGear(_sim.Equipment); // one appearance for the avatar and the arm (I09)
-        _figures = new FigureDirector(scene, _sim, _look, _dialogue, session.Data.Npcs, gear);
+        _figures = new FigureDirector(scene, _sim, _look, _dialogue, session.Data.Npcs, gear, session.Journey);
         _arm = new ArmPresenter(_sim, _isSolid, gear);
         _drawer = new SceneDrawer(options, session, _toasts, _figures.Figures, Console.WriteLine) { BlurLevel = () => UnderwaterBlurSettings.Effective(_settings.Blur, _needsHud.EffectsOn) }; // the accessibility switch forces the blur off (H11)
         _drawer.ApplyQuality(_settings.Quality, _settings.ViewDistance); // the preset the renderer starts with; the menu changes it during the run
@@ -306,11 +302,14 @@ public sealed partial class VoxelGame : IDisposable
             _swallow,
             _textEdits,
             _sound,
-            (x, y) => LessonLayer.LayoutFor(_drawer.View, _lesson)?.ActionAt(x, y),
-            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session).ActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).LessonActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).ActionAt(x, y),
             () => _aimed?.Name,
             options.IsScreenshotRun,
-            Console.WriteLine);
+            Console.WriteLine)
+        {
+            SuggestionActionAt = (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).SuggestionActionAt(x, y),
+        };
         var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
         _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: Diary tab hosted inside the journal
         _bookScreen = new BookScreen(
@@ -334,7 +333,6 @@ public sealed partial class VoxelGame : IDisposable
             },
             Console.WriteLine,
             _diaryScreen);
-        _lesson.OnRecapDone = _bookScreen.ShowPhrases; // the lesson's recap ends on the journal's phrases page (S17)
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
         _menu = new MenuScreen(
@@ -549,9 +547,9 @@ public sealed partial class VoxelGame : IDisposable
             Console.WriteLine);
         _runEnd = new ScriptedRunEnd(options, session, _checks, _scenario, _dialogue, _micCheck, _shots, (_bookScreen.Open, _inventoryPanel.Open, _craftingPanel.Open), Exit, Console.WriteLine, (tick, message) => _log?.RunTruncated(tick, message), OpenMenuFromScript, OpenCreativeFromScript, () => _ = _bookScreen.OpenDiary(options.ShowDiaryEntries ? DiaryTab.Entries : DiaryTab.Today, force: true));
         _screens = new ScreenStack(
-            [_menu, _micScreen, _checks, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
-            [_menu, _checks, _micScreen, _bedtimeOffer, _dialogueScreen, _bookScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
-        var openBook = new DelegateCommand(_bookScreen.Open); // J
+            [_menu, _micScreen, _checks, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
+            [_menu, _checks, _micScreen, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
+        var openBook = new DelegateCommand(_bookScreen.Open);
         _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
@@ -574,22 +572,12 @@ public sealed partial class VoxelGame : IDisposable
             OpenCraftAnything: new DelegateCommand(() => _creativePanel.Open()),
             OpenStation: new DelegateCommand(OpenStationAimed),
             OpenInventory: new DelegateCommand(_inventoryPanel.Open),
-            OpenMenu: new DelegateCommand(() =>
-            {
-                if (_ending.Visible(_sim.Tick))
-                {
-                    _ending.Dismiss(); // Esc takes the closing card down first (S17); the next Esc opens the menu
-                }
-                else
-                {
-                    _menu.Open();
-                }
-            }),
+            OpenMenu: new DelegateCommand(() => _menu.Open()),
             Sleep: new DelegateCommand(() => SleepNow("the player")),
             DrinkByHand: new DelegateCommand(() => _session.DrinkByHand()),
             TakeBelongings: new DelegateCommand(() => _session.TakeBelongings()));
         _globalKeys = KeyBindings.Global(commands, options.Playtest);
-        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, () => CardOffersSleep, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation, () => _sim.CraftAnything);
+        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation, () => _sim.CraftAnything);
         // The session log (S11) is opened first, so the battery's start is in it; the battery's plan is the bundle's items in the seeded order of its kind.
         (_sessionDirectory, _log, _autosave) = SessionStart.Open(options, session, _micCheck is not null, _toasts, _playtestFlow, _saves, OnAppliedTurn, Console.WriteLine);
         if (options.Check is { } battery)
@@ -657,7 +645,6 @@ public sealed partial class VoxelGame : IDisposable
         Cards = _cards,
         MicCheck = _micCheck,
         Playtest = _playtest,
-        Ending = _ending,
     };
 
 

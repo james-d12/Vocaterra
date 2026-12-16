@@ -42,7 +42,7 @@ public sealed class Scene
         Seed = seed;
         Grid = grid;
         Spawn = spawn;
-        Npcs = npcs;
+        _npcs = [.. npcs];
         Points = new ReadOnlyDictionary<string, BlockPos>(points);
         TreeCount = treeCount;
         WaterLevel = waterLevel;
@@ -55,7 +55,7 @@ public sealed class Scene
         Seed = source.Seed;
         Grid = grid;
         Spawn = source.Spawn;
-        Npcs = source.Npcs;
+        _npcs = [.. source._npcs];
         Points = source.Points;
         Labels = source.Labels;
         PropCells = source.PropCells;
@@ -74,6 +74,7 @@ public sealed class Scene
     }
 
     private readonly Dictionary<BlockPos, string> _propOf;
+    private readonly List<NpcPlacement> _npcs;
 
     /// <summary>The ground height of every column the scene builder made, row by row (x fastest), with trees left out: the edge profile of the region the scene is (B06); <see langword="null"/> for a scene that was not built from a layout.</summary>
     internal int[]? GroundHeights { get; }
@@ -160,7 +161,20 @@ public sealed class Scene
     public SpawnPoint Spawn { get; }
 
     /// <summary>The NPC placements, in the layout's order.</summary>
-    public IReadOnlyList<NpcPlacement> Npcs { get; }
+    public IReadOnlyList<NpcPlacement> Npcs => _npcs;
+
+    /// <summary>Updates an existing NPC's live position in place without duplicating it (ON06).</summary>
+    internal void MoveNpc(string name, BlockPos feet, int? yaw = null)
+    {
+        for (var i = 0; i < _npcs.Count; i++)
+        {
+            if (string.Equals(_npcs[i].Name, name, StringComparison.Ordinal))
+            {
+                _npcs[i] = new NpcPlacement(_npcs[i].Name, feet, yaw ?? _npcs[i].Yaw);
+                return;
+            }
+        }
+    }
 
     /// <summary>The named points, ordered by name (ordinal).</summary>
     public IReadOnlyDictionary<string, BlockPos> Points { get; }

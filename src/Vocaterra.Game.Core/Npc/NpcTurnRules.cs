@@ -6,6 +6,7 @@ using Vocaterra.Nlp.Core.Determinism;
 using Vocaterra.Nlp.Core.Verdicts;
 using Vocaterra.Nlp.Pipeline;
 using Vocaterra.Nlp.Response.Templates;
+using MatchType = Vocaterra.Nlp.Core.Stages.MatchType;
 
 namespace Vocaterra.Game.Core.Npc;
 
@@ -60,12 +61,18 @@ public static class NpcTurnRules
         var actions = result.Decision.Agent?.Actions ?? [];
         foreach (var action in actions)
         {
-            if (action.HostEvent is not { } hostEvent || missOf(hostEvents.Of(agentId, hostEvent)) is not { } found)
+            if (action.HostEvent is not { } hostEvent)
             {
                 continue;
             }
 
-            var miss = found;
+            var effect = hostEvents.Of(agentId, hostEvent);
+            var miss = effect.Kind == NpcEffectKind.GrantLodging && !AcceptsLodging(effect, result) ? "not_room" : missOf(effect);
+            if (miss is null)
+            {
+                continue;
+            }
+
             var before = context;
             if (orderHeld && string.Equals(miss, NpcHostEvents.CantPay, StringComparison.Ordinal))
             {
@@ -95,8 +102,8 @@ public static class NpcTurnRules
                 }
             }
 
-            var kind = hostEvents.Of(agentId, hostEvent).Kind;
-            var refusedGift = kind == NpcEffectKind.GiveItem;
+            var kind = effect.Kind;
+            var refusedGift = kind is NpcEffectKind.GiveItem or NpcEffectKind.GrantLodging;
             if (turn is null)
             {
                 if (refusedGift)
@@ -125,6 +132,26 @@ public static class NpcTurnRules
         }
 
         return new MissAnswers(unsaid, lines, context);
+    }
+
+    // Request and availability are general intents. The innkeeper offers lodging only for the
+    // configured nouns or an explicit acceptance of her offer. The agent calls this action only
+    // in states where it can grant a room. Accessibility grants come from a separate host turn.
+    private static bool AcceptsLodging(NpcEffect effect, PipelineResult result)
+    {
+        var verdict = result.Verdict;
+        if (!verdict.Communicated || verdict.Negated)
+        {
+            return false;
+        }
+
+        return verdict.Intent.Value switch
+        {
+            "confirm" => result.Answer is { AnswerId: "yes", Type: MatchType.Exact or MatchType.Alias },
+            "request_item" or "ask_availability" => verdict.Slots.TryGetValue(NpcEffect.ItemSlot, out var item)
+                && effect.Asked?.Contains(item, StringComparer.Ordinal) == true && NpcEffect.Quantity(verdict.Slots) > 0,
+            _ => false,
+        };
     }
 
     /// <summary>The host events a turn's decision raises, in order (the game and the host read them alike, V30).</summary>

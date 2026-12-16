@@ -2,18 +2,24 @@
 
 The learner's book: its pages, replaying words and phrases, the conjugation tables and the polish.
 
-> **Note:** The player's daily Spanish journal (*el diario*, key **U** or the diary item) is a separate sibling screen built on the same book spread; see [the diary plan](diary-plan.md) (D-game-43). Diary answers are recorded as `InputEntry` rows (`InputPlace.Diary`) so the book's Nouns, Verbs, and What I said pages count them automatically.
+`U` opens the Diary tab directly. Diary answers use `InputPlace.Diary` in the learning record.
+See [the diary plan](diary-plan.md) and [the first journey](onboarding-plan.md) for the changes to the book.
 
 ## The book (S20, D-game-16)
 
 The journal is the learner's book: an open book drawn in code over the scene, in the panel style of S15. It opens with **J** (or with the book
-item, which the learner starts with at the camp: select it on the hotbar and use it with the right button). Both call the same opening. It covers the
+item, which the learner starts with on the ledge: select it on the hotbar and use it with the right button). Both call the same opening. It covers the
 screen and takes the keyboard while it is open. Every title, tab, label and key hint is English; the Spanish is what the learner learnt (D-game-13).
 
-- **Pages.** Five tabs, turned with **Tab** (Shift and Tab turns back), **Left** and **Right**, or a click on a tab: **Nouns**, **Verbs**, **Phrases**,
-  **Lessons**, **What I said**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
+- **Pages.** Tabs, turned with **Tab** (Shift and Tab turns back), **Left** and **Right**, or a click on a tab: **Nouns**, **Verbs**, **Phrases**,
+  **Lessons**, **Objectives**, **What I said** and **Diary**. The lists scroll with the wheel, **Page Up** and **Page Down**; **Up** and **Down** move the selected row (see the buttons below),
   or scroll a line on a page with no button; the page's line count is
   shown at the bottom right. The book reads at 1280 x 720.
+- **Objectives.** See the current story task, accepted orders, available side tasks and completed objectives. Each entry shows its progress, person and destination where applicable. Pin one to the HUD.
+  Finishing it clears the pin. The pin and favourite phrases survive a save.
+- **Search and favourites.** Press **S** to search nouns, verbs, phrases and **What I said**. Accents are optional.
+  Filter history by speaker, lesson and mistakes. Select a phrase and press **F** to save it or remove it from favourites.
+  Use the speaker buttons to hear a phrase again. To repeat a completed lesson, choose **Practise again** on **Lessons** and talk to its teacher.
 - **Nouns.** The catalogue words as they were (seen or `¿?`, the icon, heard, read, said, correct and the three pips), then every other noun the learner
   used (from the record's word rows), each with its article from the bundle's morphology (`el agua`, `la botella`), the forms used with their counts, and
   the last sentence (with its English when the sentence is a phrase of the sheet). A fixed expression (`por favor`) and an interjection (`gracias`) are not
@@ -55,7 +61,7 @@ the steps into units by their prefix: `u1-hello` is unit `u1`). `game/glosses.js
 `provenance.json`). `btnHold` is removed from `english.json` and from `EnglishText.UiKeys`. The book opens directly with **J** (no inventory item is needed).
 
 **Demo and flags.** The flags open the book for screenshots once the steps are done: `--book` (the nouns page, the same as `--journal`),
-`--book-page nouns|verbs|phrases|lessons|said`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and
+`--book-page nouns|verbs|phrases|lessons|objectives|said|diary`, and `--journal-phrases` (the phrases page, as before). `--book-play <noun|phrase:id>` (and
 `--book-play-slow`) is a scripted step: it opens the book on the target's page, selects its row and plays it as Enter does, so a script can play a
 word or a phrase and take a screenshot in the same run. A target with no button yet (a noun not met) says so and plays nothing.
 
@@ -79,7 +85,7 @@ The S17 route (`--lesson-run first-words` and the steps above it) still complete
 ## The book as a book, with conjugation tables (S28, D-game-19)
 
 - **The spread.** The book is an open two-page book drawn in code (no image files, D-game-5): a leather cover with brass corners, the paper with page edges, the spine with
-  its stitches, and five ribbon bookmarks along the top edge (Nouns, Verbs, Phrases, Lessons, What I said; the page on screen hangs lower and brighter). A click on a ribbon, Tab,
+  its stitches, and seven ribbons (Nouns, Verbs, Phrases, Lessons, Objectives, What I said and Diary). The active ribbon hangs lower and brighter. A click on a ribbon, Tab,
   Left and Right turn the page; a page turn shows a short leaf hinged at the spine (0.3 s on the frame clock) and S24's `book_page` cue plays as before. The left page lists (the
   rows, the scroll, the speaker buttons of S20b, the "Practise again" buttons of S26, the selected row); the right page shows the selected item. `BookGeometry` (engine free,
   `Frontend/BookGeometry.cs`) gives every rectangle for a window size; the layer, the mouse and the tests read the same numbers.

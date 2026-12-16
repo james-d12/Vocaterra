@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2024 of the 2024 files have no mark (guide 712, mayor 244, baker 236, farmer 192, shopkeeper 190, fisher 172, smith 154, innkeeper 124). Two files a line: the normal speed and the slow one.
+**To hear:** 2272 of the 2272 files have no mark (guide 714, mayor 308, baker 278, farmer 234, shopkeeper 222, fisher 206, smith 178, innkeeper 132). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -651,10 +651,10 @@ whose text changed or whose file was recorded again differently is listed again 
 | first-words.name.1 | speech/guide/first-words.name.1.wav | guide | 1.0 | Me llamo Luna. |  |
 | first-words.nice.1 | speech/guide/first-words.nice.1.slow.wav | guide | 0.8 | ¡Mucho gusto! |  |
 | first-words.nice.1 | speech/guide/first-words.nice.1.wav | guide | 1.0 | ¡Mucho gusto! |  |
-| first-words.task.1 | speech/guide/first-words.task.1.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
-| first-words.task.1 | speech/guide/first-words.task.1.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
-| first-words.village.1 | speech/guide/first-words.village.1.slow.wav | guide | 0.8 | Hay agua en el pueblo. |  |
-| first-words.village.1 | speech/guide/first-words.village.1.wav | guide | 1.0 | Hay agua en el pueblo. |  |
+| first-words.task.1 | speech/guide/first-words.task.1.slow.wav | guide | 0.8 | Necesito madera y fruta. ¿Me ayudas? |  |
+| first-words.task.1 | speech/guide/first-words.task.1.wav | guide | 1.0 | Necesito madera y fruta. ¿Me ayudas? |  |
+| first-words.village.1 | speech/guide/first-words.village.1.slow.wav | guide | 0.8 | Vamos al pueblo. |  |
+| first-words.village.1 | speech/guide/first-words.village.1.wav | guide | 1.0 | Vamos al pueblo. |  |
 | first-words.your_name.1 | speech/guide/first-words.your_name.1.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | first-words.your_name.1 | speech/guide/first-words.your_name.1.wav | guide | 1.0 | ¿Cómo te llamas? |  |
 | fisher.again.1 | speech/fisher/fisher.again.1.slow.wav | fisher | 0.72 | Claro. Otra vez. |  |
@@ -677,6 +677,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher.help.1 | speech/fisher/fisher.help.1.wav | fisher | 0.9 | Puedes preguntar: «¿Dónde está la panadería?». |  |
 | fisher.job.1 | speech/fisher/fisher.job.1.slow.wav | fisher | 0.72 | Soy el pescador. Pesco en el río. |  |
 | fisher.job.1 | speech/fisher/fisher.job.1.wav | fisher | 0.9 | Soy el pescador. Pesco en el río. |  |
+| fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.slow.wav | fisher | 0.72 | ¡Hola, Luna! ¿Qué tal? |  |
+| fisher.lesson_bridge_luna.1 | speech/fisher/fisher.lesson_bridge_luna.1.wav | fisher | 0.9 | ¡Hola, Luna! ¿Qué tal? |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.slow.wav | fisher | 0.72 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_hay.1 | speech/fisher/fisher.lesson_hay.1.wav | fisher | 0.9 | En el pueblo hay una tienda, una panadería y tres casas. |  |
 | fisher.lesson_near.1 | speech/fisher/fisher.lesson_near.1.slow.wav | fisher | 0.72 | No, está cerca. La montaña está lejos. |  |
@@ -689,8 +691,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | fisher.near.1 | speech/fisher/fisher.near.1.wav | fisher | 0.9 | No, está cerca. |  |
 | fisher.offer_order.1 | speech/fisher/fisher.offer_order.1.slow.wav | fisher | 0.72 | Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas. |  |
 | fisher.offer_order.1 | speech/fisher/fisher.offer_order.1.wav | fisher | 0.9 | Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas. |  |
-| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.slow.wav | fisher | 0.72 | ¡Gracias! Hay fruta en el campamento de Luna. |  |
-| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.wav | fisher | 0.9 | ¡Gracias! Hay fruta en el campamento de Luna. |  |
+| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.slow.wav | fisher | 0.72 | ¡Gracias! Hay fruta cerca del río y del camino. |  |
+| fisher.order_yes.1 | speech/fisher/fisher.order_yes.1.wav | fisher | 0.9 | ¡Gracias! Hay fruta cerca del río y del camino. |  |
 | fisher.point.1 | speech/fisher/fisher.point.1.slow.wav | fisher | 0.72 | Mira, está allí. |  |
 | fisher.point.1 | speech/fisher/fisher.point.1.wav | fisher | 0.9 | Mira, está allí. |  |
 | fisher.point.2 | speech/fisher/fisher.point.2.slow.wav | fisher | 0.72 | Está por allí, mira. |  |
@@ -775,6 +777,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.greet_again.1 | speech/guide/guide.greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué tal? |  |
 | guide.greet_again.2 | speech/guide/guide.greet_again.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué necesitas? |  |
 | guide.greet_again.2 | speech/guide/guide.greet_again.2.wav | guide | 1.0 | ¡Hola! ¿Qué necesitas? |  |
+| guide.handover.1 | speech/guide/guide.handover.1.slow.wav | guide | 0.8 | ¡Gracias por la madera y la fruta! Vamos al pueblo. |  |
+| guide.handover.1 | speech/guide/guide.handover.1.wav | guide | 1.0 | ¡Gracias por la madera y la fruta! Vamos al pueblo. |  |
 | guide.have_fruit.1 | speech/guide/guide.have_fruit.1.slow.wav | guide | 0.8 | ¿Tienes una fruta? |  |
 | guide.have_fruit.1 | speech/guide/guide.have_fruit.1.wav | guide | 1.0 | ¿Tienes una fruta? |  |
 | guide.help.1 | speech/guide/guide.help.1.slow.wav | guide | 0.8 | ¡Claro, te ayudo! |  |
@@ -1129,186 +1133,396 @@ whose text changed or whose file was recorded again differently is listed again 
 | personas.shop.1 | speech/mayor/personas.shop.1.wav | mayor | 1.0 | Muy bien. La tienda está allí. ¡Hasta luego! |  |
 | phrase.adios | speech/guide/phrase.adios.slow.wav | guide | 0.8 | Adiós. |  |
 | phrase.adios | speech/guide/phrase.adios.wav | guide | 1.0 | Adiós. |  |
+| phrase.adios.baker | speech/baker/phrase.adios.baker.slow.wav | baker | 0.8 | Adiós. |  |
+| phrase.adios.baker | speech/baker/phrase.adios.baker.wav | baker | 1.0 | Adiós. |  |
+| phrase.adios.farmer | speech/farmer/phrase.adios.farmer.slow.wav | farmer | 0.8 | Adiós. |  |
+| phrase.adios.farmer | speech/farmer/phrase.adios.farmer.wav | farmer | 1.0 | Adiós. |  |
+| phrase.adios.fisher | speech/fisher/phrase.adios.fisher.slow.wav | fisher | 0.72 | Adiós. |  |
+| phrase.adios.fisher | speech/fisher/phrase.adios.fisher.wav | fisher | 0.9 | Adiós. |  |
+| phrase.adios.mayor | speech/mayor/phrase.adios.mayor.slow.wav | mayor | 0.8 | Adiós. |  |
+| phrase.adios.mayor | speech/mayor/phrase.adios.mayor.wav | mayor | 1.0 | Adiós. |  |
+| phrase.adios.shopkeeper | speech/shopkeeper/phrase.adios.shopkeeper.slow.wav | shopkeeper | 0.8 | Adiós. |  |
+| phrase.adios.shopkeeper | speech/shopkeeper/phrase.adios.shopkeeper.wav | shopkeeper | 1.0 | Adiós. |  |
+| phrase.adios.smith | speech/smith/phrase.adios.smith.slow.wav | smith | 0.8 | Adiós. |  |
+| phrase.adios.smith | speech/smith/phrase.adios.smith.wav | smith | 1.0 | Adiós. |  |
 | phrase.aqui-tienes-cinco-bloques | speech/guide/phrase.aqui-tienes-cinco-bloques.slow.wav | guide | 0.8 | Aquí tienes cinco bloques de madera. |  |
 | phrase.aqui-tienes-cinco-bloques | speech/guide/phrase.aqui-tienes-cinco-bloques.wav | guide | 1.0 | Aquí tienes cinco bloques de madera. |  |
+| phrase.aqui-tienes-cinco-bloques.baker | speech/baker/phrase.aqui-tienes-cinco-bloques.baker.slow.wav | baker | 0.8 | Aquí tienes cinco bloques de madera. |  |
+| phrase.aqui-tienes-cinco-bloques.baker | speech/baker/phrase.aqui-tienes-cinco-bloques.baker.wav | baker | 1.0 | Aquí tienes cinco bloques de madera. |  |
 | phrase.aqui-tienes-el-agua | speech/guide/phrase.aqui-tienes-el-agua.slow.wav | guide | 0.8 | Aquí tienes el agua. |  |
 | phrase.aqui-tienes-el-agua | speech/guide/phrase.aqui-tienes-el-agua.wav | guide | 1.0 | Aquí tienes el agua. |  |
+| phrase.aqui-tienes-el-agua.farmer | speech/farmer/phrase.aqui-tienes-el-agua.farmer.slow.wav | farmer | 0.8 | Aquí tienes el agua. |  |
+| phrase.aqui-tienes-el-agua.farmer | speech/farmer/phrase.aqui-tienes-el-agua.farmer.wav | farmer | 1.0 | Aquí tienes el agua. |  |
 | phrase.aqui-tienes-la-madera-y-las-monedas | speech/guide/phrase.aqui-tienes-la-madera-y-las-monedas.slow.wav | guide | 0.8 | Aquí tienes la madera y las monedas. |  |
 | phrase.aqui-tienes-la-madera-y-las-monedas | speech/guide/phrase.aqui-tienes-la-madera-y-las-monedas.wav | guide | 1.0 | Aquí tienes la madera y las monedas. |  |
+| phrase.aqui-tienes-la-madera-y-las-monedas.smith | speech/smith/phrase.aqui-tienes-la-madera-y-las-monedas.smith.slow.wav | smith | 0.8 | Aquí tienes la madera y las monedas. |  |
+| phrase.aqui-tienes-la-madera-y-las-monedas.smith | speech/smith/phrase.aqui-tienes-la-madera-y-las-monedas.smith.wav | smith | 1.0 | Aquí tienes la madera y las monedas. |  |
 | phrase.aqui-tienes-tres-frutas | speech/guide/phrase.aqui-tienes-tres-frutas.slow.wav | guide | 0.8 | Aquí tienes tres frutas. |  |
 | phrase.aqui-tienes-tres-frutas | speech/guide/phrase.aqui-tienes-tres-frutas.wav | guide | 1.0 | Aquí tienes tres frutas. |  |
+| phrase.aqui-tienes-tres-frutas.fisher | speech/fisher/phrase.aqui-tienes-tres-frutas.fisher.slow.wav | fisher | 0.72 | Aquí tienes tres frutas. |  |
+| phrase.aqui-tienes-tres-frutas.fisher | speech/fisher/phrase.aqui-tienes-tres-frutas.fisher.wav | fisher | 0.9 | Aquí tienes tres frutas. |  |
 | phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.slow.wav | guide | 0.8 | Ayer comí una manzana. |  |
 | phrase.ayer-comi-una-manzana | speech/guide/phrase.ayer-comi-una-manzana.wav | guide | 1.0 | Ayer comí una manzana. |  |
+| phrase.ayer-comi-una-manzana.mayor | speech/mayor/phrase.ayer-comi-una-manzana.mayor.slow.wav | mayor | 0.8 | Ayer comí una manzana. |  |
+| phrase.ayer-comi-una-manzana.mayor | speech/mayor/phrase.ayer-comi-una-manzana.mayor.wav | mayor | 1.0 | Ayer comí una manzana. |  |
 | phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.slow.wav | guide | 0.8 | Ayer compré pan. |  |
 | phrase.ayer-compre-pan | speech/guide/phrase.ayer-compre-pan.wav | guide | 1.0 | Ayer compré pan. |  |
+| phrase.ayer-compre-pan.mayor | speech/mayor/phrase.ayer-compre-pan.mayor.slow.wav | mayor | 0.8 | Ayer compré pan. |  |
+| phrase.ayer-compre-pan.mayor | speech/mayor/phrase.ayer-compre-pan.mayor.wav | mayor | 1.0 | Ayer compré pan. |  |
 | phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.slow.wav | guide | 0.8 | Ayer fui a la panadería. |  |
 | phrase.ayer-fui-a-la-panaderia | speech/guide/phrase.ayer-fui-a-la-panaderia.wav | guide | 1.0 | Ayer fui a la panadería. |  |
+| phrase.ayer-fui-a-la-panaderia.mayor | speech/mayor/phrase.ayer-fui-a-la-panaderia.mayor.slow.wav | mayor | 0.8 | Ayer fui a la panadería. |  |
+| phrase.ayer-fui-a-la-panaderia.mayor | speech/mayor/phrase.ayer-fui-a-la-panaderia.mayor.wav | mayor | 1.0 | Ayer fui a la panadería. |  |
 | phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.slow.wav | guide | 0.8 | Ayer fui a la panadería y compré pan. |  |
 | phrase.ayer-fui-y-compre-pan | speech/guide/phrase.ayer-fui-y-compre-pan.wav | guide | 1.0 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-fui-y-compre-pan.mayor | speech/mayor/phrase.ayer-fui-y-compre-pan.mayor.slow.wav | mayor | 0.8 | Ayer fui a la panadería y compré pan. |  |
+| phrase.ayer-fui-y-compre-pan.mayor | speech/mayor/phrase.ayer-fui-y-compre-pan.mayor.wav | mayor | 1.0 | Ayer fui a la panadería y compré pan. |  |
 | phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.slow.wav | guide | 0.8 | Ayer tuve que ir a la panadería. |  |
 | phrase.ayer-tuve-que-ir | speech/guide/phrase.ayer-tuve-que-ir.wav | guide | 1.0 | Ayer tuve que ir a la panadería. |  |
+| phrase.ayer-tuve-que-ir.mayor | speech/mayor/phrase.ayer-tuve-que-ir.mayor.slow.wav | mayor | 0.8 | Ayer tuve que ir a la panadería. |  |
+| phrase.ayer-tuve-que-ir.mayor | speech/mayor/phrase.ayer-tuve-que-ir.mayor.wav | mayor | 1.0 | Ayer tuve que ir a la panadería. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.slow.wav | guide | 0.8 | Ayuda. |  |
 | phrase.ayuda | speech/guide/phrase.ayuda.wav | guide | 1.0 | Ayuda. |  |
+| phrase.ayuda.mayor | speech/mayor/phrase.ayuda.mayor.slow.wav | mayor | 0.8 | Ayuda. |  |
+| phrase.ayuda.mayor | speech/mayor/phrase.ayuda.mayor.wav | mayor | 1.0 | Ayuda. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.slow.wav | guide | 0.8 | Bien, gracias. |  |
 | phrase.bien-gracias | speech/guide/phrase.bien-gracias.wav | guide | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.baker | speech/baker/phrase.bien-gracias.baker.slow.wav | baker | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.baker | speech/baker/phrase.bien-gracias.baker.wav | baker | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.farmer | speech/farmer/phrase.bien-gracias.farmer.slow.wav | farmer | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.farmer | speech/farmer/phrase.bien-gracias.farmer.wav | farmer | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.mayor | speech/mayor/phrase.bien-gracias.mayor.slow.wav | mayor | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.mayor | speech/mayor/phrase.bien-gracias.mayor.wav | mayor | 1.0 | Bien, gracias. |  |
+| phrase.bien-gracias.shopkeeper | speech/shopkeeper/phrase.bien-gracias.shopkeeper.slow.wav | shopkeeper | 0.8 | Bien, gracias. |  |
+| phrase.bien-gracias.shopkeeper | speech/shopkeeper/phrase.bien-gracias.shopkeeper.wav | shopkeeper | 1.0 | Bien, gracias. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.slow.wav | guide | 0.8 | Buscaré madera. |  |
 | phrase.buscare-madera | speech/guide/phrase.buscare-madera.wav | guide | 1.0 | Buscaré madera. |  |
+| phrase.buscare-madera.smith | speech/smith/phrase.buscare-madera.smith.slow.wav | smith | 0.8 | Buscaré madera. |  |
+| phrase.buscare-madera.smith | speech/smith/phrase.buscare-madera.smith.wav | smith | 1.0 | Buscaré madera. |  |
 | phrase.comieron-pan | speech/guide/phrase.comieron-pan.slow.wav | guide | 0.8 | Comieron pan. |  |
 | phrase.comieron-pan | speech/guide/phrase.comieron-pan.wav | guide | 1.0 | Comieron pan. |  |
+| phrase.comieron-pan.smith | speech/smith/phrase.comieron-pan.smith.slow.wav | smith | 0.8 | Comieron pan. |  |
+| phrase.comieron-pan.smith | speech/smith/phrase.comieron-pan.smith.wav | smith | 1.0 | Comieron pan. |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.slow.wav | guide | 0.8 | ¿Cómo te llamas? |  |
 | phrase.como-te-llamas | speech/guide/phrase.como-te-llamas.wav | guide | 1.0 | ¿Cómo te llamas? |  |
+| phrase.como-te-llamas.farmer | speech/farmer/phrase.como-te-llamas.farmer.slow.wav | farmer | 0.8 | ¿Cómo te llamas? |  |
+| phrase.como-te-llamas.farmer | speech/farmer/phrase.como-te-llamas.farmer.wav | farmer | 1.0 | ¿Cómo te llamas? |  |
+| phrase.como-te-llamas.smith | speech/smith/phrase.como-te-llamas.smith.slow.wav | smith | 0.8 | ¿Cómo te llamas? |  |
+| phrase.como-te-llamas.smith | speech/smith/phrase.como-te-llamas.smith.wav | smith | 1.0 | ¿Cómo te llamas? |  |
 | phrase.compre-agua | speech/guide/phrase.compre-agua.slow.wav | guide | 0.8 | Compré agua. |  |
 | phrase.compre-agua | speech/guide/phrase.compre-agua.wav | guide | 1.0 | Compré agua. |  |
+| phrase.compre-agua.mayor | speech/mayor/phrase.compre-agua.mayor.slow.wav | mayor | 0.8 | Compré agua. |  |
+| phrase.compre-agua.mayor | speech/mayor/phrase.compre-agua.mayor.wav | mayor | 1.0 | Compré agua. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.slow.wav | guide | 0.8 | Compré tres manzanas. |  |
 | phrase.compre-tres-manzanas | speech/guide/phrase.compre-tres-manzanas.wav | guide | 1.0 | Compré tres manzanas. |  |
+| phrase.compre-tres-manzanas.shopkeeper | speech/shopkeeper/phrase.compre-tres-manzanas.shopkeeper.slow.wav | shopkeeper | 0.8 | Compré tres manzanas. |  |
+| phrase.compre-tres-manzanas.shopkeeper | speech/shopkeeper/phrase.compre-tres-manzanas.shopkeeper.wav | shopkeeper | 1.0 | Compré tres manzanas. |  |
 | phrase.cuanto-cuesta | speech/guide/phrase.cuanto-cuesta.slow.wav | guide | 0.8 | ¿Cuánto cuesta? |  |
 | phrase.cuanto-cuesta | speech/guide/phrase.cuanto-cuesta.wav | guide | 1.0 | ¿Cuánto cuesta? |  |
 | phrase.cuanto-cuesta-el-terreno | speech/guide/phrase.cuanto-cuesta-el-terreno.slow.wav | guide | 0.8 | ¿Cuánto cuesta el terreno? |  |
 | phrase.cuanto-cuesta-el-terreno | speech/guide/phrase.cuanto-cuesta-el-terreno.wav | guide | 1.0 | ¿Cuánto cuesta el terreno? |  |
+| phrase.cuanto-cuesta-el-terreno.mayor | speech/mayor/phrase.cuanto-cuesta-el-terreno.mayor.slow.wav | mayor | 0.8 | ¿Cuánto cuesta el terreno? |  |
+| phrase.cuanto-cuesta-el-terreno.mayor | speech/mayor/phrase.cuanto-cuesta-el-terreno.mayor.wav | mayor | 1.0 | ¿Cuánto cuesta el terreno? |  |
+| phrase.cuanto-cuesta.baker | speech/baker/phrase.cuanto-cuesta.baker.slow.wav | baker | 0.8 | ¿Cuánto cuesta? |  |
+| phrase.cuanto-cuesta.baker | speech/baker/phrase.cuanto-cuesta.baker.wav | baker | 1.0 | ¿Cuánto cuesta? |  |
+| phrase.cuanto-cuesta.shopkeeper | speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Cuánto cuesta? |  |
+| phrase.cuanto-cuesta.shopkeeper | speech/shopkeeper/phrase.cuanto-cuesta.shopkeeper.wav | shopkeeper | 1.0 | ¿Cuánto cuesta? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.slow.wav | guide | 0.8 | ¿Cuánto es todo? |  |
 | phrase.cuanto-es-todo | speech/guide/phrase.cuanto-es-todo.wav | guide | 1.0 | ¿Cuánto es todo? |  |
+| phrase.cuanto-es-todo.farmer | speech/farmer/phrase.cuanto-es-todo.farmer.slow.wav | farmer | 0.8 | ¿Cuánto es todo? |  |
+| phrase.cuanto-es-todo.farmer | speech/farmer/phrase.cuanto-es-todo.farmer.wav | farmer | 1.0 | ¿Cuánto es todo? |  |
 | phrase.domingo-compro-madera | speech/guide/phrase.domingo-compro-madera.slow.wav | guide | 0.8 | Domingo compró madera. |  |
 | phrase.domingo-compro-madera | speech/guide/phrase.domingo-compro-madera.wav | guide | 1.0 | Domingo compró madera. |  |
+| phrase.domingo-compro-madera.fisher | speech/fisher/phrase.domingo-compro-madera.fisher.slow.wav | fisher | 0.72 | Domingo compró madera. |  |
+| phrase.domingo-compro-madera.fisher | speech/fisher/phrase.domingo-compro-madera.fisher.wav | fisher | 0.9 | Domingo compró madera. |  |
 | phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.slow.wav | guide | 0.8 | Domingo quiere madera. |  |
 | phrase.domingo-quiere-madera | speech/guide/phrase.domingo-quiere-madera.wav | guide | 1.0 | Domingo quiere madera. |  |
+| phrase.domingo-quiere-madera.mayor | speech/mayor/phrase.domingo-quiere-madera.mayor.slow.wav | mayor | 0.8 | Domingo quiere madera. |  |
+| phrase.domingo-quiere-madera.mayor | speech/mayor/phrase.domingo-quiere-madera.mayor.wav | mayor | 1.0 | Domingo quiere madera. |  |
 | phrase.donde-esta-el-rio | speech/guide/phrase.donde-esta-el-rio.slow.wav | guide | 0.8 | ¿Dónde está el río? |  |
 | phrase.donde-esta-el-rio | speech/guide/phrase.donde-esta-el-rio.wav | guide | 1.0 | ¿Dónde está el río? |  |
+| phrase.donde-esta-el-rio.mayor | speech/mayor/phrase.donde-esta-el-rio.mayor.slow.wav | mayor | 0.8 | ¿Dónde está el río? |  |
+| phrase.donde-esta-el-rio.mayor | speech/mayor/phrase.donde-esta-el-rio.mayor.wav | mayor | 1.0 | ¿Dónde está el río? |  |
 | phrase.donde-esta-la-herreria | speech/guide/phrase.donde-esta-la-herreria.slow.wav | guide | 0.8 | ¿Dónde está la herrería? |  |
 | phrase.donde-esta-la-herreria | speech/guide/phrase.donde-esta-la-herreria.wav | guide | 1.0 | ¿Dónde está la herrería? |  |
+| phrase.donde-esta-la-herreria.fisher | speech/fisher/phrase.donde-esta-la-herreria.fisher.slow.wav | fisher | 0.72 | ¿Dónde está la herrería? |  |
+| phrase.donde-esta-la-herreria.fisher | speech/fisher/phrase.donde-esta-la-herreria.fisher.wav | fisher | 0.9 | ¿Dónde está la herrería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.slow.wav | guide | 0.8 | ¿Dónde está la panadería? |  |
 | phrase.donde-esta-la-panaderia | speech/guide/phrase.donde-esta-la-panaderia.wav | guide | 1.0 | ¿Dónde está la panadería? |  |
+| phrase.donde-esta-la-panaderia.fisher | speech/fisher/phrase.donde-esta-la-panaderia.fisher.slow.wav | fisher | 0.72 | ¿Dónde está la panadería? |  |
+| phrase.donde-esta-la-panaderia.fisher | speech/fisher/phrase.donde-esta-la-panaderia.fisher.wav | fisher | 0.9 | ¿Dónde está la panadería? |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.slow.wav | guide | 0.8 | Es agua. |  |
 | phrase.es-agua | speech/guide/phrase.es-agua.wav | guide | 1.0 | Es agua. |  |
 | phrase.es-barato | speech/guide/phrase.es-barato.slow.wav | guide | 0.8 | Es barato. |  |
 | phrase.es-barato | speech/guide/phrase.es-barato.wav | guide | 1.0 | Es barato. |  |
+| phrase.es-barato.farmer | speech/farmer/phrase.es-barato.farmer.slow.wav | farmer | 0.8 | Es barato. |  |
+| phrase.es-barato.farmer | speech/farmer/phrase.es-barato.farmer.wav | farmer | 1.0 | Es barato. |  |
 | phrase.es-caro | speech/guide/phrase.es-caro.slow.wav | guide | 0.8 | Es caro. |  |
 | phrase.es-caro | speech/guide/phrase.es-caro.wav | guide | 1.0 | Es caro. |  |
+| phrase.es-caro.farmer | speech/farmer/phrase.es-caro.farmer.slow.wav | farmer | 0.8 | Es caro. |  |
+| phrase.es-caro.farmer | speech/farmer/phrase.es-caro.farmer.wav | farmer | 1.0 | Es caro. |  |
+| phrase.es-caro.shopkeeper | speech/shopkeeper/phrase.es-caro.shopkeeper.slow.wav | shopkeeper | 0.8 | Es caro. |  |
+| phrase.es-caro.shopkeeper | speech/shopkeeper/phrase.es-caro.shopkeeper.wav | shopkeeper | 1.0 | Es caro. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.slow.wav | guide | 0.8 | Es el herrero. |  |
 | phrase.es-el-herrero | speech/guide/phrase.es-el-herrero.wav | guide | 1.0 | Es el herrero. |  |
+| phrase.es-el-herrero.mayor | speech/mayor/phrase.es-el-herrero.mayor.slow.wav | mayor | 0.8 | Es el herrero. |  |
+| phrase.es-el-herrero.mayor | speech/mayor/phrase.es-el-herrero.mayor.wav | mayor | 1.0 | Es el herrero. |  |
 | phrase.es-madera-said | speech/guide/phrase.es-madera-said.slow.wav | guide | 0.8 | Es madera. |  |
 | phrase.es-madera-said | speech/guide/phrase.es-madera-said.wav | guide | 1.0 | Es madera. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.slow.wav | guide | 0.8 | Es muy caro. |  |
 | phrase.es-muy-caro | speech/guide/phrase.es-muy-caro.wav | guide | 1.0 | Es muy caro. |  |
+| phrase.es-muy-caro.farmer | speech/farmer/phrase.es-muy-caro.farmer.slow.wav | farmer | 0.8 | Es muy caro. |  |
+| phrase.es-muy-caro.farmer | speech/farmer/phrase.es-muy-caro.farmer.wav | farmer | 1.0 | Es muy caro. |  |
 | phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.slow.wav | guide | 0.8 | Es una fruta. |  |
 | phrase.es-una-fruta | speech/guide/phrase.es-una-fruta.wav | guide | 1.0 | Es una fruta. |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.slow.wav | guide | 0.8 | ¿Está lejos? |  |
 | phrase.esta-lejos | speech/guide/phrase.esta-lejos.wav | guide | 1.0 | ¿Está lejos? |  |
+| phrase.esta-lejos.fisher | speech/fisher/phrase.esta-lejos.fisher.slow.wav | fisher | 0.72 | ¿Está lejos? |  |
+| phrase.esta-lejos.fisher | speech/fisher/phrase.esta-lejos.fisher.wav | fisher | 0.9 | ¿Está lejos? |  |
 | phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.slow.wav | guide | 0.8 | Fue a la panadería. |  |
 | phrase.fue-a-la-panaderia | speech/guide/phrase.fue-a-la-panaderia.wav | guide | 1.0 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.baker | speech/baker/phrase.fue-a-la-panaderia.baker.slow.wav | baker | 0.8 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.baker | speech/baker/phrase.fue-a-la-panaderia.baker.wav | baker | 1.0 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.mayor | speech/mayor/phrase.fue-a-la-panaderia.mayor.slow.wav | mayor | 0.8 | Fue a la panadería. |  |
+| phrase.fue-a-la-panaderia.mayor | speech/mayor/phrase.fue-a-la-panaderia.mayor.wav | mayor | 1.0 | Fue a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.slow.wav | guide | 0.8 | Sí, fui a la panadería. |  |
 | phrase.fui-a-la-panaderia | speech/guide/phrase.fui-a-la-panaderia.wav | guide | 1.0 | Sí, fui a la panadería. |  |
+| phrase.fui-a-la-panaderia.fisher | speech/fisher/phrase.fui-a-la-panaderia.fisher.slow.wav | fisher | 0.72 | Sí, fui a la panadería. |  |
+| phrase.fui-a-la-panaderia.fisher | speech/fisher/phrase.fui-a-la-panaderia.fisher.wav | fisher | 0.9 | Sí, fui a la panadería. |  |
 | phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.slow.wav | guide | 0.8 | Fuimos a la panadería. |  |
 | phrase.fuimos-a-la-panaderia | speech/guide/phrase.fuimos-a-la-panaderia.wav | guide | 1.0 | Fuimos a la panadería. |  |
+| phrase.fuimos-a-la-panaderia.mayor | speech/mayor/phrase.fuimos-a-la-panaderia.mayor.slow.wav | mayor | 0.8 | Fuimos a la panadería. |  |
+| phrase.fuimos-a-la-panaderia.mayor | speech/mayor/phrase.fuimos-a-la-panaderia.mayor.wav | mayor | 1.0 | Fuimos a la panadería. |  |
 | phrase.gracias | speech/guide/phrase.gracias.slow.wav | guide | 0.8 | Gracias. |  |
 | phrase.gracias | speech/guide/phrase.gracias.wav | guide | 1.0 | Gracias. |  |
+| phrase.gracias.baker | speech/baker/phrase.gracias.baker.slow.wav | baker | 0.8 | Gracias. |  |
+| phrase.gracias.baker | speech/baker/phrase.gracias.baker.wav | baker | 1.0 | Gracias. |  |
+| phrase.gracias.farmer | speech/farmer/phrase.gracias.farmer.slow.wav | farmer | 0.8 | Gracias. |  |
+| phrase.gracias.farmer | speech/farmer/phrase.gracias.farmer.wav | farmer | 1.0 | Gracias. |  |
+| phrase.gracias.fisher | speech/fisher/phrase.gracias.fisher.slow.wav | fisher | 0.72 | Gracias. |  |
+| phrase.gracias.fisher | speech/fisher/phrase.gracias.fisher.wav | fisher | 0.9 | Gracias. |  |
+| phrase.gracias.mayor | speech/mayor/phrase.gracias.mayor.slow.wav | mayor | 0.8 | Gracias. |  |
+| phrase.gracias.mayor | speech/mayor/phrase.gracias.mayor.wav | mayor | 1.0 | Gracias. |  |
+| phrase.gracias.smith | speech/smith/phrase.gracias.smith.slow.wav | smith | 0.8 | Gracias. |  |
+| phrase.gracias.smith | speech/smith/phrase.gracias.smith.wav | smith | 1.0 | Gracias. |  |
 | phrase.hare-pan | speech/guide/phrase.hare-pan.slow.wav | guide | 0.8 | Haré pan. |  |
 | phrase.hare-pan | speech/guide/phrase.hare-pan.wav | guide | 1.0 | Haré pan. |  |
+| phrase.hare-pan.fisher | speech/fisher/phrase.hare-pan.fisher.slow.wav | fisher | 0.72 | Haré pan. |  |
+| phrase.hare-pan.fisher | speech/fisher/phrase.hare-pan.fisher.wav | fisher | 0.9 | Haré pan. |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.slow.wav | guide | 0.8 | ¿Hay pan? |  |
 | phrase.hay-pan | speech/guide/phrase.hay-pan.wav | guide | 1.0 | ¿Hay pan? |  |
+| phrase.hay-pan.baker | speech/baker/phrase.hay-pan.baker.slow.wav | baker | 0.8 | ¿Hay pan? |  |
+| phrase.hay-pan.baker | speech/baker/phrase.hay-pan.baker.wav | baker | 1.0 | ¿Hay pan? |  |
+| phrase.hay-pan.shopkeeper | speech/shopkeeper/phrase.hay-pan.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Hay pan? |  |
+| phrase.hay-pan.shopkeeper | speech/shopkeeper/phrase.hay-pan.shopkeeper.wav | shopkeeper | 1.0 | ¿Hay pan? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.slow.wav | guide | 0.8 | ¿Hay un pozo en el pueblo? |  |
 | phrase.hay-un-pozo | speech/guide/phrase.hay-un-pozo.wav | guide | 1.0 | ¿Hay un pozo en el pueblo? |  |
+| phrase.hay-un-pozo.fisher | speech/fisher/phrase.hay-un-pozo.fisher.slow.wav | fisher | 0.72 | ¿Hay un pozo en el pueblo? |  |
+| phrase.hay-un-pozo.fisher | speech/fisher/phrase.hay-un-pozo.fisher.wav | fisher | 0.9 | ¿Hay un pozo en el pueblo? |  |
 | phrase.hay-una-habitacion | speech/guide/phrase.hay-una-habitacion.slow.wav | guide | 0.8 | ¿Hay una habitación? |  |
 | phrase.hay-una-habitacion | speech/guide/phrase.hay-una-habitacion.wav | guide | 1.0 | ¿Hay una habitación? |  |
+| phrase.hay-una-habitacion.innkeeper | speech/innkeeper/phrase.hay-una-habitacion.innkeeper.slow.wav | innkeeper | 0.8 | ¿Hay una habitación? |  |
+| phrase.hay-una-habitacion.innkeeper | speech/innkeeper/phrase.hay-una-habitacion.innkeeper.wav | innkeeper | 1.0 | ¿Hay una habitación? |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.slow.wav | guide | 0.8 | Hice pan. |  |
 | phrase.hice-pan | speech/guide/phrase.hice-pan.wav | guide | 1.0 | Hice pan. |  |
+| phrase.hice-pan.baker | speech/baker/phrase.hice-pan.baker.slow.wav | baker | 0.8 | Hice pan. |  |
+| phrase.hice-pan.baker | speech/baker/phrase.hice-pan.baker.wav | baker | 1.0 | Hice pan. |  |
 | phrase.hizo-pan | speech/guide/phrase.hizo-pan.slow.wav | guide | 0.8 | Hizo pan. |  |
 | phrase.hizo-pan | speech/guide/phrase.hizo-pan.wav | guide | 1.0 | Hizo pan. |  |
+| phrase.hizo-pan.mayor | speech/mayor/phrase.hizo-pan.mayor.slow.wav | mayor | 0.8 | Hizo pan. |  |
+| phrase.hizo-pan.mayor | speech/mayor/phrase.hizo-pan.mayor.wav | mayor | 1.0 | Hizo pan. |  |
 | phrase.hola | speech/guide/phrase.hola.slow.wav | guide | 0.8 | Hola. |  |
 | phrase.hola | speech/guide/phrase.hola.wav | guide | 1.0 | Hola. |  |
+| phrase.hola.mayor | speech/mayor/phrase.hola.mayor.slow.wav | mayor | 0.8 | Hola. |  |
+| phrase.hola.mayor | speech/mayor/phrase.hola.mayor.wav | mayor | 1.0 | Hola. |  |
 | phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.slow.wav | guide | 0.8 | Iré a la panadería. |  |
 | phrase.ire-a-la-panaderia | speech/guide/phrase.ire-a-la-panaderia.wav | guide | 1.0 | Iré a la panadería. |  |
+| phrase.ire-a-la-panaderia.smith | speech/smith/phrase.ire-a-la-panaderia.smith.slow.wav | smith | 0.8 | Iré a la panadería. |  |
+| phrase.ire-a-la-panaderia.smith | speech/smith/phrase.ire-a-la-panaderia.smith.wav | smith | 1.0 | Iré a la panadería. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.slow.wav | guide | 0.8 | La manzana es grande. |  |
 | phrase.la-manzana-es-grande | speech/guide/phrase.la-manzana-es-grande.wav | guide | 1.0 | La manzana es grande. |  |
+| phrase.la-manzana-es-grande.farmer | speech/farmer/phrase.la-manzana-es-grande.farmer.slow.wav | farmer | 0.8 | La manzana es grande. |  |
+| phrase.la-manzana-es-grande.farmer | speech/farmer/phrase.la-manzana-es-grande.farmer.wav | farmer | 1.0 | La manzana es grande. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.slow.wav | guide | 0.8 | Mañana compraré pan. |  |
 | phrase.manana-comprare-pan | speech/guide/phrase.manana-comprare-pan.wav | guide | 1.0 | Mañana compraré pan. |  |
+| phrase.manana-comprare-pan.baker | speech/baker/phrase.manana-comprare-pan.baker.slow.wav | baker | 0.8 | Mañana compraré pan. |  |
+| phrase.manana-comprare-pan.baker | speech/baker/phrase.manana-comprare-pan.baker.wav | baker | 1.0 | Mañana compraré pan. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.slow.wav | guide | 0.8 | Mañana venderé fruta. |  |
 | phrase.manana-vendere-fruta | speech/guide/phrase.manana-vendere-fruta.wav | guide | 1.0 | Mañana venderé fruta. |  |
+| phrase.manana-vendere-fruta.farmer | speech/farmer/phrase.manana-vendere-fruta.farmer.slow.wav | farmer | 0.8 | Mañana venderé fruta. |  |
+| phrase.manana-vendere-fruta.farmer | speech/farmer/phrase.manana-vendere-fruta.farmer.wav | farmer | 1.0 | Mañana venderé fruta. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.slow.wav | guide | 0.8 | La manzana es más barata que el pan. |  |
 | phrase.mas-barato-que | speech/guide/phrase.mas-barato-que.wav | guide | 1.0 | La manzana es más barata que el pan. |  |
+| phrase.mas-barato-que.farmer | speech/farmer/phrase.mas-barato-que.farmer.slow.wav | farmer | 0.8 | La manzana es más barata que el pan. |  |
+| phrase.mas-barato-que.farmer | speech/farmer/phrase.mas-barato-que.farmer.wav | farmer | 1.0 | La manzana es más barata que el pan. |  |
 | phrase.mas-despacio | speech/guide/phrase.mas-despacio.slow.wav | guide | 0.8 | Más despacio, por favor. |  |
 | phrase.mas-despacio | speech/guide/phrase.mas-despacio.wav | guide | 1.0 | Más despacio, por favor. |  |
 | phrase.me-gusta-la-manzana | speech/guide/phrase.me-gusta-la-manzana.slow.wav | guide | 0.8 | Me gusta la manzana. |  |
 | phrase.me-gusta-la-manzana | speech/guide/phrase.me-gusta-la-manzana.wav | guide | 1.0 | Me gusta la manzana. |  |
+| phrase.me-gusta-la-manzana.farmer | speech/farmer/phrase.me-gusta-la-manzana.farmer.slow.wav | farmer | 0.8 | Me gusta la manzana. |  |
+| phrase.me-gusta-la-manzana.farmer | speech/farmer/phrase.me-gusta-la-manzana.farmer.wav | farmer | 1.0 | Me gusta la manzana. |  |
 | phrase.me-gusta-mucho | speech/guide/phrase.me-gusta-mucho.slow.wav | guide | 0.8 | Me gusta mucho. |  |
 | phrase.me-gusta-mucho | speech/guide/phrase.me-gusta-mucho.wav | guide | 1.0 | Me gusta mucho. |  |
+| phrase.me-gusta-mucho.farmer | speech/farmer/phrase.me-gusta-mucho.farmer.slow.wav | farmer | 0.8 | Me gusta mucho. |  |
+| phrase.me-gusta-mucho.farmer | speech/farmer/phrase.me-gusta-mucho.farmer.wav | farmer | 1.0 | Me gusta mucho. |  |
 | phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.slow.wav | guide | 0.8 | Mucho gusto. |  |
 | phrase.mucho-gusto-said | speech/guide/phrase.mucho-gusto-said.wav | guide | 1.0 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.shopkeeper | speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.slow.wav | shopkeeper | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.shopkeeper | speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.wav | shopkeeper | 1.0 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.smith | speech/smith/phrase.mucho-gusto-said.smith.slow.wav | smith | 0.8 | Mucho gusto. |  |
+| phrase.mucho-gusto-said.smith | speech/smith/phrase.mucho-gusto-said.smith.wav | smith | 1.0 | Mucho gusto. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.slow.wav | guide | 0.8 | Muy bien. |  |
 | phrase.muy-bien | speech/guide/phrase.muy-bien.wav | guide | 1.0 | Muy bien. |  |
+| phrase.muy-bien.mayor | speech/mayor/phrase.muy-bien.mayor.slow.wav | mayor | 0.8 | Muy bien. |  |
+| phrase.muy-bien.mayor | speech/mayor/phrase.muy-bien.mayor.wav | mayor | 1.0 | Muy bien. |  |
 | phrase.necesitamos-monedas | speech/guide/phrase.necesitamos-monedas.slow.wav | guide | 0.8 | Necesitamos monedas. |  |
 | phrase.necesitamos-monedas | speech/guide/phrase.necesitamos-monedas.wav | guide | 1.0 | Necesitamos monedas. |  |
+| phrase.necesitamos-monedas.mayor | speech/mayor/phrase.necesitamos-monedas.mayor.slow.wav | mayor | 0.8 | Necesitamos monedas. |  |
+| phrase.necesitamos-monedas.mayor | speech/mayor/phrase.necesitamos-monedas.mayor.wav | mayor | 1.0 | Necesitamos monedas. |  |
 | phrase.necesito-agua | speech/guide/phrase.necesito-agua.slow.wav | guide | 0.8 | Necesito agua. |  |
 | phrase.necesito-agua | speech/guide/phrase.necesito-agua.wav | guide | 1.0 | Necesito agua. |  |
 | phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.slow.wav | guide | 0.8 | Necesito agua, pero no tengo agua. |  |
 | phrase.necesito-agua-pero-no-tengo | speech/guide/phrase.necesito-agua-pero-no-tengo.wav | guide | 1.0 | Necesito agua, pero no tengo agua. |  |
+| phrase.necesito-agua.farmer | speech/farmer/phrase.necesito-agua.farmer.slow.wav | farmer | 0.8 | Necesito agua. |  |
+| phrase.necesito-agua.farmer | speech/farmer/phrase.necesito-agua.farmer.wav | farmer | 1.0 | Necesito agua. |  |
 | phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.slow.wav | guide | 0.8 | Necesito monedas, pero no tengo. |  |
 | phrase.necesito-monedas-pero-no-tengo | speech/guide/phrase.necesito-monedas-pero-no-tengo.wav | guide | 1.0 | Necesito monedas, pero no tengo. |  |
+| phrase.necesito-monedas-pero-no-tengo.fisher | speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.slow.wav | fisher | 0.72 | Necesito monedas, pero no tengo. |  |
+| phrase.necesito-monedas-pero-no-tengo.fisher | speech/fisher/phrase.necesito-monedas-pero-no-tengo.fisher.wav | fisher | 0.9 | Necesito monedas, pero no tengo. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.slow.wav | guide | 0.8 | Necesito pan. |  |
 | phrase.necesito-pan | speech/guide/phrase.necesito-pan.wav | guide | 1.0 | Necesito pan. |  |
+| phrase.necesito-pan.mayor | speech/mayor/phrase.necesito-pan.mayor.slow.wav | mayor | 0.8 | Necesito pan. |  |
+| phrase.necesito-pan.mayor | speech/mayor/phrase.necesito-pan.mayor.wav | mayor | 1.0 | Necesito pan. |  |
+| phrase.necesito-pan.shopkeeper | speech/shopkeeper/phrase.necesito-pan.shopkeeper.slow.wav | shopkeeper | 0.8 | Necesito pan. |  |
+| phrase.necesito-pan.shopkeeper | speech/shopkeeper/phrase.necesito-pan.shopkeeper.wav | shopkeeper | 1.0 | Necesito pan. |  |
 | phrase.no | speech/guide/phrase.no.slow.wav | guide | 0.8 | No. |  |
 | phrase.no | speech/guide/phrase.no.wav | guide | 1.0 | No. |  |
 | phrase.no-gracias | speech/guide/phrase.no-gracias.slow.wav | guide | 0.8 | No, gracias. |  |
 | phrase.no-gracias | speech/guide/phrase.no-gracias.wav | guide | 1.0 | No, gracias. |  |
+| phrase.no-gracias.innkeeper | speech/innkeeper/phrase.no-gracias.innkeeper.slow.wav | innkeeper | 0.8 | No, gracias. |  |
+| phrase.no-gracias.innkeeper | speech/innkeeper/phrase.no-gracias.innkeeper.wav | innkeeper | 1.0 | No, gracias. |  |
+| phrase.no-gracias.mayor | speech/mayor/phrase.no-gracias.mayor.slow.wav | mayor | 0.8 | No, gracias. |  |
+| phrase.no-gracias.mayor | speech/mayor/phrase.no-gracias.mayor.wav | mayor | 1.0 | No, gracias. |  |
+| phrase.no-gracias.shopkeeper | speech/shopkeeper/phrase.no-gracias.shopkeeper.slow.wav | shopkeeper | 0.8 | No, gracias. |  |
+| phrase.no-gracias.shopkeeper | speech/shopkeeper/phrase.no-gracias.shopkeeper.wav | shopkeeper | 1.0 | No, gracias. |  |
 | phrase.no-se | speech/guide/phrase.no-se.slow.wav | guide | 0.8 | No sé. |  |
 | phrase.no-se | speech/guide/phrase.no-se.wav | guide | 1.0 | No sé. |  |
+| phrase.no-se.mayor | speech/mayor/phrase.no-se.mayor.slow.wav | mayor | 0.8 | No sé. |  |
+| phrase.no-se.mayor | speech/mayor/phrase.no-se.mayor.wav | mayor | 1.0 | No sé. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.slow.wav | guide | 0.8 | No tengo agua. |  |
 | phrase.no-tengo-agua | speech/guide/phrase.no-tengo-agua.wav | guide | 1.0 | No tengo agua. |  |
 | phrase.no-tengo-cuatro-monedas | speech/guide/phrase.no-tengo-cuatro-monedas.slow.wav | guide | 0.8 | No tengo cuatro monedas. |  |
 | phrase.no-tengo-cuatro-monedas | speech/guide/phrase.no-tengo-cuatro-monedas.wav | guide | 1.0 | No tengo cuatro monedas. |  |
+| phrase.no-tengo-cuatro-monedas.baker | speech/baker/phrase.no-tengo-cuatro-monedas.baker.slow.wav | baker | 0.8 | No tengo cuatro monedas. |  |
+| phrase.no-tengo-cuatro-monedas.baker | speech/baker/phrase.no-tengo-cuatro-monedas.baker.wav | baker | 1.0 | No tengo cuatro monedas. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.slow.wav | guide | 0.8 | Otra vez, por favor. |  |
 | phrase.otra-vez | speech/guide/phrase.otra-vez.wav | guide | 1.0 | Otra vez, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
 | phrase.pedir-agua | speech/guide/phrase.pedir-agua.wav | guide | 1.0 | Quiero agua, por favor. |  |
+| phrase.pedir-agua.shopkeeper | speech/shopkeeper/phrase.pedir-agua.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero agua, por favor. |  |
+| phrase.pedir-agua.shopkeeper | speech/shopkeeper/phrase.pedir-agua.shopkeeper.wav | shopkeeper | 1.0 | Quiero agua, por favor. |  |
 | phrase.puedo-pagar-con-fruta | speech/guide/phrase.puedo-pagar-con-fruta.slow.wav | guide | 0.8 | ¿Puedo pagar con fruta? |  |
 | phrase.puedo-pagar-con-fruta | speech/guide/phrase.puedo-pagar-con-fruta.wav | guide | 1.0 | ¿Puedo pagar con fruta? |  |
+| phrase.puedo-pagar-con-fruta.farmer | speech/farmer/phrase.puedo-pagar-con-fruta.farmer.slow.wav | farmer | 0.8 | ¿Puedo pagar con fruta? |  |
+| phrase.puedo-pagar-con-fruta.farmer | speech/farmer/phrase.puedo-pagar-con-fruta.farmer.wav | farmer | 1.0 | ¿Puedo pagar con fruta? |  |
 | phrase.que-es-esto | speech/guide/phrase.que-es-esto.slow.wav | guide | 0.8 | ¿Qué es esto? |  |
 | phrase.que-es-esto | speech/guide/phrase.que-es-esto.wav | guide | 1.0 | ¿Qué es esto? |  |
 | phrase.que-haces | speech/guide/phrase.que-haces.slow.wav | guide | 0.8 | ¿Qué haces? |  |
 | phrase.que-haces | speech/guide/phrase.que-haces.wav | guide | 1.0 | ¿Qué haces? |  |
+| phrase.que-haces.farmer | speech/farmer/phrase.que-haces.farmer.slow.wav | farmer | 0.8 | ¿Qué haces? |  |
+| phrase.que-haces.farmer | speech/farmer/phrase.que-haces.farmer.wav | farmer | 1.0 | ¿Qué haces? |  |
+| phrase.que-haces.smith | speech/smith/phrase.que-haces.smith.slow.wav | smith | 0.8 | ¿Qué haces? |  |
+| phrase.que-haces.smith | speech/smith/phrase.que-haces.smith.wav | smith | 1.0 | ¿Qué haces? |  |
 | phrase.que-tal | speech/guide/phrase.que-tal.slow.wav | guide | 0.8 | ¿Qué tal? |  |
 | phrase.que-tal | speech/guide/phrase.que-tal.wav | guide | 1.0 | ¿Qué tal? |  |
+| phrase.que-tal.mayor | speech/mayor/phrase.que-tal.mayor.slow.wav | mayor | 0.8 | ¿Qué tal? |  |
+| phrase.que-tal.mayor | speech/mayor/phrase.que-tal.mayor.wav | mayor | 1.0 | ¿Qué tal? |  |
 | phrase.queremos-pan-y-agua | speech/guide/phrase.queremos-pan-y-agua.slow.wav | guide | 0.8 | Queremos pan y agua. |  |
 | phrase.queremos-pan-y-agua | speech/guide/phrase.queremos-pan-y-agua.wav | guide | 1.0 | Queremos pan y agua. |  |
+| phrase.queremos-pan-y-agua.mayor | speech/mayor/phrase.queremos-pan-y-agua.mayor.slow.wav | mayor | 0.8 | Queremos pan y agua. |  |
+| phrase.queremos-pan-y-agua.mayor | speech/mayor/phrase.queremos-pan-y-agua.mayor.wav | mayor | 1.0 | Queremos pan y agua. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.slow.wav | guide | 0.8 | Quiero agua, por favor. |  |
 | phrase.quiero-agua-por-favor | speech/guide/phrase.quiero-agua-por-favor.wav | guide | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.farmer | speech/farmer/phrase.quiero-agua-por-favor.farmer.slow.wav | farmer | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.farmer | speech/farmer/phrase.quiero-agua-por-favor.farmer.wav | farmer | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.mayor | speech/mayor/phrase.quiero-agua-por-favor.mayor.slow.wav | mayor | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.mayor | speech/mayor/phrase.quiero-agua-por-favor.mayor.wav | mayor | 1.0 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.shopkeeper | speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero agua, por favor. |  |
+| phrase.quiero-agua-por-favor.shopkeeper | speech/shopkeeper/phrase.quiero-agua-por-favor.shopkeeper.wav | shopkeeper | 1.0 | Quiero agua, por favor. |  |
 | phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.slow.wav | guide | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-comprar-pan-pero-no-tengo-monedas | speech/guide/phrase.quiero-comprar-pan-pero-no-tengo-monedas.wav | guide | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper | speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero comprar pan, pero no tengo monedas. |  |
+| phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper | speech/shopkeeper/phrase.quiero-comprar-pan-pero-no-tengo-monedas.shopkeeper.wav | shopkeeper | 1.0 | Quiero comprar pan, pero no tengo monedas. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.slow.wav | guide | 0.8 | Quiero dos panes, por favor. |  |
 | phrase.quiero-dos-panes | speech/guide/phrase.quiero-dos-panes.wav | guide | 1.0 | Quiero dos panes, por favor. |  |
+| phrase.quiero-dos-panes.baker | speech/baker/phrase.quiero-dos-panes.baker.slow.wav | baker | 0.8 | Quiero dos panes, por favor. |  |
+| phrase.quiero-dos-panes.baker | speech/baker/phrase.quiero-dos-panes.baker.wav | baker | 1.0 | Quiero dos panes, por favor. |  |
 | phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.slow.wav | guide | 0.8 | Quiero el hacha, por favor. |  |
 | phrase.quiero-el-hacha-por-favor | speech/guide/phrase.quiero-el-hacha-por-favor.wav | guide | 1.0 | Quiero el hacha, por favor. |  |
+| phrase.quiero-el-hacha-por-favor.smith | speech/smith/phrase.quiero-el-hacha-por-favor.smith.slow.wav | smith | 0.8 | Quiero el hacha, por favor. |  |
+| phrase.quiero-el-hacha-por-favor.smith | speech/smith/phrase.quiero-el-hacha-por-favor.smith.wav | smith | 1.0 | Quiero el hacha, por favor. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.slow.wav | guide | 0.8 | Quiero harina. |  |
 | phrase.quiero-harina | speech/guide/phrase.quiero-harina.wav | guide | 1.0 | Quiero harina. |  |
+| phrase.quiero-harina.shopkeeper | speech/shopkeeper/phrase.quiero-harina.shopkeeper.slow.wav | shopkeeper | 0.8 | Quiero harina. |  |
+| phrase.quiero-harina.shopkeeper | speech/shopkeeper/phrase.quiero-harina.shopkeeper.wav | shopkeeper | 1.0 | Quiero harina. |  |
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.slow.wav | guide | 0.8 | Quiero madera. |  |
 | phrase.quiero-madera | speech/guide/phrase.quiero-madera.wav | guide | 1.0 | Quiero madera. |  |
 | phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.slow.wav | guide | 0.8 | Quiero madera, por favor. |  |
 | phrase.quiero-madera-por-favor | speech/guide/phrase.quiero-madera-por-favor.wav | guide | 1.0 | Quiero madera, por favor. |  |
 | phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.slow.wav | guide | 0.8 | Quiero pan, por favor. |  |
 | phrase.quiero-pan-por-favor | speech/guide/phrase.quiero-pan-por-favor.wav | guide | 1.0 | Quiero pan, por favor. |  |
+| phrase.quiero-pan-por-favor.baker | speech/baker/phrase.quiero-pan-por-favor.baker.slow.wav | baker | 0.8 | Quiero pan, por favor. |  |
+| phrase.quiero-pan-por-favor.baker | speech/baker/phrase.quiero-pan-por-favor.baker.wav | baker | 1.0 | Quiero pan, por favor. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.slow.wav | guide | 0.8 | Quiero un terreno, por favor. |  |
 | phrase.quiero-un-terreno | speech/guide/phrase.quiero-un-terreno.wav | guide | 1.0 | Quiero un terreno, por favor. |  |
+| phrase.quiero-un-terreno.mayor | speech/mayor/phrase.quiero-un-terreno.mayor.slow.wav | mayor | 0.8 | Quiero un terreno, por favor. |  |
+| phrase.quiero-un-terreno.mayor | speech/mayor/phrase.quiero-un-terreno.mayor.wav | mayor | 1.0 | Quiero un terreno, por favor. |  |
 | phrase.quiero-una-habitacion | speech/guide/phrase.quiero-una-habitacion.slow.wav | guide | 0.8 | Quiero una habitación, por favor. |  |
 | phrase.quiero-una-habitacion | speech/guide/phrase.quiero-una-habitacion.wav | guide | 1.0 | Quiero una habitación, por favor. |  |
+| phrase.quiero-una-habitacion.innkeeper | speech/innkeeper/phrase.quiero-una-habitacion.innkeeper.slow.wav | innkeeper | 0.8 | Quiero una habitación, por favor. |  |
+| phrase.quiero-una-habitacion.innkeeper | speech/innkeeper/phrase.quiero-una-habitacion.innkeeper.wav | innkeeper | 1.0 | Quiero una habitación, por favor. |  |
 | phrase.quiero-una-manzana-roja-por-favor | speech/guide/phrase.quiero-una-manzana-roja-por-favor.slow.wav | guide | 0.8 | Quiero una manzana roja, por favor. |  |
 | phrase.quiero-una-manzana-roja-por-favor | speech/guide/phrase.quiero-una-manzana-roja-por-favor.wav | guide | 1.0 | Quiero una manzana roja, por favor. |  |
+| phrase.quiero-una-manzana-roja-por-favor.farmer | speech/farmer/phrase.quiero-una-manzana-roja-por-favor.farmer.slow.wav | farmer | 0.8 | Quiero una manzana roja, por favor. |  |
+| phrase.quiero-una-manzana-roja-por-favor.farmer | speech/farmer/phrase.quiero-una-manzana-roja-por-favor.farmer.wav | farmer | 1.0 | Quiero una manzana roja, por favor. |  |
 | phrase.quiero-vender-madera | speech/guide/phrase.quiero-vender-madera.slow.wav | guide | 0.8 | Quiero vender madera. |  |
 | phrase.quiero-vender-madera | speech/guide/phrase.quiero-vender-madera.wav | guide | 1.0 | Quiero vender madera. |  |
+| phrase.quiero-vender-madera.baker | speech/baker/phrase.quiero-vender-madera.baker.slow.wav | baker | 0.8 | Quiero vender madera. |  |
+| phrase.quiero-vender-madera.baker | speech/baker/phrase.quiero-vender-madera.baker.wav | baker | 1.0 | Quiero vender madera. |  |
 | phrase.si | speech/guide/phrase.si.slow.wav | guide | 0.8 | Sí. |  |
 | phrase.si | speech/guide/phrase.si.wav | guide | 1.0 | Sí. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.slow.wav | guide | 0.8 | Sí, por favor. |  |
 | phrase.si-por-favor | speech/guide/phrase.si-por-favor.wav | guide | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.baker | speech/baker/phrase.si-por-favor.baker.slow.wav | baker | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.baker | speech/baker/phrase.si-por-favor.baker.wav | baker | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.fisher | speech/fisher/phrase.si-por-favor.fisher.slow.wav | fisher | 0.72 | Sí, por favor. |  |
+| phrase.si-por-favor.fisher | speech/fisher/phrase.si-por-favor.fisher.wav | fisher | 0.9 | Sí, por favor. |  |
+| phrase.si-por-favor.innkeeper | speech/innkeeper/phrase.si-por-favor.innkeeper.slow.wav | innkeeper | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.innkeeper | speech/innkeeper/phrase.si-por-favor.innkeeper.wav | innkeeper | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.mayor | speech/mayor/phrase.si-por-favor.mayor.slow.wav | mayor | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.mayor | speech/mayor/phrase.si-por-favor.mayor.wav | mayor | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.shopkeeper | speech/shopkeeper/phrase.si-por-favor.shopkeeper.slow.wav | shopkeeper | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.shopkeeper | speech/shopkeeper/phrase.si-por-favor.shopkeeper.wav | shopkeeper | 1.0 | Sí, por favor. |  |
+| phrase.si-por-favor.smith | speech/smith/phrase.si-por-favor.smith.slow.wav | smith | 0.8 | Sí, por favor. |  |
+| phrase.si-por-favor.smith | speech/smith/phrase.si-por-favor.smith.wav | smith | 1.0 | Sí, por favor. |  |
 | phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.slow.wav | guide | 0.8 | Sí, puedo buscar madera. |  |
 | phrase.si-puedo-buscar-madera | speech/guide/phrase.si-puedo-buscar-madera.wav | guide | 1.0 | Sí, puedo buscar madera. |  |
+| phrase.si-puedo-buscar-madera.baker | speech/baker/phrase.si-puedo-buscar-madera.baker.slow.wav | baker | 0.8 | Sí, puedo buscar madera. |  |
+| phrase.si-puedo-buscar-madera.baker | speech/baker/phrase.si-puedo-buscar-madera.baker.wav | baker | 1.0 | Sí, puedo buscar madera. |  |
 | phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.slow.wav | guide | 0.8 | Sí, quiero agua. |  |
 | phrase.si-quiero-agua | speech/guide/phrase.si-quiero-agua.wav | guide | 1.0 | Sí, quiero agua. |  |
 | phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.slow.wav | guide | 0.8 | Sí, quiero comprar pan. |  |
 | phrase.si-quiero-comprar-pan | speech/guide/phrase.si-quiero-comprar-pan.wav | guide | 1.0 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-comprar-pan.fisher | speech/fisher/phrase.si-quiero-comprar-pan.fisher.slow.wav | fisher | 0.72 | Sí, quiero comprar pan. |  |
+| phrase.si-quiero-comprar-pan.fisher | speech/fisher/phrase.si-quiero-comprar-pan.fisher.wav | fisher | 0.9 | Sí, quiero comprar pan. |  |
 | phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.slow.wav | guide | 0.8 | Sí, quiero madera, por favor. |  |
 | phrase.si-quiero-madera-por-favor | speech/guide/phrase.si-quiero-madera-por-favor.wav | guide | 1.0 | Sí, quiero madera, por favor. |  |
 | phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.slow.wav | guide | 0.8 | Sí, tengo madera. |  |
 | phrase.si-tengo-madera | speech/guide/phrase.si-tengo-madera.wav | guide | 1.0 | Sí, tengo madera. |  |
 | phrase.tenemos-fruta | speech/guide/phrase.tenemos-fruta.slow.wav | guide | 0.8 | Tenemos fruta. |  |
 | phrase.tenemos-fruta | speech/guide/phrase.tenemos-fruta.wav | guide | 1.0 | Tenemos fruta. |  |
+| phrase.tenemos-fruta.mayor | speech/mayor/phrase.tenemos-fruta.mayor.slow.wav | mayor | 0.8 | Tenemos fruta. |  |
+| phrase.tenemos-fruta.mayor | speech/mayor/phrase.tenemos-fruta.mayor.wav | mayor | 1.0 | Tenemos fruta. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.slow.wav | guide | 0.8 | Tengo una fruta. |  |
 | phrase.tengo-fruta | speech/guide/phrase.tengo-fruta.wav | guide | 1.0 | Tengo una fruta. |  |
 | phrase.tengo-madera | speech/guide/phrase.tengo-madera.slow.wav | guide | 0.8 | Tengo madera. |  |
@@ -1317,30 +1531,64 @@ whose text changed or whose file was recorded again differently is listed again 
 | phrase.tengo-madera-pero-no-agua | speech/guide/phrase.tengo-madera-pero-no-agua.wav | guide | 1.0 | Tengo madera y fruta, pero no tengo agua. |  |
 | phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.slow.wav | guide | 0.8 | Tengo madera y fruta. |  |
 | phrase.tengo-madera-y-fruta | speech/guide/phrase.tengo-madera-y-fruta.wav | guide | 1.0 | Tengo madera y fruta. |  |
+| phrase.tengo-madera.farmer | speech/farmer/phrase.tengo-madera.farmer.slow.wav | farmer | 0.8 | Tengo madera. |  |
+| phrase.tengo-madera.farmer | speech/farmer/phrase.tengo-madera.farmer.wav | farmer | 1.0 | Tengo madera. |  |
+| phrase.tengo-madera.mayor | speech/mayor/phrase.tengo-madera.mayor.slow.wav | mayor | 0.8 | Tengo madera. |  |
+| phrase.tengo-madera.mayor | speech/mayor/phrase.tengo-madera.mayor.wav | mayor | 1.0 | Tengo madera. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.slow.wav | guide | 0.8 | Tengo que comprar pan. |  |
 | phrase.tengo-que-comprar-pan | speech/guide/phrase.tengo-que-comprar-pan.wav | guide | 1.0 | Tengo que comprar pan. |  |
+| phrase.tengo-que-comprar-pan.mayor | speech/mayor/phrase.tengo-que-comprar-pan.mayor.slow.wav | mayor | 0.8 | Tengo que comprar pan. |  |
+| phrase.tengo-que-comprar-pan.mayor | speech/mayor/phrase.tengo-que-comprar-pan.mayor.wav | mayor | 1.0 | Tengo que comprar pan. |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.slow.wav | guide | 0.8 | ¿Tienes agua? |  |
 | phrase.tienes-agua-said | speech/guide/phrase.tienes-agua-said.wav | guide | 1.0 | ¿Tienes agua? |  |
+| phrase.tienes-agua-said.shopkeeper | speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.slow.wav | shopkeeper | 0.8 | ¿Tienes agua? |  |
+| phrase.tienes-agua-said.shopkeeper | speech/shopkeeper/phrase.tienes-agua-said.shopkeeper.wav | shopkeeper | 1.0 | ¿Tienes agua? |  |
 | phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.slow.wav | guide | 0.8 | Tienes quince panes. |  |
 | phrase.tienes-quince-panes | speech/guide/phrase.tienes-quince-panes.wav | guide | 1.0 | Tienes quince panes. |  |
+| phrase.tienes-quince-panes.baker | speech/baker/phrase.tienes-quince-panes.baker.slow.wav | baker | 0.8 | Tienes quince panes. |  |
+| phrase.tienes-quince-panes.baker | speech/baker/phrase.tienes-quince-panes.baker.wav | baker | 1.0 | Tienes quince panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.slow.wav | guide | 0.8 | Tienes veinte panes. |  |
 | phrase.tienes-veinte-panes | speech/guide/phrase.tienes-veinte-panes.wav | guide | 1.0 | Tienes veinte panes. |  |
+| phrase.tienes-veinte-panes.baker | speech/baker/phrase.tienes-veinte-panes.baker.slow.wav | baker | 0.8 | Tienes veinte panes. |  |
+| phrase.tienes-veinte-panes.baker | speech/baker/phrase.tienes-veinte-panes.baker.wav | baker | 1.0 | Tienes veinte panes. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.slow.wav | guide | 0.8 | Vendo madera. |  |
 | phrase.vendo-madera | speech/guide/phrase.vendo-madera.wav | guide | 1.0 | Vendo madera. |  |
+| phrase.vendo-madera.baker | speech/baker/phrase.vendo-madera.baker.slow.wav | baker | 0.8 | Vendo madera. |  |
+| phrase.vendo-madera.baker | speech/baker/phrase.vendo-madera.baker.wav | baker | 1.0 | Vendo madera. |  |
 | phrase.vendo-pan | speech/guide/phrase.vendo-pan.slow.wav | guide | 0.8 | Vendo pan. |  |
 | phrase.vendo-pan | speech/guide/phrase.vendo-pan.wav | guide | 1.0 | Vendo pan. |  |
+| phrase.vendo-pan.shopkeeper | speech/shopkeeper/phrase.vendo-pan.shopkeeper.slow.wav | shopkeeper | 0.8 | Vendo pan. |  |
+| phrase.vendo-pan.shopkeeper | speech/shopkeeper/phrase.vendo-pan.shopkeeper.wav | shopkeeper | 1.0 | Vendo pan. |  |
 | phrase.voy-a-buscar-agua | speech/guide/phrase.voy-a-buscar-agua.slow.wav | guide | 0.8 | Voy a buscar agua. |  |
 | phrase.voy-a-buscar-agua | speech/guide/phrase.voy-a-buscar-agua.wav | guide | 1.0 | Voy a buscar agua. |  |
+| phrase.voy-a-buscar-agua.farmer | speech/farmer/phrase.voy-a-buscar-agua.farmer.slow.wav | farmer | 0.8 | Voy a buscar agua. |  |
+| phrase.voy-a-buscar-agua.farmer | speech/farmer/phrase.voy-a-buscar-agua.farmer.wav | farmer | 1.0 | Voy a buscar agua. |  |
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.slow.wav | guide | 0.8 | Voy a buscar madera. |  |
 | phrase.voy-a-buscar-madera | speech/guide/phrase.voy-a-buscar-madera.wav | guide | 1.0 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.baker | speech/baker/phrase.voy-a-buscar-madera.baker.slow.wav | baker | 0.8 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.baker | speech/baker/phrase.voy-a-buscar-madera.baker.wav | baker | 1.0 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.smith | speech/smith/phrase.voy-a-buscar-madera.smith.slow.wav | smith | 0.8 | Voy a buscar madera. |  |
+| phrase.voy-a-buscar-madera.smith | speech/smith/phrase.voy-a-buscar-madera.smith.wav | smith | 1.0 | Voy a buscar madera. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.slow.wav | guide | 0.8 | Voy a comprar pan. |  |
 | phrase.voy-a-comprar-pan | speech/guide/phrase.voy-a-comprar-pan.wav | guide | 1.0 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.baker | speech/baker/phrase.voy-a-comprar-pan.baker.slow.wav | baker | 0.8 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.baker | speech/baker/phrase.voy-a-comprar-pan.baker.wav | baker | 1.0 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.fisher | speech/fisher/phrase.voy-a-comprar-pan.fisher.slow.wav | fisher | 0.72 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.fisher | speech/fisher/phrase.voy-a-comprar-pan.fisher.wav | fisher | 0.9 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.mayor | speech/mayor/phrase.voy-a-comprar-pan.mayor.slow.wav | mayor | 0.8 | Voy a comprar pan. |  |
+| phrase.voy-a-comprar-pan.mayor | speech/mayor/phrase.voy-a-comprar-pan.mayor.wav | mayor | 1.0 | Voy a comprar pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.slow.wav | guide | 0.8 | Voy a hacer pan. |  |
 | phrase.voy-a-hacer-pan | speech/guide/phrase.voy-a-hacer-pan.wav | guide | 1.0 | Voy a hacer pan. |  |
+| phrase.voy-a-hacer-pan.baker | speech/baker/phrase.voy-a-hacer-pan.baker.slow.wav | baker | 0.8 | Voy a hacer pan. |  |
+| phrase.voy-a-hacer-pan.baker | speech/baker/phrase.voy-a-hacer-pan.baker.wav | baker | 1.0 | Voy a hacer pan. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.slow.wav | guide | 0.8 | Voy a la panadería. |  |
 | phrase.voy-a-la-panaderia | speech/guide/phrase.voy-a-la-panaderia.wav | guide | 1.0 | Voy a la panadería. |  |
 | phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.slow.wav | guide | 0.8 | Voy a la panadería del pueblo. |  |
 | phrase.voy-a-la-panaderia-del-pueblo | speech/guide/phrase.voy-a-la-panaderia-del-pueblo.wav | guide | 1.0 | Voy a la panadería del pueblo. |  |
+| phrase.voy-a-la-panaderia-del-pueblo.fisher | speech/fisher/phrase.voy-a-la-panaderia-del-pueblo.fisher.slow.wav | fisher | 0.72 | Voy a la panadería del pueblo. |  |
+| phrase.voy-a-la-panaderia-del-pueblo.fisher | speech/fisher/phrase.voy-a-la-panaderia-del-pueblo.fisher.wav | fisher | 0.9 | Voy a la panadería del pueblo. |  |
+| phrase.voy-a-la-panaderia.fisher | speech/fisher/phrase.voy-a-la-panaderia.fisher.slow.wav | fisher | 0.72 | Voy a la panadería. |  |
+| phrase.voy-a-la-panaderia.fisher | speech/fisher/phrase.voy-a-la-panaderia.fisher.wav | fisher | 0.9 | Voy a la panadería. |  |
 | prompt.ayer-en-el-pueblo.domingo_bought | speech/fisher/prompt.ayer-en-el-pueblo.domingo_bought.slow.wav | fisher | 0.72 | ¿Y Domingo? ¿Qué compró ayer? |  |
 | prompt.ayer-en-el-pueblo.domingo_bought | speech/fisher/prompt.ayer-en-el-pueblo.domingo_bought.wav | fisher | 0.9 | ¿Y Domingo? ¿Qué compró ayer? |  |
 | prompt.ayer-en-el-pueblo.luz_bought | speech/fisher/prompt.ayer-en-el-pueblo.luz_bought.slow.wav | fisher | 0.72 | ¿Qué compró Luz ayer? |  |
@@ -1489,8 +1737,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.gente-del-pueblo.who | speech/mayor/prompt.gente-del-pueblo.who.wav | mayor | 1.0 | ¿Quién es Domingo? |  |
 | prompt.guide.lesson_name | speech/guide/prompt.guide.lesson_name.slow.wav | guide | 0.8 | Me llamo Luna. |  |
 | prompt.guide.lesson_name | speech/guide/prompt.guide.lesson_name.wav | guide | 1.0 | Me llamo Luna. |  |
-| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
-| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
+| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.slow.wav | guide | 0.8 | Necesito madera y fruta. ¿Me ayudas? |  |
+| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.wav | guide | 1.0 | Necesito madera y fruta. ¿Me ayudas? |  |
 | prompt.guide.offer | speech/guide/prompt.guide.offer.slow.wav | guide | 0.8 | ¿Quieres agua? |  |
 | prompt.guide.offer | speech/guide/prompt.guide.offer.wav | guide | 1.0 | ¿Quieres agua? |  |
 | prompt.guide.open | speech/guide/prompt.guide.open.slow.wav | guide | 0.8 | ¡Hola! Soy la guía. ¿En qué te ayudo? |  |

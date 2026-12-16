@@ -116,7 +116,7 @@ public sealed partial class VoxelSession
         DeathLine = Locale.Ui(drowned ? (relaxed ? FaintedDrownedHint : DiedDrownedHint)
             : relaxed ? (drive == Drive.Thirst ? FaintedThirstHint : FaintedHungerHint) : (drive == Drive.Thirst ? DiedThirstHint : DiedHungerHint));
         _hints.Add(DeathLine);
-        if (_chest is { } chest && Pointer is null)
+        if (_chest is { } chest && (Pointer is null || (Journey.Stage == LunaJourneyStage.WalkingToVillage && Pointer.Point == Npc.NpcService.GuideAgent)))
         {
             var label = Data.Words.HudLine(BelongingsHud) ?? Locale.Ui(BelongingsLabel); // the beacon's labels are Spanish, as the camp's and the river's are (N05)
             Pointer = new PointerMarker(label, new GuideCell(chest.Cell.X, chest.Cell.Y, chest.Cell.Z));
@@ -186,8 +186,8 @@ public sealed partial class VoxelSession
     // from the place's cell (WakeNearSquared, WakeFarSquared) that is reached on foot from it (Y05a), which is within the rest radius of a ring's middle. A scene without the place leaves the player where they are.
     private void WakeAtSleepPlace()
     {
-        var last = LastSleepPlace is { } slept ? SleepPlaces.Find(slept.Id) : null; // Y02: the place last slept at, while it is still a place; else the one death.wakeAt names
-        if ((last ?? SleepPlaces.WakeAt) is not { } place)
+        var last = LastSleepPlace is { } slept ? SleepPlaces.Find(slept.Id) : null; // Y02: the place last slept at, while it is still a place; else the inn if lodging granted, else death.wakeAt (ON06 recovery near clearing)
+        if ((last ?? (LodgingGiven ? SleepPlaces.Find("inn.bed") : null) ?? SleepPlaces.WakeAt) is not { } place)
         {
             return;
         }

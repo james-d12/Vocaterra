@@ -28,19 +28,40 @@ public sealed class OpeningFrontendTests
     private static void TeleportToNpc(VoxelSession session, string npc) =>
         session.Simulation.TeleportTo(NpcStandOff.Choose(session.Scene.Grid, session.Scene.Npc(npc).Feet, session.Simulation.Player.FeetBlock)!.Value);
 
-    // A cell on the flat ground of the guide's camp this many blocks east of her.
+    // A cell on the flat ground this many blocks east of the guide.
     private static void TeleportNear(VoxelSession session, int blocks)
     {
         var feet = session.Scene.Npc("guide").Feet;
         session.Simulation.TeleportTo(new BlockPos(feet.X + blocks, feet.Y, feet.Z));
     }
 
+    // Luna's checklist (ON06, help-luna): five wood and three fruit in the bag, and the one handover to her.
     private static void CompleteTheChecklist(VoxelSession session)
     {
-        _ = session.Simulation.GrantItems(ItemId.Wood, 5); // the camp counts the wood and the fruit in the bag (#32)
+        TeleportToNpc(session, "guide");
+        _ = session.OpenTalk("guide"); // the player meets Luna first (guide_met)
+        session.EndTalk();
+        _ = session.Simulation.GrantItems(ItemId.Wood, 5); // the checklist counts the wood and the fruit in the bag (#32)
         _ = session.Simulation.GrantItems(ItemId.Berry, 3);
-        _ = session.Objective.Record(WorldEvents.TorchAtRing, "firering");
-        _ = session.HostEvent(WorldEvents.BottleFilled);
+        for (var i = 0; i < 5; i++)
+        {
+            _ = session.HostEvent(WorldEvents.ItemPickedUp, "madera");
+        }
+
+        for (var i = 0; i < 3; i++)
+        {
+            _ = session.HostEvent(WorldEvents.ItemPickedUp, "fruta");
+        }
+
+        Assert.True(session.Journey.TryCompleteHandover(session));
+        Assert.True(session.Objective.Complete);
+    }
+
+    // The walk with Luna to her cottage is over (walk-with-luna): she is settled there, as a player who followed her the whole way leaves her.
+    private static void FinishTheWalk(VoxelSession session)
+    {
+        session.Journey.SettleImmediately(session);
+        session.EmitJourneyEvent(WorldEvents.LunaSettled, NpcService.GuideAgent, null);
     }
 
     // The player takes the room at the inn (Y07): at Rosa's counter, the talk opened and «sí» said; the talk is left open.
@@ -59,7 +80,7 @@ public sealed class OpeningFrontendTests
     {
         var session = Session();
         var armed = true;
-        Assert.False(GuideApproach.ShouldGreet(session, ref armed, free: true)); // the player's camp is far from hers
+        Assert.False(GuideApproach.ShouldGreet(session, ref armed, free: true)); // the player spawns far from her clearing
         Assert.True(armed);
 
         TeleportNear(session, GuideApproach.Blocks - 1);
@@ -78,7 +99,7 @@ public sealed class OpeningFrontendTests
     }
 
     [Fact]
-    public void TheGuideDoesNotGreetWhenHerLessonIsDoneAndTheCampIsNotYetComplete()
+    public void TheGuideDoesNotGreetWhenHerLessonIsDoneAndHerChecklistIsNotYetComplete()
     {
         var session = Session();
         TeleportToNpc(session, "guide");
@@ -97,7 +118,7 @@ public sealed class OpeningFrontendTests
     }
 
     [Fact]
-    public void TheGuideGreetsWithHerTransferOfferOnceTheCampIsDoneAndOnlyUntilItHasBeenMade()
+    public void TheGuideGreetsWithHerTransferOfferOnceHerChecklistIsDoneAndOnlyUntilItHasBeenMade()
     {
         var session = Session();
         TeleportToNpc(session, "guide");
@@ -122,32 +143,27 @@ public sealed class OpeningFrontendTests
     // ---- The closing moment.
 
     [Fact]
-    public void TheClosingMomentBeginsOnceWhenTheSessionIsCompleteStaysTwelveSecondsAndEscTakesItDown()
+    public void RosaSaysGoodnightOnceAndTheSummaryGoesToTheLog()
     {
         var session = Session();
         var ending = new SessionEnding();
-        Assert.False(ending.Update(session, 100));
-        Assert.False(ending.Visible(100));
+        Assert.False(ending.Update(session));
 
         CompleteTheChecklist(session);
-        Assert.False(ending.Update(session, 200)); // the checklist is done but the room is not taken
+        FinishTheWalk(session);
+        Assert.False(ending.Update(session)); // the journey is done but the room is not taken
 
         TakeTheRoom(session);
         Assert.True(session.SessionComplete);
-        Assert.False(ending.Update(session, 250)); // her talk is still open
+        Assert.False(ending.Update(session)); // her talk is still open
 
         session.EndTalk();
-        Assert.True(ending.Update(session, 300));
-        Assert.False(ending.Update(session, 301)); // once
+        Assert.True(ending.Update(session));
+        Assert.False(ending.Update(session)); // once
         Assert.Equal("innkeeper", ending.Speaker);
         Assert.Equal("Buenas noches. Tu cama está allí.", ending.Spanish);
         Assert.Equal("Good night. Your bed is over there.", ending.English);
-        Assert.True(ending.Visible(300 + SessionEnding.ShowTicks - 1));
-        Assert.False(ending.Visible(300 + SessionEnding.ShowTicks));
-        var dismissed = new SessionEnding();
-        Assert.True(dismissed.Update(session, 10));
-        dismissed.Dismiss();
-        Assert.False(dismissed.Visible(11));
+        Assert.NotEmpty(ending.Summary);
     }
 
     [Fact]
@@ -155,6 +171,7 @@ public sealed class OpeningFrontendTests
     {
         var session = Session();
         CompleteTheChecklist(session);
+        FinishTheWalk(session);
         TakeTheRoom(session);
         session.EndTalk();
         Assert.True(session.SessionComplete);
@@ -163,8 +180,7 @@ public sealed class OpeningFrontendTests
         seen.MarkSeen(session);
 
         Assert.True(seen.Begun);
-        Assert.False(seen.Update(session, 500));
-        Assert.False(seen.Visible(500));
+        Assert.False(seen.Update(session));
     }
 
     // ---- The English on the speech buttons.

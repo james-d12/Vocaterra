@@ -58,6 +58,16 @@
       "minLength": 1,
       "description": "The objective's id, the file's name."
     },
+    "person": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Relevant NPC id. Orders default to their recipient."
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named scene location. Its journal label is objective.<id>.destination."
+    },
     "title": {
       "type": "string",
       "minLength": 1,
@@ -86,6 +96,11 @@
             "minLength": 1,
             "description": "For a checklist step: the catalogue noun it is about."
           },
+          "actionKey": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional ui key for a step instruction, shared by the HUD and the journal."
+          },
           "label": {
             "type": "string",
             "minLength": 1,
@@ -104,7 +119,9 @@
               "lodging-given",
               "plot-owned",
               "camp-placed",
-              "camp-fire-lit"
+              "camp-fire-lit",
+              "luna-handover",
+              "luna-settled"
             ],
             "description": "The code hook that works the step out again from a loaded world; the save does not keep the step."
           }

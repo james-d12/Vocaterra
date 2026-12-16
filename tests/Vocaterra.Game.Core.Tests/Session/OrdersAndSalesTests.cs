@@ -112,11 +112,11 @@ public sealed class OrdersAndSalesTests
         Assert.Equal(early.Locale.ObjectiveHudLine("meet-guide"), early.ObjectiveHud().Single().Text);
         early.HostEvent(WorldEvents.ItemPickedUp, "madera");
         Assert.Equal(0, early.ObjectiveStep("gated.wood")!.Count); // a gated objective counts nothing before its session
-        Assert.Equal(5, early.ObjectiveStep("camp.wood")!.Count); // the camp counts the wood in the bag (#32)
+        Assert.Equal(5, early.ObjectiveStep("help-luna.wood")!.Count); // Luna's checklist counts the wood in the bag, early or not (#32, ON06)
 
         Assert.Equal([Offer], early.OpenTalk("baker").Lines); // met, with the wood: she offers the order first, and takes no goods of an order not given
         Assert.False(early.HandOverOpen);
-        Assert.Equal("camp", early.CurrentObjective!.Id); // the camp's wood moved, which also met the guide; the order is not shown yet
+        Assert.Equal("meet-guide", early.CurrentObjective!.Id); // gathering moved Luna's wood but never meets her (ON06); the order is not shown yet
         _ = early.AcceptOrder(); // «sí», on a day before its old session
         Assert.Equal("oven-wood", early.CurrentObjective!.Id);
         early.EndTalk();

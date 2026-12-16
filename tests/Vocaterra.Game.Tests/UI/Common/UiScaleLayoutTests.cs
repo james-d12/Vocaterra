@@ -20,7 +20,6 @@ using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
 using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Menu;
-using Vocaterra.Game.UI.Overlays;
 using Vocaterra.Game.UI.Report;
 using Xunit.Abstractions;
 
@@ -527,10 +526,11 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
             }
         }
 
-        foreach (var label in BookTabs.Labels(RouteScene.Shipped.Locale))
+        // Each label whole in its own ribbon (the ribbons share a narrow cover by the length of their labels, ON04's seventh tab).
+        foreach (var (label, ribbon) in BookTabs.Labels(RouteScene.Shipped.Locale).Zip(ribbons))
         {
             var width = TestFonts.Widest(FontProvider.NativeSize, label);
-            Assert.True(width + 4 <= g.TabPixels, $"label “{label}” ({width} px) in a ribbon of {g.TabPixels} px at {canvas.Width}x{canvas.Height}");
+            Assert.True(width + 4 <= ribbon.Width, $"label “{label}” ({width} px) in a ribbon of {ribbon.Width} px at {canvas.Width}x{canvas.Height}");
         }
 
         // The list and the detail are written inside their pages, and at least a few lines are visible.
@@ -559,10 +559,10 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         }
 
         _ = Rect(window);
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: cover {g.Panel.Width} x {g.Panel.Height}, ribbons {g.TabPixels} px, {g.LinesVisible} list lines, detail {g.DetailRight - g.DetailLeft} px wide");
+        output.WriteLine($"{canvas.Width}x{canvas.Height}: cover {g.Panel.Width} x {g.Panel.Height}, ribbons {ribbons.Min(static r => r.Width)}..{ribbons.Max(static r => r.Width)} px, {g.LinesVisible} list lines, detail {g.DetailRight - g.DetailLeft} px wide");
     }
 
-    // ---- The report panel, the mic check, the inventory, the crafting panel, the controls help and the closing card.
+    // ---- The report panel, the mic check, the inventory, the crafting panel and the controls help.
 
     [Theory]
     [MemberData(nameof(Cases))]
@@ -701,29 +701,6 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         }
 
         output.WriteLine($"{canvas.Width}x{canvas.Height}: rows {layout.RowWidth} px wide, station column {(station is null ? "left out" : "at " + station)}");
-    }
-
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void TheClosingCardFitsTheCanvasOrCutsAtEveryScale(int windowWidth, int windowHeight, int scale)
-    {
-        var canvas = Canvas(windowWidth, windowHeight, scale);
-        var window = Whole(canvas);
-
-        // The closing card: the summary gives up its last rows until the card fits; the line offering the sleep (V12c) is a row over the keys and stays.
-        var ending = new EndingLayout(canvas.Width, canvas.Height, 2, 2, 9);
-        Assert.True(Inside(ending.Box, window), $"the closing card {ending.Box} is outside the canvas");
-        if (ending.SummaryCut)
-        {
-            Assert.True(ending.SummaryShown < 9);
-        }
-
-        var offering = new EndingLayout(canvas.Width, canvas.Height, 2, 2, 9, sleepRows: 1);
-        Assert.True(Inside(offering.Box, window), $"the closing card with the sleep {offering.Box} is outside the canvas");
-        Assert.True(offering.SummaryShown <= ending.SummaryShown);
-        Assert.True(Small(English.Value.Ui("sleepCard", ("session", "2"))) <= offering.Box.Width - (2 * EndingLayout.Side), "the sleep's line is wider than the card");
-
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: closing card {ending.Box.Height} px tall with {ending.SummaryShown} of 9 summary rows");
     }
 
     [Theory]

@@ -112,7 +112,7 @@ public sealed class SpeechLinesTests
         var pools = TestGame.Bundle.Dialogue.Pools.Keys.Order(StringComparer.Ordinal).ToList();
         var npcIds = TestGame.Data.Npcs.Ids.ToList();
 
-        Assert.Equal(413, pools.Count); // DY03: the diary's nine pools (diary.reply.*); Z14 and Z15 (main): ayer-y-manana deleted (ten pools went), lesson 10 gained ayer_more, the old lesson 13's pools went and its new ones came (17 went, 8 came: 413 before); Z13: lesson 11 and 12 (main: 489; the villager pools ate and morning, the smith must and the fisher sold and luz_will went; again, bye, domingo and make came)
+        Assert.Equal(415, pools.Count); // ON06 adds fisher.lesson_bridge_luna and guide.handover
         foreach (var pool in pools)
         {
             var speaker = SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs);
@@ -122,7 +122,7 @@ public sealed class SpeechLinesTests
             Assert.Equal((pool, expected), (pool, speaker));
         }
 
-        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 35), ("guide", 114), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
+        Assert.Equal([("baker", 65), ("farmer", 43), ("fisher", 36), ("guide", 115), ("innkeeper", 21), ("mayor", 61), ("shopkeeper", 44), ("smith", 30)], pools.GroupBy(pool => SpeechSpeakers.OfPool(pool, TestGame.Data.Npcs)).Select(static g => (g.Key, g.Count())).OrderBy(static g => g.Key, StringComparer.Ordinal));
     }
 
     [Fact]
@@ -199,10 +199,25 @@ public sealed class SpeechLinesTests
     {
         var sheet = RouteScene.DataOf(TestGame.Bundle).Phrases;
         var learner = sheet.Rows.Where(static r => r.IsLearnerPhrase && !r.NamesPlayer).ToList(); // a phrase that carries the player's name is never recorded (Z02)
-        var phrases = Lines.Where(static l => l.Kind == SpeechKind.Phrase).ToList();
-        Assert.Equal(learner.Count, phrases.Count);
-        Assert.All(learner, row => Assert.Contains(phrases, p => p.LineId == "phrase." + row.Id && p.Text == row.Spanish));
-        Assert.DoesNotContain(phrases, static p => p.LineId == "phrase.que-necesitas");
+        var guidePhrases = Lines.Where(static l => l.Kind == SpeechKind.Phrase && l.Speaker == SpeechSpeakers.Guide).ToList();
+        Assert.Equal(learner.Count, guidePhrases.Count);
+        Assert.All(learner, row => Assert.Contains(guidePhrases, p => p.LineId == "phrase." + row.Id && p.Text == row.Spanish));
+        Assert.DoesNotContain(Lines, static p => p.LineId == "phrase.que-necesitas");
+
+        // ON01: every learner phrase an NPC offers in its focus has a recording in that NPC's own voice.
+        var index = new SpeechIndex(Lines);
+        foreach (var npc in TestGame.Data.Npcs.All)
+        {
+            foreach (var phraseId in npc.Focus.Values.SelectMany(static p => p).Distinct(StringComparer.Ordinal))
+            {
+                if (sheet.Find(phraseId) is { IsLearnerPhrase: true, NamesPlayer: false } row)
+                {
+                    var line = index.FindPhrase(npc.Id, row.Id);
+                    Assert.NotNull(line);
+                    Assert.Equal((npc.Id, row.Spanish, SpeechFiles.PhraseId(row.Id, npc.Id)), (line.Speaker, line.Text, line.LineId));
+                }
+            }
+        }
     }
 
     [Fact]

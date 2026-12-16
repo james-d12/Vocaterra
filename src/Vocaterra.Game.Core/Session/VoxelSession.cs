@@ -85,14 +85,18 @@ public sealed partial class VoxelSession : GuideSession
         InitLand(scene); // Y09: the village, the roads and Luna's camp refuse blocks
         Objectives = data.Objectives.Objectives.Select(static spec => new Objective(spec)).ToList();
         Objective = Objectives.First(static o => o.IsChecklist);
+        Journey = new LunaJourney(scene);
         ScanFireRing(scene);
         SleepPlaces = new SleepPlaces(data.Needs.SleepPlaces, data.Needs.Death.WakeAt, scene, Simulation.Fires, () => LodgingGiven);
-        Tips.Offer("start"); // the opening tips (S16): looking, walking, jumping, collecting
+        // ON01: automatic first-time tips are removed; controls, requested help and contextual prompts remain.
         SyncPassBarrier(); // B07: a streamed world's edge wall stands while the pass is closed
     }
 
     /// <summary>The built scene (the world the facts read).</summary>
     public Scene Scene { get; }
+
+    /// <summary>Luna's opening forest-to-cottage journey state machine (ON06).</summary>
+    public LunaJourney Journey { get; }
 
     /// <summary>The places of the scene the NPCs' directions and the lessons name (village-plan V02).</summary>
     public ScenePlaces Places { get; }
@@ -112,10 +116,31 @@ public sealed partial class VoxelSession : GuideSession
     /// </summary>
     public Objective? CurrentObjective => Objectives.FirstOrDefault(o => !o.Complete && Shown(o.Spec));
 
-    /// <summary>
-    /// Whether an objective is shown and counted now: an order once the player has taken it on (issue #54: a «sí» to its NPC's offer, or its lesson's step; before, on
-    /// meeting its NPC, L01), any other objective from its own <see cref="ObjectiveSpec.Session"/> on.
-    /// </summary>
+    /// <summary>Completed tasks, the current story step and available side tasks, in journal and HUD order.</summary>
+    public IEnumerable<Objective> VisibleObjectives
+    {
+        get
+        {
+            // Keep tracking later steps in the background. The player can gather early or book a room out of order.
+            var storyShown = false;
+            foreach (var objective in Objectives)
+            {
+                if (!objective.Complete)
+                {
+                    if (!Shown(objective.Spec) || (storyShown && objective.Spec.EndsSession))
+                    {
+                        continue;
+                    }
+
+                    storyShown |= objective.Spec.EndsSession;
+                }
+
+                yield return objective;
+            }
+        }
+    }
+
+    /// <summary>Whether an objective can count progress this session. Orders start when accepted.</summary>
     /// <param name="spec">The objective.</param>
     public bool Shown(ObjectiveSpec spec) => spec.IsOrder ? HasOrder(spec.Id) : spec.ShownIn(Day);
 
@@ -191,11 +216,6 @@ public sealed partial class VoxelSession : GuideSession
             return [new ObjectivePiece(replay, ObjectivePieceKind.Support)]; // the learner asked to practise a lesson again from the book (S26)
         }
 
-        if (Deck.PendingHud is { } review)
-        {
-            return [new ObjectivePiece(review, ObjectivePieceKind.Support)]; // the learner asked for a review from the book (X06)
-        }
-
         var current = CurrentObjective;
         if ((current is null || !current.Spec.EndsSession) && RestLine() is { } rest)
         {
@@ -212,32 +232,101 @@ public sealed partial class VoxelSession : GuideSession
 
     private int _advances;
 
+    /// <summary>The objective id pinned to the HUD by the player from the Journal Objectives tab (ON04), or <see langword="null"/>.</summary>
+    public string? PinnedObjectiveId { get; private set; }
+
     /// <summary>
-    /// The objective tracker (U01): one line per objective that is shown and not done, the most recently advanced first, three at most and the rest counted for <c>+n</c>.
-    /// The objectives are the first of the session's sequence that is not done (the guide, the camp, the fire) and every order the player has taken on. A lesson's <c>do</c> line
-    /// (or the replay or review line the learner asked for) comes first, unless the lesson strip shows it (<paramref name="lessonStripShown"/>): it is not shown twice. On day 1's
-    /// rest the rest line stands alone in the tracker's place, as <see cref="ObjectiveHud"/> says it. Nothing is saved: after a load the order is the session's own.
+    /// Pins an active objective to the top of the HUD tracker and aligns navigation (ON04). Passing the currently pinned id or <see langword="null"/> unpins it.
+    /// </summary>
+    /// <param name="objectiveId">The objective id to pin, or <see langword="null"/> to unpin.</param>
+    /// <returns>True if an objective is now pinned; false if unpinned or invalid.</returns>
+    public bool PinObjective(string? objectiveId)
+    {
+        if (string.IsNullOrWhiteSpace(objectiveId) || string.Equals(PinnedObjectiveId, objectiveId, StringComparison.Ordinal))
+        {
+            var previous = Objectives.FirstOrDefault(o => o.Id == PinnedObjectiveId);
+            PinnedObjectiveId = null;
+            if (Journey.Stage == LunaJourneyStage.WalkingToVillage && previous is not null)
+            {
+                // Release the pin's marker without replacing separate directions or a recovery chest.
+                if (Pointer?.Point is { } point && (point == previous.Spec.Destination || point == previous.Spec.Person))
+                {
+                    Pointer = null;
+                }
+
+                PointAtLunaCurrentPosition();
+            }
+
+            return false;
+        }
+
+        var objective = VisibleObjectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        if (objective is null || objective.Complete)
+        {
+            return false;
+        }
+
+        PinnedObjectiveId = objective.Id;
+        PointForObjective(objective);
+        return true;
+    }
+
+    internal void RestorePinnedObjective(string? objectiveId)
+    {
+        if (string.IsNullOrWhiteSpace(objectiveId))
+        {
+            PinnedObjectiveId = null;
+            return;
+        }
+
+        var objective = VisibleObjectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        PinnedObjectiveId = objective is { Complete: false } ? objective.Id : null;
+    }
+
+    private void PointForObjective(Objective objective)
+    {
+        var spec = objective.Spec;
+        // Follow people who can move and recipients of orders. A fixed destination such as the inn has its own marker.
+        if (spec.Person is { } person && (spec.IsOrder || person == NpcService.GuideAgent || spec.Destination is null))
+        {
+            PointAtNpc(person);
+        }
+        else if (spec.Destination is { } place)
+        {
+            PointAtPlace(spec.Person ?? NpcService.GuideAgent, place);
+        }
+    }
+
+    /// <summary>
+    /// The objective tracker (U01, ON04): one line per objective that is shown and not done, pinned objective first, then most recently advanced,
+    /// three at most and the rest counted for <c>+n</c>.
     /// </summary>
     /// <param name="lessonStripShown">Whether the lesson strip is on the canvas this frame (the dialogue is open at the lesson's NPC).</param>
     public TrackerView ObjectiveTracker(bool lessonStripShown)
     {
         var lines = new List<TrackerLine>();
-        var lessonLine = Lessons.HudLine ?? Lessons.ReplayHud ?? Deck.PendingHud;
+        var lessonLine = Lessons.HudLine ?? Lessons.ReplayHud;
         if (lessonLine is not null && !(lessonStripShown && Lessons.HudLine is not null))
         {
             lines.Add(Single(new ObjectivePiece(lessonLine, ObjectivePieceKind.Support)));
         }
 
-        var active = Objectives.Select((o, i) => (Objective: o, Index: i)).Where(x => !x.Objective.Complete && Shown(x.Objective.Spec)).ToList();
-        var hasMain = active.Any(static x => x.Objective.Spec.EndsSession);
-        if (!hasMain && lessonLine is null && RestLine() is { } rest)
+        var active = VisibleObjectives.Where(static o => !o.Complete).ToList();
+        if (PinnedObjectiveId is not null && !active.Any(o => string.Equals(o.Id, PinnedObjectiveId, StringComparison.Ordinal)))
+        {
+            PinnedObjectiveId = null; // completed or no longer active: clear pin cleanly
+        }
+
+        var hasMain = active.Any(static o => o.Spec.EndsSession);
+        if (!hasMain && lessonLine is null && PinnedObjectiveId is null && RestLine() is { } rest)
         {
             return new TrackerView([Single(rest)], 0);
         }
 
-        var main = active.FirstOrDefault(static x => x.Objective.Spec.EndsSession); // the sequence's first undone objective; the later ones are not reached yet
-        var tracked = active.Where(x => !x.Objective.Spec.EndsSession || x.Index == main.Index && main.Objective is not null); // an order or a later session's checklist (Y11's «Mi terreno») is always tracked
-        foreach (var (objective, _) in tracked.OrderByDescending(static x => x.Objective.AdvancedAt).ThenBy(static x => x.Index))
+        // OrderBy is stable, so tied tasks retain the authored order.
+        foreach (var objective in active
+            .OrderByDescending(o => string.Equals(o.Id, PinnedObjectiveId, StringComparison.Ordinal))
+            .ThenByDescending(static o => o.AdvancedAt))
         {
             lines.Add(LineOf(objective));
         }
@@ -299,6 +388,62 @@ public sealed partial class VoxelSession : GuideSession
         {
             _guideMet = true;
             LogWorld(WorldEvents.GuideMet, NpcService.GuideAgent, null);
+        }
+
+        Journey.NoteGuideMet(this);
+    }
+
+    /// <summary>Completes the single opening supply handover to Luna (5 wood + 3 fruit) when eligible (ON06).</summary>
+    public bool HandOverToLuna() => Journey.TryCompleteHandover(this);
+
+    /// <inheritdoc />
+    protected override string? TryOpenDelivery(string npc) =>
+        npc == NpcService.GuideAgent && Journey.CanHandOver(Simulation.Inventory)
+        && JourneyLine("guide.handover") is { } reply && Journey.TryCompleteHandover(this)
+            ? reply.Spanish
+            : null;
+
+    internal void EmitJourneyEvent(string worldEvent, string? npc, string? detail)
+    {
+        LogWorld(worldEvent, npc, detail);
+        _completed = FlushObjectives();
+    }
+
+    internal void PointAtLunaCurrentPosition()
+    {
+        // Respect another pinned task even after its destination has been reached.
+        if (PinnedObjectiveId is { } pinned && Objectives.FirstOrDefault(o => o.Id == pinned)?.Spec.Person != NpcService.GuideAgent)
+        {
+            return;
+        }
+
+        var feet = Journey.CurrentFeetBlock;
+        if (Pointer is { } pointer && pointer.Point != NpcService.GuideAgent)
+        {
+            return; // A recovery chest or a direction the learner requested takes priority.
+        }
+
+        if (WithinPointerReach(feet))
+        {
+            return; // Recreating an already reached marker would report another arrival every quarter second.
+        }
+
+        var label = Data.Npcs.Find(NpcService.GuideAgent)?.Called ?? Locale.NpcName(NpcService.GuideAgent);
+        Pointer = new PointerMarker(label, new GuideCell(feet.X, feet.Y, feet.Z), Point: NpcService.GuideAgent);
+    }
+
+    internal void IntroduceCrossing()
+    {
+        LearnNoun(Nouns.ForLemma(Data.Words.Noun("river")));
+        LearnNoun(Nouns.ForBlock(BlockId.Bridge));
+    }
+
+    internal void OnMarBridgeGreeting()
+    {
+        if (JourneyLine("fisher.lesson_bridge_luna") is { } greeting)
+        {
+            LogWorld(WorldEvents.BridgeGreeting, greeting.Speaker, greeting.Spanish);
+            SayInWorld(greeting);
         }
     }
 
@@ -386,6 +531,44 @@ public sealed partial class VoxelSession : GuideSession
     /// <summary>The block the crosshair is on (the nearest solid or gatherable block in reach), or <see langword="null"/>.</summary>
     public GuideCell? AimedCell => Simulation.Target is { } hit ? hit.Block : null;
 
+    /// <summary>ON07: true when holding a torch and aiming at or beside an unlit fire ring (player camp or scene ring).</summary>
+    public bool AimedAtUnlitFireRing
+    {
+        get
+        {
+            if (Simulation.SelectedStack.Item != ItemId.Torch || Simulation.Target is not { } hit)
+            {
+                return false;
+            }
+
+            var block = hit.Block;
+            var adjacent = hit.Block.Offset(hit.Face);
+            var isRingBlock = hit.Id == BlockId.FireRing
+                || (Camp is { } camp && Math.Abs(block.X - camp.Fire.X) <= 1 && Math.Abs(block.Z - camp.Fire.Z) <= 1 && Math.Abs(block.Y - camp.Fire.Y) <= 1);
+            if (!isRingBlock)
+            {
+                return false;
+            }
+
+            if (Camp is { } c && Math.Abs(adjacent.X - c.Fire.X) <= 1 && Math.Abs(adjacent.Z - c.Fire.Z) <= 1)
+            {
+                return !Fires.IsLit(c.Fire);
+            }
+
+            return Fires.Middles.Any(m => Math.Abs(block.X - m.X) <= 1 && Math.Abs(block.Z - m.Z) <= 1 && !Fires.IsLit(m));
+        }
+    }
+
+    /// <summary>ON07: true when carrying an empty bottle and aiming at water (offers bottle filling at the river without blocking the walk).</summary>
+    public bool AimedAtWaterWithBottle =>
+        Simulation.Inventory.Count(ItemId.Bottle) >= 1 && Simulation.InteractTarget is { Id: BlockId.Water };
+
+    /// <summary>ON07: contextual world action prompt under the crosshair (lighting an unlit fire ring with a torch, or filling a bottle at water).</summary>
+    public string? ContextualActionPrompt =>
+        AimedAtUnlitFireRing ? Locale.Ui("lightFirePrompt")
+        : AimedAtWaterWithBottle ? Locale.Ui("fillBottlePrompt")
+        : null;
+
     /// <inheritdoc />
     protected override long Tick => Simulation.Tick;
 
@@ -428,6 +611,7 @@ public sealed partial class VoxelSession : GuideSession
         StepWaterEvents();
         ReturnOwedKit(); // Y12: a camp kit a load could not give back
         StepPass(); // B08b: the last required lesson may have been completed
+        Journey.Tick(this); // ON06: live supply sync and Luna's walk to her cottage
         AdvanceKeyWords();
         Tips.Step(Simulation.Tick);
         foreach (var e in Simulation.Events)
@@ -458,20 +642,27 @@ public sealed partial class VoxelSession : GuideSession
                     LogWorld(WorldEvents.ItemRepaired, null, Nouns.ForItem((ItemId)e.Detail)?.Lemma ?? Data.Items.Get((ItemId)e.Detail).Name);
                     break;
                 case SimulationEventKind.BlockRemoved:
-                    NoteGathered((BlockId)e.Detail, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                    {
+                        var removed = (BlockId)e.Detail;
+                        NoteGathered(removed, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                        if (BlockDefinition.Get(removed).Clearable)
+                        {
+                            LearnClearedBlock(removed); // ON01: clearable zero-drop plants (tall grass, fern, reeds) teach their noun on first deliberate clear
+                        }
+                    }
+
+                    break;
+                case SimulationEventKind.TuftCleared:
+                    LearnClearedBlock(BlockId.Grass); // ON01: deliberate grass tuft clearing teaches la hierba once; passive CutGrassBelow never emits TuftCleared
                     break;
                 case SimulationEventKind.BlockPlaced:
                     if ((BlockId)e.Detail == BlockId.Torch)
                     {
                         var cell = new BlockPos(e.X, e.Y, e.Z);
-                        if (AtFireRing(cell))
+                        if (!TorchAtCampRing(cell) && AtFireRing(cell))
                         {
-                            LogWorld(WorldEvents.TorchAtRing, null, CampFireRing); // C06: the camp's ring (or, in a scene that names none, any ring)
-                            LightFire(); // the latch the sound beds read: a torch on the rim of the guide's ring
-                        }
-                        else
-                        {
-                            _ = TorchAtCampRing(cell); // Y12: the ring of the camp the player set up lights the same way
+                            LogWorld(WorldEvents.TorchAtRing, null, CampFireRing); // C06: legacy guide ring when present
+                            LightFire();
                         }
                     }
 
@@ -524,23 +715,29 @@ public sealed partial class VoxelSession : GuideSession
             }
         }
 
-        if (Pointer is { } pointer)
+        if (Pointer is { } pointer && (PointsToRest(pointer) ? AtSleepPlace : WithinPointerReach(pointer.Target.ToBlock())))
         {
-            const long Unit = VoxelPhysics.UnitsPerBlock;
-            var dx = Math.Abs((pointer.Target.X * Unit) + (Unit / 2) - Simulation.Player.CenterX);
-            var dz = Math.Abs((pointer.Target.Z * Unit) + (Unit / 2) - Simulation.Player.CenterZ);
-            if (dx <= ReachBlocks * Unit && dz <= ReachBlocks * Unit)
+            Pointer = null;
+            if (!pointer.Quiz)
             {
-                Pointer = null;
-                if (!pointer.Quiz)
-                {
-                    LogWorld(WorldEvents.BeaconReached, null, pointer.Point ?? pointer.Place); // before the objectives' flush, so a step waiting for it is done this tick
-                }
+                LogWorld(WorldEvents.BeaconReached, null, pointer.Point ?? pointer.Place);
             }
         }
 
         _completed = FlushObjectives();
         NoteRestDue(); // the session's work is done: the arrow goes back to the fire (V12c)
+    }
+
+    // A bedroom wall can separate the player from a nearby bed. Keep directing them until they can sleep.
+    internal bool PointsToRest(PointerMarker pointer) =>
+        RestDue && SleepPlaces.All.Any(place => place.Cell == pointer.Target.ToBlock() && SleepPlaces.IsUsable(place));
+
+    private bool WithinPointerReach(BlockPos target)
+    {
+        const long Unit = VoxelPhysics.UnitsPerBlock;
+        var dx = Math.Abs((target.X * Unit) + (Unit / 2) - Simulation.Player.CenterX);
+        var dz = Math.Abs((target.Z * Unit) + (Unit / 2) - Simulation.Player.CenterZ);
+        return dx <= ReachBlocks * Unit && dz <= ReachBlocks * Unit;
     }
 
     /// <summary>
@@ -652,6 +849,8 @@ public sealed partial class VoxelSession : GuideSession
         "plot-owned" => Land.Owned is not null,
         "camp-placed" => Camp is not null,
         "camp-fire-lit" => CampFireIsLit,
+        "luna-handover" => Journey.HandoverDone,
+        "luna-settled" => Journey.Stage == LunaJourneyStage.SettledAtCottage,
         _ => throw new InvalidOperationException($"Unknown restore hook '{hook}' (the validator lists the known ones)."),
     };
 
@@ -709,7 +908,10 @@ public sealed partial class VoxelSession : GuideSession
         }
 
         PointAtPlace(NpcService.GuideAgent, inn);
-        GuideSays(InnLinePool);
+        if (JourneyLine(InnLinePool) is { } directions)
+        {
+            SayInWorld(directions);
+        }
     }
 
     private void CheckSessionComplete()
@@ -1022,7 +1224,8 @@ public sealed partial class VoxelSession : GuideSession
             CompleteObjective(objective);
         }
 
-        return pending.Select(static p => p.Step).ToList();
+        // Keep early pickups in the log and the bag, but avoid revealing later tasks in a toast.
+        return pending.Where(p => VisibleObjectives.Contains(p.Objective)).Select(static p => p.Step).ToList();
     }
 
     // The steps that ask for items follow the bag (#32): an item eaten, placed, dropped or crafted into another since the last event moves them without an event of its
@@ -1070,13 +1273,22 @@ public sealed partial class VoxelSession : GuideSession
             RunHook(hook, restoring: false);
         }
 
+        if (string.Equals(PinnedObjectiveId, objective.Id, StringComparison.Ordinal))
+        {
+            PinnedObjectiveId = null; // ON04: finishing a pinned objective unpins it cleanly
+        }
+
         CheckSessionComplete();
     }
 
     // The first time an item enters the inventory the noun is counted as heard and read, and its card waits for the front-end.
-    private void LearnItem(ItemId item)
+    private void LearnItem(ItemId item) => LearnNoun(Nouns.ForItem(item));
+
+    // ON01: the first deliberate clearing of a zero-drop plant or grass tuft teaches its noun without duplicate discoveries.
+    private void LearnClearedBlock(BlockId block) => LearnNoun(Nouns.ForBlock(block));
+
+    private void LearnNoun(NounEntry? noun)
     {
-        var noun = Nouns.ForItem(item);
         if (noun is null || !CardedNouns.Add(noun.Lemma))
         {
             return;
@@ -1087,13 +1299,17 @@ public sealed partial class VoxelSession : GuideSession
         _newCards.Add(new WordCard(noun.Lemma, noun.WithDefinite));
     }
 
-    // The objective's ring is the one at the guide's camp (the scene's point "firering"); a scene without the point counts every ring.
+    // The objective's ring is the one at the guide's camp (the scene's point "firering"); ON06: a scene without "firering" has no guide ring.
     private void ScanFireRing(Scene scene)
     {
-        var hasCampRing = scene.Points.TryGetValue(CampFireRing, out var centre);
+        if (!scene.Points.TryGetValue(CampFireRing, out var centre))
+        {
+            return;
+        }
+
         foreach (var stone in scene.CurrentBlocksOfKind(BlockId.FireRing))
         {
-            if (!hasCampRing || (Math.Abs(stone.X - centre.X) <= 1 && Math.Abs(stone.Z - centre.Z) <= 1))
+            if (Math.Abs(stone.X - centre.X) <= 1 && Math.Abs(stone.Z - centre.Z) <= 1)
             {
                 _fireRing.Add(stone);
             }

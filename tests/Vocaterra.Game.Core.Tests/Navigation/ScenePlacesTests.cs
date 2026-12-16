@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Tests.Navigation;
 
 /// <summary>
 /// The places a word names on the bundle's route (village-plan V02): a label of the scene (<c>tienda</c> is the stall), the nearest of the points that share one (the
-/// three houses), the river as its nearest water (the mayor's answer before V02), a catalogue noun no label shows as its nearest block, and a word that is neither.
+/// houses), the river as its nearest water (the mayor's answer before V02), a catalogue noun no label shows as its nearest block, and a word that is neither.
 /// </summary>
 public sealed class ScenePlacesTests
 {
@@ -21,10 +21,10 @@ public sealed class ScenePlacesTests
         var shop = session.Places.Resolve("tienda", from, TestGame.FactsOf(session));
         Assert.Equal(new FoundPlace("stall", "tienda", session.Scene.Point("stall")), shop);
 
-        // Three houses show "casa": the one whose point is nearest the player on the ground.
+        // Several houses show "casa": the one whose point is nearest the player on the ground.
         var house = session.Places.Resolve("casa", from, TestGame.FactsOf(session));
         Assert.NotNull(house);
-        var nearest = new[] { "house1", "house2", "house3" }.MinBy(name => Distance2(session.Scene.Point(name), from.Cell))!;
+        var nearest = new[] { "house1", "house2", "house3", "house.shopkeeper", "house.luna", "house.mar", "cottage.luna" }.MinBy(name => Distance2(session.Scene.Point(name), from.Cell))!;
         Assert.Equal(nearest, house.Name);
         Assert.Equal((GuideCell)session.Scene.Point(nearest), house.Cell);
     }
@@ -106,7 +106,7 @@ public sealed class ScenePlacesTests
         var session = TestGame.NewSession();
 
         Assert.Equal("stall", session.Places.NameAt(session.Scene.Point("stall"), "tienda"));
-        Assert.Equal("camp", session.Places.NameAt(session.Scene.Point("camp.guide"), "campamento")); // two names on one block with one label: the first in ordinal order
+        Assert.Equal("house.shopkeeper", session.Places.NameAt(session.Scene.Point("house.shopkeeper"), "casa"));
         Assert.Null(session.Places.NameAt(session.Scene.Point("stall"), "casa"));
         Assert.Null(session.Places.NameAt(Stage.NearestRiver(session), "río"));
         Assert.Equal("tienda", session.Places.LabelOf("stall"));

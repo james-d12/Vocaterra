@@ -118,6 +118,9 @@ public enum BlockShape
     /// <summary>Undergrowth (S14): two crossed quads through the cell, with cut-out pixels; tall grass, ferns, reeds and flowers.</summary>
     Cross,
 
+    /// <summary>A solid wooden board fixed to a narrow post.</summary>
+    Sign,
+
     /// <summary>A lantern (S15): a small glass box that glows (drawn without shading), and lights the faces near it.</summary>
     Lantern,
 
@@ -258,6 +261,7 @@ public static class ChunkMesher
         BlockId.TallGrass or BlockId.Fern or BlockId.Reeds or BlockId.YellowFlower or BlockId.WhiteFlower => BlockShape.Cross,
         BlockId.Torch or BlockId.PostTorch => BlockShape.Torch,
         BlockId.Lantern => BlockShape.Lantern,
+        BlockId.Sign or BlockId.SignTiendaA or BlockId.SignTiendaB or BlockId.SignRio or BlockId.SignMontanaA or BlockId.SignMontanaB => BlockShape.Sign,
         BlockId.Loaves or BlockId.Apples or BlockId.Bottles or BlockId.Bed or BlockId.Bedroll or BlockId.BedFoot or BlockId.BedrollFoot => BlockShape.Pile,
         BlockId.Wheat => BlockShape.Cross,
         BlockId.Door => BlockShape.Door,
@@ -449,7 +453,7 @@ public static class ChunkMesher
     public static bool IsGrey(BlockId id, UInt128 greyKinds) => (greyKinds & KindBit(id)) != UInt128.Zero;
 
     // The blocks of the chunk and one layer round it, read once: the hot loops index this array instead of asking the source for each neighbour.
-    private sealed class Neighbourhood
+    private sealed class Neighbourhood : IBlockSource
     {
         private readonly BlockId[] _blocks = new BlockId[Edge * Edge * Edge];
         private readonly byte[] _levels = new byte[Edge * Edge * Edge]; // the encoded water level of the water cells (0, a source, elsewhere)
@@ -523,6 +527,7 @@ public static class ChunkMesher
         var data = settings.Data;
         var bakedSun = data ? (R: 1f, G: 1f, B: 1f) : LightBands.BakedSun(settings.Band); // the sun's multiplier of the band, in every colour that takes the sun's light (E02); a data mesh has the sun in the shader, and its colours are the materials
         var sunTint = ((byte)Math.Round(255f * bakedSun.R), (byte)Math.Round(255f * bakedSun.G), (byte)Math.Round(255f * bakedSun.B), (byte)255);
+        var props = new PropFaces(opaque, glowMesh, glow, bakedSun, settings.Band, data);
         if (data)
         {
             lit.FixedLight = LightData.Open(LightFace.Fixed); // the self-lit pieces keep their finished colours: no hour dims them
@@ -563,20 +568,23 @@ public static class ChunkMesher
                             AddAllFaces(opaque, x, y, z, new Box(x + 0.4375f, y, z + 0.4375f, x + 0.5625f, y + 0.625f, z + 0.5625f), BlockId.Torch, BlockCell.TorchStick, grey, sunTint, false, settings.Band, data);
                             AddAllFaces(lit, x, y, z, new Box(x + 0.375f, y + 0.625f, z + 0.375f, x + 0.625f, y + 0.8125f, z + 0.625f), BlockId.Torch, BlockCell.TorchFlame, grey, White);
                             break;
+                        case BlockShape.Sign:
+                            AddSign(props, near, id, lx, ly, lz, x, y, z, grey);
+                            break;
                         case BlockShape.Lantern:
-                            AddAllFaces(lit, x, y, z, new Box(x + 0.3125f, y + 0.1875f, z + 0.3125f, x + 0.6875f, y + 0.8125f, z + 0.6875f), BlockId.Lantern, BlockCell.Lantern, grey, White, true);
+                            AddAllFaces(lit, x, y, z, LanternBox(near, lx, ly, lz, x, y, z), id, BlockCell.Lantern, grey, White, true);
                             break;
                         case BlockShape.Pile when id is BlockId.Bed or BlockId.BedFoot or BlockId.Bedroll or BlockId.BedrollFoot:
                             AddBed(opaque, near, id, lx, ly, lz, x, y, z, grey, sunTint, settings.Band, data);
                             break;
                         case BlockShape.Pile:
-                            AddAllFaces(opaque, x, y, z, new Box(x + 0.1f, y, z + 0.1f, x + 0.9f, y + PileHeight(id), z + 0.9f), id, null, grey, sunTint, false, settings.Band, data);
+                            props.Box((x, y, z), new Box(x + 0.1f, y, z + 0.1f, x + 0.9f, y + PileHeight(id), z + 0.9f), id, null, grey);
                             break;
                         case BlockShape.Door:
-                            AddDoor(opaque, near, lx, ly, lz, x, y, z, grey, sunTint, settings.Band, data);
+                            AddDoor(props, near, lx, ly, lz, x, y, z, grey);
                             break;
                         case BlockShape.Fence:
-                            AddFence(opaque, near, lx, ly, lz, x, y, z, grey, sunTint, settings.Band, data);
+                            AddFence(props, near, lx, ly, lz, x, y, z, grey);
                             break;
                         case BlockShape.Shaped:
                             AddShaped(opaque, glowMesh, near, shapeReader ??= new NearReader(near, x0, y0, z0), id, lx, ly, lz, x, y, z, grey, glow, bakedSun, sky, settings.Band, data);
@@ -993,6 +1001,41 @@ public static class ChunkMesher
         }
     }
 
+    // Solid scenery uses the same corner lights as shaped building pieces, both in the shader and the fallback.
+    private readonly struct PropFaces(MeshBuffer buffer, MeshBuffer glowBuffer, Glow glow, (float R, float G, float B) sun, LightBand band, bool data)
+    {
+        public void Box((int X, int Y, int Z) origin, in Box box, BlockId id, BlockCell? cell, bool grey)
+        {
+            foreach (var face in Faces)
+            {
+                Face(face, box, origin, cell ?? BlockAtlasLayout.CellFor(id, face), grey);
+            }
+        }
+
+        public void Face(BlockFace face, in Box box, (int X, int Y, int Z) origin, BlockCell cell, bool grey)
+        {
+            var (u0, v0, u1, v1) = BlockAtlasLayout.Uv(cell, grey);
+            var colour = data ? Material(NoTint) : Light(face, 3, NoTint, sun, 1f, band);
+            QuadOf(face, box, origin, u0, v0, u1, v1, colour, Turn.None, out var bl, out var br, out var tr, out var tl);
+            AddLitQuad(buffer, glowBuffer, glow, face, 1f, data, bl, br, tr, tl);
+        }
+    }
+
+    private static void AddLitQuad(MeshBuffer buffer, MeshBuffer glowBuffer, Glow glow, BlockFace face, float share, bool data, in MeshVertex bl, in MeshVertex br, in MeshVertex tr, in MeshVertex tl)
+    {
+        if (data)
+        {
+            buffer.AddQuad(bl, br, tr, tl, CornerWord(glow, bl, face, share, 3), CornerWord(glow, br, face, share, 3), CornerWord(glow, tr, face, share, 3), CornerWord(glow, tl, face, share, 3));
+            return;
+        }
+
+        buffer.AddQuad(bl, br, tr, tl);
+        if (!glow.IsEmpty)
+        {
+            AddGlowQuad(glowBuffer, glow, face, false, bl, br, tr, tl);
+        }
+    }
+
     // The glow of a face: the very quad of the base mesh (the same four positions in the same order, so it covers the same pixels at the same depth and the glow pass cannot
     // fight with the face) with the glow at each corner as its colour and the same picture. Nothing is added for a face no lantern reaches.
     private static void AddGlowQuad(MeshBuffer glowBuffer, Glow glow, BlockFace face, bool flip, in MeshVertex bl, in MeshVertex br, in MeshVertex tr, in MeshVertex tl)
@@ -1299,8 +1342,9 @@ public static class ChunkMesher
             var d = new MeshVertex(cx + ax, y + height, cz + az, tip, u0, v0);
             if (data)
             {
-                var word = LightData.Open(LightFace.Flat, 255); // the sun's colour alone, as the plants were always lit
-                buffer.AddQuad(a, b, c, d, word, word, word, word);
+                var rootWord = LightData.Open(LightFace.Flat, 255); // the sun's colour alone, as the plants were always lit
+                var tipWord = LightData.Pack(LightData.Full, 0, 3, LightFace.Flat, 255, LightData.SwayFlag); // ON05: top tips sway gently
+                buffer.AddQuad(a, b, c, d, rootWord, rootWord, tipWord, tipWord);
             }
             else
             {
@@ -1463,20 +1507,79 @@ public static class ChunkMesher
         }
     }
 
-    private static void AddDoor(MeshBuffer buffer, Neighbourhood near, int lx, int ly, int lz, int x, int y, int z, bool grey, (byte R, byte G, byte B, byte A) tint, LightBand band, bool data)
+    /// <summary>The crosshair frame follows the visible board, open door or lantern. Other blocks use the full cell.</summary>
+    public static Box TargetBox(IBlockSource blocks, BlockPos pos)
     {
-        // An open door hangs against the side of the doorway, at right angles to the wall: if the wall runs east-west (solid blocks to the
-        // east or west) the panel lies along the north-south axis at the west edge; otherwise it lies along the east-west axis at the north edge.
-        var wallRunsEastWest = IsOpaqueCube(near.Get(lx - 1, ly, lz)) || IsOpaqueCube(near.Get(lx + 1, ly, lz));
-        var box = wallRunsEastWest
-            ? new Box(x, y, z, x + 0.1875f, y + 1, z + 1)
-            : new Box(x, y, z, x + 1, y + 1, z + 0.1875f);
-        AddAllFaces(buffer, x, y, z, box, BlockId.Door, null, grey, tint, false, band, data);
+        ArgumentNullException.ThrowIfNull(blocks);
+        var (x, y, z) = (pos.X, pos.Y, pos.Z);
+        var id = blocks.Get(x, y, z);
+        return ShapeOf(id) switch
+        {
+            BlockShape.Door => DoorBox(blocks, x, y, z, x, y, z, out _),
+            BlockShape.Sign => BoardBox(x, y, z, FacesWest(blocks, id, x, y, z)),
+            BlockShape.Lantern => LanternBox(blocks, x, y, z, x, y, z),
+            _ => new Box(x, y, z, x + 1, y + 1, z + 1),
+        };
     }
 
-    private static void AddFence(MeshBuffer buffer, Neighbourhood near, int lx, int ly, int lz, int x, int y, int z, bool grey, (byte R, byte G, byte B, byte A) tint, LightBand band, bool data)
+    // The glass meets the top of a street post, or hangs flush against the ceiling indoors.
+    private static Box LanternBox(IBlockSource near, int lx, int ly, int lz, int x, int y, int z)
     {
-        AddAllFaces(buffer, x, y, z, new Box(x + 0.375f, y, z + 0.375f, x + 0.625f, y + 1, z + 0.625f), BlockId.Fence, null, grey, tint, false, band, data);
+        var hanging = IsOpaqueCube(near.Get(lx, ly + 1, lz)) && near.Get(lx, ly - 1, lz) != BlockId.Fence;
+        var baseY = hanging ? y + 0.375f : y;
+        return new Box(x + 0.3125f, baseY, z + 0.3125f, x + 0.6875f, baseY + 0.625f, z + 0.6875f);
+    }
+
+    // The boards run from the post towards the reader's right. A lone house sign follows the wall behind it.
+    private static bool FacesWest(IBlockSource near, BlockId id, int x, int y, int z) =>
+        ShapeOf(near.Get(x, y, z + 1)) == BlockShape.Sign || ShapeOf(near.Get(x, y, z - 1)) == BlockShape.Sign
+        || (id == BlockId.Sign && near.Get(x + 1, y, z) is BlockId.Wall or BlockId.Timber);
+
+    // Match the ten painted rows of the atlas and put the board against the post.
+    private static Box BoardBox(int x, int y, int z, bool westFacing) => westFacing
+        ? new Box(x + 0.25f, y + 0.1875f, z, x + 0.375f, y + 0.8125f, z + 1)
+        : new Box(x, y + 0.1875f, z + 0.625f, x + 1, y + 0.8125f, z + 0.75f);
+
+    private static void AddSign(in PropFaces props, Neighbourhood near, BlockId id, int lx, int ly, int lz, int x, int y, int z, bool grey)
+    {
+        if (id == BlockId.Sign)
+        {
+            var post = new Box(x + 0.375f, y, z + 0.375f, x + 0.625f, y + 1, z + 0.625f);
+            props.Box((x, y, z), post, id, BlockCell.TimberSide, grey);
+        }
+
+        var westFacing = FacesWest(near, id, lx, ly, lz);
+        var board = BoardBox(x, y, z, westFacing);
+        var front = westFacing ? BlockFace.West : BlockFace.South;
+        foreach (var face in Faces)
+        {
+            // The cutout lettering belongs on the front only. End grain and edges are solid.
+            var cell = face == front && id != BlockId.Sign ? BlockAtlasLayout.CellFor(id, face)
+                : face == front || face == Opposite(front) ? BlockCell.SignBlank : BlockCell.Planks;
+            props.Face(face, board, (x, y, z), cell, grey);
+        }
+    }
+
+    private static Box DoorBox(IBlockSource near, int lx, int ly, int lz, int x, int y, int z, out bool upper)
+    {
+        // Windows can remove both jambs at eye height. Use the bottom row for both halves, even across chunks.
+        upper = near.Get(lx, ly - 1, lz) == BlockId.Door;
+        var sill = upper ? ly - 1 : ly;
+        var wallRunsEastWest = IsOpaqueCube(near.Get(lx - 1, sill, lz)) || IsOpaqueCube(near.Get(lx + 1, sill, lz));
+        return wallRunsEastWest
+            ? new Box(x, y, z, x + 0.1875f, y + 1, z + 1)
+            : new Box(x, y, z, x + 1, y + 1, z + 0.1875f);
+    }
+
+    private static void AddDoor(in PropFaces props, Neighbourhood near, int lx, int ly, int lz, int x, int y, int z, bool grey)
+    {
+        var box = DoorBox(near, lx, ly, lz, x, y, z, out var upper);
+        props.Box((x, y, z), box, BlockId.Door, upper ? BlockCell.OakDoorUpper : BlockCell.OakDoorLower, grey);
+    }
+
+    private static void AddFence(in PropFaces props, Neighbourhood near, int lx, int ly, int lz, int x, int y, int z, bool grey)
+    {
+        props.Box((x, y, z), new Box(x + 0.375f, y, z + 0.375f, x + 0.625f, y + 1, z + 0.625f), BlockId.Fence, null, grey);
         foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
         {
             if (near.Get(lx + dx, ly, lz + dz) != BlockId.Fence)
@@ -1489,7 +1592,7 @@ public static class ChunkMesher
                 var box = dx != 0
                     ? new Box(dx > 0 ? x + 0.625f : x, y + low, z + 0.4375f, dx > 0 ? x + 1 : x + 0.375f, y + high, z + 0.5625f)
                     : new Box(x + 0.4375f, y + low, dz > 0 ? z + 0.625f : z, x + 0.5625f, y + high, dz > 0 ? z + 1 : z + 0.375f);
-                AddAllFaces(buffer, x, y, z, box, BlockId.Fence, null, grey, tint, false, band, data);
+                props.Box((x, y, z), box, BlockId.Fence, null, grey);
             }
         }
     }
@@ -1666,17 +1769,7 @@ public static class ChunkMesher
                 for (var k = 0; k < count; k++)
                 {
                     QuadOf(face, FaceBox(face, plane, pieces[k], x, y, z), (x, y, z), mirror ? u1 : u0, v0, mirror ? u0 : u1, v1, colour, Turn.None, out var bl, out var br, out var tr, out var tl);
-                    if (data)
-                    {
-                        buffer.AddQuad(bl, br, tr, tl, CornerWord(glow, bl, face, share, 3), CornerWord(glow, br, face, share, 3), CornerWord(glow, tr, face, share, 3), CornerWord(glow, tl, face, share, 3));
-                        continue;
-                    }
-
-                    buffer.AddQuad(bl, br, tr, tl);
-                    if (!glow.IsEmpty)
-                    {
-                        AddGlowQuad(glowBuffer, glow, face, false, bl, br, tr, tl);
-                    }
+                    AddLitQuad(buffer, glowBuffer, glow, face, share, data, bl, br, tr, tl);
                 }
             }
         }

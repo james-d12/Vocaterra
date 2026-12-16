@@ -2,10 +2,10 @@ using Vocaterra.Game.Core.Language.Speech;
 
 namespace Vocaterra.Game.Core.Session;
 
-// A line the world has an NPC say on its own (Y07): the guide sending the player to the inn when the camp checklist is done. The session queues it with its hint; the front-end plays it.
+// World lines go through the same speech index as a conversation. The front end drains the queue once a frame.
 public sealed partial class VoxelSession
 {
-    /// <summary>The dialogue pool of the guide's line that sends the player to the inn when the camp checklist is done (Y07).</summary>
+    /// <summary>The directions Luna gives on arrival at her cottage.</summary>
     public const string InnLinePool = "guide.camp.inn";
 
     private readonly List<SpokenLine> _spoken = [];
@@ -18,18 +18,29 @@ public sealed partial class VoxelSession
         return lines;
     }
 
-    // The guide says the first line of a pool: it is queued for the voice and shown as a hint with its English beside it.
-    private void GuideSays(string poolId)
+    private SpokenLine? JourneyLine(string poolId)
     {
         if (!Bundle.Dialogue.TryGetPoolById(poolId, out var pool) || pool.Variants.Count == 0)
         {
-            return;
+            return null;
         }
 
         var variant = pool.Variants[0];
-        var english = Locale.Line(variant.LineId);
-        _spoken.Add(new SpokenLine(SpeechSpeakers.OfPool(poolId, Data.Npcs), variant.Text, english));
-        _hints.Add(english is null ? $"“{variant.Text}”" : $"“{variant.Text}” ({english})");
+        // World lines have no prompt to mark them heard through PhraseSupport.
+        if (Phrases.Rows.FirstOrDefault(row => row.Prompt is null && row.Says == "hears" && row.AudioLineIds.Contains(variant.LineId)) is { } heard)
+        {
+            PhraseProgress.NoteHeard(heard.Id);
+        }
+
+        return new SpokenLine(SpeechSpeakers.OfPool(poolId, Data.Npcs), variant.Text, Locale.Line(variant.LineId));
+    }
+
+    private void SayInWorld(SpokenLine line)
+    {
+        _spoken.Add(line);
+        var name = Data.Npcs.Find(line.Speaker)?.Called ?? Locale.NpcName(line.Speaker);
+        var words = line.English is null ? $"“{line.Spanish}”" : $"“{line.Spanish}” ({line.English})";
+        _hints.Add($"{name}: {words}");
     }
 }
 

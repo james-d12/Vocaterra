@@ -1,6 +1,6 @@
 namespace Vocaterra.Game.Core.Language.Book;
 
-/// <summary>The book's six pages (S20, DY01–DY05), in tab order.</summary>
+/// <summary>The book's seven pages (S20, DY01–DY05, ON04), in tab order.</summary>
 public enum BookPage
 {
     /// <summary>The catalogue nouns (seen or <c>¿?</c>, icon, pips) and the other nouns the learner used, with their forms and last sentence.</summary>
@@ -14,6 +14,9 @@ public enum BookPage
 
     /// <summary>Every lesson in the bundle with its state, units, phrases, help and (once done) its English summary.</summary>
     Lessons,
+
+    /// <summary>Active and completed objectives with steps, quantities, relevant person, destination and HUD pinning (ON04).</summary>
+    Objectives,
 
     /// <summary>The newest lines the learner gave, newest first, with the core's feedback in English.</summary>
     Said,

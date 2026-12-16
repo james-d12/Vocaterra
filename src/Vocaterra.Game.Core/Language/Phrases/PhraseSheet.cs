@@ -316,8 +316,14 @@ public sealed class PhraseSheet
         var here = PhrasesAt(prompt);
         if (communicated)
         {
-            var matched = here.FirstOrDefault(row => string.Equals(row.Intent, intent, StringComparison.Ordinal))
-                ?? _rows.FirstOrDefault(row => row.IsLearnerPhrase && !IsService(row) && string.Equals(row.Intent, intent, StringComparison.Ordinal));
+            // Several models can share an intent and even a prompt. An accepted variant of the
+            // actual utterance is stronger evidence than a different model from the same prompt.
+            var matching = here.Where(row => row.Intent == intent).ToList();
+            var plain = Plain(heard);
+            bool Exact(PhraseRow row) => plain.Length > 0 && row.Texts.Any(text => Plain(text) == plain);
+            var matched = matching.FirstOrDefault(Exact)
+                ?? _rows.FirstOrDefault(row => row.IsLearnerPhrase && !IsService(row) && row.Intent == intent && Exact(row))
+                ?? (matching.Count > 0 ? Closest(matching, heard) : _rows.FirstOrDefault(row => row.IsLearnerPhrase && !IsService(row) && row.Intent == intent));
             if (matched is not null)
             {
                 return matched;

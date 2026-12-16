@@ -139,8 +139,8 @@ public static class UiPalette
     /// <summary>How much lighter the lit ribbon is than the others.</summary>
     public const double ActiveRibbonLighten = 0.12;
 
-    /// <summary>The ribbons, by page: nouns, verbs, phrases, lessons, what I said, diary (darker than before, so the white label reads on the lit one too).</summary>
-    public static IReadOnlyList<Rgb> Ribbons { get; } = [new(150, 46, 46), new(42, 92, 138), new(44, 102, 62), new(110, 62, 128), new(136, 88, 20), new(30, 96, 102)];
+    /// <summary>The ribbons, by page: nouns, verbs, phrases, lessons, objectives, what I said, diary (darker so the white label reads on the lit one too).</summary>
+    public static IReadOnlyList<Rgb> Ribbons { get; } = [new(150, 46, 46), new(42, 92, 138), new(44, 102, 62), new(110, 62, 128), new(166, 67, 0), new(155, 39, 111), new(30, 96, 102)];
 
     /// <summary>The pairs the contrast test measures: the dark panels' dim lines and light lines, and the paper book's inks.</summary>
     public static IReadOnlyList<TextPair> TextPairs { get; } = BuildPairs();

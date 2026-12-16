@@ -346,7 +346,7 @@ public sealed class GameData
 
     /// <summary>
     /// This content for one player (Z02): the locale with the player's name set, and the files whose text the locale resolves when they are read (the phrases, the lessons, the tips, the controls and the checks) read again with it, so
-    /// <c>{player}</c> is the name wherever a lesson, a translation, a help or retry line, the recap, the summary card or the book shows it, and a phrase that carries it in its Spanish says it. The rest is shared. A world takes
+    /// <c>{player}</c> is the name wherever a lesson, a translation, a help or retry line, the recap, the summary log or the book shows it, and a phrase that carries it in its Spanish says it. The rest is shared. A world takes
     /// this once, when it starts (<see cref="Session.VoxelSession.PlayerName"/>); the core is never given the placeholder, since grading uses what the player said.
     /// </summary>
     /// <param name="player">The player's name, which <see cref="Worlds.PlayerNames.Check"/> must accept.</param>

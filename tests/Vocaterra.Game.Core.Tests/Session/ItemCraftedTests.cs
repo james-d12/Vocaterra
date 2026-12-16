@@ -1,5 +1,8 @@
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Session;
+using Vocaterra.Game.Core.Tests.TestSupport;
+using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Session;
 
@@ -9,7 +12,18 @@ public sealed class ItemCraftedTests
     [Fact]
     public void ATorchCraftLogsTheWorldEventWithItsNoun()
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
+        // ON06: there is no workbench at Luna's clearing; the torch is crafted at the village workbench, beside the smithy.
+        var session = TestGame.NewSession();
+        var table = session.Scene.Grid.BlocksOfKind(BlockId.Table).First();
+        var stand = Enumerable.Range(-2, 5).SelectMany(dx => Enumerable.Range(-2, 5).Select(dz => new BlockPos(table.X + dx, table.Y, table.Z + dz)))
+            .First(cell => (cell.X != table.X || cell.Z != table.Z) && VoxelWalker.IsStandable(session.Scene.Grid, cell));
+        session.Simulation.TeleportTo(stand);
+        Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 2));
+        var torchRecipe = session.Recipes.IndexOf("antorcha");
+        Assert.True(torchRecipe >= 0);
+
+        VoxelWalker.Craft(session, torchRecipe);
+        Assert.Equal(1, session.Simulation.Inventory.Count(ItemId.Torch));
 
         var crafted = session.Events.OfType<WorldEvent>().Single(static e => e.Name == WorldEvents.ItemCrafted);
 

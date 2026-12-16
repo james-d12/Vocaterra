@@ -94,9 +94,7 @@
     {
       "id": "h14-camp",
       "type": "explain",
-      "line": "first-words.village.1",
-      "pointPlace": "well",
-      "pointWhile": "camp.water"
+      "line": "first-words.village.1"
     },
     {
       "id": "h15-recap",

@@ -1,4 +1,5 @@
 using Vocaterra.Game.Core.Content;
+using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Nlp.Content;
 
@@ -17,6 +18,9 @@ namespace Vocaterra.Game.Core.Language.Phrases;
 /// <param name="Explanation">The short English explanation of the phrase from the game's English text (<c>game/english.json</c>), or <see langword="null"/> when it has none.</param>
 public sealed record SupportCard(string PhraseId, string Phrase, string Meaning, IReadOnlyList<string> Glosses, string? AudioLineId, bool EnglishShown = true, string? Explanation = null)
 {
+    /// <summary>Only show the listen controls, never the answer text or a practice link.</summary>
+    public bool ListenOnly { get; init; }
+
     /// <summary>Reads a card from a phrase row.</summary>
     /// <param name="row">The sheet's row.</param>
     public static SupportCard From(PhraseRow row)
@@ -36,10 +40,11 @@ public sealed record SupportCard(string PhraseId, string Phrase, string Meaning,
 /// <see cref="SupportLevel.AudioOnly"/>, and a key word of the stall's word cards. S9 makes the hook audible; until then the front-end's line player is silent.
 /// </summary>
 /// <param name="Npc">The NPC the sound belongs to (the one the panel is open on).</param>
-/// <param name="Text">The Spanish text of the line (for a phrase, the text of its audio line in the bundle; for a key word, the card's phrase <c>el agua</c>).</param>
-/// <param name="LineId">The bundle's dialogue line id, or <see langword="null"/> for a key word (S9 renders those by text).</param>
-/// <param name="Reason">Why: <c>card</c>, <c>help</c>, <c>audio-only</c> or <c>key-word</c>.</param>
-public sealed record AudioCue(string Npc, string Text, string? LineId, string Reason);
+/// <param name="Text">The Spanish text of the line (for a phrase, the phrase's own Spanish; for a key word, the card's phrase <c>el agua</c>).</param>
+/// <param name="LineId">The exact recording line id (<c>phrase.&lt;id&gt;.&lt;npc&gt;</c>), or <see langword="null"/> when no recording exists.</param>
+/// <param name="Reason">Why: <c>card</c>, <c>help</c>, <c>audio-only</c>, <c>suggestion</c> or <c>key-word</c>.</param>
+/// <param name="PhraseId">The phrase sheet's id when this cue is for a learner phrase, or <see langword="null"/>.</param>
+public sealed record AudioCue(string Npc, string Text, string? LineId, string Reason, string? PhraseId = null);
 
 /// <summary>
 /// The help on offer at the moment a line was submitted (S8): which phrases the prompt was asking for, and which of them had a card, audio or a model
@@ -76,7 +81,7 @@ public sealed record SupportChange(IReadOnlyList<string> NewCards, IReadOnlyList
 /// reads <see cref="Cards"/>, <see cref="AudioOnly"/> and <see cref="TakeCues"/>.
 /// </summary>
 /// <remarks>
-/// At <see cref="SupportLevel.AudioOnly"/> there is no card, only the sound (and <c>Repetir</c> replays it); at <see cref="SupportLevel.None"/> nothing
+/// At <see cref="SupportLevel.AudioOnly"/> there is no card, only the sound (played from the suggestion drawer); at <see cref="SupportLevel.None"/> nothing
 /// is shown until the player asks for help. During the guide's phrase review no card is shown at all, whatever the level: the review is the test.
 /// The <c>Esperaba</c> line of the panel (S7) is not part of this state: it appears only after a spoken turn, so it never gives the answer away before the turn.
 /// <b>The English (S16).</b> The card carries an English meaning, glosses and explanation only at <see cref="SupportLevel.EnglishAndCard"/>, and on every
@@ -93,7 +98,6 @@ public sealed class PhraseSupport
     private readonly HashSet<string> _revealed = new(StringComparer.Ordinal);
     private readonly HashSet<string> _counted = new(StringComparer.Ordinal);
     private readonly HashSet<string> _helpCounted = new(StringComparer.Ordinal);
-    private readonly HashSet<string> _cued = new(StringComparer.Ordinal);
     private readonly HashSet<string> _heard = new(StringComparer.Ordinal);
     private readonly Queue<AudioCue> _cues = new();
     private string? _npc;
@@ -159,6 +163,16 @@ public sealed class PhraseSupport
         return _ready is null ? focus : focus.Where(_ready).ToList();
     }
 
+    /// <summary>A due phrase matching the current exchange, if any. Only affects presentation order.</summary>
+    public string? FamiliarPhrase { get; internal set; }
+
+    /// <summary>The drawer keeps audio-only prompts selectable without giving away the answer.</summary>
+    public IReadOnlyList<SupportCard> Suggestions => Cards
+        .Concat(AudioOnly.Where(id => _sheet.Find(id) is { IsLearnerPhrase: true, NamesPlayer: false })
+            .Select(id => new SupportCard(id, string.Empty, string.Empty, [], SpeechFiles.PhraseId(id, _npc), EnglishShown: false) { ListenOnly = true }))
+        .OrderByDescending(c => string.Equals(c.PhraseId, FamiliarPhrase, StringComparison.Ordinal))
+        .ToList();
+
     /// <summary>The support cards to draw now, in the phrase sheet's order; each says whether its English is drawn (<see cref="SupportCard.EnglishShown"/>).</summary>
     public IReadOnlyList<SupportCard> Cards => _npc is null
         ? []
@@ -193,30 +207,28 @@ public sealed class PhraseSupport
 
     private SupportCard CardOf(string phraseId)
     {
-        var card = SupportCard.From(_sheet.Find(phraseId)!);
-        return card with { EnglishShown = EnglishUp(phraseId), Explanation = _locale?.Explanation(phraseId) };
+        var row = _sheet.Find(phraseId)!;
+        var card = SupportCard.From(row);
+        var audioLineId = row.IsLearnerPhrase && !row.NamesPlayer ? SpeechFiles.PhraseId(row.Id, _npc) : null;
+        return card with { AudioLineId = audioLineId, EnglishShown = EnglishUp(phraseId), Explanation = _locale?.Explanation(phraseId) };
     }
 
-    /// <summary>The sound <c>Repetir</c> replays while a phrase's help is on offer (its card is up, or it is at audio-only), or <see langword="null"/> to replay the NPC's last line.</summary>
-    public AudioCue? ReplayCue
+    /// <summary>
+    /// Resolves the audio cue for one chosen suggestion in the current NPC's voice (ON01), or <see langword="null"/> when no panel is open
+    /// or the phrase is not in play. Never substitutes another phrase or switches speakers.
+    /// </summary>
+    /// <param name="phraseId">The chosen suggestion's phrase id.</param>
+    /// <param name="reason">Why the cue is requested (defaults to <c>suggestion</c>).</param>
+    public AudioCue? SuggestionCue(string phraseId, string reason = "suggestion")
     {
-        get
+        ArgumentNullException.ThrowIfNull(phraseId);
+        if (_npc is null || (!CardUp(phraseId) && !AudioOnly.Contains(phraseId, StringComparer.Ordinal))
+            || _sheet.Find(phraseId) is not { IsLearnerPhrase: true, NamesPlayer: false })
         {
-            if (_npc is null)
-            {
-                return null;
-            }
-
-            foreach (var id in InPlay)
-            {
-                if (CardUp(id) || (_reviewPhrase is null && _progress.LevelOf(id) == SupportLevel.AudioOnly))
-                {
-                    return CueFor(id, "replay");
-                }
-            }
-
             return null;
         }
+
+        return CueFor(phraseId, reason);
     }
 
     /// <summary>The phrases in play and the help on offer for them now, to be carried with a submitted line.</summary>
@@ -274,11 +286,6 @@ public sealed class PhraseSupport
             if (_reviewPhrase is null && (SupportLevels.ShowsCard(level) || string.Equals(_forcedPhrase, id, StringComparison.Ordinal)) && _counted.Add(id))
             {
                 newCards.Add(id);
-                Cue(id, "card");
-            }
-            else if (fresh && _reviewPhrase is null && level == SupportLevel.AudioOnly && _cued.Add(id))
-            {
-                Cue(id, "audio-only"); // when the prompt appears, not each time a use steps the level down in front of the player
             }
         }
 
@@ -317,7 +324,10 @@ public sealed class PhraseSupport
             {
                 _helpCounted.Add(id);
                 shown.Add(id);
-                Cue(id, "help");
+                if (InPlay.Count == 1)
+                {
+                    Cue(id, "help");
+                }
             }
         }
 
@@ -366,18 +376,31 @@ public sealed class PhraseSupport
         _revealed.Clear();
         _counted.Clear();
         _helpCounted.Clear();
-        _cued.Clear();
+        FamiliarPhrase = null;
         _heard.Clear();
         _help = false;
     }
 
-    private void Cue(string phraseId, string reason) => _cues.Enqueue(CueFor(phraseId, reason));
+    private void Cue(string phraseId, string reason)
+    {
+        var cue = CueFor(phraseId, reason);
+        if (cue.LineId is not null || cue.PhraseId is null)
+        {
+            _cues.Enqueue(cue);
+        }
+    }
 
     private AudioCue CueFor(string phraseId, string reason)
     {
         var row = _sheet.Find(phraseId);
-        var lineId = row is { AudioLineIds.Count: > 0 } ? row.AudioLineIds[0] : null;
-        var text = lineId is not null && _lineText.TryGetValue(lineId, out var found) ? found : row?.Spanish ?? phraseId;
-        return new AudioCue(_npc ?? string.Empty, text, lineId, reason);
+        if (row is { IsLearnerPhrase: true })
+        {
+            var lineId = row.NamesPlayer ? null : SpeechFiles.PhraseId(row.Id, _npc);
+            return new AudioCue(_npc ?? string.Empty, row.Spanish, lineId, reason, row.Id);
+        }
+
+        var fallbackLine = row is { AudioLineIds.Count: > 0 } ? row.AudioLineIds[0] : null;
+        var text = fallbackLine is not null && _lineText.TryGetValue(fallbackLine, out var found) ? found : row?.Spanish ?? phraseId;
+        return new AudioCue(_npc ?? string.Empty, text, fallbackLine, reason, row?.Id);
     }
 }

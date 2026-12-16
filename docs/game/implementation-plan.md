@@ -843,13 +843,13 @@ Sizes are estimates. ON08 and ON09 are independent follow-up projects outside th
 
 | ID | Deliverable | Depends on | Size | Status |
 | --- | --- | --- | --- | --- |
-| ON01 | Correct NPC audio and grass discovery, soften footsteps, remove automatic tips and adjust journal visuals | — | M | Planned |
-| ON02 | Natural revision and direct journal practice using existing learning progress | ON01 | M–L | Planned |
-| ON03 | Compact chat, lesson controls and individually playable suggestions | ON01, ON02 | L | Planned |
-| ON04 | Journal objectives, search, conversation history and favourites | ON02, ON03 | M–L | Planned |
-| ON05 | Larger village, homes, subtle ambience and wild fruit | — | XL | Planned |
-| ON06 | Forest encounter, mandatory handover, accompanied walk and replacement of camp dependencies | ON03, ON04, ON05 | L | Planned |
-| ON07 | Playtest the first session and pace later crafting, camping and language introductions | ON06 | L | Planned |
+| ON01 | Correct NPC audio and grass discovery, soften footsteps, remove automatic tips and adjust journal visuals | — | M | Implemented |
+| ON02 | Revision in conversation, journal audio and favourites using existing learning progress | ON01 | M–L | Implemented |
+| ON03 | Compact chat, lesson controls and individually playable suggestions | ON01, ON02 | L | Implemented |
+| ON04 | Journal objectives, search, conversation history and favourites | ON02, ON03 | M–L | Implemented |
+| ON05 | Larger village, homes, subtle ambience and wild fruit | — | XL | Implemented |
+| ON06 | Forest encounter, mandatory handover, accompanied walk and replacement of camp dependencies | ON03, ON04, ON05 | L | Implemented |
+| ON07 | Playtest the first session and pace later crafting, camping and language introductions | ON06 | L | Implemented and scripted through morning. Learner pacing needs a live playtest. |
 | ON08 | Work animations, schedules and journeys home | ON05, ON06 | XL | Separate follow-up |
 | ON09 | Explore free travel with Luna as a companion | ON08 | To scope | Future |
 
