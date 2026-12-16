@@ -122,7 +122,6 @@ public sealed partial class VoxelGame : IDisposable
     private readonly MenuScreen _menu;
     private readonly SettingsPersistence? _settingsFile;
     private readonly ControlsPageCache _controlLines;
-    private bool _aimedTipOffered;
     private readonly NpcVoice _voice;
     private readonly MicCheckModel? _micCheck;
     private readonly MicCheckScreen _micScreen;

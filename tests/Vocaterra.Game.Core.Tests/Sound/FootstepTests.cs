@@ -45,7 +45,8 @@ public sealed class FootstepTests
     [InlineData(BlockId.Grass, Surface.Grass)]
     [InlineData(BlockId.Dirt, Surface.Dirt)]
     [InlineData(BlockId.Farmland, Surface.Dirt)]
-    [InlineData(BlockId.Path, Surface.Gravel)]
+    [InlineData(BlockId.Path, Surface.Path)]
+    [InlineData(BlockId.Gravel, Surface.Gravel)]
     [InlineData(BlockId.Stone, Surface.Stone)]
     [InlineData(BlockId.Cobble, Surface.Stone)]
     [InlineData(BlockId.MossyStone, Surface.Stone)]
@@ -70,6 +71,7 @@ public sealed class FootstepTests
     {
         Assert.Equal(SoundCue.FootGrass, Footsteps.CueOf(Surface.Grass));
         Assert.Equal(SoundCue.FootDirt, Footsteps.CueOf(Surface.Dirt));
+        Assert.Equal(SoundCue.FootPath, Footsteps.CueOf(Surface.Path));
         Assert.Equal(SoundCue.FootGravel, Footsteps.CueOf(Surface.Gravel));
         Assert.Equal(SoundCue.FootStone, Footsteps.CueOf(Surface.Stone));
         Assert.Equal(SoundCue.FootWood, Footsteps.CueOf(Surface.Wood));
@@ -78,7 +80,7 @@ public sealed class FootstepTests
         Assert.Equal(SoundCue.FootWater, Footsteps.CueOf(Surface.Water));
 
         var used = Enum.GetValues<BlockId>().Where(BlockDefinition.IsSolid).Select(Footsteps.SurfaceOf).ToHashSet();
-        foreach (var surface in new[] { Surface.Grass, Surface.Dirt, Surface.Gravel, Surface.Stone, Surface.Wood, Surface.Sand, Surface.Snow })
+        foreach (var surface in new[] { Surface.Grass, Surface.Dirt, Surface.Path, Surface.Gravel, Surface.Stone, Surface.Wood, Surface.Sand, Surface.Snow })
         {
             Assert.Contains(surface, used);
         }

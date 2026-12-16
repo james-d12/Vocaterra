@@ -62,7 +62,7 @@ public sealed class BookLayer : IFrameLayer
     private static readonly Color Select = new(246, 218, 128);
     private static readonly Color Highlight = new(250, 214, 96);
     private static readonly Color Cream = new(238, 220, 176);
-    private static readonly Color Dim = new(6, 6, 14, 236);
+    private static readonly Color Dim = new(6, 6, 14, 128); // ON01: lighter overlay so the scene frames the open journal
 
     private static readonly Color[] Ribbons = UiPalette.Ribbons.Select(static c => c.ToColor()).ToArray(); // nouns, verbs, phrases, lessons, what I said
 
@@ -186,7 +186,7 @@ public sealed class BookLayer : IFrameLayer
         }
     }
 
-    // The leaf of the page turn: a sheet of paper hinged at the spine, narrowing and widening on the other side, with a shadow at its free edge.
+    // The leaf of the page turn (ON01): drawn in the same tan Paper as the resting page, with the lighter PageEdge shade on the free edge and a shadow outside it.
     private static void DrawLeaf(SpriteBatch spriteBatch, Texture2D pixel, BookGeometry geometry, double progress, bool forward)
     {
         var leaf = ToRectangle(geometry.Leaf(progress, forward));
@@ -195,10 +195,13 @@ public sealed class BookLayer : IFrameLayer
             return;
         }
 
-        spriteBatch.Draw(pixel, leaf, PageEdge);
+        spriteBatch.Draw(pixel, leaf, Paper);
         var onRight = leaf.X >= geometry.Spine.Right;
-        var freeEdge = onRight ? leaf.Right - 2 : leaf.X;
-        spriteBatch.Draw(pixel, new Rectangle(freeEdge, leaf.Y, 2, leaf.Height), PageEdgeLine);
+        var edgeWidth = Math.Min(3, leaf.Width);
+        var edgeX = onRight ? leaf.Right - edgeWidth : leaf.X;
+        spriteBatch.Draw(pixel, new Rectangle(edgeX, leaf.Y, edgeWidth, leaf.Height), PageEdge);
+        var rimX = onRight ? leaf.Right - 1 : leaf.X;
+        spriteBatch.Draw(pixel, new Rectangle(rimX, leaf.Y, 1, leaf.Height), PageEdgeLine);
         var shadowWidth = Math.Min(16, geometry.PageWidth - leaf.Width);
         if (shadowWidth > 0)
         {

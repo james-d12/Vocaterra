@@ -428,7 +428,6 @@ public abstract partial class GuideSession
         }
         else if (gameEvent is WorldEvent world)
         {
-            Tips.Offer(world); // a first-time tip waits for the event it explains (S16), with its filters (C06)
             Lessons.OnEvent(world); // a lesson's do step waits for a world event (S16)
             OnWorldEvent(world);
         }

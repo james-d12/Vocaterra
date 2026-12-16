@@ -165,6 +165,30 @@ public sealed class NpcVoice : ILinePlayer, IDisposable
         return true;
     }
 
+    /// <summary>Queues a recording by its exact line id after what plays (ON01). Never substitutes another phrase or switches speakers.</summary>
+    /// <param name="lineId">The line id.</param>
+    /// <param name="slow">Whether to play the slow file.</param>
+    public bool AppendLine(string lineId, bool slow)
+    {
+        ArgumentNullException.ThrowIfNull(lineId);
+        if (Muted || !_output.Available)
+        {
+            return false;
+        }
+
+        if (!TryQueue(slow ? SpeechFiles.SlowId(lineId) : lineId, countMissing: true))
+        {
+            return false;
+        }
+
+        if (!_playing)
+        {
+            StartNext();
+        }
+
+        return true;
+    }
+
     /// <summary>Whether the speech folder has the normal file of a line id (the book resolves its buttons with it).</summary>
     /// <param name="lineId">The line id.</param>
     public bool HasRecording(string lineId)
@@ -226,18 +250,8 @@ public sealed class NpcVoice : ILinePlayer, IDisposable
             return;
         }
 
-        if (TryQueue(slow ? SpeechFiles.SlowId(line.LineId) : line.LineId, countMissing: line.Kind != SpeechKind.NpcCopy) || line.Kind != SpeechKind.NpcCopy)
-        {
-            return;
-        }
-
-        // V30: an NPC's copy of a shared line (<id>.<npc>) with no file plays the guide's file of the same line (SpeechKind.NpcCopy documents the fallback).
-        var shared = line.LineId[..^(line.Speaker.Length + 1)];
-        if (TryQueue(slow ? SpeechFiles.SlowId(shared) : shared, countMissing: true))
-        {
-            FellBack++;
-            _log($"voice: fallback {line.LineId} to the guide's {shared}");
-        }
+        // ON01: never silently switch speakers when an NPC's recording is missing; count as missing and keep the text visible.
+        _ = TryQueue(slow ? SpeechFiles.SlowId(line.LineId) : line.LineId, countMissing: true);
     }
 
     // Queues the file of a line id; a missing or unreadable file counts as Missing and is logged.

@@ -87,6 +87,30 @@ public sealed class SpeechActionRunner(GuideSession session, DialogueModel dialo
         return true;
     }
 
+    /// <summary>
+    /// Plays one chosen suggestion in the current NPC's voice at normal or slow speed (ON01), separate from replaying the last NPC line.
+    /// Never substitutes another phrase or switches speakers; leaves the suggestion's text visible when audio is missing.
+    /// </summary>
+    /// <param name="phraseId">The chosen suggestion's phrase id.</param>
+    /// <param name="slow">Whether to play the slow recording.</param>
+    /// <returns>Whether the suggestion existed and playback was attempted.</returns>
+    public bool PlaySuggestion(string phraseId, bool slow)
+    {
+        ArgumentNullException.ThrowIfNull(phraseId);
+        if (!dialogue.IsOpen || session.Support.SuggestionCue(phraseId) is not { } cue)
+        {
+            return false;
+        }
+
+        session.LogVoice(slow ? VoiceEventKind.Slower : VoiceEventKind.Replay, cue.Text);
+        if (cue.LineId is not null)
+        {
+            _ = player.PlayLine(cue.LineId, slow);
+        }
+
+        return true;
+    }
+
     private bool Replay(bool slow)
     {
         var line = dialogue.LastNpcLine;
@@ -98,11 +122,6 @@ public sealed class SpeechActionRunner(GuideSession session, DialogueModel dialo
         session.LogVoice(slow ? VoiceEventKind.Slower : VoiceEventKind.Replay, line);
         _ = dialogue.HighlightLastNpcLine(session.CurrentTick + HighlightTicks);
         player.Play(session.CurrentNpc, line, slow);
-        if (session.Support.ReplayCue is { } cue)
-        {
-            player.Append(cue.Npc, cue.Text, slow); // a phrase's help is on offer (S8, the audio-only level's replay hook): the model answer follows the question
-        }
-
         return true;
     }
 

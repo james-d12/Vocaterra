@@ -63,12 +63,12 @@ public sealed class BookSpreadTests
     }
 
     [Theory]
-    [InlineData(1280, 720, 28)]
-    [InlineData(1200, 720, 28)]
-    [InlineData(800, 600, 22)]
-    public void TheListHoldsTwentyEightRowsAtTheDefaultSizeAndTwentyTwoAt800By600(int width, int height, int rows)
+    [InlineData(1280, 720, 25)]
+    [InlineData(1200, 720, 25)]
+    [InlineData(800, 600, 20)]
+    public void TheListHoldsTwentyFiveRowsAtTheDefaultSizeAndTwentyAt800By600(int width, int height, int rows)
     {
-        // U07: the 32 px title and its rule take 80 px at the top of the paper (the content began at 68), so the list lost a row at each size (29 and 23 before).
+        // ON01: wider vertical margins (36 px at 720p, 30 px at 600p) leave breathing room around the spread.
         var g = new BookGeometry(width, height);
 
         Assert.Equal(rows, g.LinesVisible);

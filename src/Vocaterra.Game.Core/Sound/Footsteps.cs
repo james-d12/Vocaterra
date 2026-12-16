@@ -12,7 +12,10 @@ public enum Surface
     /// <summary>Dirt and farmland.</summary>
     Dirt,
 
-    /// <summary>The gravel path and the village square.</summary>
+    /// <summary>Packed village paths and trails (ON01: softer than loose gravel).</summary>
+    Path,
+
+    /// <summary>Loose gravel.</summary>
     Gravel,
 
     /// <summary>Stone, cobble, mossy stone, the fire ring and the house walls.</summary>
@@ -79,7 +82,7 @@ public sealed class Footsteps
         BlockId.Bush => Surface.Grass,
         BlockId.BerryBush => Surface.Grass,
         BlockId.Water => Surface.Water,
-        BlockId.Path => Surface.Gravel,
+        BlockId.Path => Surface.Path,
         BlockId.Planks => Surface.Wood,
         BlockId.Door => Surface.Wood,
         BlockId.Table => Surface.Wood,
@@ -135,6 +138,7 @@ public sealed class Footsteps
     {
         Surface.Grass => SoundCue.FootGrass,
         Surface.Dirt => SoundCue.FootDirt,
+        Surface.Path => SoundCue.FootPath,
         Surface.Gravel => SoundCue.FootGravel,
         Surface.Stone => SoundCue.FootStone,
         Surface.Wood => SoundCue.FootWood,

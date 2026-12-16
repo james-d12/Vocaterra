@@ -20,4 +20,16 @@ public interface ILinePlayer
     /// <param name="line">The Spanish text of the line.</param>
     /// <param name="slow">Whether to play it slowly.</param>
     void Append(string npc, string line, bool slow) => Play(npc, line, slow);
+
+    /// <summary>Plays a specific pre-rendered recording by its line id (ON01: suggestion audio resolved by phrase, speaker and speed), replacing what plays.</summary>
+    /// <param name="lineId">The exact line id (<c>phrase.donde-esta-la-herreria.fisher</c>).</param>
+    /// <param name="slow">Whether to play the slow file.</param>
+    /// <returns>Whether the recording was queued.</returns>
+    bool PlayLine(string lineId, bool slow) => false;
+
+    /// <summary>Queues a specific pre-rendered recording by its line id after what plays.</summary>
+    /// <param name="lineId">The exact line id.</param>
+    /// <param name="slow">Whether to play the slow file.</param>
+    /// <returns>Whether the recording was queued.</returns>
+    bool AppendLine(string lineId, bool slow) => PlayLine(lineId, slow);
 }

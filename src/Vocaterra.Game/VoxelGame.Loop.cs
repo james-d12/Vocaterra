@@ -114,11 +114,6 @@ public sealed partial class VoxelGame
         _greeting.Update(free: _scenario is null && WorldRunning && !_screens.FreesMouse && _session.PendingTurns == 0); // the guide greets the player who comes up to her (S17)
 
         _aimed = _figures.Aimed(_camera.CurrentEye);
-        if (_aimed is not null && !_aimedTipOffered)
-        {
-            _aimedTipOffered = true;
-            _session.Tips.Offer("aimed_npc"); // the first time the crosshair is on someone (S16)
-        }
 
         _events.Print();
 

@@ -92,6 +92,7 @@ public sealed class AmbientSynthTests
 
     [Theory]
     [InlineData(SoundCue.FootDirt)]
+    [InlineData(SoundCue.FootPath)]
     [InlineData(SoundCue.FootGravel)]
     [InlineData(SoundCue.FootSand)]
     [InlineData(SoundCue.FootWater)]

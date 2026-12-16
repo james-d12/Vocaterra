@@ -87,7 +87,7 @@ public sealed partial class VoxelSession : GuideSession
         Objective = Objectives.First(static o => o.IsChecklist);
         ScanFireRing(scene);
         SleepPlaces = new SleepPlaces(data.Needs.SleepPlaces, data.Needs.Death.WakeAt, scene, Simulation.Fires, () => LodgingGiven);
-        Tips.Offer("start"); // the opening tips (S16): looking, walking, jumping, collecting
+        // ON01: automatic first-time tips are removed; controls, requested help and contextual prompts remain.
         SyncPassBarrier(); // B07: a streamed world's edge wall stands while the pass is closed
     }
 
@@ -458,7 +458,18 @@ public sealed partial class VoxelSession : GuideSession
                     LogWorld(WorldEvents.ItemRepaired, null, Nouns.ForItem((ItemId)e.Detail)?.Lemma ?? Data.Items.Get((ItemId)e.Detail).Name);
                     break;
                 case SimulationEventKind.BlockRemoved:
-                    NoteGathered((BlockId)e.Detail, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                    {
+                        var removed = (BlockId)e.Detail;
+                        NoteGathered(removed, e.X, e.Y, e.Z); // N06: a bush picked by hand grows back after the next night
+                        if (BlockDefinition.Get(removed).Clearable)
+                        {
+                            LearnClearedBlock(removed); // ON01: clearable zero-drop plants (tall grass, fern, reeds) teach their noun on first deliberate clear
+                        }
+                    }
+
+                    break;
+                case SimulationEventKind.TuftCleared:
+                    LearnClearedBlock(BlockId.Grass); // ON01: deliberate grass tuft clearing teaches la hierba once; passive CutGrassBelow never emits TuftCleared
                     break;
                 case SimulationEventKind.BlockPlaced:
                     if ((BlockId)e.Detail == BlockId.Torch)
@@ -1074,9 +1085,13 @@ public sealed partial class VoxelSession : GuideSession
     }
 
     // The first time an item enters the inventory the noun is counted as heard and read, and its card waits for the front-end.
-    private void LearnItem(ItemId item)
+    private void LearnItem(ItemId item) => LearnNoun(Nouns.ForItem(item));
+
+    // ON01: the first deliberate clearing of a zero-drop plant or grass tuft teaches its noun without duplicate discoveries.
+    private void LearnClearedBlock(BlockId block) => LearnNoun(Nouns.ForBlock(block));
+
+    private void LearnNoun(NounEntry? noun)
     {
-        var noun = Nouns.ForItem(item);
         if (noun is null || !CardedNouns.Add(noun.Lemma))
         {
             return;
