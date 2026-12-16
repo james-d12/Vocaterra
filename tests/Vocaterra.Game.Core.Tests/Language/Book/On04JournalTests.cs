@@ -97,6 +97,36 @@ public sealed class On04JournalTests
         Assert.DoesNotContain(diaryOnly, static l => l.Text.Contains("panadería", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData("¿Dónde está la herrería?", "donde-esta-la-herreria")]
+    [InlineData("Busco la herreria.", "donde-esta-la-herreria")]
+    [InlineData("¿Dónde queda la panadería?", "donde-esta-la-panaderia")]
+    [InlineData("¿Dónde está?", null)]
+    public void WhatISaidDistinguishesPlacesAtTheSamePromptAndIntent(string text, string? expected)
+    {
+        var session = TestGame.NewSession();
+        session.Learner.Append(new InputEntry(1, 1, session.StoredTime.UnixSeconds, InputSource.Typed, text, "fisher",
+            "fisher.open", InputPlace.Dialogue, null, "ask_directions", true, false, [], []));
+
+        var lines = BookPages.ListFor(session, BookPage.Said, BookRecordings.None);
+
+        Assert.Equal(expected, Assert.Single(lines, static row => row.Kind == BookLineKind.Entry).PhraseId);
+    }
+
+    [Theory]
+    [InlineData(InputPlace.Lesson, "el-pueblo/r6-where")]
+    [InlineData(InputPlace.Practice, "donde-esta-la-panaderia")]
+    public void CorrectionPracticeUsesTheTargetEvenWhenTheAttemptNamedAnotherPlace(InputPlace place, string unit)
+    {
+        var session = TestGame.NewSessionWithShippedLessons();
+        session.Learner.Append(new InputEntry(1, 1, session.StoredTime.UnixSeconds, InputSource.Typed, "¿Dónde está la herrería?",
+            "fisher", "el-pueblo.place", place, unit, "ask_directions", false, false, [], []));
+
+        var lines = BookPages.ListFor(session, BookPage.Said, BookRecordings.None);
+
+        Assert.Equal("donde-esta-la-panaderia", Assert.Single(lines, static row => row.Kind == BookLineKind.Entry).PhraseId);
+    }
+
     [Fact]
     public void PhrasesPutEncounteredFirstAndSupportFavouritesSpeakerAndFamiliarityFilters()
     {

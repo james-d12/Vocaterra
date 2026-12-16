@@ -45,7 +45,7 @@ public static class BookPages
             BookPage.Verbs => Verbs(session.Locale, session.Learner.Verbs, session.Glosses, session.Phrases, session.Bundle.LanguageMorphology, query),
             BookPage.Phrases => Phrases(session.Locale, PhraseJournalRows.Build(session.PhraseProgress, session.StoredTime.UnixSeconds, session.Credit, session.Locale), recordings, favourites: session.FavouritePhrases, filters: filters, session: session),
             BookPage.Lessons => Lessons(session.Locale, session.Lessons.Record, session.Phrases, recordings, Waits(session.Lessons)),
-            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record, session.Phrases, filters, session.Data.Npcs),
+            BookPage.Said => Said(session.Learner.Recent(LearnerRecord.SavedEntries), session.Locale, session.Lessons.Record, session.Phrases, filters, session.Data.Npcs, session.Lessons.Book),
             BookPage.Diary => [],
             BookPage.Objectives => Objectives(session),
             _ => [],
@@ -393,7 +393,7 @@ public static class BookPages
             AddSection(lines, ui, tone, key, group.Count);
             foreach (var row in group)
             {
-                AddPhrase(lines, ui, row, recordings, favourites?.Contains(row.Id) == true);
+                AddPhrase(lines, ui, row, recordings, favourites?.Contains(row.Id) == true, filters?.PhraseSpeaker);
             }
         }
 
@@ -402,7 +402,7 @@ public static class BookPages
 
     private static bool PhraseOfferedBySpeaker(GuideSession session, string phraseId, string speakerId)
     {
-        if (session.Data.Npcs.Find(speakerId) is { } npc && npc.Focus.Values.Any(list => list.Contains(phraseId, StringComparer.Ordinal)))
+        if (session.Data.Npcs.IsHomeOf(speakerId, phraseId) || session.Data.Npcs.LessonSuggestions.Contains((speakerId, phraseId)))
         {
             return true;
         }
@@ -431,12 +431,12 @@ public static class BookPages
         return string.Join(' ', names);
     }
 
-    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings, bool favourite)
+    private static void AddPhrase(List<BookLine> lines, LocaleText ui, PhraseJournalRow row, BookRecordings? recordings, bool favourite, string? speaker)
     {
         var tone = row.HasScaffold && row.Level == SupportLevel.None && row.Record.CreditedUses > 0 ? BookTone.Known : row.Record.Seen ? BookTone.Learning : BookTone.Unseen;
         var lamps = row.Record.Seen && row.HasScaffold ? new[] { SupportLevels.ShowsCard(row.Level), row.Level != SupportLevel.None } : null;
         var label = favourite ? "* " + row.Spanish : row.Spanish;
-        lines.Add(new BookLine(tone, label, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id), PhraseId: row.Hears ? null : row.Id, Favourite: favourite));
+        lines.Add(new BookLine(tone, label, Aside: row.English, Lamps: lamps, Speak: recordings?.ForPhrase(row.Id, speaker), PhraseId: row.Hears ? null : row.Id, Favourite: favourite));
         lines.Add(Detail(BookTone.Seen, row.English, BookDetailRole.Sub));
         if (lamps is not null)
         {
@@ -580,7 +580,7 @@ public static class BookPages
     /// <param name="recent">The entries, newest first.</param>
     /// <param name="english">The English text (the feedback and the NPCs' names).</param>
     /// <param name="lessons">The lesson record, for a lesson line's title.</param>
-    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons, PhraseSheet? sheet = null, JournalFilterState? filters = null, NpcRoster? npcs = null)
+    public static IReadOnlyList<BookLine> Said(IReadOnlyList<InputEntry> recent, LocaleText english, IReadOnlyList<LessonRecordRow> lessons, PhraseSheet? sheet = null, JournalFilterState? filters = null, NpcRoster? npcs = null, LessonBook? book = null)
     {
         ArgumentNullException.ThrowIfNull(recent);
         ArgumentNullException.ThrowIfNull(english);
@@ -639,6 +639,7 @@ public static class BookPages
 
         var lines = new List<BookLine>();
         // ON04: group by session and conversation/context (distinguishing Diary and Journal practice from NPC dialogue).
+        var saidPhrases = new Dictionary<string, string?>(StringComparer.Ordinal);
         for (var i = 0; i < filtered.Count;)
         {
             var head = filtered[i];
@@ -656,7 +657,7 @@ public static class BookPages
                 var mark = MarkOf(entry);
                 var blank = string.IsNullOrWhiteSpace(entry.Text);
                 var text = blank ? english.Ui("bookNothingHeard") : $"\"{entry.Text}\"";
-                var phraseId = PhraseForSaidEntry(entry, sheet);
+                var phraseId = PhraseForSaidEntry(entry, sheet, book, saidPhrases);
                 lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId, InputId: entry.Id));
                 lines.Add(new BookLine(BookTone.Known, OutcomeText(english, entry, mark), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
                 lines.Add(Detail(BookTone.Hint, english.Ui("bookSaidMeta", ("session", N(entry.Session)), ("source", SourceText(english, entry.Source)), ("place", PlaceText(entry, english, lessons)))));
@@ -786,35 +787,54 @@ public static class BookPages
         return lines;
     }
 
-    private static string? PhraseForSaidEntry(InputEntry entry, PhraseSheet? sheet)
+    private static string? PhraseForSaidEntry(InputEntry entry, PhraseSheet? sheet, LessonBook? book, Dictionary<string, string?> saidPhrases)
     {
         if (sheet is null)
         {
             return null;
         }
 
-        if (entry.Place == InputPlace.Practice && !string.IsNullOrEmpty(entry.Unit) && sheet.Find(entry.Unit) is { IsLearnerPhrase: true } direct)
+        // A correction practises the intended target even if the attempt was a different valid phrase.
+        if (entry.Place == InputPlace.Practice && entry.Unit is { } target && sheet.Find(target) is { IsLearnerPhrase: true })
         {
-            return direct.Id;
+            return target;
         }
 
-        if (!string.IsNullOrEmpty(entry.Prompt))
+        if (entry.Place == InputPlace.Lesson && entry.Unit?.Split('/') is [var lesson, var step])
         {
-            var match = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal)
-                && (string.IsNullOrEmpty(entry.Intent) || string.Equals(r.Intent, entry.Intent, StringComparison.Ordinal)));
-            if (match is not null)
+            var task = book?.Find(lesson)?.Steps.FirstOrDefault(s => string.Equals(s.Id, step, StringComparison.Ordinal));
+            var phrase = task?.Phrase;
+            if (phrase is null && task?.Candidates?.Where(c => string.Equals(c.Prompt, entry.Prompt, StringComparison.Ordinal)).ToArray() is [var review])
             {
-                return match.Id;
+                phrase = review.Phrase;
             }
 
-            var byPrompt = sheet.Rows.FirstOrDefault(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal));
-            if (byPrompt is not null)
+            if (phrase is not null && sheet.IsPractisable(phrase))
             {
-                return byPrompt.Id;
+                return phrase;
             }
         }
 
-        return null;
+        // Many history rows can repeat the same line. Resolve its spelling and accepted variants once per page.
+        if (!saidPhrases.TryGetValue(entry.Text, out var exact))
+        {
+            exact = sheet.Said(entry.Text, static _ => true)?.Id;
+            saidPhrases.Add(entry.Text, exact);
+        }
+
+        if (exact is not null || string.IsNullOrEmpty(entry.Prompt))
+        {
+            return exact;
+        }
+
+        // A shared prompt and intent (e.g. bakery and smithy directions) cannot identify an ambiguous attempt.
+        var candidates = sheet.Rows.Where(r => r.IsLearnerPhrase && string.Equals(r.Prompt, entry.Prompt, StringComparison.Ordinal)).ToList();
+        if (candidates.Count > 1)
+        {
+            candidates.RemoveAll(r => !string.Equals(r.Intent, entry.Intent, StringComparison.Ordinal));
+        }
+
+        return candidates.Count == 1 && sheet.IsPractisable(candidates[0].Id) ? candidates[0].Id : null;
     }
 
     // How the core took a line (the mark): held back or a request for help says nothing about the word (a dot); otherwise understood (a tick), understood with errors (an

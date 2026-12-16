@@ -98,6 +98,40 @@ public sealed class BookSpeechTests
         }
     }
 
+    [Theory]
+    [InlineData("donde-esta-la-herreria")]
+    [InlineData("si-por-favor")] // Mar teaches this in El pueblo even though its prompt belongs to the shopkeeper.
+    public void FilteringByMarPlaysHerModelAtBothSpeeds(string phrase)
+    {
+        var bench = new Bench(Lines.Value, muted: false, shippedLessons: true);
+        bench.Book.Show(BookPage.Phrases, animate: false);
+        bench.Book.Filters.PhraseSpeaker = "fisher";
+        var entries = bench.Controls.Lines.Where(static line => line.Kind == BookLineKind.Entry).ToList();
+        var index = entries.FindIndex(line => line.PhraseId == phrase);
+        Assert.True(index >= 0);
+        bench.Book.SelectRow(index);
+
+        Assert.True(bench.Controls.Enter(slow: false));
+        Assert.True(bench.Controls.Enter(slow: true));
+
+        Assert.Equal([$"phrase.{phrase}.fisher", $"phrase.{phrase}.fisher.slow"], bench.Played());
+    }
+
+    [Fact]
+    public void MissingSpeakerAudioLeavesThePhraseReadableWithoutPlayingAnotherVoice()
+    {
+        var session = TestGame.NewSession();
+        var recordings = new BookRecordings(["phrase.donde-esta-la-panaderia", "fisher.help.1"], session.Phrases);
+        var filters = new JournalFilterState { PhraseSpeaker = "fisher" };
+
+        var lines = BookPages.ListFor(session, BookPage.Phrases, recordings, filters);
+
+        var bakery = Assert.Single(lines, static row => row.PhraseId == "donde-esta-la-panaderia");
+        Assert.Equal("¿Dónde está la panadería?", bakery.Text);
+        Assert.Null(bakery.Speak);
+        Assert.Equal("phrase.donde-esta-la-panaderia", recordings.ForPhrase("donde-esta-la-panaderia"));
+    }
+
     [Fact]
     public void AnUnmetNounHasNoButtonAndASeenOneHasItsCard()
     {
