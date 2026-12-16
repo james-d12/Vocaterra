@@ -18,7 +18,7 @@ public sealed class SceneTests(ITestOutputHelper output)
     private const ulong Seed = 42;
 
     /// <summary>The world digest of the bundle's route at seed 42 (its timing test is <see cref="SceneBuildTimeTests"/>).</summary>
-    internal const string GoldenDigest = "1f8a753b8664daf526292ecf1d5d8efa938c21f03c10ff2b7bebfe89e2d08dbe"; // ON05-06: furnished village, wild fruit, trail graded between the ledge and clearing edges. B20: no snow on the valley's ring (the snow rule and the snowLine field are gone: the tops that were snow are bare stone, as the rock line lays it); B11b: the strata of underground.json have more pockets (gravel, sand, dirt, larger granite and limestone, basalt in the slate), laid into the valley's buried stone only (the valley's surface is as it was); B08c: the pass road is one road (the gate at 318, five wide, a block up every second column to the rise at 332, no riser, and the surface of a path keeps its own height across a site's blend); B13: the strata, ores and caves of underground.json laid into the valley's buried stone (at least 8 blocks from any air, 16 from any water, clear of the sites, paths, props, village, pass and rockfall; the surface is as it was; the build is ValleyBuild.Build, the plain-stone valley is ValleyBuild.Bare); B08a: the pass through the east ring (a road of path blocks from the village to the east edge, cut through the ring as a graded cutting, the sites paso.gate, paso.rise, paso.foot, paso and paso.edge, and the rockfall heap with its rubble that closes it); Y08: the mountain ledge bare (no tent, chest, crate or ring), the inn's two-cell beds and its counter block; Y04: the inn and its inside, house3 moved to the south-east corner, the two meadows cleared of trees;  village-plan V04: the village grows; V10: the well's rim one block high; H07a: the falls, the rapids and the river mouth built at rest; H12: the banks a step over the shallow bed
+    internal const string GoldenDigest = "093ca3d8e8b474003f4c90b5eb91105f58fd7e5e1043b2884907ff696b2cbbef"; // ON05-06: level village street, ceiling lanterns, wild fruit, trail graded between the ledge and clearing edges. B20: no snow on the valley's ring (the snow rule and the snowLine field are gone: the tops that were snow are bare stone, as the rock line lays it); B11b: the strata of underground.json have more pockets (gravel, sand, dirt, larger granite and limestone, basalt in the slate), laid into the valley's buried stone only (the valley's surface is as it was); B08c: the pass road is one road (the gate at 318, five wide, a block up every second column to the rise at 332, no riser, and the surface of a path keeps its own height across a site's blend); B13: the strata, ores and caves of underground.json laid into the valley's buried stone (at least 8 blocks from any air, 16 from any water, clear of the sites, paths, props, village, pass and rockfall; the surface is as it was; the build is ValleyBuild.Build, the plain-stone valley is ValleyBuild.Bare); B08a: the pass through the east ring (a road of path blocks from the village to the east edge, cut through the ring as a graded cutting, the sites paso.gate, paso.rise, paso.foot, paso and paso.edge, and the rockfall heap with its rubble that closes it); Y08: the mountain ledge bare (no tent, chest, crate or ring), the inn's two-cell beds and its counter block; Y04: the inn and its inside, house3 moved to the south-east corner, the two meadows cleared of trees;  village-plan V04: the village grows; V10: the well's rim one block high; H07a: the falls, the rapids and the river mouth built at rest; H12: the banks a step over the shallow bed
 
     private const int Units = VoxelTestSupport.Units;
 
@@ -396,6 +396,32 @@ public sealed class SceneTests(ITestOutputHelper output)
         Assert.Equal(BlockId.Path, grid.GetBlock(east.X, deck, bridge.Z));
     }
 
+    [Theory]
+    [InlineData(42UL)]
+    [InlineData(920749448UL)]
+    public void TheRoadIsLevelAcrossItsFullWidthFromTheBridgeToTheSquare(ulong seed)
+    {
+        var layout = VoxelTestSupport.RouteDraft;
+        var terrain = TerrainGenerator.Generate(layout, seed);
+        var bridge = layout.Site("bridge.east")!;
+        var square = layout.Site("village")!;
+        for (var x = bridge.X; x <= square.X; x++)
+        {
+            var width = 0;
+            for (var z = bridge.Z - 2; z <= square.Z + 2; z++)
+            {
+                var column = (z * terrain.SizeX) + x;
+                if ((terrain.Flags[column] & Terrain.PathFlag) != 0)
+                {
+                    Assert.Equal(bridge.Y, terrain.Height[column]);
+                    width++;
+                }
+            }
+
+            Assert.True(width >= 3, $"Only {width} road cells at x={x}");
+        }
+    }
+
     [Fact]
     public void TheTrailDescendsAtMostOneBlockPerStepAllTheWayIntoTheClearing()
     {
@@ -433,7 +459,7 @@ public sealed class SceneTests(ITestOutputHelper output)
         var grid = scene.Grid;
         var layout = VoxelTestSupport.RouteDraft;
         var waypoints = new List<(int X, int Z)> { (scene.Spawn.Feet.X, scene.Spawn.Feet.Z) };
-        foreach (var path in layout.Paths.Where(static p => p.Name is "trail" or "road")) // the walk ends at the village; the pass road (B08a) is walked in PassTests
+        foreach (var path in layout.Paths.Where(static p => p.Name is "trail" or "road" or "village.road")) // the walk ends at the village; the pass road (B08a) is walked in PassTests
         {
             waypoints.AddRange(path.Via);
             var to = layout.Site(path.To)!;
@@ -500,7 +526,7 @@ public sealed class SceneTests(ITestOutputHelper output)
         }
 
         var trail = Seconds(layout.Paths.Single(p => p.Name == "trail"));
-        var road = Seconds(layout.Paths.Single(p => p.Name == "road"));
+        var road = layout.Paths.Where(static p => p.Name is "road" or "village.road").Sum(Seconds);
         output.WriteLine($"camp.player to forest.clearing by the trail: {trail:F1} s; forest.clearing to the village by the road: {road:F1} s");
         Assert.InRange(trail, 15, 35); // ON06: the descent is shorter, so the walk to Luna takes about twenty seconds
         Assert.InRange(road, 30, 60);

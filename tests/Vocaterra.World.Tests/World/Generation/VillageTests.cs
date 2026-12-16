@@ -18,7 +18,7 @@ public sealed class VillageTests(ITestOutputHelper output)
     private const ulong Seed = 42;
 
     // The digest of the built things in a box of the world, with the undergrowth, the stall's goods, the wheat and the trees counted as air (they are the seed's, S14 and S15).
-    private const string VillageStructureDigest = "dba5c8d994412b4c"; // ON05-06: furnished homes, bakery stairs and smithy workbench. Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
+    private const string VillageStructureDigest = "b755f51db82442bc"; // ON05-06: ceiling lanterns, furnished homes, bakery stairs and smithy workbench. Y08: the inn's two-cell beds and its counter block; Y04: the inn, its inside and the moved house3; V10: the well's rim one block high
     private const string LedgeStructureDigest = "98bb81aa36dff745"; // Y08: the bare ledge
 
     // The village's levelled disc, whose structure the digest covers: 24 since village-plan V04 (the bakery, the smithy, the well), 19 of the 20 before.
@@ -215,6 +215,13 @@ public sealed class VillageTests(ITestOutputHelper output)
             var p = scene.Points[lamp];
             Assert.Equal(BlockId.Fence, grid.GetBlock(p.X, p.Y + 1, p.Z));
             Assert.Equal(BlockId.Lantern, grid.GetBlock(p.X, p.Y + 3, p.Z));
+        }
+
+        foreach (var light in grid.BlocksOfKind(BlockId.Lantern))
+        {
+            var below = grid.GetBlock(light.X, light.Y - 1, light.Z);
+            var above = grid.GetBlock(light.X, light.Y + 1, light.Z);
+            Assert.True(below == BlockId.Fence || above is BlockId.Roof or BlockId.Slate or BlockId.Timber or BlockId.Planks, $"Unsupported lantern at {light}");
         }
 
         Assert.Equal(24, grid.BlocksOfKind(BlockId.Lantern).Count); // twelve lamps and ten homes, two lights each in the bakery and inn

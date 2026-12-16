@@ -96,10 +96,14 @@
       "name": "trail", "from": "camp.player", "to": "forest.clearing", "mode": "grade", "halfWidth": 1,
       "via": [[152, 128], [164, 146], [158, 166], [170, 178]]
     },
-    // The road: from the forest clearing through the woods, over the bridge, past Mar's lane and Luna's cottage to the village square; it follows the valley floor.
+    // The woodland road follows the valley floor to the bridge. The village street stays level from the east landing to the square.
     {
-      "name": "road", "from": "forest.clearing", "to": "village", "mode": "follow", "halfWidth": 1,
-      "via": [[192, 204], [204, 222], [216, 214], [226, 205], [238, 205], [248, 208], [260, 209], [270, 216], [282, 218]]
+      "name": "road", "from": "forest.clearing", "to": "bridge.east", "mode": "follow", "halfWidth": 1,
+      "via": [[192, 204], [204, 222], [216, 214], [226, 205]]
+    },
+    {
+      "name": "village.road", "from": "bridge.east", "to": "village", "mode": "grade", "halfWidth": 1,
+      "via": [[248, 208], [260, 209], [270, 216], [282, 218]]
     },
     // The pass road (B08a): from the village's east side to the valley's east edge, made of path blocks (the land rules protect it as a road). It climbs about twenty blocks, from the land at the village
     // (38) to 58 at the edge, and never steps more than a block. The first leg climbs evenly from "paso.gate" to "paso.rise" across the slope that blends the village's levelled ground into the land (following the ground there would step), the second
@@ -225,12 +229,13 @@
     // partition; a partition on row 3 with a gap at col 4, on the door's axis, three high with a lintel; the guest room in rows 4 and 5 with a bed two cells long
     // against the west wall (cols 1 and 2) and one against the east wall (cols 7 and 6): the head cell "B" at the wall, the foot cell "F" beside it (Y08); and six one-block windows at eye height, cut through
     // the walls with the legend's "air".
+    // Indoor lanterns hang from the ceiling, including both storeys of the bakery.
     "inn_rooms": {
       "legend": { "W": "wall", "T": "counter", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["         ", "     T   ", "     T   ", " WWW WWW ", "         ", " BF   FB ", "         "],
-        ["  a   a  ", "   L     ", "a       a", " WWW WWW ", "a   L   a", "         ", "   a a   "],
-        ["         ", "         ", "         ", " WWWWWWW ", "         ", "         ", "         "]
+        ["  a   a  ", "         ", "a       a", " WWW WWW ", "a       a", "         ", "   a a   "],
+        ["         ", "   L     ", "         ", " WWWWWWW ", "    L    ", "         ", "         "]
       ]
     },
 
@@ -239,8 +244,8 @@
       "legend": { "T": "counter", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["      ", " T    ", "      ", " H    ", "   FB ", "      "],
-        [" a  a ", "   L  ", "a    a", "      ", "a    a", "  aa  "],
-        ["      ", "      ", "      ", "      ", "      ", "      "]
+        [" a  a ", "      ", "a    a", "      ", "a    a", "  aa  "],
+        ["      ", "   L  ", "      ", "      ", "      ", "      "]
       ]
     },
 
@@ -249,8 +254,8 @@
       "legend": { "T": "counter", "C": "crate", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["       ", "     T ", "     C ", " BF  H ", "       "],
-        [" a   a ", "a   L a", "       ", "a     a", "  a a  "],
-        ["       ", "       ", "       ", "       ", "       "]
+        [" a   a ", "a     a", "       ", "a     a", "  a a  "],
+        ["       ", "    L  ", "       ", "       ", "       "]
       ]
     },
 
@@ -259,8 +264,8 @@
       "legend": { "C": "crate", "b": "bottles", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["     ", "   C ", "     ", "  FB ", "     "],
-        ["  a  ", "  Lb ", "     ", "    a", "  a  "],
-        ["     ", "     ", "     ", "     ", "     "]
+        ["  a  ", "   b ", "     ", "    a", "  a  "],
+        ["     ", "  L  ", "     ", "     ", "     "]
       ]
     },
 
@@ -269,11 +274,11 @@
       "legend": { "P": "planks", "T": "counter", "C": "crate", "H": "chest", "b": "loaves", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["       ", " P  CT ", " P  CT ", " P   C ", " P     ", "       "],
-        ["  a a  ", " P   b ", " P L b ", "aP    a", "       ", " a   a "],
-        ["       ", " P     ", " P     ", "       ", "       ", "       "],
+        ["  a a  ", " P   b ", " P   b ", "aP    a", "       ", " a   a "],
+        ["       ", " P     ", " P L   ", "       ", "       ", "       "],
         ["       ", " PPPPP ", "  PPPP ", "  PPPP ", "  PPPP ", "       "],
-        ["       ", "    FB ", "   L   ", "       ", "     H ", "       "],
-        ["  a a  ", "a     a", "       ", "a     a", "       ", "  a a  "]
+        ["       ", "    FB ", "       ", "       ", "     H ", "       "],
+        ["  a a  ", "a     a", "   L   ", "a     a", "       ", "  a a  "]
       ]
     },
 
@@ -282,8 +287,8 @@
       "legend": { "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["     ", " CFB ", " C   ", "     ", "     "],
-        ["  a  ", " A L ", "a   a", "     ", " a a "],
-        ["     ", "     ", "     ", "     ", "     "]
+        ["  a  ", " A   ", "a   a", "     ", " a a "],
+        ["     ", "   L ", "     ", "     ", "     "]
       ]
     },
 
@@ -292,8 +297,8 @@
       "legend": { "T": "counter", "C": "crate", "S": "cobble", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["      ", "   FB ", "      ", "  TCS ", "      "],
-        ["  aa  ", "  L  a", "      ", "     a", "  aa  "],
-        ["      ", "      ", "      ", "      ", "      "]
+        ["  aa  ", "     a", "      ", "     a", "  aa  "],
+        ["      ", "  L   ", "      ", "      ", "      "]
       ]
     },
 
@@ -302,8 +307,8 @@
       "legend": { "T": "counter", "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["      ", "   FB ", "      ", "  TC  ", "      "],
-        ["  aa  ", "  L  a", "      ", "   A a", "  aa  "],
-        ["      ", "      ", "      ", "      ", "      "]
+        ["  aa  ", "     a", "      ", "   A a", "  aa  "],
+        ["      ", "  L   ", "      ", "      ", "      "]
       ]
     },
 
@@ -312,8 +317,8 @@
       "legend": { "W": "wall", "T": "counter", "C": "crate", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["       ", "   WFB ", "   W   ", "   T   ", "  C  H ", "       "],
-        ["  a a  ", "a  W  a", "   L   ", "       ", "a     a", "  a a  "],
-        ["       ", "   W   ", "   W   ", "       ", "       ", "       "]
+        ["  a a  ", "a  W  a", "   W   ", "       ", "a     a", "  a a  "],
+        ["       ", "   W   ", "  LW   ", "       ", "       ", "       "]
       ]
     },
 
@@ -322,8 +327,8 @@
       "legend": { "T": "counter", "C": "crate", "L": "lantern", "a": "air" },
       "layers": [
         ["     ", "     ", " C   ", "   T ", "     "],
-        [" a a ", "  L  ", "a   a", "     ", "  a  "],
-        ["     ", "     ", "     ", "     ", "     "]
+        [" a a ", "     ", "a   a", "     ", "  a  "],
+        ["     ", "  L  ", "     ", "     ", "     "]
       ]
     },
 
