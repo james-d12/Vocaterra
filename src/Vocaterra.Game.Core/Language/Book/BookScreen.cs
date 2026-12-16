@@ -252,6 +252,29 @@ public sealed class BookScreen : IScreen
         return idx >= 0 && idx < selectable.Count ? lines[selectable[idx]] : null;
     }
 
+    /// <summary>The journal key opens practice directly when the inn's closing card offers a phrase.</summary>
+    public void OpenFromWorld(SessionEnding ending, long tick, OpenKeySwallow swallow)
+    {
+        ArgumentNullException.ThrowIfNull(ending);
+        ArgumentNullException.ThrowIfNull(swallow);
+        Open();
+        if (!ending.Visible(tick))
+        {
+            return;
+        }
+
+        ending.Dismiss();
+        if (ending.Highlight is { } highlight)
+        {
+            _book.Show(BookPage.Phrases, animate: false);
+            // The player has just seen the model. Keep the attempt assisted and the opening keystroke out of the answer.
+            if (StartPractice(highlight.Phrase.Id, showHelp: true))
+            {
+                swallow.Arm(char.ToLowerInvariant(InputKeys.Of("book").ToString()[0]));
+            }
+        }
+    }
+
     /// <summary>Opens the book (J); a scripted run's <c>--book-page</c>, <c>--book-verb</c> and <c>--book-detail</c> apply.</summary>
     public void Open()
     {

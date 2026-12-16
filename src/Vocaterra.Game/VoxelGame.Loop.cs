@@ -160,9 +160,10 @@ public sealed partial class VoxelGame
         view.Eye = eye;
         view.Look = (_look.YawSteps, _look.PitchSteps);
         view.Fps = _stats.Fps;
-        view.Aimed = _aimed;
+        view.Ending = _ending.Visible(_sim.Tick) && SleepFree ? _ending : null;
+        view.Aimed = view.Ending is null ? _aimed : null;
         view.Check = _checks.Screen;
-        view.ShowControlsHint = !_options.IsScreenshotRun || _session.Tips.Enabled;
+        view.ShowControlsHint = view.Ending is null && (!_options.IsScreenshotRun || _session.Tips.Enabled);
         view.Greyscale = _drawer.Colours is { } colours ? colours.Enabled && !colours.AssumeAllKnown : _options.Greyscale; // the book's icons follow the world's colours
         view.Menu = _menu.IsOpen ? _menu : null;
         _camera.Camera.FieldOfView = (float)_settings.FieldOfView; // the menu's field of view

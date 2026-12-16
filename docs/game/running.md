@@ -312,16 +312,14 @@ dotnet run --project src/Vocaterra.Game -- --seed 42 --typed-credit full --no-sp
   --say "quiero agua, por favor" --skip 660 --talk guide --say "quiero agua, por favor" --journal-phrases --screenshot /tmp/s8-journal.png --frames 60
 ```
 
-**The village, the figures and the HUD (S15).** The valley holds the village the brief's references show. The houses are timber-framed (posts at the corners, a beam
-under the eaves, plaster between) under roofs that step in a block a layer, with a cobble chimney at a corner the position picks; a stone tower with a door, four
-window slits, a timber band and a flagpole stands behind the square; a crop field of tilled soil and rows of wheat (a seeded gap here and there) sits inside a
-fence with a gate; fence lines run along the square; and six lanterns on posts stand by the doors, the square and the road. The signpost carries three boards
-(`Tienda`, `Río`, `Montaña`), each an arrow and the word in a 3 x 5 pixel font on the plank of a block texture, with the accent and the tilde drawn; the words are on the faces that read left to right from the south and the west (the road comes in from the west), and the other sides are plain plank. The stall has
-a red and white awning that reaches over the front, bread, apples and bottles on the counter and on two crates behind it (which of the three each cell holds comes
-from the seed), and thin fence posts at the front, so the player looks past them at the shopkeeper. The guide's workbench stands under a timber pergola with a torch
-on one post and a lantern hanging over the bench, with a chest and crates beside it; the mountain ledge is bare (Y08; the `tent` stamp stays defined for the campsite, Y12). The lanterns tint the faces within seven blocks warm (half as strongly by day, fully at dusk, at dawn and by night, and so with `--dusk` and `--time`).
-Everything is placed by `SceneBuilder` from `scene.json` and the seed's `WorldRng` (the stall's goods, the field's gaps), so it is part of the scene digest and
-a test pins the village's and the camps' structure.
+**The village, the figures and the HUD (S15, ON05).** The road follows the valley floor to the bridge. From the east landing, a level street
+passes Mar’s house and Luna’s cottage on its way to the square. The signpost has three wooden boards with arrows and the names
+`Tienda`, `Río` and `Montaña`. The lettering faces the approaching player. Look for Pablo under the red and white awning, the tower
+behind the square, the fenced wheat field and the workbench beside Domingo’s smithy.
+
+The houses have timber frames, plaster walls, stepped roofs and smoking chimneys. Twelve street lanterns sit on posts and twelve more
+hang indoors, including one on each floor of the bakery. Their light falls off over nine blocks. To check the streetlights and chimney
+smoke in the default streamed world, start a run with `--seed 920749448 --time 22.2 --weather cloudy --teleport 237,204 --look 116,-4`.
 
 **The figures.** The guide Luna (green jacket, yellow scarf, long hair, a pack), the shopkeeper (a white shirt with rolled sleeves, a leather apron, a beard and a
 baker's hat), the villager (a blue tunic and a straw hat), since village-plan V05 the fisher Mar (a blue coat, tall boots, a knitted cap and a grey beard), the

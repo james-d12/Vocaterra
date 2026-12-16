@@ -2,52 +2,58 @@ using Vocaterra.Game.UI.Common;
 
 namespace Vocaterra.Game.UI.Overlays;
 
-/// <summary>
-/// The closing card of the session on a canvas (X08): the title, the Spanish line, the English and the session summary. On a short canvas the summary gives up its last rows
-/// (with a closing ellipsis row) until the card fits, so the card is never taller than the canvas; the Spanish and the English always stay.
-/// </summary>
+/// <summary>The inn's farewell card. Reserve the directions and keys first, then fit the optional phrase.</summary>
 public readonly record struct EndingLayout
 {
-    /// <summary>The card's inner padding on the left.</summary>
+    /// <summary>Horizontal space beside the text.</summary>
     public const int Side = 20;
 
-    /// <summary>The distance kept from the canvas's edge.</summary>
-    public const int Margin = 8;
+    /// <summary>Keep the card narrow even on a large window.</summary>
+    public static int WidthFor(int viewportWidth) => Math.Min(440, viewportWidth - 32);
 
-    /// <summary>The height of the title and the Spanish rows' gaps above the English: the card's top padding, the title and the gap.</summary>
-    public const int Top = 18 + 40;
-
-    /// <summary>Computes the layout.</summary>
-    /// <param name="viewportWidth">The canvas's width.</param>
-    /// <param name="viewportHeight">The canvas's height.</param>
-    /// <param name="spanishRows">The number of rows of the Spanish line in the large font (40 px each).</param>
-    /// <param name="englishRows">The number of rows of the English line (22 px each).</param>
-    /// <param name="summaryRows">The number of rows of the summary (20 px each, with a 36 px heading).</param>
-    /// <param name="sleepRows">The number of rows of the line offering the sleep (V12c; 22 px each, over the keys line), or 0 when the card does not offer it.</param>
-    public EndingLayout(int viewportWidth, int viewportHeight, int spanishRows, int englishRows, int summaryRows, int sleepRows = 0)
+    /// <summary>Place each section after the previous one, keeping the crosshair clear on tall canvases.</summary>
+    public EndingLayout(int viewportWidth, int viewportHeight, int spanishRows, int englishRows, int phraseRows, int meaningRows, int directionRows)
     {
-        var width = Math.Min(760, viewportWidth - 48);
-        int HeightFor(int summary) => Top + (spanishRows * 40) + 8 + (englishRows * 22) + (summary == 0 ? 0 : 14 + 22 + (summary * 20)) + (sleepRows == 0 ? 0 : 8 + (sleepRows * 22)) + 30;
-        var shown = summaryRows;
-        while (shown > 0 && HeightFor(shown) > viewportHeight - (2 * Margin))
+        var width = WidthFor(viewportWidth);
+        var x = (viewportWidth - width) / 2;
+        var dialogue = 40 + (spanishRows * 25) + (englishRows * 18);
+        var next = 24 + (directionRows * 18);
+        var fixedHeight = 60 + dialogue + next + 44;
+        var phrase = phraseRows == 0 ? 0 : 38 + (phraseRows * 23);
+        ShowMeaning = phrase > 0 && fixedHeight + phrase + (meaningRows * 18) <= viewportHeight - 24;
+        if (ShowMeaning)
         {
-            shown--;
+            phrase += meaningRows * 18;
         }
 
-        var height = HeightFor(shown);
-        var preferred = Math.Max(40, (viewportHeight / 5) - (height / 2));
-        var top = Math.Max(Margin, Math.Min(preferred, viewportHeight - Margin - height));
-        Box = new PixelBox((viewportWidth - width) / 2, top, width, height);
-        SummaryShown = shown;
-        SummaryCut = shown < summaryRows;
+        var height = fixedHeight + phrase;
+        var y = Math.Max(8, Math.Min(viewportHeight / 12, viewportHeight - height - 84));
+        Box = new PixelBox(x, y, width, height);
+        Header = new PixelBox(x, y, width, 60);
+        Dialogue = new PixelBox(x, Header.Bottom, width, dialogue);
+        Phrase = new PixelBox(x, Dialogue.Bottom, width, phrase);
+        Direction = new PixelBox(x, Phrase.Bottom, width, next);
+        Keys = new PixelBox(x, Direction.Bottom, width, 44);
     }
 
-    /// <summary>The card's box.</summary>
+    /// <summary>The whole card.</summary>
     public PixelBox Box { get; }
 
-    /// <summary>How many summary rows are shown (the last one is the ellipsis row when <see cref="SummaryCut"/>).</summary>
-    public int SummaryShown { get; }
+    /// <summary>The title and night illustration.</summary>
+    public PixelBox Header { get; }
 
-    /// <summary>Whether summary rows were left out.</summary>
-    public bool SummaryCut { get; }
+    /// <summary>The innkeeper's line in both languages.</summary>
+    public PixelBox Dialogue { get; }
+
+    /// <summary>A phrase the player used successfully, if any.</summary>
+    public PixelBox Phrase { get; }
+
+    /// <summary>Whether the phrase's gloss fits below it.</summary>
+    public bool ShowMeaning { get; }
+
+    /// <summary>How to get to sleep.</summary>
+    public PixelBox Direction { get; }
+
+    /// <summary>Available actions.</summary>
+    public PixelBox Keys { get; }
 }

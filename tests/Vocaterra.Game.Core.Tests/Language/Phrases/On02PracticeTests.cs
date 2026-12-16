@@ -177,6 +177,36 @@ public sealed class On02PracticeTests
     }
 
     [Fact]
+    public void TheFarewellShortcutOpensTheDisplayedPhraseWithoutTypingJOrChangingHistory()
+    {
+        var session = OpeningRun.Play().Session;
+        Stage.TeleportToNpc(session, "innkeeper");
+        _ = session.OpenTalk("innkeeper");
+        _ = session.Say("me llamo Sam");
+        _ = session.Say("sí");
+        session.EndTalk();
+        var ending = new SessionEnding();
+        Assert.True(ending.Update(session, 100));
+        Assert.NotNull(ending.Highlight);
+        var (book, screen) = OpenBook(session);
+        screen.Close();
+        var swallow = new OpenKeySwallow();
+        var before = session.Learner.History.Count;
+
+        screen.OpenFromWorld(ending, 101, swallow);
+
+        Assert.False(ending.Visible(101));
+        Assert.True(swallow.Take('j'));
+        Assert.False(swallow.Take('j'));
+        Assert.Equal(BookPage.Phrases, book.Page);
+        Assert.True(book.Practice.IsActive);
+        Assert.Equal(ending.Highlight.Phrase.Id, book.Practice.PhraseId);
+        Assert.True(book.Practice.Assisted);
+        Assert.Empty(book.Practice.Entry.Text);
+        Assert.Equal(before, session.Learner.History.Count);
+    }
+
+    [Fact]
     public void TheLessonFilterCyclesThroughAllLessonsAndEachRecordedLesson()
     {
         var session = TestGame.NewSession();

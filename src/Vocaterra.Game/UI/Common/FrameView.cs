@@ -129,7 +129,7 @@ public sealed class FrameView
     public bool Playtest { get; init; }
 
     /// <summary>The closing moment of the session (S17), or <see langword="null"/> when this view has none.</summary>
-    public SessionEnding? Ending { get; init; }
+    public SessionEnding? Ending { get; set; }
 
     /// <summary>The bug and feature report panel (S21), or <see langword="null"/> when the view has none.</summary>
     public ReportPanel? Report { get; set; }

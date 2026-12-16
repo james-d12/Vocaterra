@@ -53,6 +53,7 @@ public sealed class LocaleText
         "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
         "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
         "objectiveComplete", "sessionCompleteTitle", "sessionCompleteLine", "sessionCompleteKeys",
+        "endingBed", "endingReady", "endingUnaided", "endingSaid", "endingBookKey", "endingPractice",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",
         "summaryTitle", "summaryLessons", "summaryLessonDone", "summaryLessonAdvanced", "summaryWords", "summaryUnaided", "summaryReviewed", "summaryForms", "summaryPractise",
         "summaryPractiseNoSe", "summaryPractiseSlip", "summaryPractiseSupport", "summaryPractiseNone", "summaryReplay", "summaryNone", "summaryMore",

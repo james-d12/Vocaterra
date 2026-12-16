@@ -36,14 +36,25 @@ public sealed record SummaryFacts(
     }
 }
 
-/// <summary>
-/// The English session summary (X04, R01): the lessons done or begun, the new words met, the phrases said without help, the verb forms used, one or two items to
-/// practise next time, and a line on how to replay a lesson. It is built from the learner's record and the session's events, as counts of things done, never a
-/// score, a CEFR label or a count of failures (D-game-10); it is presentation only and nothing in the evaluation path reads it. Every line is always present, so the
-/// card has the same shape each time.
-/// </summary>
+/// <summary>A successful phrase from this visit, with its journal entry and meaning.</summary>
+public sealed record SessionHighlight(PhraseRow Phrase, bool Independent);
+
+/// <summary>Detailed results for the log, plus one memorable phrase for the player on the closing card.</summary>
 public static class SessionSummary
 {
+    /// <summary>Prefer an independent use, then a phrase with the player's name. Break ties by most recent use.</summary>
+    public static SessionHighlight? Highlight(SummaryFacts facts)
+    {
+        ArgumentNullException.ThrowIfNull(facts);
+        return facts.Events.OfType<PhraseUse>().Reverse()
+            .Where(static use => use.Correct && use.Kind is PhraseUseKind.Unaided or PhraseUseKind.Transfer or PhraseUseKind.Supported)
+            .Where(use => facts.Phrases.IsPractisable(use.PhraseId))
+            .Select(use => new SessionHighlight(facts.Phrases.Find(use.PhraseId)!, use.Kind != PhraseUseKind.Supported))
+            .OrderByDescending(static item => item.Independent)
+            .ThenByDescending(static item => item.Phrase.NamesPlayer)
+            .FirstOrDefault();
+    }
+
     /// <summary>How many items a line lists before it says how many more there are.</summary>
     public const int ListLimit = 6;
 
@@ -137,6 +148,9 @@ public static class SessionSummary
     {
         var uses = facts.Events.OfType<PhraseUse>().ToList();
         var items = new List<string>();
+        // Never flag the same phrase twice, or ask for help on a phrase used independently this session.
+        var seen = uses.Where(static u => u.Correct && u.Kind is PhraseUseKind.Unaided or PhraseUseKind.Transfer)
+            .Select(static u => u.PhraseId).ToHashSet(StringComparer.Ordinal);
         void Add(IEnumerable<string> ids, string reason)
         {
             foreach (var id in ids)
@@ -146,10 +160,9 @@ public static class SessionSummary
                     return;
                 }
 
-                var text = english.Ui(reason, ("phrase", SpanishOf(facts, id)));
-                if (!items.Contains(text, StringComparer.Ordinal))
+                if (seen.Add(id))
                 {
-                    items.Add(text);
+                    items.Add(english.Ui(reason, ("phrase", SpanishOf(facts, id))));
                 }
             }
         }

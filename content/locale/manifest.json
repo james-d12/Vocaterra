@@ -8,7 +8,7 @@
 {"path":"en/nouns.json","sha256":"112c61bc9c3272a2cd09bdebd8d1b2e93e1f508f2ab9d7cc93c35a794034c187","bytes":2155},
 {"path":"en/phrases.json","sha256":"3b342e01db7095bf57f29a86fe9d3aeb6a41618e3780fbc3c5e5471d6a1196e5","bytes":58026},
 {"path":"en/tips.json","sha256":"9d71e12d61575bfa2b9351d7deb3e052336f0d646286e9fd0c8f95cc3d274a9e","bytes":1629},
-{"path":"en/ui.json","sha256":"b04257f914cbe89368bd4d31f56eb9cfacdfd71a7b9d829cd516c0db672b246b","bytes":42259},
+{"path":"en/ui.json","sha256":"71fcffa3cc7621d2a7cc1e5e5f35f754b55117588f4e7ac0d63fe40539f51d4f","bytes":42599},
 {"path":"en/verbs.json","sha256":"f6f7f20c7f21cceb323c8c9bc92e9def0c88980ae3f8382c7a2e1f20233b4158","bytes":5034},
 {"path":"locales.json","sha256":"009b08490bd45e1514538fd17ffc2b3e222b4fdc569182220ad6278fed2fd8ff","bytes":304}
-],"bundleHash":"b271d6f3e02781f8e4a36df4f479dbf97fd2b7c913c0bce8d26e8ca213ccd498"}
+],"bundleHash":"223403a488429354eed13ab8e6f0a324773ef24a47e64b99e054fc401d2134a6"}

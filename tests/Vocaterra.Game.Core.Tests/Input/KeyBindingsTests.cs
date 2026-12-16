@@ -15,6 +15,15 @@ public sealed class KeyBindingsTests
         Assert.Equal(["OpenBook"], ran);
     }
 
+    [Fact]
+    public void TheClosingCardKeepsTheJournalShortcutEvenWhenAimingAtRosaNearABed()
+    {
+        var (commands, ran) = Commands();
+        var world = KeyBindings.World(commands, static () => true, static () => true, static () => true, static () => true);
+        Assert.True(world.RunFirst(Pressed(GameKey.J)));
+        Assert.Equal(["OpenBook"], ran);
+    }
+
     [Theory]
     [InlineData(true, "TalkTo")]
     [InlineData(false, "OpenInventory")]

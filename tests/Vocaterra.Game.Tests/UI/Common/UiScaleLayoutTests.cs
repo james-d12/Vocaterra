@@ -706,25 +706,29 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void TheClosingCardFitsTheCanvasOrCutsAtEveryScale(int windowWidth, int windowHeight, int scale)
+    public void TheClosingCardKeepsTheFarewellDirectionsAndShortcutsSeparateAtEveryScale(int windowWidth, int windowHeight, int scale)
     {
         var canvas = Canvas(windowWidth, windowHeight, scale);
         var window = Whole(canvas);
-
-        // The closing card: the summary gives up its last rows until the card fits; the line offering the sleep (V12c) is a row over the keys and stays.
-        var ending = new EndingLayout(canvas.Width, canvas.Height, 2, 2, 9);
-        Assert.True(Inside(ending.Box, window), $"the closing card {ending.Box} is outside the canvas");
-        if (ending.SummaryCut)
+        foreach (var speechRows in new[] { 1, 2 })
         {
-            Assert.True(ending.SummaryShown < 9);
+            foreach (var phraseRows in new[] { 0, 1, 2 })
+            {
+                var layout = new EndingLayout(canvas.Width, canvas.Height, speechRows, speechRows, phraseRows, phraseRows, 2);
+                Assert.True(Inside(layout.Box, window), $"the closing card {layout.Box} is outside the canvas");
+                Assert.Equal(layout.Header.Bottom, layout.Dialogue.Y);
+                Assert.Equal(layout.Dialogue.Bottom, layout.Phrase.Y);
+                Assert.Equal(phraseRows == 0, layout.Phrase.Height == 0);
+                Assert.Equal(layout.Phrase.Bottom, layout.Direction.Y);
+                Assert.Equal(layout.Direction.Bottom, layout.Keys.Y);
+                Assert.Equal(layout.Keys.Bottom, layout.Box.Bottom);
+                var room = layout.Box.Width - (2 * EndingLayout.Side);
+                var ui = English.Value;
+                Assert.True(Small(ui.Ui("endingBed")) <= room - 38);
+                Assert.True(Small(ui.Ui("endingReady")) <= room - 38);
+                Assert.True(Small(ui.Ui("endingPractice") + ui.Ui("sessionCompleteKeys")) + 100 <= room);
+            }
         }
-
-        var offering = new EndingLayout(canvas.Width, canvas.Height, 2, 2, 9, sleepRows: 1);
-        Assert.True(Inside(offering.Box, window), $"the closing card with the sleep {offering.Box} is outside the canvas");
-        Assert.True(offering.SummaryShown <= ending.SummaryShown);
-        Assert.True(Small(English.Value.Ui("sleepCard", ("session", "2"))) <= offering.Box.Width - (2 * EndingLayout.Side), "the sleep's line is wider than the card");
-
-        output.WriteLine($"{canvas.Width}x{canvas.Height}: closing card {ending.Box.Height} px tall with {ending.SummaryShown} of 9 summary rows");
     }
 
     [Theory]

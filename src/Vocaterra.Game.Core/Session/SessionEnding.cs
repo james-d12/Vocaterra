@@ -1,11 +1,7 @@
 
 namespace Vocaterra.Game.Core.Session;
 
-/// <summary>
-/// The closing moment of the session (S17, D-game-15): when the camp checklist is complete and the player has a room at the inn, and the talk that gave it has closed, a card says <c>Session complete</c> with
-/// the innkeeper's closing line in Spanish and in English, her voice says the line, and the card stays up for a few seconds (Esc or any key takes it down). Plain state
-/// over the game's ticks; the card is drawn by <c>EndingLayer</c>, the voice and the console line come from the game when <see cref="Update"/> says the moment began.
-/// </summary>
+/// <summary>The innkeeper's farewell after the room is granted. The card is shown once per game.</summary>
 public sealed class SessionEnding
 {
     /// <summary>How long the card stays up: forty-five seconds of game time (S17 showed it for twelve; the session summary of X04 needs time to read).</summary>
@@ -26,7 +22,10 @@ public sealed class SessionEnding
     /// <summary>The English of the closing line.</summary>
     public string English { get; private set; } = string.Empty;
 
-    /// <summary>The session summary's English lines (X04, R01), or none before the moment.</summary>
+    /// <summary>The phrase on the card and the target of its journal shortcut.</summary>
+    public SessionHighlight? Highlight { get; private set; }
+
+    /// <summary>The full session summary retained for the log.</summary>
     public IReadOnlyList<string> Summary { get; private set; } = [];
 
     /// <summary>
@@ -47,7 +46,9 @@ public sealed class SessionEnding
         Speaker = session.ClosingSpeaker;
         Spanish = session.ClosingLine;
         English = session.ClosingLineId is { } closing && session.Locale.Line(closing) is { } gloss ? gloss : session.Locale.Ui("sessionCompleteLine");
-        Summary = SessionSummary.Lines(SummaryFacts.Of(session), session.Locale);
+        var facts = SummaryFacts.Of(session);
+        Highlight = SessionSummary.Highlight(facts);
+        Summary = SessionSummary.Lines(facts, session.Locale);
         return true;
     }
 

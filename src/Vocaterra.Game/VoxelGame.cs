@@ -552,7 +552,7 @@ public sealed partial class VoxelGame : IDisposable
         _screens = new ScreenStack(
             [_menu, _micScreen, _checks, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
             [_menu, _checks, _micScreen, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
-        var openBook = new DelegateCommand(_bookScreen.Open); // J
+        var openBook = new DelegateCommand(() => _bookScreen.OpenFromWorld(_ending, _sim.Tick, _swallow));
         _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
@@ -658,7 +658,6 @@ public sealed partial class VoxelGame : IDisposable
         Cards = _cards,
         MicCheck = _micCheck,
         Playtest = _playtest,
-        Ending = _ending,
     };
 
 

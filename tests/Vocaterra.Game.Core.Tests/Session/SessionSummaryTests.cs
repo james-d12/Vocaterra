@@ -61,6 +61,25 @@ public sealed class SessionSummaryTests
     }
 
     [Fact]
+    public void TheCardHighlightsOneSuccessAndNeverSuggestsThatAnIndependentPhraseNeededHelp()
+    {
+        var session = TestGame.NewSession();
+        var facts = FixedFacts(session.Phrases) with
+        {
+            PhraseRecords = [new PhraseRecord("pedir-agua", SupportLevel.CardAndAudio)],
+        };
+        Assert.True(SessionSummary.Highlight(facts) is { Independent: true, Phrase.Id: "pedir-agua" });
+        Assert.Null(SessionSummary.Highlight(facts with { Events = [] }));
+
+        _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: true);
+        Assert.True(SessionSummary.Highlight(SummaryFacts.Of(session)) is { Independent: false, Phrase.Id: "pedir-agua" });
+        _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: false);
+        var current = SummaryFacts.Of(session);
+        Assert.True(SessionSummary.Highlight(current)!.Independent);
+        Assert.Contains(session.Locale.Ui("summaryPractiseNone"), SessionSummary.Lines(current, session.Locale));
+    }
+
+    [Fact]
     public void AFixedRecordGivesAFixedSummary()
     {
         var session = TestGame.NewSession();
