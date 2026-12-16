@@ -11,8 +11,11 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     /// <summary>The widest the cover is (ON01: wider breathing room around the spread).</summary>
     public const int MaxPanelWidth = 1120;
 
-    /// <summary>The minimum gap from the window's edge to the cover (ON01: widened from 10).</summary>
+    /// <summary>The gap from the window's edge to the cover on a wide canvas (ON01: widened from 10); a narrow canvas gives up some of it, down to <see cref="MinMargin"/>.</summary>
     public const int Margin = 18;
+
+    /// <summary>The least gap from the window's edge to the cover (a 533 px canvas, 800 px at 150 percent, needs the room for its rows).</summary>
+    public const int MinMargin = 10;
 
     /// <summary>The padding inside a page, between its edge and its writing.</summary>
     public const int Padding = 16;
@@ -44,6 +47,9 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     /// <summary>The width of the spine between the two pages.</summary>
     public const int SpineWidth = 14;
 
+    /// <summary>The horizontal gap from the window's edge to the cover: <see cref="Margin"/> from a 720 px wide canvas up, narrowing to <see cref="MinMargin"/> on a narrow one.</summary>
+    public int HorizontalMargin => Math.Clamp(ViewportWidth / 40, MinMargin, Margin);
+
     /// <summary>The vertical gap from the window's top and bottom edges to the cover (scales gently with viewport height).</summary>
     public int VerticalMargin => Math.Clamp(ViewportHeight / 20, Margin, 48);
 
@@ -52,7 +58,7 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     {
         get
         {
-            var width = Math.Min(MaxPanelWidth, ViewportWidth - (Margin * 2));
+            var width = Math.Min(MaxPanelWidth, ViewportWidth - (HorizontalMargin * 2));
             var vertical = VerticalMargin;
             return new BookRect((ViewportWidth - width) / 2, vertical, width, ViewportHeight - (vertical * 2));
         }
@@ -109,20 +115,42 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
     /// <summary>How many whole lines of the list fit (at least one).</summary>
     public int LinesVisible => Math.Max(1, (ContentBottom - ContentTop) / LineHeight);
 
-    /// <summary>The width of one ribbon: <see cref="TabWidth"/> when all of them fit along the paper (from its left padding), otherwise the share that does, never under <see cref="MinTabWidth"/>.</summary>
-    public int TabPixels
-    {
-        get
-        {
-            var count = Enum.GetValues<BookPage>().Length;
-            var room = (Panel.Right - Padding) - TabsLeft - ((count - 1) * TabGap);
-            return Math.Clamp(room / count, MinTabWidth, TabWidth);
-        }
-    }
+    /// <summary>
+    /// The relative widths of the ribbons when seven of at least <see cref="MinTabWidth"/> do not fit along the paper (ON04: the Objectives ribbon made it seven): the length of
+    /// each English label (Nouns, Verbs, Phrases, Lessons, What I said, Diary, Objectives), so a short label does not take the room a long one needs.
+    /// </summary>
+    private static readonly int[] TabWeights = [5, 5, 7, 7, 11, 5, 10];
 
-    /// <summary>The click area of a ribbon, by page.</summary>
+    /// <summary>The room along the paper for the ribbons themselves, less the gaps between them.</summary>
+    private int TabRoom => (Panel.Right - Padding) - TabsLeft - ((Enum.GetValues<BookPage>().Length - 1) * TabGap);
+
+    /// <summary>
+    /// The width of one ribbon when they all share the room equally: <see cref="TabWidth"/> when all of them fit along the paper (from its left padding), otherwise the share
+    /// that does, never under <see cref="MinTabWidth"/>. When even <see cref="MinTabWidth"/> each does not fit (a small canvas, a large text scale), the ribbons are
+    /// not equal: see <see cref="TabRect"/>.
+    /// </summary>
+    public int TabPixels => Math.Clamp(TabRoom / Enum.GetValues<BookPage>().Length, MinTabWidth, TabWidth);
+
+    /// <summary>The click area of a ribbon, by page. Equal ribbons while <see cref="MinTabWidth"/> each fits; otherwise the room is shared by the length of the labels, so every ribbon stays inside the cover.</summary>
     /// <param name="page">The page.</param>
-    public BookRect TabRect(BookPage page) => new(TabsLeft + ((int)page * (TabPixels + TabGap)), Panel.Y + 4, TabPixels, TabHeight);
+    public BookRect TabRect(BookPage page)
+    {
+        var count = Enum.GetValues<BookPage>().Length;
+        var room = TabRoom;
+        if (room / count >= MinTabWidth)
+        {
+            return new BookRect(TabsLeft + ((int)page * (TabPixels + TabGap)), Panel.Y + 4, TabPixels, TabHeight);
+        }
+
+        var total = TabWeights.Sum();
+        var left = TabsLeft;
+        for (var i = 0; i < (int)page; i++)
+        {
+            left += (room * TabWeights[i] / total) + TabGap;
+        }
+
+        return new BookRect(left, Panel.Y + 4, room * TabWeights[(int)page] / total, TabHeight);
+    }
 
     /// <summary>The page whose ribbon is at a point, or <see langword="null"/> when the point is on no ribbon.</summary>
     /// <param name="x">The x of the point.</param>

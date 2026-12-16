@@ -264,6 +264,7 @@
 {"id":"dialogue:guide.greet.3","text":"Hola. ¿Quieres agua?","kind":"npc"}
 {"id":"dialogue:guide.greet_again.1","text":"Hola otra vez. ¿Qué tal?","kind":"npc"}
 {"id":"dialogue:guide.greet_again.2","text":"¡Hola! ¿Qué necesitas?","kind":"npc"}
+{"id":"dialogue:guide.handover.1","text":"¡Gracias por la madera y la fruta! Vamos al pueblo.","kind":"npc"}
 {"id":"dialogue:guide.have_fruit.1","text":"¿Tienes una fruta?","kind":"npc"}
 {"id":"dialogue:guide.help.1","text":"¡Claro, te ayudo!","kind":"npc"}
 {"id":"dialogue:guide.help.2","text":"Sí, te ayudo.","kind":"npc"}
@@ -588,7 +589,7 @@
 {"id":"prompts:gente-del-pueblo.she","text":"¿Qué quiere Luna?","kind":"npc"}
 {"id":"prompts:gente-del-pueblo.who","text":"¿Quién es Domingo?","kind":"npc"}
 {"id":"prompts:guide.lesson_name","text":"Me llamo Luna.","kind":"npc"}
-{"id":"prompts:guide.lesson_task","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"prompts:guide.lesson_task","text":"Necesito madera y fruta. ¿Me ayudas?","kind":"npc"}
 {"id":"prompts:guide.offer","text":"¿Quieres agua?","kind":"npc"}
 {"id":"prompts:guide.open","text":"¡Hola! Soy la guía. ¿En qué te ayudo?","kind":"npc"}
 {"id":"prompts:guide.review","text":"¿Qué es esto?","kind":"npc"}
@@ -4630,7 +4631,7 @@
 {"id":"PHRASES.md:mas-despacio.variant4","text":"más lento","kind":"learner"}
 {"id":"PHRASES.md:mas-despacio.variant5","text":"más lento, por favor","kind":"learner"}
 {"id":"PHRASES.md:mas-despacio.error","text":"más despasio, por favor","kind":"learner","errors":["vocab.unknown"]}
-{"id":"PHRASES.md:necesitas-madera.text","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"PHRASES.md:necesitas-madera.text","text":"Necesito madera y fruta. ¿Me ayudas?","kind":"npc"}
 {"id":"PHRASES.md:que-quieres.text","text":"¿Qué quieres?","kind":"npc"}
 {"id":"PHRASES.md:quiero-madera.text","text":"Quiero madera.","kind":"learner"}
 {"id":"PHRASES.md:quiero-madera.variant1","text":"quiero madera, por favor","kind":"learner"}
@@ -5162,7 +5163,7 @@
 {"id":"checks.json:hear.pedir-agua","text":"Quiero agua, por favor.","kind":"npc"}
 {"id":"checks.json:hear.no-gracias","text":"No, gracias.","kind":"npc"}
 {"id":"checks.json:hear.donde-esta-el-rio","text":"¿Dónde está el río?","kind":"npc"}
-{"id":"checks.json:hear.necesitas-madera","text":"Necesitas madera, frutas y agua.","kind":"npc"}
+{"id":"checks.json:hear.necesitas-madera","text":"Necesito madera y fruta. ¿Me ayudas?","kind":"npc"}
 {"id":"checks.json:hear.me-llamo","text":"Me llamo Luna.","kind":"npc"}
 {"id":"checks.json:hear.mucho-gusto","text":"¡Mucho gusto!","kind":"npc"}
 {"id":"checks.json:hear.es-madera","text":"¿Es madera?","kind":"npc"}
@@ -5367,5 +5368,3 @@
 {"id":"speech:card.tronco","text":"el tronco","kind":"npc"}
 {"id":"speech:card.valla","text":"la valla","kind":"npc"}
 {"id":"speech:card.zapato","text":"los zapatos","kind":"npc"}
-{"id":"speech:fisher.order_yes.1","text":"¡Gracias! Hay fruta en el campamento de Luna.","kind":"npc"}
-{"id":"speech:first-words.village.1","text":"Hay agua en el pueblo.","kind":"npc"}

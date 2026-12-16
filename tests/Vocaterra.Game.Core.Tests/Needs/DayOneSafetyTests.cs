@@ -2,7 +2,6 @@ using System.Globalization;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Needs;
-using Vocaterra.Game.Core.Tests.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Xunit.Abstractions;
 
@@ -10,7 +9,7 @@ namespace Vocaterra.Game.Core.Tests.Needs;
 
 /// <summary>
 /// The opening acceptance (N05, adaptation design 9.8 and 9.13): day 1's route, played with the needs on, is safe at the intended pace and at a slower novice pace. The route is
-/// the camp objectives (five trunks, three berries, the torch at the ring), the walk to the river and the bottle filled there, and the way back to the fire. The bot walks
+/// the opening with Luna (ON06: five trunks, three wild berries, the handover and the walk to her cottage), the walk to the river and the bottle filled there, and the way on to the inn. The bot walks
 /// without a pause, so its active time is the intended pace; the novice pace is that time stretched by <see cref="NoviceFactor"/> (the extra active time spent standing about,
 /// which costs the drives as much as walking does). The talks are not in it: the needs stop under a conversation. The numbers are printed.
 /// </summary>
@@ -23,7 +22,7 @@ public sealed class DayOneSafetyTests(ITestOutputHelper output)
 
     private static Day Play(double factor)
     {
-        var (session, _, _) = CampObjectiveTests.PlayCamp();
+        var (session, _, _) = OpeningRun.Play();
         var water = Stage.NearestRiver(session);
         Stage.WalkToWater(session, water);
         if (session.Simulation.Inventory.Count(ItemId.Bottle) == 0 && session.Simulation.Inventory.Count(ItemId.WaterBottle) == 0)
@@ -32,8 +31,8 @@ public sealed class DayOneSafetyTests(ITestOutputHelper output)
         }
 
         Assert.True(Stage.Fill(session, water) > 0, "the bottle fills at the river");
-        var ring = session.Scene.Point("firering");
-        Assert.True(VoxelWalker.WalkTo(session, cell => Math.Abs(cell.X - ring.X) <= 3 && Math.Abs(cell.Z - ring.Z) <= 3), "the way back to the fire");
+        var inn = session.Scene.Point("inn");
+        Assert.True(VoxelWalker.WalkTo(session, cell => Math.Abs(cell.X - inn.X) <= 3 && Math.Abs(cell.Z - inn.Z) <= 3), "the way on to the inn");
 
         var routeTicks = session.Simulation.Tick;
         var extra = (long)Math.Round(routeTicks * (factor - 1));

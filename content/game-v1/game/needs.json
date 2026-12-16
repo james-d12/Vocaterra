@@ -2,6 +2,7 @@
   "$schema": "../../schema/needs.schema.json",
   "schemaVersion": 1,
   "about": "The player's needs (N01; adaptation design section 9): three drives (hunger, thirst, sleep) that fall in... (notes: content/notes/game/needs.md)",
+  "firstNightRateFactor": 0.6,
   "drives": {
     "hunger": {
       "detail": "hambre",

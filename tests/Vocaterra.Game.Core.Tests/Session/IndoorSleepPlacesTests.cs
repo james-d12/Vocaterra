@@ -91,12 +91,12 @@ public sealed class IndoorSleepPlacesTests
     }
 
     [Fact]
-    public void Given_ADeathAtTheOpenFire_When_ThePlayerWakes_Then_TheWakeCellIsTheStraightSearchsAsBefore()
+    public void Given_ADeathBeforeAnySleep_When_ThePlayerWakes_Then_TheWakeCellIsTheStraightSearchsAsBefore()
     {
         var session = TestGame.NewSession();
         session.SetNeed(NeedMeter.Thirst, 0);
         session.SetNeed(NeedMeter.Health, 0.25);
-        var ring = session.Scene.Point(VoxelSession.CampFireRing);
+        var ring = session.Scene.Point(LunaJourney.ClearingPoint); // the forest recovery point
         var expected = StraightWake(session, session.SleepPlaces.WakeAt!.Cell);
 
         for (var i = 0; i < 60; i++)

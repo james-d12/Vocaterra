@@ -2,6 +2,7 @@
   "$schema": "../../../schema/objective.schema.json",
   "schemaVersion": 1,
   "id": "water-for-plants",
+  "destination": "field",
   "about": "The farmer's order (VILLAGE_PLAN 3.4, V13; the lesson since Z11): from play session 7, a bottle of... (notes: content/notes/game/objectives/water-for-plants.md)",
   "session": 7,
   "deliverTo": "farmer",

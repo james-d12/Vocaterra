@@ -38,8 +38,8 @@ public sealed class SaveMigrationTests
 
     private static SaveDocument FromOtherBundle(SaveDocument document) => document with { BundleHash = OtherBundle };
 
-    // The camp checklist's steps of a save, the objective the HUD shows: a save keys every counted step, and since village-plan V10 the fisher's order has one too.
-    private static ObjectiveSave[] CampSteps(SaveDocument document) => [.. document.Objective.Where(static o => o.Key.StartsWith("camp.", StringComparison.Ordinal))];
+    // The opening checklist's steps of a save, the objective the HUD shows (ON06: Luna's help): a save keys every counted step, and since village-plan V10 the fisher's order has one too.
+    private static ObjectiveSave[] CampSteps(SaveDocument document) => [.. document.Objective.Where(static o => o.Key.StartsWith("help-luna.", StringComparison.Ordinal))];
 
     [Fact]
     public void ASaveFromAnotherBundleLoadsKeepsWhatExistsAndDropsWhatDoesNot()
@@ -317,7 +317,7 @@ public sealed class SaveMigrationTests
     [Fact]
     public void TheFixtureLoadsStrictAndAcrossBundles()
     {
-        var text = SaveFixture.Read("save-v15.json");
+        var text = SaveFixture.Read("save-v16.json");
 
         var strict = SaveGame.Load(text, TestGame.Data, TestGame.Route, credit: CreditRules.FullTyped);
         Assert.Null(strict.Migration);

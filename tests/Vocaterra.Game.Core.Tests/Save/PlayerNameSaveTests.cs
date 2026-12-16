@@ -16,10 +16,10 @@ public sealed class PlayerNameSaveTests
         new(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, Pristine(), CreditRules.FullTyped, TestGame.NoLessons);
 
     [Fact]
-    public void TheSaveVersionIsFifteenAndTheOldestReadableToo()
+    public void TheSaveVersionIsSixteenAndTheOldestReadableToo()
     {
-        Assert.Equal(15, SaveGame.CurrentVersion);
-        Assert.Equal(15, SaveGame.OldestReadableVersion);
+        Assert.Equal(16, SaveGame.CurrentVersion);
+        Assert.Equal(16, SaveGame.OldestReadableVersion);
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public sealed class PlayerNameSaveTests
         var document = SaveGame.Parse(text);
         var loaded = SaveGame.Load(text, TestGame.Data, Pristine, credit: CreditRules.FullTyped);
 
-        Assert.Equal(15, document.Version);
+        Assert.Equal(16, document.Version);
         Assert.Equal("Siobhán O'Brien", document.PlayerName);
         Assert.Contains("\"playerName\":\"Siobhán O'Brien\"", text, StringComparison.Ordinal);
         Assert.Equal("Siobhán O'Brien", loaded.PlayerName);
@@ -62,7 +62,7 @@ public sealed class PlayerNameSaveTests
         var ex = Assert.Throws<SaveException>(() => SaveGame.Parse(SaveGame.Serialize(document with { Version = 13 })));
 
         Assert.Contains("format version 13", ex.Message, StringComparison.Ordinal);
-        Assert.Contains("the oldest this game loads is 15", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("the oldest this game loads is 16", ex.Message, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -79,11 +79,11 @@ public sealed class PlayerNameSaveTests
     }
 
     [Fact]
-    public void TheFixtureIsAVersionFifteenSaveThatLoadsWithItsName()
+    public void TheFixtureIsAVersionSixteenSaveThatLoadsWithItsName()
     {
-        var document = SaveGame.Parse(SaveFixture.Read("save-v15.json"));
+        var document = SaveGame.Parse(SaveFixture.Read("save-v16.json"));
 
-        Assert.Equal(15, document.Version);
+        Assert.Equal(16, document.Version);
         Assert.Equal("Sam", document.PlayerName);
     }
 }

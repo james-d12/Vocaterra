@@ -46,9 +46,6 @@ public sealed class LunaJourney
     /// <summary>The scene point where Luna meets the player in the forest clearing.</summary>
     public const string ClearingPoint = "forest.clearing";
 
-    /// <summary>Mar's greeting when Luna crosses the bridge (ON06).</summary>
-    public const string BridgeGreetingSpanish = "¡Hola, Luna! ¿Qué tal?";
-
     private const float WalkSpeedBlocksPerTick = 0.068f;
     private const double PauseDistanceBlocks = 14.0;
     private const double ResumeDistanceBlocks = 11.0;

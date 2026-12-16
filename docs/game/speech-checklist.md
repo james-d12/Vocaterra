@@ -19,7 +19,7 @@ whose text changed or whose file was recorded again differently is listed again 
 | farmer (León) | `pm_santa` | 44 | 1.0 (0.8) | the pools `farmer.*` and the lesson pools its lessons give it, and its prompts |
 | innkeeper (Rosa) | `pf_dora` | 42 | 1.0 (0.8) | the pools `innkeeper.*` and the lesson pools its lessons give it, and its prompts |
 
-**To hear:** 2270 of the 2270 files have no mark (guide 712, mayor 308, baker 278, farmer 234, shopkeeper 222, fisher 206, smith 178, innkeeper 132). Two files a line: the normal speed and the slow one.
+**To hear:** 2272 of the 2272 files have no mark (guide 714, mayor 308, baker 278, farmer 234, shopkeeper 222, fisher 206, smith 178, innkeeper 132). Two files a line: the normal speed and the slow one.
 
 ## Lines
 
@@ -777,6 +777,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | guide.greet_again.1 | speech/guide/guide.greet_again.1.wav | guide | 1.0 | Hola otra vez. ¿Qué tal? |  |
 | guide.greet_again.2 | speech/guide/guide.greet_again.2.slow.wav | guide | 0.8 | ¡Hola! ¿Qué necesitas? |  |
 | guide.greet_again.2 | speech/guide/guide.greet_again.2.wav | guide | 1.0 | ¡Hola! ¿Qué necesitas? |  |
+| guide.handover.1 | speech/guide/guide.handover.1.slow.wav | guide | 0.8 | ¡Gracias por la madera y la fruta! Vamos al pueblo. |  |
+| guide.handover.1 | speech/guide/guide.handover.1.wav | guide | 1.0 | ¡Gracias por la madera y la fruta! Vamos al pueblo. |  |
 | guide.have_fruit.1 | speech/guide/guide.have_fruit.1.slow.wav | guide | 0.8 | ¿Tienes una fruta? |  |
 | guide.have_fruit.1 | speech/guide/guide.have_fruit.1.wav | guide | 1.0 | ¿Tienes una fruta? |  |
 | guide.help.1 | speech/guide/guide.help.1.slow.wav | guide | 0.8 | ¡Claro, te ayudo! |  |
@@ -1735,8 +1737,8 @@ whose text changed or whose file was recorded again differently is listed again 
 | prompt.gente-del-pueblo.who | speech/mayor/prompt.gente-del-pueblo.who.wav | mayor | 1.0 | ¿Quién es Domingo? |  |
 | prompt.guide.lesson_name | speech/guide/prompt.guide.lesson_name.slow.wav | guide | 0.8 | Me llamo Luna. |  |
 | prompt.guide.lesson_name | speech/guide/prompt.guide.lesson_name.wav | guide | 1.0 | Me llamo Luna. |  |
-| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.slow.wav | guide | 0.8 | Necesitas madera, frutas y agua. |  |
-| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.wav | guide | 1.0 | Necesitas madera, frutas y agua. |  |
+| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.slow.wav | guide | 0.8 | Necesito madera y fruta. ¿Me ayudas? |  |
+| prompt.guide.lesson_task | speech/guide/prompt.guide.lesson_task.wav | guide | 1.0 | Necesito madera y fruta. ¿Me ayudas? |  |
 | prompt.guide.offer | speech/guide/prompt.guide.offer.slow.wav | guide | 0.8 | ¿Quieres agua? |  |
 | prompt.guide.offer | speech/guide/prompt.guide.offer.wav | guide | 1.0 | ¿Quieres agua? |  |
 | prompt.guide.open | speech/guide/prompt.guide.open.slow.wav | guide | 0.8 | ¡Hola! Soy la guía. ¿En qué te ayudo? |  |

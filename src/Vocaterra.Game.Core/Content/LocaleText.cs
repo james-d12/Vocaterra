@@ -51,6 +51,7 @@ public sealed class LocaleText
     [
         "english", "lesson", "stepOf", "continue", "skip", "help", "startLesson", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
         "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
+        "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
         "objectiveComplete", "sessionCompleteTitle", "sessionCompleteLine", "sessionCompleteKeys",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",
         "summaryTitle", "summaryLessons", "summaryLessonDone", "summaryLessonAdvanced", "summaryWords", "summaryUnaided", "summaryReviewed", "summaryForms", "summaryPractise",
@@ -395,8 +396,10 @@ public sealed class LocaleText
                 pieces.Add(new ObjectivePiece(" · ", ObjectivePieceKind.Plain));
             }
 
-            pieces.Add(new ObjectivePiece(step.Label, ObjectivePieceKind.Word, step.Done));
-            if (!isKnown(step.Noun) && NounSupport(step.Noun) is { } gloss)
+            var action = objective.Spec.Steps[i].ActionKey;
+            var label = action is null ? step.Label : Ui(action, ("label", step.Label));
+            pieces.Add(new ObjectivePiece(label, ObjectivePieceKind.Word, step.Done));
+            if (action is null && !isKnown(step.Noun) && NounSupport(step.Noun) is { } gloss)
             {
                 pieces.Add(new ObjectivePiece(" (" + gloss + ")", ObjectivePieceKind.Support, step.Done));
             }

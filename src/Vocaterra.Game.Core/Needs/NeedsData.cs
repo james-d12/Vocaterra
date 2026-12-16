@@ -208,6 +208,7 @@ public sealed record GiftRule(string Npc, string Item, string Per)
 /// <param name="Regrowth">The blocks that grow back after a night (N06); none when the file has no <c>regrowth</c>.</param>
 /// <param name="Gifts">The gifts given once a day (N06); none when the file has no <c>gifts</c>.</param>
 /// <param name="Planting">The berry planted at the camp (N08), or <see langword="null"/> when the file has no <c>planting</c>.</param>
+/// <param name="FirstNightRateFactor">The share of normal drive loss before the first night.</param>
 public sealed record NeedsData(
     IReadOnlyList<DriveSpec> Drives,
     HealthSpec Health,
@@ -222,7 +223,8 @@ public sealed record NeedsData(
     IReadOnlyList<SleepPlaceSpec> SleepPlaces,
     IReadOnlyList<RegrowRule> Regrowth,
     IReadOnlyList<GiftRule> Gifts,
-    PlantingRule? Planting = null)
+    PlantingRule? Planting = null,
+    double FirstNightRateFactor = 1)
 {
 
     /// <summary>The file's format.</summary>
@@ -283,6 +285,12 @@ public sealed record NeedsData(
                 throw new InvalidDataException($"{GameFiles.Needs}: death.keepInBag is '{keepInBag}'; the rules are {string.Join(", ", DeathSpec.KnownKeepRules)}.");
             }
 
+            var firstNightRate = Optional(root, "firstNightRateFactor", 1);
+            if (firstNightRate is <= 0 or > 1)
+            {
+                throw new InvalidDataException($"{GameFiles.Needs}: firstNightRateFactor must be greater than zero and at most one.");
+            }
+
             return new NeedsData(
                 [DriveOf(Drive.Hunger, drives, "hunger"), DriveOf(Drive.Thirst, drives, "thirst"), DriveOf(Drive.Sleep, drives, "sleep")],
                 new HealthSpec(Text(health, "detail"), Number(health, "recoverySeconds"), health.GetProperty("warnings").EnumerateArray().Select(StageOf).ToList()),
@@ -303,7 +311,8 @@ public sealed record NeedsData(
                 root.TryGetProperty("gifts", out var gifts) ? gifts.EnumerateArray().Select(static g => new GiftRule(Text(g, "npc"), Text(g, "item"), Text(g, "per"))).ToList() : [],
                 root.TryGetProperty("planting", out var planting)
                     ? new PlantingRule(Text(planting, "item"), Text(planting, "block"), Text(planting, "grownBlock"), (int)Number(planting, "radiusBlocks"), (int)Number(planting, "maxBushes"))
-                    : null);
+                    : null,
+                firstNightRate);
         }
         catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
         {

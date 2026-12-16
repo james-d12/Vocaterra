@@ -259,9 +259,12 @@ public sealed class SaveGameTests
         var loaded = LoadOf(SaveOf(session));
 
         Assert.Equal(session.Scene.Grid.ComputeDigestHex(), loaded.Scene.Grid.ComputeDigestHex());
-        var fire = TestGame.NearestBlock(session, BlockId.FireRing);
-        Assert.Equal(BlockId.FireRing, loaded.Scene.Grid.GetBlock(fire.X, fire.Y, fire.Z));
-        Assert.Equal(session.Scene.Grid.GetBlock(fire.X, fire.Y + 1, fire.Z), loaded.Scene.Grid.GetBlock(fire.X, fire.Y + 1, fire.Z));
+        foreach (var chunk in session.Scene.Grid.Chunks) // the gathered trunks and bushes: every block of every chunk, edited or not
+        {
+            Assert.True(chunk.Blocks.SequenceEqual(loaded.Scene.Grid.GetChunk(chunk.Coord).Blocks), $"chunk {chunk.Coord}");
+        }
+
+        Assert.NotEmpty(SaveGame.Capture(session).Chunks);
     }
 
     [Fact]
@@ -271,8 +274,8 @@ public sealed class SaveGameTests
 
         Assert.Throws<ArgumentException>(() => objective.Restore([("nope", 1)]));
         Assert.Throws<ArgumentException>(() => objective.Restore([("wood", 1), ("wood", 2)]));
-        objective.Restore([("wood", 5), ("water", 1)]);
-        Assert.Equal("Campamento: madera 5/5 · frutas 0/3 · antorcha 0/1 · agua 1/1", objective.Summary);
+        objective.Restore([("wood", 5), ("handover", 1)]);
+        Assert.Equal("Ayuda: madera 5/5 · frutas 0/3 · Luna 1/1", objective.Summary);
 
         var words = new WordProgress(TestGame.Nouns);
         Assert.Throws<ArgumentException>(() => words.Restore([new WordRecord("gato-no")]));
@@ -282,7 +285,7 @@ public sealed class SaveGameTests
     // Walks, turns and talks for a while: the same moves for both games of the continuation test.
     private static void Continue(VoxelSession session)
     {
-        var camp = session.Scene.Point("camp.guide");
+        var camp = session.Scene.Point(LunaJourney.ClearingPoint);
         VoxelWalker.WalkTo(session, cell => cell.X >= camp.X + 5 && cell.Z <= camp.Z - 3, 3000);
         for (var i = 0; i < 180; i++)
         {

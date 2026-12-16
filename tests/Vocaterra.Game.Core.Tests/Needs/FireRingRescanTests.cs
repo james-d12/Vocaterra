@@ -14,7 +14,7 @@ public sealed class FireRingRescanTests
     // The cell the player wakes at after a death with no new ring: where a ring built while the game runs will stand.
     private static BlockPos NormalWakeCell() => Dying(null, rescan: false).Simulation.Player.FeetBlock;
 
-    // Eight stones round the middle, and a torch on the rim, on the side away from the guide's ring so that it lights no ring but the new one; set while the game runs, so the
+    // Eight stones round the middle, and a torch on the rim (ON06: the scene has no ring of Luna's; the forge's is far off); set while the game runs, so the
     // finder knows nothing of it until Rescan.
     private static void BuildLitRing(VoxelSession session, BlockPos middle)
     {
@@ -29,16 +29,14 @@ public sealed class FireRingRescanTests
             }
         }
 
-        var guide = session.Scene.Point(VoxelSession.CampFireRing);
-        var (sx, sz) = Math.Sign(middle.X - guide.X) is var x and not 0 ? (x, 0) : (0, Math.Sign(middle.Z - guide.Z));
-        session.Scene.Grid.SetBlock(middle.X + sx, middle.Y + 1, middle.Z + sz, BlockId.Torch);
+        session.Scene.Grid.SetBlock(middle.X + 1, middle.Y + 1, middle.Z, BlockId.Torch);
     }
 
-    // Flat ground well away from every ring: a stone floor with air over it, so a ring can be built there.
+    // Flat ground well away from every ring: a stone floor with air over it, so a ring can be built there (east of the forest clearing).
     private static BlockPos Meadow(VoxelSession session)
     {
-        var guide = session.Scene.Point(VoxelSession.CampFireRing);
-        var centre = new BlockPos(guide.X + 14, guide.Y, guide.Z);
+        var clearing = session.Scene.Point("forest.clearing");
+        var centre = new BlockPos(clearing.X + 14, clearing.Y, clearing.Z);
         for (var dx = -4; dx <= 4; dx++)
         {
             for (var dz = -4; dz <= 4; dz++)
