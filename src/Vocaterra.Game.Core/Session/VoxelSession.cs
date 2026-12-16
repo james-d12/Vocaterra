@@ -375,7 +375,11 @@ public sealed partial class VoxelSession : GuideSession
             && Journey.TryCompleteHandover(this))
         {
             // The conversation already plays its opening. Queuing the same line as a world hint would play it twice.
-            return JourneyLine("guide.handover") is { } reply ? opening with { Lines = [reply.Spanish] } : opening;
+            if (JourneyLine("guide.handover") is { } reply)
+            {
+                NoteNpcLine(npc, reply.Spanish);
+                return opening with { Lines = [reply.Spanish], Delivered = true };
+            }
         }
 
         return null;

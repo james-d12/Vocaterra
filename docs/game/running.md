@@ -236,42 +236,22 @@ panel. After a spoken turn the line `Heard: «…» · Expected: «…»` stays 
 A mic check (`Say "hola"`, a level meter, what was heard) opens an interactive run (`--no-mic-check` skips it, `--mic-check` forces it). Her answers point the beacon at the named noun's nearest block (the arrow at the screen edge when it is off
 screen); "¿qué es esto?" names the block under the crosshair. **The shopkeeper and the villager are talked to the same way** (S6), and so are the fisher, the baker, the smith and the farmer (village-plan V10 to V12): aim at any figure, `E: talk`; the panel's title is the NPC's name. Outside a lesson each shows the cards of the phrases its prompt practises (its `focus`, V12b): the fisher `¿Dónde está la panadería?` and `¿Dónde está la herrería?`, the baker `Quiero dos panes, por favor.`, `¿Cuánto cuesta?` and `¿Hay pan?` (the third collapses to a strip at 1280 x 720), the smith and the farmer `¿Cómo te llamas?` and `¿Qué haces?`; a turn is credited to the phrase it used there (`phrase quiero-dos-panes supported at baker`).
 
-**The camp objective (S4).** The checklist top right, `Campamento: madera 5/5 · frutas 3/3 · antorcha 1/1 · agua 0/1`, is completed by the
-game's events and the inventory, never by a language score: five trunks, three berries, the torch placed at the fire ring, and the water: the shopkeeper hands over an empty bottle (`la botella`), and holding the left button on the river with it in the
-inventory fills it (half a second; without a bottle a toast says `You need a bottle.` and nothing is blocked). Each step that completes shows a toast. The first pickup, craft or deliberate plant clearing shows a card for its noun, including *la hierba* when no item drops. Each discovery counts once as heard and read.
+**The forest handover (ON06).** Meet Luna, gather five wood and three wild berries, then talk to her again.
+Her checklist follows what you hold. On the walk, wait by the bridge for Mar's greeting or meet Luna at the cottage.
+Rosa offers a room at the inn. A bottle from the shopkeeper can be filled at the river on a separate visit.
 
-To check it without playing, script it and save a screenshot (needs a display; every line also prints what its step did):
+The [scripted runs](../../scripts/scripted-runs.sh) include the seed 42 route with the actual gathering coordinates.
+The commands below need a display.
 
 ```bash
-# the camp (S4): gather, craft at the workbench, place the torch on the fire ring's rim, look at it: the checklist reads 3/4
-dotnet run --project src/Vocaterra.Game -- --seed 42 --walk-to 176,186 --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 --walk-to 176,184 --look 180,-15 --screenshot /tmp/s4-camp.png
 # the guide answers "where is the river?": the console prints the verdict, her line and the arrow; the PNG shows the panel and the arrow
 dotnet run --project src/Vocaterra.Game -- --seed 42 --look 120,-5 --say "¿dónde está el río?" --screenshot /tmp/s3-river.png --frames 300
 # the village: walk to the square's north side and look at the stall: the shopkeeper behind the counter facing the player, with his label
 dotnet run --project src/Vocaterra.Game -- --seed 42 --beacon none --teleport 282,211 --look 90,-8 --screenshot /tmp/s3-stall.png --frames 150
 # the signpost, from the road on its west side (S15): the boards Tienda, Río and Montaña with their arrows, in the letters of the block texture
 dotnet run --project src/Vocaterra.Game -- --seed 42 --beacon none --teleport 272,222 --look 90,2 --screenshot /tmp/s3-sign.png --frames 150
-# the camp from the player's eyes at spawn: the guide's figure and label, the beacon on the river (an arrow at the edge when it is off screen)
+# the mountain from the player's eyes at spawn: the guide's figure and label, the beacon on the river (an arrow at the edge when it is off screen)
 dotnet run --project src/Vocaterra.Game -- --seed 42 --look 120,-5 --beacon river --screenshot /tmp/s2-camp.png --frames 240
-# S17, the whole route in one run, from the player's own camp: the walk down the trail to the guide, her lesson (`--lesson-run` does every step with typed
-# answers and picks the fruit she offers from a bush), the camp (wood, fruit, the torch at her fire ring), the stall (the shopkeeper's "¿Qué necesitas?" is a
-# core host turn, the bottle comes with his answer), the villager (the beacon on the river), the river (hold the button on the water: the bottle fills and the
-# checklist is complete: Luna's line sends the player to the inn and the beacon points there, Y07), and the walk to the
-# inn, where the innkeeper's «sí» gives the room: the closing card says "Session complete" (the innkeeper's line); the walk to the bed and `--sleep` begin session 2
-# at the inn (Y13: this is r40-inn's route). The console prints every lesson step and its
-# outcome, each turn, each game event and the objective's steps; the PNGs show the lesson's end, the stall, the river, the closing card and the morning. One step is spoken
-# (S22): after the lesson the route greets the guide with `--wav` and the bundle's recorded "Hola." (the Kokoro line), so the step goes through Vosk (the
-# console prints "heard "hola"" and the greet intent). It needs the Vosk model (in VOCATERRA_MODELS_DIR, else in ~/.local/share/vocaterra/models); the other steps are typed.
-dotnet run --project src/Vocaterra.Game -- --seed 42 --mute \
-  --lesson-run first-words --shot /tmp/s17-lesson.png \
-  --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
-  --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
-  --talk shopkeeper --say "quiero agua, por favor" --shot /tmp/s17-stall.png --say "sí, por favor" \
-  --talk mayor --say "¿dónde está el río?" \
-  --walk-to 234,222 --interact 233,34,222 --look 180,-14 --shot /tmp/s17-river.png \
-  --talk innkeeper --say "sí, por favor" --leave --wait 1 --shot /tmp/s17-ending.png \
-  --walk-to 279,231 --look 270,-20 --sleep --look 129,-20 --wait 2 \
-  --screenshot /tmp/s17-morning.png --frames 90
 # the lesson alone, with its steps printed (the player is walked down the trail to the guide first); the book's phrases page at the end shows what was learnt
 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-run first-words --journal --journal-phrases --screenshot /tmp/s17-journal.png --frames 30
 # the opening: the objective line and the first tip at the spawn (request tips explicitly for this check)
@@ -281,7 +261,8 @@ dotnet run --project src/Vocaterra.Host -- --transcript "quiero agua, por favor"
 
 **Day one, day two and the camp, scripted (Y13).** The settlement series' whole route, as `scripts/scripted-runs.sh` plays it (r40 to r43, [scripted-runs.md](scripted-runs.md)); every command is `--seed 42 --mute` and needs `--dev` for the aids named:
 
-- **Day one, ending at the inn (r40-inn).** The route of the S17 block above without the guide's spoken hello: the camp's steps, the shopkeeper (`--talk shopkeeper --say "quiero agua, por favor" --say "sí, por favor" --leave`), the river (`--walk-to 234,222 --interact 233,34,222`: `agua 1/1`, `objective: complete`, `guide says: ¡Muy bien! Ahora ve a la posada.`, the beacon on the inn, `posada 46 blocks`), Rosa (`--talk innkeeper --say "sí, por favor"`: `innkeeper.room`, `lodging_granted`), the card, `--walk-to 279,231` (the bed's stand cell), `--sleep` (`session 1 ends at the inn, session 2 begins`) and the morning in the guest room, where the tracker shows «Mi terreno».
+- **Day one, ending at the inn (r40-inn).** Finish the introduction, gather the supplies and return to Luna.
+  Cross the bridge to the cottage, ask Rosa for a room, then sleep at the inn and wake on day two.
 - **Day two, the land (r41-land).** `--skip-to-session 2 --mark-plot 266,165` (the stake's use on the meadow at the start), `--talk mayor --say "Quiero una estaca, por favor."` (the mayor gives the stake), `--say "Quiero un terreno, por favor."` with no coin (`cant_pay`), ten `--give moneda`, the same line again (`plot_bought`, ten coins and the stake out, the camp kit in the bag), and the owned plot's outline. The stake in the village is refused (`--give estaca --mark-plot 285,206`: `land: the stake at 285,206 was refused: Protected, Village`, r43). `--own-plot x,z` skips the purchase (and raises no `plot_bought`, so the `terreno` step stays 0/1 until a load).
 - **The camp (r42-camp).** `--own-plot 261,160 --give equipo --place-camp 263,161,north` (`camp: Placed at 263,161 facing North, fire 263,37,161, bed 263,37,166, wake 263,37,163`), `--give antorcha` and `--place antorcha@262,38,161` (the torch on the ring's rim: `fire_lit`), `--set-time 23`, `--sleep` (`session 2 ends at your camp`), `--plant 268,36,167` (a berry; `--needs on`), `--need health 5 --need thirst 0 --wait 25` away from the camp (`death: 1, woke at 263,37,163`), and a held `--interact 262,37,161` packing the camp back (45 ticks). The camp's wake cell is the camp's own: a death at the wake cell itself puts the chest there and the player on the next free cell.
 

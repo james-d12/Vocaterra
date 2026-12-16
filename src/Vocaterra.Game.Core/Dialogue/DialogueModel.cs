@@ -347,7 +347,7 @@ public sealed class DialogueModel
     }
 
     /// <summary>
-    /// Opens the panel on an NPC (S6) and gives it the keyboard. The NPC's lines are added when they came from a core host turn (every time) or
+    /// Opens the panel on an NPC (S6) and gives it the keyboard. The NPC's lines are added when they came from a core host turn or delivery (every time) or
     /// when it is the first talk with this NPC or the page is empty (the prompt's text); each NPC keeps its own page (U06), so a talk with another NPC than the last shows that NPC's earlier lines. The guide's review
     /// question, when she asks one, follows her opening.
     /// </summary>
@@ -370,7 +370,7 @@ public sealed class DialogueModel
         Mode = PanelMode.Buttons;
         _focus.TextEntryActive = true;
         var first = _opened.Add(opening.Npc);
-        if (opening.HostTurn || first || _lines.Count == 0)
+        if (opening.HostTurn || opening.Delivered || first || _lines.Count == 0)
         {
             foreach (var line in opening.Lines)
             {

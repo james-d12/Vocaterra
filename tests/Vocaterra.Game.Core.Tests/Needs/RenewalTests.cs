@@ -5,7 +5,6 @@ using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
-using Vocaterra.Game.Core.Tests.Session;
 using Vocaterra.Game.Core.Tests.TestSupport;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Core.World;
@@ -37,7 +36,7 @@ public sealed class RenewalTests
     // The route now has wild clusters. Pick a bush with a standing cell by the clearing.
     private static BlockPos Pick(VoxelSession session)
     {
-        var bush = CampObjectiveTests.FindBerryBush(session.Scene.Grid, session.Scene.Point(LunaJourney.ClearingPoint), out var stand);
+        var bush = OpeningRun.FindBerryBush(session.Scene.Grid, session.Scene.Point(LunaJourney.ClearingPoint), out var stand);
         Assert.NotNull(bush);
         Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand), "no way to the bush");
         Assert.True(VoxelWalker.Gather(session, bush.Value));

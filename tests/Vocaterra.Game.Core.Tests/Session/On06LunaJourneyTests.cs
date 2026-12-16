@@ -1,4 +1,6 @@
+using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Needs;
@@ -59,7 +61,10 @@ public sealed class On06LunaJourneyTests
 
         // Meet Luna: first-words starts; early inventory counts live.
         Stage.TeleportToNpc(session, NpcService.GuideAgent);
-        _ = session.OpenTalk(NpcService.GuideAgent);
+        var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
+        dialogue.Open(session.OpenTalk(NpcService.GuideAgent), "Luna");
+        dialogue.AddHint("Necesito madera y fruta.");
+        dialogue.Close();
         Assert.True(meet.Complete);
         Assert.Equal(LunaJourneyStage.GatheringSupplies, session.Journey.Stage);
         Assert.Equal((0, 0), session.Journey.MissingSupplies(session.Simulation.Inventory));
@@ -93,6 +98,9 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Wood));
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Berry));
         var thanks = Assert.Single(opening.Lines);
+        dialogue.Open(opening, "Luna");
+        Assert.Contains(dialogue.Lines, line => line.Text == thanks);
+        Assert.Equal(thanks, session.LastLineOf(NpcService.GuideAgent));
         Assert.Contains("Vamos al pueblo", thanks, StringComparison.Ordinal);
         Assert.Contains(session.Data.Speech, l => l.LineId == "guide.handover.1" && l.Speaker == "guide" && l.Text == thanks);
         Assert.Empty(session.TakeSpoken());
@@ -247,6 +255,41 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(LunaJourneyStage.SettledAtCottage, noNeeds.Journey.Stage);
         noNeeds.GrantLodging();
         Assert.True(noNeeds.SessionComplete);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AnExhaustedPatchCanBeReplacedBeforeSleep(bool needsEnabled)
+    {
+        var session = TestGame.NewSession();
+        session.NeedsEnabled = needsEnabled;
+        OpeningRig.MeetLuna(session);
+        var clearing = session.Scene.Point(LunaJourney.ClearingPoint);
+        var grid = session.Scene.Grid;
+        var nearby = grid.BlocksOfKind(BlockId.BerryBush)
+            .Where(b => ((b.X - clearing.X) * (b.X - clearing.X)) + ((b.Z - clearing.Z) * (b.Z - clearing.Z)) <= 26 * 26).ToList();
+        Assert.True(nearby.Count >= 6);
+        foreach (var bush in nearby)
+        {
+            grid.SetBlock(bush.X, bush.Y, bush.Z, BlockId.Bush);
+        }
+
+        Assert.Equal(0, session.Simulation.GrantItems(ItemId.Wood, 5));
+        Assert.Equal(0, session.Simulation.GrantItems(TestItems.Apple, 3));
+        Assert.False(session.HandOverToLuna());
+        for (var count = 0; count < LunaJourney.RequiredFruit; count++)
+        {
+            var next = OpeningRun.FindBerryBush(grid, session.Simulation.Player.FeetBlock, out var stand);
+            Assert.NotNull(next);
+            Assert.True(VoxelWalker.WalkTo(session, feet => feet == stand));
+            Assert.True(VoxelWalker.Gather(session, next.Value));
+        }
+
+        Assert.True(Stage.WalkToNpc(session, NpcService.GuideAgent));
+        Assert.True(session.HandOverToLuna());
+        Assert.Equal(3, session.Simulation.Inventory.Count(TestItems.Apple));
+        Assert.Equal(1, session.Day);
     }
 
     private static void StartWalk(VoxelSession session)

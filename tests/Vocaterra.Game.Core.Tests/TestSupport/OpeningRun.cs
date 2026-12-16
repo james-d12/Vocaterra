@@ -31,7 +31,7 @@ internal static class OpeningRun
         var cards = new List<WordCard>();
         var grid = scene.Grid;
 
-        var clearing = scene.Point("forest.clearing");
+        var clearing = scene.Point(LunaJourney.ClearingPoint);
         Assert.True(VoxelWalker.WalkTo(session, cell => Distance(cell, new BlockPos(clearing.X, clearing.Y + 1, clearing.Z)) <= 3.0), "no way down the trail to the forest clearing");
 
         for (var gathered = 0; gathered < LunaJourney.RequiredWood; gathered++)
@@ -72,6 +72,10 @@ internal static class OpeningRun
 
         Assert.Equal(LunaJourneyStage.SettledAtCottage, session.Journey.Stage);
     }
+
+    internal static BlockPos? FindTrunk(VoxelGrid grid, BlockPos from, out BlockPos? stand) => FindNearest(grid, BlockId.Trunk, from, out stand);
+
+    internal static BlockPos? FindBerryBush(VoxelGrid grid, BlockPos from, out BlockPos? stand) => FindNearest(grid, BlockId.BerryBush, from, out stand);
 
     private static BlockPos? FindNearest(VoxelGrid grid, BlockId kind, BlockPos from, out BlockPos? stand)
     {

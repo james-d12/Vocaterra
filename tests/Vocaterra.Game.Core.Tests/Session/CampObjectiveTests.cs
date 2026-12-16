@@ -23,40 +23,7 @@ public sealed class CampObjectiveTests
     /// </summary>
     internal static (VoxelSession Session, List<WordCard> Cards, string Digest) PlayCamp(ulong seed = TestGame.Seed)
     {
-        var scene = TestGame.Route(seed);
-        var session = new VoxelSession(TestGame.Data, seed, GuideSession.DefaultStartedAt, scene, CreditRules.FullTyped);
-        var cards = new List<WordCard>();
-        var grid = scene.Grid;
-
-        // The player wakes on the ledge: the walk begins with the trail down to Luna's forest clearing.
-        var clearing = scene.Point(LunaJourney.ClearingPoint);
-        Assert.True(VoxelWalker.WalkTo(session, cell => Distance(cell, new BlockPos(clearing.X, clearing.Y + 1, clearing.Z)) <= 3.0), "no way down to the forest clearing");
-
-        // Five trunks: each gathered block is one wood, the trunk's own cell turns to air. Walk next to the nearest ones, one tree at a time. Luna asks for five wood in the bag (#32).
-        var gathered = 0;
-        while (gathered < 5)
-        {
-            var trunk = FindTrunk(grid, session.Simulation.Player.FeetBlock, out var stand);
-            Assert.True(trunk is not null && stand is not null, "a tree is near the clearing");
-            var standing = stand!.Value;
-            Assert.True(VoxelWalker.WalkTo(session, cell => cell == standing));
-            Assert.True(VoxelWalker.Gather(session, trunk!.Value));
-            gathered++;
-            cards.AddRange(session.TakeWordCards());
-        }
-
-        // Three wild berry bushes: each one gives a berry and becomes a plain bush.
-        var berries = 0;
-        while (berries < 3)
-        {
-            var bush = FindBerryBush(grid, session.Simulation.Player.FeetBlock, out var stand);
-            Assert.True(bush is not null, "a berry bush is left");
-            Assert.True(VoxelWalker.WalkTo(session, cell => cell == stand!.Value));
-            Assert.True(VoxelWalker.Gather(session, bush!.Value));
-            berries++;
-            cards.AddRange(session.TakeWordCards());
-        }
-
+        var (session, cards) = OpeningRun.GatherForLuna(seed);
         return (session, cards, session.Simulation.ComputeStateDigest());
     }
 
@@ -135,58 +102,5 @@ public sealed class CampObjectiveTests
         var (_, _, second) = PlayCamp();
 
         Assert.Equal(first, second);
-    }
-
-    // The nearest block of a kind (by the body's distance) that has a standing cell within reach, and that cell.
-    private static BlockPos? FindNearest(VoxelGrid grid, BlockId kind, BlockPos from, out BlockPos? stand)
-    {
-        foreach (var cell in grid.BlocksOfKind(kind).OrderBy(c => Distance(c, from)))
-        {
-            if (Standing(grid, cell, out var cellStand))
-            {
-                stand = cellStand;
-                return cell;
-            }
-        }
-
-        stand = null;
-        return null;
-    }
-
-    internal static BlockPos? FindTrunk(VoxelGrid grid, BlockPos from, out BlockPos? stand) => FindNearest(grid, BlockId.Trunk, from, out stand);
-
-    internal static BlockPos? FindBerryBush(VoxelGrid grid, BlockPos from, out BlockPos? stand) => FindNearest(grid, BlockId.BerryBush, from, out stand);
-
-    // A feet cell next to the target block (on its own level or the one below), from which the block is in reach.
-    private static bool Standing(VoxelGrid grid, BlockPos target, out BlockPos? stand)
-    {
-        for (var dz = -2; dz <= 2; dz++)
-        {
-            for (var dx = -2; dx <= 2; dx++)
-            {
-                var feet = new BlockPos(target.X + dx, target.Y, target.Z + dz);
-                if ((dx == 0 && dz == 0) || grid.IsSolid(feet.X, feet.Y, feet.Z) || grid.IsSolid(feet.X, feet.Y + 1, feet.Z) || !grid.IsSolid(feet.X, feet.Y - 1, feet.Z))
-                {
-                    continue;
-                }
-
-                if (Distance(feet, target) <= 2.5)
-                {
-                    stand = feet;
-                    return true;
-                }
-            }
-        }
-
-        stand = null;
-        return false;
-    }
-
-    internal static double Distance(BlockPos a, BlockPos b)
-    {
-        var dx = a.X - b.X;
-        var dy = a.Y - b.Y;
-        var dz = a.Z - b.Z;
-        return Math.Sqrt((dx * dx) + (dy * dy) + (dz * dz));
     }
 }

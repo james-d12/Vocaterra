@@ -169,7 +169,7 @@ public sealed class TurnWorkerTests
     {
         var session = TestGame.NewSession();
         var clearing = session.Scene.Point(LunaJourney.ClearingPoint);
-        var found = CampObjectiveTests.FindBerryBush(session.Scene.Grid, clearing, out var stand); // a wild berry bush of the forest clearing: the fruta of the route
+        var found = OpeningRun.FindBerryBush(session.Scene.Grid, clearing, out var stand); // a wild berry bush of the forest clearing: the fruta of the route
         Assert.NotNull(found);
         var bush = found!.Value;
         session.Simulation.TeleportTo(stand!.Value);
