@@ -101,7 +101,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         };
 
         Assert.Equal(expected, lesson.Steps.Where(static s => s.Type == LessonStepType.Answer).ToDictionary(static s => s.Id, static s => s.Line!.Text));
-        Assert.Equal(["¡Gracias! Hay fruta en el campamento de Luna."], lesson.Steps.Where(static s => s.Type == LessonStepType.Model).Select(static s => s.Line!.Text));
+        Assert.Equal(["¡Gracias! Hay fruta cerca del río y del camino."], lesson.Steps.Where(static s => s.Type == LessonStepType.Model).Select(static s => s.Line!.Text));
         Assert.Equal("En el pueblo, mira la torre. La panadería está a la izquierda.", lesson.Steps.Single(static s => s.Id == "r7-left").Line!.Text);
     }
 
@@ -557,7 +557,7 @@ public sealed class ElPuebloLessonTests(ITestOutputHelper output)
         _ = early.Simulation.GrantItems(ItemId.Berry, 3);
         Stage.TeleportToNpc(early, "fisher");
         Assert.Equal(["Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas."], early.OpenTalk("fisher").Lines); // issue #54: Mar offers the order, whatever the day
-        Assert.Equal(["¡Gracias! Hay fruta en el campamento de Luna."], early.AcceptOrder()!.GuideLines);
+        Assert.Equal(["¡Gracias! Hay fruta cerca del río y del camino."], early.AcceptOrder()!.GuideLines);
         Assert.Equal(3, early.Simulation.Inventory.Count(ItemId.Berry)); // the fruit stays until the next talk asks for it
         early.EndTalk();
         _ = early.OpenTalkForClass("fisher"); // the fruit is handed over in Spanish (D-game-27)

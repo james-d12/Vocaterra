@@ -6,7 +6,6 @@ using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Tests.Land;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Game.Core.Voxel;
 
 namespace Vocaterra.Game.Core.Tests.Session;
 

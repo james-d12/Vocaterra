@@ -96,18 +96,18 @@ public sealed class LocaleTextTests
         var objective = TestGame.Camp();
 
         Assert.Equal(
-            "Campamento (camp): madera (wood) 0/5 · frutas (fruit) 0/3 · antorcha (torch) 0/1 · agua (water) 0/1",
+            "Ayuda (help Luna): madera (wood) 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static _ => false));
         Assert.Equal(
-            "Campamento (camp): madera 0/5 · frutas (fruit) 0/3 · antorcha (torch) 0/1 · agua (water) 0/1",
+            "Ayuda (help Luna): madera 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static noun => noun == "madera"));
         Assert.Equal(
-            "Campamento (camp): madera 0/5 · frutas 0/3 · antorcha 0/1 · agua (water) 0/1",
-            english.ObjectiveLine(objective, static noun => noun != "agua"));
+            "Ayuda (help Luna): madera 0/5 · frutas (fruit) 0/3 · Give the supplies to Luna 0/1",
+            english.ObjectiveLine(objective, static noun => noun != "fruta"));
         Assert.Equal(
-            "Campamento: madera 0/5 · frutas 0/3 · antorcha 0/1 · agua 0/1",
+            "Ayuda: madera 0/5 · frutas 0/3 · Give the supplies to Luna 0/1",
             english.ObjectiveLine(objective, static _ => true)); // the title's English goes with the last word's
-        Assert.Equal(objective.Summary, english.ObjectiveLine(objective, static _ => true)); // and then it is the Spanish line the objective reports
+        Assert.Equal(english.ObjectiveLine(objective, static _ => true), english.ObjectiveLine(objective, static noun => noun is "madera" or "fruta")); // the action has no noun to learn
     }
 
     [Fact]
@@ -133,7 +133,7 @@ public sealed class LocaleTextTests
         session.Words.Restore([new WordRecord("madera", CreditUnits: WordProgress.UnitsToKnow)]);
 
         var line = session.Locale.ObjectiveLine(session.Objective, lemma => session.Words.RecordOf(lemma).Known);
-        Assert.StartsWith("Campamento (camp): madera 0/5 · frutas (fruit)", line, StringComparison.Ordinal);
+        Assert.StartsWith("Ayuda (help Luna): madera 0/5 · frutas (fruit)", line, StringComparison.Ordinal);
     }
 
     [Fact]

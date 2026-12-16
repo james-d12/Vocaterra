@@ -133,10 +133,10 @@ public sealed class DayLogTests
     [Fact]
     public void GivenASaveOfVersionFourteen_When_ItIsParsed_Then_ItIsRefused()
     {
-        var text = SaveGame.Save(TestGame.NewSession()).Replace("\"version\":15,", "\"version\":14,", StringComparison.Ordinal);
+        var text = SaveGame.Save(TestGame.NewSession()).Replace("\"version\":16,", "\"version\":14,", StringComparison.Ordinal);
 
         _ = Assert.Throws<SaveException>(() => SaveGame.Parse(text));
-        Assert.Equal(15, SaveGame.CurrentVersion);
+        Assert.Equal(16, SaveGame.CurrentVersion);
     }
 
     [Fact]
