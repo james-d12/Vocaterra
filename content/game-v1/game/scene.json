@@ -57,6 +57,9 @@
     "camp.guide": { "x": 176, "z": 186, "y": 42, "radius": 12, "blend": 8, "label": "campamento" },
     "bridge.west": { "x": 226, "z": 205, "y": 37, "radius": 3, "blend": 3 },
     "bridge.east": { "x": 238, "z": 205, "y": 37, "radius": 3, "blend": 3 },
+    // ON05: expanded village terraces along the bridge-to-square route (Mar's riverside house and Luna's woodland-edge cottage).
+    "mar.house": { "x": 246, "z": 213, "y": 37, "radius": 6, "blend": 3 },
+    "luna.cottage": { "x": 260, "z": 214, "y": 37, "radius": 8, "blend": 4 },
     "village": { "x": 292, "z": 218, "y": 37, "radius": 24, "blend": 8, "label": "pueblo" },
     // The two meadows (Y04): cleared of trees by trees.clearings, never levelled (no radius), where the land the player buys will lie (Y09).
     "meadow.north": { "x": 270, "z": 180 },
@@ -92,10 +95,10 @@
       "name": "trail", "from": "camp.player", "to": "camp.guide", "mode": "grade", "halfWidth": 1,
       "via": [[148, 121], [124, 130], [128, 140], [176, 148], [180, 158], [134, 166], [140, 176], [168, 182]]
     },
-    // The road: from the guide's clearing through the forest, over the bridge, to the village; it follows the valley floor.
+    // The road: from the guide's clearing through the forest, over the bridge, past Mar's lane and Luna's cottage to the village square; it follows the valley floor.
     {
       "name": "road", "from": "camp.guide", "to": "village", "mode": "follow", "halfWidth": 1,
-      "via": [[192, 204], [204, 222], [216, 214], [226, 205], [238, 205], [256, 210], [270, 226], [284, 222]]
+      "via": [[192, 204], [204, 222], [216, 214], [226, 205], [238, 205], [248, 208], [260, 209], [270, 216], [282, 218]]
     },
     // The pass road (B08a): from the village's east side to the valley's east edge, made of path blocks (the land rules protect it as a road). It climbs about twenty blocks, from the land at the village
     // (38) to 58 at the edge, and never steps more than a block. The first leg climbs evenly from "paso.gate" to "paso.rise" across the slope that blends the village's levelled ground into the land (following the ground there would step), the second
@@ -222,17 +225,111 @@
     // against the west wall (cols 1 and 2) and one against the east wall (cols 7 and 6): the head cell "B" at the wall, the foot cell "F" beside it (Y08); and six one-block windows at eye height, cut through
     // the walls with the legend's "air".
     "inn_rooms": {
-      "legend": { "W": "wall", "T": "counter", "B": "bed", "F": "bed-foot", "a": "air" },
+      "legend": { "W": "wall", "T": "counter", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
       "layers": [
         ["         ", "     T   ", "     T   ", " WWW WWW ", "         ", " BF   FB ", "         "],
-        ["  a   a  ", "         ", "a       a", " WWW WWW ", "a       a", "         ", "   a a   "],
+        ["  a   a  ", "   L     ", "a       a", " WWW WWW ", "a   L   a", "         ", "   a a   "],
         ["         ", "         ", "         ", " WWWWWWW ", "         ", "         ", "         "]
+      ]
+    },
+
+    // ON05: Rosa's private quarters beside the inn, separate from the guest beds (6 x 6, door north at col 3).
+    "inn_rosa_quarters": {
+      "legend": { "T": "counter", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["      ", " T    ", "      ", " H    ", "   FB ", "      "],
+        [" a  a ", "   L  ", "a    a", "      ", "a    a", "  aa  "],
+        ["      ", "      ", "      ", "      ", "      ", "      "]
+      ]
+    },
+
+    // ON05: Luna's woodland-edge cottage interior (7 x 5, door north at col 3): bed, desk, maps/books crates, windows, warm evening lantern.
+    "luna_interior": {
+      "legend": { "T": "counter", "C": "crate", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["       ", "     T ", "     C ", " BF  H ", "       "],
+        [" a   a ", "a   L a", "       ", "a     a", "  a a  "],
+        ["       ", "       ", "       ", "       ", "       "]
+      ]
+    },
+
+    // ON05: Mar's riverside house interior (5 x 5, door west at row 2): bed, fishing crates, bottles, windows, warm evening lantern.
+    "mar_interior": {
+      "legend": { "C": "crate", "b": "bottles", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["     ", "   C ", "     ", "  FB ", "     "],
+        ["  a  ", "  Lb ", "     ", "    a", "  a  "],
+        ["     ", "     ", "     ", "     ", "     "]
+      ]
+    },
+
+    // ON05: Luz's two-storey bakery (7 x 6, height 6, door south at col 3): downstairs bakehouse with flour sacks, counter, loaves & stairs up west wall to upstairs living quarters & bed.
+    "bakery_interior": {
+      "legend": { "P": "planks", "T": "counter", "C": "crate", "H": "chest", "b": "loaves", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["       ", " P  CT ", " P  CT ", " P   C ", " P     ", "       "],
+        ["  a a  ", " P   b ", " P L b ", "a     a", "       ", " a   a "],
+        ["       ", " P     ", " P     ", "       ", "       ", "       "],
+        ["       ", " PPPPP ", "  PPPP ", "  PPPP ", "  PPPP ", "       "],
+        ["       ", "    FB ", "   L   ", "       ", "     H ", "       "],
+        ["  a a  ", "a     a", "       ", "a     a", "       ", "  a a  "]
+      ]
+    },
+
+    // ON05: Pablo's shopkeeper home & storeroom near the market stall (5 x 5, door south at col 2).
+    "shopkeeper_interior": {
+      "legend": { "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["     ", " C FB", " C   ", "     ", "     "],
+        ["  a  ", " A L ", "a   a", "     ", " a a "],
+        ["     ", "     ", "     ", "     ", "     "]
+      ]
+    },
+
+    // ON05: Domingo's smithy house beside the forge (6 x 5, door west at row 2): work surface, materials, bed.
+    "smithy_interior": {
+      "legend": { "T": "counter", "C": "crate", "S": "cobble", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["      ", "   FB ", "      ", "  TCS ", "      "],
+        ["  aa  ", "  L  a", "      ", "     a", "  aa  "],
+        ["      ", "      ", "      ", "      ", "      "]
+      ]
+    },
+
+    // ON05: León's farmhouse beside his wheat fields (6 x 5, door west at row 2): tools table, produce crates, bed.
+    "farmhouse_interior": {
+      "legend": { "T": "counter", "C": "crate", "A": "apples", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["      ", "   FB ", "      ", "  TC  ", "      "],
+        ["  aa  ", "  L  a", "      ", "   A a", "  aa  "],
+        ["      ", "      ", "      ", "      ", "      "]
+      ]
+    },
+
+    // ON05: Tomás's mayor's house by the square (7 x 6, door west at row 3): desk, maps, meeting space, partitioned bed.
+    "mayor_interior": {
+      "legend": { "W": "wall", "T": "counter", "C": "crate", "H": "chest", "B": "bed", "F": "bed-foot", "L": "lantern", "a": "air" },
+      "layers": [
+        ["       ", "   WFB ", "   W   ", "   T   ", "  C  H ", "       "],
+        ["  a a  ", "a  W  a", "   L   ", "       ", "a     a", "  a a  "],
+        ["       ", "   W   ", "   W   ", "       ", "       ", "       "]
+      ]
+    },
+
+    // ON05: Furnished cottage on the south-east edge (5 x 5, door north at col 2) so every village house has windows and warmth.
+    "house3_interior": {
+      "legend": { "T": "counter", "C": "crate", "L": "lantern", "a": "air" },
+      "layers": [
+        ["     ", "     ", " C   ", "   T ", "     "],
+        [" a a ", "  L  ", "a   a", "     ", "  a  "],
+        ["     ", "     ", "     ", "     ", "     "]
       ]
     },
 
     // A crate with its goods on top (V04): the baker's loaves and the farmer's apples.
     "crate_loaves": { "legend": { "C": "crate", "L": "loaves" }, "layers": [["C"], ["L"]] },
-    "crate_apples": { "legend": { "C": "crate", "A": "apples" }, "layers": [["C"], ["A"]] }
+    "crate_apples": { "legend": { "C": "crate", "A": "apples" }, "layers": [["C"], ["A"]] },
+    "crate_bottles": { "legend": { "C": "crate", "B": "bottles" }, "layers": [["C"], ["B"]] }
   },
 
   "props": [
@@ -257,23 +354,41 @@
     // The bridge: the river's crossing between the two landings.
     {"type": "bridge", "site": "bridge.west", "length": 13, "width": 3, "facing": "east", "name": "bridge", "label": "puente"},
 
-    // The village: the square, the signpost where the road comes in, the stall (counter on the west side, towards the road), three houses.
+    // The village: the square, the signpost where the road comes in, the stall (counter on the west side, towards the road), and homes for every resident (ON05).
     {"type": "paving", "site": "village", "dx": -8, "dz": -6, "width": 16, "depth": 12, "block": "path"},
+    {"type": "paving", "site": "village", "dx": -12, "dz": 6, "width": 10, "depth": 2, "block": "cobble"},
     {"type": "signpost", "site": "village", "dx": -14, "dz": 3, "facing": "west", "stamp": "tienda,rio,montana", "name": "signpost", "label": "letrero"},
     {"type": "stall", "site": "village", "dx": -6, "dz": -9, "width": 2, "depth": 5, "facing": "west", "name": "stall", "label": "tienda"},
-    {"type": "house", "site": "village", "dx": 9, "dz": -9, "width": 5, "depth": 5, "height": 3, "facing": "west", "name": "house1", "label": "casa"},
-    {"type": "house", "site": "village", "dx": 9, "dz": 5, "width": 5, "depth": 5, "height": 3, "facing": "west", "name": "house2", "label": "casa"},
-    {"type": "house", "site": "village", "dx": 9, "dz": 13, "width": 5, "depth": 5, "height": 3, "facing": "north", "name": "house3", "label": "casa"},
-    // The inn (Y04; it stands where house3 stood, which moved to the south-east corner): nine by seven, its door in the north wall facing the road, then its inside.
-    {"type": "house", "site": "village", "dx": -16, "dz": 8, "width": 9, "depth": 7, "height": 3, "facing": "north", "name": "inn", "label": "posada"},
+    // Pablo's home and storeroom behind the market stall (ON05).
+    {"type": "house", "site": "village", "dx": -3, "dz": -11, "width": 5, "depth": 5, "height": 3, "facing": "south", "block": "roof", "name": "house.shopkeeper", "label": "casa"},
+    {"type": "stamp", "stamp": "shopkeeper_interior", "site": "village", "dx": -3, "dz": -11, "facing": "north"},
+    {"type": "lamp", "site": "village", "dx": 2, "dz": -6, "name": "lamp.shopkeeper"},
+    // León's farmhouse beside the wheat field (ON05).
+    {"type": "house", "site": "village", "dx": 9, "dz": -9, "width": 6, "depth": 5, "height": 3, "facing": "west", "block": "roof", "name": "house1", "label": "casa"},
+    {"type": "stamp", "stamp": "farmhouse_interior", "site": "village", "dx": 9, "dz": -9, "facing": "north"},
+    // Tomás's mayor's house by the square with meeting space and desk (ON05).
+    {"type": "house", "site": "village", "dx": 9, "dz": 5, "width": 7, "depth": 6, "height": 3, "facing": "west", "block": "slate", "name": "house2", "label": "casa"},
+    {"type": "stamp", "stamp": "mayor_interior", "site": "village", "dx": 9, "dz": 5, "facing": "north"},
+    {"type": "block", "block": "sign", "site": "village", "dx": 8, "dz": 6},
+    // South-east cottage with garden detail.
+    {"type": "house", "site": "village", "dx": 9, "dz": 13, "width": 5, "depth": 5, "height": 3, "facing": "north", "block": "timber", "name": "house3", "label": "casa"},
+    {"type": "stamp", "stamp": "house3_interior", "site": "village", "dx": 9, "dz": 13, "facing": "north"},
+    // The inn (Y04) with guest room, plus Rosa's separate private quarters beside it (ON05).
+    {"type": "house", "site": "village", "dx": -16, "dz": 8, "width": 9, "depth": 7, "height": 3, "facing": "north", "block": "roof", "name": "inn", "label": "posada"},
     {"type": "stamp", "stamp": "inn_rooms", "site": "village", "dx": -16, "dz": 8, "facing": "north", "name": "inn.rooms"},
+    {"type": "block", "block": "sign", "site": "village", "dx": -13, "dz": 7},
+    {"type": "house", "site": "village", "dx": -6, "dz": 8, "width": 6, "depth": 6, "height": 3, "facing": "north", "block": "roof", "name": "inn.quarters"},
+    {"type": "stamp", "stamp": "inn_rosa_quarters", "site": "village", "dx": -6, "dz": 8, "facing": "north"},
 
     // The village's furnishing (S15): the stone tower behind the square, the crop field between the houses, fences, crates beside the stall and lanterns on
     // posts by the doors, the square's corners and the road.
     {"type": "stamp", "stamp": "tower", "site": "village", "dx": 2, "dz": -16, "facing": "north", "name": "tower", "label": "torre"},
     {"type": "field", "site": "village", "dx": 9, "dz": -2, "width": 7, "depth": 6, "name": "field", "label": "campo"},
-    {"type": "fence_line", "site": "village", "dx": -8, "dz": 7, "length": 7},
     {"type": "fence_line", "site": "village", "dx": 1, "dz": 7, "length": 7},
+    {"type": "block", "block": "yellow-flower", "site": "village", "dx": -7, "dz": 9},
+    {"type": "block", "block": "white-flower", "site": "village", "dx": -7, "dz": 11},
+    {"type": "block", "block": "yellow-flower", "site": "village", "dx": 8, "dz": 9},
+    {"type": "block", "block": "white-flower", "site": "village", "dx": 8, "dz": 10},
     {"type": "block", "block": "crate", "site": "village", "dx": -6, "dz": -3, "height": 2},
     {"type": "block", "block": "crate", "site": "village", "dx": -6, "dz": -2},
     {"type": "lamp", "site": "village", "dx": -9, "dz": -10, "name": "lamp.stall"},
@@ -283,27 +398,51 @@
     {"type": "lamp", "site": "village", "dx": -12, "dz": 1, "name": "lamp.road"},
     {"type": "lamp", "site": "village", "dx": 0, "dz": -6, "name": "lamp.square"},
 
-    // The village grows (VILLAGE_PLAN V04, inside the levelled disc of radius 24). The bakery in the north-west quarter, next to the stall whose bread it
-    // bakes: a timber house with its door to the south, the oven against its east wall, a crate of loaves by the door, a lamp, and a paved strip down to the square.
-    {"type": "house", "site": "village", "dx": -13, "dz": -16, "width": 6, "depth": 5, "height": 3, "facing": "south", "name": "bakery", "label": "panadería"},
+    // The bakery in the north-west quarter (ON05: two storeys with living quarters above, flour sacks, bread baskets, oven against east wall, shop sign).
+    {"type": "house", "site": "village", "dx": -14, "dz": -17, "width": 7, "depth": 6, "height": 6, "facing": "south", "block": "roof", "name": "bakery", "label": "panadería"},
+    {"type": "stamp", "stamp": "bakery_interior", "site": "village", "dx": -14, "dz": -17, "facing": "north"},
     {"type": "stamp", "stamp": "oven", "site": "village", "dx": -7, "dz": -15, "facing": "north", "name": "oven", "label": "horno"},
-    {"type": "stamp", "stamp": "crate_loaves", "site": "village", "dx": -11, "dz": -11, "facing": "north", "name": "crate.loaves"},
+    {"type": "stamp", "stamp": "crate_loaves", "site": "village", "dx": -12, "dz": -11, "facing": "north", "name": "crate.loaves"},
+    {"type": "block", "block": "sign", "site": "village", "dx": -9, "dz": -11},
     {"type": "lamp", "site": "village", "dx": -13, "dz": -11, "name": "lamp.bakery"},
-    {"type": "paving", "site": "village", "dx": -10, "dz": -11, "width": 1, "depth": 5, "block": "path"},
-    {"type": "paving", "site": "village", "dx": -10, "dz": -6, "width": 2, "depth": 1, "block": "path"},
+    {"type": "paving", "site": "village", "dx": -11, "dz": -11, "width": 1, "depth": 5, "block": "path"},
+    {"type": "paving", "site": "village", "dx": -11, "dz": -6, "width": 3, "depth": 1, "block": "path"},
 
-    // The smithy in the north-east quarter, the tower between it and the bakery (the landmark of the directions): its door to the west, the forge outside it
-    // (a fire ring with a fire in it), a stone for the anvil, crates, a lamp, and a paved strip from the door round to the square's corner.
-    {"type": "house", "site": "village", "dx": 12, "dz": -16, "width": 5, "depth": 5, "height": 3, "facing": "west", "name": "smithy", "label": "herrería"},
+    // The smithy in the north-east quarter (ON05: house with living quarters beside the forge, slate roof, work surfaces and materials).
+    {"type": "house", "site": "village", "dx": 12, "dz": -16, "width": 6, "depth": 5, "height": 3, "facing": "west", "block": "slate", "name": "smithy", "label": "herrería"},
+    {"type": "stamp", "stamp": "smithy_interior", "site": "village", "dx": 12, "dz": -16, "facing": "north"},
     {"type": "fire_ring", "site": "village", "dx": 9, "dz": -14, "name": "forge"},
     {"type": "block", "block": "post-torch", "site": "village", "dx": 9, "dz": -14},
     {"type": "block", "block": "stone", "site": "village", "dx": 9, "dz": -12, "name": "anvil"},
     {"type": "block", "block": "crate", "site": "village", "dx": 13, "dz": -11, "height": 2},
     {"type": "block", "block": "crate", "site": "village", "dx": 14, "dz": -11},
+    {"type": "block", "block": "sign", "site": "village", "dx": 11, "dz": -15},
     {"type": "lamp", "site": "village", "dx": 12, "dz": -11, "name": "lamp.smithy"},
     {"type": "paving", "site": "village", "dx": 11, "dz": -14, "width": 1, "depth": 4, "block": "path"},
     {"type": "paving", "site": "village", "dx": 7, "dz": -11, "width": 4, "depth": 1, "block": "path"},
     {"type": "paving", "site": "village", "dx": 7, "dz": -10, "width": 1, "depth": 4, "block": "path"},
+
+    // ON05: Luna's cottage on the woodland edge along the route from the bridge to the square: maps, books, herbs, outdoor table, garden and bed.
+    {"type": "house", "site": "luna.cottage", "dx": -3, "dz": -1, "width": 7, "depth": 5, "height": 3, "facing": "north", "block": "timber", "name": "house.luna", "label": "casa"},
+    {"type": "stamp", "stamp": "luna_interior", "site": "luna.cottage", "dx": -3, "dz": -1, "facing": "north"},
+    {"type": "paving", "site": "luna.cottage", "dx": 0, "dz": -5, "width": 1, "depth": 4, "block": "path"},
+    {"type": "block", "block": "counter", "site": "luna.cottage", "dx": 4, "dz": 0},
+    {"type": "stamp", "stamp": "crate_bottles", "site": "luna.cottage", "dx": 4, "dz": 1, "facing": "north"},
+    {"type": "bush", "site": "luna.cottage", "dx": -4, "dz": 0},
+    {"type": "block", "block": "yellow-flower", "site": "luna.cottage", "dx": -4, "dz": 1},
+    {"type": "block", "block": "white-flower", "site": "luna.cottage", "dx": -4, "dz": 2},
+    {"type": "block", "block": "fern", "site": "luna.cottage", "dx": -4, "dz": 3},
+    {"type": "fence_line", "site": "luna.cottage", "dx": -5, "dz": 0, "length": 4, "axis": "z"},
+    {"type": "block", "block": "sign", "site": "luna.cottage", "dx": 2, "dz": -2},
+    {"type": "lamp", "site": "luna.cottage", "dx": -1, "dz": -2, "name": "lamp.luna"},
+
+    // ON05: Mar's riverside house with nets, crates and a paved path to his fishing spot by the bridge.
+    {"type": "house", "site": "mar.house", "dx": -2, "dz": -2, "width": 5, "depth": 5, "height": 3, "facing": "west", "block": "slate", "name": "house.mar", "label": "casa"},
+    {"type": "stamp", "stamp": "mar_interior", "site": "mar.house", "dx": -2, "dz": -2, "facing": "north"},
+    {"type": "paving", "site": "mar.house", "dx": -4, "dz": -4, "width": 2, "depth": 5, "block": "path"},
+    {"type": "fence_line", "site": "mar.house", "dx": -3, "dz": 3, "length": 3},
+    {"type": "block", "block": "crate", "site": "mar.house", "dx": -3, "dz": -1},
+    {"type": "lamp", "site": "mar.house", "dx": -3, "dz": 1, "name": "lamp.mar"},
 
     // The well in the empty south, behind the gate between the fences; the farmer's crate of apples by the field, and three trees east of it as his orchard
     // (at x 19, not the plan's 17: a crown reaches three columns, and at 17 it would hang over the field's fence).
@@ -356,7 +495,17 @@
     "npc.fisher": { "x": 240, "z": 208, "label": "pescador" },
     // The inn's points (Y04): the stand cell at the foot of the west bed (the bed covers cols 1 and 2 of row 5; this is col 3), where the player sleeps (Y05), and the cell behind the counter where the innkeeper Rosa stands (Y06).
     "bed.inn": { "x": 279, "z": 231, "label": "cama" },
-    "npc.innkeeper": { "x": 282, "z": 227 }
+    "npc.innkeeper": { "x": 282, "z": 227 },
+    // ON05: front-door / cottage landmarks and resident bed points across all eight homes.
+    "cottage.luna": { "x": 260, "z": 211, "label": "casa" },
+    "bed.luna": { "x": 258, "z": 216 },
+    "bed.mar": { "x": 247, "z": 214 },
+    "bed.baker": { "x": 283, "z": 202 },
+    "bed.smith": { "x": 308, "z": 203 },
+    "bed.farmer": { "x": 305, "z": 210 },
+    "bed.mayor": { "x": 306, "z": 224 },
+    "bed.shopkeeper": { "x": 292, "z": 208 },
+    "bed.innkeeper": { "x": 290, "z": 230 }
   },
 
   // The forest: a tree tried in every 3 x 3 square, kept on the valley floor with this chance, thinner higher up and gone above the tree line.
@@ -368,6 +517,8 @@
     "shoreClear": 9, "shoreFade": 14, "shoreKeep": 8,
     "clearings": [
       { "site": "village", "radius": 36, "fade": 24, "keep": 5 },
+      { "site": "luna.cottage", "radius": 11, "fade": 8, "keep": 10 },
+      { "site": "mar.house", "radius": 9, "fade": 6, "keep": 10 },
       { "site": "meadow.north", "radius": 22, "fade": 12, "keep": 0 },
       { "site": "meadow.south", "radius": 22, "fade": 12, "keep": 0 }
     ],

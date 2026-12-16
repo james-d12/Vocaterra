@@ -36,7 +36,7 @@ public sealed class AmbientPlaces
     /// <param name="fire">The fire ring the fire bed sits at when it is lit (the guide's camp ring, <c>firering</c>; Y08), or <see langword="null"/>.</param>
     /// <param name="lamps">The lamps of the village.</param>
     /// <param name="named">The named places (for the sound log).</param>
-    public AmbientPlaces(Point2? village, Point2? waterfall, Point2? lake, IReadOnlyList<Point2> river, Point2? fire, IReadOnlyList<Point2> lamps, IReadOnlyList<NamedPlace> named)
+    public AmbientPlaces(Point2? village, Point2? waterfall, Point2? lake, IReadOnlyList<Point2> river, Point2? fire, IReadOnlyList<Point2> lamps, IReadOnlyList<NamedPlace> named, IReadOnlyList<Point2>? workshops = null, IReadOnlyList<Point2>? hearths = null)
     {
         Village = village;
         Waterfall = waterfall;
@@ -45,6 +45,8 @@ public sealed class AmbientPlaces
         Fire = fire;
         Lamps = lamps ?? throw new ArgumentNullException(nameof(lamps));
         Named = named ?? throw new ArgumentNullException(nameof(named));
+        Workshops = workshops ?? [];
+        Hearths = hearths ?? [];
     }
 
     /// <summary>The village's middle.</summary>
@@ -68,6 +70,12 @@ public sealed class AmbientPlaces
     /// <summary>The named places.</summary>
     public IReadOnlyList<NamedPlace> Named { get; }
 
+    /// <summary>Quiet village workshop sound sources such as the smithy anvil (ON05).</summary>
+    public IReadOnlyList<Point2> Workshops { get; }
+
+    /// <summary>Active village hearths such as the smithy forge and bakery oven (ON05).</summary>
+    public IReadOnlyList<Point2> Hearths { get; }
+
     /// <summary>Reads the places of a scene layout: its sites, river, lake, waterfall, fire rings and lamps.</summary>
     /// <param name="layout">The layout.</param>
     public static AmbientPlaces From(SceneLayout layout)
@@ -78,14 +86,18 @@ public sealed class AmbientPlaces
         var river = layout.River is { } spec ? spec.Path.Select(static p => Middle(p.X, p.Z)).ToList() : new List<Point2>();
         var lamps = layout.Props.Where(static p => p.Type == "lamp").Select(static p => Middle(p.X, p.Z)).ToList();
         var fire = layout.Props.FirstOrDefault(static p => p.Type == "fire_ring" && p.Name == "firering") is { } ring ? Middle(ring.X, ring.Z) : (Point2?)null;
+        var workshops = layout.Props.Where(static p => p.Name == "anvil").Select(static p => Middle(p.X, p.Z)).ToList();
+        var hearths = layout.Props.Where(static p => p.Name is "forge" or "oven").Select(static p => Middle(p.X, p.Z)).ToList();
         var named = new List<NamedPlace>();
         foreach (var site in layout.Sites)
         {
             var reach = site.Name switch
             {
                 "camp.player" or "camp.ledge" => 12, // the mountain ledge: wind, no fire since Y08
-                "camp.guide" => 16,
-                "village" => 22,
+                "camp.guide" or "forest.clearing" => 16,
+                "village" => 26,
+                "luna.cottage" => 10,
+                "mar.house" => 8,
                 "waterfall" => 12,
                 "lake" => 30,
                 "bridge.west" or "bridge.east" => 6,
@@ -97,7 +109,7 @@ public sealed class AmbientPlaces
             }
         }
 
-        return new AmbientPlaces(SiteAt("village"), SiteAt("waterfall"), SiteAt("lake"), river, fire, lamps, named);
+        return new AmbientPlaces(SiteAt("village"), SiteAt("waterfall"), SiteAt("lake"), river, fire, lamps, named, workshops, hearths);
     }
 }
 
@@ -170,7 +182,7 @@ public static class AmbientBeds
         Wind => 0.5,
         River => 0.45,
         Waterfall => 0.6,
-        Village => 0.35,
+        Village => 0.25, // ON05: gentler village bed so speech and nearby activities stay clear
         Surf => 0.5, // the waves' swell is a broad low rush like the river's: the same sort of level
         Cave => 0.3, // quieter than every other bed: a cave is still
         Insects => 0.46, // E10: the cricket loop is 3.8 dB quieter in RMS than the old two-tone whine (0.077 against 0.119), so the gain keeps the level at the bed
@@ -372,6 +384,18 @@ public static class AmbientBeds
             }
         }
 
+        // ON05: village hearths (forge and bakery oven) crackle softly nearby, quieter at night.
+        var hearthTime = 0.25 + (0.75 * daylight);
+        foreach (var hearth in places.Hearths)
+        {
+            var hearthWeight = 0.65 * hearthTime * Falloff(Distance(here, hearth), 2, 12);
+            if (hearthWeight > fireWeight)
+            {
+                fireWeight = hearthWeight;
+                firePan = Pan(listener, hearth);
+            }
+        }
+
         return
         [
             new BedInput(Wind, windWeight * open),
@@ -385,6 +409,33 @@ public static class AmbientBeds
             new BedInput(Surf, surfWeight * open),
             new BedInput(Cave, under),
         ];
+    }
+
+    /// <summary>Returns the localised weight and stereo pan of daytime village workshop sounds (ON05).</summary>
+    public static (double Weight, double Pan) WorkshopAt(AmbientPlaces places, Listener listener, AtmosphereSnapshot atmosphere)
+    {
+        ArgumentNullException.ThrowIfNull(places);
+        var daylight = Math.Clamp(atmosphere.Daylight, 0, 1);
+        if (places.Workshops.Count == 0 || daylight < 0.35)
+        {
+            return (0, 0);
+        }
+
+        var here = new Point2(listener.X, listener.Z);
+        var bestWeight = 0.0;
+        var bestPan = 0.0;
+        var dayScale = Math.Clamp((daylight - 0.35) / 0.4, 0, 1);
+        foreach (var workshop in places.Workshops)
+        {
+            var weight = dayScale * Falloff(Distance(here, workshop), 3, 20);
+            if (weight > bestWeight)
+            {
+                bestWeight = weight;
+                bestPan = Pan(listener, workshop);
+            }
+        }
+
+        return (bestWeight, bestPan);
     }
 
     /// <summary>The name of the place a listener is in, for the sound log: a named site near it, the heights, or the valley.</summary>

@@ -128,6 +128,7 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
     private float _eyeSky = 1f;
     private PrecipitationState _precipitation = PrecipitationState.None;
     private readonly PrecipitationRenderer _rain;
+    private readonly VillageAmbienceRenderer _villageAmbience;
     private LightBand _band;
     private GraphicsEffects _effects = GraphicsEffects.All;
     private SkyLook _rawLook;
@@ -213,6 +214,7 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         };
         _sky = new SkyRenderer(device, look);
         _rain = new PrecipitationRenderer(device, grid, log);
+        _villageAmbience = new VillageAmbienceRenderer(device);
         _lights = new ChunkLightIndex(grid);
         _grassBiomeAt = biomeAt;
         _skyExposure = naturalSurface is null ? null : new SkyExposure(grid, naturalSurface);
@@ -229,6 +231,9 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
             WriteQuadIndices(_scratchIndices, i);
         }
     }
+
+    /// <summary>Sets the world-space chimney/hearth smoke emitters for subtle village ambience (ON05).</summary>
+    public void SetSmokeSources(IReadOnlyList<Vector3> sources) => _villageAmbience.SetSources(sources);
 
     /// <summary>The lanterns and post torches of the world (S15): the places the glow comes from, kept current by the light index (<see cref="ChunkLightIndex"/>) as lights are placed, removed, installed or evicted.</summary>
     public IReadOnlyList<BlockPos> Lights => _lights.All;
@@ -621,6 +626,7 @@ public sealed partial class VoxelRenderer : IDisposable, IChunkResidencyListener
         _solid.Dispose();
         _sky.Dispose();
         _rain.Dispose();
+        _villageAmbience.Dispose();
     }
 
 }

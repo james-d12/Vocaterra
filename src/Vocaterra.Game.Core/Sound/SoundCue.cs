@@ -208,6 +208,11 @@ public enum SoundCue
 
     /// <summary>A soft step on a packed earth path or trail.</summary>
     FootPath,
+
+    // ---- ON05: quiet localised village workshop ambience ----
+
+    /// <summary>A quiet distant hammer tap on the smithy anvil by day (ambient, ducks during speech).</summary>
+    WorkshopAnvil,
 }
 
 /// <summary>The category and the wire name of each cue.</summary>
@@ -226,7 +231,7 @@ public static class SoundCues
         SoundCue.FootGrass or SoundCue.FootDirt or SoundCue.FootPath or SoundCue.FootGravel or SoundCue.FootStone or SoundCue.FootWood or SoundCue.FootSand or SoundCue.FootSnow
             or SoundCue.FootWater or SoundCue.Jump or SoundCue.Land => SoundCategory.Sfx,
         SoundCue.WaterSplash or SoundCue.UnderwaterBubbles => SoundCategory.Sfx,
-        SoundCue.BirdChirp or SoundCue.FireCrackle => SoundCategory.Ambient,
+        SoundCue.BirdChirp or SoundCue.FireCrackle or SoundCue.WorkshopAnvil => SoundCategory.Ambient,
         _ => SoundCategory.Ui,
     };
 

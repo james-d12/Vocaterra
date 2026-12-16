@@ -52,6 +52,26 @@ public static class SoundTextures
         return buffer;
     }
 
+    /// <summary>A quiet distant smithy anvil tap (ON05): warm muted metallic ring that never masks speech.</summary>
+    public static float[] WorkshopAnvil(PresentationRng rng)
+    {
+        var buffer = SoundSynth.Silence(0.38);
+        var fundamental = rng.NextBetween(690, 760);
+        var overtone = fundamental * 1.49;
+        for (var i = 0; i < buffer.Length; i++)
+        {
+            var t = i / (double)Rate;
+            var attack = Math.Min(1.0, t / 0.003);
+            var fade = Math.Min(1.0, (buffer.Length - i) / (double)(Rate / 50));
+            var body = Math.Sin(2 * Math.PI * fundamental * t) * Math.Exp(-t * 11.5);
+            var ring = Math.Sin(2 * Math.PI * overtone * t) * Math.Exp(-t * 17.0) * 0.38;
+            var strike = Noise(rng) * Math.Exp(-t * 95) * 0.25;
+            buffer[i] = (float)((body + ring + strike) * attack * fade * 0.55);
+        }
+
+        return buffer;
+    }
+
     /// <summary>A gravel step: a handful of small grains that crunch within a third of a second, over a low rumble.</summary>
     public static float[] Gravel(PresentationRng rng)
     {

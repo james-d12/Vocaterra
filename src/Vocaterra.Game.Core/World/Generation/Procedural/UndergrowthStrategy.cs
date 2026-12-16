@@ -33,6 +33,17 @@ internal sealed class UndergrowthStrategy : IDecorationStrategy
             return BlockId.Air;
         }
 
+        // ON05: deterministic wild berry clusters in grassy woodland/meadow procedural biomes.
+        if (column.Ground == BlockId.Grass && column.Row.Decor.Density > 0)
+        {
+            var berryPatch = _noise.Value(7, column.X, column.Z, 24);
+            var berryRoll = _noise.Column(14, column.X, column.Z) * 1000 / 4096;
+            if (berryPatch > 3350 && berryRoll < 18)
+            {
+                return berryRoll < 14 ? BlockId.BerryBush : BlockId.Bush;
+            }
+        }
+
         var patch = 70 + (_noise.Value(3, column.X, column.Z, PatchCell) * 30 / 4096); // 70 to 100 percent of the density
         var pick = _noise.Column(10, column.X, column.Z) * 1000 / 4096; // 0 to 999
         if (pick * 100 >= column.Row.Decor.Density * patch)

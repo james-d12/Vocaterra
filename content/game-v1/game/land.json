@@ -5,6 +5,8 @@
   "about": "Where the player may build and where land can be bought (Y09, D-game-32 (c)). (notes: content/notes/game/land.md)",
   "protectedSites": [
     { "site": "village", "protection": "village", "margin": 2, "includeBlend": true },
+    { "site": "luna.cottage", "protection": "village", "margin": 2, "includeBlend": true },
+    { "site": "mar.house", "protection": "village", "margin": 2, "includeBlend": true },
     { "site": "camp.guide", "protection": "camp", "margin": 2, "includeBlend": false }
   ],
   "protectedBlocks": [

@@ -89,6 +89,12 @@ void main()
                     p.y += uWaveAmount * (sin((p.x * 1.9) + (uTime * 1.7)) + sin((p.z * 2.3) - (uTime * 1.3)) + sin(((p.x + p.z) * 1.1) + (uTime * 0.9))) * 0.3333;
                 }
             }
+            else if (uWater == 0 && (flags & 2u) != 0u)
+            {
+                // ON05: gentle breeze sway for foliage tips (roots stay fixed on the ground).
+                p.x += sin((uTime * 1.45) + (p.x * 0.7) + (p.z * 0.55)) * 0.032;
+                p.z += cos((uTime * 1.15) + (p.z * 0.8) - (p.x * 0.45)) * 0.022;
+            }
         }
     }
 
