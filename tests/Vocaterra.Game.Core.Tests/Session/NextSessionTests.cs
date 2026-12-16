@@ -40,15 +40,11 @@ public sealed class NextSessionTests
         Assert.True(SleepOffer.AtFire(session, free: true));
         Assert.False(SleepOffer.AtFire(session, free: false)); // a panel, a screen or an NPC under the crosshair comes first
         Assert.Equal("E: sleep until morning (session 2)", SleepOffer.PromptText(session));
-        Assert.Equal("Enter: sleep until morning and start session 2", SleepOffer.CardText(session));
-        Assert.True(SleepOffer.OnCard(session, cardUp: true, free: true));
-        Assert.False(SleepOffer.OnCard(session, cardUp: false, free: true));
 
         session.SleepOffered = false; // a playtest: one session per run
         Assert.Equal("Session complete: you have a room at the inn", Hud(session));
         Assert.False(session.CanSleep);
         Assert.False(SleepOffer.AtFire(session, free: true));
-        Assert.False(SleepOffer.OnCard(session, cardUp: true, free: true));
     }
 
     [Fact]
@@ -83,7 +79,6 @@ public sealed class NextSessionTests
 
         Assert.False(session.AtSleepPlace);
         Assert.False(SleepOffer.AtFire(session, free: true));
-        Assert.False(SleepOffer.OnCard(session, cardUp: true, free: true)); // Y01: away from a usable sleep place the card offers no sleep (the arrow says where to go)
 
         Sleep(session);
 

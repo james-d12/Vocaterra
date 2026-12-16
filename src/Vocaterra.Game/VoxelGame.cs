@@ -332,10 +332,7 @@ public sealed partial class VoxelGame : IDisposable
                 }
             },
             Console.WriteLine,
-            _diaryScreen,
-            _listen);
-        _pump.PracticeCompleted = _bookScreen.CompletePractice;
-        _dialogueScreen.OnPractisePhrase = phraseId => _ = _bookScreen.StartConversationPractice(phraseId);
+            _diaryScreen);
         _controlLines = new ControlsPageCache(session.Locale, () => _drawer.View.Fonts.Get(FontProvider.NativeSize));
         var menuTabs = MenuRows.Tabs(_settings, _playtest ? null : TestingHooksNow(), _speechModels);
         _menu = new MenuScreen(
@@ -552,7 +549,7 @@ public sealed partial class VoxelGame : IDisposable
         _screens = new ScreenStack(
             [_menu, _micScreen, _checks, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel],
             [_menu, _checks, _micScreen, _bedtimeOffer, _bookScreen, _dialogueScreen, _inventoryPanel, _craftingPanel, _creativePanel, _stationPanel]);
-        var openBook = new DelegateCommand(() => _bookScreen.OpenFromWorld(_ending, _sim.Tick, _swallow));
+        var openBook = new DelegateCommand(_bookScreen.Open);
         _worldInput = new WorldInput(_sim, _look, _live, new DelegateCommand(() => _session.EatSelected()), session.Data.Needs, cell => _session.PlantOn(cell), cell => _session.UseStake(cell), cell => _session.UseCampKit(cell));
         var commands = new GameCommands(
             ToggleView: new DelegateCommand(ToggleView),
@@ -575,22 +572,12 @@ public sealed partial class VoxelGame : IDisposable
             OpenCraftAnything: new DelegateCommand(() => _creativePanel.Open()),
             OpenStation: new DelegateCommand(OpenStationAimed),
             OpenInventory: new DelegateCommand(_inventoryPanel.Open),
-            OpenMenu: new DelegateCommand(() =>
-            {
-                if (_ending.Visible(_sim.Tick))
-                {
-                    _ending.Dismiss(); // Esc takes the closing card down first (S17); the next Esc opens the menu
-                }
-                else
-                {
-                    _menu.Open();
-                }
-            }),
+            OpenMenu: new DelegateCommand(() => _menu.Open()),
             Sleep: new DelegateCommand(() => SleepNow("the player")),
             DrinkByHand: new DelegateCommand(() => _session.DrinkByHand()),
             TakeBelongings: new DelegateCommand(() => _session.TakeBelongings()));
         _globalKeys = KeyBindings.Global(commands, options.Playtest);
-        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, () => CardOffersSleep, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation, () => _sim.CraftAnything);
+        _worldKeys = KeyBindings.World(commands, () => _aimed is not null, () => _session.Tips.Current is not null, () => FireOffersSleep || FireNotTired, () => _session.AimedAtWater, () => _session.AimedAtChest, AimedAtStation, () => _sim.CraftAnything);
         // The session log (S11) is opened first, so the battery's start is in it; the battery's plan is the bundle's items in the seeded order of its kind.
         (_sessionDirectory, _log, _autosave) = SessionStart.Open(options, session, _micCheck is not null, _toasts, _playtestFlow, _saves, OnAppliedTurn, Console.WriteLine);
         if (options.Check is { } battery)

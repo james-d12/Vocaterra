@@ -388,9 +388,9 @@ public sealed class SessionLog : IDisposable, ICheckLog
         FlushEvents(session);
     }
 
-    /// <summary>The session's summary card (X04, R01), written when the session is complete: one line per row of the card, as the learner saw it.</summary>
-    /// <param name="lines">The card's lines.</param>
-    /// <param name="tick">The simulation tick the card came up at.</param>
+    /// <summary>Records the session report when the first journey is complete.</summary>
+    /// <param name="lines">The lines of the report.</param>
+    /// <param name="tick">The simulation tick when the session ended.</param>
     /// <param name="needsRate">The drive rate setting (N09), named in the line when it is not 1 so a playtest's numbers say what rate they ran at.</param>
     public void SessionSummary(IReadOnlyList<string> lines, long tick, double needsRate = 1)
     {

@@ -175,16 +175,16 @@ public sealed class OpeningAndEndingTests
 
         Assert.True(session.SessionComplete);
         Assert.True(session.TalkOpen);
-        Assert.False(ending.Update(session, 100)); // her talk panel is up: the card does not cover it
+        Assert.False(ending.Update(session));
         Assert.False(ending.Begun);
 
         session.EndTalk();
-        Assert.True(ending.Update(session, 200));
+        Assert.True(ending.Update(session));
 
         Assert.Equal("innkeeper", ending.Speaker);
         Assert.Equal("Buenas noches. Tu cama está allí.", ending.Spanish);
         Assert.Equal("Good night. Your bed is over there.", ending.English);
-        Assert.False(ending.Update(session, 201)); // once
+        Assert.False(ending.Update(session)); // once
     }
 
     [Fact]

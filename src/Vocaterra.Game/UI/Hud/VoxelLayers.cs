@@ -169,7 +169,7 @@ public sealed class BeaconArrowLayer : IFrameLayer
     /// <param name="soft">Rectangles the label keeps clear of when there is room (the head and the bubble), or <see langword="null"/> to treat <paramref name="avoid"/> alone, as before.</param>
     internal static (EdgeArrow Arrow, string Text, PixelBox? Box)? LabelFor(FrameView view, IReadOnlyList<PixelBox> avoid, IReadOnlyList<PixelBox>? soft = null)
     {
-        if (view.Ending is not null || view.Beacon is not { Target: { } target } beacon || view.Camera3D is not { } camera)
+        if (view.Beacon is not { Target: { } target } beacon || view.Camera3D is not { } camera)
         {
             return null;
         }

@@ -17,10 +17,9 @@ screen and takes the keyboard while it is open. Every title, tab, label and key 
   shown at the bottom right. The book reads at 1280 x 720.
 - **Objectives.** See the current story task, accepted orders, available side tasks and completed objectives. Each entry shows its progress, person and destination where applicable. Pin one to the HUD.
   Finishing it clears the pin. The pin and favourite phrases survive a save.
-- **Search and practice.** Press **/** to search nouns, verbs, phrases and **What I said**. Accents are optional.
-  Filter history by speaker, lesson and mistakes. Choose **Practise** on a phrase or correction.
-  Type the answer or hold **F4** to speak when voice is available. Practice leaves the live conversation,
-  inventory, money and objectives unchanged. Close practice to return to the selected entry.
+- **Search and favourites.** Press **S** to search nouns, verbs, phrases and **What I said**. Accents are optional.
+  Filter history by speaker, lesson and mistakes. Select a phrase and press **F** to save it or remove it from favourites.
+  Use the speaker buttons to hear a phrase again. To repeat a completed lesson, choose **Practise again** on **Lessons** and talk to its teacher.
 - **Nouns.** The catalogue words as they were (seen or `¿?`, the icon, heard, read, said, correct and the three pips), then every other noun the learner
   used (from the record's word rows), each with its article from the bundle's morphology (`el agua`, `la botella`), the forms used with their counts, and
   the last sentence (with its English when the sentence is a phrase of the sheet). A fixed expression (`por favor`) and an interjection (`gracias`) are not

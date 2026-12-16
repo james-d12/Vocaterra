@@ -141,9 +141,6 @@ public sealed class DialogueScreen : IScreen
     /// <summary>Optional hit-tester for the collapsible "Puedes decir" suggestions list inside chat (ON03).</summary>
     public Func<int, int, SuggestionHit?>? SuggestionActionAt { get; set; }
 
-    /// <summary>Optional callback invoked when the player clicks Practise on a suggestion to open direct journal practice (ON03).</summary>
-    public Action<string>? OnPractisePhrase { get; set; }
-
     /// <summary>
     /// The panel's keys while it is open. In the speech-button mode R, S, H, N, W (or Tab), 1 to 3 press the buttons, V or Space held talks and
     /// Enter presses the Escribir button when typing is on offer; in the typing mode Enter sends, Tab or Esc go back to the buttons and the editing
@@ -314,13 +311,6 @@ public sealed class DialogueScreen : IScreen
                 return;
             }
 
-            if (input.Pressed(GameKey.B) && !selected.ListenOnly)
-            {
-                _swallow.Arm('b');
-                HandleSuggestionHit(new SuggestionHit(SuggestionActionKind.Practise, selected.PhraseId));
-                return;
-            }
-
             if (input.Pressed(GameKey.Enter) && selected.AudioLineId is not null)
             {
                 HandleSuggestionHit(new SuggestionHit(input.Shift ? SuggestionActionKind.PlaySlow : SuggestionActionKind.PlayNormal, selected.PhraseId));
@@ -408,10 +398,6 @@ public sealed class DialogueScreen : IScreen
             case SuggestionActionKind.ToggleFavourite when hit.PhraseId is not null:
                 _ = _session.ToggleFavouritePhrase(hit.PhraseId);
                 _sound.QueueClick(SoundCue.UiClick);
-                break;
-            case SuggestionActionKind.Practise when hit.PhraseId is not null:
-                _sound.QueueClick(SoundCue.UiClick);
-                OnPractisePhrase?.Invoke(hit.PhraseId);
                 break;
         }
     }

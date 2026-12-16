@@ -76,16 +76,15 @@ and Mar's voice each time. Clear grass twice, walk from path to gravel and turn 
 | Place | Player intent | Behaviour |
 | --- | --- | --- |
 | Conversation | Use Spanish with someone | Bring back a familiar phrase when it fits the exchange. Keep a lesson recap short and inside the conversation. |
-| Journal | Find something and practise it now | Start optional practice from a phrase, a correction or a favourite. Return to the same entry afterwards. |
+| Journal | Find and listen to a phrase | Search the journal, revisit a correction, save a favourite or replay a recording. Start a completed lesson again with its teacher. |
 | Diary tab | Describe what happened | Keep guided questions grounded in the day's events, the entries and the optional bedtime offer. Skipping has no progression cost. |
 
 Reuse the existing [phrase progress](../../src/Vocaterra.Game.Core/Language/Phrases/PhraseProgress.cs) and
 [review scheduling](../../src/Vocaterra.Game.Core/Language/Phrases/ReviewDeck.cs). Remove the separate warm-up
-offer at Luna and the trip triggered by **Review now**. Decouple a practice prompt from opening a live NPC turn.
-Practising an order must never spend coins, transfer items or advance a quest. A replay or a favourite earns no
-speaking credit. Keep assisted and independent attempts distinct and respect the existing spacing rules.
+offer at Luna and the trip triggered by **Review now**. Keep speaking practice in conversations.
+Listening to a recording or saving a favourite earns no speaking credit. Keep assisted and independent attempts distinct and respect the existing spacing rules.
 
-**Check.** Practise away from Luna, close and reopen the book, then use the phrase in an appropriate conversation.
+**Check.** Replay a favourite away from Luna, close and reopen the book, then use the phrase in an appropriate conversation.
 Verify one learning history, no duplicate credit and no pending warm-up, daily reminder or new objective.
 
 ## ON03 · One conversation panel
@@ -95,7 +94,7 @@ out-of-chat tasks. Keep the latest exchange readable at the chosen text size, ex
 player scroll back. Rewrite wordy introductions and remove repeated control instructions.
 
 Fold *Puedes decir* into a collapsible list. Let the NPC finish speaking. Each suggestion has its own meaning,
-normal and slow audio, favourite and practice actions. Do not play the list on arrival. Preserve fading help and
+normal and slow audio and a favourite button. Do not play the list on arrival. Preserve fading help and
 keep answers hidden during unaided recall. Make encountered phrases easy to find in the journal.
 
 **Check.** At 1280 × 720 and a larger viewport, try enlarged text, long translations, typing, speech, help,
@@ -109,11 +108,11 @@ and mouse access with the suggestions folded and expanded.
 - Share search across nouns, verbs, phrases and **What I said**. Support Spanish and English where available,
   including conjugated forms. Accept missing accents in searches and retain correct spelling in results.
 - Group **What I said** by session and conversation. Filter by speaker, lesson or mistakes. Show the original,
-  outcome, available correction and a way to try again. Distinguish diary answers from NPC dialogue.
+  outcome and available correction. Distinguish diary answers from NPC dialogue.
 - Put encountered phrases first. Offer favourites and filters for speaker and familiarity. Keep the existing
   Diary tab in the same book. Test additional tabs against the smaller spread before committing to their layout.
 
-**Check.** Find *panadería* using `panaderia`, revisit Mar's exchange, practise a saved phrase, pin a different
+**Check.** Find *panadería* using `panaderia`, revisit Mar's exchange, replay a saved phrase, pin a different
 objective and finish it. Check empty states, long histories, restored selection and current-version save/load.
 
 ## ON05 · Expand the village and grow wild fruit
@@ -214,5 +213,5 @@ can reach the inn comfortably. Adjust these choices, quantities and distances fr
 
 Give a new player no spoken directions. Observe where they hesitate, miss an action or lose Luna. Can they
 explain what Luna needs, find supplies, recognise a phrase on the walk and reach the inn? Can they later find
-that phrase, hear the right voice and practise from the journal without a trip back? Repeat with typed input,
+that phrase, hear the right voice and replay the phrase from the journal without a trip back? Repeat with typed input,
 voice and enlarged text. Record the specific points of confusion before adding more instructions.

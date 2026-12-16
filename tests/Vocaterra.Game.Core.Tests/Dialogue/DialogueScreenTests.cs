@@ -15,20 +15,23 @@ namespace Vocaterra.Game.Core.Tests.Dialogue;
 public sealed class DialogueScreenTests
 {
     [Fact]
-    public void PracticeShortcutAndClickUseTheSameSuggestionAndKeepTalking()
+    public void SuggestionsAllowFavouritesWithoutLeavingTheConversation()
     {
         var (screen, dialogue, session, _) = Make();
         screen.Open("shopkeeper", 'e');
         session.FinishKeyWords();
         var phrase = session.Support.Suggestions[0].PhraseId;
-        var selected = new List<string>();
-        screen.OnPractisePhrase = selected.Add;
         screen.HandleInput(Pressed(GameKey.P));
         Assert.True(dialogue.SuggestionsExpanded);
         screen.HandleInput(Pressed(GameKey.B));
-        screen.SuggestionActionAt = (_, _) => new SuggestionHit(SuggestionActionKind.Practise, phrase);
+        Assert.True(dialogue.SuggestionsExpanded);
+        Assert.False(session.IsFavouritePhrase(phrase));
+        screen.HandleInput(Pressed(GameKey.F));
+        Assert.True(session.IsFavouritePhrase(phrase));
+        screen.SuggestionActionAt = (_, _) => new SuggestionHit(SuggestionActionKind.ToggleFavourite, phrase);
         screen.Click(0, 0);
-        Assert.Equal([phrase, phrase], selected);
+        Assert.False(session.IsFavouritePhrase(phrase));
+        Assert.Empty(session.Learner.History);
         Assert.True(dialogue.IsOpen && session.TalkOpen);
     }
 

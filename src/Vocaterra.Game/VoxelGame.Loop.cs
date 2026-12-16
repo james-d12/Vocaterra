@@ -61,7 +61,7 @@ public sealed partial class VoxelGame
         _log?.Pump(_session); // the replay records and the events of this frame (S11)
         _ = _support.Pump(SayAfterKeyWords); // the shopkeeper's question follows the key words he says (#36)
         _lesson.Pump(); // a lesson step's line goes on the panel (S16)
-        _endingFlow.Update(); // the session's ending (S17): the guide's closing line, the card and the summary
+        _endingFlow.Update(); // the session's ending (S17): Rosa's farewell and the log
 
         if (!_report.Paused)
         {
@@ -160,10 +160,9 @@ public sealed partial class VoxelGame
         view.Eye = eye;
         view.Look = (_look.YawSteps, _look.PitchSteps);
         view.Fps = _stats.Fps;
-        view.Ending = _ending.Visible(_sim.Tick) && SleepFree ? _ending : null;
-        view.Aimed = view.Ending is null ? _aimed : null;
+        view.Aimed = _aimed;
         view.Check = _checks.Screen;
-        view.ShowControlsHint = view.Ending is null && (!_options.IsScreenshotRun || _session.Tips.Enabled);
+        view.ShowControlsHint = !_options.IsScreenshotRun || _session.Tips.Enabled;
         view.Greyscale = _drawer.Colours is { } colours ? colours.Enabled && !colours.AssumeAllKnown : _options.Greyscale; // the book's icons follow the world's colours
         view.Menu = _menu.IsOpen ? _menu : null;
         _camera.Camera.FieldOfView = (float)_settings.FieldOfView; // the menu's field of view
@@ -180,10 +179,9 @@ public sealed partial class VoxelGame
         view.LessonOffer = headingOffer;
         view.LessonStripBox = _dialogue.IsOpen ? null : (LessonLayer.LayoutFor(view, _lesson) is { } lessonStrip ? lessonStrip.Box : null); // ON03: no competing strip while talking
         view.LessonHeading = headingStep is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingStep) : headingOffer is not null ? LessonStripLayout.HeadingParts(view.Session.Locale, headingOffer) : null; // the panel's header (U02)
-        view.SleepPrompt = FireOffersSleep && !_ending.Visible(_sim.Tick) ? SleepOffer.PromptText(_session) : null; // the fire's prompt; the card says it while it is up (V12c)
+        view.SleepPrompt = FireOffersSleep ? SleepOffer.PromptText(_session) : null;
         view.PlotLine = _session.PlotHudLine(); // Y10: the plot's size and price, or "Your land", near it or with the stake in hand
-        view.SleepPrompt ??= BedLocked && !_ending.Visible(_sim.Tick) ? SleepOffer.LockedBedText(_session) : null; // Y05: at the inn's bed before lodging, the bed says it is the inn's
-        view.EndingSleep = CardOffersSleep ? SleepOffer.CardText(_session) : null;
+        view.SleepPrompt ??= BedLocked ? SleepOffer.LockedBedText(_session) : null; // Y05: at the inn's bed before lodging, the bed says it is the inn's
         view.FadeAlpha = (float)_collapseFade;
         view.Needs = _needsHud;
         view.DeathScreen = _deathHold > 0 ? new DeathScreenView(_session.Data.Words.HudLine("hud.camp") ?? string.Empty, _session.Locale.Text("hud.camp"), _session.DeathLine ?? string.Empty) : null;
@@ -230,7 +228,7 @@ public sealed partial class VoxelGame
     // nothing is recorded.
     private void PumpTalk(double seconds)
     {
-        if (_checks.Screen is not { Listening: true } && !_diary.Listening && !_book.Practice.Listening)
+        if (_checks.Screen is not { Listening: true } && !_diary.Listening)
         {
             _micScreen.FeedWhileIdle(seconds);
         }
@@ -269,10 +267,10 @@ public sealed partial class VoxelGame
     private void AutosaveDue() =>
         _autosave?.Run(_sim.Tick, _session.Events, atRest: _session.CanSave && !_dialogue.IsOpen && !_listen.Listening && WorldRunning && !_report.Paused);
 
-    // The sleep at a bed or a lit fire (V12c), from E there, Enter on the closing card or the script's --sleep: the session's own save is restored into it as the next
+    // The sleep at a bed or a lit fire (V12c), from E there or the script's --sleep: the session's own save is restored into it as the next
     // play session (SaveGame.Sleep: the state a load of that save gives), so the session log ends the old session and starts the next as a quit and a load into the same
     // folder write them, the autosave writes the ending session (a load of it starts the session the sleep starts) and starts again as a load starts it, and the
-    // front-end's own state goes back to a new run's: the closing card, the word cards not yet shown, the toasts waiting, the beacon of the start.
+    // front-end's own state goes back to a new run's: the word cards not yet shown, the toasts waiting, the beacon of the start.
     private void SleepNow(string how)
     {
         if (!_session.CanSleep || _dialogue.IsOpen || _session.AtLockedBed) // Y05: a bed that is not the player's yet refuses the scripts' aid too, which sleeps from anywhere while a fire is lit
@@ -382,7 +380,6 @@ public sealed partial class VoxelGame
         SaveGame.Sleep(_session, document, collapse);
         SessionStart.Begin(_log, _options, _session, micCheck: false, check: false); // the session that begins
         _autosave?.Restart(_sim.Tick, _session.Events.Count);
-        _ending.Dismiss();
         _cards.Clear();
         _beacon.Restart();
         _toasts.Clear(); // the old session's toasts are not the new one's: it opens with the morning

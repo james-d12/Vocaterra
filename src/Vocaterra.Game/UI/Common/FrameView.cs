@@ -128,9 +128,6 @@ public sealed class FrameView
     /// <summary>Whether the run is the playtest profile (S22): the facilitator's label has a reserved place and the bubble keeps below it.</summary>
     public bool Playtest { get; init; }
 
-    /// <summary>The closing moment of the session (S17), or <see langword="null"/> when this view has none.</summary>
-    public SessionEnding? Ending { get; set; }
-
     /// <summary>The bug and feature report panel (S21), or <see langword="null"/> when the view has none.</summary>
     public ReportPanel? Report { get; set; }
 
@@ -157,9 +154,6 @@ public sealed class FrameView
 
     /// <summary>The HUD line of the player's plot (Y10, <c>Plot 10 × 10 · price 10 coins</c> or <c>Your land</c>), or <see langword="null"/> when the player is far from it and holds no stake.</summary>
     public string? PlotLine { get; set; }
-
-    /// <summary>The closing card's line offering the sleep for this frame (V12c: <c>Enter: sleep until morning and start session 2</c>), or <see langword="null"/>.</summary>
-    public string? EndingSleep { get; set; }
 
     /// <summary>How black the world is for this frame, 0 (clear) to 1 (black): the fade of a collapse (N03).</summary>
     public float FadeAlpha { get; set; }

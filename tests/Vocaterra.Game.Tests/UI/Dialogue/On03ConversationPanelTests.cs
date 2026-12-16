@@ -11,7 +11,7 @@ namespace Vocaterra.Game.Tests.UI.Dialogue;
 /// <summary>
 /// ON03 acceptance checks: unified conversation panel at 1280x720, enlarged text scales (125%, 150%), and 1920x1080;
 /// inline Continue/lesson instructions without a competing strip; collapsible "Puedes decir" suggestions with individual
-/// normal/slow audio, favourite and practice hit-testing; no auto-play on arrival; answers hidden during unaided recall.
+/// normal/slow audio and favourite hit-testing; no auto-play on arrival; answers hidden during unaided recall.
 /// </summary>
 public sealed class On03ConversationPanelTests
 {
@@ -90,7 +90,8 @@ public sealed class On03ConversationPanelTests
                         Assert.Equal((SuggestionActionKind.PlayNormal, row.Card.PhraseId), (layout.SuggestionActionAt(row.PlayBox.X + 2, row.PlayBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.PlayBox.X + 2, row.PlayBox.Y + 2)?.PhraseId));
                         Assert.Equal((SuggestionActionKind.PlaySlow, row.Card.PhraseId), (layout.SuggestionActionAt(row.SlowBox.X + 2, row.SlowBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.SlowBox.X + 2, row.SlowBox.Y + 2)?.PhraseId));
                         Assert.Equal((SuggestionActionKind.ToggleFavourite, row.Card.PhraseId), (layout.SuggestionActionAt(row.FavBox.X + 2, row.FavBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.FavBox.X + 2, row.FavBox.Y + 2)?.PhraseId));
-                        Assert.Equal((SuggestionActionKind.Practise, row.Card.PhraseId), (layout.SuggestionActionAt(row.PractiseBox.X + 2, row.PractiseBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.PractiseBox.X + 2, row.PractiseBox.Y + 2)?.PhraseId));
+                        Assert.Equal(row.RowBox.Right - 4, row.FavBox.Right);
+                        Assert.Null(layout.SuggestionActionAt(row.PlayBox.X - 2, row.PlayBox.Y + 2));
                     }
                 }
                 else
@@ -145,7 +146,7 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
-    public void SelectedAudioOnlySuggestionScrollsIntoViewAndHasNoAnswerOrPracticeHit()
+    public void SelectedAudioOnlySuggestionScrollsIntoViewAndOnlyOffersPlayback()
     {
         var session = TestGame.NewSession();
         var suggestions = Enumerable.Range(0, 14).Select(i => new SupportCard($"ask{i}", "", "", [], $"line{i}") { ListenOnly = true }).ToList();
@@ -155,7 +156,7 @@ public sealed class On03ConversationPanelTests
         Assert.Equal("ask13", row.Card.PhraseId);
         Assert.Equal(SuggestionActionKind.PlayNormal, layout.SuggestionActionAt(row.PlayBox.X + 1, row.PlayBox.Y + 1)?.Kind);
         Assert.Equal(SuggestionActionKind.PlaySlow, layout.SuggestionActionAt(row.SlowBox.X + 1, row.SlowBox.Y + 1)?.Kind);
-        Assert.Null(layout.SuggestionActionAt(row.PractiseBox.X + 1, row.PractiseBox.Y + 1));
+        Assert.Null(layout.SuggestionActionAt(row.RowBox.Right - 2, row.RowBox.Y + 2));
         Assert.Null(layout.SuggestionActionAt(row.FavBox.X + 1, row.FavBox.Y + 1));
     }
 

@@ -358,7 +358,6 @@ public sealed partial class VoxelGame
     {
         _dialogueScreen.CancelListening();
         _diaryScreen.CancelListening();
-        _bookScreen.CancelListening();
         if (_checks.Screen is { Listening: true })
         {
             _checks.CancelListening();
@@ -422,10 +421,7 @@ public sealed partial class VoxelGame
 
         if (_bookScreen.TakesText)
         {
-            if (!_book.Practice.IsActive || !_swallow.Take(args.Character))
-            {
-                _bookScreen.Type(args.Character, InputDevices.AltHeld());
-            }
+            _bookScreen.Type(args.Character, InputDevices.AltHeld());
             return;
         }
 

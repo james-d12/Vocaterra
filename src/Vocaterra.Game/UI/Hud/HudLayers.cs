@@ -33,7 +33,7 @@ public sealed class ObjectiveLayer : IFrameLayer
     // The tracker's rows and box for a frame, or null when there is no tracker (U01).
     private static (List<List<ObjectivePiece>> Rows, PixelBox Box)? PlanFor(FrameView view, FontStashSharp.SpriteFontBase font)
     {
-        if (view.Ending is not null || view.Objective is not { } objective)
+        if (view.Objective is not { } objective)
         {
             return null;
         }
@@ -146,7 +146,7 @@ public sealed class PlaytestHintLayer : IFrameLayer
     /// <inheritdoc />
     public void Draw(SpriteBatch spriteBatch, FrameView view)
     {
-        if (view.Check is not null || view.Ending is not null)
+        if (view.Check is not null)
         {
             return;
         }

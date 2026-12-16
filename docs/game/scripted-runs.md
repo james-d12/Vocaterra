@@ -247,7 +247,7 @@ captured in the one worktree; `main`'s merge `0cf674b` is older than `ccf8187`, 
 
 ## By hand (a live run)
 
-What no script reaches: walk and look with the mouse, **E**, **T** and **V** on each NPC (hold V to talk), **Enter** on the closing card and **E** at the lit
+What no script reaches: walk and look with the mouse, **E**, **T** and **V** on each NPC (hold V to talk), and **E** at the lit
 fire (sleep, V12c; not while a lesson step waits), the panel's buttons with keys and
 the mouse, **Esc** at each level (a recording, a turn thinking, the text box, the panel), **F8** then type then **Esc** (nothing kept) and
 **F8** then **Ctrl+Enter** (saved), **F6**, **J** (Tab, the arrows, the wheel, a click on a tab, Enter and Shift+Enter on a row, P), **I**, **C**

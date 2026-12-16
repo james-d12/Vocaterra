@@ -18,7 +18,7 @@ public sealed record SleepPlace(string Id, string? Point, BlockPos Cell, string 
 /// <summary>
 /// The places the player can sleep at (Y01): the authored ones (<see cref="NeedsData.SleepPlaces"/>) resolved against the scene's points, and the ones added and removed while the game
 /// runs. A place whose point the scene lacks is left out. A fire is usable while a lit ring stands at it, read from the world when asked; a bed when its access is met (<c>lodging</c>
-/// is met by the flag the session gives). Sleeping, the prompt, the closing card, the arrow to bed and the waking after a death all ask this list. It reads the world and holds no clock.
+/// is met by the flag the session gives). Sleeping, the prompt, the arrow to bed and the waking after a death all ask this list. It reads the world and holds no clock.
 /// </summary>
 public sealed class SleepPlaces
 {

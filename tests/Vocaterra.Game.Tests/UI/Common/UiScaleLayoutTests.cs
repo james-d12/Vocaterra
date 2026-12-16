@@ -20,7 +20,6 @@ using Vocaterra.Game.UI.Hud;
 using Vocaterra.Game.UI.Inventory;
 using Vocaterra.Game.UI.Lesson;
 using Vocaterra.Game.UI.Menu;
-using Vocaterra.Game.UI.Overlays;
 using Vocaterra.Game.UI.Report;
 using Xunit.Abstractions;
 
@@ -563,7 +562,7 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         output.WriteLine($"{canvas.Width}x{canvas.Height}: cover {g.Panel.Width} x {g.Panel.Height}, ribbons {ribbons.Min(static r => r.Width)}..{ribbons.Max(static r => r.Width)} px, {g.LinesVisible} list lines, detail {g.DetailRight - g.DetailLeft} px wide");
     }
 
-    // ---- The report panel, the mic check, the inventory, the crafting panel, the controls help and the closing card.
+    // ---- The report panel, the mic check, the inventory, the crafting panel and the controls help.
 
     [Theory]
     [MemberData(nameof(Cases))]
@@ -702,33 +701,6 @@ public sealed class UiScaleLayoutTests(ITestOutputHelper output)
         }
 
         output.WriteLine($"{canvas.Width}x{canvas.Height}: rows {layout.RowWidth} px wide, station column {(station is null ? "left out" : "at " + station)}");
-    }
-
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void TheClosingCardKeepsTheFarewellDirectionsAndShortcutsSeparateAtEveryScale(int windowWidth, int windowHeight, int scale)
-    {
-        var canvas = Canvas(windowWidth, windowHeight, scale);
-        var window = Whole(canvas);
-        foreach (var speechRows in new[] { 1, 2 })
-        {
-            foreach (var phraseRows in new[] { 0, 1, 2 })
-            {
-                var layout = new EndingLayout(canvas.Width, canvas.Height, speechRows, speechRows, phraseRows, phraseRows, 2);
-                Assert.True(Inside(layout.Box, window), $"the closing card {layout.Box} is outside the canvas");
-                Assert.Equal(layout.Header.Bottom, layout.Dialogue.Y);
-                Assert.Equal(layout.Dialogue.Bottom, layout.Phrase.Y);
-                Assert.Equal(phraseRows == 0, layout.Phrase.Height == 0);
-                Assert.Equal(layout.Phrase.Bottom, layout.Direction.Y);
-                Assert.Equal(layout.Direction.Bottom, layout.Keys.Y);
-                Assert.Equal(layout.Keys.Bottom, layout.Box.Bottom);
-                var room = layout.Box.Width - (2 * EndingLayout.Side);
-                var ui = English.Value;
-                Assert.True(Small(ui.Ui("endingBed")) <= room - 38);
-                Assert.True(Small(ui.Ui("endingReady")) <= room - 38);
-                Assert.True(Small(ui.Ui("endingPractice") + ui.Ui("sessionCompleteKeys")) + 100 <= room);
-            }
-        }
     }
 
     [Theory]

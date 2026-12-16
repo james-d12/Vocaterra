@@ -73,7 +73,7 @@ switch for it, so `MouseLook` calls `SDL_SetRelativeMouseMode` and `SDL_GetRelat
 pointer to the middle of the window if that library cannot be reached); **Esc** frees the mouse and a click takes it back. Hold the **left
 button** on a gatherable block (a trunk, a berry bush) to gather it, the **right button** places the selected item in the cell in front of the
 face the crosshair is on, `1`..`0` and the wheel pick the hotbar slot, **I** or **E** the inventory, **C** (or **E** with the crosshair on the
-workbench) the crafting panel, **E** at the player's own lit fire once the session's work is done (or **Enter** on the closing card) a sleep until the next play session (V12c: `SleepOffer`,
+workbench) the crafting panel, **E** at the player's own lit fire once the session's work is done a sleep until the next play session (V12c: `SleepOffer`,
 `SaveGame.Sleep`; `docs/game/lessons.md`, "The next session: sleep at the fire"), **J** the book (S20; the selected book item, used with the right button, opens the same book), **F3** the debug overlay. The camera eases over a step-up (`CameraEase`: the eye lifts a block in
 one tick; the camera holds the old height and lets it go over 8 ticks).
 
@@ -369,7 +369,7 @@ in `tests/Vocaterra.Game.Core.Tests`, in the same folders as their classes (R16)
   `docs/game/architecture.md` for the native-asset trim).
 - The back buffer is read after the frame is drawn and before the swap; on DesktopGL it comes back upright (checked), not flipped.
 - **S17.** `GuideApproach` opens the panel on the guide when the player walks up to her and her lesson is waiting (or her transfer offer is, once the camp is
-  done); `SessionEnding` and `EndingLayer` are the closing card; `SpeechButtons.TextFor` and `HintsFor` add the English to the buttons and the hold-to-talk hint (a
+  done); `SessionEnding` supplies the farewell and session log; `SpeechButtons.TextFor` and `HintsFor` add the English to the buttons and the hold-to-talk hint (a
   second row of buttons when they do not fit the panel); `--lesson-run <id>` runs a whole lesson in a scripted run (walks to the NPC, types each answer, walks to the
   fruit and back for a `do` step) and `--lesson` takes the guide's `first-words`; the recap ends on the book's phrases page (`LessonFrontend.OnRecapDone`; a
   scripted run does not open it and asks for `--journal --journal-phrases` instead). The post-check of a playtest starts when the session is complete

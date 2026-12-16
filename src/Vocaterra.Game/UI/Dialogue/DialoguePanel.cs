@@ -281,7 +281,6 @@ public sealed class DialoguePanel : IFrameLayer
                 {
                     var isFav = view.Session.IsFavouritePhrase(row.Card.PhraseId);
                     DrawMiniButton(spriteBatch, view, font, row.FavBox, isFav ? "*" : "+", mouse, isFav ? HintColor : null);
-                    DrawMiniButton(spriteBatch, view, font, row.PractiseBox, ui.Ui("practise"), mouse, ChoiceBorder);
                 }
             }
         }

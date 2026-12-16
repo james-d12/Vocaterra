@@ -16,10 +16,10 @@ public sealed class KeyBindingsTests
     }
 
     [Fact]
-    public void TheClosingCardKeepsTheJournalShortcutEvenWhenAimingAtRosaNearABed()
+    public void TheJournalShortcutStillWorksWhileAimingAtRosaNearABed()
     {
         var (commands, ran) = Commands();
-        var world = KeyBindings.World(commands, static () => true, static () => true, static () => true, static () => true);
+        var world = KeyBindings.World(commands, static () => true, static () => true, static () => true);
         Assert.True(world.RunFirst(Pressed(GameKey.J)));
         Assert.Equal(["OpenBook"], ran);
     }
@@ -66,7 +66,7 @@ public sealed class KeyBindingsTests
     public void EAtThePlayersLitFireSleepsAfterAnNpcAndBeforeTheInventory(bool aimed, bool atFire, string expected)
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, static () => false, () => atFire).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, () => atFire).RunFirst(Pressed(GameKey.E)));
         Assert.Equal([expected], ran);
     }
 
@@ -77,7 +77,7 @@ public sealed class KeyBindingsTests
     public void EAtWaterDrinksByHandAfterTheNpcAndBeforeTheInventory(bool aimed, bool atWater, string expected)
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, static () => false, static () => false, () => atWater).RunFirst(Pressed(GameKey.E)));
+        Assert.True(KeyBindings.World(commands, () => aimed, static () => false, static () => false, () => atWater).RunFirst(Pressed(GameKey.E)));
         Assert.Equal([expected], ran);
     }
 
@@ -109,15 +109,11 @@ public sealed class KeyBindingsTests
     }
 
     [Fact]
-    public void EnterOnTheClosingCardSleepsBeforeItShowsTheNextTipAndNothingSleepsWithoutTheOffer()
+    public void EnterAdvancesTheTipEvenWhenABedIsNearby()
     {
         var (commands, ran) = Commands();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => true, static () => false).RunFirst(Pressed(GameKey.Enter)));
-        Assert.Equal(["Sleep"], ran);
-
-        ran.Clear();
-        Assert.True(KeyBindings.World(commands, static () => false, static () => true, static () => false, static () => false).RunFirst(Pressed(GameKey.Enter)));
-        Assert.Equal(["NextTip"], ran); // the card is down: Enter is the tip's again
+        Assert.True(KeyBindings.World(commands, static () => false, static () => true, placeOffersSleep: static () => true).RunFirst(Pressed(GameKey.Enter)));
+        Assert.Equal(["NextTip"], ran);
         ran.Clear();
         Assert.True(KeyBindings.World(commands, static () => false, static () => false).RunFirst(Pressed(GameKey.E)));
         Assert.Equal(["OpenInventory"], ran); // a game that offers no sleep (the old bindings)

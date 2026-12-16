@@ -3,9 +3,7 @@ using System.Globalization;
 namespace Vocaterra.Game.Core.Session;
 
 /// <summary>
-/// Where the game offers the sleep (V12c, Y01): the prompt at a usable sleep place (today the lit fire), in the HUD's hint style (<c>E: sleep until morning (session 3)</c>), and the line
-/// of the session's closing card (<c>Enter: sleep until morning and start session 2</c>). A sleep is a load in the same run (<see cref="Save.SaveGame.Sleep"/>). Plain functions over
-/// the session and what the front-end knows, so the rules are tested without a window.
+/// Sleep is offered at a usable bed or lit fire when the player is free to interact.
 /// </summary>
 public static class SleepOffer
 {
@@ -43,16 +41,6 @@ public static class SleepOffer
         return $"“{spanish}” ({session.Locale.Text("line." + id)})";
     }
 
-    /// <summary>Whether the session's closing card offers the sleep, and Enter sleeps: the card is up, the player is free, may sleep and stands at a usable sleep place (Y01: away from one the card offers none; the objective's line and the arrow say where to go).</summary>
-    /// <param name="session">The 3D game.</param>
-    /// <param name="cardUp">Whether the closing card is on screen.</param>
-    /// <param name="free">Whether the player is free (see <see cref="AtFire"/>; the crosshair does not matter).</param>
-    public static bool OnCard(VoxelSession session, bool cardUp, bool free)
-    {
-        ArgumentNullException.ThrowIfNull(session);
-        return cardUp && free && session.CanSleep && session.SleepWanted && session.AtSleepPlace;
-    }
-
     /// <summary>
     /// Where a night ended, for the console's line (Y08, the locale's text): <c>at the inn</c> for a bed, <c>at the fire</c> for a fire, <c>at your camp</c> for the camp's bedroll or ring (Y12), <c>where the player fell</c> for a collapse (which sleeps at no place) and <c>wherever the player stood</c> for the scripts' aid away from any place.
     /// </summary>
@@ -88,10 +76,6 @@ public static class SleepOffer
         ArgumentNullException.ThrowIfNull(session);
         return session.Locale.Ui("sleepBedLocked");
     }
-
-    /// <summary>The closing card's line: <c>Enter: sleep until morning and start session 2</c> (<c>ui.sleepCard</c>; <c>ui.sleepCardDone</c> when no later session has a lesson).</summary>
-    /// <param name="session">The 3D game.</param>
-    public static string CardText(VoxelSession session) => Text(session, "sleepCard", 1);
 
     /// <summary>The toast after a sleep: <c>Good morning: session 2 begins</c> (<c>ui.sleptToast</c>).</summary>
     /// <param name="session">The 3D game, in its new session.</param>

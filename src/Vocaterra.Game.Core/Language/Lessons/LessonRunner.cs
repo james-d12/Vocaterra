@@ -1207,7 +1207,7 @@ public sealed partial class LessonRunner
         Emit(LessonEventKind.StepDone, lesson, state, step, outcome, detail);
         if (step.Type == LessonStepType.Review && outcome == StepOutcome.Done)
         {
-            _session.NoteReviewed(step.Phrase!, "lesson"); // the summary card counts the phrases reviewed (X06)
+            _session.NoteReviewed(step.Phrase!, "lesson"); // the summary log counts the phrases reviewed (X06)
         }
 
         state.Asked = null;

@@ -1,7 +1,7 @@
 # Lessons and sessions
 
 How the game teaches: the English guidance, the guide's lesson, verbs and tenses, the village's sessions 4 to 10, sleeping into the
-next session, and the summary card with its second try. Each section names the milestones that built it.
+next session, the session log and the second try. Each section names the milestones that built it.
 
 ## Lessons are optional classes (L01, D-game-25)
 
@@ -356,12 +356,10 @@ The open points after the follow-ups (V24, 2026-11-02) are in [village-plan.md](
 A play session used to advance only on a quit and a `--load`, which nothing in the game said. Now the player sleeps in a bed at the inn or at a lit fire (Luna's, since Y08), and the next session begins
 in the same run.
 
-- **Where.** The closing card of session 1 (the ending, S17) offers it: `Enter: sleep until morning and start session 2`, over its `Esc: keep looking around`. And
-  a bed with a room, or a lit fire (Luna's, `firering`; the mountain's ring is gone since Y08), offers it whenever the session's work is done, the same moment the objective says to sleep (or that every
-  lesson is done): standing within five blocks of it, the HUD's hint under the crosshair says `E: sleep until morning (session 3)` and **E** sleeps (E keeps
-  talking to an NPC under the crosshair and opening the workbench first). On waking in a session whose lesson is left the fire offers nothing, so no sleep skips it. An open panel, a screen,
-  a check, a recording or a lesson step that waits comes first: no prompt then. Every lesson starts by itself, so a lesson begun in the run stays engaged when its
-  panel closes and holds the sleep back until it is done. A playtest plays one session per run (its post-check follows the ending) and offers no sleep.
+- **Where.** After completing the first journey and getting a room from Rosa, follow the marker to the guest bed.
+  Press **E** when the sleep prompt appears. You can also sleep at an available lit fire or your own camp.
+  A panel, lesson step, recording or check takes priority, as does interacting with an NPC or workbench.
+  A supervised playtest runs for one session and offers no sleep.
 - **A sleep is exactly a load** (`SaveGame.Sleep`). The game captures its own save and restores it into the running session as the next play session: what a save
   does not keep is cleared first (the review question, the second tries, the warm-up, which the new session offers again, the panel's support, the buttons' English
   counts, the word cards not yet shown), every part of the save is put back as a load puts it back, the session number goes up by one (which lifts the spacing gaps of
@@ -566,10 +564,8 @@ twelve lessons are reported, not held: all of them would break several budgets (
 
 ## The session summary and the second try (X04, R01 and R02)
 
-**A room for the night.** When the first journey is complete and the player closes the conversation, the card shows Rosa’s farewell in
-Spanish and English and directions to the bed. If the player has used a phrase successfully, the card also shows one example and its
-meaning. It favours phrases said independently. Press **J** to practise the example with help or **Esc** to continue. Without an example,
-**J** opens the journal as usual. At the bed, **Enter** offers sleep while the card is visible. The card closes after 45 seconds.
+**A room for the night.** When the first journey is complete and the conversation closes, Rosa says goodnight.
+The player stays in the world and can follow the marker to the bed or keep exploring. **J** opens the journal as usual.
 
 The full report stays in the `session_summary` entry in `session.jsonl`. It includes lessons, new nouns, independent phrases, verb forms
 and up to two practice suggestions. A phrase used independently during the session is excluded from suggestions for extra help.
@@ -588,16 +584,6 @@ review (the same request line and answer rules as a due phrase), with the Englis
 
 Not done (R02 as written in the backlog): the retry is not asked one rung lower on the support ladder, and a "miss" at a phrase is not queued (only "no sé").
 
-```bash
-# S17's route with a "no sé" at the mayor's first talk, then a second talk: the mayor asks the river question again with the English note (the
-# console prints second_try_asked and second_try_answered); the closing card, with its summary, is in the last PNG (--size 800x600 for the small window)
-dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --session-dir /tmp/x04/session --lesson-run first-words --shot /tmp/x04/lesson.png \
-  --talk guide --wav content/game-v1/speech/guide/phrase.hola.wav \
-  --walk-to 172,187 --interact 170,43,189 --interact 169,43,185 --walk-to 173,183 --interact 171,43,181 --walk-to 155,187 --interact 153,42,186 --interact 153,43,186 --interact 153,44,186 --interact 153,45,186 --interact 153,41,189 --walk-to 177,185 --craft antorcha --walk-to 174,185 --place antorcha@175,44,187 \
-  --talk shopkeeper --say "quiero agua, por favor" --shot /tmp/x04/stall.png --say "sí, por favor" \
-  --talk mayor --say "no sé" --shot /tmp/x04/no-se.png --leave \
-  --talk mayor --say "¿dónde está el río?" --shot /tmp/x04/second-try.png \
-  --walk-to 234,222 --interact 233,34,222 --look 180,-14 --shot /tmp/x04/river.png \
-  --talk guide --say "sí, por favor" --walk-to 153,109 --look 330,-12 --place antorcha@153,74,105 --wait 1 \
-  --screenshot /tmp/x04/summary-card.png --frames 90
-```
+The [scripted runs](../../scripts/scripted-runs.sh) include the first journey through the inn in `r40-inn`.
+For a second try, tell the mayor “no sé”, leave and speak to the mayor again. Check the log for
+`second_try_asked` and `second_try_answered`.

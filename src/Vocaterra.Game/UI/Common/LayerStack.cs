@@ -47,7 +47,6 @@ public static class LayerStack
             new DialogueBubbleLayer(),
             new DialoguePanel(),
             new ToastLayer(),
-            new EndingLayer(),
             new BookLayer(),
             new DiaryLayer(),
             new InventoryLayer(),

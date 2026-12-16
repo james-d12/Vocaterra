@@ -599,7 +599,6 @@ public static class BookPages
                 var okSpeaker = speaker switch
                 {
                     "diary" => entry.Place == InputPlace.Diary,
-                    "practice" => entry.Place == InputPlace.Practice,
                     _ => entry.Place is InputPlace.Dialogue or InputPlace.Lesson && string.Equals(entry.Npc, speaker, StringComparison.Ordinal),
                 };
                 if (!okSpeaker)
@@ -658,7 +657,7 @@ public static class BookPages
                 var blank = string.IsNullOrWhiteSpace(entry.Text);
                 var text = blank ? english.Ui("bookNothingHeard") : $"\"{entry.Text}\"";
                 var phraseId = PhraseForSaidEntry(entry, sheet, book, saidPhrases);
-                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId, InputId: entry.Id));
+                lines.Add(new BookLine(blank ? BookTone.Hint : BookTone.Known, text, Right: ShortPlace(entry, english), Mark: mark, PhraseId: phraseId));
                 lines.Add(new BookLine(BookTone.Known, OutcomeText(english, entry, mark), Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
                 lines.Add(Detail(BookTone.Hint, english.Ui("bookSaidMeta", ("session", N(entry.Session)), ("source", SourceText(english, entry.Source)), ("place", PlaceText(entry, english, lessons)))));
                 var feedback = english.FeedbackFor(entry);
@@ -799,7 +798,7 @@ public static class BookPages
             return null;
         }
 
-        // A correction practises the intended target even if the attempt was a different valid phrase.
+        // A saved journal attempt or lesson identifies the target even if the answer was a different valid phrase.
         if (entry.Place == InputPlace.Practice && entry.Unit is { } target && sheet.Find(target) is { IsLearnerPhrase: true })
         {
             return target;

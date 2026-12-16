@@ -14,17 +14,11 @@ public sealed class BookModel
     private (BookPage Page, int Line)? _detailKey;
     private bool _openAtNext;
 
-    /// <summary>Direct in-journal practice state (ON02).</summary>
-    public JournalPracticeModel Practice { get; } = new();
-
     /// <summary>Shared search and filter state across Nouns, Verbs, Phrases and What I said (ON04).</summary>
     public JournalFilterState Filters { get; } = new();
 
     /// <summary>Hit rectangle for the shared search box (ON04), updated each frame.</summary>
     public BookRect SearchBoxHit { get; set; }
-
-    /// <summary>Hit rectangle for the right-page Practise action button (ON02), updated each frame.</summary>
-    public BookRect DetailPractiseHit { get; set; }
 
     /// <summary>Hit rectangle for the right-page Favourite toggle button (ON02/ON04), updated each frame.</summary>
     public BookRect DetailFavouriteHit { get; set; }
@@ -120,7 +114,6 @@ public sealed class BookModel
 
         if (page != Page)
         {
-            Practice.Close();
             Filters.SearchFocused = false;
             _openAtNext = page == BookPage.Lessons;
             Offset = 0;
@@ -251,21 +244,6 @@ public sealed class BookModel
 
             _selected = chosen;
         }
-    }
-
-    /// <summary>Restores the exact page, scroll offset and selected entry after leaving direct practice (ON02).</summary>
-    public void RestorePosition(BookPage page, int offset, int selected)
-    {
-        if (!IsOpen)
-        {
-            return;
-        }
-
-        Page = page;
-        Offset = Math.Max(0, offset);
-        _selected = Math.Max(0, selected);
-        DetailOffset = 0;
-        _openAtNext = false;
     }
 
     /// <summary>Moves the selection among the speakable rows (Up is negative, Down positive), stopping at the first and the last.</summary>

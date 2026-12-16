@@ -31,13 +31,12 @@ public sealed class KeyBindings
     /// <param name="commands">The commands.</param>
     /// <param name="aimedAtNpc">Whether the crosshair is on an NPC.</param>
     /// <param name="tipShown">Whether a tip is on screen.</param>
-    /// <param name="cardOffersSleep">Whether the session's closing card offers the sleep (V12c): Enter sleeps, before it shows the next tip; none when <see langword="null"/>.</param>
     /// <param name="placeOffersSleep">Whether a usable sleep place the player stands at offers the sleep (V12c, Y01): E sleeps, after an NPC; none when <see langword="null"/>.</param>
     /// <param name="aimedAtWater">Whether the crosshair is on water within reach (N02): E drinks by hand, before the inventory; none when <see langword="null"/>.</param>
     /// <param name="aimedAtChest">Whether the crosshair is on the belongings chest within reach (N04): E takes back what the bag can hold, before the inventory; none when <see langword="null"/>.</param>
     /// <param name="atStation">Whether the crosshair is on a cell of a station's prop within reach (W07, the oven): E opens the station, after an NPC; none when <see langword="null"/>.</param>
     /// <param name="craftAnythingOn">Whether the craft-anything cheat is on (J01): G opens the item browser only then, so with the cheat off G does nothing; none when <see langword="null"/>.</param>
-    public static KeyBindings World(GameCommands commands, Func<bool> aimedAtNpc, Func<bool> tipShown, Func<bool>? cardOffersSleep = null, Func<bool>? placeOffersSleep = null, Func<bool>? aimedAtWater = null, Func<bool>? aimedAtChest = null, Func<bool>? atStation = null, Func<bool>? craftAnythingOn = null)
+    public static KeyBindings World(GameCommands commands, Func<bool> aimedAtNpc, Func<bool> tipShown, Func<bool>? placeOffersSleep = null, Func<bool>? aimedAtWater = null, Func<bool>? aimedAtChest = null, Func<bool>? atStation = null, Func<bool>? craftAnythingOn = null)
     {
         ArgumentNullException.ThrowIfNull(commands);
         var bindings = new List<KeyBinding>
@@ -46,11 +45,6 @@ public sealed class KeyBindings
             new(InputKeys.Of("type"), commands.TypeTo, aimedAtNpc),
             new(InputKeys.Of("talk"), commands.TalkTo, aimedAtNpc),
         };
-        if (commands.Sleep is { } sleep && cardOffersSleep is not null)
-        {
-            bindings.Add(new(InputKeys.Of("sleep"), sleep, cardOffersSleep)); // Enter on the closing card: the next session
-        }
-
         bindings.AddRange(
         [
             new(InputKeys.Of("nextTip"), commands.NextTip, tipShown),

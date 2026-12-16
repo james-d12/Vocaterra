@@ -12,7 +12,7 @@ using Vocaterra.Nlp.Core.Verdicts;
 namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
-/// The session summary card (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same seven lines whatever the session
+/// The session summary log (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same seven lines whatever the session
 /// did, and it names things done, never failures, scores or levels (D-game-10).
 /// </summary>
 public sealed class SessionSummaryTests
@@ -61,21 +61,12 @@ public sealed class SessionSummaryTests
     }
 
     [Fact]
-    public void TheCardHighlightsOneSuccessAndNeverSuggestsThatAnIndependentPhraseNeededHelp()
+    public void TheLogDoesNotRecommendHelpForAnIndependentPhrase()
     {
         var session = TestGame.NewSession();
-        var facts = FixedFacts(session.Phrases) with
-        {
-            PhraseRecords = [new PhraseRecord("pedir-agua", SupportLevel.CardAndAudio)],
-        };
-        Assert.True(SessionSummary.Highlight(facts) is { Independent: true, Phrase.Id: "pedir-agua" });
-        Assert.Null(SessionSummary.Highlight(facts with { Events = [] }));
-
         _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: true);
-        Assert.True(SessionSummary.Highlight(SummaryFacts.Of(session)) is { Independent: false, Phrase.Id: "pedir-agua" });
         _ = session.PractisePhrase("pedir-agua", "Quiero agua, por favor.", assisted: false);
         var current = SummaryFacts.Of(session);
-        Assert.True(SessionSummary.Highlight(current)!.Independent);
         Assert.Contains(session.Locale.Ui("summaryPractiseNone"), SessionSummary.Lines(current, session.Locale));
     }
 
@@ -137,7 +128,7 @@ public sealed class SessionSummaryTests
     }
 
     [Fact]
-    public void TheCardNamesThingsDoneAndNoFailureCountsScoresOrLevels()
+    public void TheLogNamesThingsDoneAndNoFailureCountsScoresOrLevels()
     {
         var session = TestGame.NewSession();
 

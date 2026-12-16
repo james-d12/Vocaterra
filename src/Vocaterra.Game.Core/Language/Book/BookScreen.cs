@@ -5,7 +5,6 @@ using Vocaterra.Game.Core.Screens;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Core.Sound;
 using Vocaterra.Game.Core.Tip;
-using Vocaterra.Nlp.Core.Audio;
 
 namespace Vocaterra.Game.Core.Language.Book;
 
@@ -17,7 +16,6 @@ namespace Vocaterra.Game.Core.Language.Book;
 public sealed class BookScreen : IScreen
 {
     private readonly BookModel _book;
-    private bool _returnToConversation;
     private readonly BookSpeechControls _controls;
     private readonly InputFocus _focus;
     private readonly VoxelSession _session;
@@ -31,7 +29,6 @@ public sealed class BookScreen : IScreen
     private readonly Action _closeDialogue;
     private readonly Action<string> _console;
     private readonly DiaryScreen? _diary;
-    private readonly ListenSession? _listen;
 
     /// <summary>Creates the book's behaviour.</summary>
     /// <param name="book">The book's state.</param>
@@ -48,7 +45,6 @@ public sealed class BookScreen : IScreen
     /// <param name="closeDialogue">Closes the dialogue panel when it is open.</param>
     /// <param name="console">Where the book's lines go.</param>
     /// <param name="diary">The diary controller for the book's Diary tab, or <see langword="null"/> in lightweight tests.</param>
-    /// <param name="listen">Shared push-to-talk capture for spoken practice.</param>
     public BookScreen(
         BookModel book,
         BookSpeechControls controls,
@@ -63,8 +59,7 @@ public sealed class BookScreen : IScreen
         Func<BookGeometry> geometry,
         Action closeDialogue,
         Action<string> console,
-        DiaryScreen? diary = null,
-        ListenSession? listen = null)
+        DiaryScreen? diary = null)
     {
         _book = book;
         _controls = controls;
@@ -80,7 +75,6 @@ public sealed class BookScreen : IScreen
         _closeDialogue = closeDialogue;
         _console = console;
         _diary = diary;
-        _listen = listen;
     }
 
     /// <inheritdoc />
@@ -92,26 +86,16 @@ public sealed class BookScreen : IScreen
     /// <inheritdoc />
     public bool FreesMouse => true;
 
-    /// <summary>Whether the book is actively taking typed characters (Diary tab, Journal Practice, or shared Search, ON02/ON04).</summary>
-    public bool TakesText => _book.IsOpen && (_book.Practice.IsActive || _book.Filters.SearchFocused || (_book.Page == BookPage.Diary && (_diary?.TakesText ?? false)));
+    /// <summary>Whether the book is actively taking typed characters in the diary or shared search.</summary>
+    public bool TakesText => _book.IsOpen && (_book.Filters.SearchFocused || (_book.Page == BookPage.Diary && (_diary?.TakesText ?? false)));
 
-    /// <summary>Forwards a typed character to Journal Practice, shared Search, or the Diary tab's answer box while typing.</summary>
+    /// <summary>Forwards a typed character to shared search or the Diary tab's answer box while typing.</summary>
     /// <param name="character">The typed character.</param>
     /// <param name="alt">Whether Alt is held (Spanish accents).</param>
     public void Type(char character, bool alt)
     {
         if (!_book.IsOpen)
         {
-            return;
-        }
-
-        if (_book.Practice.IsActive)
-        {
-            if (!_book.Practice.Listening && _book.Practice.Pending is null)
-            {
-                var mapped = _session.Data.Words.Typing.ForTyped(character, alt);
-                _book.Practice.Entry.Insert(mapped);
-            }
             return;
         }
 
@@ -132,106 +116,6 @@ public sealed class BookScreen : IScreen
         }
     }
 
-    /// <summary>Practise a visible model over the current talk, preserving the NPC turn and lesson.</summary>
-    public bool StartConversationPractice(string phraseId)
-    {
-        if (_book.IsOpen || !_session.TalkOpen || !_session.Support.CardUp(phraseId))
-        {
-            return false;
-        }
-
-        _book.Open(_session.Words);
-        _book.Show(BookPage.Phrases, animate: false);
-        _focus.BookOpen = true;
-        _returnToConversation = true;
-        if (StartPractice(phraseId, showHelp: true))
-        {
-            return true;
-        }
-
-        Close();
-        return false;
-    }
-
-    /// <summary>Starts direct optional practice for a phrase inside the journal (ON02), preserving the current entry to return to.</summary>
-    public bool StartPractice(string phraseId, bool showHelp = false)
-    {
-        ArgumentNullException.ThrowIfNull(phraseId);
-        if (!_book.IsOpen || _book.Practice.IsActive || _session.Phrases.Find(phraseId) is not { IsLearnerPhrase: true } row)
-        {
-            return false;
-        }
-
-        var lines = _controls.Lines;
-        var rows = BookSpeakers.Selectable(lines);
-        var selected = _book.SelectedIndex(rows.Count);
-        var entry = selected < 0 ? null : lines[rows[selected]];
-        _book.Practice.Start(row, null, _book.Page, _book.Offset, Math.Max(0, selected), showHelp);
-        _book.Practice.FromSelection = string.Equals(entry?.PhraseId, phraseId, StringComparison.Ordinal);
-        _book.Practice.ReturnInputId = entry?.InputId;
-        return true;
-    }
-
-    /// <summary>Submits the typed attempt in direct journal practice (ON02), isolated from live NPCs and world state.</summary>
-    public PracticeOutcome? SubmitPracticeAttempt()
-    {
-        if (!_book.Practice.IsActive || _book.Practice.Listening || _book.Practice.Pending is not null || _book.Practice.PhraseId is not { } phraseId || string.IsNullOrWhiteSpace(_book.Practice.Entry.Text))
-        {
-            return null;
-        }
-
-        var outcome = _session.PractisePhrase(phraseId, _book.Practice.Entry.Text, _book.Practice.Assisted);
-        _book.Practice.RecordOutcome(outcome);
-        return outcome;
-    }
-
-    /// <summary>Closes direct journal practice and returns cleanly to the exact same entry (ON02).</summary>
-    public void ClosePractice()
-    {
-        if (!_book.Practice.IsActive)
-        {
-            return;
-        }
-
-        if (_returnToConversation)
-        {
-            Close();
-            return;
-        }
-
-        var page = _book.Practice.ReturnPage;
-        var offset = _book.Practice.ReturnOffset;
-        var selected = _book.Practice.ReturnSelected;
-        CancelListening();
-        _book.RestorePosition(page, offset, selected);
-        if (_book.Practice.FromSelection && !RevealPracticeEntry() && page == BookPage.Phrases)
-        {
-            // A first use can remove the entry from "Not met". Keep search and the other filters.
-            _book.Filters.Familiarity = PhraseFamiliarityFilter.All;
-            _ = RevealPracticeEntry();
-        }
-
-        _book.Practice.Close();
-    }
-
-    private bool RevealPracticeEntry()
-    {
-        var lines = _controls.Lines;
-        var rows = BookSpeakers.Selectable(lines);
-        for (var index = 0; index < rows.Count; index++)
-        {
-            var line = lines[rows[index]];
-            if (line.InputId == _book.Practice.ReturnInputId && string.Equals(line.PhraseId, _book.Practice.PhraseId, StringComparison.Ordinal))
-            {
-                _book.SelectRow(index);
-                _book.Reveal(rows[index], _geometry().LinesVisible);
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     /// <summary>Toggles favourite on the currently selected phrase entry (ON02). Never earns speaking credit.</summary>
     public bool ToggleSelectedFavourite()
     {
@@ -250,29 +134,6 @@ public sealed class BookScreen : IScreen
         var selectable = BookSpeakers.Selectable(lines);
         var idx = _book.SelectedIndex(selectable.Count);
         return idx >= 0 && idx < selectable.Count ? lines[selectable[idx]] : null;
-    }
-
-    /// <summary>The journal key opens practice directly when the inn's closing card offers a phrase.</summary>
-    public void OpenFromWorld(SessionEnding ending, long tick, OpenKeySwallow swallow)
-    {
-        ArgumentNullException.ThrowIfNull(ending);
-        ArgumentNullException.ThrowIfNull(swallow);
-        Open();
-        if (!ending.Visible(tick))
-        {
-            return;
-        }
-
-        ending.Dismiss();
-        if (ending.Highlight is { } highlight)
-        {
-            _book.Show(BookPage.Phrases, animate: false);
-            // The player has just seen the model. Keep the attempt assisted and the opening keystroke out of the answer.
-            if (StartPractice(highlight.Phrase.Id, showHelp: true))
-            {
-                swallow.Arm(char.ToLowerInvariant(InputKeys.Of("book").ToString()[0]));
-            }
-        }
     }
 
     /// <summary>Opens the book (J); a scripted run's <c>--book-page</c>, <c>--book-verb</c> and <c>--book-detail</c> apply.</summary>
@@ -319,19 +180,12 @@ public sealed class BookScreen : IScreen
         return true;
     }
 
-    /// <summary>Closes the book (and stops any active practice, diary typing or recording).</summary>
+    /// <summary>Closes the book (and stops diary typing or recording).</summary>
     public void Close()
     {
-        CancelListening();
-        _book.Practice.Close();
         _diary?.Close();
         _book.Close();
         _focus.BookOpen = false;
-        if (_returnToConversation)
-        {
-            _focus.TextEntryActive = _session.TalkOpen;
-            _returnToConversation = false;
-        }
     }
 
     /// <summary>
@@ -359,12 +213,6 @@ public sealed class BookScreen : IScreen
     /// </summary>
     public void HandleInput(IInputFrame input)
     {
-        if (_book.Practice.IsActive)
-        {
-            HandlePracticeInput(input);
-            return;
-        }
-
         if (_book.Filters.SearchFocused)
         {
             HandleSearchInput(input);
@@ -436,18 +284,14 @@ public sealed class BookScreen : IScreen
         {
             _ = _controls.Enter(input.Shift);
         }
-        else if (input.Pressed(ControlTable.Key("bookPractise")))
+        else if (_book.Page is BookPage.Lessons or BookPage.Objectives && input.Pressed(ControlTable.Key("bookPractise")))
         {
             if (_book.Page == BookPage.Objectives && SelectedLine()?.ObjectiveId is { } objId)
             {
                 _ = _session.PinObjective(objId);
                 _sound.QueueClick(SoundCue.UiClick);
             }
-            else if (SelectedLine()?.PhraseId is { } phraseId && StartPractice(phraseId))
-            {
-                _sound.QueueClick(SoundCue.UiClick);
-            }
-            else if (_controls.PractiseFirst(geometry) is { } practise)
+            else if (_book.Page == BookPage.Lessons && _controls.PractiseFirst(geometry) is { } practise)
             {
                 PractiseAgain(practise);
             }
@@ -508,132 +352,6 @@ public sealed class BookScreen : IScreen
         }
     }
 
-    /// <summary>Cancels only a recording started by this book.</summary>
-    public void CancelListening()
-    {
-        if (_book.Practice.Listening)
-        {
-            _listen?.Cancel();
-            _book.Practice.Listening = false;
-        }
-    }
-
-    private void BeginListening()
-    {
-        var practice = _book.Practice;
-        if (_session.Worker is not { CanHear: true } || _listen is null || _listen.Listening)
-        {
-            practice.Notice = _session.Locale.Ui("bookVoiceUnavailable");
-            return;
-        }
-
-        practice.Listening = _listen.Begin(new ListenTarget(Heard), GameKey.F4);
-        practice.Notice = practice.Listening ? null : _session.Locale.Ui("bookVoiceUnavailable");
-    }
-
-    private void Heard(PcmClip? clip)
-    {
-        var practice = _book.Practice;
-        practice.Listening = false;
-        if (clip is null || practice.PhraseId is not { } id)
-        {
-            practice.Notice = _session.Locale.Ui("bookVoiceRetry");
-            return;
-        }
-
-        practice.Pending = _session.SubmitPractice(id, practice.Assisted, TurnSource.Clip, null, clip).Id;
-    }
-
-    /// <summary>A delayed result belongs only to its original practice card.</summary>
-    public void CompletePractice(AppliedTurn turn)
-    {
-        ArgumentNullException.ThrowIfNull(turn);
-        var practice = _book.Practice;
-        if (turn.Outcome.Request.Id != practice.Pending)
-        {
-            return;
-        }
-
-        practice.Pending = null;
-        if (turn.Practice is { } outcome)
-        {
-            practice.RecordOutcome(outcome);
-        }
-        else
-        {
-            practice.Notice = _session.Locale.Ui("bookVoiceRetry");
-        }
-    }
-
-    private void HandlePracticeInput(IInputFrame input)
-    {
-        if (input.Pressed(GameKey.Escape))
-        {
-            ClosePractice();
-            _sound.QueueClick(SoundCue.UiClick);
-            return;
-        }
-
-        if (_book.Practice.Listening)
-        {
-            _listen?.ReleaseIfUp(input);
-            return;
-        }
-
-        if (_book.Practice.Pending is not null)
-        {
-            return;
-        }
-
-        if (input.Pressed(GameKey.F4))
-        {
-            BeginListening();
-            return;
-        }
-
-        if (input.Pressed(GameKey.Enter))
-        {
-            if (SubmitPracticeAttempt() is not null)
-            {
-                _sound.QueueClick(SoundCue.UiClick);
-            }
-
-            return;
-        }
-
-        if (input.Pressed(GameKey.Tab))
-        {
-            _book.Practice.RevealHelp();
-            _sound.QueueClick(SoundCue.UiClick);
-            return;
-        }
-
-        if (input.Pressed(GameKey.Back))
-        {
-            _book.Practice.Entry.Backspace();
-        }
-        else if (input.Pressed(GameKey.Delete))
-        {
-            _book.Practice.Entry.Delete();
-        }
-        else if (input.Pressed(GameKey.Left))
-        {
-            _book.Practice.Entry.MoveLeft();
-        }
-        else if (input.Pressed(GameKey.Right))
-        {
-            _book.Practice.Entry.MoveRight();
-        }
-        else if (input.Pressed(GameKey.Home))
-        {
-            _book.Practice.Entry.Home();
-        }
-        else if (input.Pressed(GameKey.End))
-        {
-            _book.Practice.Entry.End();
-        }
-    }
-
     /// <summary>
     /// The book's mouse: the wheel scrolls the right page when the pointer is over it (X03) and the list otherwise (three lines a notch, up for a
     /// turn up); a click on a tab turns to that page, and a click on a row's speaker or a practise button presses it, and a click on a row selects it.
@@ -642,7 +360,7 @@ public sealed class BookScreen : IScreen
     {
         var geometry = _geometry();
         var (x, y) = (input.PointerX, input.PointerY);
-        if (!_book.Practice.IsActive && input.Wheel != 0)
+        if (input.Wheel != 0)
         {
             var notchLines = -(int)Math.Round(input.Wheel / 40.0);
             if (_book.Page == BookPage.Diary && _diary is not null)
@@ -664,28 +382,11 @@ public sealed class BookScreen : IScreen
             return;
         }
 
-        if (!_book.Practice.IsActive && geometry.TabAt(x, y) is { } tab)
+        if (geometry.TabAt(x, y) is { } tab)
         {
             _book.Show(tab);
             SyncDiary();
             _sound.QueueClick(SoundCue.UiTab);
-        }
-        else if (_book.Practice.IsActive)
-        {
-            if (_book.Practice.BackHit.Contains(x, y))
-            {
-                ClosePractice();
-                _sound.QueueClick(SoundCue.UiClick);
-            }
-            else if (!_book.Practice.Listening && _book.Practice.Pending is null && _book.Practice.HelpHit.Contains(x, y))
-            {
-                _book.Practice.RevealHelp();
-                _sound.QueueClick(SoundCue.UiClick);
-            }
-            else if (_book.Practice.SubmitHit.Contains(x, y) && SubmitPracticeAttempt() is not null)
-            {
-                _sound.QueueClick(SoundCue.UiClick);
-            }
         }
         else if (_book.Page == BookPage.Diary && _diary is not null)
         {
@@ -705,10 +406,6 @@ public sealed class BookScreen : IScreen
             _ = _session.PinObjective(pinId);
             _sound.QueueClick(SoundCue.UiClick);
         }
-        else if (_book.DetailPractiseHit.Contains(x, y) && SelectedLine()?.PhraseId is { } detailPhrase && StartPractice(detailPhrase))
-        {
-            _sound.QueueClick(SoundCue.UiClick);
-        }
         else if (_book.DetailFavouriteHit.Contains(x, y) && ToggleSelectedFavourite())
         {
             _sound.QueueClick(SoundCue.UiClick);
@@ -717,7 +414,7 @@ public sealed class BookScreen : IScreen
         {
             _sound.QueueClick(SoundCue.UiClick);
         }
-        else if (_controls.ClickPractise(geometry, x, y) is { } practise)
+        else if (_book.Page == BookPage.Lessons && _controls.ClickPractise(geometry, x, y) is { } practise)
         {
             _sound.QueueClick(SoundCue.UiClick);
             PractiseAgain(practise);
@@ -849,7 +546,7 @@ public sealed class BookScreen : IScreen
 
     private void CycleSaidSpeaker()
     {
-        var options = _session.Data.Npcs.Ids.Concat(["diary", "practice"]).ToList();
+        var options = _session.Data.Npcs.Ids.Append("diary").ToList();
         var current = _book.Filters.SaidSpeaker;
         var idx = current is null ? -1 : options.IndexOf(current);
         _book.Filters.SaidSpeaker = idx + 1 < options.Count ? options[idx + 1] : null;

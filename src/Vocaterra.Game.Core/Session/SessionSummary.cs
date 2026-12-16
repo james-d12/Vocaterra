@@ -36,32 +36,16 @@ public sealed record SummaryFacts(
     }
 }
 
-/// <summary>A successful phrase from this visit, with its journal entry and meaning.</summary>
-public sealed record SessionHighlight(PhraseRow Phrase, bool Independent);
-
-/// <summary>Detailed results for the log, plus one memorable phrase for the player on the closing card.</summary>
+/// <summary>Detailed session results for the log.</summary>
 public static class SessionSummary
 {
-    /// <summary>Prefer an independent use, then a phrase with the player's name. Break ties by most recent use.</summary>
-    public static SessionHighlight? Highlight(SummaryFacts facts)
-    {
-        ArgumentNullException.ThrowIfNull(facts);
-        return facts.Events.OfType<PhraseUse>().Reverse()
-            .Where(static use => use.Correct && use.Kind is PhraseUseKind.Unaided or PhraseUseKind.Transfer or PhraseUseKind.Supported)
-            .Where(use => facts.Phrases.IsPractisable(use.PhraseId))
-            .Select(use => new SessionHighlight(facts.Phrases.Find(use.PhraseId)!, use.Kind != PhraseUseKind.Supported))
-            .OrderByDescending(static item => item.Independent)
-            .ThenByDescending(static item => item.Phrase.NamesPlayer)
-            .FirstOrDefault();
-    }
-
     /// <summary>How many items a line lists before it says how many more there are.</summary>
     public const int ListLimit = 6;
 
     /// <summary>How many items the practise line names.</summary>
     public const int PractiseLimit = 2;
 
-    /// <summary>The summary's lines, in the card's order: lessons, new words, said without help, reviewed, verb forms, practise next time, and the replay line.</summary>
+    /// <summary>The lines in the session log: lessons, new words, said without help, reviewed, verb forms, practise next time, and the replay line.</summary>
     /// <param name="facts">What the summary is built from.</param>
     /// <param name="english">The game's English text.</param>
     public static IReadOnlyList<string> Lines(SummaryFacts facts, LocaleText english)

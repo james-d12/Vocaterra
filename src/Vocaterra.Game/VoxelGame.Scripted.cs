@@ -172,10 +172,6 @@ public sealed partial class VoxelGame
     // L01: at a sleep place and not tired, E says the player's line «No tengo sueño.» (text only) and sleeps nothing.
     private bool FireNotTired => SleepOffer.AtFireNotTired(_session, SleepFree && _aimed is null && !AimedAtWorkbench());
 
-    // The session's closing card offers the sleep: Enter sleeps while it is up (V12c).
-    private bool CardOffersSleep => SleepOffer.OnCard(_session, _ending.Visible(_sim.Tick), SleepFree);
-
-
     // The testing section of the settings page (never in a playtest): each row is a thin wrapper over something the game already had as a flag or a key, and none is saved.
     private TestingHooks TestingHooksNow() => new()
     {

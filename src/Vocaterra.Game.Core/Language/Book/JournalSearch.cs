@@ -110,7 +110,7 @@ public sealed class JournalFilterState
     /// <summary>Familiarity filter on the Phrases tab.</summary>
     public PhraseFamiliarityFilter Familiarity { get; set; } = PhraseFamiliarityFilter.All;
 
-    /// <summary>Optional speaker/context filter on What I said (<c>diary</c>, <c>practice</c>, or an NPC id), or <see langword="null"/> for all.</summary>
+    /// <summary>Optional speaker/context filter on What I said (<c>diary</c> or an NPC id), or <see langword="null"/> for all.</summary>
     public string? SaidSpeaker { get; set; }
 
     /// <summary>Optional lesson id filter on What I said (<c>"*"</c> for any lesson, or a specific lesson id), or <see langword="null"/> for all.</summary>

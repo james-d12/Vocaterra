@@ -23,9 +23,6 @@ public enum SuggestionActionKind
 
     /// <summary>Toggle favourite on one suggestion (earns no speaking credit).</summary>
     ToggleFavourite,
-
-    /// <summary>Open direct practice in the journal for one suggestion.</summary>
-    Practise,
 }
 
 /// <summary>A hit-tested action in the collapsible suggestions drawer (ON03).</summary>

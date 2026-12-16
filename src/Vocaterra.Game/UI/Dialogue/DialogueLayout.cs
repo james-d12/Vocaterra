@@ -21,12 +21,11 @@ public sealed record SuggestionRowLayout(
     PixelBox RowBox,
     PixelBox PlayBox,
     PixelBox SlowBox,
-    PixelBox FavBox,
-    PixelBox PractiseBox);
+    PixelBox FavBox);
 
 /// <summary>
 /// Unified layout for the conversation panel (ON03): combines chat lines, inline lesson instruction &amp; Continue/Skip/Listen controls,
-/// collapsible "Puedes decir" suggestions with per-suggestion normal/slow audio, favourite and practice buttons, speech buttons, choices,
+/// collapsible "Puedes decir" suggestions with per-suggestion normal/slow audio and favourite buttons, speech buttons, choices,
 /// and text input in one non-competing panel that expands cleanly for long content and enlarged text scales.
 /// </summary>
 public readonly record struct DialogueLayout
@@ -253,7 +252,6 @@ public readonly record struct DialogueLayout
                     var playW = Math.Max(48, (int)Math.Ceiling(measure(ui?.Ui("chatPlay") ?? string.Empty)) + 12);
                     var slowW = Math.Max(48, (int)Math.Ceiling(measure(ui?.Ui("chatSlow") ?? string.Empty)) + 12);
                     var favW = Math.Max(28, (int)Math.Ceiling(measure("*")) + 12);
-                    var pracW = Math.Max(76, (int)Math.Ceiling(measure(ui?.Ui("practise") ?? string.Empty)) + 12);
                     var rowsBlockHeight = (maxExpandedRows * SuggestionRowHeight) + ((maxExpandedRows - 1) * 4);
                     var startY = top - rowGap - rowsBlockHeight;
                     for (var i = 0; i < maxExpandedRows; i++)
@@ -261,14 +259,12 @@ public readonly record struct DialogueLayout
                         var ry = startY + (i * (SuggestionRowHeight + 4));
                         var rowBox = new PixelBox(left, ry, InnerWidth, SuggestionRowHeight);
                         var rx = rowBox.Right - 4;
-                        var pracBox = new PixelBox(rx - pracW, ry + 2, pracW, SuggestionRowHeight - 4);
-                        rx = pracBox.X - 4;
                         var favBox = new PixelBox(rx - favW, ry + 2, favW, SuggestionRowHeight - 4);
                         rx = favBox.X - 4;
                         var slowBox = new PixelBox(rx - slowW, ry + 2, slowW, SuggestionRowHeight - 4);
                         rx = slowBox.X - 4;
                         var playBox = new PixelBox(rx - playW, ry + 2, playW, SuggestionRowHeight - 4);
-                        suggestionRows.Add(new SuggestionRowLayout(visibleSuggestions[start + i], rowBox, playBox, slowBox, favBox, pracBox));
+                        suggestionRows.Add(new SuggestionRowLayout(visibleSuggestions[start + i], rowBox, playBox, slowBox, favBox));
                     }
 
                     top = startY;
@@ -430,7 +426,7 @@ public readonly record struct DialogueLayout
     /// <summary>The keyboard selection in the complete list, clamped after prompt changes.</summary>
     public int SelectedSuggestion { get; }
 
-    /// <summary>Expanded suggestion rows with their audio, favourite and practise hit boxes (ON03).</summary>
+    /// <summary>Expanded suggestion rows with their audio and favourite hit boxes (ON03).</summary>
     public IReadOnlyList<SuggestionRowLayout> SuggestionRows { get; }
 
     /// <summary>The text drawn on a choice button.</summary>
@@ -459,11 +455,6 @@ public readonly record struct DialogueLayout
             if (!row.Card.ListenOnly && row.FavBox.Contains(x, y))
             {
                 return new SuggestionHit(SuggestionActionKind.ToggleFavourite, row.Card.PhraseId);
-            }
-
-            if (!row.Card.ListenOnly && row.PractiseBox.Contains(x, y))
-            {
-                return new SuggestionHit(SuggestionActionKind.Practise, row.Card.PhraseId);
             }
         }
 

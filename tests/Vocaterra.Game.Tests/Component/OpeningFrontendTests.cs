@@ -143,33 +143,27 @@ public sealed class OpeningFrontendTests
     // ---- The closing moment.
 
     [Fact]
-    public void TheClosingMomentBeginsOnceWhenTheSessionIsCompleteStaysTwelveSecondsAndEscTakesItDown()
+    public void RosaSaysGoodnightOnceAndTheSummaryGoesToTheLog()
     {
         var session = Session();
         var ending = new SessionEnding();
-        Assert.False(ending.Update(session, 100));
-        Assert.False(ending.Visible(100));
+        Assert.False(ending.Update(session));
 
         CompleteTheChecklist(session);
         FinishTheWalk(session);
-        Assert.False(ending.Update(session, 200)); // the journey is done but the room is not taken
+        Assert.False(ending.Update(session)); // the journey is done but the room is not taken
 
         TakeTheRoom(session);
         Assert.True(session.SessionComplete);
-        Assert.False(ending.Update(session, 250)); // her talk is still open
+        Assert.False(ending.Update(session)); // her talk is still open
 
         session.EndTalk();
-        Assert.True(ending.Update(session, 300));
-        Assert.False(ending.Update(session, 301)); // once
+        Assert.True(ending.Update(session));
+        Assert.False(ending.Update(session)); // once
         Assert.Equal("innkeeper", ending.Speaker);
         Assert.Equal("Buenas noches. Tu cama está allí.", ending.Spanish);
         Assert.Equal("Good night. Your bed is over there.", ending.English);
-        Assert.True(ending.Visible(300 + SessionEnding.ShowTicks - 1));
-        Assert.False(ending.Visible(300 + SessionEnding.ShowTicks));
-        var dismissed = new SessionEnding();
-        Assert.True(dismissed.Update(session, 10));
-        dismissed.Dismiss();
-        Assert.False(dismissed.Visible(11));
+        Assert.NotEmpty(ending.Summary);
     }
 
     [Fact]
@@ -186,8 +180,7 @@ public sealed class OpeningFrontendTests
         seen.MarkSeen(session);
 
         Assert.True(seen.Begun);
-        Assert.False(seen.Update(session, 500));
-        Assert.False(seen.Visible(500));
+        Assert.False(seen.Update(session));
     }
 
     // ---- The English on the speech buttons.
