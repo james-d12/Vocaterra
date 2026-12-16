@@ -89,7 +89,10 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(LunaJourneyStage.WalkingToVillage, session.Journey.Stage);
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Wood));
         Assert.Equal(0, session.Simulation.Inventory.Count(ItemId.Berry));
-        Assert.Contains(opening.Lines, static l => l.Contains("Vamos al pueblo", StringComparison.Ordinal));
+        var thanks = Assert.Single(opening.Lines);
+        Assert.Contains("Vamos al pueblo", thanks, StringComparison.Ordinal);
+        Assert.Contains(session.Data.Speech, l => l.LineId == "guide.handover.1" && l.Speaker == "guide" && l.Text == thanks);
+        Assert.Empty(session.TakeSpoken());
         session.EndTalk();
 
         // A second handover attempt does nothing and takes no items.
@@ -104,9 +107,6 @@ public sealed class On06LunaJourneyTests
     public void LunaWalksAuthoredRouteWaitsWhenPlayerWandersRecoversFromBlockGreetsMarAndSettlesAtCottage()
     {
         var session = TestGame.NewSession();
-        var greetings = new List<string>();
-        session.BridgeGreetingHeard += greetings.Add;
-
         StartWalk(session);
 
         // Player wanders far behind -> Luna pauses and waits patiently at her landmark.
@@ -143,7 +143,11 @@ public sealed class On06LunaJourneyTests
 
         Assert.Equal(LunaJourneyStage.SettledAtCottage, session.Journey.Stage);
         Assert.True(session.Journey.BridgeGreeted);
-        Assert.Contains(LunaJourney.BridgeGreetingSpanish, greetings);
+        var greeting = Assert.Single(session.TakeSpoken(), static line => line.Speaker == "fisher");
+        Assert.Equal("¡Hola, Luna! ¿Qué tal?", greeting.Spanish);
+        Assert.Equal(session.Locale.Line("fisher.lesson_bridge_luna.1"), greeting.English);
+        Assert.Empty(session.TakeSpoken());
+        Assert.Single(session.Events.OfType<WorldEvent>(), e => e.Name == WorldEvents.BridgeGreeting && e.Detail == greeting.Spanish);
         Assert.Single(session.Scene.Npcs, static n => n.Name == NpcService.GuideAgent); // never duplicated!
 
         var settledLuna = session.Scene.Npc(NpcService.GuideAgent);

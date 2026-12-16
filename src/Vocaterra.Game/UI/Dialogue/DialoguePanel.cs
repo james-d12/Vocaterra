@@ -4,7 +4,6 @@ using Vocaterra.Game.Core.Content;
 using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Session;
 using Vocaterra.Game.Graphics;
 using Vocaterra.Game.UI.Common;

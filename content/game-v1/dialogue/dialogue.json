@@ -661,6 +661,11 @@
         { "text": "Necesito madera y fruta. ¿Me ayudas?" }
       ]
     },
+    "guide.handover": {
+      "variants": [
+        { "text": "¡Gracias por la madera y la fruta! Vamos al pueblo." }
+      ]
+    },
     "guide.camp.inn": {
       "variants": [
         { "text": "¡Muy bien! Ahora ve a la posada." }

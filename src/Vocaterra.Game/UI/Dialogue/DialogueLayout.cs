@@ -2,7 +2,6 @@ using Vocaterra.Game.Core.Dialogue;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.UI.Common;
-using Vocaterra.Game.UI.Crafting;
 
 namespace Vocaterra.Game.UI.Dialogue;
 
