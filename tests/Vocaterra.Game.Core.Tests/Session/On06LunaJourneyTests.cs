@@ -176,6 +176,7 @@ public sealed class On06LunaJourneyTests
         var walkObj = session.Objectives.Single(static o => o.Id == "walk-with-luna");
         Assert.True(walkObj.Complete);
         Assert.Equal("inn", session.Pointer?.Point);
+        Assert.True(session.PinObjective("inn-room"));
     }
 
     [Fact]
@@ -300,19 +301,21 @@ public sealed class On06LunaJourneyTests
     }
 
     [Fact]
-    public void WalkingWithLunaRespectsAPinnedInnAndOnlyReportsRejoiningOnce()
+    public void WalkingWithLunaRespectsAPinnedOrderAndOnlyReportsRejoiningOnce()
     {
         var session = TestGame.NewSession();
         StartWalk(session);
-        Assert.True(session.PinObjective("inn-room"));
+        Assert.False(session.PinObjective("inn-room")); // the cottage comes first
+        session.GiveOrder("fisher", "fruit-for-mar", "offer");
+        Assert.True(session.PinObjective("fruit-for-mar"));
         for (var i = 0; i < 60; i++)
         {
             session.Step(Idle);
         }
 
-        Assert.Equal("inn", session.Pointer?.Point);
-        Assert.False(session.PinObjective("inn-room"));
-        Assert.NotEqual("inn", session.Pointer?.Point);
+        Assert.Equal("fisher", session.Pointer?.Point);
+        Assert.False(session.PinObjective("fruit-for-mar"));
+        Assert.NotEqual("fisher", session.Pointer?.Point);
         Assert.True(session.PinObjective("walk-with-luna"));
         Assert.Equal(NpcService.GuideAgent, session.Pointer?.Point);
         for (var i = 0; i < 90; i++)

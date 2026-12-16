@@ -117,9 +117,9 @@ public sealed record BookGeometry(int ViewportWidth, int ViewportHeight)
 
     /// <summary>
     /// The relative widths of the ribbons when seven of at least <see cref="MinTabWidth"/> do not fit along the paper (ON04: the Objectives ribbon made it seven): the length of
-    /// each English label (Nouns, Verbs, Phrases, Lessons, What I said, Diary, Objectives), so a short label does not take the room a long one needs.
+    /// each English label (Nouns, Verbs, Phrases, Lessons, Objectives, What I said, Diary), so a short label does not take the room a long one needs.
     /// </summary>
-    private static readonly int[] TabWeights = [5, 5, 7, 7, 11, 5, 10];
+    private static readonly int[] TabWeights = [5, 5, 7, 7, 10, 11, 5];
 
     /// <summary>The room along the paper for the ribbons themselves, less the gaps between them.</summary>
     private int TabRoom => (Panel.Right - Padding) - TabsLeft - ((Enum.GetValues<BookPage>().Length - 1) * TabGap);

@@ -116,10 +116,31 @@ public sealed partial class VoxelSession : GuideSession
     /// </summary>
     public Objective? CurrentObjective => Objectives.FirstOrDefault(o => !o.Complete && Shown(o.Spec));
 
-    /// <summary>
-    /// Whether an objective is shown and counted now: an order once the player has taken it on (issue #54: a «sí» to its NPC's offer, or its lesson's step; before, on
-    /// meeting its NPC, L01), any other objective from its own <see cref="ObjectiveSpec.Session"/> on.
-    /// </summary>
+    /// <summary>Completed tasks, the current story step and available side tasks, in journal and HUD order.</summary>
+    public IEnumerable<Objective> VisibleObjectives
+    {
+        get
+        {
+            // Keep tracking later steps in the background. The player can gather early or book a room out of order.
+            var storyShown = false;
+            foreach (var objective in Objectives)
+            {
+                if (!objective.Complete)
+                {
+                    if (!Shown(objective.Spec) || (storyShown && objective.Spec.EndsSession))
+                    {
+                        continue;
+                    }
+
+                    storyShown |= objective.Spec.EndsSession;
+                }
+
+                yield return objective;
+            }
+        }
+    }
+
+    /// <summary>Whether an objective can count progress this session. Orders start when accepted.</summary>
     /// <param name="spec">The objective.</param>
     public bool Shown(ObjectiveSpec spec) => spec.IsOrder ? HasOrder(spec.Id) : spec.ShownIn(Day);
 
@@ -239,8 +260,8 @@ public sealed partial class VoxelSession : GuideSession
             return false;
         }
 
-        var objective = Objectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
-        if (objective is null || objective.Complete || !Shown(objective.Spec))
+        var objective = VisibleObjectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        if (objective is null || objective.Complete)
         {
             return false;
         }
@@ -258,7 +279,7 @@ public sealed partial class VoxelSession : GuideSession
             return;
         }
 
-        var objective = Objectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
+        var objective = VisibleObjectives.FirstOrDefault(o => string.Equals(o.Id, objectiveId, StringComparison.Ordinal));
         PinnedObjectiveId = objective is { Complete: false } ? objective.Id : null;
     }
 
@@ -290,24 +311,22 @@ public sealed partial class VoxelSession : GuideSession
             lines.Add(Single(new ObjectivePiece(lessonLine, ObjectivePieceKind.Support)));
         }
 
-        var active = Objectives.Select((o, i) => (Objective: o, Index: i)).Where(x => !x.Objective.Complete && Shown(x.Objective.Spec)).ToList();
-        if (PinnedObjectiveId is not null && !active.Any(x => string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal)))
+        var active = VisibleObjectives.Where(static o => !o.Complete).ToList();
+        if (PinnedObjectiveId is not null && !active.Any(o => string.Equals(o.Id, PinnedObjectiveId, StringComparison.Ordinal)))
         {
             PinnedObjectiveId = null; // completed or no longer active: clear pin cleanly
         }
 
-        var hasMain = active.Any(static x => x.Objective.Spec.EndsSession);
+        var hasMain = active.Any(static o => o.Spec.EndsSession);
         if (!hasMain && lessonLine is null && PinnedObjectiveId is null && RestLine() is { } rest)
         {
             return new TrackerView([Single(rest)], 0);
         }
 
-        var main = active.FirstOrDefault(static x => x.Objective.Spec.EndsSession); // the sequence's first undone objective; the later ones are not reached yet
-        var tracked = active.Where(x => !x.Objective.Spec.EndsSession || (x.Index == main.Index && main.Objective is not null) || string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal));
-        foreach (var (objective, _) in tracked
-            .OrderByDescending(x => string.Equals(x.Objective.Id, PinnedObjectiveId, StringComparison.Ordinal) ? 1 : 0)
-            .ThenByDescending(static x => x.Objective.AdvancedAt)
-            .ThenBy(static x => x.Index))
+        // OrderBy is stable, so tied tasks retain the authored order.
+        foreach (var objective in active
+            .OrderByDescending(o => string.Equals(o.Id, PinnedObjectiveId, StringComparison.Ordinal))
+            .ThenByDescending(static o => o.AdvancedAt))
         {
             lines.Add(LineOf(objective));
         }

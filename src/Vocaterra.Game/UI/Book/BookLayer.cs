@@ -13,15 +13,15 @@ using Vocaterra.Game.UI.Diary;
 namespace Vocaterra.Game.UI.Book;
 
 /// <summary>
-/// The book (J, or the book item), remade as a book (S28): an open two-page spread on paper with a spine and binding, page edges and a cover, five ribbon
-/// bookmarks along the top edge (Nouns, Verbs, Phrases, Lessons, What I said) and a short page-turn leaf. Everything is drawn in code from rectangles (D-game-5).
+/// The book (J, or the book item), remade as a book (S28): an open two-page spread on paper with a spine and binding, page edges and a cover, seven ribbon
+/// bookmarks along the top edge (Nouns, Verbs, Phrases, Lessons, Objectives, What I said, Diary) and a short page-turn leaf. Everything is drawn in code from rectangles (D-game-5).
 /// The left page lists (the lines <see cref="BookPages"/> builds from the learner's record, scrolled with the wheel, Page Up and Page Down, a speaker button at the
 /// right of a row that has a recording, S20b); the right page shows the selected item: on the Verbs page its conjugation table (<see cref="ConjugationTable"/>),
 /// elsewhere the item's own lines, written out in full. It covers the screen while it is open and takes the keyboard (the player does not walk).
 /// The hierarchy (U07, D-game-28): only two sizes, 16 and 32 px. The left page's title (32 px, the ribbon's colour, a 2 px rule under it) names the page; the list draws
 /// by line kind (<see cref="BookLineKind"/>): section bands in the page's accent, entry rows in the ink of their tone, a row of grey tiles for the nouns not met, and the
-/// selection with an accent edge. The right page writes the selected entry's block: its title at 32 px, labels with a rule, numbers at 32 px over their captions. The "strong"
-/// weight (the text drawn twice, one pixel apart) is for known entries, the right page's labels and the next lesson's line only, never running text.
+/// selection with an accent edge. The right page writes the selected entry's block: its title at 32 px, labels with a rule, numbers at 32 px over their captions.
+/// Draw every label once. Use colour, size and marks for emphasis so glyphs stay sharp at every text scale.
 /// </summary>
 public sealed class BookLayer : IFrameLayer
 {
@@ -189,7 +189,7 @@ public sealed class BookLayer : IFrameLayer
         var hints = page == BookPage.Diary
             ? DiaryLayer.HintsFor(font, view.Session.Locale, view.Diary, hintRoom)
             : Fit(font, DrawHelpers.Width(font, BookTabs.KeyHints(view.Session.Locale)) <= hintRoom ? BookTabs.KeyHints(view.Session.Locale) : BookTabs.KeyHintsShort(view.Session.Locale), hintRoom);
-        DrawHelpers.Text(spriteBatch, font, hints, new Vector2(geometry.Panel.X + 28, geometry.Panel.Bottom - 24), Cream);
+        InkText(spriteBatch, font, hints, new Vector2(geometry.Panel.X + 28, geometry.Panel.Bottom - 24), Cream);
     }
 
     // The ribbons hang from above the top edge of the paper over the cover, a swallow-tail at the end; the ribbon of the page on screen is lit and hangs lower.
@@ -217,7 +217,7 @@ public sealed class BookLayer : IFrameLayer
 
             var label = Fit(font, BookTabs.LabelOf(ui, tab), rect.Width - 6);
             var x = rect.X + ((rect.Width - (int)DrawHelpers.Width(font, label)) / 2);
-            DrawHelpers.Text(spriteBatch, font, label, new Vector2(x, geometry.TabsTop), UiPalette.RibbonLabel.ToColor()); // white on every ribbon, lit or not (X08: the cream label was 3.1 to 1 on the last)
+            InkText(spriteBatch, font, label, new Vector2(x, geometry.TabsTop), UiPalette.RibbonLabel.ToColor()); // white on every ribbon, lit or not (X08: the cream label was 3.1 to 1 on the last)
         }
     }
 
@@ -253,7 +253,7 @@ public sealed class BookLayer : IFrameLayer
             BookPage.Nouns => session.Locale.Ui("bookKnownNouns", ("known", session.Words.Catalogue.Nouns.Count(noun => session.Words.RecordOf(noun.Lemma).Known).ToString(CultureInfo.InvariantCulture)), ("count", session.Words.Catalogue.Nouns.Count.ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Phrases => session.Locale.Ui("bookWithoutHelp", ("count", PhraseWithoutHelp(view).ToString(CultureInfo.InvariantCulture)), ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
             BookPage.Diary => session.Locale.Ui("diaryToday", ("day", session.Day.ToString(CultureInfo.InvariantCulture))),
-            BookPage.Objectives => session is Core.Session.VoxelSession vs ? session.Locale.Ui("bookDoneCount", ("done", vs.Objectives.Count(static o => o.Complete).ToString(CultureInfo.InvariantCulture)), ("total", vs.Objectives.Count.ToString(CultureInfo.InvariantCulture))) : string.Empty,
+            BookPage.Objectives => session is Core.Session.VoxelSession vs ? session.Locale.Ui("bookDoneCount", ("done", vs.Objectives.Count(static o => o.Complete).ToString(CultureInfo.InvariantCulture)), ("total", vs.VisibleObjectives.Count().ToString(CultureInfo.InvariantCulture))) : string.Empty,
             _ => session.Locale.Ui("bookSession", ("session", session.Day.ToString(CultureInfo.InvariantCulture))),
         };
     }
@@ -318,7 +318,7 @@ public sealed class BookLayer : IFrameLayer
             var rect = new Rectangle(x, top, w, 18);
             spriteBatch.Draw(view.Pixel, rect, active ? accent : PaperShade);
             DrawHelpers.Border(spriteBatch, view.Pixel, rect, 1, PageEdgeLine);
-            DrawHelpers.Text(spriteBatch, font, Fit(font, label, w - 8), new Vector2(x + 4, top + 1), active ? UiPalette.RibbonLabel.ToColor() : Ink);
+            InkText(spriteBatch, font, Fit(font, label, w - 8), new Vector2(x + 4, top + 1), active ? UiPalette.RibbonLabel.ToColor() : Ink);
             hits.Add((key, new BookRect(rect.X, rect.Y, rect.Width, rect.Height)));
             x += w + 6;
         }
@@ -408,10 +408,6 @@ public sealed class BookLayer : IFrameLayer
         _ => InkMeta,
     };
 
-    // Whether the entry's text is drawn in the strong weight (D-game-28): known entries (not a line the learner said), the next lesson and the line that offers the review.
-    private static bool IsStrong(BookLine line) =>
-        (line.Tone == BookTone.Known && line.Mark is null or BookMark.Done) || line.Next;
-
     // One entry: the selection under it, then from the left its mark or icon, text and aside; from the right its button, pips or lamps and right-hand text.
     private static void DrawEntry(SpriteBatch spriteBatch, FrameView view, SpriteFontBase font, BookLine line, int left, int right, int top, bool selected, Color accent)
     {
@@ -496,7 +492,7 @@ public sealed class BookLayer : IFrameLayer
 
         var maxText = Math.Max(40, rightEdge - x - reserved - Gutter);
         var text = Fit(font, line.Text, maxText);
-        InkText(spriteBatch, font, text, new Vector2(x, top + 2), ToneColour(line.Tone), IsStrong(line));
+        InkText(spriteBatch, font, text, new Vector2(x, top + 2), ToneColour(line.Tone));
         if (line.Aside is { } aside)
         {
             // The aside takes what the text and the buttons leave; under a readable room (about five letters) it is left off rather than drawn as an ellipsis alone.
@@ -535,7 +531,7 @@ public sealed class BookLayer : IFrameLayer
             {
                 var pinRect = new Rectangle(left, y + 2, 142, 22);
                 spriteBatch.Draw(view.Pixel, pinRect, pinned ? Highlight : accent);
-                DrawHelpers.Text(spriteBatch, font, view.Session.Locale.Ui(pinned ? "bookUnpin" : "bookPin"), new Vector2(pinRect.X + 8, pinRect.Y + 3), pinned ? Ink : UiPalette.RibbonLabel.ToColor());
+                InkText(spriteBatch, font, view.Session.Locale.Ui(pinned ? "bookUnpin" : "bookPin"), new Vector2(pinRect.X + 8, pinRect.Y + 3), pinned ? Ink : UiPalette.RibbonLabel.ToColor());
                 view.Book.DetailPinHit = new BookRect(pinRect.X, pinRect.Y, pinRect.Width, pinRect.Height);
             });
         }
@@ -547,7 +543,7 @@ public sealed class BookLayer : IFrameLayer
             {
                 var practiseRect = new Rectangle(left, y + 2, Math.Min(118, (width - 8) / 2), 22);
                 spriteBatch.Draw(view.Pixel, practiseRect, accent);
-                DrawHelpers.Text(spriteBatch, font, Fit(font, view.Session.Locale.Ui("bookPractiseKey"), practiseRect.Width - 10), new Vector2(practiseRect.X + 8, practiseRect.Y + 3), UiPalette.RibbonLabel.ToColor());
+                InkText(spriteBatch, font, Fit(font, view.Session.Locale.Ui("bookPractiseKey"), practiseRect.Width - 10), new Vector2(practiseRect.X + 8, practiseRect.Y + 3), UiPalette.RibbonLabel.ToColor());
                 view.Book.DetailPractiseHit = new BookRect(practiseRect.X, practiseRect.Y, practiseRect.Width, practiseRect.Height);
 
                 var favRect = new Rectangle(practiseRect.Right + 8, y + 2, Math.Min(134, width - practiseRect.Width - 8), 22);
@@ -581,7 +577,7 @@ public sealed class BookLayer : IFrameLayer
         y += 40;
         foreach (var line in Wrap(font, practice.English, width))
         {
-            InkText(spriteBatch, font, line, new Vector2(geometry.ContentLeft, y), Ink, strong: true);
+            InkText(spriteBatch, font, line, new Vector2(geometry.ContentLeft, y), Ink);
             y += BookGeometry.LineHeight;
         }
 
@@ -639,7 +635,7 @@ public sealed class BookLayer : IFrameLayer
         {
             y += 36;
             var status = ui.Ui(outcome.Understood ? outcome.Assisted ? "bookHelped" : "bookUnaided" : "bookRetry");
-            InkText(spriteBatch, font, Fit(font, status, width), new Vector2(left, y), outcome.Understood ? MarkGood : MarkMiss, strong: true);
+            InkText(spriteBatch, font, Fit(font, status, width), new Vector2(left, y), outcome.Understood ? MarkGood : MarkMiss);
             InkText(spriteBatch, font, Fit(font, outcome.Text, width), new Vector2(left, y + 22), Ink);
         }
     }
@@ -705,7 +701,7 @@ public sealed class BookLayer : IFrameLayer
         }
     }
 
-    // The line under the title: pips or a mark, then a word or two (the strong weight for a known item and for the lesson the objective sends the learner to).
+    // The line under the title: pips or a mark, then a word or two.
     private static void DrawSub(SpriteBatch spriteBatch, FrameView view, SpriteFontBase font, BookLine line, int left, int top, int width, Color accent)
     {
         var x = left;
@@ -725,17 +721,16 @@ public sealed class BookLayer : IFrameLayer
             x += 11 + 8;
         }
 
-        var strong = line.Tone is BookTone.Known or BookTone.Gold;
-        InkText(spriteBatch, font, Fit(font, line.Text, left + width - x), new Vector2(x, top + 1), ToneColour(line.Tone), strong);
+        InkText(spriteBatch, font, Fit(font, line.Text, left + width - x), new Vector2(x, top + 1), ToneColour(line.Tone));
     }
 
-    // A section label of the right page: the accent, strong, with a one pixel rule in the accent under it and the count at the right.
+    // A section label of the right page: the accent, with a one pixel rule in the accent under it and the count at the right.
     private static void DrawLabel(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, BookLine line, int left, int top, int width, Color accent)
     {
         var count = line.Right ?? string.Empty;
         var countWidth = (int)DrawHelpers.Width(font, count);
         InkText(spriteBatch, font, count, new Vector2(left + width - countWidth, top), InkMeta);
-        InkText(spriteBatch, font, Fit(font, line.Text, width - countWidth - Gutter), new Vector2(left, top), accent, strong: true);
+        InkText(spriteBatch, font, Fit(font, line.Text, width - countWidth - Gutter), new Vector2(left, top), accent);
         spriteBatch.Draw(pixel, new Rectangle(left, top + BookGeometry.LineHeight - 1, width, 1), accent);
     }
 
@@ -970,7 +965,7 @@ public sealed class BookLayer : IFrameLayer
         }
     }
 
-    // One row of a table: -1 is the header of tenses, in the page's accent, strong, and the rule under it; a person's row draws its label and its cells. A used form is highlighted with
+    // One row of a table: -1 is the header of tenses, in the page's accent, and the rule under it; a person's row draws its label and its cells. A used form is highlighted with
     // its count; a taught one is plain; a form not taught is a dash.
     private static void DrawTableRow(SpriteBatch spriteBatch, Texture2D pixel, SpriteFontBase font, ConjugationTable table, int left, int top, int width, int r, int firstColumn, int columns, LocaleText ui, Color accent)
     {
@@ -978,7 +973,7 @@ public sealed class BookLayer : IFrameLayer
         {
             for (var c = 0; c < columns; c++)
             {
-                DrawCentred(spriteBatch, font, ui.Ui(table.Columns[firstColumn + c].TitleId), ToRectangle(ConjugationLayout.Header(left, top, width, columns, c)), accent, strong: true);
+                DrawCentred(spriteBatch, font, ui.Ui(table.Columns[firstColumn + c].TitleId), ToRectangle(ConjugationLayout.Header(left, top, width, columns, c)), accent);
             }
 
             spriteBatch.Draw(pixel, new Rectangle(left, top + ConjugationLayout.RowHeight - 2, width, 1), accent);
@@ -1021,7 +1016,7 @@ public sealed class BookLayer : IFrameLayer
     }
 
     // Text centred in a rectangle; one that is too wide breaks at its spaces onto two lines (voy a / comer) and is cut short only as a last resort.
-    private static void DrawCentred(SpriteBatch spriteBatch, SpriteFontBase font, string text, Rectangle area, Color colour, bool strong = false)
+    private static void DrawCentred(SpriteBatch spriteBatch, SpriteFontBase font, string text, Rectangle area, Color colour)
     {
         if (DrawHelpers.Width(font, text) > area.Width - 4)
         {
@@ -1034,7 +1029,7 @@ public sealed class BookLayer : IFrameLayer
         foreach (var line in lines)
         {
             var width = (int)DrawHelpers.Width(font, line);
-            InkText(spriteBatch, font, line, new Vector2(area.X + ((area.Width - width) / 2), top), colour, strong);
+            InkText(spriteBatch, font, line, new Vector2(area.X + ((area.Width - width) / 2), top), colour);
             top += lineHeight;
         }
     }
@@ -1093,16 +1088,8 @@ public sealed class BookLayer : IFrameLayer
         return result;
     }
 
-    // Text on paper: dark ink with no shadow (the panels' shadowed text is for dark backgrounds). The strong weight is the text drawn twice, one pixel apart: the pixel font's
-    // only bolder weight (D-game-28: for known entries, the right page's labels and the next lesson only).
-    private static void InkText(SpriteBatch spriteBatch, SpriteFontBase font, string text, Vector2 position, Color colour, bool strong = false)
-    {
+    private static void InkText(SpriteBatch spriteBatch, SpriteFontBase font, string text, Vector2 position, Color colour) =>
         spriteBatch.DrawString(font, text, position, colour);
-        if (strong)
-        {
-            spriteBatch.DrawString(font, text, position + new Vector2(1, 0), colour);
-        }
-    }
 
     // The speaker button (S20b): a box with a speaker drawn in pixels; dark ink, with the selected row's button boxed in the brown of a mark.
     private static void DrawSpeaker(SpriteBatch spriteBatch, Texture2D pixel, Rectangle box, bool selected)

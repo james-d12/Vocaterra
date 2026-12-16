@@ -156,10 +156,7 @@ public sealed class DiaryScreenTests
         Assert.Equal(BookPage.Nouns, bookModel.Page);
         Assert.False(diaryModel.IsOpen);
 
-        // Turning left wraps through Objectives before activating Diary questions.
-        bookScreen.HandleInput(TestInputFrame.Pressing(GameKey.Left));
-        Assert.Equal(BookPage.Objectives, bookModel.Page);
-        Assert.False(diaryModel.IsOpen);
+        // Turning left wraps directly to the diary.
         bookScreen.HandleInput(TestInputFrame.Pressing(GameKey.Left));
         Assert.Equal(BookPage.Diary, bookModel.Page);
         Assert.True(diaryModel.IsOpen);
@@ -176,9 +173,7 @@ public sealed class DiaryScreenTests
 
         // Turning away from Diary deactivates it; Esc closes the whole journal.
         bookScreen.HandleInput(TestInputFrame.Pressing(GameKey.Right));
-        Assert.Equal(BookPage.Objectives, bookModel.Page);
         Assert.False(diaryModel.IsOpen);
-        bookScreen.HandleInput(TestInputFrame.Pressing(GameKey.Right));
         Assert.Equal(BookPage.Nouns, bookModel.Page);
         bookScreen.HandleInput(TestInputFrame.Pressing(GameKey.Escape));
         Assert.False(bookScreen.IsOpen);

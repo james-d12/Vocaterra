@@ -722,8 +722,8 @@ public static class BookPages
         }
 
         var ui = session.Locale;
-        var all = session.Objectives.ToList();
-        var active = all.Where(o => !o.Complete && session.Shown(o.Spec)).ToList();
+        var all = session.VisibleObjectives.ToList();
+        var active = all.Where(static o => !o.Complete).ToList();
         var completed = all.Where(static o => o.Complete).ToList();
         var lines = new List<BookLine>();
 
@@ -760,6 +760,11 @@ public static class BookPages
                 if (obj.Spec.Destination is not null)
                 {
                     lines.Add(Detail(BookTone.Seen, ui.Ui("bookTaskDestination", ("place", ui.Text($"objective.{obj.Id}.destination")))));
+                }
+
+                if (!obj.IsChecklist)
+                {
+                    continue; // A single action is already the title. Its internal event key isn't a step label.
                 }
 
                 lines.Add(Label(ui.Ui("bookTaskSteps")));

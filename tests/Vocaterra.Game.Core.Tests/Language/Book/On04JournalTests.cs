@@ -161,7 +161,11 @@ public sealed class On04JournalTests
         var session = TestGame.NewSession();
         var objectivesPage = BookPages.ListFor(session, BookPage.Objectives, BookRecordings.None);
         Assert.Contains(objectivesPage, static l => l.Kind == BookLineKind.Section && l.Text == "Active");
-        Assert.Contains(objectivesPage, static l => l.ObjectiveId == "meet-guide");
+        Assert.Equal(["meet-guide"], objectivesPage.Where(static l => l.ObjectiveId is not null).Select(static l => l.ObjectiveId));
+        Assert.Single(session.VisibleObjectives);
+        Assert.False(session.PinObjective("help-luna"));
+        Assert.False(session.PinObjective("walk-with-luna"));
+        Assert.False(session.PinObjective("inn-room"));
 
         Assert.True(session.PinObjective("meet-guide"));
         Assert.Equal("meet-guide", session.PinnedObjectiveId);
@@ -182,6 +186,10 @@ public sealed class On04JournalTests
         Stage.TeleportToNpc(loaded, "guide");
         _ = loaded.OpenTalk("guide");
         Assert.Null(loaded.PinnedObjectiveId);
+        var afterMeeting = BookPages.ListFor(loaded, BookPage.Objectives, BookRecordings.None);
+        Assert.Equal(["help-luna", "meet-guide"], afterMeeting.Where(static l => l.ObjectiveId is not null).Select(static l => l.ObjectiveId));
+        Assert.Equal(2, loaded.VisibleObjectives.Count());
+        Assert.True(loaded.PinObjective("help-luna"));
     }
 
     [Fact]

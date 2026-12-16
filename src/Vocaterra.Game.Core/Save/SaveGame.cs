@@ -378,6 +378,7 @@ public static class SaveGame
         // A load keeps the day as saved (V25): the objective, the orders and the lessons stand where the save left them, and only a sleep moves the day. The sitting is the
         // next one (S10), which lifts the spacing gaps; a save from before V25 has none, and its session is the sitting it continues from.
         session.Day = document.Session;
+        session.RestorePinnedObjective(document.PinnedObjectiveId); // Objective visibility depends on the restored day.
         session.Sitting = (document.Sitting ?? document.Session) + (bumpSession ? 1 : 0);
         session.SettleRest(); // the day goes on: what its objective said is not news (V12c), and the beacon is the save's
 
@@ -419,6 +420,7 @@ public static class SaveGame
         }
 
         session.Day = document.Session + 1;
+        session.RestorePinnedObjective(document.PinnedObjectiveId); // Objective visibility depends on the restored day.
         session.Sitting = (document.Sitting ?? document.Session) + 1;
         session.DiaryPlan.ExpireBefore(session.Day); // DY04: a plan not kept on its day expires quietly at the next sleep
         session.LogEvent(new WorldEvent(session.CurrentTick, session.StoredTime.UnixSeconds, WorldEvents.Slept, null, string.Create(CultureInfo.InvariantCulture, $"session {document.Session} to {session.Day}"))); // the new session's first event
@@ -510,7 +512,6 @@ public static class SaveGame
         session.DiaryJournal.Restore(document.DiaryEntries); // DY03: kept diary entries across days
         session.DiaryPlan.Restore(document.DiaryPlan); // DY04: the active plan, if any
         session.RestoreFavouritePhrases(document.FavouritePhrases); // ON02: saved favourite phrases
-        session.RestorePinnedObjective(document.PinnedObjectiveId); // ON04: saved pinned objective
         session.Journey.Restore(document.Journey, session); // ON06: Luna's journey stage and live position
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
