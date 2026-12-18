@@ -16,6 +16,7 @@
     },
     {
       "id": "sell",
+      "word": "madera",
       "type": "answer",
       "line": "baker.greet.1",
       "phrase": "vendo-madera",
@@ -31,7 +32,8 @@
     },
     {
       "id": "recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [1, 2]
     }
   ]
 }

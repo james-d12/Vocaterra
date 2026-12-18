@@ -283,6 +283,49 @@ public sealed class EnLaTiendaLessonTests
 
     // ---- The free-talk step.
 
+    // A second request for water during the break triggers Pablo's ordinary yes/no offer of bread.
+    internal static VoxelSession AtBreadRequestAfterWaterOffer()
+    {
+        var session = AtStep("s2-water");
+        _ = session.Say("Quiero agua, por favor.");
+        Assert.True(session.Lessons.AtPause);
+        _ = session.Say("Quiero agua, por favor.");
+        Assert.Equal("shopkeeper.offer", session.Conversation.PromptOf("shopkeeper"));
+        while (session.Lessons.Current is { } step && step.Id != "s4-ask")
+        {
+            Advance(session, step);
+        }
+
+        Assert.Equal("s4-ask", session.Lessons.Current?.Id);
+        return session;
+    }
+
+    [Fact]
+    public void AnIncompleteRequestCannotGrantBreadAndTheNextAttemptStillWorks()
+    {
+        using var session = AtBreadRequestAfterWaterOffer();
+        _ = session.Say("Quiero por favor.");
+        Assert.Equal(0, Bread(session));
+        Assert.Equal("s4-ask", session.Lessons.Current?.Id);
+        _ = session.Say("Quiero pan, por favor.");
+        Assert.Equal(1, Bread(session));
+        Assert.Equal("s4-got", session.Lessons.Current?.Id);
+    }
+
+    [Theory]
+    [InlineData("Quiero pan, por favor.")]
+    [InlineData("Necesito pan.")]
+    [InlineData("Quiero comprar pan.")]
+    public void TheLearnerCanRequestBreadAfterAnEarlierWaterOffer(string request)
+    {
+        using var session = AtBreadRequestAfterWaterOffer();
+        var turn = session.Say(request);
+        Assert.Equal("shopkeeper.need", turn.Prompt);
+        Assert.Equal("request_item", turn.Intent);
+        Assert.Equal(1, Bread(session));
+        Assert.Equal("s4-got", session.Lessons.Current?.Id);
+    }
+
     [Theory]
     [InlineData("quiero comprar pan")]
     [InlineData("quiero pan por favor")]

@@ -29,7 +29,8 @@
     },
     {
       "id": "recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [0, 2]
     }
   ]
 }

@@ -401,9 +401,8 @@ public sealed class BookPagesTests
     public void CompletedAndBegunLessonsKeepTheirLinesAndSayNoWait()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("first-words", 1);
-        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
-        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
+        Stage.CountBookBefore(session, "personas");
+        session.MarkMet("mayor");
         session.Day = 2;
         session.Sitting = 2;
         Assert.True(session.Lessons.Start("personas"));

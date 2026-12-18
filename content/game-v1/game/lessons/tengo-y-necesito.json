@@ -29,6 +29,7 @@
   "steps": [
     {
       "id": "t0-what",
+      "word": "fruta",
       "type": "answer",
       "phrase": "es-una-fruta",
       "prompt": "first-class.name_it",
@@ -37,6 +38,7 @@
     },
     {
       "id": "t0-want",
+      "word": "madera",
       "type": "answer",
       "phrase": "quiero-madera-por-favor",
       "prompt": "first-class.want",
@@ -51,6 +53,7 @@
     },
     {
       "id": "t1-have-wood",
+      "word": "madera",
       "type": "answer",
       "phrase": "si-tengo-madera",
       "prompt": "tengo-y-necesito.have",
@@ -59,6 +62,7 @@
     },
     {
       "id": "t1-no-water",
+      "word": "agua",
       "type": "answer",
       "phrase": "no-tengo-agua",
       "prompt": "tengo-y-necesito.have",
@@ -67,6 +71,8 @@
     },
     {
       "id": "t2-chain-1",
+      "slot": "item=madera",
+      "word": "fruta",
       "type": "answer",
       "phrase": "tengo-madera-y-fruta",
       "prompt": "tengo-y-necesito.have",
@@ -76,6 +82,8 @@
     },
     {
       "id": "t2-chain-2",
+      "slot": "item=madera",
+      "word": "agua",
       "type": "repeat",
       "phrase": "tengo-madera-pero-no-agua",
       "prompt": "tengo-y-necesito.have",
@@ -84,6 +92,7 @@
     },
     {
       "id": "t3-need",
+      "word": "agua",
       "type": "answer",
       "phrase": "necesito-agua",
       "prompt": "tengo-y-necesito.need",
@@ -100,6 +109,7 @@
     },
     {
       "id": "t3-have-wood",
+      "word": "madera",
       "type": "repeat",
       "phrase": "tengo-madera",
       "prompt": "tengo-y-necesito.have",
@@ -108,6 +118,7 @@
     },
     {
       "id": "t3-build",
+      "word": "agua",
       "type": "repeat",
       "phrase": "necesito-agua-pero-no-tengo",
       "prompt": "tengo-y-necesito.need",
@@ -116,6 +127,7 @@
     },
     {
       "id": "t4-ask",
+      "word": "agua",
       "type": "repeat",
       "phrase": "tienes-agua-said",
       "prompt": "tengo-y-necesito.have",
@@ -148,7 +160,8 @@
     },
     {
       "id": "t6-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [1, 2]
     }
   ]
 }

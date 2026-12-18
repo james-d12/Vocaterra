@@ -674,6 +674,7 @@ public sealed class ComoEsLessonTests(ITestOutputHelper output)
         while (session.Lessons.Current is { } step && step.Id != "c6-review")
         {
             Assert.NotEqual("c4-plan", step.Id);
+            Assert.NotEqual("c5-river", step.Id);
             _ = Walk(session, step);
         }
 

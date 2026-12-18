@@ -237,6 +237,14 @@ public static class GameDataValidator
             foreach (var step in lesson.Steps)
             {
                 allowed.UnionWith(new[] { "text", "translation", "help", "retry", "personRetry", "tenseRetry", "lemmaRetry", "negationRetry", "valueRetry", "presentNote", "futureNote", "hud", "pause" }.Select(field => LessonBook.StepId(lesson.Id, step.Id, field)));
+                for (var i = 0; i < step.Checks.Count; i++)
+                {
+                    var key = LessonBook.CheckId(step.Id, i + 1);
+                    allowed.Add(LessonBook.StepId(lesson.Id, key, "text"));
+                    allowed.Add(LessonBook.StepId(lesson.Id, key, "help"));
+                    allowed.UnionWith(Enumerable.Range(1, step.Checks[i].Options.Count).Select(n => LessonBook.StepId(lesson.Id, key, "option." + n.ToString(CultureInfo.InvariantCulture))));
+                }
+
                 allowed.UnionWith(Enumerable.Range(1, LessonBook.MaxOptions).Select(n => LessonBook.StepId(lesson.Id, step.Id, "option." + n.ToString(CultureInfo.InvariantCulture))));
             }
         }

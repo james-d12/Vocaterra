@@ -16,6 +16,7 @@
     },
     {
       "id": "water",
+      "word": "agua",
       "type": "answer",
       "phrase": "pedir-agua",
       "prompt": "shopkeeper.need",
@@ -32,7 +33,8 @@
     },
     {
       "id": "recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [0, 1]
     }
   ]
 }

@@ -782,6 +782,7 @@ public sealed class NumerosYPanLessonTests(ITestOutputHelper output)
         while (session.Lessons.Current is { } step && step.Id != "b11-pay")
         {
             Assert.NotEqual("b7-order", step.Id);
+            Assert.NotEqual("b9-wood", step.Id);
             _ = Walk(session, step);
         }
 

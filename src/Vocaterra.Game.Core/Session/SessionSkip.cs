@@ -114,6 +114,87 @@ public static class SessionSkip
         session.BeginPlaySession(); // the new session's lesson is named and pointed at, as after a load
     }
 
+    /// <summary>Prepares a fresh QA world at a specific lesson step. Earlier exercises have no language credit.</summary>
+    public static void ToLesson(VoxelSession session, string lessonId, int step)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        var runner = session.Lessons;
+        var lesson = runner.Book.Find(lessonId) ?? throw new ArgumentException("Unknown lesson.", nameof(lessonId));
+        ArgumentOutOfRangeException.ThrowIfNegative(step);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(step, lesson.Steps.Count);
+        if (session.Day != 1 || session.Simulation.Tick != 0 || session.TalkOpen || runner.Book.Lessons.Any(l => runner.IsBegun(l.Id)))
+        {
+            throw new InvalidOperationException("Lesson QA requires a fresh world.");
+        }
+
+        if (lesson.Session > 1)
+        {
+            Apply(session, Math.Min(lesson.Session, LastSession(runner.Book)));
+        }
+
+        foreach (var previous in runner.Book.Lessons.TakeWhile(l => l.Id != lesson.Id).Where(l => !runner.IsDone(l.Id)))
+        {
+            runner.CountAsCompleted(previous.Id, previous.Session);
+            session.MarkMet(previous.Npc);
+            if (previous.Steps.Any(static s => s.Event == WorldEvents.BottleFilled))
+            {
+                session.SkipRiverLesson();
+            }
+        }
+
+        if (lesson.Session == 1 && !lesson.AutoStart)
+        {
+            session.SkipToEnding();
+            session.Day = session.Sitting = 2;
+            session.BeginPlaySession();
+        }
+
+        // A jump past a request must still let the tester carry out its world action.
+        var current = lesson.Steps[step];
+        if (current.Event == WorldEvents.BottleFilled)
+        {
+            _ = session.Simulation.GrantItems(ItemId.Bottle, 1);
+        }
+
+        if (current.Event == WorldEvents.ItemCrafted)
+        {
+            _ = session.Simulation.GrantItems(ItemId.Wood, 2);
+        }
+
+        foreach (var order in session.Objectives.Where(o => o.Spec.IsOrder && o.Spec.Lesson == lesson.Id
+            && lesson.Steps.Take(step).Any(s => s.Id == o.Spec.LessonStep)
+            && lesson.Steps.Any(s => s.Event == WorldEvents.OrderDelivered && s.Detail == o.Id)))
+        {
+            session.GiveOrder(order.Spec.DeliverTo!, order.Id, "skip");
+            if (lesson.Steps.Take(step).Any(s => s.Event == WorldEvents.OrderDelivered && s.Detail == order.Id))
+            {
+                session.SkipDeliver(order);
+            }
+            else if (current.Event == WorldEvents.OrderDelivered && current.Detail == order.Id)
+            {
+                session.SupplyOrderGoods(order);
+            }
+            else if (current.Event == WorldEvents.BeaconReached && order.Spec.Goods.Any(g => g.Item == ItemId.WaterBottle)
+                && session.Simulation.TakeItems(ItemId.WaterBottle, 1))
+            {
+                // A full bottle from the earlier river class would skip the selected walk.
+                _ = session.Simulation.GrantItems(ItemId.Bottle, 1);
+            }
+        }
+
+        var npc = lesson.NpcOf(current);
+        if (current.Meeting == "first")
+        {
+            session.RestoreMet(session.MetNpcs.Where(id => id != npc));
+        }
+
+        session.MarkKeyWordsTaught(npc);
+        var feet = session.Scene.Npc(npc).Feet;
+        var stand = NpcStandOff.Choose(session.Scene.Grid, feet, session.Simulation.Player.FeetBlock);
+        session.Simulation.TeleportTo(stand ?? feet);
+        runner.QueueTestStep(lesson, step);
+    }
+
     /// <summary>
     /// The purchases a lesson makes: each <c>do</c> step that waits for an NPC to give an item the NPC sells (<c>sell</c> in <c>game/host-events.json</c>), as many as the
     /// lesson's last request at that NPC before it names (its phrase's Spanish: <c>Quiero dos panes, por favor.</c> is two; one when it names no number), at the NPC's price.
@@ -140,7 +221,8 @@ public static class SessionSkip
                 .FirstOrDefault(effect => effect is not null && noun.Items.Contains(effect.Item));
             if (sale is not null)
             {
-                purchases.Add(new Purchase(npc, sale.Item, RequestedCount(lesson, i, npc, noun, data), sale.Price));
+                var count = lesson.Steps[i].PurchaseCount ?? RequestedCount(lesson, i, npc, noun, data);
+                purchases.Add(new Purchase(npc, sale.Item, count, sale.Price));
             }
         }
 

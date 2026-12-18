@@ -384,6 +384,14 @@ public sealed partial class NpcService
         _ = spoken.CompleteTrace(analysis, _agents[GuideAgent].Context);
     }
 
+    private static void ClearUnansweredOffer(Agent agent)
+    {
+        if (agent.Context.AgentState.StateId is "offering" or NpcHostEvents.OfferingState)
+        {
+            agent.Context = agent.Context with { AgentState = agent.Context.AgentState with { StateId = agent.InitialState } };
+        }
+    }
+
     /// <summary>
     /// The player starts talking to an NPC. When the NPC's state has a transition for the opening event the game picks (the shopkeeper's
     /// "¿Qué necesitas?", the mayor's "Hola.", the guide's transfer offer), the NPC takes it through <c>pipeline.Advance</c> and the opening is
@@ -405,11 +413,19 @@ public sealed partial class NpcService
     /// Whether this is the first talk the player has with the NPC (Z06c): the host event <c>&lt;npc&gt;.meet</c> is then tried before the offer and the NPC's own opening, and an agent
     /// whose state has no transition for it opens as usual.
     /// </param>
-    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null, bool firstMeeting = false)
+    /// <param name="lesson">Whether the player is visiting a teacher for an available or ongoing lesson.</param>
+    public NpcOpening Open(string npc, bool objectiveComplete, StoredTimestamp now, string hostStateHash, string? delivered = null, string? offer = null, bool firstMeeting = false, bool lesson = false)
     {
         ArgumentNullException.ThrowIfNull(hostStateHash);
         var agent = AgentOf(npc);
         agent.Visits++;
+
+        // Leave an unanswered free-talk offer behind so “sí” can accept the lesson alone.
+        if (lesson)
+        {
+            ClearUnansweredOffer(agent);
+        }
+
         if (delivered is not null)
         {
             var before = agent.Context with { Now = now, HostStateHash = hostStateHash };
@@ -423,7 +439,7 @@ public sealed partial class NpcService
             }
         }
 
-        foreach (var hostEvent in new[] { firstMeeting ? NpcHostEvents.Of(npc, NpcHostEvents.Meet) : null, offer, OpeningEvent(agent, objectiveComplete) })
+        foreach (var hostEvent in new[] { firstMeeting ? NpcHostEvents.Of(npc, NpcHostEvents.Meet) : null, offer, OpeningEvent(agent, objectiveComplete, lesson) })
         {
             if (hostEvent is null)
             {
@@ -572,12 +588,12 @@ public sealed partial class NpcService
 
     // The host event the NPC opens the talk with, or null when the prompt's text is the opening. The NPC file's rule decides (village-plan V01): the mayor's
     // "Hola." always, the shopkeeper's question at the first talk, the guide never.
-    private static string? OpeningEvent(Agent agent, bool objectiveComplete)
+    private static string? OpeningEvent(Agent agent, bool objectiveComplete, bool lesson)
     {
         var state = agent.Context.AgentState.StateId;
 
         // The guide's transfer offer stays code (content-plan 3.6): it waits on the camp objective and is made once, which the opening rule cannot say.
-        if (string.Equals(agent.Id, GuideAgent, StringComparison.Ordinal) && objectiveComplete && !agent.Offered)
+        if (!lesson && string.Equals(agent.Id, GuideAgent, StringComparison.Ordinal) && objectiveComplete && !agent.Offered)
         {
             return NpcHostEvents.GuideOffer;
         }
@@ -586,7 +602,7 @@ public sealed partial class NpcService
         // He hands it over as a core turn; once it has been given, the talk picks up where the exchange was (the question again, or the pending bread offer).
         if (string.Equals(agent.Id, ShopkeeperAgent, StringComparison.Ordinal) && agent.Visits > 1)
         {
-            if (!agent.BottleGiven)
+            if (!lesson && !agent.BottleGiven)
             {
                 return NpcHostEvents.ShopkeeperGive;
             }
@@ -630,6 +646,13 @@ public sealed partial class NpcService
         ArgumentNullException.ThrowIfNull(hostStateHash);
         var agent = AgentOf(npc);
         var isGuide = string.Equals(npc, GuideAgent, StringComparison.Ordinal);
+        // A water request during a lesson break can leave Pablo listening for a yes/no.
+        // Restore the ordinary request grammar and the matching shop actions together.
+        if (scene.Trade is not null)
+        {
+            ClearUnansweredOffer(agent);
+        }
+
         var promptId = scene.PromptOverride ?? PromptFor(agent, scene.Review);
         var prompt = _bundle.Prompts[promptId];
         var utterance = agent.Context with { Now = now, HostStateHash = hostStateHash };
@@ -773,7 +796,16 @@ public sealed partial class NpcService
         var hostEvents = HostEventsOf(result);
         var followUp = new List<string>();
         var countedSlots = NpcEffect.CountedSlots(verdict.Slots, line, _words);
-        var unsaid = AnswerMisses(agent, result, countedSlots, scene, scene.Facts ?? _worldFacts, now, hostStateHash, hostEvents, followUp);
+
+        // A wrong item or quantity prompts a retry. Avoid both the transaction and any new yes/no offer.
+        var wrongTrade = scene.Trade?.Rejects(verdict.Intent.Value, countedSlots) == true;
+        var unsaid = wrongTrade ? [] : AnswerMisses(agent, result, countedSlots, scene, scene.Facts ?? _worldFacts, now, hostStateHash, hostEvents, followUp);
+        if (wrongTrade)
+        {
+            hostEvents.RemoveAll(e => _hostEvents.Of(npc, e).Kind is NpcEffectKind.GiveItem or NpcEffectKind.Sell or NpcEffectKind.Buy);
+            ClearUnansweredOffer(agent);
+        }
+
         if (scene.LessonHolds)
         {
             // Z10b: the one holdShop rule: a step that holds the shop takes the line as its answer, so no sale and no purchase of this NPC is made from it (its shop answers are not said either, AnswerMisses).
@@ -830,7 +862,7 @@ public sealed partial class NpcService
         var failForward = false;
 
         // W03: the fail-forward is the NPC's own rule (patience in its file), counted at the prompt it names.
-        if (!offPrompt && _patience.TryGetValue(npc, out var patience) && string.Equals(promptId, patience.Prompt, StringComparison.Ordinal))
+        if (!offPrompt && !wrongTrade && _patience.TryGetValue(npc, out var patience) && string.Equals(promptId, patience.Prompt, StringComparison.Ordinal))
         {
             // D-game-32: two genuine misses or an explicit "no sé" keep the bed accessible.
             // Social turns, refusals, help, partial requests and uncertain recognition never count.
@@ -862,7 +894,7 @@ public sealed partial class NpcService
             verdict.Correctness,
             verdict.Errors.Select(static e => new GuideError(e.Tag, e.Expected, e.Actual, e.Span)).ToList(),
             feedback,
-            replies,
+            wrongTrade ? [] : replies,
             repair,
             agent.Context.AgentState.StateId,
             hostEvents,
@@ -885,6 +917,7 @@ public sealed partial class NpcService
             uncertain,
             origin == LineOrigin.Choice)
         {
+            EnglishNotes = wrongTrade && scene.Trade?.RequestHint is { } hint ? [hint] : [],
             AccentNotes = AccentNotesOf(result),
             OffPromptIntent = offPrompt ? verdict.OffPromptIntent!.Value.Value : null,
             HeardOpen = heardOpen,

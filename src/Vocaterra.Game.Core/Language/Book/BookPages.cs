@@ -481,6 +481,7 @@ public static class BookPages
         ArgumentNullException.ThrowIfNull(lessons);
         ArgumentNullException.ThrowIfNull(sheet);
         var lines = new List<BookLine>();
+        var active = lessons.FirstOrDefault(static l => l.Status == LessonStatus.InProgress);
         if (lessons.Count > 0 && lessons.All(static l => l.Status == LessonStatus.Completed))
         {
             lines.Add(new BookLine(BookTone.Gold, ui.Ui("bookLessonsAllDone", ("count", N(lessons.Count))), Kind: BookLineKind.Meta));
@@ -502,11 +503,22 @@ public static class BookPages
                     next ? BookMark.Next : BookMark.Wait,
                     wait is null ? ui.Ui("bookLessonNotStarted") : WaitText(ui, wait, lessons)),
             };
-            var practise = lesson.Status == LessonStatus.Completed || wait is { Kind: LessonWaitKind.Open } || (lesson.Class && lesson.Status == LessonStatus.InProgress) ? lesson.LessonId : null;
+            var practise = lesson.Status switch
+            {
+                LessonStatus.Completed when active is null => lesson.LessonId,
+                LessonStatus.InProgress when lesson.Class || lesson.CompletedSession is not null => lesson.LessonId,
+                LessonStatus.NotStarted when wait is { Kind: LessonWaitKind.Open } => lesson.LessonId,
+                _ => null,
+            };
             lines.Add(new BookLine(tone, LessonDefinition.ShortOf(lesson.Title), Aside: state, Mark: mark, Practise: practise, Next: next, Ask: lesson.Status != LessonStatus.Completed));
             lines.Add(Detail(tone, lesson.Title, BookDetailRole.Title));
             var subTone = mark switch { BookMark.Next => BookTone.Gold, BookMark.Half => BookTone.Seen, _ => BookTone.Hint }; // a lesson done or waiting is quiet; the one to go to is gold
             lines.Add(new BookLine(subTone, state, Mark: mark, Kind: BookLineKind.Detail, Role: BookDetailRole.Sub));
+            if (lesson.Status == LessonStatus.Completed && active is not null)
+            {
+                lines.Add(Detail(BookTone.Hint, ui.Ui("bookLessonBusy", ("title", LessonDefinition.ShortOf(active.Title)))));
+            }
+
             if (lesson.Status == LessonStatus.Completed && lesson.Summary is { } summary)
             {
                 lines.Add(Detail(BookTone.Seen, summary));
@@ -567,6 +579,7 @@ public static class BookPages
     // The line under a lesson not begun (V12c): the NPC by what it is called (game/npcs/<id>.json, through the locale), the earlier lesson by its short title.
     private static string WaitText(LocaleText ui, LessonWait wait, IReadOnlyList<LessonRecordRow> lessons) => wait.Kind switch
     {
+        LessonWaitKind.Journey => ui.Ui("bookLessonJourney"),
         LessonWaitKind.Next => ui.Ui("bookLessonNext", ("npc", ui.Called(wait.Npc))),
         LessonWaitKind.Open => ui.Ui("bookLessonOpen", ("npc", ui.Called(wait.Npc))),
         LessonWaitKind.Meet => ui.Ui("bookLessonMeet", ("npc", ui.Called(wait.Npc))),

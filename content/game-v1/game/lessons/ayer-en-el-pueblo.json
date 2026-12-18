@@ -109,6 +109,7 @@
     },
     {
       "id": "a1-luz",
+      "word": "pan",
       "type": "answer",
       "phrase": "hizo-pan",
       "prompt": "ayer-en-el-pueblo.luz_made",
@@ -161,6 +162,7 @@
     },
     {
       "id": "a3-ate",
+      "word": "pan",
       "type": "answer",
       "npc": "smith",
       "phrase": "comieron-pan",
@@ -190,6 +192,7 @@
     },
     {
       "id": "a4-bought",
+      "word": "madera",
       "type": "answer",
       "npc": "fisher",
       "phrase": "domingo-compro-madera",
@@ -210,6 +213,7 @@
     {
       "id": "a5-recap",
       "type": "recap",
+      "checks": [2, 0],
       "npc": "fisher"
     }
   ]

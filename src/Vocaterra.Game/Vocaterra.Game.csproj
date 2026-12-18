@@ -12,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Vocaterra.Game.Tests" />
     <PackageReference Include="MonoGame.Framework.DesktopGL" />
     <PackageReference Include="FontStashSharp.MonoGame" />
     <!-- B17a: an MIT OpenGL binding for the game's own GLSL passes on MonoGame's context (Graphics/Gl); engine code, so here and nowhere else. -->

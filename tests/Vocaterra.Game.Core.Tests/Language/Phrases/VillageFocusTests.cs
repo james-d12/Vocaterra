@@ -121,11 +121,16 @@ public sealed class VillageFocusTests
     }
 
     [Fact]
-    public void InALessonsStepThePlaceRuleDoesNotTakeTheStepsPhrase()
+    public void TheBakeryExerciseCreditsOnlyTheRequestedPlace()
     {
-        // The lesson's step credits its own phrase, whatever the place (the rule is free talk's): El pueblo's "¿Dónde está la panadería?" step at the fisher's «Y hay pan en la panadería.».
-        var session = ElPuebloLessonTests.AtStep("r6-where");
-        var use = Credit(session, "¿dónde está el pozo?");
+        using var session = ElPuebloLessonTests.AtStep("r6-where");
+        var before = session.Events.OfType<PhraseUse>().Count();
+        var wrong = session.Say("¿dónde está el pozo?");
+        Assert.Equal(("ask_directions", "pozo"), (wrong.Intent, wrong.Slots["place"]));
+        Assert.Equal(before, session.Events.OfType<PhraseUse>().Count());
+        Assert.Equal("r6-where", session.Lessons.Current?.Id);
+
+        var use = Credit(session, "¿dónde está la panadería?");
         Assert.Equal("donde-esta-la-panaderia", use.PhraseId);
     }
 

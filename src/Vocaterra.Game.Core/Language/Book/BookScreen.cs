@@ -209,7 +209,7 @@ public sealed class BookScreen : IScreen
     /// <summary>
     /// The book's keys: Escape or J closes it; Tab (Shift and Tab turns back), Left and Right turn the page; Page Up and Page Down scroll. Up and Down
     /// move the selection among the rows with a speaker button (the selection is kept on screen); a page with none scrolls a line. Enter plays the
-    /// selected row, Shift+Enter its slow recording; P practises the first lesson on offer. On the Diary page, typing/speaking takes precedence.
+    /// selected row, Shift+Enter its slow recording. On Lessons, P or Enter starts the selection and Shift+P ends a replay.
     /// </summary>
     public void HandleInput(IInputFrame input)
     {
@@ -280,20 +280,30 @@ public sealed class BookScreen : IScreen
         {
             _controls.Move(input.Pressed(ControlTable.Key("bookSelect", 1)) ? 1 : -1, geometry.LinesVisible);
         }
+        else if (_book.Page == BookPage.Lessons && (input.Pressed(ControlTable.Key("bookPractise")) || input.Pressed(ControlTable.Key("bookPlay"))))
+        {
+            if (input.Shift && input.Pressed(ControlTable.Key("bookPractise")))
+            {
+                if (_session.Lessons.EndPractice())
+                {
+                    _sound.QueueClick(SoundCue.UiClick);
+                }
+            }
+            else if (SelectedLine()?.Practise is { } lesson && _controls.Practise(lesson) is { } practise)
+            {
+                PractiseAgain(practise);
+            }
+        }
         else if (input.Pressed(ControlTable.Key("bookPlay")))
         {
             _ = _controls.Enter(input.Shift);
         }
-        else if (_book.Page is BookPage.Lessons or BookPage.Objectives && input.Pressed(ControlTable.Key("bookPractise")))
+        else if (_book.Page == BookPage.Objectives && input.Pressed(ControlTable.Key("bookPractise")))
         {
-            if (_book.Page == BookPage.Objectives && SelectedLine()?.ObjectiveId is { } objId)
+            if (SelectedLine()?.ObjectiveId is { } objId)
             {
                 _ = _session.PinObjective(objId);
                 _sound.QueueClick(SoundCue.UiClick);
-            }
-            else if (_book.Page == BookPage.Lessons && _controls.PractiseFirst(geometry) is { } practise)
-            {
-                PractiseAgain(practise);
             }
         }
         else if (input.Pressed(GameKey.F) && ToggleSelectedFavourite())

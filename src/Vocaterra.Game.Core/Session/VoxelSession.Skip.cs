@@ -52,6 +52,16 @@ public sealed partial class VoxelSession
     /// <exception cref="InvalidOperationException">The bag cannot hold the goods, the earlier sessions leave too few coins for them, or the NPC does not take the delivery.</exception>
     internal void SkipDeliver(Objective order)
     {
+        SupplyOrderGoods(order);
+        if (!DeliverWithoutTalk(order.Spec.DeliverTo!, order.Id))
+        {
+            throw new InvalidOperationException($"{order.Spec.DeliverTo} does not take the order '{order.Id}'.");
+        }
+    }
+
+    // A QA jump to the handover itself needs the same goods, but the learner still delivers them.
+    internal void SupplyOrderGoods(Objective order)
+    {
         foreach (var goods in order.Spec.Goods)
         {
             var missing = goods.Count - Simulation.Inventory.Count(goods.Item);
@@ -69,11 +79,6 @@ public sealed partial class VoxelSession
             {
                 throw new InvalidOperationException($"The bag cannot hold the goods of the order '{order.Id}'.");
             }
-        }
-
-        if (!DeliverWithoutTalk(order.Spec.DeliverTo!, order.Id))
-        {
-            throw new InvalidOperationException($"{order.Spec.DeliverTo} does not take the order '{order.Id}'.");
         }
     }
 

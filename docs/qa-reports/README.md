@@ -68,6 +68,13 @@ triage table below. Confirmed bugs also go into the findings logs ([game plan se
 | QA-2026-11-30-ui-1 | [2026-11-30-ui](2026-11-30-ui.md) | major, game | A refused oak placement (out of reach, occupied, no neighbour, no room) or door toggle says nothing on screen; only the console logs it | fixed (K13) |
 | QA-2026-11-30-ui-2 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | Oak item names cut to three letters in the bag at 800 x 600 and 150 percent (`tro...`, `tra...`, `por...`), so trapdoor and gate read alike | fixed (K14) |
 | QA-2026-11-30-ui-3 | [2026-11-30-ui](2026-11-30-ui.md) | minor, game | The inventory's doll row labels, two headers and the footer's sort and trash keys are dropped at 800 x 600 and 150 percent | fixed (K14) |
+| QA-2026-12-17-language-1 | [2026-12-17-language](2026-12-17-language.md) | major, game | Repeating an invitation loses the answer | fixed (lesson pacing) |
+| QA-2026-12-17-language-2 | [2026-12-17-language](2026-12-17-language.md) | major, game | Interrupted conversations resume on the wrong line | fixed (lesson pacing) |
+| QA-2026-12-17-language-3 | [2026-12-17-language](2026-12-17-language.md) | major, game | A different item earns credit for the target word | fixed (lesson pacing) |
+| QA-2026-12-17-language-4 | [2026-12-17-language](2026-12-17-language.md) | major, game | A purchase during a pause costs four coins without advancing | fixed (lesson pacing) |
+| QA-2026-12-17-language-5 | [2026-12-17-language](2026-12-17-language.md) | major, game | Incorrect shop requests can change the player's inventory | fixed (lesson pacing) |
+| QA-2026-12-17-language-6 | [2026-12-17-language](2026-12-17-language.md) | major, game | Two spoken replies in El pueblo lost words | fixed (lesson pacing) |
+| QA-2026-12-17-language-7 | [2026-12-17-language](2026-12-17-language.md) | minor, game | Vosk can hear “Sí” as “sé” | open, full reply offered |
 
 ## Layout of a QA pass report
 

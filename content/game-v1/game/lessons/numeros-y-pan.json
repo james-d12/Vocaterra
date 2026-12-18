@@ -50,6 +50,7 @@
     },
     {
       "id": "b2-want",
+      "word": "pan",
       "type": "answer",
       "phrase": "quiero-pan-por-favor",
       "prompt": "first-class.want",
@@ -66,6 +67,7 @@
     },
     {
       "id": "b4-two",
+      "word": "pan",
       "type": "answer",
       "phrase": "quiero-dos-panes",
       "prompt": "baker.open",
@@ -85,6 +87,7 @@
     },
     {
       "id": "b6-help",
+      "word": "madera",
       "type": "answer",
       "phrase": "si-puedo-buscar-madera",
       "prompt": "numeros-y-pan.wood_plan",
@@ -101,6 +104,7 @@
     },
     {
       "id": "b8-plan",
+      "word": "madera",
       "type": "answer",
       "phrase": "voy-a-buscar-madera",
       "prompt": "numeros-y-pan.wood_plan",
@@ -135,6 +139,7 @@
     },
     {
       "id": "b12-buy",
+      "slot": "qty=2",
       "type": "do",
       "trigger": {
         "event": "item_given",
@@ -149,6 +154,7 @@
     },
     {
       "id": "b13-next",
+      "word": "pan",
       "type": "answer",
       "phrase": "voy-a-comprar-pan",
       "prompt": "el-pueblo.plan_there",
@@ -166,7 +172,8 @@
     },
     {
       "id": "b15-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [0, 1]
     }
   ]
 }

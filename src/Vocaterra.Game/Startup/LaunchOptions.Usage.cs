@@ -32,6 +32,7 @@ public sealed partial record LaunchOptions
         + "  --skip <seconds>        move the stored time on this many seconds without waiting (the demo of the spacing gaps and of the guide's review); a step\n"
         + "  --shot <path.png>       save the screen at this point of the script and go on (the final --screenshot is saved when the script is done); a step\n"
         + "  --lesson <id>           start the lesson (the guide's is `first-words`) at the NPC it is attached to: walk up, open the dialogue and begin it; a step (S16)\n"
+        + "  --lesson-qa             choose a lesson and step in an isolated world. F2 returns to the list and F4 restarts the selection.\n"
         + "  --lesson-run <id>       run the whole lesson as a learner who gets everything right (typed answers, the fruit picked): prints every step and its outcome; a step (S17)\n"
         + "  --lesson-next           the lesson strip's Continue (explain, model, recap and a picked listen step); a step\n"
         + "  --lesson-skip           skip the lesson step in progress; a step\n"

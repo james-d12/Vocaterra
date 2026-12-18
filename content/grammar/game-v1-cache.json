@@ -405,6 +405,12 @@
       ]
     },
     {
+      "key": "06b400454dd1e3c5d3c5506f9f5bcf8a24d27f18f15272b470570ad8e5aa4d3f",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy bien gracias y tú",
+      "matches": []
+    },
+    {
       "key": "06c354b78f586e865ac437e5dbe8616c6e9a20bf58a96732e8274a737c399569",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "¿En qué trabajas?",
@@ -806,6 +812,12 @@
       "key": "0cfc1d3f849beb1e68a8aeefae12b4f3569ba2d61bd4c1a7eff73cec61907f5d",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Tienes quince panes.",
+      "matches": []
+    },
+    {
+      "key": "0d1490e5c63439dcdd3d9b992d1bde09b6369a0e9449ae0acbce94c880204526",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Estoy bien y tú",
       "matches": []
     },
     {
@@ -6989,6 +7001,12 @@
       "key": "69d560aa3c9a443cc5c985c0d560f588f68b0fa2d761695abef1e6930baedb74",
       "settings": "language=es;level=picky;motherTongue=en",
       "text": "Mar y yo fuimos a la panadería",
+      "matches": []
+    },
+    {
+      "key": "69d69cbb7297d0fb67791c05319a92369846b7e997ba62833e0578fa64b4c019",
+      "settings": "language=es;level=picky;motherTongue=en",
+      "text": "Sí es agua",
       "matches": []
     },
     {

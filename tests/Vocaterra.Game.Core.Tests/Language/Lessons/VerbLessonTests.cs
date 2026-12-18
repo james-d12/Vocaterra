@@ -22,6 +22,8 @@ public sealed class VerbLessonTests(ITestOutputHelper output)
     {
         var session = TestGame.NewSessionWithShippedLessons();
         session.Lessons.CountAsCompleted("first-words", 1); // the introduction is done; the verb unit is Luna's first class (L01)
+        session.SkipToEnding();
+        session.Day = 2;
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalkForClass("guide");
         Assert.Equal("first-class", session.Lessons.Active?.Id);

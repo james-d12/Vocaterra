@@ -206,6 +206,12 @@ public sealed class PassLockTests
         foreach (var lesson in lessons.SkipLast(1))
         {
             Assert.False(session.Pass.IsOpen);
+            if (lesson.Id == "first-class")
+            {
+                session.SkipToEnding();
+                session.Day = 2;
+            }
+
             session.MarkMet(lesson.Npc);
             Assert.Equal(lesson.Id, session.Lessons.OfferFor(lesson.Npc)?.LessonId);
             session.Lessons.CountAsCompleted(lesson.Id, lesson.Session);

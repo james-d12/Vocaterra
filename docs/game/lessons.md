@@ -2,7 +2,9 @@
 
 ## One lesson at a time
 
-After Luna's walk and the first night at Rosa's inn, the next lesson is back at Luna's
+Meet Luna in the clearing and practise greetings. Gather five wood and three fruit,
+give her the supplies and walk home with her. After the first night at Rosa's inn,
+the next lesson is back at Luna's
 cottage. Ask what something is, then practise saying what you have and what you need.
 That gives you a reason to visit Pablo for water. The diary starts with *¿Qué tal?*
 and adds weather once you have asked about it or described it.
@@ -11,7 +13,19 @@ The [lesson index](../../content/game-v1/game/lessons.json) gives the order. Onl
 first unfinished lesson opens. With no outstanding task, the HUD names the next teacher
 and activity. The journal highlights the same lesson. Meeting a later teacher early
 doesn't open a second lesson. Saying *No, gracias* puts off the class. Ask the same
-teacher *¿Me enseñas?* when ready, or return the next day.
+teacher *¿Me enseñas?* when ready, press **L** in conversation, or return the next day.
+You can start or resume a class directly with its teacher.
+
+At the end of each lesson, answer two questions. Click an answer or press **1–3**.
+A miss gives a hint and another try. After each correct answer press **Enter** to
+continue. Read the recap and use **M** for more examples. Press **Enter** once more
+to finish the lesson and unlock the next activity. The checks and recap cannot be skipped.
+
+To practise a completed lesson, select it under **J → Lessons**, press **Enter** or **P**,
+then talk to its teacher. **Shift+P** on the Lessons page ends practice. On a quiet
+visit a teacher can also repeat their latest class. Practice keeps earlier completions,
+skips errands and lets you rehearse trades without spending your goods. For testing,
+[open the QA picker](running.md#test-a-lesson) to start at any step.
 
 | Stop | Teacher | Lessons in order | What carries forward |
 | --- | --- | --- | --- |
@@ -115,7 +129,7 @@ The route above supersedes the earlier lesson numbers and unlock rules in the hi
   the conversation only once accepted.
 - **Esc pauses.** Closing the panel on a class at a talk step pauses it and frees its NPC; a class at a `do` step (walk to the bush, the stall) stays engaged until the world event it waits for,
   and holds nothing back. A paused class holds back no sleep, trade, order or delivery; the teacher offers it again, or the Lessons page asks for it, and it resumes where it stopped.
-  A save never keeps a lesson engaged: a loaded class is paused.
+  Save and reload keeps your place, including the next unanswered check or the summary. A walk to another teacher still waits for you to reach them.
 - **Class order.** Talk to the next teacher to meet them. The class opens on that visit.
   A lesson's `session` groups lessons for the test aid. The player can take a break at any time.
 - **Sleep.** Day one ends when the walk and the room are complete. Sleep at Rosa's inn.
@@ -136,7 +150,7 @@ The route above supersedes the earlier lesson numbers and unlock rules in the hi
 English is drawn, never spoken (D-game-13): an English line under the guide's Spanish in its own colour (`English: ...`), the bilingual camp checklist, plain-English
 feedback after each turn, optional tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
 [src/Vocaterra.Game/README.md](../../src/Vocaterra.Game/README.md)). A data-driven lesson runner (`content/game-v1/game/lessons.json`) walks the learner through the
-guide's lesson (L starts it, Enter continues, K skips a step, H helps; S16 shipped a two-step sample, which S17 replaced with the real lesson). A scripted run
+guide's lesson (L starts it, Enter continues, K skips a practice step and H helps). A scripted run
 through it prints each step and its outcome:
 
 ```bash
@@ -187,7 +201,7 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
 - **The level a lesson keeps to.** Every lesson declares `level`, `a1` or `a2` (village-plan V08; the six lessons of sessions 1 to 6 are `a1`, the four of sessions 7 to 10 `a2`). The host's `--validate-content` holds the Spanish it
   teaches and says to the bundle's CEFR lists up to that level, its phrases' variants to A2 (the bundle's ceiling), and its tenses to the level's (`fut` only at `a2`); `content/README.md`, "A
   lesson's level", has the rule.
-- **Practise again.** A completed lesson's heading on the book's Lessons page has a `Practise again` button (a click, or P with the page open). It closes the book, sets the objective line (`Practise
+- **Practise again.** A completed lesson's heading on the book's Lessons page has a `Practise again` button (a click, Enter or P with the page open). It closes the book, sets the objective line (`Practise
   again: talk to the guide to start “First words with Luna”`) and the beacon, and the lesson starts from its first step when the learner talks to its NPC. It stays done while it runs again.
   `--book-practise <id>` presses the button in a scripted run (`--lesson-run first-words --book-practise first-words --lesson-run first-words`).
 - **The person of the answer's verb.** A step may declare the person and number its answer's verb must have (`person`: `1sg`, `3sg`, `1pl`...; and a `personRetry` line that names the ending).

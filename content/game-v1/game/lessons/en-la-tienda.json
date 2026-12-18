@@ -45,6 +45,7 @@
     },
     {
       "id": "s2-ask",
+      "word": "agua",
       "type": "repeat",
       "phrase": "tienes-agua-said",
       "prompt": "tengo-y-necesito.have",
@@ -57,6 +58,7 @@
     },
     {
       "id": "s2-need",
+      "word": "pan",
       "type": "answer",
       "phrase": "necesito-pan",
       "prompt": "tengo-y-necesito.need",
@@ -65,6 +67,7 @@
     },
     {
       "id": "s2-water",
+      "word": "agua",
       "type": "answer",
       "phrase": "quiero-agua-por-favor",
       "prompt": "first-class.want",
@@ -85,6 +88,7 @@
     },
     {
       "id": "s3-buy",
+      "word": "pan",
       "type": "answer",
       "phrase": "quiero-comprar-pan-pero-no-tengo-monedas",
       "prompt": "first-class.want",
@@ -128,7 +132,8 @@
     },
     {
       "id": "s6-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [2, 1]
     }
   ]
 }

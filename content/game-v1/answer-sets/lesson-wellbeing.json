@@ -10,7 +10,7 @@
     {
       "answerId": "how",
       "canonical": "qué tal",
-      "aliases": ["cómo estás", "y tú", "bien gracias y tú"]
+      "aliases": ["cómo estás", "y tú", "bien gracias y tú", "estoy bien y tú", "estoy bien gracias y tú"]
     },
     { "include": "help-dont-know-again-slower" }
   ]

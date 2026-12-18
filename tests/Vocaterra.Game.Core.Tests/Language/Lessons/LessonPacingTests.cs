@@ -56,6 +56,14 @@ public sealed class LessonPacingTests
 
         foreach (var expected in lessons)
         {
+            if (expected.Id == "first-class")
+            {
+                Assert.False(runner.Start(expected.Id));
+                Assert.False(runner.RequestReplay(expected.Id));
+                session.SkipToEnding();
+                session.Day = 2;
+            }
+
             var offer = Assert.Single(teachers.Select(runner.OfferFor).OfType<LessonOffer>());
             Assert.Equal(expected.Id, offer.LessonId);
             Assert.Equal(expected, Assert.Single(lessons, l => !runner.IsDone(l.Id) && runner.IsUnlocked(l)));

@@ -69,7 +69,7 @@ public sealed partial record LaunchOptions
             }
 
             if (arg is "--journal" or "--journal-phrases" or "--book" or "--diary" or "--diary-entries" or "--inventory" or "--crafting" or "--settings" or "--menu" or "--controls" or "--no-speech" or "--mute" or "--no-sounds" or "--voxel" or "--greyscale" or "--strict-save" or "--leave" or "--expand" or "--mic-check" or "--no-mic-check"
-                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--no-title" or "--main-menu")
+                    or "--playtest" or "--dev" or "--no-autosave" or "--tips" or "--third-person" or "--dusk" or "--lesson-next" or "--lesson-skip" or "--lesson-help" or "--sleep" or "--drink" or "--take-belongings" or "--relaxed-needs" or "--proc-help" or "--lodging" or "--stream-stats" or "--no-settle" or "--gl-shaders" or "--sun-follows-hour" or "--climate-colours" or "--water-shader" or "--height-fog" or "--far-light" or "--title" or "--lesson-qa" or "--no-title" or "--main-menu")
             {
                 switch (arg)
                 {
@@ -78,6 +78,9 @@ public sealed partial record LaunchOptions
                         break;
                     case "--title":
                         result = result with { Title = true };
+                        break;
+                    case "--lesson-qa":
+                        result = result with { LessonQa = true };
                         break;
                     case "--no-title":
                         result = result with { NoTitle = true };
@@ -1361,6 +1364,13 @@ public sealed partial record LaunchOptions
         if (lodging && !dev)
         {
             error = "--lodging is a dev aid and needs --dev (it gives the player lodging at the inn from the start).";
+            return false;
+        }
+
+        if (result.LessonQa && (result.LoadPath is not null || result.SavePath is not null || result.Session is not null
+            || result.SkipToSession is not null || result.Pregen is not null || playtest || check is not null || result.Title || script.Count > 0))
+        {
+            error = "--lesson-qa uses fresh worlds. Start it without a save, session, title, playtest, check, pregen or scripted steps.";
             return false;
         }
 

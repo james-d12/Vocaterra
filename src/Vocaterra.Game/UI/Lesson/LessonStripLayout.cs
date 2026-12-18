@@ -246,7 +246,7 @@ public sealed class LessonStripLayout
         _ = perPage;
         var labels = new List<(LessonAction Action, string Text)>();
         void Label(LessonAction action, string label) => labels.Add((action, $"[{LessonActions.KeyLabel(action)}] {label}"));
-        if (view.Type == LessonStepType.Listen)
+        if (view.Options.Count > 0 && !view.CanContinue)
         {
             for (var i = 0; i < view.Options.Count && i < 4; i++)
             {
@@ -266,7 +266,11 @@ public sealed class LessonStripLayout
         }
 
         Label(LessonAction.Help, ui.Ui("help"));
-        Label(LessonAction.Skip, ui.Ui("skip"));
+        if (view.CanSkip)
+        {
+            Label(LessonAction.Skip, ui.Ui("skip"));
+        }
+
         return labels;
     }
 
@@ -316,7 +320,7 @@ public sealed class LessonStripLayout
         var buttonHeight = compact ? CompactButtonHeight : ButtonHeight;
         var rowGap = compact ? 4 : Gap;
         var rows = Cut(TextWrap.Wrap(DialoguePanel.SupportPrefix(ui) + offer.English, inner, measure), 2, measure, inner);
-        var labels = new List<(LessonAction Action, string Text)> { (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui("startLesson")}") };
+        var labels = new List<(LessonAction Action, string Text)> { (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui(offer.ActionKey)}") };
         var widths = labels.Select(l => Math.Min((int)Math.Ceiling(measure(l.Text)) + (ButtonPadding * 2), inner)).ToList();
         var rowOf = Rows(widths, inner, out var rowCount);
         var height = pad + HeadingRow + (rows.Count * LineHeight) + rowGap + (rowCount * buttonHeight) + ((rowCount - 1) * rowGap) + pad;

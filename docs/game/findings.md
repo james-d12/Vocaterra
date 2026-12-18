@@ -485,3 +485,7 @@ Facts that shape the plan. Each one names its source; the core's own findings st
   180 phrases. The host order test and the atmosphere, generator and needs save tests still expected 178.
   The gate reported the three save checks as flaky because it retried after the fixture update. Both full
   suites passed with the ordered list and the two format 16 fixtures updated in `82d4b9de`.
+- **Lesson conversations (2026-12-17, [QA report](../qa-reports/2026-12-17-language.md)).** Repeating a question could lose an
+  invitation or play the wrong line on return. Tests now cover all seven teachers. Shop exercises check the item, quantity and
+  direction of a trade before changing the inventory. The speech sweep caught two incomplete transcripts despite successful
+  grades. A lone “Sí” can still sound like “sé” to Vosk, so Luna offers “Sí, es agua” for the water question.

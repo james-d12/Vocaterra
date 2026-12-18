@@ -5,7 +5,7 @@
     {
       "answerId": "going",
       "canonical": "voy a la panadería",
-      "aliases": ["yo voy a la panadería", "hoy voy a la panadería", "voy a la panadería hoy", "voy a la herrería", "voy a la tienda", "voy al pueblo"]
+      "aliases": ["yo voy a la panadería", "hoy voy a la panadería", "voy a la panadería hoy", "voy a la herrería", "voy a la tienda", "voy al pueblo", "voy a la panadería del pueblo", "voy a la panadería en el pueblo"]
     },
     { "include": "help-dont-know" }
   ]

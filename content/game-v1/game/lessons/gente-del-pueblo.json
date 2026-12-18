@@ -77,6 +77,7 @@
     },
     {
       "id": "g3-what",
+      "word": "madera",
       "type": "answer",
       "phrase": "domingo-quiere-madera",
       "prompt": "gente-del-pueblo.she",
@@ -113,6 +114,7 @@
     },
     {
       "id": "g5-want",
+      "word": "hacha",
       "type": "answer",
       "npc": "smith",
       "phrase": "quiero-el-hacha-por-favor",
@@ -131,6 +133,7 @@
     },
     {
       "id": "g5-plan",
+      "word": "madera",
       "type": "answer",
       "npc": "smith",
       "phrase": "voy-a-buscar-madera",
@@ -178,6 +181,7 @@
     {
       "id": "g6-recap",
       "type": "recap",
+      "checks": [1, 0],
       "npc": "smith"
     }
   ]

@@ -50,7 +50,8 @@ public sealed class LocaleText
     public static IReadOnlyList<string> UiKeys { get; } =
     [
         "english", "lesson", "stepOf", "continue", "skip", "help", "startLesson", "lessonDone", "retry", "helpDefault", "recapTitle", "controlsTitle", "controlsClose",
-        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
+        "qaTitle", "qaError", "qaKeys", "qaChoose", "qaCount", "qaStart", "qaStep", "qaStepKeys", "qaControls",
+        "tipNext", "controlsHint", "stepExplain", "stepModel", "stepListen", "stepRepeat", "stepAnswer", "stepDo", "stepRecap", "lessonCheck", "lessonCorrect", "lessonRetry", "bookLessonJourney", "stepReview", "outcomeDone", "outcomeSkipped", "outcomeMovedOn",
         "bookSaidPractice", "bookTaskPinned", "bookTaskPinnedHud", "bookTaskDone", "bookTaskActive", "bookTaskCompleted", "bookTaskPerson", "bookTaskDestination", "bookTaskSteps", "bookTaskStepDone",
         "objectiveComplete", "sessionCompleteLine",
         "btnRepeat", "btnSlower", "btnHelp", "btnDontKnow", "btnType",
@@ -73,7 +74,7 @@ public sealed class LocaleText
         "bookNounCounts", "bookUsed", "bookUses.one", "bookUses.other", "bookFormCounts", "bookLast", "bookMeaning", "bookForms", "bookLessonCompletedIn",
         "bookLessonCompleted", "bookLessonInProgress", "bookLessonNotStarted", "bookUnit", "bookUnitSteps", "bookLessonCounts", "bookSaidSession", "bookSaidWhere",
         "bookSaidVoice", "bookSaidTyped", "bookSaidButton", "bookSaidLessonStep", "bookSaidLesson", "bookSaidCheck", "bookSaidDiary", "bookSaidTalk", "bookSaidTalkTo",
-        "bookPractise", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
+        "bookPractise", "bookLessonKeys", "bookPracticeKeys", "bookLessonBusy", "bookResume", "bookColumnPresent", "bookColumnPast", "bookColumnNearFuture", "bookColumnFuture", "bookColumnObligation",
         "reportTitle", "reportHintsFirst", "reportHintsSecond", "reportPlaceholder", "reportCancel", "reportSave", "reportBug", "reportFeature", "reportBlank",
         "reportSaved", "reportNotSaved", "checkTitle", "checkPre", "checkPost", "checkRecall", "checkComprehensionHint", "checkProductionPreface", "checkProductionHint",
         "checkDone", "checkItem", "checkThanks", "checkCounts", "checkThinking", "checkInLog", "checkCloseGame", "checkEnd", "checkListening", "checkAnswerHere",

@@ -22,13 +22,15 @@
     },
     {
       "id": "bread",
+      "word": "pan",
       "type": "repeat",
       "phrase": "quiero-pan-por-favor",
       "prompt": "first-class.want"
     },
     {
       "id": "recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [2, 0]
     }
   ]
 }

@@ -1,6 +1,4 @@
-using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Items;
-using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Save;
 using Vocaterra.Game.Core.Voxel;
 
@@ -34,9 +32,7 @@ public sealed partial class VoxelSession
         NeedsEnabled && _giftsGiven.Count > 0 ? _giftsGiven.Where(key => !GiftRequired(key[..key.IndexOf(':', StringComparison.Ordinal)])).ToHashSet(StringComparer.Ordinal) : null;
 
     // Whether the lesson under way waits for this NPC to give an item (a do step on item_given at the NPC): the gift is then always given, and it does not count for the day.
-    private bool GiftRequired(string npc) =>
-        Lessons is { Engaged: true, Current: { Type: LessonStepType.Do, Trigger: { Event: WorldEvents.ItemGiven } trigger } }
-        && string.Equals(trigger.Npc, npc, StringComparison.Ordinal);
+    private bool GiftRequired(string npc) => Lessons.WaitsForItemFrom(npc);
 
     // An NPC's gift was made: a gift of the rules counts for the day, unless a lesson step required it.
     private void CountGift(string npc, ItemId item)

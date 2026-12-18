@@ -132,7 +132,29 @@ public enum NameCheck
 /// <param name="ClosedGifts">The gifts that are not to be given now (N06, <c>GiftRule.Key</c>: <c>shopkeeper:bread</c>), those given already today that no lesson step requires; <see langword="null"/> for none. An NPC asked for one answers <c>&lt;npc&gt;.gift_used</c>.</param>
 /// <param name="Land">The player's land as it was when the line was submitted (Y11, <see cref="PlotFacts"/>), for the mayor's answer to a purchase; <see langword="null"/> for a world with no land.</param>
 /// <param name="LessonHolds">Whether the lesson step at this NPC holds her shop (Z10, the answer step's <c>holdShop</c>, <c>LessonRunner.ShopHeldAt</c>): the line is that step's answer and not a purchase, so the NPC makes no sale and no purchase from it (Z10b: its Sell and Buy host events are dropped from the turn in <c>NpcService</c>, the one place) and says none of its shop answers (<c>cant_pay</c>, <c>wont_sell</c>...).</param>
-public sealed record GuideScene(GuideViewpoint Player, GuideCell? Cursor = null, bool PointerActive = false, bool Review = false, Inventory? Inventory = null, IGuideFacts? Facts = null, string? PromptOverride = null, IReadOnlySet<string>? Credited = null, bool OrderHeld = false, IReadOnlySet<string>? ClosedGifts = null, TeachingGrant? Grant = null, string? Offer = null, string? WeatherKey = null, PlotFacts? Land = null, bool LessonHolds = false);
+/// <param name="Trade">The lesson's expected trade at submission time, or <see langword="null"/> in ordinary conversation.</param>
+public sealed record GuideScene(GuideViewpoint Player, GuideCell? Cursor = null, bool PointerActive = false, bool Review = false, Inventory? Inventory = null, IGuideFacts? Facts = null, string? PromptOverride = null, IReadOnlySet<string>? Credited = null, bool OrderHeld = false, IReadOnlySet<string>? ClosedGifts = null, TeachingGrant? Grant = null, string? Offer = null, string? WeatherKey = null, PlotFacts? Land = null, bool LessonHolds = false, LessonTrade? Trade = null);
+
+/// <summary>The item and optional quantity being taught when the player submitted a line.</summary>
+/// <param name="Item">The required noun, if specified.</param>
+/// <param name="Count">The quantity needed for a counted purchase.</param>
+/// <param name="RequestHint">Help for a live item request. Graded answers use the lesson's own retry instead.</param>
+/// <param name="Paused">Whether the learner has yet to continue to the purchase.</param>
+/// <param name="Intent">The intent of a graded answer. Offering an item and requesting it are different transactions.</param>
+public sealed record LessonTrade(string? Item, int? Count = null, string? RequestHint = null, bool Paused = false, string? Intent = null)
+{
+    internal bool Rejects(string intent, IReadOnlyDictionary<string, string> slots)
+    {
+        // A learner short on coins can sell wood while the lesson waits for a purchase.
+        if (intent != "request_item" && (intent != "offer_item" || RequestHint is not null))
+        {
+            return false;
+        }
+
+        return Paused || (Intent is not null && intent != Intent) || (Count is not null && NpcEffect.Quantity(slots) != Count)
+            || (Item is not null && (!slots.TryGetValue(NpcEffect.ItemSlot, out var said) || said != Item));
+    }
+}
 
 /// <summary>
 /// What the mayor's worker needs to know of the land to answer a purchase (Y11): plain values taken on the game thread when the line was submitted, so the turn never reads the world.

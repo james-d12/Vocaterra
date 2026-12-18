@@ -23,6 +23,8 @@ public sealed class QueEsEstoLessonTests
     {
         var session = new VoxelSession(TestGame.Data.ForPlayer(player), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.FullTyped);
         session.Lessons.CountAsCompleted("first-words", 1);
+        session.SkipToEnding();
+        session.Day = 2;
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalkForClass("guide");
         Assert.Equal("first-class", session.Lessons.Active?.Id);
@@ -263,7 +265,7 @@ public sealed class QueEsEstoLessonTests
 
         Assert.True(session.Lessons.Help());
 
-        Assert.Equal("Say: Sí (SEE). It means yes.", session.Lessons.View!.Hint);
+        Assert.Equal("“Sí” (SEE) means yes. Try “Sí, es agua”.", session.Lessons.View!.Hint);
     }
 
     [Fact]
@@ -296,6 +298,7 @@ public sealed class QueEsEstoLessonTests
     public void TheRecapListsTheThirteenSaidStepsPhrasesOnce()
     {
         var session = AtStep("q7-recap");
+        LessonDriver.AnswerChecks(session.Lessons);
 
         var view = session.Lessons.View!;
 

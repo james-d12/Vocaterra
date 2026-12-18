@@ -140,16 +140,6 @@ public sealed class BookSpeechControls
         return BookPractise.At(geometry, lines, offset, x, y) is { } lesson ? Practise(lesson) : null;
     }
 
-    /// <summary>The P key (S26): "Practise again" on the first lesson with a button on screen. Returns the lesson asked for, or <see langword="null"/>.</summary>
-    /// <param name="geometry">The book's geometry.</param>
-    public string? PractiseFirst(BookGeometry geometry)
-    {
-        ArgumentNullException.ThrowIfNull(geometry);
-        var lines = Lines;
-        var offset = BookScroll.Clamp(_book.Offset, lines.Count, geometry.LinesVisible);
-        return BookPractise.FirstOnScreen(geometry, lines, offset) is { } lesson ? Practise(lesson) : null;
-    }
-
     /// <summary>
     /// Asks to practise a lesson again (S26): it starts when the learner talks to its NPC. Returns the lesson id when the lesson accepted, or <see langword="null"/> when
     /// it was never completed, is unknown or another lesson is under way.

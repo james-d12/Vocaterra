@@ -104,10 +104,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        while (session.Lessons.Active is not null)
-        {
-            _ = session.Lessons.Skip();
-        }
+        FinishIntroduction(session.Lessons);
 
         session.EndTalk();
         var armed = true;
@@ -123,10 +120,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        while (session.Lessons.Active is not null)
-        {
-            _ = session.Lessons.Skip(); // the lesson has the conversation first
-        }
+        FinishIntroduction(session.Lessons);
 
         session.EndTalk();
         CompleteTheChecklist(session);
@@ -219,10 +213,7 @@ public sealed class OpeningFrontendTests
         var session = Session();
         TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
-        while (session.Lessons.Active is not null)
-        {
-            _ = session.Lessons.Skip();
-        }
+        FinishIntroduction(session.Lessons);
 
         _ = session.Say("¿dónde está el árbol?");
         _ = session.Say("¿dónde está la piedra?");
@@ -306,6 +297,19 @@ public sealed class OpeningFrontendTests
         Assert.Contains("--lesson-run", LaunchOptions.Usage, StringComparison.Ordinal);
     }
 
+    private static void FinishIntroduction(LessonRunner runner)
+    {
+        while (runner.Active is not null)
+        {
+            if (runner.CurrentCheck is { } check)
+            {
+                Assert.True(runner.Pick(check.Correct));
+            }
+
+            Assert.True(runner.Skip() || runner.Continue());
+        }
+    }
+
     // ---- The recap ends on the journal.
 
     [Fact]
@@ -320,6 +324,14 @@ public sealed class OpeningFrontendTests
         while (session.Lessons.Current is { Type: not LessonStepType.Recap })
         {
             _ = session.Lessons.Skip();
+        }
+
+        while (session.Lessons.CurrentCheck is { } check)
+        {
+            Assert.False(lesson.Handles(LessonKey.K));
+            Assert.False(lesson.Handles(LessonKey.Enter));
+            Assert.True(lesson.PressKey(LessonKey.D1 + check.Correct));
+            Assert.True(lesson.PressKey(LessonKey.Enter));
         }
 
         Assert.Equal(0, opened);

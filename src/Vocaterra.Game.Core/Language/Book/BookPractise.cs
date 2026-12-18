@@ -45,24 +45,4 @@ public static class BookPractise
 
         return null;
     }
-
-    /// <summary>The first lesson with a button among the lines on screen (the P key), or <see langword="null"/> when there is none.</summary>
-    /// <param name="geometry">The book's geometry.</param>
-    /// <param name="lines">The page's lines.</param>
-    /// <param name="offset">The first line on screen.</param>
-    public static string? FirstOnScreen(BookGeometry geometry, IReadOnlyList<BookLine> lines, int offset)
-    {
-        ArgumentNullException.ThrowIfNull(geometry);
-        ArgumentNullException.ThrowIfNull(lines);
-        var last = Math.Min(lines.Count, offset + geometry.LinesVisible);
-        for (var i = Math.Max(0, offset); i < last; i++)
-        {
-            if (lines[i].Practise is { } lesson)
-            {
-                return lesson;
-            }
-        }
-
-        return null;
-    }
 }

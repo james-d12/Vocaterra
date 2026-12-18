@@ -64,6 +64,10 @@ internal static class OpeningRun
         {
             _ = LessonDriver.CompleteAll(session, "first-words");
         }
+        else
+        {
+            LessonDriver.SkipPractice(session);
+        }
 
         session.EndTalk();
         Assert.True(session.HandOverToLuna(), "the supplies are handed over");

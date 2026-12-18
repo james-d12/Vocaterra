@@ -102,6 +102,7 @@
     },
     {
       "id": "m1-buy",
+      "word": "pan",
       "type": "answer",
       "phrase": "manana-comprare-pan",
       "prompt": "manana-en-el-pueblo.will_buy",
@@ -133,6 +134,7 @@
     },
     {
       "id": "m2-wood",
+      "word": "madera",
       "type": "answer",
       "npc": "smith",
       "phrase": "buscare-madera",
@@ -181,6 +183,7 @@
     },
     {
       "id": "m3-make",
+      "word": "pan",
       "type": "answer",
       "npc": "fisher",
       "phrase": "hare-pan",
@@ -201,6 +204,7 @@
     {
       "id": "m4-recap",
       "type": "recap",
+      "checks": [1, 2],
       "npc": "fisher"
     }
   ]

@@ -724,6 +724,7 @@ public sealed class GenteDelPuebloLessonTests(ITestOutputHelper output)
         while (session.Lessons.Current is { } step && step.Id != "g6-thanks")
         {
             Assert.NotEqual("g5-order", step.Id);
+            Assert.NotEqual("g5-wood", step.Id);
             _ = Walk(session, step);
         }
 

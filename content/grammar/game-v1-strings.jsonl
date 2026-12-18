@@ -1573,6 +1573,8 @@
 {"id":"answer-sets/lesson-going:going.alias4","text":"voy a la herrería","kind":"learner"}
 {"id":"answer-sets/lesson-going:going.alias5","text":"voy a la tienda","kind":"learner"}
 {"id":"answer-sets/lesson-going:going.alias6","text":"voy al pueblo","kind":"learner"}
+{"id":"answer-sets/lesson-going:going.alias7","text":"voy a la panadería del pueblo","kind":"learner"}
+{"id":"answer-sets/lesson-going:going.alias8","text":"voy a la panadería en el pueblo","kind":"learner"}
 {"id":"answer-sets/lesson-going:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-going:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-going:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2047,6 +2049,8 @@
 {"id":"answer-sets/lesson-need:need.alias9","text":"necesito pan","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias10","text":"necesito pan por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:need.alias11","text":"yo necesito pan","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias12","text":"necesito monedas pero no tengo","kind":"learner"}
+{"id":"answer-sets/lesson-need:need.alias13","text":"necesito dinero pero no tengo","kind":"learner"}
 {"id":"answer-sets/lesson-need:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-need:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2436,6 +2440,8 @@
 {"id":"answer-sets/lesson-wellbeing:how.alias1","text":"cómo estás","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:how.alias2","text":"y tú","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:how.alias3","text":"bien gracias y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias4","text":"estoy bien y tú","kind":"learner"}
+{"id":"answer-sets/lesson-wellbeing:how.alias5","text":"estoy bien gracias y tú","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help","text":"ayuda","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help.alias1","text":"ayuda por favor","kind":"learner"}
 {"id":"answer-sets/lesson-wellbeing:help.alias2","text":"necesito ayuda","kind":"learner"}
@@ -2698,6 +2704,7 @@
 {"id":"answer-sets/lesson-yesno-plain:yes.alias7","text":"claro","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:yes.alias8","text":"claro que sí","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:yes.alias9","text":"sí es madera","kind":"learner"}
+{"id":"answer-sets/lesson-yesno-plain:yes.alias10","text":"sí es agua","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no","text":"no","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no.alias1","text":"no gracias","kind":"learner"}
 {"id":"answer-sets/lesson-yesno-plain:no.alias2","text":"no muchas gracias","kind":"learner"}
