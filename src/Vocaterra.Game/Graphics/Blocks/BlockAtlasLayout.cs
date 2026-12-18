@@ -450,6 +450,63 @@ public enum BlockCell
 
     /// <summary>The icon of the planks item (K15): three boards stacked. Placed last; interface-only like the other icons (<see cref="IsUiOnly"/>).</summary>
     IconPlanks,
+
+    /// <summary>Journal picture for diary.</summary>
+    IconDiary,
+
+    /// <summary>Journal picture for plot.</summary>
+    IconPlot,
+
+    /// <summary>Journal picture for camp.</summary>
+    IconCamp,
+
+    /// <summary>Journal picture for dough.</summary>
+    IconDough,
+
+    /// <summary>Journal picture for open hand.</summary>
+    IconOpenHand,
+
+    /// <summary>Journal picture for head.</summary>
+    IconHead,
+
+    /// <summary>Journal picture for body.</summary>
+    IconBody,
+
+    /// <summary>Journal picture for leg.</summary>
+    IconLeg,
+
+    /// <summary>Journal picture for foot.</summary>
+    IconFoot,
+
+    /// <summary>Journal picture for back.</summary>
+    IconBack,
+
+    /// <summary>Journal picture for armour.</summary>
+    IconArmour,
+
+    /// <summary>Journal picture for warmth.</summary>
+    IconWarmth,
+
+    /// <summary>Journal picture for bag.</summary>
+    IconBag,
+
+    /// <summary>Journal picture for clothes.</summary>
+    IconClothes,
+
+    /// <summary>Journal picture for mirror.</summary>
+    IconMirror,
+
+    /// <summary>Journal picture for note.</summary>
+    IconNote,
+
+    /// <summary>Journal picture for bakery.</summary>
+    IconBakery,
+
+    /// <summary>Journal picture for parcel.</summary>
+    IconParcel,
+
+    /// <summary>Journal picture for a word from conversation without its own art.</summary>
+    IconSpeechBubble,
 }
 
 /// <summary>
@@ -466,7 +523,7 @@ public static class BlockAtlasLayout
     public const int Columns = 8;
 
     /// <summary>The rows of colour cells, at the top of the atlas.</summary>
-    public const int ColourRows = 19; // K04 and K05: 19 rows (152 cells) for the oak door's two halves and the trapdoor (K04) and the seven oak pieces' icons (K05); 18 rows (144 cells) before, 17 (136) after I08a, for the ten gear icons and the thirteen of I08b; B11b: 15 rows, so basalt fits (113 cells); B10 had 14 rows for the nine underground blocks; Y03 had 13 rows for the bed and the bedroll (97 cells)
+    public const int ColourRows = 21; // 168 slots including journal pictures.
 
     /// <summary>The rows of the atlas: the colour cells, then their grey copies.</summary>
     public const int Rows = 2 * ColourRows;
@@ -585,7 +642,7 @@ public static class BlockAtlasLayout
         return index >= (int)BlockCell.IconBowl && index is < (int)BlockCell.OakDoorLower or > (int)BlockCell.OakTrapdoor; // K04: the oak door and trapdoor cells come last but are world cells (K09: the table icon comes after them and is interface-only)
     }
 
-    // The art by icon key (I01): the keys of game/items.json and of the station fixtures (W07). An item's `icon` names one; a key with no art draws the fallback tile.
+    // The art by icon key (I01): the keys of items, station fixtures and journal pictures. An item's `icon` names one; a key with no art draws the fallback tile.
     private static readonly Dictionary<string, BlockCell> IconCells = new(StringComparer.Ordinal)
     {
         ["wood"] = BlockCell.IconWood,
@@ -640,9 +697,28 @@ public static class BlockAtlasLayout
         ["bowl"] = BlockCell.IconBowl,
         ["spoon"] = BlockCell.IconSpoon,
         ["oven"] = BlockCell.IconOven,
+        ["book"] = BlockCell.IconBook,
+        ["diary"] = BlockCell.IconDiary,
+        ["plot"] = BlockCell.IconPlot,
+        ["camp"] = BlockCell.IconCamp,
+        ["dough"] = BlockCell.IconDough,
+        ["open-hand"] = BlockCell.IconOpenHand,
+        ["head"] = BlockCell.IconHead,
+        ["body"] = BlockCell.IconBody,
+        ["leg"] = BlockCell.IconLeg,
+        ["foot"] = BlockCell.IconFoot,
+        ["back"] = BlockCell.IconBack,
+        ["armour"] = BlockCell.IconArmour,
+        ["warmth"] = BlockCell.IconWarmth,
+        ["bag"] = BlockCell.IconBag,
+        ["clothes"] = BlockCell.IconClothes,
+        ["mirror"] = BlockCell.IconMirror,
+        ["note"] = BlockCell.IconNote,
+        ["bakery"] = BlockCell.IconBakery,
+        ["parcel"] = BlockCell.IconParcel,
     };
 
-    /// <summary>The icon keys the atlas has art for: what an item's <c>icon</c> in <c>game/items.json</c> may name (the content check reports any other).</summary>
+    /// <summary>The atlas keys available to items, station fixtures and journal entries.</summary>
     public static IReadOnlySet<string> IconKeys { get; } = IconCells.Keys.ToHashSet(StringComparer.Ordinal);
 
     /// <summary>The cell that draws an item as an icon (the hotbar and the held item): the one its <see cref="ItemDefinition.Icon"/> key names, or the fallback tile (<see cref="BlockCell.IconPlain"/>) when the atlas has no art for the key.</summary>

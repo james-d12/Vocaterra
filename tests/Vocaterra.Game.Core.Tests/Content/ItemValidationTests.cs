@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Tests.Content;
 /// <summary>What the content check says about items (I01): every item another file names is a row of <c>game/items.json</c>, names and ids are unique, and an icon key without art is reported.</summary>
 public sealed class ItemValidationTests
 {
-    private static readonly string[] Keys = [.. TestItems.Catalogue.All.Select(static d => d.Icon)];
+    private static readonly string[] Keys = [.. TestItems.Catalogue.All.Select(static d => d.Icon), .. TestGame.Data.Nouns.JournalIcons.Values];
 
     [Fact]
     public void Given_TheShippedContent_When_ItIsChecked_Then_NoItemProblemIsReportedWithOrWithoutTheArt()
@@ -54,6 +54,17 @@ public sealed class ItemValidationTests
 
         var problem = Assert.Single(problems);
         Assert.Equal("game/items.json: the icon 'coin' of 'coin' has no art in the atlas (it would draw the fallback tile).", problem);
+    }
+
+    [Fact]
+    public void MissingJournalArtNamesTheNounAndKey()
+    {
+        var keys = new HashSet<string>(Keys, StringComparer.Ordinal);
+        keys.Remove("mirror");
+
+        var problem = Assert.Single(GameDataValidator.Validate(TestGame.Data, keys));
+
+        Assert.Equal("game/nouns.json: the journal icon 'mirror' of 'apariencia' has no art in the atlas.", problem);
     }
 
     [Fact]
