@@ -68,6 +68,7 @@ public sealed class ReviewStepTests
     {
         var session = AtGuide();
 
+        session.Lessons.CountAsCompleted("sample", 1);
         Assert.True(session.Lessons.Start("again"));
         Assert.True(session.Lessons.Continue());
 

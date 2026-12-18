@@ -1,4 +1,6 @@
+using System.Globalization;
 using Vocaterra.Game.Core.Event;
+using Vocaterra.Game.Core.Items;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Navigation;
@@ -112,7 +114,7 @@ public abstract partial class GuideSession
         }
 
         // A story delivery owns this opening. Don't consume a retry or queue a class on top of it.
-        if (!_firstTalk && PendingTurns == 0 && !Lessons.Engaged && TryOpenDelivery(npc) is { } thanks)
+        if (!_firstTalk && PendingTurns == 0 && !Lessons.Engaged && !PractisingAt(npc) && TryOpenDelivery(npc) is { } thanks)
         {
             var prompt = _npcs.PromptOf(npc);
             NoteNpcLine(npc, thanks);
@@ -121,10 +123,16 @@ public abstract partial class GuideSession
             return new NpcOpening(npc, prompt, [thanks], false, [], false, Delivered: true);
         }
 
-        var opening = OpenNow(npc, logOpened: true);
+        return OpenConversation(npc, logOpened: true);
+    }
+
+    // Both immediate and delayed openings must give the teacher a chance to offer or resume a lesson.
+    private NpcOpening OpenConversation(string npc, bool logOpened)
+    {
+        var opening = OpenNow(npc, logOpened);
         if (HandOverOpen || _orderOffer is not null || _landOffer is not null)
         {
-            _classAfterHandOver = true; // issues #42 and #54: no class starts, resumes or is offered while the NPC waits for the goods or for the answer to its offer; it follows in this talk
+            _classAfterHandOver = Lessons.Active is not null; // Resume an existing lesson only. A new invitation can wait for the next visit.
         }
         else
         {
@@ -143,7 +151,7 @@ public abstract partial class GuideSession
     private void OfferSecondTry(string npc)
     {
         if (PhraseReview is not null || Review is not null || PendingTurns > 0 || Lessons.Engaged || HandOverOpen || _orderOffer is not null || _landOffer is not null
-            || !Retries.Pending.Any(item => string.Equals(item.Npc, npc, StringComparison.Ordinal)))
+            || Lessons.OfferFor(npc) is not null || !Retries.Pending.Any(item => string.Equals(item.Npc, npc, StringComparison.Ordinal)))
         {
             return;
         }
@@ -169,6 +177,37 @@ public abstract partial class GuideSession
                 return;
             }
         }
+    }
+
+    // Spell out the exchange before an exercise that actually trades inventory.
+    internal string LessonTradeText(string npc, string? phrase, string text, bool practice)
+    {
+        if (phrase is null)
+        {
+            return text;
+        }
+
+        if (phrase == "quiero-pan-por-favor")
+        {
+            var loaf = Data.HostEvents.Of(npc, NpcHostEvents.Of(npc, "sell_bread"));
+            return loaf.Kind == NpcEffectKind.Sell
+                ? text + " " + Locale.Ui("lessonBreadPrice", ("price", loaf.Price.ToString(CultureInfo.InvariantCulture)),
+                    ("balance", LiveInventory.Count(ItemId.Coin).ToString(CultureInfo.InvariantCulture)))
+                : text;
+        }
+
+        if (Phrases.Find(phrase)?.Intent != "offer_item")
+        {
+            return text;
+        }
+
+        var sale = Data.HostEvents.Of(npc, NpcHostEvents.Of(npc, "buy_wood"));
+        var count = LiveInventory.Count(ItemId.Wood);
+        return sale.Kind == NpcEffectKind.Buy && count > 0
+            ? text + " " + Locale.Ui(practice ? "lessonWoodPractice" : "lessonWoodSale",
+                ("blocks", count.ToString(CultureInfo.InvariantCulture)),
+                ("coins", sale.PriceOf(count).ToString(CultureInfo.InvariantCulture)))
+            : text;
     }
 
     // ---- The lessons' hooks (S16): the runner is in LessonRunner.cs; these are the parts of the session it needs.
@@ -349,7 +388,7 @@ public abstract partial class GuideSession
         }
 
         _keyWordsPending = false;
-        _delayedOpening = OpenNow(CurrentNpc, logOpened: false);
+        _delayedOpening = OpenConversation(CurrentNpc, logOpened: false);
     }
 
     /// <summary>The NPC's opening that followed the key-word cards (the shopkeeper's question), once; <see langword="null"/> when there is none waiting.</summary>
@@ -369,6 +408,9 @@ public abstract partial class GuideSession
         }
     }
 
+    // A visit to practise a completed lesson should leave the player's goods for the next ordinary visit.
+    private bool PractisingAt(string npc) => Lessons.PractisingAgain && Lessons.OwnsConversation(npc);
+
     private NpcOpening OpenNow(string npc, bool logOpened)
     {
         var firstMeeting = _meetPending; // Z06c: raised once, on the first opening after the first OpenTalk
@@ -383,7 +425,7 @@ public abstract partial class GuideSession
         else
         {
             CompleteTeachEnd(npc); // a teacher a load left in its teaching state comes out of it before the talk (W08)
-            order = OrderReadyAt(npc); // the player walked up with an order's goods (village-plan V03): the NPC thanks them at once, or asks for them (issue #42)
+            order = PractisingAt(npc) ? null : OrderReadyAt(npc);
             var asked = order is null ? null : BeginHandOver(npc, order); // issue #42: the learner says what they hand over; «no sé» or two misses hand it over anyway
             if (asked is not null)
             {
@@ -398,7 +440,9 @@ public abstract partial class GuideSession
                 var orderOffer = order is null ? OrderOfferOf(npc) : null; // issue #54: an order not yet given is offered when the talk opens, and taken with «sí»
                 var landOffer = order is null && orderOffer is null ? LandOfferOf(npc) : null; // Y11: the mayor offers the stake, or the plot once it is marked
                 var offer = orderOffer?.HostEvent ?? landOffer ?? (order is null ? BakeOfferOf(npc, asked: false) : null); // W08: the teacher's offer to bake opens the talk, once a day until the learner has baked
-                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, firstMeeting);
+                // When the lesson needs a bottle, Pablo can still supply it on a return visit.
+                var teaching = (Lessons.OwnsConversation(npc) && Lessons.Current?.Event != WorldEvents.BottleFilled) || Lessons.OfferFor(npc) is not null;
+                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, firstMeeting, lesson: teaching);
                 if (orderOffer is { } made && string.Equals(_npcs.StateOf(npc), NpcHostEvents.OrderOfferState, StringComparison.Ordinal))
                 {
                     NoteOrderOffer(npc, made.Order);
@@ -421,8 +465,9 @@ public abstract partial class GuideSession
                 {
                     opening = opening with { Lines = [] }; // her lesson speaks first (S17): no "¿En qué te ayudo?" before the first step
                 }
-                else
+                else if (Lessons.OfferFor(npc) is null)
                 {
+                    // A due review would take the first answer and prevent Luna from offering today's class.
                     _ = BeginTalk();
                 }
             }

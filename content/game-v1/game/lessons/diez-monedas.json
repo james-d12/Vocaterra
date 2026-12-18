@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "diez-monedas",
+  "npc": "shopkeeper",
+  "level": "a1",
+  "after": "una-antorcha",
+  "session": 4,
+  "steps": [
+    {
+      "id": "eight",
+      "type": "listen",
+      "line": "shopkeeper.lesson_count_eight.1",
+      "correct": 1,
+      "holdEnglish": true
+    },
+    {
+      "id": "price",
+      "type": "repeat",
+      "phrase": "cuanto-cuesta",
+      "prompt": "en-la-tienda.price",
+      "build": true
+    },
+    {
+      "id": "ten",
+      "type": "listen",
+      "line": "shopkeeper.lesson_count_ten.1",
+      "correct": 0,
+      "holdEnglish": true
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "checks": [0, 2]
+    }
+  ]
+}

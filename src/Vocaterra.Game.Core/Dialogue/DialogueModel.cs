@@ -805,7 +805,8 @@ public sealed class DialogueModel
 
         foreach (var note in turn.EnglishNotes)
         {
-            Add(DialogueSpeaker.English, note); // the session's own note: how to hand an order over (issue #42)
+            // Task instructions belong in the current exchange even when grammar feedback is folded away.
+            AddHint(note);
         }
 
         if (UncertainStreak >= TypingOfferStreak)

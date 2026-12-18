@@ -75,10 +75,11 @@
     {
       "id": "y2-model",
       "type": "model",
-      "line": "ayer.ayer_model.1"
+      "line": "mayor.lesson_past_bread.1"
     },
     {
       "id": "y2-bought",
+      "word": "pan",
       "type": "answer",
       "phrase": "ayer-compre-pan",
       "prompt": "ayer.ayer_bought",
@@ -88,6 +89,7 @@
     },
     {
       "id": "y2-more",
+      "word": "agua",
       "type": "answer",
       "phrase": "compre-agua",
       "prompt": "ayer.ayer_more",
@@ -126,6 +128,7 @@
     },
     {
       "id": "y4-day",
+      "word": "pan",
       "type": "answer",
       "phrase": "ayer-fui-y-compre-pan",
       "prompt": "ayer.ayer_day",
@@ -158,7 +161,8 @@
     },
     {
       "id": "y5-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [0, 1]
     }
   ]
 }

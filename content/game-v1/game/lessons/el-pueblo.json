@@ -5,7 +5,7 @@
   "npc": "fisher",
   "level": "a1",
   "autoStart": false,
-  "after": "en-la-tienda",
+  "after": "tres-frutas",
   "session": 3,
   "verbs": [
     {
@@ -47,6 +47,7 @@
     },
     {
       "id": "r3-buy",
+      "word": "pan",
       "type": "answer",
       "phrase": "si-quiero-comprar-pan",
       "prompt": "first-class.want",
@@ -68,6 +69,7 @@
     },
     {
       "id": "r6-where",
+      "word": "panadería",
       "type": "answer",
       "phrase": "donde-esta-la-panaderia",
       "prompt": "el-pueblo.place",
@@ -98,6 +100,7 @@
     },
     {
       "id": "r10-plan",
+      "word": "pan",
       "type": "answer",
       "phrase": "voy-a-comprar-pan",
       "prompt": "el-pueblo.plan_there",
@@ -115,7 +118,8 @@
     },
     {
       "id": "r12-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [1, 0]
     }
   ]
 }

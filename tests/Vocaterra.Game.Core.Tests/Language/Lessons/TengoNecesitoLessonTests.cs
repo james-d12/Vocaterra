@@ -386,11 +386,11 @@ public sealed class TengoNecesitoLessonTests
         var book = session.Lessons.Book;
 
         Assert.Equal("first-class", book.Find("tengo-y-necesito")!.After);
-        Assert.Equal("tengo-y-necesito", book.Find("en-la-tienda")!.After);
+        Assert.Equal("tengo-y-necesito", book.Find("una-botella")!.After);
         Assert.Contains("tengo-y-necesito", TestGame.Data.Pass.RequiredLessons);
 
         session.Lessons.CountAsCompleted("first-words", 1);
-        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf("tengo-y-necesito")!.Kind); // Luna is not met yet
+        Assert.Equal(LessonWaitKind.After, session.Lessons.WaitOf("tengo-y-necesito")!.Kind);
         Stage.TeleportToNpc(session, "guide");
         _ = session.OpenTalk("guide");
         Assert.Equal(LessonWaitKind.After, session.Lessons.WaitOf("tengo-y-necesito")!.Kind);
@@ -398,6 +398,6 @@ public sealed class TengoNecesitoLessonTests
         session.Lessons.CountAsCompleted("first-class", 1);
         Assert.Equal(LessonWaitKind.Open, session.Lessons.WaitOf("tengo-y-necesito")!.Kind);
         session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
-        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf("en-la-tienda")!.Kind); // the shopkeeper is next (Z07)
+        Assert.Equal(LessonWaitKind.Meet, session.Lessons.WaitOf("una-botella")!.Kind); // the shopkeeper is next (Z07)
     }
 }

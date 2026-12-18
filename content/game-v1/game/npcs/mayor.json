@@ -27,13 +27,6 @@
     "offering_stake": "mayor.stake",
     "offering_plot": "mayor.sell"
   },
-  "patience": {
-    "misses": 2,
-    "afterHelp": 1,
-    "event": "mayor.stake_give",
-    "prompt": "mayor.stake",
-    "once": false
-  },
   "opening": {
     "event": "mayor.greet",
     "when": "always"

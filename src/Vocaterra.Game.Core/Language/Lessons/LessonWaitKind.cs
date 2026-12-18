@@ -14,4 +14,7 @@ public enum LessonWaitKind
 
     /// <summary>The lesson it comes after is not done yet (<c>after</c> in <c>game/lessons.json</c>).</summary>
     After,
+
+    /// <summary>Luna is still guiding the opening journey.</summary>
+    Journey,
 }

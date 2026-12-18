@@ -3,7 +3,7 @@ using Vocaterra.Game.Core.Npc;
 
 namespace Vocaterra.Game.Core.Language.Lessons;
 
-// The lessons as optional classes (L01, D-game-25): the teacher's one-line offer with Sí or No, the answer, and the old saves' split of the first lesson.
+// The guided sequence of classes (L01, D-game-25): the teacher's one-line offer with Sí or No, the answer, and the old saves' split of the first lesson.
 public sealed partial class LessonRunner
 {
     /// <summary>The lesson that was split in two: the introduction keeps the id, its second half became <see cref="FirstClassId"/>.</summary>
@@ -32,7 +32,7 @@ public sealed partial class LessonRunner
 
     /// <summary>
     /// The class a teacher would offer at a talk opening now (L01), or <see langword="null"/>: none while a lesson is engaged, none at a teacher the learner said no to today.
-    /// An order whose lesson this is is not offered on its own (issue #54): the class gives it at its step.
+    /// A teacher offers a single class or job at a time. A linked job waits for a successful answer.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
     internal string? ClassOfferedAt(string npc)
@@ -43,6 +43,19 @@ public sealed partial class LessonRunner
         }
 
         return ClassAt(npc)?.Id;
+    }
+
+    // A quiet visit can repeat this teacher's latest class. This is a button only, so it
+    // never takes a "Sí" meant for an offer or changes which teacher the journal points to.
+    internal LessonOffer? PracticeFor(string npc)
+    {
+        if (JourneyPending || _activeId is not null || _replayId is not null)
+        {
+            return null;
+        }
+
+        var lesson = _book.Lessons.LastOrDefault(l => l.Npc == npc && IsDone(l.Id));
+        return lesson is null ? null : new LessonOffer(lesson.Id, lesson.Title, lesson.Summary ?? lesson.English, false) { Practice = true };
     }
 
     // The panel opened on a teacher: when a class is open there, one line offers it (once a day, and not after a No). A paused class is offered again.
@@ -81,7 +94,7 @@ public sealed partial class LessonRunner
         _version++;
     }
 
-    // The class a teacher can give now: the paused one at this NPC, else the first open class of the series that is not done.
+    // The class a teacher can give now: the paused one at this NPC, else the next lesson in the book.
     private LessonDefinition? ClassAt(string npc)
     {
         if (_activeId is not null)
@@ -89,16 +102,32 @@ public sealed partial class LessonRunner
             return _book.Find(_activeId) is { AutoStart: false } paused && string.Equals(CurrentNpcOf(paused), npc, StringComparison.Ordinal) ? paused : null;
         }
 
-        return _book.Lessons
-            .Where(l => !l.AutoStart && string.Equals(l.Npc, npc, StringComparison.Ordinal) && StatusOf(l.Id) != LessonStatus.Completed && IsUnlocked(l))
-            .OrderBy(static l => l.Session)
-            .FirstOrDefault();
+        return Available(npc) is { AutoStart: false } next ? next : null;
     }
 
-    // A turn at a teacher: «Sí» takes the class on offer, «No» (or «No, gracias») ends the offer at no cost, «¿Me enseñas?» asks for a class. Any other line withdraws the offer, so a
-    // later Sí is the NPC's own question's. Returns whether the line was the class's (the NPC's ordinary reply is not shown, as a lesson's step does).
-    internal bool OnClassTurn(GuideTurn turn)
+    // In an exercise that asks for a repeat before a listening question, an interruption
+    // or the teacher's invitation to resume may have displaced the line to listen to.
+    internal string? ListeningLineAt(string npc)
     {
+        if (!Engaged || CurrentNpc != npc || Current?.Phrase is not (PhraseIds.AgainPlease or PhraseIds.SlowerPlease)
+            || Active is not { } lesson)
+        {
+            return null;
+        }
+
+        return lesson.Steps.ElementAtOrDefault(_states[lesson.Id].Step + 1) is { Type: LessonStepType.Listen } next
+            ? next.Line?.Text : null;
+    }
+
+    // A repeated invitation still needs an answer. A different conversation withdraws
+    // the offer so a later «Sí» answers the NPC's own question.
+    internal bool OnClassTurn(GuideTurn turn, bool repeat)
+    {
+        if (repeat || turn.Unsure)
+        {
+            return false;
+        }
+
         var standing = OfferStandingAt(turn.Npc);
         _offerId = null;
         _offerNpc = null;

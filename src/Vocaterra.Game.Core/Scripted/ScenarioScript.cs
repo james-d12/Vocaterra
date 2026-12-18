@@ -581,6 +581,10 @@ public sealed class ScenarioScript
 
         switch (step.Type)
         {
+            case LessonStepType.Recap when runner.CurrentCheck is { } check:
+                _hooks.Lesson?.Invoke(ScriptStepKind.LessonPick, (check.Correct + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
+                _hooks.Lesson?.Invoke(ScriptStepKind.LessonContinue, string.Empty);
+                break;
             case LessonStepType.Listen:
                 _hooks.Lesson?.Invoke(ScriptStepKind.LessonPick, (step.Correct + 1).ToString(System.Globalization.CultureInfo.InvariantCulture));
                 _hooks.Lesson?.Invoke(ScriptStepKind.LessonContinue, string.Empty);

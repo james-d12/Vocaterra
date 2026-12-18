@@ -132,7 +132,7 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
-    public void RecapShowsTwoExamplesInsideTheConversation()
+    public void RecapShowsTheSummaryAndAllExamplesInsideTheConversation()
     {
         var step = new LessonView("one", "Greetings", 3, 3, LessonStepType.Recap, "Recap", "Finished", null, null, null, [], 0,
             true, false, false, ["Hola. = Hello.", "Adiós. = Goodbye.", "Gracias. = Thanks."]);
@@ -141,7 +141,8 @@ public sealed class On03ConversationPanelTests
         var caption = string.Join(" ", lesson.InstructionRows);
         Assert.Contains("Hola.", caption);
         Assert.Contains("Adiós.", caption);
-        Assert.DoesNotContain("Gracias.", caption);
+        Assert.Contains("Finished", caption);
+        Assert.Contains("Gracias.", caption);
         Assert.Contains(lesson.Buttons, static b => b.Action == LessonAction.Continue);
     }
 

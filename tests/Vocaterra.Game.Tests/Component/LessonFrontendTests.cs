@@ -121,7 +121,7 @@ public sealed class LessonFrontendTests
             switch (kind)
             {
                 case ScriptStepKind.LessonStart:
-                    Assert.True(Session.Lessons.Start(value));
+                    Assert.True(Session.Lessons.Start(value, scripted: true));
                     Lesson.Pump();
                     break;
                 case ScriptStepKind.LessonContinue:

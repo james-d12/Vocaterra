@@ -1,1 +1,8 @@
-The land's steps (Y11, D-game-32): a checklist shown from play session 2 that never holds sleep back and does not end a session. stake: the player held the stake (the mayor gives it for free, mayor.give_stake; the step counts the bag, and one more once the plot is owned: the mayor keeps the stake at the purchase, Y15, so the step stays done with the bag empty of it, after a load too). buy: the plot is bought from the mayor (his sell_plot raises plot_bought); a loaded game reads it from the save's land entry (systems.land.owned). While a plot is marked and not bought the arrow points at the mayor, after the purchase at the plot. camp (Y12): the camp kit has set up the tent, the bedroll and the fire ring on the plot (camp_placed; a loaded game reads it from the save's camp, systems.sleep.camp). fire: a torch is on the placed ring (fire_lit with the detail camp.fire; a loaded game reads the ring from the world). Packing the camp back into the kit does not undo a step in the same run; a load reads the camp as it then stands.
+The player chooses this project by accepting a free stake from Tomás. Asking the price, requesting help, missing an answer, sleeping and declining do not start it. The next action follows the player's inventory and saved world state.
+
+1. Carry a stake. Pin the project to find a meadow. Marking a plot is free and can be repeated.
+2. Return to Tomás with a marked plot. A successful purchase consumes the stake and ten coins and gives one camp kit. An owned plot keeps the stake step complete after loading.
+3. Set up camp on the plot. The saved camp restores this step.
+4. Light the fire with a torch. The lit ring restores this step. Packing the camp keeps completed steps during this run.
+
+The project never prevents sleep at the inn.

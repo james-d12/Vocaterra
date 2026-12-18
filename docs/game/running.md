@@ -3,6 +3,41 @@
 The 3D world, its command-line options and the demo runs that show each part of it, then the playtest. Run every command from the
 repository root. The scripted regression runs are in [scripted-runs.md](scripted-runs.md), the facilitator's script in [playtest.md](playtest.md).
 
+## Test a lesson
+
+From the repository root, run
+
+```bash
+scripts/limited.sh dotnet run --project src/Vocaterra.Game -c Release -- --lesson-qa
+```
+
+Use **Up/Down** or the mouse wheel to choose a lesson. **Left/Right** selects a step.
+**Home** returns to the opening and **End** goes straight to the two final questions.
+Press **Enter** or click **Start** to open the conversation at that step.
+
+**F4** restarts the selection in a fresh world. **F2** returns to the list.
+**Esc** exits from the list and works as usual during a lesson. Each launch uses a
+temporary directory printed to the console. Autosave is off and the player settings
+file is left alone. Add `--mute --no-speech` to test with typed answers only.
+
+The picker stages earlier progress, skips the teacher's vocabulary cards and supplies
+a review question even with an empty phrase history. To check how a lesson unlocks,
+play from the preceding lesson or start a normal game. See [the lesson order](lessons.md).
+
+To check bread requests in **En la tienda**, start at `s2-need`. Try “Necesito agua”
+and then “Necesito pan”. Only the second reply should advance the exercise. At
+`s4-ask`, ask Pablo for bread in your own words and check that you receive a loaf.
+
+With the Kokoro and Vosk models installed, run the spoken lesson sweep with
+
+```bash
+scripts/test.sh project Vocaterra.Game.Core.Tests --filter 'Category=Benchmark&FullyQualifiedName~LessonQaSpokenTests'
+```
+
+This sends synthesized replies through the game's speech worker at each graded
+conversation step. The test log shows what was said, what the teacher heard and
+whether the exercise advanced. Use the picker for microphone and in-world checks.
+
 ## The title screen and worlds (Q01, D-game-37)
 
 A run with no start flag opens the title screen: New game, Load game (greyed with no worlds), Settings and Quit. The start flags, which

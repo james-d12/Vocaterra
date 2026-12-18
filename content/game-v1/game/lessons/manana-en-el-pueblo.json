@@ -102,6 +102,7 @@
     },
     {
       "id": "m1-buy",
+      "word": "pan",
       "type": "answer",
       "phrase": "manana-comprare-pan",
       "prompt": "manana-en-el-pueblo.will_buy",
@@ -133,13 +134,15 @@
     },
     {
       "id": "m2-wood",
+      "word": "madera",
       "type": "answer",
       "npc": "smith",
       "phrase": "buscare-madera",
       "prompt": "manana-en-el-pueblo.will_fetch",
       "line": "manana-en-el-pueblo.wood.1",
       "person": "1sg",
-      "tense": "fut"
+      "tense": "fut",
+      "build": true
     },
     {
       "id": "m2-go",
@@ -180,6 +183,7 @@
     },
     {
       "id": "m3-make",
+      "word": "pan",
       "type": "answer",
       "npc": "fisher",
       "phrase": "hare-pan",
@@ -200,6 +204,7 @@
     {
       "id": "m4-recap",
       "type": "recap",
+      "checks": [1, 2],
       "npc": "fisher"
     }
   ]

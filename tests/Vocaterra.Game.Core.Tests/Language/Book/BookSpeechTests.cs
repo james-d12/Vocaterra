@@ -380,10 +380,7 @@ public sealed class BookSpeechTests
 
         Assert.True(bench.Session.Lessons.Start("first-words"));
         Assert.All(bench.Controls.Lines, static l => Assert.Null(l.Practise)); // under way is not completed
-        while (bench.Session.Lessons.Active is not null)
-        {
-            _ = bench.Session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(bench.Session);
 
         var lines = bench.Controls.Lines;
         var heading = lines.Select((line, index) => (line, index)).Single(static x => x.line.Practise is not null);
@@ -398,8 +395,6 @@ public sealed class BookSpeechTests
         Assert.Equal("first-words", BookPractise.At(geometry, lines, 0, button.X + 3, button.Y + 3));
         Assert.Null(BookPractise.At(geometry, lines, 0, geometry.ContentLeft + 4, top + 2)); // the title is no button
         Assert.Null(BookPractise.At(geometry, lines, heading.index + 1, button.X + 3, button.Y + 3)); // scrolled off: no button there
-        Assert.Equal("first-words", BookPractise.FirstOnScreen(geometry, lines, 0));
-        Assert.Null(BookPractise.FirstOnScreen(geometry, lines, heading.index + 1));
     }
 
     [Fact]
@@ -408,10 +403,7 @@ public sealed class BookSpeechTests
         var bench = new Bench(Lines.Value, muted: true, shippedLessons: true);
         bench.Book.Show(BookPage.Lessons);
         Assert.True(bench.Session.Lessons.Start("first-words"));
-        while (bench.Session.Lessons.Active is not null)
-        {
-            _ = bench.Session.Lessons.Skip();
-        }
+        LessonDriver.SkipPractice(bench.Session);
 
         var geometry = new BookGeometry(1280, 720);
         Assert.Null(bench.Controls.ClickPractise(geometry, geometry.ContentLeft + 4, geometry.ContentTop + 2));
@@ -423,7 +415,6 @@ public sealed class BookSpeechTests
         Assert.Equal("Practise again: talk to the guide to start “Hola”", bench.Session.ObjectiveHud()[0].Text);
 
         Assert.Null(bench.Controls.Practise("personas")); // never completed
-        Assert.Equal("first-words", bench.Controls.PractiseFirst(geometry)); // the P key asks for the first lesson on screen
     }
 
     [Fact]

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "un-pan",
+  "npc": "baker",
+  "level": "a1",
+  "after": "el-pueblo",
+  "session": 3,
+  "steps": [
+    {
+      "id": "price",
+      "type": "repeat",
+      "phrase": "cuanto-cuesta",
+      "prompt": "en-la-tienda.price"
+    },
+    {
+      "id": "loaf",
+      "type": "listen",
+      "line": "baker.price.1",
+      "correct": 2,
+      "holdEnglish": true
+    },
+    {
+      "id": "bread",
+      "word": "pan",
+      "type": "repeat",
+      "phrase": "quiero-pan-por-favor",
+      "prompt": "first-class.want"
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "checks": [2, 0]
+    }
+  ]
+}

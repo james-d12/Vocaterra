@@ -77,9 +77,9 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         var lesson = Book.Find(LessonId)!;
 
         Assert.Equal(("baker", 10, false, "ayer-en-el-pueblo", LessonLevels.A2), (lesson.Npc, lesson.Session, lesson.AutoStart, lesson.After, lesson.Level));
-        Assert.StartsWith("Session 10", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("Luz", lesson.Objective, StringComparison.Ordinal);
         Assert.Contains("bakery", lesson.Objective, StringComparison.Ordinal); // the objective line names where to go: the baker at the bakery
-        Assert.Contains("Mañana en el pueblo", lesson.Objective, StringComparison.Ordinal);
+        Assert.Contains("tomorrow", lesson.Objective, StringComparison.Ordinal);
         Assert.Equal("Mañana en el pueblo", lesson.ShortTitle);
         Assert.Equal(["baker", "smith", "fisher"], lesson.Steps.Select(lesson.NpcOf).Distinct());
 
@@ -88,7 +88,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         Assert.Equal(
             [["quiero-pan-por-favor", "si-puedo-buscar-madera", "voy-a-comprar-pan", "voy-a-buscar-madera", "no-tengo-cuatro-monedas"]],
             lesson.Steps.Where(static s => s.Type == LessonStepType.Review).Select(static s => s.Candidates!.Select(static c => c.Phrase).ToArray()));
-        Assert.Equal(4, lesson.Steps.Count(static s => s.Build)); // the greeting and the three goodbyes
+        Assert.Equal(5, lesson.Steps.Count(static s => s.Build)); // the greeting, a future plan and the three goodbyes
         Assert.Equal(LessonStepType.Recap, lesson.Steps[^1].Type);
         Assert.Equal(14, lesson.Steps.Count);
         foreach (var step in lesson.Steps)
@@ -177,7 +177,7 @@ public sealed class TomorrowLessonTests(ITestOutputHelper output)
         // it there, and the same lesson at a1 fails on each fut step and each fut form it declares.
         Assert.Empty(GameDataValidator.Validate(TestGame.Data));
         Assert.Equal(
-            [LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A1, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2, LessonLevels.A2], // Z14: ayer-y-manana (a1) is deleted; Z07: the old Ayer y mañana (a1) waits in the book after ¿Cómo es? (a2) until Z14
+            Enumerable.Repeat(LessonLevels.A1, 14).Concat(Enumerable.Repeat(LessonLevels.A2, 6)),
             Book.Lessons.Select(static l => l.Level));
 
         // The shipped book with this lesson's level changed (its reviews and its after need the lessons before it).

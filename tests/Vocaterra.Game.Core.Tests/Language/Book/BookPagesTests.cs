@@ -359,29 +359,30 @@ public sealed class BookPagesTests
         Assert.Equal(BookTone.Gold, title.Tone); // the eye finds it first
         Assert.True(title.Next);
         Assert.Null(title.Practise); // nothing to ask for yet: a lesson that starts by itself, not met
-        Assert.Equal("meet Luna first", LessonLines(session, "first-class").Why.Aside); // her first class: Luna is not met yet
+        Assert.Equal("after “Hola”", LessonLines(session, "first-class").Why.Aside);
 
         (title, why) = LessonLines(session, "personas");
-        Assert.Equal("meet Tomás first", why.Aside); // the mayor by his name (#52); the day opens nothing (L01)
+        Assert.Equal("after “Gente del pueblo”", why.Aside);
         Assert.Equal(BookTone.Unseen, title.Tone);
         Assert.Equal(BookMark.Wait, title.Mark);
-        Assert.Equal("meet Mar first", LessonLines(session, "el-pueblo").Why.Aside);
+        Assert.Equal("after “Tres frutas”", LessonLines(session, "el-pueblo").Why.Aside);
 
         Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
         _ = session.OpenTalk("mayor");
         _ = session.OpenTalk("fisher");
         (title, why) = LessonLines(session, "personas");
         Assert.Equal("open: ask Tomás", why.Aside);
-        Assert.Equal(BookTone.Seen, title.Tone);
+        Assert.Equal(BookTone.Gold, title.Tone);
+        Assert.True(title.Next);
         Assert.Equal("personas", title.Practise); // the "Ask for a class" button
         Assert.True(title.Ask);
-        Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer").Why.Aside); // Z12: lesson 10 comes after ¿Cómo es?
-        Assert.Equal("meet Luz first", LessonLines(session, "en-la-panaderia").Why.Aside); // Z14: the optional class waits at the end of the book (for the baker, whom the player has not met here)
+        Assert.Equal("after “¿Cómo es?”", LessonLines(session, "ayer").Why.Aside);
+        Assert.Equal("after “El mercado”", LessonLines(session, "en-la-panaderia").Why.Aside);
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
     }
 
     [Fact]
-    public void InSessionEightEveryOpenClassIsOnOfferAtItsTeacherAndNoneIsNext()
+    public void InSessionEightTheNextClassIsHighlightedAtItsTeacher()
     {
         // The learner's route into session 8, as --skip-to-session 8 builds it: ¿Cómo es? completed in session 7, the mayor met; Ayer (lesson 10) is open, not "next".
         var session = TestGame.NewSessionWithShippedLessons();
@@ -389,7 +390,8 @@ public sealed class BookPagesTests
 
         var (title, why) = LessonLines(session, "ayer");
         Assert.Equal("open: ask Tomás", why.Aside);
-        Assert.Equal(BookTone.Seen, title.Tone);
+        Assert.Equal(BookTone.Gold, title.Tone);
+        Assert.True(title.Next);
         Assert.Equal("completed in session 7", LessonLines(session, "como-es").Title.Aside);
         Assert.Equal("ayer", title.Practise);
         Assert.DoesNotContain(BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons)), static l => l.Aside is not null && l.Aside.StartsWith("next:", StringComparison.Ordinal));
@@ -399,9 +401,8 @@ public sealed class BookPagesTests
     public void CompletedAndBegunLessonsKeepTheirLinesAndSayNoWait()
     {
         var session = TestGame.NewSessionWithShippedLessons();
-        session.Lessons.CountAsCompleted("first-words", 1);
-        session.Lessons.CountAsCompleted("first-class", 1); // «Personas» comes after Luna's two classes (Z04)
-        session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
+        Stage.CountBookBefore(session, "personas");
+        session.MarkMet("mayor");
         session.Day = 2;
         session.Sitting = 2;
         Assert.True(session.Lessons.Start("personas"));
@@ -412,7 +413,7 @@ public sealed class BookPagesTests
         var (title, _) = LessonLines(session, "personas");
         Assert.StartsWith("in progress: ", title.Aside, StringComparison.Ordinal);
         Assert.Equal(BookMark.Half, title.Mark); // under way: no wait text
-        Assert.Equal(new LessonWait(LessonWaitKind.Meet, 12, "baker"), session.Lessons.WaitOf("en-la-panaderia")); // Z14: the optional class waits at the end of the book, session 12
+        Assert.Equal(new LessonWait(LessonWaitKind.After, 12, "baker", "el-mercado"), session.Lessons.WaitOf("en-la-panaderia"));
     }
 
     [Fact]
@@ -492,14 +493,16 @@ public sealed class BookPagesTests
     }
 
     [Fact]
-    public void TheLessonsPageOpensAtTheTopWhenNoLessonIsNext()
+    public void TheLessonsPageOpensAtTheOneNextLesson()
     {
-        // L01: only the introduction is "next" (it starts by itself); from session 9 on, no line is, and the page opens at the top.
         var session = TestGame.NewSessionWithShippedLessons();
         SessionSkip.Apply(session, 9);
         var lines = BookPages.Lessons(session.Locale, session.Lessons.Record, session.Phrases, null, BookPages.Waits(session.Lessons));
-        Assert.DoesNotContain(lines, static l => l.Next);
-        Assert.Equal(0, BookScroll.OpeningOffset(lines, 20));
+        var next = Assert.Single(lines, static l => l.Next);
+        Assert.Equal("ayer-en-el-pueblo", next.Practise);
+        var start = BookScroll.OpeningOffset(lines, 20);
+        Assert.True(start > 0);
+        Assert.Contains(next, lines.Skip(start).Take(20));
     }
 
     [Fact]

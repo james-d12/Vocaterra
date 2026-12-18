@@ -138,7 +138,7 @@ public sealed class DialoguePanel : IFrameLayer
         if (step is not null)
         {
             var instruction = step.Type == LessonStepType.Recap && step.RecapLines.Count > 0
-                ? ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines.Take(2))
+                ? step.English + " · " + ui.Ui("recapTitle") + " · " + string.Join(" · ", step.RecapLines)
                 : step.English;
             var inst = string.IsNullOrWhiteSpace(instruction)
                 ? (IReadOnlyList<string>)[]
@@ -147,7 +147,7 @@ public sealed class DialoguePanel : IFrameLayer
                 ? (IReadOnlyList<string>)[]
                 : TextWrap.Wrap(step.Hint, innerWidth, measure);
             var buttons = new List<(LessonAction Action, string Label)>();
-            if (step.Type == LessonStepType.Listen)
+            if (step.Options.Count > 0 && !step.CanContinue)
             {
                 for (var i = 0; i < step.Options.Count && i < 4; i++)
                 {
@@ -161,7 +161,11 @@ public sealed class DialoguePanel : IFrameLayer
                 buttons.Add((LessonAction.Continue, $"[{LessonActions.KeyLabel(LessonAction.Continue)}] {ui.Ui("continue")}"));
             }
 
-            buttons.Add((LessonAction.Skip, $"[{LessonActions.KeyLabel(LessonAction.Skip)}] {ui.Ui("skip")}"));
+            if (step.CanSkip)
+            {
+                buttons.Add((LessonAction.Skip, $"[{LessonActions.KeyLabel(LessonAction.Skip)}] {ui.Ui("skip")}"));
+            }
+
             return Paginate(inst, hints, buttons);
         }
 
@@ -170,7 +174,7 @@ public sealed class DialoguePanel : IFrameLayer
             var inst = TextWrap.Wrap(SupportPrefix(ui) + offer.English, innerWidth, measure);
             var buttons = new List<(LessonAction Action, string Label)>
             {
-                (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui("startLesson")}"),
+                (LessonAction.Start, $"[{LessonActions.KeyLabel(LessonAction.Start)}] {ui.Ui(offer.ActionKey)}"),
             };
             return Paginate(inst, [], buttons);
         }

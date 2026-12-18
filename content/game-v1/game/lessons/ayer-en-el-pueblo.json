@@ -104,17 +104,23 @@
     {
       "id": "a1-news",
       "type": "listen",
-      "line": "ayer-en-el-pueblo.day.1",
+      "line": "mayor.lesson_luz_news.1",
       "correct": 0
     },
     {
       "id": "a1-luz",
+      "word": "pan",
       "type": "answer",
       "phrase": "hizo-pan",
       "prompt": "ayer-en-el-pueblo.luz_made",
       "line": "ayer-en-el-pueblo.luz.1",
       "person": "3sg",
       "tense": "pret"
+    },
+    {
+      "id": "a1-mar-story",
+      "type": "model",
+      "line": "mayor.lesson_mar_news.1"
     },
     {
       "id": "a1-mar",
@@ -156,6 +162,7 @@
     },
     {
       "id": "a3-ate",
+      "word": "pan",
       "type": "answer",
       "npc": "smith",
       "phrase": "comieron-pan",
@@ -185,6 +192,7 @@
     },
     {
       "id": "a4-bought",
+      "word": "madera",
       "type": "answer",
       "npc": "fisher",
       "phrase": "domingo-compro-madera",
@@ -205,6 +213,7 @@
     {
       "id": "a5-recap",
       "type": "recap",
+      "checks": [2, 0],
       "npc": "fisher"
     }
   ]

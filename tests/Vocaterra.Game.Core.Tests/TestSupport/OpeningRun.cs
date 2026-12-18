@@ -56,10 +56,19 @@ internal static class OpeningRun
     }
 
     /// <summary>Meets Luna, hands the supplies over and walks to her cottage with her until she has settled there.</summary>
-    public static void HandOverAndWalk(VoxelSession session)
+    public static void HandOverAndWalk(VoxelSession session, bool takeLesson = false)
     {
         Assert.True(Stage.WalkToNpc(session, NpcService.GuideAgent), "no path to Luna");
         _ = session.OpenTalk(NpcService.GuideAgent);
+        if (takeLesson)
+        {
+            _ = LessonDriver.CompleteAll(session, "first-words");
+        }
+        else
+        {
+            LessonDriver.SkipPractice(session);
+        }
+
         session.EndTalk();
         Assert.True(session.HandOverToLuna(), "the supplies are handed over");
 

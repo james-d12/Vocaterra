@@ -95,7 +95,10 @@ public static class DiaryQuestions
     {
         ArgumentNullException.ThrowIfNull(session);
         var taughtTenses = TaughtTensesOf(session);
-        return Choose(session.Diary, session.Words, session.Data, taughtTenses, session.Bundle, session.Locale, session.DiaryPlan.ForToday(session.Day));
+        var questions = Choose(session.Diary, session.Words, session.Data, taughtTenses, session.Bundle, session.Locale, session.DiaryPlan.ForToday(session.Day));
+        // One familiar question is enough on a new diary page. Add weather once the player has used it.
+        return session.Learner.History.Any(static turn => turn is { Intent: "state_weather" or "ask_weather", Communicated: true })
+            ? questions : questions.Where(static q => q.PromptId != "diary.weather").ToArray();
     }
 
     /// <summary>The tenses taught by lessons the learner has completed (used to gate preterite and <c>ir a</c> questions).</summary>

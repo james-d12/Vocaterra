@@ -98,7 +98,8 @@
     },
     {
       "id": "h15-recap",
-      "type": "recap"
+      "type": "recap",
+      "checks": [1, 0]
     }
   ]
 }

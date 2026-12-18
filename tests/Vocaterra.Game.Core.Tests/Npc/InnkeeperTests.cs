@@ -183,7 +183,7 @@ public sealed class InnkeeperTests
         _ = session.Say("no sé");
 
         var forward = Assert.Single(session.Events.OfType<PhraseUse>(), static u => u.Kind == PhraseUseKind.FailForward);
-        Assert.Equal("quiero-una-habitacion", forward.PhraseId);
+        Assert.Equal("si-por-favor", forward.PhraseId);
         Assert.DoesNotContain(session.Events.OfType<PhraseUse>(), static u => u.PhraseId == "pedir-agua");
     }
 

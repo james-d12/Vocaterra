@@ -77,6 +77,17 @@ public sealed class ConversationSurfaceTests : IDisposable
         _ = dialogue.Complete(Applied(turn));
     }
 
+    [Fact]
+    public void ChoosingWhetherToTakeAStakeShowsTheFreeChoiceInTheCollapsedPanel()
+    {
+        var (dialogue, session) = Panel();
+        var note = session.Locale.Ui("landStakeAsk");
+        Say(dialogue, Turn("¿Cuánto cuesta el terreno?", spoken: true) with { EnglishNotes = [note] });
+
+        Assert.False(dialogue.Expanded);
+        Assert.Contains(dialogue.PanelRows(), row => row.Line.Text == note);
+    }
+
     // ---- The coaching line: one, by case.
 
     [Fact]

@@ -6,7 +6,7 @@ namespace Vocaterra.Game.Core.Session;
 // The offer of an order (issue #54): an order is a task the player takes on, not one that appears on meeting its NPC. When the talk opens on an NPC with an order not yet
 // given, the NPC asks for the goods (<npc>.offer_order puts its agent in its offering_order state, a yes-or-no question). «Sí» gives the order (<npc>.accept_order): from
 // then on it is shown, counted and delivered. «No» costs nothing and the NPC asks again from the next day (<npc>.decline_order); any other line or walking away leaves
-// the offer for the next talk. A lesson that tells the order gives it at its step (lessonStep), with no offer.
+// the offer for the next talk. A linked exercise gives the order only when its answer succeeds.
 public abstract partial class GuideSession
 {
     // The order the NPC the panel is open on has just offered, while its agent waits for a yes or a no; null otherwise.
@@ -31,9 +31,8 @@ public abstract partial class GuideSession
     /// <param name="npc">The NPC the panel opens on.</param>
     protected virtual string? OrderToOfferAt(string npc) => null;
 
-    /// <summary>The lesson that tells an order and gives it at its step (<c>lesson</c> with <c>lessonStep</c>), or <see langword="null"/>. The 3D scene has the objectives.</summary>
-    /// <param name="order">The order's objective id.</param>
-    protected virtual string? LessonGivingOrder(string order) => null;
+    // Used by a lesson before sending a learner out for supplies.
+    internal virtual bool CanDeliver(string order) => false;
 
     /// <summary>The orders the player has taken on (issue #54), ordinal: a «sí» to the NPC's offer, or the step of the lesson that tells the order. Saved as <c>givenOrders</c>.</summary>
     public IReadOnlyList<string> GivenOrders => [.. _givenOrders];
@@ -62,9 +61,7 @@ public abstract partial class GuideSession
         }
     }
 
-    // The opening's offer of an order (OpenNow): the order and its host event, or null. Not while anything else holds the talk (as for a class's offer) or a lesson owns
-    // the NPC's conversation, not when the class the teacher offers now is the one that gives the order at its step (a «no» to the class lets the order be offered at the
-    // next talk), and not again on a day the player said no.
+    // A class or delivery already gives the visit a purpose. Leave a new job for a later conversation.
     private (string Order, string HostEvent)? OrderOfferOf(string npc)
     {
         if (!MayOfferClass(npc) || Lessons.OwnsConversation(npc) || OrderToOfferAt(npc) is not { } order || _ordersDeclinedToday.Contains(order))
@@ -72,7 +69,7 @@ public abstract partial class GuideSession
             return null;
         }
 
-        if (LessonGivingOrder(order) is { } lesson && string.Equals(Lessons.ClassOfferedAt(npc), lesson, StringComparison.Ordinal))
+        if (Lessons.ClassOfferedAt(npc) is not null)
         {
             return null;
         }
