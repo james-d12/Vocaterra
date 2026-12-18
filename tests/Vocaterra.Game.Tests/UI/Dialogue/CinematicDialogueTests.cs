@@ -92,7 +92,8 @@ public sealed class CinematicDialogueTests
         var session = TestGame.NewSessionWithShippedLessons();
         var hello = session.Lessons.Book.Find("first-words")!.Steps.Single(s => s.Id == "h3-say-hello");
         var view = new LessonView("first-words", "Hola", 3, 15, hello.Type, "Say it", hello.English,
-            null, null, hello.Help, [], -1, false, true, false, []) { AnswerHint = true };
+            null, null, hello.Help, [], -1, false, true, false, [])
+        { AnswerHint = true };
         InlineLessonInput Layout(LessonView step) =>
             DialoguePanel.BuildInlineLesson(session.Locale, step, null, 900, s => s.Length)!;
         var help = Layout(view);

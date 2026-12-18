@@ -21,7 +21,8 @@ public sealed class ReplyMarkTests
         Assert.Equal(ReplyMark.Incorrect, DialoguePanel.MarkFor(reply with { Naming = NameCheck.Wrong }));
         Assert.Equal(ReplyMark.Partial, DialoguePanel.MarkFor(reply with
         {
-            Line = "quiero dos pan", Errors = [new GuideError("noun.number", "panes", "pan", default)],
+            Line = "quiero dos pan",
+            Errors = [new GuideError("noun.number", "panes", "pan", default)],
         }));
     }
 

@@ -64,8 +64,8 @@ public sealed class NeedsHudLayer : IFrameLayer
         var temperature = hud.Temperature;
         var tint = (temperature?.Band.Chill, temperature?.Band.Heat) switch
         {
-            (>= 2, _) => new Color(46, 133, 255),
-            (> 0, _) => new Color(77, 214, 255),
+            ( >= 2, _) => new Color(46, 133, 255),
+            ( > 0, _) => new Color(77, 214, 255),
             (_, >= 2) => new Color(255, 66, 47),
             (_, > 0) => new Color(255, 151, 33),
             _ => new Color(180, 196, 215),
