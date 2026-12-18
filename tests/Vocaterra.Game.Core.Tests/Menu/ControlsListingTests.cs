@@ -50,7 +50,7 @@ public sealed class ControlsListingTests
     {
         // The dialogue panel, the lesson strip, the book and the station read their keys from the table: a key pressed there is a key listed.
         var listed = ControlTable.All.SelectMany(static e => e.Keys).ToHashSet();
-        foreach (var name in new[] { "repeat", "slower", "help", "dontKnow", "lessonStart", "lessonSkip", "lessonMore", "bookPractise", "stationBake", "stationHelp" })
+        foreach (var name in new[] { "repeat", "slower", "help", "dontKnow", "lessonSkip", "lessonMore", "bookPractise", "stationBake", "stationHelp" })
         {
             Assert.Contains(ControlTable.Key(name), listed);
         }

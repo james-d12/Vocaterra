@@ -276,7 +276,7 @@ public sealed class LessonRunnerTests
 
             var view = session.Lessons.View!;
             Assert.False(string.IsNullOrWhiteSpace(view.Hint), step.Id);
-            Assert.Equal(step.Help ?? "Listen again or open Puedes decir.", view.Hint);
+            Assert.Equal(step.Help ?? "Press R to listen again or S to hear it slowly.", view.Hint);
             Assert.Equal(0, session.Lessons.Attempts);
             Assert.True(session.Lessons.Helped);
             Assert.Equal(step.Id, session.Lessons.Current!.Id); // still on the same step

@@ -195,24 +195,23 @@ public sealed class SessionSkipTests
         Assert.Equal(fresh.Words.Records, session.Words.Records);
         Assert.Equal(fresh.PhraseProgress.Records, session.PhraseProgress.Records);
         Assert.Equal(fresh.CardedLemmas(), session.CardedLemmas());
-        Assert.Empty(session.TakeWordCards());
         Assert.Empty(session.Learner.History);
         Assert.Equal(fresh.StoredTime, session.StoredTime); // no time passes
     }
 
     [Fact]
-    public void TheShopkeeperGaveSessionOnesBottleSoHeHandsOverNoOtherAndHisKeyWordsAreNotTaughtAgain()
+    public void TheShopkeeperGaveSessionOnesBottleSoHeHandsOverNoOther()
     {
-        // V09, the learner's route through phase B: a learner who reached session 1's ending was given the bottle at the stall, at a first visit that taught the key words.
+        // V09, the learner's route through phase B: a learner who reached session 1's ending was given the bottle at the stall, on the first visit.
         // The skip carried the bottle but not his part, so in session 7 the key words stood alone again and the next visit handed over a second bottle as a fail-forward,
         // logging a use of pedir-agua the learner never made.
         var session = SkippedTo(7);
         Stage.TeleportToNpc(session, "shopkeeper");
 
-        var first = session.OpenTalk("shopkeeper", teachKeyWords: true);
+        var first = session.OpenTalk("shopkeeper");
         Assert.NotEmpty(first.Lines); // his opening at once, not the key words standing alone
         session.EndTalk();
-        var second = session.OpenTalk("shopkeeper", teachKeyWords: true);
+        var second = session.OpenTalk("shopkeeper");
 
         Assert.False(second.FailForward);
         Assert.DoesNotContain(NpcHostEvents.ShopkeeperGive, second.HostEvents);

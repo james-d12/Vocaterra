@@ -121,11 +121,9 @@ vectors as the simulation's look vector, and MonoGame is right-handed with a cam
 from the grey copy of its cell, a block no noun names stays in colour. The new trees are named by `árbol` and the new rock by `piedra` in `nouns.json`, so they go grey and regain colour with their words;
 the undergrowth, the snow and the bushes are named by no noun and stay in colour, as the bush always did.
 
-**The camp objective and the word cards (S4).** The checklist (`ObjectiveLayer`, top right) reads `Campamento: madera 5/5 · frutas 3/3 · antorcha
-1/1 · agua 0/1`: a done step in green, an open one in white. Each step that completes shows a toast (`Done: frutas 3/3`), and the whole checklist
-its own (`Campamento completo`). The first pickup, craft or deliberate plant clearing for a noun brings up its word card (`WordCardLayer`, above the
-hotbar): `New word`, the noun with its article (`la antorcha`), and an empty slot where the audio comes with S9; it stays for five seconds
-(`WordCardQueue`, one at a time, by ticks). Pickups do not toast any more (the hotbar counts them; a toast each would queue behind the checklist).
+**The camp objective (S4).** The checklist shows completed steps in green and remaining ones in white.
+Each completed step and the completed checklist trigger a toast. The hotbar shows pickup counts.
+Discovering a noun updates word progress silently.
 
 **The crafting panel (S4).** `CraftingLayer` lists the bundle's recipes (`CraftingScreen.Rows` over the 3D simulation): the output's icon and word,
 each ingredient as `have/need word`, the station (`Uses mesa`, or `By hand`) and a status: `Make` when it can be made here, else `Missing material`,
@@ -133,8 +131,7 @@ each ingredient as `have/need word`, the station (`Uses mesa`, or `By hand`) and
 command a script sends), so a craft is deterministic. Opening the panel counts each shown word as read once.
 
 **The screens over the scene.** The hotbar, the toast, the inventory screen, the book and the crafting panel draw over the scene; `FrameView`
-carries the `VoxelSimulation`, the first-person camera, the beacon, the figures, the block atlas (`VoxelIcons`, full colour), the `Objective`, the word
-cards and the viewport size. New layers: the crosshair with a gather bar, the NPC labels, the beacon's label and
+carries the `VoxelSimulation`, the first-person camera, the beacon, the figures, the block atlas (`VoxelIcons`, full colour), the `Objective` and the viewport size. New layers: the crosshair with a gather bar, the NPC labels, the beacon's label and
 edge arrow, the plot's line (`PlotHudLayer`, Y10) and the 3D debug overlay. In the scene `OverlayMeshes` makes the block highlight, the beacon column and the plot outline (Y10: posts and a rail, `docs/game/architecture.md`).
 
 **The guide (S3).** The turn worker starts with the game (typed and spoken, the loading screen until Vosk is ready), with a `VoxelSession` (in
@@ -253,18 +250,19 @@ in the camp view in the data's rain, which holds 0.8). The field's pattern is ma
 filling and building the quads, not the GL work.
 
 **The HUD of S15.** `RecipePanelLayer` (model: `RecipePanelModel`, from the same crafting rows as the recipe book) shows the workbench's recipe at the right while the bench is in reach and no other panel is open;
-`DialogueBubbleLayer` hangs the speaker's newest line over its head (`DialogueBubble.Place` keeps it in the window and the pointer on the head); `DialoguePanel`, the hotbar and the panels use
-`DrawHelpers.RoundedPanel` (pixel-art rounded corners).
+`DialogueBubbleLayer` places the newest NPC line over the speaker when there is room.
+Cinematic dialogue hides the survival meters, objectives and waypoints. The Spanish line, optional translation,
+lesson instructions and controls share a single reading area. Toggle translations under **Settings → Language**.
+Use the mouse wheel or **O** to review the conversation.
 
 **The flame of the torch.** The torch placed on the fire ring's rim (`antorcha` at `21,12,21` in the bundle's route) stands above the one-block
 ring, so its flame shows from the camp. A torch in the ring's centre would sit below the stones' top and be hidden from ground level, which is why
 the objective counts the rim (`VoxelSession.AtFireRing`: the three-by-three square of the ring, on its layer or on top of a stone).
 
-**The speech UX (S7).** The panel opens on its speech buttons (`SpeechButtons`: `[R] Repetir`, `[S] Más despacio`, `[H] Ayuda`, `[N] No sé`,
-`[W] Escribir`, and the offered choices `[1]` to `[3]`; `DialogueLayout` is the one layout the drawing and the mouse hit-test share, as `CraftingLayout`
-is for the crafting panel; `SpeechActionRunner` carries a press out and raises its voice event; `ILinePlayer` is the hook S9 fills to play the NPC's
-line again, `SilentLinePlayer` until then). Hold **V** or **Space** to talk (Tab no longer holds push-to-talk: it opens the text box with W); in the text
-box Enter sends and Tab or Esc return to the buttons. **Esc** undoes the newest thing: a recording, a turn that is "Thinking…" (`TurnWatchdog`'s five seconds of the
+**The speech UX (S7).** Hold **V** or **Space** to talk. The microphone changes colour during recording.
+Use **R** to repeat, **S** for slower speech, **H** for help, **N** for “I don’t know” and **W** to type.
+Enter sends the text and Tab or Esc returns to the buttons. `DialogueLayout` provides both drawing and hit targets.
+**Esc** undoes the newest thing: a recording, a turn that is "Thinking…" (`TurnWatchdog`'s five seconds of the
 frame clock offer typing, `¿Escribes?`, with the Escribir button focused), the text box, and last the panel. `DialogueModel` holds the persistent
 `Heard: «…» · Expected: «…»` line (`HeardLine`, from the phrase sheet) and the choices; `MicCheckModel` and `MicCheckLayer` are the mic-check screen (a live
 level meter from `PushToTalk.LastLevel`, `Say "hola"`, what was heard, pass, retry or skip). `--mic-check` forces the screen, `--no-mic-check` skips it, and a
@@ -333,7 +331,7 @@ layers. `docs/game/architecture.md` lists both trees, folder by folder.
 
 The frame is: `Update` reads the clock, reads the keyboard and the mouse once (the panel's keys, the crafting clicks), the accumulator returns 0 to 5
 ticks, and for each tick the commands are built (the script's or the device's, the queued crafts, the look first) and given to `VoxelSession.Step`
-(the simulation's step, then the objective and the word cards from its events). A line the player sent (Enter, a released push-to-talk key, or the
+(the simulation's step, then the objective and word discoveries from its events). A line the player sent (Enter, a released push-to-talk key, or the
 script) is handed to the turn worker at the end of `Update`, after the tick loop and never inside a step; the frame goes on, and the start of a later
 `Update` applies the finished turns in the order they were submitted (evaluation runs on one dedicated thread that owns Vosk). While the models load
 the loading screen shows and the world does not step. `Draw` interpolates the eye between the last two ticks (`Alpha`), moves the camera, clears to

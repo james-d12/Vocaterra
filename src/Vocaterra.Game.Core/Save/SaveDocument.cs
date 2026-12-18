@@ -39,7 +39,7 @@ namespace Vocaterra.Game.Core.Save;
 /// <param name="Objective">The count of each step the save keeps, keyed <c>&lt;objective&gt;.&lt;step&gt;</c> (<c>camp.wood</c>, version 5; before it the camp checklist's step alone), in the session's order.</param>
 /// <param name="Words">The word records of every noun the learner has met, in ordinal lemma order.</param>
 /// <param name="Phrases">The phrase records, one per sheet row, in the sheet's order.</param>
-/// <param name="Carded">The nouns whose word card was shown, in ordinal order.</param>
+/// <param name="Carded">Nouns discovered through play, including cards seen in earlier versions, in ordinal order.</param>
 /// <param name="KeyWordsTaught">Whether any NPC's key words were taught. Kept for older readers; an older save's <see langword="true"/> means the shopkeeper's (see <see cref="KeyWordsTaughtBy"/>).</param>
 /// <param name="RiverPointed">Whether an NPC has pointed the player at the river.</param>
 /// <param name="Pointer">The arrow on screen (not a review question), or <see langword="null"/>.</param>
@@ -194,7 +194,8 @@ public sealed record SaveSettings(
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool BreakAllCheat = false,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Font = null,
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool CraftAnythingCheat = false,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DiaryAtBedtimeOff = false)
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool DiaryAtBedtimeOff = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool EnglishTranslationsOff = false)
 {
     /// <summary>The window's samples a pixel in the save's settings of a new game (B22).</summary>
     public const int DefaultMsaa = 4;
@@ -337,7 +338,8 @@ public sealed record SaveSettings(
         BreakAllCheat,
         OmitDefault(Menu.SettingId.Font, EffectiveOf(Menu.SettingId.Font)),
         CraftAnythingCheat,
-        DiaryAtBedtimeOff);
+        DiaryAtBedtimeOff,
+        EnglishTranslationsOff);
 }
 
 /// <summary>
@@ -452,7 +454,7 @@ public sealed record ObjectiveSave(string Key, int Count);
 
 /// <summary>The word record of one catalogue noun (every count the learner has, and the spacing of its credited uses).</summary>
 /// <param name="Lemma">The noun.</param>
-/// <param name="Heard">Times it was heard: in a guide turn, or on its word card.</param>
+/// <param name="Heard">Number of times the learner heard this word.</param>
 /// <param name="Read">Times its label was read in the journal.</param>
 /// <param name="Spoken">Communicated turns in which the learner used it.</param>
 /// <param name="SpokenCorrect">Of those, the correct ones.</param>

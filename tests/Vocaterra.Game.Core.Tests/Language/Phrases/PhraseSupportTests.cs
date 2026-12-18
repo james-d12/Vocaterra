@@ -10,7 +10,7 @@ using Vocaterra.Nlp.Pipeline;
 namespace Vocaterra.Game.Core.Tests.Language.Phrases;
 
 /// <summary>
-/// The session side of S8 through the real core: the support card at the panel's prompt and how it fades, the key words before the first stall
+/// The session side of S8 through the real core: the support card at the panel's prompt and how it fades, the first stall
 /// exchange, the phrase skills in the core's learner model, the phrase uses fed into the progress, and the guide's review of a due phrase.
 /// Typed lines earn full credit here (<see cref="CreditRules.FullTyped"/>) unless a test says otherwise; the gap rules are the owner's.
 /// </summary>
@@ -268,114 +268,20 @@ public sealed class PhraseSupportTests
     }
 
     [Fact]
-    public void TheKeyWordsAreTaughtBeforeTheFirstStallQuestionAndThenTheExchangeStarts()
+    public void TheFirstQuestionIsImmediateAndDoesNotCreditUnspokenNouns()
     {
-        var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "shopkeeper");
-
-        var first = session.OpenTalk("shopkeeper", teachKeyWords: true);
-
-        Assert.Empty(first.Lines); // no question yet
-        Assert.True(session.KeyWordsPending);
-        Assert.Equal(["el agua", "el pan"], session.KeyWordCards.Select(static c => c.Phrase));
-        foreach (var lemma in new[] { "agua", "pan" })
-        {
-            var word = session.Words.RecordOf(lemma);
-            Assert.Equal((1, 1, 0, 0), (word.Heard, word.Read, word.Spoken, word.CreditUnits)); // heard and read; never a quiz
-        }
-
-        var cues = session.Support.TakeCues();
-        Assert.Equal(["el agua", "el pan"], cues.Where(static c => c.Reason == "key-word").Select(static c => c.Text));
-        Assert.Empty(session.Support.Cards); // the phrase card waits for the question
-        Assert.Equal("idle", session.Conversation.ContextOf("shopkeeper").AgentState.StateId); // the shopkeeper has not spoken
-        Assert.Empty(session.Conversation.Records);
-        Assert.Empty(session.TakeWordCards()); // not a pickup card
-
-        for (var i = 0; i < GuideSession.KeyWordTicks - 1; i++)
-        {
-            session.Step([]);
-        }
-
-        Assert.True(session.KeyWordsPending);
-        session.Step([]);
-        Assert.False(session.KeyWordsPending);
-        var opening = session.TakeOpening();
-        Assert.NotNull(opening);
-        Assert.Equal(["¿Qué necesitas?"], opening.Lines);
-        Assert.True(opening.HostTurn);
-        Assert.Equal(["el agua", "el pan"], session.KeyWordCards.Select(static c => c.Phrase)); // they stay up through the talk
-        Assert.Equal(["pedir-agua"], session.Support.Cards.Select(static c => c.PhraseId)); // and now the phrase's card
+        var session = AtStall();
+        Assert.Equal(["pedir-agua"], session.Support.Cards.Select(static c => c.PhraseId));
         Assert.Null(session.TakeOpening());
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.KeyWordsShown, Detail: "agua, pan" });
-
-        session.EndTalk();
-        Assert.Empty(session.KeyWordCards);
-        _ = session.OpenTalk("shopkeeper", teachKeyWords: true); // only the first time
-        Assert.False(session.KeyWordsPending);
-        Assert.Equal(1, session.Words.RecordOf("agua").Heard);
-    }
-
-    [Fact]
-    public void ALineSentDuringTheKeyWordsStartsTheExchangeFirstAndLeavingEndsThem()
-    {
-        var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "shopkeeper");
-        _ = session.OpenTalk("shopkeeper", teachKeyWords: true);
-
+        Assert.Empty(session.Support.TakeCues());
+        Assert.DoesNotContain(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.KeyWordsShown);
+        Assert.Single(session.Events.OfType<WorldEvent>(), static e => e.Name == WorldEvents.TalkOpened);
+        Assert.False(session.Words.RecordOf("agua").Seen);
+        Assert.False(session.Words.RecordOf("pan").Seen);
         _ = session.Say("quiero agua, por favor");
-
-        Assert.False(session.KeyWordsPending);
-        Assert.NotNull(session.TakeOpening()); // the question came first
         Assert.Equal(PhraseUseKind.Supported, Phrases(session).Single().Kind);
-
-        var other = TestGame.NewSession();
-        Stage.TeleportToNpc(other, "shopkeeper");
-        _ = other.OpenTalk("shopkeeper", teachKeyWords: true);
-        other.EndTalk();
-        Assert.False(other.KeyWordsPending);
-        Assert.Null(other.TakeOpening());
-        Assert.Equal(["¿Qué necesitas?"], other.OpenTalk("shopkeeper", teachKeyWords: true).Lines); // the words were taught; the question comes at once
-    }
-
-    [Fact]
-    public void TheKeyWordsAreTheTalkingNpcsOwnFromItsFile()
-    {
-        // V01: the cards come from the NPC file's keyWords (they were words.json's, shown at the shopkeeper by id): the mayor's file has none.
-        var shipped = TestGame.NewSession();
-        Stage.TeleportToNpc(shipped, "mayor");
-        Assert.Equal(["Hola."], shipped.OpenTalk("mayor", teachKeyWords: true).Lines);
-        Assert.False(shipped.KeyWordsPending);
-        Assert.Empty(shipped.KeyWordsOf("mayor"));
-
-        // Any NPC whose file names key words teaches them before its first question; a shopkeeper without them asks at once.
-        var npcs = TestGame.Data.Npcs;
-        var roster = NpcRoster.Of([npcs.Find("guide")!, npcs.Find("shopkeeper")! with { KeyWords = [] }, npcs.Find("mayor")! with { KeyWords = ["río"] }]);
-        var session = new VoxelSession(TestGame.Data.WithNpcs(roster), TestGame.Seed, GuideSession.DefaultStartedAt, TestGame.Route(), CreditRules.Default, TestGame.NoLessons);
-        Stage.TeleportToNpc(session, "shopkeeper");
-        Assert.Equal(["¿Qué necesitas?"], session.OpenTalk("shopkeeper", teachKeyWords: true).Lines);
-        session.EndTalk();
-
-        Stage.TeleportToNpc(session, "mayor");
-        Assert.Empty(session.OpenTalk("mayor", teachKeyWords: true).Lines);
-        Assert.True(session.KeyWordsPending);
-        Assert.Equal(["el río"], session.KeyWordCards.Select(static c => c.Phrase));
-        Assert.Contains(session.Events.OfType<WorldEvent>(), static e => e is { Name: WorldEvents.KeyWordsShown, Npc: "mayor", Detail: "río" });
-        session.FinishKeyWords();
-        Assert.Equal(["Hola."], session.TakeOpening()!.Lines);
-    }
-
-    [Fact]
-    public void TheKeyWordsDoNotShowASecondCardWhenTheBreadIsPickedUp()
-    {
-        var session = TestGame.NewSession();
-        Stage.TeleportToNpc(session, "shopkeeper");
-        _ = session.OpenTalk("shopkeeper", teachKeyWords: true);
-        session.FinishKeyWords();
-        _ = session.Say("quiero agua, por favor");
-        _ = session.Say("sí, por favor");
-
-        Assert.Equal(1, session.Simulation.Inventory.Count(TestItems.Bread));
-        Assert.Equal(["botella"], session.TakeWordCards().Select(static c => c.Lemma)); // pan was carded already
+        Assert.Equal(1, session.Words.RecordOf("pan").Heard);
+        Assert.Equal(0, session.Words.RecordOf("pan").Read);
     }
 
     [Fact]

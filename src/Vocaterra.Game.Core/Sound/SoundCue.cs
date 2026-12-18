@@ -136,9 +136,6 @@ public enum SoundCue
     /// <summary>An answer was not understood, or "try again", or "no sé": neutral, never punishing.</summary>
     AnswerNeutral,
 
-    /// <summary>A new word was learnt (a sparkle).</summary>
-    WordLearnt,
-
     /// <summary>A step of the camp's checklist was done.</summary>
     ObjectiveStep,
 

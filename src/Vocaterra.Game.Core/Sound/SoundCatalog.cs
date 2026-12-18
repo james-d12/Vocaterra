@@ -75,7 +75,6 @@ public static class SoundCatalog
         Synth(SoundCue.LessonDone, 0.8);
         Synth(SoundCue.AnswerUnderstood, 0.6);
         Synth(SoundCue.AnswerNeutral, 0.5);
-        Synth(SoundCue.WordLearnt, 0.6);
         File(SoundCue.ObjectiveStep, 0.7, 0.0, "kenney-interface_confirmation_002.wav");
         Synth(SoundCue.ObjectiveDone, 0.8);
         File(SoundCue.CheckAnswered, 0.6, 0.0, "kenney-interface_select_001.wav");

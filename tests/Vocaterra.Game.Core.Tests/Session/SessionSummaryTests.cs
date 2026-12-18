@@ -12,7 +12,7 @@ using Vocaterra.Nlp.Core.Verdicts;
 namespace Vocaterra.Game.Core.Tests.Session;
 
 /// <summary>
-/// The session summary log (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same seven lines whatever the session
+/// The session summary log (X04, R01): a fixed record gives a fixed text (the lines are checked as written), the card has the same six lines whatever the session
 /// did, and it names things done, never failures, scores or levels (D-game-10).
 /// </summary>
 public sealed class SessionSummaryTests
@@ -80,7 +80,6 @@ public sealed class SessionSummaryTests
         Assert.Equal(
         [
             "Lessons: First words with Luna done; Personas: he, she, we, they begun (1 steps done)",
-            "New words: pan",
             "Said without help: Quiero agua, por favor",
             "Reviewed: Quiero agua, por favor",
             "Verb forms used: quieres (present, 2nd singular), quiero (present, 1st singular)",
@@ -91,7 +90,7 @@ public sealed class SessionSummaryTests
     }
 
     [Fact]
-    public void AnEmptySessionStillHasTheSameSevenLinesAndNamesNoFailure()
+    public void AnEmptySessionStillHasTheSameSixLinesAndNamesNoFailure()
     {
         var session = TestGame.NewSession();
         var facts = new SummaryFacts(1, [], [], [Lesson("first-words", "First words with Luna")], session.Phrases, []);
@@ -101,7 +100,6 @@ public sealed class SessionSummaryTests
         Assert.Equal(
         [
             "Lessons: none this session",
-            "New words: none this session",
             "Said without help: none this session",
             "Reviewed: none this session",
             "Verb forms used: none this session",

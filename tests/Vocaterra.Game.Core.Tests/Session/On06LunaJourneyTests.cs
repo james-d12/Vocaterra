@@ -165,8 +165,8 @@ public sealed class On06LunaJourneyTests
         Assert.Equal(LunaJourneyStage.SettledAtCottage, session.Journey.Stage);
         Assert.True(session.Journey.BridgeGreeted);
         Assert.Equal(1, session.PhraseProgress.RecordOf("hola-luna").Heard);
-        Assert.True(session.Words.RecordOf("río").Heard > 0);
-        Assert.True(session.Words.RecordOf("puente").Heard > 0);
+        Assert.True(session.Words.RecordOf("río").Discovered);
+        Assert.True(session.Words.RecordOf("puente").Discovered);
         var greeting = Assert.Single(session.TakeSpoken(), static line => line.Speaker == "fisher");
         Assert.Equal("¡Hola, Luna! ¿Qué tal?", greeting.Spanish);
         Assert.Equal(session.Locale.Line("fisher.lesson_bridge_luna.1"), greeting.English);

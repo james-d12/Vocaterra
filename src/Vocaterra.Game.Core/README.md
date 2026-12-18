@@ -6,7 +6,7 @@ section 3, rules 1 and 3). `Vocaterra.Game` (the MonoGame front-end) and the con
 
 Since S4 the running game is the 3D world (`VoxelSession`). Where this file says tiles, the 2D world or `GameSession`, it describes the guide's
 design from P1 to P7, when the 2D slice was the game; the 2D slice was retired at S4 (its code is tagged `2d-slice-p7`), and the guide's rules
-are the same in 3D with blocks for tiles. The camp objective and the word cards are in "The camp objective (S4)" below.
+are the same in 3D with blocks for tiles. The camp objective are in "The camp objective (S4)" below.
 
 
 ## The API
@@ -25,7 +25,7 @@ var arrow = session.Pointer;                             // where the guide poin
 
 | Type | Role |
 | --- | --- |
-| `VoxelSession` (S4: the only session; `GuideSession` is its shared base) | owns the `VoxelSimulation` over the scene, the bundle, the world seed, the stored time, the NPCs and their conversations (`NpcService`), the word progress, the camp objective (`Objective`), the word cards (`TakeWordCards`), the hints (`TakeHints`), the arrow and the game events (`Events`, S6); `Step(commands)` feeds the objective and the cards from the tick's events; `HostEvent(name)` raises a named host event (`objective.water`); `OpenTalk(npc)` / `EndTalk()` start and end a talk with an NPC (S6) and `Say` goes to the NPC the talk is with; the NPCs' host events act on the world through `NpcHostEvents` (a bottle, a bread, the beacon on the river), and the empty bottle is filled at the water by the simulation (`BottleFilled` raises `objective.water`) |
+| `VoxelSession` (S4: the only session; `GuideSession` is its shared base) | owns the `VoxelSimulation` over the scene, the bundle, the world seed, the stored time, the NPCs and their conversations (`NpcService`), the word progress, the camp objective (`Objective`), the hints (`TakeHints`), the arrow and the game events (`Events`, S6); `Step(commands)` updates the objective and word discoveries from the tick's events; `HostEvent(name)` raises a named host event (`objective.water`); `OpenTalk(npc)` / `EndTalk()` start and end a talk with an NPC (S6) and `Say` goes to the NPC the talk is with; the NPCs' host events act on the world through `NpcHostEvents` (a bottle, a bread, the beacon on the river), and the empty bottle is filled at the water by the simulation (`BottleFilled` raises `objective.water`) |
 | `TurnWorker`, `TurnRequest`, `TurnOutcome`, `TurnSource`, `SpeechLoad` | P5: the one thread that loads Vosk (and, after `ReloadSpeech()`, loads it again once the player has downloaded it, G03), owns it and the conversation, and evaluates submitted turns in order; a request carries every input fixed at submission (scene with a copy of the world around the player and of the inventory, stored time, state digest); outcomes come back in order through `TryTake` (`GameSession.Collect` applies them on the caller's thread) |
 | `SpeechEngine` | P5: the speech models from `VOCATERRA_MODELS_DIR`, else the game's own folder (G03: `ModelsFolder`, `FindModels(getVariable, defaultFolder, ...)`, `TryCreate`; the overloads without a default folder read the variable only, so tests never pick up the machine's models): Vosk small Spanish, and Kokoro speaker 28 behind `CachedSynthesizer` with the cache in `~/.cache/vocaterra/tts` (`Synthesize`). Created, used and disposed by the worker thread only. The manifest comes from the folder, `VOCATERRA_MODELS_MANIFEST` or the core submodule (CR-019) |
 | `Language/Speech/Download/` (G03) | the speech models' download as the player sees it, engine-free and with no IO beyond what `SpeechEngine` already does: `ModelsFolder` (the variable's folder, else the game's own), `SpeechModelCatalogue` (which manifest models the game offers: the Vosk voice model only), `ISpeechModelDownloads` (the game's `SpeechModelDownloader` implements it), `ModelDownloadProgress` and `SpeechModelsPanel` (the states offer, busy, installed, failed and their words; the mic check's download buttons and the settings' Speech tab are built on it) |
@@ -195,15 +195,13 @@ the not-communicated turn, heard, read, the credit setting, determinism) and the
 (each ore is a mass catalogue noun with its tile, item and source; the torch and the metal recipes and their stations; "¿dónde hay carbón?" points,
 "¿dónde hay oro?" says "Está muy abajo.", the carried coal is "Tienes dos bloques de carbón.").
 
-## The camp objective and the word cards (S4)
+## The camp objective (S4)
 
 `Objective` (`Objective.cs`) is the checklist `Campamento`: `madera` 5, `frutas` 3, `antorcha` 1 (placed at the fire ring), `agua` 1 (the host
 event `objective.water`, which `VoxelSession` raises when the bottle is filled at the water, S6). It moves only on events: `RecordPickup(item, count)` for wood and berries,
 `RecordTorchPlaced(atFireRing)`, `RecordHostEvent(name)`; each returns the steps that this call completed. `Summary` is the line the HUD shows.
 `VoxelSession.Step` feeds it from the tick's events; `VoxelSession.AtFireRing` decides the ring. The first pickup, craft or deliberate plant clearing for a noun
-counts as hearing and reading it (`WordProgress.MarkHeard`, `MarkRead`) and its `WordCard` (`la madera`) waits in `TakeWordCards()`; a card is
-never a quiz and never a use.
-
+marks it as discovered without awarding listening, reading or speaking credit. The save keeps the existing `Carded` field for compatibility.
 
 ## Phrase progress and fading scaffolds (S8)
 
@@ -224,15 +222,12 @@ credit needs two). An early correct use is counted and logged and does not step.
 one and clear the credit toward the next step. Only the taught phrases (`PhraseIds.HasScaffold`: `pedir-agua`, `si-por-favor`, `no-gracias`,
 `donde-esta-el-rio`) have a level to move; `PhraseIds.FocusAt(prompt)` says which phrases a prompt asks for.
 
-`PhraseSupport` (`GuideSession.Support`) supplies the panel's `Suggestions`. These combine visible `Cards` and text-free
-`AudioOnly` rows, with a matching due phrase first. At `None` the phrase stays hidden until Ayuda or “no sé” reveals it.
-`SuggestionCue(id)` resolves only an available model in the current voice. The list stays silent until the player asks,
-and the NPC replay still uses the last NPC line. `TakeCues()` carries lesson, key-word and help audio.
+`PhraseSupport` (`GuideSession.Support`) tracks visible phrase models and audio-only prompts.
+Help shows complete phrases under “Puedes decir” when available. Repeat and Slower replay the NPC’s last line.
+`TakeCues()` carries lesson, key-word and help audio.
 A card that appears counts as shown (`PhraseRecord.CardShown`) and steps the NPC's
 learner skill `phrase.<id>` with `LearnerModel.StepSkills`; the turn passes `phrase.<id>` of the phrase used (and of the hears-row the prompt asked)
-through `extraSkills` when the line was understood and had no mistake (not for a choice, not for the service words). `OpenTalk(npc,
-teachKeyWords: true)` shows the key words `agua` and `pan` first (`KeyWordCards`, counted as heard and read, never a quiz) and runs the shopkeeper's
-question after `KeyWordTicks`; `TakeOpening()` returns it. The guide's due review (`BeginTalk`) asks a due phrase first (`PhraseReview`,
+through `extraSkills` when the line was understood and had no mistake (not for a choice, not for the service words). NPCs begin with their opening lines. The guide's due review (`BeginTalk`) asks a due phrase first (`PhraseReview`,
 `PhraseReviews`): the line is the bundle's pool `guide.review.phrase.<id with underscores>` when it exists, else a placeholder from an existing pool
 (the stall's own question for `pedir-agua`); the answer is evaluated on the phrase's own prompt (`GuideScene.PromptOverride`). What a save must keep
 (S10): the `PhraseRecord`s (`PhraseProgress.Records`, `Restore`), `Day` and `Sitting`, the carded nouns and the key-words-taught flag, and the NPCs'

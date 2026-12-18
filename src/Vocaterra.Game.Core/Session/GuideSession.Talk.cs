@@ -83,13 +83,8 @@ public abstract partial class GuideSession
     /// <see cref="EndTalk"/>.
     /// </summary>
     /// <param name="npc">The NPC's agent id.</param>
-    /// <param name="teachKeyWords">
-    /// Whether the front-end wants an NPC's key words taught first (S8): the first time the panel of an NPC with key words (<see cref="KeyWordsOf"/>; the
-    /// shopkeeper's <c>agua</c> and <c>pan</c>) opens with this set, its opening waits while the word cards stand alone for <see cref="KeyWordTicks"/> (the
-    /// returned opening has no lines; the real one arrives from <see cref="TakeOpening"/>). Headless callers leave it off and get the opening at once.
-    /// </param>
     /// <returns>What the NPC says first.</returns>
-    public NpcOpening OpenTalk(string npc, bool teachKeyWords = false)
+    public NpcOpening OpenTalk(string npc)
     {
         ArgumentNullException.ThrowIfNull(npc);
         EndReview();
@@ -97,19 +92,13 @@ public abstract partial class GuideSession
         CurrentNpc = npc;
         _talkOpen = true;
         _delayedOpening = null;
-        _meetPending = !_met.Contains(npc); // Z06c: the first opening of an NPC the player has not met raises <npc>.meet
-        _firstTalk = _meetPending;
-        _met.Add(npc); // L01: a class opens on having met its teacher
+        _firstTalk = _met.Add(npc);
         if (string.Equals(npc, NpcService.GuideAgent, StringComparison.Ordinal))
         {
             NoteGuideMet();
         }
 
         FlushSkills();
-        if (teachKeyWords && PendingTurns == 0 && !_keyWordsTaught.Contains(npc) && KeyWordsOf(npc).Count > 0)
-        {
-            return BeginKeyWords(npc);
-        }
 
         // A story delivery owns this opening. Don't consume a retry or queue a class on top of it.
         if (!_firstTalk && PendingTurns == 0 && !Lessons.Engaged && TryOpenDelivery(npc) is { } thanks)
@@ -121,7 +110,7 @@ public abstract partial class GuideSession
             return new NpcOpening(npc, prompt, [thanks], false, [], false, Delivered: true);
         }
 
-        var opening = OpenNow(npc, logOpened: true);
+        var opening = OpenNow(npc);
         if (HandOverOpen || _orderOffer is not null || _landOffer is not null)
         {
             _classAfterHandOver = true; // issues #42 and #54: no class starts, resumes or is offered while the NPC waits for the goods or for the answer to its offer; it follows in this talk
@@ -308,51 +297,7 @@ public abstract partial class GuideSession
         ScheduleSecondTry(npc, [phraseId]); // a lesson's "no sé" queues its phrase for a second try too (X04, R02)
     }
 
-    // The first time the panel of an NPC with key words opens (the shopkeeper's agua and pan), they are taught before its question (brief step 4): their word cards
-    // stand alone for KeyWordTicks, counted as heard and read (never a quiz), and the real opening follows (FinishKeyWords). The save keeps the NPCs they were taught
-    // by (KeyWordsTaughtBy), so each NPC with key words teaches them once a game.
-    private NpcOpening BeginKeyWords(string npc)
-    {
-        _keyWordsTaught.Add(npc);
-        _keyWordsPending = true;
-        _keyWordsStart = Tick;
-        var cards = new List<WordCard>();
-        foreach (var lemma in KeyWordsOf(npc))
-        {
-            if (Nouns.ForLemma(lemma) is not { } noun)
-            {
-                continue;
-            }
-
-            Words.MarkHeard(lemma);
-            Words.MarkRead(lemma);
-            CardedNouns.Add(lemma);
-            cards.Add(new WordCard(lemma, noun.WithDefinite));
-            Support.Enqueue(new AudioCue(npc, noun.WithDefinite, null, "key-word"));
-        }
-
-        _keyWordCards = cards;
-        Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.TalkOpened, npc, "key_words"));
-        Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.KeyWordsShown, npc, string.Join(", ", cards.Select(static c => c.Lemma))));
-        return new NpcOpening(npc, _npcs.PromptOf(npc), [], false, [], false);
-    }
-
-    /// <summary>
-    /// Ends the key-word cards standing alone and runs the NPC's real opening now (the player pressed a key, or sent a line, before the
-    /// time was up). Does nothing when the key words are not pending. The opening is then waiting in <see cref="TakeOpening"/>.
-    /// </summary>
-    public void FinishKeyWords()
-    {
-        if (!_keyWordsPending)
-        {
-            return;
-        }
-
-        _keyWordsPending = false;
-        _delayedOpening = OpenNow(CurrentNpc, logOpened: false);
-    }
-
-    /// <summary>The NPC's opening that followed the key-word cards (the shopkeeper's question), once; <see langword="null"/> when there is none waiting.</summary>
+    /// <summary>Consumes a pending reply to a handover that completed on the turn worker.</summary>
     public NpcOpening? TakeOpening()
     {
         var opening = _delayedOpening;
@@ -360,19 +305,8 @@ public abstract partial class GuideSession
         return opening;
     }
 
-    /// <summary>Counts the key-word cards' time in ticks of the game: the derived class calls it from its <c>Step</c>; after <see cref="KeyWordTicks"/> the opening follows.</summary>
-    protected void AdvanceKeyWords()
+    private NpcOpening OpenNow(string npc)
     {
-        if (_keyWordsPending && Tick - _keyWordsStart >= KeyWordTicks)
-        {
-            FinishKeyWords();
-        }
-    }
-
-    private NpcOpening OpenNow(string npc, bool logOpened)
-    {
-        var firstMeeting = _meetPending; // Z06c: raised once, on the first opening after the first OpenTalk
-        _meetPending = false;
         NpcOpening opening;
         string? order = null;
         if (PendingTurns > 0)
@@ -398,7 +332,7 @@ public abstract partial class GuideSession
                 var orderOffer = order is null ? OrderOfferOf(npc) : null; // issue #54: an order not yet given is offered when the talk opens, and taken with «sí»
                 var landOffer = order is null && orderOffer is null ? LandOfferOf(npc) : null; // Y11: the mayor offers the stake, or the plot once it is marked
                 var offer = orderOffer?.HostEvent ?? landOffer ?? (order is null ? BakeOfferOf(npc, asked: false) : null); // W08: the teacher's offer to bake opens the talk, once a day until the learner has baked
-                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, firstMeeting);
+                opening = _npcs.Open(npc, ObjectiveComplete, StoredTime, StateDigest(), order is null ? null : NpcHostEvents.Of(npc, NpcHostEvents.Delivered), offer, _firstTalk);
                 if (orderOffer is { } made && string.Equals(_npcs.StateOf(npc), NpcHostEvents.OrderOfferState, StringComparison.Ordinal))
                 {
                     NoteOrderOffer(npc, made.Order);
@@ -439,10 +373,7 @@ public abstract partial class GuideSession
             _lastLine[npc] = opening.Lines[^1];
         }
 
-        if (logOpened)
-        {
-            Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.TalkOpened, npc, opening.HostTurn ? "host_turn" : null));
-        }
+        Log(new WorldEvent(Tick, StoredTime.UnixSeconds, WorldEvents.TalkOpened, npc, opening.HostTurn ? "host_turn" : null));
 
         if (delivered is not null)
         {
@@ -480,8 +411,6 @@ public abstract partial class GuideSession
         Lessons.OnTalkClosed();
         _talkOpen = false;
         _firstTalk = false;
-        _keyWordsPending = false;
-        _keyWordCards = [];
         _delayedOpening = null;
         _handOver = null; // the next talk asks again
         _classAfterHandOver = false;

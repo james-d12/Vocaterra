@@ -19,62 +19,44 @@ public sealed class NeedsHudTests
     }
 
     [Fact]
-    public void WithHealthyDrivesAndFullStaminaOnlyTheHealthBarShows()
+    public void HealthyReservesAreVisibleBeforeAnyWarnings()
     {
         var (_, hud) = Fresh();
         Assert.True(hud.Visible);
         Assert.Equal(1.0, hud.Health);
-        Assert.Empty(hud.Icons);
-        Assert.False(hud.StaminaVisible);
+        Assert.All(Enum.GetValues<NeedMeter>(), meter => Assert.Equal(100, hud.Points(meter)));
+        Assert.Equal(1.0, hud.Stamina);
         Assert.Null(hud.Announcement);
         Assert.Equal(default, hud.Effects(500));
     }
 
     [Theory]
-    [InlineData(NeedMeter.Hunger, Drive.Hunger)]
-    [InlineData(NeedMeter.Thirst, Drive.Thirst)]
-    [InlineData(NeedMeter.Sleep, Drive.Sleep)]
-    public void ADriveShowsAnIconWithOneNotchPerStageAndNothingAtOrAbove75(NeedMeter meter, Drive drive)
+    [InlineData(NeedMeter.Hunger)]
+    [InlineData(NeedMeter.Thirst)]
+    [InlineData(NeedMeter.Sleep)]
+    public void ReservesTrackBothPointsAndWarningsThroughRecovery(NeedMeter meter)
     {
         var (session, hud) = Fresh();
-        foreach (var (value, notches) in new[] { (74.0, 1), (49.0, 2), (24.0, 3), (0.0, 4) })
+        foreach (var (value, stage) in new[] { (96.5, 0), (74.0, 1), (49.0, 2), (24.0, 3), (0.0, 4), (75.0, 0) })
         {
             session.SetNeed(meter, value);
-            var icon = Assert.Single(hud.Icons);
-            Assert.Equal(new DriveIcon(drive, notches), icon);
+            Assert.Equal(value, hud.Points(meter));
+            Assert.Equal(stage, hud.StageOf(meter));
         }
-
-        session.SetNeed(meter, 75);
-        Assert.Empty(hud.Icons); // a recovery to exactly 75 takes the icon away
     }
 
     [Fact]
-    public void TheIconsKeepTheOrderHungerThirstSleep()
-    {
-        var (session, hud) = Fresh();
-        session.SetNeed(NeedMeter.Sleep, 60);
-        session.SetNeed(NeedMeter.Hunger, 10);
-        Assert.Equal([Drive.Hunger, Drive.Sleep], hud.Icons.Select(static i => i.Drive));
-    }
-
-    [Fact]
-    public void StaminaShowsOnlyBelowItsMaximumAndTheDrivesCutTheMaximum()
+    public void StaminaRemainsVisibleAtTheReducedMaximum()
     {
         var (session, hud) = Fresh();
         session.SetNeed(NeedMeter.Stamina, 60);
-        Assert.True(hud.StaminaVisible);
         Assert.Equal(0.6, hud.Stamina, 6);
         Assert.Equal(1.0, hud.StaminaMaximum, 6);
-
-        session.SetNeed(NeedMeter.Stamina, 100);
-        Assert.False(hud.StaminaVisible);
-
-        session.SetNeed(NeedMeter.Thirst, 10); // stage 3: the maximum is cut by 35
+        session.SetNeed(NeedMeter.Thirst, 10);
         Assert.Equal(0.65, hud.StaminaMaximum, 6);
         session.SetNeed(NeedMeter.Stamina, 65);
-        Assert.False(hud.StaminaVisible); // at the cut maximum it is at its maximum
-        session.SetNeed(NeedMeter.Stamina, 40);
-        Assert.True(hud.StaminaVisible);
+        Assert.Equal(65, hud.Points(NeedMeter.Stamina));
+        Assert.Equal(hud.StaminaMaximum, hud.Stamina);
     }
 
     [Theory]
@@ -116,7 +98,7 @@ public sealed class NeedsHudTests
     }
 
     [Fact]
-    public void ARecoveryHidesTheIconAndShowsNoLine()
+    public void ARecoveryClearsTheWarningAndShowsNoLine()
     {
         var (session, hud) = Fresh();
         session.SetNeed(NeedMeter.Hunger, 40);
@@ -127,9 +109,24 @@ public sealed class NeedsHudTests
 
         session.SetNeed(NeedMeter.Hunger, 100);
         hud.Update(20 + NeedsHud.DisplayTicks);
-        Assert.Empty(hud.Icons);
+        Assert.Equal(0, hud.StageOf(NeedMeter.Hunger));
         Assert.Null(hud.Announcement);
         Assert.Equal(0, hud.TakeSounds());
+    }
+
+    [Fact]
+    public void ClearingNeedsRemovesTheCurrentMessageAndSkipsStaleQueuedMessages()
+    {
+        var (session, hud) = Fresh();
+        session.SetNeed(NeedMeter.Hunger, 40);
+        session.SetNeed(NeedMeter.Thirst, 40);
+        hud.Update(1);
+        Assert.Equal(NeedMeter.Hunger, hud.Announcement!.Meter);
+        session.SetNeed(NeedMeter.Hunger, 100);
+        session.SetNeed(NeedMeter.Thirst, 100);
+        hud.Update(2);
+        Assert.Null(hud.Announcement);
+        Assert.Equal(1, hud.TakeSounds());
     }
 
     [Fact]
@@ -237,10 +234,10 @@ public sealed class NeedsHudTests
         Assert.True(hud.Effects(NeedsData.TicksPerSecond / 2).Blink > 0); // inside the first blink
 
         hud.Update(10);
-        var icons = hud.Icons.Count;
+        var warning = hud.StageOf(NeedMeter.Thirst);
         hud.EffectsOn = false;
         Assert.Equal(default, hud.Effects(NeedsData.TicksPerSecond / 2));
-        Assert.Equal(icons, hud.Icons.Count);
+        Assert.Equal(warning, hud.StageOf(NeedMeter.Thirst));
         Assert.NotNull(hud.Announcement);
     }
 

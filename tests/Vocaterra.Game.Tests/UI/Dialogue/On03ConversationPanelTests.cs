@@ -3,6 +3,7 @@ using Vocaterra.Game.Core.Input;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Tests.TestSupport;
+using Vocaterra.Game.Tests.TestSupport;
 using Vocaterra.Game.UI.Common;
 using Vocaterra.Game.UI.Dialogue;
 
@@ -10,8 +11,6 @@ namespace Vocaterra.Game.Tests.UI.Dialogue;
 
 /// <summary>
 /// ON03 acceptance checks: unified conversation panel at 1280x720, enlarged text scales (125%, 150%), and 1920x1080;
-/// inline Continue/lesson instructions without a competing strip; collapsible "Puedes decir" suggestions with individual
-/// normal/slow audio and favourite hit-testing; no auto-play on arrival; answers hidden during unaided recall.
 /// </summary>
 public sealed class On03ConversationPanelTests
 {
@@ -24,85 +23,133 @@ public sealed class On03ConversationPanelTests
         a.X < b.Right && b.X < a.Right && a.Y < b.Bottom && b.Y < a.Bottom;
 
     [Theory]
+    [InlineData(533, 400)]
+    [InlineData(1280, 720)]
+    public void RepairChoicesWrapAboveTheShortcutsAndKeepTheirHitTargets(int width, int height)
+    {
+        var session = TestGame.NewSession();
+        var layout = new DialogueLayout(width, height, Measure,
+            ["Quiero agua, por favor.", "Quiero pan, por favor.", "Quiero fruta, por favor."],
+            SpeechButtons.For(session.Data.Words.Buttons), typing: false,
+            buttonText: button => DialoguePanel.ShortcutLabel(session.Locale, button),
+            hints: "Hold V to speak · Esc close");
+
+        Assert.Equal(3, layout.Choices.Count);
+        Assert.Equal(width == 533, layout.Choices[2].Box.Y > layout.Choices[0].Box.Y);
+        Assert.True(layout.Panel.Y >= DialogueLayout.LineHeight);
+        foreach (var (action, box) in layout.Choices)
+        {
+            Assert.True(Inside(box, layout.Panel));
+            Assert.True(box.Y >= layout.Panel.Y && box.Bottom <= layout.SpeakBox!.Value.Y);
+            Assert.Equal(action, layout.ActionAt(box.X + 1, box.Y + 1));
+            Assert.Equal(action, layout.ActionAt(box.Right - 1, box.Bottom - 1));
+        }
+    }
+
+    [Theory]
+    [InlineData(1280, 720)]
+    [InlineData(853, 480)]
+    [InlineData(533, 400)]
+    public void ConversationShortcutsAreVisibleAndClickableUntilTyping(int width, int height)
+    {
+        var session = TestGame.NewSession();
+        var dialogue = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
+        dialogue.Open(session.OpenTalk("baker"), "Luz");
+        Assert.Equal(["Repeat", "Slower", "Help", "I don't know", "Type"],
+            dialogue.Buttons.Select(b => DialoguePanel.ShortcutLabel(session.Locale, b)));
+        foreach (var font in TestFonts.At(DialogueLayout.BodySize))
+        {
+            DialogueLayout Layout() => DialoguePanel.LayoutFor(dialogue, width, height, font, session);
+            foreach (var unavailable in new[] { false, true })
+            {
+                dialogue.SpeechUnavailable = unavailable;
+                var layout = Layout();
+                Assert.Equal(!unavailable, layout.SpeakBox.HasValue);
+                Assert.Equal("Esc close", layout.CloseLabel);
+                Assert.Equal(dialogue.Buttons.Select(b => b.Action), layout.Buttons.Select(b => b.Action));
+                var boxes = new List<PixelBox> { layout.CloseBox!.Value };
+                if (layout.SpeakBox is { } speak)
+                {
+                    boxes.Add(speak);
+                    Assert.Equal("Hold V to speak", layout.SpeakLabel);
+                    Assert.Equal(width == 533, speak.Bottom <= layout.Buttons[0].Box.Y);
+                }
+
+                foreach (var (action, box) in layout.Buttons)
+                {
+                    Assert.Equal(action, layout.ActionAt(box.X + 1, box.Y + 1));
+                    Assert.Equal(action, layout.ActionAt(box.Right - 1, box.Bottom - 1));
+                    boxes.Add(box);
+                }
+
+                for (var i = 0; i < boxes.Count; i++)
+                {
+                    Assert.True(Inside(boxes[i], layout.Panel));
+                    Assert.True(boxes[i].Y >= layout.Panel.Y);
+                    Assert.DoesNotContain(boxes.Skip(i + 1), other => Overlaps(boxes[i], other));
+                }
+            }
+
+            dialogue.BeginTyping();
+            var typing = Layout();
+            Assert.NotNull(typing.InputBox);
+            Assert.Empty(typing.Buttons);
+            Assert.Null(typing.SpeakBox);
+            Assert.Null(typing.CloseBox);
+            Assert.True(typing.HasHints);
+            dialogue.EndTyping();
+        }
+    }
+
+    [Theory]
     [InlineData(1280, 720)]
     [InlineData(1024, 576)] // 1280x720 at 125% text scale
     [InlineData(853, 480)]  // 1280x720 at 150% text scale
     [InlineData(1920, 1080)]
-    public void UnifiedPanelFitsInlineLessonControlsSuggestionsAndTypingWithNoClippingOrOverlap(int width, int height)
+    public void UnifiedPanelFitsInlineLessonControlsAndTypingWithNoClippingOrOverlap(int width, int height)
     {
         var session = TestGame.NewSession();
         var buttons = SpeechButtons.For(session.Data.Words.Buttons);
         var lesson = new InlineLessonInput(
-            ["English: Ask Mar where the bakery or the smithy is in the village."],
+            ["Ask Mar where the bakery or the smithy is in the village."],
             ["Say: ¿Dónde está la herrería?"],
             [(LessonAction.Continue, "[Enter] Continue"), (LessonAction.Skip, "[K] Skip")]);
-        var suggestions = new List<SupportCard>
-        {
-            new("donde-esta-la-panaderia", "¿Dónde está la panadería?", "Where is the bakery?", [], "phrase.donde-esta-la-panaderia.fisher", EnglishShown: true),
-            new("donde-esta-la-herreria", "¿Dónde está la herrería?", "Where is the smithy?", [], "phrase.donde-esta-la-herreria.fisher", EnglishShown: true),
-        };
-
         foreach (var typing in new[] { false, true })
         {
-            foreach (var expanded in new[] { false, true })
+            var layout = new DialogueLayout(
+                width,
+                height,
+                Measure,
+                [],
+                typing ? [] : buttons,
+                typing,
+                b => DialoguePanel.ShortcutLabel(session.Locale, b),
+                DialoguePanel.HintsFor(session.Locale, session.Data.Words.Typing, typing, false),
+                lesson);
+
+            var viewport = new PixelBox(0, 0, width, height);
+            Assert.True(Inside(layout.Panel, viewport), $"Panel clips viewport at {width}x{height}");
+            Assert.True(layout.Panel.Y >= DialogueLayout.LineHeight);
+
+            foreach (var (_, box) in layout.Buttons)
             {
-                var layout = new DialogueLayout(
-                    width,
-                    height,
-                    Measure,
-                    [],
-                    buttons,
-                    typing,
-                    b => SpeechButtons.TextFor(b, session),
-                    "Enter: send · Esc: back",
-                    lesson,
-                    suggestions,
-                    expanded);
+                Assert.True(Inside(box, layout.Panel), "Speech button clipped");
+            }
 
-                var viewport = new PixelBox(0, 0, width, height);
-                Assert.True(Inside(layout.Panel, viewport), $"Panel clips viewport at {width}x{height}");
-                Assert.True(layout.LinesBottom >= layout.LinesTop, "Lines area must not invert");
-
-                foreach (var (_, box) in layout.Buttons)
+            foreach (var (_, box, _) in layout.LessonButtons)
+            {
+                Assert.True(Inside(box, layout.Panel), "Lesson button clipped");
+                Assert.NotNull(layout.LessonActionAt(box.X + 1, box.Y + 1));
+                Assert.True(box.Bottom <= (layout.SpeakBox?.Y ?? layout.HintsY - 7));
+                if (layout.InputBox is { } input)
                 {
-                    Assert.True(Inside(box, layout.Panel), "Speech button clipped");
+                    Assert.False(Overlaps(box, input), "Lesson button overlaps input box");
                 }
+            }
 
-                foreach (var (_, box, _) in layout.LessonButtons)
-                {
-                    Assert.True(Inside(box, layout.Panel), "Lesson button clipped");
-                    if (layout.InputBox is { } input)
-                    {
-                        Assert.False(Overlaps(box, input), "Lesson button overlaps input box");
-                    }
-                }
-
-                Assert.NotNull(layout.SuggestionsToggleBox);
-                Assert.True(Inside(layout.SuggestionsToggleBox.Value, layout.Panel));
-                Assert.Equal(SuggestionActionKind.Toggle, layout.SuggestionActionAt(layout.SuggestionsToggleBox.Value.X + 4, layout.SuggestionsToggleBox.Value.Y + 4)?.Kind);
-
-                if (expanded)
-                {
-                    Assert.NotEmpty(layout.SuggestionRows);
-                    foreach (var row in layout.SuggestionRows)
-                    {
-                        Assert.True(Inside(row.RowBox, layout.Panel));
-                        Assert.Equal((SuggestionActionKind.PlayNormal, row.Card.PhraseId), (layout.SuggestionActionAt(row.PlayBox.X + 2, row.PlayBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.PlayBox.X + 2, row.PlayBox.Y + 2)?.PhraseId));
-                        Assert.Equal((SuggestionActionKind.PlaySlow, row.Card.PhraseId), (layout.SuggestionActionAt(row.SlowBox.X + 2, row.SlowBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.SlowBox.X + 2, row.SlowBox.Y + 2)?.PhraseId));
-                        Assert.Equal((SuggestionActionKind.ToggleFavourite, row.Card.PhraseId), (layout.SuggestionActionAt(row.FavBox.X + 2, row.FavBox.Y + 2)?.Kind, layout.SuggestionActionAt(row.FavBox.X + 2, row.FavBox.Y + 2)?.PhraseId));
-                        Assert.Equal(row.RowBox.Right - 4, row.FavBox.Right);
-                        Assert.Null(layout.SuggestionActionAt(row.PlayBox.X - 2, row.PlayBox.Y + 2));
-                    }
-                }
-                else
-                {
-                    Assert.Empty(layout.SuggestionRows);
-                }
-
-                if (layout.InputBox is { } inputBox)
-                {
-                    Assert.True(Inside(inputBox, layout.Panel));
-                }
+            if (layout.InputBox is { } inputBox)
+            {
+                Assert.True(Inside(inputBox, layout.Panel));
             }
         }
     }
@@ -146,21 +193,6 @@ public sealed class On03ConversationPanelTests
     }
 
     [Fact]
-    public void SelectedAudioOnlySuggestionScrollsIntoViewAndOnlyOffersPlayback()
-    {
-        var session = TestGame.NewSession();
-        var suggestions = Enumerable.Range(0, 14).Select(i => new SupportCard($"ask{i}", "", "", [], $"line{i}") { ListenOnly = true }).ToList();
-        var layout = new DialogueLayout(853, 480, Measure, [], SpeechButtons.For(session.Data.Words.Buttons), false,
-            suggestions: suggestions, suggestionsExpanded: true, selectedSuggestion: 13, ui: session.Locale);
-        var row = layout.SuggestionRows.Last();
-        Assert.Equal("ask13", row.Card.PhraseId);
-        Assert.Equal(SuggestionActionKind.PlayNormal, layout.SuggestionActionAt(row.PlayBox.X + 1, row.PlayBox.Y + 1)?.Kind);
-        Assert.Equal(SuggestionActionKind.PlaySlow, layout.SuggestionActionAt(row.SlowBox.X + 1, row.SlowBox.Y + 1)?.Kind);
-        Assert.Null(layout.SuggestionActionAt(row.RowBox.Right - 2, row.RowBox.Y + 2));
-        Assert.Null(layout.SuggestionActionAt(row.FavBox.X + 1, row.FavBox.Y + 1));
-    }
-
-    [Fact]
     public void SuggestionsDoNotAutoPlayOnArrivalAndStayHiddenDuringUnaidedRecall()
     {
         var session = TestGame.NewSession();
@@ -175,23 +207,5 @@ public sealed class On03ConversationPanelTests
         Assert.Empty(session.Support.Cards);
         Assert.Empty(session.Support.Suggestions);
         Assert.Null(session.Support.SuggestionCue("pedir-agua"));
-    }
-
-    [Fact]
-    public void SuggestionsStartFoldedAndToggleWithKeyboardModel()
-    {
-        var session = TestGame.NewSession();
-        var model = new DialogueModel(new InputFocus(), session.OpeningLine, session.Data, session.Phrases, session.Locale);
-        var opening = session.OpenTalk("shopkeeper");
-        model.Open(opening, "Pablo");
-
-        Assert.False(model.SuggestionsExpanded);
-        model.ToggleSuggestions();
-        Assert.True(model.SuggestionsExpanded);
-        model.MoveSuggestion(1, 2);
-        Assert.Equal(1, model.SelectedSuggestionIndex);
-        model.ToggleSuggestions();
-        Assert.False(model.SuggestionsExpanded);
-        Assert.Equal(0, model.SelectedSuggestionIndex);
     }
 }

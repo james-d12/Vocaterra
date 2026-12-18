@@ -46,7 +46,7 @@ public sealed class OrderOfferTests
         Assert.Equal("fruit-for-mar", session.OrderOffered);
         Assert.Equal("fisher.order_offer", session.Conversation.PromptOf("fisher"));
         Assert.Equal(NpcHostEvents.OrderOfferState, session.Conversation.StateOf("fisher"));
-        Assert.Contains("Mar asks you for a favour", session.RetryNote, StringComparison.Ordinal); // the English note: it is the player's choice
+        Assert.Contains("Say “Sí” to accept", session.RetryNote, StringComparison.Ordinal); // the English note: it is the player's choice
         Assert.False(session.Shown(order.Spec)); // met, but not taken on
         Assert.False(session.HasOrder("fruit-for-mar"));
         Assert.Contains(WorldEventsOf(session, WorldEvents.OrderOffered), static e => e.Npc == "fisher" && e.Detail == "fruit-for-mar");
@@ -62,7 +62,7 @@ public sealed class OrderOfferTests
         Assert.Equal("fisher.open", session.Conversation.PromptOf("fisher")); // back in his usual state
         Assert.Contains(WorldEventsOf(session, WorldEvents.OrderAccepted), static e => e.Npc == "fisher" && e.Detail == "fruit-for-mar, offer");
         var line = session.Locale.ObjectiveHudLine("fruit-for-mar");
-        Assert.Contains(session.ObjectiveTracker(lessonStripShown: false).Lines, l => l.Pieces.Any(p => p.Text == line)); // the order's line is in the tracker now
+        Assert.Contains(session.ObjectiveTracker().Lines, l => l.Pieces.Any(p => p.Text == line)); // the order's line is in the tracker now
 
         session.EndTalk();
         Assert.Equal(["¡Hola!"], session.OpenTalk("fisher").Lines); // taken: he offers it no more

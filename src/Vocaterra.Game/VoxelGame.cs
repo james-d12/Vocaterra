@@ -14,7 +14,6 @@ using Vocaterra.Game.Core.Language.Learner;
 using Vocaterra.Game.Core.Language.Lessons;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Speech.Download;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Menu;
 using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Needs;
@@ -160,7 +159,6 @@ public sealed partial class VoxelGame : IDisposable
     // The player left the world (the menu's Exit or Main menu, the playtest's end, a scripted run's end, or the window closed): the host ends it.
     private void Exit() => IsFinished = true;
     private NpcFigure? _aimed;
-    private readonly WordCardQueue _cards = new();
     private readonly CraftingScreen _crafting = new();
     private readonly InventoryPanel _inventoryPanel;
     private readonly CraftingPanel _craftingPanel;
@@ -265,7 +263,7 @@ public sealed partial class VoxelGame : IDisposable
         var gear = new PlayerGear(_sim.Equipment); // one appearance for the avatar and the arm (I09)
         _figures = new FigureDirector(scene, _sim, _look, _dialogue, session.Data.Npcs, gear, session.Journey);
         _arm = new ArmPresenter(_sim, _isSolid, gear);
-        _drawer = new SceneDrawer(options, session, _toasts, _figures.Figures, Console.WriteLine) { BlurLevel = () => UnderwaterBlurSettings.Effective(_settings.Blur, _needsHud.EffectsOn) }; // the accessibility switch forces the blur off (H11)
+        _drawer = new SceneDrawer(options, session, _figures.Figures, Console.WriteLine) { BlurLevel = () => UnderwaterBlurSettings.Effective(_settings.Blur, _needsHud.EffectsOn) }; // the accessibility switch forces the blur off (H11)
         _drawer.ApplyQuality(_settings.Quality, _settings.ViewDistance); // the preset the renderer starts with; the menu changes it during the run
         ApplyFarSettings(); // B07d: the far view's detail settings, before the renderer is made
         _drawer.ApplyWorkers(_settings.Workers); // B07d: the worker threads the pool starts with
@@ -302,14 +300,11 @@ public sealed partial class VoxelGame : IDisposable
             _swallow,
             _textEdits,
             _sound,
-            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).LessonActionAt(x, y),
-            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).ActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(DialogueLayout.BodySize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer, _drawer.View.Fonts).LessonActionAt(x, y),
+            (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(DialogueLayout.BodySize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer, _drawer.View.Fonts).ActionAt(x, y),
             () => _aimed?.Name,
             options.IsScreenshotRun,
-            Console.WriteLine)
-        {
-            SuggestionActionAt = (x, y) => DialoguePanel.LayoutFor(_dialogue, _canvas.Width, _canvas.Height, _drawer.View.Fonts.Get(FontProvider.NativeSize), session, _drawer.View.LessonStep, _drawer.View.LessonOffer).SuggestionActionAt(x, y),
-        };
+            Console.WriteLine);
         var diarySpeaker = new BookSpeaker(voice, _sound.Mixer);
         _diaryScreen = new DiaryScreen(_diary, _focus, () => _dialogue.IsOpen || session.Lessons.Engaged, session: session, listen: _listen, speakLine: (lineId, slow) => _ = diarySpeaker.PlayLine(lineId, slow), swallow: _swallow, console: Console.WriteLine); // DY01, DY03: Diary tab hosted inside the journal
         _bookScreen = new BookScreen(
@@ -505,7 +500,6 @@ public sealed partial class VoxelGame : IDisposable
                 _camera,
                 new ObjectiveAnnouncer(session, _toasts, Console.WriteLine),
                 new DelegateTickObserver(_ => voice.Update()),
-                new WordCardPresenter(session, _cards, _sound, voice),
                 new DelegateTickObserver(_ =>
                 {
                     foreach (var hint in session.TakeHints())
@@ -614,7 +608,7 @@ public sealed partial class VoxelGame : IDisposable
             _viewMode.Set(CameraMode.ThirdPerson);
         }
 
-        _drawer.Load(GraphicsDevice, MakeView, LayerStack.Build(_debug, _lesson, _playtest));
+        _drawer.Load(GraphicsDevice, MakeView, LayerStack.Build(_debug, _playtest));
         Console.WriteLine($"scene: {_scene.Name}, seed {_scene.Seed}, {_scene.TreeCount} trees, spawn {_scene.Spawn.Feet.X},{_scene.Spawn.Feet.Y},{_scene.Spawn.Feet.Z}, digest {WorldStateDigest.ComputeHex(_scene.Grid, _session.Simulation.StateHeader)[..16]}");
         _beacon.PlaceAtStart(_scene, _options.Beacon, loaded: _options.LoadPath is not null || _options.SkipToSession is not null); // a skipped game starts where a load would (V12c)
     }
@@ -624,6 +618,7 @@ public sealed partial class VoxelGame : IDisposable
     {
         Session = _session,
         Dialogue = _dialogue,
+        EnglishTranslations = _settings.EnglishTranslations,
         Fonts = FontProvider.ForGame(_settings.Font),
         Pixel = pixel,
         Seed = _options.Seed,
@@ -642,7 +637,6 @@ public sealed partial class VoxelGame : IDisposable
         Figures = _figures.Figures,
         VoxelIcons = atlas,
         Objective = _session.Objective,
-        Cards = _cards,
         MicCheck = _micCheck,
         Playtest = _playtest,
     };

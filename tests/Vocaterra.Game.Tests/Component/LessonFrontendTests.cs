@@ -17,7 +17,6 @@ using Vocaterra.Game.Diagnostics;
 using Vocaterra.Game.Startup;
 using Vocaterra.Game.Tests.TestSupport;
 using Vocaterra.Game.UI.Dialogue;
-using Vocaterra.Game.UI.Lesson;
 
 namespace Vocaterra.Game.Tests.Component;
 
@@ -141,7 +140,7 @@ public sealed class LessonFrontendTests
 
         private void OpenTalk(string npc)
         {
-            var opening = Session.OpenTalk(npc, teachKeyWords: true);
+            var opening = Session.OpenTalk(npc);
             Dialogue.Open(opening, Session.Data.Npcs.TitleOf(npc), Session.ReviewLine);
         }
 
@@ -350,78 +349,28 @@ public sealed class LessonFrontendTests
           { "id": "sum", "type": "recap", "english": "Well done." } ] } ] }
         """;
 
-    // ---- The strip.
-
     [Fact]
-    public void TheStripStandsAboveTheLimitWithTheSpanishLargeAndTheEnglishUnderItMarkedAsEnglish()
+    public void ListeningShowsTheOptionsAndThenContinue()
     {
-        var layout = LessonStripLayout.For(English, Step(LessonStepType.Repeat), null, 1280, 720, 284, Measure, Measure)!;
+        var step = Step(LessonStepType.Listen, "What does she say?", options: ["Hello", "Goodbye"]);
+        var listen = DialoguePanel.BuildInlineLesson(English, step, null, 800, Measure)!;
+        Assert.Equal(["What does she say?"], listen.InstructionRows);
+        Assert.Equal([LessonAction.Option1, LessonAction.Option2], listen.Buttons.Select(b => b.Action));
 
-        Assert.True(layout.Box.Bottom <= 284);
-        Assert.Equal(DialogueLayout.PanelBox(1280, 720).X, layout.Box.X);
-        Assert.NotNull(layout.SpanishY);
-        Assert.True(layout.SpanishY < layout.EnglishY); // the English is under the Spanish
-        Assert.StartsWith(DialoguePanel.SupportPrefix(RouteScene.Shipped.Locale), layout.EnglishRows[0], StringComparison.Ordinal);
-        Assert.Contains("Say hello.", layout.EnglishRows[0], StringComparison.Ordinal);
-        Assert.Empty(layout.HintRows);
-        Assert.All(layout.Buttons, b => Assert.True(layout.Box.Contains(b.Box.X, b.Box.Y) && b.Box.Bottom <= layout.Box.Bottom));
-        Assert.Equal([LessonAction.Help, LessonAction.Skip], layout.Buttons.Select(static b => b.Action)); // a step that waits on a turn has no Continue
-        Assert.Equal(["[H] Help", "[K] Skip"], layout.Buttons.Select(static b => b.Text));
+        var answered = DialoguePanel.BuildInlineLesson(English, step with { CanContinue = true, Hint = "Listen again." }, null, 800, Measure)!;
+        Assert.Empty(answered.InstructionRows);
+        Assert.Equal(["Listen again."], answered.HintRows);
+        Assert.Equal(LessonAction.Continue, Assert.Single(answered.Buttons).Action);
     }
 
     [Fact]
-    public void AStepWithNoSpanishLineHasNoLargeLineAndAHintAddsRowsOfEnglish()
-    {
-        var plain = LessonStripLayout.For(English, Step(LessonStepType.Explain, "Read this.", null, canContinue: true), null, 1280, 720, 284, Measure, Measure)!;
-        var hinted = LessonStripLayout.For(English, Step(LessonStepType.Explain, "Read this.", null, "Listen again.", true), null, 1280, 720, 284, Measure, Measure)!;
-
-        Assert.Null(plain.SpanishY);
-        Assert.Equal([LessonAction.Continue, LessonAction.Help, LessonAction.Skip], plain.Buttons.Select(static b => b.Action));
-        Assert.Equal("English: Listen again.", Assert.Single(hinted.HintRows));
-        Assert.True(hinted.Box.Height > plain.Box.Height);
-    }
-
-    [Fact]
-    public void AListenStepHasAButtonPerOptionAndALongEnglishTextWrapsAndIsCapped()
-    {
-        var options = new[] { "Hello", "Goodbye", "Thank you" };
-        var listen = LessonStripLayout.For(English, Step(LessonStepType.Listen, "What does she say?", "Hola.", options: options), null, 1280, 720, 284, Measure, Measure)!;
-        var longText = string.Join(' ', Enumerable.Repeat("word", 80));
-        var long_ = LessonStripLayout.For(English, Step(LessonStepType.Explain, longText, null, canContinue: true), null, 640, 480, 200, Measure, Measure)!;
-
-        Assert.Equal([LessonAction.Option1, LessonAction.Option2, LessonAction.Option3, LessonAction.Help, LessonAction.Skip], listen.Buttons.Select(static b => b.Action));
-        Assert.Equal("[2] Goodbye", listen.Buttons[1].Text);
-        Assert.Equal(LessonAction.Option2, listen.ActionAt(listen.Buttons[1].Box.X + 2, listen.Buttons[1].Box.Y + 2));
-        Assert.Null(listen.ActionAt(0, 0));
-        Assert.Equal(LessonStripLayout.MaxEnglishRows, long_.EnglishRows.Count);
-        Assert.True(long_.Box.Y >= 4);
-    }
-
-    [Fact]
-    public void AnOfferedLessonShowsAOneButtonStripAndNothingShowsWhenThereIsNeither()
-    {
-        var offer = new LessonOffer("sample", "A first hello", "Say hello to the guide, then say thank you.", false);
-
-        var layout = LessonStripLayout.For(English, null, offer, 1280, 720, 284, Measure, Measure)!;
-
-        Assert.Equal([LessonAction.Start], layout.Buttons.Select(static b => b.Action));
-        Assert.Equal("[L] Start the lesson", layout.Buttons[0].Text);
-        Assert.Null(layout.SpanishY);
-        Assert.Equal("English: Say hello to the guide, then say thank you.", layout.EnglishRows[0]);
-        Assert.Equal("Lesson · A first hello", LessonStripLayout.Heading(English, offer));
-        Assert.Equal("Lesson · A first hello · step 1 of 2 · Say it", LessonStripLayout.Heading(English, Step(LessonStepType.Repeat)));
-        Assert.Null(LessonStripLayout.For(English, null, null, 1280, 720, 284, Measure, Measure));
-    }
-
-    [Fact]
-    public void TheKeysOfTheStripMapToTheirActions()
+    public void TheLessonKeysMapToTheirActions()
     {
         Assert.Equal(LessonAction.Continue, LessonActions.ForKey(LessonKey.Enter));
         Assert.Equal(LessonAction.Skip, LessonActions.ForKey(LessonKey.K));
-        Assert.Equal(LessonAction.Start, LessonActions.ForKey(LessonKey.L));
         Assert.Equal([0, 1, 2, 3], new[] { LessonKey.D1, LessonKey.D2, LessonKey.D3, LessonKey.D4 }.Select(static k => LessonActions.OptionIndex(LessonActions.ForKey(k)!.Value)!.Value));
         Assert.Null(LessonActions.OptionIndex(LessonAction.Skip));
-        Assert.Equal(["L", "Enter", "K", "H", "1", "2", "3", "4", "M"], Enum.GetValues<LessonAction>().Select(LessonActions.KeyLabel));
+        Assert.Equal(["Enter", "K", "H", "1", "2", "3", "4", "M"], Enum.GetValues<LessonAction>().Select(LessonActions.KeyLabel));
     }
 
     // ---- The front-end.
@@ -464,23 +413,21 @@ public sealed class LessonFrontendTests
     }
 
     [Fact]
-    public void TheOfferComesFirstLStartsTheLessonAndTheStripThenShowsTheStep()
+    public void AnsweringTheTeachersOfferStartsTheLessonAndShowsTheStep()
     {
         var (session, dialogue, lesson, _, _) = AtGuide();
 
         var (view, offer) = lesson.State();
         Assert.Null(view);
         Assert.Equal("sample", offer!.LessonId);
-        Assert.True(lesson.Handles(LessonKey.L));
         Assert.False(lesson.Handles(LessonKey.K)); // nothing to skip yet
         Assert.False(lesson.Handles(LessonKey.Enter));
 
-        Assert.True(lesson.PressKey(LessonKey.L));
+        Assert.True(session.Say("sí").LessonHandled);
 
         (view, offer) = lesson.State();
         Assert.Null(offer);
         Assert.Equal(1, view!.StepNumber);
-        Assert.False(lesson.Handles(LessonKey.L));
         Assert.True(lesson.Handles(LessonKey.K));
         Assert.False(lesson.Handles(LessonKey.Enter)); // a repeat step waits for the learner's turn, not for Continue
         Assert.False(lesson.Handles(LessonKey.D1)); // and has no options
@@ -491,11 +438,41 @@ public sealed class LessonFrontendTests
     }
 
     [Fact]
+    public void DecliningRemovesTheReplyPromptEvenThoughTheClassIsStillAvailable()
+    {
+        var (session, _, lesson, _, _) = AtGuide();
+        Assert.NotNull(lesson.State().Offer);
+        Assert.True(session.Say("No, gracias").LessonHandled);
+        Assert.NotNull(session.Lessons.OfferFor("guide"));
+        Assert.Equal((null, null), lesson.State());
+    }
+
+    [Fact]
+    public void SkippingAfterAWrongReplyKeepsTheMistakeOnlyInHistory()
+    {
+        var (session, dialogue, lesson, _, _) = AtGuide(TestBook(LessonBookTestsRich));
+        Assert.True(session.Say("sí").LessonHandled);
+        Assert.True(lesson.PressKey(LessonKey.Enter));
+        Assert.True(lesson.PressKey(LessonKey.Enter));
+        Assert.True(lesson.PressKey(LessonKey.D2));
+        Assert.True(lesson.PressKey(LessonKey.Enter));
+        _ = dialogue.Entry.Insert("gracias");
+        _ = dialogue.Submit(line => session.Say(line));
+        Assert.Contains(dialogue.PanelRows(), r => r.Line.Speaker == DialogueSpeaker.Player);
+
+        Assert.True(lesson.PressKey(LessonKey.K));
+        Assert.DoesNotContain(dialogue.PanelRows(), r => r.Line.Speaker is DialogueSpeaker.Player or DialogueSpeaker.Coaching);
+        Assert.Empty(dialogue.Choices);
+        dialogue.ToggleExpanded();
+        Assert.Contains(dialogue.PanelRows(), r => r.Line.Speaker == DialogueSpeaker.Player && r.Line.Text == "gracias");
+    }
+
+    [Fact]
     public void KSkipsEnterContinuesAndTheDigitsPickWhileTheTextBoxDoesNotTakeTheKeys()
     {
         var rich = TestBook(LessonBookTestsRich);
-        var (_, dialogue, lesson, _, _) = AtGuide(rich);
-        Assert.True(lesson.PressKey(LessonKey.L));
+        var (session, dialogue, lesson, _, _) = AtGuide(rich);
+        Assert.True(session.Say("sí").LessonHandled);
 
         Assert.True(lesson.PressKey(LessonKey.Enter)); // explain
         dialogue.BeginTyping();
@@ -539,7 +516,7 @@ public sealed class LessonFrontendTests
     public void AStepWithALinePutsItOnThePanelAsTheNpcsOwnAndGlossedInEnglish()
     {
         var (session, dialogue, lesson, _, _) = AtGuide(TestBook(LessonBookTestsRich));
-        _ = lesson.PressKey(LessonKey.L);
+        _ = session.Say("sí").LessonHandled;
         _ = lesson.PressKey(LessonKey.Enter); // explain to model: the model's line
         var before = dialogue.Lines.Count;
 
@@ -556,15 +533,19 @@ public sealed class LessonFrontendTests
     public void TheAyudaAndNoSeButtonsBelongToTheLessonWhileOneIsEngagedAndSendNothingToTheNpc()
     {
         var (session, dialogue, lesson, _, actions) = AtGuide();
-        _ = lesson.PressKey(LessonKey.L);
+        _ = session.Say("sí").LessonHandled;
 
         Assert.True(actions.Perform(SpeechAction.Help));
+        Assert.True(dialogue.Flashing(SpeechAction.Help, session.CurrentTick));
+        Assert.False(dialogue.Flashing(SpeechAction.Help, session.CurrentTick + 15));
         Assert.Equal(0, dialogue.Pending); // no turn was submitted
         Assert.Equal("Say: Hola (OH-lah). It means hello. The letter h is silent in Spanish.", session.Lessons.View!.Hint);
         Assert.Contains(session.Events.OfType<VoiceEvent>(), static e => e.Kind == VoiceEventKind.Hint);
         Assert.True(Assert.Single(session.Support.Cards).EnglishShown);
 
         Assert.True(actions.Perform(SpeechAction.DontKnow));
+        Assert.True(dialogue.Flashing(SpeechAction.DontKnow, session.CurrentTick));
+        Assert.False(dialogue.Flashing(SpeechAction.Help, session.CurrentTick));
         Assert.Equal(0, dialogue.Pending);
         Assert.Equal(1, session.PhraseProgress.RecordOf("hola").DontKnow);
         Assert.Contains(session.Events.OfType<VoiceEvent>(), static e => e.Kind == VoiceEventKind.NoSe);
@@ -616,7 +597,7 @@ public sealed class LessonFrontendTests
     public void EnglishIsOnlyDrawnNeverSpokenSoNoCueOrPlayedLineIsAnEnglishText()
     {
         var (session, _, lesson, player, _) = AtGuide();
-        _ = lesson.PressKey(LessonKey.L);
+        _ = session.Say("sí").LessonHandled;
         _ = session.Say("hola");
         var cues = session.Support.TakeCues();
         var index = TestSpeechIndex();
@@ -654,7 +635,8 @@ public sealed class LessonFrontendTests
         Assert.Contains("--lesson", error, StringComparison.Ordinal);
         Assert.False(LaunchOptions.TryParse(["--screenshot", "a.png", "--lesson", " "], out _, out _));
         Assert.Contains("--lesson <id>", LaunchOptions.Usage, StringComparison.Ordinal);
-        Assert.Contains("Esc opens the menu; its Controls page lists every key", LaunchOptions.Usage, StringComparison.Ordinal);
+        Assert.Contains("Esc opens the menu. Its Controls page lists every key", LaunchOptions.Usage, StringComparison.Ordinal);
+        Assert.Contains("Say Sí to accept a class", LaunchOptions.Usage, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -663,7 +645,7 @@ public sealed class LessonFrontendTests
         var sessionWriter = new StringWriter();
         var log = new SessionLog(sessionWriter, new StringWriter(), () => Stamp);
         var (session, _, lesson, _, _) = AtGuide();
-        _ = lesson.PressKey(LessonKey.L);
+        _ = session.Say("sí").LessonHandled;
         _ = session.Say("hola");
         _ = lesson.PressKey(LessonKey.K);
 
@@ -689,7 +671,7 @@ public sealed class LessonFrontendTests
         var cmap = TrueTypeCmap.Load(Repo.Path("assets", "fonts", "pixel-operator", "PixelOperator.ttf"));
         var strings = new List<string>
         {
-            DialoguePanel.SupportPrefix(RouteScene.Shipped.Locale), SupportLayer.EnglishOnHelp(RouteScene.Shipped.Locale), RouteScene.Shipped.Locale.Ui("phraseHelpEnglishAndCard"), "Lesson · A first hello · step 1 of 2 · Say it", "[Enter] [K] [L] [H] [1] [2] [3] [4]",
+            RouteScene.Shipped.Locale.Ui("phraseHelpEnglishAndCard"), "Lesson · A first hello · step 1 of 2 · Say it", "[Enter] [K] [H] [1] [2] [3] [4]",
         };
         // The support language's strings (the locale, C03) and the lessons' own file (its Spanish).
         foreach (var file in Directory.GetFiles(Repo.Locale("en"), "*.json").Append(Repo.Bundle(GameFiles.Lessons)))

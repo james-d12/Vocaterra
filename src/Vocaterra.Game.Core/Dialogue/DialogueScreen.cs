@@ -29,7 +29,7 @@ public sealed class DialogueScreen : IScreen
 
     private static readonly (GameKey Key, LessonKey Lesson)[] LessonKeys =
     [
-        (ControlTable.Key("lessonContinue"), LessonKey.Enter), (ControlTable.Key("lessonSkip"), LessonKey.K), (ControlTable.Key("lessonStart"), LessonKey.L), (ControlTable.Key("lessonMore"), LessonKey.M),
+        (ControlTable.Key("lessonContinue"), LessonKey.Enter), (ControlTable.Key("lessonSkip"), LessonKey.K), (ControlTable.Key("lessonMore"), LessonKey.M),
         .. WithPad([(ControlTable.Key("lessonPick", 0), LessonKey.D1), (ControlTable.Key("lessonPick", 1), LessonKey.D2), (ControlTable.Key("lessonPick", 2), LessonKey.D3), (ControlTable.Key("lessonPick", 3), LessonKey.D4)]),
     ];
 
@@ -115,7 +115,7 @@ public sealed class DialogueScreen : IScreen
     /// </summary>
     public void Open(string npc, char? openedBy)
     {
-        var opening = _session.OpenTalk(npc, teachKeyWords: true);
+        var opening = _session.OpenTalk(npc);
         _dialogue.Open(opening, _session.Data.Npcs.TitleOf(npc), _session.ReviewLine, _session.RetryNote);
         _voice.Say(npc, opening.Lines);
         if (openedBy == 't')
@@ -125,7 +125,7 @@ public sealed class DialogueScreen : IScreen
 
         _swallow.Arm(openedBy); // the platform types the key once, in the next frame at the latest
         var how = opening.HostTurn ? "host turn" : "prompt";
-        _console($"talk: {npc} ({how}, {opening.Prompt}): {(_session.KeyWordsPending ? $"[key words: {string.Join(", ", _session.KeyWordCards.Select(static c => c.Phrase))}]" : string.Join(" / ", opening.Lines))}{(_session.ReviewLine is { } review ? $" / {review}" : string.Empty)}");
+        _console($"talk: {npc} ({how}, {opening.Prompt}): {string.Join(" / ", opening.Lines)}{(_session.ReviewLine is { } review ? $" / {review}" : string.Empty)}");
     }
 
     /// <summary>The panel closes (Esc, or the script walks on): a recording in progress is dropped and the talk ends.</summary>
@@ -137,9 +137,6 @@ public sealed class DialogueScreen : IScreen
         _voice.Stop();
         _session.EndTalk();
     }
-
-    /// <summary>Optional hit-tester for the collapsible "Puedes decir" suggestions list inside chat (ON03).</summary>
-    public Func<int, int, SuggestionHit?>? SuggestionActionAt { get; set; }
 
     /// <summary>
     /// The panel's keys while it is open. In the speech-button mode R, S, H, N, W (or Tab), 1 to 3 press the buttons, V or Space held talks and
@@ -177,12 +174,6 @@ public sealed class DialogueScreen : IScreen
         if (input.Wheel != 0)
         {
             var notches = Math.Max(1, (int)Math.Round(Math.Abs(input.Wheel) / 120.0));
-            if (_dialogue.SuggestionsExpanded && !_dialogue.IsTyping && _session.Support.Suggestions.Count is > 0 and var count)
-            {
-                _dialogue.MoveSuggestion(input.Wheel > 0 ? -notches : notches, count);
-                return;
-            }
-
             for (var i = 0; i < notches; i++)
             {
                 if (input.Wheel > 0)
@@ -210,8 +201,7 @@ public sealed class DialogueScreen : IScreen
             }
         }
 
-        // U02: PageUp shows or hides the older lines in every state (Tab is the Escribir key, D-game-9, and the letters are typing keys); O does the same off the text box.
-        if (input.Pressed(ControlTable.Key("history", 0)) || (!_dialogue.IsTyping && input.Pressed(ControlTable.Key("history", 1))))
+        if (!_dialogue.IsTyping && input.Pressed(ControlTable.Key("history", 0)))
         {
             _dialogue.ToggleExpanded();
             return;
@@ -281,44 +271,7 @@ public sealed class DialogueScreen : IScreen
             return;
         }
 
-        // ON03: keyboard access for collapsible "Puedes decir" suggestions (folded/expanded).
-        var cards = _session.Support.Suggestions;
-        if (cards.Count > 0 && input.Pressed(GameKey.P))
-        {
-            _dialogue.ToggleSuggestions();
-            _sound.QueueClick(SoundCue.UiClick);
-            return;
-        }
-
-        if (_dialogue.SuggestionsExpanded && cards.Count > 0)
-        {
-            if (input.Pressed(GameKey.Left))
-            {
-                _dialogue.MoveSuggestion(-1, cards.Count);
-                return;
-            }
-
-            if (input.Pressed(GameKey.Right))
-            {
-                _dialogue.MoveSuggestion(1, cards.Count);
-                return;
-            }
-
-            var selected = cards[Math.Clamp(_dialogue.SelectedSuggestionIndex, 0, cards.Count - 1)];
-            if (input.Pressed(GameKey.F) && !selected.ListenOnly)
-            {
-                HandleSuggestionHit(new SuggestionHit(SuggestionActionKind.ToggleFavourite, selected.PhraseId));
-                return;
-            }
-
-            if (input.Pressed(GameKey.Enter) && selected.AudioLineId is not null)
-            {
-                HandleSuggestionHit(new SuggestionHit(input.Shift ? SuggestionActionKind.PlaySlow : SuggestionActionKind.PlayNormal, selected.PhraseId));
-                return;
-            }
-        }
-
-        // The lesson strip's keys (S16): L starts the lesson on offer, Enter continues, K skips the step, 1 to 4 pick an answer of a listen step.
+        // The lesson strip's keys (S16): Enter continues, K skips the step, 1 to 4 pick an answer of a listen step.
         foreach (var (key, lessonKey) in LessonKeys)
         {
             if (input.Pressed(key) && _lesson.PressKey(lessonKey))
@@ -349,15 +302,9 @@ public sealed class DialogueScreen : IScreen
         }
     }
 
-    /// <summary>The mouse went down at a point of the canvas: a suggestion action, an inline lesson button, or a speech button/choice of the unified panel (ON03).</summary>
+    /// <summary>The mouse went down at a point of the canvas: an inline lesson button, or a speech button/choice of the unified panel (ON03).</summary>
     public void Click(int x, int y)
     {
-        if (SuggestionActionAt?.Invoke(x, y) is { } hit)
-        {
-            HandleSuggestionHit(hit);
-            return;
-        }
-
         if (_lessonActionAt(x, y) is { } lessonAction)
         {
             if (_lesson.Perform(lessonAction)) // inline lesson control inside chat (ON03)
@@ -371,34 +318,6 @@ public sealed class DialogueScreen : IScreen
         if (_speechActionAt(x, y) is { } action)
         {
             Perform(action, null);
-        }
-    }
-
-    private void HandleSuggestionHit(SuggestionHit hit)
-    {
-        if (_listen.Listening || _dialogue.IsThinking)
-        {
-            return;
-        }
-
-        switch (hit.Kind)
-        {
-            case SuggestionActionKind.Toggle:
-                _dialogue.ToggleSuggestions();
-                _sound.QueueClick(SoundCue.UiClick);
-                break;
-            case SuggestionActionKind.PlayNormal when hit.PhraseId is not null:
-                _ = _actions.PlaySuggestion(hit.PhraseId, slow: false);
-                _sound.QueueClick(SoundCue.UiClick);
-                break;
-            case SuggestionActionKind.PlaySlow when hit.PhraseId is not null:
-                _ = _actions.PlaySuggestion(hit.PhraseId, slow: true);
-                _sound.QueueClick(SoundCue.UiClick);
-                break;
-            case SuggestionActionKind.ToggleFavourite when hit.PhraseId is not null:
-                _ = _session.ToggleFavouritePhrase(hit.PhraseId);
-                _sound.QueueClick(SoundCue.UiClick);
-                break;
         }
     }
 

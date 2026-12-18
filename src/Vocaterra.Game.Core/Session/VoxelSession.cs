@@ -21,7 +21,7 @@ namespace Vocaterra.Game.Core.Session;
 
 /// <summary>
 /// One running game of the 3D scene (the prototype's only world since S4): the voxel simulation over the bundle's scene, and the NPCs (the guide,
-/// the shopkeeper and the mayor), the word counts, the arrow, the camp objective, the word cards and the turn worker around it (the shared part
+/// the shopkeeper and the mayor), the word counts, the arrow, the camp objective, journal discoveries and the turn worker around it (the shared part
 /// is <see cref="GuideSession"/>). The guide's facts are the blocks of the scene: the nearest block of a noun and its direction from where the
 /// player faces (<see cref="WorldFacts"/>). Since S6 the NPCs' host events act on this world (<see cref="NpcHostEvents"/>): the shopkeeper hands
 /// over the bottle, which the player fills at the river (the objective's water step), the mayor points the beacon at the place the learner asked
@@ -36,7 +36,6 @@ public sealed partial class VoxelSession : GuideSession
     /// <summary>The arrow is taken down when the player comes within this many blocks of its target (the beacon's own reach).</summary>
     public const int ReachBlocks = 3;
 
-    private readonly List<WordCard> _newCards = [];
     private readonly List<BlockPos> _fireRing = [];
     private readonly List<string> _hints = [];
     private MoveNotice? _moveNotice;
@@ -301,12 +300,11 @@ public sealed partial class VoxelSession : GuideSession
     /// The objective tracker (U01, ON04): one line per objective that is shown and not done, pinned objective first, then most recently advanced,
     /// three at most and the rest counted for <c>+n</c>.
     /// </summary>
-    /// <param name="lessonStripShown">Whether the lesson strip is on the canvas this frame (the dialogue is open at the lesson's NPC).</param>
-    public TrackerView ObjectiveTracker(bool lessonStripShown)
+    public TrackerView ObjectiveTracker()
     {
         var lines = new List<TrackerLine>();
         var lessonLine = Lessons.HudLine ?? Lessons.ReplayHud;
-        if (lessonLine is not null && !(lessonStripShown && Lessons.HudLine is not null))
+        if (lessonLine is not null)
         {
             lines.Add(Single(new ObjectivePiece(lessonLine, ObjectivePieceKind.Support)));
         }
@@ -592,7 +590,7 @@ public sealed partial class VoxelSession : GuideSession
     protected override string? WeatherKey => Simulation.Atmosphere.Say;
 
     /// <summary>
-    /// Advances the simulation one tick with the body's commands, then feeds the objective and the word cards from the tick's events, and takes
+    /// Advances the simulation one tick with the body's commands, then feeds the objective and journal discoveries from the tick's events, and takes
     /// the arrow down when the player is within <see cref="ReachBlocks"/> of its target, which logs <see cref="WorldEvents.BeaconReached"/> with the
     /// place's name (village-plan V02; not for the guide's review question). The conversation does not run here (see <see cref="GuideSession.Say"/>).
     /// </summary>
@@ -612,7 +610,6 @@ public sealed partial class VoxelSession : GuideSession
         ReturnOwedKit(); // Y12: a camp kit a load could not give back
         StepPass(); // B08b: the last required lesson may have been completed
         Journey.Tick(this); // ON06: live supply sync and Luna's walk to her cottage
-        AdvanceKeyWords();
         Tips.Step(Simulation.Tick);
         foreach (var e in Simulation.Events)
         {
@@ -774,17 +771,6 @@ public sealed partial class VoxelSession : GuideSession
         var hints = _hints.ToArray();
         _hints.Clear();
         return hints;
-    }
-
-    /// <summary>
-    /// The word cards of the first pickups and crafts since the last call, in order, and clears them. Each card has been counted as heard and
-    /// read in <see cref="GuideSession.Words"/> already.
-    /// </summary>
-    public IReadOnlyList<WordCard> TakeWordCards()
-    {
-        var cards = _newCards.ToArray();
-        _newCards.Clear();
-        return cards;
     }
 
     /// <summary>
@@ -1035,7 +1021,7 @@ public sealed partial class VoxelSession : GuideSession
     private bool SecondBottle(ItemId item) =>
         item == ItemId.Bottle && Simulation.Inventory.Count(ItemId.Bottle) + Simulation.Inventory.Count(ItemId.WaterBottle) > 0;
 
-    // An NPC puts items in the inventory, all of them or none (a pickup the player did not make: the word card shows the first time). The bottle is handed over
+    // An NPC puts items in the inventory, all of them or none (a pickup the player did not make). The bottle is handed over
     // once, whatever the count. None (a gift by the number said, cero) gives nothing.
     private bool Give(string npc, ItemId item, int count, string how)
     {
@@ -1281,7 +1267,7 @@ public sealed partial class VoxelSession : GuideSession
         CheckSessionComplete();
     }
 
-    // The first time an item enters the inventory the noun is counted as heard and read, and its card waits for the front-end.
+    // The first time an item enters the inventory the journal unlocks its entry.
     private void LearnItem(ItemId item) => LearnNoun(Nouns.ForItem(item));
 
     // ON01: the first deliberate clearing of a zero-drop plant or grass tuft teaches its noun without duplicate discoveries.
@@ -1289,14 +1275,10 @@ public sealed partial class VoxelSession : GuideSession
 
     private void LearnNoun(NounEntry? noun)
     {
-        if (noun is null || !CardedNouns.Add(noun.Lemma))
+        if (noun is not null)
         {
-            return;
+            Words.Discover(noun.Lemma);
         }
-
-        Words.MarkHeard(noun.Lemma);
-        Words.MarkRead(noun.Lemma);
-        _newCards.Add(new WordCard(noun.Lemma, noun.WithDefinite));
     }
 
     // The objective's ring is the one at the guide's camp (the scene's point "firering"); ON06: a scene without "firering" has no guide ring.

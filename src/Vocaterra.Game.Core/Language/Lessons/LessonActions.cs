@@ -7,7 +7,6 @@ public static class LessonActions
     /// <param name="action">The button.</param>
     public static string KeyLabel(LessonAction action) => action switch
     {
-        LessonAction.Start => "L",
         LessonAction.Continue => "Enter",
         LessonAction.Skip => "K",
         LessonAction.Help => "H",
@@ -24,7 +23,6 @@ public static class LessonActions
     {
         LessonKey.Enter => LessonAction.Continue,
         LessonKey.K => LessonAction.Skip,
-        LessonKey.L => LessonAction.Start,
         LessonKey.D1 => LessonAction.Option1,
         LessonKey.D2 => LessonAction.Option2,
         LessonKey.D3 => LessonAction.Option3,

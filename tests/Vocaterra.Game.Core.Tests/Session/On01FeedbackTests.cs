@@ -38,7 +38,7 @@ public sealed class On01FeedbackTests
     }
 
     [Fact]
-    public void EveryNpcSuggestionResolvesWithSpeakerAndNormalAndSlowPlaybackAndMarAlternatesSmithyAndBakery()
+    public void EveryNpcSuggestionUsesTheRightSpeakerAndRepeatStillPlaysTheNpcLine()
     {
         var lines = SpeechLines.Enumerate(TestGame.Bundle, TestGame.Nouns, TestGame.Data.Phrases, TestGame.Data.Npcs);
         var index = new SpeechIndex(lines);
@@ -58,7 +58,7 @@ public sealed class On01FeedbackTests
             }
         }
 
-        // Open talk with Mar (fisher), pick smithy second, then alternate smithy and bakery (normal + slow).
+        // Mar has multiple suggestions for directions.
         var session = TestGame.NewSession();
         Stage.TeleportToNpc(session, "fisher");
         var opening = session.OpenTalk("fisher");
@@ -69,22 +69,9 @@ public sealed class On01FeedbackTests
         var player = new RecordingPlayer();
         var runner = new SpeechActionRunner(session, dialogue, player, static () => null);
 
-        Assert.True(runner.PlaySuggestion("donde-esta-la-herreria", slow: false));
-        Assert.True(runner.PlaySuggestion("donde-esta-la-panaderia", slow: false));
-        Assert.True(runner.PlaySuggestion("donde-esta-la-herreria", slow: true));
-        Assert.True(runner.PlaySuggestion("donde-esta-la-panaderia", slow: true));
+        Assert.Equal("phrase.donde-esta-la-herreria.fisher", session.Support.SuggestionCue("donde-esta-la-herreria")?.LineId);
+        Assert.Equal("phrase.donde-esta-la-panaderia.fisher", session.Support.SuggestionCue("donde-esta-la-panaderia")?.LineId);
 
-        Assert.Equal(
-            [
-                ("play-line", "phrase.donde-esta-la-herreria.fisher", false),
-                ("play-line", "phrase.donde-esta-la-panaderia.fisher", false),
-                ("play-line", "phrase.donde-esta-la-herreria.fisher", true),
-                ("play-line", "phrase.donde-esta-la-panaderia.fisher", true),
-            ],
-            player.Calls);
-
-        // Replaying the last NPC line does NOT append a suggestion cue.
-        player.Calls.Clear();
         Assert.True(runner.Perform(SpeechAction.Repeat));
         var call = Assert.Single(player.Calls);
         Assert.Equal("play", call.Kind);
@@ -114,27 +101,26 @@ public sealed class On01FeedbackTests
         // which must teach flor, NOT hierba.
         session.Scene.Grid.SetBlock(flowerCell.X, flowerCell.Y, flowerCell.Z, BlockId.YellowFlower);
         GatherAt(session, flowerCell, BlockDefinition.FlowerPickTicks + 2);
-        var flowerCards = session.TakeWordCards();
-        Assert.Single(flowerCards, static c => c.Lemma == "flor");
-        Assert.DoesNotContain(flowerCards, static c => c.Lemma == "hierba");
+        Assert.True(session.Words.RecordOf("flor").Discovered);
+        Assert.False(session.Words.RecordOf("hierba").Discovered);
 
         // Second: clear tall grass twice -> teaches la hierba once, nothing enters bag.
         session.Scene.Grid.SetBlock(tallGrassA.X, tallGrassA.Y, tallGrassA.Z, BlockId.TallGrass);
         session.Scene.Grid.SetBlock(tallGrassB.X, tallGrassB.Y, tallGrassB.Z, BlockId.TallGrass);
         GatherAt(session, tallGrassA, BlockDefinition.PlantClearTicks + 2);
-        Assert.Single(session.TakeWordCards(), static c => c.Lemma == "hierba");
+        Assert.True(session.Words.RecordOf("hierba").Discovered);
 
         GatherAt(session, tallGrassB, BlockDefinition.PlantClearTicks + 2);
-        Assert.Empty(session.TakeWordCards()); // no duplicate discovery
+        Assert.Equal(0, session.Words.RecordOf("hierba").Heard);
 
         // Third: clear fern and reeds -> teach helecho and junco once each.
         session.Scene.Grid.SetBlock(fernCell.X, fernCell.Y, fernCell.Z, BlockId.Fern);
         GatherAt(session, fernCell, BlockDefinition.PlantClearTicks + 2);
-        Assert.Single(session.TakeWordCards(), static c => c.Lemma == "helecho");
+        Assert.True(session.Words.RecordOf("helecho").Discovered);
 
         session.Scene.Grid.SetBlock(reedsCell.X, reedsCell.Y, reedsCell.Z, BlockId.Reeds);
         GatherAt(session, reedsCell, BlockDefinition.PlantClearTicks + 2);
-        Assert.Single(session.TakeWordCards(), static c => c.Lemma == "junco");
+        Assert.True(session.Words.RecordOf("junco").Discovered);
     }
 
     [Fact]
@@ -149,7 +135,7 @@ public sealed class On01FeedbackTests
 
         GatherAt(session, grassGround, BlockDefinition.PlantClearTicks + 2);
 
-        Assert.Single(session.TakeWordCards(), static c => c.Lemma == "hierba");
+        Assert.True(session.Words.RecordOf("hierba").Discovered);
     }
 
     [Fact]

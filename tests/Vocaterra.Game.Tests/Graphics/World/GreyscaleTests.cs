@@ -1,6 +1,5 @@
 using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Tests.TestSupport;
-using Vocaterra.Game.Core.Tip;
 using Vocaterra.Game.Core.Voxel;
 using Vocaterra.Game.Graphics.Blocks;
 using Vocaterra.Game.Graphics.Water;
@@ -247,7 +246,7 @@ public sealed class GreyscaleTests
     {
         var words = new WordProgress(TestGame.Nouns);
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(true, TestGame.Nouns, words, new ToastQueue(), calls.Add, RouteScene.Shipped.Locale);
+        var world = new GreyscaleWorld(true, TestGame.Nouns, words, calls.Add);
         world.Refresh();
 
         Assert.Single(calls);
@@ -261,14 +260,12 @@ public sealed class GreyscaleTests
     }
 
     [Fact]
-    public void WhenANounBecomesKnownItsBlocksRegainColourAndTheToastNamesIt()
+    public void WhenANounBecomesKnownItsBlocksRegainColour()
     {
         var words = new WordProgress(TestGame.Nouns);
-        var toasts = new ToastQueue();
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(true, TestGame.Nouns, words, toasts, calls.Add, RouteScene.Shipped.Locale);
+        var world = new GreyscaleWorld(true, TestGame.Nouns, words, calls.Add);
         world.Refresh();
-        Assert.Null(toasts.Current(0));
 
         words.Restore([new WordRecord("agua", CreditUnits: WordProgress.UnitsToKnow, CorrectTurns: WordProgress.UsesToKnow)]);
         world.Refresh();
@@ -277,11 +274,9 @@ public sealed class GreyscaleTests
         Assert.False(ChunkMesher.IsGrey(BlockId.Water, calls[1]));
         Assert.True(ChunkMesher.IsGrey(BlockId.Trunk, calls[1]));
         Assert.Equal(ChunkMesher.KindBit(BlockId.Water), calls[0] & ~calls[1]); // exactly the water changed
-        Assert.Equal("New word: el agua!", toasts.Current(0)?.Text);
 
         world.Refresh(); // nothing changed since: no call, no second toast
         Assert.Equal(2, calls.Count);
-        Assert.Equal(0, toasts.Waiting);
     }
 
     [Fact]
@@ -306,12 +301,11 @@ public sealed class GreyscaleTests
     }
 
     [Fact]
-    public void WithTheSwitchOffNothingIsGreyAndNothingIsToasted()
+    public void WithTheSwitchOffNothingIsGrey()
     {
         var words = new WordProgress(TestGame.Nouns);
-        var toasts = new ToastQueue();
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(false, TestGame.Nouns, words, toasts, calls.Add, RouteScene.Shipped.Locale);
+        var world = new GreyscaleWorld(false, TestGame.Nouns, words, calls.Add);
         world.Refresh();
         words.Restore([new WordRecord("agua", CreditUnits: WordProgress.UnitsToKnow)]);
         world.Refresh();
@@ -319,30 +313,26 @@ public sealed class GreyscaleTests
         Assert.False(world.Enabled);
         Assert.Empty(calls);
         Assert.Equal(UInt128.Zero, world.GreyKinds);
-        Assert.Null(toasts.Current(0));
     }
 
     [Fact]
-    public void NounsAssumedKnownAtTheStartAreInColourAndRaiseNoToast()
+    public void NounsAssumedKnownAtTheStartAreInColour()
     {
         var words = new WordProgress(TestGame.Nouns);
-        var toasts = new ToastQueue();
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(true, TestGame.Nouns, words, toasts, calls.Add, RouteScene.Shipped.Locale, ["agua"]);
+        var world = new GreyscaleWorld(true, TestGame.Nouns, words, calls.Add, ["agua"]);
         world.Refresh();
 
         Assert.True(words.RecordOf("agua").Known);
         Assert.False(ChunkMesher.IsGrey(BlockId.Water, calls[0]));
-        Assert.Null(toasts.Current(0));
     }
 
     [Fact]
-    public void TheMenuCanSwitchTheGreyscaleOnAndOffDuringTheRunWithoutAToastForWhatWasKnownBefore()
+    public void TheMenuCanSwitchTheGreyscaleOnAndOffDuringTheRun()
     {
         var words = new WordProgress(TestGame.Nouns);
-        var toasts = new ToastQueue();
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(false, TestGame.Nouns, words, toasts, calls.Add, RouteScene.Shipped.Locale);
+        var world = new GreyscaleWorld(false, TestGame.Nouns, words, calls.Add);
         world.Refresh();
         Assert.Empty(calls);
 
@@ -352,7 +342,6 @@ public sealed class GreyscaleTests
         Assert.Single(calls);
         Assert.NotEqual(UInt128.Zero, calls[0]);
         Assert.False(ChunkMesher.IsGrey(BlockId.Water, calls[0])); // agua is known
-        Assert.Null(toasts.Current(0)); // no toast for a word that was already known when the view came on
 
         world.Enabled = false;
         world.Refresh();
@@ -369,7 +358,7 @@ public sealed class GreyscaleTests
         var words = new WordProgress(TestGame.Nouns);
         var before = words.Records.Values.ToList();
         var calls = new List<UInt128>();
-        var world = new GreyscaleWorld(true, TestGame.Nouns, words, new ToastQueue(), calls.Add, RouteScene.Shipped.Locale);
+        var world = new GreyscaleWorld(true, TestGame.Nouns, words, calls.Add);
         world.Refresh();
         Assert.NotEqual(UInt128.Zero, calls[0]);
 

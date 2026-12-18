@@ -54,7 +54,7 @@ public static class DiaryKinds
 
         if (string.Equals(world.Name, Talked, StringComparison.Ordinal))
         {
-            // The key words that come before an NPC's first question are not a second conversation.
+            // Older logs may include an extra introductory event before the first question.
             return world.Npc is { Length: > 0 } npc && !string.Equals(world.Detail, "key_words", StringComparison.Ordinal) ? (Talked, npc) : null;
         }
 

@@ -61,8 +61,8 @@ public sealed class AutosaveController
     public long LastSavedTick => _policy.LastSavedTick;
 
     /// <summary>
-    /// Once a frame: saves when the policy says a save is due and the game is <paramref name="atRest"/> (no turn on the worker, no key words
-    /// standing, no dialogue open, no voice being recorded, no check battery, mic check or report panel).
+    /// Once a frame: saves when the policy says a save is due and the game is <paramref name="atRest"/> (no turn on the worker, no pending
+    /// handover, no dialogue open, no voice being recorded, no check battery, mic check or report panel).
     /// </summary>
     public void Run(long tick, IReadOnlyList<GameEvent> events, bool atRest)
     {

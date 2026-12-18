@@ -155,7 +155,7 @@ public static class SaveGame
     }
 
     /// <summary>
-    /// Captures a session as a save. The session must be at rest (<see cref="GuideSession.CanSave"/>: no turn on the worker, no key words standing,
+    /// Captures a session as a save. The session must be at rest (<see cref="GuideSession.CanSave"/>: no turn on the worker,
     /// no opening waiting). The world part lists the chunks that differ from the world as generated (<see cref="VoxelGridDiff.Capture"/>). The session is not changed.
     /// </summary>
     /// <param name="session">The running game.</param>
@@ -166,7 +166,7 @@ public static class SaveGame
         ArgumentNullException.ThrowIfNull(session);
         if (!session.CanSave)
         {
-            throw new InvalidOperationException("The game is not at rest: the guide is still thinking, the key words are on show or an opening waits. Save in a moment.");
+            throw new InvalidOperationException("The game is not at rest: the guide is still thinking or an opening waits. Save in a moment.");
         }
 
         if (!session.Simulation.ReturnHeld())
@@ -388,7 +388,7 @@ public static class SaveGame
     /// <summary>
     /// The sleep at a bed or a lit fire (V12c): the running session goes on as the next day (and the next sitting, so the spacing rule sees a different play session), in the state a load of its own save would give, without a new
     /// session or scene. <paramref name="document"/> is that save, captured now (<see cref="Capture"/>). What a save does not keep goes back to how a new session has it
-    /// (the review question, the second tries, the warm-up, the word cards not shown, the buttons' English counts), every part of the save is put back as a load puts it
+    /// (the review question, the second tries, the warm-up, the buttons' English counts), every part of the save is put back as a load puts it
     /// back (the world is the save's already), and the session becomes the save's plus one, which lifts the spacing gaps and names the new session's lesson
     /// (<see cref="VoxelSession.BeginPlaySession"/>). The stored time does not move, as a load adds none.
     /// </summary>
@@ -403,7 +403,7 @@ public static class SaveGame
         ArgumentNullException.ThrowIfNull(document);
         if (!session.CanSave)
         {
-            throw new InvalidOperationException("The game is not at rest: the guide is still thinking, the key words are on show or an opening waits. Sleep in a moment.");
+            throw new InvalidOperationException("The game is not at rest: the guide is still thinking or an opening waits. Sleep in a moment.");
         }
 
         if (document.WorldSeed != session.WorldSeed || !string.Equals(document.BundleHash, session.Bundle.ContentHash, StringComparison.Ordinal) || document.Session != session.Day || (document.Sitting ?? document.Session) != session.Sitting
@@ -483,7 +483,11 @@ public static class SaveGame
         session.Words.Restore(document.Words.Select(RecordOf));
         RestorePhrases(session, document.Phrases, migrating);
         session.RestoreObjectiveCounts(document.Objective.Select(static step => (step.Key, step.Count)));
-        session.RestoreCarded(document.Carded);
+        foreach (var lemma in document.Carded)
+        {
+            session.Words.Discover(lemma);
+        }
+
         session.RestoreMet(document.MetNpcs ?? (document.Session >= 2 ? session.Data.Npcs.Ids : [NpcService.GuideAgent])); // L01: a save from before has none
         session.RestoreGivenOrders(document.GivenOrders ?? []); // issue #54: a save without the list has taken on no order
         session.RestoreKeyWordsTaught(document.KeyWordsTaughtBy ?? (document.KeyWordsTaught ? [NpcService.ShopkeeperAgent] : [])); // an older save's flag was the shopkeeper's (V23a)

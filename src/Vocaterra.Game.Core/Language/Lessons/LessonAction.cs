@@ -3,9 +3,6 @@ namespace Vocaterra.Game.Core.Language.Lessons;
 /// <summary>What a button of the lesson strip does (S16). The strip's mouse hit-test, its keys and the code that carries them out all use these.</summary>
 public enum LessonAction
 {
-    /// <summary><c>L</c>: starts the lesson on offer, or takes the paused one up again.</summary>
-    Start,
-
     /// <summary><c>Enter</c>: ends the step that waits for it (explain, model, recap, a picked listen step).</summary>
     Continue,
 

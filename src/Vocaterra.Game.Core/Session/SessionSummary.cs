@@ -45,7 +45,7 @@ public static class SessionSummary
     /// <summary>How many items the practise line names.</summary>
     public const int PractiseLimit = 2;
 
-    /// <summary>The lines in the session log: lessons, new words, said without help, reviewed, verb forms, practise next time, and the replay line.</summary>
+    /// <summary>The lines in the session log: lessons, said without help, reviewed, verb forms, practise next time, and the replay line.</summary>
     /// <param name="facts">What the summary is built from.</param>
     /// <param name="english">The game's English text.</param>
     public static IReadOnlyList<string> Lines(SummaryFacts facts, LocaleText english)
@@ -55,7 +55,6 @@ public static class SessionSummary
         return
         [
             LessonsLine(facts, english),
-            WordsLine(facts, english),
             UnaidedLine(facts, english),
             ReviewedLine(facts, english),
             FormsLine(facts, english),
@@ -85,17 +84,6 @@ public static class SessionSummary
         }
 
         return english.Ui("summaryLessons", ("items", ListOrNone(items, english, ListLimit, "; ")));
-    }
-
-    // The words this session's lines used that no earlier session's line used (the learner's own lines: the word record counts only them).
-    private static string WordsLine(SummaryFacts facts, LocaleText english)
-    {
-        var before = facts.History.Where(e => e.Session < facts.Session).SelectMany(static e => e.Words)
-            .Where(static w => w.Role == WordRole.Word && w.Lemma is not null).Select(static w => w.Lemma!).ToHashSet(StringComparer.Ordinal);
-        var now = facts.History.Where(e => e.Session == facts.Session).SelectMany(static e => e.Words)
-            .Where(static w => w.Role == WordRole.Word && w.Lemma is not null && string.Equals(w.Pos, "noun", StringComparison.Ordinal))
-            .Select(static w => w.Lemma!).Where(lemma => !before.Contains(lemma)).Distinct(StringComparer.Ordinal).OrderBy(static l => l, StringComparer.Ordinal).ToList();
-        return english.Ui("summaryWords", ("items", ListOrNone(now, english, ListLimit)));
     }
 
     // The phrases said without help this session, correct ones only, in the order they were first said.

@@ -328,7 +328,7 @@ public sealed partial class VoxelSimulation
     /// <summary>
     /// The craft-anything give (J01; the same as a <see cref="VoxelCommandKind.Give"/> in a tick): puts up to <paramref name="count"/> of <paramref name="item"/> in the bag free, no ingredients and no station, and
     /// drops what does not fit. Refused, with nothing changed, while <see cref="CraftAnything"/> is off, for an item the catalogue does not have and for a count that is not positive. What goes in raises
-    /// <see cref="SimulationEventKind.ItemGiven"/> (the item and how many): the session logs it as a pickup and the sound plays the pickup, but it marks no word and queues no word card; nothing raises when nothing fits.
+    /// <see cref="SimulationEventKind.ItemGiven"/> (the item and how many): the session logs it as a pickup and the sound plays the pickup, but it does not change word progress; nothing raises when nothing fits.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="count">How many are asked for.</param>

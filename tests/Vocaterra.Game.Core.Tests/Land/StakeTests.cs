@@ -134,17 +134,24 @@ public sealed class StakeTests
     }
 
     [Fact]
-    public void Given_APendingPlotAndAnOwnedOne_When_TheHudLineIsAsked_Then_ItGivesSizeAndPriceOrYourLandNearItOrWithTheStake()
+    public void NearbyPlotDetailsDisappearWhenTheStakeIsPutAway()
     {
-        var session = TestGame.NewSession(LandTestScene.Seed);
+        var session = WithStake();
+        var slots = session.Simulation.Inventory.Slots;
+        var stake = Enumerable.Range(0, Inventory.HotbarSize).First(i => slots[i].Item == ItemId.Stake);
+        var empty = Enumerable.Range(0, Inventory.HotbarSize).First(i => slots[i].IsEmpty);
+        session.Step([VoxelCommand.SelectSlot(stake)]);
         Assert.Null(session.PlotHudLine());
-        _ = session.SetPendingPlot(Corner.X, Corner.Z);
-        Assert.Null(session.PlotHudLine()); // far from it, nothing in hand
 
+        Assert.True(session.SetPendingPlot(Corner.X, Corner.Z).Ok);
         LandTestScene.StandBeside(session, Corner.X + 5, Corner.Z + 12);
         Assert.Equal("Plot 10 × 10 · price 10 coins", session.PlotHudLine());
+        session.Step([VoxelCommand.SelectSlot(empty)]);
+        Assert.Null(session.PlotHudLine());
 
         Assert.True(session.OwnPlot());
+        Assert.Null(session.PlotHudLine());
+        session.Step([VoxelCommand.SelectSlot(stake)]);
         Assert.Equal("Your land", session.PlotHudLine());
     }
 

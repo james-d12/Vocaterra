@@ -98,6 +98,7 @@ public abstract partial class GuideSession
         }
 
         wait.Misses++;
+        shown = shown with { AnswerAccepted = false };
         if (handed)
         {
             shown = shown with { Replies = [] }; // not «¡Muy bien!» for goods the NPC did not ask for

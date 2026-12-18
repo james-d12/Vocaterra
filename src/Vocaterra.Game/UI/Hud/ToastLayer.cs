@@ -7,7 +7,7 @@ using Vocaterra.Game.UI.Common;
 namespace Vocaterra.Game.UI.Hud;
 
 /// <summary>
-/// The "new word" toast: a line across the top of the screen (<c>¡Nueva palabra: el árbol!</c>) for <see cref="ToastQueue.Duration"/> ticks, fading
+/// A notification across the top of the screen for <see cref="ToastQueue.Duration"/> ticks, fading
 /// out over its last half second. The lines come from the game when a noun becomes known.
 /// </summary>
 public sealed class ToastLayer : IFrameLayer

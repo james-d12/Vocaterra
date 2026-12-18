@@ -282,12 +282,13 @@ public sealed class QueEsEstoLessonTests
     [Fact]
     public void TheOfferOfTheClassTellsThePlayerWhatToSayBeforeSiIsTaught()
     {
-        // «¿Quieres una clase? ¿Sí o no?» comes before q4-yes teaches «sí»: the gloss under it says Sí is yes and No is no.
+        // The action prompt teaches the replies even when translations are off.
         var gloss = TestGame.Data.SupportForLine("guide", "¿Quieres una clase? ¿Sí o no?");
 
-        Assert.NotNull(gloss);
-        Assert.Contains("“Sí” for yes", gloss, StringComparison.Ordinal);
-        Assert.Contains("“No” for no", gloss, StringComparison.Ordinal);
+        Assert.Equal("Do you want a class? Yes or no?", gloss);
+        var prompt = TestGame.Data.Locale.Ui("orderOfferAsk");
+        Assert.Contains("“Sí” to accept", prompt, StringComparison.Ordinal);
+        Assert.Contains("“No, gracias” to decline", prompt, StringComparison.Ordinal);
     }
 
     // ---- The recap.

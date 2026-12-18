@@ -9,7 +9,6 @@ using Vocaterra.Game.Core.Items.Creative;
 using Vocaterra.Game.Core.Language.Book;
 using Vocaterra.Game.Core.Language.Checks;
 using Vocaterra.Game.Core.Language.Speech;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Navigation;
 using Vocaterra.Game.Core.Needs;
 using Vocaterra.Game.Core.Reporting;
@@ -37,6 +36,12 @@ public sealed class FrameView
 
     /// <summary>The NPC figure the crosshair is on (any of the three, for the talk hint), or <see langword="null"/>.</summary>
     public NpcFigure? Aimed { get; set; }
+
+    /// <summary>Whether NPC translations may appear beneath the Spanish line.</summary>
+    public bool EnglishTranslations { get; set; } = true;
+
+    /// <summary>Honour the player's preference and the lesson's own rules about when to show a translation.</summary>
+    public string? TranslationFor(string spanish) => EnglishTranslations ? Session.SupportForNpcLine(Dialogue.Npc, spanish) : null;
 
     /// <summary>The dialogue panel's state.</summary>
     public required DialogueModel Dialogue { get; init; }
@@ -68,7 +73,7 @@ public sealed class FrameView
     /// <summary>Which recording each row of the book plays (S20b); the book shows no button when it is <see cref="BookRecordings.None"/>.</summary>
     public BookRecordings Recordings { get; init; } = BookRecordings.None;
 
-    /// <summary>The toasts waiting to be shown ("new word", the checklist's steps).</summary>
+    /// <summary>The toasts waiting to be shown for the checklist.</summary>
     public required ToastQueue Toasts { get; init; }
 
     /// <summary>The inventory screen's state (I or E).</summary>
@@ -110,12 +115,6 @@ public sealed class FrameView
     /// <summary>The bottom of the debug overlay this frame, or 0 when it is not drawn (U01): the tip box stands under it.</summary>
     public int DebugOverlayBottom { get; set; }
 
-    /// <summary>The lesson strip's box this frame, or <see langword="null"/> (S22): it stands above the dialogue panel, and the conversation layout keeps the cards clear of it.</summary>
-    public PixelBox? LessonStripBox { get; set; }
-
-    /// <summary>The heading of the lesson step or offer in play (<c>Lesson · First words · step 1 of 7 · Say it</c>), or <see langword="null"/> (U02): the dialogue panel's header shows it.</summary>
-    public LessonHeading? LessonHeading { get; set; }
-
     /// <summary>The active lesson step shown inside chat while talking (ON03), or <see langword="null"/>.</summary>
     public Core.Language.Lessons.LessonView? LessonStep { get; set; }
 
@@ -137,8 +136,6 @@ public sealed class FrameView
     /// <summary>The controls page's wrapped lines, kept between frames.</summary>
     public Vocaterra.Game.UI.Menu.ControlsPageCache? ControlLines { get; set; }
 
-    /// <summary>The word cards waiting to be shown (the first pickup of each noun).</summary>
-    public WordCardQueue Cards { get; init; } = new();
 
     /// <summary>The loading screen's text while the models load (the world is drawn behind it), or <see langword="null"/> when the game is running.</summary>
     public string? Loading { get; set; }
@@ -152,7 +149,7 @@ public sealed class FrameView
     /// <summary>The prompt of the player's own lit fire for this frame (V12c: <c>E: sleep until morning (session 3)</c>), or <see langword="null"/> when it does not offer the sleep.</summary>
     public string? SleepPrompt { get; set; }
 
-    /// <summary>The HUD line of the player's plot (Y10, <c>Plot 10 × 10 · price 10 coins</c> or <c>Your land</c>), or <see langword="null"/> when the player is far from it and holds no stake.</summary>
+    /// <summary>The HUD line of the player's plot (Y10, <c>Plot 10 × 10 · price 10 coins</c> or <c>Your land</c>), or <see langword="null"/> when no plot is marked or owned, or the stake is put away.</summary>
     public string? PlotLine { get; set; }
 
     /// <summary>How black the world is for this frame, 0 (clear) to 1 (black): the fade of a collapse (N03).</summary>

@@ -7,7 +7,7 @@ namespace Vocaterra.Game.Core.Language.Lessons;
 /// <summary>
 /// The front-end's part of the lessons (S16), as plain code the game calls once per frame and for each key or click, and the tests call the same way: it puts the
 /// NPC's line of a new lesson step on the panel (its pre-rendered WAV is played by the session's cues, <see cref="SupportFrontend"/>), carries out the presses of the
-/// lesson strip (Start, Continue, Skip, Help and the options of a listen step) and answers the keys for them. The rules are in <see cref="LessonRunner"/>; nothing
+/// inline lesson controls (Continue, Skip, Help and the options of a listen step) and answers the keys for them. The rules are in <see cref="LessonRunner"/>; nothing
 /// here decides what a step means.
 /// </summary>
 /// <param name="session">The running game.</param>
@@ -16,9 +16,6 @@ namespace Vocaterra.Game.Core.Language.Lessons;
 public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue, Action<string> log)
 {
     private string? _stepKey;
-
-    /// <summary>The page of the strip's English now (X08): a step's English longer than the strip has room for goes over pages, and the More button (M) turns them; a new step starts at the first.</summary>
-    public int EnglishPage => dialogue.LessonPage;
 
     /// <summary>Optional completion notification after the inline recap.</summary>
     public Action? OnRecapDone { get; set; }
@@ -75,7 +72,7 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
     public Action<string>? OnNote { get; set; }
 
     /// <summary>
-    /// The lesson strip's state now: the step in progress, or the lesson on offer at the NPC the panel is open on.
+    /// The conversation's lesson state: the step in progress, or the lesson on offer at the NPC the panel is open on.
     /// </summary>
     /// <returns>The step and the offer; at most one of them is set.</returns>
     public (LessonView? View, LessonOffer? Offer) State()
@@ -91,7 +88,15 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             return (view, null);
         }
 
-        return (null, dialogue.DeliveryReply ? null : session.Lessons.OfferFor(dialogue.Npc));
+        // A class can still be available after a refusal or while a quest owns the
+        // conversation. Only prompt for a reply that this teacher will actually take.
+        if (!dialogue.DeliveryReply && session.Lessons.OfferStandingAt(dialogue.Npc) is { } standing
+            && session.Lessons.OfferFor(dialogue.Npc) is { } offer && offer.LessonId == standing)
+        {
+            return (null, offer);
+        }
+
+        return (null, null);
     }
 
     // The panel is open on the NPC the engaged lesson is attached to: a lesson that stays engaged (autoStart) is not drawn over another NPC's panel.
@@ -110,7 +115,6 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         var (view, offer) = State();
         return LessonActions.ForKey(key) switch
         {
-            LessonAction.Start => offer is not null,
             LessonAction.Continue => view is { CanContinue: true },
             LessonAction.Skip => view is not null,
             LessonAction.More => view is not null || offer is not null,
@@ -137,9 +141,6 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
         bool done;
         switch (action)
         {
-            case LessonAction.Start:
-                done = runner.OfferFor(dialogue.Npc) is { } offer && runner.Start(offer.LessonId);
-                break;
             case LessonAction.Continue:
                 var lessonId = runner.Active?.Id;
                 var recap = runner.Current is { Type: LessonStepType.Recap };
@@ -157,6 +158,11 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
             case LessonAction.Help:
                 session.LogVoice(VoiceEventKind.Hint);
                 done = runner.Help();
+                if (done)
+                {
+                    dialogue.Flash(SpeechAction.Help, session.CurrentTick);
+                }
+
                 break;
             case LessonAction.More:
                 if (state is null && offerState is null)
@@ -173,6 +179,11 @@ public sealed class LessonFrontend(GuideSession session, DialogueModel dialogue,
 
         if (done)
         {
+            if (action is LessonAction.Continue or LessonAction.Skip)
+            {
+                dialogue.BeginExchange();
+            }
+
             Pump();
             log($"lesson: {action} -> {(runner.View is { } view ? $"step {view.StepNumber} of {view.StepCount}, {view.Heading}" : "no step in progress")}");
         }

@@ -1012,26 +1012,8 @@ public sealed class BookLayer : IFrameLayer
         spriteBatch.Draw(pixel, new Rectangle(x + 13, y + 3, 1, 10), ink);
     }
 
-    private static void DrawNounIcon(SpriteBatch spriteBatch, FrameView view, string lemma, Rectangle icon, bool grey = false)
-    {
-        var noun = view.Session.Nouns.ForLemma(lemma);
-
-        // The colour rule of --greyscale (S22): a noun that is not known yet has a grey icon, a known one is in colour; with the switch off every icon is in colour.
-        var saturation = grey ? 0.0 : NounIcons.Saturation(view.Greyscale, view.Session.Words.RecordOf(lemma).Known); // the tiles of the nouns not met are always grey
-        if (noun is { Items.Count: > 0 })
-        {
-            view.VoxelIcons.DrawIcon(spriteBatch, noun.Items[0], icon, saturation);
-        }
-        else if (noun is { Blocks.Count: > 0 })
-        {
-            // A noun that names a block and no item (the tree, the river) shows the block's side, grey or in colour by the same rule (it was a dark square).
-            view.VoxelIcons.DrawBlock(spriteBatch, noun.Blocks[0], icon, saturation);
-        }
-        else
-        {
-            spriteBatch.Draw(view.Pixel, icon, PaperShade);
-        }
-    }
+    private static void DrawNounIcon(SpriteBatch spriteBatch, FrameView view, string lemma, Rectangle icon, bool grey = false) =>
+        NounIcons.Draw(spriteBatch, view, lemma, icon, PaperShade, grey);
 
     // The 11 px marks (U07): a lesson's or a unit's state, and how a line the learner said was taken. A box of one pixel with its sign inside, as the mockup draws them.
     private static void DrawMark(SpriteBatch spriteBatch, Texture2D pixel, Rectangle box, BookMark mark, Color accent)

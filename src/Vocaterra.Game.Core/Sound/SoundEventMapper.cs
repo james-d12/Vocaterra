@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Lessons;
-using Vocaterra.Game.Core.Language.Words;
 using Vocaterra.Game.Core.Npc;
 using Vocaterra.Game.Core.Voxel;
 
@@ -140,13 +139,12 @@ public sealed partial class SoundEventMapper
     }
 
     /// <summary>
-    /// The cues of a finished turn: understood is positive; not understood or uncertain, "no sé" and "ayuda" are the neutral cue, and a new known word is the sparkle.
+    /// The cues of a finished turn: understood is positive; not understood or uncertain, "no sé" and "ayuda" are the neutral cue.
     /// A check answer is the check cue whatever the answer was.
     /// </summary>
     /// <param name="turn">The turn, or <see langword="null"/> when the request failed.</param>
-    /// <param name="words">The word progress of the turn, or <see langword="null"/>.</param>
     /// <param name="isCheck">Whether the turn answered a check item (S11).</param>
-    public IReadOnlyList<SoundCue> ForTurn(GuideTurn? turn, WordTurnResult? words, bool isCheck = false)
+    public IReadOnlyList<SoundCue> ForTurn(GuideTurn? turn, bool isCheck = false)
     {
         if (isCheck)
         {
@@ -158,22 +156,8 @@ public sealed partial class SoundEventMapper
             return [];
         }
 
-        var cues = new List<SoundCue>();
-        if (turn.Intent is "dont_know" or "ask_help" || !turn.Taken || turn.Uncertain)
-        {
-            cues.Add(SoundCue.AnswerNeutral);
-        }
-        else
-        {
-            cues.Add(SoundCue.AnswerUnderstood);
-        }
-
-        if (words is { NewlyKnown.Count: > 0 })
-        {
-            cues.Add(SoundCue.WordLearnt);
-        }
-
-        return cues;
+        return turn.Intent is "dont_know" or "ask_help" || !turn.Taken || turn.Uncertain
+            ? [SoundCue.AnswerNeutral] : [SoundCue.AnswerUnderstood];
     }
 
     /// <summary>
@@ -195,7 +179,7 @@ public sealed partial class SoundEventMapper
                 continue;
             }
 
-            if (cue == SoundCue.AnswerNeutral && distinct.Any(static c => c is SoundCue.AnswerUnderstood or SoundCue.WordLearnt))
+            if (cue == SoundCue.AnswerNeutral && distinct.Contains(SoundCue.AnswerUnderstood))
             {
                 continue;
             }

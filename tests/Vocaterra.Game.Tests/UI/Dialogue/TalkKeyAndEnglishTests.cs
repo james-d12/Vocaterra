@@ -17,7 +17,7 @@ public sealed class TalkKeyAndEnglishTests
     [Fact]
     public void TheButtonsStateNamesTheTalkKeyWhenSpeechIsOn()
     {
-        Assert.Equal("Hold V/Space: speak · P: suggestions · PageUp: history · Esc: close", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false));
+        Assert.Equal("Hold V to speak · Esc close", DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, typing: false, speechUnavailable: false));
         Assert.Equal(DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), DialoguePanel.HintsFor(RouteScene.Shipped.Locale, RouteScene.Shipped.Words.Typing, false, false));
     }
 
@@ -30,7 +30,7 @@ public sealed class TalkKeyAndEnglishTests
         Assert.DoesNotContain("hold V", hints, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Esc: back", hints, StringComparison.Ordinal);
         Assert.Contains("Enter: send", hints, StringComparison.Ordinal);
-        Assert.Contains("Hold V/Space: speak", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
+        Assert.Contains("Hold V to speak", DialoguePanel.ButtonHints(RouteScene.Shipped.Locale), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class TalkKeyAndEnglishTests
     {
         Assert.Equal("Listening…", DialoguePanel.ListeningText(RouteScene.Shipped.Locale));
         Assert.Equal("Thinking…", DialoguePanel.ThinkingText(RouteScene.Shipped.Locale));
-        Assert.Equal("You (voice): ", DialoguePanel.SpokenPrefix(RouteScene.Shipped.Locale));
+        Assert.Equal("You: ", RouteScene.Shipped.Locale.Ui("dialogueYou"));
         Assert.False(new DialogueModel(new InputFocus(), "Hola.", RouteScene.Shipped).SpeechUnavailable);
     }
 
