@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "una-botella",
+  "npc": "shopkeeper",
+  "level": "a1",
+  "after": "tengo-y-necesito",
+  "session": 2,
+  "steps": [
+    {
+      "id": "hello",
+      "type": "repeat",
+      "phrase": "hola",
+      "prompt": "first-words.hello",
+      "build": true
+    },
+    {
+      "id": "water",
+      "word": "agua",
+      "type": "answer",
+      "phrase": "pedir-agua",
+      "prompt": "shopkeeper.need",
+      "line": "shopkeeper.need.1"
+    },
+    {
+      "id": "fill",
+      "type": "do",
+      "trigger": {
+        "event": "bottle_filled",
+        "detail": "agua"
+      },
+      "pointPlace": "npc.fisher"
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "checks": [0, 1]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ using Vocaterra.Game.Core.Event;
 using Vocaterra.Game.Core.Language.Phrases;
 using Vocaterra.Game.Core.Language.Speech;
 using Vocaterra.Game.Core.Language.Words;
+using Vocaterra.Game.Core.Npc;
 using Vocaterra.Nlp.Content;
 using Vocaterra.Nlp.Core.Prompts;
 
@@ -125,9 +126,12 @@ public static class LessonLevels
     };
 }
 
+/// <summary>A question at the end of a lesson, with the explanation shown after a pick.</summary>
+public sealed record LessonCheck(string Question, IReadOnlyList<string> Options, int Correct, string Help);
+
 /// <summary>
 /// One step of a lesson, as <c>game/lessons.json</c> gives it. Which fields a step uses depends on its type (<see cref="LessonBook"/> lists them); the others
-/// are empty. Every step has a skip and a help path whatever its type: <see cref="Help"/> is its English hint (a default is used when there is none).
+/// are empty. Practice steps can be skipped. <see cref="Help"/> is its English hint (a default is used when there is none).
 /// </summary>
 /// <param name="Id">The step's id, unique in its lesson.</param>
 /// <param name="Type">What the step asks.</param>
@@ -163,7 +167,7 @@ public static class LessonLevels
 /// <param name="LemmaRetry">The English line shown when the answer's finite verb has another lemma than <see cref="Lemma"/>, or <see langword="null"/> for the step's retry line.</param>
 /// <param name="AlsoOn">For <c>do</c> (Z06b): further triggers that also complete the step (a way forward when <see cref="Trigger"/> cannot happen, such as a gift that is used up); empty for none.</param>
 /// <param name="FutureNote">For a <c>fut</c> step (V16): the English note shown after a plan said with <c>ir a</c> (<c>voy a comprar pan</c>) or in the present with a future-time word (<c>mañana compro pan</c>), which is right Spanish and is credited; it names the form the lesson practises. <see langword="null"/> for the step with no note.</param>
-/// <param name="Slot">For <c>repeat</c> and <c>answer</c> (Z16): a slot value the answer must have beyond its intent, <c>name=value</c> (<c>qty=15</c>), where the core's reading has the slot; or <see langword="null"/> to judge none. The step's own phrase must have it.</param>
+/// <param name="Slot">A slot value required in an answer, such as <c>qty=15</c>. A purchase can use <c>qty</c> to require the quantity rehearsed in class.</param>
 /// <param name="Word">For <c>repeat</c> and <c>answer</c> (Z16): a lemma one word of the answer must have beyond its intent (<c>barato</c>), where the reading has no slot for it; or <see langword="null"/> to judge none. The step's own phrase must have it.</param>
 /// <param name="ValueRetry">The English line shown when the answer has the right intent and not the <see cref="Slot"/> value or the <see cref="Word"/> (it names the value), or <see langword="null"/> for the step's retry line.</param>
 public sealed record LessonStep(
@@ -205,6 +209,9 @@ public sealed record LessonStep(
     string? Word = null,
     string? ValueRetry = null)
 {
+    /// <summary>The questions to answer before this recap can finish.</summary>
+    public IReadOnlyList<LessonCheck> Checks { get; init; } = [];
+
     /// <summary>The attempts a step allows when the file says nothing: one try and one retry, then the lesson moves on.</summary>
     public const int DefaultAttempts = 2;
 
@@ -219,6 +226,9 @@ public sealed record LessonStep(
 
     /// <summary>For <c>do</c> with an NPC in its trigger (S26): the NPC the learner is to walk up to; the step ends when the event happens at that NPC.</summary>
     public string? At => Trigger?.Npc;
+
+    // A counted purchase waits for this many items in one transaction.
+    internal int? PurchaseCount { get; init; }
 }
 
 /// <summary>
@@ -767,7 +777,18 @@ public sealed class LessonBook
 
         var slot = Optional(element, "slot");
         var word = Optional(element, "word");
-        if ((slot is not null || word is not null) && type is not (LessonStepType.Repeat or LessonStepType.Answer))
+        int? purchaseCount = null;
+        if (slot is not null && word is null && trigger is { Event: WorldEvents.ItemGiven, Npc: not null })
+        {
+            if (AnswerReadings.SplitSlot(slot) is not { Name: NpcEffect.QuantitySlot } quantity
+                || !int.TryParse(quantity.Value, NumberStyles.None, CultureInfo.InvariantCulture, out var requested) || requested < 1)
+            {
+                throw Bad(lesson, $"step '{id}' needs a positive quantity slot for its purchase (qty=2)");
+            }
+
+            purchaseCount = requested;
+        }
+        else if ((slot is not null || word is not null) && type is not (LessonStepType.Repeat or LessonStepType.Answer))
         {
             throw Bad(lesson, $"step '{id}' expects a slot value or a word: \"slot\" and \"word\" go with a repeat or answer step");
         }
@@ -815,7 +836,42 @@ public sealed class LessonBook
             throw Bad(lesson, $"step '{id}' points the beacon at the noun '{point}' and at the place '{pointPlace}'; a do step points at one of them");
         }
 
-        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile, holdShop, meeting, slot, word, slot is null && word is null ? null : Say("valueRetry"));
+        return new LessonStep(id, type, Required(locale, lesson, StepId(lesson, id, "text")), Say("help"), Say("retry"), line, translation, phrase, prompt, options, correct, trigger, phrases, attempts, point, type == LessonStepType.Do ? Say("hud") : null, stepNpc, person, person is null ? null : Say("personRetry"), tense, tense is null ? null : Say("tenseRetry"), tense == TaughtVerbForm.NearFuture ? Say("presentNote") : null, candidates, pointPlace, tense == TaughtVerbForm.SimpleFuture ? Say("futureNote") : null, build, Say("negationRetry"), holdEnglish, lemma, lemma is null ? null : Say("lemmaRetry"), alsoOn, pointWhile, holdShop, meeting, slot, word, slot is null && word is null ? null : Say("valueRetry"))
+        {
+            Checks = ParseChecks(lesson, id, type, element, locale),
+            PurchaseCount = purchaseCount,
+        };
+    }
+
+    internal static string CheckId(string step, int number) => $"{step}.check.{number.ToString(CultureInfo.InvariantCulture)}";
+
+    private static IReadOnlyList<LessonCheck> ParseChecks(string lesson, string step, LessonStepType type, JsonElement element, LocaleText locale)
+    {
+        if (!element.TryGetProperty("checks", out var answers))
+        {
+            return [];
+        }
+
+        if (type != LessonStepType.Recap || answers.ValueKind != JsonValueKind.Array || answers.GetArrayLength() == 0)
+        {
+            throw Bad(lesson, $"step '{step}' needs a non-empty checks list on a recap");
+        }
+
+        var checks = new List<LessonCheck>();
+        foreach (var answer in answers.EnumerateArray())
+        {
+            var key = CheckId(step, checks.Count + 1);
+            var options = Options(locale, lesson, key);
+            if (options.Count is < 2 or > MaxOptions || options.Distinct(StringComparer.OrdinalIgnoreCase).Count() != options.Count
+                || answer.ValueKind != JsonValueKind.Number || !answer.TryGetInt32(out var correct) || correct < 0 || correct >= options.Count)
+            {
+                throw Bad(lesson, $"'{key}' needs two to four distinct options and a valid correct index");
+            }
+
+            checks.Add(new LessonCheck(Required(locale, lesson, StepId(lesson, key, "text")), options, correct, Required(locale, lesson, StepId(lesson, key, "help"))));
+        }
+
+        return checks;
     }
 
     // The candidates of a review step (X06, R07): each names a phrase, the NPC's line that asks it (its meaning is the line's own, line.<id> in the locale) and

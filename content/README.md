@@ -220,15 +220,14 @@ These steps are by hand; there is no authoring CLI (D-game-41, [the content-laye
   `lexicon/game.json` with its forms, `estaca`, `estacas`, feminine; it reads in the request forms, `Quiero una estaca`, `¿Me das una estaca?`: `request_item`, slot `estaca`; a bare «una estaca» is `unknown`, as «una manzana» is) and the camp kit (`camp-kit`, stack of one): its noun is `equipo` (A2, in the
   lexicon; `{"lemma": "equipo", "items": ["camp-kit"], "labels": {"camp-kit": "equipo de campamento"}}`), so the inventory and the word card read «equipo de campamento» and the line says «Toma el equipo»; `tienda` stays the stall's word.
 - **The mayor and the plot (Y11).** Tomás, `mayor`, is the `alcalde` (`label` «Alcalde», `npc.mayor.role` "The mayor"; `alcalde` and `terreno` joined the end of `cefr/a1.txt` like `estaca`, but not `lexicon/game.json`: the Wiktionary import already has both as nouns, and `GeneratedLexiconTests.TheImportLeavesTheHandAuthoredWordsAlone` refuses a hand-authored entry for a lemma the import defines; `terreno` is a catalogue
-  noun with no item so a request for it can be answered). His agent keeps `idle` and `pointing` and has two states for a yes-or-no question, `offering_stake` (prompt `mayor.stake`) and `offering_plot` (prompt `mayor.sell`), the shape of an order's offer:
-  from the play session the checklist `my-land` is shown from (day 2), when the talk opens, `mayor.offer_stake` while the player has no stake and no plot, and `mayor.offer_plot` once a plot is marked (`LandOfferAt`; a stale offer is
-  taken back silently by `mayor.offer_gone`). «Sí» in the first raises `mayor.give_stake` (`give_item` of the stake; no second stake is given while one is held or once land is owned; the sale takes the stake from the bag with the coins, Y15); his `patience` (prompt `mayor.stake`, two misses, one after help) gives it
-  after «no sé» or two missed lines. «Sí» or a request for the plot in the second raises `mayor.buy_plot` (the kind `sell_plot`, `{"item": "camp-kit"}`: the price is `game/land.json`'s). A request for `terreno` or `tierra` at any state goes
-  through his `mayor.give` row (`instead: {"terreno": "sell_plot", "tierra": "sell_plot"}`). The sale's misses are `mayor.already_owned`, `no_plot` (a stake in the bag, nothing marked or the marked plot no longer passes the land rules),
-  `no_stake` (none: his answer gives one), `cant_pay` and `no_room`; the validator wants a state that takes each, the two offers in the initial state and the two offering states with a prompt that takes «sí» and «no». «No sé» at the sale
-  gets help, never the land: the coins are the game's rule, not the language's. The checklist `my-land` («Mi terreno», `"session": 2`: it never ends a session, so it never holds sleep back) has the step `stake` (the stake in the bag, counted
-  as the camp's wood is), `buy` (`plot_bought`, restored from `systems.land.owned` by the hook `plot-owned`), `camp` (`camp_placed`, noun `campamento`, restored by `camp-placed` from the save's camp) and `fire` (`fire_lit` with the detail `camp.fire`,
-  noun `fuego`, restored by `camp-fire-lit` from the ring in the world): the checklist is done when all four are, and it still never holds sleep back. A marked plot points the arrow at the mayor, the purchase at the plot's middle.
+  noun with no item so a request for it can be answered). A learner can ask *¿Cuánto cuesta el terreno?* in free conversation.
+  The game reads this phrase at its price prompt and the mayor offers a free stake. The first yes at `mayor.stake`
+  raises `mayor.give_stake`. Help and failed attempts leave the decision open. Only one stake can be held.
+  After marking a plot, the next visit opens `mayor.sell`. The price comes from `game/land.json`.
+  A purchase raises `mayor.buy_plot` and trades the stake and coins for the plot and camp kit.
+  The sale checks for `already_owned`, `no_plot`, `no_stake`, `cant_pay` and `no_room`. Without a stake
+  the mayor asks whether the learner wants one. A failed purchase keeps the player's money.
+  See [the project notes](notes/game/objectives/my-land.md) for the four saved steps.
 - **The camp the kit places (Y12).** One rigid piece, the `camp` stamp of `game/scene.json` (the stamps' format is that of `tent` and `inn_rooms`: a legend and layers from the ground up, north row first), drawn facing north: a
   fire ring (the legend's `fire-ring` round an empty middle), a free row of ground, the tent's A-frame (the `tent` stamp's canvas cells, rows 4 to 7) and a bedroll two cells long on the ground in it (`bedroll`, the head at the back, then
   `bedroll-foot`). It is five wide and eight deep, so it fits the 10 by 10 plot with ground to walk round it whichever way it turns. A stamp may carry `"anchors": {"name": [column, row]}`, named cells of the first layer that turn with it; the
@@ -310,18 +309,13 @@ These steps are by hand; there is no authoring CLI (D-game-41, [the content-laye
   `<npc>.decline_order` on `deny`, takes `<npc>.offer_gone` back to the initial state, and repeats the offer on `ask_help` and `dont_know`; its other
   transitions are the initial state's. `game/npcs/<npc>.json` maps the state to a prompt (`<npc>-order-offer`, the offer's text, taking `confirm` and `deny`
   beside the open prompt's intents). The validator checks all of it (`CheckOrderOffer`). An order whose lesson tells it can name the step where the NPC asks
-  for the goods (`"lessonStep": "n3-oven"`): reaching that step gives the order, and while the teacher would offer that class the NPC does not offer the order beside it.
-
-  An order may name the lesson that tells it (`"lesson": "como-es"`, village-plan V13): while that lesson is under way before its `do` step that waits for the
-  delivery (`order_delivered` at the order's NPC with the order's id), or is about to start at the talk (an `autoStart` lesson available at that NPC), walking up
-  with the goods does not deliver them, so the plan comes first even for a learner who carries the goods already (the farmer's `water-for-plants`: the bottle
-  filled at the river in session 1 is still full). Once the lesson reaches that step, ends, or does not start there, walking up is enough again; every step can be
-  skipped, so the order never waits behind speech. The validator checks that the lesson has the step. Since V14 the baker's `oven-wood` and the smith's `axe-handle`
-  name theirs too (`numeros-y-pan`, `gente-del-pueblo`): a learner with five wood heard Luz's thanks before saying `Voy a buscar madera`, and one with the axe's goods was
-  given the axe before Domingo offered it.
+  for the goods (`"lessonStep": "b7-order"`). The class takes priority at that conversation.
+  The job starts on a successful answer. Declining, skipping or replaying the class leaves the job alone.
+  An order accepted or delivered before class skips that question. A preceding walk to fetch the goods
+  is unnecessary when the player already has them.
 
   Its one step, `delivered` (saved as `oven-wood.delivered`), is made by the loader. When the panel opens on that NPC and the inventory holds the goods,
-  nothing more is asked of the learner (D-game-8, D-game-9): the goods are taken (`item_taken`, `madera, order`), the NPC's agent is raised
+  a configured `handOver` first asks for them in Spanish. On delivery the goods are taken (`item_taken`, `madera, order`), the NPC's agent is raised
   `<npc>.delivered` as the talk's opening (its thanks, in its own pool and voice), the host event of that line is the reward (a `give_item` in
   `host-events.json`: `baker.pay`, four coins), `order_delivered` is logged (the NPC; the detail is the order's id) and the order is done. So the agent
   needs `{ "onHostEvent": "baker.delivered", "to": ..., "actions": [{ "dialogueIntent": "baker.delivered", "hostEvent": "baker.pay", ... }] }` in **every**

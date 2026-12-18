@@ -59,7 +59,7 @@ catch (Exception ex) when (ex is DirectoryNotFoundException or FileNotFoundExcep
 
 // The worlds on disk and the one settings file (Q01). A scripted run reads and writes no settings file but the one it is told of, so its pictures are the same on every machine.
 var store = new WorldStore(UserFolders.Saves(options), static () => WallClock.Now.ToUnixTimeSeconds());
-var settingsPath = UserFolders.SettingsPath(options);
+var settingsPath = options.LessonQa ? null : UserFolders.SettingsPath(options);
 WorldEntry? current = null; // the world of the title screen that is being played, whose last-played time is touched when it starts and when it ends
 
 // A run opens on the title screen when it has no start flag (or asks for it); a run with a start flag, or a scripted one, builds its world first, as it always did, and opens in it.
@@ -93,7 +93,7 @@ if (SdlDisplays.IgnoreRandRChangesIfNeeded(options.IsScreenshotRun) && !options.
 // The speech models the player can download in the game (G03): none with --no-speech, and none in a scripted run, whose picture must not depend on what the machine has installed, unless the run
 // asks for the Speech tab (--settings-tab speech); the download starts only when the player asks.
 using var speechDownloads = options.NoSpeech || (options.IsScreenshotRun && options.SettingsTab != Vocaterra.Game.Core.Menu.SettingsTab.Speech) ? null : SpeechModelDownloader.Create(Console.WriteLine);
-using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null, setup.Data.TerrainOptions, speechDownloads);
+using var app = new AppGame(options, setup.Data.Locale, store, settingsPath, ReadSettings, static () => (ulong)System.Security.Cryptography.RandomNumberGenerator.GetInt32(1, 1_000_000_000), initial, StartFromTitle, world => crash.Attach(world.CrashSource), WorldEnded, notice: null, setup.Data.TerrainOptions, speechDownloads, options.LessonQa ? new LessonQa(setup) : null);
 try
 {
     app.Run();

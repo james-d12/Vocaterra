@@ -159,7 +159,7 @@ public sealed class OpeningAndEndingTests
         Assert.False(session.FireLit);
         Assert.Equal("Session complete: go to bed to start session 2", Hud(session));
         session.SleepOffered = false; // a playtest offers no sleep
-        Assert.Equal("Session complete: you have a room at the inn", Hud(session));
+        Assert.Equal("You have a room at the inn. Explore at your own pace.", Hud(session));
     }
 
     [Fact]

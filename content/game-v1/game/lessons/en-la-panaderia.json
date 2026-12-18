@@ -54,12 +54,14 @@
     },
     {
       "id": "k1-answer",
+      "word": "pan",
       "type": "answer",
       "phrase": "voy-a-hacer-pan",
       "prompt": "en-la-panaderia.bake_plan",
       "line": "en-la-panaderia.bake_plan.1",
       "person": "1sg",
-      "tense": "ir-a"
+      "tense": "ir-a",
+      "build": true
     },
     {
       "id": "k2-mezcla",
@@ -94,6 +96,7 @@
     },
     {
       "id": "k4-report",
+      "word": "pan",
       "type": "answer",
       "phrase": "hice-pan",
       "prompt": "en-la-panaderia.made_bread",
@@ -104,7 +107,6 @@
     {
       "id": "k5-walk",
       "type": "do",
-      "npc": "shopkeeper",
       "pointPlace": "stall",
       "trigger": {
         "event": "talk_opened",
@@ -113,6 +115,7 @@
     },
     {
       "id": "k5-flour",
+      "slot": "item=harina",
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "quiero-harina",
@@ -121,6 +124,7 @@
     },
     {
       "id": "k5-sell",
+      "slot": "item=pan",
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "vendo-pan",
@@ -142,6 +146,7 @@
     {
       "id": "k7-recap",
       "type": "recap",
+      "checks": [2, 1],
       "npc": "shopkeeper"
     }
   ]

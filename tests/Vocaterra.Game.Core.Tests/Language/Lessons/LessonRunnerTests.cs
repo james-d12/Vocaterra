@@ -529,7 +529,7 @@ public sealed class LessonRunnerTests
     }
 
     [Fact]
-    public void AnAutoStartLessonHasTheGuidesConversationSoNoReviewQuestionCompetesWithItAndAnOfferedOneLeavesTheReviewToAsk()
+    public void AutoStartedAndOfferedLessonsTakePriorityOverReviews()
     {
         static VoxelSession WithDuePhrase(LessonBook? lessons)
         {
@@ -550,9 +550,13 @@ public sealed class LessonRunnerTests
 
         var offered = WithDuePhrase(TestGame.Lessons(TestGame.SampleLesson));
         _ = offered.OpenTalk("guide");
-        Assert.NotNull(offered.PhraseReview); // the sample is only offered: the review asks as before
+        Assert.Null(offered.PhraseReview);
         Assert.False(offered.Lessons.Engaged);
-        Assert.NotNull(offered.Lessons.OfferFor("guide"));
+        Assert.Equal("sample", offered.Lessons.OfferStandingAt("guide"));
+
+        var ordinary = WithDuePhrase(null);
+        _ = ordinary.OpenTalk("guide");
+        Assert.NotNull(ordinary.PhraseReview);
     }
 
     [Fact]
@@ -622,7 +626,8 @@ public sealed class LessonRunnerTests
         Assert.Null(loaded.Lessons.Active);
         Stage.TeleportToNpc(loaded, "guide");
         _ = loaded.OpenTalk("guide");
-        Assert.Equal("first-class", loaded.Lessons.OfferFor("guide")?.LessonId); // the introduction is done: Luna's first class is on offer, never started by itself (L01)
+        Assert.Null(loaded.Lessons.OfferFor("guide"));
+        Assert.Equal(LessonWaitKind.Journey, loaded.Lessons.WaitOf("first-class")?.Kind);
         Assert.False(loaded.Lessons.Engaged);
     }
 

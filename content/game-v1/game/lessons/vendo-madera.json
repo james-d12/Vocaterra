@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../schema/lesson.schema.json",
+  "schemaVersion": 2,
+  "id": "vendo-madera",
+  "npc": "baker",
+  "level": "a1",
+  "after": "un-pan",
+  "session": 3,
+  "steps": [
+    {
+      "id": "price",
+      "type": "listen",
+      "line": "baker.lesson_sale_price.1",
+      "correct": 0,
+      "holdEnglish": true
+    },
+    {
+      "id": "sell",
+      "word": "madera",
+      "type": "answer",
+      "line": "baker.greet.1",
+      "phrase": "vendo-madera",
+      "prompt": "baker.open",
+      "holdShop": true
+    },
+    {
+      "id": "thanks",
+      "type": "repeat",
+      "phrase": "gracias",
+      "prompt": "tengo-y-necesito.thanks",
+      "build": true
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "checks": [1, 2]
+    }
+  ]
+}

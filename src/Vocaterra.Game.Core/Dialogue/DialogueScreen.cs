@@ -480,7 +480,7 @@ public sealed class DialogueScreen : IScreen
         switch (kind)
         {
             case ScriptStepKind.LessonStart:
-                if (!_session.Lessons.Start(value))
+                if (!_session.Lessons.Start(value, scripted: true))
                 {
                     _console($"lesson: cannot start '{value}' (unknown, or another lesson is active)");
                     return;

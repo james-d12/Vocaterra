@@ -25,6 +25,7 @@ public sealed class EnLaTiendaLessonTests
         session.Lessons.CountAsCompleted("first-words", 1);
         session.Lessons.CountAsCompleted("first-class", 1);
         session.Lessons.CountAsCompleted("tengo-y-necesito", 1);
+        session.Lessons.CountAsCompleted("una-botella", 2);
         session.Day = 2; // the class is the book's second session (the test aid OpenTalkForClass picks the class its day has reached)
         session.Sitting = 2;
         Stage.TeleportToNpc(session, "shopkeeper");
@@ -77,7 +78,7 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(StepIds, lesson.Steps.Select(static s => s.Id));
         Assert.False(lesson.AutoStart);
-        Assert.Equal(("shopkeeper", "tengo-y-necesito", 2, LessonLevels.A1), (lesson.Npc, lesson.After, lesson.Session, lesson.Level));
+        Assert.Equal(("shopkeeper", "una-botella", 2, LessonLevels.A1), (lesson.Npc, lesson.After, lesson.Session, lesson.Level));
         Assert.Equal(10, lesson.Steps.Count(static s => s.Type is LessonStepType.Repeat or LessonStepType.Answer));
         Assert.Equal(["s1-how", "s1-name", "s2-water", "s3-buy", "s4-more"], lesson.Steps.Where(static s => s.Build).Select(static s => s.Id));
         Assert.Equal(["s1-name", "s2-need", "s2-water", "s3-buy"], lesson.Steps.Where(static s => s.Person == "1sg").Select(static s => s.Id));
@@ -282,6 +283,49 @@ public sealed class EnLaTiendaLessonTests
 
     // ---- The free-talk step.
 
+    // A second request for water during the break triggers Pablo's ordinary yes/no offer of bread.
+    internal static VoxelSession AtBreadRequestAfterWaterOffer()
+    {
+        var session = AtStep("s2-water");
+        _ = session.Say("Quiero agua, por favor.");
+        Assert.True(session.Lessons.AtPause);
+        _ = session.Say("Quiero agua, por favor.");
+        Assert.Equal("shopkeeper.offer", session.Conversation.PromptOf("shopkeeper"));
+        while (session.Lessons.Current is { } step && step.Id != "s4-ask")
+        {
+            Advance(session, step);
+        }
+
+        Assert.Equal("s4-ask", session.Lessons.Current?.Id);
+        return session;
+    }
+
+    [Fact]
+    public void AnIncompleteRequestCannotGrantBreadAndTheNextAttemptStillWorks()
+    {
+        using var session = AtBreadRequestAfterWaterOffer();
+        _ = session.Say("Quiero por favor.");
+        Assert.Equal(0, Bread(session));
+        Assert.Equal("s4-ask", session.Lessons.Current?.Id);
+        _ = session.Say("Quiero pan, por favor.");
+        Assert.Equal(1, Bread(session));
+        Assert.Equal("s4-got", session.Lessons.Current?.Id);
+    }
+
+    [Theory]
+    [InlineData("Quiero pan, por favor.")]
+    [InlineData("Necesito pan.")]
+    [InlineData("Quiero comprar pan.")]
+    public void TheLearnerCanRequestBreadAfterAnEarlierWaterOffer(string request)
+    {
+        using var session = AtBreadRequestAfterWaterOffer();
+        var turn = session.Say(request);
+        Assert.Equal("shopkeeper.need", turn.Prompt);
+        Assert.Equal("request_item", turn.Intent);
+        Assert.Equal(1, Bread(session));
+        Assert.Equal("s4-got", session.Lessons.Current?.Id);
+    }
+
     [Theory]
     [InlineData("quiero comprar pan")]
     [InlineData("quiero pan por favor")]
@@ -379,46 +423,17 @@ public sealed class EnLaTiendaLessonTests
 
         Assert.Equal(
             [
-                "first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo",
-                "el-mercado", "en-la-panaderia",
+                "first-words", "first-class", "tengo-y-necesito", "una-botella", "en-la-tienda", "tres-frutas", "el-pueblo", "un-pan", "vendo-madera", "numeros-y-pan", "una-antorcha", "diez-monedas", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado", "en-la-panaderia",
             ],
             book.Lessons.Select(static l => l.Id));
-        var after = book.Lessons.ToDictionary(static l => l.Id, static l => l.After);
-        Assert.Equal("tengo-y-necesito", after["en-la-tienda"]);
-        Assert.Equal("en-la-tienda", after["el-pueblo"]);
-        Assert.Equal("numeros-y-pan", after["gente-del-pueblo"]);
-        Assert.Equal("gente-del-pueblo", after["personas"]);
-        Assert.Equal("personas", after["como-es"]);
-        Assert.Equal("manana-en-el-pueblo", after["el-mercado"]);
-        Assert.Equal("como-es", after["ayer"]);
-        Assert.Equal("ayer", after["ayer-en-el-pueblo"]);
-        Assert.Equal("el-mercado", after["en-la-panaderia"]);
-    }
-
-    [Fact]
-    public void EveryLessonOfTheChainComesAfterAnEarlierOneAndNoneIsLeftUnreachable()
-    {
-        var book = TestGame.NewSessionWithShippedLessons().Lessons.Book;
-        var order = book.Lessons.Select(static l => l.Id).ToList();
-
-        foreach (var lesson in book.Lessons.Where(static l => l.After is not null))
+        Assert.Null(book.Lessons[0].After);
+        for (var i = 1; i < book.Lessons.Count; i++)
         {
-            Assert.True(order.IndexOf(lesson.After!) < order.IndexOf(lesson.Id), $"{lesson.Id} comes after {lesson.After}, which the book lists later");
-            Assert.True(book.Find(lesson.After!)!.Session <= lesson.Session, $"{lesson.Id} (session {lesson.Session}) is offered before its earlier lesson {lesson.After}'s session");
+            var previous = book.Lessons[i - 1];
+            var current = book.Lessons[i];
+            Assert.Equal(previous.Id, current.After);
+            Assert.True(previous.Session <= current.Session);
         }
-    }
-
-    [Fact]
-    public void RequiredLessonsHoldsPabloLessonAfterLunasThree()
-    {
-        var required = TestGame.Data.Pass.RequiredLessons.ToList();
-
-        Assert.Equal(["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo"], required.Take(5));
-        Assert.Contains("personas", required);
-        Assert.Equal(
-            ["first-words", "first-class", "tengo-y-necesito", "en-la-tienda", "el-pueblo", "numeros-y-pan", "gente-del-pueblo", "personas", "como-es", "ayer", "ayer-en-el-pueblo", "manana-en-el-pueblo", "el-mercado"],
-            required); // Z14: lessons 1 to 13 in book order; ayer-y-manana is deleted and the bakery class is optional
-        Assert.DoesNotContain("en-la-panaderia", required);
     }
 
     [Fact]
@@ -428,16 +443,18 @@ public sealed class EnLaTiendaLessonTests
         var runner = session.Lessons;
         runner.CountAsCompleted("first-words", 1);
         runner.CountAsCompleted("first-class", 1);
-        Assert.Equal(LessonWaitKind.Meet, runner.WaitOf("en-la-tienda")!.Kind); // Pablo is not met yet
+        Assert.Equal(LessonWaitKind.After, runner.WaitOf("una-botella")!.Kind);
         Stage.TeleportToNpc(session, "shopkeeper");
         _ = session.OpenTalk("shopkeeper");
         Assert.Equal(LessonWaitKind.After, runner.WaitOf("en-la-tienda")!.Kind);
-        Assert.Equal("tengo-y-necesito", runner.WaitOf("en-la-tienda")!.After);
+        Assert.Equal("una-botella", runner.WaitOf("en-la-tienda")!.After);
         Assert.Null(runner.OfferFor("shopkeeper"));
         runner.CountAsCompleted("tengo-y-necesito", 1);
+        Assert.Equal("una-botella", runner.OfferFor("shopkeeper")?.LessonId);
+        runner.CountAsCompleted("una-botella", 2);
         Assert.Equal(LessonWaitKind.Open, runner.WaitOf("en-la-tienda")!.Kind);
         Assert.Equal("en-la-tienda", runner.OfferFor("shopkeeper")?.LessonId);
         runner.CountAsCompleted("en-la-tienda", 2);
-        Assert.Equal(LessonWaitKind.Meet, runner.WaitOf("el-pueblo")!.Kind); // the fisher is next
+        Assert.Equal(LessonWaitKind.Meet, runner.WaitOf("tres-frutas")!.Kind); // the fisher is next
     }
 }

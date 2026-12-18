@@ -14,7 +14,7 @@ using Vocaterra.Nlp.Pipeline;
 namespace Vocaterra.Game.Core.Tests.Land;
 
 /// <summary>
-/// Buying the plot (Y11, D-game-32): the mayor Tomás offers the stake from play session 2 and, once a plot is marked, the sale (<c>sell_plot</c>); the exchange takes the coins, owns the plot
+/// Buying the plot (Y11, D-game-32): the mayor Tomás offers the stake on request and, once a plot is marked, the sale (<c>sell_plot</c>); the exchange takes the coins, owns the plot
 /// and gives the camp kit as one operation, and every refusal leaves coins, bag and land as they were. Every test drives a talk turn of the shipped bundle on the shipped scene.
 /// </summary>
 public sealed class PlotPurchaseTests
@@ -66,15 +66,18 @@ public sealed class PlotPurchaseTests
     private static ObjectiveStep Step(VoxelSession session, string key) => session.ObjectiveStep(key)!;
 
     [Fact]
-    public void Given_ASessionTwoWithNoStake_When_TheMayorsTalkOpens_Then_HeOffersTheStakeAndSiGivesIt()
+    public void AskingThePriceOpensTheFreeStakeOfferAndOnlyYesGivesIt()
     {
         var session = SessionTwo();
 
         var opening = session.OpenTalk(Mayor);
 
-        Assert.True(opening.HostTurn);
-        Assert.Equal(["Hola. ¿Quieres un terreno? Necesitas una estaca."], opening.Lines);
-        Assert.Equal(StakePrompt, opening.Prompt);
+        Assert.Equal("mayor.open", opening.Prompt);
+        Assert.False(session.LandOffered);
+        var price = session.Say("¿Cuánto cuesta el terreno?");
+        Assert.Contains("diez monedas", string.Join(' ', price.GuideLines), StringComparison.Ordinal);
+        Assert.Contains("free", Assert.Single(price.EnglishNotes), StringComparison.Ordinal);
+        Assert.Equal(StakePrompt, session.Conversation.PromptOf(Mayor));
         Assert.True(session.LandOffered);
         Assert.Equal(0, Count(session, ItemId.Stake));
 
@@ -83,7 +86,7 @@ public sealed class PlotPurchaseTests
         Assert.True(turn.Communicated);
         Assert.Equal("idle", turn.AgentState);
         Assert.Contains("mayor.give_stake", turn.HostEvents);
-        Assert.Contains("Pon la estaca", string.Join(' ', turn.Replies), StringComparison.Ordinal);
+        Assert.Contains("estaca", string.Join(' ', turn.Replies), StringComparison.Ordinal);
         Assert.Equal(1, Count(session, ItemId.Stake));
         Assert.False(session.LandOffered);
         session.Step([]);
@@ -104,45 +107,41 @@ public sealed class PlotPurchaseTests
     }
 
     [Fact]
-    public void Given_ADayTwoClassAtTheMayor_When_HeOffersTheStakeAndTheLearnerAnswers_Then_TheClassIsOfferedInTheSameTalkAfterwards()
+    public void AClassAtTheMayorDoesNotRequireDecidingAboutLand()
     {
-        var session = TestGame.NewSessionWithShippedLessons(LandTestScene.Seed);
-        Stage.CountBookBefore(session, "personas"); // «Personas» comes after «Gente del pueblo» since Z07: the chain before it is counted done
-        session.Day = 6;
-        session.Sitting = 6;
-        Stage.TeleportToNpc(session, Mayor);
-
-        var opening = session.OpenTalk(Mayor);
-
-        Assert.Equal(StakePrompt, opening.Prompt); // the stake first, as an order's offer comes first (D-game-25)
-        Assert.Null(session.Lessons.OfferStandingAt(Mayor)); // the class waits for the answer
+        var session = SessionTwo();
+        _ = session.OpenTalk(Mayor);
+        Assert.False(session.LandOffered);
+        Assert.Equal("personas", session.Lessons.OfferStandingAt(Mayor));
         _ = session.Say("No, gracias.");
-        Assert.Equal("personas", session.Lessons.OfferStandingAt(Mayor)); // and follows in the same talk
+        Assert.False(session.LandOffered);
         Assert.Equal(0, Count(session, ItemId.Stake));
     }
 
     [Fact]
-    public void Given_TheStakeOffer_When_TheLearnerSaysNoSeOrMissesTwice_Then_PatienceGivesTheStakeAnyway()
+    public void NeitherHelpNorMissesAcceptTheStake()
     {
         var session = SessionTwo();
         _ = session.OpenTalk(Mayor);
-        var forward = session.Say("no sé");
-        Assert.True(forward.FailForward);
-        Assert.Equal(1, Count(session, ItemId.Stake));
-
-        var again = SessionTwo();
-        _ = again.OpenTalk(Mayor);
-        Assert.False(again.Say("zzz qqq").FailForward);
-        Assert.True(again.Say("azul").FailForward);
-        Assert.Equal(1, Count(again, ItemId.Stake));
-        Assert.Equal(new NpcPatienceRule(2, 1, "mayor.stake_give", StakePrompt, false), TestGame.Data.Npcs.Find(Mayor)!.Patience);
+        _ = session.Say("¿Cuánto cuesta el terreno?");
+        Assert.True(session.LandOffered);
+        Assert.False(session.Say("no sé").FailForward);
+        Assert.False(session.Say("zzz qqq").FailForward);
+        Assert.False(session.Say("azul").FailForward);
+        Assert.Equal(0, Count(session, ItemId.Stake));
+        _ = session.Say("No, gracias.");
+        Assert.False(session.LandOffered);
+        Assert.Null(session.Lessons.OfferStandingAt(Mayor));
+        Assert.Equal(0, Count(session, ItemId.Stake));
     }
 
     [Fact]
     public void Given_TheStakeOfferAndAStakeHeldAlready_When_TheLearnerSaysSi_Then_NoSecondStakeIsGiven()
     {
         var session = SessionTwo();
-        _ = session.OpenTalk(Mayor); // the offer stands: the player had no stake
+        _ = session.OpenTalk(Mayor);
+        _ = session.Say("¿Cuánto cuesta el terreno?");
+        Assert.True(session.LandOffered);
         _ = session.Simulation.GrantItems(ItemId.Stake, 1);
 
         _ = session.Say("sí");
@@ -161,7 +160,7 @@ public sealed class PlotPurchaseTests
 
         var opening = session.OpenTalk(Mayor);
 
-        Assert.Equal(["El terreno cuesta diez monedas. ¿Lo quieres?"], opening.Lines);
+        Assert.Equal(["El terreno cuesta diez monedas. ¿Quieres el terreno?"], opening.Lines);
         Assert.Equal(SalePrompt, opening.Prompt);
         Assert.True(session.LandOffered);
         Assert.Equal(10, session.Land.Rules.PlotPrice); // the line says «diez»: the price is game/land.json's
@@ -173,7 +172,10 @@ public sealed class PlotPurchaseTests
         var session = AtTheSale(12);
         _ = session.Say("sí"); // the purchase
         Assert.Equal(1, Bought(session));
-        Assert.NotNull(session.Lessons.OfferStandingAt(Mayor)); // the class follows in the same talk
+        Assert.Null(session.Lessons.OfferStandingAt(Mayor));
+        session.EndTalk();
+        _ = session.OpenTalk(Mayor);
+        Assert.NotNull(session.Lessons.OfferStandingAt(Mayor));
 
         var turn = session.Say("sí");
 
@@ -193,7 +195,7 @@ public sealed class PlotPurchaseTests
         var turn = session.Say("sí");
 
         Assert.Equal("mayor.no_plot", LastHostEvent(session));
-        Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
+        Assert.Equal(["Usa la estaca."], turn.FollowUp);
         Assert.Empty(turn.Replies);
         Assert.Equal(before, Snapshot(session));
     }
@@ -208,7 +210,10 @@ public sealed class PlotPurchaseTests
         var turn = session.Say("Quiero un terreno, por favor.");
 
         Assert.Equal("mayor.no_stake", LastHostEvent(session));
-        Assert.Equal(["Primero necesitas una estaca. Toma."], turn.FollowUp);
+        Assert.Equal(["¿Quieres una estaca? Es gratis."], turn.FollowUp);
+        Assert.True(session.LandOffered);
+        Assert.Equal(0, Count(session, ItemId.Stake));
+        _ = session.Say("sí");
         Assert.Equal(1, Count(session, ItemId.Stake));
         Assert.Equal(12, Count(session, ItemId.Coin));
         Assert.Null(session.OwnedPlot);
@@ -226,7 +231,7 @@ public sealed class PlotPurchaseTests
         var turn = session.Say("Quiero la tierra.");
 
         Assert.Equal("mayor.no_plot", LastHostEvent(session));
-        Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
+        Assert.Equal(["Usa la estaca."], turn.FollowUp);
         Assert.Equal(before, Snapshot(session));
     }
 
@@ -234,12 +239,13 @@ public sealed class PlotPurchaseTests
     public void Given_NineCoins_When_TheLearnerSaysSi_Then_TheMayorSaysHowToEarnCoinsAndNothingChanges()
     {
         var session = AtTheSale(9);
+        Assert.Contains("1 more", session.RetryNote, StringComparison.Ordinal);
         var before = Snapshot(session);
 
         var turn = session.Say("sí");
 
         Assert.Equal("mayor.cant_pay", LastHostEvent(session));
-        Assert.Equal(["Necesitas diez monedas. Vende madera a Luz."], turn.FollowUp);
+        Assert.Equal(["El terreno cuesta diez monedas."], turn.FollowUp);
         Assert.Empty(turn.Replies); // «El terreno es tuyo» is not said
         Assert.Equal(before, Snapshot(session));
         Assert.Equal(9, Count(session, ItemId.Coin));
@@ -248,7 +254,7 @@ public sealed class PlotPurchaseTests
         Assert.Equal(0, Count(session, ItemId.CampKit));
         Assert.Equal("idle", turn.AgentState); // the talk goes on at his open prompt; the next talk offers the plot again
         session.EndTalk();
-        Assert.Equal(["El terreno cuesta diez monedas. ¿Lo quieres?"], session.OpenTalk(Mayor).Lines);
+        Assert.Equal(["El terreno cuesta diez monedas. ¿Quieres el terreno?"], session.OpenTalk(Mayor).Lines);
     }
 
     [Theory]
@@ -506,6 +512,7 @@ public sealed class PlotPurchaseTests
     {
         var session = SessionTwo(0);
         _ = session.OpenTalk(Mayor);
+        _ = session.Say("¿Cuánto cuesta el terreno?");
         _ = session.Say("sí"); // the stake
         _ = session.MarkPlot(Corner.X + 5, Corner.Z + 5);
         session.EndTalk();
@@ -518,7 +525,7 @@ public sealed class PlotPurchaseTests
         Assert.True(loaded.ObjectiveStep("my-land.stake")!.Done);
         Assert.False(loaded.ObjectiveStep("my-land.buy")!.Done);
         Stage.TeleportToNpc(loaded, Mayor);
-        Assert.Equal(["El terreno cuesta diez monedas. ¿Lo quieres?"], loaded.OpenTalk(Mayor).Lines); // a load puts the offer back
+        Assert.Equal(["El terreno cuesta diez monedas. ¿Quieres el terreno?"], loaded.OpenTalk(Mayor).Lines); // a load puts the offer back
     }
 
     [Fact]
@@ -534,7 +541,7 @@ public sealed class PlotPurchaseTests
         var turn = session.Say("sí");
 
         Assert.Equal("mayor.no_plot", LastHostEvent(session));
-        Assert.Equal(["Primero pon la estaca en el campo."], turn.FollowUp);
+        Assert.Equal(["Usa la estaca."], turn.FollowUp);
         Assert.Equal(before, Snapshot(session));
         Assert.Null(session.OwnedPlot);
     }

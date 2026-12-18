@@ -674,6 +674,30 @@
       "bytes": 78108,
       "gain": 0.32
     },
+    "speech/baker/baker.lesson_sale_price.1.slow.wav": {
+      "text": "Un bloque de madera, una moneda.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "9140d1478ad48263d2b912017af018b4c8b8fec2bcd5b88b748976795c8fc13f",
+      "sha256": "cc8b6ab0e2a8b53f6ef8ba78af18ae47d826dc23391fe8f29ceb642a4b65c287",
+      "bytes": 130868,
+      "gain": 0.32
+    },
+    "speech/baker/baker.lesson_sale_price.1.wav": {
+      "text": "Un bloque de madera, una moneda.",
+      "speaker": "baker",
+      "speakerId": 35,
+      "voice": "if_sara",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "ce3d7fb69c43ef0a458050a76c0bf00f907d77058bc4df177194bf1973857dfc",
+      "sha256": "710c8df26ad492fca3ad084e479deaa839c693eced9c202fb0c2525372b1e86b",
+      "bytes": 96194,
+      "gain": 0.32
+    },
     "speech/baker/baker.listen.1.slow.wav": {
       "text": "Escucha.",
       "speaker": "baker",
@@ -8265,6 +8289,50 @@
       "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
       "sha256": "8ce23af3303821a61d0ff58d3f9b689c7c2e9154c467b15fddf1237db2701ad0",
       "bytes": 76044
+    },
+    "speech/fisher/fisher.lesson_count_fruit.1.slow.wav": {
+      "text": "Una, dos, tres. Tres frutas.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "a4cd18564059211ea849dcd72fbaf0c67821417eb42266a5c0ba4fbc88972d71",
+      "bytes": 153866
+    },
+    "speech/fisher/fisher.lesson_count_fruit.1.wav": {
+      "text": "Una, dos, tres. Tres frutas.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "588df28af25db6fcd35db4dd28507e75aadcdaeee6f96cdc6ca46d677e73e811",
+      "bytes": 130360
+    },
+    "speech/fisher/fisher.lesson_fruit_price.1.slow.wav": {
+      "text": "Tres frutas, dos monedas.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.71999997,
+      "rate": 24000,
+      "modelHash": "138bcc1ebc8f35f5cc3a87b323fd34fa28f370b21b22b8cfff4de6c8a54b4ed0",
+      "sha256": "54089b86fd829e77909e471e817ae9ab53d8ac28626e82281cb046bf1fb12d13",
+      "bytes": 117116
+    },
+    "speech/fisher/fisher.lesson_fruit_price.1.wav": {
+      "text": "Tres frutas, dos monedas.",
+      "speaker": "fisher",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.9,
+      "rate": 24000,
+      "modelHash": "9720752f80fcfe2c567aadf0dedc58b2a06843da8a593dd67e1ecda8bb06c60c",
+      "sha256": "83ce2d3af0383fadad195d8313f117436fa1deb56f53ecc7487c0d0a83e6e799",
+      "bytes": 94358
     },
     "speech/fisher/fisher.lesson_hay.1.slow.wav": {
       "text": "En el pueblo hay una tienda, una panader\u00EDa y tres casas.",
@@ -18475,26 +18543,26 @@
       "bytes": 142844
     },
     "speech/mayor/mayor.land_cant_pay.1.slow.wav": {
-      "text": "Necesitas diez monedas. Vende madera a Luz.",
+      "text": "El terreno cuesta diez monedas.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "4689a869f8ab124470cfa529af600167b8dc05e38cacd07d36e4a2112fdfa80b",
-      "bytes": 192706
+      "sha256": "d1025ee9b73ca1f7bbf0ee79d39849df37fc6d99fd64ddbe38328f22a9afc370",
+      "bytes": 128814
     },
     "speech/mayor/mayor.land_cant_pay.1.wav": {
-      "text": "Necesitas diez monedas. Vende madera a Luz.",
+      "text": "El terreno cuesta diez monedas.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "72e371b95f8cd89644d1a0677b84af4df9a7a5a5110a46ef6b306f1309099009",
-      "bytes": 164404
+      "sha256": "ebea6bbaa2b9419e8ac41678cb0cfbfcab597fd18811bbf9f827f235baf511c8",
+      "bytes": 102448
     },
     "speech/mayor/mayor.land_help_sell.1.slow.wav": {
       "text": "Puedes decir: \u00ABQuiero un terreno, por favor\u00BB.",
@@ -18519,26 +18587,48 @@
       "bytes": 108774
     },
     "speech/mayor/mayor.land_help_stake.1.slow.wav": {
-      "text": "Puedes decir: \u00ABS\u00ED, por favor\u00BB.",
+      "text": "La estaca es gratis. \u00BFS\u00ED o no?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "887ea441788faf000a274f06c5e9633666e08d71460e1d112da60faa346494d6",
-      "bytes": 110260
+      "sha256": "f8a3bfdb63609873c2307b1869b0855b98cb62c10bd079e7db85daa138e32a98",
+      "bytes": 107736
     },
     "speech/mayor/mayor.land_help_stake.1.wav": {
-      "text": "Puedes decir: \u00ABS\u00ED, por favor\u00BB.",
+      "text": "La estaca es gratis. \u00BFS\u00ED o no?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "c43320accd93347cc1529bf37e423bcf28fef3823d3cd65b18511a08c220ffc2",
-      "bytes": 91656
+      "sha256": "769a4a91f3f729886e5beeb18bf6806f784a3094b5e460e6c2846a47d11ccae6",
+      "bytes": 102044
+    },
+    "speech/mayor/mayor.land_info.1.slow.wav": {
+      "text": "El terreno cuesta diez monedas. \u00BFQuieres una estaca?",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "a6645de381d914d6eea648ca2deb1466f663b12e1020d3d99167dfda73ec6cbd",
+      "bytes": 215670
+    },
+    "speech/mayor/mayor.land_info.1.wav": {
+      "text": "El terreno cuesta diez monedas. \u00BFQuieres una estaca?",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "d0b381c9562d6e467a7423f2dd2ff42cc2739ca99c035031d2074066c2e3a29c",
+      "bytes": 178048
     },
     "speech/mayor/mayor.land_no.1.slow.wav": {
       "text": "Est\u00E1 bien. Vuelve cuando quieras.",
@@ -18563,26 +18653,26 @@
       "bytes": 128444
     },
     "speech/mayor/mayor.land_no_plot.1.slow.wav": {
-      "text": "Primero pon la estaca en el campo.",
+      "text": "Usa la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "6d62c15587b69e8ae23882113c39dfcb066f24427ea4d9d7686257206e0c0423",
-      "bytes": 131136
+      "sha256": "b52aacd18d2f32c3e5c9d5f77da89c8be3eef37eb3c9536c946f7b811897bda9",
+      "bytes": 73644
     },
     "speech/mayor/mayor.land_no_plot.1.wav": {
-      "text": "Primero pon la estaca en el campo.",
+      "text": "Usa la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "0617c5883124a37365bc69f87f61a8b244fb6e20784a3fe002c326c834737596",
-      "bytes": 107216
+      "sha256": "54f7820fbd06bf595b0b270d165c4b630b4d5808aa486f201bbfd94c531b80fd",
+      "bytes": 63644
     },
     "speech/mayor/mayor.land_no_room.1.slow.wav": {
       "text": "Tu bolsa est\u00E1 llena. No hay lugar para el equipo.",
@@ -18607,26 +18697,26 @@
       "bytes": 165994
     },
     "speech/mayor/mayor.land_no_stake.1.slow.wav": {
-      "text": "Primero necesitas una estaca. Toma.",
+      "text": "\u00BFQuieres una estaca? Es gratis.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "66d633f8e538ee461f9cebb284bfc24f0d8a30c942d0b4888368a1842680cb18",
-      "bytes": 140890
+      "sha256": "92e4ee0d685b4d6a8ddd4dd6b9fe01fd171ffc446d29937b38b61e0c7582c6d2",
+      "bytes": 155300
     },
     "speech/mayor/mayor.land_no_stake.1.wav": {
-      "text": "Primero necesitas una estaca. Toma.",
+      "text": "\u00BFQuieres una estaca? Es gratis.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "20c4fa9dcda58d23c800efae9735ca3a14adf041e14c7c7280d1e275989d13ee",
-      "bytes": 119136
+      "sha256": "44449febd8d81d322d489fd5097ccfa13cfbe50a9ba6d5bdded357a91792997d",
+      "bytes": 130844
     },
     "speech/mayor/mayor.land_owned.1.slow.wav": {
       "text": "El terreno ya es tuyo.",
@@ -18651,26 +18741,26 @@
       "bytes": 85244
     },
     "speech/mayor/mayor.land_plot_offer.1.slow.wav": {
-      "text": "El terreno cuesta diez monedas. \u00BFLo quieres?",
+      "text": "El terreno cuesta diez monedas. \u00BFQuieres el terreno?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "ca39ade7db2e80df250e99ac3f101500f05bc2d2e242971465739a21efb0975f",
-      "bytes": 192404
+      "sha256": "a29c4cfa559e636064cdeb0d8f740a7ff0095ca85413b4efdc601a597b35494b",
+      "bytes": 201354
     },
     "speech/mayor/mayor.land_plot_offer.1.wav": {
-      "text": "El terreno cuesta diez monedas. \u00BFLo quieres?",
+      "text": "El terreno cuesta diez monedas. \u00BFQuieres el terreno?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "dc20b715c0e37f8554fb8ce5b8c48419045fa87fcc4f308b0847a61cf18ad82a",
-      "bytes": 150448
+      "sha256": "a2bc97ae33d263492b41deace3764e523e5c6f99d4d33ed80273a3758c5ea17b",
+      "bytes": 172048
     },
     "speech/mayor/mayor.land_price.1.slow.wav": {
       "text": "El terreno cuesta diez monedas. \u00BFQuieres el terreno?",
@@ -18739,92 +18829,92 @@
       "bytes": 169542
     },
     "speech/mayor/mayor.land_stake_gave.1.slow.wav": {
-      "text": "Est\u00E1 bien. Toma la estaca. Pon la estaca en el campo.",
+      "text": "Aqu\u00ED tienes la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "6805d48e3f6124440c2507d6c74f46ce8e6ee88d474cf81cce3c5f28cb06965b",
-      "bytes": 241490
+      "sha256": "4dfff0020e4493e66019a2aa6019074907e2844c761c08a774448b8a6c1471a2",
+      "bytes": 88718
     },
     "speech/mayor/mayor.land_stake_gave.1.wav": {
-      "text": "Est\u00E1 bien. Toma la estaca. Pon la estaca en el campo.",
+      "text": "Aqu\u00ED tienes la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "143205e575f33625241848fba91564360deedbf24877e16a23ced4d59bb3632c",
-      "bytes": 192500
+      "sha256": "3da1f03eaa4c53b04085d0b48c3dbfc356df96c67e0d756d8c1e7f72fd74b795",
+      "bytes": 81644
     },
     "speech/mayor/mayor.land_stake_given.1.slow.wav": {
-      "text": "\u00A1Muy bien! Toma la estaca. Pon la estaca en el campo.",
+      "text": "Aqu\u00ED tienes la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "d92a9220ca55a810cdd796459299acf11b02492bdfe59cf5cc3e81f218300c4f",
-      "bytes": 240072
+      "sha256": "4dfff0020e4493e66019a2aa6019074907e2844c761c08a774448b8a6c1471a2",
+      "bytes": 88718
     },
     "speech/mayor/mayor.land_stake_given.1.wav": {
-      "text": "\u00A1Muy bien! Toma la estaca. Pon la estaca en el campo.",
+      "text": "Aqu\u00ED tienes la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "35bb5692fde940da62ce4ddba719676af8c8065ce79b4c4ca9e2e40881741097",
-      "bytes": 190090
+      "sha256": "3da1f03eaa4c53b04085d0b48c3dbfc356df96c67e0d756d8c1e7f72fd74b795",
+      "bytes": 81644
     },
     "speech/mayor/mayor.land_stake_given.2.slow.wav": {
-      "text": "\u00A1Claro! Toma esta estaca. Pon la estaca cerca del pueblo.",
+      "text": "Toma la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "42a45b5397dc094aa47495e4455717263d7339b5b55f23fdf95d08ed74c02a90",
-      "bytes": 256648
+      "sha256": "35bf920dc667450b09feaf420b229b25bea6372780c7eb4862872a636e663f45",
+      "bytes": 81644
     },
     "speech/mayor/mayor.land_stake_given.2.wav": {
-      "text": "\u00A1Claro! Toma esta estaca. Pon la estaca cerca del pueblo.",
+      "text": "Toma la estaca.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "478c1104f54901e7617f34aa9969e2b9e26521eddc54e377099cb8eb5be85d3a",
-      "bytes": 203330
+      "sha256": "cd76245a0ea811dccba98566e8025eb5c6058255726bff1adea69195dfea78df",
+      "bytes": 56612
     },
     "speech/mayor/mayor.land_stake_offer.1.slow.wav": {
-      "text": "Hola. \u00BFQuieres un terreno? Necesitas una estaca.",
+      "text": "\u00BFQuieres una estaca? Es gratis.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "b9bc902dfbb41d740803aee548bbc3b7c4794ff85eb417fe3a05afe3c891e459",
-      "bytes": 220600
+      "sha256": "92e4ee0d685b4d6a8ddd4dd6b9fe01fd171ffc446d29937b38b61e0c7582c6d2",
+      "bytes": 155300
     },
     "speech/mayor/mayor.land_stake_offer.1.wav": {
-      "text": "Hola. \u00BFQuieres un terreno? Necesitas una estaca.",
+      "text": "\u00BFQuieres una estaca? Es gratis.",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "fbe6cf3a0fee5454526623ef2289a59f9a5196523b8ac58cfff34ec85103f5b3",
-      "bytes": 196844
+      "sha256": "44449febd8d81d322d489fd5097ccfa13cfbe50a9ba6d5bdded357a91792997d",
+      "bytes": 130844
     },
     "speech/mayor/mayor.lesson_luna.1.slow.wav": {
       "text": "\u00BFQu\u00E9 quiere Luna?",
@@ -18847,6 +18937,72 @@
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
       "sha256": "92abe7947490286691ba2747fbe12eb0bb7f95a61067207da1d6670e70e385b8",
       "bytes": 66044
+    },
+    "speech/mayor/mayor.lesson_luz_news.1.slow.wav": {
+      "text": "Ayer Luz hizo pan. Domingo compr\u00F3 madera.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "6fa7896b12067429fd1437e9acbdc1424299c856e46b21031ea34bb9dd608bc3",
+      "bytes": 181458
+    },
+    "speech/mayor/mayor.lesson_luz_news.1.wav": {
+      "text": "Ayer Luz hizo pan. Domingo compr\u00F3 madera.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "a0c47cb4c4681528f9c62f494929b9d97a62bd73dee82eea0b62e20cc2de4430",
+      "bytes": 155276
+    },
+    "speech/mayor/mayor.lesson_mar_news.1.slow.wav": {
+      "text": "Mar fue a la panader\u00EDa. Luego pesc\u00F3 en el r\u00EDo.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "d62e22f262bb4b5670f2dc90498da4e2f8628c257f7a2fa271929aa7404f9118",
+      "bytes": 185416
+    },
+    "speech/mayor/mayor.lesson_mar_news.1.wav": {
+      "text": "Mar fue a la panader\u00EDa. Luego pesc\u00F3 en el r\u00EDo.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "6070e39660d5635d8252e55fccbb3119f2bcd0257169cf9dd5ae9b9fbcb80f6a",
+      "bytes": 170444
+    },
+    "speech/mayor/mayor.lesson_past_bread.1.slow.wav": {
+      "text": "Ayer compr\u00E9 pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
+      "sha256": "1e7cd5a357a0fbe6a6ae5032fcc47ed1a3ef87296cbef3f9b9e2bbaaf8af96b7",
+      "bytes": 77276
+    },
+    "speech/mayor/mayor.lesson_past_bread.1.wav": {
+      "text": "Ayer compr\u00E9 pan.",
+      "speaker": "mayor",
+      "speakerId": 53,
+      "voice": "em_santa",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
+      "sha256": "c76165fee1aceecfd9f41685d70a60daa64aee0f180261365ab33a4019ebb400",
+      "bytes": 68444
     },
     "speech/mayor/mayor.lesson_sign.1.slow.wav": {
       "text": "El letrero dice: tienda, r\u00EDo, monta\u00F1a.",
@@ -20367,25 +20523,25 @@
       "bytes": 69644
     },
     "speech/mayor/prompt.mayor.stake.slow.wav": {
-      "text": "\u00BFQuieres un terreno?",
+      "text": "\u00BFQuieres una estaca?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 0.8,
       "rate": 24000,
       "modelHash": "582bff1facec664e0c88b222b72770a195e06c2d9ca39c8596ff5e65a9fc4a13",
-      "sha256": "7e6a8d1a08942271890a119e91cc53657ab3e4c59cf304e6c655221763ac535b",
-      "bytes": 76120
+      "sha256": "d21cb1f49ac829a69f780126cb36b4fab2cef25515b26cf5d1503cb3d406cb35",
+      "bytes": 86900
     },
     "speech/mayor/prompt.mayor.stake.wav": {
-      "text": "\u00BFQuieres un terreno?",
+      "text": "\u00BFQuieres una estaca?",
       "speaker": "mayor",
       "speakerId": 53,
       "voice": "em_santa",
       "speed": 1,
       "rate": 24000,
       "modelHash": "8581115d4744484cf89c7a377258448bed464cd864e1f3015ee0e1d8decaaf6d",
-      "sha256": "2c49bbc6a32afecc1fd224265554347623be627112c5c2aeccdbd19f99d1db33",
+      "sha256": "dcd3e25ea00fa53299d7ff922304a722fe20f8c5b4a0b59d1bab5577487793c1",
       "bytes": 75644
     },
     "speech/mayor/prompt.personas.must_buy.slow.wav": {
@@ -21620,6 +21776,28 @@
       "sha256": "8d0be4400be4e2320a4b851e9d408b72a7cc98f73f6c4627791931abe978d2ae",
       "bytes": 45644
     },
+    "speech/shopkeeper/phrase.hola.shopkeeper.slow.wav": {
+      "text": "Hola.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "e3fee0a486f39cd01d202e4195cc5aea88a370277656620f3102bde8b993ba33",
+      "bytes": 44444
+    },
+    "speech/shopkeeper/phrase.hola.shopkeeper.wav": {
+      "text": "Hola.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "d855d15deccbbb5840fa38aa2573b7d2eef738ebab2117da8359c147a98a7a91",
+      "bytes": 34844
+    },
     "speech/shopkeeper/phrase.mucho-gusto-said.shopkeeper.slow.wav": {
       "text": "Mucho gusto.",
       "speaker": "shopkeeper",
@@ -22455,6 +22633,50 @@
       "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
       "sha256": "86374e07a1d445437caecec491c20276823d0be16392fb25712d22010342fdac",
       "bytes": 89418
+    },
+    "speech/shopkeeper/shopkeeper.lesson_count_eight.1.slow.wav": {
+      "text": "Seis, siete, ocho. Ocho monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "0e498d2a5de103279f30be042e32be2fecc66bed0f5c9b5099d5bdb2ec768eb0",
+      "bytes": 164020
+    },
+    "speech/shopkeeper/shopkeeper.lesson_count_eight.1.wav": {
+      "text": "Seis, siete, ocho. Ocho monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "ffa163660748c6e9803080251e83d642df81c0d557d0221e088663dc83c7eb78",
+      "bytes": 138044
+    },
+    "speech/shopkeeper/shopkeeper.lesson_count_ten.1.slow.wav": {
+      "text": "Nueve, diez. Diez monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "fb8e2a935145ab41ed0f66e30299d072f0fd5bb2fee4e2b8e31a5177726f9137",
+      "sha256": "c3b7435fd12e9f293cd2e598a8ceb2d6d615d0b2f9824c6a11148ee8c00f9575",
+      "bytes": 148844
+    },
+    "speech/shopkeeper/shopkeeper.lesson_count_ten.1.wav": {
+      "text": "Nueve, diez. Diez monedas.",
+      "speaker": "shopkeeper",
+      "speakerId": 29,
+      "voice": "em_alex",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "9de64ed1c7eacc5ecc8f8f38f7a9cce2241101cd989f2ea8d9ec44965df5b4d5",
+      "sha256": "f7326fedd496646491c972c29514cc0a091ac8f609d870dd578f6f200efe6957",
+      "bytes": 116444
     },
     "speech/shopkeeper/shopkeeper.lesson_need.1.slow.wav": {
       "text": "\u00BFQu\u00E9 necesita usted?",
@@ -24946,6 +25168,30 @@
       "bytes": 70086,
       "gain": 0.6
     },
+    "speech/smith/smith.class_offer.1.slow.wav": {
+      "text": "\u00BFQuieres una clase? \u00BFS\u00ED o no?",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "1afaaeb46f812e16f7149ab9a7ab455ae7576baa73667fd4b26dade6ccc41579",
+      "bytes": 122042,
+      "gain": 0.6
+    },
+    "speech/smith/smith.class_offer.1.wav": {
+      "text": "\u00BFQuieres una clase? \u00BFS\u00ED o no?",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "b9fe29e903865fd27075db52f78e81b496e9978481e6e6a6e51d9a14afbf901c",
+      "bytes": 92434,
+      "gain": 0.6
+    },
     "speech/smith/smith.delivered.1.slow.wav": {
       "text": "\u00A1Gracias! Toma el hacha.",
       "speaker": "smith",
@@ -25064,6 +25310,30 @@
       "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
       "sha256": "b1af3d7f725a126ac5ec56b51c8e3a30bdd30e6dcce2a881ddbaa0dc31381e27",
       "bytes": 143700,
+      "gain": 0.6
+    },
+    "speech/smith/smith.lesson_torch.1.slow.wav": {
+      "text": "Dos bloques de madera. Una antorcha.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 0.8,
+      "rate": 24000,
+      "modelHash": "74ccefe450428c0d43b4a93003662c032b03f1b394c0c577da5163eb3bee5afe",
+      "sha256": "a66e69434257e4ac3712bcfeee60c32373057f8e36d4095d34f51829b52e0729",
+      "bytes": 175528,
+      "gain": 0.6
+    },
+    "speech/smith/smith.lesson_torch.1.wav": {
+      "text": "Dos bloques de madera. Una antorcha.",
+      "speaker": "smith",
+      "speakerId": 36,
+      "voice": "im_nicola",
+      "speed": 1,
+      "rate": 24000,
+      "modelHash": "60e203d81e4d4b832632e4addeb9ea70c99e1a5fdede504c8c044d6f8f6ef8b0",
+      "sha256": "ec60515c7e0f573e0cb37309190a7fa402d876db6de09dbb93c693362f04d68c",
+      "bytes": 134232,
       "gain": 0.6
     },
     "speech/smith/smith.name.1.slow.wav": {

@@ -1,11 +1,84 @@
 # Lessons and sessions
 
-How the game teaches: the English guidance, the guide's lesson, verbs and tenses, the village's sessions 4 to 10, sleeping into the
-next session, the session log and the second try. Each section names the milestones that built it.
+## One lesson at a time
 
-## Lessons are optional classes (L01, D-game-25)
+Meet Luna in the clearing and practise greetings. Gather five wood and three fruit,
+give her the supplies and walk home with her. After the first night at Rosa's inn,
+the next lesson is back at Luna's
+cottage. Ask what something is, then practise saying what you have and what you need.
+That gives you a reason to visit Pablo for water. The diary starts with *¿Qué tal?*
+and adds weather once you have asked about it or described it.
 
-L01 supersedes every rule below that says a lesson "starts by itself", "unlocks on a play session" or holds the night, an order or the beacon. The rules now:
+The [lesson index](../../content/game-v1/game/lessons.json) gives the order. Only the
+first unfinished lesson opens. With no outstanding task, the HUD names the next teacher
+and activity. The journal highlights the same lesson. Meeting a later teacher early
+doesn't open a second lesson. Saying *No, gracias* puts off the class. Ask the same
+teacher *¿Me enseñas?* when ready, press **L** in conversation, or return the next day.
+You can start or resume a class directly with its teacher.
+
+At the end of each lesson, answer two questions. Click an answer or press **1–3**.
+A miss gives a hint and another try. After each correct answer press **Enter** to
+continue. Read the recap and use **M** for more examples. Press **Enter** once more
+to finish the lesson and unlock the next activity. The checks and recap cannot be skipped.
+
+To practise a completed lesson, select it under **J → Lessons**, press **Enter** or **P**,
+then talk to its teacher. **Shift+P** on the Lessons page ends practice. On a quiet
+visit a teacher can also repeat their latest class. Practice keeps earlier completions,
+skips errands and lets you rehearse trades without spending your goods. For testing,
+[open the QA picker](running.md#test-a-lesson) to start at any step.
+
+| Stop | Teacher | Lessons in order | What carries forward |
+| --- | --- | --- | --- |
+| 1–3 | Luna | Hola → ¿Qué es esto? → Tengo y necesito | Name a familiar object and ask for what you need. |
+| 4–5 | Pablo | Agua → En la tienda | Ask for water, fill a bottle and reuse the request for bread. |
+| 6–7 | Mar | Tres frutas → El pueblo | Count fruit and coins before Mar asks for help. Ask the way to the bakery. |
+| 8–10 | Luz | Un pan → Vendo madera → Números y pan | Hear the price of one loaf, practise selling wood, then work with several loaves. |
+| 11 | Domingo | Una antorcha | Take two blocks of wood to the workbench to make a torch. |
+| 12 | Pablo | Diez monedas | Count from six to ten and check a price. A plot also costs ten coins. |
+| 13–14 | Tomás | Gente del pueblo → Personas | Talk about someone else and then about what you can do together. |
+| 15 | León | ¿Cómo es? | Describe something you like and choose an apple by colour. |
+| 16–17 | Tomás | Ayer → Ayer en el pueblo | Describe yesterday, then retell another person's story. |
+| 18–19 | Luz | Mañana en el pueblo → El mercado | Make plans for tomorrow. Compare prices and trade at the market. |
+| 20 | Luz | En la panadería | After the pass opens, use familiar verbs to bake bread. |
+
+The first 19 lessons form one route to the mountain pass. Its last checkpoint is still
+*El mercado*. Keep the pass list in `game/world.json` stable because that file contributes
+to the world fingerprint in saves. Each lesson's `after` names its immediate predecessor.
+An older save keeps later completions and any open pass. Finish a paused lesson first,
+then pick up the earliest missing lesson. Repeating completed lessons is practice.
+
+For testing, `--skip-to-session 2` starts with Pablo's water request and an empty spot
+in the bag for his bottle. Skipping past that lesson gives the player a filled bottle
+until León takes it. To test the morning at Rosa's inn, play through Luna's introduction
+and sleep. The session skip counts both of Luna's follow-up classes as complete.
+
+A pause comes before a new activity. **Continue** starts the next exercise. **Esc** lets the
+player leave and resume at that exercise on a later visit. The pause earns no credit and uses
+no attempt. Waiting for a world action works differently. Close the conversation, carry out
+the action and return to the teacher. Carrying water or a torch already satisfies the matching
+exercise. León also accepts water the player already has.
+
+### A home is optional
+
+The final counting exercise connects *diez monedas* to the price of land. A learner can ask Tomás
+*¿Cuánto cuesta el terreno?* at any point. His first question offers a free stake. *No sé* and
+misunderstandings leave it with him. The project appears when the player takes the stake.
+Pin it to find a meadow, then mark the plot and return to Tomás. His purchase question shows
+the cost and balance. A shortfall points the player to Luz. Once the player buys the plot,
+the next actions are setting up the camp and lighting the fire. The inn remains available.
+
+### What to check with beginners
+
+Watch a player try the morning after the inn. Can they find the next teacher without help,
+ask for water without copying the model, and swap *agua* for *pan* with another speaker?
+After Mar's handover, ask what one loaf costs and how they could earn those coins again.
+At the mayor's stand, ask which answer spends money. Record whether the player answered
+independently, used help or skipped. The [playthrough tests](../../tests/Vocaterra.Game.Core.Tests/Language/Lessons/LessonPacingTests.cs)
+check the world and lesson state. These questions check understanding.
+
+## Starting, pausing and returning to class
+
+The route above supersedes the earlier lesson numbers and unlock rules in the historical design notes below.
 
 - **Meeting Luna (ON06).** The introduction `first-words` starts at the clearing. Answer «¡Hola!», exchange names,
   ask «¿Qué tal?» and listen to «Necesito madera y fruta. ¿Me ayudas?». At this step, «Otra vez, por favor»
@@ -13,12 +86,12 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   Skip exercises freely. The handover is a separate interaction after meeting her.
 - **Luna's two classes (Z04, D-game-38).** Her first class, «¿Qué es esto?» (`first-class`, `after: first-words`, `autoStart: false`), has 18 steps in units `q0` to `q7`. After a
   warm-up of lesson 1 («Bien, gracias», «Me llamo {player}») the player asks «¿Qué es esto?» of a log and names it («Es madera.», «Es agua.», the first two after Luna's model); says
-  «No sé» of a fruit not met yet; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
+  «No sé» as a way to ask for help with a familiar fruit; answers «¿Es agua?» with «Sí» and «¿Es madera?» with «No»; and says what they want («Sí, quiero agua.», «Sí, quiero madera, por favor.», «No,
   gracias.», «Quiero agua, por favor.»). Six steps are build steps. Her second class, «Tengo y necesito» (`tengo-y-necesito`, `after: first-class`), has 18 steps (17 since Z04b) in units `t0` to
   `t6`: a warm-up («Es madera.», «Quiero madera, por favor.»), «Sí, tengo madera.», «No tengo agua.» (no before the verb), a chain of three build steps («Tengo madera.», «… y
   fruta.», «…, pero no tengo agua.»), «Necesito agua.», the polite no and «Tengo madera.» as two steps (the core reads «no gracias tengo madera» as `deny` alone), «¿Tienes agua?»
   asked of Luna (`person: "2sg"`), her longer line «No, no tengo agua. Hay agua en el pueblo.» said again slowly on «Más despacio, por favor», a listen step on where the water
-  is, «Necesito agua, pero no tengo agua.», and «Gracias» when she gives a fruit. `personas` follows both (`after: tengo-y-necesito`; `tengo-y-necesito` is in `requiredLessons`).
+  is, «Necesito agua, pero no tengo agua.», and «Gracias» when she gives a fruit. Pablo’s water lesson follows both.
   A step with the wrong negation gets the step's `negationRetry`, the wrong person its `personRetry`. Metrics: lesson 2 has 8 new items and 32% reuse; lesson 3 has 7 new items and
   58% reuse. The prompt `first-class.name_it` (`name_object`, `dont_know`) is new; `state_have` and `state_want` in `intents/intents.json` take an optional leading «sí» or «no» and
   an «y …» or «pero no tengo …» tail.
@@ -56,27 +129,19 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
   the conversation only once accepted.
 - **Esc pauses.** Closing the panel on a class at a talk step pauses it and frees its NPC; a class at a `do` step (walk to the bush, the stall) stays engaged until the world event it waits for,
   and holds nothing back. A paused class holds back no sleep, trade, order or delivery; the teacher offers it again, or the Lessons page asks for it, and it resumes where it stopped.
-  A save never keeps a lesson engaged: a loaded class is paused.
-- **What opens a class:** having met its teacher (`GuideSession.HasMet`: the panel opened on them once; saved as `metNpcs`, and for a save from before L01 every NPC counts as met from
-  day 2) and its `after` lesson done where the grammar needs it (the preterite before session 8's retelling). Never the day: a lesson's `session` only orders the Lessons page and the
-  skip aid. A teacher with several classes open offers the first of the series that is not done.
-- **Sleep.** Day 1 keeps its ending (the introduction, the camp, the fire; `SessionComplete`). From day 2 the lit fire offers sleep whenever the sleep drive is below 75
-  (`VoxelSession.SleepWanted`); above it E there shows the player's line «No tengo sueño.» with "I'm not sleepy." beside it, text only. No lesson, class, objective or order holds sleep back
-  (`CanSleep` is a lit fire and a session at rest). The test aids `--sleep` and the scripted sleep step sleep whatever the drive says (`--needs off` keeps it full).
-- **Orders** are tasks the player takes on (issue #54, D-game-30; before, they showed once their NPC was met). An order shows, counts and can be delivered only once given
-  (`VoxelSession.Shown`, `GuideSession.HasOrder`, saved as `givenOrders`). The NPC offers it when the talk opens, a yes-or-no question in its agent's `offering_order` state
-  (Mar «Tengo hambre. ¿Me traes tres frutas? Te doy dos monedas.», Luz «¿Me traes cinco bloques de madera para el horno? Te pago cuatro monedas.», Domingo «¿Quieres un hacha?
-  Necesito dos bloques de madera y dos monedas.», León «Mis plantas necesitan agua. ¿Me traes agua del río? Te doy tres manzanas.»), with the English note "… asks you for a
-  favour. It is up to you". «Sí» gives it (the NPC thanks and says where the goods are); «No» costs nothing and the NPC asks again from the next day; another line or walking away
-  leaves the offer for the next talk. Goods carried before the order is given stay in the bag: the next talk asks for them (D-game-27). A class at the same NPC waits for the
-  answer and is offered right after it in the same talk. A class that tells an order gives it at its step (`lessonStep`: `numeros-y-pan` at `n3-oven`, `gente-del-pueblo` at
-  `g4-offer`, `como-es` at `c3-plan`), and while the teacher would offer that class, the order is not offered on its own; a «no» to the class lets the order be offered at the
-  next talk. So the goods of a class's order are handed over at the step that waits for them. No lesson holds a delivery (`HoldsOrder` is gone). The order's `session` field
-  only says when `--skip-to-session` delivers it (the skip gives the orders it delivers).
-- **Cards:** every scaffold phrase has its card from rung 1, whether or not a class taught it.
-- **The beacon and the objective line** follow the tracked objective; neither names a class or its teacher. The Lessons page lists every class with who teaches it
-  (`open: ask Luna for a class`), what it needs (`meet Luna first`, `after “Personas”`) and the **Ask for a class** button; it never shows a next required lesson, except the
-  introduction (`next: talk to Luna`).
+  Save and reload keeps your place, including the next unanswered check or the summary. A walk to another teacher still waits for you to reach them.
+- **Class order.** Talk to the next teacher to meet them. The class opens on that visit.
+  A lesson's `session` groups lessons for the test aid. The player can take a break at any time.
+- **Sleep.** Day one ends when the walk and the room are complete. Sleep at Rosa's inn.
+  From day two, the sleep drive controls when the player can rest. An unfinished class or job can wait.
+- **Orders.** When a teacher has a class to offer, a separate job waits for another conversation.
+  A handover or a land purchase can resume an existing class. A new invitation waits for a later visit.
+  The player can accept a job in free conversation or by answering its linked exercise successfully.
+  The linked exercises are `el-pueblo/r4-order`, `numeros-y-pan/b7-order`, `gente-del-pueblo/g5-order` and
+  `como-es/c4-plan`. Declining or skipping a job takes the class to the recap. Replaying a completed
+  class cannot accept a new job. Previously accepted orders remain available for delivery.
+- **Cards.** Every scaffold phrase has its card from rung 1.
+- **The beacon and objective line** follow the tracked objective. With no current task the HUD names the next class from day two. The Lessons page shows teachers and prerequisites and offers **Ask for a class**.
 - **Tests and runs:** `--skip-to-session n` counts the classes before n as done and the teachers of n's classes as met; `r30-no-classes` plays days 1 to 3 taking no class
   (`docs/game/scripted-runs.md`).
 
@@ -85,7 +150,7 @@ L01 supersedes every rule below that says a lesson "starts by itself", "unlocks 
 English is drawn, never spoken (D-game-13): an English line under the guide's Spanish in its own colour (`English: ...`), the bilingual camp checklist, plain-English
 feedback after each turn, optional tips and the controls in the menu (Esc); the support ladder starts with English and fades per phrase (see
 [src/Vocaterra.Game/README.md](../../src/Vocaterra.Game/README.md)). A data-driven lesson runner (`content/game-v1/game/lessons.json`) walks the learner through the
-guide's lesson (L starts it, Enter continues, K skips a step, H helps; S16 shipped a two-step sample, which S17 replaced with the real lesson). A scripted run
+guide's lesson (L starts it, Enter continues, K skips a practice step and H helps). A scripted run
 through it prints each step and its outcome:
 
 ```bash
@@ -136,7 +201,7 @@ DISPLAY=:0 dotnet run --project src/Vocaterra.Game -- --seed 42 --mute --lesson-
 - **The level a lesson keeps to.** Every lesson declares `level`, `a1` or `a2` (village-plan V08; the six lessons of sessions 1 to 6 are `a1`, the four of sessions 7 to 10 `a2`). The host's `--validate-content` holds the Spanish it
   teaches and says to the bundle's CEFR lists up to that level, its phrases' variants to A2 (the bundle's ceiling), and its tenses to the level's (`fut` only at `a2`); `content/README.md`, "A
   lesson's level", has the rule.
-- **Practise again.** A completed lesson's heading on the book's Lessons page has a `Practise again` button (a click, or P with the page open). It closes the book, sets the objective line (`Practise
+- **Practise again.** A completed lesson's heading on the book's Lessons page has a `Practise again` button (a click, Enter or P with the page open). It closes the book, sets the objective line (`Practise
   again: talk to the guide to start “First words with Luna”`) and the beacon, and the lesson starts from its first step when the learner talks to its NPC. It stays done while it runs again.
   `--book-practise <id>` presses the button in a scripted run (`--lesson-run first-words --book-practise first-words --lesson-run first-words`).
 - **The person of the answer's verb.** A step may declare the person and number its answer's verb must have (`person`: `1sg`, `3sg`, `1pl`...; and a `personRetry` line that names the ending).
@@ -432,7 +497,7 @@ its steps and metrics are in [the curriculum plan](curriculum-plan.md) 3.7 ("Les
 `item_given` at the shopkeeper; «Quiero comprar pan», «Quiero pan, por favor» and «Necesito pan» all read `request_item {pan}`. The
 same-day replay is covered by `GiftRequired`: the loaf is given while the step waits and not counted twice; outside the lesson a second
 loaf is refused («Hoy no tengo más pan.»). The stall's free-talk prompt `shopkeeper.need` does not allow `deny` (it made «no quiero comprar
-pan» unknown). The book's order is now `first-words`, `first-class`, `tengo-y-necesito`, `en-la-tienda`, `el-pueblo`, `numeros-y-pan`,
+pan» unknown). The order at Z07 was `first-words`, `first-class`, `tengo-y-necesito`, `en-la-tienda`, `el-pueblo`, `numeros-y-pan`,
 `gente-del-pueblo`, `personas`, `como-es`, `ayer-y-manana` (kept until Z12 folds it and Z14 deletes it), `ayer-en-el-pueblo`,
 `manana-en-el-pueblo`, `el-mercado`, `en-la-panaderia`; `requiredLessons` gains `en-la-tienda`.
 
@@ -503,7 +568,7 @@ can open with «¿Cómo te llamas?» for a stranger and «¿Qué tal?» for a fr
 19 steps, 5 new items: quince, veinte, vender, caro, barato): counts to 15 and 20 («Tienes quince panes»), a real sale of wood («Quiero
 vender madera»), a real purchase of an apple after «Es barato», and «¿Cuánto cuesta?» / «Es caro» at Pablo's coat; the recap greets the
 player by name. `--skip-to-session 11 --lesson-run el-mercado` runs it (about 7 to 9 minutes). `ayer-y-manana` is deleted;
-`requiredLessons` lists lessons 1 to 13 and the pass opens after them; `en-la-panaderia` (the bakery class) is optional. Lesson 10
+The original 13 milestones in `requiredLessons` now span 19 lessons. `en-la-panaderia` (the bakery class) is optional. Lesson 10
 `ayer` gained `y2-more` («Compré agua.», 12 steps).
 
 ## The person retry in a two-clause line (Z07b)

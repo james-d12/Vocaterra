@@ -47,6 +47,9 @@ public sealed partial record LaunchOptions
     /// <summary>Whether <c>--no-title</c> was given (Q05): the run builds its world from the other flags and opens in it, with no title screen, as the start flags did before Q05.</summary>
     public bool NoTitle { get; init; }
 
+    /// <summary>Open the lesson tester. Each selection gets a fresh world and a separate save directory.</summary>
+    public bool LessonQa { get; init; }
+
     /// <summary>Whether <c>--check</c> was given (Q05): a check battery is automation. The check a playtest implies is not (it is <see cref="Check"/> without this).</summary>
     public bool CheckGiven { get; init; }
 
@@ -534,7 +537,7 @@ public sealed partial record LaunchOptions
     /// Whether the run opens on the title screen before any world is built (Q01, Q05): <c>--title</c> (or <c>--title-page</c>) asks for it, and every run a person starts opens it, with or without a seed, a world, a terrain, a save, <c>--playtest</c>, <c>--dev</c> or a
     /// settings flag. Only automation skips it: a scripted run (<c>--screenshot</c>), a run with an automation flag (<see cref="HasAutomationFlag"/>) and <c>--no-title</c>.
     /// </summary>
-    public bool ShowsTitle => Title || (!IsScreenshotRun && !HasAutomationFlag);
+    public bool ShowsTitle => LessonQa || Title || (!IsScreenshotRun && !HasAutomationFlag);
 
     /// <summary>Whether the run is the scripted screenshot run.</summary>
     public bool IsScreenshotRun => ScreenshotPath is not null;

@@ -93,6 +93,14 @@ public sealed partial class VoxelGame
     {
         _swallow.Tick();
         var input = _devices.Read(); // the pointer is on the canvas the layers are laid out on (X08)
+        if (_options.LessonQa && IsActive && (input.Pressed(Keys.F2) || input.Pressed(Keys.F4)))
+        {
+            RestartLessonQa = input.Pressed(Keys.F4);
+            ReturnToTitle = !RestartLessonQa;
+            Exit();
+            return;
+        }
+
         var mouse = input.MouseState;
 
         // The report panel (S21) takes every key and click while it is open; nothing else in the game reads the input then. F8 opens it from anywhere.

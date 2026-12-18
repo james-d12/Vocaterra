@@ -377,7 +377,6 @@ public static class SaveGame
 
         // A load keeps the day as saved (V25): the objective, the orders and the lessons stand where the save left them, and only a sleep moves the day. The sitting is the
         // next one (S10), which lifts the spacing gaps; a save from before V25 has none, and its session is the sitting it continues from.
-        session.Day = document.Session;
         session.RestorePinnedObjective(document.PinnedObjectiveId); // Objective visibility depends on the restored day.
         session.Sitting = (document.Sitting ?? document.Session) + (bumpSession ? 1 : 0);
         session.SettleRest(); // the day goes on: what its objective said is not news (V12c), and the beacon is the save's
@@ -493,6 +492,9 @@ public static class SaveGame
         session.RestoreLastRepairs(document.LastRepairs.Select(static step => (step.Npc, step.Repair)));
         session.NextTurnId = document.NextTurnId;
         RestoreNpcs(session, document.Npcs, migrating);
+        // A queued class at Luna's cottage depends on both the saved day and her journey.
+        session.Day = document.Session;
+        session.Journey.Restore(document.Journey, session);
         if (document.Lessons is { } lessons)
         {
             session.Lessons.Restore(lessons);
@@ -508,11 +510,10 @@ public static class SaveGame
             session.Learner.Restore(learner);
         }
 
-        session.Diary.Restore(document.Diary); // DY01: the day log; the day itself is set after the parts, and the log drops what is older than yesterday when it next changes
+        session.Diary.Restore(document.Diary); // DY01: the day log; the log drops what is older than yesterday when it next changes
         session.DiaryJournal.Restore(document.DiaryEntries); // DY03: kept diary entries across days
         session.DiaryPlan.Restore(document.DiaryPlan); // DY04: the active plan, if any
         session.RestoreFavouritePhrases(document.FavouritePhrases); // ON02: saved favourite phrases
-        session.Journey.Restore(document.Journey, session); // ON06: Luna's journey stage and live position
 
         session.RestoreChest(document.Systems?.Chest); // N04: the chest's block is in the world's edits; here its cell and contents
         session.RestoreRenewal(document.Systems?.Bushes, document.Systems?.Gifts); // N06: the picked bushes' blocks are in the world's edits; here the cells that grow back, and the gifts given today

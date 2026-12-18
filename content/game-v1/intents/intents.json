@@ -42,7 +42,7 @@
       "slotGrammars": [
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? (cómo|como) (estás|está|están|estáis) (tú|usted|ustedes|vosotros|vosotras)?",
         "(hola [NOUN]?|(buenos|buenas) (día|días|tardes|noches)|buen día)? qué tal",
-        "(muy)? bien (gracias)? y (tú|usted)",
+        "(estoy)? (muy)? bien (gracias)? y (tú|usted)",
         "y (tú|usted)"
       ],
       "keywordRules": [],

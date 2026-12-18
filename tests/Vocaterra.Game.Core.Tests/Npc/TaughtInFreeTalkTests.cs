@@ -57,6 +57,12 @@ public sealed class TaughtInFreeTalkTests(ITestOutputHelper output)
             var row = data.Phrases.Find(step.Phrase!)!;
             var yesOrNo = Answers.Contains(row.Intent, StringComparer.Ordinal);
             npcs.Rollback(fresh[npc]); // each row to the NPC as the learner finds it: in its first state, at its open prompt
+            if (row.Intent == "hand_over")
+            {
+                // Free handovers happen while the recipient is asking for the goods.
+                _ = npcs.HostTurn(npc, NpcHostEvents.Of(npc, NpcHostEvents.OrderReady), Now, "hash");
+            }
+
             var scene = new GuideScene(new GuideCell(0, 0, 0), PromptOverride: yesOrNo ? OfferPrompt(data.Npcs.Find(npc)!.Prompts) : null);
             var turn = npcs.Say(npc, row.Spanish, scene, Now, "hash");
             var answer = turn.Replies.Concat(turn.FollowUp ?? []).ToList(); // a miss of the world (no place here, no coin) is answered after the turn (AnswerMisses)

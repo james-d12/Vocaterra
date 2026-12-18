@@ -7,10 +7,10 @@
   "figure": "innkeeper",
   "focus": {
     "innkeeper.offer": [
-      "quiero-una-habitacion",
-      "hay-una-habitacion",
       "si-por-favor",
-      "no-gracias"
+      "no-gracias",
+      "quiero-una-habitacion",
+      "hay-una-habitacion"
     ],
     "innkeeper.meet": [
       "me-llamo-player"

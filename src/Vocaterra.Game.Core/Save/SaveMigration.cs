@@ -481,6 +481,7 @@ public static class SaveMigration
                     Outcomes = ordered,
                     Attempts = sameStep ? progress.Attempts : 0,
                     Helped = sameStep && progress.Helped,
+                    ChecksDone = sameStep ? Math.Min(progress.ChecksDone, lesson.Steps[prefix].Checks.Count) : 0,
                 });
             }
             else

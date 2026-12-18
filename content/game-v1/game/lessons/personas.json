@@ -47,6 +47,7 @@
     },
     {
       "id": "p1-have",
+      "word": "fruta",
       "type": "answer",
       "phrase": "tenemos-fruta",
       "prompt": "personas.we_have",
@@ -55,6 +56,7 @@
     },
     {
       "id": "p2-need",
+      "word": "moneda",
       "type": "answer",
       "phrase": "necesitamos-monedas",
       "prompt": "personas.we_have",
@@ -63,6 +65,7 @@
     },
     {
       "id": "p2-must",
+      "word": "pan",
       "type": "answer",
       "phrase": "tengo-que-comprar-pan",
       "prompt": "personas.must_buy",
@@ -95,6 +98,7 @@
     },
     {
       "id": "p4-hay",
+      "word": "pan",
       "type": "answer",
       "npc": "shopkeeper",
       "phrase": "hay-pan",
@@ -144,6 +148,7 @@
     {
       "id": "p5-recap",
       "type": "recap",
+      "checks": [2, 0],
       "npc": "shopkeeper"
     }
   ]
